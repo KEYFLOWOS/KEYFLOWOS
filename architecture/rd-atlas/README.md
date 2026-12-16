@@ -11,6 +11,9 @@ Canonical repository home for the **Computational Intelligence R&D Master Specif
 | `source-register.json` | 15 seed research records (`RD-001`–`RD-015`) with explicit `reviewDepth`, `admissionStatus`, `replicationStatus`, and `productionStatus`. |
 | `data-catalog.json` | 30 data acquisition categories (`D01`–`D30`) with provenance, licensing discipline, and explicit acquisition status. |
 | `research-taxonomy.json` | 50-division R&D screening universe (`R-01`–`R-50`) mapped to `E01–E10` bindings and acceptance challenges. |
+| `MULTI-LENS-RD-CORPUS.json` | 20 multi-lens R&D principles (`ML-01`–`ML-20`) spanning Biology/Medicine, Physics & 20-SWE Architectural Genome, ICM (`arXiv:2603.16021`), and Economics/Governance, each graded on the 9-tier evidence ladder (`T0`–`T8`). |
+| `../ENFORCEMENT-AND-RD-LEDGER.json` | Unified master ledger combining live-caller Constitution 529 truth, CI ratchet debt, unwired modules, R&D corpus, Critical Scorecard, and parallel PR lanes. |
+| `../CANONICAL-STATE.md` | Single ICM `L0/L1` Front Door read first by every agent/chat (`node scripts/ci/audit-enforcement-truth.mjs`). |
 
 ## Governance & Evidence Discipline
 

@@ -2,6 +2,14 @@
 
 Claude Code is a bounded implementation worker inside the KEYFLOWOS multi-agent control system. ChatGPT is the programme command center and human-facing interface.
 
+## ICM L0/L1 Canonical Front Door (READ FIRST — Anti-Amnesia Rule)
+
+Before starting any task, audit, R&D, or PR:
+- Read `architecture/CANONICAL-STATE.md` (live `L0/L1` ground-truth orientation & active parallel lanes).
+- Read `architecture/ENFORCEMENT-AND-RD-LEDGER.json` (Constitution 529 live-caller truth, CI ratchet debt, unwired modules, and R&D corpus).
+- Run `node scripts/ci/audit-enforcement-truth.mjs` to measure real runtime enforcement live (never trust stale prose or chat memory).
+- Never create new standalone roadmap/audit markdown files in `docs/` — update the canonical ledger instead.
+
 Continuing the v1 programme (any account, any tool): start with these three files, then use them to decide what else
 on the list below you need. They are derived or checkpoint files: the active control room (issue #273; archived prior record: issue #80), the plan and the build map outrank them.
 - `docs/development/agent-memory/README.md` (how the agents' memory works, and the briefs and runbook)

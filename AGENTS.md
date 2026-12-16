@@ -1,5 +1,13 @@
 # Agent Guidance for KEYFLOWOS
 
+## ICM L0/L1 Canonical Front Door (READ FIRST — Anti-Amnesia Rule)
+
+Before starting any task, audit, R&D, or PR in **any** chat or agent session:
+1. Read `architecture/CANONICAL-STATE.md` (single `L0/L1` ground-truth orientation & active parallel lanes).
+2. Read `architecture/ENFORCEMENT-AND-RD-LEDGER.json` (master ledger of Constitution 529 live-caller truth, CI ratchet debt, unwired modules, R&D corpus, and Critical Scorecard).
+3. Run `node scripts/ci/audit-enforcement-truth.mjs` whenever measuring live code enforcement (never trust stale prose or chat memory).
+4. **Do NOT create new standalone roadmap/audit markdown files in `docs/`** — update `architecture/ENFORCEMENT-AND-RD-LEDGER.json` and `architecture/CANONICAL-STATE.md`.
+
 ## Launch Procedure (One Command)
 
 When the user says "launch the app", "start dev", or similar, run:

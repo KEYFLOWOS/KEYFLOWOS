@@ -1,0 +1,287 @@
+{
+  "schema": "keyflowos.rd-atlas.multi-lens-corpus.v1",
+  "version": "1.0.0",
+  "auditAnchor": "origin/main@bb3e476bd",
+  "updatedUtc": "2026-12-16T14:05:00Z",
+  "purpose": "Canonical repository record of the Multi-Lens R&D Corpus (Biology/Medicine, Physics & 20-SWE Architectural Genome, ICM arXiv:2603.16021 & Cognitive Psychology, Economics/Governance) previously stranded in chat-local artifacts. Every item is graded honestly on the 9-tier evidence ladder (T0-T8) with no fake-green promotion.",
+  "evidenceLadder": {
+    "T0": "Concept / theoretically possible (doc or chat idea only)",
+    "T1": "Scientifically researched and deconstructed",
+    "T2": "Architecture and engineering contract specified",
+    "T3": "Implemented in source code and unit-tested (0 live runtime callers)",
+    "T4": "Integrated and wired into live production execution pathways",
+    "T5": "Enforced at execution boundaries and/or CI AST/ratchet gates",
+    "T6": "Independently audited / verified with negative controls",
+    "T7": "Operationally demonstrated on deployed production traffic",
+    "T8": "Measurably beneficial on sustained real-world tenant metrics"
+  },
+  "lenses": [
+    {
+      "id": "LENS-1",
+      "name": "Biology, Medicine & Neuro-Physiology",
+      "coreQuestion": "How do living organisms achieve high-speed self-coherence, error correction, immune isolation, and memory consolidation?"
+    },
+    {
+      "id": "LENS-2",
+      "name": "Physics, Electrical Systems & 20-Domain Software Engineering Genome",
+      "coreQuestion": "How do physical systems and mature software architecture enforce zero-hop routing, acyclic circuits, invariants, and structural fitness?"
+    },
+    {
+      "id": "LENS-3",
+      "name": "Interpretable Context Methodology (ICM arXiv:2603.16021) & Cognitive Psychology",
+      "coreQuestion": "How does repository information architecture orchestrate multi-agent intelligence statelessly without cognitive overload?"
+    },
+    {
+      "id": "LENS-4",
+      "name": "Economics, Governance & Civilization",
+      "coreQuestion": "How do constitutional boundaries, fail-closed safe modes, exact accounting, and independent audits prevent silent institutional drift?"
+    }
+  ],
+  "items": [
+    {
+      "id": "ML-01",
+      "lens": "LENS-1",
+      "title": "DNA Template Fidelity (Single Compiled Source of Truth)",
+      "principle": "Authoritative business rules, schemas, and constitutional invariants live in machine-readable registries compiled into runtime and CI gates rather than copied prose.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
+        "scripts/ci/constitution-371-enforcement.spec.mjs"
+      ],
+      "remainingGap": "Reconcile 3 registry-only and 7 test/fixture-only productionFiles entries in CONSTITUTION-EVIDENCE-REGISTRY.json."
+    },
+    {
+      "id": "ML-02",
+      "lens": "LENS-1",
+      "title": "Spinal Reflex Arcs (Deterministic-First Zero-LLM Fast Path)",
+      "principle": "Deterministic math, state machines, inventory FEFO, Holt/EOQ replenishment, and routing bypass LLMs completely; LLMs are invoked only with verifiable escalation evidence.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "apps/server/src/modules/ai/llm-mechanism-registry.ts",
+        "apps/server/src/modules/ai/model-gateway.service.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "remainingGap": "Merge PR #655 (U05-R1, independently audited CODE_REMEDIATIONS_VERIFIED_GREEN) and complete live-backend 18-journey Playwright run (LIM-02) to eliminate remaining 6 direct ModelGateway callers."
+    },
+    {
+      "id": "ML-03",
+      "lens": "LENS-1",
+      "title": "Homeostatic Ratchets & Circuit Breakers (E09)",
+      "principle": "Rolling-window circuit breakers and monotonic CI ratchets prevent silent degradation and automatically throttle failing external dependencies.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "scripts/ci/gate-ledger-monotonic.mjs",
+        "scripts/ci/constitution-ratchets.spec.mjs"
+      ],
+      "remainingGap": "Land E09 rolling-window circuit breaker fix inside PR #655."
+    },
+    {
+      "id": "ML-04",
+      "lens": "LENS-1",
+      "title": "Multi-Replica Memory Consolidation & Temporal Deduplication (E07)",
+      "principle": "Semantic memory deduplicates temporal observations safely across replicas without leaking cross-tenant vectors or non-PHI boundaries.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "apps/server/src/modules/ai/semantic-memory.service.ts",
+        "apps/server/src/modules/ai/ai-memory.service.ts"
+      ],
+      "remainingGap": "Merge PR #661 (non-tautological memory tenant barrier & fail-closed saga claim) and wire decision-rule extractor via PR #674."
+    },
+    {
+      "id": "ML-05",
+      "lens": "LENS-1",
+      "title": "Immune Tenant Isolation & Fail-Closed Non-PHI Guard (D-01)",
+      "principle": "Every database query, background worker, and clinical/health field enforces strict tenant isolation and fail-closed non-PHI blocking.",
+      "evidenceTier": "T6",
+      "codePaths": [
+        "scripts/ci/off-http-tenant-context.spec.mjs",
+        "scripts/ci/rls-tenant-coverage.spec.mjs"
+      ],
+      "remainingGap": "Maintain 0 unscoped off-HTTP Prisma files and 100% businessId index coverage (landed via PR #667)."
+    },
+    {
+      "id": "ML-06",
+      "lens": "LENS-2",
+      "title": "Electrical Ground-Loop Elimination (Acyclic Module Dependency Graph)",
+      "principle": "Eliminate circular strongly-connected components (SCCs) and forwardRef() cycles across NestJS modules so changes propagate predictably.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "scripts/ci/module-dag-baseline.json",
+        "scripts/ci/module-dag-ratchet.spec.mjs"
+      ],
+      "remainingGap": "High structural debt frozen by ratchet: maxSccSize=58, bidirectionalPairs=48, forwardRefCount=219. Requires multi-wave module decomposition (PR #676 starts trimming god services)."
+    },
+    {
+      "id": "ML-07",
+      "lens": "LENS-2",
+      "title": "Photonic Zero-Hop Indexing & Compiled System Graph",
+      "principle": "O(1) machine-readable routing maps and compiled dependency graphs allow agents and services to locate capabilities without scanning entire codebases.",
+      "evidenceTier": "T4",
+      "codePaths": [
+        "scripts/ci/compile-system-graph.mjs",
+        "architecture/capability-registry.yaml",
+        "architecture/module-registry.yaml"
+      ],
+      "remainingGap": "Automate post-merge refresh of docs/system-map/data/*.csv so PRs do not collide on manual snapshots."
+    },
+    {
+      "id": "ML-08",
+      "lens": "LENS-2",
+      "title": "20-Domain Software Engineering Architectural Genome & 12 Fitness Functions",
+      "principle": "Encode all 12 structural fitness properties (cycles, domain isolation, authz, state machines, idempotency, contracts, API compat, audit trails, leases, negative controls, continuous fitness, CI admission gates) as automated tests.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "scripts/ci/constitution-architectural-bounds.spec.mjs",
+        "scripts/ci/honest-capability-registry.spec.mjs",
+        "scripts/ci/action-boundary-adoption.spec.mjs"
+      ],
+      "remainingGap": "Replace hardcoded line-number citations in apps/server/src/modules/ai/flow-tool-registry.ts with AST/symbol anchors; decompose top god services (PR #676)."
+    },
+    {
+      "id": "ML-09",
+      "lens": "LENS-2",
+      "title": "Exact Financial Arithmetic & Atomic Transactional FEFO (D-02 / E03)",
+      "principle": "Zero IEEE-754 float money columns, server-authoritative refund/discount computation, and atomic transactional FEFO lot deduction.",
+      "evidenceTier": "T6",
+      "codePaths": [
+        "scripts/ci/float-money-columns.spec.mjs",
+        "scripts/ci/wave6-ledger-parity.spec.mjs"
+      ],
+      "remainingGap": "Live bank feed integration & 30-day real production reconciliation for Benchmark-001 L7."
+    },
+    {
+      "id": "ML-10",
+      "lens": "LENS-2",
+      "title": "Formal Invariant Verification (SMT2 Crown-Jewel Proofs)",
+      "principle": "Mathematically verify critical multi-tenant and financial state invariants via SMT solver scripts.",
+      "evidenceTier": "T4",
+      "codePaths": [
+        "architecture/formal/crown-jewel-invariants.smt2",
+        "architecture/formal/verify_invariants.py"
+      ],
+      "remainingGap": "Expand formal proofs to cover durable outbox delivery (PR #670) and bitemporal state transitions (PR #657)."
+    },
+    {
+      "id": "ML-11",
+      "lens": "LENS-2",
+      "title": "Controlled Offline Evolutionary R&D (4-Arm MAP-Elites / AlphaEvolve Class)",
+      "principle": "Discover better deterministic algorithms offline against frozen evaluators without granting experimental agents unilateral authority over evaluators or production gates.",
+      "evidenceTier": "T2",
+      "codePaths": [
+        "architecture/rd-atlas/MASTER-SPECIFICATION-v2.0.md",
+        "architecture/rd-atlas/research-taxonomy.json"
+      ],
+      "remainingGap": "PR #658 (KG-06 isolated worktree evolution sandbox) and PR #664 (KG-08 milestone proof) are open and awaiting merge + independent verification."
+    },
+    {
+      "id": "ML-12",
+      "lens": "LENS-3",
+      "title": "ICM Layer L0/L1 — Canonical Identity & Routing Front Door (arXiv:2603.16021)",
+      "principle": "A single compact repository entry point (architecture/CANONICAL-STATE.md) linked from AGENTS.md and CLAUDE.md enables stateless onboarding for any AI chat or agent.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "architecture/CANONICAL-STATE.md",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "remainingGap": "Consolidate/archive 35+ legacy roadmap markdown files under docs/ so agents never treat stale August-November docs as live truth."
+    },
+    {
+      "id": "ML-13",
+      "lens": "LENS-3",
+      "title": "ICM Layer L2/L3/L4 — Stage Contracts, References & Persistent Working Artifacts",
+      "principle": "Separate narrow stage contracts, reusable knowledge bundles, and versioned persistent artifacts outside chat memory so compactions and parallel chats never lose context.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "architecture/ENFORCEMENT-AND-RD-LEDGER.json",
+        "architecture/rd-atlas/MULTI-LENS-RD-CORPUS.json",
+        "scripts/ci/audit-enforcement-truth.mjs"
+      ],
+      "remainingGap": "Wire automated post-merge ledger sync and cross-chat convergence conductor (.github/workflows/pr-convergence-conductor.yml)."
+    },
+    {
+      "id": "ML-14",
+      "lens": "LENS-3",
+      "title": "Norman UX & Self-Adapting Dormant Capacity Workspace (Progressive Disclosure)",
+      "principle": "Massive cross-industry capabilities stay dormant and hidden from navigation until activated by the user's business archetype or plain-English needs.",
+      "evidenceTier": "T4",
+      "codePaths": [
+        "packages/shared/src/capabilities/adaptive-workspace.ts",
+        "apps/web/src/components/workspace/adaptive-needs-workspace.tsx"
+      ],
+      "remainingGap": "Merge PR #673 (D01) to bind dormant-capacity hiding across the global desktop sidebar, mobile drawer, and bottom nav + add Live Operational Pulse cards."
+    },
+    {
+      "id": "ML-15",
+      "lens": "LENS-4",
+      "title": "Fail-Closed Communication Governance (Universal DNC & Consent Guard)",
+      "principle": "No outbound email, SMS, or WhatsApp message can bypass Do-Not-Contact or missing consent checks.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "apps/server/src/core/communications/outbound-dnc-guard.ts",
+        "apps/server/src/modules/ai/ai-message-sender.service.ts",
+        "apps/server/src/modules/key-inbox/key-inbox-reply-sender.service.ts"
+      ],
+      "remainingGap": "Deploy Stage 2 to keyflowos.com and verify on live Gmail/WhatsApp tenant traffic."
+    },
+    {
+      "id": "ML-16",
+      "lens": "LENS-4",
+      "title": "Server-Authoritative Approval Identity & Contract Risk Legal Gate",
+      "principle": "Approver and reviewer identities are bound strictly from authenticated server context; high-risk contract clauses trigger mandatory legal escalation.",
+      "evidenceTier": "T3",
+      "codePaths": [
+        "apps/server/src/modules/ai/decision-rule-extractor.service.ts",
+        "apps/server/src/modules/contracts/contract-risk-evaluator.ts"
+      ],
+      "remainingGap": "Decision-rule extractor and contract-risk evaluator currently have 0 live runtime callers on origin/main; PR #674 (D02) wires both into the Approvals Governance UI and reusable-capabilities API."
+    },
+    {
+      "id": "ML-17",
+      "lens": "LENS-4",
+      "title": "Global Declarative Custom-Order & ITE Completeness Validation",
+      "principle": "Reusable vertical-agnostic schema validation with dual commercial/clinical approval and Non-PHI enforcement (D-388: never hard-code tenant forks).",
+      "evidenceTier": "T3",
+      "codePaths": [
+        "apps/server/src/modules/capabilities/ite-order-validator.ts"
+      ],
+      "remainingGap": "0 live runtime callers on origin/main; PR #674 (D02) generalizes to 5 global vertical schemas + arbitrary runtime schemas wired to live REST endpoints."
+    },
+    {
+      "id": "ML-18",
+      "lens": "LENS-4",
+      "title": "Autonomous Daily Operations Loops (Morning Brief & Evening Sweep)",
+      "principle": "Deterministic evening reconciliation, overdue bottleneck root-cause diagnosis, and Gmail PULL_SYNC.",
+      "evidenceTier": "T4",
+      "codePaths": [
+        "apps/server/src/modules/ai/evening-sweep.service.ts",
+        "apps/server/src/modules/ai/ai.controller.ts"
+      ],
+      "remainingGap": "Scheduled end-of-day tenant cron activation & 14-day live accountability proof on deployed production."
+    },
+    {
+      "id": "ML-19",
+      "lens": "LENS-4",
+      "title": "Digital Presence & Market Surveillance Engines (GBP, Video Bridge, Research)",
+      "principle": "Google Business Profile review ops, bounded off-critical-path video render bridge, and recurring competitor surveillance missions.",
+      "evidenceTier": "T3",
+      "codePaths": [
+        "apps/server/src/modules/marketing/google-business-profile-ops.ts",
+        "apps/server/src/modules/marketing/short-video-render-bridge.ts",
+        "apps/server/src/modules/marketing/research-surveillance-mission.ts"
+      ],
+      "remainingGap": "UNWIRED (0 non-test runtime callers on origin/main): needs live NestJS controller/scheduler wiring + external GBP OAuth & FFmpeg worker runtime verification."
+    },
+    {
+      "id": "ML-20",
+      "lens": "LENS-4",
+      "title": "Spacecraft Safe Mode, Human-Only Production Deploy & Verified Off-Box Backups (D-239/D-240)",
+      "principle": "Production deployment and VPS mutations remain strictly human-gated; backups are encrypted, checksummed, synced off-box, and restore-tested against ephemeral scratch databases.",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "scripts/ci/deploy-production-workflow.spec.mjs"
+      ],
+      "remainingGap": "Merge PR #675 (D05) to land hardened backup.sh, verify-backup-restore.sh, vps-hygiene.sh, and human-executed runbook for 37.27.27.0."
+    }
+  ]
+}
