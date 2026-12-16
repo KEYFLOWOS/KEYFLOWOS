@@ -1,0 +1,23 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L231",
+  "reviewerModel": "claude-sonnet-5-5",
+  "reviewRound": 2,
+  "payload": {
+    "file": "LEAN-21-1093.00-L231r2.json",
+    "sha256": "9cbe0d4e0f50d4655cd8295fbd396d1a991071a6ab5f049ee22c74b4586aaa85"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "a2a0996679d0569ab3a49a9e1542456631a4908b0c0977be91d2b54134540c97"
+  },
+  "result": "PASS",
+  "checked": "Delta recheck of r2 against the r1 HOLD. Hashes of the r2 payload and followups-r2.json match the coordinator's. lean_check LEAN_OK and lane_check LANE_OK (no LANE_PROBLEMS). Diffed r2 against r1 by script: only revision block, productGaps product/followUp text and siblingCheck changed; no status changed. Every sibling named in r1 (21180: 9205, 9213; 3771: 20016, 7359; 21179: 9204, 4566; 3772: 18944; 3764: 3067, 13233; 3754: 19031, 1594) now appears in the row text and siblingCheck with a reason. Row 3754 rating unchanged and still honest. Re-ran the TF-IDF scan over the 234 ledgers including A248 (C003 supersedes 21-1014.00, L116r2 row 1594; the dossier still names it); remaining unnamed hits are noise. PROGRAMME-PARTICIPATION amendment now references the L105 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE point (2) for criminal-record and drug-test data and claims as new only (1) the visit report submitted to a supervisor and reviewed, (2) reports per assistant and period, and the social, educational and institutional history question; grep of all lean-L*/followups*.json finds no earlier ask on social, educational or institutional history. Cites in changed sentences spot-checked (documents page 909-912, documents.service 491-498, DocumentInstance schema 7016-7030).",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "No unnamed comparable certified partial found. Weak candidates only (L174 row 323 food budgets) and not comparable.",
+      "fix": "None required."
+    }
+  ]
+}

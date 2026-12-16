@@ -1,0 +1,23 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L231",
+  "reviewerModel": "claude-sonnet-5-5",
+  "reviewRound": 3,
+  "payload": {
+    "file": "LEAN-43-5021.00-L231r3.json",
+    "sha256": "dfb9b7694bdd4db5a7527fe248d679db2a245acb6a49757f61296901d502a3e8"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "a2a0996679d0569ab3a49a9e1542456631a4908b0c0977be91d2b54134540c97"
+  },
+  "result": "PASS",
+  "checked": "Delta recheck of r3 against r2 (sha256 257a21cf... confirmed in revision.ofSha256). r3 hash matches the coordinator's; lean_check LEAN_OK, lane_check LANE_OK. By script, only notes, revision, batch, siblingCheck and productGaps rows 20903 and 7021 changed; no status changed. 20903 names L031r2 row 20778 and L004 row 4533, 7021 names L011r2 row 835 and L042 row 2320, each in the row text and siblingCheck with a true reason (older rating before the rating rule; physical act or spoken message); 7023 already names 835 and 2320. Followups unchanged (followups-r2.json, hash as r2).",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "The r2 minor is fixed. No new finding.",
+      "fix": "None required."
+    }
+  ]
+}

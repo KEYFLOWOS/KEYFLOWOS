@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L231",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-43-5021.00-L231.json",
+    "sha256": "1953a17830915f430d03802979a7f781d6f4a4c0629e94776c7f2096d4149b22"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "d48035c850a8743c46908ffcfe198cd194fd6772c32ff3dc8636d3583aafa322"
+  },
+  "result": "HOLD",
+  "checked": "43-5021.00 only: payload and followups sha256 match the brief; lean_check LEAN_OK; lane_check LANE_OK with no LANE_PROBLEMS; Tier B confirmed. O*NET 31.0 by script: 16 tasks (10 Core, 6 Supplemental) rows 12997-13012, 144 rating rows, text, type, importance and order exact; tools 4 of 5 rows, Hot Technology 4, In Demand 0, no emerging task; selection-note ranks reproduce. Status counts 16 rows, 3 partial (7013, 7018, 7017), 13 missing match. Term searches reproduce exactly (courier 4 lines in 2 files; proof of delivery, specimen, parcel, two-way radio, waybill 0). All 75 cites resolve in range; about 40 read (bookings overlap clash and staff requirement, drawer Maps link/notes/sign-off held in page state only, invoice and payment cites, staff preset, approvals, events booking.created and booking.completed, uploads allow-list and 10 MB cap, logCommunication no caller, no visit_report or item emitter, v1-modules ranges, D-395/D-396, Non-PHI guard scope). roleAccess: no role uses the document generator; ownedEvents booking. has real emitters. No certified batch called in progress. About 12 absolute-word sentences sampled, none false. Sibling check done by regex and TF-IDF scan of all 233 certified CL-LEAN ledgers (A247) against each missing row. Followups: amendments to L004 ITEM-CUSTODY and L078 PROGRAMME-PARTICIPATION read against all lean-L*/followups drafts.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "siblingCheck omits certified partial siblings for missing rows 7019, 7021, 7020 and 7023, so the ratings are not shown consistent. Row 7019 (check with home offices to receive instructions): L108r2 row 13812 (49-9031.00, 'Contact supervisors or offices to receive repair assignments', partial, A123) is unnamed. Row 7021 (use telephone to deliver verbal messages): L030r2 row 2725 (43-5032.00, relay messages by telephone or two-way radio, partial, A045), L115r2 row 2710 (43-5031.00, A130), L021 row 2618 (43-4081.00, A036) and L011r2 row 827 (43-9061.00, A026) are unnamed. Row 7020 (routine vehicle maintenance, replenishing fuel): L060r2 row 10713 (53-6031.00, fill fuel tanks of vehicles, partial, A075) is unnamed. Row 7023 (general clerical work, filing, errands): L052 row 20623 (43-4011.00, A067), L048r2 row 9424 (31-9094.00, A063), L079r2 row 2054 (31-9095.00, A094), L022 row 2562 (43-3071.00, A037) and L098r2 row 4198 (29-2056.00, A113) are unnamed.",
+      "fix": "Name each row with a reason it differs (or re-rate the missing row partial if the duty is the same), as the brief's sibling rule requires."
+    },
+    {
+      "severity": "minor",
+      "text": "Smaller sibling omissions. Row 7015: L089r2 row 3158 (53-3031.00, drive trucks to deliver newspapers, partial) is named in other rows but not in 7015. Row 7012 says none found, but L047 row 11342 (43-5052.00, sort mail for delivery) is named only under 7016 and L022 row 5081 (39-2021.00, order, unload and store feed and supplies, partial, A037) is unnamed. Row 7025: L089r2 row 3162 and L022 row 5081 unnamed. Row 7022: L052 row 20623 unnamed. Row 7019 also has loosely related L047 row 11353 (maintain accurate records of deliveries, partial).",
+      "fix": "Add these to the named siblings in the same pass as the hold fix."
+    },
+    {
+      "severity": "hold",
+      "text": "followups.json amendment 1 (FU-ATLAS-ITEM-CUSTODY), point (2) asks whether the Non-PHI guard should read booking notes. That is not new: FU-ATLAS-NON-PHI-GUARD-REACH (lean-L194/followups.json and followups-r2.json) already lists the booking's notes among the unchecked fields and question (c) asks whether the guard should reach them; L212 FU-ATLAS-WELLNESS-DATA-TIER also notes it. Point (1) (does D-395 bind a courier carrying health items for clinics and labs) is new and stands.",
+      "fix": "Reference the L194 draft for point (2) and keep only the courier-specific framing, as other batches did for repeat questions."
+    },
+    {
+      "severity": "note",
+      "text": "Verified correct: all hashes, O*NET data, status counts, term-search counts, cites, roleAccess (no document generator used), ownedEvents emitters, v1-module gate, D-395/D-396, T&T and licensing left UNVERIFIED with no named law. Certified-ledger wording is pinned at ca27bacc1d (A245); ledgers are now at A247 (A246 D62A 35-1012, A247 C002 corrector payloads) which changes none of the findings. Product pin 23851495b versus origin/main c172b9687d differs only in .github/branch-divergence-overrides.yml.",
+      "fix": "None needed."
+    }
+  ]
+}

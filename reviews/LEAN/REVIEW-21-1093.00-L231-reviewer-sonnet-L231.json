@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L231",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-21-1093.00-L231.json",
+    "sha256": "207ea66f070ecfed539e01391990559aa4938151f933736f8c55d7c3ae154030"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "d48035c850a8743c46908ffcfe198cd194fd6772c32ff3dc8636d3583aafa322"
+  },
+  "result": "HOLD",
+  "checked": "21-1093.00 only: payload and followups sha256 match the brief; lean_check LEAN_OK; lane_check LANE_OK with no LANE_PROBLEMS; Tier B confirmed. O*NET 31.0 by script: 19 tasks (8 Core, 11 Supplemental) rows 5653-5671, 171 rating rows, text, type, importance and order exact; tools 12 rows, 9 elements, Hot Technology 7, In Demand 1; emerging task emerging_tasks.csv:125 (teach parenting techniques) present; selection-note ranks reproduce. Status counts 19 rows, 3 partial (3754, 3757, 3753), 16 missing match. Term searches reproduce exactly (case file/note/plan, care plan, social work, housing, food stamp/food bank/benefit application all 0). All 76 cites resolve in range; about 45 read (bookings, contact notes with author, document generator statuses and approver, Gmail send with no consent check, uploads, logCommunication, crm-access, team presets, approvals, v1-modules ranges, trinidad-compliance-rules, D-395/D-396, Non-PHI guard scope, WORK-LEDGER searches). roleAccess: every role using the document generator holds operations write and settings read (documents.controller.ts:21, nav-config.ts:279); ownedEvents booking. has real emitters; no certified batch called in progress; T&T and licensing UNVERIFIED with no named law. About 13 absolute-word sentences sampled, none false. Row 3754 (the judge-with-care case-notes rating) judged: partial is honest because the duty is itself record keeping, a v1 page keeps part of it, the Non-PHI guard is not counted and D-395 is not claimed to cover social services; supported by certified partials L101r2 9202, L104 9187, L108 9739. Sibling check by regex and TF-IDF scan of all 233 certified ledgers (A247). Followups: amendments to L004 and L078 read against all lean-L*/followups drafts.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "siblingCheck omits certified partial siblings for missing rows 21180, 3771 and 21179. Row 21180 (develop and implement behavioural management and care plans): L101r2 row 9205 (21-1015.00, develop rehabilitation plans, partial, A116) and row 9213 (collaborate with clients' families to implement rehabilitation plans, partial, A116) are unnamed. Row 3771 (assist clients with forms such as tax or rent forms): L026 row 20016 (13-2081.00, assist taxpayers in completing tax forms, partial, A041) and L025r2 row 7359 (13-2082.00, prepare or assist in preparing tax returns, partial, A040) are unnamed. Row 21179 (assess clients' needs): L101r2 row 9204 (21-1015.00, assess clients' abilities, needs and eligibility for services, partial, A116) and L003 row 4566 (39-9031.00, evaluate individuals' abilities and needs, partial, A018) are unnamed. The author's regexes missed them.",
+      "fix": "Name each with a reason it differs, or re-rate the missing row partial if the duty matches."
+    },
+    {
+      "severity": "minor",
+      "text": "Weaker candidates: row 3772 (food budgets) names no sibling; L098 row 18944 (13-2071.00, recommend materials on budgeting, partial, A113) is the nearest. Row 3764: L087r2 row 3067 and L032 row 13233. Row 3754 reason is sound, but differing-status siblings L193r2 row 19031 (21-1094.00, missing, maintain updated client records with plans and notes, A208) and L116r2 row 1594 (21-1014.00, missing) are unnamed.",
+      "fix": "Name them in the same pass."
+    },
+    {
+      "severity": "hold",
+      "text": "followups.json amendment 2 (FU-ATLAS-PROGRAMME-PARTICIPATION), point (3) asks whether a non-clinical provider may keep a client's social, educational, criminal, institutional or drug history. The criminal and drug-history element is already asked by the L105 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE, point (2) (who may hold criminal-record data, court reports and drug-test results in a v1 business); L134 and L139 treat it as already asked in any v1 business and do not repeat it. The author's text frames L105 wrongly as criminal records of public bodies. Points (1) (visit report submitted to a named supervisor and reviewed) and (2) (reports per assistant and period) look new; related drafts (QUOTE-REVIEW, DELIVERABLE-REVISION, SITE-DIARY, L101 progress-review caseload) are adjacent only.",
+      "fix": "Reference L105 point (2) and add only the social-service angle (social, educational and institutional history, and who may read it)."
+    },
+    {
+      "severity": "note",
+      "text": "Verified correct: hashes, O*NET data, status counts, term-search counts, cites, document-generator roles all hold operations write, ownedEvents emitters, v1-module gate, D-395/D-396 and the 3754 non-PHI treatment. Certified-ledger wording is pinned at ca27bacc1d (A245); ledgers are now at A247, which changes none of the findings.",
+      "fix": "None needed."
+    }
+  ]
+}

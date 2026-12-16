@@ -1,0 +1,28 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L231",
+  "reviewerModel": "claude-sonnet-5-5",
+  "reviewRound": 2,
+  "payload": {
+    "file": "LEAN-43-5021.00-L231r2.json",
+    "sha256": "257a21cf0186da7f2daaa7355a212730f7baec081cd15f93f9cfa198522ca462"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "a2a0996679d0569ab3a49a9e1542456631a4908b0c0977be91d2b54134540c97"
+  },
+  "result": "PASS",
+  "checked": "Delta recheck of r2 against the r1 HOLD. Hashes of the r2 payload and followups-r2.json match the coordinator's. lean_check LEAN_OK and lane_check LANE_OK (no LANE_PROBLEMS). Diffed r2 against r1 by script: only revision block, productGaps product/followUp text and siblingCheck changed; no status changed. Every sibling named in r1 (7019: 13812; 7021: 2725, 2710, 2618, 827; 7020: 10713; 7023: 20623, 9424, 2054, 2562, 4198; 7015: 3158; 7012: 11342, 5081; 7025: 3162, 5081; 7022: 20623) now appears in the row's text and in siblingCheck with a reason. Re-ran the TF-IDF sibling scan (threshold 0.33) over all 234 certified ledgers after fetching origin/atlas-coordination (662314d23; new A248 is C003, 13-/15-/17-/19-/21-10xx, none a 43-5021 sibling) against every r2 row; remaining unnamed hits are noise except two. ITEM-CUSTODY amendment now references L194 FU-ATLAS-NON-PHI-GUARD-REACH for the booking-notes question and claims as new only point (1), the courier for healthcare clients; grep of every lean-L*/followups*.json finds no earlier courier-for-clinics ask besides the L138r2 pointer the amendment cites. Cites in changed sentences (booking drawer, bookings controller, schema lines, v1-modules 805-814, A247 supersession of L097c1 row 15823) spot-checked.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Two comparable certified partials are named under one row of this dossier but not under a sibling row: L031r2 row 20778 (41-2022.00, pick up and deliver parts, partial) is named under 7015 but not 20903; L011r2 row 835 (43-9061.00, deliver messages and run errands, partial) and L042 row 2320 are named under 7015 but not 7021 or 7023.",
+      "fix": "Name them in the next revision with the same reason already given under 7015."
+    },
+    {
+      "severity": "note",
+      "text": "The reason text for most siblings is the shared 'older row rated partial on the records around the act before the rating rule' wording; accurate, though generic.",
+      "fix": "None required."
+    }
+  ]
+}
