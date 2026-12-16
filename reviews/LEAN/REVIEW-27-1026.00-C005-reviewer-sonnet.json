@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C005",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1026.00-L092c1.json",
+  "sha256": "655eaf379cf100a84103adf2a7da26b91cab9af6a39e19635e47f7ae6278903c"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-1026.00-L092r2.json",
+  "sha256": "b8cc36bbbd79277562220ec0a8b2975b5a92f72fc1d60106274a5cc4a68d1dd8"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original (LEAN-27-1026.00-L092r2.json) and c1 (LEAN-27-1026.00-L092c1.json) match the manifest; the original's bytes equal the payload named with that sha256 in LEAN-27-1026.00-L092r2.json (ledgers/CL-LEAN-20261212-A107-r1.json). Own script (corr-C005/rvs/rv.py, rv2.py): leaf-by-leaf walk apart from the revision field; same keys in the same order, shape and every non-string leaf identical, only 8 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (8: 8 LC-D62c) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. no LC-D61 change (no product-image upload claim in the changes). LC-D62c changes only replace \"reachable (today) under More until NAV-B-HIDE lands\" with the as-of-KEYFLOWOS-23851495b2 condition (apps/web/src/hooks/use-app-layout.ts:218-226 there is isItemHiddenByDormantFlag: flag on, or advanced_crm with the business switch (:221), or hiddenModule in the business legacy modules shows the entry), so under More only when its dormant flag is on or the business already used the module is true; modules named: Projects (agencyPack nav-config.ts:338); Content operations (growthPack nav-config.ts:360); Assets library (agencyPack nav-config.ts:397); Client portal (agencyPack nav-config.ts:275); Procurement (procurement nav-config.ts:245); Campaigns (contentScheduler nav-config.ts:355); Social (contentScheduler nav-config.ts:361); Events (growthPack nav-config.ts:363); Companies (salesPack nav-config.ts:200); Fixed assets (financePack nav-config.ts:260); each carries a dormantFlag at 23851495b2 (git show, read only); the added \"and Companies also when the business turns Advanced CRM on\" is true (Companies :200 has hiddenModule advanced_crm and use-app-layout.ts:221 shows it when advancedCrmOn); \"no More entry\" claim checked by git grep of nav-config.ts, components/layout and hooks at 23851495b2: Website pages builder (/app/presence/pages, reached from tabs and links inside the Presence page) and procurement Suppliers has none, true. Remaining-claim scan (regex over every string of the c1): no unconditional \"reachable under More\"/\"until NAV-B-HIDE lands\" remains; no self-contradiction in a changed field. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ]
+}

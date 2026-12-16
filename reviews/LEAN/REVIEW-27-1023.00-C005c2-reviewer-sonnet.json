@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C005",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1023.00-L051c2.json",
+  "sha256": "fb7072e557cb779f46dd9d37826ce8b66f115c8137816af9633c04d5e5eaac29"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-1023.00-L051.json",
+  "sha256": "51d13840e2a24a652a85d80eea80e9445f1f83fc7abbce7b2f91c7a4002eaa36"
+ },
+ "supersedes": {
+  "file": "LEAN-27-1023.00-L051c1.json",
+  "sha256": "ea563f72ac543b6070d479a59ac5818ba6c31ee96a8ce0b2d66e2422334a1f8b"
+ },
+ "result": "PASS",
+ "checked": "Manifest (2f5369a6...) and c2 (fb7072e5...) sha256 verified; original sha256 51d13840... equals the A066 ledger payload. Own script: original vs c2 leaf walk apart from revision: same keys and order, every non-string leaf identical, exactly one string leaf differs (productGaps[0].product); revision.of/ofSha256 right, r='c2', reason 'LC-D61 wording correction (owner 2026-12-14)', supersedes names c1 with its sha256; the 2 revision.changes (both LC-D61) replayed over the original leaf give exactly the c2 leaf (no extra or missing). c1 vs c2 differ only in that held sentence: 'image upload, apps/web/src/app/app/commerce/products/product-detail-panel.tsx:457);' became 'image an https link only, not an upload, at this pin and at 23851495b2, apps/web/src/app/app/commerce/hooks/use-products.ts:384-387);'. Truth: git show of use-products.ts:384-387 at 6a29120308 (the dossier pin) and at 23851495b2 both refuse a local image file (isBrowserOnlyImage / LOCAL_IMAGE_REFUSAL, 'Paste a full https:// link'), so https-link-only holds at both. No remaining product-image upload claim or product-detail-panel.tsx:457 in c2 (the 'no upload is filed against a quote or contact' text is a negation; :549 is a cost save). lean_check --onet LEAN_OK and lane_check LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Grammar is awkward: 'a product with a photo, description and price (...; image an https link only, not an upload, ...)'; meaning is correct, not a hold.",
+   "fix": "optional: 'the image is an https link only'"
+  }
+ ]
+}

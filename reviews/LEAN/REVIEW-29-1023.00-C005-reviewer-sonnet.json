@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C005",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1023.00-L116c1.json",
+  "sha256": "356d74cb8101ee88e647dfc3eb74f23b134a38dc42df780002280eba304d94aa"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1023.00-L116r2.json",
+  "sha256": "58bed21d02f705c9819d96a3e1a2bfa0c4720c59ad95bb0e0231098f5002787e"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original (LEAN-29-1023.00-L116r2.json) and c1 (LEAN-29-1023.00-L116c1.json) match the manifest; the original's bytes equal the payload named with that sha256 in LEAN-29-1023.00-L116r2.json (ledgers/CL-LEAN-20261212-A131-r1.json). Own script (corr-C005/rvs/rv.py, rv2.py): leaf-by-leaf walk apart from the revision field; same keys in the same order, shape and every non-string leaf identical, only 2 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (2: 1 LC-D62c, 1 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15) and LC-D61' names exactly the rules used. LC-D61 changes each delete exactly \"a product image, \" from a v1-uploads list (string equality with original.replace) and add nothing, so no other item is dropped; no list keeps an earlier-batch attribution. LC-D62c changes only replace \"reachable (today) under More until NAV-B-HIDE lands\" with the as-of-KEYFLOWOS-23851495b2 condition (apps/web/src/hooks/use-app-layout.ts:218-226 there is isItemHiddenByDormantFlag: flag on, or advanced_crm with the business switch (:221), or hiddenModule in the business legacy modules shows the entry), so under More only when its dormant flag is on or the business already used the module is true; modules named: Contact network (salesPack nav-config.ts:208); each carries a dormantFlag at 23851495b2 (git show, read only). Remaining-claim scan (regex over every string of the c1): no unconditional \"reachable under More\"/\"until NAV-B-HIDE lands\" remains; no self-contradiction in a changed field. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ]
+}
