@@ -21,6 +21,7 @@ export interface ContractReviewEvaluation {
   readonly contractId: string;
   readonly riskScore: number;
   readonly overallRisk: ContractRiskSeverity | 'CLEAR';
+  readonly riskLevel: ContractRiskSeverity | 'CLEAR';
   readonly legalEscalationRequired: boolean;
   readonly escalationReason: string | null;
   readonly flags: readonly ContractRiskFlag[];
@@ -125,6 +126,7 @@ export function evaluateContractRisk(input: {
     contractId: input.contractId,
     riskScore,
     overallRisk,
+    riskLevel: overallRisk,
     legalEscalationRequired,
     escalationReason,
     flags,

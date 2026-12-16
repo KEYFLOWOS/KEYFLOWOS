@@ -123,7 +123,7 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
         .join("\n");
       await createApprovalRequest(businessId, {
         requestType: "contract_legal_escalation",
-        title: `Contract Risk Escalation: ${contractTitle} (${contractEvaluation.overallRisk} · ${contractEvaluation.riskScore}/100)`,
+        title: `Contract Risk Escalation: ${contractTitle} (${contractEvaluation.riskLevel} · ${contractEvaluation.riskScore}/100)`,
         description: `${contractEvaluation.escalationReason ?? "Contract review submitted."}\n\n${flagSummary}`,
         steps: [{ stepOrder: 0, approverId: "legal_owner_review" }],
       });
@@ -178,7 +178,7 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                 contractEvaluation.legalEscalationRequired
                   ? "bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/30"
-                  : contractEvaluation.overallRisk === "MEDIUM"
+                  : contractEvaluation.riskLevel === "MEDIUM"
                     ? "bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30"
                     : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
               }`}
@@ -188,7 +188,7 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
               ) : (
                 <ShieldCheck className="h-3.5 w-3.5" />
               )}
-              {contractEvaluation.overallRisk} · {contractEvaluation.riskScore}/100
+              {contractEvaluation.riskLevel} · {contractEvaluation.riskScore}/100
             </span>
           )}
         </div>
