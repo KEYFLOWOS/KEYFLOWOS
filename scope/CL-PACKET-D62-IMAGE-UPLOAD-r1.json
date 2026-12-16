@@ -4,7 +4,37 @@
  "decisionFile": "decisions/CL-OWNER-DECISION-20261215-D62-r1.json",
  "worker": "Claude",
  "packetId": "Claude-RSCH-20261215-P001",
- "status": "TO_WRITE",
+ "status": "REVIEWED",
  "subject": "Product-image upload for v1 products (today the product form takes an https link only and refuses a file: apps/web/src/app/app/commerce/hooks/use-products.ts:384-387)",
- "rules": ["spec only, no product code (PROTOCOL section 10, LC-D58e)", "reviewed by a worker other than the author", "lives in Drive Claude/ with a receipt and readback, like a dossier batch", "does not change atlas coverage until the product ships it"]
+ "rules": [
+  "spec only, no product code (PROTOCOL section 10, LC-D58e)",
+  "reviewed by a worker other than the author",
+  "lives in Drive Claude/ with a receipt and readback, like a dossier batch",
+  "does not change atlas coverage until the product ships it"
+ ],
+ "packet": {
+  "file": "Claude-RSCH-20261215-P001-r1.json",
+  "sha256": "2fdb9f5f48fd2bebce4944a2c5894f7325aa2af6ec6ed6385d5ce8c790c5340c",
+  "driveFileId": "1jv2bEJsFrDUzskhGYgFKvwyPPYNUZ9v1",
+  "receiptDriveFileId": "1nwYrK_uk8Q4ZS7c1TM4gZZtI18FbaZeJ",
+  "pin": "KEYFLOWOS 23851495b23ee9383d894429c059ec68ceda42b8"
+ },
+ "review": {
+  "file": "REVIEW-Claude-RSCH-20261215-P001-r1-reviewer-sonnet.json",
+  "sha256": "4e92f28eaa2ddad6e3f7b898be8028f31e55bee5927b4e5da92c6ed10b734868",
+  "driveFileId": "19LtEskE4eJm7R29Mvlo2oUW6C4ngFqVR",
+  "receiptDriveFileId": "1xz66zMz51PaIwItnB5TveRHHrl_HdtM2",
+  "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-P001",
+  "verdict": "PASS",
+  "holds": 0,
+  "minors": 5,
+  "notableMinor": "No server route serves /objects/* (web rewrite /__api/:path* to Nest, Caddy proxies straight through, Nest has no route): uploaded logos and avatars probably render broken today; the public-store hero logo is drawn raw."
+ },
+ "ownerQuestionsOpen": [
+  "one photo or a gallery",
+  "accept HEIC",
+  "photos per variant",
+  "delete replaced images"
+ ],
+ "implementation": "not authorised: needs the owner's impl authorisation (PROTOCOL section 7)"
 }
