@@ -807,6 +807,38 @@
    "certifiedBy": "CL-LEAN-20261212-A063-r1.json",
    "claim": "v1 uploads include ... a product image (product-detail-panel.tsx:457) ...: found by the coordinator sweep, not by the original detector",
    "addedBy": "coordinator 2026-12-16 from sweep /home/claude/out/corr-C005/review/SWEEP-image-claims.json (reviewer-sonnet-C005); the original detector regex missed this phrasing"
+  },
+  {
+   "id": "43-4071.00",
+   "payload": "LEAN-43-4071.00-L077r2.json",
+   "payloadSha256": "d559c0f0ac08bd09fa38e9b421515840102e755b849bb571cb9bd270013bc3c8",
+   "certifiedBy": "CL-LEAN-20261212-A092-r1.json",
+   "claim": "v1 uploads ... a product image, the business logo ...: found by the coordinator sweep, not by the original detector",
+   "addedBy": "coordinator 2026-12-16 from a wider-window sweep after reviewer-sonnet-C010 found 43-4071.00; the original detector window missed lists whose cites push the word upload out of range"
+  },
+  {
+   "id": "43-9022.00",
+   "payload": "LEAN-43-9022.00-L051r2.json",
+   "payloadSha256": "ca0aa209017438dd511fc4812d74882be9b2c18990bc8ef05a4c57a7b1407d75",
+   "certifiedBy": "CL-LEAN-20261212-A066-r1.json",
+   "claim": "v1 uploads ... a product image, the logo and avatar, and KEY chat attachments: found by the coordinator sweep, not by the original detector",
+   "addedBy": "coordinator 2026-12-16 from a wider-window sweep after reviewer-sonnet-C010 found 43-4071.00; the original detector window missed lists whose cites push the word upload out of range"
+  },
+  {
+   "id": "47-4071.00",
+   "payload": "LEAN-47-4071.00-L083r2.json",
+   "payloadSha256": "b433dc566c27dedfc6152d1fa315a45d9902ba61007af5089edd4e559b26d177",
+   "certifiedBy": "CL-LEAN-20261212-A098-r1.json",
+   "claim": "v1 uploads ... a product image, the business logo, a member's avatar ...: found by the coordinator sweep, not by the original detector",
+   "addedBy": "coordinator 2026-12-16 from a wider-window sweep after reviewer-sonnet-C010 found 43-4071.00; the original detector window missed lists whose cites push the word upload out of range"
+  },
+  {
+   "id": "47-4091.00",
+   "payload": "LEAN-47-4091.00-L155r2.json",
+   "payloadSha256": "40dc4579edc5e5ddf7b0238acd809d22b6443ce57a46ae223e0762b0f0fd4dac",
+   "certifiedBy": "CL-LEAN-20261212-A170-r1.json",
+   "claim": "v1 uploads a member makes include ... a product image, the business logo ...: found by the coordinator sweep, not by the original detector",
+   "addedBy": "coordinator 2026-12-16 from a wider-window sweep after reviewer-sonnet-C010 found 43-4071.00; the original detector window missed lists whose cites push the word upload out of range"
   }
  ],
  "toCheck": [
@@ -876,6 +908,16 @@
     "31-9094.00"
    ],
    "reason": "missed by detector; same LC-D61 error (product image listed among v1 uploads)"
+  },
+  {
+   "timestampUtc": "2026-12-16T13:50:00Z",
+   "ids": [
+    "43-4071.00",
+    "43-9022.00",
+    "47-4071.00",
+    "47-4091.00"
+   ],
+   "reason": "missed by detector (window too short); same LC-D61 error (product image listed among v1 uploads)"
   }
  ]
 }
