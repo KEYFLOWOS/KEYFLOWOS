@@ -161,7 +161,7 @@ jobs:
       # the production deploy key, is run the same way against a stand-in
       # deploy.sh: two requests accepted, everything else refused.
       - name: Deploy script contract
-        run: node --test scripts/tests/deploy-sh.spec.mjs scripts/tests/deploy-by-key.spec.mjs
+        run: node --test scripts/tests/deploy-sh.spec.mjs scripts/tests/deploy-by-key.spec.mjs scripts/tests/vps-backup-hygiene.spec.mjs
 
   # Lint is a DEBT RATCHET, and nothing depends on it.
   #
