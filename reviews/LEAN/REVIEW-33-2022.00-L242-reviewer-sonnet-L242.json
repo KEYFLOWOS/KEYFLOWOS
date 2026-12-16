@@ -1,0 +1,62 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-2022.00-L242.json",
+  "sha256": "7f7837c23ea18dca45ca841d7fab6fa71e0c68be533eaa6811dd8961358cf865"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d3a4c20d9234829d53b8d371480fb68e0d1a54b23cdcb7c9569983c7d69aece6"
+ },
+ "result": "HOLD",
+ "checked": "Fire inspectors dossier, 16 rows (0 covered, 4 partial, 12 missing). Payload hashes match. lean_check --onet LEAN_OK and lane_check LANE_OK. By script: 16 tasks at task_statements.csv:10537-10552, 144 rating rows, importance and rank counts, 27 software rows (22 Hot, 0 In Demand), occupation_data:536 and the emerging-task drone line, all correct. All 264 cites resolve in range at 929675bbb2; origin/main equals that pin; against 23851495b only schema.prisma and plans.ts changed. Every search count reproduced exactly over 3,290 files, including the meteorolog|humidity and forests? hits; WORK-LEDGER counts reproduce; matcher replay confirms 'fire prevention' routes to events through 'event' inside 'prevention'. Product facts checked against code: booking overlap and staff requirement, Gmail send without consent check, calendar dialog fields, document statuses, generator needing operations write (roleAccess owner has it, officer does not use it), Asset Registry content write, Compliance register owner-only, Staff preset, booking.* emitters and flow bridge. 42 absolute-word sentences extracted and sampled (upload allow-list, staff-less resource, owner-only register and others); none false. No unsourced law, licence or regulated claim; no certified batch described as in progress. Sibling check: ran my own duty-meaning search of the certified table (7,968 rows) beyond the author's regexes and found unnamed comparable partials. Follow-ups: 0 new rows and 2 amendments; FU-ATLAS-SITE-DIARY amendment (weather readings, sightings, daily client summary) and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment ('event' inside 'prevention') are both new, no other lean followups file covers them, all 18 FU-ATLAS ids and 22 pointer files exist: PASS.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Rows 11102 and 11104 (radio or telephone relay) omit the comparable certified partial 47-4071.00 L083r2 row 11602 'Communicate with supervisors and other workers, using equipment such as wireless phones, pagers, or radio telephones' (CL-LEAN-20261216-A259-r1.json). The L232 review held on this exact row.",
+   "fix": "Name 47-4071.00 row 11602 and say why the two ratings agree or differ."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 11112 (patrol, missing) names only siblings found by the word 'patrol'. Unnamed comparable partials: 39-9041.00 L042 row 6976 (make regular rounds to ensure areas are safe, partial on the record of rounds), 43-5041.00 L055 row 11310 (walk or drive routes to take readings) and 49-1011.00 L024 row 15263 (inspect and monitor work areas).",
+   "fix": "Name these rows and explain that they are partial only for the record of rounds while the walk itself stays missing, as here."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 11103 (direct crews) pattern needed crews/firefight/rescue and misses the partial direct-workers family rated on booking staff: 37-1012.00 L069r2 11201 and 11217, 27-4021.00 L078r2 9361, 37-2021.00 L045 7978, 11-9013.00 L070 21394, 49-9041.00 L211r2 23935.",
+   "fix": "Name the closest of these (37-1012.00 11201, 27-4021.00 9361) with reasons."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 21143 (training): the count '52' is only what the author's regex matched. Unnamed partials include 39-5012.00 L001 651, 49-2011.00 L080r2 11646, 39-3011.00 L047 4464, 29-2031.00 L102r2 4138, 11-9151.00 L078r2 18464, 11-9021.00 L061r3 19521, 21-1014.00 L116r2 18486, 29-2099.01 L100 17436, 11-9131.00 L073 5270 and 29-1215.00 L075r2 20120.",
+   "fix": "State that the count is of the pattern's matches and that more exist, and name the closest rows."
+  },
+  {
+   "severity": "minor",
+   "text": "The 'no v1 page draws a map' search misses output=embed: presence-renderer.tsx:160-185 embeds a Google map of the business address on the public /site page (Website pages builder, hidden).",
+   "fix": "Add the output=embed pattern or say the only map is on the hidden website page."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step has the officer check the Asset Registry entry but the Staff preset gives settings none and Asset Registry writes need content write.",
+   "fix": "Say that only the owner can open it."
+  },
+  {
+   "severity": "minor",
+   "text": "The brief's newer pin 23851495b has Free-plan warehouses 0; the dossier says 1, which is correct at its own pin 929675bbb2 (plans.ts, limits 340, 342, 359, 396, 407 verified).",
+   "fix": "No change needed; note the pin."
+  },
+  {
+   "severity": "minor",
+   "text": "'One free-text location' on Booking is slightly incomplete: Booking also stores locationPlaceId and locationLatLng.",
+   "fix": "Mention them."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups verdict: PASS. 0 new rows, 2 amendments, both new (no other lean followups file covers typed weather readings and sightings, or 'prevention' matching 'event'); pointers valid.",
+   "fix": "None."
+  }
+ ]
+}

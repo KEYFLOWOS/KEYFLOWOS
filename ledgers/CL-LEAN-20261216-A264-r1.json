@@ -1,0 +1,376 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261216-A264-r1",
+  "ledgerSequence": "A264",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L241-L242",
+  "timestampUtc": "2026-12-16T18:07:01Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L241-L242",
+  "exactIdCount": 4,
+  "exactIdList": [
+    "11-3051.02",
+    "49-2092.00",
+    "33-2022.00",
+    "27-3043.05"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-3051.02",
+      "title": "Geothermal Production Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L241",
+      "authorBatch": "L241",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-11-3051.02-L241r4.json",
+        "sha256": "627e3003fe29b316f99dbe61db1e09c9ceb86cc7eb52548ee9d60c8e5d921fe6",
+        "bytes": 540112,
+        "driveFileId": "1x8LfSAQtUjXX92whLfg4Nggj8TG8_OZA",
+        "receiptFile": "LEAN-11-3051.02-L241r4-receipt.json",
+        "receiptSha256": "719d717f941073b824c15d8b680785039714bc8866d79a63f8db0c9556b5a64d",
+        "receiptDriveFileId": "1pMtan7QDyKwJneqGYemAfSrMgIofYc4X"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3051.02-L241r4-reviewer-sonnet-L241.json",
+        "sha256": "c8865ff7bf2534f6ce2ad28aba74ee195b5f1c899b90839bd777cb987c09e23f",
+        "branchPath": "reviews/LEAN/REVIEW-11-3051.02-L241r4-reviewer-sonnet-L241.json",
+        "driveFileId": "1nUfB1LvMAkMF9UF-1FRWd_EZKgfOgGCj",
+        "receiptSha256": "1c59da77d780b8c6fa80c90b2090fc7ccb6f970e09fb4f9d25f2788571343da7",
+        "receiptDriveFileId": "1T3zoT_iw3fFLVPlsg5GXYlyphbpCdagm",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r4 payload. Tier C (relevance.tier C, score 37.9, research/RP-DOSSIER-PURPOSE/relevance.csv:20), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58 allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:68, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-11-3051.02-L241.json, sha256 c7c090617eba6724152c16c6b7c3db7d566c9293e9e81b10952829e868f7a7c7, by author-L241; uploaded to Drive, not certified) was held by reviewer-sonnet-L241 on one hold: siblingCheck incomplete by duty meaning, the reviewer's broader search of the certified ledgers finding comparable certified partials unnamed on row 15446 (supervising employees; 11-9171.00 18833, 39-5012.00 651, 41-2011.00 18768, 33-1021.00 22918 and others 'and more'), row 15439 (preventive maintenance; ten, among them 39-3091.00 5125, 37-1012.00 11217 and 33-1021.00 22919), row 15448 (inspecting plant or equipment; twelve, among them 11-9141.00 7221 and 49-9062.00 23980), row 15435 (troubleshooting and repairing; nine, among them 49-9021.00 23553 and 47-1011.00 11436) and rows 15442, 15443, 15440 and 15447 (for example 47-1011.00 11435 and 11-3051.00 43 on 15442, 11-1021.00 20699 on 15443), the row regexes too narrow and the rule text generic (labels as the review gives them); minors: the repeat-booking pointer called the L225 item a draft; the FU-ATLAS-WORK-ORDER amendment did not name the same-genre L063, L075 and L120 amendments and its 'Option A' parenthetical was longer than L200's; a note that Free-plan warehouses is 1 at the author pin and 0 at the brief's newer pin 23851495b. Why r2 (LEAN-11-3051.02-L241r2.json, sha256 beeb18f7398a23e8bf606187736b46b3f99f2d1e1b958ee2e0bead53e34c2b79, by author-L241, batch 'L241'; uploaded to Drive, not certified), as its revision.changes lists it: siblingCheck, siblingRegistry, siblingSearchMethod and each row's productGaps sibling sentence rebuilt at atlas-coordination 1e36d306a8 (no new lean ledger since A263) with duty-meaning patterns over verb families and objects (pats2.py) that widen the r1 patterns, every sibling the review listed named and each differing sibling given its own reason in differingSiblings (sibr.py), registry texts shortened; notes.batchStatus, derivedFrom's certified-batch clause and sources.product unchanged except the atlas-coordination commit, now 1e36d306a8; productGaps 15444's followUp names the repeat-booking item as L050 FU-ATLAS-REPEAT-BOOKING with its L225 amendment; productGaps 15436 and 15437 correct the article before a vowel ('an Annual Review Report', 'an Environmental Policy', 'an Audit Preparation Checklist'); no status changed. The r2 delta review held it again on two holds: the reasons assigned by script were false for a material share of siblings: 118 of the 'rated on <kind> kept around its act' reasons named a kind not in the sibling's own basis (first 350 characters of its certified product text), 8 covered siblings were given 'rated missing on its own record kind', and words lifted from the statements were given as acts or records (for example 'booking and its notes' for siblings rated on a generated SOP, a contact task or a cash-to-bank journal, and 'held out by ruling' for 15-1211.01 row 18104); and L236r2 row 22931 (33-1021.00, recommending equipment modifications, partial on a written Purchase Order request) unnamed on row 15442 and L207r2 row 18074 (47-4011.01, energy audit report) on row 15443; minor: 49 siblings of pre-rule c1 batches without the before-the-rule qualifier. Why r3 (LEAN-11-3051.02-L241r3.json, sha256 6e9746a87fb31987f769e112175d182402b45d12c780ae69d8be132875510e72, revision of L241r2, r 3, by author-L241, batch 'L241'; uploaded to Drive, not certified), as its revision.changes lists it: the script-assigned category reasons of r2 removed; each sibling now gives its certified status as the ledger's payload records it, the opening words of its own certified basis quoted verbatim (at most 15 words, before any code cite) and how it was found comparable (the row's duty family or word-stem similarity), verified by script (verify3.py); the siblingCheck rule for partial rows says covered siblings are named as covered, with why they differ; siblingRegistry holds each sibling's O*NET statement only (first 120 characters), the basis moved into the sibling's own entry; siblingSearchMethod rewritten; each row's productGaps sibling sentence reworded to match the entries; L236r2 row 22931 named on row 15442 and L207r2 row 18074 on row 15443; the rules of rows 15446 and 15445 reworded to the record kinds the named siblings' bases open with (a member invited at team write or a generated policy; the deferred Expense budgets module). The r3 delta review passed it with minors: two entries said 'basis opens with a code cite' where it does not (AGL001r2 row 9972, which opens 'none (', and L225r2 row 22556, 'Administrative tasks ('); some 'comparable by' tags are weak matches (for example 41-9031.00 row 9687 and 39-9031.00 row 4575); twin rows did not name the same neighbours (33-1021.00 row 22919 not on row 15442; 47-1011.00 row 11435 and 11-3031.01 row 8867 on row 15442 but not on row 15443, all three already in the dossier on other rows); treated as a revision trigger. Why r4 (revision of L241r3, r 4, by author-L241, batch 'L241'), as its revision.changes lists it: L236r2 row 22919 (33-1021.00, partial) named on row 15442 (count 45 to 46) and L111c1 row 11435 (47-1011.00, partial) and L110c2 row 8867 (11-3031.01, partial) on row 15443 (count 11 to 13), in siblingCheck and in the productGaps count; the entries of AGL001r2 row 9972 (row 15434) and L225r2 row 22556 (row 15440) quote the opening words of their bases; the 'comparable by' tag of each sibling a review named (22931, 22919, 18074, 11435 and 8867) states what makes it comparable and which review named it; notes.priorReview and timing.r4Utc added. Partial rows: five, each on what a reachable page does of the duty itself: 15436 (the logs, reports and maintenance records kept), 15445 (the budget drafted, managing spend against it missing), 15444 (the schedule kept, the planning missing), 15437 (the permit application or compliance report written, the filing outside KEYFLOW) and 15434 (the written message to employees, the spoken briefing missing); supervising, overseeing, inspecting, monitoring, maintaining, repairing, evaluating, selecting corrosion control, assessing well field sites, negotiating and obtaining permits stay missing. Rated for a small independent geothermal producer, or an operations and maintenance contractor running a small plant and its well field for an owner, by author judgement (scopeStatement; whether any geothermal plant operates in Trinidad and Tobago is UNVERIFIED); whether generating plants are in v1's audience at all is the owner question of L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE, which this batch amends; no energy, electrical-safety, environmental or licensing law, standard, permit type or regulator is named. siblingCheck: 17 rows naming 1,079 differing siblings in all, each list as long as its count, each entry with the sibling's ledger status, a quote of at most 15 words of its own basis and how it was found comparable; siblingRegistry 942 labels (r1: 293), each label mapping to the sibling's O*NET statement; recorded as the file has it, by count, without copying it. Pin KEYFLOWOS 929675bbb2 (origin/main 929675bbb2cfdc6efac8ba37d619992e63425278 at the batch's survey, fetched 2026-12-16 17:10 UTC; commit time 15:01:32 UTC, merge of PR #679 'feat/wave4b-d12-load-chaos-and-d09-fault-harness'; the payload's sources.product says it is a descendant of d14275281 (PR #648) and of d51698b7e0, the L239-L240 pin, from which it differs by three added files: a spec, a benchmark runner under apps/server/src/modules/key-cortex and a script under scripts/benchmarks). No status changed at r2, r3 or r4 (the recorder's diff of r1, r2, r3 and r4 finds all 17 statuses identical). The same reviewer rechecked r2, r3 and then r4 as deltas; r3 passed with minors and r4 passed. Rated set: all 17 tasks, 13 Core and 4 Supplemental (task_statements.csv:382-398). Gaps (from the r4 dossier): 0 covered; 5 partial (15434, 15445, 15444, 15436, 15437); 12 missing (15446, 15447, 15443, 15439, 15448, 15433, 15441, 15432, 15442, 15440, 15438, 15435). PRs #615/#616 (LC-D57) are merged on main (2026-12-14) and their code is at the pin; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; rows 15436 and 15444 (both partial) count the equipment register that Settings > Compliance reaches (the Compliance entry, apps/web/src/lib/nav-config.ts:292; WorkspaceAssetsAndStatePanel on apps/web/src/app/app/settings/compliance/page.tsx:134), an LC-D57 engine, beside other records, capped at partial as the productGapsNote says (LC-D62); rows 15447 and 15439 (both missing) name it as context only and count nothing on it. The r4 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L241 and batch 'L241' (the same as the earlier payloads: the r2, r3 and r4 revisions keep author-L241 and batch 'L241', not an r2, r3 or r4 session or batch; r4's revision.of is 'L241r3'), recorded as found. Both HOLD reviews (r1 and r2) are kept as holdReview and the r3 PASS review as priorReview. Not a supersession: 11-3051.02 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (unnamed certified sibling partials on rows 15446, 15439, 15448, 15435, 15442, 15443, 15440 and 15447) and minors (the repeat-booking label; the WORK-ORDER amendment's same-genre amendments and Option A wording) were repaired in r2 and its followups-r2.json and stay in the r1 HOLD review as backlog; the r2 holds (118 false script-assigned reasons and 8 covered siblings called missing; 22931 and 18074 unnamed) and minor (the before-the-rule qualifier) were repaired in r3 and stay in the r2 HOLD review; the r3 minors (the 9972 and 22556 quotes; the weak tags; 22919, 11435 and 8867 on the twin rows) were taken in r4 and stay in the r3 PASS review (priorReview).",
+          "The r4 review has no finding beyond a note ('r3 minors resolved. No new issues'): by script against r3, only the planned changes plus revision, timing and notes metadata changed, siblingRegistry is identical, statuses unchanged, and every sibling entry re-verified (status matches the ledger and differs from its row, quote a substring of the sibling's basis of at most 15 words, the only unparsed entries the true code-cite ones). The r3 review counted 1,074 entries parsed where the r3 file holds 1,076 (the two true code-cite entries, 9948 and 9968, do not parse as quotes); recorded as found. Follow-up verdict: followups.json accepted at r1 with minors, followups-r2.json accepted unchanged at r2, r3 and r4."
+        ],
+        "holdReview": [
+          {
+            "file": "REVIEW-11-3051.02-L241-reviewer-sonnet-L241.json",
+            "result": "HOLD",
+            "sha256": "b8577d140e4c0775fd0977a867c7faae323ba7e3427723a00fb57a1f414d26a8",
+            "payloadSha256": "c7c090617eba6724152c16c6b7c3db7d566c9293e9e81b10952829e868f7a7c7",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+            "branchPath": "reviews/LEAN/REVIEW-11-3051.02-L241-reviewer-sonnet-L241.json",
+            "driveFileId": "19f-bpKYkxVUhZoF6neuN6dLNBqjunDPL",
+            "receiptSha256": "920c4667e7c18c0cb74c63d14e5604af3f1b6df1a26141381b4317af292cbfd5",
+            "receiptDriveFileId": "1cJv6DEHg2JADjUgkfCc2v_lPVPQbsU2C"
+          },
+          {
+            "file": "REVIEW-11-3051.02-L241r2-reviewer-sonnet-L241.json",
+            "result": "HOLD",
+            "sha256": "ec8085a73cb4e8aa33bb0452f292a35cdb281215feda88dd6f1eb2bdbf6c0014",
+            "payloadSha256": "beeb18f7398a23e8bf606187736b46b3f99f2d1e1b958ee2e0bead53e34c2b79",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+            "branchPath": "reviews/LEAN/REVIEW-11-3051.02-L241r2-reviewer-sonnet-L241.json",
+            "driveFileId": "1jRQw99gAY0jTKixoDL9J1JounypGR4HM",
+            "receiptSha256": "9ebbcbb13dbe0e954f66ca5474ff6d89e5f4641b2b6251f0cf4a4069c6ce3a65",
+            "receiptDriveFileId": "1U7D9bf7z9oWCzs2XJ0S20aH7ftoikGuV"
+          }
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-3051.02-L241r3-reviewer-sonnet-L241.json",
+          "result": "PASS",
+          "sha256": "b7f7495bc722cead045b6a00eed99a8e36c073b321250556c3faa82878455439",
+          "payloadSha256": "6e9746a87fb31987f769e112175d182402b45d12c780ae69d8be132875510e72",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+          "branchPath": "reviews/LEAN/REVIEW-11-3051.02-L241r3-reviewer-sonnet-L241.json",
+          "driveFileId": "1XgsAGahbGmiN757oVo2TSPgmhEQFU-4f",
+          "receiptSha256": "b1ce83f00d088c5cce3f81c0647331d749609c3ff5d286fdf89ada5a7862e40f",
+          "receiptDriveFileId": "1908qnyBJBrAe2yJkmZ4_bmxrCCo7ZYru",
+          "note": "r3 PASS with minors (two 'basis opens with a code cite' entries untrue, 9972 and 22556; weak 'comparable by' tags; 22919 not on row 15442 and 11435 and 8867 not on row 15443, all three named elsewhere in the dossier); treated as a revision trigger and superseded by r4 before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3051.02-L241r4-reviewer-sonnet-L241.json",
+          "result": "PASS",
+          "sha256": "c8865ff7bf2534f6ce2ad28aba74ee195b5f1c899b90839bd777cb987c09e23f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+          "payloadSha256": "627e3003fe29b316f99dbe61db1e09c9ceb86cc7eb52548ee9d60c8e5d921fe6"
+        }
+      }
+    },
+    {
+      "id": "49-2092.00",
+      "title": "Electric Motor, Power Tool, and Related Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L241",
+      "authorBatch": "L241",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-49-2092.00-L241r4.json",
+        "sha256": "4400d728133d56d7cd4bd66ff8daa1ef15cfc229108e5baa89df3b32bc8c128e",
+        "bytes": 314064,
+        "driveFileId": "1gVS5CLsXndT59kf2E0TcNdsp_5FlfR8t",
+        "receiptFile": "LEAN-49-2092.00-L241r4-receipt.json",
+        "receiptSha256": "e123e00e91775a0d58d03ca71674908a58283dded77cc3d50f9d55411c32ae8b",
+        "receiptDriveFileId": "1SPPAqtSR8I6jHlVtiIM6O3sERwnLwSlx"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-2092.00-L241r4-reviewer-sonnet-L241.json",
+        "sha256": "2b654f695ffa5fdfe444f4d7957b04d4d3244122db99be5f2e7bb85f7514ebd4",
+        "branchPath": "reviews/LEAN/REVIEW-49-2092.00-L241r4-reviewer-sonnet-L241.json",
+        "driveFileId": "1wW3wiY3yFkReGfUli_dVdHDgtGdsXYAw",
+        "receiptSha256": "7329b946d939795d5e74a7ebff81c52cdeb1b62abfb3773cf8e6f760d7be3e8d",
+        "receiptDriveFileId": "1IGGFC6ve6T0tmcgaxtHty-hOvm1BHRF0",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r4 payload. Tier C (relevance.tier C, score 37.9, research/RP-DOSSIER-PURPOSE/relevance.csv:781), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58 allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:69, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-49-2092.00-L241.json, sha256 9de4688fd2323131d55bc15e3fbb8302f059b96dc6d32caa40cb010fed530d12, by author-L241; uploaded to Drive, not certified) was held by reviewer-sonnet-L241 on one hold: siblingCheck incomplete by duty meaning, the reviewer's broader search finding comparable certified partials unnamed on rows 11696 (inspect, test and diagnose; 49-9062.00 23980 and 3066, 49-9091.00 13839, 49-3052.00 8355, 49-3042.00 3006 and 3003, 43-5031.00 2721, 49-3023.00 23523), 11705 (adjust working parts; six), 11692 (repair mechanical parts; seven), 11688 (measure with meters; six), 11707 (clean equipment; four), 11695 (read service guides; 49-2098.00 11763, 41-2022.00 2425, 11-9021.00 3323) and 11694 (inspect electrical; 49-9062.00 3069), the row regexes too narrow and the rule text generic (labels as the review gives them); minors: the repeat-booking pointer called the L225 item a draft; a grammar slip 'a Annual Review Report' (the recorder finds that phrase in the r1 payload of 11-3051.02, not in this one, and 11-3051.02's r2 corrects it); the FU-ATLAS-WORK-ORDER amendment did not name the same-genre L063, L075 and L120 amendments. Why r2 (LEAN-49-2092.00-L241r2.json, sha256 c5fb8994b31105b5bd44d38ee60aa5defac2a5532023770c4ea6d82304028988, by author-L241, batch 'L241'; uploaded to Drive, not certified), as its revision.changes lists it: siblingCheck, siblingRegistry, siblingSearchMethod and each row's productGaps sibling sentence rebuilt at atlas-coordination 1e36d306a8 (no new lean ledger since A263) with duty-meaning patterns over verb families and objects (pats2.py) that widen the r1 patterns, every sibling the review listed named and each differing sibling given its own reason in differingSiblings (sibr.py), registry texts shortened; notes.batchStatus, derivedFrom's certified-batch clause and sources.product unchanged except the atlas-coordination commit, now 1e36d306a8; no row text changed beyond the sibling sentence of each row; no status changed. The r2 delta review held it again on one hold: the reasons assigned by script were false for a material share of siblings: 54 of the 'rated on <kind> kept around its act' reasons named a kind not in the sibling's own basis (first 350 characters of its certified product text), 2 covered siblings were given 'rated missing on its own record kind', and words lifted from the statements were given as acts or records (for example 'Asset Registry or equipment-register entry' for five row 11696 siblings whose bases are not that, and 27-2091.00 row 22611 on row 11689 and 43-4151.00 row 2681 on row 11691, both covered, called missing); minor: row 11702 (lifting with cranes or hoists) did not name L092 49-3042.00 row 3014 (adjusting with hand tools, jacks and cranes; marginal). Why r3 (LEAN-49-2092.00-L241r3.json, sha256 728910a10ea0d5e1e91a7fb74f175a877e7bbed84e51948eab7882cedeba2554, revision of L241r2, r 3, by author-L241, batch 'L241'; uploaded to Drive, not certified), as its revision.changes lists it: the script-assigned category reasons of r2 removed; each sibling now gives its certified status as the ledger's payload records it, the opening words of its own certified basis quoted verbatim (at most 15 words, before any code cite) and how it was found comparable (the row's duty family or word-stem similarity), verified by script (verify3.py); the siblingCheck rule for partial rows says covered siblings are named as covered, with why they differ; siblingRegistry holds each sibling's O*NET statement only (first 120 characters), the basis moved into the sibling's own entry; siblingSearchMethod rewritten; each row's productGaps sibling sentence reworded to match the entries; L092c1 row 3014 (49-3042.00) named on row 11702 as marginally comparable with its reason; the rule of row 11696 reworded to the booked job, a calendar event or the notes typed around the diagnosis, as those siblings' bases open. The r3 delta review passed it with minors: a 'basis opens with a code cite' entry of 49-3011.00 row 9972 that opens 'none (' (the review says 'also on this dossier's lists'; the recorder finds row 9972 in neither the r3 nor the r4 file of this dossier, only in 11-3051.02, whose r4 corrects it); weak 'comparable by' tags (41-9031.00 row 9691 on row 11690; 39-7011.00 row 4553); treated as a revision trigger. Why r4 (revision of L241r3, r 4, by author-L241, batch 'L241'), as its revision.changes lists it: one change, the 'comparable by' tag of L092c1 row 3014 (49-3042.00) on row 11702 states it is cranes used within a repair (marginal), named by the r2 review; notes.priorReview and timing.r4Utc added. Partial rows: two, each on the record that is the duty: 11689 (the repairs, parts and labour recorded, as booking notes, invoice lines and stock adjustments, with no time worked) and 11691 (the stock of parts, on a paid plan); testing, diagnosing, measuring, repairing, disassembling, reassembling, adjusting, lubricating, cleaning, soldering, lifting and reading service guides stay missing. Rated for a small electric motor and power tool repair shop in Trinidad and Tobago (an owner who repairs and runs the office and one or two technicians) by author judgement (scopeStatement; the shop's shape is trade practice, UNVERIFIED); no electrical-safety, licensing or environmental law, standard, licence or regulator is named. siblingCheck: 14 rows naming 582 differing siblings in all, each list as long as its count, in the r3 entry form; siblingRegistry 456 labels (r1: 126); recorded as the file has it, by count, without copying it. Pin KEYFLOWOS 929675bbb2 (origin/main 929675bbb2cfdc6efac8ba37d619992e63425278 at the batch's survey, fetched 2026-12-16 17:10 UTC; commit time 15:01:32 UTC, merge of PR #679 'feat/wave4b-d12-load-chaos-and-d09-fault-harness'; the payload's sources.product says it is a descendant of d14275281 (PR #648) and of d51698b7e0, the L239-L240 pin, from which it differs by three added files: a spec, a benchmark runner under apps/server/src/modules/key-cortex and a script under scripts/benchmarks). No status changed at r2, r3 or r4 (the recorder's diff of r1, r2, r3 and r4 finds all 14 statuses identical). The same reviewer rechecked r2, r3 and then r4 as deltas; r3 passed with minors and r4 passed. Rated set: 14 of the occupation's 31 tasks (task_statements.csv:14900-14930, 13 Core and 18 Supplemental): all 13 Core tasks (:14900-14912) and the one Supplemental task whose duty is keeping a record, 11691 'Maintain stocks of parts.' (:14918); the other 17 Supplemental tasks are left out as physical acts that keep no record of their own (coreDutiesSelectionNote, author judgement; the r1 review found the selection note accurate). Gaps (from the r4 dossier): 0 covered; 2 partial (11689, 11691); 12 missing (11696, 11690, 11688, 11692, 11702, 11701, 11705, 11699, 11695, 11694, 11707, 11703). PRs #615/#616 (LC-D57) are merged on main (2026-12-14) and their code is at the pin; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; no row of this dossier counts one: no row names a Settings > Compliance engine, even as context, and the productGapsNote says no row is rated on an LC-D57 engine. Its only 'compliance' text is the ttNote's cite of apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60-67, a checklist line for a business flagged regulatedIndustry that names no body, not a Settings > Compliance engine and not a rating. The r4 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L241 and batch 'L241' (the same as the earlier payloads: the r2, r3 and r4 revisions keep author-L241 and batch 'L241', not an r2, r3 or r4 session or batch; r4's revision.of is 'L241r3'), recorded as found. Both HOLD reviews (r1 and r2) are kept as holdReview and the r3 PASS review as priorReview. Not a supersession: 49-2092.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (unnamed certified sibling partials on rows 11696, 11705, 11692, 11688, 11707, 11695 and 11694) and minors (the repeat-booking label; the 'a Annual' slip; the WORK-ORDER amendment's same-genre amendments) were repaired in r2 and its followups-r2.json (and, for the slip, in 11-3051.02's r2) and stay in the r1 HOLD review as backlog; the r2 hold (54 false script-assigned reasons and 2 covered siblings called missing) and minor (L092 row 3014 on row 11702) were repaired in r3 and stay in the r2 HOLD review; the r3 minors (the 9972 quote, not on this dossier; the weak tags) and the 3014 tag were taken in r4 and stay in the r3 PASS review (priorReview).",
+          "The r4 review has no finding beyond a note ('r3 minors resolved. No new issues'): by script against r3, only the 3014 tag plus revision, timing and notes metadata changed, siblingRegistry is identical, statuses unchanged, and every sibling entry re-verified. The r3 review counted 581 entries parsed where the r3 file holds 582 (a true code-cite entry does not parse as a quote); recorded as found. Follow-up verdict: followups.json accepted at r1 with minors, followups-r2.json accepted unchanged at r2, r3 and r4."
+        ],
+        "holdReview": [
+          {
+            "file": "REVIEW-49-2092.00-L241-reviewer-sonnet-L241.json",
+            "result": "HOLD",
+            "sha256": "ce8dbf2e04b12412c47920f2cb24a1ae304db5942550ac10eb6eb55bd7a13838",
+            "payloadSha256": "9de4688fd2323131d55bc15e3fbb8302f059b96dc6d32caa40cb010fed530d12",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+            "branchPath": "reviews/LEAN/REVIEW-49-2092.00-L241-reviewer-sonnet-L241.json",
+            "driveFileId": "1XLLpiXdF5kswmgG-T3wgCg9gQV0JDR_A",
+            "receiptSha256": "9a2cf7483e485794785b4aa0e9cc793b6499a6d06142d430b77c865e503fe107",
+            "receiptDriveFileId": "17A3r2pM7Wjb1O7s6ZeEORdsJLxXaLRi0"
+          },
+          {
+            "file": "REVIEW-49-2092.00-L241r2-reviewer-sonnet-L241.json",
+            "result": "HOLD",
+            "sha256": "c72312db56756bf9ae0ac56af1091cc398a1cb95ae7af8a9a453f333d506caa6",
+            "payloadSha256": "c5fb8994b31105b5bd44d38ee60aa5defac2a5532023770c4ea6d82304028988",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+            "branchPath": "reviews/LEAN/REVIEW-49-2092.00-L241r2-reviewer-sonnet-L241.json",
+            "driveFileId": "1OJmD1vzbubepkX1vpSsGVT5xKfaSs6Qm",
+            "receiptSha256": "2d6b53cb87262c6f7ae44242e4811de53ca29bed05c35b4c2573f38bc8f426d7",
+            "receiptDriveFileId": "1wzh7SLnLCZ7XcX47o56wcHEbt2we00vy"
+          }
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-2092.00-L241r3-reviewer-sonnet-L241.json",
+          "result": "PASS",
+          "sha256": "ec7ea77b0d2888d78006d06f6e2e0252ad63d563f0d75c8bc26f1c8d69796501",
+          "payloadSha256": "728910a10ea0d5e1e91a7fb74f175a877e7bbed84e51948eab7882cedeba2554",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+          "branchPath": "reviews/LEAN/REVIEW-49-2092.00-L241r3-reviewer-sonnet-L241.json",
+          "driveFileId": "1GrxbPuZQzy6S67cETFGeoC6XZ_vqFvKH",
+          "receiptSha256": "c72e30bdce9eb0f48419d4801092a50179de5126c4e8f073edfefb2f0e55f5dc",
+          "receiptDriveFileId": "194yThAdqqXA06S0faYYVNhAe4fv_olKo",
+          "note": "r3 PASS with minors (a 'basis opens with a code cite' quote of 49-3011.00 row 9972, which the review says is also on this dossier's lists though neither the r3 nor the r4 file of this dossier holds row 9972; weak 'comparable by' tags); treated as a revision trigger and superseded by r4 before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-2092.00-L241r4-reviewer-sonnet-L241.json",
+          "result": "PASS",
+          "sha256": "2b654f695ffa5fdfe444f4d7957b04d4d3244122db99be5f2e7bb85f7514ebd4",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+          "payloadSha256": "4400d728133d56d7cd4bd66ff8daa1ef15cfc229108e5baa89df3b32bc8c128e"
+        }
+      }
+    },
+    {
+      "id": "33-2022.00",
+      "title": "Forest Fire Inspectors and Prevention Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L242",
+      "authorBatch": "L242",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-2022.00-L242r2.json",
+        "sha256": "e2df5796b1ccaadb9ce86eba273094b069cb3df9d5c714d295e27d94badee536",
+        "bytes": 254638,
+        "driveFileId": "1NkBeKFkKRTBtlXlRA4btkRSCNOzY8zb8",
+        "receiptFile": "LEAN-33-2022.00-L242r2-receipt.json",
+        "receiptSha256": "d6f13a5fe69da1cbdb9d8075acd797b43cddfb72c1c4cd1348814af197b66e5d",
+        "receiptDriveFileId": "1le4TiUUzsPFBpzZ8P96ffnpV0lKH1G5z"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-2022.00-L242r2-reviewer-sonnet-L242.json",
+        "sha256": "bfac52f176c1be4e13db4bd16550b3b1110bd505c6d0ed85ddc1569519491401",
+        "branchPath": "reviews/LEAN/REVIEW-33-2022.00-L242r2-reviewer-sonnet-L242.json",
+        "driveFileId": "1hQ9Wx0pz5v4et0L_oNQyhogSWo9nk6iz",
+        "receiptSha256": "63097326bdc8a65dd1d381d785f75a1540da9cd9535683ef7f6bd00663311a4b",
+        "receiptDriveFileId": "1K6HYrsgTeoAE_q5wstkOY8sT2Syp19rf",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 37.8, research/RP-DOSSIER-PURPOSE/relevance.csv:536), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58 allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:70, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-33-2022.00-L242.json, sha256 7f7837c23ea18dca45ca841d7fab6fa71e0c68be533eaa6811dd8961358cf865, by author-L242; uploaded to Drive, not certified) was held by reviewer-sonnet-L242 on four holds: rows 11102 and 11104 (relaying by radio or telephone) omitted the comparable certified partial 47-4071.00 L083r2 row 11602 (communicating by wireless phones, pagers or radio telephones); row 11112 (patrol) named only siblings found by the word 'patrol', omitting 39-9041.00 L042 row 6976 (regular rounds), 43-5041.00 L055 row 11310 (walking or driving routes) and 49-1011.00 L024 row 15263 (inspecting and monitoring work areas); row 11103 (directing crews) missed the direct-workers family rated on booking staff (37-1012.00 L069r2 11201 and 11217, 27-4021.00 L078r2 9361, 37-2021.00 L045 7978, 11-9013.00 L070 21394, 49-9041.00 L211r2 23935); and row 21143's count of 52 (training) was only what the author's regex matched, ten partials unnamed (39-5012.00 L001 651, 49-2011.00 L080r2 11646, 39-3011.00 L047 4464, 29-2031.00 L102r2 4138, 11-9151.00 L078r2 18464, 11-9021.00 L061r3 19521, 21-1014.00 L116r2 18486, 29-2099.01 L100 17436, 11-9131.00 L073 5270 and 29-1215.00 L075r2 20120) (labels as the review gives them); minors: the 'no v1 page draws a map' search missed output=embed (presence-renderer.tsx:160-185 embeds a map of the business address on the hidden public /site page); the journey had the officer check the Asset Registry, which the Staff preset (settings none) cannot open; Free-plan warehouses is 1 at the author pin and 0 at the brief's newer pin 23851495b (no change needed); a booking also stores locationPlaceId and locationLatLng. The r2 change (revision of L242, r 2), as its revision.changes lists it: rows 11102 and 11104 widened by the radio and wireless-phone family, 47-4071.00 row 11602 named with the reason; row 11112 widened to rounds, walked or driven routes and monitored work areas, 39-9041.00 row 6976, 43-5041.00 row 11310 and 49-1011.00 row 15263 named with the reason; row 11103 widened to the direct-workers family, 37-1012.00 rows 11201 and 11217, 27-4021.00 row 9361 and others named, 11-9013.00 row 21394 added by hand, with the reason; row 21143 widened to the training verb family, the count stated as exact for the stated method, with the closest rows named; rows 11105, 11114, 11115, 11106 and 21144 widened by verb family, 11105 adding compliance-monitoring rows by hand; row 11107 and the toolsNote name the embedded map of the business address on its public site page and the map links; row 11112 and records say a booking also keeps locationPlaceId and locationLatLng; journey step 2 says the owner keeps the Asset Registry entries and the officer on the Staff preset cannot open Settings; siblingSearchMethod, notes.holdReview and timing updated. The r2 review counts 19 siblings on 11102, 11 on 11112, 24 on 11103 and 71 on 21143 (r1: 14, 3, 5 and 52), each list as long as its count. Partial rows: four, each on the record that is the duty: 11113 (the meteorological readings written down and reported), 11109 (the count and condition of equipment kept), 11110 (the requisition and the next service due) and 11108 (records and logbooks), as the certified L236r2 rows 22916, 22919, 22923 and 22929 were rated on theirs; inspecting, patrolling, enforcing, relaying by radio, estimating, locating, extinguishing, directing crews, restricting access, training and educating the public stay missing. Rated for a small private fire-watch and fire-prevention contractor in Trinidad and Tobago that landowners, estates and site operators engage in the dry season, by author judgement (scopeStatement); forest fire prevention on public land is in the main the work of a public body (author judgement, UNVERIFIED), whose place in v1's audience is the owner question of L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L128, L170 and L236 amendments, read as found and not ruled; no law, body or regulator is named. siblingCheck: 16 rows naming 390 differing siblings in all, each list as long as its count; siblingRegistry 352 labels (r1: 301); recorded as the file has it, by count, without copying it. Pin KEYFLOWOS 929675bbb2 (origin/main 929675bbb2cfdc6efac8ba37d619992e63425278 at the batch's survey, fetched 2026-12-16 17:09 UTC; commit time 15:01:32 UTC, merge of PR #679 'feat/wave4b-d12-load-chaos-and-d09-fault-harness'; the payload's sources.product says it is a descendant of d14275281 (PR #648) and of d51698b7e0, the L239-L240 pin, from which it differs by three added files: a spec, a benchmark runner under apps/server/src/modules/key-cortex and a script under scripts/benchmarks). No status changed (the recorder's diff of r1 and r2 finds all 16 statuses identical). The same reviewer rechecked r2 as a delta and passed it, and reproduced row 21143's count of 71 from scratch: the row's stated training-verb pattern over the reviewer's own build of the 7,968 certified rows (481 payloads, 253 ledgers, head 0391dc39aa) matches exactly 71 rows of a different status, exactly the 71 siblings listed (0 missing, 0 extra). Rated set: all 16 tasks, 16 Core and 0 Supplemental (task_statements.csv:10537-10552). Gaps (from the r2 dossier): 0 covered; 4 partial (11113, 11109, 11110, 11108); 12 missing (11102, 21143, 11104, 11103, 11107, 11106, 11112, 21144, 11105, 11111, 11114, 11115). PRs #615/#616 (LC-D57) are merged on main (2026-12-14) and their code is at the pin; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; rows 11109 and 11110 (both partial) cite the LC-D57 equipment register only as reached from Settings > Compliance (apps/web/src/app/app/settings/compliance/page.tsx:134), capped at partial as the productGapsNote says (LC-D62), and are partial on the Asset Registry and the approval request as well; no other row names it. Its other 'compliance' text is the ttNote's cites of apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:72 and :60-67, checklist lines that name no body, not a Settings > Compliance engine and not a rating. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L242 and batch 'L242' (the same as the r1 payload: the r2 revision keeps author-L242 and batch 'L242', not an r2 session or batch), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 33-2022.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (47-4071.00 row 11602 on rows 11102 and 11104; 6976, 11310 and 15263 on row 11112; the direct-workers family on row 11103; row 21143's count and its ten unnamed partials) and minors (the output=embed map; the journey's Asset Registry step; the booking location fields; the warehouses note) were repaired in r2, as its revision.changes lists them, and stay in the r1 HOLD review as backlog.",
+          "The r2 review has no finding beyond a note: all four r1 holds are repaired. Its note also says the r1 minors (the journey's Asset Registry step, the booking's locationPlaceId and locationLatLng, the warehouses note) 'were not asserted as changes and remain minor'; the r2 file's revision.changes lists the journey step and the booking location fields, and the r2 payload carries both (journey step 2 now says the owner keeps the entries and the Staff preset cannot open Settings; locationPlaceId appears in r2 and not in r1), so the files are followed and the review's note is recorded as found; the warehouses note needed no change. Follow-up verdict: followups.json accepted unchanged at r1 and r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-33-2022.00-L242-reviewer-sonnet-L242.json",
+          "result": "HOLD",
+          "sha256": "cc7e3748cbc34f78e5ca25c00703c8ed7fb67361140ca46c2237481821276aba",
+          "payloadSha256": "7f7837c23ea18dca45ca841d7fab6fa71e0c68be533eaa6811dd8961358cf865",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+          "branchPath": "reviews/LEAN/REVIEW-33-2022.00-L242-reviewer-sonnet-L242.json",
+          "driveFileId": "1qT8xXGt9faFwDk9avlEwsz7qV9uERfpx",
+          "receiptSha256": "66ece29b7c205580372c5df949b5e541355cb56dfc3ca6834a3cde479e7774b5",
+          "receiptDriveFileId": "1CrbIxehCE8AFzpEXgkyGxMlU5sFNTUcb"
+        },
+        "fixReview": {
+          "file": "REVIEW-33-2022.00-L242r2-reviewer-sonnet-L242.json",
+          "result": "PASS",
+          "sha256": "bfac52f176c1be4e13db4bd16550b3b1110bd505c6d0ed85ddc1569519491401",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+          "payloadSha256": "e2df5796b1ccaadb9ce86eba273094b069cb3df9d5c714d295e27d94badee536"
+        }
+      }
+    },
+    {
+      "id": "27-3043.05",
+      "title": "Poets, Lyricists and Creative Writers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L242",
+      "authorBatch": "L242",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-27-3043.05-L242r2.json",
+        "sha256": "3421adfab4acd3fcfcbfc64d14e3eccd5cd5c4fe479b72b22656bb3f6ae418fe",
+        "bytes": 161656,
+        "driveFileId": "119X6y1GweTsI0YfHDfGKzrktBai2EShu",
+        "receiptFile": "LEAN-27-3043.05-L242r2-receipt.json",
+        "receiptSha256": "447dc260f9cdeb2a7ea5c730c5bf9407e758c3017f9e0bfd64122a7158bc28c4",
+        "receiptDriveFileId": "1BqO_JMF75FATxaenrOsl96BlxyloblZl"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-3043.05-L242r2-reviewer-sonnet-L242.json",
+        "sha256": "a740c7a11f07c7763f9ca833e181deb795b4021694a66eaff4233242a279c64f",
+        "branchPath": "reviews/LEAN/REVIEW-27-3043.05-L242r2-reviewer-sonnet-L242.json",
+        "driveFileId": "1JpIW4pJzpMg9qhbqyFFUY9s71jdLJTvE",
+        "receiptSha256": "bbcddea2bfe69bdebe55f325fed0c5d88d6587161eb395ea328fa86dc308a598",
+        "receiptDriveFileId": "11AhD14e1REEZ27VEEOx-2wfZPfn3jaQU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 37.7, research/RP-DOSSIER-PURPOSE/relevance.csv:401), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58 allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:71, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-27-3043.05-L242.json, sha256 6a039f4aa2ea02ce98cfc5500bf6e2eadf2dd81535cbb59b97bb0523cff9df55, by author-L242; uploaded to Drive, not certified) was held by reviewer-sonnet-L242 on one hold: row 11052 (developing themes, plots and characters) named only row 15096 and omitted the strong comparable certified partial 27-2032.00 L144 row 11036 (developing ideas for dances, keeping notes and sketches; CL-LEAN A251), rated partial on the record kept; minors: row 11054 (research, interviews) left 27-3023.00 L192r2 22629, 13-1131.00 L049 18926 and 43-6011.00 L014 2780 unnamed; row 11059 (teaching) left 29-1031.00 L174 322 and 21-1014.00 L116r2 18486 unnamed; row 11053 (conferring) named 8 of 41 partial confer-with-clients rows (labels as the review gives them). The r2 change (revision of L242, r 2), as its revision.changes lists it: row 11052 widened to developing ideas, themes and influences, 27-2032.00 row 11036 named with the reason the ratings differ; row 11054 widened to research and interviews, 27-3023.00 row 22629, 13-1131.00 row 18926 and 43-6011.00 row 2780 named; row 11059 widened to the teaching verb family and curricula, 29-1031.00 row 322 and 21-1014.00 row 18486 named; row 11053 widened to confer, consult, discuss, meet, negotiate and liaise with clients and the like, the count exact for the stated method and every match listed; rows 11046, 11056 and 11061 widened by verb family; siblingSearchMethod, notes.holdReview and timing updated. The r2 review counts 2 siblings on 11052, 15 on 11054, 21 on the teaching row and 35 on the confer row (r1: 1, 7, 12 and 8), each list as long as its count. Partial rows: two, each on the record half: 11049 (the submission sent and its answer noted) and 11050 (the registration and fee kept), as the certified L221r2 rows 22667 and 22665 (27-3043.00) were rated; writing, revising, developing material, choosing subjects, researching, conferring, planning, attending and performing, teaching and collaborating stay missing (the teaching precedents L147c1 row 18460 and L173c1 row 18000). Rated for a one-person creative writing business in Trinidad and Tobago (poems, stories and essays of their own submitted to publishers, magazines and competitions; lyrics and humorous material on commission; paid readings and writing workshops) by author judgement (scopeStatement; whether such businesses use KEYFLOW is UNVERIFIED); no copyrighted work is named or quoted, and no copyright, publishing, performing-rights, defamation or contract law, registry, standard or body is named. siblingCheck: 16 rows naming 174 differing siblings in all, each list as long as its count; siblingRegistry 139 labels (r1: 79); recorded as the file has it, by count, without copying it. Pin KEYFLOWOS 929675bbb2 (origin/main 929675bbb2cfdc6efac8ba37d619992e63425278 at the batch's survey, fetched 2026-12-16 17:09 UTC; commit time 15:01:32 UTC, merge of PR #679 'feat/wave4b-d12-load-chaos-and-d09-fault-harness'; the payload's sources.product says it is a descendant of d14275281 (PR #648) and of d51698b7e0, the L239-L240 pin, from which it differs by three added files: a spec, a benchmark runner under apps/server/src/modules/key-cortex and a script under scripts/benchmarks). No status changed (the recorder's diff of r1 and r2 finds all 16 statuses identical). The same reviewer rechecked r2 as a delta and passed it. Rated set: all 16 tasks, 10 Core and 6 Supplemental (task_statements.csv:8101-8116). Gaps (from the r2 dossier): 0 covered; 2 partial (11049, 11050); 14 missing (11051, 11052, 11046, 11047, 11054, 11053, 11048, 11056, 11055, 11057, 11058, 11060, 11059, 11061). PRs #615/#616 (LC-D57) are merged on main (2026-12-14) and their code is at the pin; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; no row of this dossier counts one: no row names a Settings > Compliance engine, even as context, and the productGapsNote says no row is rated on an LC-D57 engine. Its only 'compliance' text is the ttNote's cite of apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60-67, a checklist line that names no body, not a Settings > Compliance engine and not a rating. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L242 and batch 'L242' (the same as the r1 payload: the r2 revision keeps author-L242 and batch 'L242', not an r2 session or batch), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 27-3043.05 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (27-2032.00 row 11036 on row 11052) and minors (rows 11054, 11059 and 11053) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "The r2 review has no finding beyond a note: the r1 hold on row 11052 and the r1 minors on rows 11054, 11059 and 11053 are repaired; a field-by-field diff against r1 shows no rating or status change, only sibling lists, counts, rules, search patterns and the registry grew. Follow-up verdict: followups.json accepted unchanged at r1 and r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-3043.05-L242-reviewer-sonnet-L242.json",
+          "result": "HOLD",
+          "sha256": "513608ce5f45e2458ab99c5dbb38a4d4fd2613d4b72baa27ecba901118d0b09c",
+          "payloadSha256": "6a039f4aa2ea02ce98cfc5500bf6e2eadf2dd81535cbb59b97bb0523cff9df55",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+          "branchPath": "reviews/LEAN/REVIEW-27-3043.05-L242-reviewer-sonnet-L242.json",
+          "driveFileId": "1ZE0g_sJG8BtyXLbyw-az2UIxrhnb5P_M",
+          "receiptSha256": "2201c7890d98774b3b70e46ab18b8c389311c1bf715fdd0fa2226c88f976be75",
+          "receiptDriveFileId": "1oqxEBFsc5K1DAEpgpDxxEmmYUGALJ-XG"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-3043.05-L242r2-reviewer-sonnet-L242.json",
+          "result": "PASS",
+          "sha256": "a740c7a11f07c7763f9ca833e181deb795b4021694a66eaff4233242a279c64f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+          "payloadSha256": "3421adfab4acd3fcfcbfc64d14e3eccd5cd5c4fe479b72b22656bb3f6ae418fe"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L241",
+        "file": "LEAN-L241-followups.json",
+        "sourceFile": "followups-r2.json (batch folder L241; the r2 revision of followups.json, sha256 1bdc901d22e8d7f36ba180def3220e2c701563c4183107d5a094cae643d93449, which both r1 reviews checked and accepted with minors and which was not uploaded; followups-r2.json accepted unchanged by the r2, r3 and r4 reviews)",
+        "sha256": "8e2e83011f5a5adf7a891b0e169a101bebde70c1de684e6dae11c72970512aad",
+        "driveFileId": "1g12kK8V8TSxi6zIy_w0zM2kvHtBvUMyo",
+        "receiptSha256": "e6a1e4dd76456518fb3fe87758469bcac1832aff9b37b46b986b665ccbb98cc7",
+        "receiptDriveFileId": "1K62fyl5nIcpTkWtPoA8fNnw1f5EapjHV",
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: every gap of both dossiers is held by an existing draft named on its row, by a deferred module that returns by release decision, by one of the two amendments, or is a physical or skilled act with no record of its own (rating rule).",
+          "TWO amendments (draft only): of L200r2 FU-ATLAS-UTILITY-OPERATOR-SCOPE (lean-L200/followups-r2.json, with the L207 fuel-plant and L216 power-line amendments), for a geothermal plant, whose fuel is a well field the producer drills and keeps, asking in the same ruling (1) whether the Atlas rates geothermal occupations at all, or only through a small independent producer or an operations and maintenance contractor, as LEAN-11-3051.02-L241 does; (2) whether the draft's option A extends to it unchanged (production and downtime already drafted by the L097 amendment of L055 FU-ATLAS-METER-READINGS), or whether option B should hold the well field too: each production and injection well as a record with its location, its readings over time (well-head pressure and temperature, steam and brine flow, in the reading shape of L055 point (2)), its scaling and corrosion inspections and inhibitor dosed, and its tests and workovers; (3) whether onboarding should mark a generating plant as a regulated industry. Of the research draft FU-ATLAS-WORK-ORDER (research/RP-DOSSIER-PURPOSE/followups.json on atlas-coordination, with its amendments, among them L024, L057, L075, L087, L092 and L206), naming the same-genre unit-specification amendments L063, L075 and L120 and the L108 amendment of L054 FU-ATLAS-INSURED-REPAIR, new in this amendment: (1) an electric motor's, generator's or alternator's nameplate ratings as fields (output power, voltage, full-load current, speed, phase, frequency, frame size and enclosure); (2) for a rewind, the winding data taken before the old winding is stripped (slots and poles, turns per coil, wire size, coil pitch and connection), kept against the motor; (3) the L075 point (2) and L087 point (1) readings taken against those ratings after the repair, with no new results form. Nothing is filed on KEYFLOWOS main.",
+          "followups-r2.json (authorSession author-L241, batch 'L241') is the r2 revision of followups.json ('review minors (follow-ups accepted)'): its revision.changes name the repeat-booking item as L050 FU-ATLAS-REPEAT-BOOKING with its L225 amendment in notes.referencedNotRepeated, trim the UTILITY-OPERATOR-SCOPE point (2) option A parenthetical to the L200r2 wording (moving the equipment register to the 'Today, as read' clause) and name L063, L075 and L120 in the WORK-ORDER amendment; it is recorded as LEAN-L241-followups.json. Its checkedAgainst left out lean-L242 (written concurrently). Cites pinned to KEYFLOWOS 929675bbb2 (origin/main 929675bbb2cfdc6efac8ba37d619992e63425278 at the batch's survey, fetched 2026-12-16 17:10 UTC; commit time 15:01:32 UTC, merge of PR #679 'feat/wave4b-d12-load-chaos-and-d09-fault-harness'; the payload's sources.product says it is a descendant of d14275281 (PR #648) and of d51698b7e0, the L239-L240 pin, from which it differs by three added files: a spec, a benchmark runner under apps/server/src/modules/key-cortex and a script under scripts/benchmarks)."
+        ]
+      },
+      {
+        "batch": "L242",
+        "file": "LEAN-L242-followups.json",
+        "sourceFile": "followups.json (batch folder L242; the batch's only follow-up file, accepted unchanged at r1 and r2)",
+        "sha256": "d3a4c20d9234829d53b8d371480fb68e0d1a54b23cdcb7c9569983c7d69aece6",
+        "driveFileId": "1Dl6CCAslQSDdINXEGUUf8wL3bmGXvkDc",
+        "receiptSha256": "9fc719bca59598385ce3f9c10d2be77bbca0070e6750911b5be0ca477380f2d2",
+        "receiptDriveFileId": "1aMeEtddh07pfZRrfZYZVYsC4d_kMZECF",
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: every gap of both dossiers is held by an existing draft named on its row, by a deferred module that returns by release decision, by one of the two amendments, or is a skilled act with no record of its own (rating rule); the poet and lyricist's gaps are held by the L221 amendment of L132 FU-ATLAS-EDITORIAL-PLAN and the L225 amendment of L144 FU-ATLAS-REPERTOIRE-WORK, so LEAN-27-3043.05-L242 adds no amendment.",
+          "TWO amendments (draft only), both from LEAN-33-2022.00-L242: of L061 FU-ATLAS-SITE-DIARY (lean-L061/followups-r3.json, with the L087 occurrence-book amendment among others), for a fire-watch or lookout post a private contractor keeps for a landowner client, under the same owner ruling on audience as point (2) of the L236 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE: (1) weather readings at set times per post as typed values (temperature, relative humidity, wind direction and speed, cloud type, and rainfall where measured), each with the time and the officer; (2) a fire or smoke sighting as an entry kind of the occurrence book (time seen, bearing from the post, place located, estimated size and behaviour, who was told and when, outcome), growing into L003 FU-ATLAS-INCIDENT when a fire is fought; (3) the client's daily summary of the L087 amendment carrying the day's readings and sightings. Of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (lean-L031/followups-r2.json, with amendments among them L199, L205 and L221): one more case of a keyword inside another word, replayed by script with the matcher's rules (industry-templates.ts:281-311, substring test at :296): 'fire prevention' and similar descriptions reach the Events, DJs & Rentals template because its keyword 'event' is inside 'prevention', while 'fire watch' and 'fire safety services' fall back to Consulting; whether fire-prevention businesses get a template of their own is left as an owner call, not proposed. Nothing is filed on KEYFLOWOS main.",
+          "followups.json (authorSession author-L242, batch 'L242') was not revised: all four L242 reviews checked it at the same sha256 and accepted it; it is recorded as LEAN-L242-followups.json. Its checkedAgainst left out lean-L241 (written concurrently). Cites pinned to KEYFLOWOS 929675bbb2 (origin/main 929675bbb2cfdc6efac8ba37d619992e63425278 at the batch's survey, fetched 2026-12-16 17:09 UTC; commit time 15:01:32 UTC, merge of PR #679 'feat/wave4b-d12-load-chaos-and-d09-fault-harness'; the payload's sources.product says it is a descendant of d14275281 (PR #648) and of d51698b7e0, the L239-L240 pin, from which it differs by three added files: a spec, a benchmark runner under apps/server/src/modules/key-cortex and a script under scripts/benchmarks)."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per batch: L241's followups-r2.json and L242's followups.json, each uploaded as LEAN-<batch>-followups.json. Across the two: NO new row and FOUR amendments (L241 FU-ATLAS-UTILITY-OPERATOR-SCOPE and FU-ATLAS-WORK-ORDER; L242 FU-ATLAS-SITE-DIARY and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records two lean batches, L241 and L242 (four new occupations, two per batch), in the shape of CL-LEAN-20261216-A263-r1.json (L239-L240): per-entry form with notes.holdReview and notes.fixReview (notes.holdReview a list where a dossier had two HOLD reviews, as A263 did for 33-3011.00), the 'batch' field in range form, each entry's authorBatch naming its own batch, and one followups block per batch. Unlike A263, the two L241 dossiers had an earlier PASS review (r3 PASS with minors, treated as a revision trigger), kept as notes.priorReview with a note, in the form of CL-LEAN-20261216-A253-r1.json.",
+    "All four dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 11-3051.02 relevance.csv:20 (37.9), 49-2092.00 :781 (37.9), 33-2022.00 :536 (37.8), 27-3043.05 :401 (37.7), each in LC-D58's top of tier C allocated to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:68-71). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on all four certified payloads (run by this recorder from /home/claude/repo/atlas/tools). tools/check_review.py prints REVIEW_CHECK_OK on each of the twelve reviews of the two batches (run by this recorder).",
+    "Pins, as each dossier names its own: both batches name the same pin, KEYFLOWOS 929675bbb2 (origin/main 929675bbb2cfdc6efac8ba37d619992e63425278; commit time 15:01:32 UTC, merge of PR #679 'feat/wave4b-d12-load-chaos-and-d09-fault-harness'), fetched at L241's survey at 17:10 UTC and at L242's at 17:09 UTC on 2026-12-16; each payload's sources.product says it descends from d51698b7e0 (the L239-L240 pin) by three added files. Every product cite is path:line on that pin. The 11-3051.02 and 33-2022.00 r1 reviews note that Free-plan warehouses is 1 at that pin and 0 at the brief's newer pin 23851495b; the dossiers state the value at their own pin.",
+    "Certified payloads and reviews: L241: 11-3051.02 r4 and 49-2092.00 r4, each PASS on a delta recheck after an r1 HOLD, an r2 HOLD and an r3 PASS with minors that the coordinator treated as a revision trigger (reviewer-sonnet-L241). L242: 33-2022.00 r2 and 27-3043.05 r2, each PASS on a delta recheck after an r1 HOLD (reviewer-sonnet-L242). Every HOLD review (four r1 and two r2) is kept as notes.holdReview and each r3 PASS review as notes.priorReview; all twelve reviews go to reviews/LEAN. All reviewers' model: claude-sonnet-5-5.",
+    "Authors, as each file declares, recorded as found: L241: author-L241 for every payload (r1 to r4) and for followups.json and followups-r2.json, batch 'L241' throughout (each r4's revision.of is 'L241r3'). L242: author-L242 for every payload (r1 and r2) and for followups.json, batch 'L242' throughout. Reviewers reviewer-sonnet-L241 and reviewer-sonnet-L242; recorder recorder-L241-L242 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 11-3051.02: 17 tasks; 0 covered, 5 partial, 12 missing. 49-2092.00: 14 of 31 tasks rated; 0, 2, 12. 33-2022.00: 16 tasks; 0, 4, 12. 27-3043.05: 16 tasks; 0, 2, 14. No status changed at any revision (each revision or delta review says so, and the recorder's own diff of every earlier revision against the final file finds every status identical).",
+    "LC-D62a (owner 2026-12-15): TWO of the four dossiers count a Settings > Compliance engine, each capped at partial and each on rows partial on other records as well: 11-3051.02 rows 15436 and 15444 (the equipment register, with rows 15447 and 15439, both missing, naming it as context only) and 33-2022.00 rows 11109 and 11110 (the equipment register, beside the Asset Registry and the approval request). 49-2092.00 and 27-3043.05 count none and name none even as context; their productGapsNotes say no row is rated on an LC-D57 engine. The ttNotes' cites of business-genesis/trinidad-compliance-rules.ts (all four) are checklist lines, not an LC-D57 engine, and rate nothing.",
+    "Scope frames, each author judgement and none an owner ruling: 11-3051.02 for a small independent geothermal producer or an operations and maintenance contractor, against L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE (whether generating plants are in v1's audience; not ruled), which this batch amends; 49-2092.00 for a small electric motor and power tool repair shop; 33-2022.00 for a small private fire-watch and fire-prevention contractor, public forest fire work being the L033 FU-ATLAS-PUBLIC-BODY-SCOPE owner question (with its L128, L170 and L236 amendments; not ruled); 27-3043.05 for a one-person creative writing business. 11-3051.02 is among the breadth baseline's canonical ids (state/ATLAS-STATE.json baseline.ids.canonical); none of the four is an admitted id; lean certification does not change breadth, so combined stays 705.",
+    "siblingCheck and siblingRegistry: all four dossiers carry a top-level siblingRegistry and name siblings by label in siblingCheck, each row's list as long as its count (checked by script): 11-3051.02 r4 17 rows, 1,079 siblings, 942 labels (r1 293); 49-2092.00 r4 14 rows, 582 siblings, 456 labels (r1 126); 33-2022.00 r2 16 rows, 390 siblings, 352 labels (r1 301); 27-3043.05 r2 16 rows, 174 siblings, 139 labels (r1 79). From r3 the L241 entries carry the sibling's ledger status, a quote of at most 15 words of its own basis and how it was found comparable, and the L241 registry holds each sibling's O*NET statement only. Recorded as the files have them, by count, and not copied into the ledger. Sibling searches: L241 r2 to r4 at atlas-coordination 1e36d306a8 and L242 at 0391dc39aa, both after A263 (L239-L240) was recorded (each file's batchStatus names ledgers up to A263), and the L242 reviewer's own build at 0391dc39aa (481 payloads, 253 ledgers, 7,968 rows).",
+    "Follow-ups: NO new draft row in either batch; FOUR amendments: L241 of L200r2 FU-ATLAS-UTILITY-OPERATOR-SCOPE (a geothermal plant and its well field) and of the research draft FU-ATLAS-WORK-ORDER (motor nameplate ratings and rewind winding data); L242 of L061 FU-ATLAS-SITE-DIARY (typed weather readings, fire sightings and the client's daily summary at a fire-watch post) and of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING ('event' inside 'prevention'). L241's follow-ups were revised once (followups.json, accepted at r1 with minors, then followups-r2.json, accepted unchanged at r2, r3 and r4, uploaded as LEAN-L241-followups.json); L242's followups.json was accepted unchanged by every review of its batch. Nothing is filed on KEYFLOWOS main.",
+    "Where the brief differed from the files, the files were followed: the tiers, scores, lane lines and pin above were taken from the files (the brief named none); the r1 HOLDs carried minors beside the unnamed siblings (L241: the L225 label, the WORK-ORDER same-genre amendments, the 'a Annual' slip; L242: the output=embed map, the journey's Asset Registry step, the booking location fields, the warehouses note, and on 27-3043.05 the minors of rows 11054, 11059 and 11053), recorded in each entry; the r2 HOLD's 'two siblings unnamed' (22931 and 18074) concerns 11-3051.02 only, the 49-2092.00 r2 HOLD being on the 54 reasons and the 2 covered siblings, with L092 row 3014 a minor; the r3 minors 'three siblings unnamed on rows already naming them elsewhere, two quotes' concern 11-3051.02 only (22919, 11435 and 8867; the 9972 and 22556 quotes), 49-2092.00's r4 changing only the 3014 tag; the 49-2092.00 r1 review places the 'a Annual Review Report' slip in that dossier, but the recorder finds it only in the 11-3051.02 r1 payload, whose r2 corrects it; the 49-2092.00 r3 review says the 9972 quote is also on that dossier's lists, but neither its r3 nor its r4 file holds row 9972; the 33-2022.00 r2 review says the r1 minors were not asserted as changes, but the r2 revision.changes lists and the r2 payload carries the journey and booking-location fixes; the L242 r1 HOLD on 'an unreproduced count on row 21143' concerns 33-2022.00 only, 27-3043.05's being row 11052; the reviews and the revisions label some siblings by different batch tags (for example L083r2 row 11602 in the 33-2022.00 r1 review, 47-4071.00 row 11602 in its r2 revision; L092 row 3014 in the 49-2092.00 r2 review, L092c1 in its r3 revision), recorded as each file states it.",
+    "Inputs verified: every file used was hashed in full and matched the brief's full sha256 or its prefix (twenty-six files: eight L241 payloads, four L242 payloads, L241's followups-r2.json and L242's followups.json, twelve reviews); L241's r1 followups.json, not in the brief, hashes to 1bdc901d22e8d7f36ba180def3220e2c701563c4183107d5a094cae643d93449, the sha256 both L241 r1 reviews checked and followups-r2.json's notes.r1 name; it was not uploaded and is not in the batch's DRIVE-IDS.json. Every receipt's payloadSha256 and readback sha256 match the file, readback verified true, and every Drive id comes from the batch's receipts/DRIVE-IDS.json (all read back byte-exact by the coordinator). The r1, r2 and r3 L241 payloads and the r1 L242 payloads were uploaded with receipts but not certified. The review folders hold only the twelve reviews.",
+    "Earlier-revision sha256: L241: 11-3051.02 r1 c7c090617eba6724152c16c6b7c3db7d566c9293e9e81b10952829e868f7a7c7, r2 beeb18f7398a23e8bf606187736b46b3f99f2d1e1b958ee2e0bead53e34c2b79, r3 6e9746a87fb31987f769e112175d182402b45d12c780ae69d8be132875510e72; 49-2092.00 r1 9de4688fd2323131d55bc15e3fbb8302f059b96dc6d32caa40cb010fed530d12, r2 c5fb8994b31105b5bd44d38ee60aa5defac2a5532023770c4ea6d82304028988, r3 728910a10ea0d5e1e91a7fb74f175a877e7bbed84e51948eab7882cedeba2554. L242: 33-2022.00 r1 7f7837c23ea18dca45ca841d7fab6fa71e0c68be533eaa6811dd8961358cf865, 27-3043.05 r1 6a039f4aa2ea02ce98cfc5500bf6e2eadf2dd81535cbb59b97bb0523cff9df55.",
+    "Lean total: 481 before (state/ATLAS-STATE.json after CL-LEAN-20261216-A263-r1), 485 after: four net-new ids, none lean-certified before; confirmed by a dry-run replay of a scratch copy of atlas-coordination at 1e36d306a8 with this ledger, its MANIFEST entry and the twelve reviews added (errors 0)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 4,
+    "leanCertifiedNetNew": 4,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 481,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261216-A263-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 485
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

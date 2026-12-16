@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+ "reviewerModel": "claude-sonnet-5-5",
+ "priorReview": {
+  "file": "REVIEW-49-2092.00-L241r2-reviewer-sonnet-L241.json",
+  "sha256": "c72312db56756bf9ae0ac56af1091cc398a1cb95ae7af8a9a453f333d506caa6",
+  "result": "HOLD"
+ },
+ "payload": {
+  "file": "LEAN-49-2092.00-L241r3.json",
+  "sha256": "728910a10ea0d5e1e91a7fb74f175a877e7bbed84e51948eab7882cedeba2554"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "8e2e83011f5a5adf7a891b0e169a101bebde70c1de684e6dae11c72970512aad"
+ },
+ "result": "PASS",
+ "checked": "49-2092.00 r3 delta recheck. Payload and followups-r2 sha256 match the coordinator's. lean_check LEAN_OK, lane_check LANE_OK. Statuses unchanged from r2 (no rating change). The r2 reason-category labels are gone: every differingSiblings entry now carries the ledger status, a quoted opening of the sibling's own basis, and a 'comparable by' tag. By my own script over the certified ledgers (mycert, 7,968 rows): all 581 entries parse; every sibling status matches the ledger and differs from its row's; every quoted basis is a substring of the sibling's certified basis; ledger file names all match. Read 16 of the 40 random entries on this dossier against each sibling's own statement and basis. 49-3042.00/3014 is now named on row 11702. My duty-meaning search over every missing row finds only keyword noise, no comparable omission.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Two entries say 'basis opens with a code cite' where it does not: 49-3011.00/9972 opens 'none (' (also on this dossier's lists).",
+   "fix": "Quote its first words."
+  },
+  {
+   "severity": "minor",
+   "text": "Some 'comparable by' tags are weak matches (e.g. 41-9031.00/9691 'Arrange for demonstrations or trial installations' tagged 'assembling or reassembling units' on row 11690; 39-7011.00/4553 tagged inspecting).",
+   "fix": "Optional: drop weak matches or say 'found by pattern'."
+  },
+  {
+   "severity": "note",
+   "text": "r2 holds resolved; 14 statuses unchanged; followups-r2 unchanged and acceptable.",
+   "fix": "None."
+  }
+ ]
+}

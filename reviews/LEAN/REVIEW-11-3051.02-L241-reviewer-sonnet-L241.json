@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.02-L241.json",
+  "sha256": "c7c090617eba6724152c16c6b7c3db7d566c9293e9e81b10952829e868f7a7c7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1bdc901d22e8d7f36ba180def3220e2c701563c4183107d5a094cae643d93449"
+ },
+ "result": "HOLD",
+ "checked": "11-3051.02 Geothermal Production Managers. Payload and followups sha256 match the brief. lean_check.py with --onet gave LEAN_OK; lane_check.py gave LANE_OK (no LANE_PROBLEMS). Checked against pinned O*NET 31.0 CSVs with my own script: all 17 tasks (13 Core, 4 Supplemental, task_statements.csv:382-398), importances, ratings rows 2990-3142, the 8 software rows (software_skills.csv:1259-1266, 5 hot, 0 in demand), occupation_data.csv:20, the emerging task at emerging_tasks.csv:11, and every 'above N' rank match. Resolved all 132 distinct file:line cites on KEYFLOWOS 929675bbb2 (equals origin/main, descendant of the brief pin 23851495b; only plans.ts and schema.prisma differ in that range, Free warehouses 1 is true at the author pin) and read the key claims at the line: Staff and manager presets, create-event-dialog fields (no contact or assignee), Mark done, Compliance equipment register (owner-only, cadence and expiry alerts), Gmail send DTO and no consent check, upload allow-list (complete as written), nine approval types with decide at operations write, ownedEvents emitters (bill.created, booking.completed, quote.created/sent/accepted, approval.created) all exist, document taxonomy lines, plan limits, inventory MANUAL note rule. No role uses the document generator without operations write. Reproduced term-search counts over 3,290 files exactly (geotherm, well field, SCADA, turbine, corrosion 0). Computed the sibling labels by script from the certified ledgers (mycert built with buildcert.py): all 312 labels have the right status and ledger and none shares the row's status. No unconditional 'under More' sentence, no law or standard named, no false absolute found in my sample. LC-D62 engine rows are capped at partial with the v1 page named; no certified batch is called in progress ('In Review' is a document status). Follow-ups: every FU-ATLAS id and lean-L### pointer exists and the amends role is right; WORK-LEDGER and all followups files have 0 hits for geothermal, well field, nameplate, rewind.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "siblingCheck is incomplete by duty meaning. My broader script search over the certified ledgers finds comparable certified partial siblings not named on the rows. Row 15446 (supervise employees): 11-9171.00 task 18833, 39-5012.00 651, 41-2011.00 18768, 41-9021.00 4611, 23-1011.00 3789, 11-3071.00 21343, 49-9071.00 20676, 29-2081.00 4220, 49-9021.00 23576, 11-3013.01 21307, 47-1011.00 11426, 49-2095.00 11752, 33-1021.00 22918, 35-1011.00 11147, 35-1012.00 18717 and more. Row 15439 (preventive maintenance): 39-3091.00 5125, 37-1012.00 11217, 11-9013.00 21379, 39-4021.00 20602, 49-9021.00 23568, 49-9064.00 14983, 33-1021.00 22919, 49-3042.00 3007, 47-2231.00 17763, 33-1012.00 569. Row 15448 (inspect plant or equipment): 11-3071.00 21342, 11-9072.00 21405, 11-9141.00 7221, 11-9013.00 21379, 35-1011.00 11133, 53-1044.00 23705, 49-9071.00 3024, 49-9062.00 23980, 49-9091.00 13839, 49-9021.00 23562, 37-1011.00 9519, 49-9011.00 8389. Row 15435 (troubleshoot and repair instrumentation or electrical): 49-9021.00 23553, 49-9071.00 3024/20672/20673, 49-3042.00 3003, 49-9091.00 13838, 49-2098.00 11761, 47-2152.04 17767, 47-1011.00 11436. Rows 15442, 15443, 15440 and 15447 also have unnamed partial siblings (for example 15442: 47-1011.00 11435, 11-3051.00 43, 11-3071.00 21357; 15443: 11-9171.00 18841, 11-1021.00 20699; 15440: 41-9022.00 2445, 11-3071.00 21364, 13-1011.00 12869; 15447: 11-9199.08 15805, 11-9021.00 3318, 11-9051.00 1083). The row-level search regexes are too narrow and the rule text explains the status gap only generically.",
+   "fix": "Rebuild each row's siblingCheck with a script over the certified CL-LEAN and AG-LEAN ledgers on origin/atlas-coordination (floor 0.15 by duty meaning, not only the row's narrow search regex), and either name each unnamed comparable certified partial sibling in differingSiblings with the reason the statuses differ, or cite it as a sibling and re-rate the row to match the L228 to L240 precedent."
+  },
+  {
+   "severity": "minor",
+   "text": "The REPEAT-BOOKING pointer calls the L225 item a 'draft'; L225 is an amendment of the L050 draft. Label only.",
+   "fix": "Say 'L225 amendment of the L050 draft'."
+  },
+  {
+   "severity": "minor",
+   "text": "The WORK-ORDER amendment for nameplate ratings does not name the same-genre unit-specification amendments in L063 (frame size), L075 (refrigerant and capacity) and L120 (horsepower), and its 'Option A' parenthetical lists more than L200's option A. Not a repeat, both are new for geothermal plant and well field records.",
+   "fix": "Name L063, L075 and L120 as the same genre and trim the Option A parenthetical to L200's wording."
+  },
+  {
+   "severity": "note",
+   "text": "Free-plan warehouses is 1 at 929675bbb2 (the author pin) and was 0 at the brief pin 23851495b. The dossier states 1, true at the author pin. Cites in schema.prisma below about line 5441 shift by +3 on newer main.",
+   "fix": "None needed; keep the pin stated."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: followups.json adds no new rows and two amendments (FU-ATLAS-UTILITY-OPERATOR-SCOPE geothermal plants and well fields as records; FU-ATLAS-WORK-ORDER nameplate ratings). Both are new against WORK-LEDGER, the research drafts and all lean-L* followups and are acceptable.",
+   "fix": "None."
+  }
+ ]
+}

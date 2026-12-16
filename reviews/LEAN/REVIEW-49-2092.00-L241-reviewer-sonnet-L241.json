@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2092.00-L241.json",
+  "sha256": "9de4688fd2323131d55bc15e3fbb8302f059b96dc6d32caa40cb010fed530d12"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1bdc901d22e8d7f36ba180def3220e2c701563c4183107d5a094cae643d93449"
+ },
+ "result": "HOLD",
+ "checked": "49-2092.00 Electric Motor, Power Tool, and Related Repairers. Payload and followups sha256 match the brief. lean_check.py with --onet gave LEAN_OK; lane_check.py gave LANE_OK. Checked against pinned O*NET 31.0 CSVs with my own script: 31 tasks (13 Core, 18 Supplemental, task_statements.csv:14900-14930), the 14 selected (13 Core plus Supplemental 11691) with their importances, ratings rows 130682-130960, the 12 software rows (software_skills.csv:29490-29501, 9 hot, 0 in demand), occupation_data.csv:781, and no emerging task. The 17 unselected Supplemental tasks are all physical acts with no record, so the selection note is accurate. Resolved all 118 distinct cites on KEYFLOWOS 929675bbb2 and read the key claims: Staff preset (bookings write only), event dialog fields, Mark done, Compliance equipment register and its owner-only write, completion invoice only if service.price > 0 (bookings.service.ts:959-990), inventory adjust and StockMovement.referenceId, quote and bill emitters and the /^quote\\./ /^bill\\./ bridge patterns, upload allow-list (complete as written), document taxonomy lines, plan limits. The technician does not use the document generator and ownedEvents prefixes all have v1 emitters. Reproduced term-search counts over 3,290 files exactly (winding, armature, commutator, power tool, electric motor 0; rewind 2 lines in 2 files; motors 8 lines in 5 files). Computed the 155 sibling labels by script from the certified ledgers: statuses and ledgers all match and none shares the row's status. No unconditional 'under More' sentence, no law or licence claim stated as fact (licensing fields UNVERIFIED), LC-D62 not applicable beyond the equipment register, no certified batch called in progress. Follow-ups: pointers exist, amends role right; the rewind winding data amendment to FU-ATLAS-WORK-ORDER has 0 hits for winding, rewind, armature in WORK-LEDGER and all followups files.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "siblingCheck is incomplete by duty meaning. My broader script search over the certified ledgers finds comparable certified partial siblings not named on the rows. Row 11696 (inspect, test and diagnose): 49-9062.00 tasks 23980 and 3066, 49-9091.00 13839, 49-3052.00 8355, 49-3042.00 3006 and 3003, 43-5031.00 2721, 49-3023.00 23523. Row 11705 (adjust working parts): 49-9062.00 3065 and 3066, 47-4071.00 11612, 49-3042.00 3014 and 3005, 29-2099.01 17426. Row 11692 (repair mechanical parts): 49-3021.00 2943, 49-9091.00 13846 and 13838, 47-4071.00 11612, 49-9064.00 14987, 49-9071.00 20672, 33-2021.00 23017. Row 11688 (measure with meters): 49-1011.00 2929, 49-9021.00 23552, 47-2152.04 17782, 49-9062.00 23980 and 3062, 49-9012.00 11777. Row 11707 (clean equipment): 49-3042.00 3005, 31-9093.00 4295, 39-9011.00 2333, 39-2021.00 20132. Row 11695 (read service guides): 49-2098.00 11763, 41-2022.00 2425, 11-9021.00 3323. Row 11694 (inspect electrical): 49-9062.00 3069. The row-level search regexes are too narrow and the rule text explains the status gap only generically.",
+   "fix": "Rebuild each row's siblingCheck with a script over the certified CL-LEAN and AG-LEAN ledgers on origin/atlas-coordination (floor 0.15 by duty meaning, not only the row's narrow search regex), and either name each unnamed comparable certified partial sibling in differingSiblings with the reason the statuses differ, or cite it as a sibling and re-rate the row to match the L228 to L240 precedent."
+  },
+  {
+   "severity": "minor",
+   "text": "The REPEAT-BOOKING pointer calls the L225 item a 'draft'; it is an amendment of the L050 draft. Also the grammar slip 'a Annual Review Report' appears in the product text.",
+   "fix": "Say 'L225 amendment of the L050 draft' and fix 'an Annual'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: followups.json adds no new rows and two amendments, FU-ATLAS-WORK-ORDER (motor nameplate ratings and rewind winding data) and FU-ATLAS-UTILITY-OPERATOR-SCOPE (shared with the geothermal dossier). The WORK-ORDER amendment is new and acceptable, same genre as the L063, L075 and L120 unit-specification fields, which it does not name.",
+   "fix": "Name the L063, L075 and L120 amendments in the amendment text."
+  }
+ ]
+}

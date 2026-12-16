@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3043.05-L242r2.json",
+  "sha256": "3421adfab4acd3fcfcbfc64d14e3eccd5cd5c4fe479b72b22656bb3f6ae418fe"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d3a4c20d9234829d53b8d371480fb68e0d1a54b23cdcb7c9569983c7d69aece6"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-3043.05-L242-reviewer-sonnet-L242.json",
+  "sha256": "513608ce5f45e2458ab99c5dbb38a4d4fd2613d4b72baa27ecba901118d0b09c",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 of the poets, lyricists and creative writers dossier. Hash matches. Field-by-field diff against r1: no rating or status change; only sibling lists, counts, rules, search patterns and the registry grew. The hold (row 11052 omitting 27-2032.00 row 11036) is repaired: 11036 is in row 11052's differingSiblings (count 2) and registry. My r1 minors are also taken: 22629 on row 11054 (count 15), 322 and 18486 on the teaching row (count 21), and the confer row now lists 35 (was 8). Each list length equals its count. lean_check --onet LEAN_OK and lane_check LANE_OK on r2. Followups unchanged, verdict stays PASS.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold on row 11052 and the r1 minors on rows 11054, 11059 and 11053 are repaired.",
+   "fix": "None required."
+  }
+ ]
+}

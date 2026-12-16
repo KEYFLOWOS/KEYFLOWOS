@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+ "reviewerModel": "claude-sonnet-5-5",
+ "priorReview": {
+  "file": "REVIEW-49-2092.00-L241r3-reviewer-sonnet-L241.json",
+  "sha256": "ec7ea77b0d2888d78006d06f6e2e0252ad63d563f0d75c8bc26f1c8d69796501",
+  "result": "PASS"
+ },
+ "payload": {
+  "file": "LEAN-49-2092.00-L241r4.json",
+  "sha256": "4400d728133d56d7cd4bd66ff8daa1ef15cfc229108e5baa89df3b32bc8c128e"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "8e2e83011f5a5adf7a891b0e169a101bebde70c1de684e6dae11c72970512aad"
+ },
+ "result": "PASS",
+ "checked": "49-2092.00 r4 delta recheck against r3 by script. sha256 matches the coordinator's; lean_check LEAN_OK, lane_check LANE_OK. Diff of r4 against r3: only the planned changes plus revision/timing/notes metadata; siblingRegistry identical; productGaps statuses unchanged. Only change: the 3014 tag on row 11702 now states cranes used within a repair (marginal). Every sibling entry re-verified: status matches the ledger and differs from its row, quote is a substring of the sibling's basis and at most 15 words (the only unparsed entries are the true code-cite ones).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r3 minors resolved. No new issues.",
+   "fix": "None."
+  }
+ ]
+}

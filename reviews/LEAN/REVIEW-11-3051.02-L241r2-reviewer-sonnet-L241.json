@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L241",
+ "reviewerModel": "claude-sonnet-5-5",
+ "priorReview": {
+  "file": "REVIEW-11-3051.02-L241-reviewer-sonnet-L241.json",
+  "sha256": "b8577d140e4c0775fd0977a867c7faae323ba7e3427723a00fb57a1f414d26a8",
+  "result": "HOLD"
+ },
+ "payload": {
+  "file": "LEAN-11-3051.02-L241r2.json",
+  "sha256": "beeb18f7398a23e8bf606187736b46b3f99f2d1e1b958ee2e0bead53e34c2b79"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "8e2e83011f5a5adf7a891b0e169a101bebde70c1de684e6dae11c72970512aad"
+ },
+ "result": "HOLD",
+ "checked": "11-3051.02 r2 delta recheck. Payload and followups-r2 sha256 match the coordinator's. lean_check LEAN_OK, lane_check LANE_OK. Only productGaps text, notes and the sibling fields changed from r1; the 17 statuses are identical (no rating change). The r1 minors are fixed (L225 is called an amendment; L063, L075 and L120 are named). r1 sibling omissions: the previously named rows (15446, 15439, 15448, 15435, 15442, 15443, 15440, 15447) now list their siblings (e.g. 15446 names 181). I re-ran my own duty-meaning search over the 7,968 certified rows against every missing row: all but one prior candidate is now named. Reason audit: all 1,074 differingSiblings reasons were checked by script against the sibling's own certified status, statement and basis (mycert built from the ledgers), plus 52 randomly drawn reasons read by hand against each sibling's own text. Labels, statuses, ledgers and quoted task words are right; status-of-sibling never equals the row's. The reasons, however, are keyword-assigned and many are wrong (below).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Reasons assigned by script are false for a material share of siblings. (a) 118 of the 'rated on <kind> kept around its act' reasons name a kind that is not in the sibling's own basis (first 350 characters of its certified product text), e.g. row 15447 sibling 11-9199.02/15644 is rated on a generated SOP/handbook document but the reason says 'booking and its notes'; 13-2052.00/20183 is rated on a contact task but is given 'booking and its notes'; 49-3052.00/20651 is rated on stock products; 31-2011.00/4265 on a product and invoice line; 43-3071.00/2554 on a cash-to-bank manual journal (reason: booking and its notes; 'booked' was keyword-matched). (b) 8 siblings that are COVERED (e.g. 13-2082.00/21165 and 39-5012.00/638 on row 15444; 25-4031.00/1689, 41-3091.00/23233, 41-4011.00/11241, 43-4151.00/2668, 43-4121.00/2643, 41-2031.00/698 on row 15436) are given 'rated missing on its own record kind', which is false. (c) 15-1211.01/18104 (policy advice to public bodies, rated missing as analysis) is given 'held out by ruling (clinical or case content)', and 21-1094.00/19031 and 29-1221.00/20247 are similarly weak. (d) 'its task is X, an act or judgement' is a verb or word lifted from the statement, e.g. 'plant' for 19-1023.00/1493 'Inventory or estimate plant and wildlife populations', which is not an act of this row. (e) 'its task names X, a record or message kept within its duty' is keyword-matched on words that are not a record kept, e.g. 'form' (in 'optimal form or function') for 17-1011.00/20485, 'stock' for 'Remove from stock products', 'invoices' for verifying quantities against invoices.",
+   "fix": "Do not assign the 'rated on X' / 'rated missing' / 'held out by ruling' reasons by keyword. Derive each from the sibling's own certified basis (the opening clause of its product text) or drop to a neutral, true statement; give covered siblings a covered-specific reason, and re-run a check that the named kind appears in the basis."
+  },
+  {
+   "severity": "hold",
+   "text": "One comparable certified partial is still unnamed. Row 15442 ('Identify opportunities to improve plant electrical equipment, controls, or procedures', missing) does not name L236r2 row 22931 (33-1021.00, partial, CL-LEAN-20261216-A261-r1.json) 'Recommend equipment modifications or new equipment purchases', rated partial on a written Purchase Order request, the same judgement-put-in-a-request genre; the sibling is absent from every siblingCheck row and from siblingRegistry. Row 15443 likewise omits L207r2 row 18074 (47-4011.01, partial, energy audit report recommending cost savings), the near-identical evaluate-inefficiency duty.",
+   "fix": "Add 22931 (and 18074 on 15443) to the 15442 and 15443 lists with a true reason, and re-run a duty-meaning search against all certified rows after the reasons are fixed."
+  },
+  {
+   "severity": "minor",
+   "text": "49 siblings rated on a pre-rule c1 batch carry a reason without the '(first rated before the rule as now applied)' qualifier, though the certified payload has no rating rule; the two classes of reason are applied inconsistently.",
+   "fix": "Apply the qualifier from the sibling's own payload, not by batch label."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: every r1 hold on named siblings is resolved for rows other than the above; 17 statuses unchanged; follow-ups-r2 fixes the three r1 minors; no new follow-up rows.",
+   "fix": "None."
+  }
+ ]
+}

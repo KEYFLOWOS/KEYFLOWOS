@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3043.05-L242.json",
+  "sha256": "6a039f4aa2ea02ce98cfc5500bf6e2eadf2dd81535cbb59b97bb0523cff9df55"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d3a4c20d9234829d53b8d371480fb68e0d1a54b23cdcb7c9569983c7d69aece6"
+ },
+ "result": "HOLD",
+ "checked": "Poets, lyricists and creative writers dossier, 16 rows (0 covered, 2 partial, 14 missing). Hashes match; lean_check --onet LEAN_OK, lane_check LANE_OK. By script: 16 tasks at task_statements.csv:8101-8116 (10 Core, 6 Supplemental), ratings rows 70967-71110, ranks, 35 software rows (11 Hot, 0 In Demand), occupation_data:401, all correct. All cites resolve at 929675bbb2; against 23851495b only plans.ts and schema.prisma differ. Search counts reproduced (poe(?:m|t|try|tic) 0, novels 16 lines in 5 files, copyright 6 in 4, publishers 21 in 8; 0 in BUILD-MAP, WORK-LEDGER, PROGRAMME-PLAN). Matcher replay: poet, writer, author, lyricist, songwriter fall back to Consulting. Upload allow-list checked against uploads.controller.ts:9-22 (images, PDF, CSV, Excel, vCard, 10 MB; no video or Word) and worded as not complete. Quote, document generator (operations write held by the sole owner role), Asset Registry, calendar, Gmail and booking claims checked in code; ownedEvents quote.created and quote.converted have emitters (commerce.service.ts:3462, 3862). 46 absolute-word sentences sampled (e.g. 'No step books a staff-less resource', 'No row is rated on an LC-D57 engine'); none false. T&T text names no law or body and states the regulatedIndustry checklist line correctly (trinidad-compliance-rules.ts:60-67). No batch called in progress. Sibling check: own duty-meaning search of the certified table. Follow-ups: 0 new rows and 2 amendments; FU-ATLAS-SITE-DIARY amendment (weather readings, sightings, daily client summary) and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment ('event' inside 'prevention') are both new, no other lean followups file covers them, all 18 FU-ATLAS ids and 22 pointer files exist: PASS.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 11052 (develop themes, plots, characters) names only 15096 as sibling but omits the strong comparable partial 27-2032.00 L144 row 11036 'Develop ideas for creating dances, keeping notes and sketches to record influences' (CL-LEAN A251). Same duty shape, rated partial on the record kept.",
+   "fix": "Name 27-2032.00 row 11036 on row 11052 with the reason the rating agrees."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11054 (research, interviews) unnamed marginal partials: 27-3023.00 L192r2 22629 (arrange interviews), 13-1131.00 L049 18926, 43-6011.00 L014 2780.",
+   "fix": "Name 22629 at least."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11059 (teach) unnamed partials 29-1031.00 L174 322 (develop curriculum materials) and 21-1014.00 L116r2 18486.",
+   "fix": "Name them or say more exist."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11053 (confer) names 8 of 41 partial confer-with-clients rows; the nearest are named, the rest are not.",
+   "fix": "State that the list is not complete."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups verdict: PASS. 0 new rows, 2 amendments, both new; pointers valid.",
+   "fix": "None."
+  }
+ ]
+}

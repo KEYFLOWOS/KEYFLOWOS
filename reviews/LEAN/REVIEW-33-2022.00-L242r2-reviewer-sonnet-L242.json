@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L242",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-2022.00-L242r2.json",
+  "sha256": "e2df5796b1ccaadb9ce86eba273094b069cb3df9d5c714d295e27d94badee536"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d3a4c20d9234829d53b8d371480fb68e0d1a54b23cdcb7c9569983c7d69aece6"
+ },
+ "priorReview": {
+  "file": "REVIEW-33-2022.00-L242-reviewer-sonnet-L242.json",
+  "sha256": "cc7e3748cbc34f78e5ca25c00703c8ed7fb67361140ca46c2237481821276aba",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 of the fire inspectors dossier. Hashes match the coordinator's. By a field-by-field diff against r1 (statuses and ratings unchanged), the changes are sibling lists, counts, rules and the map note. Every sibling row I named in my r1 hold is now in the matching row's differingSiblings by script: 11602 on rows 11102 and 11104; 6976, 11310 and 15263 on 11112; 11201, 11217, 9361, 7978, 21394 and 23935 on 11103; all ten training rows on 21143. Counts moved (11102 to 19, 11112 to 11, 11103 to 24, 21143 to 71) and each list length equals its count. Row 21143's rule states that 71 is exact for its stated pattern or similarity search and that rows worded otherwise may exist, and names the ten closest, so a pattern count is not claimed as proof of no other comparable row. The map note now covers output=embed (presence-renderer.tsx:160-185). lean_check --onet LEAN_OK and lane_check LANE_OK on r2. Followups unchanged, hash d3a4c20d..., verdict stays PASS. Row 21143 count reproduced from scratch: the row's stated training-verb pattern applied to my own build of the 7,968 certified rows (481 payloads, 253 ledgers, head 0391dc39aa) matches exactly 71 rows of a different status (partial), and those 71 task ids are exactly the 71 siblings listed (0 missing, 0 extra); no similarity rows were added for this row.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All four r1 holds are repaired. The r1 minors (journey step Asset Registry vs Staff settings none, Booking locationPlaceId and locationLatLng, pin 23851495b warehouses 1 vs 0) were not asserted as changes and remain minor.",
+   "fix": "None required."
+  }
+ ]
+}
