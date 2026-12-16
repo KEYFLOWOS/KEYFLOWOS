@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L226",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1032.00-L226r2.json",
+  "sha256": "0792b6c3bc7372b43abfef04574a3ad5a1d375b8ab6aac0fd254bca6166af501"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "9228d88dddf18ccad34088b916ef60c210556d921426233dd0f16648843e016a"
+ },
+ "priorReview": {
+  "file": "REVIEW-19-1032.00-L226-reviewer-sonnet-L226.json",
+  "sha256": "458787fde02ca880a6149a87c34bd4c5a49ad961d9b1c1c76241c1a1781ecc99",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "19-1032.00 r2 delta: TIMBER-SALE withdrawn and its points folded into an AGENCY-SALE amendment (checked new: L018, L020, L063, L109 amendments name no timber, stand, load or landowner; it reuses L122 loads, L040 ticket, L063 statement, OQ-ALA-R9 at WORK-LEDGER.json:9260); rows 212 and 210, records, journey, ownedEventsNote updated with no timber_sale. prefix left; rows 197, 216, 196 name every sibling I listed; statuses unchanged (25 rows, 4 partial, 21 missing); wording fixes (tier, Flow, uploads absolute, ttNote); cites re-resolved.",
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-TREE-REGISTER",
+   "verdict": "ACCEPT",
+   "text": "names L172 and L022/L098 as neighbours"
+  },
+  {
+   "id": "FU-ATLAS-AGENCY-SALE amendment",
+   "verdict": "ACCEPT",
+   "text": "new; replaces TIMBER-SALE"
+  },
+  {
+   "id": "FU-ATLAS-FARM-PRODUCTION-RECORD amendment",
+   "verdict": "ACCEPT",
+   "text": "unchanged"
+  },
+  {
+   "id": "FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment",
+   "verdict": "ACCEPT",
+   "text": "unchanged"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck at pin 23851495b: lean_check LEAN_OK, lane_check LANE_OK, hashes match, 444 cites resolve, all r1 holds and trigger minors repaired, revision.changes attributions right. The AGENCY-SALE amendment is new against L018 and its amendments.",
+   "fix": "none"
+  }
+ ]
+}

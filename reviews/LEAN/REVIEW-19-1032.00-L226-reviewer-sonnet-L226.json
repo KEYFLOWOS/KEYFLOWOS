@@ -1,0 +1,86 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L226",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1032.00-L226.json",
+  "sha256": "6dcd9adca6ec36c586939863f8fa9c9bcf2df4f887057e9ce5a19ff47474128b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b02de0fa4ae3b98f7de06a73a808962a60bf1ddd5d32e078b6f7f4245264e82b"
+ },
+ "result": "HOLD",
+ "holdReasons": [
+  "FU-ATLAS-TIMBER-SALE is a duplicate new row: the sale of a landowner's timber with the firm's fee, the landowner's share, the settlement paid to the owner and a statement per sale is the shape already drafted as L018 FU-ATLAS-AGENCY-SALE with its L020 consignment amendment (lean-L020/followups-r2.json), L093 FU-ATLAS-CONSIGNMENT-OUT names the same reverse case, loads with mill ticket are the L122 amendment of FARM-PRODUCTION-RECORD and L040 FU-ATLAS-PRODUCE-INTAKE. The dossier's records[2], row 212, row 210, journey step 4 and ownedEventsNote all point at the new row.",
+  "Certified sibling rows rated partial that are comparable to rows this dossier rates missing are not named with a reason. Row 197 (supervise forestry workers): L070r2 row 21396 'Hire, supervise, and train support workers' (11-9013.00, A085), L001r2 row 651 'Train or supervise other hairstylists' (A017), L082r2 row 21604 'Supervise, train, or mentor junior team members' (A097), L075r3 row 23576 'Supervise and instruct assistants' (A090), L102r2 row 4138 (A117), L021 row 18570 'Plan, schedule or supervise the work of other employees' (A036). Row 216 (advice as a forestry consultant): L045 row 20759 'Recommend treatment and prevention methods for pest problems to clients' (37-2021.00, A060) and L069r2 row 11223 (37-1012.00, A084). Row 196 (plans for management of forest land): L069r2 row 11221 'Confer with managers or landscape architects to develop plans or schedules for landscaping maintenance or improvements' (37-1012.00, A084)."
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Follow-up FU-ATLAS-TIMBER-SALE duplicates the agent-sale and consignment drafts (see holdReasons and followupVerdicts). The author's search terms (timber, forest, landowner, trees, tree register) could not reach FU-ATLAS-AGENCY-SALE, its L020 consignment amendment, FU-ATLAS-CONSIGNMENT-OUT or FU-ATLAS-PRODUCE-INTAKE.",
+   "fix": "Replace the new row with amendments of FU-ATLAS-AGENCY-SALE (a landowner's standing timber sold for the owner: the firm's fee, the owner's share and its payment, the statement) and FU-ATLAS-FARM-PRODUCTION-RECORD (loads against a sale), keep OQ-ALA-R9 as the owner question, and update records[2], rows 210 and 212, the journey and ownedEventsNote to name them; or add a note that shows why none of the three fits."
+  },
+  {
+   "severity": "hold",
+   "text": "Sibling check incomplete for rows 197, 216 and 196 (details in holdReasons); all ledgers named are certified before 1da21c9d7. Ratings stay missing under the rating rule; the defect is that comparable partial siblings are not named with a reason.",
+   "fix": "Widen the sibling search beyond one regex per row and name each hit with the same reason as the others."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "[trigger: discount/refund tier change] approvals row 4 and approvalsNote: 'the Max Approval Tier the business's policy pack sets for it'. The member's Max Approval Tier is a per-member value set on Settings > Team (team/page.tsx:541); the pack sets the escalation tier (commerce-policy-authority.ts:86-90, 112-118).",
+   "fix": "Say 'below the escalation tier the pack sets; each member's Max Approval Tier is set on Settings > Team'."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "[trigger: limit wording] rows 212, 210 and 199 say 'the Free plan allows no warehouse, Flow 3 and KEY Assistant no limit'; values are Free 0, Flow 3, KEY Assistant -1 (plans.ts:357, 405, 453) and the clause reads as one.",
+   "fix": "Write 'Free 0, Flow 3, KEY Assistant no limit'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 207, 206 and 211 say 'no v1 upload is filed against a contact or a booking (or a document)'. I found no contact or booking file upload in apps/web (uploads exist for expense receipts, payment evidence, logo, avatar, KEY chat, CSV imports, a card scan that creates a contact), and the list is written 'include ... not a complete list', so it is true; but 'no' is an absolute a later search could break.",
+   "fix": "Say 'none found by a search of apps/web for file inputs and upload hooks' and name the search."
+  },
+  {
+   "severity": "minor",
+   "text": "The ttNote quotes O*NET's United States wording about complying with environmental and government regulations (task 195, occupation_data.csv:222) and says so; no body is named. Fine; note only that row 195's text repeats 'government regulations' as the O*NET phrase, not a claim about Trinidad and Tobago.",
+   "fix": "none needed"
+  },
+  {
+   "severity": "note",
+   "text": "Independently verified without finding: all 25 tasks (24 Core, 1 Supplemental), Occupational Expert source 08/2026, importances and rows (0 differences, rank text reproduces), 7 listed of 22 software rows with the 15-element count, Hot Technology 8 and In Demand 5 by script, occupation_data.csv:222, no emerging task; 25 rows, 0 covered, 4 partial (212, 206, 211, 210), 21 missing reproduce. Each partial is v1-reachable at the pin: sale as quote, invoice and payments with stock (212); report as a Gmail email and a dated contact note, the document generator rightly not counted for a client report (206); logger as contact, Contractor SOW from the document generator at operations write with settings read, bill, calendar events (211); purchase as a bill or expense naming the landowner (210). The document generator appears only for the Forester-owner (operations write, settings read); the Forest technician has settings none and does not use it. Contracts, Projects, Time tracking, Procurement, Suppliers and Client portal are named as deferred and not counted. ownedEvents booking. and quote. have emitters. Certified siblings checked: 45-1011 L122r2 (rows 23345, 23350, 23351, 23353 cited correctly), 19-1031.03 L128r2 (rows 3687, 3700 missing, same status), 37-1012 L069r2; 19-1031 other codes and 19-4071 are not certified.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-TREE-REGISTER",
+   "verdict": "ACCEPT with minor",
+   "text": "New against WORK-LEDGER.json (0 lines for tree register, arborist, timber, forest, landowner, stumpage; trees whole word 0) and all 379 followups*.json under /home/user/work/lean-L*/ (no other draft is a tree or arborist register). Overlap to name: L172 FU-ATLAS-CLIENT-ASSET-VERIFICATION (a register per client of assets the client owns, with location, condition and visit findings) and L098 FU-ATLAS-ANIMAL-RECORD (a per-item record with history). The note names L128, L070/L122 and L003 as distinct but not these two; add one sentence on why a tree register is not an amendment of L172."
+  },
+  {
+   "id": "FU-ATLAS-TIMBER-SALE",
+   "verdict": "HOLD",
+   "text": "Duplicate new row. The landowner's share, the firm's fee or commission, the settlement paid to the owner and the statement per sale are the shape already drafted as L018 FU-ATLAS-AGENCY-SALE (lean-L018/followups.json: sale for a principal, amount due raised from the client's invoice, commission kept, OQ-ALA-R9 named) with its L020 consignment amendment (lean-L020/followups-r2.json: goods sold for another owner, the venue's agreed share, the settlement paid to the owner); L093 FU-ATLAS-CONSIGNMENT-OUT names the same reverse case; the loads with mill ticket and volume are the L122 amendment of FARM-PRODUCTION-RECORD and the intake ticket of L040 FU-ATLAS-PRODUCE-INTAKE. The author's term search ('timber','forest','landowner','trees') could not find these. Fold the landowner-owned timber case into amendments of FU-ATLAS-AGENCY-SALE and FU-ATLAS-FARM-PRODUCTION-RECORD, or state in the note why a new row is needed. OQ-ALA-R9 (WORK-LEDGER.json:9260, 'Client money (trust accounts) for professional services', open) is the right owner question for the landowner's share, as AGENCY-SALE also uses it; the cite is correct."
+  },
+  {
+   "id": "FU-ATLAS-FARM-PRODUCTION-RECORD amendment",
+   "verdict": "ACCEPT",
+   "text": "New: L070 (rows) and the L122 forestry amendment (stand as a place, log lots, load per truck trip with ticket and destination mill) name no client-owned stand, no cruise of standing timber and no landowner permission (read in full). The term counts it rests on reproduce (timber, woodlot, cruis, hectare, acre: 0)."
+  },
+  {
+   "id": "FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment",
+   "verdict": "ACCEPT",
+   "text": "New: all 23 entries of this id on disk (L031 draft, L035, L098, L177, L178, L180, L181, L192, L199, L205, L213, L219, L221 amendments) hold no tree, arbor, forest or timber word. The replay reproduces by script on industry-templates.ts:286-308: tree trimming, tree service, tree surgeon, tree removal, tree care, tree trimmer, pruning, arborist, forestry, forester and timber score 0 and fall back to Consulting; landscaping reaches Cleaning & Property Maintenance (:192); forestry consultant reaches Consulting through 'consult' (:121)."
+  }
+ ],
+ "checked": "19-1032.00 Foresters: 25 O*NET tasks (24 Core, 1 Supplemental, Occupational Expert 08/2026), 22 software rows and their element, Hot Technology and In Demand counts; the 25-row rating (4 partial 212, 206, 211, 210; 21 missing) with each partial's page and role route verified at the pin; timber sale, report, subcontract and purchase workarounds; the documents.controller.ts:21 operations-write rule for the Forester-owner only; roleAccess for Forester-owner, Forest technician and Office administrator; four approvals; ownedEvents; ttNote on forest, land, wildlife and fire rules for unsourced law; the two new follow-up rows and two amendments against WORK-LEDGER and all followups*.json (consignment, agent sale, produce intake, asset register search); my own sibling scan of 7,270 certified rows.",
+ "notes": [
+  "Hashes verified before review: LEAN-37-3013.00-L226.json 9afcefc2..., LEAN-19-1032.00-L226.json 6dcd9adc..., followups.json b02de0fa... all match the brief. lean_check LEAN_OK on both. lane_check LANE_OK on both (atlas repo pulled to the commit with LC-D62). origin/main fetched: still 23851495b, so no cited path moved.",
+  "Cite resolver run by me on the git archive of 23851495b: 408 path:line cites, 143 unique, all full-path, all files present and in range (0 bad). Read at the pin and found true: quote/invoice/payment/Gmail/convert routes and revenue write, booking create and notes routes and bookings write, expense and bill routes at expenses write, documents.controller.ts:21 (operations write), document-taxonomy rows, business-assets (content write; asset.expiring_soon 30 days before expiry), Staff preset (bookings write, settings/team/ai none, read elsewhere, connect none for every role), 'Only their book' scope, nine approval request types and filing levels, approval.controller.ts:134-135, discount ceiling (<=20% passes; above 20% evaluated against the pack, owner counts as tier 3 or more; check called at quote and invoice create), booking status six values, Booking model has no group/job/parent/series/project line (0), Gmail send takes to, subject, htmlBody only and the composer sends one email per recipient, email editor toolbar has headings, lists, links, alignment, calendar dialog sends title/description/type/times/allDay/timezone/visibility with no contact or staff, Mark done in event-drawer, stock adjustment reasons (six; MANUAL needs a note), InventoryStock.quantity Int, warehouses Free 0 / Flow 3 / KEY Assistant -1, the v1-modules.ts deferred keys and their line ranges, ownedEvents emitters (booking.created :1945, booking.completed :720, quote.created :3462, quote.converted :3862, flow bridge :32 and :76).",
+  "Term searches reproduce exactly as labelled by my own script (term.py logic: apps and packages, .ts/.tsx/.prisma, node_modules and spec/test/e2e paths skipped, no letter or digit before the pattern, matching lines): 3,284 files; arbor 0; tree-work words 0; chainsaw 0; chipper 0; stump 0; rigging 0; bucket truck 0; power line 0; timber 0; prun 21 lines in 9 files; climb 3 in 3; forest 2 in 2; landscap 10 in 8; woodlot, silvicult, stumpage, cruis, hectare, acre, wildlife, reclam 0; harvest 3 in 3; conservation 3 in 3; gis 12 in 4; logging 56 in 37. Onboarding replay reproduces.",
+  "No law, regulator, licence or standard is named without a source; ttNote and licensing are UNVERIFIED and say so; no example names a real person or company; no sentence calls a certified batch in progress or in review (wording is pinned to 1da21c9d7; ledgers A237-A240, batches L222-L225, certified after it, are not in the author's sibling search, accepted as pinned wording but included in my own sibling scan). The LC-D57 engines are not counted anywhere (LC-D62 recheck is separate and was not held on). No Non-PHI or health-data claim in either payload, so the two pin changes (Non-PHI guard, discount/refund tier) do not contradict anything; the discount-tier change was verified in commerce-policy-authority.ts."
+ ]
+}

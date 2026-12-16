@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L226",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-3013.00-L226r2.json",
+  "sha256": "ed07123f06719d4f39de95d94160fac35c11c12f841d411523a2aa3b3da812c4"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "9228d88dddf18ccad34088b916ef60c210556d921426233dd0f16648843e016a"
+ },
+ "priorReview": {
+  "file": "REVIEW-37-3013.00-L226-reviewer-sonnet-L226.json",
+  "sha256": "1a721f731ede25067187974215e9680f126fb59f9f73924754afdcc079a61886",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "37-3013.00 r2 delta: rows 13130, 13118, 13115, 13125, 13112 now name every sibling I listed (L045 7976, L092 3005, L099r2 18538, L095r2 20130, L080r2 11640, L085r2 13298, L065r2 4308, L069r2 11223, L045 20759, L098r2 4195, L070r2 21396, L001r2 651, L082r2 21604, L075r3 23576, L102r2 4138, L021 18570) with the reason, checked by script; statuses unchanged (24 rows, 1 partial, 23 missing); LC-D62 Compliance equipment register note on 13115 read at the pin (owner-only save, one next-service date, context only, row not raised); approvals now say tier 2 / tier 3 for non-owners and Flow wording fixed; cites re-resolved.",
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-TREE-REGISTER",
+   "verdict": "ACCEPT",
+   "text": "names L172 and L022/L098 as neighbours"
+  },
+  {
+   "id": "FU-ATLAS-AGENCY-SALE amendment",
+   "verdict": "ACCEPT",
+   "text": "new; replaces TIMBER-SALE"
+  },
+  {
+   "id": "FU-ATLAS-FARM-PRODUCTION-RECORD amendment",
+   "verdict": "ACCEPT",
+   "text": "unchanged"
+  },
+  {
+   "id": "FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment",
+   "verdict": "ACCEPT",
+   "text": "unchanged"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck at pin 23851495b: lean_check LEAN_OK, lane_check LANE_OK, hashes match, 444 cites resolve, all r1 holds and trigger minors repaired, revision.changes attributions right. 13115 LC-D62 note accurate: the Compliance register saves only by business owner or super admin (reusable-capabilities.controller.ts:94-102, 414-427) and holds one service date per asset.",
+   "fix": "none"
+  }
+ ]
+}
