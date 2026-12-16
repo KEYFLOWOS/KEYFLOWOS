@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2052.00-L067c2.json",
+  "sha256": "fade214ed16f8a1527ff02af2d64511b03264732aa314dac645eec6d8f5ef6a4"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-2052.00-L067r2.json",
+  "sha256": "9784b79bc7116c10648eff990804a8912bb0c907e9f1b3ab1abef1ad778ad784"
+ },
+ "supersedes": "LEAN-13-2052.00-L067c1.json",
+ "result": "PASS",
+ "checked": "Delta check of the c2 against the certified original (not the c1). Hashes of c2 (fade214e...) and the manifest (db0b0717...) verified. Own script: shape and every non-string leaf identical to the original; only string leaves differ; revision r=c2, of/ofSha256 correct, supersedes names the c1 with sha256 d8349b58...; revision.changes reproduce the c2 exactly (the first change covers the Deals and Campaigns clauses, the second the Referrals clause, which is the second of three identical old strings) and equal the full diff. c2 differs from c1 only in productGaps[14], and only in the Referrals clause, now 'with no More entry as of KEYFLOWOS 23851495b2, checked in apps/web/src/lib/nav-config.ts there'. True: nav-config.ts at 23851495b2 (and at the pin 9f09892fa7) has no entry, hub item, buildSections item or moreNav item for Referrals, conversion or refer; the module's routes /app/settings/conversion and /me/refer appear in no nav list. The other Referrals/referral mentions (records, productGaps[7], followUps) make no More claim. lean_check LEAN_OK, lane_check LANE_OK. The C003 hold is resolved; the other 19 reviews stand.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold on the Referrals clause resolved; nothing else changed.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-13-2052.00-C003-reviewer-sonnet.json",
+   "result": "HOLD (c1)"
+  }
+ }
+}

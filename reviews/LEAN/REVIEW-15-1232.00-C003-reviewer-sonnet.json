@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1232.00-L196c1.json",
+  "sha256": "9e4db2c9d1eba9f938eed6369911d405d9a99b94760e658f877b357b73c052eb"
+ },
+ "originalPayload": {
+  "file": "LEAN-15-1232.00-L196r2.json",
+  "sha256": "17186c0ccb7032dc240ba98956bc9cc4a0a66a7a3730028b90d8c2da960077ef"
+ },
+ "result": "PASS",
+ "checked": "Delta check of the c1 against the certified original. Hashes of original and c1 match the manifest (sha256 recomputed). Own script (/tmp/rv3/rv.py): leaf-by-leaf walk apart from the revision field; shape and every non-string leaf (statuses, duty ids, counts, ratings, follow-ups) identical; only string leaves differ; revision of/ofSha256/r=c1 correct and reason matches; every revision.changes entry applied in order to the original string reproduces the c1 string exactly and the set of changed paths equals the actual diff (no extra, no missing change); original's own revision kept. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools. 1 LC-D62c and 0 LC-D61 sentence(s) changed, matching the manifest; every changed sentence concerns product-image upload or More only. More substance checked at 23851495b2 (git show 23851495b2:apps/web/src/lib/nav-config.ts and use-app-layout.ts:218-226 = isItemHiddenByDormantFlag): Events carries growthPack at 23851495b2. Every corrected More sentence says 'as of KEYFLOWOS 23851495b2' with the condition and the cite, and makes no claim about the dossier's own pin. Regex plus read: no product-image upload claim and no unconditional More claim ('reachable today', 'NAV-B-HIDE lands', 'stay reachable') remains; no self-contradiction found. Corrector's diffcheck.py extension checked against the C002 version: the new LC-D61 branch is an added 'or' (attribution kept and D61_NOTE added), and the STRUCTURE, CLAIM_ONLY, GAPS, LC-D62c and plain LC-D61 rules are unchanged, so no check from C001 or C002 is weakened.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only c1 verified; nothing beyond the sentences named changed.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "verifiedAgainst": "KEYFLOWOS 23851495b2 (git show, read only)",
+  "tool": "/tmp/rv3/rv.py"
+ }
+}

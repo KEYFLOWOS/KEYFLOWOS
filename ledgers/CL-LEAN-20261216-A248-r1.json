@@ -1,0 +1,906 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261216-A248-r1",
+  "ledgerSequence": "A248",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-C003",
+  "timestampUtc": "2026-12-16T12:45:46Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D62 part LC-D62c, joined to the LC-D61 product-image pass (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, owner live 2026-12-15; decisions/CL-OWNER-DECISION-20261214-D61-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "C003",
+  "exactIdCount": 20,
+  "exactIdList": [
+    "13-1121.00",
+    "13-1161.00",
+    "13-1199.05",
+    "13-2023.00",
+    "13-2051.00",
+    "13-2052.00",
+    "13-2071.00",
+    "13-2072.00",
+    "15-1232.00",
+    "15-1299.09",
+    "15-2051.01",
+    "17-1011.00",
+    "17-2199.03",
+    "17-3022.00",
+    "19-1023.00",
+    "19-1031.03",
+    "21-1011.00",
+    "21-1012.00",
+    "21-1013.00",
+    "21-1014.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1121.00",
+      "title": "Meeting, Convention, and Event Planners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-13-1121.00-L071c1.json",
+        "sha256": "f08ec9f4ef35c2833f9b1c0c6c79b7504891462e08503b001642aea27da37e2d",
+        "bytes": 51705,
+        "driveFileId": "1zoqZ8umeTFwZxbMjO_-AgH6MppahhybD",
+        "receiptFile": "LEAN-13-1121.00-L071c1-receipt.json",
+        "receiptSha256": "af50271d4deaa6aa231d2fa0a5b4e30ad63e3e6aa3e797891215005ab9254830",
+        "receiptDriveFileId": "1Axl8pCVbUp27jcH5O933CRh1hArLdKnN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1121.00-C003-reviewer-sonnet.json",
+        "sha256": "065dc6a3b20e19c9c077956eb3e2b952ae18e945a1716270c9657d15418f74da",
+        "branchPath": "reviews/LEAN/REVIEW-13-1121.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1neV5l_dwgEtSHIiRgqUNHY1x4GR6vDKF",
+        "receiptSha256": "9c7761181be02b8dedda2d7cf2ff8c9408110656b37a823eb2b3ecc8c9f8ee6a",
+        "receiptDriveFileId": "1tgV2wdqJ5q0HV-0kBBJ8iw426JSNJL4L",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A086-r1.json",
+        "payloadSha256": "f5f57ac45af7cf165502751c5157b184b77605ec8bc3cbf7a58609dec59b91ee",
+        "reason": "LC-D62c wording correction (owner 2026-12-15) and LC-D61"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-13-1121.00-L071r2.json (sha256 f5f57ac45af7cf165502751c5157b184b77605ec8bc3cbf7a58609dec59b91ee, certified by CL-LEAN-20261212-A086-r1.json), under LC-D61 and LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L071 and batch 'L071r2' and carries revision r 'c1' with of and ofSha256 naming the original and 9 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61 and the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "13-1161.00",
+      "title": "Market Research Analysts and Marketing Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-13-1161.00-L094c1.json",
+        "sha256": "887106ffdb462672f74afafd1e26fc1e5c952046f51cc4fbb76b6b4d01392181",
+        "bytes": 48657,
+        "driveFileId": "14m-qsFF0Rm-xA1pqyRsX0ST_bHaB-h5-",
+        "receiptFile": "LEAN-13-1161.00-L094c1-receipt.json",
+        "receiptSha256": "96b45e760274c2708577948761ee19a26346be7f1152de508a59cacf75ad74fc",
+        "receiptDriveFileId": "1GTRxBw6wxyun7rVRnjZ_3GPg4w7SW5XA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1161.00-C003-reviewer-sonnet.json",
+        "sha256": "48150e3428608bf1c543abc92d1fc5b77b1c08540ad6fbbe86e61e3c4fea3cc5",
+        "branchPath": "reviews/LEAN/REVIEW-13-1161.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1n3eslS9zsNkGo83RlBQbGO4ktuAsvdfA",
+        "receiptSha256": "88df79270f5706c70d0e5f445f88c0878469498f5d73f92fb1fd8c04ee4b0746",
+        "receiptDriveFileId": "1qBsV8DbCPuPT_gYXutXNy58x-Qmb7u-W",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A109-r1.json",
+        "payloadSha256": "642b31e8f7b9708061cff800c54214191d84b8ad0bc728daeb3fc79c2ba9ae32",
+        "reason": "LC-D62c wording correction (owner 2026-12-15)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-13-1161.00-L094r2.json (sha256 642b31e8f7b9708061cff800c54214191d84b8ad0bc728daeb3fc79c2ba9ae32, certified by CL-LEAN-20261212-A109-r1.json), under LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L094 and batch 'L094r2' and carries revision r 'c1' with of and ofSha256 naming the original and 4 change entries, recorded as found. Only sentences changed (the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "13-1199.05",
+      "title": "Sustainability Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-13-1199.05-L185c1.json",
+        "sha256": "ee4f6c69d68028469d82755f2042a8cc9ea631bb72c9ee40f735b301941d0388",
+        "bytes": 75490,
+        "driveFileId": "11HfYCDn4Q2E2_K1nsBFrirHTkzC_7w-R",
+        "receiptFile": "LEAN-13-1199.05-L185c1-receipt.json",
+        "receiptSha256": "e3d78dd42b61ddec1f31cbb04438beb48d4d5502eeee06c9655cf35c8d6965aa",
+        "receiptDriveFileId": "1eUyrGnuEZDv5fh8gpUhy4ryjkObYdK2X"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1199.05-C003-reviewer-sonnet.json",
+        "sha256": "f3bf6ddb740415a7e6269dd4b5198815503d4f8d574879531d008171e5e53a2f",
+        "branchPath": "reviews/LEAN/REVIEW-13-1199.05-C003-reviewer-sonnet.json",
+        "driveFileId": "1vWP_APFhFRnFo_WFUWnVGWwV_sV5Vj8R",
+        "receiptSha256": "a2564787834c776221b69ef01cf9e585234c0c4725d2a98c488178fab882d446",
+        "receiptDriveFileId": "1fblKeU4fvzT3LXJUih2WWiWtlgUwPiPi",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261214-A199-r1.json",
+        "payloadSha256": "d76c630cfe35c9134136e5f71d4bbc667828b0fc164bdec7c31a3cafe0877e96",
+        "reason": "LC-D62c wording correction (owner 2026-12-15)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-13-1199.05-L185r2.json (sha256 d76c630cfe35c9134136e5f71d4bbc667828b0fc164bdec7c31a3cafe0877e96, certified by CL-LEAN-20261214-A199-r1.json), under LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L185 and batch 'L185r2' and carries revision r 'c1' with of and ofSha256 naming the original and 3 change entries, recorded as found. Only sentences changed (the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "13-2023.00",
+      "title": "Appraisers and Assessors of Real Estate",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-13-2023.00-L085c1.json",
+        "sha256": "a92fc19b22583d33dcd8aedf70371fb8a7d6e253ab09b5dd6df19d74f78cab2b",
+        "bytes": 56142,
+        "driveFileId": "125MkZ2ZdZWWyOxS4hf2XJfIwRQc4Tv2f",
+        "receiptFile": "LEAN-13-2023.00-L085c1-receipt.json",
+        "receiptSha256": "081df72e4cfab80e737d01f2fedeb95492e31f9f0bcd9f1c3af4ee86f03d0706",
+        "receiptDriveFileId": "19y-VLTvnSbdNycICRlGpaz_yzYtJCZ8X"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2023.00-C003-reviewer-sonnet.json",
+        "sha256": "db252a6ac3cae49e9c96e38de104008f826b0e135af20c5074f5543c2fe76282",
+        "branchPath": "reviews/LEAN/REVIEW-13-2023.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1hEoLE9XXSMVBNUPDfqPK7UhTQkUakyzF",
+        "receiptSha256": "db67bae8647991204829f5819ea4ac55ae519883af506033610a341a8bbbf0f0",
+        "receiptDriveFileId": "10gWUQmUNR7sheUWIcEW9Gs_KSJLjatd9",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A100-r1.json",
+        "payloadSha256": "df1ac567dac3207069862b4148537b93688f77c5df92a5e4c2ac543aa88b2046",
+        "reason": "LC-D61 product-image wording correction (owner 2026-12-14)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-13-2023.00-L085r2.json (sha256 df1ac567dac3207069862b4148537b93688f77c5df92a5e4c2ac543aa88b2046, certified by CL-LEAN-20261212-A100-r1.json), under LC-D61 (decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L085 and batch 'L085r2' and carries revision r 'c1' with of and ofSha256 naming the original and 5 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "13-2051.00",
+      "title": "Financial and Investment Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-13-2051.00-L082c1.json",
+        "sha256": "e970ffe2883fd98d39e7f00fe417ffb739bbca23dce44b5a6441585f2058c9a3",
+        "bytes": 39867,
+        "driveFileId": "1vCErLGuw7Ondt1jduJyxbcnScwTIB4qz",
+        "receiptFile": "LEAN-13-2051.00-L082c1-receipt.json",
+        "receiptSha256": "bc2bd39b87145fa0a39cef17b41ece1950f2bb2949d2155df2a81c4cbc264c10",
+        "receiptDriveFileId": "1vWsFEO2Ulldz9vjj_Xkurf3xLL9H6p5I"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2051.00-C003-reviewer-sonnet.json",
+        "sha256": "d085ed8cc2845910ddcec9f50e3d5d9e4a21243a19269cdc6338837c94f62902",
+        "branchPath": "reviews/LEAN/REVIEW-13-2051.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1olQWXJjDnyDdT58kaNiCnRbii6WY-x6o",
+        "receiptSha256": "57710cb2f3a2720526217145f165744dd5d960d1eb668348a58c4c4e15eb5b88",
+        "receiptDriveFileId": "1r417b0ZpgrQB2wmjuuGy3aO_rrihupwW",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A097-r1.json",
+        "payloadSha256": "d65e7d380a709ed0281ae1f6ad9b38df40766134c542077cb4d3d42f389c2cc7",
+        "reason": "LC-D62c wording correction (owner 2026-12-15)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-13-2051.00-L082r2.json (sha256 d65e7d380a709ed0281ae1f6ad9b38df40766134c542077cb4d3d42f389c2cc7, certified by CL-LEAN-20261212-A097-r1.json), under LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L082 and batch 'L082r2' and carries revision r 'c1' with of and ofSha256 naming the original and 1 change entry, recorded as found. Only sentences changed (the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "13-2052.00",
+      "title": "Personal Financial Advisors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-13-2052.00-L067c2.json",
+        "sha256": "fade214ed16f8a1527ff02af2d64511b03264732aa314dac645eec6d8f5ef6a4",
+        "bytes": 56531,
+        "driveFileId": "1fEGmVhj1gmQW76WHR8NYvxF1m1UvcR6m",
+        "receiptFile": "LEAN-13-2052.00-L067c2-receipt.json",
+        "receiptSha256": "65c80d0adc5dad62127f7210ffd84bf8fa4e7d67e03e3e863f280711e9f9704d",
+        "receiptDriveFileId": "1Nu4suQOuXNlpCAplcMS-Rv50vkzObwOX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2052.00-C003c2-reviewer-sonnet.json",
+        "sha256": "e4ca09b9dfec0263d32254878df9b8d811108ae78ca11aac45f0bdfbca7bbed5",
+        "branchPath": "reviews/LEAN/REVIEW-13-2052.00-C003c2-reviewer-sonnet.json",
+        "driveFileId": "1jhEeyIokB_4K_sJklwAWq9Vwst-MRfJk",
+        "receiptSha256": "5eab33af6da569cce9b29c804e4f5914367787d70de1f77457feca7deff36f6f",
+        "receiptDriveFileId": "10dMLQ2GX6-rtckJCUD9c3pjZidAR4_dX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A082-r1.json",
+        "payloadSha256": "9784b79bc7116c10648eff990804a8912bb0c907e9f1b3ab1abef1ad778ad784",
+        "reason": "LC-D62c wording correction (owner 2026-12-15) and LC-D61"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-13-2052.00-L067r2.json (sha256 9784b79bc7116c10648eff990804a8912bb0c907e9f1b3ab1abef1ad778ad784, certified by CL-LEAN-20261212-A082-r1.json), under LC-D61 and LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L067 and batch 'L067r2' and carries revision r 'c2' with of and ofSha256 naming the original and 9 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61 and the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. A c1 was written first and its C003 review held it: a Referrals clause implied a flagged More entry; the c2 says Referrals has no More entry as of KEYFLOWOS 23851495b2. The c2 review (a delta check against the certified original) names the c1 it supersedes. The c1 payload and its review were neither uploaded nor certified. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c2 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Hold on the Referrals clause resolved; nothing else changed."
+        ]
+      }
+    },
+    {
+      "id": "13-2071.00",
+      "title": "Credit Counselors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-13-2071.00-L098c1.json",
+        "sha256": "11511ac5d1b40603bd9e176b56af22012b2fb9b7400976bf76ea0f0ab1232f0f",
+        "bytes": 62617,
+        "driveFileId": "1piWjGh2NChA4q4zpue9naljWVcoBTQMM",
+        "receiptFile": "LEAN-13-2071.00-L098c1-receipt.json",
+        "receiptSha256": "cc7fd00c138b3ed62ef47bf99c224728c22b40653154231ef140ac11c9a937a7",
+        "receiptDriveFileId": "1XTwMLDBbyC_DOijeavJuy9VTM3SQwPSr"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2071.00-C003-reviewer-sonnet.json",
+        "sha256": "ae7201091c628dca362faba62f83db179dfc995e76de2b40e170b17fc9b50042",
+        "branchPath": "reviews/LEAN/REVIEW-13-2071.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1opLIx7EuaiFGpv0BG7w8EhDzzrdA5h6C",
+        "receiptSha256": "11441da202b899ec55dd75c71eb0369c4f9fb079a9867ee6387e790e88bc58ce",
+        "receiptDriveFileId": "16M_DWMYUG4lPbCaTqfIuH4m1rtziS2Fx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A113-r1.json",
+        "payloadSha256": "37ab46dbae32f2ffd362d2aa122dc9379f0cb0a0cd1f1b652d641dc58904dbe7",
+        "reason": "LC-D62c wording correction (owner 2026-12-15) and LC-D61"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-13-2071.00-L098.json (sha256 37ab46dbae32f2ffd362d2aa122dc9379f0cb0a0cd1f1b652d641dc58904dbe7, certified by CL-LEAN-20261212-A113-r1.json), under LC-D61 and LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L098 and batch 'L098' and carries revision r 'c1' with of and ofSha256 naming the original and 8 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61 and the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "13-2072.00",
+      "title": "Loan Officers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-13-2072.00-L053c1.json",
+        "sha256": "c78246b940e46d46b67026443a2c0fd0ea7129a79e6718991b45bf03d229cb5a",
+        "bytes": 34248,
+        "driveFileId": "14RJ03mXcEbsPU7dMetyGo1viBfitVCfP",
+        "receiptFile": "LEAN-13-2072.00-L053c1-receipt.json",
+        "receiptSha256": "878833f930b36d07b8f17a15ca02f9ed344628306e65cd8b8c7b2f92cc192ede",
+        "receiptDriveFileId": "1Kg3bp_Z-9FXKYGRgleaDAQmPgzG_kDVR"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2072.00-C003-reviewer-sonnet.json",
+        "sha256": "fe5c3db10b74243258b57ed84b139336c1dc2a79eb294112c57a82cf2bb7de36",
+        "branchPath": "reviews/LEAN/REVIEW-13-2072.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1JsR8MKBqFBlU_sUWjdt4xdv6hJdJ177V",
+        "receiptSha256": "4c027160074a19e9c395a506200ceb761aef8b6f7f7f84113e4614fb6e2a9ef0",
+        "receiptDriveFileId": "1na4yFMIWfXwAvGNfjAKIWg-yiOxyl9C6",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A068-r1.json",
+        "payloadSha256": "a22b5ac5b60e7443045fe7b7aec21b80bc80a9852d6e0302539a24302d7aea9a",
+        "reason": "LC-D61 product-image wording correction (owner 2026-12-14)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-13-2072.00-L053.json (sha256 a22b5ac5b60e7443045fe7b7aec21b80bc80a9852d6e0302539a24302d7aea9a, certified by CL-LEAN-20261212-A068-r1.json), under LC-D61 (decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L053 and batch 'L053' and carries revision r 'c1' with of and ofSha256 naming the original and 1 change entry, recorded as found. Only sentences changed (product-image upload under LC-D61); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "15-1232.00",
+      "title": "Computer User Support Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-15-1232.00-L196c1.json",
+        "sha256": "9e4db2c9d1eba9f938eed6369911d405d9a99b94760e658f877b357b73c052eb",
+        "bytes": 71962,
+        "driveFileId": "1nXGKNmqstUzL44fnlHgZEUSJLFdGx21n",
+        "receiptFile": "LEAN-15-1232.00-L196c1-receipt.json",
+        "receiptSha256": "5806a381cb1b30f9f287b6667bf6ab252fea1ca82a14ec8da0896751af9d0dff",
+        "receiptDriveFileId": "1Dy49Cecl_FDDbUix7zSffb2ryz1l4TSI"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1232.00-C003-reviewer-sonnet.json",
+        "sha256": "c25078845db958bb4a666a08fbd1e7b0c9637ebacb2dc50e43ca2c9c63fb7430",
+        "branchPath": "reviews/LEAN/REVIEW-15-1232.00-C003-reviewer-sonnet.json",
+        "driveFileId": "10KT_ZVY_rPEIJG9-o5zFGzGczOvStbGh",
+        "receiptSha256": "aa61c2759bc39dfcba895fe77b2a4a1aa12e2a9f77f7c0f67148cff161f9c6fe",
+        "receiptDriveFileId": "1AUAmcdMCM1gheRE7eEfSWh1-slY5SD9e",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261214-A211-r1.json",
+        "payloadSha256": "17186c0ccb7032dc240ba98956bc9cc4a0a66a7a3730028b90d8c2da960077ef",
+        "reason": "LC-D62c wording correction (owner 2026-12-15)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-15-1232.00-L196r2.json (sha256 17186c0ccb7032dc240ba98956bc9cc4a0a66a7a3730028b90d8c2da960077ef, certified by CL-LEAN-20261214-A211-r1.json), under LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L196 and batch 'L196r2' and carries revision r 'c1' with of and ofSha256 naming the original and 1 change entry, recorded as found. Only sentences changed (the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "15-1299.09",
+      "title": "Information Technology Project Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-15-1299.09-L058c1.json",
+        "sha256": "44fab0c13c18001da0948924e8473e937d09999d61bc12e4ea8617ef6a6af76a",
+        "bytes": 43744,
+        "driveFileId": "1APxAqjb434fKGiV_qW7jx3U1IkpStdvY",
+        "receiptFile": "LEAN-15-1299.09-L058c1-receipt.json",
+        "receiptSha256": "41b0491b2b2f622002d2d5a3e0e15640c1d13f320906913800ed0e2570cbf473",
+        "receiptDriveFileId": "1IVp0cgMw1rVR5IhmYnReKM-rnbYZhNcg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1299.09-C003-reviewer-sonnet.json",
+        "sha256": "e09cad8fb16936f8178b24433e7c823998f290427619430f84a743699d213492",
+        "branchPath": "reviews/LEAN/REVIEW-15-1299.09-C003-reviewer-sonnet.json",
+        "driveFileId": "1MSFaVeE8osbqdxDcMNjORaKvKZu2u1sR",
+        "receiptSha256": "901123d1ad884a26d5e13881efeead017a056bbd814735b2d7ad2ae9e15f80d0",
+        "receiptDriveFileId": "1bllfyQFx0laMGkvxxCtcXBq9NUpI2fGd",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A073-r1.json",
+        "payloadSha256": "56cb87ea39df07c3301c8a4d4620ebc0a13016a3c8d2bf6bb573e23f69244ff1",
+        "reason": "LC-D61 product-image wording correction (owner 2026-12-14)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-15-1299.09-L058r2.json (sha256 56cb87ea39df07c3301c8a4d4620ebc0a13016a3c8d2bf6bb573e23f69244ff1, certified by CL-LEAN-20261212-A073-r1.json), under LC-D61 (decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L058 and batch 'L058' and carries revision r 'c1' with of and ofSha256 naming the original and 1 change entry, recorded as found. Only sentences changed (product-image upload under LC-D61); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "15-2051.01",
+      "title": "Business Intelligence Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-15-2051.01-L198c1.json",
+        "sha256": "d050f80ab841ad39179947fa683827786e9e9c9428cc7b9c2cbb00931c7cd8ef",
+        "bytes": 72872,
+        "driveFileId": "12CmEvDVoG-2A-0JjaPZo8VN5mazyffiH",
+        "receiptFile": "LEAN-15-2051.01-L198c1-receipt.json",
+        "receiptSha256": "109c815f6e8fd80169e99f98114d9d1a8d8270bb2185734558c90c7be9e367d5",
+        "receiptDriveFileId": "1J6qmu-mvZBP2IDkibqz9MBXRbNLyTOFT"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-2051.01-C003-reviewer-sonnet.json",
+        "sha256": "a0c1a597fea83e28688fe72dcf8d78d8aa5faa779128d182ea9328427c5f2dcf",
+        "branchPath": "reviews/LEAN/REVIEW-15-2051.01-C003-reviewer-sonnet.json",
+        "driveFileId": "1BrSflev_ZNIcJyc_qDHeP55dpHDMRhO2",
+        "receiptSha256": "e040a3c59eeee4f71ffba43c9a6121b2eddeee024c223ead4f7a2c6b30e82fb9",
+        "receiptDriveFileId": "1Cf-i2MhO5YXUwaBKZaEioWmC20sjhfcx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261214-A213-r1.json",
+        "payloadSha256": "f8cbd5820a768027d0fae8247a7ebb05a5a52d466fb7826a59bbc9387c7b27e2",
+        "reason": "LC-D62c wording correction (owner 2026-12-15)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-15-2051.01-L198r2.json (sha256 f8cbd5820a768027d0fae8247a7ebb05a5a52d466fb7826a59bbc9387c7b27e2, certified by CL-LEAN-20261214-A213-r1.json), under LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L198 and batch 'L198r2' and carries revision r 'c1' with of and ofSha256 naming the original and 1 change entry, recorded as found. Only sentences changed (the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "17-1011.00",
+      "title": "Architects, Except Landscape and Naval",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-17-1011.00-L112c1.json",
+        "sha256": "215a51b954e750adb6695b17d0eb0da08a206e5367b2890584516b62d8aaa1c8",
+        "bytes": 84985,
+        "driveFileId": "1fjDhuMR7piNSgDmA2gv5qC9KZXRQdPu4",
+        "receiptFile": "LEAN-17-1011.00-L112c1-receipt.json",
+        "receiptSha256": "9da7916ca69cdbfa6d85210338b11e0a39c2433701388a334d6e0649e927f2ae",
+        "receiptDriveFileId": "1jRqVofsM1WC9-QGqNz1tIzPmvb6pcaLG"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-1011.00-C003-reviewer-sonnet.json",
+        "sha256": "1ad1626c4f50fc24cc7ec3abb536465824a22e96970ac4b81d127bcefad1ca65",
+        "branchPath": "reviews/LEAN/REVIEW-17-1011.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1cmQQHAH09bhTiigVLkkPgx90k_m_VtGI",
+        "receiptSha256": "8e01bccce5c3db02b1493896b4551355972b1af3aa9bcf831d62eb78ab0a65af",
+        "receiptDriveFileId": "1tT-PrEEyRtFevHNtAj2z6jdeVPkETtfj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A127-r1.json",
+        "payloadSha256": "48c1b3c86a3a40c8f416208bd398495b123f691a16c977290c2dc455bd081166",
+        "reason": "LC-D62c wording correction (owner 2026-12-15) and LC-D61"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-17-1011.00-L112.json (sha256 48c1b3c86a3a40c8f416208bd398495b123f691a16c977290c2dc455bd081166, certified by CL-LEAN-20261212-A127-r1.json), under LC-D61 and LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L112 and batch 'L112' and carries revision r 'c1' with of and ofSha256 naming the original and 17 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61 and the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "17-2199.03",
+      "title": "Energy Engineers, Except Wind and Solar",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2199.03-L174c1.json",
+        "sha256": "b223e28dda09af6f552cd5da7f6be76cdb4973ee2e66da098e83d1d8d585c4b5",
+        "bytes": 91046,
+        "driveFileId": "19hIAhchKjtmwhXBYwl_x3j2TAt101AvC",
+        "receiptFile": "LEAN-17-2199.03-L174c1-receipt.json",
+        "receiptSha256": "985f24a592a347ceddbc5634b636660521df05a8c6201f284803214564df634d",
+        "receiptDriveFileId": "1hHX-WuZnfehxSt2Tn7rQEZC6QAKSFlDX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2199.03-C003-reviewer-sonnet.json",
+        "sha256": "abf97aa51302fe25fdac2728ba266638f9d02884c572847d35c2fa0ee4356cfc",
+        "branchPath": "reviews/LEAN/REVIEW-17-2199.03-C003-reviewer-sonnet.json",
+        "driveFileId": "1Ni3_0kkiWIXRmqh_pKx8LJSJOU9NSp3j",
+        "receiptSha256": "629e10741ead3dbe7481c0c29375942fb8cd2c26fe16b290721265a29aa33828",
+        "receiptDriveFileId": "1SgIYh0MMiWtIXAA1Qw3bxkq8RZFHmqCr",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261214-A189-r1.json",
+        "payloadSha256": "6c5313366244ca0c8f18ce5aea0763bec8e225763fc863f16ae30385e808e222",
+        "reason": "LC-D62c wording correction (owner 2026-12-15) and LC-D61"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-17-2199.03-L174r2.json (sha256 6c5313366244ca0c8f18ce5aea0763bec8e225763fc863f16ae30385e808e222, certified by CL-LEAN-20261214-A189-r1.json), under LC-D61 and LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier C, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L174 and batch 'L174' and carries revision r 'c1' with of and ofSha256 naming the original and 12 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61 and the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "17-3022.00",
+      "title": "Civil Engineering Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-17-3022.00-L170c1.json",
+        "sha256": "b8360f2dfb36ba02e2c295b6c31d208c675d622a00cd0f9c487906440dc9de6e",
+        "bytes": 67272,
+        "driveFileId": "1Wcs7RsIt9YM_y4iI4n2JQ1mBPbN_Iu2i",
+        "receiptFile": "LEAN-17-3022.00-L170c1-receipt.json",
+        "receiptSha256": "9a6ade18a84e6a359f20cf2c695542edd254e4dfab55423fb0770093b37db1b3",
+        "receiptDriveFileId": "1V0UGzaQhIxNTKfAF5j05n6uxZea0nH4R"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-3022.00-C003-reviewer-sonnet.json",
+        "sha256": "ac99ec99c94c4774b5800e852e9097192a17ce59f2cd763971542968ee02d2aa",
+        "branchPath": "reviews/LEAN/REVIEW-17-3022.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1l-Qwa0APM9uiLO4fLNWDHR29pWBF1RyV",
+        "receiptSha256": "225f7632e9f199637ffb79447787451125b985b4a46f1dc5b8f47a22148a184a",
+        "receiptDriveFileId": "1JeOIpWpWrE7P0GsufFmlI8RZVZUAJYXl",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A185-r1.json",
+        "payloadSha256": "9fdbb1d21bfba3b15cbc313df79699dee27ee8d4bedebea725ce7aab3eef6086",
+        "reason": "LC-D62c wording correction (owner 2026-12-15) and LC-D61"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-17-3022.00-L170r2.json (sha256 9fdbb1d21bfba3b15cbc313df79699dee27ee8d4bedebea725ce7aab3eef6086, certified by CL-LEAN-20261212-A185-r1.json), under LC-D61 and LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L170 and batch 'L170' and carries revision r 'c1' with of and ofSha256 naming the original and 6 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61 and the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "19-1023.00",
+      "title": "Zoologists and Wildlife Biologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-19-1023.00-L167c1.json",
+        "sha256": "c3ff7b85948c354323bc5e7994b4f6bfc15549faeddc7289dba8e5f93d4e5367",
+        "bytes": 77542,
+        "driveFileId": "1HKihNf8iXwQIRIj-xh3OCk-7RgPzYIbj",
+        "receiptFile": "LEAN-19-1023.00-L167c1-receipt.json",
+        "receiptSha256": "9b953dd2ca07d1371b43033ea5fe28f2c21f66d90a963894456975a8d304e784",
+        "receiptDriveFileId": "1R47D1CFRQe0HKFCzKgVlmx6qNTBgjcvc"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-1023.00-C003-reviewer-sonnet.json",
+        "sha256": "a70a766b72af6003653f8957fcdcb2fe3e15492525ce78371079c26c6cdb139b",
+        "branchPath": "reviews/LEAN/REVIEW-19-1023.00-C003-reviewer-sonnet.json",
+        "driveFileId": "15US6582Th7iM4cEoTd6AQCKnWW7MCrvM",
+        "receiptSha256": "680919555eebd714ad0cfe7c6063ad31d9c931f9d1ec7adb28fa11640fb3f93f",
+        "receiptDriveFileId": "1rX-fFcXFAWq5vB5sF0k30A1i5uDCFpqU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A182-r1.json",
+        "payloadSha256": "8cdbe8c385216d5ff48360c195e1c8c9aa861c3823e2833b34f1b04aceb13e2e",
+        "reason": "LC-D62c wording correction (owner 2026-12-15)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-19-1023.00-L167r2.json (sha256 8cdbe8c385216d5ff48360c195e1c8c9aa861c3823e2833b34f1b04aceb13e2e, certified by CL-LEAN-20261212-A182-r1.json), under LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L167 and batch 'L167r2' and carries revision r 'c1' with of and ofSha256 naming the original and 2 change entries, recorded as found. Only sentences changed (the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "19-1031.03",
+      "title": "Park Naturalists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-19-1031.03-L128c1.json",
+        "sha256": "6f01475c70fcf80a20d4402234d876a7ede8f9407c6be6e5c2a99f9961faf49c",
+        "bytes": 62853,
+        "driveFileId": "1UgD77efGyhuPgm0F6d3sSOjC9VnDoYw2",
+        "receiptFile": "LEAN-19-1031.03-L128c1-receipt.json",
+        "receiptSha256": "1bbbbe7c0372e92ccb56e9c12d02a3c1a947c852210c66e6ba031f119bba6560",
+        "receiptDriveFileId": "1o74FUJrxhxcGM-UheXlfnpaNBAPVl1Ce"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-1031.03-C003-reviewer-sonnet.json",
+        "sha256": "3d5a0722bb989eb55b6807c7a50f158f23775a3e5b5649cee497cd069be4dd0b",
+        "branchPath": "reviews/LEAN/REVIEW-19-1031.03-C003-reviewer-sonnet.json",
+        "driveFileId": "1eUPsRZPiBMrE5L1nlVP6NxXUcPnJ2nfC",
+        "receiptSha256": "e003f4df03976d52db96621b596bb2d4eb0c54ebf24827da59bcb10729c37159",
+        "receiptDriveFileId": "1RtMhXnLB9nXFjvj807tbbbWKDSYrBW07",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A143-r1.json",
+        "payloadSha256": "fd5fda53f894eb9772ced347f42eb0ccc9959f14b20a87f948b725885b365990",
+        "reason": "LC-D62c wording correction (owner 2026-12-15)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-19-1031.03-L128r2.json (sha256 fd5fda53f894eb9772ced347f42eb0ccc9959f14b20a87f948b725885b365990, certified by CL-LEAN-20261212-A143-r1.json), under LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L128r2 and batch 'L128r2' and carries revision r 'c1' with of and ofSha256 naming the original and 1 change entry, recorded as found. Only sentences changed (the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "21-1011.00",
+      "title": "Substance Abuse and Behavioral Disorder Counselors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-1011.00-L194c1.json",
+        "sha256": "a9e81390cb4d41b2ec14cc2e15571d59d97acefc9a2180eba6711bd19591ea15",
+        "bytes": 124128,
+        "driveFileId": "10HeP21w0vbbGlGMSQDyRsMMeXtZ-4PT3",
+        "receiptFile": "LEAN-21-1011.00-L194c1-receipt.json",
+        "receiptSha256": "8d47af19eb3d6049cb2ac3f37b56f1c4a59e5314bb6be005c26ca66f700bb4b6",
+        "receiptDriveFileId": "1_FqIjA53YUgNrKImEQeEcduQbvqSI-JD"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1011.00-C003-reviewer-sonnet.json",
+        "sha256": "354291b7a3cbcba2959f4642fba68ef0c197321ea58184b0f8a220346bbe58bd",
+        "branchPath": "reviews/LEAN/REVIEW-21-1011.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1SFNNl1VG5P_28L3du5olmQtWsu2GPuPu",
+        "receiptSha256": "385df6f841b9608bf11ed846cc5cd8a57dfdadb0ac385561c638cf4245819d75",
+        "receiptDriveFileId": "14N6pD0KWAIfLenhBdG8EuK-xkKz9f-tR",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261214-A210-r1.json",
+        "payloadSha256": "b2ac8b732316a4f4977f7c988374ce19df0dcc032094c085bad8435383edb517",
+        "reason": "LC-D62c wording correction (owner 2026-12-15)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-21-1011.00-L194r3.json (sha256 b2ac8b732316a4f4977f7c988374ce19df0dcc032094c085bad8435383edb517, certified by CL-LEAN-20261214-A210-r1.json), under LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L194r2 and batch 'L194r3' and carries revision r 'c1' with of and ofSha256 naming the original and 4 change entries, recorded as found. Only sentences changed (the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "21-1012.00",
+      "title": "Educational, Guidance, and Career Counselors and Advisors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-1012.00-L179c1.json",
+        "sha256": "5761834286a3a1ba42e58e54cb32adbcefe063a652e6b9d2e5e618303099c35d",
+        "bytes": 104019,
+        "driveFileId": "1u_x5j0qBeCnR5lUCXmWk7fMu1wNuejnX",
+        "receiptFile": "LEAN-21-1012.00-L179c1-receipt.json",
+        "receiptSha256": "1bc1496c90db7ab43f5f68d4ea1edf6c0bab403c47035376b1124165a9c3269c",
+        "receiptDriveFileId": "1OJVI2bsaVW1aMyVo9v45TK44sDgPWErM"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1012.00-C003-reviewer-sonnet.json",
+        "sha256": "fe714ad510e8e94a1b7a0cce5b9a2c4bc4cb7cc17397cfabf50ef30f1a668364",
+        "branchPath": "reviews/LEAN/REVIEW-21-1012.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1B4PJacrlb8jH0LvPS2_8ASWH6lKCNvJK",
+        "receiptSha256": "4eb0d40b56034b0afc00c0ed49935ede49873b84d047b62667812f83415b4236",
+        "receiptDriveFileId": "1v6SYdoh9sS6JdCksLqKCaB8yyNU1xYPI",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261214-A194-r1.json",
+        "payloadSha256": "cd01d12efab654e2fad0297b0d8b9c69705d4e6816e48cf382678fd565b66cd5",
+        "reason": "LC-D61 product-image wording correction (owner 2026-12-14)"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-21-1012.00-L179r2.json (sha256 cd01d12efab654e2fad0297b0d8b9c69705d4e6816e48cf382678fd565b66cd5, certified by CL-LEAN-20261214-A194-r1.json), under LC-D61 (decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L179r2 and batch 'L179r2' and carries revision r 'c1' with of and ofSha256 naming the original and 2 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "21-1013.00",
+      "title": "Marriage and Family Therapists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-21-1013.00-L104c1.json",
+        "sha256": "9df1eeb763aa3ec2a797ea7c9f2995f3dab1cef6cf3b2782ad59c3a0d7ad34a8",
+        "bytes": 74311,
+        "driveFileId": "1y4_wHRsaL3hqBL3OP47QW58Cl67gqEGJ",
+        "receiptFile": "LEAN-21-1013.00-L104c1-receipt.json",
+        "receiptSha256": "cecfb3c53f1d6edb254830d3e7dd80c188e70d7909b4209d7a0b2f031dc9965e",
+        "receiptDriveFileId": "1OcPQlwbn7qX_zFa1xDl4P6i-73yxPQtw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1013.00-C003-reviewer-sonnet.json",
+        "sha256": "c25524b81f91011a325273273d020c2595652536f8d0d972a694b1fc8bbd8cb3",
+        "branchPath": "reviews/LEAN/REVIEW-21-1013.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1v2414jpodAfO3j9dSzLswd6eDXhsoyhb",
+        "receiptSha256": "c6b0b3a81fea537d2c7f3518669979136c1f2b61baae98e549f6f9cdfeeef0c5",
+        "receiptDriveFileId": "1oiU2xQNJX7ERJ5UcXgPpL-195sVk0nc9",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A119-r1.json",
+        "payloadSha256": "e632ed4882bd3f6d290aa6fe88fb684c0712261d8ebbda049d1dfabf3f2f85ba",
+        "reason": "LC-D62c wording correction (owner 2026-12-15) and LC-D61"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-21-1013.00-L104r2.json (sha256 e632ed4882bd3f6d290aa6fe88fb684c0712261d8ebbda049d1dfabf3f2f85ba, certified by CL-LEAN-20261212-A119-r1.json), under LC-D61 and LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L104 and batch 'L104r2' and carries revision r 'c1' with of and ofSha256 naming the original and 6 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61 and the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    },
+    {
+      "id": "21-1014.00",
+      "title": "Mental Health Counselors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003",
+      "authorBatch": "C003",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-1014.00-L116c1.json",
+        "sha256": "fc79f86deee4dc348efaeb6d4be44717d20ef51b477c80f475721ab5befbebec",
+        "bytes": 109165,
+        "driveFileId": "1Efpq65-WzSjcU_ONHb9RIJimVfFfz9LW",
+        "receiptFile": "LEAN-21-1014.00-L116c1-receipt.json",
+        "receiptSha256": "db9ce04ca1a12384fb0b706bb34fc2c171a1ea805a89d863700543e25666f661",
+        "receiptDriveFileId": "18DVGfdkqdT9TItvIs2vgjKb28bfJncoG"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1014.00-C003-reviewer-sonnet.json",
+        "sha256": "e52fd6d2b5a4fcb3fd1a656771f0f98aaa92389239a12a3843242c81358bc8d1",
+        "branchPath": "reviews/LEAN/REVIEW-21-1014.00-C003-reviewer-sonnet.json",
+        "driveFileId": "1HO-HJItKreAWQlF8BLwKj4JWfLNDgi0p",
+        "receiptSha256": "d71b00d39cdbcbcf526b12ce0722589c43a830c93db70509c2804863799f90ae",
+        "receiptDriveFileId": "1OIMCSWP7aTUfh96ZbXtbt9xe7xgjC1If",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A131-r1.json",
+        "payloadSha256": "2139126ba4b578aa5a620fc42dc439a6b37b68456639816d5dcab3e296318d7e",
+        "reason": "LC-D62c wording correction (owner 2026-12-15) and LC-D61"
+      },
+      "notes": {
+        "summary": "Superseding wording correction of the certified LEAN-21-1014.00-L116r2.json (sha256 2139126ba4b578aa5a620fc42dc439a6b37b68456639816d5dcab3e296318d7e, certified by CL-LEAN-20261212-A131-r1.json), under LC-D61 and LC-D62c (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, decisions/CL-OWNER-DECISION-20261214-D61-r1.json). Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 (authorSession of this entry); the payload keeps its original authorSession author-L116 and batch 'L116r2' and carries revision r 'c1' with of and ofSha256 naming the original and 7 change entries, recorded as found. Only sentences changed (product-image upload under LC-D61 and the 'reachable under More' wording under LC-D62c); no status, count, duty id, rating or follow-up changed. The c1 passed its C003 review first time (a delta check against the certified original); no c2 was needed. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C003 (claude-sonnet-5-5) passed the c1 as a delta check: every non-string leaf identical, only the named sentences changed; lean_check LEAN_OK, lane_check LANE_OK. Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer on the final: Wording-only c1 verified; nothing beyond the sentences named changed."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": null,
+    "status": "no follow-up file: a wording correction changes no follow-up",
+    "notes": [
+      "No follow-up row or amendment is written or changed by C003."
+    ]
+  },
+  "batchNotes": [
+    "SUPERSEDING ledger: correction pilot C003. Each of the 20 entries supersedes the ledger that currently lean-certifies the occupation as replay sees it (its supersedes names that ledger and its payload sha256, cross-checked against the branch after A247: no later superseding ledger exists for any of the 20, none is in A243, A246 or A247). The certified total stays 459; a superseding entry counts once.",
+    "Scope (as the correction manifest CL-CORR-C003-manifest.json, sha256 db0b07174b5dab58094ffd1f0f8723d56b79fdce70c2c7762954a94fe732f045, states it): the 20 occupations 13-1121.00 to 21-1014.00 of the C003 id list, each named in leanCertified by exactly one CL-LEAN ledger on atlas-coordination. The manifest is on Drive (1tE4EDfrt4odihSGDfe4L9rkhkCDD34B7, receipt sha256 e09eb5a08c9377f8957a8e633f428ac5178d3e91b1cfb9ace984829e28d2ec6d, Drive 1-C_LxzFhk1K7PFNC1yZotn5ByiF0F-1p).",
+    "Only sentences changed: the 'reachable under More' wording (LC-D62c) and product-image upload mentions (LC-D61); the manifest counts 72 LC-D62c and 29 LC-D61 sentences. Rules per entry as the finals list them: 4 with LC-D61; 8 with LC-D61 and LC-D62c; 8 with LC-D62c; entries with LC-D61 alone have the supersedes reason 'LC-D61 product-image wording correction (owner 2026-12-14)'. No status, count, duty id, rating or follow-up changed. Every LC-D62c change entry of the finals names KEYFLOWOS 23851495b2 (counted by script); some LC-D61 entries that only remove a product image from an upload list do not name it.",
+    "Finals: c1 for 19 occupations (each passed its C003 review first time); c2 for 13-2052.00, whose c1 was held because a Referrals clause implied a flagged More entry; the c2 says Referrals has no More entry as of 23851495b2. The 13-2052.00 c1 payload and its c1 review were neither uploaded nor certified.",
+    "Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-C003 is the authorSession of every entry; each payload keeps the original author's authorSession and batch, recorded as found. Relevance tiers are taken from each payload (LC-D60), among them 17-2199.03 at tier C. Reviewer reviewer-sonnet-C003 (claude-sonnet-5-5), every final review a PASS delta check against the certified original; recorder recorder-C003 (this session). No session is two of these.",
+    "Where the brief differed from the files, the files were followed: four finals carry the rule LC-D61 alone (13-2023.00, 13-2072.00, 15-1299.09, 21-1012.00), so their supersedes reason does not start with LC-D62c.",
+    "Checks run by the recorder: every input sha256 against C003-finals.json and the manifest; all 41 receipts made by the uploader helper (payloadSha256, payloadBytes, read-back sha256 and Drive id against DRIVE-IDS.json); each supersedes cross-checked against the certifying ledger on the branch; tools/lane_check.py LANE_OK and tools/lean_check.py --onet LEAN_OK on all 20 payloads; tools/check_review.py REVIEW_CHECK_OK on all 20 reviews; tools/atlas_state.py replay dry run with this ledger staged in a scratch copy.",
+    "PRs #615/#616 (LC-D57) are merged; under LC-D62a their engines count only where a v1 page reaches them; C003 changes no rating."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 20,
+    "leanCertifiedNetNew": 0,
+    "leanSuperseded": 20,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 459,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261216-A247-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 459
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
