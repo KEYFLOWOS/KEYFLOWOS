@@ -1,0 +1,111 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T15:11:30Z",
+ "repoMainCommit": "c992361c58c18226f0692a73d6ed20fb95e5a56b",
+ "notes": "Absorbed newly merged origin/main .md file landed via PR #655 (c992361c5, merged 2026-12-16T14:44:21Z): architecture/verification/U05-R1-CROSSWALK.md (DELTA-00081, C08.35/C08-r25) with companion verification of architecture/verification/U05-R1-EVIDENCE-BUNDLE.json and origin/main@c992361c5:apps/server/src/core/ai/model-authorization-policy.ts (confirming LIM-01, LIM-02, D01-AUD-05, and D01-AUD-06 remain [OPEN]); and absorbed two newly dropped KEYFLOWOS R&D Vault files: 08 Agent Handoffs/KEYFLOWOS-Wave4-RD-Checkpoint-20261216.md (DELTA-00082) and 06 Experiments and Benchmarks/KEYFLOWOS-D12-Load-Chaos-Benchmark-20261216.json (DELTA-00083) into C08.36/C08-r25, verifying PR #679 scripts/benchmarks/d12-load-chaos-benchmark.mjs uses fakeNow=1700000000000 and InMemorySagaOutboxStore (isolated in-memory kernel benchmark only, 0 live PG/Redis/prod load) and reconciling live GitHub PR state (PR #655 MERGED, 19 non-Dependabot open PRs incl. #678 CLEAN and #679 UNKNOWN, autoMerge: false) + C06.29 (C06-r36) w/ A259-A260 (lean 469/2211, 287 ledgers, D55 drift 96/42 [OPEN]).",
+ "verifiedCount": 3,
+ "entries": [
+  {
+   "deltaId": "DELTA-00081",
+   "path": "architecture/verification/U05-R1-CROSSWALK.md",
+   "prNumber": 655,
+   "mergeCommit": "c992361c58c18226f0692a73d6ed20fb95e5a56b",
+   "mergedAtUtc": "2026-12-16T14:44:21Z",
+   "format": "md",
+   "sha256": "34b10344d15895f0f37f32f9cad44c29338acee88bb98c51a0258037ce1f0e79",
+   "bytes": 10185,
+   "gitBlobSha1": "31f7a3a3b5f1885ac488a9355728d57feb6807eb",
+   "sections": [
+    "C08.35"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r25",
+   "chapterCited": true,
+   "privacyClean": true,
+   "companionArtifacts": {
+    "architecture/verification/U05-R1-EVIDENCE-BUNDLE.json": {
+     "sha256": "042f10d4e83bcde6195fb4ffcf772c5ba9d1756f3f54acd5c9097e1548b322fe",
+     "bytes": 195872,
+     "gitBlobSha1": "ac0a0bc02d20f4d968d55597196734d418309387",
+     "closureStatus": "OPEN_PENDING_INDEPENDENT_REVIEW",
+     "selfCertificationProhibited": true,
+     "totalCanonicalOperations": 191,
+     "adversarialAcceptancePassed": "42/42",
+     "astMutationPassed": "11/11",
+     "egressMonitorExternalAttempts": 0
+    }
+   },
+   "independentVerification": {
+    "repoMainCommit": "c992361c58c18226f0692a73d6ed20fb95e5a56b",
+    "verifiedSourceBlobsAndLines": [
+     "c992361c5:apps/server/src/core/ai/model-authorization-policy.ts (blob 6c052bf89094) #L308-L339,#L361,#L527-L545,#L862-L908",
+     "c992361c5:apps/server/src/modules/ai/metered-ai-gateway.facade.ts (blob 443c51208bbb)",
+     "c992361c5:apps/server/src/modules/key-cortex/key-cortex-voice.service.ts (blob 7b1d4ea7e53e)"
+    ],
+    "openItemsPreserved": [
+     "LIM-01 (U05, U05-R1, D-03 OPEN pending independent review closure)",
+     "LIM-02 / U05-R1-AUD-04 (full 18-journey live-backend Chromium Playwright pending post-merge)",
+     "D01-AUD-05",
+     "D01-AUD-06"
+    ],
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00082",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-Wave4-RD-Checkpoint-20261216.md",
+   "driveId": "1_5df97BpdNm2ZVQwoaWNIbgyril2SbwA",
+   "format": "md",
+   "sha256": "241ad04aaea71c0e1d2b26f5b3f9cb1b19989a8d51d174acee43020cddb75f5f",
+   "bytes": 4854,
+   "sections": [
+    "C08.36"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r25",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c992361c58c18226f0692a73d6ed20fb95e5a56b",
+    "reconciledDiscrepancies": [
+     "PR #655 listed in Merge Queue #1 subsequently MERGED onto origin/main at 2026-12-16T14:44:21Z (c992361c5)",
+     "Live GitHub API shows PR #678 (cc57e4e96, CLEAN) also open (19 non-Dependabot open PRs + 6 Dependabot = 25 total)",
+     "PRs #661, #670, #672, #677, #679 report autoMergeRequest=null (auto=false) and mergeStateStatus=UNKNOWN with 0 failed checks"
+    ],
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00083",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/KEYFLOWOS-D12-Load-Chaos-Benchmark-20261216.json",
+   "driveId": "1CRAstvimDB4Zh1-8QWrYKL_2Blgu4e2c",
+   "format": "json",
+   "sha256": "f6f1f779e41016e163331a04f4aad3df98a3c1bbee0de25dd8dbf290a823cb66",
+   "bytes": 1850,
+   "sections": [
+    "C08.36"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r25",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "sourcePrNumber": 679,
+    "sourcePrHeadSha": "99d013087bf541fcd4c13b180e7d669e0067370a",
+    "sourcePrMerged": false,
+    "originMainSharedDeterministicAnchors": [
+     "c992361c5:packages/shared/src/deterministic/circuit-breaker.ts#L213,#L292",
+     "c992361c5:packages/shared/src/deterministic/saga-outbox.ts#L344,#L439"
+    ],
+    "benchmarkEnvironment": "In-process @keyflow/shared deterministic kernels using synthetic fakeNow=1700000000000 and InMemorySagaOutboxStore (0 live Postgres, 0 live Redis, 0 HTTP/prod VPS traffic)",
+    "benchmarksAllPassed": true,
+    "d12B1OpsPerSec": 455860,
+    "d12B2ShedCount": 1000,
+    "d12B3MessagesRecovered": 100,
+    "confirmed": true
+   }
+  }
+ ]
+}
