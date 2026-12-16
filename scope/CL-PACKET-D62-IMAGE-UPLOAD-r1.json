@@ -36,7 +36,9 @@
   "photos": "One photo",
   "heic": "Yes, convert them in the browser",
   "variantPhotos": "Not now",
-  "oldImages": "Yes, delete the old file when a photo is replaced or the product deleted"
+  "oldImages": "Yes, delete the old file when a photo is replaced or the product deleted",
+  "deleteWhen": "On permanent delete: archived or trashed products keep their photo until emptied from Trash",
+  "pre1": "Yes: fixing file serving for /objects/* (logos and avatars) is a prerequisite step before image upload is built"
  },
- "next": "packet r2 folds in these answers and the five review minors (state plainly that /objects/* is not served; sharp and file-type pnpm overrides; EXIF stripping acceptance line), then a delta review"
+ "next": "packet r3 folds in deleteWhen and pre1, then a delta review"
 }

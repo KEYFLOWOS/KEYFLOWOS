@@ -33,7 +33,7 @@ class TestLcD62(unittest.TestCase):
         self.assertIn(pk["status"], ("TO_WRITE", "WRITTEN", "REVIEWED"))
         self.assertTrue(any("no product code" in r for r in pk["rules"]))
         if pk["status"] == "REVIEWED":
-            self.assertEqual(set(pk["ownerAnswers"]) - {"time"}, {"photos", "heic", "variantPhotos", "oldImages"})
+            self.assertEqual(set(pk["ownerAnswers"]) - {"time"}, {"photos", "heic", "variantPhotos", "oldImages", "deleteWhen", "pre1"})
 
     def test_more_unconditional_refused(self):
         p = payload(occupationId="13-1041.04", productGapsNote="Projects is deferred by the v1 gate, reachable today under More until NAV-B-HIDE lands.")
