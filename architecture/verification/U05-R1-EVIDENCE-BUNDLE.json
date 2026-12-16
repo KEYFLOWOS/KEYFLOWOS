@@ -1,15 +1,17 @@
 {
   "schemaVersion": "u05-r1-evidence-bundle/v1",
-  "remediationOrder": "KEYFLOW OS — U05-R1 Remediation Order",
+  "remediationOrder": "KEYFLOW OS \u2014 U05-R1 Remediation Order",
   "constitutionalAuthority": "LC-D40a",
   "closureStatus": "OPEN_PENDING_INDEPENDENT_REVIEW",
   "selfCertificationProhibited": true,
-  "generatedAt": "2026-12-15T23:32:37.953Z",
+  "generatedAt": "2026-12-16T00:22:51.231Z",
   "commits": {
     "auditedMergePr644Sha": "fe0e6a6091f3078f68183678168d5bb61c56dd56",
     "rebasedBaseOriginMainSha": "23851495b23ee9383d894429c059ec68ceda42b8",
-    "candidateCodeCommitSha": "af7035c4a2b87adafbfd12c0e7749b0b5feb3033",
-    "branch": "u05-r1/deterministic-first-model-auth"
+    "candidateCodeCommitSha": "ad3c5e5f07773515a1afb67b67683ec6e7e45b5c",
+    "branch": "u05-r1/deterministic-first-model-auth",
+    "priorAuditedBundleCommitSha": "ca62a12393966e02aab4c63e239ee03579fe408e",
+    "priorAuditedCodeCommitSha": "af7035c4a2b87adafbfd12c0e7749b0b5feb3033"
   },
   "artifact_1_operationRegistryAndProviderEgressCensus": {
     "canonicalRegistryFile": "apps/server/src/core/ai/llm-mechanism-registry.ts",
@@ -4972,9 +4974,9 @@
   ],
   "artifact_4_adversarialAcceptanceResults": {
     "suiteFile": "apps/server/src/modules/ai/u05-r1-adversarial-acceptance.spec.ts",
-    "candidateCodeCommitSha": "af7035c4a2b87adafbfd12c0e7749b0b5feb3033",
-    "totalTests": 37,
-    "passed": 37,
+    "candidateCodeCommitSha": "ad3c5e5f07773515a1afb67b67683ec6e7e45b5c",
+    "totalTests": 42,
+    "passed": 42,
     "failed": 0,
     "skipped": 0,
     "cases": [
@@ -5157,15 +5159,40 @@
         "id": "ADV-36",
         "title": "ADV-36: E09 rolling-window CircuitBreaker expires stale failures outside windowMs and trips on non-consecutive failures inside windowMs",
         "status": "PASS"
+      },
+      {
+        "id": "ADV-37",
+        "title": "ADV-37 (U05-R1-AUD-01): omitting escalationEvidence on DETERMINISTIC_FIRST_LLM_FALLBACK fails closed across all 4 doors with 0 credit or provider calls",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-38",
+        "title": "ADV-38 (U05-R1-AUD-01): createTrustedEscalationEvidence never statically stamps deterministicAttempted=true; runtime deterministicAttempt attestation is required for DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-39",
+        "title": "ADV-39 (U05-R1-AUD-01): callAi rejects tampered escalationEvidence.inputDigest fail-closed and never silently replaces it",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-40",
+        "title": "ADV-40 (U05-R1-AUD-02): MeteredAiGatewayFacade and ModelGatewayService.completeMetered forward sealed budgetBound=true authorizationGrant into complete() without re-minting an unbudgeted grant",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-41",
+        "title": "ADV-41 (U05-R1-AUD-03): KeyCortexVoiceService TTS and STT catch blocks rethrow ModelAuthorizationDeniedException and ModelEgressDisabledException unmodified",
+        "status": "PASS"
       }
     ],
     "broaderServerVerification": {
       "suitesPassed": 11,
-      "totalTestsPassed": 277,
+      "totalTestsPassed": 282,
       "failed": 0,
       "skipped": 0,
       "suiteNames": [
-        "src/modules/ai/u05-r1-adversarial-acceptance.spec.ts (37)",
+        "src/modules/ai/u05-r1-adversarial-acceptance.spec.ts (42)",
         "src/modules/ai/u05-llm-escalation-and-de-llm.spec.ts (7)",
         "src/modules/ai/metered-ai-gateway.facade.spec.ts (4)",
         "src/modules/ai/ai-usage.service.spec.ts (82)",
@@ -5184,9 +5211,9 @@
   "artifact_5_mutationNegativeControlResults": {
     "suiteFile": "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
     "ciWorkflowStep": ".github/workflows/ci-cd.yml (Enforce U05-R1 model authorization AST & mutation-negative controls (LC-D40a))",
-    "candidateCodeCommitSha": "af7035c4a2b87adafbfd12c0e7749b0b5feb3033",
-    "totalTests": 9,
-    "passed": 9,
+    "candidateCodeCommitSha": "ad3c5e5f07773515a1afb67b67683ec6e7e45b5c",
+    "totalTests": 11,
+    "passed": 11,
     "failed": 0,
     "cases": [
       {
@@ -5232,6 +5259,16 @@
       {
         "id": "MUT-06",
         "title": "MUT-06 (negative control): removing `isConstitutionalPolicyDenial` fallback guard from ModelGatewayService FAILS consolidation audit",
+        "status": "PASS"
+      },
+      {
+        "id": "MUT-07",
+        "title": "MUT-07 (negative control \u2014 U05-R1-AUD-01/02): statically stamping deterministicAttempted or dropping authorizationGrant forwarding in MeteredAiGatewayFacade FAILS consolidation audit",
+        "status": "PASS"
+      },
+      {
+        "id": "MUT-08",
+        "title": "MUT-08 (negative control \u2014 U05-R1-AUD-03): removing isConstitutionalPolicyDenial rethrow guard from KeyCortexVoiceService FAILS consolidation audit",
         "status": "PASS"
       }
     ],
@@ -5542,13 +5579,61 @@
     },
     {
       "id": "LIM-02",
-      "severity": "CI_PENDING",
-      "summary": "All 3 root causes behind the 34 failures in post-merge E2E run 49602709217 (PLANS.FREE.limits.warehouses=0 -> 31 failures; missing VAT registration input on /app/settings/business -> 2 failures; ContactForm mobile quickMode on Open full form -> 1 failure) are fixed and verified via unit + live PostgreSQL 16 HTTP API journeys, but full Chromium Playwright execution across all 18 specs awaits the GitHub Actions CI run on this candidate PR."
+      "severity": "POST_MERGE_LIVE_E2E_PENDING",
+      "summary": "U05-R1-AUD-04 honest scope disclosure: All 3 root causes behind the 34 failures in post-merge E2E run 49602709217 (PLANS.FREE.limits.warehouses=0 -> 31 failures; missing VAT registration input on /app/settings/business -> 2 failures; ContactForm mobile quickMode on Open full form -> 1 failure) are fixed and verified via unit + live PostgreSQL 16 HTTP API journeys + PR mocked Playwright (157 passed), while the full live-backend 18-journey Chromium Playwright matrix executes post-merge on main and is NOT claimed closed by mocked E2E."
     },
     {
       "id": "LIM-04",
       "severity": "ARCHITECTURAL_SCOPE",
       "summary": "162 bounded LLM operations remain explicitly registered for bounded escalation when machine-verifiable escalationEvidence is supplied; migrating additional deterministic candidates to DETERMINISTIC_ONLY is tracked for subsequent De-LLM waves."
     }
-  ]
+  ],
+  "independentAuditRemediations": {
+    "auditedCommitSha": "ca62a12393966e02aab4c63e239ee03579fe408e",
+    "remediationCodeCommitSha": "ad3c5e5f07773515a1afb67b67683ec6e7e45b5c",
+    "findings": [
+      {
+        "id": "U05-R1-AUD-01",
+        "severity": "HIGH",
+        "status": "REMEDIATED_PENDING_REAUDIT",
+        "summary": "Eliminated escalation-evidence auto-fabrication across callAi(), trackAndComplete(), trackAndStream(), completeMetered(), and MeteredAiGatewayFacade.invoke(); removed static deterministicAttempted stamping from createTrustedEscalationEvidence(); required runtime DeterministicAttemptAttestation (engine, outcome, executedAtMs) on DETERMINISTIC_FIRST_LLM_FALLBACK; replaced callAi silent digest fallback with seal-verified rebindVerifiedEscalationEvidence().",
+        "verificationTests": [
+          "ADV-37",
+          "ADV-38",
+          "ADV-39",
+          "MUT-07"
+        ]
+      },
+      {
+        "id": "U05-R1-AUD-02",
+        "severity": "MEDIUM",
+        "status": "REMEDIATED_PENDING_REAUDIT",
+        "summary": "Updated LlmCompletionPort.complete() and MeteredAiGatewayFacade.invoke() to forward the sealed budgetBound=true ModelAuthorizationGrant into ModelGatewayService.complete() inside completeMetered(), preventing complete() from re-minting an unbudgeted grant.",
+        "verificationTests": [
+          "ADV-40",
+          "MUT-07",
+          "metered-ai-gateway.facade.spec.ts"
+        ]
+      },
+      {
+        "id": "U05-R1-AUD-03",
+        "severity": "MEDIUM",
+        "status": "REMEDIATED_PENDING_REAUDIT",
+        "summary": "Added isConstitutionalPolicyDenial(error) rethrow guards at the top of both TTS synthesize() and STT transcribe() catch blocks in KeyCortexVoiceService so constitutional denials are never swallowed into generic 503 ServiceUnavailableException.",
+        "verificationTests": [
+          "ADV-41",
+          "MUT-08"
+        ]
+      },
+      {
+        "id": "U05-R1-AUD-04",
+        "severity": "LOW_SCOPE",
+        "status": "OPEN_POST_MERGE_LIVE_PLAYWRIGHT",
+        "summary": "PR CI executes mocked Playwright (157 passed) + Proof Manifests & Release 0; full live-backend 18-journey Chromium Playwright matrix from run 49602709217 executes post-merge on main and is explicitly NOT claimed as closed by mocked E2E.",
+        "verificationTests": [
+          "LIM-02"
+        ]
+      }
+    ]
+  }
 }
