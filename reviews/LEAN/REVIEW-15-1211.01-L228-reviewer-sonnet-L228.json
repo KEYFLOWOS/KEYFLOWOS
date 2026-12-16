@@ -1,0 +1,38 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-15-1211.01-L228.json",
+    "sha256": "c2557f4b27e78b2601d15e9662c647ca8f2dc8c5378cfac4d66b94b12cf36ed5"
+  },
+  "result": "HOLD",
+  "checked": "Hash matched; lean_check --onet LEAN_OK; lane_check LANE_OK. Re-derived all 17 O*NET 31.0 tasks (rows 2225-2241, 16 Core, 1 Supplemental), 153 rating rows, ranks, 62 software rows (6353-6414), 24 elements, 26 Hot, 11 In Demand, the 13 listed tools, description (occupation_data.csv:112) and reported titles (sample_of_reported_titles.csv:901-910). Resolved all 78 cites at pin; reproduced term searches (EHR|EMR 1 line at non-phi-guard.ts:49; informatics, telehealth, HL7|FHIR, clinical application, decision support = 0). Verified Non-PHI guard behaviour and keyword set (non-phi-boundary.service.ts, crm.service/crm-timeline.service call sites), D-395/D-396 text at BUILD-MAP-001.md:1400-1401, OQ-MD-01 answered by D-399, programme ids status todo, onboarding replay, document-generator role permissions, no named law or licensing claim, and the 3 partials (18097, 18100, 18099) are capped at partial with named v1 pages. Sibling sweep run against 228 certified ledgers. No A243 at write time.",
+  "findings": [
+    {
+      "severity": "HOLD",
+      "text": "Certified sibling partial rows of comparable learning/keep-current duties are not named with a reason: L044 39-5094.00 row 20258 (A059, stay abreast of industry trends) and L099r2 29-1292.00 row 23921 (A114, attend continuing education) vs row 18102; the dossier names only L104r2 17677 and L116r2 1607.",
+      "fix": "Name both in siblingCheck for 18102 with a reason for the difference, or align the rating."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Unnamed certified partial: L104r2 29-2099.08 row 17679 (A119, provide consultation or training to volunteers or staff) vs row 18103.",
+      "fix": "Add to siblingCheck for 18103 with a reason."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Unnamed certified partials for equipment troubleshooting: L100 29-2099.01 row 17426 (A115, calibrate, troubleshoot, repair equipment) and L080r2 49-2011.00 rows 11626 and 11628 (A095) vs row 18091; L123r2 29-2091.00 row 9387 (A137, maintain patients' records, partial) vs row 18101.",
+      "fix": "Name each with a reason; note L123r2 is a patient-record duty held to D-395/D-396."
+    },
+    {
+      "severity": "minor",
+      "text": "Borderline: L048r2 13-1111 row 7280, L024 49-1011 row 2923 and L041 13-1023 row 1149 (confer with management and users) vs row 18090.",
+      "fix": "Consider naming them."
+    },
+    {
+      "severity": "minor",
+      "text": "followups.json file counts (383/351) are about two off; entries reproduce at 1,003. Amendment of FU-ATLAS-AIR-CARRIER-SCOPE is new (follow-up verdict ACCEPT).",
+      "fix": "Correct the file counts."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261216-A244-r1",
+  "ledgerSequence": "A244",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L228",
+  "timestampUtc": "2026-12-16T01:38:02Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L228",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1211.01",
+    "53-4022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1211.01",
+      "title": "Health Informatics Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L228",
+      "authorBatch": "L228",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-15-1211.01-L228r2.json",
+        "sha256": "6164eb01e085186a70f20563a97db920ea33576f4b52861fc44fef9d56d924fa",
+        "bytes": 183617,
+        "driveFileId": "1lUYElMRlCatg_hDRHijDlLu7wNz1TAeS",
+        "receiptFile": "LEAN-15-1211.01-L228r2-receipt.json",
+        "receiptSha256": "24b967fa2a5ecd1fe7fd51ceb0a87c05c112aeb959dcfd9bc0a9924e3ea40112",
+        "receiptDriveFileId": "17idoqvZuVtNfrepin2DtXb4s2J7vi-Bj"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1211.01-L228r2-reviewer-sonnet-L228.json",
+        "sha256": "cce5f18617a04ca0fac22d8e25f4b2ffebe55811894372a559df66f81ea57fb6",
+        "branchPath": "reviews/LEAN/REVIEW-15-1211.01-L228r2-reviewer-sonnet-L228.json",
+        "driveFileId": "18tPoLGSQAxXOqJ_Dl0f2Cc1viZfaTsd9",
+        "receiptSha256": "7ef357f933be405b41eefd1443309033cea5696ddb6db869e1b67fbbd79d320d",
+        "receiptDriveFileId": "1uO3dciO-fRYOdf1R_LerLgjn9LTrLZBF",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 40.9, research/RP-DOSSIER-PURPOSE/relevance.csv:112), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-15-1211.01-L228.json, sha256 c2557f4b27e78b2601d15e9662c647ca8f2dc8c5378cfac4d66b94b12cf36ed5, by author-L228; uploaded to Drive, not certified) was held by reviewer-sonnet-L228: certified sibling partials of comparable duties were not named with a reason (L044 row 20258 and L099r2 row 23921 against row 18102; L104r2 row 17679 against 18103; L100 row 17426 and L080r2 rows 11626 and 11628 against 18091; L123r2 row 9387 against 18101). Minor: the follow-up file counts. The r2 change (revision of L228, r 2), as its revision.changes lists it: rows 18102, 18103, 18091, 18101 and 18090 each name every certified row of a comparable duty rated differently that the r2 search finds, with batch, ledger and reason, among them the rows above (L123r2 row 9387, a patient-record duty, held to D-395 and D-396 (1)) and L048r2 row 7280, L024 row 2923 and L041 row 1149 on 18090; row 18100 names L185r2 row 15384 as L185c2 row 15384, its superseding payload under A243; siblingCheck is rebuilt for all rows from the r2 search (the r1 pattern or a wider r2 pattern per row) over every certified payload on atlas-coordination at 7598afc112 and ledger A243, superseded payloads skipped and the superseding payload used; derivedFrom, notes.batchStatus and the sibling search state the certified batches at atlas-coordination 7598afc112 with ledger A243 (was 006027761d). LC-D62a: no row of this dossier counts an engine; the Non-PHI guard is described in rows 18101 and 18097 as context only. Pin KEYFLOWOS 23851495b2 (PR #651 merge). No status changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 17 tasks, 16 Core and 1 Supplemental (task_statements.csv:2225-2241). Gaps (from the r2 dossier): 0 covered; 3 partial (18097, 18100, 18099); 14 missing (18090, 18092, 18094, 18101, 18096, 18093, 18088, 18089, 18095, 18102, 18098, 18104, 18103, 18091). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L228 and batch 'L228r2' (the r1 payload declares author-L228 and batch 'L228'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 15-1211.01 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed certified sibling partials on rows 18102, 18103, 18091 and 18101) and minors (the 18090 borderline siblings; the follow-up file counts) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "Non-blocking minors from the r2 recheck: the A243 row 19521 (11-9021.00, implement training programs, partial) near the training row 18103 is not named, judged borderline; the sibling reasons are long boilerplate."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1211.01-L228-reviewer-sonnet-L228.json",
+          "result": "HOLD",
+          "sha256": "fcdef8eb0c406bf32b40719df4c6e529659095d0ec2ce43bb8ea952609580bcf",
+          "payloadSha256": "c2557f4b27e78b2601d15e9662c647ca8f2dc8c5378cfac4d66b94b12cf36ed5",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+          "branchPath": "reviews/LEAN/REVIEW-15-1211.01-L228-reviewer-sonnet-L228.json",
+          "driveFileId": "1N70zrW50vj5S2n0Q0lq2Im3_eiHyMOP_",
+          "receiptSha256": "164b6d155481f64dddee4b2486a3c4ba80addef26f2617d729e0c99212f4b2c5",
+          "receiptDriveFileId": "1CrMERJrkBvZovdfGEBsoT0P7vnTQ_HQG"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1211.01-L228r2-reviewer-sonnet-L228.json",
+          "result": "PASS",
+          "sha256": "cce5f18617a04ca0fac22d8e25f4b2ffebe55811894372a559df66f81ea57fb6",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+          "payloadSha256": "6164eb01e085186a70f20563a97db920ea33576f4b52861fc44fef9d56d924fa"
+        }
+      }
+    },
+    {
+      "id": "53-4022.00",
+      "title": "Railroad Brake, Signal, and Switch Operators and Locomotive Firers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L228",
+      "authorBatch": "L228",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-53-4022.00-L228r2.json",
+        "sha256": "8ed27b8de61669b4fb77af99c089a7245ac614df7a7e2468fa63a3451fe3f405",
+        "bytes": 360108,
+        "driveFileId": "1jPWtgTQbf0Y2RSkfueNlngWPguIkKcdw",
+        "receiptFile": "LEAN-53-4022.00-L228r2-receipt.json",
+        "receiptSha256": "78a4907ad99134d243bc5c866936e8e626a5ddf3f1563540046293fbd1775e8f",
+        "receiptDriveFileId": "17mbqUhbynN6Lxw1UE8ObFsivkBFTMsY8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-4022.00-L228r2-reviewer-sonnet-L228.json",
+        "sha256": "dad67790f8bd7e58a54e02fbc7b267bdb992bbd4b19b40579ba7058f7362b958",
+        "branchPath": "reviews/LEAN/REVIEW-53-4022.00-L228r2-reviewer-sonnet-L228.json",
+        "driveFileId": "1no66dYnZX0wCFIk8PmvsMqZx2UOJT1nv",
+        "receiptSha256": "b4fa04c40117d6a15b5c003be75a487c7f3786d3fa57cdfe9e104f631c4c6288",
+        "receiptDriveFileId": "1BVXYl8JhL0jskzmpfWn7JwlAbxBKt3Rn",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.0, research/RP-DOSSIER-PURPOSE/relevance.csv:964), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-53-4022.00-L228.json, sha256 c58bb89f793a9ac1681eeb0c28fc365524fe7edf8d85625af303f1cf4e00fe55, by author-L228; uploaded to Drive, not certified) was held by reviewer-sonnet-L228: certified sibling partials of comparable inspect, repair, fuel, test and emergency-equipment duties were not named with a reason, among them L101r2 rows 4297 and 4296, L029 row 23704, L096r2 row 8599, L041 row 21342, L030r2 row 2724, L072r2 rows 9644 and 9639, L220r2 row 23824, L060r2 row 10713, L092 row 3005 and L084r2 row 13840. Minor: the follow-up file counts. The r2 change (revision of L228, r 2), as its revision.changes lists it: rows 23779, 23785, 23790, 23801, 23792, 23787, 23795, 23791, 23788, 23781, 23775, 23774, 23777, 23786, 23782, 23793, 23778, 23780, 23789, 23794 and 23784 each name every certified row of a comparable duty rated differently that the r2 search finds, with batch, ledger and reason; matches of a different duty are listed apart as matchedNotComparable; follow-up references name followups-r2.json; siblingCheck is rebuilt for all rows from the r2 search (the r1 pattern or a wider r2 pattern per row) over every certified payload on atlas-coordination at 7598afc112 and ledger A243, superseded payloads skipped and the superseding payload used; derivedFrom, notes.batchStatus and the sibling search state the certified batches at atlas-coordination 7598afc112 with ledger A243 (was 006027761d). LC-D62a: row 23798 (partial) names the equipment register reached on Settings > Compliance (nav-config.ts:292; settings/compliance/page.tsx:132-135), an LC-D57 engine, and is capped at partial; no other row is raised by an engine. Pin KEYFLOWOS 23851495b2 (PR #651 merge). No status changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 25 tasks, 15 Core and 10 Supplemental (task_statements.csv:18318-18342). Gaps (from the r2 dossier): 0 covered; 2 partial (23784, 23798); 23 missing (23775, 23774, 23779, 23782, 23776, 23777, 23801, 23778, 23790, 23780, 23786, 23793, 23792, 23785, 23794, 23788, 23787, 23783, 23789, 23795, 23791, 23781, 23796). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L228 and batch 'L228r2' (the r1 payload declares author-L228 and batch 'L228'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 53-4022.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed certified sibling partials on comparable duties) and minors (the follow-up file counts) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "Non-blocking minor from the r2 recheck: the sibling reasons are long, repeated boilerplate (one row about 24k characters) and say 'as the brief now applies it'; odd but not false."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-4022.00-L228-reviewer-sonnet-L228.json",
+          "result": "HOLD",
+          "sha256": "939ad2810a934931eb0c95546c09576b316397dacde021c9418f6a7b58e4f95a",
+          "payloadSha256": "c58bb89f793a9ac1681eeb0c28fc365524fe7edf8d85625af303f1cf4e00fe55",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+          "branchPath": "reviews/LEAN/REVIEW-53-4022.00-L228-reviewer-sonnet-L228.json",
+          "driveFileId": "1w9cc4vJKd3eOh8BLGCK5zVFHCMj5Yvgt",
+          "receiptSha256": "bff15ef0c537efd1980196543432c8b34faf08d524c35fb68dd4f159f05dcc58",
+          "receiptDriveFileId": "13hLNwB7jwtQO98o-YRJquSvMgjbU453O"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-4022.00-L228r2-reviewer-sonnet-L228.json",
+          "result": "PASS",
+          "sha256": "dad67790f8bd7e58a54e02fbc7b267bdb992bbd4b19b40579ba7058f7362b958",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+          "payloadSha256": "8ed27b8de61669b4fb77af99c089a7245ac614df7a7e2468fa63a3451fe3f405"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L228-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L228; supersedes followups.json)",
+    "sha256": "3d61439bd16f6aa8c7021ea6f6123afcb33115b2ef49f9b41f6d19cda06efc6d",
+    "driveFileId": "1RSjtp0cfk7kqKz6Z-4vGcVVp2KIst9rC",
+    "receiptSha256": "5b1e1b5ae39c1c22f9211a88d150d957b840841483f29baccfe2a034e6f7230c",
+    "receiptDriveFileId": "1wV15kdVRAMe6ih504MJI_drYBCEl_Awe",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. ONE amendment (draft only, not filed): L072 FU-ATLAS-AIR-CARRIER-SCOPE (whether small contract rail switching is in v1; a switch list and a shift car report, reusing the L121 rail-car and L041 out-of-service drafts); the reviewer found it new against the L072, L121, L189 and L220 amendments. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L228, batch L228r2) supersedes the r1 followups.json (sha256 1651da793dfbf890ee7800cc2718113d4e0d0ca245b10c734bd5f327942db8ae, not uploaded) and is recorded as LEAN-L228-followups.json; r2 fixes the r1 minor: checkedAgainst says 381 files searched (383 matched by the glob, less this batch's own and lean-L229) and 1,003 entries from 351 files by the stated rule, and names the batch status at atlas-coordination 7598afc112 with A243. It was accepted at the r2 rechecks. The r1 dossiers were uploaded to Drive with receipts but not certified; the r1 followups.json was neither. Cites pinned to KEYFLOWOS 23851495b2 (PR #651 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B as each file declares (relevance.csv:112, score 40.9, and :964, score 41.0); tier B counts as tier A does in v1_leanCertified. tools/lane_check.py (with the LC-D62 rules) prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All four reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "15-1211.01 and 53-4022.00 are each certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 HOLD on unnamed certified sibling partials, kept as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: the r1 and r2 payloads, followups.json and followups-r2.json all declare author-L228 (batch 'L228' at r1, 'L228r2' at r2), recorded as found; reviewer reviewer-sonnet-L228 (r1 and r2, claude-sonnet-5-5); recorder recorder-L228 (this session). No session is two of these.",
+    "15-1211.01: 17 tasks (16 Core, 1 Supplemental); 0 covered, 3 partial, 14 missing. 53-4022.00: 25 tasks (15 Core, 10 Supplemental); 0 covered, 2 partial, 23 missing. No status changed at r2. Both r2 dossiers carry a rebuilt top-level siblingCheck; both authors and reviewers read A243 (correction pilot C001) for sibling checks, using its superseding payloads.",
+    "LC-D62a (owner 2026-12-15): one row counts an engine: 53-4022.00 row 23798 names the Settings > Compliance equipment register (settings/compliance/page.tsx:132-135) and is capped at partial. No row of 15-1211.01 counts an engine.",
+    "Where the brief differed from the files, the files were followed: the r1 dossiers were also uploaded to Drive with receipts; the 15-1211.01 r2 also names L048r2 row 7280, L024 row 2923 and L041 row 1149 on row 18090 and re-names L185r2 row 15384 as its A243 superseding payload L185c2; both r2 dossiers restate the batch status at atlas-coordination 7598afc112 with A243.",
+    "This batch's pin is KEYFLOWOS 23851495b2 (PR #651 merge): every product cite is path:line on that commit.",
+    "NO new draft follow-up row; ONE amendment (FU-ATLAS-AIR-CARRIER-SCOPE), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 15-1211.01 c2557f4b27e78b2601d15e9662c647ca8f2dc8c5378cfac4d66b94b12cf36ed5 (Drive 1SHFpFHQxknW7LXrXYZQt5aILWvkOY5Vv), 53-4022.00 c58bb89f793a9ac1681eeb0c28fc365524fe7edf8d85625af303f1cf4e00fe55 (Drive 1YmC9PcsOg9G71696edlJOgyD8i9oQacU); r1 followups.json 1651da793dfbf890ee7800cc2718113d4e0d0ca245b10c734bd5f327942db8ae. Cites pinned to KEYFLOWOS 23851495b2 (PR #651 merge)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 455,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261215-A243-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 457
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-4022.00-L228.json",
+    "sha256": "c58bb89f793a9ac1681eeb0c28fc365524fe7edf8d85625af303f1cf4e00fe55"
+  },
+  "result": "HOLD",
+  "checked": "Hash matched; lean_check --onet LEAN_OK; lane_check LANE_OK. Re-derived all 25 O*NET 31.0 tasks (rows 18318-18342), types, IM values, ranks, 8 software rows (31495-31502), Hot/In Demand counts, description and lane lines. Resolved all 81 path:line cites at pin 23851495b; reproduced term searches (railroad, switch engine, coupler, locomotive, railcar, brake, air hose = 0 or as stated). Verified Register panel, site-asset operations write plus owner check, no out-of-service status, Booking has no car field, approval tiers, document statuses, booking.* emitters, hidden-module wording, generator roles hold operations write, no named law. Checked the 2 partials (23784, 23798) name the v1 page and stay at partial. Ran sibling sweep against the 228 certified ledgers (latest payloads) for comparable inspect, repair, fuel, test and emergency-equipment duties. No A243 at write time.",
+  "findings": [
+    {
+      "severity": "HOLD",
+      "text": "Certified sibling partial rows of comparable duties are not named with a reason: L101r2 31-9093.00 row 4297 (A116, examine equipment for leaks, worn or loose parts) vs rows 23785 and 23779; L029 53-1044.00 row 23704 (A044) and L096r2 53-1043.00 row 8599 (A111) (inspect vehicles/equipment safe and free of defects) vs 23779, 23785, 23790, 23801.",
+      "fix": "Add a siblingCheck entry per row naming the sibling batch/row/status and why this dossier rates the physical rail inspection missing where the sibling is partial."
+    },
+    {
+      "severity": "HOLD",
+      "text": "More unnamed certified partials: L041 11-3071.00 row 21342 (A056) and L030r2 43-5032.00 row 2724 (A045), arrange repairs, vs 23790; L072r2 53-2031.00 rows 9644 and 9639 (A087), L010 39-7011 row 4553, L035 39-3093 row 4467, and L220r2 53-5021.00 row 23824 (A235) for emergency equipment and restocking, vs 23787.",
+      "fix": "Name each with a reason (record-only vs the physical act) or re-rate if the same v1 page supports partial."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Also unnamed: L060r2 53-6031.00 row 10713 (A075, fill fuel tanks) and L092 49-3042.00 row 3005 (A107, clean, lubricate) vs 23795; L084r2 49-9091.00 row 13840 (A099) and L078r2 27-4021.00 row 9349 (test equipment) vs 23801; L101r2 row 4296 (start equipment, observe gauges) is named on 23788 but not on 23791.",
+      "fix": "Add the sibling references with reasons for rows 23795, 23801 and 23791."
+    },
+    {
+      "severity": "minor",
+      "text": "followups.json says 383 files / 351 files with entries; I count 383 total, 381 excluding L228 and L229, and 353 with entries. The 1,003 entries reproduce.",
+      "fix": "Correct the file counts."
+    },
+    {
+      "severity": "minor",
+      "text": "The FU-ATLAS-AIR-CARRIER-SCOPE amendment (switch list, shift car report) is new against L072, L121, L189, L220 amendments; the concurrent L229 amendment has no overlap.",
+      "fix": "None needed."
+    }
+  ]
+}

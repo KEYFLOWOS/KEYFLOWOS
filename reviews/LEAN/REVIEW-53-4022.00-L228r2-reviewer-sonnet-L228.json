@@ -1,0 +1,18 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-4022.00-L228r2.json",
+    "sha256": "8ed27b8de61669b4fb77af99c089a7245ac614df7a7e2468fa63a3451fe3f405"
+  },
+  "result": "PASS",
+  "checked": "Hashes of both r2 payloads and followups-r2.json matched the coordinator's. lean_check --onet LEAN_OK and lane_check LANE_OK. Diffed r1 to r2 leaf by leaf: only batch, derivedFrom (now 7598afc112 plus A243 named), timing.r2, siblingCheck, productGaps product text and notes changed; scopeStatement/record edits are only the followups.json to followups-r2.json rename. Resolved all path:line cites (81) at pin 23851495b with 0 bad. Parsed every 'Lnnn row N (occ, status, ledger)' citation and matched it to the certified payloads including the A243 superseding payloads in lean-C001: 176 citations, 0 mismatches. Every r1 sibling is now named with a reason: rows 4297, 23704, 8599, 21342, 2724, 9644, 9639, 4553, 4467, 23824, 10713, 3005, 13840, 9349 and 4296 (row 4296 now also on the start-engine row). Re-swept A243 partials (ten c1/c2 payloads) for comparable inspect, repair, test or train duties: only 11-9013.00 row 21379 is comparable and it is named; the rest are management duties, not comparable. Followups-r2 counts reproduced by script: 381 files searched, 1,003 FU entries in 351 files by the stated rule (objects whose id starts FU-). Amendment of FU-ATLAS-AIR-CARRIER-SCOPE unchanged and still new.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Sibling reasons are long, repeated boilerplate (productGaps[2] is about 24k characters) and say 'as the brief now applies it'; wording is odd but not false.",
+      "fix": "Optional: shorten to one reasoned paragraph with the row list."
+    }
+  ]
+}

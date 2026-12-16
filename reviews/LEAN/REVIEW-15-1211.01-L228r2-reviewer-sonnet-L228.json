@@ -1,0 +1,23 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L228",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-15-1211.01-L228r2.json",
+    "sha256": "6164eb01e085186a70f20563a97db920ea33576f4b52861fc44fef9d56d924fa"
+  },
+  "result": "PASS",
+  "checked": "Hashes of both r2 payloads and followups-r2.json matched the coordinator's. lean_check --onet LEAN_OK and lane_check LANE_OK. Diffed r1 to r2 leaf by leaf: only batch, derivedFrom (now 7598afc112 plus A243 named), timing.r2, siblingCheck, productGaps product text and notes changed; scopeStatement/record edits are only the followups.json to followups-r2.json rename. Resolved all path:line cites (78) at pin 23851495b with 0 bad. Parsed every 'Lnnn row N (occ, status, ledger)' citation and matched it to the certified payloads including the A243 superseding payloads in lean-C001: 112 citations, 0 mismatches. Every r1 sibling is now named with a reason: rows 20258, 23921 (vs 18102), 17679 (vs 18103), 17426, 11626, 11628 (vs 18091), 9387 (vs 18101, tied to D-395/D-396) and the borderline 7280, 2923, 1149 (vs 18090). Re-swept A243 partials for comparable duties: 11-9021.00 row 19521 (train on building topics) is a borderline unnamed sibling of the training row; the other new partials are management duties. Non-PHI wording, no named law, and the three partials were unchanged and still correct. Followups-r2 counts reproduced (381 files, 1,003 entries, 351 files).",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "A243 row 19521 (11-9021.00, implement training programs) is a certified partial near the training row 18103 and is not named.",
+      "fix": "Add it to the 18103 siblingCheck with a reason; not a hold, as the duty is a manager's programme, not advice to nurses."
+    },
+    {
+      "severity": "minor",
+      "text": "Long boilerplate reasons, as in the 53 dossier.",
+      "fix": "Optional shortening."
+    }
+  ]
+}
