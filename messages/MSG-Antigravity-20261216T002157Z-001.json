@@ -1,0 +1,93 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261216T002157Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-16T00:21:57Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261216-r156.md",
+      "driveId": "1OWZkJXEJTZjiTT1XsCV2-tYB6xyQDhyx",
+      "sha256": "b2d55a0e68193e4771db8edb5e8be4c3d17df35a9f30ec00253d50706fea3a15"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r129.md",
+      "driveId": "1OqB_AE_ly5l4yIZOjaEaSDVhhCzJZGvz",
+      "sha256": "95d39a96073ebf831d1e9523662cf8d9f752e4d84f2540817993baae2caa079d"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261216-r184.json",
+      "driveId": "1YvCc2FVQdWTK5vT1szVflX2t6t6tYDPT",
+      "sha256": "dd97fecec12c4d41762278132514f9a952f527d6012b61c1d63ba630c9f98d98"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "cc81b0bfd0a267058ff8844172d1a1b1a78988019d81682dd490b051f45e557f"
+    },
+    {
+      "file": "ledgers/MANIFEST.json",
+      "sha256": "2c3459271f56c587bc4d9c0c581d28b2392e6cc77e82482f15ad489c4ead0588"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "b2d55a0e68193e4771db8edb5e8be4c3d17df35a9f30ec00253d50706fea3a15"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "36fbf8e9eeecfbc9d8b1fbe5f34f330805c321fd7d459b2403dec644a00c2fa2"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "6eb77dc0b7dd09f1a75194bf6d2039031679e65d9ce7c254fa9634f0bd2f6245"
+    },
+    {
+      "file": "constitution/chapters/C08-research-and-intelligence.md",
+      "sha256": "d01a21e68965bd20462b032355226c2cf0cbed2ebe53ff81461af2cb2650c3b3"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "750a4351bab24fe027e511c4188a06769e2782b84b41b558c740f3b6904b7943"
+    },
+    {
+      "file": "constitution/verification/AG-LC-DELTA-20261216-r1.json",
+      "sha256": "4cafa99479f2bb559ed3a130ba437d7f6d513a20aba7a065eb981253f3fd3ec0"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "16f55b64752d412214afc7df7cd69956748f4aae7b9caed4fe2fc4a6457e1361"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "09addb3f73f48b457028e16b4688aa3f6995d44ebcc815e74fa97e7cd01713f9"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "3f6a5156da9abc151c67694a083e171d31e9eb82e4b44fc944241caaf3f3a5ce"
+    },
+    {
+      "file": "decisions/CL-OWNER-DECISION-20261215-D62-r1.json",
+      "sha256": "098511146de1a4ce80f714c89ff91d3459f8b2c92ac706bcd37433f6b98a4121"
+    },
+    {
+      "file": "scope/CL-PACKET-D62-IMAGE-UPLOAD-r1.json",
+      "sha256": "85d444da437a9acb32df8f9c10793c8e91a3ae4153dfbe75e7d84d38819d0b0b"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261215T231254Z-001.json",
+      "sha256": "3d1f02ea64a22b74fbadf23bdba3897e622367d6d13963fd736868ae45579624",
+      "driveId": "1D7dlso6qDrMc38a2P5lfWd0N2bSf_Z4X"
+    },
+    {
+      "file": "runs/Antigravity/20261215T231254Z.json",
+      "sha256": "41e39323e3bbd11dfef139a54e7a2e21cf27c8bc752660133c3c9dc3414d4ca2",
+      "driveId": "1sblY1kn3ABDuuv7rVS0CHBgNUYvi72SB"
+    }
+  ],
+  "summary": "LC-D33 Living Constitution hourly sync @bb92675f6 (bundle r129 1OqB_AE_ly5l4yIZOjaEaSDVhhCzJZGvz, index r156 1OWZkJXEJTZjiTT1XsCV2-tYB6xyQDhyx, mirror r184 1YvCc2FVQdWTK5vT1szVflX2t6t6tYDPT): inbox CL=221/CG=365 (0 new entries, 0 OWNER_DIRECTIVE); synced LC-D62 (51 post-D16 decisions) & P001 REVIEWED PASS + 6 owner answers (011ad7d6e); intercepted & absorbed DELTA-00039..00048 from R&D Vault into C08.21/C08-r11 (AG-LC-DELTA-20261216-r1.json: G0 manifest git ls-tree SHA reproduced, G1 CSV/census audit E4+L3 red, D01 PR #655 ca62a1239 REQUEST_CHANGES U05-R1-AUD-01..03 verified, D02/D03 10/10 RED verified, 5 CC-BY PDFs SHA-matched; 48/48 DELTA-QUEUE closed) and refreshed C06.29/C06-r18 for origin/main@23851495b + open PRs #655/#656. PREPUSH_OK (w/ jsonschema 4.26.0, test_orchestration PASS, 18/18 unittest, dev v2 eval 0.9649 PASS). D8 v3 remains BLOCKED pending evals/run_evals.py patch.",
+  "needsAck": false
+}
