@@ -1,0 +1,111 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T05:08:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-D02-PR659-672-Independent-Review-20261216T0406Z.md (DELTA-00062) and 07 Acceptance and Runtime Evidence/D02-telemetry-controls-20261216T0406Z.json (DELTA-00063), with companion isolated script 06 Experiments and Benchmarks/D02-telemetry-controls-20261216T0406Z.mjs (1-TgQNqv3EvTQyJDcVdHB6_QX2X7akIkt, sha256 5e190dde60d87924877c137753ecbfe3d786ee332baa8ced4811cebd1d), into C08.26 / C08-r16. Independently executed D02-telemetry-controls-20261216T0406Z.mjs on Node v22.23.4 (7/7 exact assertion check matches against DELTA-00063), verified PR #659 (head 965254eb329165726ac6f5d53d82ce205e10e185, BLOCKED, autoMerge true, 7 workflow runs) and PR #672 (head edca3041392ed689a70b7546bebcdaa96223311d, BLOCKED, autoMerge true, 7 workflow runs), and source-verified all cited code locations in apps/server and packages/db at 965254eb3 and edca30413.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00062",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-D02-PR659-672-Independent-Review-20261216T0406Z.md",
+   "driveId": "1S3QW2UuPg4NkFy73cgSW-1-xiuAB2a_k",
+   "format": "md",
+   "sha256": "63408f6b52474055fa2a7160937837b9c0c058962abe5e3dc13bcc2dd9c842e9",
+   "bytes": 12231,
+   "sections": [
+    "C08.26"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r16",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "pr659Head": "965254eb329165726ac6f5d53d82ce205e10e185",
+    "pr659MergeStateStatus": "BLOCKED",
+    "pr659WorkflowRunsVerified": [
+     "49681722145",
+     "49681722114",
+     "49681722218",
+     "49681722132",
+     "49681722118",
+     "49681719396",
+     "49681715426"
+    ],
+    "pr672Head": "edca3041392ed689a70b7546bebcdaa96223311d",
+    "pr672MergeStateStatus": "BLOCKED",
+    "pr672WorkflowRunsVerified": [
+     "49690780734",
+     "49690780663",
+     "49690780731",
+     "49690780802",
+     "49690780766",
+     "49690777576",
+     "49690776798"
+    ],
+    "verifiedSourceFiles": [
+     "apps/server/src/modules/key-cortex/ground-truth-telemetry.service.ts@edca30413#L111-L194",
+     "apps/server/src/modules/key-cortex/ground-truth-telemetry.service.ts@edca30413#L201-L251",
+     "apps/server/src/modules/key-autonomy/key-action-proposal.service.ts@edca30413#L795-L804",
+     "apps/server/src/modules/key-autonomy/key-action-proposal.service.ts@edca30413#L845-L853",
+     "apps/server/src/modules/key-autonomy/key-action-proposal.service.ts@edca30413#L885-L887",
+     "apps/server/src/modules/key-autonomy/key-action-proposal.service.ts@edca30413#L1032-L1041",
+     "apps/server/src/modules/key-cortex/wave3c-ground-truth-telemetry.spec.ts@edca30413#L53-L89",
+     "packages/db/prisma/schema.prisma@edca30413#L2004-L2017",
+     "apps/server/src/modules/key-cortex/key-cortex-learning.service.ts@edca30413#L236-L279",
+     "apps/server/src/modules/key-cortex/key-cortex-learning.service.ts@edca30413#L667-L684",
+     "apps/server/src/modules/key-cortex/memory-eval-suite.ts@edca30413#L1249-L1278",
+     "apps/server/src/modules/key-cortex/memory-eval-suite.ts@edca30413#L1319-L1385",
+     "apps/server/src/modules/key-cortex/self-assessment.service.ts@965254eb3#L49-L125",
+     "apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts@edca30413#L37-L47",
+     "apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts@edca30413#L168-L174",
+     "apps/server/src/modules/key-cortex/key-cortex.module.ts@edca30413#L499-L510",
+     "apps/server/src/modules/key-cortex/key-cortex.module.ts@edca30413#L684-L698"
+    ],
+    "findingsConfirmed": [
+     "D02-AUD-01",
+     "D02-AUD-02",
+     "D02-AUD-03",
+     "D02-AUD-04"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00063",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/07 Acceptance and Runtime Evidence/D02-telemetry-controls-20261216T0406Z.json",
+   "driveId": "1MDC4_ebfavqne9LY7_a_Z6bIdhCvpPTJ",
+   "format": "json",
+   "sha256": "99ca8c1a14a6e1d9d546fdf619be897aeb4e3cf89ae3446299ec3631bc09e5e4",
+   "bytes": 2501,
+   "sections": [
+    "C08.26"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r16",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D02-telemetry-controls-20261216T0406Z.mjs",
+    "companionScriptDriveId": "1-TgQNqv3EvTQyJDcVdHB6_QX2X7akIkt",
+    "companionScriptBytes": 4072,
+    "companionScriptSha256": "5e190dde60d87924877c137753ecbfe3d786ee332baa8ced4811cebd1d",
+    "nodeVersionExecuted": "v22.23.4",
+    "checksMatchedExact": 7,
+    "checkIds": [
+     "D02-C01",
+     "D02-C02",
+     "D02-C03",
+     "D02-C04",
+     "D02-C05",
+     "D02-C06",
+     "D02-C07"
+    ],
+    "confirmed": true
+   }
+  }
+ ]
+}
