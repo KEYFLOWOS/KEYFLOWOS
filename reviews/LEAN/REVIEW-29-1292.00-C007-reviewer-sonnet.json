@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C007",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1292.00-L099c1.json",
+  "sha256": "dca0a3d20c3af5d850bb4610cb7e77ef948c8762fdac1e568f217691c3e9dd80"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1292.00-L099r2.json",
+  "sha256": "f1c1943e68bf3b03a16328253b381dcc3f0dbc208359752b512f1984ce0abf31"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original (LEAN-29-1292.00-L099r2.json) and c1 (LEAN-29-1292.00-L099c1.json) match the manifest; the original's sha256 equals the payload named by CL-LEAN-20261212-A114-r1.json, the latest-timestamp ledger entry naming this id (earlier ledgers: none). Own script (corr-C007/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 1 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (1: 1 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c: each corrected sentence states, as of KEYFLOWOS 23851495b2, 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag; :221 adds Companies with Advanced CRM; no corrected sentence names Companies, Governance and risks or the Website pages builder), a true necessary condition that makes no pin-state claim. Modules named and verified with git show 23851495b2 (read only): Flows and automations (:393, :394 automationPack), Evidence (:373 compliancePack). Searched by regex over every string of the c1 (More, dormant, NAV-B-HIDE, reachable, image/photo/picture, upload, product-detail-panel, product image): no product-image upload claim and no unconditional More claim remains, no self-contradiction in a changed field. Unchanged sentence productGaps[7] (not a corrected one) says Learn's More entry is 'behind the dormant learning flag' (conditional, true) and the Timeline 'still linked from the Schedule hub until NAV-B-HIDE lands' (Schedule hub, not More; outside LC-D62c) - noted, not a hold. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed. Unchanged sentence productGaps[7] (not a corrected one) says Learn's More entry is 'behind the dormant learning flag' (conditional, true) and the Timeline 'still linked from the Schedule hub until NAV-B-HIDE lands' (Schedule hub, not More; outside LC-D62c) - noted, not a hold.",
+   "fix": "none"
+  }
+ ]
+}
