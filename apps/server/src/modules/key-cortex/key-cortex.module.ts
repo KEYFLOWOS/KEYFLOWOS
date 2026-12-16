@@ -136,6 +136,7 @@ import { KeyCortexMetacognitionService } from './key-cortex-metacognition.servic
 import { KeyCortexOperationalSelfModelService } from './key-cortex-operational-self-model.service';
 import { KeySelfModelDiscoveryService } from './self-model/key-self-model-discovery.service';
 import { KeySelfModelService } from './self-model/key-self-model.service';
+import { KeyGenesisSustainedLoopService } from './self-model/key-genesis-sustained-loop.service';
 import { KeyGenesisCognitionController } from './self-model/key-genesis-cognition.controller';
 import { KeyCortexConsciousnessService } from './key-cortex-consciousness.service';
 import { KeyCortexMoodDetectionService } from './key-cortex-mood-detection.service';
@@ -349,6 +350,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeyCortexOperationalSelfModelService,
     KeySelfModelDiscoveryService,
     KeySelfModelService,
+    KeyGenesisSustainedLoopService,
     KeyCortexConsciousnessService,
     KeyCortexSuggestionService,
     KeyCortexGenomeContextService,
@@ -750,6 +752,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeyCortexSagaExecutorService,
     KeySelfModelDiscoveryService,
     KeySelfModelService,
+    KeyGenesisSustainedLoopService,
   ],
 })
 export class KeyCortexModule {}

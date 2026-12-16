@@ -5,6 +5,7 @@ import {
   ForbiddenException,
   Get,
   Inject,
+  Optional,
   Param,
   Post,
   Query,
@@ -17,6 +18,7 @@ import type { IndependentReviewReceipt, SelfModelStateKind } from '@keyflow/shar
 import { AuthGuard } from '../../../core/auth/auth.guard';
 import { AdminGuard, isAdminSignIn, type AdminRequestLike } from '../../../core/auth/admin.guard';
 import { KeySelfModelService } from './key-self-model.service';
+import { KeyGenesisSustainedLoopService } from './key-genesis-sustained-loop.service';
 
 export class DiscoverSelfModelDto {
   @IsOptional()
@@ -68,6 +70,9 @@ export class PromoteSelfModelProposalDto {
 export class KeyGenesisCognitionController {
   constructor(
     @Inject(KeySelfModelService) private readonly selfModel: KeySelfModelService,
+    @Optional()
+    @Inject(KeyGenesisSustainedLoopService)
+    private readonly sustainedLoop?: KeyGenesisSustainedLoopService,
   ) {}
 
   private assertSuperAdmin(req: Request): string {
@@ -85,6 +90,7 @@ export class KeyGenesisCognitionController {
     return {
       status: snapshot ? 'AVAILABLE' : 'UNINITIALIZED',
       snapshot,
+      sustainedHeartbeat: this.sustainedLoop ? this.sustainedLoop.getHeartbeatStatus() : null,
     };
   }
 

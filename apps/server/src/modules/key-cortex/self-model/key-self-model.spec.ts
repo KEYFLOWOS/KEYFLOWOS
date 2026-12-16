@@ -15,6 +15,7 @@ import {
 } from '@keyflow/shared';
 import { KeySelfModelDiscoveryService } from './key-self-model-discovery.service';
 import { KeyGenesisCognitionController } from './key-genesis-cognition.controller';
+import { KeyGenesisSustainedLoopService } from './key-genesis-sustained-loop.service';
 import type { KeySelfModelService } from './key-self-model.service';
 
 describe('KEY-GENESIS-001 (KG-02 & KG-03): Persistent Self-Model, Epistemic Logic & Constitutional Binder', () => {
@@ -356,6 +357,74 @@ describe('KEY-GENESIS-001 (KG-02 & KG-03): Persistent Self-Model, Epistemic Logi
       ).rejects.toThrow(ForbiddenException);
 
       expect(ConflictException).toBeDefined();
+    });
+  });
+
+  describe('Sustained Cognitive Heartbeat (KeyGenesisSustainedLoopService)', () => {
+    it('runs sustained tick, diffs prior CURRENT snapshot, and flags newly unavailable facet drift', async () => {
+      const priorSnap: SelfModelSnapshotRecord = {
+        scope: 'PLATFORM',
+        businessId: null,
+        stateKind: 'CURRENT',
+        version: 1,
+        commitSha: 'sha-1',
+        contentHash: 'hash-1',
+        parentHash: null,
+        validFrom: '2026-12-16T00:00:00.000Z',
+        validTo: null,
+        recordedAt: '2026-12-16T00:00:00.000Z',
+        facets: {} as SelfModelSnapshotRecord['facets'],
+        unavailableFacets: [],
+        entities: [],
+        edges: [],
+        epistemicClaims: [],
+        calibration: computeCalibrationMetrics([]),
+        createdBy: 'sustained-loop:boot',
+        verifiedReceipt: null,
+      };
+      const nextSnap: SelfModelSnapshotRecord = {
+        ...priorSnap,
+        version: 2,
+        contentHash: 'hash-2',
+        parentHash: 'hash-1',
+        unavailableFacets: ['OPERATIONAL'],
+      };
+
+      const fakeSelfModel = {
+        getCurrent: async () => priorSnap,
+        discoverAndPersist: async () => ({
+          snapshot: nextSnap,
+          constitutionalSummary: null,
+        }),
+      } as unknown as KeySelfModelService;
+
+      const loop = new KeyGenesisSustainedLoopService(fakeSelfModel, undefined);
+      const res = await loop.runSustainedCycle('unit-heartbeat');
+
+      expect(res.ok).toBe(true);
+      expect(res.status.totalTicks).toBe(1);
+      expect(res.status.lastSnapshotVersion).toBe(2);
+      expect(res.status.lastDriftDetected).toBe(true);
+      expect(res.status.lastDiffSummary?.newlyUnavailableFacets).toEqual(['OPERATIONAL']);
+    });
+
+    it('negative control: catches discovery errors without crashing process and reports healthy=false', async () => {
+      const failingSelfModel = {
+        getCurrent: async () => {
+          throw new Error('pg-connection-lost');
+        },
+        discoverAndPersist: async () => {
+          throw new Error('pg-connection-lost');
+        },
+      } as unknown as KeySelfModelService;
+
+      const loop = new KeyGenesisSustainedLoopService(failingSelfModel, undefined);
+      const res = await loop.runSustainedCycle('failing-heartbeat');
+
+      expect(res.ok).toBe(false);
+      expect(res.status.healthy).toBe(false);
+      expect(res.status.consecutiveFailures).toBe(1);
+      expect(res.status.lastError).toContain('pg-connection-lost');
     });
   });
 });

@@ -1,6 +1,7 @@
 -- KEY GENESIS (KEY-GENESIS-001 / KG-02): Persistent Bitemporal Self-Model Tables + PostgreSQL RLS
+-- Idempotent DDL so both fresh `migrate deploy` and `db push -> migrate deploy` adoption succeed cleanly.
 
-CREATE TABLE "key_self_model_snapshots" (
+CREATE TABLE IF NOT EXISTS "key_self_model_snapshots" (
     "id" TEXT NOT NULL,
     "scope" TEXT NOT NULL DEFAULT 'PLATFORM',
     "business_id" TEXT,
@@ -22,7 +23,7 @@ CREATE TABLE "key_self_model_snapshots" (
     CONSTRAINT "key_self_model_snapshots_pkey" PRIMARY KEY ("id")
 );
 
-CREATE TABLE "key_self_model_entities" (
+CREATE TABLE IF NOT EXISTS "key_self_model_entities" (
     "id" TEXT NOT NULL,
     "snapshot_id" TEXT NOT NULL,
     "business_id" TEXT,
@@ -37,7 +38,7 @@ CREATE TABLE "key_self_model_entities" (
     CONSTRAINT "key_self_model_entities_pkey" PRIMARY KEY ("id")
 );
 
-CREATE TABLE "key_self_model_edges" (
+CREATE TABLE IF NOT EXISTS "key_self_model_edges" (
     "id" TEXT NOT NULL,
     "snapshot_id" TEXT NOT NULL,
     "business_id" TEXT,
@@ -51,7 +52,7 @@ CREATE TABLE "key_self_model_edges" (
     CONSTRAINT "key_self_model_edges_pkey" PRIMARY KEY ("id")
 );
 
-CREATE TABLE "key_epistemic_claims" (
+CREATE TABLE IF NOT EXISTS "key_epistemic_claims" (
     "id" TEXT NOT NULL,
     "snapshot_id" TEXT NOT NULL,
     "business_id" TEXT,
@@ -70,27 +71,39 @@ CREATE TABLE "key_epistemic_claims" (
     CONSTRAINT "key_epistemic_claims_pkey" PRIMARY KEY ("id")
 );
 
-CREATE UNIQUE INDEX "key_self_model_snapshots_scope_business_id_version_key" ON "key_self_model_snapshots"("scope", "business_id", "version");
-CREATE INDEX "key_self_model_snapshots_scope_state_kind_valid_from_idx" ON "key_self_model_snapshots"("scope", "state_kind", "valid_from");
-CREATE INDEX "key_self_model_snapshots_business_id_state_kind_idx" ON "key_self_model_snapshots"("business_id", "state_kind");
-CREATE INDEX "key_self_model_snapshots_content_hash_idx" ON "key_self_model_snapshots"("content_hash");
-CREATE INDEX "key_self_model_snapshots_commit_sha_idx" ON "key_self_model_snapshots"("commit_sha");
+CREATE UNIQUE INDEX IF NOT EXISTS "key_self_model_snapshots_scope_business_id_version_key" ON "key_self_model_snapshots"("scope", "business_id", "version");
+CREATE INDEX IF NOT EXISTS "key_self_model_snapshots_scope_state_kind_valid_from_idx" ON "key_self_model_snapshots"("scope", "state_kind", "valid_from");
+CREATE INDEX IF NOT EXISTS "key_self_model_snapshots_business_id_state_kind_idx" ON "key_self_model_snapshots"("business_id", "state_kind");
+CREATE INDEX IF NOT EXISTS "key_self_model_snapshots_content_hash_idx" ON "key_self_model_snapshots"("content_hash");
+CREATE INDEX IF NOT EXISTS "key_self_model_snapshots_commit_sha_idx" ON "key_self_model_snapshots"("commit_sha");
 
-CREATE UNIQUE INDEX "key_self_model_entities_snapshot_id_entity_key_key" ON "key_self_model_entities"("snapshot_id", "entity_key");
-CREATE INDEX "key_self_model_entities_snapshot_id_dimension_idx" ON "key_self_model_entities"("snapshot_id", "dimension");
-CREATE INDEX "key_self_model_entities_business_id_idx" ON "key_self_model_entities"("business_id");
+CREATE UNIQUE INDEX IF NOT EXISTS "key_self_model_entities_snapshot_id_entity_key_key" ON "key_self_model_entities"("snapshot_id", "entity_key");
+CREATE INDEX IF NOT EXISTS "key_self_model_entities_snapshot_id_dimension_idx" ON "key_self_model_entities"("snapshot_id", "dimension");
+CREATE INDEX IF NOT EXISTS "key_self_model_entities_business_id_idx" ON "key_self_model_entities"("business_id");
 
-CREATE INDEX "key_self_model_edges_snapshot_id_from_key_idx" ON "key_self_model_edges"("snapshot_id", "from_key");
-CREATE INDEX "key_self_model_edges_snapshot_id_to_key_idx" ON "key_self_model_edges"("snapshot_id", "to_key");
-CREATE INDEX "key_self_model_edges_business_id_idx" ON "key_self_model_edges"("business_id");
+CREATE INDEX IF NOT EXISTS "key_self_model_edges_snapshot_id_from_key_idx" ON "key_self_model_edges"("snapshot_id", "from_key");
+CREATE INDEX IF NOT EXISTS "key_self_model_edges_snapshot_id_to_key_idx" ON "key_self_model_edges"("snapshot_id", "to_key");
+CREATE INDEX IF NOT EXISTS "key_self_model_edges_business_id_idx" ON "key_self_model_edges"("business_id");
 
-CREATE INDEX "key_epistemic_claims_snapshot_id_truth_value_idx" ON "key_epistemic_claims"("snapshot_id", "truth_value");
-CREATE INDEX "key_epistemic_claims_subject_key_predicate_idx" ON "key_epistemic_claims"("subject_key", "predicate");
-CREATE INDEX "key_epistemic_claims_business_id_idx" ON "key_epistemic_claims"("business_id");
+CREATE INDEX IF NOT EXISTS "key_epistemic_claims_snapshot_id_truth_value_idx" ON "key_epistemic_claims"("snapshot_id", "truth_value");
+CREATE INDEX IF NOT EXISTS "key_epistemic_claims_subject_key_predicate_idx" ON "key_epistemic_claims"("subject_key", "predicate");
+CREATE INDEX IF NOT EXISTS "key_epistemic_claims_business_id_idx" ON "key_epistemic_claims"("business_id");
 
-ALTER TABLE "key_self_model_entities" ADD CONSTRAINT "key_self_model_entities_snapshot_id_fkey" FOREIGN KEY ("snapshot_id") REFERENCES "key_self_model_snapshots"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-ALTER TABLE "key_self_model_edges" ADD CONSTRAINT "key_self_model_edges_snapshot_id_fkey" FOREIGN KEY ("snapshot_id") REFERENCES "key_self_model_snapshots"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-ALTER TABLE "key_epistemic_claims" ADD CONSTRAINT "key_epistemic_claims_snapshot_id_fkey" FOREIGN KEY ("snapshot_id") REFERENCES "key_self_model_snapshots"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'key_self_model_entities_snapshot_id_fkey') THEN
+    ALTER TABLE "key_self_model_entities" ADD CONSTRAINT "key_self_model_entities_snapshot_id_fkey"
+      FOREIGN KEY ("snapshot_id") REFERENCES "key_self_model_snapshots"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'key_self_model_edges_snapshot_id_fkey') THEN
+    ALTER TABLE "key_self_model_edges" ADD CONSTRAINT "key_self_model_edges_snapshot_id_fkey"
+      FOREIGN KEY ("snapshot_id") REFERENCES "key_self_model_snapshots"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'key_epistemic_claims_snapshot_id_fkey') THEN
+    ALTER TABLE "key_epistemic_claims" ADD CONSTRAINT "key_epistemic_claims_snapshot_id_fkey"
+      FOREIGN KEY ("snapshot_id") REFERENCES "key_self_model_snapshots"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+END $$;
 
 -- EG-011 PostgreSQL Row-Level Security (non-breaking NULL pass-through + tenant isolation)
 DO $$
