@@ -99,16 +99,20 @@ describe('UK-03: Core-25 Daily SMB Tool Parity & Document Embedding Metering', (
         aiUsageLog: { create: createUsage },
       },
     };
-    const svc = new KeyCortexDocumentService(fakePrisma as any, {} as any, {} as any, {} as any);
+    const svc = new KeyCortexDocumentService(fakePrisma as never, {} as never, {} as never, {} as never);
+    const internals = svc as unknown as {
+      client: () => { embeddings: { create: typeof fakeCreateEmbedding } };
+      generateEmbedding: (text: string, businessId?: string) => Promise<number[]>;
+    };
     const fakeCreateEmbedding = vi.fn().mockResolvedValue({
       data: [{ embedding: [0.1, 0.2, 0.3] }],
       usage: { prompt_tokens: 500, total_tokens: 500 },
     });
-    vi.spyOn(svc as any, 'client').mockReturnValue({
+    vi.spyOn(internals, 'client').mockReturnValue({
       embeddings: { create: fakeCreateEmbedding },
     });
 
-    const vec = await (svc as any).generateEmbedding('Quarterly Trinidad bakery VAT summary', 'biz_trini_1');
+    const vec = await internals.generateEmbedding('Quarterly Trinidad bakery VAT summary', 'biz_trini_1');
     expect(vec).toEqual([0.1, 0.2, 0.3]);
     expect(fakeCreateEmbedding).toHaveBeenCalledTimes(1);
     expect(createUsage).toHaveBeenCalledTimes(1);
@@ -134,17 +138,21 @@ describe('UK-03: Core-25 Daily SMB Tool Parity & Document Embedding Metering', (
     process.env.KEY_DISABLED = '1';
     const createUsage = vi.fn();
     const svc = new KeyCortexDocumentService(
-      { client: { aiUsageLog: { create: createUsage } } } as any,
-      {} as any,
-      {} as any,
-      {} as any,
+      { client: { aiUsageLog: { create: createUsage } } } as never,
+      {} as never,
+      {} as never,
+      {} as never,
     );
+    const internals = svc as unknown as {
+      client: () => unknown;
+      generateEmbedding: (text: string, businessId?: string) => Promise<number[]>;
+    };
     const fakeCreateEmbedding = vi.fn();
-    vi.spyOn(svc as any, 'client').mockImplementation(() => {
+    vi.spyOn(internals, 'client').mockImplementation(() => {
       throw new Error('client() should not be called when KEY_DISABLED=1');
     });
 
-    await expect((svc as any).generateEmbedding('Blocked text', 'biz_trini_1')).rejects.toThrow();
+    await expect(internals.generateEmbedding('Blocked text', 'biz_trini_1')).rejects.toThrow();
     expect(fakeCreateEmbedding).not.toHaveBeenCalled();
     expect(createUsage).not.toHaveBeenCalled();
   });
