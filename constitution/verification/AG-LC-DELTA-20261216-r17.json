@@ -1,0 +1,151 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T21:09:13Z",
+ "repoMainCommit": "00319560f3cdc7153e57a6155b68f4aea5b87073",
+ "notes": "Absorbed 7 new/updated origin/main files from PR #678 (e18652dd5, merged 2026-12-16T20:10:55Z: architecture/CANONICAL-STATE.md, architecture/ENFORCEMENT-AND-RD-LEDGER.json, architecture/rd-atlas/README.md, architecture/rd-atlas/MULTI-LENS-RD-CORPUS.json, AGENTS.md, CLAUDE.md) and PR #675 (00319560f, merged 2026-12-16T20:10:55Z: docs/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md) into C05.17 (C05-r10), C08.38 (C08-r27), C09.15 (C09-r8), and C10.12 (C10-r8), reconciling PR #678's bb3e476bd snapshot claims against live origin/main@00319560f, redacting raw VPS IP literals per EG-003, and refreshing C06.29 (C06-r42). Zero unabsorbed .md drift remains across all 1,244 origin/main .md files.",
+ "verifiedCount": 7,
+ "entries": [
+  {
+   "deltaId": "DELTA-00085",
+   "path": "architecture/CANONICAL-STATE.md",
+   "prNumber": 678,
+   "mergeCommit": "e18652dd5d174913f5455c0441f60201ed1b794f",
+   "format": "md",
+   "sha256": "ae150d440cd1eaa143d86844e6f2ce8c4cc744169e3c08341fb8274daca46702",
+   "bytes": 5476,
+   "supersedes": null,
+   "sections": [
+    "C05.17"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r10",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [
+    "Redacted raw production VPS IP literal per C09 / LC-D40b EG-003"
+   ]
+  },
+  {
+   "deltaId": "DELTA-00086",
+   "path": "architecture/ENFORCEMENT-AND-RD-LEDGER.json",
+   "prNumber": 678,
+   "mergeCommit": "e18652dd5d174913f5455c0441f60201ed1b794f",
+   "format": "json",
+   "sha256": "6efc5efa6e1810c97f46b717b9b161936aed8dbcff049b585f8db6e6c7599f53",
+   "bytes": 6668,
+   "supersedes": null,
+   "sections": [
+    "C05.17"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r10",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [
+    "Redacted raw production VPS IP literal per C09 / LC-D40b EG-003"
+   ]
+  },
+  {
+   "deltaId": "DELTA-00087",
+   "path": "architecture/rd-atlas/README.md",
+   "prNumber": 678,
+   "mergeCommit": "e18652dd5d174913f5455c0441f60201ed1b794f",
+   "format": "md",
+   "sha256": "d0c9eaa9fb2a56d8e53c87ae6e5378ac530d3ec901a1ac42cd77b3896f667ef3",
+   "bytes": 2406,
+   "supersedes": "DELTA-00029",
+   "sections": [
+    "C08.38"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r27",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00088",
+   "path": "architecture/rd-atlas/MULTI-LENS-RD-CORPUS.json",
+   "prNumber": 678,
+   "mergeCommit": "e18652dd5d174913f5455c0441f60201ed1b794f",
+   "format": "json",
+   "sha256": "a15bff2c67d1353c71eda2d58570be9f45a1cc4395d1c56f9c880050f0dc1dd4",
+   "bytes": 15358,
+   "supersedes": null,
+   "sections": [
+    "C08.38"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r27",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [
+    "Redacted raw production VPS IP literal per C09 / LC-D40b EG-003"
+   ]
+  },
+  {
+   "deltaId": "DELTA-00089",
+   "path": "docs/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md",
+   "prNumber": 675,
+   "mergeCommit": "00319560f3cdc7153e57a6155b68f4aea5b87073",
+   "format": "md",
+   "sha256": "f08245c74370b410e3869379ecb939f72523f79a569d77539811bbf2935bf03c",
+   "bytes": 2848,
+   "supersedes": null,
+   "sections": [
+    "C09.15"
+   ],
+   "chapterFile": "constitution/chapters/C09-operations-security-and-audits.md",
+   "chapterRevision": "C09-r8",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [
+    "Redacted raw production VPS IP literal per C09 / LC-D40b EG-003"
+   ]
+  },
+  {
+   "deltaId": "DELTA-00090",
+   "path": "AGENTS.md",
+   "prNumber": 678,
+   "mergeCommit": "e18652dd5d174913f5455c0441f60201ed1b794f",
+   "format": "md",
+   "sha256": "30c12d0012ba2994e2748c245865e1cf42b116e6983c9d48ade8c5fa87e54ddb",
+   "bytes": 18362,
+   "supersedes": "LIB-00263",
+   "sections": [
+    "C10.12"
+   ],
+   "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+   "chapterRevision": "C10-r8",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00091",
+   "path": "CLAUDE.md",
+   "prNumber": 678,
+   "mergeCommit": "e18652dd5d174913f5455c0441f60201ed1b794f",
+   "format": "md",
+   "sha256": "53bb27b0c7db91b94e60cc01674d557282ac34ee4095e2e75349fd800b6e9918",
+   "bytes": 7581,
+   "supersedes": "LIB-00264",
+   "sections": [
+    "C10.12"
+   ],
+   "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+   "chapterRevision": "C10-r8",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  }
+ ],
+ "reconciledDiscrepancies": [
+  "PR #678 (e18652dd5) was authored at bb3e476bd (14:05:00Z) before PRs #655, #661, #672, #670, #677, #679, #673, #674, #676, #662, and #675 merged onto origin/main@00319560f; ite-order-validator.ts, decision-rule-extractor.service.ts, and contract-risk-evaluator.ts are now wired via merged PR #674 (df6571610), leaving the 3 B08 marketing/video/research modules as T3 unwired.",
+  "Origin/main@00319560f CI/CD Pipeline (49893631339) and E2E Live (49893631812) failed on GitHub Actions results-receiver infra connection error while Main Red Blocking Alert (49893646326, 49900450512) and CodeQL (49893630269) succeeded.",
+  "Raw VPS IP literal redacted in C05.17, C08.38, C09.15, and C06.29 per C09 / LC-D40b EG-003; human VPS hygiene/backup/restore drill (D-239/D-240), LIM-02 live 18-journey Playwright, 3 registry-only + 7 test-only Constitution-529 clauses, and 58-module circular SCC remain [OPEN]."
+ ],
+ "confirmed": true
+}

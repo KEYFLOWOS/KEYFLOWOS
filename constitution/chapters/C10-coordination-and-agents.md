@@ -532,3 +532,13 @@ Absorbed from `.github/copilot-instructions.md` (`LIB-00257`), `.github/instruct
    - **Deterministic first (`M01–M10` before `M11`):** Barcodes, ESC/POS bytes, bank-transfer slip regex, route sorting, and offline idempotency keys never depend on an LLM.
    - **No silent mutations & zero lock-screen PII:** Bank-slip reconciliation, biometric step-up refunds, and outbound WhatsApp/SMS preserve explicit user confirmation; `HomeWidgetPulsePayload` carries only aggregate totals and slot labels.
 
+---
+
+## C10.12 Post-Cutoff Intercepted Deltas: PR #678 ICM `L0`/`L1` Canonical Front Door in `AGENTS.md` & `CLAUDE.md` (`DELTA-00090`, `DELTA-00091`, Supersedes `LIB-00263`/`LIB-00264`) `[LC]` / `[IMPLEMENTED]` / `[PROVEN]`
+
+1. **Source provenance (`origin/main@e18652dd5`, PR `#678` `chore/icm-canonical-truth-and-enforcement-audit`, merged `2026-12-16T20:10:55Z`):**
+   - Intercepted and verified under `LC-D33` via `tools/lc_sync.py` (`C10-r8`, `verificationReceipt`: `constitution/verification/AG-LC-DELTA-20261216-r17.json`): **`DELTA-00090`** (`AGENTS.md`, `18,362` B, sha256 `30c12d0012ba...`, supersedes baseline `LIB-00263` `e72a7f17ceaa...`) and **`DELTA-00091`** (`CLAUDE.md`, `7,581` B, sha256 `53bb27b0c7db...`, supersedes baseline `LIB-00264` `87109cee69ab...`). `[IMPLEMENTED]` (`DELTA-00090`, `DELTA-00091`)
+2. **Mandatory ICM `L0`/`L1` Canonical Front Door ("Anti-Amnesia Rule") (`[LC]` / `[PROVEN]`):**
+   - Prepends a mandatory `4`-step session-start contract to both `AGENTS.md` and `CLAUDE.md` on `main`, enforced in CI by `scripts/ci/rd-atlas-integrity.spec.mjs`: before starting any task, audit, R&D, or PR, every agent/chat session must (1) read `architecture/CANONICAL-STATE.md` (`L0`/`L1` orientation & active parallel lanes), (2) read `architecture/ENFORCEMENT-AND-RD-LEDGER.json` (Constitution 529 live-caller truth, CI ratchet debt, unwired modules, R&D corpus, and scorecard), (3) run `node scripts/ci/audit-enforcement-truth.mjs` whenever measuring live code enforcement rather than relying on stale prose or memory, and (4) **never create new standalone roadmap/audit markdown files in `docs/`** — update `architecture/ENFORCEMENT-AND-RD-LEDGER.json` and `architecture/CANONICAL-STATE.md` instead. All remaining sections of `AGENTS.md` and `CLAUDE.md` from `LIB-00263`/`LIB-00264` (`C10.2`) remain unchanged. `[LC]` / `[PROVEN]` (`DELTA-00090`, `DELTA-00091`)
+
+
