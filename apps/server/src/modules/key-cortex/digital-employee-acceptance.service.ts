@@ -1,26 +1,35 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
+export const MIN_ACCEPTANCE_SAMPLE_SIZE = 10;
+
 export interface AcceptanceScenario {
   name: string;
   days: number;
   routineTasks: string[];
   expectedEscalations: number;
+  minSampleSize: number;
 }
 
 export interface AcceptanceResult {
   scenario: string;
-  score: number; // 0-1
+  status: 'PASSED' | 'FAILED' | 'INSUFFICIENT_DATA';
+  score: number | null; // 0-1 when measurable; null when insufficient data
   passed: boolean;
+  sampleSize: number;
+  routineTasksCovered: string[];
+  missingRoutineTasks: string[];
   gaps: string[];
 }
 
 /**
- * Skeleton for the digital-employee acceptance test.
+ * Digital-employee acceptance evaluator (KF-DIS-SELF-002 hardened).
  *
- * Defines a one-week synthetic routine and scoring rubric. The full
- * simulation requires a test harness that replays realistic business
- * events; this service exposes the contract and baseline scoring.
+ * - Fails closed (`passed: false`, `status: 'INSUFFICIENT_DATA'`, `score: null`)
+ *   when fewer than `MIN_ACCEPTANCE_SAMPLE_SIZE` verdicts exist.
+ * - Verifies actual coverage across all declared `scenario.routineTasks` instead
+ *   of passing on a single unrelated auto-approved action.
+ * - Does not penalize safe policy escalations within `expectedEscalations`.
  */
 @Injectable()
 export class DigitalEmployeeAcceptanceService {
@@ -39,6 +48,7 @@ export class DigitalEmployeeAcceptanceService {
         'generate_morning_brief',
       ],
       expectedEscalations: 5,
+      minSampleSize: MIN_ACCEPTANCE_SAMPLE_SIZE,
     };
   }
 
@@ -52,15 +62,48 @@ export class DigitalEmployeeAcceptanceService {
       },
     });
 
-    const total = verdicts.length || 1;
+    const sampleSize = verdicts.length;
+    const observedActions = new Set(
+      verdicts
+        .map((v) => String((v as { action?: unknown; actionType?: unknown }).action ?? (v as { actionType?: unknown }).actionType ?? '').trim().toLowerCase())
+        .filter(Boolean),
+    );
+    const routineTasksCovered = scenario.routineTasks.filter((t) => observedActions.has(t.toLowerCase()));
+    const missingRoutineTasks = scenario.routineTasks.filter((t) => !observedActions.has(t.toLowerCase()));
+
+    const gaps: string[] = [];
+    if (sampleSize < scenario.minSampleSize) {
+      gaps.push(`Insufficient verdicts (${sampleSize}/${scenario.minSampleSize} minimum required for acceptance evaluation)`);
+    }
+    if (missingRoutineTasks.length > 0) {
+      gaps.push(`Missing routine task coverage (${routineTasksCovered.length}/${scenario.routineTasks.length}): ${missingRoutineTasks.join(', ')}`);
+    }
+
+    if (sampleSize < scenario.minSampleSize) {
+      return {
+        scenario: scenario.name,
+        status: 'INSUFFICIENT_DATA',
+        score: null,
+        passed: false,
+        sampleSize,
+        routineTasksCovered,
+        missingRoutineTasks,
+        gaps,
+      };
+    }
+
     const approved = verdicts.filter((v) => v.allowed && !v.requiresApproval).length;
     const escalations = verdicts.filter((v) => v.requiresApproval || !v.allowed).length;
 
-    const autonomyRate = approved / total;
-    const escalationRate = escalations / total;
-    const score = Math.max(0, autonomyRate - escalationRate);
+    const autonomyRate = approved / sampleSize;
+    const taskCoverageRate = routineTasksCovered.length / scenario.routineTasks.length;
+    // Penalize only excess escalations beyond expectedEscalations, never safe bounded escalations.
+    const excessEscalationPenalty =
+      escalations > scenario.expectedEscalations
+        ? (escalations - scenario.expectedEscalations) / sampleSize
+        : 0;
+    const score = Math.max(0, Math.min(1, Number(((autonomyRate * 0.5 + taskCoverageRate * 0.5) - excessEscalationPenalty).toFixed(4))));
 
-    const gaps: string[] = [];
     if (escalations > scenario.expectedEscalations) {
       gaps.push(`Escalations (${escalations}) exceed threshold (${scenario.expectedEscalations})`);
     }
@@ -68,10 +111,15 @@ export class DigitalEmployeeAcceptanceService {
       gaps.push('Autonomous execution rate below 60%');
     }
 
+    const passed = score >= 0.7 && gaps.length === 0;
     return {
       scenario: scenario.name,
+      status: passed ? 'PASSED' : 'FAILED',
       score,
-      passed: score >= 0.7 && gaps.length === 0,
+      passed,
+      sampleSize,
+      routineTasksCovered,
+      missingRoutineTasks,
       gaps,
     };
   }

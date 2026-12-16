@@ -8,6 +8,12 @@ import { PlannerService } from './planner.service';
 import { AiOversightService } from './ai-oversight.service';
 import { AiUsageService } from './ai-usage.service';
 import { keyToolSightInvocationRefusal } from './key-tool-sight';
+import {
+  capUntrusted,
+  fenceUntrusted,
+  withUntrustedContentRule,
+  withoutInvisible,
+} from './untrusted-content';
 
 export interface FeedbackContext {
   businessId: string;
@@ -59,16 +65,20 @@ export class FeedbackLoopService {
 
     const analysis = await this.runAiAnalysis(ctx);
 
-    // Store learned corrections
+    // KF-DIS-LEARN-001: Never auto-promote LLM-generated corrections derived from
+    // untrusted tool outputs directly into active prompt-injected `learned_corrections`
+    // AiMemory. Quarantine proposals via event emission for governed human/policy review.
     if (analysis.correction) {
-      await this.memory.upsert(ctx.businessId, {
-        category: 'learned_corrections',
+      this.events.emit('feedback.correction_proposed', {
+        businessId: ctx.businessId,
+        planId: ctx.planId,
+        planStepId: ctx.planStepId,
+        toolName: ctx.toolName,
+        category: 'learned_corrections_pending',
         key: `${ctx.toolName}:${analysis.correction.category}`,
-        value: JSON.stringify(analysis.correction),
-        source: 'feedback_loop',
+        correction: analysis.correction,
         moduleScope: modulesFromIdentifiers(ctx.toolName),
-      }).catch((e: unknown) => {
-        this.logger.warn(`Failed to store correction: ${e instanceof Error ? e.message : String(e)}`);
+        requiresReview: true,
       });
     }
 
@@ -92,12 +102,19 @@ export class FeedbackLoopService {
   async applyFeedbackToPlan(ctx: FeedbackContext, analysis: FeedbackAnalysis): Promise<void> {
     if (!analysis.shouldReplan && !analysis.suggestedNextStep) return;
 
-    const plan = await this.prisma.client.aiPlan.findUnique({
-      where: { id: ctx.planId },
-      include: { steps: { orderBy: { order: 'asc' } } },
-    });
+    // KF-DIS-LEARN-001: Strictly enforce tenant ownership (businessId) when loading AiPlan.
+    const plan =
+      typeof this.prisma.client.aiPlan.findFirst === 'function'
+        ? await this.prisma.client.aiPlan.findFirst({
+            where: { id: ctx.planId, businessId: ctx.businessId },
+            include: { steps: { orderBy: { order: 'asc' } } },
+          })
+        : await this.prisma.client.aiPlan.findUnique({
+            where: { id: ctx.planId },
+            include: { steps: { orderBy: { order: 'asc' } } },
+          });
 
-    if (!plan) return;
+    if (!plan || plan.businessId !== ctx.businessId) return;
 
     const currentStep = plan.steps.find((s) => s.id === ctx.planStepId);
     if (!currentStep) return;
@@ -110,30 +127,43 @@ export class FeedbackLoopService {
     // walked for the tools it carries.
     const suggestedTool = analysis.suggestedNextStep?.toolName || analysis.suggestedNextStep?.action || null;
     const suggestionRefused = analysis.suggestedNextStep
-      ? await keyToolSightInvocationRefusal(this.prisma, plan.businessId, suggestedTool, analysis.suggestedNextStep.inputPayload)
+      ? await keyToolSightInvocationRefusal(this.prisma, ctx.businessId, suggestedTool, analysis.suggestedNextStep.inputPayload)
       : null;
     if (suggestionRefused) {
       this.logger.log(`Suggested step ${suggestedTool} not added to plan ${ctx.planId}: ${suggestionRefused}`);
     }
 
-    // If a next step is suggested, insert it after the current step
+    // KF-DIS-LEARN-001 / RULE-C01-LC-020: Never insert an LLM-suggested step directly as
+    // executable `status: 'pending'` (and use an integer order compatible with Postgres Int).
+    // Store as non-executable `proposed_pending_approval` and emit for governance review.
     if (analysis.suggestedNextStep && !suggestionRefused) {
-      const maxOrder = Math.max(...plan.steps.map((s) => s.order), 0);
+      const maxOrder = Math.max(...plan.steps.map((s) => Number(s.order) || 0), 0);
+      const riskTier = await this.inferRiskTier(analysis.suggestedNextStep.toolName);
       await this.prisma.client.aiPlanStep.create({
         data: {
           planId: ctx.planId,
-          order: currentStep.order + 0.5,
-          status: 'pending',
+          order: maxOrder + 1,
+          status: 'proposed_pending_approval',
           toolName: analysis.suggestedNextStep.toolName ?? null,
           action: analysis.suggestedNextStep.action,
           description: analysis.suggestedNextStep.description,
           inputPayload: analysis.suggestedNextStep.inputPayload,
-          riskTier: await this.inferRiskTier(analysis.suggestedNextStep.toolName),
+          riskTier,
           dependsOn: [ctx.planStepId],
         },
       });
 
-      // Re-normalize orders
+      this.events.emit('plan.step_proposed', {
+        planId: ctx.planId,
+        businessId: ctx.businessId,
+        afterStepId: ctx.planStepId,
+        toolName: analysis.suggestedNextStep.toolName ?? null,
+        action: analysis.suggestedNextStep.action,
+        riskTier,
+        requiresApproval: true,
+      });
+
+      // Re-normalize orders deterministically
       const steps = await this.prisma.client.aiPlanStep.findMany({
         where: { planId: ctx.planId },
         orderBy: { order: 'asc' },
@@ -148,12 +178,19 @@ export class FeedbackLoopService {
       }
     }
 
-    // If replan is needed, mark the plan for replanning
+    // If replan is needed, mark ONLY this tenant's plan for replanning
     if (analysis.shouldReplan) {
-      await this.prisma.client.aiPlan.update({
-        where: { id: ctx.planId },
-        data: { status: 'draft' },
-      });
+      if (typeof this.prisma.client.aiPlan.updateMany === 'function') {
+        await this.prisma.client.aiPlan.updateMany({
+          where: { id: ctx.planId, businessId: ctx.businessId },
+          data: { status: 'draft' },
+        });
+      } else {
+        await this.prisma.client.aiPlan.update({
+          where: { id: ctx.planId },
+          data: { status: 'draft' },
+        });
+      }
 
       this.events.emit('plan.replan_required', {
         planId: ctx.planId,
@@ -173,7 +210,7 @@ export class FeedbackLoopService {
 
   private async runAiAnalysis(ctx: FeedbackContext): Promise<FeedbackAnalysis> {
     try {
-      const systemPrompt = `You are an AI execution feedback analyzer. Given a tool execution result, decide:
+      const baseSystemPrompt = `You are an AI execution feedback analyzer. Given a tool execution result, decide:
 1. Should the plan continue normally?
 2. Should the next step be skipped?
 3. Should the plan be replanned?
@@ -188,12 +225,30 @@ Respond ONLY with valid JSON in this exact shape:
   "suggestedNextStep": null | { "action": string, "toolName": string|null, "description": string, "inputPayload": object },
   "correction": null | { "category": string, "reason": string, "learnedPattern": string }
 }`;
+      const systemPrompt = withUntrustedContentRule(baseSystemPrompt);
+
+      // RR-UNTRUSTED-CONTENT-FENCE (D-261): Fence untrusted tool inputs, outputs, and errors.
+      const fencedInput = fenceUntrusted(
+        'mcp_tool',
+        capUntrusted(withoutInvisible(JSON.stringify(ctx.inputPayload ?? null)), 2000),
+      );
+      const fencedOutput = fenceUntrusted(
+        'mcp_tool',
+        capUntrusted(withoutInvisible(JSON.stringify(ctx.outputResult ?? null)), 4000),
+      );
+      const fencedError = fenceUntrusted(
+        'mcp_tool',
+        capUntrusted(withoutInvisible(String(ctx.errorMessage ?? 'none')), 1000),
+      );
 
       const userPrompt = `Tool: ${ctx.toolName}
 Success: ${ctx.success}
-Input: ${JSON.stringify(ctx.inputPayload)}
-Output: ${JSON.stringify(ctx.outputResult)}
-Error: ${ctx.errorMessage ?? 'none'}`;
+Input:
+${fencedInput}
+Output:
+${fencedOutput}
+Error:
+${fencedError}`;
 
       const response = await this.aiUsage.trackAndComplete(
         ctx.businessId,

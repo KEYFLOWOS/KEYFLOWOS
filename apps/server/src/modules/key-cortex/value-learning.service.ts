@@ -83,10 +83,24 @@ export class ValueLearningService {
     }));
   }
 
-  async detectDrift(businessId: string): Promise<{ driftScore: number; conflicting: string[] }> {
+  async detectDrift(businessId: string): Promise<{
+    driftScore: number | null;
+    status: 'MEASURED' | 'INSUFFICIENT_DATA';
+    sampleSize: number;
+    conflicting: string[];
+  }> {
     const recent = await this.prisma.client.valueConstraint.findMany({
       where: { businessId },
     });
+
+    if (recent.length === 0) {
+      return {
+        driftScore: null,
+        status: 'INSUFFICIENT_DATA',
+        sampleSize: 0,
+        conflicting: [],
+      };
+    }
 
     const conflicting = recent
       .filter((r) => r.weight < 0.3 && r.evidenceCount >= 3)
@@ -94,6 +108,8 @@ export class ValueLearningService {
 
     return {
       driftScore: Math.min(1, conflicting.length * 0.2),
+      status: 'MEASURED',
+      sampleSize: recent.length,
       conflicting,
     };
   }
