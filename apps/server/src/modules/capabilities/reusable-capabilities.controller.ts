@@ -22,11 +22,14 @@ import {
   evaluateMembershipStanding,
   filterCredentialedWorkers,
   filterIntakeFieldsForComplianceMode,
+  getCustomOrderSchema,
   getIndustryArchetypePack,
+  listCustomOrderSchemas,
   listIndustryArchetypePacks,
   scanLotExpiryAlerts,
   solveDispatchSchedule,
   summarizeContinuingEducation,
+  validateCustomOrder,
 } from '@keyflow/shared';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -55,6 +58,7 @@ import {
   SaveLotsDto,
   SaveSiteAssetsDto,
   SplitPayerDto,
+  ValidateCustomOrderDto,
 } from './dto/reusable-capabilities.dto';
 
 function parseDateOrNow(iso?: string): Date {
@@ -425,5 +429,27 @@ export class ReusableCapabilitiesController {
       { siteAssets: dto.siteAssets },
       'reusable_capabilities.save_site_assets',
     );
+  }
+
+  @Get('custom-order-schemas')
+  @RequireModuleScope('operations', 'read')
+  listCustomOrderSchemas() {
+    return {
+      schemas: listCustomOrderSchemas(),
+      llmCalls: 0,
+    };
+  }
+
+  @Post('validate-custom-order')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit(60, 60_000)
+  validateCustomOrder(@Body() dto: ValidateCustomOrderDto) {
+    const schema = dto.customSchema ?? (dto.schemaId ? getCustomOrderSchema(dto.schemaId) : null);
+    if (!schema) {
+      throw new BadRequestException(
+        `Unknown custom order schema "${dto.schemaId ?? ''}". Provide a registered schemaId or customSchema.`,
+      );
+    }
+    return validateCustomOrder(schema, dto.payload ?? {});
   }
 }

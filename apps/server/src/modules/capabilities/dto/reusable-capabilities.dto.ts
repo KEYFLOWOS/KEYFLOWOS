@@ -260,3 +260,30 @@ export class SaveSiteAssetsDto {
     nextPmAt?: string | null;
   }>;
 }
+
+export class ValidateCustomOrderDto {
+  @IsOptional()
+  @IsString()
+  schemaId?: string;
+
+  @IsOptional()
+  @IsObject()
+  customSchema?: {
+    schemaId: string;
+    title: string;
+    industryLabel: string;
+    complianceMode: WorkspaceComplianceMode;
+    fields: Array<{
+      key: string;
+      label: string;
+      type: 'non_empty_string' | 'enum' | 'number_range' | 'positive_integer_cents' | 'boolean_true';
+      allowedValues?: string[];
+      min?: number;
+      max?: number;
+    }>;
+    requiredApprovals: Array<{ key: string; roleLabel: string }>;
+  };
+
+  @IsObject()
+  payload!: Record<string, unknown>;
+}
