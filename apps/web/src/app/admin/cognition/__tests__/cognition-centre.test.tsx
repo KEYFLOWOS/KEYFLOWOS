@@ -14,6 +14,18 @@ describe("KEY-GENESIS-001 (KG-07): Live Cognition Centre UI", () => {
       error: null,
       data: {
         status: "AVAILABLE",
+        sustainedHeartbeat: {
+          enabled: true,
+          healthy: true,
+          schedule: "BOOT + EVERY_30_MINUTES",
+          totalTicks: 4,
+          consecutiveFailures: 0,
+          lastTickAt: "2026-12-16T01:00:00.000Z",
+          lastSnapshotVersion: 3,
+          lastSnapshotHash: "abcdef1234567890",
+          lastDriftDetected: false,
+          lastError: null,
+        },
         snapshot: {
           id: "snap-1",
           scope: "PLATFORM",

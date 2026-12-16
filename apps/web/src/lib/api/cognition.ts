@@ -51,9 +51,23 @@ export interface CognitionSnapshotSummary {
   summary?: Record<string, unknown>;
 }
 
+export interface CognitionSustainedHeartbeat {
+  enabled: boolean;
+  healthy: boolean;
+  schedule: string;
+  totalTicks: number;
+  consecutiveFailures: number;
+  lastTickAt: string | null;
+  lastSnapshotVersion: number | null;
+  lastSnapshotHash: string | null;
+  lastDriftDetected: boolean;
+  lastError: string | null;
+}
+
 export interface CognitionCurrentResponse {
   status: "AVAILABLE" | "UNINITIALIZED";
   snapshot: CognitionSnapshotSummary | null;
+  sustainedHeartbeat?: CognitionSustainedHeartbeat | null;
 }
 
 export interface CognitionHistoryResponse {

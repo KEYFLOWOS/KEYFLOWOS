@@ -159,6 +159,31 @@ export default function AdminCognitionCentrePage() {
         </div>
       </header>
 
+      {state.current?.sustainedHeartbeat && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-slate-950/80 px-4 py-2.5 text-xs">
+          <div className="flex items-center gap-2">
+            <span
+              className={
+                state.current.sustainedHeartbeat.healthy
+                  ? "h-2 w-2 rounded-full bg-emerald-400"
+                  : "h-2 w-2 rounded-full bg-red-400"
+              }
+            />
+            <span className="font-semibold">Sustained Heartbeat:</span>
+            <span className="text-muted-foreground">
+              {state.current.sustainedHeartbeat.schedule} · {state.current.sustainedHeartbeat.totalTicks} ticks
+            </span>
+          </div>
+          <div className="text-muted-foreground">
+            {state.current.sustainedHeartbeat.lastDriftDetected
+              ? "DRIFT DETECTED"
+              : state.current.sustainedHeartbeat.healthy
+                ? "Continuous Sync Healthy"
+                : `Degraded: ${state.current.sustainedHeartbeat.lastError ?? "error"}`}
+          </div>
+        </div>
+      )}
+
       {actionNotice && (
         <div
           role="status"
