@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C001",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.06-L200c1.json",
+  "sha256": "9de11c6381e79821d9ef220ba012c7c0f54cc1571d3dfb423eeecdb15fe8c273"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3051.06-L200r2.json",
+  "sha256": "10694ff58bcce523563db3859774dc60165146ed886d3e2d7ad46f4628ef2368"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original and new payload match the manifest. Own script (review/rv.py): payloads compared leaf by leaf apart from the revision field; shape and every non-string leaf (statuses, duty ids, counts, ratings, follow-ups) identical; only string leaves differ; each changed string splits into the same number of sentences and every changed sentence mentions the More menu or a product-image upload; revision.changes equals the actual diff and revision.of/ofSha256/r=c1 are right. lean_check LEAN_OK and lane_check LANE_OK run from /home/claude/repo/atlas/tools. No product-image upload claim and no unconditional 'under More' claim remain (regex plus manual read). Substance read against KEYFLOWOS: use-app-layout.ts isItemHiddenByDormantFlag (23851495b2:218-226) hides an entry only if it has a dormantFlag that is off and the business has not used the hiddenModule; an entry with no dormantFlag is never hidden. At current main 23851495b2 every named module that has a nav entry carries a dormantFlag (Projects, Team performance, Goals, Market, Time tracking, Payroll, Budgets, Purchasing, Campaigns, Social, Content, Events, Contracts, Evidence, Structure, Sequences, Fixed assets, accounting modules, KEY inbox, Capture, Relationship map), so 'shown under More only when its dormant flag is on or the business already used the module' is true there. Pin a5c478be0d carries the flags on Projects, Budgets, Contracts, Purchasing, Fixed assets and KEY inbox; sentence true at the pin and at main. 4 LC-D62c sentences.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ]
+}

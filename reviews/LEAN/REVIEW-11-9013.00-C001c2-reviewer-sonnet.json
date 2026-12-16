@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C001",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9013.00-L070c2.json",
+  "sha256": "3cba28079c6ab52ac3f6290ef66b1a696fa903d22f76944c0c1fd846c2b210a3"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9013.00-L070r2.json",
+  "sha256": "df712f7488d0c1fcce7142c66549521f3240391e2234df438010a98bf256d077"
+ },
+ "supersedes": "LEAN-11-9013.00-L070c1.json",
+ "result": "PASS",
+ "checked": "Delta check of the c2 against the certified original (not against c1). Hashes of original and c2 match the manifest. Own script (rv2.py): shape and every non-string leaf identical (statuses, duty ids, counts, ratings, follow-ups); only string leaves differ; same sentence count in each changed string; every changed sentence concerns product-image upload or More; revision r=c2, of/ofSha256 correct, revision.changes equals the actual diff against the original and supersedes names the c1 with its sha256. lean_check LEAN_OK, lane_check LANE_OK. Each corrected sentence now says 'as of KEYFLOWOS 23851495b2' and cites use-app-layout.ts:218-226 at that commit; checked true as worded at 23851495b2 (every named module with a nav entry there carries a dormantFlag, and Governance and risks, Suppliers, Continental operations and the Website pages builder have no nav entry, which the sentences now say). No product-image upload claim and no unconditional More claim remain. 1 sentence. ",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only c2 verified; nothing beyond the sentences named changed.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-11-9013.00-C001-reviewer-sonnet.json",
+   "result": "PASS (c1)"
+  }
+ }
+}
