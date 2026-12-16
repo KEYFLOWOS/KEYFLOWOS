@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C006",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1127.00-L130c1.json",
+  "sha256": "e17301aa0f6b0b5289d0fa71ef1ac4ea38a5bfc255d9af30ba5671319f5895fa"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1127.00-L130r2.json",
+  "sha256": "510037e4618d00c48ee5d22337b9b0920ea562107abd845fa7190b56afa4bba0"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original (LEAN-29-1127.00-L130r2.json) and c1 (LEAN-29-1127.00-L130c1.json) match the manifest; the original's bytes equal the payload named with that sha256 by CL-LEAN-20261212-A146-r1.json (the only ledger naming this id; no superseding entry). Own script (corr-C006/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in the same order, shape and every non-string leaf identical, only 4 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (4: 0 LC-D62c, 4 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D61 wording correction (owner 2026-12-14)' names exactly the rules used. LC-D61: each change only removes ', a product image' from a 'v1 uploads include ...' list (no item of the list is dropped; none keeps an earlier-batch attribution); use-products.ts:384-387 at 23851495b2 refuses a local image file. No unconditional More sentence in this payload (searched).  lean_check --onet /tmp/claude-0/onet31/db_31_0_csv LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ]
+}

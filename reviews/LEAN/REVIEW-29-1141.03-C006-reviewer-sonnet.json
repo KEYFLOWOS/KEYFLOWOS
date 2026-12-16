@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C006",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1141.03-L115c1.json",
+  "sha256": "7e834ecad6a9890a25f937d901aa6407c9981bc4d09beacfdd0613e67e84206e"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1141.03-L115r2.json",
+  "sha256": "bfc85f39d97ed18240a147623ab51110583e848c8412da537d3df1cc12473f14"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original (LEAN-29-1141.03-L115r2.json) and c1 (LEAN-29-1141.03-L115c1.json) match the manifest; the original's bytes equal the payload named with that sha256 by CL-LEAN-20261212-A130-r1.json (the only ledger naming this id; no superseding entry). Own script (corr-C006/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in the same order, shape and every non-string leaf identical, only 2 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (2: 2 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. No LC-D61 change (no product-image upload claim in the changes). LC-D62c: each changed sentence states, as of KEYFLOWOS 23851495b2, 'under More only when its dormant flag is on or the business already used the module' (use-app-layout.ts:218-226 there is isItemHiddenByDormantFlag; :221 adds Companies with Advanced CRM, and no corrected sentence names Companies or Governance and risks), a true necessary condition; flags checked with git show 23851495b2 (read only): Events, Time tracking agencyPack (:341), Payroll financePack (:248), Team performance agencyPack (:340), Evidence compliancePack (:373); Connections other than Gmail have no More entry (Settings Integrations :294 has no flag and is not under More). Searched by regex over every string of the c1 (More, NAV-B-HIDE, reachable, dormant flag, image/photo upload, product-detail-panel, product image, nav entry): no unconditional More claim and no product-image upload claim remains, no self-contradiction in a changed field.  lean_check --onet /tmp/claude-0/onet31/db_31_0_csv LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ]
+}
