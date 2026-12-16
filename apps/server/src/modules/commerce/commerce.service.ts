@@ -20,6 +20,12 @@ import { CREDITED_STATUSES, InvoiceWorkflowService, InvoiceStatus, appliedCredit
 import { visibleVatNumber } from './invoice-email.types';
 import { computeDocumentAmounts, fromCents, lineAmount, moneyEquals, overpaidMoney, remainingMoney, subtractMoney, sumMoney, toCents } from './money';
 import { assertDiscountAuthorizedByPolicy, assertRefundAuthorizedByPolicy } from './commerce-policy-authority';
+import {
+  assembleInvoiceTimelineEntries,
+  assertCommerceInvoiceAmounts,
+  normalizeCommerceOptionalEmail,
+  validateCommerceTaxAndDiscount,
+} from './commerce-validation-and-timeline.helpers';
 import { computeServiceDeposit as computeServiceDepositRule } from './service-deposit';
 import { CatalogService } from '../catalog/catalog.service';
 import { PublicEventsService } from '../public-events/public-events.service';
@@ -694,35 +700,13 @@ export class CommerceService {
   // global filter as INTERNAL_SERVER_ERROR on every invoice/quote create and
   // update route.
   private validateTaxAndDiscount(taxRate?: number, discountValue?: number, discountType?: string) {
-    if (taxRate !== undefined && taxRate !== null) {
-      if (taxRate < 0 || taxRate > 100) {
-        throw new BadRequestException('Tax rate must be between 0 and 100');
-      }
-    }
-    if (discountValue !== undefined && discountValue !== null) {
-      if (discountValue < 0) {
-        throw new BadRequestException('Discount value must be non-negative');
-      }
-      if (discountType === 'PERCENT' && discountValue > 100) {
-        throw new BadRequestException('Percentage discount cannot exceed 100%');
-      }
-    }
+    validateCommerceTaxAndDiscount(taxRate, discountValue, discountType);
   }
 
   /**
    * R0-27 review (ST-27-3, ST-27-4 / R27-CR-1): the server-computed amounts of
    * an invoice must be storable and postable, checked before anything is
    * written.
-   *  - A FIXED discount larger than the subtotal made the total negative, and
-   *    RevenuePostingService posts no AR for a total that is not positive, so
-   *    the invoice could be issued (SENT) with no ledger entry. A discount up
-   *    to the subtotal is allowed (the total is then the tax, never negative).
-   *    A PERCENT discount is already capped at 100% by validateTaxAndDiscount.
-   *  - A subtotal or total that is not finite, or above MAX_DOCUMENT_AMOUNT
-   *    (the numeric(18,4) ledger bound), answered 500 from Prisma on create or
-   *    could not be posted on issue.
-   * The computed amounts are checked, so the total/subtotal overrides of the
-   * internal callers (document intelligence) are not affected.
    */
   private assertInvoiceAmounts(amounts: {
     subtotal: number;
@@ -730,14 +714,7 @@ export class CommerceService {
     discountType?: string | null;
     discountValue?: number | null;
   }) {
-    for (const amount of [amounts.subtotal, amounts.total]) {
-      if (!Number.isFinite(amount) || amount > MAX_DOCUMENT_AMOUNT) {
-        throw new BadRequestException(`Invoice amount cannot exceed ${MAX_DOCUMENT_AMOUNT}`);
-      }
-    }
-    if (amounts.discountType === 'FIXED' && amounts.discountValue != null && amounts.discountValue > amounts.subtotal) {
-      throw new BadRequestException('Fixed discount cannot exceed the subtotal');
-    }
+    assertCommerceInvoiceAmounts(amounts);
   }
 
   /**
@@ -4992,129 +4969,37 @@ export class CommerceService {
     });
     if (!invoice) throw new NotFoundException('Invoice not found');
 
-    const entries: Array<{
-      id: string;
-      type: string;
-      label: string;
-      at: Date;
-      data?: Record<string, unknown>;
-    }> = [];
-
-    entries.push({
-      id: `created-${invoice.id}`,
-      type: 'invoice.created',
-      label: 'Invoice created',
-      at: invoice.createdAt,
-      data: { total: Number(invoice.total), currency: invoice.currency },
-    });
-    if (invoice.sentAt) {
-      entries.push({
-        id: `sent-${invoice.id}`,
-        type: 'invoice.sent',
-        label: 'Invoice sent',
-        at: invoice.sentAt,
-      });
-    }
-    for (const p of invoice.payments) {
-      const pAmount = Number(p.amount);
-      if (p.status === 'SUCCESSFUL') {
-        entries.push({
-          id: `pay-${p.id}`,
-          type: 'invoice.payment_recorded',
-          label: `Payment of ${pAmount} ${p.currency} via ${p.method ?? p.provider ?? 'manual'}`,
-          at: p.createdAt,
-          data: { amount: pAmount, method: p.method, reference: p.reference },
-        });
-      } else if (p.status === 'REFUNDED') {
-        entries.push({
-          id: `refund-${p.id}`,
-          type: 'invoice.refund',
-          label: `Refund of ${Math.abs(pAmount)} ${p.currency}`,
-          at: p.createdAt,
-        });
-      } else if (p.status === 'FAILED') {
-        entries.push({
-          id: `fail-${p.id}`,
-          type: 'invoice.payment_failed',
-          label: 'Payment attempt failed',
-          at: p.createdAt,
-        });
-      }
-    }
-    if (invoice.paidAt) {
-      entries.push({
-        id: `paid-${invoice.id}`,
-        type: 'invoice.paid',
-        label: 'Invoice fully paid',
-        at: invoice.paidAt,
-      });
-    }
-    if (invoice.contactId) {
-      const events = await this.prisma.client.contactEvent.findMany({
-        where: {
-          businessId,
-          contactId: invoice.contactId,
-          type: {
-            in: [
-              'invoice.viewed',
-              'invoice.payment_reminder_sent',
-              'invoice.receipt_sent',
-              'invoice.overdue',
-              'invoice.void',
-            ],
+    const contactEvents = invoice.contactId
+      ? await this.prisma.client.contactEvent.findMany({
+          where: {
+            businessId,
+            contactId: invoice.contactId,
+            type: {
+              in: [
+                'invoice.viewed',
+                'invoice.payment_reminder_sent',
+                'invoice.receipt_sent',
+                'invoice.overdue',
+                'invoice.void',
+              ],
+            },
           },
-        },
-        orderBy: { createdAt: 'asc' },
-      });
-      for (const e of events) {
-        const data = (e.data as Record<string, unknown>) ?? {};
-        if (data.invoiceId !== invoice.id) continue;
-        const labels: Record<string, string> = {
-          'invoice.viewed': 'Invoice viewed by client',
-          'invoice.payment_reminder_sent': `Reminder sent${data.channel ? ` (${String(data.channel)})` : ''}`,
-          'invoice.receipt_sent': `Receipt sent${data.channel ? ` (${String(data.channel)})` : ''}`,
-          'invoice.overdue': 'Invoice marked overdue',
-          'invoice.void': 'Invoice voided',
-        };
-        entries.push({
-          id: `evt-${e.id}`,
-          type: e.type,
-          label: labels[e.type] ?? e.type,
-          at: e.createdAt,
-          data,
-        });
-      }
-    }
+          orderBy: { createdAt: 'asc' },
+        })
+      : [];
 
-    entries.sort((a, b) => a.at.getTime() - b.at.getTime());
-    return { invoiceId, entries };
+    return {
+      invoiceId,
+      entries: assembleInvoiceTimelineEntries({ invoice, contactEvents }),
+    };
   }
 
   /** The statuses a reminder may be sent for (fail closed: every other status is refused). */
   private static readonly REMINDABLE_INVOICE_STATUSES: ReadonlySet<string> = new Set(['SENT', 'OVERDUE', 'PARTIALLY_PAID']);
   private static readonly REMINDER_CHANNELS: ReadonlySet<string> = new Set(['email', 'whatsapp', 'manual']);
-  // Disallows whitespace, control/CRLF characters, quotes, angle brackets, and empty/degenerate domain labels while accepting local test TLDs.
-  private static readonly REMINDER_EMAIL_PATTERN =
-    /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"'.]+(?:\.[^\s@<>()[\]\\,;:"'.]+)+$/;
 
   private static normalizeOptionalEmail(raw: unknown): string | null {
-    if (raw === undefined || raw === null) return null;
-    if (typeof raw !== 'string') {
-      throw new BadRequestException('recipientEmail must be a valid email address');
-    }
-    // Reject CR/LF, C0 controls (except horizontal tab), DEL, and C1 controls (incl. U+0085 NEL) BEFORE trimming.
-    for (let i = 0; i < raw.length; i++) {
-      const code = raw.charCodeAt(i);
-      if ((code <= 0x1f && code !== 0x09) || (code >= 0x7f && code <= 0x9f)) {
-        throw new BadRequestException('recipientEmail must be a valid email address');
-      }
-    }
-    const trimmed = raw.trim();
-    if (!trimmed) return null;
-    if (trimmed.length > 320 || !CommerceService.REMINDER_EMAIL_PATTERN.test(trimmed)) {
-      throw new BadRequestException('recipientEmail must be a valid email address');
-    }
-    return trimmed;
+    return normalizeCommerceOptionalEmail(raw);
   }
 
   /**
