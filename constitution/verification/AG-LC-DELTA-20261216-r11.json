@@ -1,0 +1,83 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T10:08:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D08-20261216T0912Z-sight-audit.md (DELTA-00073) and 06 Experiments and Benchmarks/D08-20261216T0912Z-sight-results.json (DELTA-00074), with companion isolated script 06 Experiments and Benchmarks/D08-20261216T0912Z-sight-model.mjs (1BDvaeYPQjFdMnhey-3_OhkKcxrCO-tp5, sha256 54921246bfc0c708b4c84fc5085290a951a0f6f784f064d5247f5361a6cdf9e1), into C08.31 / C08-r21. Independently executed D08-20261216T0912Z-sight-model.mjs on Node v22.23.4 (diff -u exact zero against DELTA-00074: 11 synthetic cases, 6 positive controls, 4 conditional counterexamples, 1 documented 30s legacy cache behavior, 0 application/runtime tests, 0 closed findings), verified all 7 cited open PRs (#655, #659, #661, #668, #669, #670, #672) unmerged at unchanged heads on GitHub, verified SOURCE-REGISTRY-v0.2-20261215.json unchanged, and source-verified all 7 cited primary source/test blobs and line ranges on origin/main@c172b9687 across apps/server/src/modules/ai/, packages/shared/src/v1-modules.ts, apps/server/src/modules/key-autonomy/action-boundary/, and apps/server/src/modules/key-cortex/.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00073",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D08-20261216T0912Z-sight-audit.md",
+   "driveId": "1060trccNe5U1fl7de0wtMZmGWOL6nNSq",
+   "format": "md",
+   "sha256": "abd1184d16e5e74a4abc0725aa6fbd0c1d714eb8843cfd59b86b41d7ecd490b2",
+   "bytes": 9157,
+   "sections": [
+    "C08.31"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r21",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "openPrHeadsVerifiedUnmerged": {
+     "655": "15e74a9f312c6a70f17420dcd4d0e173fdc2b911",
+     "659": "965254eb329165726ac6f5d53d82ce205e10e185",
+     "661": "1aa90665b545145c7f5cbea53fc9ec21e6142184",
+     "668": "104cbaef188b64a9309b9dfd8160f1e9d530cb58",
+     "669": "0ba001773160e1f00deb16231cd1ac963d936f17",
+     "670": "633be99f99f72e8ec0425284283f4d6c6fb91937",
+     "672": "edca3041392ed689a70b7546bebcdaa96223311d"
+    },
+    "verifiedSourceBlobsAndLines": [
+     "c172b9687:apps/server/src/modules/ai/key-tool-sight.ts (blob 85c68160e2a1b87405eb348cdcbac9632a79ca80) #L23-L33,#L49,#L71-L106,#L129-L169,#L198-L228,#L235-L243",
+     "c172b9687:packages/shared/src/v1-modules.ts (blob 38863321a30d8984e765fde8fb7ce44dfabf533d) #L525-L530,#L931-L942",
+     "c172b9687:apps/server/src/modules/ai/v1-tool-allowlist.ts (blob 5eea52ad927b182caebef307c34621d4f85afa6b) #L307-L318",
+     "c172b9687:apps/server/src/modules/ai/flow-orchestrator.service.ts (blob 024d210210f7b79a680bb8b2314f0e1d93d72f44) #L2916-L2921,#L3183-L3196,#L3257-L3260,#L3450-L3455,#L3747-L3753,#L3854-L3857,#L3992-L4045,#L4444-L4447,#L4720,#L5004,#L6896-L6917,#L6919-L6933,#L10078-L10117",
+     "c172b9687:apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts (blob 4533280b0abac575a66d527b80c57cc8ca20e4e6) #L452,#L789-L792,#L819-L823,#L1221-L1229",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-tool-registry.service.ts (blob ecc20207bc51c873bbf529bc34480a114fbfc23b) #L479-L489",
+     "c172b9687:apps/server/src/modules/ai/key-tool-sight.spec.ts (blob 1216b882724b3a1feccf28c602fcac7a9eaf1e48) #L59-L190"
+    ],
+    "findingsConfirmed": [
+     "D08-AUD-01"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00074",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D08-20261216T0912Z-sight-results.json",
+   "driveId": "1zv7Rv9A05cK39wn7Xe_zGbFKdfED3Jtd",
+   "format": "json",
+   "sha256": "4cc4e8bbbb25476d0afcaa4732eb7976e5cdcf669b3b295833107de7595ef0bb",
+   "bytes": 2225,
+   "sections": [
+    "C08.31"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r21",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D08-20261216T0912Z-sight-model.mjs",
+    "companionScriptDriveId": "1BDvaeYPQjFdMnhey-3_OhkKcxrCO-tp5",
+    "companionScriptBytes": 2385,
+    "companionScriptSha256": "54921246bfc0c708b4c84fc5085290a951a0f6f784f064d5247f5361a6cdf9e1",
+    "nodeVersionExecuted": "v22.23.4",
+    "exactJsonDiffBytes": 0,
+    "caseCount": 11,
+    "positiveControlsCount": 6,
+    "counterexamplesCount": 4,
+    "documentedBehaviorCount": 1,
+    "applicationTests": 0,
+    "runtimeTests": 0,
+    "closedFindings": 0,
+    "confirmed": true
+   }
+  }
+ ]
+}
