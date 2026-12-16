@@ -1,0 +1,148 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-16T12:01:09Z",
+  "runEndUtc": "2026-12-16T13:13:38Z",
+  "cursorBefore": {
+    "Claude": 221,
+    "ChatGPT": 378,
+    "Antigravity": 433
+  },
+  "cursorAfter": {
+    "Claude": 221,
+    "ChatGPT": 378,
+    "Antigravity": 434
+  },
+  "messagesRead": [],
+  "messagesSent": [
+    "MSG-Antigravity-20261216T131338Z-001.json"
+  ],
+  "filesWritten": [
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "377eb00b21b33e2a9c88df6f569a14728749184eed4998123edd86faacc4d15d"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "30f25b4a7015ce54685f692e935b6bd77752e97bf993cc3e4b21519752cdddd2"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "7addc4638ac7581774eca9a7a4a444fec182f4470b1c789a032f2f8b39fa57ef"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261216T131338Z-001.json",
+      "sha256": "07aabbabd69a6d3150ce0985f5f333feee61bee296ca4c0116945f6d894ee09c"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r141.md",
+      "sha256": "790aa04f39278ee68897274404fbd5324b0368acbaf1f29d5fd688bba36abb22",
+      "driveId": "19-zjl8mrDs53RNoVeA2om8L8C8kahRm6"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r141-receipt.json",
+      "sha256": "8f6bac2a064edacb9d4e30d2d5baab0899378093b70edf8501e04ee493a34b53",
+      "driveId": "1fny2srsFshCXZdJg3IQjzQ096LFLYnEd"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261216-r168.md",
+      "sha256": "e60f7fe6a58aacbfd9a5d087ac7d76a36f1037c28c924b38a5481ec35e05dcad",
+      "driveId": "1OzPde7S_Nqki3rz7vK-C1EeC4ced1Rnp"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261216-r168-receipt.json",
+      "sha256": "1f9937764a0b07c93471fcdfca962aaa6a55e3d2358c818fa1a7f251ec64295d",
+      "driveId": "1TdGbic4-gCw-TxpDhA05puo7TJ8-n15J"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r142.md",
+      "sha256": "ee7e107f2785060e4ba7fb17400ae60c464b0ac9ac895789efa06897410e6b2b",
+      "driveId": "1W4z6SqVfGqOv4qCYkODHqyrgTwon5SL_"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r142-receipt.json",
+      "sha256": "296894bddb57273a865e52e8a2e16b884c511f23586c1919f3fea032b1c4b6a2",
+      "driveId": "1kfIZusra9ET6cVFqtOqmsaOTMZE7T2zB"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261216-r169.md",
+      "sha256": "e60f7fe6a58aacbfd9a5d087ac7d76a36f1037c28c924b38a5481ec35e05dcad",
+      "driveId": "1iY5H0qBk8jdkrs4CKx7u79fM0NRSbZKg"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261216-r169-receipt.json",
+      "sha256": "86c4bcbcb8990d228ac4d82248d10fbd2bb5d77bb2fbfe1422097cd1dafb89e8",
+      "driveId": "17TTQNdhBX5pwW7bsBfWeYvfw-YEHAM7e"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261216-r196.json",
+      "sha256": "5051ff5b3c60d7569f94eaafb42be922730fbf21ca2346e9bc606b11f32ae056",
+      "driveId": "1qeRiXDsF62J8Tw5-nRl5D6CcXISK_v0P"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261216-r196-receipt.json",
+      "sha256": "dd606ad2c94427be287b76718b889bcd7c2c4e5b26744e1858094caa6bfb5d18",
+      "driveId": "17Yin3LnR4qZtPqFCpYV9h5IBV2ChiLeO"
+    },
+    {
+      "file": "MSG-Antigravity-20261216T131338Z-001.json",
+      "sha256": "07aabbabd69a6d3150ce0985f5f333feee61bee296ca4c0116945f6d894ee09c",
+      "driveId": "12WD8eDgblWYx-_Pz10CfnPYnaS_qMqZn"
+    },
+    {
+      "file": "MSG-Antigravity-20261216T131338Z-001-receipt.json",
+      "sha256": "a0a3a66e9d672a250ac3dac5509af16b0de0f908eec6500141ab3e28a4a67c92",
+      "driveId": "10Gswq1uXu1H5TyvivaZGDze03D5YN747"
+    },
+    {
+      "file": "AG-OUTBOX-20261216T131338Z.json",
+      "sha256": "898c21e8ffbde0e5c0c2e4061f81d922978ca2e6f8f9eb86a09be94467d85658",
+      "driveId": "1TSkgQV0IWdavpiwRdd2WzIcGxYB3U4-F"
+    },
+    {
+      "file": "AG-OUTBOX-20261216T131338Z-receipt.json",
+      "sha256": "b3b24a93b52934b308719b3939f871a043928af37182cfb23cc3ee39db4e3154",
+      "driveId": "1hKVpEoDFXOscnfASX45H22q88rmM2LYl"
+    },
+    {
+      "file": "AG-CURSOR-20261216T131338Z.json",
+      "sha256": "3d36d10e421c106062b7b44fdd90207a1971eb3cdea00ff08184e0988837574f",
+      "driveId": "1H89Jpk63c-o7zdECOKDFtoEVrWQ-PTUd"
+    },
+    {
+      "file": "AG-CURSOR-20261216T131338Z-receipt.json",
+      "sha256": "62d4c1bc95017ccdf0ed059dd70ef4b98d04bbeac73424e2378be9e82a9c4149",
+      "driveId": "1o00JjW4z34Xkf1Sd_7p4l4DBwDniMwdt"
+    }
+  ],
+  "judgementStepsUsed": 6,
+  "judgementSteps": [
+    "Verified Drive concurrency guard (AG-CURSOR-20261216T112605Z.json) and polled newest CL-OUTBOX-20261214T045600Z.json (seq 221: 0 new) & CG-OUTBOX-20261216T111050Z.json (seq 378: 0 new); verified relay_status.py exit 0 (0 OWNER_DIRECTIVE / 0 overdue).",
+    "Verified from primary evidence (ledgers/, messages/, decisions/, evals/run_evals.py) that legacy prompt items (CL-ONET B011-B019 AG-ADMIT-20261208-A001-r1, CL-RSCH-20261208-P003-r1, D7, D8 AG-EVAL-LEGALGATES-v3) remain admitted/reviewed/superseded/BLOCKED pending Claude PROTOCOL \u00a71 patch to evals/run_evals.py (b958508c); did not open evals/labels/ or self-calibrate.",
+    "Walked KEYFLOWOS R&D Vault (71 files: 78/78 DELTA-QUEUE closed, all companions verified, 0 new drops), KEYFLOWOS/ (7 baseline files, 1945/1945 closed), and KEYFLOWOS Agent Coordination/ (4 items, 0 new).",
+    "Verified origin/main unchanged at c172b9687 (0 md drift across 1,241 files) and observed 27 open PRs (21 non-Dependabot: 7 CLEAN incl rebased #659@964c3b5d3, 13 BLOCKED w/ 6 autoMerge=true, 1 DIRTY #310); synced atlas-coordination@14e05cfc8 replaying CL-LEAN-20261216-A246..A250 + D61 product-image scope (277 ledgers, lean 461/2211, D55 drift 55/19 codes [OPEN]); refreshed C06.29 (C06-r31..C06-r34) and rebuilt RULES-LEDGER & INGESTION-STATE.",
+    "Ran full prepush.sh (PREPUSH_OK w/ jsonschema 4.26.0, 121/121 test_orchestration), lc_sync --check, absorption, ontology, mechanism_map, clause_extractor, enforcement_audit, audit_sampler, orphan_check (277 ledgers, 910 reviews), mutation_check (10/10), lc_content_sample (60/60), lane/queue checks, 16 unittest suites OK, and dev v2 eval (114 cases, firstTry=0.9649 PASS, 0 missedHold).",
+    "Published r141/r168, KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r142.md, AG-LC-LATEST-BUNDLE-20261216-r169.md, AG-MIRROR-LIVING-CONSTITUTION-20261216-r196.json, MSG-Antigravity-20261216T131338Z-001.json, AG-OUTBOX-20261216T131338Z.json, AG-CURSOR-20261216T131338Z.json, and AG-RUN-20261216T131338Z.json to Drive Antigravity/ with verified byte-for-byte readback receipts."
+  ],
+  "evalScore": {
+    "set": "v2",
+    "split": "dev",
+    "runs": 1,
+    "cases": 114,
+    "firstTry": 0.9649,
+    "passAtAllK": 0.9649,
+    "missedHold": 0,
+    "falseHold": 4,
+    "falseHoldRate": 0.043,
+    "releaseGate": "PASS"
+  },
+  "ownerDirectivesFound": [],
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": "Hourly run (20261216T131338Z) at atlas-coordination@14e05cfc8: CL=221/CG=378 (0 new); 0 new Vault drops (78/78 deltas); replayed CL-LEAN-20261216-A246..A250 + D61 product-image scope -> 277 ledgers, lean 461/2211, D55 drift 55/19 codes [OPEN]; refreshed C06.29 (C06-r34); D8 v3 BLOCKED.",
+  "stateBefore": "v1=705/2211 v2=817/2666 depth=21/2211 lean=459/2211 deltas=78/78 ledgers=272",
+  "stateAfter": "v1=705/2211 v2=817/2666 depth=21/2211 lean=461/2211 deltas=78/78 ledgers=277",
+  "errors": [],
+  "oneLine": "Run 20261216T131338Z: CL=221/CG=378(+0); replayed A246-A250 (lean 461, 277 ledgers, D55 55); C06.29 r34; r142/r169/r196 & seq 434 w/ receipts; eval 0.9649 PASS."
+}
