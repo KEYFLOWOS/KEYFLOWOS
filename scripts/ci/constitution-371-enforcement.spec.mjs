@@ -73,7 +73,11 @@ describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
         Array.isArray(entry.proofSpecFiles) && entry.proofSpecFiles.length >= 1,
         `${entry.ruleId} is ENFORCED_IN_CODE but has no proofSpecFiles`,
       );
-      for (const p of entry.productionFiles ?? []) {
+      assert.ok(
+        Array.isArray(entry.productionFiles) && entry.productionFiles.length >= 1,
+        `${entry.ruleId} is ENFORCED_IN_CODE but has no productionFiles (KF-DIS-CONST-001)`,
+      );
+      for (const p of entry.productionFiles) {
         const abs = resolve(ROOT, p);
         if (!existsSync(abs)) missingProd.push(`${entry.ruleId}: ${p}`);
       }
