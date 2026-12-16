@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C012",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9022.00-L051c1.json",
+  "sha256": "149e493191b74d6040b745a2ff99052c6b9cb420beca99f73ae33191ed59bcce"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-9022.00-L051r2.json",
+  "sha256": "ca0aa209017438dd511fc4812d74882be9b2c18990bc8ef05a4c57a7b1407d75"
+ },
+ "result": "PASS",
+ "checked": "Manifest sha256 1368cca1 and the file's sha256 match; the original's sha256 equals the payload named by the latest-timestamp ledger entry naming this id (own walk of every ledgers/*.json leanCertified on atlas-coordination fadeb37305, equal to origin; no other certifying entry). Own script (corr-C012/rvr/rv.py): leaf-by-leaf walk apart from the revision field: same keys in order, shape and every non-string leaf identical, only changed string leaves differ; revision.of/ofSha256/r/reason right, revision.prior equals the certified payload's own revision; revision.changes replayed fragment by fragment over the certified payload gives exactly the new file, no extra or missing path. 1 LC-D61 fragment (productGaps[0]): 'a product image,' removed from 'the v1 uploads are an expense receipt, a payment's evidence, a product image, the logo and avatar, and KEY chat attachments (as L048r2 listed)' and the note 'except the product image it named, left out because v1 has no product-image upload at 23851495b2, where a local image file is refused, apps/web/src/app/app/commerce/hooks/use-products.ts:384-387' added. The L048r2 attribution is real: LEAN-13-1111.00-L048r2.json and LEAN-31-9094.00-L048r2.json (lean-L048) list 'a product image (product-detail-panel.tsx:457)' between a payment's evidence and the business logo and avatar, and 'KEY chat attachments', so the note 'the product image it named' is true (contrast the C011 47-2071.00 hold, where the attributed source did not name it). use-products.ts:384-387 at 23851495b2 and at 6a29120308 is the imageFile/isBrowserOnlyImage refusal (LOCAL_IMAGE_REFUSAL) throw. No other product-image upload claim in the file (grep image/photo/upload/product-detail-panel). Searched every string of the file outside revision (More, NAV-B-HIDE, reachable, today, until, still linked/shown, nav/menu entry, sidebar, quick launcher, product image, image upload, upload, photo, product-detail-panel, uploads): no unconditional More or 'reachable today' claim, no forecast about NAV-B-HIDE and no product-image upload claim remains; every kept link outside More is dated and cited. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check LANE_OK; widened diffcheck (tools/diffcheck.py in corr-C012, re-run by me) DIFFCHECK_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ]
+}

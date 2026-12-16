@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C015",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9091.00-L084c1.json",
+  "sha256": "661afdd2df4ba20f1aeb74c7cc2aa9f7c42326d2a23a178551831f9e7015f7a3"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9091.00-L084r2.json",
+  "sha256": "39f6988c9aa9a29d3986c30628c66910cd43e64bb139094c44149bbcdef95c63"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-49-9091.00-L084r2.json) and the c1 (LEAN-49-9091.00-L084c1.json) match the manifest (manifest sha256 beb3b17e...480c verified), and the original's sha256 and file name equal the payload named by CL-LEAN-20261212-A099-r1.json, the latest-timestamp ledger entry naming this id as leanCertified (own walk of every ledgers/*.json at origin/atlas-coordination 3ab58db25; git grep of the id over ledgers/, constitution/, decisions/ and runs/ at that head, AG ledgers included, finds no other certifying or superseding entry; see the finding on the other ledgers). Own script (corr-C015/rvr/rv.py, reused from C013 after reading it: only the manifest and pickle paths changed): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 3 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (3: 3 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path, counts equal the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c (in scope/CL-CORRECTION-D62-MORE-r1.json): every one of the 3 corrected fragments says 'as of KEYFLOWOS 23851495b2' and either 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag: :219 no flag, :220 flag on, :221 advanced_crm with Advanced CRM on, :222-224 module in the business's legacy modules, read with git show at that commit) or 'no More entry' (checked by script: all 28 corrected fragments of the chunk, none keeps 'reachable today', 'until NAV-B-HIDE' or 'reachable under More'). Modules stated under the condition, each checked in git show 23851495b2:apps/web/src/lib/nav-config.ts for dormantFlag and hiddenModule: Fixed assets (Assets & depreciation :260); Procurement (Purchasing :245). Modules stated as having no More entry, verified by git grep at 23851495b2 over nav-config.ts, components/layout and hooks: Continental operations; procurement Suppliers module. No sentence names Companies, Referrals, Governance and risks or the Website pages builder. Searched every string of the c1 outside revision by regex (More, NAV-B-HIDE, reachable, until, today, currently, stay/remain, sidebar, menu, visible, hidden, nav-config.ts cites, dormant, navigation, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, logo, avatar) and compared with the original leaf by leaf: no product-image upload claim remains (the only 'product image' strings are the 49-9064.00 note that says it is left out), no unconditional More, 'reachable today', 'stay reachable' or 'until NAV-B-HIDE' wording remains anywhere in an unchanged leaf, with or without the word More (the remaining hits are 'reachable page(s)' meaning v1 pages, gate 'hidden', 'until repaired', 'stay outside KEYFLOW', 'more than', and nav-config.ts door cites). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK; tools/diffcheck.py (C015 copy = C012 copy): DIFFCHECK_OK (own re-run from /home/claude/repo/atlas/tools at 3ab58db25; lean_check and lane_check hashes equal the manifest).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "At this dossier's own pin the named nav entries carry no dormantFlag (checked by label with git show of nav-config.ts at the pin; the NAV-B-HIDE comment 'until then they stay reachable under More' is nav-config.ts:82), so the pin-time unconditional statement was true there; the c1 states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit and does not contradict the pin cites kept.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Continental operations (route /app/continental-ops, v1-modules.ts:342-354): no entry in nav-config.ts and no 'continental' in components/layout or hooks at 23851495b2 (git grep -c: 0), no hiddenModule 'continental_ops'; only 'no More entry' is claimed (checked in nav-config.ts, as the sentence says), which is true. Informational, unchanged leaves not in scope: the Money Overview page apps/web/src/app/app/financial-flow/page.tsx:624-627, 973 renders link tiles to the four continental-ops screens (and to Fixed Assets) whatever the flags; that is a page link, not a More entry, so no corrected claim is made false.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The moreNav 'Supplier' entry (flag supplier, nav-config.ts:410, /app/marketplace?tab=suppliers) opens the marketplace Suppliers tab, which loads purchase orders and products (marketplace/page.tsx:181-189), not supplier connections: a different screen from the v1-gate 'suppliers' module (route /app/procurement/suppliers, v1-modules.ts:676-686, supplier_connections). No nav-config.ts entry has hiddenModule 'suppliers' or an href under /app/procurement/suppliers at 23851495b2, so 'no More entry' for the procurement Suppliers module is true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "productGaps[5]: the Inventory page's Purchase Orders tab renders only while procurement is visible (inventory-command-center.tsx:222-224 at 23851495b2), so conditioning the sentence on Procurement's flag is right; the sentence's unchanged remainder is a gate statement, not a More claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Only the certifying CL-LEAN-20261212-A099-r1 names the id under ledgers/, constitution/, decisions/ and runs/ at HEAD 3ab58db25 (the manifest's 903b8abf5b is an ancestor; later commits name no C015 id).",
+   "fix": "none"
+  }
+ ]
+}

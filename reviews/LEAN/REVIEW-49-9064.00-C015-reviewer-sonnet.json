@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C015",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9064.00-L057c1.json",
+  "sha256": "5216bfd6bf99f072f90c7c7a1c97f732994c7bebfc1a3bc59f2db977867b30a8"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9064.00-L057.json",
+  "sha256": "e15b1bf1b46eb3721eb7e53bec67c1ead86de9810db5ff03fb2c95c3dfd6fbaa"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-49-9064.00-L057.json) and the c1 (LEAN-49-9064.00-L057c1.json) match the manifest (manifest sha256 beb3b17e...480c verified), and the original's sha256 and file name equal the payload named by CL-LEAN-20261212-A072-r1.json, the latest-timestamp ledger entry naming this id as leanCertified (own walk of every ledgers/*.json at origin/atlas-coordination 3ab58db25; git grep of the id over ledgers/, constitution/, decisions/ and runs/ at that head, AG ledgers included, finds no other certifying or superseding entry; see the finding on the other ledgers). Own script (corr-C015/rvr/rv.py, reused from C013 after reading it: only the manifest and pickle paths changed): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 1 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, original has no revision, so no prior; revision.changes (1: 0 LC-D62c, 1 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path, counts equal the manifest; reason 'LC-D61 wording correction (owner 2026-12-14)' names exactly the rules used. LC-D61: 1 sentence(s) changed; v1 has no product-image upload at 23851495b2: a local image file is refused and the product image is an https link only (apps/web/src/app/app/commerce/hooks/use-products.ts:384-387, same four lines at 23851495b2 and at every pin of this chunk that was read: 9f09892fa7, 0c7e9a74ba, 3b661bbdda). Searched every string of the c1 outside revision by regex (More, NAV-B-HIDE, reachable, until, today, currently, stay/remain, sidebar, menu, visible, hidden, nav-config.ts cites, dormant, navigation, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, logo, avatar) and compared with the original leaf by leaf: no product-image upload claim remains (the only 'product image' strings are the 49-9064.00 note that says it is left out), no unconditional More, 'reachable today', 'stay reachable' or 'until NAV-B-HIDE' wording remains anywhere in an unchanged leaf, with or without the word More (the remaining hits are 'reachable page(s)' meaning v1 pages, gate 'hidden', 'until repaired', 'stay outside KEYFLOW', 'more than', and nav-config.ts door cites). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK; tools/diffcheck.py (C015 copy = C012 copy): DIFFCHECK_OK (own re-run from /home/claude/repo/atlas/tools at 3ab58db25; lean_check and lane_check hashes equal the manifest).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "productGaps[1] keeps the attribution 'as L048r2 listed them' and the list now lacks the product image, so the attribution is valid only because L048r2 really names one: /home/user/work/lean-L048/LEAN-13-1111.00-L048r2.json and LEAN-31-9094.00-L048r2.json both read 'v1 uploads are an expense receipt (...), a payment's evidence (...), a product image (product-detail-panel.tsx:457), the business logo and the member's avatar (...) and KEY chat attachments'. The c1 adds 'except the product image it named, left out because v1 has no product-image upload at 23851495b2, where a local image file is refused, apps/web/src/app/app/commerce/hooks/use-products.ts:384-387' (lines 384-387 at 23851495b2 and at the pin 9f09892fa7: if (imageFile || isBrowserOnlyImage(form.imageUrl)) { toast.error(LOCAL_IMAGE_REFUSAL); throw ... }). Everything else in the list is unchanged, so nothing but the product image is dropped. The added words are a denial of the upload, so 'product-image upload' in the new text is not a claim (lane_check LANE_OK, diffcheck accepts it as the D61 attributed-list note).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The followUp pointer 'L011 draft FU-ATLAS-RECORD-FILING (condition photos)' is unchanged and is not an attribution of the upload list (as accepted in C013).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Ledgers naming the id other than the certifying CL-LEAN-20261212-A072-r1: none under ledgers/, constitution/, decisions/ or runs/ at HEAD 3ab58db25 of origin/atlas-coordination (the manifest's 903b8abf5b is an ancestor; the commits since add C011's A258 ledger and reviews, none naming a C015 id); scope files only (CL-SCOPE, CL-CORRECTION-D61).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "tools/diffcheck.py in corr-C015 is byte-identical to corr-C012's (sha256 bd09d788...; manifest copiedSha256 equal), fix.py to corr-C011/C012/C013's (fbf7682b...), locate.py to all (3f0a4d06...): no change against C012. Against corr-C011's diffcheck (1be6ace6...) the only differences are the two C012 widenings, both checked by diff and by mutation runs: (1) the as-of LC-D62c rule also takes an old sentence that already states the condition but keeps 'until NAV-B-HIDE'/'reachable today', and now additionally requires that the new sentence carry no such wording (a stricter check on every as-of sentence: a mutated c1 that keeps 'until NAV-B-HIDE lands' next to the condition passes the C011 copy and fails this one); (2) the attributed-list D61 rule also treats 'product image' beside 'uploads' at any distance as the claim, which still requires the explicit D61 note in the new sentence. Mutations (unconditional More, as-of dropped, extra word dropped from a D61 list, product image left in) all fail. Weakens nothing. Known pre-existing laxity, not a C015 change and not used by any c1 here: the C005 glue words ('also', 'companies', 'are', 'always') let a hand-added clause such as 'Companies are always shown' pass; no such clause is in any c1.",
+   "fix": "none"
+  }
+ ]
+}

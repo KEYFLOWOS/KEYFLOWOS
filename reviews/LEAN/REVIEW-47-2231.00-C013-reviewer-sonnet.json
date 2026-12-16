@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C013",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2231.00-L190c1.json",
+  "sha256": "3623c176293676ecfa46364529e8aaf2166992dd6c198f2919a92e79b6ed373f"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-2231.00-L190r2.json",
+  "sha256": "038afb459f68a18fe7328bfcc598b0cbc89d7524a9b9c06e8e5ae068870f006c"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-47-2231.00-L190r2.json) and the c1 (LEAN-47-2231.00-L190c1.json) match the manifest; the original's sha256 equals the payload named by CL-LEAN-20261214-A205-r1.json, the latest-timestamp ledger entry naming this id as certified (own walk of every ledgers/*.json leanCertified at origin/atlas-coordination fadeb37305; git grep of the id over ledgers/ and constitution/verification at that head, including every AG-* ledger, finds no other certifying or superseding entry: the other files naming it are CL-ADMIT/CG-REVERSAL ledgers or CL-LEAN summaries citing it). Own script (corr-C013/rvr/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 1 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (1: 1 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and either 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag, read with git show at that commit), or 'no More entry'. Modules stated under the condition, each checked in git show 23851495b2:apps/web/src/lib/nav-config.ts for dormantFlag and hiddenModule: every deferred module generically, no module named; Advanced CRM also when the business turns it on (use-app-layout.ts:221). No module is stated as having no More entry. Where a module is excepted the sentence says so after the condition; no self-contradiction; no sentence names Companies, Referrals or Governance and risks. Searched every string of the c1 outside revision by regex (More, NAV-B-HIDE, reachable, until, today, stay/remain, dormant, sidebar, menu, visible, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, product photo) and compared with the same scan of the original: no product-image upload claim remains, no 'product image' string remains, and no unconditional More, 'reachable today' or 'until NAV-B-HIDE' wording remains anywhere, with or without the word More (every original hit outside the changed leaves was a different word, e.g. 'more' as an adverb). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK; tools/diffcheck.py (C013 copy): DIFFCHECK_OK (own re-run; tools from /home/claude/repo/atlas/tools at fadeb3730).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "At the dossier's own pin the named nav entries carry no dormantFlag (the NAV-B-HIDE comment is nav-config.ts:82 at the pins, :83 at 23851495b2), so the pin-time unconditional statement was true there; the c1 states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit and does not contradict the pin cites kept.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The generic sentence names no module. The added clause 'Advanced CRM also when the business turns it on' is TRUE: use-app-layout.ts:221 at 23851495b2 is 'if (item.hiddenModule === \"advanced_crm\" && advancedCrmOn) return false;' (isItemHiddenByDormantFlag), and nav-config.ts:198-200 shows Deals and Companies with dormantFlag salesPack and hiddenModule advanced_crm. It is NEEDED: without it the 'only when its dormant flag is on or the business already used the module' condition would be false for advanced_crm modules (Companies, Deals), which show when Advanced CRM is on although the flag is off and the module unused. Same wording corr-C010 used for 37-3012.00. Continental operations, named elsewhere in the dossier, is not repeated here; 'only when' stays a true necessary condition (a module with no entry is shown never).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "No product-image claim in this dossier (LC-D62c only).",
+   "fix": "none"
+  }
+ ]
+}

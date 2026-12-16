@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C014",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3021.00-L054c1.json",
+  "sha256": "5d16494aab41ab4deee50539757135951c2cb1a65c0f235618695b8b4c9fb27c"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3021.00-L054r2.json",
+  "sha256": "e04a4bf5c16a9e08a6bf698af01092073b82d169fa0772316f19633c6826789c"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-49-3021.00-L054r2.json) and the c1 (LEAN-49-3021.00-L054c1.json) match the manifest (which itself has sha256 d82272f9...); the original's sha256 equals the payload named by CL-LEAN-20261212-A070-r1.json, the latest-timestamp ledger entry naming this id as certified (own walk of every ledgers/*.json and constitution/verification/*.json at origin/atlas-coordination 3ab58db25, a descendant of the manifest's 903b8abf5b whose diff adds only A258, reviews and state; git-show scan of every file naming the id, including every AG-* ledger, finds no other certifying or superseding payload: the other files naming it are CL-ADMIT/CG-REVERSAL ledgers or CL-LEAN summaries citing it). Own script (corr-C014/rvr/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 1 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (1: 0 LC-D62c, 1 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D61 wording correction (owner 2026-12-14)' names exactly the rules used; rule counts equal the manifest. LC-D61: 1 sentence (productGaps[4]); the list is attributed 'as L048r2 listed them', so the product image is not silently dropped: the c1 removes 'a product image, ' from the list and adds the note ', except the product image it named, left out because v1 has no product-image upload at 23851495b2, where a local image file is refused, use-products.ts:384-387'. v1 has no product-image upload at 23851495b2 (use-products.ts:384-391: local file refused, https link only). Searched every string of the c1 outside revision by regex (More, NAV-B-HIDE, reachable, until, today, stay/remain, dormant, sidebar, menu, drawer, visible, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, product photo) and compared with the original: no product-image upload claim remains (the only 'product image' string is the 49-3021.00 exclusion note), no unconditional More, 'reachable today' or 'until NAV-B-HIDE' wording remains anywhere, with or without the word More (every other hit is a different word, e.g. 'until' or 'drawer' in other senses, 'v1-reachable at operations write', 'a v1 page reaches'). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK; tools/diffcheck.py (C014 copy, sha256 1be6ace6..., byte-identical to the C011 copy; the C012 copy has two extra relaxing branches and the C013 copy one, none of which C014 carries, and fix.py and locate.py are identical in C011 to C014; so no check is weakened): DIFFCHECK_OK (own re-run).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Attribution 'as L048r2 listed them' is valid: /home/user/work/lean-L048/LEAN-13-1111.00-L048r2.json (productGaps[0] and [8]) and LEAN-31-9094.00-L048r2.json (productGaps[5] and [7]) list 'v1 uploads are an expense receipt ..., a payment's evidence ..., a product image (product-detail-panel.tsx:457), the business logo and the member's avatar ... and KEY chat attachments'. The c1 keeps the other five items as listed and adds 'except the product image it named, left out because v1 has no product-image upload at 23851495b2, where a local image file is refused, apps/web/src/app/app/commerce/hooks/use-products.ts:384-387'; at 23851495b2 lines 384-387 are 'if (imageFile || isBrowserOnlyImage(form.imageUrl)) { toast.error(LOCAL_IMAGE_REFUSAL); throw ...}', then an https-link rule (:388-391): true.  The change is an insertion beyond a pure removal, as the diffcheck D61_NOTE branch allows (old keeps an attribution, new adds exactly the note).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "'(L011 draft FU-ATLAS-RECORD-FILING ...)' and 'the v1 uploads named in earlier batches are not a complete list' (49-3052.00, 49-3092.00 unchanged) are pointers or non-claims, not attributions of a list that names a product image: L011 followups name no product image (C013 check), and those two sentences list nothing.",
+   "fix": "none"
+  }
+ ]
+}

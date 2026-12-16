@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C012",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1292.00-L099c2.json",
+  "sha256": "6ebbc72f97a6290a95ec2f0f6f5792574f1709a5c271256e0e9825903730c8f4"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1292.00-L099c1.json",
+  "sha256": "dca0a3d20c3af5d850bb4610cb7e77ef948c8762fdac1e568f217691c3e9dd80"
+ },
+ "supersedes": {
+  "file": "LEAN-29-1292.00-L099c1.json",
+  "sha256": "dca0a3d20c3af5d850bb4610cb7e77ef948c8762fdac1e568f217691c3e9dd80"
+ },
+ "result": "PASS",
+ "checked": "Manifest sha256 1368cca1 and the file's sha256 match; the original's sha256 equals the payload named by the latest-timestamp ledger entry naming this id (own walk of every ledgers/*.json leanCertified on atlas-coordination fadeb37305, equal to origin; no other certifying entry). Own script (corr-C012/rvr/rv.py): leaf-by-leaf walk apart from the revision field: same keys in order, shape and every non-string leaf identical, only changed string leaves differ; revision.of/ofSha256/r/reason right, revision.prior equals the certified payload's own revision; revision.changes replayed fragment by fragment over the certified payload gives exactly the new file, no extra or missing path. c2 (certified payload is the C007 c1 LEAN-29-1292.00-L099c1.json, A254; A114 is the older ledger). 1 LC-D62c fragment (productGaps[7]): 'still linked from the Schedule hub until NAV-B-HIDE lands, nav-config.ts:230' is now 'still linked from the Schedule hub at this pin and, as of KEYFLOWOS 23851495b2, under More only when its dormant flag is on or the business already used the module, use-app-layout.ts:218-226 at 23851495b2, nav-config.ts:230 at this pin and 233 there'. Verified: Timeline is nav-config.ts:230 at 3c68a23450 with no dormantFlag (so linked at the pin) and :233 at 23851495b2 with dormantFlag automationPack, hiddenModule flow_hubs, a hub item of Schedule (a hub section of More), filtered by isItemHiddenByDormantFlag. The same sentence's 'Learn ... its More entry is behind the dormant learning flag (nav-config.ts:403)' is true at the pin (moreNav Learn, line 403 at 3c68a23450) and is unchanged. Searched every string of the file outside revision (More, NAV-B-HIDE, reachable, today, until, still linked/shown, nav/menu entry, sidebar, quick launcher, product image, image upload, upload, photo, product-detail-panel, uploads): no unconditional More or 'reachable today' claim, no forecast about NAV-B-HIDE and no product-image upload claim remains; every kept link outside More is dated and cited. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check LANE_OK; widened diffcheck (tools/diffcheck.py in corr-C012, re-run by me) DIFFCHECK_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ]
+}

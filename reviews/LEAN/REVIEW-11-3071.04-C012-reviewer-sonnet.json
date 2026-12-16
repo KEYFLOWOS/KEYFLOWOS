@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C012",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3071.04-L203c1.json",
+  "sha256": "2ebe7188e37db6e86b2700d9a19a62e041182c5a0adf71b57c2d70b252d69efd"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3071.04-L203r2.json",
+  "sha256": "ed8095680b05e3f3549e614fbf5ab8fbf5f8d1fb27ec1b2f1a3fdcf18fdc32f2"
+ },
+ "result": "PASS",
+ "checked": "Manifest sha256 1368cca1 and the file's sha256 match; the original's sha256 equals the payload named by the latest-timestamp ledger entry naming this id (own walk of every ledgers/*.json leanCertified on atlas-coordination fadeb37305, equal to origin; no other certifying entry). Own script (corr-C012/rvr/rv.py): leaf-by-leaf walk apart from the revision field: same keys in order, shape and every non-string leaf identical, only changed string leaves differ; revision.of/ofSha256/r/reason right, revision.prior equals the certified payload's own revision; revision.changes replayed fragment by fragment over the certified payload gives exactly the new file, no extra or missing path. 2 LC-D62c fragments (sources.product, productGapsNote): forecast and its cite (nav-config.ts:83, the NAV-B-HIDE comment) dropped, condition stated as of 23851495b2 with the use-app-layout.ts:218-226 cite; productGaps[2] (moreNav Marketplace, already conditional, no forecast) is left as is. The 'Business Genome tab under its More menu' sentences are the profile page's own menu, not the nav's More, and are unchanged. Searched every string of the file outside revision (More, NAV-B-HIDE, reachable, today, until, still linked/shown, nav/menu entry, sidebar, quick launcher, product image, image upload, upload, photo, product-detail-panel, uploads): no unconditional More or 'reachable today' claim, no forecast about NAV-B-HIDE and no product-image upload claim remains; every kept link outside More is dated and cited. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check LANE_PROBLEMS with only LC_D62_NOT_IN_SCOPE 11-3071.04 (the id is not yet in scope/CL-CORRECTION-D62-MORE-r1.json; the coordinator adds it; not a hold); widened diffcheck (tools/diffcheck.py in corr-C012, re-run by me) reports only that LANE line.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "lane_check reports LC_D62_NOT_IN_SCOPE for this id only because it is not yet in the scope file; expected for this special chunk.",
+   "fix": "coordinator adds the id to scope/CL-CORRECTION-D62-MORE-r1.json after review"
+  }
+ ]
+}

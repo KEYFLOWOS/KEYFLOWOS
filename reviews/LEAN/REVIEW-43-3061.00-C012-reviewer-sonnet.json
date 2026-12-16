@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C012",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3061.00-L023c1.json",
+  "sha256": "c21b0500f067f34c151d49d4e029d3a95783292cab1495dfb5ef4713ade87f88"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-3061.00-L023r2.json",
+  "sha256": "409e7ce097197009dd71f868a3813b3defc7fa1f8d8e0597d52618cd3aee96dd"
+ },
+ "result": "PASS",
+ "checked": "Manifest sha256 1368cca1 and the file's sha256 match; the original's sha256 equals the payload named by the latest-timestamp ledger entry naming this id (own walk of every ledgers/*.json leanCertified on atlas-coordination fadeb37305, equal to origin; no other certifying entry). Own script (corr-C012/rvr/rv.py): leaf-by-leaf walk apart from the revision field: same keys in order, shape and every non-string leaf identical, only changed string leaves differ; revision.of/ofSha256/r/reason right, revision.prior equals the certified payload's own revision; revision.changes replayed fragment by fragment over the certified payload gives exactly the new file, no extra or missing path. 1 LC-D62c fragment (productGaps[0]): 'on main the Purchasing menu entry is still shown (nav-config.ts:242) until NAV-B-HIDE-2 (WORK-LEDGER FU-L-044, todo)' is now 'is still shown at this pin (nav-config.ts:242, NAV-B-HIDE-2 in WORK-LEDGER FU-L-044, todo) and, as of KEYFLOWOS 23851495b2, is shown under More only when its dormant flag is on or the business already used the module (use-app-layout.ts:218-226 at 23851495b2, nav-config.ts:245 there)'. Verified: Purchasing is :242 at d54df7dfea with no dormantFlag, :245 at 23851495b2 with dormantFlag procurement; the 'todo' is scoped to the pin and no future claim remains. Searched every string of the file outside revision (More, NAV-B-HIDE, reachable, today, until, still linked/shown, nav/menu entry, sidebar, quick launcher, product image, image upload, upload, photo, product-detail-panel, uploads): no unconditional More or 'reachable today' claim, no forecast about NAV-B-HIDE and no product-image upload claim remains; every kept link outside More is dated and cited. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check LANE_PROBLEMS with only LC_D62_NOT_IN_SCOPE 43-3061.00 (the id is not yet in scope/CL-CORRECTION-D62-MORE-r1.json; the coordinator adds it; not a hold); widened diffcheck (tools/diffcheck.py in corr-C012, re-run by me) reports only that LANE line.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "lane_check reports LC_D62_NOT_IN_SCOPE for this id only because it is not yet in the scope file; expected for this special chunk.",
+   "fix": "coordinator adds the id to scope/CL-CORRECTION-D62-MORE-r1.json after review"
+  }
+ ]
+}

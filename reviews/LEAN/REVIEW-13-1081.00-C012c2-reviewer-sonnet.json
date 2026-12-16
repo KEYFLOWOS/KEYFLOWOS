@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C012",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1081.00-L074c2.json",
+  "sha256": "705fea84597821601baee6aa3f53b426a6e25bf8209c782ed476ab323ff49773"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1081.00-L074c1.json",
+  "sha256": "6ce241a56e3f8f88e1c24f9f505d5a474df6696e7db6ad30d77b447c451cdb71"
+ },
+ "supersedes": {
+  "file": "LEAN-13-1081.00-L074c1.json",
+  "sha256": "6ce241a56e3f8f88e1c24f9f505d5a474df6696e7db6ad30d77b447c451cdb71"
+ },
+ "result": "PASS",
+ "checked": "Manifest sha256 1368cca1 and the file's sha256 match; the original's sha256 equals the payload named by the latest-timestamp ledger entry naming this id (own walk of every ledgers/*.json leanCertified on atlas-coordination fadeb37305, equal to origin; no other certifying entry). Own script (corr-C012/rvr/rv.py): leaf-by-leaf walk apart from the revision field: same keys in order, shape and every non-string leaf identical, only changed string leaves differ; revision.of/ofSha256/r/reason right, revision.prior equals the certified payload's own revision; revision.changes replayed fragment by fragment over the certified payload gives exactly the new file, no extra or missing path. c2 (certified payload is the C002 c1 LEAN-13-1081.00-L074c1.json, A247, 2026-12-16T12:33:54Z; A089 is the older ledger). 2 LC-D62c fragments (productGaps 2 and 4): 'linked from Money > Overview at apps/web/src/app/app/financial-flow/page.tsx:624-627 and reachable today until NAV-B-HIDE lands' is now '..., at this pin and as of KEYFLOWOS 23851495b2, with no More entry there, Continental operations shown only when its dormant flag is on or the business already used the module, continental-ops/layout.tsx:9-15 at 23851495b2'. Verified by git show: the four continental-ops links (Goods Receipts, Delivery Notes, Receipts, Stock Counts) are lines 624-627 at 2476b5bfb1 and at 23851495b2, in the unconditional 'sections' array rendered at page.tsx:973; continental-ops/layout.tsx:9-15 is a DormantFeatureGate (financePack plus the legacy module key, absent at the pin, so scoped to 23851495b2); grep of nav-config.ts, components/layout and hooks at 23851495b2 finds no continental-ops entry. Searched every string of the file outside revision (More, NAV-B-HIDE, reachable, today, until, still linked/shown, nav/menu entry, sidebar, quick launcher, product image, image upload, upload, photo, product-detail-panel, uploads): no unconditional More or 'reachable today' claim, no forecast about NAV-B-HIDE and no product-image upload claim remains; every kept link outside More is dated and cited. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check LANE_OK; widened diffcheck (tools/diffcheck.py in corr-C012, re-run by me) DIFFCHECK_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "productGaps[2] and [4]: 'Continental operations shown only when its dormant flag is on or the business already used the module' refers to the module's pages (the gate), while the four links on Money > Overview are rendered unconditionally; read in context it is true and the link claim is dated and cited.",
+   "fix": "none"
+  }
+ ]
+}

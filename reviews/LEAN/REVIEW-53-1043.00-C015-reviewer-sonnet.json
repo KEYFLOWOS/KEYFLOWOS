@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C015",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-1043.00-L096c1.json",
+  "sha256": "5f1ed86159df696ac3cf3894884960ba7243b05c1aceeda7acea1bbab95bfed6"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-1043.00-L096r2.json",
+  "sha256": "f238f71148688a615fb5177fbdef4f4d0363bb2da74ee6f2198f9dab64d7a356"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-53-1043.00-L096r2.json) and the c1 (LEAN-53-1043.00-L096c1.json) match the manifest (manifest sha256 beb3b17e...480c verified), and the original's sha256 and file name equal the payload named by CL-LEAN-20261212-A111-r1.json, the latest-timestamp ledger entry naming this id as leanCertified (own walk of every ledgers/*.json at origin/atlas-coordination 3ab58db25; git grep of the id over ledgers/, constitution/, decisions/ and runs/ at that head, AG ledgers included, finds no other certifying or superseding entry; see the finding on the other ledgers). Own script (corr-C015/rvr/rv.py, reused from C013 after reading it: only the manifest and pickle paths changed): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 11 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (11: 11 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path, counts equal the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c (in scope/CL-CORRECTION-D62-MORE-r1.json): every one of the 11 corrected fragments says 'as of KEYFLOWOS 23851495b2' and either 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag: :219 no flag, :220 flag on, :221 advanced_crm with Advanced CRM on, :222-224 module in the business's legacy modules, read with git show at that commit) or 'no More entry' (checked by script: all 28 corrected fragments of the chunk, none keeps 'reachable today', 'until NAV-B-HIDE' or 'reachable under More'). Modules stated under the condition, each checked in git show 23851495b2:apps/web/src/lib/nav-config.ts for dormantFlag and hiddenModule: Evidence (:373); Helpdesk (Support :203); Time tracking (:341); Projects (:338); Structure (Org chart :289); Team performance (Performance :340); Fixed assets (Assets & depreciation :260); Payroll (:248); Procurement (Purchasing :245). Modules stated as having no More entry, verified by git grep at 23851495b2 over nav-config.ts, components/layout and hooks: Continental operations; the Suppliers module of the v1 gate. No sentence names Companies, Referrals, Governance and risks or the Website pages builder. Searched every string of the c1 outside revision by regex (More, NAV-B-HIDE, reachable, until, today, currently, stay/remain, sidebar, menu, visible, hidden, nav-config.ts cites, dormant, navigation, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, logo, avatar) and compared with the original leaf by leaf: no product-image upload claim remains (the only 'product image' strings are the 49-9064.00 note that says it is left out), no unconditional More, 'reachable today', 'stay reachable' or 'until NAV-B-HIDE' wording remains anywhere in an unchanged leaf, with or without the word More (the remaining hits are 'reachable page(s)' meaning v1 pages, gate 'hidden', 'until repaired', 'stay outside KEYFLOW', 'more than', and nav-config.ts door cites). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK; tools/diffcheck.py (C015 copy = C012 copy): DIFFCHECK_OK (own re-run from /home/claude/repo/atlas/tools at 3ab58db25; lean_check and lane_check hashes equal the manifest).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "At this dossier's own pin the named nav entries carry no dormantFlag (checked by label with git show of nav-config.ts at the pin; the NAV-B-HIDE comment 'until then they stay reachable under More' is nav-config.ts:82), so the pin-time unconditional statement was true there; the c1 states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit and does not contradict the pin cites kept.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Continental operations (route /app/continental-ops, v1-modules.ts:342-354): no entry in nav-config.ts and no 'continental' in components/layout or hooks at 23851495b2 (git grep -c: 0), no hiddenModule 'continental_ops'; only 'no More entry' is claimed (checked in nav-config.ts, as the sentence says), which is true. Informational, unchanged leaves not in scope: the Money Overview page apps/web/src/app/app/financial-flow/page.tsx:624-627, 973 renders link tiles to the four continental-ops screens (and to Fixed Assets) whatever the flags; that is a page link, not a More entry, so no corrected claim is made false.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The moreNav 'Supplier' entry (flag supplier, nav-config.ts:410, /app/marketplace?tab=suppliers) opens the marketplace Suppliers tab, which loads purchase orders and products (marketplace/page.tsx:181-189), not supplier connections: a different screen from the v1-gate 'suppliers' module (route /app/procurement/suppliers, v1-modules.ts:676-686, supplier_connections). No nav-config.ts entry has hiddenModule 'suppliers' or an href under /app/procurement/suppliers at 23851495b2, so 'no More entry' for the procurement Suppliers module is true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "productGaps[6] 'Continental operations and the Suppliers module of the v1 gate having no More entry there': the field has no word 'Procurement' near, so the c1 names the module by the gate's own name (v1-modules.ts key 'suppliers', label 'Suppliers', route /app/procurement/suppliers, :676-686). That is true: no nav-config.ts entry has hiddenModule 'suppliers' or an href under /app/procurement/suppliers; the one 'Supplier' entry (:410) is the marketplace tab, which is not that module, and the sentence does not call it a More entry of the module. The same sentence puts 'purchase orders' (Procurement, :245, flagged) under the condition, so nothing in it is both conditional and no-entry. Accepted.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "productGaps[7] 'Continental operations having no More entry there' (stock counts) and productGaps[9] 'the procurement Suppliers module having no More entry there' are true by the same greps; productGaps[2], [3], [5], [8], [12], [13], [14] and productGaps[0], [6], [7], [9] name only modules with a dormantFlag under the condition.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Other ledgers naming the id at HEAD 3ab58db25: CG-ADMIT-20261208-A007 and CL-ADMIT-20261208-A006 (admissions, 12-08, earlier); the certifying CL-LEAN-20261212-A111-r1 is the only lean entry.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C014",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3022.00-L148c1.json",
+  "sha256": "bc0b35d8a3edf19d2eabfd8c3d3d0b82a0e172119d6a7aae6b4211a7c36c9388"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3022.00-L148r2.json",
+  "sha256": "ebb5435390e44efc9c300745a92085130a3a5d770e93b4d170ccca8d6d6e18f0"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-49-3022.00-L148r2.json) and the c1 (LEAN-49-3022.00-L148c1.json) match the manifest (which itself has sha256 d82272f9...); the original's sha256 equals the payload named by CL-LEAN-20261212-A163-r1.json, the latest-timestamp ledger entry naming this id as certified (own walk of every ledgers/*.json and constitution/verification/*.json at origin/atlas-coordination 3ab58db25, a descendant of the manifest's 903b8abf5b whose diff adds only A258, reviews and state; git-show scan of every file naming the id, including every AG-* ledger, finds no other certifying or superseding payload: the other files naming it are CL-ADMIT/CG-REVERSAL ledgers or CL-LEAN summaries citing it). Own script (corr-C014/rvr/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 3 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (3: 2 LC-D62c, 1 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15) and LC-D61' names exactly the rules used; rule counts equal the manifest. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and either 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag, read with git show at that commit: flag on, or advanced_crm with Advanced CRM on at :221, or the module in the business's legacy modules), or 'no More entry' (checked by script on every changed fragment). Modules stated under the condition, each checked in git show 23851495b2:apps/web/src/lib/nav-config.ts for dormantFlag and hiddenModule: Procurement (Purchasing :245); Fixed assets (Assets & depreciation :260); Time tracking (:341). Modules stated as having no More entry, verified by grep at 23851495b2 over nav-config.ts, components/layout and hooks (no hiddenModule key, no entry): Continental operations; Connections other than Gmail; procurement Suppliers module. Where a module is excepted the sentence says so after the condition; no self-contradiction; no changed sentence names Companies, Deals, Referrals, Governance and risks or the Website pages builder (so the advanced_crm clause is not needed). LC-D61: 1 sentence(s); every change is a pure removal of 'a product image, ' (49-9061.00: 'product images, ') from a list of v1 uploads (checked by script: new == old with that one phrase removed, nothing added, nothing else dropped; none of these lists is attributed to an earlier batch). v1 has no product-image upload at 23851495b2: a local image file is refused and the image is an https link only (use-products.ts:384-391). Searched every string of the c1 outside revision by regex (More, NAV-B-HIDE, reachable, until, today, stay/remain, dormant, sidebar, menu, drawer, visible, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, product photo) and compared with the original: no product-image upload claim remains (the only 'product image' string is the 49-3021.00 exclusion note), no unconditional More, 'reachable today' or 'until NAV-B-HIDE' wording remains anywhere, with or without the word More (every other hit is a different word, e.g. 'until' or 'drawer' in other senses, 'v1-reachable at operations write', 'a v1 page reaches'). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK; tools/diffcheck.py (C014 copy, sha256 1be6ace6..., byte-identical to the C011 copy; the C012 copy has two extra relaxing branches and the C013 copy one, none of which C014 carries, and fix.py and locate.py are identical in C011 to C014; so no check is weakened): DIFFCHECK_OK (own re-run).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The NAV-B-HIDE comment is nav-config.ts:82 at the pins and :83 at 23851495b2; the pin cites are kept as in C011 to C013. The c1 states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit (checked above); no pin-time statement is asserted.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Continental operations (route /app/continental-ops): grep 'continental' 0 lines in nav-config.ts, components/layout and hooks at 23851495b2; no hiddenModule 'continental_ops'; only 'no More entry' is claimed, which is true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The moreNav 'Supplier' entry (flag supplier, nav-config.ts:410, /app/marketplace?tab=suppliers) is the marketplace Suppliers tab, a different module from the v1-gate 'suppliers' module (route /app/procurement/suppliers, v1-modules.ts:676-686); the corrected sentence names only the procurement Suppliers module as having no More entry, which is true (no hiddenModule 'suppliers' in nav-config.ts at 23851495b2; grep 'procurement/suppliers' 0 lines in nav-config.ts, components/layout, hooks).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Connections other than Gmail has routes [] (v1-modules.ts:487-491; its note: 'Tiles inside /app/key-connect, which v1 keeps showing Gmail only'); no hiddenModule 'connectors' in nav-config.ts. The Integrations entry (:294, /app/key-connect) has no dormant flag and sits in the Settings hub section, which More lists (menuSectionsFor hubSections), so the page itself is under More; the module's other tiles are not shown there in v1, so 'no More entry' for the module is true. Same reading accepted for C011 and C013.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "'(L011 draft FU-ATLAS-RECORD-FILING ...)' and 'the v1 uploads named in earlier batches are not a complete list' (49-3052.00, 49-3092.00 unchanged) are pointers or non-claims, not attributions of a list that names a product image: L011 followups name no product image (C013 check), and those two sentences list nothing.",
+   "fix": "none"
+  }
+ ]
+}
