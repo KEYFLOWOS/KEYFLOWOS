@@ -1,0 +1,89 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T08:10:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D07-20261216-0708-tenant-provenance-audit.md (DELTA-00068) and 07 Acceptance and Runtime Evidence/D07-20261216-0708-provenance-results.json (DELTA-00069), with companion isolated script 06 Experiments and Benchmarks/D07-20261216-0708-provenance-model.py (1WE-QbtsMqoM0dmZEcHJLZtVTnHypmfFM, sha256 a12b9ec21ccc77e9ab3976c84ec14e498738569c8edf0aaa047b0c0ce0b54d7b), into C08.29 / C08-r19. Independently executed D07-20261216-0708-provenance-model.py on Python 3.12.16 (diff -u exact zero against DELTA-00069: 78 cases, 28 agreement, 50 counterexamples), verified PR #661 metadata and workflow runs at exact head 1aa90665b545145c7f5cbea53fc9ec21e6142184, verified SOURCE-REGISTRY-v0.2-20261215.json counts (32 records, 9 seed, 18 arXiv verified, 5 CC, 13 hash-only, 8 DOI, 6 books pending), and source-verified all cited blobs and line ranges across apps/server/src/modules/key-cortex/ and apps/server/src/modules/ai/ at 1aa90665b and origin/main.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00068",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D07-20261216-0708-tenant-provenance-audit.md",
+   "driveId": "1KNAa52d2WnH_WQQcjloYbmT3YE9SV_ac",
+   "format": "md",
+   "sha256": "3eeed979185c8a6589f386b801b529cce1b9c3f392245591b4311b411cf34535",
+   "bytes": 8791,
+   "sections": [
+    "C08.29"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r19",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "pr661Head": "1aa90665b545145c7f5cbea53fc9ec21e6142184",
+    "pr661Base": "23851495b23ee9383d894429c059ec68ceda42b8",
+    "pr661ChangedFilesCount": 4,
+    "pr661MergeStateStatus": "BLOCKED",
+    "pr661AutoMerge": true,
+    "pr661WorkflowRunsVerified": [
+     "49682551328",
+     "49682551342",
+     "49682551431",
+     "49682551278",
+     "49682551283",
+     "49682547269",
+     "49682544115"
+    ],
+    "verifiedSourceBlobsAndLines": [
+     "1aa90665b:apps/server/src/modules/key-cortex/unified-memory-retrieval.service.ts (blob d00f6904797346e1f1f941274e2d4b05a566c5a5) #L166-L170,#L203-L217,#L261-L335,#L451-L470,#L503-L524,#L606-L717,#L776-L910,#L1334-L1356",
+     "origin/main:apps/server/src/modules/key-cortex/unified-memory-retrieval.service.ts (blob 6e3f3208fe6eed40dda81cf56e574d07ef253081) #L189-L220,#L1321-L1344",
+     "origin/main:apps/server/src/modules/ai/semantic-memory.service.ts (blob c5cf50c9d83c7a7a02fde2aa4a4d23506b74e84e) #L498-L566,#L596-L605",
+     "origin/main:apps/server/src/modules/key-cortex/key-cortex-memory-retrieval.service.ts (blob 598d93ee679d765e18ad2c1f269f5305f0aef216) #L18-L30",
+     "origin/main:apps/server/src/modules/key-cortex/key-cortex-query-pipeline.service.ts (blob efeb26872ec2a7c9f9f762c5ae569a34d67d5408) #L654-L665,#L1386-L1397,#L2277-L2290",
+     "origin/main:apps/server/src/modules/key-cortex/key-cortex-prompt-context.service.ts (blob b6322e0827b794e1f1c06bb8fa570bc4ad465e18) #L1228-L1248",
+     "1aa90665b:apps/server/src/modules/key-cortex/d05-d07-adversarial-hardening.spec.ts (blob 90b1525e334ccc68ad4b01c4ec20777ac11c7687) #L12-L50"
+    ],
+    "findingsConfirmed": [
+     "D07-AUD-01",
+     "D07-AUD-02"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00069",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/07 Acceptance and Runtime Evidence/D07-20261216-0708-provenance-results.json",
+   "driveId": "1HnD39XWOxqYIKbRbThbhMNONUYwwFE0v",
+   "format": "json",
+   "sha256": "d63a3168a0ef2ff2ba8c42c6635d4cc0bdcc9fdfdb7af8230ef7fac2ef3e67a6",
+   "bytes": 19944,
+   "sections": [
+    "C08.29"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r19",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D07-20261216-0708-provenance-model.py",
+    "companionScriptDriveId": "1WE-QbtsMqoM0dmZEcHJLZtVTnHypmfFM",
+    "companionScriptBytes": 1911,
+    "companionScriptSha256": "a12b9ec21ccc77e9ab3976c84ec14e498738569c8edf0aaa047b0c0ce0b54d7b",
+    "pythonVersionExecuted": "Python 3.12.16",
+    "exactJsonDiffBytes": 0,
+    "caseCount": 78,
+    "agreementCount": 28,
+    "counterexampleCount": 50,
+    "foreignAdmittedCount": 24,
+    "unknownAdmittedCount": 26,
+    "foreignRejectedCount": 2,
+    "legitAdmittedCount": 26,
+    "confirmed": true
+   }
+  }
+ ]
+}
