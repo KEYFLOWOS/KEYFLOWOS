@@ -48,6 +48,7 @@ import { isMoneyLabel, isMoneyMemoryEvent } from '../business-genome/key-genome/
 
 interface RawMemoryRow {
   id: string;
+  businessId?: string;
   createdAt: Date;
   content?: string;
   summary?: string;
@@ -206,9 +207,11 @@ export class UnifiedMemoryRetrievalService {
     const rowDocKey = (row: RawMemoryRow, idx: number): string => `${row.sourceType ?? 'unknown'}:${row.id}:${idx}`;
 
     if (useE07Hybrid) {
+      // KF-DIS-MEM-001: Preserve each row's actual DB `businessId` whenever present so
+      // `assertTenantScopedRows` is a genuine cross-tenant barrier rather than a tautological no-op.
       const docs = allRows.map((row, idx) => ({
         id: rowDocKey(row, idx),
-        businessId,
+        businessId: row.businessId ?? businessId,
         text: `${this.extractTitle(row)} ${this.extractContent(row)}`,
       }));
       assertTenantScopedRows(businessId, docs);
@@ -454,6 +457,7 @@ export class UnifiedMemoryRetrievalService {
           take: 50,
           select: {
             id: true,
+            businessId: true,
             category: true,
             key: true,
             value: true,
@@ -505,6 +509,7 @@ export class UnifiedMemoryRetrievalService {
           take: 50,
           select: {
             id: true,
+            businessId: true,
             entityType: true,
             entityId: true,
             type: true,
@@ -753,6 +758,7 @@ export class UnifiedMemoryRetrievalService {
       };
       rows.push({
         id: m.id,
+        businessId: m.businessId,
         sourceType: 'ai_memory',
         category: m.category,
         key: m.key,
@@ -770,6 +776,7 @@ export class UnifiedMemoryRetrievalService {
     for (const e of genomeEvents as any[]) {
       rows.push({
         id: e.id,
+        businessId: e.businessId,
         sourceType: 'genome_memory_event',
         sourceEntityId: e.sourceEntityId,
         eventType: e.eventType,
@@ -803,6 +810,7 @@ export class UnifiedMemoryRetrievalService {
       };
       rows.push({
         id: t.id,
+        businessId: t.businessId,
         sourceType: 'temporal_flow_memory',
         entityType: t.entityType,
         entityId: t.entityId,
@@ -829,6 +837,7 @@ export class UnifiedMemoryRetrievalService {
       };
       rows.push({
         id: c.id,
+        businessId: c.businessId,
         sourceType: 'cognition_memory',
         dataClass: 'PERSONAL',
         moduleScope: [],
@@ -843,6 +852,7 @@ export class UnifiedMemoryRetrievalService {
     for (const e of cognitiveEvents as any[]) {
       rows.push({
         id: e.id,
+        businessId: e.businessId,
         sourceType: 'cognitive_event',
         sourceEntityId: e.sourceId,
         eventType: e.eventType,
@@ -858,6 +868,7 @@ export class UnifiedMemoryRetrievalService {
     for (const e of businessEvents as any[]) {
       rows.push({
         id: e.id,
+        businessId: e.businessId,
         sourceType: 'business_event',
         entityType: e.subjectType,
         entityId: e.subjectId,
@@ -874,6 +885,7 @@ export class UnifiedMemoryRetrievalService {
     for (const l of aiExecutionLogs as any[]) {
       rows.push({
         id: l.id,
+        businessId: l.businessId,
         sourceType: 'ai_execution_log',
         ownerUserId: l.userId ?? null,
         eventType: l.action,
@@ -887,6 +899,7 @@ export class UnifiedMemoryRetrievalService {
     for (const l of cortexActionLogs as any[]) {
       rows.push({
         id: l.id,
+        businessId: l.businessId,
         sourceType: 'cortex_action_log',
         ownerUserId: l.userId ?? null,
         eventType: l.actionType,

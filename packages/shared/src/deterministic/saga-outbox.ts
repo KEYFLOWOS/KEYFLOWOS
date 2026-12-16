@@ -143,6 +143,12 @@ export async function executeIdempotent<T>(params: {
       }
       throw new Error(existing.error ?? `Prior idempotent execution failed for key "${key}"`);
     }
+    throw new IdempotencyConflictError(
+      'IDEMPOTENCY_IN_FLIGHT',
+      businessId,
+      key,
+      `Idempotency claim for key "${key}" was not acquired and no completed record is visible; refusing unguarded execution`,
+    );
   }
 
   try {
