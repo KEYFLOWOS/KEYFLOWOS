@@ -1,9 +1,11 @@
 import {
   Controller,
   Get,
+  Optional,
   Post,
   Body,
   ForbiddenException,
+  ServiceUnavailableException,
   UseGuards,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -45,7 +47,7 @@ export class KeyCortexAuditController {
     private readonly acceptance: DigitalEmployeeAcceptanceService,
     private readonly valueLearning: ValueLearningService,
     private readonly compliance: ComplianceMapService,
-    private readonly outcomeCompounding: KeyOutcomeCompoundingService,
+    @Optional() private readonly outcomeCompounding?: KeyOutcomeCompoundingService,
   ) {}
 
   /**
@@ -189,8 +191,11 @@ export class KeyCortexAuditController {
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('ai', 'read')
   async auditOutcomeScorecard(@GuardedBusinessId() guardedBusinessId: string | undefined) {
+    if (!this.outcomeCompounding) {
+      throw new ServiceUnavailableException('Outcome compounding scorecard service is not available');
+    }
     return this.inGuardedTenant(guardedBusinessId, async (businessId) => {
-      const scorecard = await this.outcomeCompounding.getScorecard(businessId);
+      const scorecard = await this.outcomeCompounding!.getScorecard(businessId);
       return { businessId, scorecard };
     });
   }

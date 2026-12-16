@@ -58,7 +58,7 @@ describe('UK-05: Live Merchant Outcome & Unit-Economics Compounding Scorecard', 
       ),
     } as unknown as GroundTruthTelemetryService;
 
-    const svc = new KeyOutcomeCompoundingService(prisma as any, gt);
+    const svc = new KeyOutcomeCompoundingService(prisma as never, gt);
     const card = await svc.getScorecard('biz_empty');
 
     expect(card.selfImprovement.verdict).toBe('INSUFFICIENT_DATA');
@@ -90,7 +90,7 @@ describe('UK-05: Live Merchant Outcome & Unit-Economics Compounding Scorecard', 
       ),
     } as unknown as GroundTruthTelemetryService;
 
-    const svc = new KeyOutcomeCompoundingService(prisma as any, gt);
+    const svc = new KeyOutcomeCompoundingService(prisma as never, gt);
     const card = await svc.getScorecard('biz_growing');
 
     expect(card.selfImprovement.verdict).toBe('IMPROVING');
@@ -132,7 +132,7 @@ describe('UK-05: Live Merchant Outcome & Unit-Economics Compounding Scorecard', 
       ),
     } as unknown as GroundTruthTelemetryService;
 
-    const svcPaid = new KeyOutcomeCompoundingService(prismaPaid as any, gt);
+    const svcPaid = new KeyOutcomeCompoundingService(prismaPaid as never, gt);
     const paidCard = await svcPaid.getScorecard('biz_heavy');
     expect(paidCard.selfImprovement.verdict).toBe('REGRESSING');
     expect(paidCard.selfImprovement.deltaScore).toBe(-0.18);
@@ -151,13 +151,13 @@ describe('UK-05: Live Merchant Outcome & Unit-Economics Compounding Scorecard', 
         whatsAppMessage: { count: vi.fn().mockResolvedValue(0) },
       },
     };
-    const svcFree = new KeyOutcomeCompoundingService(prismaFree as any, gt);
+    const svcFree = new KeyOutcomeCompoundingService(prismaFree as never, gt);
     const freeCard = await svcFree.getScorecard('biz_free_heavy');
     expect(freeCard.unitEconomics.marginHealth).toBe('FREE_TIER_WATCH');
   });
 
   it('NEGATIVE CONTROL: rejects blank businessId fail-closed', async () => {
-    const svc = new KeyOutcomeCompoundingService({ client: {} } as any);
+    const svc = new KeyOutcomeCompoundingService({ client: {} } as never);
     await expect(svc.getScorecard('')).rejects.toThrow(/non-empty businessId/);
   });
 });
