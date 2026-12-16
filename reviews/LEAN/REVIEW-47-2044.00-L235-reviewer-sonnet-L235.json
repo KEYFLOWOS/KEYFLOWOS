@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L235",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2044.00-L235.json",
+  "sha256": "56e83eabed77d1b072558cc396d8da4b4ac17e1a1b241531bfbc0097e79f3d99"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1f3f34a33c28adad12dc8f169e8ab5a1b0be08d7e66494bc9263ccfd2b2a2d8d"
+ },
+ "result": "HOLD",
+ "checked": "47-2044.00 Tile and Stone Setters (Tier C, relevance 38.9). Hashes match; lean_check LEAN_OK, lane_check LANE_OK. O*NET 31.0 by my own script: 25 tasks (19 Core then 6 Supplemental, task_statements 13775-13799), IM values, 10 software rows with 6 Hot (28750-28759), 0 emerging tasks all match. Two partial rows (2854 estimates, 2868 stock or supplies) compared with certified siblings L221r2 23454 and 23436, L198c1 11515 and 11522, L204r2 20792; consistent. Screened all 23 missing rows against the rebuilt certified corpus (tf-idf plus regex families). Checked all 120 sibling labels against current status, ledger and batch. Term searches reproduce (tile 42 lines in 17 files; grout, mortar, mosaic, tiler 0). Verified ownedEvents quote. emitters (commerce.service.ts quote.sent, quote.accepted, quote.rejected) and that 'nonphi' is absent from the bookings module. No document generator use, no regulated or law claims, no real names in examples, batch status wording not 'in progress'. All referenced follow-up drafts and the L138 amendment exist.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 2859 siblingCheck gives the 'OLD' reason for L140c1 9867 (47-2073.00). That sibling's current certified payload states the rating rule and rates partial on a record, so the reason is false. The 'OLD' reason (older row, first certified in a 2026-12-12 ledger, rated partial on a booking, note, event, email or stock item kept 'around its act' before the rating rule) is false for siblings whose current certified payload states the RATING RULE and rates partial on a record, quote, schedule or document that is itself the duty.",
+   "fix": "Replace with the true reason for 9867 and say why row 2859 differs."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2866 (remove and replace cracked tile) omits repair/install family siblings L054c1 2943, L080c1 11637, L094c1 51-9071.00 23623 and L088c1 8397 (second-order, old-style partial rows).",
+   "fix": "Name them with reasons."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2854: L110c1 13-1051.00 rows 82, 84 and 85 (estimates for management or vendor selection, missing) are unnamed. Probably not comparable.",
+   "fix": "Add a one-line note."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: rows [] and amendsDrafts [] (no new rows, no amendments). All 12 referenced drafts, the L138 amendment and the plan items exist; nothing new to check; no new draft needed.",
+   "fix": "None."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L236",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-33-1021.00-L236.json",
+    "sha256": "4e225717dfb5f17b1af8c483956c06763e7baba871df8ad663c97532f1b0ec72"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "6fd849ea639934152e433602686d5dbe60d3e2ed33ec06fb792aad54707262f6"
+  },
+  "result": "HOLD",
+  "checked": "33-1021.00 First-Line Supervisors of Firefighting and Prevention Workers: 30 tasks (25 Core, 5 Supplemental), 10 partial and 20 missing, ownedEvents ['booking.']. Payload and followups sha256 match the brief. lean_check.py --onet gave LEAN_OK and lane_check.py gave LANE_OK (no LANE_PROBLEMS). Own O*NET 31.0 script: task ids, statements, types, importances, rating rows, tool rows, Hot/In-Demand counts, 'above N' ranks, ordering rule and occupation_data line all match. Cites resolved at c992361c58 (all files exist, lines in range, none of the cited paths changed up to origin/main 55135a36b1). Rebuilt the certified corpus from origin/atlas-coordination (250 ledgers, 469 ids, 7,695 rows) and matched the author's counts; no certified row shares a Task ID; all 'Lnnn row N (occ, status)' precedents match the current certified status; siblingCheck counts equal list lengths, statuses differ and duty texts match. Hidden-module check: the Asset Registry is the Business profile sub-tab (reachable), not the hidden Assets library; @HiddenModuleWrites('assets','content') is a write gate only; no row calls a hidden module unreachable or counts it as coverage. No law, standard, regulator, licence, real name or 'in progress' sentence found; roleAccess gives the generator-using roles operations write plus settings read. 'booking.' has a real emitter (bookings.service.ts:720 and :1945; flow bridge /^booking\\./ at :32). Checked the sibling lists for every missing row against the certified ledgers by script, and the follow-up amendments' task ids and importances against O*NET (all 20 match).",
+  "findings": [
+    {
+      "severity": "HOLD",
+      "text": "Row 22932 (supervise and take part in inspection of properties for fire-code compliance, missing) says no comparable certified row is rated differently. But 11-9021.00 row 3318 (inspect or review projects to monitor compliance with building and safety codes or other regulations, partial) and row 19522 are named by this same dossier on row 22925. Also unnamed: 13-1121.00 row 1210 (monitor event activities for compliance, partial) and 11-9179.02 row 17609 (monitor operations for health and safety standards, partial).",
+      "fix": "Name these on row 22932 with the rule reason, or re-rate."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Row 22922 (fire safety guidelines and evacuation schemes, missing) says none. But 11-3013.01 row 21297 (direct or participate in emergency management and contingency planning, partial) is named in the 11-9161 dossier on rows 7254 and 7257. Also unnamed: 11-3071.00 row 21347 and 11-3013.01 row 21290.",
+      "fix": "Name them on row 22922."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Row 22926 (evaluate station procedures for efficiency and enforcement, missing) says none. But 11-9081.00 row 1112 (monitor staff for efficient operations and adherence to policies and procedures, partial) is a direct sibling. Also unnamed: 33-1012.00 row 572, 53-1043.00 row 8584, 53-1044.00 row 23701, 11-9199.02 row 15649.",
+      "fix": "Name them on row 22926."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Row 22933 (inspect and test fire protection systems, missing) names one sibling (43-5031.00 row 2721). 49-9021.00 row 23562 (inspect and test systems to verify compliance or detect malfunctions, partial) is named for rows 22925 and 7262 but not here. Also unnamed: 49-2011.00 row 11628, 27-4021.00 row 9349, 11-9179.02 row 17604.",
+      "fix": "Name them on row 22933."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 22914 (working leader of a crew; many 'supervise workers' partials such as 11-9021.00 row 20340 exist), 22936 and 22938 say none and are probably short of similar siblings.",
+      "fix": "Recompute by script and name them."
+    }
+  ]
+}

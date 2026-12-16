@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L235",
+ "reviewerModel": "claude-sonnet-5-5",
+ "priorReview": {
+  "file": "REVIEW-29-1129.02-L235-reviewer-sonnet-L235.json",
+  "sha256": "5aab60dbcfc19782655bdb303c7186de0007ee642e6564c45224353476304368",
+  "result": "HOLD"
+ },
+ "payload": {
+  "file": "LEAN-29-1129.02-L235r2.json",
+  "sha256": "af98e784a77ca569527852cafb0093c2c9a413f8f4ab18ed6bcc2ac762ab79dd"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1f3f34a33c28adad12dc8f169e8ab5a1b0be08d7e66494bc9263ccfd2b2a2d8d"
+ },
+ "result": "PASS",
+ "checked": "29-1129.02 r2 delta recheck. Hashes match (r2 payload and unchanged followups.json). lean_check LEAN_OK, lane_check LANE_OK. Diff against r1: only batch, authorSession, derivedFrom, timing, notes, siblingCheck and the product wording of productGaps changed; all 20 statuses and ids identical. My r1 holds re-tested: 19190 now names L234r2 22185, L075c1 7778, L102c1 7798, L118c1 7815, L194c1 7829, L136c1 22721, L146c1 17286, L129c1 17214, L130c1 18530, L078c1 1129; 19176 and 19182 name L038 21011, L234r2 22170, L168 404, L154c1 17482, L124c1 276, L103c1 2371, L105c1 1615, L105c1 9399, L042r2 6984; 19180 names L080r2 4265, L105c1 9410, L003 4575, L192c1 1761; 19178 names L079c1 22603. The 'older row' reason class is gone from every sibling reason. Reran my tf-idf screen at 0.22 over every row: only noise remains. Label check over 423 distinct sibling labels: all match current status, ledger and batch. Sampled 43 sibling reasons across both files against the sibling's own task and certified text (about 23 on this one): all true for that sibling.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Two reasons on row 19182 (L-batch siblings 39-3021.00 8048 and 21-1014.00 1591) use the 'client, patient, student or case record' class for tasks that are film inspection reports and attendance sheets, and compile production status information; the class label stretches slightly.",
+   "fix": "Optional: move 8048 to the 'record, quote, schedule, order, list' class."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups unchanged: rows [] and amendsDrafts []; nothing new to check; no new draft needed.",
+   "fix": "None."
+  }
+ ]
+}

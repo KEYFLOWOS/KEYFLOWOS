@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L236",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-33-1021.00-L236-reviewer-sonnet-L236.json",
+    "sha256": "02339bc3609fa71c0a5e84306711d38debeaa01ab3254f0953c8c3ab493b5f94",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-33-1021.00-L236r2.json",
+    "sha256": "d03ae573cb1133dc2c7fb55eca577309fe4d8953827431287626fcdf74cc9028"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "abfaa26e8fad42295258dcc58ea59058197e63ec3a2bca26ee3179d54423ec83"
+  },
+  "result": "PASS",
+  "checked": "33-1021.00 r2. Prior holds resolved: rows 22932 (11-9021.00 3318 and 19522, 13-1121.00 1210, 11-9179.02 17609), 22922 (11-3013.01 21297 and 21290, 11-3071.00 21347), 22926 (11-9081.00 1112, 33-1012.00 572, 53-1043.00 8584, 53-1044.00 23701, 11-9199.02 15649) and 22933 (49-9021.00 23562, 49-2011.00 11628, 27-4021.00 9349, 11-9179.02 17604) now name them; 22914 names 11-9021.00 20340. Delta recheck of r2 against my r1 HOLD. sha256 of payload and followups-r2.json match the brief; lean_check.py --onet gave LEAN_OK and lane_check.py gave LANE_OK. Diff r1 to r2: productGaps statuses identical (no rating change); only siblingCheck, siblingSearchMethod, notes, scopeStatement, revision and bookkeeping fields differ. Corpus rebuilt at ab0b7406c3 (250 ledgers, 469 ids, 7,695 rows). siblingCheck integrity by script: counts equal list lengths, every sibling is a real certified row with the stated status, differing from the row's, and every seeRow pointer resolves to an earlier row whose list holds that same sibling with its duty and basis. My regex and tf-idf sibling scripts over every missing row find no comparable certified partial left unnamed (the few leftovers are word-only matches such as 11-9013.00 row 21378 'prepare reports required by laws'). Followups-r2: the r2 diff is the FU-ATLAS-EMERGENCY-PLAN row and its amendment text; it now names MD-KNOW-SOP-REGISTER-SERVER (PROGRAMME-PLAN-001.json:17972, todo on main) and the L048 FU-ATLAS-DELIVERABLE-REVISION amendment (present in lean-L048); all O*NET task ids and importances quoted match O*NET 31.0; no 'in progress' certified-batch sentence (only document status names).",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row-level word-only leftovers are not named (for example 33-2021.00 row 23017 on 22933 and 29-2043.00 row 22870 on 22915); not comparable duties, no action needed.",
+      "fix": "None."
+    }
+  ]
+}

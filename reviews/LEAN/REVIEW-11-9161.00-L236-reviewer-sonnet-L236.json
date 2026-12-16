@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L236",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-11-9161.00-L236.json",
+    "sha256": "60e3a8d08a0f4afc4d62d7da8051a20a220dd0ecce07ed35bcf56cf2a4ebad4d"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "6fd849ea639934152e433602686d5dbe60d3e2ed33ec06fb792aad54707262f6"
+  },
+  "result": "HOLD",
+  "checked": "11-9161.00 Emergency Management Directors: 23 tasks (21 Core, 2 Supplemental), 5 partial and 18 missing, ownedEvents []. Payload and followups sha256 match the brief. lean_check.py --onet gave LEAN_OK and lane_check.py gave LANE_OK (no LANE_PROBLEMS). Own O*NET 31.0 script: task ids, statements, types, importances, rating rows, tool rows, Hot/In-Demand counts, 'above N' ranks, ordering rule and occupation_data line all match. Cites resolved at c992361c58 (all files exist, lines in range, none of the cited paths changed up to origin/main 55135a36b1). Rebuilt the certified corpus from origin/atlas-coordination (250 ledgers, 469 ids, 7,695 rows) and matched the author's counts; no certified row shares a Task ID; all 'Lnnn row N (occ, status)' precedents match the current certified status; siblingCheck counts equal list lengths, statuses differ and duty texts match. Hidden-module check: the Asset Registry is the Business profile sub-tab (reachable), not the hidden Assets library; @HiddenModuleWrites('assets','content') is a write gate only; no row calls a hidden module unreachable or counts it as coverage. No law, standard, regulator, licence, real name or 'in progress' sentence found; roleAccess gives the generator-using roles operations write plus settings read. Spot-read the code claims (documents.controller.ts:21, document-taxonomy, documents.service.ts 437-524 and 779-834, crm notes and tasks, Gmail send, asset registry, team preset). An emit() grep for emergency/exercise/drill/incident/evacuation finds no emitter, so ownedEvents [] is right. Checked the sibling lists for every missing row against the certified ledgers by script.",
+  "findings": [
+    {
+      "severity": "HOLD",
+      "text": "Row 7271 (study emergency plans used elsewhere, missing) says no certified row of a comparable duty is rated differently. Certified partial rows of a comparable duty exist: 13-1111.00 row 7276 (gather and organize information on problems or procedures, partial), 13-2054.00 row 21621 and 11-9151.00 row 1133 and 29-2099.08 row 17677 (the last two are named by this author on rows 7253 and 22937).",
+      "fix": "Name these partial siblings on row 7271 with a rule reason (the act is research, the product holds only notes around it), or re-rate."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 7268 names only 4 siblings against 18 on row 7261 (same training duty class). Unnamed certified partial training rows include 11-9151.00 18464, 11-3013.00 21273 and 29-9091.00 4231. Also unnamed: 7264 lacks 11-3013.01 21297 and 15-1212.00 5322; 7257 lacks 39-3093.00 4474, 11-9021.00 20335 and 27-3031.00 19809; 7266 lacks 49-3021.00 2946.",
+      "fix": "Add them with the generic rule reason when the row is fixed; consider the L232 r2 approach of computing the list by script."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up FU-ATLAS-EMERGENCY-PLAN points (2) and (3) (versioned procedures, review date, copy holders) overlap the planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo) and the FU-ATLAS-DELIVERABLE-REVISION drafts (L036/L155), which the row does not name.",
+      "fix": "Name the overlap in the row, or narrow the row to the emergency-plan content."
+    },
+    {
+      "severity": "minor",
+      "text": "The brief's pin 23851495b is an older ancestor of the author's c992361c58; 'Free plan has 1 warehouse' is true only from c992361c58 and on main. The dossier is right for main.",
+      "fix": "None for the dossier; the brief's pin is stale."
+    }
+  ]
+}

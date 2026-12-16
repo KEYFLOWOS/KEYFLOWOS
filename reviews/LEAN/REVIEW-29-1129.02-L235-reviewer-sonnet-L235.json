@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L235",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1129.02-L235.json",
+  "sha256": "db96dd06cccb4d50b72e0b5bdedcfd9d0c49d3e2deef1dac734c96343005d9e0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1f3f34a33c28adad12dc8f169e8ab5a1b0be08d7e66494bc9263ccfd2b2a2d8d"
+ },
+ "result": "HOLD",
+ "checked": "29-1129.02 Music Therapists (Tier C, relevance 38.9). Hashes match; lean_check LEAN_OK, lane_check LANE_OK. O*NET 31.0 re-derived by my own script: 30 Core tasks (task_statements 8667-8696), IM ranks, 7 software rows (1 Hot), occupation_data line, 0 emerging tasks all match. Rebuilt the certified corpus from origin/atlas-coordination ab0b7406c (current payload per occupation, ledger-date then sequence order; 7,695 rows) and screened every missing row by tf-idf plus regex families for comparable partial or covered rows. Checked all 309 sibling labels against current status, ledger and batch. Re-ran the term searches (3,286 files; music 12 lines in 7 files, therap 1, improvis 1) and they reproduce. Spot-read cites at the pin (non-phi-boundary.service.ts, crm.service.ts:863-875, crm-timeline.service.ts:573-580, plans.ts warehouse limits, bookings.service.ts:990). NPHI wording is compliant (how the guard switches on, what it covers and what it does not; counts for no row). No document-generator role, ownedEvents booking. has emitters, upload list is stated as not complete, T&T and licensing are unverified and name no body. All 12 follow-up drafts and 3 plan items exist.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 19190 (supervise staff, volunteers, interns) siblingCheck omits comparable certified partial siblings rated partial on a schedule or staff record: L234r2 22185 (19-3033.00, direct and evaluate staff and interns in assessment and treatment; the nearest sibling, in a batch the dossier relies on), L075c1 7778, L102c1 7798, L118c1 7815, L194c1 7829, L136c1 22721, L146c1 17286, L129c1 17214, L130c1 18530 (29-1127.00, supervise or collaborate with therapy team), L078c1 1129 (11-9151.00).",
+   "fix": "Name these in 19190's siblingCheck with a true reason for the different rating, or rerate to match the certified siblings."
+  },
+  {
+   "severity": "hold",
+   "text": "Rows 19176 and 19182 (document progress, write reports) leave comparable certified partial siblings unnamed: L038 21011 (39-9032.00, document progress toward treatment goals, partial on booking and contact notes, cites D-395 and OQ-A2-03), L234r2 22170 (19-3033.00, write reports and keep paperwork), L168 404 and L154c1 17482 on 19182, L124c1 276, L103c1 2371 and L105c1 1615 on 19182, L105c1 9399, L042r2 6984.",
+   "fix": "Name each on both rows with a true reason, or align the rating."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 19180 (select or adapt instruments, equipment, adaptive devices) omits L080r2 4265 (31-2011.00) and L105c1 9410 (31-2012.00), both adaptive changes to equipment or environments (named only on row 20165), plus L003 4575 and L192c1 1761 (select, issue equipment).",
+   "fix": "Name them on 19180 with true reasons."
+  },
+  {
+   "severity": "hold",
+   "text": "The 'OLD' reason class is false for 13 distinct siblings whose current payloads state the rating rule and rate partial on a record, quote, schedule or document: L113r2 7884 (used on 19179, 19171, 19170, 19177), L168 404, L130c1 18530, L168c1 18519, L171c1 17206, L144c1 22870, L154c1 17474, L113c1 22958, L115c1 2710, L115c1 18352, L122c1 22897, L167c1 18323. The 'OLD' reason (older row, first certified in a 2026-12-12 ledger, rated partial on a booking, note, event, email or stock item kept 'around its act' before the rating rule) is false for siblings whose current certified payload states the RATING RULE and rates partial on a record, quote, schedule or document that is itself the duty.",
+   "fix": "Replace the OLD reason on each with the true one for that sibling (for example partial on a quote or document that is itself the duty) and name why this row differs."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 19178: L079c1 22603 (practice performances, musicians) is unnamed, though same-occupation 22574 and 22581 are named.",
+   "fix": "Add it."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: rows [] and amendsDrafts [] (no new rows, no amendments). Nothing new to check; the quote-to-booking invoice behaviour is code-verified; no new draft needed. D-395, OQ-A2-02 and OQ-A2-03 pointers and plan items MD-INV-BATCH-EXPIRY-SERVER, MD-PRIV-NOTES-RULE-SERVER and MD-INT-CONTRACT-DESIGN exist and are todo.",
+   "fix": "None."
+  }
+ ]
+}
