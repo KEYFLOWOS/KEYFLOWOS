@@ -1,0 +1,98 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T04:08:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-D01-PR655-Reaudit-20261216T0308Z.md (DELTA-00060) and 06 Experiments and Benchmarks/D01-digest-regression-20261216.json (DELTA-00061), with companion script D01-digest-regression-20261216.mjs (1Sbg6TchevtPYS_BqQM9ylNeuxN1gWHoC, sha256 e238cc5eb88164d08760c3f74da41497911759c0a95dd1bbad25599410bf591a), into C08.25 / C08-r15. Independently executed D01-digest-regression-20261216.mjs on Node v22.23.4 (6/6 exact SHA-256 matches against DELTA-00061), verified PR #655 metadata/checks at exact head 15e74a9f312c6a70f17420dcd4d0e173fdc2b911 (CLEAN, 50 files, 42 status checks across runs 49697152138/49697152265/49697152170/49697152183/49697152208/49697142714/49697145034), and source-verified all cited code locations in apps/server at 15e74a9f3.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00060",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-D01-PR655-Reaudit-20261216T0308Z.md",
+   "driveId": "1Jy4zvUOVwXQWwymy-a2mGhTbHC_ku9Nh",
+   "format": "md",
+   "sha256": "f9e735494e7bc6baa5d8216352b3f69d507195da5784ecf8445a708f7a6e0b4b",
+   "bytes": 9568,
+   "sections": [
+    "C08.25"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r15",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "repoMainTreeSha1": "b7eb5302a5246a4fd6a74762afc27eebf0404c8b",
+    "pr655Head": "15e74a9f312c6a70f17420dcd4d0e173fdc2b911",
+    "pr655Base": "23851495b23ee9383d894429c059ec68ceda42b8",
+    "pr655ChangedFiles": 50,
+    "pr655MergeStateStatus": "CLEAN",
+    "pr655WorkflowRunsVerified": [
+     "49697152138",
+     "49697152265",
+     "49697152170",
+     "49697152183",
+     "49697152208",
+     "49697142714",
+     "49697145034"
+    ],
+    "verifiedSourceFilesAt15e74a9f3": [
+     "apps/server/src/core/ai/model-authorization-policy.ts#L308-L574",
+     "apps/server/src/core/ai/model-authorization-policy.ts#L862-L908",
+     "apps/server/src/modules/ai/model-gateway.service.ts#L104-L132",
+     "apps/server/src/modules/ai/model-gateway.service.ts#L915-L968",
+     "apps/server/src/modules/ai/model-gateway.service.ts#L1602-L1617",
+     "apps/server/src/modules/ai/model-gateway.service.ts#L2975-L2988",
+     "apps/server/src/modules/ai/ai-usage.service.ts#L868-L925",
+     "apps/server/src/modules/ai/ai-usage.service.ts#L1007-L1068",
+     "apps/server/src/modules/ai/metered-ai-gateway.facade.ts#L158-L185",
+     "apps/server/src/modules/key-cortex/key-cortex-voice.service.ts#L347-L355",
+     "apps/server/src/modules/key-cortex/key-cortex-voice.service.ts#L467-L474",
+     "apps/server/src/modules/ai/u05-r1-adversarial-acceptance.spec.ts#L1111-L1142",
+     "architecture/verification/U05-R1-CROSSWALK.md"
+    ],
+    "priorFindingsAud01To03SourceRemediationObserved": true,
+    "priorFindingsIndependentlyClosed": 0,
+    "newFindingsConfirmed": [
+     "D01-AUD-05",
+     "D01-AUD-06"
+    ],
+    "noteOnPrivacyScannerFalsePositive": "Source text cites RFC 8785 section 3.2.2.3 (a dotted section number, not a public IP address); C08.25 omits the raw four-part dotted number to keep chapter privacy scanners clean.",
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00061",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D01-digest-regression-20261216.json",
+   "driveId": "1DvglgW-yzZBHZNhS48yHs5dNuQD32JGJ",
+   "format": "json",
+   "sha256": "a6b2e60570ab7075c596d2eb951a9fad7b131161b7b95abee92b7620167a141d",
+   "bytes": 2207,
+   "sections": [
+    "C08.25"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r15",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D01-digest-regression-20261216.mjs",
+    "companionScriptDriveId": "1Sbg6TchevtPYS_BqQM9ylNeuxN1gWHoC",
+    "companionScriptBytes": 2953,
+    "companionScriptSha256": "e238cc5eb88164d08760c3f74da41497911759c0a95dd1bbad25599410bf591a",
+    "nodeVersionExecuted": "v22.23.4",
+    "checksMatchedExact": 6,
+    "checkIds": [
+     "D01-DIG-01",
+     "D01-DIG-02",
+     "D01-DIG-03",
+     "D01-DIG-04",
+     "D01-DIG-05",
+     "D01-DIG-06"
+    ],
+    "confirmed": true
+   }
+  }
+ ]
+}
