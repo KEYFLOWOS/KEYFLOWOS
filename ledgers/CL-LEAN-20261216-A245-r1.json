@@ -1,0 +1,184 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261216-A245-r1",
+  "ledgerSequence": "A245",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L229",
+  "timestampUtc": "2026-12-16T01:42:39Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L229",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1199.07",
+    "53-1041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1199.07",
+      "title": "Security Management Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L229",
+      "authorBatch": "L229",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-13-1199.07-L229r2.json",
+        "sha256": "5af8833083e7516f537630fa48f12c7fd9822e21d4c04ec4638e6e42cf313b14",
+        "bytes": 356981,
+        "driveFileId": "1Bg0-WzQ89EmazB8Vsu6Pp9EyWJ32lzCl",
+        "receiptFile": "LEAN-13-1199.07-L229r2-receipt.json",
+        "receiptSha256": "9dc18bc22ca249b4b98952d006209c50835b754f8ae642403da93b78bd9add1a",
+        "receiptDriveFileId": "1nxVYk0EylATohzsG-17bJFjIr4OO2Lx2"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1199.07-L229r2-reviewer-sonnet-L229.json",
+        "sha256": "9b2c384a699bfd0e6cb1948564a0c4e8eb8e0212298dc3e0891e5cbf8d2abce0",
+        "branchPath": "reviews/LEAN/REVIEW-13-1199.07-L229r2-reviewer-sonnet-L229.json",
+        "driveFileId": "1832Ub65hsiys8MUAc34hZUhi6iaBWtR5",
+        "receiptSha256": "d33cc1087dd48e08f283640b8c4b2946801dc71565760bac27fc6e5a573542cc",
+        "receiptDriveFileId": "1zmFlVRYnERQ3IVBhnVgte3M3WA29KzCm",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 40.8, research/RP-DOSSIER-PURPOSE/relevance.csv:93), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-13-1199.07-L229.json, sha256 aa2699e73489efc1943a8bdf9d9dd2b4aa167cd00a46cb7cd29a8de2157bb397, by author-L229; uploaded to Drive, not certified) was held by reviewer-sonnet-L229 on three holds: siblingCheck omitted the closest certified partial siblings (L087r2 rows 21287, 21283, 21298, 21296 and 21290; L059r2 row 15800), further certified partials were unnamed (L059r2 row 15806, L055 row 21418, L087r2 rows 21307 and 21297, L113 row 22945), and the FU-ATLAS-PROJECT-RISK-LOG amendment presented as new points that earlier drafts hold. The r2 change (revision of L229, r 2), as its revision.changes lists it: siblingCheck is rebuilt from all certified payloads with the A243 superseding payloads, patterns widened to the duty kinds the review named, and every row's closing list of certified rows rated differently is regenerated from it; batch, derivedFrom, notes, timing and revision updated, the batch status stated at atlas-coordination 33762ba2d (ledgers up to A242), every row the review named now listed with a reason (among them L087r2 row 21287 on rows 21491, 21484 and 21490, L087r2 row 21283 on 21482, 21496 and 21484, L087r2 row 21298 and L059r2 row 15800 on 21492 and 21493, L087r2 rows 21296 and 21290 on 21500, L059r2 row 15806); row 21483's Projects clause cites the gate's Projects routes (packages/shared/src/v1-modules.ts:517) and the /app/work/projects re-export (page.tsx:1) instead of the NAV-B-HIDE-ALIASES ledger entry; the followUps of rows 21482, 21500, 21496, 21491, 21484 and 21503 point to the PROJECT-RISK-LOG amendment in followups-r2.json, referencing the L170, L117 and L174 drafts and keeping only the scoring as new. LC-D62a: no row counts an engine; the Settings > Compliance equipment register is named as context in rows 21503 and 21490 and does part of no duty here. Pin KEYFLOWOS 23851495b2 (PR #651 merge). No status changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 23 tasks, 22 Core and 1 Supplemental (task_statements.csv:1853-1875). Gaps (from the r2 dossier): 0 covered; 4 partial (21485, 21498, 21497, 21483); 19 missing (21482, 21501, 21500, 21496, 21491, 21484, 21503, 21486, 21487, 21504, 21502, 21499, 21494, 21490, 21488, 21492, 21495, 21493, 21489). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; no row of this dossier counts one. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L229 and batch 'L229r2' (the r1 payload declares author-L229 and batch 'L229'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 13-1199.07 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed certified sibling partials; the PROJECT-RISK-LOG amendment's claimed-new points) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "Non-blocking minors from the r2 recheck: the PROJECT-RISK-LOG amendment keeps likelihood and impact scoring per client-site finding as new, which is thin since L058 already scores risks per engagement and L183 per business register; row 21483 honestly says it did not check whether /app/work/projects is reachable in v1."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1199.07-L229-reviewer-sonnet-L229.json",
+          "result": "HOLD",
+          "sha256": "f0403d6a81c6281873aa2f31fe903a6b0f3253fe92cb5251ed5057c1a7be44ab",
+          "payloadSha256": "aa2699e73489efc1943a8bdf9d9dd2b4aa167cd00a46cb7cd29a8de2157bb397",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+          "branchPath": "reviews/LEAN/REVIEW-13-1199.07-L229-reviewer-sonnet-L229.json",
+          "driveFileId": "1rsuAUu36LFsBozvzBuHRt-ZfA7ucHlG5",
+          "receiptSha256": "91ce95bd586863ebf62bc1e3bdf6a27e43b9a4bb33dfe90f8c6069473b4e4b34",
+          "receiptDriveFileId": "14b5of4VPTMgvDWzfoTn-BTCJ3x-qvIkF"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1199.07-L229r2-reviewer-sonnet-L229.json",
+          "result": "PASS",
+          "sha256": "9b2c384a699bfd0e6cb1948564a0c4e8eb8e0212298dc3e0891e5cbf8d2abce0",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+          "payloadSha256": "5af8833083e7516f537630fa48f12c7fd9822e21d4c04ec4638e6e42cf313b14"
+        }
+      }
+    },
+    {
+      "id": "53-1041.00",
+      "title": "Aircraft Cargo Handling Supervisors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L229",
+      "authorBatch": "L229",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-53-1041.00-L229r2.json",
+        "sha256": "aaff9028527b9910504375b5dd9d0b2d22a37b9847c8199fa2f1efed91636060",
+        "bytes": 161329,
+        "driveFileId": "1uPi2U0en3xE3d_0Hw3CgfhJNephnDx4X",
+        "receiptFile": "LEAN-53-1041.00-L229r2-receipt.json",
+        "receiptSha256": "24dec87d4d2929804b373478efe3b74eab8a739d1b65797623fadf1a1c829e6f",
+        "receiptDriveFileId": "1Or7X74VaBjuy6-LLBofWsWe2SFdjWqHV"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-1041.00-L229r2-reviewer-sonnet-L229.json",
+        "sha256": "628ca2d4297cad2d6377c3d8cd3d00b3d0976992b834df3e7cdce208a9750599",
+        "branchPath": "reviews/LEAN/REVIEW-53-1041.00-L229r2-reviewer-sonnet-L229.json",
+        "driveFileId": "1rdD00wRrKHM1HwEqBjnPuhg581oGZooB",
+        "receiptSha256": "278754fc6a0796a1edcb4770d3e2b13d107c97aa00ac4e7825d668dccdc607da",
+        "receiptDriveFileId": "1kecnS-fLl2th4s6kcQ8etjyDhHo26EKW",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 40.9, research/RP-DOSSIER-PURPOSE/relevance.csv:942), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-53-1041.00-L229.json, sha256 28b0e5e3fd640e316e09877afe650feb4ea4ca69c12b94a0eeaa237275ab6ef3, by author-L229; uploaded to Drive, not certified) was held by reviewer-sonnet-L229: siblingCheck named too few certified partial siblings for rows 14434, 20933, 14432 and 14433 (among them L041 row 21340, L040 row 12885, L111 row 11426, L024 rows 2921 and 15263, L109 row 17682, L195r2 row 8194), and the FU-ATLAS-AIR-CARRIER-SCOPE amendment claimed point (1) as new though earlier drafts hold it. Minors: row 14432's stock claim without a cite; the NAV-B-HIDE-ALIASES cite read as an interpretation. The r2 change (revision of L229, r 2), as its revision.changes lists it: siblingCheck is rebuilt from all certified payloads with the A243 superseding payloads, patterns widened to the duty kinds the review named, and every row's closing list of certified rows rated differently is regenerated from it; batch, derivedFrom, notes, timing and revision updated, the batch status stated at atlas-coordination 33762ba2d (ledgers up to A242), every row the review named now listed with a reason (row 14434 adds L041 row 21340, L040 row 12885 and L111 row 11426 among others; row 20933 adds L024 rows 2921 and 15263, L029 row 23702, L096r2 row 8594, L070c2 row 21396 (the A243 superseding payload), L012 row 9662, L028 row 18768, L051 row 1732, L056 row 21273 and L075r3 row 23576, among others); row 14432's stock clause cites InventoryStock.quantity (schema.prisma:5853) and the Free plan's 0 warehouses (plans.ts:357); the followUps of rows 14435, 14434, 14432 and 14433 and scopeStatement point to the amendment in followups-r2.json, narrowed to what is new, with cargo acceptance referenced to L109, L195 and L096. LC-D62a: no row counts an engine. Pin KEYFLOWOS 23851495b2 (PR #651 merge). No status changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 6 tasks, 4 Core and 2 Supplemental (task_statements.csv:17926-17931). Gaps (from the r2 dossier): 0 covered; 0 partial; 6 missing (14435, 14434, 20933, 14432, 14433, 14436). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; no row of this dossier counts one. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L229 and batch 'L229r2' (the r1 payload declares author-L229 and batch 'L229'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 53-1041.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (too few named siblings on four rows; the AIR-CARRIER-SCOPE point (1)) and minors (row 14432's cite; the NAV-B-HIDE-ALIASES reading) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "Non-blocking minors from the r2 recheck: row 14434's siblingCheck (71 siblings) omits a few certified partials that only assign or schedule workers (L111 row 11432, L021 row 18570, L066r2 row 21312, L087r2 row 21302), covered by the stated reason; the amendment's point (3), one handling job per flight, builds on the L029 trip-crew amendment and is new at the level of the flight as a job."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-1041.00-L229-reviewer-sonnet-L229.json",
+          "result": "HOLD",
+          "sha256": "661beb761e6a3057828fc98f0530021be3b2e6424f9b962a0c0bc5cb3ca51fe4",
+          "payloadSha256": "28b0e5e3fd640e316e09877afe650feb4ea4ca69c12b94a0eeaa237275ab6ef3",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+          "branchPath": "reviews/LEAN/REVIEW-53-1041.00-L229-reviewer-sonnet-L229.json",
+          "driveFileId": "1ivBpTTQtvxFJ0tF7swHqqNnVkCfR399n",
+          "receiptSha256": "a75ee4b779e4524c5869b4352c7148dd49ac463ddff15cba6fc9a0fd78c37ced",
+          "receiptDriveFileId": "18oaVfQ8AbW92kpG6Xct_PkXdoV0nQhUN"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-1041.00-L229r2-reviewer-sonnet-L229.json",
+          "result": "PASS",
+          "sha256": "628ca2d4297cad2d6377c3d8cd3d00b3d0976992b834df3e7cdce208a9750599",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+          "payloadSha256": "aaff9028527b9910504375b5dd9d0b2d22a37b9847c8199fa2f1efed91636060"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L229-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L229; supersedes followups.json)",
+    "sha256": "c1b9cf8be1ccfbdc74af66a6c9434ea4ed27a4187b0dc2f660494a95fea91176",
+    "driveFileId": "1tbMPOFab-RguEdQuB2vL9RmcLqpqhpt3",
+    "receiptSha256": "65d8b2cc195e8698fdabd0ae72d18dd0d9f907cdecc8ac1ad8e39aedb0efff99",
+    "receiptDriveFileId": "15aFP2RLcfzcbeLlixig1l-f5JhtzcTC6",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. TWO amendments (draft only, not filed), both held at r1 for claiming as new points that earlier drafts hold: L072 FU-ATLAS-AIR-CARRIER-SCOPE (r2 references L109 FU-ATLAS-FORWARDING-FILE, its L195 amendment, the L096 ORDER-DELIVERY amendment, the L074 ITEM-CUSTODY amendment, L189 and the L228 rail amendment, and claims as new only the days charged between acceptance and release and one handling job per flight) and L058 FU-ATLAS-PROJECT-RISK-LOG (r2 references the L170 ROUTINE-CHECKLIST amendment, L117 ADVICE-OUTCOME with its L174 amendment, L172 CLIENT-ASSET-VERIFICATION point (4), the L071 SOLUTION-QUOTE amendment, L036 and L011, and claims as new only likelihood and impact scoring per finding on a client site; the r2 reviewer calls this only thinly new, since L058 already scores risks per engagement). Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L229, batch L229r2) supersedes the r1 followups.json (sha256 70d6f76588a1c81f51f621f2f0b2c18b219d14276145e83b9c1d16564b3f57ce, not uploaded) and is recorded as LEAN-L229-followups.json; it was accepted at the r2 rechecks. The r1 dossiers were uploaded to Drive with receipts but not certified; the r1 followups.json was neither. Cites pinned to KEYFLOWOS 23851495b2 (PR #651 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B as each file declares (relevance.csv:93, score 40.8, and :942, score 40.9); tier B counts as tier A does in v1_leanCertified. tools/lane_check.py (with the LC-D62 rules) prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All four reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "13-1199.07 and 53-1041.00 are each certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 HOLD on unnamed certified sibling partials and an amendment's claimed-new points, kept as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: the r1 and r2 payloads, followups.json and followups-r2.json all declare author-L229 (batch 'L229' at r1, 'L229r2' at r2), recorded as found; reviewer reviewer-sonnet-L229 (r1 and r2, claude-sonnet-5-5); recorder recorder-L229 (this session). No session is two of these.",
+    "13-1199.07: 23 tasks (22 Core, 1 Supplemental); 0 covered, 4 partial, 19 missing. 53-1041.00: 6 tasks (4 Core, 2 Supplemental); 0 covered, 0 partial, 6 missing. No status changed at r2. Both r2 dossiers carry a rebuilt top-level siblingCheck; both authors and reviewers read A243 (correction pilot C001) for sibling checks, using its superseding payloads.",
+    "LC-D62a (owner 2026-12-15): no row of either dossier counts an engine; the Settings > Compliance equipment register is named as context only in 13-1199.07 rows 21503 and 21490.",
+    "Where the brief differed from the files, the files were followed: the r1 dossiers were also uploaded to Drive with receipts; both r2 dossiers restate the batch status at atlas-coordination 33762ba2d; 13-1199.07 r2 also names L059r2 row 15806 and others beyond the brief's list.",
+    "This batch's pin is KEYFLOWOS 23851495b2 (PR #651 merge): every product cite is path:line on that commit.",
+    "NO new draft follow-up row; TWO amendments (FU-ATLAS-AIR-CARRIER-SCOPE; FU-ATLAS-PROJECT-RISK-LOG), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 13-1199.07 aa2699e73489efc1943a8bdf9d9dd2b4aa167cd00a46cb7cd29a8de2157bb397 (Drive 12WXKzaG2ruTxcRPISZK3vAdN_H1XoNwb), 53-1041.00 28b0e5e3fd640e316e09877afe650feb4ea4ca69c12b94a0eeaa237275ab6ef3 (Drive 17ZsVnZWjn9z_PZvNX2VZMj2aMh5J0bCj); r1 followups.json 70d6f76588a1c81f51f621f2f0b2c18b219d14276145e83b9c1d16564b3f57ce. Cites pinned to KEYFLOWOS 23851495b2 (PR #651 merge)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 457,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261216-A244-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 459
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

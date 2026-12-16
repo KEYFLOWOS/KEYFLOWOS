@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-13-1199.07-L229r2.json",
+    "sha256": "5af8833083e7516f537630fa48f12c7fd9822e21d4c04ec4638e6e42cf313b14"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c1b9cf8be1ccfbdc74af66a6c9434ea4ed27a4187b0dc2f660494a95fea91176"
+  },
+  "priorReview": {
+    "file": "REVIEW-13-1199.07-L229-reviewer-sonnet-L229.json",
+    "sha256": "f0403d6a81c6281873aa2f31fe903a6b0f3253fe92cb5251ed5057c1a7be44ab",
+    "result": "HOLD"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The PROJECT-RISK-LOG amendment keeps likelihood and impact scoring per client-site finding as new. The L058 draft already scores risks with likelihood, impact and a score per project or client engagement, and L183 does the same for a business register, so the new part is thin: a client-site security finding becomes a kind of risk entry. The amendment says as much.",
+      "fix": "Optional: word it as applying the L058 scoring to a finding rather than a new element."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 21483 now says whether /app/work/projects is reachable in v1 was not checked, which is honest; the page file does re-export the Projects page (page.tsx:1).",
+      "fix": "none"
+    },
+    {
+      "severity": "note",
+      "text": "Checked: 13-1199.07 r2 delta: sha256 of LEAN-13-1199.07-L229r2.json and followups-r2.json match; lean_check LEAN_OK and lane_check LANE_OK. All r1 hold siblings now present with a reason in siblingCheck and on the product lines: L087r2 21287 (rows 21491, 21484, 21490), 21283 (21482, 21496, 21484), 21298 and L059r2 15800 (21492, 21493), 21296 and 21290 (21500), L059r2 15806, L055 21418, L087r2 21307 and L113 22945 (21504), L087r2 21297 (21501). Widened search found no other comparable certified partial unnamed. Row 21483 fix verified: v1-modules.ts:517 lists the projects routes /app/projects, /app/plans and /app/change-orders; apps/web/src/app/app/work/projects/page.tsx:1 re-exports the Projects page; the unsupported NAV-B-HIDE-ALIASES cite is gone. Statuses unchanged: 0 covered, 4 partial (21485, 21498, 21497, 21483), 19 missing. Changed followUp text on rows 21482, 21500, 21496, 21491, 21484 and 21503 references the L170, L117, L174, L172, L071, L036 and L011 drafts, all of which exist in the cited files. The amendment no longer claims points (1) to (4) of r1 as new. origin/main still 23851495b2; no A243 ledger on atlas-coordination yet.",
+      "fix": "none"
+    }
+  ],
+  "checked": "13-1199.07 r2 delta: sha256 of LEAN-13-1199.07-L229r2.json and followups-r2.json match; lean_check LEAN_OK and lane_check LANE_OK. All r1 hold siblings now present with a reason in siblingCheck and on the product lines: L087r2 21287 (rows 21491, 21484, 21490), 21283 (21482, 21496, 21484), 21298 and L059r2 15800 (21492, 21493), 21296 and 21290 (21500), L059r2 15806, L055 21418, L087r2 21307 and L113 22945 (21504), L087r2 21297 (21501). Widened search found no other comparable certified partial unnamed. Row 21483 fix verified: v1-modules.ts:517 lists the projects routes /app/projects, /app/plans and /app/change-orders; apps/web/src/app/app/work/projects/page.tsx:1 re-exports the Projects page; the unsupported NAV-B-HIDE-ALIASES cite is gone. Statuses unchanged: 0 covered, 4 partial (21485, 21498, 21497, 21483), 19 missing. Changed followUp text on rows 21482, 21500, 21496, 21491, 21484 and 21503 references the L170, L117, L174, L172, L071, L036 and L011 drafts, all of which exist in the cited files. The amendment no longer claims points (1) to (4) of r1 as new. origin/main still 23851495b2; no A243 ledger on atlas-coordination yet."
+}

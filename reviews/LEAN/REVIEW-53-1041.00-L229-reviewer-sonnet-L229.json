@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-1041.00-L229.json",
+    "sha256": "28b0e5e3fd640e316e09877afe650feb4ea4ca69c12b94a0eeaa237275ab6ef3"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "70d6f76588a1c81f51f621f2f0b2c18b219d14276145e83b9c1d16564b3f57ce"
+  },
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "siblingCheck for row 14434 (direct ground crews) names too few certified partial siblings; the regex was too narrow. Unnamed certified partials of the same duty: L041 row 21340 (11-3071.00, supervise workers engaged in receiving, storing, testing, shipping), L040 row 12885 (13-1021.00, coordinate or direct workers transporting, storing), L111 row 11426 (47-1011.00, supervise, coordinate or schedule workers).",
+      "fix": "Name each with a reason in siblingCheck, or align the 14434 status and reason with them."
+    },
+    {
+      "severity": "hold",
+      "text": "siblingCheck for row 20933 (train new employees in safety or equipment operation) omits certified partial siblings: L024 row 2921 and row 15263, L029 row 23702, L096r2 row 8594, L070 row 21396, L012 row 9662, L028 row 18768, L051 row 1732, L056 row 21273, L075r3 row 23576.",
+      "fix": "Name them with the reason the status matches or differs."
+    },
+    {
+      "severity": "hold",
+      "text": "siblingCheck omits certified partials comparable to rows 14432 and 14433: L109 row 17682 (reserve space on ships, aircraft, trains, trucks) and L195r2 row 8194 (estimate freight rates and record shipment weights). The records-of-cargo siblings 8622 and 23819 were found only by the keyword cargo; L195r2 row 8201 and L109 row 17690 were not named.",
+      "fix": "Add these siblings with reasons."
+    },
+    {
+      "severity": "hold",
+      "text": "followups.json amendment of FU-ATLAS-AIR-CARRIER-SCOPE says new here only, which is false for point (1) (cargo accepted per shipment: pieces, gross weight, volume, handling class, checked against declared, shortage or damage noted). Already drafted in: L195 amendment (a) of FU-ATLAS-FORWARDING-FILE (lean-L195/followups-r2.json), L109 FU-ATLAS-FORWARDING-FILE points (1) and (5), and the L096 amendment of FU-ATLAS-ORDER-DELIVERY. Point (2) storage charged per day overlaps the L074 amendment of FU-ATLAS-ITEM-CUSTODY and L189 per-movement fees, and is only partly new. Point (3) one job per flight holding its crew is acceptable. draftBatch does not name the uncertified L228 rail amendment.",
+      "fix": "Restate only what is new or reference the existing drafts; drop the new-only claim for point (1) and narrow point (2)."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 14432 claims the business's own stock is held per warehouse in whole units on a paid plan, with no cite on that row.",
+      "fix": "Add the path:line cite."
+    },
+    {
+      "severity": "minor",
+      "text": "The NAV-B-HIDE-ALIASES WORK-LEDGER:5898 cite is an interpretation; the entry does not literally name /app/work/projects.",
+      "fix": "Word it as inferred, or cite the nav code."
+    },
+    {
+      "severity": "note",
+      "text": "Checked: 53-1041.00 only: sha256 of payload and followups match the brief; lean_check LEAN_OK; lane_check LANE_OK with no LANE_PROBLEMS. O*NET 31.0 by script: 6 tasks 17926-17931 (4 Core, 2 Supplemental) with exact text, type, importance and row numbers; ratings rows 157763-157816; software rows 31197-31204 (8 rows, 7 elements, Hot 5, In Demand 0); occupation_data row 942; no emerging tasks; above-N ranks correct. Origin/main still 23851495b; all 67 distinct path:line cites resolve, semantic spot-check matched (bookings guards, assertSlotFree, team presets, approval levels, documents controller needing operations write, upload allow-list and 10 MB cap, Gmail sendEmail, reusable-capability assets, plans staffMembers, v1-modules hidden list, flow bridge booking., calendar. prefixes). Term-search counts reproduce exactly (cargo, center of gravity, weight and balance, loadmaster, aircraft, airwaybill, dangerous goods, ground crew, pallet all 0; manifest 9 lines in 6 files). Statuses 0 covered, 0 partial, 6 missing are correct under the physical-act rule. ownedEvents booking. has a real emitter; upload list is written as not complete; under-More wording is conditional; no document generator for roles without operations write; no unsourced law or licence. WORK-LEDGER counts match and has no cargo, aircraft or load-plan row. FAILED: sibling check (3 findings) and the AIR-CARRIER-SCOPE follow-up newness claim. Superseding A243 payloads (C001) have identical statuses so the sibling findings are unaffected.",
+      "fix": "none"
+    }
+  ],
+  "checked": "53-1041.00 only: sha256 of payload and followups match the brief; lean_check LEAN_OK; lane_check LANE_OK with no LANE_PROBLEMS. O*NET 31.0 by script: 6 tasks 17926-17931 (4 Core, 2 Supplemental) with exact text, type, importance and row numbers; ratings rows 157763-157816; software rows 31197-31204 (8 rows, 7 elements, Hot 5, In Demand 0); occupation_data row 942; no emerging tasks; above-N ranks correct. Origin/main still 23851495b; all 67 distinct path:line cites resolve, semantic spot-check matched (bookings guards, assertSlotFree, team presets, approval levels, documents controller needing operations write, upload allow-list and 10 MB cap, Gmail sendEmail, reusable-capability assets, plans staffMembers, v1-modules hidden list, flow bridge booking., calendar. prefixes). Term-search counts reproduce exactly (cargo, center of gravity, weight and balance, loadmaster, aircraft, airwaybill, dangerous goods, ground crew, pallet all 0; manifest 9 lines in 6 files). Statuses 0 covered, 0 partial, 6 missing are correct under the physical-act rule. ownedEvents booking. has a real emitter; upload list is written as not complete; under-More wording is conditional; no document generator for roles without operations write; no unsourced law or licence. WORK-LEDGER counts match and has no cargo, aircraft or load-plan row. FAILED: sibling check (3 findings) and the AIR-CARRIER-SCOPE follow-up newness claim. Superseding A243 payloads (C001) have identical statuses so the sibling findings are unaffected."
+}

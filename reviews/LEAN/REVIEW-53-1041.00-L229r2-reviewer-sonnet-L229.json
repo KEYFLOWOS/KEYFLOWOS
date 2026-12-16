@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-1041.00-L229r2.json",
+    "sha256": "aaff9028527b9910504375b5dd9d0b2d22a37b9847c8199fa2f1efed91636060"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c1b9cf8be1ccfbdc74af66a6c9434ea4ed27a4187b0dc2f660494a95fea91176"
+  },
+  "priorReview": {
+    "file": "REVIEW-53-1041.00-L229-reviewer-sonnet-L229.json",
+    "sha256": "661beb761e6a3057828fc98f0530021be3b2e6424f9b962a0c0bc5cb3ca51fe4",
+    "result": "HOLD"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 14434 siblingCheck lists 71 siblings, but a few certified partials that only assign or schedule workers (L111 row 11432, L021 row 18570, L066r2 row 21312, L087r2 row 21302) are not listed. The dossier's stated reason (an assigning or scheduling half this task does not name) covers them, so this is not a hold.",
+      "fix": "Optional: name them with the same reason."
+    },
+    {
+      "severity": "minor",
+      "text": "Amendment point (3), one handling job per flight holding its crew, rests on one booking per crew member today; it builds on the L029 trip-crew amendment and is new at the level of the flight as a job. Point (2), days charged between acceptance and release, is new: L074 only says storage can be billed as recurring invoices and L189 fees are per movement.",
+      "fix": "none"
+    },
+    {
+      "severity": "note",
+      "text": "Checked: 53-1041.00 r2 delta: sha256 of LEAN-53-1041.00-L229r2.json and followups-r2.json match the coordinator's; lean_check LEAN_OK and lane_check LANE_OK (atlas/tools). All r1 hold siblings now present with a reason in siblingCheck: L041 21340, L040 12885, L111 11426 (row 14434); L024 2921 and 15263, L029 23702, L096r2 8594, L070 21396 (A243 superseding, status partial), L012 9662, L028 18768, L051 1732, L056 21273, L075r3 23576 (row 20933); L109 17682, L195r2 8194, 8201, L109 17690 (rows 14432, 14433, 14436). Widened sibling search against the 7,409 certified rows plus the A243 payloads found no further comparable duty unnamed beyond the minor note. Row 14432 fix verified: InventoryStock.quantity at schema.prisma:5853 and warehouses 0 on Free at plans.ts:357 are correct. Changed sentences: only batch, derivedFrom, timing.r2, revision, notes, scopeStatement label, row 14432 product, followUp texts for rows 14435, 14434, and the regenerated sibling lists; no status changed (0/0/6). origin/main is still 23851495b2 and atlas-coordination is 33762ba2d with no A243 ledger yet, as the dossier says. followups-r2.json: the AIR-CARRIER-SCOPE amendment now references L109 FORWARDING-FILE points 1 and 5, the L195 tally, the L096 amendment, the L074 amendment and the L189 fees, and the L228 rail amendment is named in draftBatch; new here only per-day storage and one job per flight, searched across all lean-L*/followups*.json with no earlier draft found.",
+      "fix": "none"
+    }
+  ],
+  "checked": "53-1041.00 r2 delta: sha256 of LEAN-53-1041.00-L229r2.json and followups-r2.json match the coordinator's; lean_check LEAN_OK and lane_check LANE_OK (atlas/tools). All r1 hold siblings now present with a reason in siblingCheck: L041 21340, L040 12885, L111 11426 (row 14434); L024 2921 and 15263, L029 23702, L096r2 8594, L070 21396 (A243 superseding, status partial), L012 9662, L028 18768, L051 1732, L056 21273, L075r3 23576 (row 20933); L109 17682, L195r2 8194, 8201, L109 17690 (rows 14432, 14433, 14436). Widened sibling search against the 7,409 certified rows plus the A243 payloads found no further comparable duty unnamed beyond the minor note. Row 14432 fix verified: InventoryStock.quantity at schema.prisma:5853 and warehouses 0 on Free at plans.ts:357 are correct. Changed sentences: only batch, derivedFrom, timing.r2, revision, notes, scopeStatement label, row 14432 product, followUp texts for rows 14435, 14434, and the regenerated sibling lists; no status changed (0/0/6). origin/main is still 23851495b2 and atlas-coordination is 33762ba2d with no A243 ledger yet, as the dossier says. followups-r2.json: the AIR-CARRIER-SCOPE amendment now references L109 FORWARDING-FILE points 1 and 5, the L195 tally, the L096 amendment, the L074 amendment and the L189 fees, and the L228 rail amendment is named in draftBatch; new here only per-day storage and one job per flight, searched across all lean-L*/followups*.json with no earlier draft found."
+}

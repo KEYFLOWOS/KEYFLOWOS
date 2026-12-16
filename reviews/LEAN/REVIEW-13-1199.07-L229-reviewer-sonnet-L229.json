@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L229",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-13-1199.07-L229.json",
+    "sha256": "aa2699e73489efc1943a8bdf9d9dd2b4aa167cd00a46cb7cd29a8de2157bb397"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "70d6f76588a1c81f51f621f2f0b2c18b219d14276145e83b9c1d16564b3f57ce"
+  },
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "siblingCheck omits closest certified partial siblings: L087r2 row 21287 (conduct physical examinations of property to ensure compliance with security policies) for rows 21491, 21484 and 21490; L087r2 row 21283 (analyze and evaluate security operations to identify risks through auditing, review or assessment) for rows 21482, 21496 and 21484; L087r2 row 21298 (identify, investigate or resolve security breaches) and L059r2 row 15800 (internal investigations) for rows 21492 and 21493; L087r2 rows 21296 and 21290 (develop, recommend or manage security procedures) for row 21500.",
+      "fix": "Name each with a reason, or re-rate to match the sibling's partial."
+    },
+    {
+      "severity": "hold",
+      "text": "Further unnamed certified partials: L059r2 row 15806 (identify potential for loss), L055 row 21418 (analyze investigation info and report findings and recommendations) for row 21500, L087r2 row 21307 and L113 row 22945 for row 21504, L087r2 row 21297 for row 21501.",
+      "fix": "Name them with reasons in siblingCheck."
+    },
+    {
+      "severity": "hold",
+      "text": "followups.json amendment of FU-ATLAS-PROJECT-RISK-LOG presents all points as new here only; most are already drafted. (1) findings register per client site overlaps the L170 amendment of FU-ATLAS-ROUTINE-CHECKLIST (premises as subject, findings with location, severity, corrective action, due date) and L071 FU-ATLAS-SOLUTION-QUOTE site risk assessment. (2) client decision per recommendation duplicates FU-ATLAS-ADVICE-OUTCOME (L117 point 2, L174 amendment point 2). (3) acceptance test before close overlaps L170 amendment point 5. (4) re-audit carrying open findings forward duplicates L170 amendment point 3 and L172 FU-ATLAS-CLIENT-ASSET-VERIFICATION point 4. None of L170, L174, L117, L172, L071 is cited. Point (5) citing L036 and L011 is fine.",
+      "fix": "Reference the existing drafts and restate only what is new; the remaining new part is likelihood and impact scoring per finding on a client site."
+    },
+    {
+      "severity": "note",
+      "text": "Checked: 13-1199.07 only: sha256 of payload and followups match the brief; lean_check LEAN_OK; lane_check LANE_OK with no LANE_PROBLEMS. O*NET 31.0 by script: 23 tasks 1853-1875 (22 Core, 1 Supplemental), text, type, importance and order exact; ratings rows 16049-16255; software rows 4806-4858 (53 rows, 33 elements, Hot 22, In Demand 9 with correct names); emerging_tasks rows 36-37; occupation_data row 93; seven tool rows match; above-N lists reproduce. Origin/main still 23851495b; all 96 distinct path:line cites resolve and spot-checks match (bookings, quote routes and acceptedAt, create-event dialog and Mark done, crm-access.ts:42-49, commerce-policy-authority 20% discount and refund above 500, document-taxonomy lines, create-note MaxLength 10000, flow bridge booking., invoice., calendar. and their emitters). Term-search counts reproduce exactly (cctv 0, intrus 0, countermeasure 0, access card 1, surveillance 1, vulnerabilit 4/4, security audit 6/4, risk assessment 12/11, witness 10/5, suspect 19/8). The four partials (21485, 21498, 21497, 21483) hold at the pin; counts 0 covered, 4 partial, 19 missing correct. Document generator only for operations-write roles; upload list written as not complete; ownedEvents prefixes have emitters; no unsourced law or licence. FAILED: sibling check (two findings) and the PROJECT-RISK-LOG follow-up newness claim. A243 payloads keep identical statuses so findings stand.",
+      "fix": "none"
+    }
+  ],
+  "checked": "13-1199.07 only: sha256 of payload and followups match the brief; lean_check LEAN_OK; lane_check LANE_OK with no LANE_PROBLEMS. O*NET 31.0 by script: 23 tasks 1853-1875 (22 Core, 1 Supplemental), text, type, importance and order exact; ratings rows 16049-16255; software rows 4806-4858 (53 rows, 33 elements, Hot 22, In Demand 9 with correct names); emerging_tasks rows 36-37; occupation_data row 93; seven tool rows match; above-N lists reproduce. Origin/main still 23851495b; all 96 distinct path:line cites resolve and spot-checks match (bookings, quote routes and acceptedAt, create-event dialog and Mark done, crm-access.ts:42-49, commerce-policy-authority 20% discount and refund above 500, document-taxonomy lines, create-note MaxLength 10000, flow bridge booking., invoice., calendar. and their emitters). Term-search counts reproduce exactly (cctv 0, intrus 0, countermeasure 0, access card 1, surveillance 1, vulnerabilit 4/4, security audit 6/4, risk assessment 12/11, witness 10/5, suspect 19/8). The four partials (21485, 21498, 21497, 21483) hold at the pin; counts 0 covered, 4 partial, 19 missing correct. Document generator only for operations-write roles; upload list written as not complete; ownedEvents prefixes have emitters; no unsourced law or licence. FAILED: sibling check (two findings) and the PROJECT-RISK-LOG follow-up newness claim. A243 payloads keep identical statuses so findings stand."
+}
