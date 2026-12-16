@@ -607,3 +607,60 @@ test('MQ-06 (P317a): check-merge-group-divergence.sh enforces Rule 5 per queued 
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('MQ-07: Multi-Chat PR Convergence Conductor enforces label contract, hold-for-audit hard stop, and merge-queue-only admission', async () => {
+  const repoRoot = process.cwd();
+  const wfPath = path.join(repoRoot, '.github', 'workflows', 'pr-convergence-conductor.yml');
+  const scriptPath = path.join(repoRoot, 'scripts', 'ci', 'pr-convergence-conductor.mjs');
+
+  assert.equal(fs.existsSync(wfPath), true, 'pr-convergence-conductor.yml must exist');
+  assert.equal(fs.existsSync(scriptPath), true, 'pr-convergence-conductor.mjs must exist');
+
+  const wf = fs.readFileSync(wfPath, 'utf8');
+  const script = fs.readFileSync(scriptPath, 'utf8');
+
+  assert.match(wf, /group:\s*keyflow-pr-convergence-conductor/, 'workflow must declare constant single-writer concurrency lock');
+  assert.match(wf, /cancel-in-progress:\s*false/, 'workflow must not cancel in-progress convergence runs');
+  assert.doesNotMatch(wf, /--admin/, 'workflow must NEVER use --admin merge bypass');
+  assert.doesNotMatch(script, /--admin/, 'conductor script must NEVER use --admin merge bypass');
+  assert.match(script, /enqueuePullRequest/, 'conductor must admit PRs strictly through GitHub Merge Queue');
+
+  const {
+    planConvergenceActions,
+    LABEL_AUTO_CONVERGE,
+    LABEL_HOLD_FOR_AUDIT,
+    LABEL_NEEDS_CONFLICT_RESOLUTION,
+  } = await import('./pr-convergence-conductor.mjs');
+
+  const plan = planConvergenceActions(
+    [
+      // Ready PRs from diverse branch prefixes should enqueue in FIFO order
+      { number: 702, baseRefName: 'main', headRefName: 'genesis/kg01', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      { number: 701, baseRefName: 'main', headRefName: 'wave-d/d01', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      // Negative control 1: hold-for-audit MUST block even when auto-converge is also set
+      { number: 703, baseRefName: 'main', headRefName: 'u05-r1/fix', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE, LABEL_HOLD_FOR_AUDIT] },
+      // Negative control 2: draft PR MUST NOT enqueue
+      { number: 704, baseRefName: 'main', headRefName: 'feat/wip', isDraft: true, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      // Negative control 3: unlabeled PR MUST NOT enqueue
+      { number: 705, baseRefName: 'main', headRefName: 'feat/unlabeled', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', isInMergeQueue: false, labels: [] },
+      // Negative control 4: already queued PR MUST NOT double-enqueue
+      { number: 706, baseRefName: 'main', headRefName: 'feat/queued', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', isInMergeQueue: true, labels: [LABEL_AUTO_CONVERGE] },
+      // Negative control 5: non-main stacked PR MUST NOT be touched
+      { number: 707, baseRefName: 'genesis/kg01', headRefName: 'genesis/kg02', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      // Negative control 6: CONFLICTING PR gets labeled needs-conflict-resolution, NEVER enqueued
+      { number: 708, baseRefName: 'main', headRefName: 'genesis/kg04', isDraft: false, mergeable: 'CONFLICTING', mergeStateStatus: 'DIRTY', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      // Throttled update-branch: 3 stale PRs with maxUpdatesPerRun=2 -> only 2 updated
+      { number: 709, baseRefName: 'main', headRefName: 'fix/stale-1', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BEHIND', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      { number: 710, baseRefName: 'main', headRefName: 'fix/stale-2', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BLOCKED', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE], isBehindBase: true, hasFailedChecks: true },
+      { number: 711, baseRefName: 'main', headRefName: 'fix/stale-3', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BEHIND', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      // Already labeled needs-conflict-resolution should not be re-labeled
+      { number: 712, baseRefName: 'main', headRefName: 'fix/dirty', isDraft: false, mergeable: 'CONFLICTING', mergeStateStatus: 'DIRTY', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE, LABEL_NEEDS_CONFLICT_RESOLUTION] },
+    ],
+    { maxUpdatesPerRun: 2 },
+  );
+
+  assert.deepEqual(plan.enqueue, [701, 702], 'only non-draft, CLEAN, auto-converge main PRs without hold-for-audit should enqueue in FIFO order');
+  assert.deepEqual(plan.markConflicting, [708], 'only unlabeled conflicting PRs should be marked needs-conflict-resolution');
+  assert.deepEqual(plan.updateBranch, [709, 710], 'stale-base branch updates must be capped at maxUpdatesPerRun');
+});
+
