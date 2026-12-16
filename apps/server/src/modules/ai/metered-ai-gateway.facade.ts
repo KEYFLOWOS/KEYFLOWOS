@@ -20,7 +20,7 @@ import type { ActorAuthorityLevel, CanonicalOperationId } from '../../core/ai/ll
 import {
   authorizeModelInvocation,
   bindTrustedOperation,
-  createTrustedEscalationEvidence,
+  resolveEscalationEvidenceForDoor,
   type EscalationEvidence,
   type ModelAuthorizationGrant,
 } from '../../core/ai/model-authorization-policy';
@@ -40,7 +40,7 @@ export interface AiCreditMeterPort {
 }
 
 export interface LlmCompletionPort<Req, Res> {
-  complete(request: Req): Promise<Res>;
+  complete(request: Req, authorizationGrant?: ModelAuthorizationGrant): Promise<Res>;
 }
 
 export interface MeteredLlmInvocation<Req> {
@@ -119,9 +119,12 @@ export class MeteredAiGatewayFacade<Req = Record<string, unknown>, Res = Record<
 
     const trustedBinding = bindTrustedOperation(input.operationId);
     const inputPayload = requestRecord?.messages ?? input.request;
-    const escalationEvidence =
-      input.escalationEvidence ??
-      createTrustedEscalationEvidence(input.operationId, inputPayload, justification);
+    const escalationEvidence = resolveEscalationEvidenceForDoor(
+      input.operationId,
+      inputPayload,
+      input.escalationEvidence,
+      justification,
+    );
 
     // Pre-credit constitutional eligibility decision (default-deny + DETERMINISTIC_ONLY ban)
     authorizeModelInvocation({
@@ -174,7 +177,9 @@ export class MeteredAiGatewayFacade<Req = Record<string, unknown>, Res = Record<
       },
     });
 
-    const response = await this.llmPort.complete(input.request);
+    // U05-R1-AUD-02: Forward the sealed budgetBound=true authorizationGrant into the LLM port
+    // so downstream execution verifies this exact grant rather than re-minting an unbudgeted one.
+    const response = await this.llmPort.complete(input.request, authorizationGrant);
     return {
       response,
       authorizationGrant,

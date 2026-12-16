@@ -27,8 +27,10 @@ import {
   type CanonicalOperationId,
 } from '../../core/ai/llm-mechanism-registry';
 import { ModelGatewayService } from './model-gateway.service';
+import { MeteredAiGatewayFacade } from './metered-ai-gateway.facade';
 import { AiUsageService } from './ai-usage.service';
 import { ElevenLabsVoiceProvider } from '../voice/elevenlabs-voice.provider';
+import { KeyCortexVoiceService } from '../key-cortex/key-cortex-voice.service';
 import { RealtimeBridgeService } from '../phone-voice/realtime-bridge.service';
 import { LivekitService } from '../livekit/livekit.service';
 import { DiagnosticsService } from '../diagnostics/diagnostics.service';
@@ -1041,6 +1043,237 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     expect(await cb.execute(async () => 'recovered')).toBe('recovered');
     expect(cb.getState()).toBe('CLOSED');
     expect(cb.snapshot().windowFailureCount).toBe(0);
+  });
+
+  // =========================================================================
+  // Independent Dissector Audit Remediations (U05-R1-AUD-01..03)
+  // =========================================================================
+
+  it('ADV-37 (U05-R1-AUD-01): omitting escalationEvidence on DETERMINISTIC_FIRST_LLM_FALLBACK fails closed across all 4 doors with 0 credit or provider calls', async () => {
+    const gateway = makeGateway();
+    const { svc: aiUsage, checkCredits } = makeAiUsage(gateway);
+    const completeSpy = vi.spyOn(gateway, 'complete');
+    const streamSpy = vi.spyOn(gateway, 'streamComplete');
+    const msgs = [{ role: 'user' as const, content: 'parse intent' }];
+
+    // 1. callAi
+    await expect(
+      aiUsage.callAi({ businessId: 'biz_1', userId: 'usr_1', feature: 'intent_parse', messages: msgs }),
+    ).rejects.toThrow(ModelAuthorizationDeniedException);
+
+    // 2. trackAndComplete
+    await expect(
+      aiUsage.trackAndComplete('biz_1', 'usr_1', 'intent_parse', { messages: msgs }),
+    ).rejects.toThrow(ModelAuthorizationDeniedException);
+
+    // 3. trackAndStream
+    await expect(async () => {
+      for await (const chunk of aiUsage.trackAndStream('biz_1', 'usr_1', 'intent_parse', { messages: msgs })) {
+        void chunk;
+      }
+    }).rejects.toThrow(ModelAuthorizationDeniedException);
+
+    // 4. completeMetered & MeteredAiGatewayFacade.invoke
+    const creditMeterSpy = vi.fn().mockResolvedValue({ allowed: true, used: 0, limit: 100, remaining: 100, isUnlimited: false });
+    await expect(
+      gateway.completeMetered(
+        {
+          businessId: 'biz_1',
+          operationId: 'intent_parse',
+          purpose: 'parse_intent',
+          llmJustification: 'Attempting deterministic-first fallback without supplying runtime attestation',
+          request: { businessId: 'biz_1', operationId: 'intent_parse', taskCategory: 'classification', messages: msgs },
+        },
+        { checkCredits: creditMeterSpy },
+      ),
+    ).rejects.toThrow(ModelAuthorizationDeniedException);
+
+    const portCompleteSpy = vi.fn();
+    const facade = new MeteredAiGatewayFacade({ complete: portCompleteSpy }, { checkCredits: creditMeterSpy });
+    await expect(
+      facade.invoke({
+        businessId: 'biz_1',
+        operationId: 'intent_parse',
+        purpose: 'parse_intent',
+        llmJustification: 'Attempting facade deterministic-first fallback without runtime attestation',
+        request: { businessId: 'biz_1', operationId: 'intent_parse', messages: msgs },
+      }),
+    ).rejects.toThrow(ModelAuthorizationDeniedException);
+
+    expect(checkCredits).not.toHaveBeenCalled();
+    expect(creditMeterSpy).not.toHaveBeenCalled();
+    expect(completeSpy).not.toHaveBeenCalled();
+    expect(streamSpy).not.toHaveBeenCalled();
+    expect(portCompleteSpy).not.toHaveBeenCalled();
+    expect(getModelEgressSnapshot().totalAttempts).toBe(0);
+  });
+
+  it('ADV-38 (U05-R1-AUD-01): createTrustedEscalationEvidence never statically stamps deterministicAttempted=true; runtime deterministicAttempt attestation is required for DETERMINISTIC_FIRST_LLM_FALLBACK', () => {
+    const msgs = [{ role: 'user' as const, content: 'ambiguous user command' }];
+    const unattested = createTrustedEscalationEvidence('intent_parse', msgs);
+    expect(unattested.deterministicAttempted).toBe(false);
+    expect(unattested.deterministicAttempt).toBeUndefined();
+
+    expect(() =>
+      authorizeModelInvocation({
+        operationId: 'intent_parse',
+        entryPoint: 'aiUsage.callAi',
+        businessId: 'biz_1',
+        inputPayload: msgs,
+        escalationEvidence: unattested,
+      }),
+    ).toThrow(ModelAuthorizationDeniedException);
+
+    // Valid runtime deterministicAttempt attestation succeeds
+    const attested = createTrustedEscalationEvidence('intent_parse', msgs, {
+      deterministicAttempt: { engine: 'E03', outcome: 'ambiguous', executedAtMs: Date.now() },
+    });
+    expect(attested.deterministicAttempted).toBe(true);
+    const grant = authorizeModelInvocation({
+      operationId: 'intent_parse',
+      entryPoint: 'aiUsage.callAi',
+      businessId: 'biz_1',
+      inputPayload: msgs,
+      escalationEvidence: attested,
+    });
+    expect(grant.allowed).toBe(true);
+    expect(grant.operationId).toBe('intent_parse');
+  });
+
+  it('ADV-39 (U05-R1-AUD-01): callAi rejects tampered escalationEvidence.inputDigest fail-closed and never silently replaces it', async () => {
+    const gateway = makeGateway();
+    const { svc: aiUsage, checkCredits } = makeAiUsage(gateway);
+    const completeSpy = vi.spyOn(gateway, 'complete');
+    const msgs = [{ role: 'user' as const, content: 'actual payload' }];
+    const tamperedEvidence = createTrustedEscalationEvidence('chat', [{ role: 'user', content: 'different payload' }]);
+
+    await expect(
+      aiUsage.callAi({
+        businessId: 'biz_1',
+        userId: 'usr_1',
+        feature: 'chat',
+        messages: msgs,
+        escalationEvidence: tamperedEvidence,
+      }),
+    ).rejects.toThrow(ModelAuthorizationDeniedException);
+
+    expect(checkCredits).not.toHaveBeenCalled();
+    expect(completeSpy).not.toHaveBeenCalled();
+  });
+
+  it('ADV-40 (U05-R1-AUD-02): MeteredAiGatewayFacade and ModelGatewayService.completeMetered forward sealed budgetBound=true authorizationGrant into complete() without re-minting an unbudgeted grant', async () => {
+    const msgs = [{ role: 'user' as const, content: 'draft empathetic summary' }];
+    const capturedGrants: Array<{ budgetBound: boolean; operationId: string }> = [];
+    const fakeResponse = {
+      content: 'Summary complete',
+      provider: 'openai' as const,
+      model: 'gpt-4o-mini',
+      usage: { promptTokens: 10, completionTokens: 20, totalTokens: 30, estimatedCost: 0.001 },
+      latencyMs: 12,
+      fallbackUsed: false,
+    };
+
+    // 1. Verify MeteredAiGatewayFacade passes budgetBound=true grant into llmPort.complete
+    const facade = new MeteredAiGatewayFacade(
+      {
+        complete: async (_req, grant) => {
+          expect(grant).toBeDefined();
+          expect(grant?.budgetBound).toBe(true);
+          if (grant) capturedGrants.push({ budgetBound: grant.budgetBound, operationId: grant.operationId });
+          return fakeResponse;
+        },
+      },
+      { checkCredits: async () => ({ allowed: true, used: 2, limit: 100, remaining: 98, isUnlimited: false }) },
+    );
+    const facadeRes = await facade.invoke({
+      businessId: 'biz_1',
+      operationId: 'chat',
+      purpose: 'summary',
+      llmJustification: 'Natural-language summary over already computed deterministic ledger metrics',
+      request: { businessId: 'biz_1', operationId: 'chat', messages: msgs },
+    });
+    expect(facadeRes.authorizationGrant.budgetBound).toBe(true);
+    expect(capturedGrants).toEqual([{ budgetBound: true, operationId: 'chat' }]);
+
+    // 2. Verify ModelGatewayService.completeMetered forwards the exact budgetBound=true grant to complete()
+    const gateway = makeGateway();
+    const completeSpy = vi.spyOn(gateway, 'complete').mockResolvedValue(fakeResponse);
+    await gateway.completeMetered(
+      {
+        businessId: 'biz_1',
+        operationId: 'chat',
+        purpose: 'summary',
+        llmJustification: 'Natural-language summary over already computed deterministic ledger metrics',
+        request: { businessId: 'biz_1', operationId: 'chat', taskCategory: 'summarization', messages: msgs },
+      },
+      { checkCredits: async () => ({ allowed: true, used: 2, limit: 100, remaining: 98, isUnlimited: false }) },
+    );
+    expect(completeSpy).toHaveBeenCalledTimes(1);
+    const forwardedReq = completeSpy.mock.calls[0]?.[0];
+    expect(forwardedReq?.authorizationGrant).toBeDefined();
+    expect(forwardedReq?.authorizationGrant?.budgetBound).toBe(true);
+    expect(forwardedReq?.authorizationGrant?.operationId).toBe('chat');
+  });
+
+  it('ADV-41 (U05-R1-AUD-03): KeyCortexVoiceService TTS and STT catch blocks rethrow ModelAuthorizationDeniedException and ModelEgressDisabledException unmodified', async () => {
+    process.env.OPENAI_API_KEY = 'sk-test-voice-key';
+    const voiceSvc = new KeyCortexVoiceService(
+      { trackAudioUsage: vi.fn() } as never,
+      { getPersonality: vi.fn().mockReturnValue({ voice: 'nova' }) } as never,
+    );
+
+    // 1. Pre-try constitutional denials preserve class, HTTP status, and denialCode on BOTH TTS & STT
+    process.env.SPEECH_MODELS_DISABLED = '1';
+    const ttsDisabledErr = await voiceSvc.synthesize({ text: 'Hello world' }, 'biz_1').catch((e: unknown) => e);
+    expect(ttsDisabledErr).toBeInstanceOf(ModelEgressDisabledException);
+    expect((ttsDisabledErr as ModelEgressDisabledException).denialCode).toBe('MODALITY_DISABLED');
+
+    const sttDisabledErr = await voiceSvc
+      .transcribe({ audioBuffer: Buffer.from('fake-audio'), mimeType: 'audio/webm' }, 'biz_1')
+      .catch((e: unknown) => e);
+    expect(sttDisabledErr).toBeInstanceOf(ModelEgressDisabledException);
+    expect((sttDisabledErr as ModelEgressDisabledException).denialCode).toBe('MODALITY_DISABLED');
+    delete process.env.SPEECH_MODELS_DISABLED;
+
+    // 2. Missing tenant identity returns 403 ModelAuthorizationDeniedException on BOTH TTS & STT
+    const ttsDeniedErr = await voiceSvc.synthesize({ text: 'Hello world' }, '').catch((e: unknown) => e);
+    expect(ttsDeniedErr).toBeInstanceOf(ModelAuthorizationDeniedException);
+    expect((ttsDeniedErr as ModelAuthorizationDeniedException).getStatus()).toBe(403);
+    expect((ttsDeniedErr as ModelAuthorizationDeniedException).denialCode).toBe('TENANT_IDENTITY_REQUIRED');
+
+    const sttDeniedErr = await voiceSvc
+      .transcribe({ audioBuffer: Buffer.from('fake-audio'), mimeType: 'audio/webm' }, '')
+      .catch((e: unknown) => e);
+    expect(sttDeniedErr).toBeInstanceOf(ModelAuthorizationDeniedException);
+    expect((sttDeniedErr as ModelAuthorizationDeniedException).getStatus()).toBe(403);
+    expect((sttDeniedErr as ModelAuthorizationDeniedException).denialCode).toBe('TENANT_IDENTITY_REQUIRED');
+
+    // 3. Mid-flight constitutional denials thrown INSIDE TTS & STT try blocks are NEVER wrapped into 503
+    const fakeOpenAi = {
+      audio: {
+        speech: {
+          create: vi.fn().mockRejectedValue(
+            new ModelAuthorizationDeniedException('GRANT_VERIFICATION_FAILED', 'Simulated in-try TTS policy denial'),
+          ),
+        },
+        transcriptions: {
+          create: vi.fn().mockRejectedValue(
+            new ModelEgressDisabledException('SPEECH_MODELS_DISABLED', 'Simulated in-try STT egress denial'),
+          ),
+        },
+      },
+    };
+    (voiceSvc as unknown as { openai: typeof fakeOpenAi }).openai = fakeOpenAi;
+
+    const ttsTryErr = await voiceSvc.synthesize({ text: 'Hello world' }, 'biz_1').catch((e: unknown) => e);
+    expect(ttsTryErr).toBeInstanceOf(ModelAuthorizationDeniedException);
+    expect((ttsTryErr as ModelAuthorizationDeniedException).denialCode).toBe('GRANT_VERIFICATION_FAILED');
+
+    const sttTryErr = await voiceSvc
+      .transcribe({ audioBuffer: Buffer.from('fake-audio'), mimeType: 'audio/webm' }, 'biz_1')
+      .catch((e: unknown) => e);
+    expect(sttTryErr).toBeInstanceOf(ModelEgressDisabledException);
+    expect((sttTryErr as ModelEgressDisabledException).denialCode).toBe('SPEECH_MODELS_DISABLED');
   });
 });
 

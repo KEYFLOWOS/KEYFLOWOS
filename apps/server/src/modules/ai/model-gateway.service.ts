@@ -31,10 +31,10 @@ import {
   authorizeModelInvocation,
   bindTrustedOperation,
   computeInputDigest,
-  createTrustedEscalationEvidence,
   isConstitutionalPolicyDenial,
   recordModelProviderAttempt,
   recordModelProviderSuccess,
+  resolveEscalationEvidenceForDoor,
   verifyAuthorizationGrant,
   type EscalationEvidence,
   type ModelAuthorizationGrant,
@@ -906,17 +906,21 @@ export class ModelGatewayService {
   ): Promise<MeteredLlmResult<GatewayResponse>> {
     assertMechanismSelection('MECH:M11', input.llmJustification);
     const trustedBinding = bindTrustedOperation(input.operationId);
-    const escalationEvidence =
-      input.escalationEvidence ??
-      createTrustedEscalationEvidence(input.operationId, input.request?.messages ?? input.request, input.llmJustification);
+    const escalationEvidence = resolveEscalationEvidenceForDoor(
+      input.operationId,
+      input.request?.messages ?? input.request,
+      input.escalationEvidence,
+      input.llmJustification,
+    );
     const facade = new MeteredAiGatewayFacade<GatewayRequest, GatewayResponse>(
       {
-        complete: (req) =>
+        complete: (req, authorizationGrant) =>
           this.complete({
             ...req,
             operationId: input.operationId,
             trustedBinding,
             escalationEvidence,
+            authorizationGrant,
             actorId: input.actorId ?? req.actorId,
             actorAuthority: input.actorAuthority ?? req.actorAuthority,
             llmJustification: input.llmJustification,

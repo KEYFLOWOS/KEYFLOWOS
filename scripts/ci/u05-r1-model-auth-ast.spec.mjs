@@ -252,7 +252,13 @@ export function auditSourceFileAst(relPath, sourceText, registry) {
 }
 
 /** AST check verifying the 6 consolidated entry points invoke unified policy & never catch constitutional denials for fallback. */
-export function auditGatewayAndUsageConsolidation(gatewaySrc, usageSrc, facadeSrc, policySrc) {
+export function auditGatewayAndUsageConsolidation(
+  gatewaySrc,
+  usageSrc,
+  facadeSrc,
+  policySrc,
+  voiceSrc = fs.readFileSync(path.join(SERVER_SRC, 'modules/key-cortex/key-cortex-voice.service.ts'), 'utf8'),
+) {
   const errors = [];
   if (!/Object\.prototype\.hasOwnProperty\.call/.test(fs.readFileSync(REGISTRY_FILE, 'utf8'))) {
     errors.push('Registry must use prototype-safe hasOwnProperty lookup');
@@ -280,6 +286,16 @@ export function auditGatewayAndUsageConsolidation(gatewaySrc, usageSrc, facadeSr
   if (!/authorizeModelInvocation\(/.test(facadeSrc)) {
     errors.push('MeteredAiGatewayFacade does not invoke unified authorizeModelInvocation()');
   }
+  if (!/this\.llmPort\.complete\([^)]*authorizationGrant/.test(facadeSrc)) {
+    errors.push('MeteredAiGatewayFacade must forward sealed budgetBound authorizationGrant to llmPort.complete() (U05-R1-AUD-02)');
+  }
+  if (/deterministicAttempted:\s*entry\.mode\s*===/.test(policySrc)) {
+    errors.push('Policy engine must not statically stamp deterministicAttempted from entry.mode (U05-R1-AUD-01)');
+  }
+  const voiceGuardCount = (voiceSrc.match(/isConstitutionalPolicyDenial\(/g) || []).length;
+  if (voiceGuardCount < 2) {
+    errors.push(`KeyCortexVoiceService must rethrow isConstitutionalPolicyDenial in both TTS and STT catch blocks (found ${voiceGuardCount}) (U05-R1-AUD-03)`);
+  }
   return errors;
 }
 
@@ -289,6 +305,7 @@ describe('U05-R1 Step 16: AST-Based Model Authorization Enforcement & Mutation-N
   let gatewaySrc;
   let usageSrc;
   let facadeSrc;
+  let voiceSrc;
   let registry;
 
   before(async () => {
@@ -299,6 +316,7 @@ describe('U05-R1 Step 16: AST-Based Model Authorization Enforcement & Mutation-N
     gatewaySrc = fs.readFileSync(GATEWAY_FILE, 'utf8');
     usageSrc = fs.readFileSync(USAGE_FILE, 'utf8');
     facadeSrc = fs.readFileSync(FACADE_FILE, 'utf8');
+    voiceSrc = fs.readFileSync(path.join(SERVER_SRC, 'modules/key-cortex/key-cortex-voice.service.ts'), 'utf8');
     registry = parseRegistryFromAst(registrySrc);
   });
 
@@ -321,7 +339,7 @@ describe('U05-R1 Step 16: AST-Based Model Authorization Enforcement & Mutation-N
   });
 
   it('AST-03: all 6 core entry points and facade consolidate behind unified policy with mandatory operationId & non-bypassable fallback', () => {
-    const errors = auditGatewayAndUsageConsolidation(gatewaySrc, usageSrc, facadeSrc, policySrc);
+    const errors = auditGatewayAndUsageConsolidation(gatewaySrc, usageSrc, facadeSrc, policySrc, voiceSrc);
     assert.deepEqual(errors, []);
   });
 
@@ -355,13 +373,29 @@ describe('U05-R1 Step 16: AST-Based Model Authorization Enforcement & Mutation-N
 
   it('MUT-05 (negative control): re-introducing caller-controlled `operationId: request.operationId ?? feature` override FAILS consolidation audit', () => {
     const mutatedUsage = usageSrc.replace('operationId: feature,', 'operationId: request.operationId ?? feature,');
-    const errors = auditGatewayAndUsageConsolidation(gatewaySrc, mutatedUsage, facadeSrc, policySrc);
+    const errors = auditGatewayAndUsageConsolidation(gatewaySrc, mutatedUsage, facadeSrc, policySrc, voiceSrc);
     assert.ok(errors.some((e) => /caller-controlled/.test(e)));
   });
 
   it('MUT-06 (negative control): removing `isConstitutionalPolicyDenial` fallback guard from ModelGatewayService FAILS consolidation audit', () => {
     const mutatedGateway = gatewaySrc.replaceAll('isConstitutionalPolicyDenial(', 'removedGuard(');
-    const errors = auditGatewayAndUsageConsolidation(mutatedGateway, usageSrc, facadeSrc, policySrc);
+    const errors = auditGatewayAndUsageConsolidation(mutatedGateway, usageSrc, facadeSrc, policySrc, voiceSrc);
     assert.ok(errors.some((e) => /isConstitutionalPolicyDenial/.test(e)));
+  });
+
+  it('MUT-07 (negative control — U05-R1-AUD-01/02): statically stamping deterministicAttempted or dropping authorizationGrant forwarding in MeteredAiGatewayFacade FAILS consolidation audit', () => {
+    const mutatedPolicy = `${policySrc}\n// regression: deterministicAttempted: entry.mode === 'DETERMINISTIC_FIRST_LLM_FALLBACK'`;
+    const policyErrors = auditGatewayAndUsageConsolidation(gatewaySrc, usageSrc, facadeSrc, mutatedPolicy, voiceSrc);
+    assert.ok(policyErrors.some((e) => /statically stamp deterministicAttempted/.test(e)));
+
+    const mutatedFacade = facadeSrc.replace('this.llmPort.complete(input.request, authorizationGrant)', 'this.llmPort.complete(input.request)');
+    const facadeErrors = auditGatewayAndUsageConsolidation(gatewaySrc, usageSrc, mutatedFacade, policySrc, voiceSrc);
+    assert.ok(facadeErrors.some((e) => /forward sealed budgetBound authorizationGrant/.test(e)));
+  });
+
+  it('MUT-08 (negative control — U05-R1-AUD-03): removing isConstitutionalPolicyDenial rethrow guard from KeyCortexVoiceService FAILS consolidation audit', () => {
+    const mutatedVoice = voiceSrc.replaceAll('isConstitutionalPolicyDenial(', 'removedVoiceGuard(');
+    const voiceErrors = auditGatewayAndUsageConsolidation(gatewaySrc, usageSrc, facadeSrc, policySrc, mutatedVoice);
+    assert.ok(voiceErrors.some((e) => /KeyCortexVoiceService must rethrow isConstitutionalPolicyDenial/.test(e)));
   });
 });

@@ -62,12 +62,20 @@ export type ModelDenialCode =
   | 'MODALITY_DISABLED'
   | 'KEY_DISABLED';
 
+export interface DeterministicAttemptAttestation {
+  readonly engine: string;
+  readonly outcome: 'insufficient' | 'ambiguous' | 'unstructured_input' | 'failed';
+  readonly executedAtMs: number;
+  readonly summary?: string;
+}
+
 export interface EscalationEvidence {
   readonly reasonCode: EscalationReasonCode;
   readonly enginesEvaluated: readonly string[];
   readonly rationale: string;
   readonly inputDigest: string;
   readonly deterministicAttempted?: boolean;
+  readonly deterministicAttempt?: DeterministicAttemptAttestation;
 }
 
 export interface BudgetEvaluationInput {
@@ -368,14 +376,30 @@ const VALID_ESCALATION_REASONS = new Set<EscalationReasonCode>([
   'deterministic_insufficient',
 ]);
 
+const VALID_DETERMINISTIC_ATTEMPT_OUTCOMES = new Set([
+  'insufficient',
+  'ambiguous',
+  'unstructured_input',
+  'failed',
+]);
+
+export interface CreateEscalationEvidenceOptions {
+  readonly detail?: string;
+  readonly deterministicAttempt?: DeterministicAttemptAttestation;
+}
+
 /**
  * Builds server-side, operation-specific, input-digest-bound escalation evidence
  * from the trusted canonical registry entry (never generic boilerplate).
+ *
+ * U05-R1-AUD-01: NEVER statically stamps `deterministicAttempted: true` from registry
+ * metadata alone. For `DETERMINISTIC_FIRST_LLM_FALLBACK` operations, callers must supply
+ * a real runtime `deterministicAttempt` attestation recording the engine and outcome.
  */
 export function createTrustedEscalationEvidence(
   operationId: CanonicalOperationId,
   inputPayload: unknown,
-  detail?: string,
+  detailOrOptions?: string | CreateEscalationEvidenceOptions,
 ): EscalationEvidence {
   const entry = lookupCanonicalOperation(operationId);
   if (!entry) {
@@ -385,15 +409,81 @@ export function createTrustedEscalationEvidence(
       { operationId: String(operationId) },
     );
   }
+  const opts: CreateEscalationEvidenceOptions =
+    typeof detailOrOptions === 'string'
+      ? { detail: detailOrOptions }
+      : (detailOrOptions ?? {});
   const inputDigest = computeInputDigest(inputPayload);
   const enginesEvaluated = entry.primaryEngines.length > 0 ? entry.primaryEngines : ['E01', 'E03'];
-  const rationale = detail && detail.trim().length >= 20 ? detail.trim() : entry.rationale;
+  const rationale = opts.detail && opts.detail.trim().length >= 20 ? opts.detail.trim() : entry.rationale;
+  const deterministicAttempt = opts.deterministicAttempt
+    ? Object.freeze({ ...opts.deterministicAttempt })
+    : undefined;
   return Object.freeze({
     reasonCode: entry.defaultEscalationReason ?? 'deterministic_insufficient',
     enginesEvaluated: Object.freeze([...enginesEvaluated]),
     rationale,
     inputDigest,
-    deterministicAttempted: entry.mode === 'DETERMINISTIC_FIRST_LLM_FALLBACK',
+    deterministicAttempted: Boolean(deterministicAttempt),
+    ...(deterministicAttempt ? { deterministicAttempt } : {}),
+  });
+}
+
+/**
+ * Resolves escalation evidence at an application entry door without ever auto-fabricating
+ * evidence for `DETERMINISTIC_FIRST_LLM_FALLBACK` operations or replacing tampered caller evidence.
+ */
+export function resolveEscalationEvidenceForDoor(
+  operationId: CanonicalOperationId,
+  inputPayload: unknown,
+  supplied: EscalationEvidence | null | undefined,
+  detail?: string,
+): EscalationEvidence | undefined {
+  if (supplied !== undefined && supplied !== null) {
+    return supplied;
+  }
+  const entry = lookupCanonicalOperation(operationId);
+  if (!entry) return undefined;
+  // U05-R1-AUD-01: Never auto-fabricate evidence for DETERMINISTIC_FIRST_LLM_FALLBACK
+  // or DETERMINISTIC_ONLY operations — caller must explicitly supply runtime-attested evidence.
+  if (entry.mode === 'DETERMINISTIC_FIRST_LLM_FALLBACK' || entry.mode === 'DETERMINISTIC_ONLY') {
+    return undefined;
+  }
+  return createTrustedEscalationEvidence(operationId, inputPayload, detail);
+}
+
+/**
+ * Re-binds an ALREADY-VERIFIED EscalationEvidence to a server-transformed payload
+ * (e.g. after server-side quality directive injection in AiUsageService.callAi).
+ * Requires a valid sealed `ModelAuthorizationGrant` whose inputDigest matches the
+ * verified evidence — so it can NEVER rescue tampered or missing caller evidence.
+ */
+export function rebindVerifiedEscalationEvidence(
+  verifiedGrant: ModelAuthorizationGrant,
+  verifiedEvidence: EscalationEvidence,
+  transformedPayload: unknown,
+): EscalationEvidence {
+  if (
+    !verifiedGrant ||
+    typeof verifiedGrant !== 'object' ||
+    (verifiedGrant as unknown as Record<symbol, unknown>)[MODEL_AUTH_GRANT_SEAL] !== true ||
+    verifiedGrant.allowed !== true
+  ) {
+    throw new ModelAuthorizationDeniedException(
+      'AUTHORIZATION_GRANT_INVALID',
+      'LC-D40a: Cannot rebind escalation evidence without a valid sealed pre-transformation grant.',
+    );
+  }
+  if (!verifiedEvidence || verifiedEvidence.inputDigest !== verifiedGrant.inputDigest) {
+    throw new ModelAuthorizationDeniedException(
+      'ESCALATION_EVIDENCE_INVALID',
+      'LC-D40a: Cannot rebind escalation evidence whose digest does not match the verified pre-transformation grant.',
+      { operationId: verifiedGrant.operationId, modality: verifiedGrant.modality },
+    );
+  }
+  return Object.freeze({
+    ...verifiedEvidence,
+    inputDigest: computeInputDigest(transformedPayload),
   });
 }
 
@@ -430,6 +520,29 @@ export function validateEscalationEvidence(
       `LC-D40a: Operation "${entry.operationId}" escalationEvidence.enginesEvaluated must list valid E01-E10/M01-M12 codes.`,
       { operationId: entry.operationId, modality: entry.modality },
     );
+  }
+
+  // U05-R1-AUD-01: DETERMINISTIC_FIRST_LLM_FALLBACK requires runtime deterministic-attempt
+  // attestation (engine code, valid outcome, finite timestamp), not static registry stamping.
+  if (entry.mode === 'DETERMINISTIC_FIRST_LLM_FALLBACK') {
+    const attempt = evidence.deterministicAttempt;
+    if (
+      evidence.deterministicAttempted !== true ||
+      !attempt ||
+      typeof attempt !== 'object' ||
+      typeof attempt.engine !== 'string' ||
+      !VALID_ENGINE_CODE_RE.test(attempt.engine) ||
+      !VALID_DETERMINISTIC_ATTEMPT_OUTCOMES.has(attempt.outcome) ||
+      typeof attempt.executedAtMs !== 'number' ||
+      !Number.isFinite(attempt.executedAtMs) ||
+      attempt.executedAtMs <= 0
+    ) {
+      throw new ModelAuthorizationDeniedException(
+        'ESCALATION_EVIDENCE_INVALID',
+        `LC-D40a: Operation "${entry.operationId}" (DETERMINISTIC_FIRST_LLM_FALLBACK) requires runtime deterministicAttempt attestation proving a deterministic engine executed prior to LLM fallback.`,
+        { operationId: entry.operationId, modality: entry.modality },
+      );
+    }
   }
 
   const rationale = typeof evidence.rationale === 'string' ? evidence.rationale.trim() : '';

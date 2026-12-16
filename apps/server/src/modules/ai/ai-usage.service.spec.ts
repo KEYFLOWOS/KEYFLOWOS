@@ -576,10 +576,15 @@ describe('AiUsageService', () => {
     });
 
     it('skips quality directives for structured_json mode', async () => {
+      const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
+      const messages = [{ role: 'system' as const, content: 'Return JSON' }, { role: 'user' as const, content: '{}' }];
       await service.callAi({
         businessId: 'biz-1',
         feature: 'intent_parse',
-        messages: [{ role: 'system', content: 'Return JSON' }, { role: 'user', content: '{}' }],
+        messages,
+        escalationEvidence: createTrustedEscalationEvidence('intent_parse', messages, {
+          deterministicAttempt: { engine: 'E03', outcome: 'ambiguous', executedAtMs: Date.now() },
+        }),
         responseMode: 'structured_json',
       });
 
@@ -587,10 +592,15 @@ describe('AiUsageService', () => {
     });
 
     it('skips quality directives for legacy skipQualityDirectives flag', async () => {
+      const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
+      const messages = [{ role: 'system' as const, content: 'Return JSON' }, { role: 'user' as const, content: '{}' }];
       await service.callAi({
         businessId: 'biz-1',
         feature: 'intent_parse',
-        messages: [{ role: 'system', content: 'Return JSON' }, { role: 'user', content: '{}' }],
+        messages,
+        escalationEvidence: createTrustedEscalationEvidence('intent_parse', messages, {
+          deterministicAttempt: { engine: 'E03', outcome: 'ambiguous', executedAtMs: Date.now() },
+        }),
         skipQualityDirectives: true,
       });
 
@@ -693,6 +703,8 @@ describe('AiUsageService', () => {
     });
 
     it('does not retry for structured_json mode', async () => {
+      const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
+      const messages = [{ role: 'user' as const, content: 'parse this' }];
       mockGateway.complete.mockResolvedValue({
         content: '{"tiny": true}',
         provider: 'openai',
@@ -705,7 +717,10 @@ describe('AiUsageService', () => {
       await service.callAi({
         businessId: 'biz-1',
         feature: 'intent_parse',
-        messages: [{ role: 'user', content: 'parse this' }],
+        messages,
+        escalationEvidence: createTrustedEscalationEvidence('intent_parse', messages, {
+          deterministicAttempt: { engine: 'E03', outcome: 'ambiguous', executedAtMs: Date.now() },
+        }),
         responseMode: 'structured_json',
       });
 

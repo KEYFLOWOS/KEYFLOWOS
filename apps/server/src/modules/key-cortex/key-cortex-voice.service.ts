@@ -11,6 +11,7 @@ import {
   authorizeModelInvocation,
   bindTrustedOperation,
   computeInputDigest,
+  isConstitutionalPolicyDenial,
   recordModelProviderAttempt,
   recordModelProviderSuccess,
   verifyAuthorizationGrant,
@@ -344,6 +345,7 @@ export class KeyCortexVoiceService {
 
       return audioBuffer;
     } catch (error: unknown) {
+      if (isConstitutionalPolicyDenial(error)) throw error;
       if (error instanceof ServiceUnavailableException) throw error;
       const message = error instanceof Error ? error.message : 'Unknown TTS error';
       this.logger.error(`TTS synthesis failed: ${message}`);
@@ -463,6 +465,7 @@ export class KeyCortexVoiceService {
 
       return text;
     } catch (error: unknown) {
+      if (isConstitutionalPolicyDenial(error)) throw error;
       const message = error instanceof Error ? error.message : 'Unknown STT error';
       this.logger.error(`STT transcription failed: ${message}`);
       throw new ServiceUnavailableException(

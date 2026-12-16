@@ -93,7 +93,7 @@ describe('MeteredAiGatewayFacade (LC-D41 Wave 8 & U05-R1 — EG-013, EG-014 & LC
     });
 
     expect(checkCredits).toHaveBeenCalledWith('biz_pro', 2);
-    expect(complete).toHaveBeenCalledWith({ prompt: 'Draft welcome note' });
+    expect(complete).toHaveBeenCalledWith({ prompt: 'Draft welcome note' }, out.authorizationGrant);
     expect(out.response).toEqual({ text: 'Welcome aboard!' });
     expect(out.metering.remainingBeforeCall).toBe(488);
     expect(out.authorizationGrant.operationId).toBe('email_draft');

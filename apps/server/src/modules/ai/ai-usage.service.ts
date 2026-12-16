@@ -17,8 +17,10 @@ import {
   computeInputDigest,
   createTrustedEscalationEvidence,
   isConstitutionalPolicyDenial,
+  rebindVerifiedEscalationEvidence,
   recordModelProviderAttempt,
   recordModelProviderSuccess,
+  resolveEscalationEvidenceForDoor,
   verifyAuthorizationGrant,
   type EscalationEvidence,
 } from './llm-mechanism-registry';
@@ -384,13 +386,16 @@ export class AiUsageService {
       options.responseMode === 'structured_json' ||
       options.skipQualityDirectives === true;
 
-    // U05-R1 Steps 4-11: Evaluate operation eligibility, anti-override binding,
-    // DETERMINISTIC_ONLY ban, kill switches, and escalation evidence BEFORE
-    // touching rate limits or credits (credits NEVER authorize ineligible ops).
-    const initialEvidence =
-      options.escalationEvidence ??
-      createTrustedEscalationEvidence(feature, options.messages);
-    authorizeModelInvocation({
+    // U05-R1 Steps 4-11 + U05-R1-AUD-01: Evaluate operation eligibility, anti-override binding,
+    // DETERMINISTIC_ONLY ban, kill switches, and escalation evidence BEFORE touching rate limits
+    // or credits. Never auto-fabricate evidence for DETERMINISTIC_FIRST_LLM_FALLBACK and never
+    // silently replace tampered caller evidence.
+    const initialEvidence = resolveEscalationEvidenceForDoor(
+      feature,
+      options.messages,
+      options.escalationEvidence,
+    );
+    const initialGrant = authorizeModelInvocation({
       operationId: feature,
       callerSuppliedOperationId: options.operationId,
       trustedBinding: bindTrustedOperation(feature),
@@ -430,10 +435,9 @@ export class AiUsageService {
       }));
 
       const trustedBinding = bindTrustedOperation(feature);
-      const callEvidence =
-        options.escalationEvidence && computeInputDigest(gatewayMessages) === options.escalationEvidence.inputDigest
-          ? options.escalationEvidence
-          : createTrustedEscalationEvidence(feature, gatewayMessages);
+      const callEvidence = initialEvidence
+        ? rebindVerifiedEscalationEvidence(initialGrant, initialEvidence, gatewayMessages)
+        : undefined;
       const authorizationGrant = authorizeModelInvocation({
         operationId: feature,
         callerSuppliedOperationId: options.operationId,
@@ -865,9 +869,12 @@ export class AiUsageService {
     // reject any caller-supplied `request.operationId` override mismatch, and
     // authorize BEFORE rate-limit or credit checks.
     const trustedBinding = bindTrustedOperation(feature);
-    const escalationEvidence =
-      request.escalationEvidence ??
-      createTrustedEscalationEvidence(feature, request.messages, request.llmJustification);
+    const escalationEvidence = resolveEscalationEvidenceForDoor(
+      feature,
+      request.messages,
+      request.escalationEvidence,
+      request.llmJustification,
+    );
     authorizeModelInvocation({
       operationId: feature,
       callerSuppliedOperationId: request.operationId,
@@ -998,9 +1005,12 @@ export class AiUsageService {
     }
 
     const trustedBinding = bindTrustedOperation(feature);
-    const escalationEvidence =
-      request.escalationEvidence ??
-      createTrustedEscalationEvidence(feature, request.messages, request.llmJustification);
+    const escalationEvidence = resolveEscalationEvidenceForDoor(
+      feature,
+      request.messages,
+      request.escalationEvidence,
+      request.llmJustification,
+    );
     authorizeModelInvocation({
       operationId: feature,
       callerSuppliedOperationId: request.operationId,
