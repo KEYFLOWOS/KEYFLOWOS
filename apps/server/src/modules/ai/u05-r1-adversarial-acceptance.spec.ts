@@ -1253,12 +1253,12 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
       audio: {
         speech: {
           create: vi.fn().mockRejectedValue(
-            new ModelAuthorizationDeniedException('GRANT_VERIFICATION_FAILED', 'Simulated in-try TTS policy denial'),
+            new ModelAuthorizationDeniedException('AUTHORIZATION_GRANT_INVALID', 'Simulated in-try TTS policy denial'),
           ),
         },
         transcriptions: {
           create: vi.fn().mockRejectedValue(
-            new ModelEgressDisabledException('SPEECH_MODELS_DISABLED', 'Simulated in-try STT egress denial'),
+            new ModelEgressDisabledException('MODALITY_DISABLED', 'Simulated in-try STT egress denial'),
           ),
         },
       },
@@ -1267,13 +1267,13 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
 
     const ttsTryErr = await voiceSvc.synthesize({ text: 'Hello world' }, 'biz_1').catch((e: unknown) => e);
     expect(ttsTryErr).toBeInstanceOf(ModelAuthorizationDeniedException);
-    expect((ttsTryErr as ModelAuthorizationDeniedException).denialCode).toBe('GRANT_VERIFICATION_FAILED');
+    expect((ttsTryErr as ModelAuthorizationDeniedException).denialCode).toBe('AUTHORIZATION_GRANT_INVALID');
 
     const sttTryErr = await voiceSvc
       .transcribe({ audioBuffer: Buffer.from('fake-audio'), mimeType: 'audio/webm' }, 'biz_1')
       .catch((e: unknown) => e);
     expect(sttTryErr).toBeInstanceOf(ModelEgressDisabledException);
-    expect((sttTryErr as ModelEgressDisabledException).denialCode).toBe('SPEECH_MODELS_DISABLED');
+    expect((sttTryErr as ModelEgressDisabledException).denialCode).toBe('MODALITY_DISABLED');
   });
 });
 
