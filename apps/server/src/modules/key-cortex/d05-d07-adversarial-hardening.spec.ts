@@ -39,7 +39,7 @@ describe('D07 (KF-DIS-MEM-001) — Non-Tautological INV-SEARCH-01 Tenant Barrier
       },
     };
 
-    const svc = new UnifiedMemoryRetrievalService(prisma as never);
+    const svc = new UnifiedMemoryRetrievalService(prisma as never, undefined as never);
 
     await expect(
       svc.retrieveContextWithDiagnostics('tenant_A', {
