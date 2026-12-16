@@ -1,0 +1,91 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T07:08:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-D05-PR661-Independent-Review-20261216T0610Z.md (DELTA-00066) and 07 Acceptance and Runtime Evidence/KEYFLOWOS-D05-PR661-results-20261216T0610Z.json (DELTA-00067), with companion isolated script 06 Experiments and Benchmarks/KEYFLOWOS-D05-PR661-regression-20261216T0610Z.mjs (1NwLxswJ5blMa-UD9FODIQKGcITq1CUPX, sha256 be440d2775e84f41116a773033843383b54d9f58d62b7df4affe308c1f17acc0), into C08.28 / C08-r18. Independently executed KEYFLOWOS-D05-PR661-regression-20261216T0610Z.mjs on Node v22.23.4 (7/7 exact check matches against DELTA-00067), verified PR #661 metadata and workflow runs at exact head 1aa90665b545145c7f5cbea53fc9ec21e6142184 (4 changed files, BLOCKED, autoMerge true, 6 head workflow runs), and source-verified all cited code locations across apps/server/src/app.module.ts, apps/server/src/core/, apps/server/src/modules/key-cortex/, and packages/shared/src/deterministic/saga-outbox.ts at 1aa90665b and origin/main.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00066",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-D05-PR661-Independent-Review-20261216T0610Z.md",
+   "driveId": "1595KMklSVTnRRc9OjiCKiA6uw9fcyGXI",
+   "format": "md",
+   "sha256": "57202729bb06f35441d243cd71349062231f0c87201a089941cc4ac09f158ca7",
+   "bytes": 11053,
+   "sections": [
+    "C08.28"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r18",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "pr661Head": "1aa90665b545145c7f5cbea53fc9ec21e6142184",
+    "pr661Base": "23851495b23ee9383d894429c059ec68ceda42b8",
+    "pr661ChangedFilesCount": 4,
+    "pr661MergeStateStatus": "BLOCKED",
+    "pr661AutoMerge": true,
+    "pr661WorkflowRunsVerified": [
+     "49682551328",
+     "49682551342",
+     "49682551431",
+     "49682551278",
+     "49682551283",
+     "49682544115"
+    ],
+    "verifiedSourceFilesAt1aa90665b": [
+     "apps/server/src/app.module.ts#L280-L287",
+     "apps/server/src/core/config/unreachable-provider.spec.ts#L59-L80",
+     "apps/server/src/core/interceptors/idempotency.interceptor.ts#L17-L172",
+     "apps/server/src/modules/key-cortex/d05-d07-adversarial-hardening.spec.ts#L86-L180",
+     "packages/shared/src/deterministic/saga-outbox.ts#L110-L163",
+     "apps/server/src/modules/key-cortex/unified-memory-retrieval.service.ts#L189-L224",
+     "apps/server/src/modules/key-cortex/unified-memory-retrieval.service.ts#L1339-L1350"
+    ],
+    "findingsConfirmed": [
+     "D05-AUD-01",
+     "D05-AUD-02",
+     "D05-AUD-03"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00067",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/07 Acceptance and Runtime Evidence/KEYFLOWOS-D05-PR661-results-20261216T0610Z.json",
+   "driveId": "14cZZ0x4hK7rJmpZumhvNgqbfUQl57l7S",
+   "format": "json",
+   "sha256": "f3634ab7694a3510926fd8e62a02512bd26eba3ac02f1982cf4710d2b644c699",
+   "bytes": 1587,
+   "sections": [
+    "C08.28"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r18",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/KEYFLOWOS-D05-PR661-regression-20261216T0610Z.mjs",
+    "companionScriptDriveId": "1NwLxswJ5blMa-UD9FODIQKGcITq1CUPX",
+    "companionScriptBytes": 3667,
+    "companionScriptSha256": "be440d2775e84f41116a773033843383b54d9f58d62b7df4affe308c1f17acc0",
+    "nodeVersionExecuted": "v22.23.4",
+    "checksMatchedExact": 7,
+    "checkIds": [
+     "D05-R01",
+     "D05-R02",
+     "D05-R03",
+     "D05-R04",
+     "D05-R05",
+     "D05-R06",
+     "D05-R07"
+    ],
+    "confirmed": true
+   }
+  }
+ ]
+}
