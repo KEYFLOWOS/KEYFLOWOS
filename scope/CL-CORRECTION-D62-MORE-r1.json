@@ -1207,6 +1207,42 @@
    "payload": "LEAN-29-2043.00-L144r2.json",
    "ledger": "CL-LEAN-20261212-A159-r1.json",
    "note": "moved from notReadable 2026-12-16: the bytes of the payload this ledger names are stored as LEAN-29-2043.00-L144.json (same sha256); the C008 corrector read them and found an unconditional More sentence (LC-D62c)"
+  },
+  {
+   "id": "11-3061.00",
+   "payload": "LEAN-11-3061.00-L215r2.json",
+   "ledger": "CL-LEAN-20261214-A231-r1.json",
+   "note": "added 2026-12-16 by the coordinator from a sweep of all certified payloads for unconditional \"reachable today\" / \"until NAV-B-HIDE\" wording without the word More (the original detector keyed on More); confirmed false at 23851495b2 by correction chunk C012 and its review (reviewer-sonnet-C012)"
+  },
+  {
+   "id": "11-3071.04",
+   "payload": "LEAN-11-3071.04-L203r2.json",
+   "ledger": "CL-LEAN-20261214-A218-r1.json",
+   "note": "added 2026-12-16 by the coordinator from a sweep of all certified payloads for unconditional \"reachable today\" / \"until NAV-B-HIDE\" wording without the word More (the original detector keyed on More); confirmed false at 23851495b2 by correction chunk C012 and its review (reviewer-sonnet-C012)"
+  },
+  {
+   "id": "13-2054.00",
+   "payload": "LEAN-13-2054.00-L183r2.json",
+   "ledger": "CL-LEAN-20261214-A198-r1.json",
+   "note": "added 2026-12-16 by the coordinator from a sweep of all certified payloads for unconditional \"reachable today\" / \"until NAV-B-HIDE\" wording without the word More (the original detector keyed on More); confirmed false at 23851495b2 by correction chunk C012 and its review (reviewer-sonnet-C012)"
+  },
+  {
+   "id": "35-1011.00",
+   "payload": "LEAN-35-1011.00-L061r3.json",
+   "ledger": "CL-LEAN-20261212-A076-r1.json",
+   "note": "added 2026-12-16 by the coordinator from a sweep of all certified payloads for unconditional \"reachable today\" / \"until NAV-B-HIDE\" wording without the word More (the original detector keyed on More); confirmed false at 23851495b2 by correction chunk C012 and its review (reviewer-sonnet-C012)"
+  },
+  {
+   "id": "43-3061.00",
+   "payload": "LEAN-43-3061.00-L023r2.json",
+   "ledger": "CL-LEAN-20261212-A038-r1.json",
+   "note": "added 2026-12-16 by the coordinator from a sweep of all certified payloads for unconditional \"reachable today\" / \"until NAV-B-HIDE\" wording without the word More (the original detector keyed on More); confirmed false at 23851495b2 by correction chunk C012 and its review (reviewer-sonnet-C012)"
+  },
+  {
+   "id": "47-2022.00",
+   "payload": "LEAN-47-2022.00-L203r2.json",
+   "ledger": "CL-LEAN-20261214-A218-r1.json",
+   "note": "added 2026-12-16 by the coordinator from a sweep of all certified payloads for unconditional \"reachable today\" / \"until NAV-B-HIDE\" wording without the word More (the original detector keyed on More); confirmed false at 23851495b2 by correction chunk C012 and its review (reviewer-sonnet-C012)"
   }
  ]
 }
