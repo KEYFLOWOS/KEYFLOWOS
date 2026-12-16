@@ -188,9 +188,9 @@ export async function createTrigger(
   });
 }
 
-export async function toggleTrigger(triggerId: string, enabled: boolean) {
+export async function toggleTrigger(businessId: string, triggerId: string, enabled: boolean) {
   return apiPatch<TriggerItem>(
-    `/api/communications/triggers/${triggerId}/toggle`,
+    `/api/communications/businesses/${encodeURIComponent(businessId)}/triggers/${encodeURIComponent(triggerId)}/toggle`,
     { enabled },
   );
 }

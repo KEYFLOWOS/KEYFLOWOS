@@ -121,7 +121,7 @@ export async function deleteApprovalRequest(businessId: string, approvalId: stri
 
 export async function cancelApprovalRequest(businessId: string, approvalId: string) {
   return apiDelete<ApprovalRequest>(
-    `/businesses/${encodeURIComponent(businessId)}/approvals/${encodeURIComponent(approvalId)}/cancel`
+    `/businesses/${encodeURIComponent(businessId)}/approvals/${encodeURIComponent(approvalId)}`
   );
 }
 

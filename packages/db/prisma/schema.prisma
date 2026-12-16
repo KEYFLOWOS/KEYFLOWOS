@@ -5441,6 +5441,7 @@ model Course {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([category])
+  @@index([businessId])
   @@map("courses")
 }
 
@@ -5482,6 +5483,7 @@ model Cohort {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  @@index([businessId])
   @@map("cohorts")
 }
 
@@ -5539,6 +5541,7 @@ model CommunityComment {
   deletedAt DateTime? @map("deleted_at")
 
   @@index([postId])
+  @@index([businessId])
   @@map("community_comments")
 }
 
@@ -7773,6 +7776,7 @@ model AiPlanResult {
   businessId String?
 
   @@index([planId])
+  @@index([businessId])
   @@map("ai_plan_results")
 }
 
@@ -12375,6 +12379,7 @@ model KeyInteractionFeedback {
   businessId     String?
 
   @@index([sessionId, createdAt])
+  @@index([businessId])
   @@map("key_interaction_feedback")
 }
 
