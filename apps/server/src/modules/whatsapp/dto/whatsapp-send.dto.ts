@@ -48,3 +48,11 @@ export class SendWhatsAppDrawerMessageDto {
   @MaxLength(64)
   scheduledAt?: string;
 }
+
+export class DraftWhatsAppReplyDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  intentHint?: string;
+}
+

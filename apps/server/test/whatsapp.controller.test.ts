@@ -233,6 +233,7 @@ describe('WhatsAppController route guards (R0-SEC2)', () => {
     listConversations: { scope: { module: 'operations', minLevel: 'read' } },
     getConversation: { scope: { module: 'operations', minLevel: 'read' } },
     listTemplates: { scope: { module: 'operations', minLevel: 'read' } },
+    draftReply: { scope: { module: 'operations', minLevel: 'read' } },
   };
   const WEBHOOKS = ['verifySharedWebhook', 'sharedWebhook', 'verifyWebhook', 'webhook'];
   const proto = WhatsAppController.prototype as unknown as Record<string, unknown>;
