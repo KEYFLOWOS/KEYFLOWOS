@@ -1,0 +1,115 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261216-A246-r1",
+  "ledgerSequence": "A246",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-D62A",
+  "timestampUtc": "2026-12-16T12:19:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D62a engine recheck (decisions/CL-OWNER-DECISION-20261215-D62-r1.json, owner live 2026-12-15; scope/CL-RECHECK-D62-ENGINES-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "D62A",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "35-1012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "35-1012.00",
+      "title": "First-Line Supervisors of Food Preparation and Serving Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D62A-2166",
+      "authorBatch": "D62A",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-35-1012.00-L004c1.json",
+        "sha256": "88643ae949a339f39b04889864bcbaf85189dd61533abfda6cab6f07d979c974",
+        "bytes": 34876,
+        "driveFileId": "1snHGGuyPP-oyv5Zv_zoiAO0sPnNW25W9",
+        "receiptFile": "LEAN-35-1012.00-L004c1-receipt.json",
+        "receiptSha256": "bf4cf2098dc5375750faa9776d528321398083b57ce441b56578ecddea87f785",
+        "receiptDriveFileId": "11RVsnHCc0qKVR40twQBuw_By96-LPPVc"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D62A",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-1012.00-D62A-reviewer-sonnet.json",
+        "sha256": "11332d4665353f42de44f00131a0b3a7afd43eb79fa4f095cc53a9585102a404",
+        "branchPath": "reviews/LEAN/REVIEW-35-1012.00-D62A-reviewer-sonnet.json",
+        "driveFileId": "1rLBRSd-LIoB96y3q8kVyaCmj2uWdKhTS",
+        "receiptSha256": "33c2ea11cde0202d3c888ddf8f3d02e10719ca3ab25774a530669ee256ab87e5",
+        "receiptDriveFileId": "1E8ftvxXmqszXv_pyEKDouVEM2XupXljS",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A019-r1.json",
+        "payloadSha256": "95da4b492c3b0035cd61a47859f27e103a40074bede94c271b99bd3697c767aa",
+        "reason": "LC-D62a engine recheck (owner 2026-12-15): row 2166 missing -> partial; the owner-only equipment register at Settings > Compliance keeps next-service dates and raises due alerts; capped at partial"
+      },
+      "notes": {
+        "summary": "Superseding engine correction of the certified LEAN-35-1012.00-L004.json (sha256 95da4b492c3b0035cd61a47859f27e103a40074bede94c271b99bd3697c767aa, certified by CL-LEAN-20261212-A019-r1.json), under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json; scope/CL-RECHECK-D62-ENGINES-r1.json). Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D62A-2166 (authorSession of this entry); the payload keeps its original authorSession author-L004 and batch 'L004' and carries revision r 'c1' with of and ofSha256 naming the original and 3 change entries, recorded as found. The only change is row 2166 (Develop equipment maintenance schedules and arrange for repairs; Supplemental): status missing to partial, its product text and followUp. Settings > Compliance (apps/web/src/app/app/settings/compliance/page.tsx:132-135 at KEYFLOWOS 23851495b2; nav-config.ts:292, no module, dormant flag or hidden module) holds an owner-only equipment register whose next preventive-maintenance date the PR #615/#616 engine turns into a cadence record with a 21-day lead notice, so the server raises a due alert; it serves the schedule half of the duty, not arranging repairs, and is capped at partial. Counts for 35-1012.00 go from 9 partial and 9 missing to 10 partial and 8 missing. An independent recheck (RECHECK-35-1012.00-2166-reviewer-sonnet.json, sha256 554e140db7c16469ab7634fb3c891e23bf84a4f28ba94bea7c8e872d969e5d08, session reviewer-sonnet-D62A-2166, verdict PARTIAL) confirmed the rating; reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D62A (claude-sonnet-5-5) then passed the c1 as a delta check (only the three listed paths changed; every cite resolves at 23851495b2). Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Reviewer minors, no change asked: the form's date field is labelled 'Next PM or calibration date' but saves nextPmAt only, so the row's 'next preventive-maintenance date' is right and calibration is not separately saved from this page; the engine also adds warranty (45 days) and calibration (30 days) rules, not needed for this duty."
+        ],
+        "recheck": {
+          "file": "RECHECK-35-1012.00-2166-reviewer-sonnet.json",
+          "sha256": "554e140db7c16469ab7634fb3c891e23bf84a4f28ba94bea7c8e872d969e5d08",
+          "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D62A-2166",
+          "model": "claude-sonnet-5-5",
+          "verdict": "PARTIAL",
+          "driveFileId": "1iuamPW2hTd5yd3BppwrpMzH8zWsntwAQ",
+          "receiptSha256": "530df913bab99dc55539ac8d9156c82e4dd42ae58bb57d0a90d6af1e5136f681",
+          "receiptDriveFileId": "1k6TrGYoQ4brWeotgmEWprMxp863aYWTv"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": null,
+    "status": "no follow-up file: the engine correction changes no follow-up",
+    "notes": [
+      "No follow-up row or amendment is written or changed by D62A."
+    ]
+  },
+  "batchNotes": [
+    "SUPERSEDING ledger: the LC-D62a engine correction of 35-1012.00. The entry supersedes CL-LEAN-20261212-A019-r1.json (the ledger that lean-certifies 35-1012.00, cross-checked on the branch: no later ledger supersedes it; A243 does not include it) and names that ledger's payload sha256 95da4b492c3b0035cd61a47859f27e103a40074bede94c271b99bd3697c767aa. The certified total stays 459; a superseding entry counts once.",
+    "This closes the one candidate in scope/CL-RECHECK-D62-ENGINES-r1.json (35-1012.00 row 2166, proposed missing to partial via the Settings > Compliance equipment register): the independent recheck rated it PARTIAL and the corrected payload passed review.",
+    "Row 2166 counts an engine under LC-D62a: it cites the v1 page that reaches it (Settings > Compliance, apps/web/src/app/app/settings/compliance/page.tsx:132-135) and is capped at partial. 35-1012.00 goes from 9 partial and 9 missing to 10 partial and 8 missing; no other row changed.",
+    "Sessions: corrector-D62A-2166 (authorSession of the entry; the payload keeps the original author-L004, recorded as found); recheck by reviewer-sonnet-D62A-2166; review by reviewer-sonnet-D62A (claude-sonnet-5-5); recorder recorder-D62A (this session). No session is two of these.",
+    "Checks run by the recorder: all three input sha256 values and their receipts (payloadSha256, read-back sha256, Drive id); the supersedes target cross-checked on the branch; tools/lane_check.py LANE_OK and tools/lean_check.py --onet LEAN_OK on the payload; tools/check_review.py REVIEW_CHECK_OK on the review; tools/atlas_state.py replay dry run with this ledger staged in a scratch copy."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 0,
+    "leanSuperseded": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 459,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261216-A245-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 459
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

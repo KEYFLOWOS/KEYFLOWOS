@@ -34,7 +34,8 @@
     "2166"
    ],
    "proposed": "missing to partial (equipment maintenance schedule via the Compliance equipment register)",
-   "open": "owner-only save vs a supervisor role; the page shows counts, not due items: the reviewer decides"
+   "open": "owner-only save vs a supervisor role; the page shows counts, not due items: the reviewer decides",
+   "recheckResult": "PARTIAL (RECHECK-35-1012.00-2166-reviewer-sonnet.json, sha256 554e140db7c16469ab7634fb3c891e23bf84a4f28ba94bea7c8e872d969e5d08); row 2166 missing to partial, certified by the superseding ledger CL-LEAN-20261216-A246-r1.json"
   }
  ],
  "survey": {

@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D62A",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-1012.00-L004c1.json",
+  "sha256": "88643ae949a339f39b04889864bcbaf85189dd61533abfda6cab6f07d979c974"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-1012.00-L004.json",
+  "sha256": "95da4b492c3b0035cd61a47859f27e103a40074bede94c271b99bd3697c767aa"
+ },
+ "result": "PASS",
+ "checked": [
+  "Both sha256 values match the stated ones.",
+  "Scripted deep diff original vs c1: only the top-level revision key is added and /productGaps/17 status, product and followUp differ; revision.changes lists exactly those three paths; revision.of and ofSha256 are right; counts reproduce (before 9 partial 9 missing, after 10 partial 8 missing).",
+  "Opened every cite with git show 23851495b2: compliance/page.tsx:132-135 (WorkspaceAssetsAndStatePanel rendered), nav-config.ts:292 (Compliance item, no module/dormantFlag/hiddenModule), workspace-assets-and-state-panel.tsx:227-274 (form: label, serial, site, warranty, next PM date, Save), :212-217 (cadence alert count only), :276-285 (last 4 assets by label and serial), reusable-capabilities.controller.ts:94-102 and :414-428 (PUT assets calls assertCapabilitiesOwner; owner or SUPER_ADMIN only), workspace-capability-store.service.ts:353-421 (synthetic PREVENTIVE_MAINTENANCE rule with leadNoticeDays 21 and one record per nextPmAt, passed to evaluateCadenceSchedule), recall-cadence.ts:79 (evaluateCadenceSchedule), v1-modules.ts:305-313 (fixed_assets hidden). All resolve and say what the row claims.",
+  "Limits are true: owner-only save; page shows a count, not due items or dates (cadenceActions used only at panel line 214 in apps/web); no recurrence interval, history, vendor or repair request in the asset record.",
+  "Row capped at partial and names LC-D62a; cites both the v1 page and the engine with path:line. O*NET task 2166 (Supplemental, 35-1012.00) 'Develop equipment maintenance schedules and arrange for repairs' is served in part (dated PM record with lead-notice alert), not in the repair-arrangement half; consistent with certified siblings rated partial for equipment-maintenance records (L080 11631, L025 1096, L083 43).",
+  "Searched all other rows and notes for equipment/maintenance/asset/register/schedule/cadence wording: no sentence says no register or maintenance record exists; gap 5 and 13 mention only checklists and work schedules/time sheets, which stay true.",
+  "lean_check --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK; lane_check prints LANE_OK."
+ ],
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All checks pass; the only changes are the three listed paths, and the new row text is true at the pin.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The form's date field is labelled 'Next PM or calibration date' but the handler saves it as nextPmAt only (panel line 125), so the row's 'next preventive-maintenance date' is right; calibration is not separately saved from this page.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The row states the 21-day lead notice; the engine also adds warranty (45 days) and calibration (30) rules, not needed for this duty.",
+   "fix": "none"
+  }
+ ]
+}
