@@ -1,0 +1,81 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261216T011915Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-16T01:19:15Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261216-r157.md",
+      "driveId": "167Xrf0ZT9c9dLay1jBNv8fA57oRtwrfT",
+      "sha256": "7e7d54d396760bc84e23c7ed32191869d2d4c5035bb86b5bef6ddf61d93a1344"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r130.md",
+      "driveId": "1pKG3IKGKG7XxsYpKKuN69J2lh-yVhROG",
+      "sha256": "64155d1fa7917f2c00b9461ecdf8c7150cdb22d61da1ee5aac0a7ba970a98d9c"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261216-r185.json",
+      "driveId": "1ge-rJeENl1WPJkreDtk5Pbq1Bah1Grw2",
+      "sha256": "8f4917329cf6a3316e2ba8e292d55490d9607b49a4cae7d1dfe53b17a605159e"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "72173d0a9660cc1c8913ba28f1549924814e6be8a12ddb65f3c27e4aab5b2820"
+    },
+    {
+      "file": "ledgers/MANIFEST.json",
+      "sha256": "7fe680a15bd0d3c9106cd859d8a62e8a40ef7eb89cbf9b930cbc0d1807d65978"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "7e7d54d396760bc84e23c7ed32191869d2d4c5035bb86b5bef6ddf61d93a1344"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "6522841380feea9556eb5761731c4faf07967deb57dfe93b74ecb093d76821ab"
+    },
+    {
+      "file": "constitution/chapters/C08-research-and-intelligence.md",
+      "sha256": "d6cc1de9f9406c2ae331da9862a50e151962328746526454ccdcd5c75f4cf2b4"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "8988db8ff8c6310b07f354b4cebf1d6f2a26d0624cd648901f0aca5ff7f20c13"
+    },
+    {
+      "file": "constitution/verification/AG-LC-DELTA-20261216-r2.json",
+      "sha256": "9b84264921f43ee2443622ab62898966e717ebaf9d2b2bfb705598fd6eb96816"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "15fa11191950da42eae6536f1ade95685c42594cd94aaba1e62020e016ca9fe5"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "f9a54457c4b5885aee5c9dc6af605bd6d09644a0c0e271e3f89d966165554b4a"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "2ed370b70dcac99e337f65800da9e7247894224ecf1944c84567da6c86a88212"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261216T002157Z-001.json",
+      "sha256": "8065b5d053d7756c08c9ca6afa61218f62ba4303add87d2593aec119b21644d5",
+      "driveId": "1x5zHozjwG3DZ0qdqyq4r_SRI2cBVQWnJ"
+    },
+    {
+      "file": "runs/Antigravity/20261216T002157Z.json",
+      "sha256": "25a813043229b2fe66a97d6a12da339596eb1db97da90a472bb60ffafcf30d5f",
+      "driveId": "1ewV05jxOxi22YvXJkJk0xwsjVHhD6Tt5"
+    }
+  ],
+  "summary": "LC-D33 Living Constitution hourly sync @f9c5456fa (bundle r130 1pKG3IKGKG7XxsYpKKuN69J2lh-yVhROG, index r157 167Xrf0ZT9c9dLay1jBNv8fA57oRtwrfT, mirror r185 1ge-rJeENl1WPJkreDtk5Pbq1Bah1Grw2): inbox CL=221/CG=365 (0 new entries, 0 OWNER_DIRECTIVE); synced Atlas lean 451->455 (CL-LEAN A241..A242), LC-D62b P001-r4 PASS & observed CL-CORR-C001 (10 LC-D62c uploads); intercepted & absorbed DELTA-00049..00056 from R&D Vault into C08.22/C08-r12 (AG-LC-DELTA-20261216-r2.json: 529 registry clauses / 25 empty productionFiles / 9 zero-caller wrappers / D05-D07 & FIN-001 lines / 5 unindexed businessId models verified on main@23851495b, 9 arXiv SHA prefixes matched; flagged PR #666 CLOSED as dup of #665, PR #655 advanced to 98e0e668c, Type Check failing on #659/#661/#662/#668 pending #665; 56/56 DELTA-QUEUE closed) and refreshed C06.29/C06-r19. PREPUSH_OK (w/ jsonschema 4.26.0, 121/121 test_orchestration, 13/13 unittest, dev v2 eval 0.9649 PASS). D8 v3 BLOCKED awaiting evals/run_evals.py patch.",
+  "needsAck": false
+}
