@@ -9,8 +9,7 @@
  "detector": "tools/lane_check.py MORE_UNCONDITIONAL with MORE_CONDITION: a claim-field sentence saying 'reachable (today )?under More' without 'only when', 'dormant' or 'already used'",
  "builtFrom": "the payload file named in each certified ledger entry (ledgers/CL-LEAN-*.json leanCertified[].payload), read from the work area and matched by sha256",
  "notReadable": [
-  "27-2032.00",
-  "29-2043.00"
+  "27-2032.00"
  ],
  "occupations": [
   {
@@ -1202,6 +1201,12 @@
    "id": "53-6041.00",
    "payload": "LEAN-53-6041.00-L175r2.json",
    "ledger": "CL-LEAN-20261214-A190-r1.json"
+  },
+  {
+   "id": "29-2043.00",
+   "payload": "LEAN-29-2043.00-L144r2.json",
+   "ledger": "CL-LEAN-20261212-A159-r1.json",
+   "note": "moved from notReadable 2026-12-16: the bytes of the payload this ledger names are stored as LEAN-29-2043.00-L144.json (same sha256); the C008 corrector read them and found an unconditional More sentence (LC-D62c)"
   }
  ]
 }
