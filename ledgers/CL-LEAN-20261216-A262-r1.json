@@ -1,0 +1,338 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261216-A262-r1",
+  "ledgerSequence": "A262",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L237-L238",
+  "timestampUtc": "2026-12-16T16:46:09Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L237-L238",
+  "exactIdCount": 4,
+  "exactIdList": [
+    "53-7061.00",
+    "25-3041.00",
+    "53-4011.00",
+    "29-1229.06"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-7061.00",
+      "title": "Cleaners of Vehicles and Equipment",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L237",
+      "authorBatch": "L237",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-7061.00-L237r2.json",
+        "sha256": "8b013eabab6c7a6de6c6f2632cea357389e6b26ca828cac9552a915558ff6a7b",
+        "bytes": 348406,
+        "driveFileId": "1FvPZ5qP_jd6s-3LjBfvje7eAB3RaGj02",
+        "receiptFile": "LEAN-53-7061.00-L237r2-receipt.json",
+        "receiptSha256": "b51c38919ed52e8f9365b9a4fbc56a0a8aed59405ba1fb5416b867740a41e98a",
+        "receiptDriveFileId": "1oiFSWkjn15JdpqrBoRQN7XL-I_vf0MFp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-7061.00-L237r2-reviewer-sonnet-L237.json",
+        "sha256": "d1c7ca1d486762dcdf1a9b1d00c1bd88e138308f5b193735cc5e9415648e38cd",
+        "branchPath": "reviews/LEAN/REVIEW-53-7061.00-L237r2-reviewer-sonnet-L237.json",
+        "driveFileId": "1XMUGhHsw1aqk28l1SxZMzy99iZM-_sdK",
+        "receiptSha256": "297ab12724c6ecb4a7fa7fe1c2a606b0b0ae84d6f764f0a0edf6ea7d48eb1ea0",
+        "receiptDriveFileId": "1ZrW4jxPU71-Dg4qMpUpl9eFgKYCU1x6f",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 38.7, research/RP-DOSSIER-PURPOSE/relevance.csv:987), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58 allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:60, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-53-7061.00-L237.json, sha256 802a03bf7b2eaa4acaffab707a62d29bd96865f9129ff200ee6d741e3654557d, by author-L237; uploaded to Drive, not certified) was held by reviewer-sonnet-L237: siblingCheck omitted comparable certified partial and covered siblings on the cleaning rows 4996, 5011, 5000, 4997 and 5008 (among them 39-4021.00 row 4519, 35-9011.00 row 11175, 49-3042.00 row 3005 and 37-2012.00 rows 9561 and 9567), the inspection and transport rows 4992 and 5009 (5009 said none while 47-4071.00 row 11601, 39-2021.00 row 5081, 39-6012.00 row 4533 (covered) and 39-4021.00 row 20601 differ), the equipment rows 5002, 5004 (said none), 4995, 5003 and 5001, and rows 4994 and 5012; minors: the matcher cite named only conciergeDetectType, and the followups.json amendment of FU-ATLAS-STUDENT-RECORD point (1) overlapped L104 FU-ATLAS-JOINT-SESSION and the planned MD-PARTY-ROLES packets without naming them. The r2 change (revision of L237, r 2), as its revision.changes lists it: siblingCheck recomputed by script at atlas-coordination 219c5e7256 (A261 included) with wide family patterns covering covered and partial siblings; every sibling the review named on rows 4996, 5011, 5000, 4997, 5008, 4992, 5009, 5002, 5004, 4995, 5003, 5001, 4994 and 5012 named with its own reason; rows of one family with an identical list point to the first row; each productGaps row's closing sibling sentence gives the recomputed count and nearest siblings; the scopeStatement's matcher evidence adds the concierge chat and welcome routes (onboarding-concierge.service.ts:687-690, 958) and that intake-chat-step.tsx is imported by no file; siblingSearchMethod, notes.batchStatus and derivedFrom restated for the r2 search at 219c5e7256; timing r2 span, revision and notes.holdReview added; the scopeStatement's reference to this batch's amendment names followups-r2.json. Partial row: 5005 (maintaining inventories of supplies, held as stock). LC-D62a: the productGapsNote names the Settings > Compliance equipment register as context on rows 5002 and 5001, both missing, cited with its page. Pin KEYFLOWOS 55135a36b1 (origin/main 55135a36b1fb43767d908fbf3080ba761624a7ed at the batch's survey, fetched 2026-12-16 15:34 UTC; commit time 14:25:18 UTC, merge of PR #672 'feat/wave3c-g8-ground-truth-telemetry'); the payload's derivedFrom says the L236 fragment files were re-read on this pin, whose diff from the L236 pin c992361c58 touches none of the cited files. No status changed (the recorder's diff of r1 and r2 finds all 20 statuses identical). The same reviewer rechecked r2 as a delta and passed it. Rated set: all 20 tasks, 15 Core and 5 Supplemental (task_statements.csv:18664-18683). Gaps (from the r2 dossier): 0 covered; 1 partial (5005); 19 missing (4997, 5006, 4996, 4998, 4993, 4992, 4994, 5000, 5007, 4999, 5008, 5002, 4995, 5004, 5011, 5003, 5001, 5009, 5012). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; no row of this dossier counts one: rows 5002 and 5001 (missing) name the LC-D57 equipment register that Settings > Compliance reaches as context only. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L237 and batch 'L237', the same as the r1 payload (not an 'r2' session or batch, unlike earlier batches), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 53-7061.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed certified sibling partials and covered rows on 4996, 5011, 5000, 4997, 5008, 4992, 5009, 5002, 5004, 4995, 5003, 5001, 4994 and 5012) and minors (the thin matcher cite; the FU-ATLAS-STUDENT-RECORD point (1) overlap) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "The r2 review has no finding beyond notes: all 51 r1 candidate pairs named, 0 unnamed; 234 of 237 labelled siblings match the reviewer's corpus and the other 3 (33-1021.00 rows 22919 and 22916, 47-2044.00 row 2868) are partial in the L236 and L235 payloads. Follow-up verdict: followups-r2.json accepted (FU-ATLAS-INDUSTRY-MATCH-SUBSTRING unchanged in substance)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-7061.00-L237-reviewer-sonnet-L237.json",
+          "result": "HOLD",
+          "sha256": "fcc65967dce9356eeed5d5748c579f220bc528523dffd43b621eab6a0930c3ce",
+          "payloadSha256": "802a03bf7b2eaa4acaffab707a62d29bd96865f9129ff200ee6d741e3654557d",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+          "branchPath": "reviews/LEAN/REVIEW-53-7061.00-L237-reviewer-sonnet-L237.json",
+          "driveFileId": "1ZFlB-DWL4GYyh3pn9hhxzOvvE8nLmRsp",
+          "receiptSha256": "b82f30edd1230fb794794c9265b83d5526b4c333a595c787ddc1ef9a8c48ac45",
+          "receiptDriveFileId": "1MfIWNqOpHM5A0H0_Ax_XY6kE_L28h9SR"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-7061.00-L237r2-reviewer-sonnet-L237.json",
+          "result": "PASS",
+          "sha256": "d1c7ca1d486762dcdf1a9b1d00c1bd88e138308f5b193735cc5e9415648e38cd",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+          "payloadSha256": "8b013eabab6c7a6de6c6f2632cea357389e6b26ca828cac9552a915558ff6a7b"
+        }
+      }
+    },
+    {
+      "id": "25-3041.00",
+      "title": "Tutors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L237",
+      "authorBatch": "L237",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-3041.00-L237r2.json",
+        "sha256": "9decb8b8b27026886201b26d7db826f1dac96b90f5d131b6f653c78d7333c1e1",
+        "bytes": 530647,
+        "driveFileId": "1QxCHcZqQuLrLGNEucyQA5Un7JVS-ukaN",
+        "receiptFile": "LEAN-25-3041.00-L237r2-receipt.json",
+        "receiptSha256": "6b89a5d14d4ed81c10f80353c2cade7b757719b76d73cd9208db779f80ed023c",
+        "receiptDriveFileId": "11bI9tPxKWgytPVqiWyAfOAIE3f77w2iq"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-3041.00-L237r2-reviewer-sonnet-L237.json",
+        "sha256": "fc1b3e8071a9c42e7d5688fa9b4d48366864d7aa851f5b284bd1a0539b557229",
+        "branchPath": "reviews/LEAN/REVIEW-25-3041.00-L237r2-reviewer-sonnet-L237.json",
+        "driveFileId": "16fiG1e1GpJj4zGX_6_cF06YxyxfeHmxj",
+        "receiptSha256": "cbf31adde176040494af92e3aaccb6ff296caae33a85509243942b8c53f56a77",
+        "receiptDriveFileId": "1hHs7HjB-ZG-pFIQoWRjlKgfJc4M_d54Q",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 38.4, research/RP-DOSSIER-PURPOSE/relevance.csv:354), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58 allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:61, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-25-3041.00-L237.json, sha256 39b0ab2159d20122828314b3bf53ccf673d8361a074dbe607e030937605621c4, by author-L237; uploaded to Drive, not certified) was held by reviewer-sonnet-L237: siblingCheck omitted comparable certified partial siblings on the teaching rows 17026, 17036, 17037 and 17022 (among them 27-2042.00 row 22586, 27-2012.04 row 21140, 13-2071.00 row 18955 and 31-2011.00 row 4258), on row 17025 (said none while 25-9042.00 row 22468, which the dossier calls its closest sibling, is partial) and on rows 17034, 17027, 17019 (said none), 17021, 17024, 17030, 17033, 17028, 17031 and 17023; minors: row 17031 called the document generator context while roleAccessNote says neither role uses it; the matcher cite named only conciergeDetectType; and the followups.json amendment of FU-ATLAS-STUDENT-RECORD point (1) overlapped L104 FU-ATLAS-JOINT-SESSION and the planned MD-PARTY-ROLES packets without naming them. The r2 change (revision of L237, r 2), as its revision.changes lists it: siblingCheck recomputed by script at atlas-coordination 219c5e7256 (A261 included) with wide family patterns; every sibling the review named on rows 17026, 17036, 17037, 17022, 17025 (L220r2 row 22468 among them), 17034, 17027, 17019, 17021, 17024, 17030, 17033, 17028, 17031 and 17023 named with its own reason; rows of one family with an identical list point to the first row; each row's closing sibling sentence gives the recomputed count; row 17031 states the generator is not part of either role; the matcher evidence adds the concierge chat and welcome routes and their unimported web caller; siblingSearchMethod, notes.batchStatus and derivedFrom restated at 219c5e7256; timing r2 span, revision and notes.holdReview added; row 17020's followUp names L104 FU-ATLAS-JOINT-SESSION and the planned MD-PARTY-ROLES packets, matching followups-r2.json; references to this batch's follow-ups name followups-r2.json (rows 17026, 17034, 17037, 17020, 17032, 17029, 17030 and the scopeStatement). Partial rows: 17020 (scheduling appointments), 17032 (written progress reports and email) and 17029 (keeping students' records). LC-D62a: the productGapsNote says no row relies on an LC-D57 engine. Pin KEYFLOWOS 55135a36b1 (origin/main 55135a36b1fb43767d908fbf3080ba761624a7ed at the batch's survey, fetched 2026-12-16 15:34 UTC; commit time 14:25:18 UTC, merge of PR #672 'feat/wave3c-g8-ground-truth-telemetry'). No status changed (the recorder's diff of r1 and r2 finds all 19 statuses identical). The same reviewer rechecked r2 as a delta and passed it. Rated set: all 19 tasks, 16 Core and 3 Supplemental (task_statements.csv:7246-7264). Gaps (from the r2 dossier): 0 covered; 3 partial (17020, 17032, 17029); 16 missing (17027, 17026, 17034, 17036, 17037, 17023, 17033, 17025, 17024, 17030, 17022, 17028, 17031, 17019, 17035, 17021). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; no row of this dossier counts one or names one. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L237 and batch 'L237', the same as the r1 payload, recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 25-3041.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed certified sibling partials on the teaching, observation, scheduling and remaining rows) and minors (row 17031's generator wording; the thin matcher cite; the FU-ATLAS-STUDENT-RECORD point (1) overlap) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "The r2 review has no finding beyond notes: all 62 r1 candidate pairs named, 0 unnamed; 355 of 358 labelled siblings match the reviewer's corpus and the other 3 (33-1021.00 row 22918, 11-9161.00 rows 7256 and 7274) are partial in the L236 payloads. Follow-up verdict: FU-ATLAS-STUDENT-RECORD r1 minor resolved; FU-ATLAS-INDUSTRY-MATCH-SUBSTRING unchanged in substance."
+        ],
+        "holdReview": {
+          "file": "REVIEW-25-3041.00-L237-reviewer-sonnet-L237.json",
+          "result": "HOLD",
+          "sha256": "16547ace406e17f1b8b51cde52164e6ceef25022ba6d1255678606698b0f0dd1",
+          "payloadSha256": "39b0ab2159d20122828314b3bf53ccf673d8361a074dbe607e030937605621c4",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+          "branchPath": "reviews/LEAN/REVIEW-25-3041.00-L237-reviewer-sonnet-L237.json",
+          "driveFileId": "1iNiHzYfCvp7EZvQEJaDjpTJoRzHoSin_",
+          "receiptSha256": "062dbc4dd97fd08d5ef6d06fc4fc9096a5c5c1c65ad2427481ddbf91bb899df8",
+          "receiptDriveFileId": "1R-51IgR1gigKelAUz5dFJ5KvggrcbwJ4"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-3041.00-L237r2-reviewer-sonnet-L237.json",
+          "result": "PASS",
+          "sha256": "fc1b3e8071a9c42e7d5688fa9b4d48366864d7aa851f5b284bd1a0539b557229",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+          "payloadSha256": "9decb8b8b27026886201b26d7db826f1dac96b90f5d131b6f653c78d7333c1e1"
+        }
+      }
+    },
+    {
+      "id": "53-4011.00",
+      "title": "Locomotive Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L238r2",
+      "authorBatch": "L238",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-4011.00-L238r2.json",
+        "sha256": "f7ef96576be9b8b946aabafd718848b060227f8af4b42a58d9e50279bc492f9c",
+        "bytes": 159450,
+        "driveFileId": "1KVC8pYbOZngzzLwNolv0roEZ-HGgMAsu",
+        "receiptFile": "LEAN-53-4011.00-L238r2-receipt.json",
+        "receiptSha256": "4fe8c20fd8340ee860c78db872531092d01250275ccdb2792f5db50d85d2590f",
+        "receiptDriveFileId": "1aCOZ26L5LpxbLWoW2Tnnkhp-2USg20J6"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-4011.00-L238r2-reviewer-sonnet-L238.json",
+        "sha256": "abcd64a6858fb7f0a3d926ecab5f1c3933368d1fd0c12c4623adf39a44cd5f24",
+        "branchPath": "reviews/LEAN/REVIEW-53-4011.00-L238r2-reviewer-sonnet-L238.json",
+        "driveFileId": "1VgZfYITr-rxAo-eg4tmdeLaUduTsyBw-",
+        "receiptSha256": "964506e48579e3af93213edc5a8e04d9d0f3232e00288f505be2ffebcd897ab6",
+        "receiptDriveFileId": "1o2mNXZsygvG4Cj-6eEuCasdw2mXoJpCg",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 38.4, research/RP-DOSSIER-PURPOSE/relevance.csv:962), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58 allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:62, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-53-4011.00-L238.json, sha256 62f7292db98fe2c560b48c6e998d005d252a4d6b068ba5ae7360642a0ce8335f, by author-L238; uploaded to Drive, not certified) was held by reviewer-sonnet-L238: row 12763 (drive the rail-detector car) named no sibling though rated as row 12753, which names the certified driving partials L089c1 row 3158, L083c1 row 11601, L055 row 11310, L049r2 row 4519 and L045 row 7979; row 12755 named two of them and said no comparable row was rated differently; row 12762 omitted the supply-check partials named on 12759 (L101c1 row 4299, L095c1 row 9524, L069c1 row 11207, L035r2 row 4467, L010 row 4553), and 12759 omitted L090c1 row 10006; row 12756 omitted the first-aid partials L035 row 4474, L038 row 2383 and L042 row 6971; minors: the gauge and meter reading record rows (L233r3 row 14555, L186 row 10842, L223r2 row 11777) unnamed on 12750, and nearby follow-up drafts (L187, L194, L044, L003 SERVICE-CONSENT, L061, L166) not cited. The r2 change (revision of L238, r 2), as its revision.changes lists it: rows 12753, 12755 and 12763 share one joined driving pattern and list the five driving partials, office-machine and inspection matches moved to notComparable, 12755 and 12763 pointing to 12753's list; rows 12759, 12762 and 12757 share one check, inspect and supply pattern, 71 certified partials listed on 12759 (among them L101c1 row 4299, L095c1 row 9524, L069c1 row 11207, L035r2 row 4467, L010 row 4553 and L090c1 row 10006), 12762 and 12757 pointing to it; row 12756 adds the first-aid partials (L035r2 row 4474, L038 row 2383, L042r2 row 6971, L081c1 row 2351, L072c1 rows 9639 and 9640), L113c1 row 22958 (teaching first aid) not comparable; row 12750 adds L233r3 row 14555, L223r2 row 11777 and L186c1 row 10842 (forced); rows 12752 and 12758 joined, 12758 pointing to 12752; every row's sibling count sentence regenerated, statuses unchanged; siblingSearchMethod and notes.batchStatus rerun at atlas-coordination 219c5e7256 (CL-LEAN up to A261: 473 payloads, 7,803 rows); notes.holdReview; batch, authorSession, derivedFrom, revision and timing.r2Utc. Partial row: 12760 (preparing reports of problems met on a run). LC-D62a: the productGapsNote names the Settings > Compliance equipment register as context on 12759 and 12762, capped at partial and cited with its page; no row is rated on it. Pin KEYFLOWOS 8240be7ab0 (origin/main 8240be7ab02c857778c0350564d515ebcb983fdf at the batch's survey, fetched 2026-12-16 15:33 UTC; commit time 14:59:28 UTC, merge of PR #670 'feat/wave3b-durable-outbox-webhooks'). No status changed (the recorder's diff of r1 and r2 finds all 15 statuses identical). The same reviewer rechecked r2 as a delta and passed it. Rated set: all 15 tasks, 13 Core and 2 Supplemental (task_statements.csv:18280-18294). Gaps (from the r2 dossier): 0 covered; 1 partial (12760); 14 missing (12753, 12750, 12752, 12751, 12754, 12759, 12755, 12756, 12757, 12762, 12758, 12761, 12764, 12763). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; no row of this dossier counts one: rows 12759 and 12762 (missing) name the LC-D57 equipment register that Settings > Compliance reaches as context only. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L238r2 and batch 'L238r2' (the r1 payload declares author-L238 and batch 'L238'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 53-4011.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed certified sibling partials on 12763, 12755, 12762, 12759 and 12756) and minor (the gauge and meter reading rows on 12750) were repaired in r2 and stay in the r1 HOLD review as backlog; the r1 minor on uncited nearby drafts was taken up in followups-r2.json (L187, L194 and the L003 and L044 SERVICE-CONSENT amendments now cited by FU-ATLAS-FITNESS-STATUS-SCOPE; L061 and L166 are not cited by the amendment, as the reviewer left optional).",
+          "Non-blocking minor from the r2 review: at a loose threshold the reviewer's sibcheck lists L035 row 4472 (monitor patrons' facility use) against row 12756; not a comparable duty, none required. Follow-up verdict: followups-r2.json PASS."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-4011.00-L238-reviewer-sonnet-L238.json",
+          "result": "HOLD",
+          "sha256": "eed10dee5fc4b2b1804a919cde0ec475f3e6779469b7c46a2e741f392221aedf",
+          "payloadSha256": "62f7292db98fe2c560b48c6e998d005d252a4d6b068ba5ae7360642a0ce8335f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+          "branchPath": "reviews/LEAN/REVIEW-53-4011.00-L238-reviewer-sonnet-L238.json",
+          "driveFileId": "1dCRymN1bZUrYfAs5PGRpD2c2XJW0--97",
+          "receiptSha256": "e46281ac1c63ccb6de8edbd9788be3fff86945a9802c13f52ec1c62c0230ac47",
+          "receiptDriveFileId": "1zmSQGTgynJZQMvobfBTfpHxsVPhcNdN8"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-4011.00-L238r2-reviewer-sonnet-L238.json",
+          "result": "PASS",
+          "sha256": "abcd64a6858fb7f0a3d926ecab5f1c3933368d1fd0c12c4623adf39a44cd5f24",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+          "payloadSha256": "f7ef96576be9b8b946aabafd718848b060227f8af4b42a58d9e50279bc492f9c"
+        }
+      }
+    },
+    {
+      "id": "29-1229.06",
+      "title": "Sports Medicine Physicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L238r3",
+      "authorBatch": "L238",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-1229.06-L238r3.json",
+        "sha256": "1327a4c8ae14ff5ab331987d9928e99f9066f5cd78661ac64d99ea23753dcddf",
+        "bytes": 442545,
+        "driveFileId": "16hZEPRKjRuhVusbd-o7slLr3Nt_z8XFT",
+        "receiptFile": "LEAN-29-1229.06-L238r3-receipt.json",
+        "receiptSha256": "cade5077d1eef4ed24b20978cb4e635aa972f11857c9fd6358b4a58fb3362f5f",
+        "receiptDriveFileId": "1kV3N2VL1gAdme1MW57WE30x40Jh9OMT4"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1229.06-L238r3-reviewer-sonnet-L238.json",
+        "sha256": "8a57009ff2844fae589c0e840bf3e3c776771d0f30cf79221752330e3b71c1c8",
+        "branchPath": "reviews/LEAN/REVIEW-29-1229.06-L238r3-reviewer-sonnet-L238.json",
+        "driveFileId": "1rhCqhPMeKciimCVsGz5yYjlK26wvuRnV",
+        "receiptSha256": "e6ab74b4f34deb17860fe80f4560e904f4bd8948c3e4add48fa1ae47482eb203",
+        "receiptDriveFileId": "17N4tke2hTZbdTLaEm6zAeW7I8Yet3f9H",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. Tier C (relevance.tier C, score 38.3, research/RP-DOSSIER-PURPOSE/relevance.csv:464), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58 allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:63, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-29-1229.06-L238.json, sha256 cced021c691f85a391d495eab1eea1602aa7a94721c974037ea71f6a1c2c1bb8, by author-L238; uploaded to Drive, not certified) was held by reviewer-sonnet-L238: the advice rows 17257, 17263, 17261 and 17279 named 0 to 1 siblings while the certified partials L112c1 row 4227, L075c1 row 7776, L102c1 row 7794 and L076r2 row 6920 are named on 17270 and 17274, and rows 17256 and 17269 omitted L129c1 row 17225, L100c1 row 7769 and L099c2 row 18537; rows 17280 and 17275 (17275 naming none) omitted the partials named on 17281 (L102c1 rows 7785, 7787, 7788 and 7789, L123c1 row 18386, L075c1 row 7771, L074r2 row 337); row 17276 named none though L044 row 8072 and L074r2 row 337 are comparable partials; minors: second-order siblings on 17258, 17272 and 17271, and nearby follow-up drafts not cited by the new row. Why r2 (LEAN-29-1229.06-L238r2.json, sha256 4329a1da4fb7fe63d1d71085d28e2428f46bebdb03cafe8ab3507c375533c911, by author-L238r2, batch 'L238r2'; uploaded to Drive, not certified), as its revision.changes lists it: the advice rows 17270, 17257, 17263, 17261, 17279, 17274, 17256 and 17269 joined in one advice pattern (pats2.py, matches classified by noise2.py), 40 certified partials listed on 17270 (among them L112c1 rows 4227, 4231 and 4236, L075c1 rows 7775 and 7776, L102c1 rows 7793 and 7794, L076r2 rows 6917 and 6920, L129c1 row 17225, L100c1 row 7769 and L099c2 row 18537) and the other seven rows pointing to it; the clinical rows 17281, 17280, 17275, 17276, 17266 and 17258 joined, 15 partials listed on 17281 (L102c1 rows 7785, 7787, 7788 and 7789, L123c1 row 18386, L075c1 row 7771, L074r2 row 337 and L044 row 8072 among them), 17258 adding L045 row 2335 (forced); the prescribe-and-fit rows 17272, 17271 and 17260 joined, 14 partials on 17272, 17260 keeping its own list with L044 row 21409; every row's sibling count sentence regenerated, statuses unchanged; siblingSearchMethod and notes.batchStatus rerun at atlas-coordination 219c5e7256 (473 payloads, 7,803 rows); notes.holdReview; product pin 8240be7ab0 kept. The r2 delta review held it again: row 17266 (supervise the rehabilitation of injured athletes) named neither L112 row 4226 (29-9091.00, partial) nor L101r2 row 21178 (21-1015.00, partial), and row 17270 did not name L112 row 4228 (29-9091.00, partial). Why r3 (revision of L238r2, r 3, by author-L238r3), as its revision.changes lists it: row 17266 names L112c1 row 4226 and L101c1 row 21178 (moved from notComparable), both forced and marked foundBy, its sibling sentence regenerated; row 17270 names L112c1 row 4228, forced and marked foundBy, its sibling sentence regenerated; row 17273 lists L188r2 row 13735 (record results of diagnostic tests; 49-2096.00, partial) under notComparable with its reason; every row names each sibling by label, the r2 pointers to an earlier row's list replaced; batch, authorSession, derivedFrom, revision, notes.holdReview and timing.r3Utc. Partial rows: 17267 (sending and following up a referral) and 17278 (keeping track of who does what for which athlete and when), the clinical half of each missing. Clinical rows: the rows whose subject is clinical (examining, diagnosing, ordering and interpreting tests, prescribing, treating, evaluating mental well-being, supervising rehabilitation, keeping medical records, and telling a third party an athlete's condition) are missing because the author applied D-395 (a healthcare business keeps contact details and relevant notes only) and D-396 (1) (KEYFLOWOS never becomes a second medical record), docs/reconstruction/BUILD-MAP-001.md:1400-1401, with D-381 (:1386), to a small private sports medicine practice by author judgement (scopeStatement: 'Applying these rulings to a sports medicine practice is author judgement'); that is the author's judgement applying those rulings, not an owner ruling on sports medicine, and is recorded that way. The dossier's followUp words 'Not drafted, restricted by ruling' stand on 19 rows: 17281, 17273, 17265, 17270, 17257, 17280, 17268, 17276, 17272, 17258, 17275, 17264, 17274, 17269, 17266, 17271, 17255, 17261, 17260 (on some of them beside a rating-rule reason for a non-clinical part). Pin KEYFLOWOS 8240be7ab0 (origin/main 8240be7ab02c857778c0350564d515ebcb983fdf at the batch's survey, fetched 2026-12-16 15:33 UTC; commit time 14:59:28 UTC, merge of PR #670 'feat/wave3b-durable-outbox-webhooks'). No status changed at r2 or r3 (the recorder's diff of r1, r2 and r3 finds all 27 statuses identical). The same reviewer rechecked r2 and then r3 as deltas; r3 passed. Rated set: all 27 tasks, 27 Core and 0 Supplemental (task_statements.csv:9251-9277). Gaps (from the r3 dossier): 0 covered; 2 partial (17267, 17278); 25 missing (17281, 17273, 17265, 17270, 17257, 17280, 17268, 17276, 17272, 17277, 17258, 17263, 17275, 17264, 17274, 17269, 17279, 17259, 17266, 17271, 17255, 17262, 17261, 17260, 17256). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; under owner ruling LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json) their engines count only where a v1 page reaches them at the pin (Settings > Compliance), capped at partial; no row of this dossier counts one: rows 17281, 17265 and 17268 (missing) describe the LC-D57c Non-PHI guard, switched on from Settings > Compliance, as context around the record and not as coverage, and the productGapsNote says no row is rated on an LC-D57 engine. The r3 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L238r3 and batch 'L238r3' (r2: author-L238r2, 'L238r2'; r1: author-L238, 'L238'), recorded as found. Both HOLD reviews (r1 and r2) are kept as holdReview. Not a supersession: 29-1229.06 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed certified sibling partials on the advice, examine and treat rows 17257, 17263, 17261, 17279, 17256, 17269, 17280, 17275 and 17276) and minors (17258, 17272, 17271; uncited nearby drafts) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog; the r2 holds (L112 row 4226 and L101 row 21178 on 17266; L112 row 4228 on 17270) were repaired in r3 and stay in the r2 HOLD review.",
+          "Recorder note: the r2 review and the r3 revision label row 21178's batch differently (the review 'L101r2', the revision and payload 'L101c1'); recorded as each file states it. The r3 review has no finding; follow-up verdict: followups-r2.json unchanged, PASS."
+        ],
+        "holdReview": [
+          {
+            "file": "REVIEW-29-1229.06-L238-reviewer-sonnet-L238.json",
+            "result": "HOLD",
+            "sha256": "e5302442b76878be57fef57ae64b0992c1a821f526beb91e264c9d8cd4717e4d",
+            "payloadSha256": "cced021c691f85a391d495eab1eea1602aa7a94721c974037ea71f6a1c2c1bb8",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+            "branchPath": "reviews/LEAN/REVIEW-29-1229.06-L238-reviewer-sonnet-L238.json",
+            "driveFileId": "1PyGxKOXZ25--yYqQsD8Gg0Y509Fzgg_q",
+            "receiptSha256": "249627984a6928dd082fd5b1cdcf3372157891e509a12c4027816a837e300a24",
+            "receiptDriveFileId": "1MuSYUr2gX85nND1tUtThAEyOx3y7NhKU"
+          },
+          {
+            "file": "REVIEW-29-1229.06-L238r2-reviewer-sonnet-L238.json",
+            "result": "HOLD",
+            "sha256": "46b3eafbf2f6e74137099c049b0cddb34da6a01ebef184bf787f5d360be1a04f",
+            "payloadSha256": "4329a1da4fb7fe63d1d71085d28e2428f46bebdb03cafe8ab3507c375533c911",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+            "branchPath": "reviews/LEAN/REVIEW-29-1229.06-L238r2-reviewer-sonnet-L238.json",
+            "driveFileId": "1UeSd6Boj5ocC8-FW9PKoGSb5Im-Y-73N",
+            "receiptSha256": "78c31a668654456f330985810b3f1b99a54ecfab715e636f8a8bab8c27350d29",
+            "receiptDriveFileId": "1FmnE27-JUOjap5TP6gSJl9pFWTqGU5qb"
+          }
+        ],
+        "fixReview": {
+          "file": "REVIEW-29-1229.06-L238r3-reviewer-sonnet-L238.json",
+          "result": "PASS",
+          "sha256": "8a57009ff2844fae589c0e840bf3e3c776771d0f30cf79221752330e3b71c1c8",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+          "payloadSha256": "1327a4c8ae14ff5ab331987d9928e99f9066f5cd78661ac64d99ea23753dcddf"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L237",
+        "file": "LEAN-L237-followups.json",
+        "sourceFile": "followups-r2.json (batch folder L237; supersedes followups.json)",
+        "sha256": "c4b3d2b5cbcfbd4ddb2ca3779d48b8299b361ab652a21951dcec42341fb04b11",
+        "driveFileId": "1JF27GZQQcnH913e6Z-FCiCET4KtUDSMr",
+        "receiptSha256": "1e92153f19df7118c8c66acbe2f3f56375c28648e613a6f776e831930b7a2359",
+        "receiptDriveFileId": "1dOd5BXqcsGlFlEcMudTsaTMlqCtMmU6S",
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: every gap of both dossiers is held by an existing draft named on its row, or is a physical or skilled act with no record of its own (rating rule).",
+          "TWO amendments (draft only): of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (with amendments among them L177, L178, L192 and L230): as read (not run) by a script copy of the matching rule, 'car wash', 'car detailing', 'auto detailing', 'mobile car wash' and 'valeting' fall back to Consulting & Professional Services, 'car wash & wax' gets Salon & Beauty through 'wax', 'vehicle cleaning' gets Cleaning & Property Maintenance; 'tuition' and 'exam prep classes' fall back to Consulting while 'tutoring', 'private tutor' and 'extra lessons' reach Tutoring, Lessons & Childcare, and the archetype detection lists 'tuition' as a school_academy cue, so the two matchers disagree; no v1 template names vehicle care; and of L068 FU-ATLAS-STUDENT-RECORD (with the L073, L179, L189 and L220 amendments): point (1) narrowed in r2 after both r1 reviews' minor to name L104 FU-ATLAS-JOINT-SESSION and the planned MD-PARTY-ROLES-DESIGN, MD-PARTY-ROLES-SERVER and MD-PARTY-ROLES-WEB (PROGRAMME-PLAN-001.json:16716-16717, 16748-16749, 16780-16781, each todo) as holding the student, booking contact and payer on a booking, and claims as new only that the per-session record of the L106 shape is kept against the student (the client role); point (2), a periodic progress report per student compiled from session records, unchanged. Nothing is filed on KEYFLOWOS main.",
+          "followups-r2.json (authorSession author-L237, batch 'L237', as found) supersedes the r1 followups.json (sha256 60defac88e25907c161c3a7240a2269bb923b7512deef068d1b93c6d26197b25, author-L237, not uploaded) and is recorded as LEAN-L237-followups.json; both r2 reviews accepted it. Cites pinned to KEYFLOWOS 55135a36b1 (origin/main 55135a36b1fb43767d908fbf3080ba761624a7ed at the batch's survey, fetched 2026-12-16 15:34 UTC; commit time 14:25:18 UTC, merge of PR #672 'feat/wave3c-g8-ground-truth-telemetry')."
+        ]
+      },
+      {
+        "batch": "L238",
+        "file": "LEAN-L238-followups.json",
+        "sourceFile": "followups-r2.json (batch folder L238; supersedes followups.json)",
+        "sha256": "1a3b1520e52d7d195bd56c142a56ba33c9f8420e084cb8df66adae37713ad896",
+        "driveFileId": "1ySmdKrvF4AtqwjkrDnBHpc5NrAnelgUJ",
+        "receiptSha256": "407ecb4db69e24df8c4943b868562b39dd2d402a6c614e7499ab3742de57f834",
+        "receiptDriveFileId": "1gsstbDmIDXGpXAQQp5VBypAYV7C81syW",
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "ONE new row (draft only): FU-ATLAS-FITNESS-STATUS-SCOPE, an OPEN OWNER QUESTION with no build proposed and no answer proposed (lane docs, size XS, P3, status todo): whether a v1 healthcare business that examines people for a third party, such as a sports medicine practice examining athletes for a club or school, may hold in KEYFLOW, and tell a club, coach or school the person names (with the person's recorded consent), a fitness status with no clinical content (cleared, restricted or not cleared, with dates and who set it); its questions for the owner and counsel: (1) is such a status a clinical record under D-396 (1) or an operational service event; (2) if KEYFLOW may hold it, may it be told to a named third party and with what consent record (planned S3-E7-CONSENT-LEDGER-SCHEMA and S3-E7-CONSENT-WEB); (3) whether a club paying for the examinations changes either answer (planned MD-PARTY-ROLES-DESIGN; D-396 (5)). Recorded as an open owner question, NOT a decision. In r2 it cites L187 FU-ATLAS-WELLNESS-DATA-TIER, the L003 and L044 amendments of L001 FU-ATLAS-SERVICE-CONSENT and L194 FU-ATLAS-NON-PHI-GUARD-REACH, as both r1 reviews asked (minor). Its source field names the r1 author session author-L238, recorded as found.",
+          "ONE amendment (draft only): of L072 FU-ATLAS-AIR-CARRIER-SCOPE (with amendments among them L189, L220, L228 and L233): if the owner ruling the L228 amendment asks for puts small contract rail operators in v1's audience, (1) a locomotive run report on the switching job (the locomotive as an equipment entry, crew, start and end, each unscheduled stop or delay with time, place, length and cause, each signal or track problem and whether it was reported, closed at the end of the run and kept unchanged), (2) an accident linking to L003 FU-ATLAS-INCIDENT and a defective locomotive using the L041 out-of-service state, (3) delays per run read by cause, reusing the L220 trip record's timed entries; unchanged in substance at r2 (both reviews). Nothing is filed on KEYFLOWOS main.",
+          "followups-r2.json (authorSession author-L238 and batch 'L238r2', as found) supersedes the r1 followups.json (sha256 69f78853620cecf80d5f439b48eefa194a4bbc85503e1b13a649e60f8700675b, author-L238, not uploaded) and is recorded as LEAN-L238-followups.json; the r2 reviews of both dossiers and the r3 review of 29-1229.06 accepted it. Cites pinned to KEYFLOWOS 8240be7ab0 (origin/main 8240be7ab02c857778c0350564d515ebcb983fdf at the batch's survey, fetched 2026-12-16 15:33 UTC; commit time 14:59:28 UTC, merge of PR #670 'feat/wave3b-durable-outbox-webhooks')."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per batch: L237's followups-r2.json and L238's followups-r2.json, each uploaded as LEAN-<batch>-followups.json. Across the two: ONE new row (L238 FU-ATLAS-FITNESS-STATUS-SCOPE, an open owner question, not a decision) and THREE amendments (L237 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING and FU-ATLAS-STUDENT-RECORD; L238 FU-ATLAS-AIR-CARRIER-SCOPE)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records two lean batches, L237 and L238 (four new occupations, two per batch), in the shape of CL-LEAN-20261216-A261-r1.json (L235-L236): per-entry form with notes.holdReview and notes.fixReview (notes.holdReview a list where a dossier had two HOLD reviews, as A260 did for L233r3), the 'batch' field in range form, each entry's authorBatch naming its own batch, and one followups block per batch.",
+    "All four dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 53-7061.00 relevance.csv:987 (38.7), 25-3041.00 :354 (38.4), 53-4011.00 :962 (38.4), 29-1229.06 :464 (38.3), each in LC-D58's top of tier C allocated to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:60-63). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on all four certified payloads (run by this recorder from /home/claude/repo/atlas/tools). tools/check_review.py prints REVIEW_CHECK_OK on each of the nine reviews of the two batches (run by this recorder).",
+    "Pins, as each dossier names its own (they differ by batch): L237 KEYFLOWOS 55135a36b1 (origin/main 55135a36b1fb43767d908fbf3080ba761624a7ed at the batch's survey, fetched 2026-12-16 15:34 UTC; commit time 14:25:18 UTC, merge of PR #672 'feat/wave3c-g8-ground-truth-telemetry'); L238 KEYFLOWOS 8240be7ab0 (origin/main 8240be7ab02c857778c0350564d515ebcb983fdf at the batch's survey, fetched 2026-12-16 15:33 UTC; commit time 14:59:28 UTC, merge of PR #670 'feat/wave3b-durable-outbox-webhooks'). Every product cite is path:line on its batch's pin.",
+    "Certified payloads and reviews: L237: 53-7061.00 r2 and 25-3041.00 r2, each PASS on a delta recheck after an r1 HOLD (reviewer-sonnet-L237). L238: 53-4011.00 r2, PASS on a delta recheck after an r1 HOLD; 29-1229.06 r3, PASS on a delta recheck after an r1 HOLD and an r2 HOLD (reviewer-sonnet-L238). Every HOLD review (four r1 and one r2) is kept as notes.holdReview; all nine reviews go to reviews/LEAN. All reviewers' model: claude-sonnet-5-5.",
+    "Authors, as each file declares, recorded as found: L237: author-L237 for the r1 and r2 payloads and for both followups files (the r2 files keep batch 'L237'). L238: author-L238 (r1 payloads, followups.json, and followups-r2.json, whose batch is 'L238r2'), author-L238r2 (53-4011.00 r2 and 29-1229.06 r2), author-L238r3 (29-1229.06 r3). Reviewers reviewer-sonnet-L237 and reviewer-sonnet-L238; recorder recorder-L237-L238 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 53-7061.00: 20 tasks; 0 covered, 1 partial, 19 missing. 25-3041.00: 19 tasks; 0, 3, 16. 53-4011.00: 15 tasks; 0, 1, 14. 29-1229.06: 27 tasks; 0, 2, 25. No status changed at any revision (each revision or delta review says so, and the recorder's own diff of every earlier revision against the final file finds every status identical).",
+    "LC-D62a (owner 2026-12-15): NO row of the four dossiers counts a Settings > Compliance engine. 53-7061.00 rows 5002 and 5001 and 53-4011.00 rows 12759 and 12762 (all missing) name the LC-D57 equipment register that Settings > Compliance reaches as context only; 29-1229.06 rows 17281, 17265 and 17268 (missing) describe the LC-D57c Non-PHI guard switched on from Settings > Compliance as context, not coverage; 25-3041.00 names no engine.",
+    "29-1229.06: the clinical rows are missing by the author's judgement applying D-395 and D-396 (1) (BUILD-MAP-001.md:1400-1401, with D-381 at :1386) to a small private sports medicine practice, not by an owner ruling on sports medicine; recorded that way, as the brief asks. The followUp words 'Not drafted, restricted by ruling' stand on 19 of the 27 rows (listed in the entry). The two partial rows (17267 referral, 17278 coordination) are rated on their non-clinical half.",
+    "Follow-ups: ONE new draft row, L238 FU-ATLAS-FITNESS-STATUS-SCOPE, an OPEN OWNER QUESTION (no build proposed; whether a practice may hold a fitness status with no diagnosis and tell a club the athlete names), recorded as an open question and not as a decision; THREE amendments: L237 of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING and of L068 FU-ATLAS-STUDENT-RECORD (point (1) narrowed in r2 to name L104 FU-ATLAS-JOINT-SESSION and MD-PARTY-ROLES-DESIGN/-SERVER/-WEB), L238 of FU-ATLAS-AIR-CARRIER-SCOPE (a locomotive run report). Each batch's followups-r2.json supersedes its followups.json. Nothing is filed on KEYFLOWOS main.",
+    "Where the brief differed from the files, the files were followed: the pins (L237 55135a36b1, L238 8240be7ab0, not the same pin) and the tiers, scores and lane lines above were taken from the files, not the brief; the L237 r2 payloads and followups-r2.json declare author-L237 and batch 'L237', not an r2 session; L238 followups-r2.json declares author-L238 with batch 'L238r2'; the L237 r1 HOLDs carried, beside the unnamed siblings, minors on the matcher cite, on row 17031's generator wording (25-3041.00) and on the FU-ATLAS-STUDENT-RECORD point (1) overlap; the L238 r1 reviews also passed the follow-ups with a minor (uncited nearby drafts L187, L194, L044, L003 SERVICE-CONSENT, and for 53-4011.00 L061 and L166), taken up in followups-r2.json for the new row; the 29-1229.06 r2 HOLD and r3 revision label row 21178 'L101r2' and 'L101c1' respectively; the r1 followups.json of each batch (60defac8..., 69f78853...) is named here though the brief gave no sha256 for it; the L237 r2 payloads' derivedFrom keeps the r1 sentence on precedent statuses at ab0b7406c3 while siblingSearchMethod and notes.batchStatus are at 219c5e7256, and their timing keeps only the r2 span (the r1 spans are in the r1 payloads), recorded as found.",
+    "Inputs verified: every file used was hashed in full and matched the brief's full sha256 or its prefix; every receipt's payloadSha256 and readback sha256 and bytes match the file, readback verified true, and every Drive id comes from the batch's receipts/DRIVE-IDS.json (all read back byte-exact by the coordinator). The r1 payloads and the 29-1229.06 r2 payload were uploaded with receipts but not certified; the r1 followups.json files were not uploaded. The L238 review folder also holds certified_rows.json and sibcheck.py, the reviewer's working files, which are not reviews and are not recorded.",
+    "Earlier-revision sha256: L237: 53-7061.00 r1 802a03bf7b2eaa4acaffab707a62d29bd96865f9129ff200ee6d741e3654557d, 25-3041.00 r1 39b0ab2159d20122828314b3bf53ccf673d8361a074dbe607e030937605621c4, followups.json 60defac88e25907c161c3a7240a2269bb923b7512deef068d1b93c6d26197b25. L238: 53-4011.00 r1 62f7292db98fe2c560b48c6e998d005d252a4d6b068ba5ae7360642a0ce8335f, 29-1229.06 r1 cced021c691f85a391d495eab1eea1602aa7a94721c974037ea71f6a1c2c1bb8, 29-1229.06 r2 4329a1da4fb7fe63d1d71085d28e2428f46bebdb03cafe8ab3507c375533c911, followups.json 69f78853620cecf80d5f439b48eefa194a4bbc85503e1b13a649e60f8700675b.",
+    "Lean total: 473 before (state/ATLAS-STATE.json after CL-LEAN-20261216-A261-r1), 477 after: four net-new ids, none lean-certified before; confirmed by a dry-run replay of a scratch copy of atlas-coordination at 95da5e2af5 with this ledger and the nine reviews added (errors 0)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 4,
+    "leanCertifiedNetNew": 4,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 473,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261216-A261-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 477
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

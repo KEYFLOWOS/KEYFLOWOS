@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-29-1229.06-L238r2.json",
+    "sha256": "4329a1da4fb7fe63d1d71085d28e2428f46bebdb03cafe8ab3507c375533c911"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "1a3b1520e52d7d195bd56c142a56ba33c9f8420e084cb8df66adae37713ad896"
+  },
+  "priorReview": {
+    "file": "REVIEW-29-1229.06-L238-reviewer-sonnet-L238.json",
+    "sha256": "e5302442b76878be57fef57ae64b0992c1a821f526beb91e264c9d8cd4717e4d",
+    "result": "HOLD"
+  },
+  "result": "HOLD",
+  "checked": "Hashes match; lean_check LEAN_OK and lane_check LANE_OK on r2; all row statuses identical to r1 so no rating changed. The r1 holds on advice rows 17257, 17261, 17263, 17279, treat rows 17275, 17276, 17280 and prescribe rows are resolved. My sibcheck.py (IDF similarity, threshold 0.30, every missing row) still finds comparable certified partials absent from two rows (false positives excluded: L112 4236 on 17256 is named in the compressed form 'rows 4236', and L188r2 13735 'record results of diagnostic tests' on 17273 is a record row of a different occupation, not comparable to order and interpret tests).",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 17266 (supervise the rehabilitation of injured athletes) names neither certified partial L112 row 4226 (collaborate with physicians to develop and implement comprehensive rehabilitation programs for athletic injuries, 29-9091.00, partial) nor L101r2 row 21178 (supervise rehabilitation counselors and staff, 21-1015.00, partial). The number 4226 appears nowhere in the dossier.",
+      "fix": "Name both on 17266 with a true reason it stays missing."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 17270 (education and counseling on illness and injury prevention) does not name certified partial L112 row 4228 (plan or implement comprehensive athletic injury or illness prevention programs, 29-9091.00, partial; the document generator at operations write), though it names L112c1 4227 and 4236. The number 4228 appears nowhere in the dossier.",
+      "fix": "Name L112 4228 on 17270 with a true reason."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: PASS. followups-r2.json hash matches. FU-ATLAS-FITNESS-STATUS-SCOPE now cites the L187 FU-ATLAS-WELLNESS-DATA-TIER, L194 FU-ATLAS-NON-PHI-GUARD-REACH and the L003/L044 SERVICE-CONSENT amendments (all exist in those batches' followups files) and remains an owner question claiming no product fact. The FU-ATLAS-AIR-CARRIER-SCOPE amendment is unchanged in substance and repeats nothing from L233 or L120.",
+      "fix": "None."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-25-3041.00-L237-reviewer-sonnet-L237.json",
+    "sha256": "16547ace406e17f1b8b51cde52164e6ceef25022ba6d1255678606698b0f0dd1",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-25-3041.00-L237r2.json",
+    "sha256": "9decb8b8b27026886201b26d7db826f1dac96b90f5d131b6f653c78d7333c1e1"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c4b3d2b5cbcfbd4ddb2ca3779d48b8299b361ab652a21951dcec42341fb04b11"
+  },
+  "result": "PASS",
+  "checked": "25-3041.00 r2, delta recheck against my r1 HOLD. sha256 of payload and followups-r2.json match the brief; lean_check --onet LEAN_OK, lane_check LANE_OK, shared sibcheck.py prints 0 unnamed. Diff r1 to r2: ratings unchanged (3 partial 17020, 17032, 17029; 16 missing), roleAccess and ownedEvents ([]) unchanged. I replayed all my r1 candidate pairs on rows 17019-17037 (62 pairs, including 25-9042.00 row 22468 on 17025, the teaching-class rows 22586, 21140, 18955, 20995, 9404, 4258, 557, 5215 on 17026, 17036, 17037, and 18944, 9228, 18759, 20475) and all are named, 0 unnamed. Of 358 labelled sibling rows, 355 match the stated status in my corpus; the 3 absent from my older snapshot (33-1021.00 row 22918, 11-9161.00 rows 7256 and 7274) are partial in the L236 payloads. Row 17031 now says the generator is context only, not part of either role, matching roleAccessNote. Follow-up FU-ATLAS-STUDENT-RECORD point (1) now names L104 FU-ATLAS-JOINT-SESSION and MD-PARTY-ROLES-DESIGN, -SERVER and -WEB, and claims as new only the per-session record kept against the student; the flow.listener.ts:601-615 and Booking.contactId cites are as I read them in r1.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "r1 HOLD resolved: the teaching, observation, scheduling and remaining rows now name the omitted certified siblings with reasons; r1 minors on 17031 and the matcher cite are fixed.",
+      "fix": ""
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up FU-ATLAS-STUDENT-RECORD r1 minor resolved; FU-ATLAS-INDUSTRY-MATCH-SUBSTRING unchanged in substance.",
+      "fix": ""
+    }
+  ]
+}

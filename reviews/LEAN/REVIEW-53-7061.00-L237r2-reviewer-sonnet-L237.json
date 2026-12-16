@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-53-7061.00-L237-reviewer-sonnet-L237.json",
+    "sha256": "fcc65967dce9356eeed5d5748c579f220bc528523dffd43b621eab6a0930c3ce",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-53-7061.00-L237r2.json",
+    "sha256": "8b013eabab6c7a6de6c6f2632cea357389e6b26ca828cac9552a915558ff6a7b"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c4b3d2b5cbcfbd4ddb2ca3779d48b8299b361ab652a21951dcec42341fb04b11"
+  },
+  "result": "PASS",
+  "checked": "53-7061.00 r2, delta recheck against my r1 HOLD. sha256 of payload and followups-r2.json match the brief; lean_check --onet LEAN_OK, lane_check LANE_OK, shared sibcheck.py prints 0 unnamed. Diff r1 to r2: ratings unchanged (1 partial, 19 missing), roleAccess and ownedEvents ([]) unchanged, only product wording, siblingCheck, method, notes and timing changed. I replayed every candidate pair from my r1 findings (51 pairs on rows 4992-5012: 4519, 11175, 3005, 9561, 9567, 18747, 4308, 4182, 4295, 4292, 11150, 8748, 23568, 23705, 11133, 18580, 9486, 18722, 3318, 19522, 11601, 5081, 4533, 20601, 4296, 23138, 3024, 23562, 4302, 10713, 11630, 8353, 11637, 8393, 3014, 11640, 13838, 20672, 20673, 23553, 2172, 2231, 14802, 18791, 8397) and every one is now named on its row, 0 unnamed. All 237 labelled sibling rows were looked up in the certified corpus; 234 match the stated status, and the 3 not in my older snapshot (33-1021.00 rows 22919 and 22916, 47-2044.00 row 2868) are partial in the L236 and L235 payloads. Sampled notComparable reasons (30+ across both dossiers read): they are true for their siblings.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "r1 HOLD resolved: the cleaning, inspection, transport and equipment rows now name the omitted certified partial and covered siblings, with a rule reason each.",
+      "fix": ""
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up FU-ATLAS-INDUSTRY-MATCH-SUBSTRING claims only new content and is unchanged in substance; matcher cite wording accepted.",
+      "fix": ""
+    }
+  ]
+}

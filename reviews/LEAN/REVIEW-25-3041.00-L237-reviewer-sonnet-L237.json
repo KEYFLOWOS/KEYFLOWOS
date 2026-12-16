@@ -1,0 +1,57 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-3041.00-L237.json",
+    "sha256": "39b0ab2159d20122828314b3bf53ccf673d8361a074dbe607e030937605621c4"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "60defac88e25907c161c3a7240a2269bb923b7512deef068d1b93c6d26197b25"
+  },
+  "result": "HOLD",
+  "checked": "Tutors. sha256 of payload and followups.json match the brief. lean_check LEAN_OK and lane_check LANE_OK (no LANE_PROBLEMS). O*NET 31.0 by script: all 19 task texts, types (16 Core), importance ranks, the 24 software rows (6 hot), and relevance.csv line 354 (38.4, tier C). Cites resolve at pin 55135a36b1 and none changed on main d51698b7e0. Term searches reproduced (tutor 4 doc lines all statutory WORK-LEDGER hits; tuition only inside intuition; no student hits in the plan docs). Checked the three partial ratings (17020, 17032, 17029) against the CRM custom field types (nine), the Age Group Under 18 field, the Related contacts by company name workaround, the Staff preset, the Only their book scope and the booking.completed emit at bookings.service.ts:720; checked bookings and events do not repeat for row 17020 only by the cited files. ownedEvents is [] so no prefix lacks an emitter; no role uses the document generator without operations write; the upload list is stated as not complete. Replayed the matcher for tutoring phrases (they reach Tutoring, Lessons & Childcare) and the school_academy cue at adaptive-workspace.ts:271. Ran the siblingCheck by script against the 469 certified payloads (7,695 rows) with hand adjudication. Not checked: Gmail compose lines and the Asset Registry panel lines.",
+  "findings": [
+    {
+      "severity": "HOLD",
+      "text": "siblingCheck is incomplete on the teaching rows. Rows 17026, 17036 and 17037 omit 27-2042.00 row 22586 (teach music for specific instruments), 27-2012.04 row 21140 (teach acting classes), 13-2071.00 row 18955 (teach courses or seminars), 27-1013.00 row 20995 (named only on 17036), 31-2012.00 row 9404, 31-2011.00 row 4258 (instruct patients in skills), 31-9091.00 row 557 and, for 17037, 11-9032.00 row 5215. Row 17026 lists no differing siblings, only three word-only matches. Row 17022 omits 21140, 18955 and 11-9032.00 row 18587.",
+      "fix": "Name each of these certified partial or covered siblings on the row with a rule reason (the act is physical or skilled, the product holds only the record around it), or re-rate. Recompute the siblingCheck by script from the certified ledgers."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Row 17025 (observe students performance) says none but omits 25-9042.00 row 22468 (observe students performance, partial), which the dossier itself calls its closest sibling, and also omits 39-9041.00 row 6977, 39-9031.00 row 4565 and 21-1015.00 row 9200.",
+      "fix": "Name each of these certified partial or covered siblings on the row with a rule reason (the act is physical or skilled, the product holds only the record around it), or re-rate. Recompute the siblingCheck by script from the certified ledgers."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Further rows omit certified partials. Row 17034 omits 21-1015.00 row 9200, 21-1022.00 row 267, 21-1023.00 row 276, 29-1215.00 row 7773, 29-1216.00 row 7790 and 39-9041.00 row 6984. Row 17027 omits 31-2021.00 row 2008, 21-1013.00 row 9186, 15-1299.09 row 16153 and 27-3031.00 row 1772. Row 17019 says none but omits 49-2011.00 row 11625 (travel to customers premises), 21-2021.00 row 12991, 41-9091.00 row 13237 and 43-5041.00 row 11310. Row 17021 omits 13-2071.00 row 18944, 29-1129.01 row 19159, 27-2022.00 row 1761 and 29-1051.00 row 1814.",
+      "fix": "Name each of these certified partial or covered siblings on the row with a rule reason (the act is physical or skilled, the product holds only the record around it), or re-rate. Recompute the siblingCheck by script from the certified ledgers."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Remaining rows. Row 17024 omits 11-9121.01 row 15599, 31-2012.00 row 9403 and 31-9096.00 row 4325. Row 17030 omits 39-9011.00 row 18759 (named only on 17028), 21-1015.00 row 9205, 39-9041.00 row 6980 and 29-9091.00 row 4229. Row 17033 omits 39-9011.01 row 2359, 6984 and 27-2022.00 row 20111. Row 17028 omits 11-9032.00 row 5234 and 13-1151.00 row 20475. Row 17031 omits 21-1091.00 row 9228 and 13-2071.00 row 18944. Row 17023 omits 39-5094.00 row 20258 and 41-3011.00 row 4595. Row 17035 is fine.",
+      "fix": "Name each of these certified partial or covered siblings on the row with a rule reason (the act is physical or skilled, the product holds only the record around it), or re-rate. Recompute the siblingCheck by script from the certified ledgers."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 17031 describes the document generator as context while roleAccessNote says neither role uses the document generator or Asset Registry. It does not claim a usable capability, so this is wording only.",
+      "fix": "Reword row 17031 so the generator is plainly not part of either role."
+    },
+    {
+      "severity": "minor",
+      "text": "The matcher evidence cites only conciergeDetectType; detectBusinessType also runs in the concierge chat and welcome routes (onboarding-concierge.service.ts:687 and :958), whose only web caller intake-chat-step.tsx is imported by no page. The claim holds.",
+      "fix": "Add the service lines to the cite."
+    },
+    {
+      "severity": "minor",
+      "text": "followups.json amendment FU-ATLAS-STUDENT-RECORD (L068), point (1) (the student named on a booking beside the paying parent) overlaps the L104 FU-ATLAS-JOINT-SESSION draft (booking naming parent and children, reminders to each attendee, payer invoicing) and the planned MD-PARTY-ROLES-DESIGN/-SERVER/-WEB packets (booking records client, booking contact and payer separately), and neither is named. Point (2), a periodic progress report compiled from session records, looks new against L073 point (5) (term report card).",
+      "fix": "Name FU-ATLAS-JOINT-SESSION and the MD-PARTY-ROLES packets in the amendment, or fold point (1) into them."
+    },
+    {
+      "severity": "note",
+      "text": "FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment (L031) accepted for tuition and tutoring: tuition and exam prep classes fall back to Consulting, while tutoring, private tutor, home tutoring and extra lessons reach Tutoring, Lessons & Childcare. Every referenced FU id and file exists.",
+      "fix": ""
+    }
+  ]
+}

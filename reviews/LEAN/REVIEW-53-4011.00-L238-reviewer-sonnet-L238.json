@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-4011.00-L238.json",
+    "sha256": "62f7292db98fe2c560b48c6e998d005d252a4d6b068ba5ae7360642a0ce8335f"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "69f78853620cecf80d5f439b48eefa194a4bbc85503e1b13a649e60f8700675b"
+  },
+  "result": "HOLD",
+  "checked": "Payload, followups and brief hashes match; lean_check LEAN_OK and lane_check LANE_OK. O*NET checked by script against the pinned CSVs: all 15 Locomotive Engineer tasks (13 Core, 2 Supplemental) match text, type, importance and row numbers; the 'above N' ranks, the 5 software rows (2 Hot, 0 In Demand), occupation_data.csv:962 and the empty emerging-tasks result reproduce; relevance row 962 (38.4) is tier C and listed in the LC-D58 tierC list. All 93 distinct path:line cites resolve in range at 8240be7ab0 (origin/main d51698b7e0 differs only in a spec file the dossier does not cite); spot-read: booking-form.tsx:245 requires staff, booking.created and booking.completed emitters (bookings.service.ts:1945, 720) so ownedEvents 'booking.' is honest, approval types and filing levels, refund and discount thresholds, Free-plan invoice cap, uploads allow-list and 10 MB cap, Non-PHI guard sites. No role uses the document generator without operations write. Engine rows (rail-detector car, locomotive, signals) are rated missing, none above partial, equipment register cited with Settings > Compliance. About 18 absolute-word sentences sampled by script (only, no, none, nothing, cannot, never, every); the reference-bearing ones hold. The author's own sibling regexes reproduce exactly. Sibling rule run by script on the 250 certified ledgers at atlas-coordination ab0b7406c3 (469 current payloads, 7695 rows): family consistency found comparable certified partials not named on several missing rows. Follow-ups checked as below.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 12763 (drive the rail-detector car) names 0 siblings, yet its own text says it is rated missing as row 12753; row 12753 names the certified driving partials L089c1 3158, L083c1 11601, L055 11310, L049r2 4519, L045 7979. Comparable certified sibling partials are unnamed on 12763.",
+      "fix": "Name the same driving partials on 12763 (with a true reason it stays missing) or rate it consistently with them."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 12755 (operate locomotives) names only L083c1 11601 and L055 11310; certified driving partials L089c1 3158, L049r2 4519 and L045 7979 are not named, and the statement that no comparable certified row is rated differently is therefore false as written.",
+      "fix": "Add those three partials with a true reason this row is missing."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 12762 (check supplies and equipment before a run) omits the supply-check partials named on row 12759: L101c1 4299, L095c1 9524, L069c1 11207, L035r2 4467, L010 4553. Row 12759 in turn omits L090c1 10006 (inspect recreational vehicles).",
+      "fix": "Name these partials on both rows with a reason the rating differs."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 12756 (respond to emergencies) names L044 21400 but not the comparable emergency first-aid partials L035 4474, L038 2383 and L042 6971.",
+      "fix": "Name them with a true reason this row is missing."
+    },
+    {
+      "severity": "minor",
+      "text": "Second-order siblings for the gauge and meter reading record rows (L233r3 14555, L186r2 10842, L223r2 11777) are not named on 12750.",
+      "fix": "Optionally name them."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up drafts L187, L194, L044, L003 SERVICE-CONSENT, L061 and L166 are not cited by the new row or the amendment.",
+      "fix": "Optionally cite for traceability."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: PASS. FU-ATLAS-FITNESS-STATUS-SCOPE is an owner question that claims no product fact and its cites resolve; it is new against WORK-LEDGER.json and every followups*.json in lean-L0*. Nearest drafts not cited (minor): L187 FU-ATLAS-WELLNESS-DATA-TIER, L194 FU-ATLAS-NON-PHI-GUARD-REACH, the L044 and L003 SERVICE-CONSENT clearance amendments. The amendment of FU-ATLAS-AIR-CARRIER-SCOPE (locomotive run report) repeats nothing from L233's engine-room log or L120's per-engine hours; possible light overlap with L061 FU-ATLAS-SITE-DIARY point 2 (delay cause) and L166 FU-ATLAS-WORK-ORDER point 2 is minor and uncited.",
+      "fix": "None."
+    }
+  ]
+}

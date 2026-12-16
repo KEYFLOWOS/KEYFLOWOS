@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-4011.00-L238r2.json",
+    "sha256": "f7ef96576be9b8b946aabafd718848b060227f8af4b42a58d9e50279bc492f9c"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "1a3b1520e52d7d195bd56c142a56ba33c9f8420e084cb8df66adae37713ad896"
+  },
+  "priorReview": {
+    "file": "REVIEW-53-4011.00-L238-reviewer-sonnet-L238.json",
+    "sha256": "eed10dee5fc4b2b1804a919cde0ec475f3e6779469b7c46a2e741f392221aedf",
+    "result": "HOLD"
+  },
+  "result": "PASS",
+  "checked": "Hashes match the coordinator message; lean_check LEAN_OK and lane_check LANE_OK on r2. Key diff r1 to r2 by script: only siblingCheck, siblingSearchMethod, productGaps text, notes, derivedFrom and bookkeeping change; every row status is identical, so no rating changed. The four r1 holds are resolved: rows 12755, 12756, 12762 and 12763 now name the driving, emergency and supply-check partials, or point to the earlier row whose list truly applies (12762 states it has the same 71 rows and 8 not-comparable rows as 12759, whose search pattern is identical, so the pointer is true). My sibcheck.py (IDF similarity, threshold 0.30) over every missing row finds 0 unnamed comparable partial or covered rows; at a loose 0.20 it flags only marginal pairs (a patron-monitoring row against emergency response, a cheque-signature row against calling out train signals), which are not comparable duties. Cites unchanged from r1 and still resolve.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "At a loose threshold sibcheck lists L035 4472 (monitor patrons' facility use) against row 12756; not a comparable duty.",
+      "fix": "None required."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: PASS. followups-r2.json hash matches. FU-ATLAS-FITNESS-STATUS-SCOPE now cites the L187 FU-ATLAS-WELLNESS-DATA-TIER, L194 FU-ATLAS-NON-PHI-GUARD-REACH and the L003/L044 SERVICE-CONSENT amendments (all exist in those batches' followups files) and remains an owner question claiming no product fact. The FU-ATLAS-AIR-CARRIER-SCOPE amendment is unchanged in substance and repeats nothing from L233 or L120.",
+      "fix": "None."
+    }
+  ]
+}

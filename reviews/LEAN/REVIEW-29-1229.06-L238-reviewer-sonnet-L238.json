@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L238",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-29-1229.06-L238.json",
+    "sha256": "cced021c691f85a391d495eab1eea1602aa7a94721c974037ea71f6a1c2c1bb8"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "69f78853620cecf80d5f439b48eefa194a4bbc85503e1b13a649e60f8700675b"
+  },
+  "result": "HOLD",
+  "checked": "Payload, followups and brief hashes match; lean_check LEAN_OK and lane_check LANE_OK. O*NET checked by script: all 27 Core Sports Medicine Physician tasks match text, type and importance; 33 software rows (5 Hot, 1 In Demand) and the ranks reproduce; relevance row 464 (38.3) is tier C and in the LC-D58 tierC list. All 129 distinct cites resolve at 8240be7ab0 and the main diff does not touch any. Spot-read: D-381, D-395, D-396 at BUILD-MAP-001.md:1386, 1400, 1401 (the licensing body appears only as the owner's fact in D-396(5) and is treated as UNVERIFIED); OQ-A2-02, A2-03, A2-07 and OQ-ALB-01 at WORK-LEDGER.json:9180, 9188, 9220, 9268; non-phi-boundary.service.ts, crm-timeline.service.ts:573-580, crm.service.ts:863-875 and 1308-1320. NPHI wording follows the lesson: switch-on paths and coverage stated, booking notes unchecked, the guard counted for no row. Owner and physician-owner roles hold operations write, so no generator use without it; ownedEvents 'booking.' has real emitters. About 18 absolute-word sentences sampled by script; clinical rows are correctly marked restricted by ruling and not drafted. Sibling rule run by script on the certified ledgers at ab0b7406c3 with family.py over treat, advise and prescribe families: several missing rows name none or one of their comparable certified partials, and the sentence 'no certified row of a comparable duty is rated differently' is false for them.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Advice rows 17257, 17263, 17261 and 17279 (advising athletes, coaches, trainers) name 0 to 1 siblings, yet the certified partials L112c1 4227 (advise athletes on equipment), L075c1 7776, L102c1 7794 and L076r2 6920 (advise on diet, activity, hygiene) are named on rows 17270 and 17274. Row 17256 and 17269 also omit L129c1 17225, L100c1 7769 and L099c2 18537.",
+      "fix": "Name the same advice partials on each advice row with a true reason the rating differs, or rate them consistently."
+    },
+    {
+      "severity": "hold",
+      "text": "Rows 17280 and 17275 (examine, evaluate, treat or manage) omit the partials named on row 17281: L102c1 7785, 7787, 7788, 7789; L123c1 18386; L075c1 7771; L074r2 337. Row 17275 names none.",
+      "fix": "Name them with a true reason."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 17276 (examine and evaluate athletes) names no siblings although 17280 names L044 8072 and 17281 names L074r2 337 (examine eyes), both comparable certified partials.",
+      "fix": "Name them with a reason."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 17258 and L045 2335 (identify signs of emotional problems), and rows 17272 and 17271 where some comparable L080r2 and L102c1 prescribe and fit rows are unnamed, are second-order.",
+      "fix": "Optionally name them."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up drafts L187, L194, L044, L003 SERVICE-CONSENT, L192 and L143 are not cited by the new row.",
+      "fix": "Optionally cite them."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: PASS. FU-ATLAS-FITNESS-STATUS-SCOPE is an owner question that claims no product fact and its cites resolve; it is new against WORK-LEDGER.json and every followups*.json in lean-L0*. Nearest drafts not cited (minor): L187 FU-ATLAS-WELLNESS-DATA-TIER, L194 FU-ATLAS-NON-PHI-GUARD-REACH, the L044 and L003 SERVICE-CONSENT clearance amendments. The amendment of FU-ATLAS-AIR-CARRIER-SCOPE (locomotive run report) repeats nothing from L233's engine-room log or L120's per-engine hours; possible light overlap with L061 FU-ATLAS-SITE-DIARY point 2 (delay cause) and L166 FU-ATLAS-WORK-ORDER point 2 is minor and uncited.",
+      "fix": "None."
+    }
+  ]
+}

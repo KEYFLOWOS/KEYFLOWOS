@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L237",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-7061.00-L237.json",
+    "sha256": "802a03bf7b2eaa4acaffab707a62d29bd96865f9129ff200ee6d741e3654557d"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "60defac88e25907c161c3a7240a2269bb923b7512deef068d1b93c6d26197b25"
+  },
+  "result": "HOLD",
+  "checked": "Cleaners of Vehicles and Equipment. sha256 of payload and followups.json match the brief. lean_check LEAN_OK and lane_check LANE_OK (no LANE_PROBLEMS). O*NET 31.0 by script: all 20 task texts, types (15 Core), importance ranks, row numbers 164198-164377, the 6 software rows (1 hot), relevance.csv line 987 (38.7, tier C) and lane order after 33-1021.00. All 138 cites in 71 paths resolve at pin 55135a36b1 and none of those paths changed to origin/main d51698b7e0; the brief's 23851495b is an older ancestor (plans.ts warehouses 0 vs 1), main is what the dossier states. Reproduced the term searches (car wash 0, valet 0, detailing 2 lines in business-builder-constants.ts, no doc hits for car wash, detailing, student) and the stock-write count (stockMovement.create 5 files, inventoryStock.update 7 files, none under bookings). Verified roleAccess against the Staff preset and bookings controller (no document generator, so the operations-write rule does not fire); ownedEvents is [] so no prefix without an emitter; the upload list is stated as not complete. Read the Free plan limits, booking form staff requirement, and the booking drawer sign-off. Replayed the industry matcher for the follow-up claims. Ran the siblingCheck by script against the 469 certified payloads (7,695 rows) and adjudicated candidates by hand. Not checked: the Gmail and calendar line claims and the Asset Registry panel lines.",
+  "findings": [
+    {
+      "severity": "HOLD",
+      "text": "siblingCheck is incomplete on the cleaning-class rows, while row 4993 names 30 comparable cleaning partials. Row 4996 (clean and polish vehicle windows) omits 39-4021.00 row 4519 (clean and drive funeral vehicles, partial), 35-9011.00 row 11175 (clean and polish equipment, partial), 49-3042.00 row 3005 and 37-2012.00 rows 9561 and 9567. Row 5011 (clean plastic inside cars) omits 4519, 9567, 3005 and 35-3031.00 row 18747. Row 5000 (pre-soak or rinse by immersing) omits 31-9096.00 row 4308, 29-2056.00 row 4182 and 31-9093.00 rows 4295 and 4292. Row 4997 (rinse and dry) omits 35-3041.00 row 11150 and 39-5092.00 row 8748. Row 5008 omits 49-9021.00 row 23568 and 9567.",
+      "fix": "Name each of these certified partial or covered siblings on the row with a rule reason (the act is physical or skilled, the product holds only the record around it), or re-rate. Recompute the siblingCheck by script from the certified ledgers."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Inspection and transport rows omit certified partials. Row 4992 (inspect for cleanliness, damage, standards) omits 53-1044.00 row 23705, 35-1011.00 row 11133, 49-3021.00 row 18580, 35-2012.00 row 9486, 35-2014.00 row 18722 and 11-9021.00 rows 3318 and 19522. Row 5009 (transport supplies with carts) says none but omits 47-4071.00 row 11601, 39-2021.00 row 5081, 39-6012.00 row 4533 (covered) and 39-4021.00 row 20601.",
+      "fix": "Name each of these certified partial or covered siblings on the row with a rule reason (the act is physical or skilled, the product holds only the record around it), or re-rate. Recompute the siblingCheck by script from the certified ledgers."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Equipment rows omit certified partials. Row 5002 omits 31-9093.00 row 4296, 39-1013.00 row 23138, 49-9071.00 row 3024 and 49-9021.00 row 23562. Row 5004 says none but omits 31-9093.00 row 4302 and 53-6031.00 row 10713. Row 4995 omits 10713, 49-2011.00 row 11630 and 3024. Row 5003 omits 49-3052.00 row 8353, 49-2011.00 row 11637, 49-9011.00 row 8393 and 49-3042.00 row 3014. Row 5001 omits 49-2011.00 row 11640, 49-9091.00 row 13838, 49-9071.00 rows 20672 and 20673 and 23553.",
+      "fix": "Name each of these certified partial or covered siblings on the row with a rule reason (the act is physical or skilled, the product holds only the record around it), or re-rate. Recompute the siblingCheck by script from the certified ledgers."
+    },
+    {
+      "severity": "HOLD",
+      "text": "Row 4994 (mix according to formulas) names only one sibling and omits 35-2014.00 row 2172 (weigh, measure, mix ingredients according to recipes), 35-3011.00 row 2231 and 39-5091.00 row 14802. Row 5012 omits 49-9094.00 row 18791 and 49-9011.00 row 8397. Rows 5007 and 4999 have no true comparable.",
+      "fix": "Name each of these certified partial or covered siblings on the row with a rule reason (the act is physical or skilled, the product holds only the record around it), or re-rate. Recompute the siblingCheck by script from the certified ledgers."
+    },
+    {
+      "severity": "minor",
+      "text": "The matcher evidence for no v1 page reaching detectBusinessType cites only the conciergeDetectType client function. The same matcher also runs in the concierge chat and welcome routes (onboarding-concierge.service.ts:687 and :958). Their only web caller, intake-chat-step.tsx, is imported by no page, so the claim holds, but the cite is thin.",
+      "fix": "Add the service lines and the note that intake-chat-step.tsx is unreferenced."
+    },
+    {
+      "severity": "minor",
+      "text": "followups.json amendment FU-ATLAS-STUDENT-RECORD (L068), point (1) (the student named on a booking beside the paying parent) overlaps the L104 FU-ATLAS-JOINT-SESSION draft (booking naming parent and children, reminders to each attendee, payer invoicing) and the planned MD-PARTY-ROLES-DESIGN/-SERVER/-WEB packets (booking records client, booking contact and payer separately), and neither is named. Point (2), a periodic progress report compiled from session records, looks new against L073 point (5) (term report card).",
+      "fix": "Name FU-ATLAS-JOINT-SESSION and the MD-PARTY-ROLES packets in the amendment, or fold point (1) into them."
+    },
+    {
+      "severity": "note",
+      "text": "FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment (L031) accepted: replay shows car wash, car detailing, auto detailing, mobile car wash, valeting, tuition and exam prep classes all fall back to Consulting; car wash & wax goes to Salon & Beauty; vehicle cleaning goes to Cleaning; tutoring phrases go to Tutoring, Lessons & Childcare. Every referenced FU id and file exists.",
+      "fix": ""
+    }
+  ]
+}
