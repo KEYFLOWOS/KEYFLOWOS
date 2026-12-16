@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L227",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1141.00-L227.json",
+  "sha256": "44fe57e691bc66347d9261d1fd827cf5a0e26c38183418ccc4dd09f2e2add61f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4f47b716f04eb49b46c72ddb9e27d30cbd2f2f4331e00f76fe296d8f7b77b809"
+ },
+ "result": "HOLD",
+ "checked": "13-1141.00 only. Hashes of both payloads and followups.json matched the brief before any read. lean_check LEAN_OK and lane_check LANE_OK (LC-D62 rules, atlas pulled first). O*NET by script against the pinned CSVs: all 22 tasks (task_statements.csv:1693-1714; 6 Core, 16 Supplemental), every statement, task type, IM value and both row numbers, the Core-then-IM-descending order, every 'above N' rank, the 95 software rows (4226-4320), 19 elements and their counts, Hot 17 and In Demand 6, the 7 listed tools (rows and categories), description occupation_data.csv:85, 10 reported titles (677-686), no emerging row. Counts by script: 22 rows, 0 covered, 5 partial (3369, 3357, 3356, 3354, 3358), 17 missing, both lists equal to productGapsNote. Product: KEYFLOWOS origin/main is still 23851495b (no move since the pin); a git archive of it; all 559 path:line cites in both payloads and followups.json resolve to existing lines, and I read the load-bearing ones (documents.controller.ts:21 operations write via HiddenModuleWrites; documents.service.ts:491-523 approval records approver; approval-request.service.ts:15-25, 105-121; approval.controller.ts:134-135; nav-config.ts 279/282/289/291/339; use-app-layout.ts:218-226; v1-modules.ts payroll, budgets, structure, performance, sales_team, contracts blocks; team/page.tsx 113-126, 160-166, 582-589, 615, 663, 833-843; Gmail send path, DTO, compose-modal, email-editor toolbar; ContactNote, create-note.dto 10000, TeamActivityLog, StaffMember, JobRole, PayRate; identity.service logTeamActivity lines; PROGRAMME-PLAN items all todo; OQ-MD-07 answered, OQ-ALB-03 open; relevance.csv:85). Term searches reproduced exactly by my own script (apps and packages, .ts .tsx .prisma, tests and node_modules skipped, case-insensitive, no letter or digit either side): pensions? 1, health.?insurance 0, benefits? plan 1, pay.?(grade|band|range|scale)s? 0, job.?(analysis|evaluation|classification|famil) 0, merit 0, incentive.?pay 0, exempt 23 lines in 10 files (each a comment or exemption), salary|salaries 23 lines in 14 files. Absolute-word sentences: 72 extracted by script, 16 checked in detail (Staff preset levels, owner defaults, Gmail send checks no DNC or consent, no attachment, one email per recipient, 50 newest activity rows, Time Off blocks nothing, Structure and Payroll deferred, JobRole and PayRate fields, 'no pay range', exempt lines, no emitter for employee., hr., no named law or regulator, UNVERIFIED T&T and licensing). All true except the cite in minor 1. roleAccess, approvals (filing levels, decider level), ownedEvents [] (no prefix claimed), licensing UNVERIFIED, the two product changes of the new pin (the dossier states only the 20% and 500 ceilings, true) and the Non-PHI guard (not stated). Siblings: every named sibling (94 distinct) exists with the batch, row, status and ledger file stated, and every same-kind named row has the status of this row; I then swept all 7270 certified rows of the latest ledger per occupation (226 CL-LEAN ledgers on origin/atlas-coordination at 93e889caa, A236 to A240 added since the author's 1da21c9d7 snapshot) for partial or covered rows of similar wording to each of the 17 missing rows. Follow-ups: PAY-STRUCTURE amendment against L191 base, L197, L004/L006/L193 complaint entries, L223 COLLECTIVE-AGREEMENT; WORK-LEDGER.json searched on the pin (106 in_flight, 361 follow_ups, 171 owner_queue; the stated terms give the stated hits).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Missed certified sibling partials, which the brief makes a HOLD. 13-1075.00 L223r2 (CL-LEAN-20261214-A238-r1.json, certified 2026-12-15T22:42:01Z, 15 minutes before the author's final check) is a certified sibling the dossier never names; derivedFrom says L222 to L226 'were read for precedent only and are not cited as certified'. Its partial rows have comparable duties: 18898 'Develop employee health and safety policies' (generated Health & Safety Policy) against row 3363 (research health and safety practices and recommend changes to existing policies); 18899 'Develop methods to monitor employee satisfaction ... including grievance or complaint procedures' against rows 3361 and 3355; 18895 'Write letters related to labor relations activities' and 18894 'Schedule or coordinate the details of grievance hearings or other meetings' against rows 3354 and 3360. siblingCheck for 3363 says 'the search finds no certified row of this kind rated differently', which is false: L223r2 row 18898 and L193r2 row 20722 'Develop guidelines for nondiscriminatory employment practices' (13-1041.03, A208, partial) are partial and the row does not name either. The same sweep finds comparable certified partials that no row names: L070r2 row 21378 'Prepare reports required by state and federal laws' (11-9013.00, A085) for row 3352; L095r2 row 9525 'Evaluate employee performance and recommend personnel actions' (37-1011.00, A110) for row 3361 (performance appraisal); L012r2 row 9705 'Provide employees with guidance in handling difficult or complex problems or in resolving escalated complaints' (43-1011.00, A027) for row 3355; L043r2 row 23992 'Negotiate contractual agreements' (23-1011.00, A058) for row 3360.",
+   "fix": "Add the sibling to the row's text and to siblingCheck with a reason, or re-rate. The reason is easy to give: 18898 and 20722 rate the writing of a policy (partial on the generated document), while 3363 names researching practice and recommending changes; 18899 is partial on the procedure half; 18895 is a written letter; 18894 schedules a hearing; 21378 rests on the Tax centre's own return; 9525, 9705 and 23992 were rated before the rating rule. Extend the sweep to L222 to L225 (A237 to A240), now certified, and say in derivedFrom which commit the status wording is pinned to."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "Wrong cite for the rate read. roleAccessNote says 'The Capacity rates are read at operations read (apps/server/src/modules/ai/ai-settings.controller.ts:33-35)'. Lines 33-35 are GET workload-config, whose response (ai-settings.service.ts:49-63) carries capacityHours, skills and authorityGrants and no hourly rate. The Capacity page reads rates from GET team-capacity (ai-settings.controller.ts:196-198, operations read; client.ts:15353; service lines 441-ish hourlyRate), which is what the certified L191 note cites. The fact the brief asked me to verify is true: a member at operations read, the Staff preset level, can read every bookable worker's hourly rate. Only the line cite is wrong.",
+   "fix": "Cite ai-settings.controller.ts:196-198 for the read (keep :56-58 for the write)."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "followups.json referencedNotRepeated calls the L223 draft FU-ATLAS-COLLECTIVE-AGREEMENT 'not certified, referenced as a draft'. L223r2 is certified (A238, 22:42:01Z), before followups.json was written (22:57Z). The wording is not pinned to a commit, so it is not covered by the 'true at that pin' allowance.",
+   "fix": "Say 'certified as A238' or pin the wording to atlas-coordination 1da21c9d7."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "FU-ATLAS-PAY-STRUCTURE amendment, point (6) (a classification or salary complaint with the review, outcome and date, readable by owner, pay runner and complainant) largely restates the certified-draft L006 employee-complaint entry (who raised it, about what, facts found, outcome, readable by the owner and the investigator) and the L193 amendment of STAFF-FILE points (3) to (5) (stages, interviews, report, outcome by approval). What is new is the link to an evaluation or pay decision and the complainant's own read. Row 3355 names the L006 entry as referenced, so the overlap is known.",
+   "fix": "Narrow (6) to the link to an evaluation and the member's own-read right, and say it reuses the L006 and L193 complaint entry."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "The generator's Employment Offer Letter ('Formal job offer with compensation and terms', document-taxonomy.ts:238) has a compensation section ('Specify compensation with precision: base salary, currency, pay frequency, deductions, bonus eligibility', document-blueprints.ts:187, 191). It is the nearest v1 page that writes down an individual's pay and is not named as context on rows 23985, 3351 or 3356; the term search counts line 187 as the one 'benefit package' hit but the row text does not say what it is.",
+   "fix": "Name it as context on 23985 and 3351 (a generated, unlinked document; no pay record)."
+  },
+  {
+   "severity": "note",
+   "trigger": false,
+   "text": "Follow-up verdicts. FU-ATLAS-PAY-STRUCTURE amendment (L191 base points (1) to (4), counted correctly): point (5) job evaluation record per position is new (no L191, L197, L004, L006, L193 or L223 text holds an evaluation record, and the WORK-LEDGER search finds no row); point (6) new only in part (see minor 4). The base's other amendments: L197 only references it. FU-ATLAS-COLLECTIVE-AGREEMENT does not overlap (agreement-based grievances). Verdict: ACCEPT with minor 4. Searches of WORK-LEDGER.json for compensation, benefit, pension, salar, job evaluat, pay structure, examin, audit finding, internal control and solven reproduced as stated (0 hits; 'minutes' 3 unrelated CI rows). Checked and correct otherwise: O*NET facts, counts, T&T and licensing UNVERIFIED with no law or body named, no example names a person or company, ownedEvents empty, document generator only with operations write, hidden modules (Payroll, Structure, Team performance, Sales team, Contracts, Expense budgets) never counted.",
+   "fix": "none"
+  }
+ ]
+}

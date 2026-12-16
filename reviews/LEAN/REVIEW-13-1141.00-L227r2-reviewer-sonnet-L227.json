@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L227",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1141.00-L227r2.json",
+  "sha256": "fbcb660783ed8fcc143a175a155df0add19334db21f2f8be2fca5c6e2414b87f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6e7a7cd8ac39cdda0c500b46bee9c718e704af2df6d9ecb8a4a395cecd82509a"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 for 13-1141.00. Hashes matched; atlas pull up to date; lean_check LEAN_OK, lane_check LANE_OK. Each sibling named in my r1 hold (L223r2 18898, 18899, 18895, 18894; L193r2 20722; L070r2 21378; L095r2 9525; L012r2 9705; L043r2 23992) now appears in the dossier with a reason and in siblingCheck. Rate-read cite is now ai-settings.controller.ts:196-198 (the :33-35 cite is gone). Offer Letter named on 23985 and 3351. Status wording pinned at b53de52b9. followups-r2 no longer says 'not certified'. Added LC-D62 sentence in productGapsNote is consistent with the prior engine reading (Settings > Compliance only, capped at partial). Row counts and statuses unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "trigger": false,
+   "text": "All r1 holds and trigger minors are fixed; follow-up amendments remain ACCEPT with the overlaps now named.",
+   "fix": "none"
+  }
+ ]
+}

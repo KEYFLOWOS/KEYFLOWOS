@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L227",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2061.00-L227.json",
+  "sha256": "66c3eacce6abe5dc937e734b7d2b69b8604a59729e01b70ca094400f0d329627"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4f47b716f04eb49b46c72ddb9e27d30cbd2f2f4331e00f76fe296d8f7b77b809"
+ },
+ "result": "HOLD",
+ "checked": "13-2061.00 only. Hashes matched before any read. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 17 tasks (task_statements.csv:2056-2072; 16 Core, 1 Supplemental), statements, task types, IM values, row numbers, order, every rank (including the 7320/7316 tie at 4.13 and the 7328/7326 tie at 3.50), the 27 software rows (5777-5803), 16 elements and counts, Hot 13 and In Demand 5, the 7 listed tools, description occupation_data.csv:103, 9 reported titles (824-832), no emerging row. Counts by script: 17 rows, 0 covered, 3 partial (7319, 7323, 7325), 14 missing, both lists equal to productGapsNote. Product at 23851495b (unmoved): all cites resolve; I read the load-bearing ones: finance.controller.ts 153-155, 207-209, 252-254, 321-323, 351, 1112-1114, 1125-1127, 1157-1159, 1353-1355 (revenue read and write levels); reconciliation.service.ts 145-152 (0.01 tolerance), 176-190 (lock rows, completedById); LedgerEntry append-only comment and lockedByReconciliationId; accountant-export.service.ts 175-186 file list and 515-528 audit-log paging; report-types.ts 19-24 tabs; BooksReportView CSV and PDF; nav-config.ts 250, 253-258, 339; ApprovalStep fields; create-event-dialog and event-drawer; the documents controller, service and status select; document-taxonomy 193, 224, 225, 227, 281, 308, 309, 312; document-blueprints 216, 227; team/page.tsx Bookkeeper preset 160-166, Max Approval Tier 663; identity.controller 1332-1333 (team admin); commerce-policy-authority and policy-engine 20% and 500 ceilings and the tier check; uploads allow-list (images, PDF, CSV, Excel, vCard) and the list of v1 upload sites; a grep of apps/web/src for governance/meetings, meeting-secretary, meetingSecretary (no line) and of the schema for 'model Loan' (no line); v1-modules.ts blocks for accounting_sync, fixed_assets, accounting_periods, recurring_journals, evidence, governance, structure, budgets. Term searches reproduced exactly by script: solven\\w* 0, internal.?controls? 0, examiners? 0, collateral 0, capital.?adequacy 0, audit.?(reports?|findings?) 4 lines in 4 files, regulators? 6 lines in 5 files, minutes.?(of|book) 6 lines in 2 files, board.?resolutions? 1 line. Absolute-word sentences: 49 extracted by script, 15 checked in detail (revenue-read routes, the Bookkeeper preset reads only, journal route asks for no approval, no Word type in the upload allow-list, no v1 upload filed against a contact, booking or document, meeting-secretary routes have no web caller, no Loan model, ledger rows append-only, 0.01 tolerance, ceilings of 20% and 500, no named law, regulator or body, Federal Reserve System quoted from task 7326, UNVERIFIED T&T and licensing, no example names a person, customer or institution). roleAccess (generator with operations write, settings read door, revenue and analytics read for the Reports door), approvals, ownedEvents [] and licensing UNVERIFIED; the new-pin changes (the dossier states the tier refusal of a discount above 20% and a refund above 500 for a non-owner below the needed tier, set on Settings > Team: true) and the Non-PHI guard (not stated). Siblings: all 88 distinct named siblings exist with the stated batch, row, status and ledger file, and same-kind rows share this row's status; I swept the 7270 certified rows (226 ledgers at 93e889caa) for partial or covered rows of similar wording to each of the 14 missing rows. Follow-ups: FU-ATLAS-BOOKS-QUERY amendment against the L032 base and every file naming it (L033, L066, L178, L180 only reference it), plus the L059 ROUTINE-CHECKLIST amendment on audit findings; WORK-LEDGER search reproduced.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Missed certified sibling partial, which the brief makes a HOLD. Row 7316 'Plan, supervise, and review work of assigned subordinates' (missing) names five older partials (L010 23168, L021 18570, L023r2 20785, L061r3 11147, L202r2 1302) but not the certified L163r2 row 7956 'Assign and review the work of subordinates' (33-3041.00, CL-LEAN-20261212-A178-r1.json, partial, rated on the assigning half: a booking with the staff member). It is the nearest wording in the whole ledger set and the row's regex ('supervis' only) cannot match it. The same sweep finds comparable partials no row names: L151r2 row 17515 'Evaluate or make recommendations for standards of care or clinical operations, ensuring compliance with ...' (29-9092.00, A166) for row 7317 (recommend actions to ensure compliance); L084r2 row 15646 'Provide assistance to internal or external auditors in compliance reviews' (11-9199.02, A099) for row 7321; L084r2 row 15644 'Provide employee training on compliance related topics' is named for 20190 but not for row 7322 (train other examiners), which says 'the search finds no certified row of this kind rated differently'; and L193r2 row 20722 or L185r2 row 15968 'Review and revise sustainability proposals or policies' (13-1199.05, partial) for row 7315 (review and interpret new or revised regulations and policies).",
+   "fix": "Name L163r2 row 7956 on row 7316 with a reason (its task rests on assigning work, which a booking with a staff member does; this task names planning, supervising and reviewing), and name the others on rows 7317, 7321, 7322 and 7315 with a reason or re-rate. Extend the sweep to A237 to A240, certified after the author's snapshot."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "Shared with the 13-1141.00 review: followups.json calls the L223 draft FU-ATLAS-COLLECTIVE-AGREEMENT 'not certified'; L223r2 is certified as A238 (22:42:01Z), and the wording is not pinned. derivedFrom here says L222 to L226 were not cited as certified, pinned to 1da21c9d7 in the same paragraph, which is acceptable.",
+   "fix": "Pin or correct the wording in followups.json."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "roleAccess lists a 'Bookkeeper' with revenue write (creates and completes reconciliations, posts journals), while roleAccessNote says the Bookkeeper preset gives revenue and expenses read only (team/page.tsx:160-166). The write is a per-module grant above the preset, which the roleAccess row does not say.",
+   "fix": "Say in the row's reason that revenue write is a grant beyond the Bookkeeper preset."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "FU-ATLAS-BOOKS-QUERY amendment point (5) (each finding with owner, response, due date and status, closed with evidence, open findings listed per period) restates much of the L032 base (raise a query on a record with who and when, answer, adjustment, close, list open queries per period, sign-off with findings outstanding), and the L059 amendment of FU-ATLAS-ROUTINE-CHECKLIST already has 'findings that open corrective action' for scored audits. Point (6) (an approval request that names the record) is the gap the base names in its own item (3). The author's id searches (AUDIT, EXAMIN, COMPLIANCE) do not reach either.",
+   "fix": "Name the L059 checklist amendment and the base's item (3), and say what is new: the examination as a record (4), the rating, recommendation and due date, the carry-forward to the next examination, and the readers (7)."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "Row 7314 and row 7319 do not name the certified L055 row 21418 'Analyze information gathered by investigation and report findings and recommendations' (13-1031.00, partial); it matches the report half of 7319 (already partial, so no status change) and is worth a mention for the investigation half of 7314.",
+   "fix": "Optional: name it."
+  },
+  {
+   "severity": "note",
+   "trigger": false,
+   "text": "Follow-up verdict: FU-ATLAS-BOOKS-QUERY amendment is new at point (4) and in part at (5) to (7); it is not a duplicate of any filed WORK-LEDGER row (search for examin, audit finding, internal control and solven finds none) or of any amendment (L033, L066, L178 and L180 only reference the draft id). ACCEPT with minor 3. Checked and correct otherwise: O*NET facts and counts, every term count, the three partials (7319 on the generated report and the ledger schedules, 7323 on the generated policy, 7325 on the reconciliation, each honest and each stating what is missing), 7324 meeting-secretary routes API-only (no web caller), 7321 upload wording with 'not a complete list', ledgers and Accountant ZIP cites, the journal route needing no approval, hidden modules never counted, no law, regulator or body named without a source, ownedEvents empty, document generator only with operations write.",
+   "fix": "none"
+  }
+ ]
+}

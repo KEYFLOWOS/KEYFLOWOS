@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L227",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2061.00-L227r2.json",
+  "sha256": "3df8060ff9e278b7564716ca2ce56c81ee5f5f1ef72fb5950725cd5cae806aa6"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6e7a7cd8ac39cdda0c500b46bee9c718e704af2df6d9ecb8a4a395cecd82509a"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 for 13-2061.00. Hashes matched; lean_check LEAN_OK, lane_check LANE_OK. L163r2 7956 now named on row 7316 with a reason; L151r2 17515, L084r2 15646 and 15644, L185r2/L193r2 15968/20722-type partial for 7315, and L055 21418 are named with reasons and in siblingCheck. Bookkeeper revenue-write grant now stated; L223r2 named certified; status pinned at b53de52b9. Added LC-D62 sentence in productGapsNote is consistent with the engine reading. Row counts and statuses unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "trigger": false,
+   "text": "All r1 holds and trigger minors are fixed; follow-up amendments remain ACCEPT with the overlaps now named.",
+   "fix": "none"
+  }
+ ]
+}
