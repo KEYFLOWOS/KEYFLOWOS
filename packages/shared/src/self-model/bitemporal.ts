@@ -25,12 +25,16 @@ const SHA256_K = new Uint32Array([
   0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 ]);
 
+const MAX_HASH_INPUT_CHARS = 1_048_576;
+
 function utf8ToBytes(str: string): Uint8Array {
+  const safeStr = typeof str === 'string' ? str : '';
+  const limit = Math.min(safeStr.length, MAX_HASH_INPUT_CHARS);
   const out: number[] = [];
-  for (let i = 0; i < str.length; i++) {
-    let cp = str.charCodeAt(i);
-    if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < str.length) {
-      const next = str.charCodeAt(i + 1);
+  for (let i = 0; i < limit; i++) {
+    let cp = safeStr.charCodeAt(i);
+    if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < limit) {
+      const next = safeStr.charCodeAt(i + 1);
       if (next >= 0xdc00 && next <= 0xdfff) {
         cp = ((cp - 0xd800) << 10) + (next - 0xdc00) + 0x10000;
         i++;

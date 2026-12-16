@@ -63,12 +63,7 @@ function resolveRepoRoot(explicitRoot?: string): string {
 function resolveActiveCommitSha(explicitSha?: string): string {
   const fromArg = (explicitSha ?? '').trim();
   if (fromArg) return fromArg;
-  const fromEnv = (
-    process.env.KEYFLOW_COMMIT_SHA ??
-    process.env.NEXT_PUBLIC_GIT_SHA ??
-    process.env.GIT_SHA ??
-    ''
-  ).trim();
+  const fromEnv = (process.env.NEXT_PUBLIC_GIT_SHA ?? '').trim();
   return fromEnv || 'unknown-local-head';
 }
 

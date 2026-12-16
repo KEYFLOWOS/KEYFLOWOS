@@ -89,6 +89,8 @@ const BUSINESS_ID_MODELS = new Set([
   'MarketingCampaignPlan', 'BusinessInitiative',
   // Phase 3 Skeleton: KEY Cortex identity & audit tables
   'CortexSession', 'CortexActionLog', 'KeyCommand', 'AiExecutionLog',
+  // KEY-GENESIS-001 (KG-02): Persistent Bitemporal Self-Model tables
+  'KeySelfModelSnapshot', 'KeySelfModelEntity', 'KeySelfModelEdge', 'KeyEpistemicClaim',
   'KeyCortexMemory', 'AiApprovalItem', 'AiApprovalRequest',
   // Restored after a rename left the list naming models that no longer
   // exist. MessageThread/CommunicationEvent/NotificationEvent were removed
