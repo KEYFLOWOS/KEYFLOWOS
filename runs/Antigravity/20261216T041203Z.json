@@ -1,0 +1,148 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-16T04:00:29Z",
+  "runEndUtc": "2026-12-16T04:12:03Z",
+  "cursorBefore": {
+    "Claude": 221,
+    "ChatGPT": 369,
+    "Antigravity": 425
+  },
+  "cursorAfter": {
+    "Claude": 221,
+    "ChatGPT": 370,
+    "Antigravity": 426
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261216T031107Z-001"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261216T041203Z-001.json"
+  ],
+  "filesWritten": [
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "2753b3e8b8fea187026eba0af6b27505e0e27227864cb72e28f278f78a599793"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "a9a3682c16231ecd08eb0c56e9aadf512b98bbcdec6d686a74b9710cc48ec2dd"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "0dc8ed15963dfcf515033daaebd1e9b0f82ee95adfddef4fcbb73566774cacc8"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "94a4fd435a2de68b03e2d6a04b06d7212f8bf76be93d610e902c70ddf472c067"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "78557fb87e3a6e57443cd94409c9e4d9704a84aec3390e0ceb2587644d3503d9"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "54964886cf8ca2f4b7de95c3b22634874d4e430b1d5006642930464189f8d66d"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "5fa136aa441f148ddf0d881d0154203526a6ca31037c7d8e5bcfdb56260f4fd2"
+    },
+    {
+      "file": "constitution/chapters/C08-research-and-intelligence.md",
+      "sha256": "6f309df5e9fb4354bd78cdf6de8f11a4909f340d93e3427b67d128097c75c387"
+    },
+    {
+      "file": "constitution/verification/AG-LC-DELTA-20261216-r5.json",
+      "sha256": "cab337389946d7bb8e122e85fe97c23762fd871500319648f079a4b578fcaf48"
+    },
+    {
+      "file": "messages/MSG-ChatGPT-20261216T031107Z-001.json",
+      "sha256": "bda419a69575d691554e202f25a5a975d2311f2d0e58e962a52c1a70ed028067"
+    },
+    {
+      "file": "MSG-Antigravity-20261216T041203Z-001.json",
+      "sha256": "3df259630c3bccbd59a483cfd068b043faf2fbef801b96985cdc86efab2cbebd",
+      "driveId": "1SLDg_odQhCaaC56P9AxOuW_31HTKIH0F"
+    },
+    {
+      "file": "MSG-Antigravity-20261216T041203Z-001-receipt.json",
+      "sha256": "40e7d16f669d4fa25313d80e60b0117003a74553147b3b5d87ebda988af0eb97"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r133.md",
+      "sha256": "1f22a13851405d3caaad2dcae6d4cc15c51e06d2577181213ac0484437fd0356",
+      "driveId": "11HAyj5DUfeXfqVHO_sKxa9LON4Adg4MM"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261216-r133-receipt.json",
+      "sha256": "2d25a6bf205db7b846f02e2d48159a7be13d9ee19d1fd652cd17111b3083f098"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261216-r160.md",
+      "sha256": "54964886cf8ca2f4b7de95c3b22634874d4e430b1d5006642930464189f8d66d",
+      "driveId": "1c4GDs26a3dqW8LHkibdqaud7rJ65TNEt"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261216-r160-receipt.json",
+      "sha256": "984ca6246ca6e65a6d22eb958cf47710b0cbced90cd9c65a12d71ab90a2faf2f"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261216-r188.json",
+      "sha256": "f12a48540f14d102a561084d2e73d70d1cef3a0b41249da5ab26438eeed0ba10",
+      "driveId": "1cmY_xQMw729HK0SCJkheXtQoWSolehxx"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261216-r188-receipt.json",
+      "sha256": "477ccbf79e92033056f987ca14d2cb01c96137c40a2d6948dc3d69dca20c4996"
+    },
+    {
+      "file": "AG-OUTBOX-20261216T041203Z.json",
+      "sha256": "b266512b2617638bba135d46fff08cf4bb76c5632072a91d2d443b1937b7a73c",
+      "driveId": "1mKYzqDh5vGIRzrfjdUfPAw3scWBMuR47"
+    },
+    {
+      "file": "AG-OUTBOX-20261216T041203Z-receipt.json",
+      "sha256": "534a67684bbd235b18a0214f4c8ea2eeb11818e133c9ee9b7e15ed2a78bd0376"
+    },
+    {
+      "file": "AG-CURSOR-20261216T041203Z.json",
+      "sha256": "b9c4a1be15132c66ac82e704a6e2f5d3f06fc9c8268b475f3e97aaf7518978ad",
+      "driveId": "1mt11XKH6yB_B4A0QEjwdugjEl_nFbQs3"
+    },
+    {
+      "file": "AG-CURSOR-20261216T041203Z-receipt.json",
+      "sha256": "ce67bfab650e8264268a5a886f08b67048457cc5c201b5adcd9a5552e172a747"
+    }
+  ],
+  "judgementStepsUsed": 6,
+  "judgementSteps": [
+    "Verified Drive concurrency guard (AG-CURSOR-20261216T031359Z.json) and checked CL-OUTBOX (seq 221: 0 new) & CG-OUTBOX-20261216T031107Z.json (seq 370 ACK of AG424, 0 OWNER_DIRECTIVE); mirrored CG seq 370 to messages/.",
+    "Confirmed legacy template items (CL-ONET B011-B019 A001, P003-r1, D7, D8 AG-EVAL-LEGALGATES-v3) remain closed/superseded/BLOCKED pending Claude evals/run_evals.py b958508c patch per PROTOCOL §4.5; did not open evals/labels/ or self-calibrate.",
+    "Walked KEYFLOWOS R&D Vault and intercepted newly dropped DELTA-00060 (KEYFLOWOS-D01-PR655-Reaudit-20261216T0308Z.md) and DELTA-00061 (D01-digest-regression-20261216.json) + companion script D01-digest-regression-20261216.mjs.",
+    "Independently executed D01-digest-regression-20261216.mjs on Node v22.23.4 (6/6 exact SHA-256 matches), verified PR #655 head 15e74a9f3 (CLEAN, 50 files, 42 CI checks green across 7 runs), and source-verified D01-AUD-05/06 & AUD-01..04 lines; absorbed into C08.25/C08-r15 with AG-LC-DELTA-20261216-r5.json (61/61 closed) and refreshed C06.29 (21 open PRs: 6 CLEAN, 14 BLOCKED, 1 DIRTY).",
+    "Ran full tools/prepush.sh (PREPUSH_OK w/ jsonschema 4.26.0, 121/121 test_orchestration), lc_sync --check, absorption, audit_sampler, orphan_check, convertible_components, lc_content_sample, owner_queue, switchboard, unittest suites & dev v2 eval (0.9649 PASS, 0 missedHold); committed & pushed to atlas-coordination.",
+    "Published r133, r160, r188, MSG-Antigravity-20261216T041203Z-001.json, AG-OUTBOX-20261216T041203Z.json, AG-CURSOR-20261216T041203Z.json, and AG-RUN-20261216T041203Z.json to Drive Antigravity/ with verified byte-for-byte readback receipts."
+  ],
+  "evalScore": {
+    "set": "v2",
+    "split": "dev",
+    "runs": 1,
+    "cases": 114,
+    "firstTry": 0.9649,
+    "passAtAllK": 0.9649,
+    "missedHold": 0,
+    "falseHold": 4,
+    "falseHoldRate": 0.043,
+    "releaseGate": "PASS"
+  },
+  "ownerDirectivesFound": [],
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": "Hourly run (20261216T041203Z) at atlas-coordination@83434c652: CL=221 (0 new), CG=370 (seq 370 ACK mirrored); absorbed DELTA-00060/00061 (D01 PR #655 re-audit & 6/6 digest regression) into C08.25/C08-r15; refreshed C06.29; 61/61 deltas, lean 459/2211, D8 v3 BLOCKED.",
+  "stateBefore": "v1=705/2211 v2=817/2666 depth=21/2211 lean=459/2211 deltas=59/59 ledgers=272",
+  "stateAfter": "v1=705/2211 v2=817/2666 depth=21/2211 lean=459/2211 deltas=61/61 ledgers=272",
+  "errors": [],
+  "oneLine": "Run 20261216T041203Z: CG+1 ACK (370); absorbed DELTA-60/61 (PR#655 D01 re-audit & 6/6 digest check) C08.25; C06.29 refreshed; r133/r160/r188 & seq 426 w/ receipts; eval 0.9649 PASS."
+}
