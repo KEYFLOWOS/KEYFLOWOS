@@ -199,26 +199,58 @@ test("EG-010 (LC-D41): runtime constitution JSON bundle & @keyflow/shared export
   assert.match(tsSrc, /BAN-004.*D-336/);
 });
 
-test("EG-027 (Anti-Dead-Code Enforcement): RLS, LC-D40a constitution guard, and MeteredAiGatewayFacade have live production callers", () => {
-  const rlsCallers = [];
-  const mechCallers = [];
-  const meteredFacadeCallers = [];
+test("EG-027 (Anti-Dead-Code Enforcement): RLS, LC-D40a, MeteredAiGatewayFacade & Wave 3A constitutional guards have live production callers", () => {
+  const callers = {
+    withTenantRlsContext: [],
+    withTenantRls: [],
+    assertMechanismSelection: [],
+    meteredFacade: [],
+    verifyDoubleEntryBalance: [],
+    getSanitizedDeliveryLogs: [],
+    verifyStepDispatchEnvelope: [],
+    verifyTriggerScheduleApproval: [],
+    recordDurableFactOrConflict: [],
+  };
 
   for (const f of SERVER_SRC_FILES) {
     const rel = path.relative(ROOT, f).replace(/\\/g, "/");
     const code = stripJsComments(fs.readFileSync(f, "utf8"));
     if (/\bwithTenantRlsContext\s*(?:<[^>]+>)?\s*\(/.test(code)) {
-      rlsCallers.push(rel);
+      callers.withTenantRlsContext.push(rel);
+    }
+    if (!rel.endsWith("prisma.service.ts") && /\.withTenantRls\s*(?:<[^>]+>)?\s*\(/.test(code)) {
+      callers.withTenantRls.push(rel);
     }
     if (/\bassertMechanismSelection\s*\(/.test(code)) {
-      mechCallers.push(rel);
+      callers.assertMechanismSelection.push(rel);
     }
     if (!rel.endsWith("metered-ai-gateway.facade.ts") && /\bnew\s+MeteredAiGatewayFacade\b/.test(code)) {
-      meteredFacadeCallers.push(rel);
+      callers.meteredFacade.push(rel);
+    }
+    if (!rel.endsWith("money-ledger.util.ts") && /\bverifyDoubleEntryBalance\s*\(/.test(code)) {
+      callers.verifyDoubleEntryBalance.push(rel);
+    }
+    if (!rel.endsWith("webhook-dispatcher.service.ts") && /\.getSanitizedDeliveryLogs\s*\(/.test(code)) {
+      callers.getSanitizedDeliveryLogs.push(rel);
+    }
+    if (!rel.endsWith("agent-state-machine.service.ts") && /\.verifyStepDispatchEnvelope\s*\(/.test(code)) {
+      callers.verifyStepDispatchEnvelope.push(rel);
+    }
+    if (/this\.verifyTriggerScheduleApproval\s*\(|\.\s*verifyTriggerScheduleApproval\s*\(/.test(code)) {
+      callers.verifyTriggerScheduleApproval.push(rel);
+    }
+    if (!rel.endsWith("phase-b-runtime.service.ts") && /\.recordDurableFactOrConflict\s*\(/.test(code)) {
+      callers.recordDurableFactOrConflict.push(rel);
     }
   }
 
-  assert.ok(rlsCallers.length >= 1, "EG-011: withTenantRlsContext must have >= 1 live production caller in apps/server/src");
-  assert.ok(mechCallers.length >= 1, "LC-D40a: assertMechanismSelection must have >= 1 live production caller in apps/server/src");
-  assert.ok(meteredFacadeCallers.length >= 1, "EG-014: MeteredAiGatewayFacade must have >= 1 live production caller in apps/server/src");
+  assert.ok(callers.withTenantRlsContext.length >= 1, "EG-011: withTenantRlsContext must have >= 1 live production caller");
+  assert.ok(callers.withTenantRls.length >= 1, "EG-011: PrismaService.withTenantRls must have >= 1 live production caller outside prisma.service.ts");
+  assert.ok(callers.assertMechanismSelection.length >= 1, "LC-D40a: assertMechanismSelection must have >= 1 live production caller");
+  assert.ok(callers.meteredFacade.length >= 1, "EG-014: MeteredAiGatewayFacade must have >= 1 live production caller");
+  assert.ok(callers.verifyDoubleEntryBalance.length >= 1, "EG-018: verifyDoubleEntryBalance must have >= 1 live production caller outside money-ledger.util.ts");
+  assert.ok(callers.getSanitizedDeliveryLogs.length >= 1, "RULE-D-83: getSanitizedDeliveryLogs must have >= 1 live production caller outside webhook-dispatcher.service.ts");
+  assert.ok(callers.verifyStepDispatchEnvelope.length >= 1, "RULE-C01-LC-020: verifyStepDispatchEnvelope must have >= 1 live production caller outside agent-state-machine.service.ts");
+  assert.ok(callers.verifyTriggerScheduleApproval.length >= 1, "RULE-D-380: verifyTriggerScheduleApproval must have >= 1 live production caller");
+  assert.ok(callers.recordDurableFactOrConflict.length >= 1, "RULE-C01-LC-025: recordDurableFactOrConflict must have >= 1 live production caller outside phase-b-runtime.service.ts");
 });

@@ -416,7 +416,15 @@ export class WebhooksController {
       const events = webhook ? webhook.events ?? [] : logs.map((log) => log.event).filter((e): e is string => typeof e === 'string');
       if ((await reader.refusal(events)) === null) return logs;
     }
-    return logs.map((log) => ({ ...log, url: log.url ? maskWebhookUrl(log.url) : log.url }));
+    const sanitized =
+      typeof this.dispatcher.getSanitizedDeliveryLogs === 'function'
+        ? this.dispatcher.getSanitizedDeliveryLogs(businessId, webhookId, parsedLimit)
+        : [];
+    return logs.map((log, idx) => ({
+      ...log,
+      url: log.url ? maskWebhookUrl(log.url) : log.url,
+      host: sanitized[idx]?.host ?? log.host,
+    }));
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)

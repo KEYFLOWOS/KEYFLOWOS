@@ -73,7 +73,9 @@ export function agentTriggerWriter(trigger: { condition?: unknown }): string | n
 /** A trigger's condition without the recorded creator: the event filter it is. */
 function conditionWithoutWriter(condition: unknown): Record<string, unknown> | null {
   if (!condition || typeof condition !== 'object' || Array.isArray(condition)) return null;
-  const own = Object.entries(condition as Record<string, unknown>).filter(([key]) => key !== TRIGGER_RULE_CREATOR_KEY);
+  const own = Object.entries(condition as Record<string, unknown>).filter(
+    ([key]) => key !== TRIGGER_RULE_CREATOR_KEY && key !== '_approvalEnvelope',
+  );
   return own.length > 0 ? Object.fromEntries(own) : null;
 }
 
@@ -351,20 +353,47 @@ export class AgentTriggerService implements OnModuleInit {
         }
 
         // Auto-approve if enabled and within risk tier
+        const settingsHash = this.computeTriggerSettingsHash(trigger);
         if (trigger.autoExecute && trigger.maxRiskTier <= 2) {
-          const autoDecision = await this.governance.evaluateAutoApproval(
-            businessId,
-            `trigger_${trigger.eventPattern}`,
-            { confidence: 0.85 },
-          );
-          if (autoDecision.autoApproved) {
-            await this.prisma.client.aiPlan.update({
-              where: { id: plan.id },
-              data: { status: 'approved' },
-            });
-            this.logger.log(`Auto-approved plan ${plan.id} for trigger ${trigger.id}`);
-            // Trigger immediate execution — no 30s polling delay
-            this.events.emit('plan.approved', { planId: plan.id, businessId });
+          // RULE-D-380 & RULE-D-385: If the trigger carries a scheduled-loop approval envelope,
+          // verify it has not drifted or been revoked before auto-approving.
+          const conditionObj =
+            trigger.condition && typeof trigger.condition === 'object' && !Array.isArray(trigger.condition)
+              ? (trigger.condition as Record<string, unknown>)
+              : null;
+          const recordedApproval = conditionObj?._approvalEnvelope as ScheduledLoopApprovalEnvelope | undefined;
+          let scheduleApprovalValid = true;
+          if (recordedApproval) {
+            const verdict = this.verifyTriggerScheduleApproval(trigger, recordedApproval);
+            if (!verdict.valid) {
+              scheduleApprovalValid = false;
+              await this.executionLog.log({
+                businessId,
+                action: 'trigger:approval_drifted',
+                mode: 'autonomous',
+                actor: 'ai',
+                success: false,
+                planId: plan.id,
+                rationale: `${verdict.reason} (settingsHash=${settingsHash})`,
+              }).catch(() => {});
+            }
+          }
+
+          if (scheduleApprovalValid) {
+            const autoDecision = await this.governance.evaluateAutoApproval(
+              businessId,
+              `trigger_${trigger.eventPattern}`,
+              { confidence: 0.85 },
+            );
+            if (autoDecision.autoApproved) {
+              await this.prisma.client.aiPlan.update({
+                where: { id: plan.id },
+                data: { status: 'approved' },
+              });
+              this.logger.log(`Auto-approved plan ${plan.id} for trigger ${trigger.id}`);
+              // Trigger immediate execution — no 30s polling delay
+              this.events.emit('plan.approved', { planId: plan.id, businessId });
+            }
           }
         }
 
@@ -375,7 +404,7 @@ export class AgentTriggerService implements OnModuleInit {
           actor: 'ai',
           success: true,
           planId: plan.id,
-          rationale: `Event "${eventName}" matched trigger "${trigger.name}"`,
+          rationale: `Event "${eventName}" matched trigger "${trigger.name}" (settingsHash=${settingsHash})`,
         }).catch(() => {});
 
         this.logger.log(`Trigger ${trigger.id} created plan ${plan.id} for ${eventName}`);
@@ -398,6 +427,14 @@ export class AgentTriggerService implements OnModuleInit {
   }
 
   async listTriggers(businessId: string) {
+    if (typeof this.prisma.withTenantRls === 'function' && typeof this.prisma.client?.$transaction === 'function') {
+      return this.prisma.withTenantRls(businessId, (tx) =>
+        tx.agentTrigger.findMany({
+          where: { businessId },
+          orderBy: { createdAt: 'desc' },
+        }),
+      );
+    }
     return this.prisma.client.agentTrigger.findMany({
       where: { businessId },
       orderBy: { createdAt: 'desc' },
@@ -418,8 +455,8 @@ export class AgentTriggerService implements OnModuleInit {
   private evaluateCondition(condition: Record<string, any>, payload: any): boolean {
     try {
       for (const [key, expected] of Object.entries(condition)) {
-        // W5-AGENT-TRIGGERS-AUTHORITY (D-73): the recorded writer is no event filter.
-        if (key === TRIGGER_RULE_CREATOR_KEY) continue;
+        // W5-AGENT-TRIGGERS-AUTHORITY (D-73) & RULE-D-380: metadata keys are not event filters.
+        if (key === TRIGGER_RULE_CREATOR_KEY || key === '_approvalEnvelope') continue;
         const actual = this.getNestedValue(payload, key);
         if (expected !== null && expected !== undefined) {
           if (typeof expected === 'object' && expected.op) {
