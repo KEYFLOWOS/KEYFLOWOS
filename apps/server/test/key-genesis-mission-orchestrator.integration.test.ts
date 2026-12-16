@@ -17,13 +17,15 @@ import { DeterministicRuntimeService } from '../src/core/deterministic/phase-b-r
 import { GenesisMissionOrchestratorService } from '../src/core/deterministic/genesis-mission-orchestrator.service';
 
 const hasLiveDb = Boolean(process.env.DATABASE_URL);
+const P = 'v95a_';
 
 describe.skipIf(!hasLiveDb)('LIVE PG16 — KEY-GENESIS-001 (KG-05) Durable Mission, Fencing & Crash-Resume', () => {
   const prisma = new PrismaService();
   const runtime = new DeterministicRuntimeService();
   const orchestrator = new GenesisMissionOrchestratorService(prisma, runtime);
 
-  const unique = `kg05-${Date.now()}`;
+  const ts = Date.now();
+  const unique = `${P}${ts}`;
   let userId = '';
   let businessId = '';
   const missionId = `KEY-GENESIS-TEST-${unique}`;
@@ -32,7 +34,7 @@ describe.skipIf(!hasLiveDb)('LIVE PG16 — KEY-GENESIS-001 (KG-05) Durable Missi
     await prisma.client.$connect();
     const user = await prisma.client.user.create({
       data: {
-        email: `${unique}@keyflowos.local`,
+        email: `${P}${ts}@keyflowos.local`,
         name: `KG05 Owner ${unique}`,
       },
     });
@@ -40,7 +42,7 @@ describe.skipIf(!hasLiveDb)('LIVE PG16 — KEY-GENESIS-001 (KG-05) Durable Missi
     const biz = await prisma.client.business.create({
       data: {
         name: `KG05 Test Biz ${unique}`,
-        slug: `kg05-biz-${unique}`,
+        slug: `${P}${ts}-biz`,
         currency: 'TTD',
         ownerId: user.id,
       },
