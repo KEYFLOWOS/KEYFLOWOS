@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L234",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-15-1252.00-L234r2.json",
+    "sha256": "031d05ed1f950d84f7597242d3636733f9721fd9ebce53088db1915f72439a17"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "cce8740a232d21c31fe80366a431fa56535695b5e5b43ea93348fa015ecc71f0"
+  },
+  "priorReview": {
+    "file": "REVIEW-15-1252.00-L234-reviewer-sonnet-L234.json",
+    "sha256": "f03b4a6e5e31432217b5d2fd93a962664cb7b4b2c462cebe50dbd1e90fa26846",
+    "result": "HOLD"
+  },
+  "result": "PASS",
+  "checked": "Delta review of r2. Payload and followups-r2.json sha256 match the coordinator's. lean_check LEAN_OK (pinned O*NET) and lane_check LANE_OK on r2. r1-to-r2 diff by script: every productGaps row keeps its duty and status (no rating change); product text changed only where siblingCheck was rebuilt; top-level keys changed are revision, batch, authorSession, derivedFrom, timing, notes, relevance, siblingCheck, siblingSearchMethod, records and ownedEventsNote (read: the Engagement and Installation visit records and an 'intended, not emitted' sentence, consistent with the amendment). siblingCheck rebuilt at 7861cbeec7 (248 ledgers, 463 current payloads, 7,570 rows). My own r1 omission list was checked row by row: every sibling I named for this dossier now appears by 'row N' in the matching siblingCheck entry (zero missing). Every named sibling parsed from the r2 siblingCheck (1,467 mentions across both dossiers) exists in my certified-row index with the stated occupation, row and status (0 mismatches; 4 AG-LEAN L001r2 mentions have a different label form and were not machine-parsed). relevance now gives customer and product columns correctly (nit fixed). Followups: amendment point (5) is dropped; r2 text points to L202 FU-ATLAS-MAINTENANCE-PLAN points (1) and (2), which I read in lean-L202/followups-r2.json and which do hold system version, environment (production or test), upgrade history and planned changes booked as sessions to a named member; L216, L036/L152, L058, L080/L200 now named as neighbours; point (4) remains the only new content and is not in any other draft. Row 21666 followUp now cites L202 and lean-L234/followups-r2.json; rows 21662 and 21665 cite followups-r2.json. Row 21670 and the other rows I named in r1 now list 15-1211.00 row 3465, 15-1299.08 row 14689, 15-1232.00 row 1292, 11-3021.00 rows 969 and 973 and the others.",
+  "findings": [
+    {
+      "severity": "info",
+      "text": "All r1 holds resolved: the unnamed comparable certified partial siblings are now named per row with quote and row-level reasons; no ratings changed.",
+      "fix": "None."
+    }
+  ]
+}

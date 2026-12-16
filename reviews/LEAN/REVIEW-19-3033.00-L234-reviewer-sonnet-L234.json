@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L234",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-3033.00-L234.json",
+    "sha256": "1704923bf61da9a57e10a5c01fb00363cffc39d90364a8f4be84d495d949c04d"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "a9a951a8b250d3ffe19a156ef7391dba8c291c9f2fe1224daa932e867ccf27fa"
+  },
+  "result": "HOLD",
+  "checked": "sha256 of both payloads and followups.json match the brief; lean_check.py LEAN_OK and lane_check.py LANE_OK. Pin drift: origin/main is now bb3e476bd2; between 23851495b2 and 2bf4c6af74 only packages/db/prisma/schema.prisma differs (added @@index lines from about line 5441, so schema.prisma:7019-7033 is numbered at the 2bf4c6af74 pin, +3 against 23851495b2); no cited path changed between 2bf4c6af74 and bb3e476bd2. Sibling ledgers recomputed by script from 244 CL-LEAN ledgers on origin/atlas-coordination 7861cbeec (462 certified ids, supersession by ledgerSequence applied; 7,538 productGaps rows, 3,095 partial). 19-3033.00 specific: all 30 O*NET tasks (27 Core, 3 Supplemental, task_statements.csv:4863-4892), IM values, ratings rows 42320-42589, 57 software rows 17207-17263 (10 Hot, 3 In Demand), occupation_data.csv:243 and every 'above N' rank reproduced exactly; relevance.csv:243 (score 39.1, tier C) correct and code is in the Claude lane tierC and not already certified. All 116 distinct cites resolve on main with none past end of file. Term counts reproduced exactly on 3,284 files (psycholog 0; therapy 1; counsel 3 lines in 2 files; treatment plans 1 in non-phi-guard.ts:94; progress/session notes 1; mental health 1); no psychology template exists. Product claims verified: contact form fields, ContactNote.authorId, ContactTask.assigneeId and the use-contact-actions no-assignee send, Invoice.contactId, Payment.recordedBy/evidenceUrl, plans.ts limits, Gmail sendEmail has no consent check, Trinidad checklist only under regulatedIndustry, Non-PHI guard (mode switch, fail-closed, notes/tags/custom/sourceDetail covered, Booking.notes not covered, counts for no row), documents approver identity and text download, booking drawer Complete only for CONFIRMED, v1 hidden-module gates (Projects, Time tracking, Helpdesk, KEY inbox, fixed_assets) and the conditional 'under More' wording at use-app-layout.ts:218-226. D-395/D-396 quoted accurately at BUILD-MAP-001.md:1400-1401 and stated as author judgement; OQ-A2-02/03 exist. roleAccess: every role using the document generator holds operations write plus settings read; psychologist, intern and administrator use none; ownedEvents ['booking.'] has v1 emitters (booking.created/completed, bridge pattern). No upload list is written as complete. Absolute-word sentences (71 scanned, 15+ read in full, e.g. the no-upload-against-contact/booking/document sentences, 'no psychology template', 'booking notes are not checked', 'the form has no assignee') are non-exhaustive or true. No LANE_PROBLEMS, no unconditional 'reachable under More', no engine row above partial with the v1 page named. Follow-up draft ids referenced (RECORD-FILING, PROGRAMME-PARTICIPATION, NON-PHI-GUARD-REACH, WORK-ASSIGNMENT, STAFF-FILE, REPEAT-BOOKING, JOINT-SESSION, SENSITIVE-SERVICE-FOLLOWUPS) all exist in the named lean-L* files. FAILED: siblingCheck (see findings).",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "siblingCheck omits comparable certified partial siblings; several rows say 'none found by the search' because the author regexes are too narrow. Rows 22171 and 22177 (consult/coordinate with other clinicians, agencies): 21-1011.00 row 5591 'Coordinate counseling efforts with mental health professionals or other health professionals' is partial (A248) and 21-1011.00 row 5598 (courts, probation, agencies) partial; 29-2051.00 row 23923 'Attend interdisciplinary meetings' partial (A255); 29-1299.01 row 18420 'Consult with other health professionals' partial (A254); 29-1171.00 row 18387 and 29-1161.00 row 18446 (consult/refer to specialists) partial. Row 22169 (counselling/treatment methods, 'none found'): 21-1013.00 row 9198 'Provide family counseling and treatment services' partial (A248), rows 9196 and 9190; 11-9032.00 row 5215 'Counsel and provide guidance to students' partial (A243); 29-1215.00 row 7771 and 29-1216.00 row 7787 'Prescribe or administer treatment, therapy' partial. Row 22164 likewise.",
+      "fix": "Re-run the sibling search with broader patterns per row (counsel*, consult*, coordinate*, refer*, treatment, diagnos*, research, supervise, train) over all certified ledgers, name every comparable certified partial per row (occupation, taskId, ledger/batch), and either align the rating or give the reason this occupation differs. Rows to redo: 22164, 22166, 22167, 22168, 22169, 22171, 22176, 22177, 22186, 22187, 22188, 22189, 22192."
+    },
+    {
+      "severity": "hold",
+      "text": "More unnamed certified partials: row 22168 (diagnose, 'none'): 29-1216.00 row 7788 (medical care including diagnosis) and 29-1041.00 row 337 partial; 21-1015.00 row 9204 'analyze interviews/diagnostic evaluations to assess client needs' partial. Rows 22166/22167/22176 (goals, treatment plans): 21-1015.00 rows 9200, 9201, 9205 partial; 31-2011.00 row 4261; 29-1023.00 row 7738. Rows 22188/22189 (research, 'none'): 29-9091.00 row 4233 'Conduct research or provide instruction on athletic training or sports medicine' partial; 13-1161.00 row 5439, 27-3031.00 row 1775, 11-9151.00 row 1133, 13-1131.00 row 18926. Row 22192 (supervise/train): 43-4111.00 row 20434 'Supervise or train other staff members' partial, 13-2051.00 row 21604, 11-9013.00 row 21396, 39-9041.00 row 20138; the author regex required nouns such as interns/clinicians. Row 22186: 11-9151.00 row 18464, 13-1141.00 row 3369. Row 22187: 27-3031.00 row 1770, 29-1216.00 row 7799.",
+      "fix": "As above; where a clinical-skill task is rated missing under the RATING RULE while a comparable certified sibling is partial, state why (record/schedule is not the duty here) or move to partial consistently."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 22165 (clinical notes, missing): the named siblings are given a formulaic reason ('names only clinical content') that does not distinguish them from 29-1214/29-1215 tasks about medical history and exam results, and L104c1 row 9187 and L116c1 row 18484, which name progress notes or diagnostic records, are partial.",
+      "fix": "Name L104c1 9187 and L116c1 18484 and give a distinguishing reason, or reconcile the rating."
+    },
+    {
+      "severity": "nit",
+      "text": "Row 22190 (risk of harm): no comparable certified partial found; the author's 'none' holds.",
+      "fix": "None."
+    },
+    {
+      "severity": "nit",
+      "text": "Relevance wording: the dossier says 'product 18.1' but 18.1 is the customer column in relevance.csv:243; the product column is 16.",
+      "fix": "Say 'customer 18.1' or give the product value."
+    },
+    {
+      "severity": "nit",
+      "text": "Atlas-coordination has moved to 7861cbeec (A256-A258 added since the author's 2db5a88138 pin). The 'certified batches at 2db5a88138' wording is pinned to a named commit and was true then, but the new ledgers were not part of the check.",
+      "fix": "Re-run siblings at the current head when fixing the hold. Also note that schema.prisma:7019-7033 is numbered at pin 2bf4c6af74."
+    },
+    {
+      "severity": "nit",
+      "text": "Follow-ups verdict: followups.json has rows [] and one amendment (FU-ATLAS-SOFTWARE-DEFECT-LOG, from L230), which is not a 19-3033.00 matter; the psychologist dossier's own draft references all resolve.",
+      "fix": "None."
+    }
+  ]
+}

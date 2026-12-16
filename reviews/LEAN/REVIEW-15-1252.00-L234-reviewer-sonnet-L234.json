@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L234",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-15-1252.00-L234.json",
+    "sha256": "ab711caa862332bd8c669f4b5cd6ac91b386d70b00bea1da6a3ae0e941cc0fce"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "a9a951a8b250d3ffe19a156ef7391dba8c291c9f2fe1224daa932e867ccf27fa"
+  },
+  "result": "HOLD",
+  "checked": "sha256 of both payloads and followups.json match the brief; lean_check.py LEAN_OK and lane_check.py LANE_OK. Pin drift: origin/main is now bb3e476bd2; between 23851495b2 and 2bf4c6af74 only packages/db/prisma/schema.prisma differs (added @@index lines from about line 5441, so schema.prisma:7019-7033 is numbered at the 2bf4c6af74 pin, +3 against 23851495b2); no cited path changed between 2bf4c6af74 and bb3e476bd2. Sibling ledgers recomputed by script from 244 CL-LEAN ledgers on origin/atlas-coordination 7861cbeec (462 certified ids, supersession by ledgerSequence applied; 7,538 productGaps rows, 3,095 partial). 15-1252.00 specific: all 17 O*NET tasks (11 Core, 6 Supplemental, task_statements.csv:2467-2483), IM values, ratings rows 20954-21106, 430 software rows 8878-9307 (152 Hot, 30 In Demand), the listed 50 tools (reproduced exactly by the author's stated rule), occupation_data.csv:124 and every 'above N' rank reproduced; relevance.csv:124 (score 39.0, tier C) correct, code in the Claude lane tierC and not already certified. All 99 distinct cites resolve on main. Term counts reproduced exactly on 3,284 files (jira 0; emit bug/qa/release/deploy 0; sprints 6 in 3 files; user story/backlog 32 in 11; bug tracking/defects 34 in 31; github/gitlab/bitbucket/repositor 67 in 16; timesheets/time entry/tracking 165 in 30); recurring/repeat in bookings.service.ts, bookings.controller.ts and booking-form.tsx = 0. Product claims verified: TimeLogWidget in booking drawer posts to /commerce/businesses/:id/time-cost (revenue write), calendar create dialog sends no contact/staff/attendee, Approvals nav module, Projects/Time tracking/Helpdesk/KEY inbox hidden-module gates, conditional 'under More' wording, plans.ts limits. roleAccess: owner and the software developer hold operations write plus settings read where the generator is used; ownedEvents ['quote.','booking.'] have v1 emitters (quote.created/converted in commerce.service.ts with bridge, booking.created/completed). No upload list claimed complete. Absolute-word sentences (60 scanned, 15+ read in full, e.g. 'no sprint object', 'no ticket tracker', 'no release record', 'the calendar dialog sends no contact') are true or non-exhaustive. No LANE_PROBLEMS, no unconditional 'reachable under More', no engine row above partial. Follow-ups checked: amendment target FU-ATLAS-SOFTWARE-DEFECT-LOG exists in lean-L230/followups.json (points 1-3 present, no earlier amendment); WORK-LEDGER.json has no change-request item; point (4) disclaimers (L057/L182 IT-SUPPORT-REQUEST, L110/L138 ESTIMATE-BUILDUP, DELIVERABLE-REVISION) are accurate. FAILED: siblingCheck and amendment point (5) (see findings).",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "siblingCheck omits comparable certified partial siblings. Row 21670 (modify software) says 'no certified row of a comparable duty is rated differently', but 15-1211.00 row 3465 'Test, maintain, and monitor computer programs and systems' is partial (and is cited elsewhere in this dossier) and 15-1299.08 row 14689 'Direct the installation of operating systems, network or application software' is partial. Row 21672 (obtain/evaluate hardware, security, cost information; 'none found'): 15-1232.00 row 1292 'Prepare evaluations of software or hardware, and recommend improvements' partial; 11-3021.00 row 973 'Evaluate the organization's technology use and needs and recommend hardware and software upgrades' partial. Row 21668 (system performance standards): 15-1211.00 row 3477 'Develop, document, and revise system design procedures, test procedures, and quality standards' partial; 15-1253.00 (L230r5) rows 14648/14649 partial; 15-1242.00 row 1298; 11-3021.00 row 968.",
+      "fix": "Re-run the sibling search with broader per-row patterns over all certified ledgers at the current atlas-coordination head; name every comparable certified partial per row (occupation, taskId, batch) and align the rating or state the distinguishing reason. Rows to redo: 21661, 21662, 21663, 21665, 21668, 21670, 21671, 21672, 21678, 21679."
+    },
+    {
+      "severity": "hold",
+      "text": "More unnamed certified partials: row 21678 (supervise programmers' work): 11-3021.00 row 969 'Assign and review the work of systems analysts, programmers' partial (L057r2), which the author cites in row 21677 but not here; also 15-1299.09 row 16163, 13-1082.00 row 21462, 15-1221.00 row 14624. Row 21671 (monitor equipment): 37-1011.00 row 20130 'Check and maintain equipment to ensure it is in working order' partial (A257), 11-9179.02 row 17604, 35-3023.01 row 17584. Row 21679 (train users): 13-1111.00 row 7283 'Prepare manuals and train workers in use of new forms, reports, procedures or equipment' partial. Rows 21661/21662/21663/21665: 15-1232.00 row 1292, 15-1211.00 row 3465, 11-3021.00 row 973, 15-1299.09 row 16155, 13-1082.00 rows 21463/21465/21478 (report project status) partial.",
+      "fix": "Name these siblings in siblingCheck and reconcile the ratings."
+    },
+    {
+      "severity": "hold",
+      "text": "Followups amendment point (5), 'per release, where it is installed: client site and environment (test/production), the version, the date, the booking of the installation visit and the member who installed it', repeats part of the existing draft FU-ATLAS-MAINTENANCE-PLAN point (1) in lean-L202 (followups.json, followups-r2.json): the system as a covered unit with the client contact, engine and version, environment (production or test), where it runs, and its upgrade history (version, date, by whom). The author search pattern ('environment (test|staging') missed 'environment (production or test)'; L202 is not named or disclaimed in the amendment or in checkedAgainst. Related and also unnamed: L216 FU-ATLAS-MAINTENANCE-PLAN network log; L080/L200 WORK-ORDER amendments on software versions per device.",
+      "fix": "Either drop (5) and point to L202 point (1), or narrow it to what L202 lacks (tie each release to the install visit booking and to the quote line) and name L202 in the disclaimer and checkedAgainst."
+    },
+    {
+      "severity": "nit",
+      "text": "Point (4), client change requests linked to the quote line and release, is not found in any existing draft and the disclaimers named are accurate. Related drafts not named: L036/L152 (change order against deliverables) and L058 PROJECT-RISK-LOG (risk linkable to the change request it causes).",
+      "fix": "Name L036/L152 and L058 as neighbours."
+    },
+    {
+      "severity": "nit",
+      "text": "Relevance wording: the dossier says 'product 4.9' but 4.9 is the customer column in relevance.csv:124; the product column is 24.",
+      "fix": "Say 'customer 4.9' or give the product value."
+    },
+    {
+      "severity": "nit",
+      "text": "Atlas-coordination has moved to 7861cbeec (A256-A258 added since 2db5a88138); schema.prisma:7019-7033 is numbered at pin 2bf4c6af74 (+3 against 23851495b2).",
+      "fix": "Re-run siblings at the current head."
+    }
+  ]
+}

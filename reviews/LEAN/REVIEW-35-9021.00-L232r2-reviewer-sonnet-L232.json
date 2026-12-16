@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L232",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-35-9021.00-L232-reviewer-sonnet-L232.json",
+    "sha256": "159696fcfbc062366cb1bed5917e2f6f6855c0972a77d18e36ee4329651355f7",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-35-9021.00-L232r2.json",
+    "sha256": "474dc3d4f07732611e52a7aea9994980f5ce72ca50f00c77d518b24b70e984b7"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "8f9f727cd47abfa894d5a40f7dc31affc8d910910e1997df00aee758b42b9baa"
+  },
+  "result": "PASS",
+  "checked": "35-9021.00 r2 delta recheck. Hashes match the coordinator's message. lean_check.py --onet gave LEAN_OK and lane_check.py gave LANE_OK. Rebuilt my own certified corpus from origin/atlas-coordination (fadeb3730; 246 CL-LEAN and AG-LEAN ledgers to A256, supersession applied in ledger-date order, 463 ids, about 7,540 productGaps rows). The two payloads the author did not search are the same two I could not find on disk: LEAN-49-3011.00-AGL001r2.json (A011) I read from Drive (Antigravity folder): 2 partial rows, 9948 (maintain repair logs) and 9968 (inventory and requisition or order supplies), 30 missing; LEAN-43-6012.00-L037r3.json (A014) is on Drive only, so I searched its L037r2 predecessor in its place (the A014 ledger corrects only the wording of row 21078, status stays missing). Neither omission matters for a hold. Every sibling named in my four r1 siblingCheck holds (about 45 task ids across rows 11186 to 11198) is now named on the row I cited, by my script reading all of siblingCheck row by row; none is missing. Ran my own search over all 13 rows (the r1 regexes plus a stem-overlap search on each row's O*NET statement) for certified partial or covered rows not named on that row: what remains is noise or second-order (below). Checked every named sibling label by script against the current certified row: status matches on all, reason OLD never sits on a payload that states the rating rule, and every rule-based reason sits on one that does. Row 11189: the 19338 reason is now 'a stock duty a v1 page does in part' (per warehouse with a reorder level, an issue taken off stock by an adjustment, a ward cupboard held as a second warehouse by a transfer), and the siblingNotes say it names no record or schedule and that the r1 reason was wrong; this matches the certified 19338 productGaps text. Re-read the changed content: the supplier bill record now lists vendor, description and amount, with a date, due date, notes, category and contact, which matches CreateBillBody (finance.ts:260-269) and CreateBillDto (bills.dto.ts:3-51; no lines, no tax); createBill at expense-form-sidesheet.tsx:489; bill create and pay at expenses write (bills.controller.ts:26-31, 51-56). Field lists now say 'including'. followups-r2.json is the batch's follow-up file; it adds nothing to this dossier's rows, and I judged its one row on the 49-9092.00 review.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Unnamed certified partials that remain on a few rows, all second-order: 11188 (keep kitchen areas clean) lacks 37-2012.00 9561, 31-9096.00 4311, 29-2056.00 4194 and 39-6011.00 2328, each a same-occupation sibling of a row the dossier names (9564, 4308, 4182, 2323) with the same status and the same reason; 11186 lacks 39-9011.00 2333 (sanitize toys and play equipment); 11196 does not name 49-3011.00 9968 (inventory and requisition or order supplies, partial, A011), which the author could not read.",
+      "fix": "Optional: add them with the same reason as their named siblings; 9968 is an older row on stock, bills and the 'po' approval type."
+    },
+    {
+      "severity": "minor",
+      "text": "The sibling search is pinned to atlas-coordination 2db5a88138 (A255). A256 (C009, LC-D62c wording corrections of 20 occupations, among them 35-3041.00, 35-2011.00, 35-2012.00, 35-2014.00, 35-2015.00, 35-3031.00, 31-9095.00, 31-9096.00) landed after it, so 89 sibling labels now read A256 and a new batch label (for example L107r2 is now a c-label) for those rows. Status of every named sibling is unchanged and no new row is a sibling of either dossier. Accepted as wording pinned to a named commit.",
+      "fix": "Refresh the labels at the next rebase."
+    },
+    {
+      "severity": "minor",
+      "text": "Pin: product pin stays c172b9687d; the brief's 23851495b is an ancestor with no apps or packages difference. Unchanged from r1.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "All r1 hold points resolved: sibling omissions, and the false reason on 19338 (row 11189). No status changed and none needed; ratings follow the rating rule. No new false claim found in the changed text (productGaps product lines, productGapsNote, records, derivedFrom, timing).",
+      "fix": ""
+    }
+  ]
+}

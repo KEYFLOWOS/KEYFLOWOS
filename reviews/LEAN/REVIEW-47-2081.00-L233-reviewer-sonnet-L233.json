@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L233",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-47-2081.00-L233.json",
+    "sha256": "c1dfbf086b3572a0dbb6f328c87a5515accd4151aec7bd6e070f342583cd6a59"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "a7af5195cbfb3c12e3ec7a9fe56cb64ebfac5d1a6e2913ba8038d37883cb8480"
+  },
+  "result": "HOLD",
+  "checked": "Drywall and Ceiling Tile Installers 47-2081.00: payload sha256 matches; lean_check LEAN_OK and lane_check LANE_OK re-run. O*NET 31.0 re-derived by script: 24 tasks (18 Core, 6 Supplemental) at task_statements.csv 13930-13953, ratings 122114-122329 (216 rows), software rows 28806-28816 (11 rows, 3 Hot), occupation_data.csv:727, no emerging task; ordering, importances and ranks exact. Cites resolve at 2bf4c6af74 and the ones I read matched (Booking/CalendarEvent/Quote schema, create-event-dialog, event-drawer, booking-detail-drawer, bookings.controller, calendar.controller, booking-form.tsx:245). All 24 rows are rated missing; each is a physical or skilled act, so the rating rule holds. ownedEvents booking. and quote. have v1 emitters (bookings.service.ts:720, 1945; commerce.service.ts:3462, 3862); calendar_event.* correctly not matched by /^calendar\\./. The claims that no v1 upload is filed against a contact or booking (uploads.controller.ts:9-20) and that received email is not shown on a v1 page are true, and the upload list is marked incomplete. Term searches (all 0) reproduce on 3,284 files. Staff preset claims correct. Sibling status mentions verified. siblingCheck completeness checked with the author's regexes plus my own against the 462 certified ids in the 240 ledgers at 5a54da842.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 13513 (inspect plumb and level) states no comparable certified row exists, but certified partial rows do: L024 2929 'Inspect, test, and measure completed work, using ... gauges' (A039), L069r2 11200, L111 20291, L071 11763, L095r2 17787.",
+      "fix": "Name them with reasons for the status difference, or re-rate."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 13510 (coordinate with finishers and other trades) omits L168c1 18519 'Coordinate with other professionals, such as contractors, architects, engineers, and plumbers' (27-1025.00, A251, partial), L061c2 3314, L029 23699, L111 11426, L083r2 11602.",
+      "fix": "Name them with reasons."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 13503 (measure and mark) lists no differing sibling but L091 12190, L151r2 2845, L045 20760, L064r2 17657 and L198r2 11515 are certified partial measuring or marking rows.",
+      "fix": "Name them with reasons."
+    },
+    {
+      "severity": "hold",
+      "text": "Rows 13507 and 13515 (cutting) report no differing sibling; L054r2 2943 and L059r2 20672 (cutting or fabricating parts) are certified partial and unnamed.",
+      "fix": "Name them with reasons, or state why they are not comparable."
+    },
+    {
+      "severity": "minor",
+      "text": "The regex labels in siblingCheck.search carry doubled backslashes, so they do not paste-run as written. A254 (C007 corrections) landed after the author's snapshot; no cited label in this dossier was changed by it.",
+      "fix": "Single-escape them."
+    },
+    {
+      "severity": "minor",
+      "text": "Records 'fields' lists are written without 'including', which reads as complete.",
+      "fix": "Add 'including'."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up verdict: this dossier drafts no rows and adds no amendment of its own; the shared followups.json (one amendment of FU-ATLAS-AIR-CARRIER-SCOPE for the ship engineer log and bell book) does not touch drywall. Acceptable. Rows 13520 and 13528 had no real unnamed comparable; the drywall install, hang and fasten rows used broad regexes with every hit named.",
+      "fix": "None."
+    }
+  ]
+}

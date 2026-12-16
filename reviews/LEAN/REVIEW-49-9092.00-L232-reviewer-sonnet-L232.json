@@ -1,0 +1,62 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L232",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-49-9092.00-L232.json",
+    "sha256": "a8061806b55fdde8bb73a676b227419e5216a8d6a761ced8823d59b240726ce1"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "1523a05553f149879be1e2e7fa88e779af63453c3d95a8dfe05785e17aafd771"
+  },
+  "result": "HOLD",
+  "checked": "49-9092.00 Commercial Divers. Payload and followups sha256 match the brief. lean_check.py with --onet gave LEAN_OK; lane_check.py gave LANE_OK (no LANE_PROBLEMS). Checked against pinned O*NET 31.0 CSVs with my own script: all 24 task statements (20 Core, 4 Supplemental, task_statements.csv:15668-15691), types, importances, ratings rows 137594-137809 (216 rows), the 5 software rows (software_skills.csv:29973-29977, 0 Hot, 0 In Demand), occupation_data.csv:820, and the absence of an emerging task all match; every 'above N' rank exact. Read 133 file:line cites on the c172b9687d pin (all files and lines exist; key claims read: calendar and booking schema lines 3866/3870/3883/3884, booking-form.tsx:245 staff required, Mark done, equipment register fields at workspace-assets-and-state-panel.tsx:230-262 with owner-only PUT at operations write, compliance page lines 132-135, six workbench tabs and three sample accounts, v1-modules events/evidence/automations entries, bookings.service.ts emitters at 720 and 1945, flow bridge /^booking\\./ at line 32 and /^calendar\\./ at line 91, flow-router shift. prefix, Gmail send at revenue write, T&T rule at trinidad-compliance-rules.ts:60-67). Reproduced term counts by script over the pin (div(e|er|ers|ing) 7 lines/7 files, underwater 0, scuba 0, sonar 0, decompression 0, weld 3/3): exact. ownedEvents is ['booking.'] and has real v1 emitters; no role uses the document generator; licensing and registering-with-authorities text is UNVERIFIED and names no body. Drafts PERMIT-TO-WORK (L097r2 with L131, L158), EQUIPMENT-REGISTER, ROUTINE-CHECKLIST (with L004 and L170 amendments), INCIDENT, STAFF-FILE, RECORD-FILING resolve to real ids. All 24 rows rated missing, consistent with the rating rule (physical or skilled acts). Checked followups.json FU-ATLAS-DIVE-RECORD against WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue) and the follow-up files for overlap beyond the diving terms the author searched. Then searched all 460 certified ids (238 ledgers, A015..A252, supersession applied, 7,494 productGaps rows) by task id, duty wording and record kind for partial or covered siblings not named per row, and checked each named sibling's status and reason.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "followups.json: FU-ATLAS-DIVE-RECORD is described as new, but the author searched only diving terms and 'logbook|log book'. Existing drafts already cover most of its shape: FU-ATLAS-SITE-DIARY (L061 followups-r2.json, with the L111 amendment) point (1) weather, workers and subcontractors on site with hours, plant, work done and inspections, and point (3) the entry signed off and kept unchanged, which overlaps the dive record's points (1) team and conditions and (6) kept unchanged after supervisor sign-off. FU-ATLAS-WORK-ORDER (research draft) carries amendments L064 (a crew of several on one job), L132 (daily ticket with crew on location by name and time split), L224 (drilling log per tour: depths, tools in and out, time split) and L158 (depth per hole). FU-ATLAS-SERVICE-RECORD (L001) is a per-visit record on a booking.",
+      "fix": "Reference SITE-DIARY, WORK-ORDER and SERVICE-RECORD in the row and restate only what is new: dive times with depth and bottom time, ascent stops, breathing gas, comms check, planned limits against actual with an exceedance alert, equipment set per diver, the pre-expedition notice, per-diver totals. It correctly points at INCIDENT, EQUIPMENT-REGISTER, ROUTINE-CHECKLIST and PERMIT-TO-WORK already."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 13856 (check and maintain diving equipment, importance 4.72, the top row) says no comparable certified row is rated differently, but certified partial rows for the same duty exist: 37-1011.00 20130 'Check and maintain equipment to ensure that it is in working order', 39-3091.00 5125 'Inspect equipment to detect wear and damage' (A032), 11-9072.00 21405 (A059), 27-4021.00 9349 'Test equipment prior to use' (A251) and 9353 'Perform maintenance tasks necessary to keep equipment working properly', 11-9179.02 17604 (A035), 39-3011.00 4451, 39-7011.00 4553, 49-1011.00 15263, 53-1044.00 23704 and 23705, 35-2012.00 9486, 31-9096.00 4308.",
+      "fix": "Name them with true reasons (for example older row rated partial before the rating rule, or the task names a register the page keeps), and say why the diving row is missing."
+    },
+    {
+      "severity": "hold",
+      "text": "Rows 13854, 13855 and 13858 omit comparable certified partials. 13854 (communicate with the surface by phones or lines): 47-4071.00 11602 'Communicate with supervisors and other workers, using equipment such as wireless phones, pagers, or radio telephones' (A098). 13855 (safety precautions, monitor depths, register with authorities): 11-9021.00 20337 'Apply for and obtain all necessary permits or licenses' (A243), 11-9199.11 15845 'Prepare and submit permit applications' (A247), 39-3093.00 4470, 39-3091.00 5118, 39-1013.00 23142, 53-1044.00 23701, 39-9031.00 4556, 43-4031.00 23294. 13858 (obtain information about diving tasks and conditions): 53-2031.00 9641 'Attend preflight briefings concerning weather' (A087), 13-2023.00 21568 (A248), 49-9011.00 8389, 37-1012.00 11225, 47-4099.03 17787.",
+      "fix": "Name each with a true reason, or explain the difference."
+    },
+    {
+      "severity": "hold",
+      "text": "Rows 13859 and 20809 (inspect underwater structures), 13865 (piping and valves), 13872 (non-destructive testing, says none), 13873 (drill holes, rig explosives) and 13874 (remove rubbish or pollution from the sea, says none) omit certified partials. Inspect: 11-9141.00 7221, 11-9013.00 21379 (A243), 11-3071.00 21342, 47-4099.03 17787, 49-9011.00 8389, 11-9081.00 1116, 35-9031.00 18752, 53-1044.00 23704. 13865: 49-9021.00 23581 'Test pipes, lines, components, and connections for leaks'. 13872: 49-9021.00 23581 and 49-9052.00 11847 (named only on 13859). 13873: 47-5012.00 8301 (drilling record), 11-9199.11 15845. 13874: 53-6031.00 10715, 35-3031.00 18747, 11-9081.00 1119 and 11-9051.00 1096 (the last two are named on the trash row of the sibling dossier 35-9021.00 in this same batch).",
+      "fix": "Name them with true reasons, and keep the two L232 dossiers consistent on the trash and cleaning siblings."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 13871 (supervise or train divers) names 18 siblings, but 64 or more certified partial rows take workers or staff as the object of train or supervise, for example 43-4111.00 20434 'Supervise or train other staff members', 43-3061.00 20785, 39-5012.00 651, 11-9081.00 1113 'Train staff members', 11-9179.02 17602, 41-1012.00 9662, 35-9031.00 2310, 39-9041.00 20138, 35-1011.00 11135 and 11132. The 'missing' rating itself is right (the train-and-supervise precedents L125r2 17101, L123r2 9393, L128c1 24020 are missing); the claim that the list is the comparable set is not.",
+      "fix": "Say that further partial train-or-supervise rows exist and name the closest few, or word the row as a sample rather than the full comparable set."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 13860 and 13876 have only marginal unnamed partials (49-9021.00 23553, 53-5021.00 23824; 11-9013.00 21375, 49-3042.00 3005). Rows 13857, 13861, 13862, 13863, 13866, 13867, 13869, 13870, 13875 had no real unnamed comparable.",
+      "fix": "Optional to add."
+    },
+    {
+      "severity": "minor",
+      "text": "Records field lists (Client and others) are written without 'including', so they read as complete. The equipment-register row 13856 omits the due-alert count the register has. Not counted against the dossier (the LC-D57 engines are not counted before LC-D62).",
+      "fix": "Add 'including' where the list is not complete."
+    },
+    {
+      "severity": "minor",
+      "text": "Pin: dossier pins c172b9687d, brief says 23851495b (ancestor, no apps or packages difference). origin/main is now 2bf4c6af74, whose only change to a cited file is schema.prisma (5 added @@index lines, schema cites after line 5441 shift by +3 on main). Ledgers now run to A252 against the dossier's A250 at fa67e2e536; no named sibling changed status.",
+      "fix": "None needed."
+    },
+    {
+      "severity": "note",
+      "text": "Verified independently and correct: all O*NET figures, every cite read, the term-search counts, ownedEvents ['booking.'] with real emitters, roleAccess, the draft pointers, and the hidden-capability statements (events, evidence, automations are described as hidden, not usable). Row ratings (all 24 missing) follow the rule. The holds are on siblingCheck completeness and on the follow-up overlapping existing drafts.",
+      "fix": "After the fixes this should pass."
+    }
+  ]
+}

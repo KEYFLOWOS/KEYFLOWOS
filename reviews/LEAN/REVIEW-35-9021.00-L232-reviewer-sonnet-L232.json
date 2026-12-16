@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L232",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-35-9021.00-L232.json",
+    "sha256": "580c512d4e1ea19b96aab9c9c0f5744c8da7a78f7e316389d6522d2b62fe5d79"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "1523a05553f149879be1e2e7fa88e779af63453c3d95a8dfe05785e17aafd771"
+  },
+  "result": "HOLD",
+  "checked": "35-9021.00 Dishwashers. Payload and followups sha256 match the brief. lean_check.py with --onet gave LEAN_OK; lane_check.py gave LANE_OK (no LANE_PROBLEMS). Checked against the pinned O*NET 31.0 CSVs with my own script: all 13 task statements (10 Core, 3 Supplemental, task_statements.csv:11189-11201), types, importances, ratings rows 97724-97840, the 2 Hot Technology software rows (software_skills.csv:25314-25315), occupation_data.csv:572 and the emerging task at emerging_tasks.csv:230 all match, and every 'above N' rank is exact. Read 119 file:line cites on the c172b9687d pin (all files exist, none past end of file, key claims read at the line: calendar create at bookings write, Mark done at event-drawer.tsx:302-306, no repeat field on CalendarEvent, Inventory six reason codes and TRANSFER pair, warehouses 0 on Free, fractional-quantity refusal, bills and expenses at expenses write, Staff preset bookings write only, nine approval types and decide at operations write, uploads allow-list (complete as written), Asset Registry at content write, v1-modules hidden entries). Reproduced the dossier's term-search counts by script over the pin (dishwash 0, banquet 0, cleaning log/schedule/checklist 0, trash can 4 lines/3 files, weld 3/3): exact. ownedEvents is [] (fine); no role uses the document generator, so no roleAccess defect; approvals/licensing text is UNVERIFIED and names no body (honest). Drafts SHIFT-ROTA, ROUTINE-CHECKLIST, SUPPLIER-BILL-DETAIL, EQUIPMENT-REGISTER, RECORD-FILING, STAFF-FILE, INCIDENT resolve to real ids. Precedent L199r2 (35-2021.00, A214) rows 2206-2217, 18728-18734 verified missing with matching statements. All 13 rows rated missing, consistent with the rating rule. Then searched all 460 certified ids (238 ledgers, A015..A252, supersession applied; 7,494 productGaps rows) by task id, duty wording and record kind for partial or covered siblings not named in each row's siblingCheck, and checked each named sibling's status and reason against its certified row.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 11189 (stock supplies) names L208r3 row 19338 (31-1131.00 'Stock or issue medical supplies, such as dressing packs or treatment trays', partial, A222) with the reason 'its task names a record, schedule, order, inventory, plan or arrangement kept or made'. That statement names none of those; it was rated partial on the Inventory page for the same stocking duty, after the rating rule. The stated reason is not true, and the real difference (why the dishwasher row is missing while this one is partial) is not given.",
+      "fix": "State the true reason for the 19338 difference, or drop it as an unexplained partial. If the Inventory page now counts stock handling, say so and reconsider row 11189 and the other stocking rows."
+    },
+    {
+      "severity": "hold",
+      "text": "siblingCheck omits comparable certified partial rows on rows that say 'no certified row of a comparable duty is rated differently'. Row 11187 (place clean dishes, utensils, equipment in storage): 11-9072.00 21411 'Store and retrieve equipment' (A059), 39-3091.00 5134 (A032), 39-9031.00 4575 (A018), 35-2012.00 21149 'Rotate and store food supplies' (A092), 41-2022.00 2434, 39-4021.00 4525, 39-3092.00 9617. Row 11191 (clean garbage cans): 53-6031.00 10715 'Clean ... equipment, and remove trash', 35-3031.00 18747, 35-3011.00 2230; 11-9081.00 1119 and 11-9051.00 1096 are named on row 11192 of this same dossier but not on 11191.",
+      "fix": "Name each of these (or the closest one per duty) with its true reason, as is done on 11192, and drop the 'no certified row ... rated differently' wording where it is no longer true."
+    },
+    {
+      "severity": "hold",
+      "text": "More unnamed certified partial siblings. Row 11188 (keep kitchen areas clean): 27-1023.00 1729 (A251), 37-2012.00 9564, 35-3031.00 18747, 53-6031.00 10715, 39-3093.00 20134, 39-6011.00 2323, 47-4099.03 17800, 49-9021.00 23568. Row 11186 (wash dishes): 31-9096.00 4308, 29-2056.00 4182, 31-9093.00 4295, 39-2021.00 5083, 39-5092.00 8748, 39-5094.00 8069. Row 11189: 35-9011.00 11167 'serving, cleaning, or stocking duties in ... cafeterias', 37-2012.00 9564, 35-2014.00 18724. Row 11193 (clean or prepare foods): 35-2013.00 9506 and 9504, 39-9011.00 18758, 35-2014.00 2172, 35-2011.00 5061.",
+      "fix": "Name them with a true reason each (older row rated partial before the rating rule is accepted where it is true, as in prior PASS reviews), or explain the difference."
+    },
+    {
+      "severity": "hold",
+      "text": "More unnamed certified partial siblings on the supply-movement rows. Row 11195 (transfer supplies between storage and work areas): 31-9095.00 2053 (stock moved from storeroom to shop floor, the same product facts the row cites), 11-9072.00 21411, 39-3091.00 5134, 35-3023.00 23123. Row 11196 (receive and store supplies): 27-1023.00 1730 'Unpack stock as it comes into the shop', 31-9095.00 2049, 41-2022.00 2434. Row 11198 (load and unload trucks): 39-2021.00 5081 (named only on 11196), 41-2022.00 20778, 35-3023.00 23123. Row 11197: 35-3023.01 17594, 35-2013.00 20896, 35-2011.00 5061. Row 11194 (set up banquet tables): 31-9096.00 4325, 35-9031.00 2297 and 2309, 35-3011.00 2230. The dossier names L079r2 2053 under 11189 but not under 11195, which uses the same stock and transfer facts, so the two rows read inconsistently.",
+      "fix": "Add the missing names per row, and name 2053 and its reason under 11195 as well as 11189."
+    },
+    {
+      "severity": "minor",
+      "text": "Row on supplier bills: 'lines of amount, category, description and tax'. The POST /bills DTO (CreateBillDto) takes one description, amount, vendor and categoryId; I did not find lines or tax on createBill (the expense service carries items with taxRateId, but createBill does not pass it). Unverified against a running build.",
+      "fix": "Re-read the bill form and DTO and state only the fields it takes."
+    },
+    {
+      "severity": "minor",
+      "text": "Pin: the dossier pins KEYFLOWOS c172b9687d, the brief says 23851495b. 23851495b is an ancestor of c172b9687d with no apps or packages difference between them, so no cite is affected. origin/main is now 2bf4c6af74; the only change to a cited file is schema.prisma (5 added @@index lines), so schema cites after line 5441 move by +3 there. Pinned cites remain valid. batchStatus says ledgers up to A250 at fa67e2e536; ledgers now run to A252 (A251 27-1023.00 and 27-4021.00, A252 29-xxxx). No named sibling's status differs from its current certified row.",
+      "fix": "None needed; note the pin on the next rebase."
+    },
+    {
+      "severity": "note",
+      "text": "Verified independently and correct: all O*NET figures, every cite read, the term-search counts, the uploads list (stated complete and is complete), roleAccess (no document generator use), ownedEvents [] , the draft pointers, and the L199r2 precedents. The row ratings (all missing) follow the rating rule; I found no wrong rating. The holds are on siblingCheck completeness and one false reason only. The LC-D57 engines are not counted, as expected before LC-D62.",
+      "fix": "After the siblingCheck fixes this should pass."
+    }
+  ]
+}

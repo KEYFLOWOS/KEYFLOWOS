@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L234",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-3033.00-L234r2.json",
+    "sha256": "85499abf49bec7d462f7902a88536b5a2553d3deb0833494d11d61e43b6b2f2c"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "cce8740a232d21c31fe80366a431fa56535695b5e5b43ea93348fa015ecc71f0"
+  },
+  "priorReview": {
+    "file": "REVIEW-19-3033.00-L234-reviewer-sonnet-L234.json",
+    "sha256": "87945697358c4259da438efd285f74848e0ba4b2382da5fdecb59264a0486811",
+    "result": "HOLD"
+  },
+  "result": "PASS",
+  "checked": "Delta review of r2. Payload and followups-r2.json sha256 match the coordinator's. lean_check LEAN_OK (pinned O*NET) and lane_check LANE_OK on r2. r1-to-r2 diff by script: every productGaps row keeps its duty and status (no rating change); product text changed only where siblingCheck was rebuilt; top-level keys changed are revision, batch, authorSession, derivedFrom, timing, notes, relevance, siblingCheck, siblingSearchMethod. siblingCheck rebuilt at 7861cbeec7 (248 ledgers, 463 current payloads, 7,570 rows). My own r1 omission list was checked row by row: every sibling I named for this dossier now appears by 'row N' in the matching siblingCheck entry (zero missing). Every named sibling parsed from the r2 siblingCheck (1,467 mentions across both dossiers) exists in my certified-row index with the stated occupation, row and status (0 mismatches; 4 AG-LEAN L001r2 mentions have a different label form and were not machine-parsed). relevance now gives customer and product columns correctly (nit fixed). Row 22165's weak sibling reasons are replaced by per-sibling reasons tied to D-395/D-396 (1) and the certified L116c1 row 1594; row 22190 names 15-1299.09 row 16151 as a sibling with a reason. followups-r2.json carries only the SOFTWARE-DEFECT-LOG amendment, which is not a 19-3033.00 matter.",
+  "findings": [
+    {
+      "severity": "info",
+      "text": "All r1 holds resolved: the unnamed comparable certified partial siblings are now named per row with quote and row-level reasons; no ratings changed.",
+      "fix": "None."
+    }
+  ]
+}

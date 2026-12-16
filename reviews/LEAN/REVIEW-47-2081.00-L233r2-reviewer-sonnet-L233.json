@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L233",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-47-2081.00-L233-reviewer-sonnet-L233.json",
+    "sha256": "f78f2af048fb67bae1056252803befca8721a859990bb364f9eabd3158a4d0ee",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-47-2081.00-L233r2.json",
+    "sha256": "2c6bfd99ee370073f1fe282730654fa07ef131fbc8b396ecc3a382be6883f526"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "74533b7fd1dc920402dc0cb4e5db3cbf28c48d52666c494ba3b095e6469da41a"
+  },
+  "result": "HOLD",
+  "checked": "Drywall and Ceiling Tile Installers 47-2081.00 r2: payload and followups-r2 sha256 match the coordinator's values; lean_check LEAN_OK and lane_check LANE_OK re-run on the r2 payload. Delta between r1 and r2 taken by JSON diff: only siblingCheck, productGaps product/followUp sibling sentences, records fields[0] ('including' added), derivedFrom/batch/notes/revision/timing and productGapsNote changed; no productGaps status, coreDuties, tools, roleAccess, approvals, ownedEvents, journey or licensing text changed, so the r1 fact checks stand. Sibling data rebuilt by me from the 248 ledgers (244 CL-LEAN, 4 AG-LEAN) on atlas-coordination at ae809cdf3, 463 current payloads, 7,570 productGaps rows (the one payload not on disk, LEAN-49-3011.00-AGL001r2.json, taken from the author's scratch copy after its sha256 matched the A011 ledger). Every named sibling in the dossier (941 mentions) re-verified against these: row exists, occupation and status match. All 24 rows re-searched with my own per-row patterns (written independently, broader than the author's), each hit matched by (occupation, row) against named and not-comparable lists, then triaged by reading; rows 13518, 13520 and 13528 have no hits under my patterns and the dossier names none beyond its own. Every sibling my r1 review named is now named as comparable on the right row (13503: L091 12190, L151r2 2845, L045 20760, L064r2 17657, L198r2 11515; 13507/13515: L054r2 2943, L059r2 20672; 13510: L168c1 18519, L061c2 3314, L029 23699, L111 11426, L083r2 11602; 13513: L024 2929, L069r2 11200, L111 20291, L071 11763, L095r2 17787), and 13513 no longer says no comparable row exists. Status counts unchanged (24 missing). The shared followups-r2.json adds nothing for drywall: the amendment is the ship-engineer log and bell book and is acceptable as reviewed on the 53-5031.00 review.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 13504 (read blueprints or other specifications to determine installation methods, procedures and material needs) omits a near-identical certified partial row: L140c1 row 9867 (47-2073.00) 'Talk to clients and study instructions, plans, or diagrams to establish work requirements.' (also L071 row 11761 'following blueprints', marginal). The author's pattern lists blueprints, drawings, plans, specifications, sketches after the verb but not 'diagrams' or 'instructions'.",
+      "fix": "Add L140c1 9867 to 13504 with its reason (task also names talking to clients and a record or arrangement kept, rated partial) and re-run the plans/diagrams/instructions variants."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 13510 (coordinate work with the drywall finishers) omits L024 row 2923 (49-1011.00, partial) 'Confer with personnel, such as management, engineering, quality control, customer, or union workers' representatives, to coordinate work activities', and the confer-to-coordinate family (L046r2 11366, L036 1060, L083c2 35, L114r2 23527) was not judged. The author's pattern reaches 'coordinate ... work/activities with ... workers' but not 'confer ... to coordinate'.",
+      "fix": "Name each comparable with its reason; put the others in notComparable."
+    },
+    {
+      "severity": "minor",
+      "text": "79 sibling label mentions across the two dossiers (60 in the 53-5031.00 siblingCheck, 19 in the 47-2081.00 one, of 941 in all) name a row by its pre-correction batch label and ledger, e.g. L069r2 row 11200 (A084) is now L069c1 (A257), L111 row 20291 is L111c1 (A258), L095r2 row 20130 is L095c1 (A257), L115r2 row 2721 is L115c1, L072 rows 17725-17730 are L072c1, L064r2 17656/17662/17771 are L064c1, L137r2 11383 is L137c1, L198r2 11515 is L198c1 (A258), L151r2 2845 is L151c1. C010 (A257) and C011 (A258) landed on atlas-coordination after the author's fadeb37305 snapshot (head now ae809cdf3). Row ids and statuses are unchanged: I checked all 941 named (batch, row, occupation, status) mentions against the current ledgers and found 0 status differences.",
+      "fix": "On the r3 rebuild, re-run the script at the then-current head and refresh the labels, ledger names, notes.siblingMethod and notes.batchStatus."
+    },
+    {
+      "severity": "note",
+      "text": "r1 holds otherwise resolved (13503, 13507, 13515, 13510 named list, 13513); minors folded in. No new false product claim; no status changed. Follow-up verdict: followups-r2 ACCEPTED (the amendment cites L120 and claims nothing already drafted).",
+      "fix": "None."
+    }
+  ]
+}

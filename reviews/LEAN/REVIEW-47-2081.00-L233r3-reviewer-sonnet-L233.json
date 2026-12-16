@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L233",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-47-2081.00-L233r2-reviewer-sonnet-L233.json",
+    "sha256": "39931e540839c54d76dc7466847741dfcee29abe202bf91fda3420390792a3a6",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-47-2081.00-L233r3.json",
+    "sha256": "437171f60347149d70b880dc88a04be3caacf70861055844ffd50f0c3aa69227"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "74533b7fd1dc920402dc0cb4e5db3cbf28c48d52666c494ba3b095e6469da41a"
+  },
+  "result": "PASS",
+  "checked": "Drywall and Ceiling Tile Installers 47-2081.00 r3. Hashes match the coordinator's; lean_check LEAN_OK and lane_check LANE_OK re-run; followups-r2.json unchanged (sha256 74533b7f...). r2 to r3 JSON diff: only authorSession, batch, derivedFrom, notes, revision, timing, productGaps sentences and siblingCheck changed; no status changed. Sibling data rebuilt by me from 248 ledgers (no new LEAN ledger since ae809cdf3; atlas-coordination head now 7861cbeec), 7,570 rows; all named siblings re-verified against them: 0 stale labels, 0 status differences. My independent per-row script over every row was re-run. The r2 holds are resolved: row 13504 now names L140c1 row 9867, and row 13510 names L024 row 2923 and L046r2 row 11366, each as comparable with a reason. My own patterns over all 24 rows find no other comparable omission; remaining unnamed hits are noise (other trades' or office duties). Facts, cites and ownedEvents unchanged from r2.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Follow-up verdict: followups-r2 accepted; it concerns the ship-engineer log and bell book only.",
+      "fix": "None."
+    }
+  ]
+}

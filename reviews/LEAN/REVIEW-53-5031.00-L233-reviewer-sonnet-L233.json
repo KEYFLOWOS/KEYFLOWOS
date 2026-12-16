@@ -1,0 +1,77 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L233",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-5031.00-L233.json",
+    "sha256": "780cafbf9bb136cb802ed870d53bbbdcebd6b51fe759111f739ca67a0c63763d"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "a7af5195cbfb3c12e3ec7a9fe56cb64ebfac5d1a6e2913ba8038d37883cb8480"
+  },
+  "result": "HOLD",
+  "checked": "Ship Engineers 53-5031.00: payload sha256 matches; lean_check LEAN_OK and lane_check LANE_OK re-run. O*NET 31.0 re-derived by script: 17 tasks (16 Core, 1 Supplemental) at task_statements.csv 18443-18459, ratings 162236-162388, 19 software rows (11 Hot, 0 In Demand), emerging task at emerging_tasks.csv:335; ordering, importances and above-N ranks exact. All path:line cites (535 over 56 paths in the whole batch) resolve at 2bf4c6af74 (pin equals origin/main; the only cited file changed since 23851495b2 is schema.prisma, 5 index lines). Spot-read about 60 cites incl. the three partials 14557/14555/14565, the Settings > Compliance equipment register (page.tsx:134, owner-only PUT) and the capability workbench cap. ownedEvents expense. has a v1 emitter (expenses.service.ts:687) and bridge patterns match. Document generator needs operations write (documents.controller.ts:21); no role in this dossier uses it without it. Procurement/Suppliers/budgets/key_inbox shown as hidden or deferred; no hidden capability called usable. Term-search counts (engine-room 0, bell-book 0, vessels? 1 line, marine 6 lines, gauges? 24 lines) reproduced exactly on 3,284 files. WORK-LEDGER counts reproduce. 81 sibling status mentions verified against current ledgers. siblingCheck completeness checked by running the author's regexes and my own kind-specific regexes against the 462 certified ids in the 240 CL-LEAN ledgers at 5a54da842.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "siblingCheck on 14553 (monitor equipment indicators, report abnormalities) omits comparable certified partial rows: L027 row 17584 'Check temperatures of freezers, refrigerators, or heating equipment to ensure proper functioning' (the dossier's own follow-up cites the L027 amendment on that very task), L020r2 17604 'Check spa equipment to ensure proper functioning', L115r2 2721 'Test and adjust communication and alarm systems, and report malfunctions', L053 2017, L095r2 20130, L084r2 13839, L055 11314.",
+      "fix": "Add each to siblingCheck.differingSiblings with a true reason the status differs, or align the row status with them."
+    },
+    {
+      "severity": "hold",
+      "text": "14559 (monitor and test engines to find malfunctions) lists no differing siblings but certified partial rows exist: L075r3 23562 'Inspect and test systems ... detect and locate malfunctions', L084r2 13839/13840, L087r2 23980, L100 17426, L026 9684, L082r3 8354, L090r2 10004, L102c1 4137 (A254).",
+      "fix": "Name them with reasons, or re-rate."
+    },
+    {
+      "severity": "hold",
+      "text": "14558 (start engines, regulate) claims no certified comparable row is rated differently, but L101r2 4296 'Start equipment and observe gauges' (named only on 14553), L092 3002 and L059r2 3024 are certified partial.",
+      "fix": "Name them on 14558 with reasons."
+    },
+    {
+      "severity": "hold",
+      "text": "14562 (operate pumps and valves) omits L060r2 10713 'Activate fuel pumps and fill fuel tanks' (53-6031.00, A075, partial).",
+      "fix": "Name it with a reason."
+    },
+    {
+      "severity": "hold",
+      "text": "Maintain/repair rows 14560, 14561, 14554 omit certified partial rows: L087r2 3065, L075r3 23553/23568, L080r2 11637/11640, L092 3001/3014, L060r2 10719 'minor repairs ... changing engine oil', L064r2 17767, L095r2 20130, L078c1 9353, L017 5125, L100 17426, L102c1 4137.",
+      "fix": "Name them with reasons per row."
+    },
+    {
+      "severity": "hold",
+      "text": "14563 (cleaning) names none of roughly 30 certified partial cleaning rows, e.g. L060r2 10715, L087r2 3065, L092 3005, L080r2 11640, L095r2 17800, L075r3 23568, L079r2 2055, L065r2 4308, L077r2 9486, L096 2187, L107r2 11175, L051c2 1729.",
+      "fix": "Name the closest comparable rows and reasons; a representative list is acceptable if stated as such."
+    },
+    {
+      "severity": "hold",
+      "text": "14567 (install engine controls, shafts, propellers) claims no comparable row differs, but L054r2 2943, L063r2 5186, L087r2 23981, L080r2 11632, L071 11761, L038r2 18792 are certified partial; 14568 (fabricate parts) omits L054r2 2943 and L059r2 20672.",
+      "fix": "Name them with reasons."
+    },
+    {
+      "severity": "hold",
+      "text": "Rows 14552 (lifesaving/pollution equipment, regulations followed), 14556 (emergency drills), 14564 (supervise, inspect work), 14566 (liaison) omit differing siblings: 14552 L087r2 3062, L159r2 18377, L024 15263, L020r2 17609, L017 5118, L061r3 11129, L029 23705, L070c2 21397; 14556 L087r2 21297/21305, L035r2 4474; 14564 L069r2 11217/11200, L097c1 15822, L012r2 9704, L111 11426; 14566 L097c1 15819, L083r2 11602, L111 11426.",
+      "fix": "Name them with reasons."
+    },
+    {
+      "severity": "minor",
+      "text": "L150r2 row 4082 is cited by its old label; it is now L150c1 (A254, same row, still partial). A254 landed after the author's 206fba27da snapshot.",
+      "fix": "Update the label."
+    },
+    {
+      "severity": "minor",
+      "text": "The regex labels in siblingCheck.search carry doubled backslashes, so they do not paste-run as written.",
+      "fix": "Single-escape them."
+    },
+    {
+      "severity": "minor",
+      "text": "Records 'fields' lists are written without 'including', which reads as complete.",
+      "fix": "Add 'including'."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up verdict: the amendment of FU-ATLAS-AIR-CARRIER-SCOPE (engine-room log per vessel and engine; bell book) targets the right draft (L072, amended by L189/L220/L228/L229). No existing draft holds an engine-room log or bell book; no new rows; all 23 pointer draft ids exist; WORK-LEDGER counts reproduce. Acceptable. Point (1) engine hours to service due overlaps L120's boat amendment of FU-ATLAS-WORK-ORDER (hours reading per engine, next service by hours, water-test rpm and temperature results), which should be cited.",
+      "fix": "Cite L120 in the amendment."
+    }
+  ]
+}
