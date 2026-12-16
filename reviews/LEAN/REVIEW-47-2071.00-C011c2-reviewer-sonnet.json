@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C011",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2071.00-L162c2.json",
+  "sha256": "7ac971be65258acc38f0c6f2d2e072b77710bba4de9785653def800579b929e6"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-2071.00-L162r2.json",
+  "sha256": "bf1ace81a451082d84255abf1c9ad083982ecbef81cd0a2671256386753e0b19"
+ },
+ "supersedes": {
+  "file": "LEAN-47-2071.00-L162c1.json",
+  "sha256": "6be6663b75ce7d12e19fdff9046115b3c4b3af6555301232966ca32367d65e59"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the c2 against the C011 hold. Manifest sha256 10635c78 and the c2 file sha256 match. The c2's revision.of/ofSha256 name the certified payload (LEAN-47-2071.00-L162r2.json, bf1ace81a451082d84255abf1c9ad083982ecbef81cd0a2671256386753e0b19, equal to its latest ledger payload as in the c1 review), r=c2, supersedes names the c1 with its sha256, revision.prior equals the certified payload's own revision. Own leaf walk: shape and non-string leaves identical to the certified payload; revision.changes replayed over the certified payload reproduces the c2 exactly (no extra or missing path). lean_check LEAN_OK; lane_check LANE_OK; widened diffcheck DIFFCHECK_OK on the c2 and on the other 18 c1s; run on the two held c1s it now fails them (MORE_WORDING for 43-9071.00; the note form refused for 47-2071.00). Widened diffcheck compared with the C009 copy: the 'L\\d+ draft FU-' branch is gone from D61_ATTRIB (narrower), MORE_WORDING ('reachable today'/'until NAV-B-HIDE') is added both as an old-sentence LC-D62c trigger and as a new-payload check requiring the condition (stricter); D61_NOTES 'they named' only widens the plural-attribution note, which the review accepted for 43-9081.00; nothing else changed, so nothing is weakened. The c1-to-c2 diff is exactly 1 string: productGaps[19].product, where ', a product image' is now simply removed and the clause 'except the product image it named ...' is gone; '(L011 draft FU-ATLAS-RECORD-FILING, followups-r2.json)' stays as the pointer to the draft; the 2 LC-D62c changes are unchanged from c1. No product-image upload claim remains.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold cleared. Method note: c2 'of' names the certified payload and changes are against it (as C001/C002/C005 c2s), which is what the diffcheck replay needs.",
+   "fix": "none"
+  }
+ ]
+}

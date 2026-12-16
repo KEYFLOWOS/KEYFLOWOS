@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C011",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9071.00-L085c2.json",
+  "sha256": "d57b0d05abec5ba823578d8a3bc902443779e2f9045862e555759a08bee381f5"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-9071.00-L085r2.json",
+  "sha256": "c8214f281d1aed58e05246e4db78f7179f0daea4ccbd8a5317a3d77576d14abe"
+ },
+ "supersedes": {
+  "file": "LEAN-43-9071.00-L085c1.json",
+  "sha256": "ca0373eb32c55b19a5aa4989b7ab047eb2e94b859023aebf460701f312b4b4d6"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the c2 against the C011 hold. Manifest sha256 10635c78 and the c2 file sha256 match. The c2's revision.of/ofSha256 name the certified payload (LEAN-43-9071.00-L085r2.json, c8214f281d1aed58e05246e4db78f7179f0daea4ccbd8a5317a3d77576d14abe, equal to its latest ledger payload as in the c1 review), r=c2, supersedes names the c1 with its sha256, revision.prior equals the certified payload's own revision. Own leaf walk: shape and non-string leaves identical to the certified payload; revision.changes replayed over the certified payload reproduces the c2 exactly (no extra or missing path). lean_check LEAN_OK; lane_check LANE_OK; widened diffcheck DIFFCHECK_OK on the c2 and on the other 18 c1s; run on the two held c1s it now fails them (MORE_WORDING for 43-9071.00; the note form refused for 47-2071.00). Widened diffcheck compared with the C009 copy: the 'L\\d+ draft FU-' branch is gone from D61_ATTRIB (narrower), MORE_WORDING ('reachable today'/'until NAV-B-HIDE') is added both as an old-sentence LC-D62c trigger and as a new-payload check requiring the condition (stricter); D61_NOTES 'they named' only widens the plural-attribution note, which the review accepted for 43-9081.00; nothing else changed, so nothing is weakened. The c1-to-c2 diff is exactly 2 strings: scopeStatement and productGaps[6].product now say 'as of KEYFLOWOS 23851495b2 under More only when its dormant flag is on or the business already used the module, apps/web/src/hooks/use-app-layout.ts:218-226 at 23851495b2, apps/web/src/lib/nav-config.ts:82)'; Procurement (Purchasing :245) has dormantFlag procurement and hiddenModule procurement at 23851495b2; no Suppliers named, so no no-entry clause is needed. The 2 LC-D61 removals are unchanged from c1. 'reachable today' no longer survives.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold cleared. Method note: c2 'of' names the certified payload and changes are against it (as C001/C002/C005 c2s), which is what the diffcheck replay needs.",
+   "fix": "none"
+  }
+ ]
+}

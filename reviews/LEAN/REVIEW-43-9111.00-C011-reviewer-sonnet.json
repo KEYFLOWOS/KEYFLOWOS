@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C011",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9111.00-L146c1.json",
+  "sha256": "4a6ab11ef8030356f2af1977840dc42e43aa439a40b4ac6eb7264ca9696e9d38"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-9111.00-L146r2.json",
+  "sha256": "1fb890ff348d9001f4a09c33a04a096ffc0547f5ae84ab3c501e5d5feb6998cc"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-43-9111.00-L146r2.json) and the c1 (LEAN-43-9111.00-L146c1.json) match the manifest; the original's sha256 equals the payload named by CL-LEAN-20261212-A161-r1.json, the latest-timestamp ledger entry naming this id (own walk of every ledgers/*.json leanCertified on atlas-coordination 5a54da8429; git grep of the id over ledgers finds no other certifying entry). Own script (corr-C011/rvr/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 3 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (3: 3 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and either 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag, read at that commit), or 'no More entry there'. Modules stated under the condition, each checked with git show 23851495b2:apps/web/src/lib/nav-config.ts for dormantFlag (and hiddenModule): Time tracking (:341); Payroll (:248); Developers=API keys (:293); Campaigns (:355); Sequences (:202); none names Companies or Referrals. Modules stated as having no More entry, verified by grep at 23851495b2 over nav-config.ts (and components/layout, hooks): Webhooks (/app/settings/webhooks). Where a module is excepted the sentence says so after the condition; no self-contradiction. Searched every string of the c1 outside revision by regex (More, NAV-B-HIDE, reachable, dormant, sidebar, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, product photo): no product-image upload claim remains and no unconditional More claim outside the corrected fragments. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK (tools from /home/claude/repo/atlas/tools at 2db5a8813).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "At the dossier's own pin the named nav entries carry no dormantFlag (the NAV-B-HIDE comment, 'until then they stay reachable under More', is nav-config.ts:82 at the pins, :83 at 23851495b2), so the pin-time unconditional statement was true there; the c1 states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit and does not contradict the pin cites kept.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Webhooks (/app/settings/webhooks, v1-modules.ts:434-441): no nav-config.ts entry (the Developers entry :293 is the api_keys module), so 'Webhooks having no More entry' is true; API keys are stated under the condition.",
+   "fix": "none"
+  }
+ ]
+}
