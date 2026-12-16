@@ -1,0 +1,138 @@
+{
+  "schema": "keyflowos.canonical.enforcement-and-rd-ledger.v1",
+  "version": "1.0.0",
+  "auditAnchorCommit": "bb3e476bd",
+  "liveProductionCommit": "fe0e6a609",
+  "updatedUtc": "2026-12-16T14:05:00Z",
+  "auditCommand": "node scripts/ci/audit-enforcement-truth.mjs --json",
+  "constitution529Truth": {
+    "sourceRegistry": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
+    "totalClauses": 529,
+    "enforcedInCodeClaimed": 344,
+    "verifiedBreakdown": {
+      "wiredRuntimeAppOrPkg": 310,
+      "ciOrScriptEnforced": 24,
+      "unwiredRegistryOnlyRuntimeFiles": 3,
+      "testOrFixtureOnlyProductionFiles": 7
+    },
+    "nonCodeBreakdown": {
+      "enforcedOnOrchestrationPlane": 42,
+      "deferredPostV1": 17,
+      "definitionOrProcessDirective": 95,
+      "humanOrPolicyOnly": 17,
+      "supersededOrWithdrawn": 14
+    },
+    "unwiredRegistryOnlyClauses": [
+      {
+        "ruleId": "RULE-D-124",
+        "file": "apps/server/src/core/config/approval-model-registry.ts",
+        "note": "Static census registry consumed only by specs (0 non-test runtime callers)."
+      },
+      {
+        "ruleId": "RULE-D-208",
+        "file": "apps/server/src/modules/key-cortex/cognitive-runtime-registry.ts",
+        "note": "Static census registry consumed only by specs (0 non-test runtime callers)."
+      },
+      {
+        "ruleId": "RULE-KF-DEC-019",
+        "file": "apps/server/src/modules/key-cortex/memory-path-registry.ts",
+        "note": "Static census registry consumed only by specs (0 non-test runtime callers)."
+      }
+    ],
+    "testOrFixtureOnlyClauses": [
+      "RULE-D-187",
+      "RULE-D-213",
+      "RULE-D-228",
+      "RULE-D-293",
+      "RULE-D-302",
+      "RULE-D-382",
+      "RULE-C06-LC-016"
+    ]
+  },
+  "structuralFitnessRatchetTruth": {
+    "zeroDebtPassed": {
+      "unmigratedMutatingFlowTools": 0,
+      "floatMoneyColumns": 0,
+      "unscopedOffHttpPrismaFiles": 0,
+      "adr0001ExternalCortexExecImporters": 0,
+      "inlineBodyControllers": 0,
+      "unguardedSchedulerFiles": 0
+    },
+    "openStructuralDebt": {
+      "moduleDagMaxSccSize": 58,
+      "moduleDagCyclicModules": 58,
+      "moduleDagBidirectionalPairs": 48,
+      "moduleDagForwardRefCount": 219,
+      "directModelGatewayCallers": 6
+    }
+  },
+  "codedButUnwiredRuntimeModulesOnMain": [
+    {
+      "path": "apps/server/src/modules/capabilities/ite-order-validator.ts",
+      "originPacket": "B06 (#652)",
+      "evidenceTier": "T3",
+      "wiringOwner": "PR #674 (Stage 3 D02 — wires via custom-order-validator.ts into reusable-capabilities.controller.ts)"
+    },
+    {
+      "path": "apps/server/src/modules/ai/decision-rule-extractor.service.ts",
+      "originPacket": "B07 (#653)",
+      "evidenceTier": "T3",
+      "wiringOwner": "PR #674 (Stage 3 D02 — wires into Approvals UI Governance & Screening tab)"
+    },
+    {
+      "path": "apps/server/src/modules/contracts/contract-risk-evaluator.ts",
+      "originPacket": "B07 (#653)",
+      "evidenceTier": "T3",
+      "wiringOwner": "PR #674 (Stage 3 D02 — wires into Approvals UI Governance & Screening tab)"
+    },
+    {
+      "path": "apps/server/src/modules/marketing/google-business-profile-ops.ts",
+      "originPacket": "B08 (#654)",
+      "evidenceTier": "T3",
+      "wiringOwner": "UNASSIGNED — requires live NestJS controller & GBP OAuth wiring"
+    },
+    {
+      "path": "apps/server/src/modules/marketing/short-video-render-bridge.ts",
+      "originPacket": "B08 (#654)",
+      "evidenceTier": "T3",
+      "wiringOwner": "UNASSIGNED — requires live media render worker & controller wiring"
+    },
+    {
+      "path": "apps/server/src/modules/marketing/research-surveillance-mission.ts",
+      "originPacket": "B08 (#654)",
+      "evidenceTier": "T3",
+      "wiringOwner": "UNASSIGNED — requires live scheduled surveillance runner & controller wiring"
+    }
+  ],
+  "rdAtlasTruth": {
+    "ccaEnginesProven": 15,
+    "taxonomyDivisionsTotal": 50,
+    "taxonomyDivisionsStillInResearchQueue": 50,
+    "seedPapersTotal": 15,
+    "seedPapersResearchOnly": 15,
+    "multiLensCorpusFile": "architecture/rd-atlas/MULTI-LENS-RD-CORPUS.json",
+    "multiLensItemsTotal": 20
+  },
+  "criticalScorecard": {
+    "currentDeployedLive": 7.4,
+    "currentOriginMain": 8.0,
+    "projectedAfterStage3WaveD": 8.9,
+    "targetWithL7FieldProof": 9.8,
+    "dimensions": [
+      { "name": "Security & Tenant Isolation", "liveScore": 9.5, "afterWaveD": 9.8, "blockerFor10": "Merge PR #655 (U05-R1) + live 18-journey proof (LIM-02)" },
+      { "name": "Deterministic Core & Financial Accuracy", "liveScore": 8.4, "afterWaveD": 9.0, "blockerFor10": "Live bank feed + 30-day production reconciliation" },
+      { "name": "UX Simplicity & Self-Adapting Dormant Capacity", "liveScore": 7.0, "afterWaveD": 8.8, "blockerFor10": "Merge PR #673 (D01) + real operator usability feedback" },
+      { "name": "Multi-Industry Reusable Capabilities", "liveScore": 7.8, "afterWaveD": 8.9, "blockerFor10": "Merge PR #674 (D02) + wire B08 marketing/video/research controllers" },
+      { "name": "Codebase Modularity & Acyclic Architecture", "liveScore": 6.6, "afterWaveD": 8.0, "blockerFor10": "Merge PR #676 (D04) + break 58-module NestJS circular SCC (219 forwardRefs)" },
+      { "name": "Production Ops Hygiene & Verified Recovery", "liveScore": 6.5, "afterWaveD": 8.6, "blockerFor10": "Merge PR #675 (D05) + human execution of backup/restore drill on 37.27.27.0" },
+      { "name": "Real-World Business Autonomy (Benchmark-001 L7)", "liveScore": 4.5, "afterWaveD": 6.0, "blockerFor10": "14-30 days real tenant operations on keyflowos.com with live credentials" }
+    ]
+  },
+  "activeParallelLanesRegistry": [
+    { "lane": "U05-R1 Deterministic-First Model Auth (LC-D40a)", "prs": [655], "status": "36/36 CI green; independent re-audit CODE_REMEDIATIONS_VERIFIED_GREEN; held OPEN pending human merge + LIM-02 live proof" },
+    { "lane": "Stage 3 Wave D Global Code Ceiling (D01-D05)", "prs": [673, 674, 675, 676], "status": "All 4 PRs 36/36 CI green & MERGEABLE/CLEAN; awaiting convergence go-ahead" },
+    { "lane": "KEY-GENESIS-001 Self-Evolving Cognition (KG-01..KG-09)", "prs": [656, 657, 658, 660, 663, 664, 671], "status": "#656 CLEAN; #657/#658/#660/#663/#664/#671 need update-branch from main (#665 override fix)" },
+    { "lane": "Wave 3 Core Hardening & Observability", "prs": [661, 662, 670, 672], "status": "#668 and #669 MERGED on main; #661/#670 running CI; #662/#672 need branch refresh" },
+    { "lane": "Legacy / Superseded Cleanup Candidates", "prs": [310, 353, 354, 355, 356, 357, 379], "status": "#310 conflicting (Nov 28); #353-#357 superseded by Dependabot group #379" }
+  ]
+}
