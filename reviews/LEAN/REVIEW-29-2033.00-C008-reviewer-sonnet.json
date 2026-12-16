@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C008",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2033.00-L143c1.json",
+  "sha256": "9c1aa6fd89f53cb3139ba41c16195bc4fee87d62bf930fba314e476eef9cfb13"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-2033.00-L143r2.json",
+  "sha256": "492c3c6d614619df5b914aa2167d991d90285397c7058bba4bede166b60f0f99"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-29-2033.00-L143r2.json) and the c1 (LEAN-29-2033.00-L143c1.json) match the manifest; the original's sha256 equals the payload named by CL-LEAN-20261212-A158-r1.json, the latest-timestamp ledger entry naming this id. Own script (corr-C008/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 1 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (1: 1 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and either 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag; flag branch :221-223, hiddenModule/legacy branch :223-225), or 'no More entry there'. Modules stated under the condition, each checked with git show 23851495b2 (read only) for dormantFlag/hiddenModule in nav-config.ts: Community, Learn, Marketplace (moreNav :407-409, flag only); none names Companies, Referrals, Governance and risks or the Website pages builder. Modules stated as having no More entry, verified by git grep at 23851495b2 over nav-config.ts, components/layout and hooks (0 nav hits; the moreNav 'Supplier' entry is the marketplace suppliers tab, a different module): Continental operations; Keystore; Connections other than Gmail. No self-contradiction: where a module is excepted (no More entry) the sentence says so after the condition, and the pin-based cites are unchanged. Searched by regex every string of the c1 (More, dormant, NAV-B-HIDE, reachable, upload, image/photo/picture, product image, use-products, product-detail-panel): no product-image upload claim remains ('image link' in 29-2081 and 'image' as a product field are the https link, not an upload; product-detail-panel.tsx cites are cost/price, not image) and no unconditional More claim in a corrected sentence. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK (tools from /home/claude/repo/atlas/tools at a40228e8c).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Continental operations pages are also linked from the Money overview page (apps/web/src/app/app/financial-flow/page.tsx:624-627 at 23851495b2); that is not a More entry, and the corrected sentence claims only 'no More entry', so it is true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The nav-config.ts:82 cite kept next to the as-of-23851495b2 wording is the dossier pin's line (the NAV-B-HIDE comment is :82 at the pins and :83 at 23851495b2); only use-app-layout.ts:218-226 is cited 'at 23851495b2' and it is right (isItemHiddenByDormantFlag :218-226, advanced_crm :221).",
+   "fix": "none"
+  }
+ ]
+}
