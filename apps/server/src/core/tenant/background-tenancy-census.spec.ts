@@ -365,7 +365,7 @@ export function diffAgainstBackgroundCensus(
  *   - GLOBAL:             7  (in-process memory cleanup / process observability / global FX / platform RISC / WS live-revocation)
  */
 export const BACKGROUND_TENANCY_CENSUS: readonly BackgroundTenancyRow[] = [
-  // ── PER_TENANT_WRAPPED (1) ─────────────────────────────────────────────────
+  // ── PER_TENANT_WRAPPED (2) ─────────────────────────────────────────────────
   {
     key: 'KeyCortexHomeostasisService.scheduledHomeostasis',
     file: 'modules/key-cortex/key-cortex-homeostasis.service.ts',
@@ -373,6 +373,14 @@ export const BACKGROUND_TENANCY_CENSUS: readonly BackgroundTenancyRow[] = [
     mode: 'PER_TENANT_WRAPPED',
     wrappingMethod: 'KeyCortexHomeostasisService.scheduledHomeostasis',
     notes: 'P148 (RR-JOB-TENANT-CONTEXT): wraps each businessId regulate() call in runForTenant(businessId, ...)',
+  },
+  {
+    key: 'DurableOutboxService.onModuleInit[DurableOutboxService]',
+    file: 'core/deterministic/durable-outbox.service.ts',
+    kind: 'safeInterval',
+    mode: 'PER_TENANT_WRAPPED',
+    wrappingMethod: 'DurableOutboxService.relayDue',
+    notes: 'Wave 3B (D06): claims due outbox envelopes under runPlatformSystemJob and runs each tenant side-effect handler inside runForTenant(envelope.businessId, ...)',
   },
 
   // ── GLOBAL (7) ─────────────────────────────────────────────────────────────

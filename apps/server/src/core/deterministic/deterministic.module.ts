@@ -2,6 +2,7 @@ import { Global, Module, OnModuleInit } from '@nestjs/common';
 import { assertMcpPermitted } from '@keyflow/shared';
 import { DeterministicRuntimeService } from './phase-b-runtime.service';
 import { ComputeSidecarClient } from './compute-sidecar.client';
+import { DurableOutboxService } from './durable-outbox.service';
 import { DeterministicController } from '../../modules/deterministic/deterministic.controller';
 
 @Global()
@@ -16,8 +17,9 @@ import { DeterministicController } from '../../modules/deterministic/determinist
       provide: ComputeSidecarClient,
       useFactory: () => new ComputeSidecarClient(),
     },
+    DurableOutboxService,
   ],
-  exports: [DeterministicRuntimeService, ComputeSidecarClient],
+  exports: [DeterministicRuntimeService, ComputeSidecarClient, DurableOutboxService],
 })
 export class DeterministicModule implements OnModuleInit {
   onModuleInit(): void {
