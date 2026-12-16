@@ -30,11 +30,13 @@
   "minors": 5,
   "notableMinor": "No server route serves /objects/* (web rewrite /__api/:path* to Nest, Caddy proxies straight through, Nest has no route): uploaded logos and avatars probably render broken today; the public-store hero logo is drawn raw."
  },
- "ownerQuestionsOpen": [
-  "one photo or a gallery",
-  "accept HEIC",
-  "photos per variant",
-  "delete replaced images"
- ],
- "implementation": "not authorised: needs the owner's impl authorisation (PROTOCOL section 7)"
+ "implementation": "not authorised: needs the owner's impl authorisation (PROTOCOL section 7)",
+ "ownerAnswers": {
+  "time": "2026-12-15 America/Port_of_Spain (live)",
+  "photos": "One photo",
+  "heic": "Yes, convert them in the browser",
+  "variantPhotos": "Not now",
+  "oldImages": "Yes, delete the old file when a photo is replaced or the product deleted"
+ },
+ "next": "packet r2 folds in these answers and the five review minors (state plainly that /objects/* is not served; sharp and file-type pnpm overrides; EXIF stripping acceptance line), then a delta review"
 }
