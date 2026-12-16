@@ -1,0 +1,100 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T06:08:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-D03-PR659-Independent-Review-20261216T0512Z.md (DELTA-00064) and 07 Acceptance and Runtime Evidence/D03-feedback-contract-results-20261216T0512Z.json (DELTA-00065), with companion isolated script 06 Experiments and Benchmarks/D03-feedback-contract-checks-20261216T0512Z.mjs (1CtKoDu4jn1H_Wevhrgr3dKTtGV79r2aJ, sha256 c57600993ff4018adeee6a6bdba40f11152a918f9f659f9169ed0c162b6f7327), into C08.27 / C08-r17. Independently executed D03-feedback-contract-checks-20261216T0512Z.mjs on Node v22.23.4 (8/8 exact check matches against DELTA-00065), verified PR #659 metadata and workflow runs at exact head 965254eb329165726ac6f5d53d82ce205e10e185 (6 changed files, BLOCKED, autoMerge true, 7 workflow runs), and source-verified all cited code locations across apps/server/src/modules/ai/, apps/server/src/modules/key-cortex/, and packages/db/prisma/schema.prisma at 965254eb3.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00064",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-D03-PR659-Independent-Review-20261216T0512Z.md",
+   "driveId": "1yTGWlnT0Gv7IwUaTTFxIQxf0IqcJa7qQ",
+   "format": "md",
+   "sha256": "556c29bb2acb6fee4b1d2d781785982fa5b62c62bfa1a62b6d18f7667f7e1dcc",
+   "bytes": 10262,
+   "sections": [
+    "C08.27"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r17",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "pr659Head": "965254eb329165726ac6f5d53d82ce205e10e185",
+    "pr659ChangedFilesCount": 6,
+    "pr659MergeStateStatus": "BLOCKED",
+    "pr659AutoMerge": true,
+    "pr659WorkflowRunsVerified": [
+     "49681722145",
+     "49681722114",
+     "49681722218",
+     "49681722132",
+     "49681722118",
+     "49681719396",
+     "49681715426"
+    ],
+    "verifiedSourceFilesAt965254eb3": [
+     "apps/server/src/modules/ai/queue.service.ts#L252-L421",
+     "apps/server/src/modules/ai/action-dispatcher.service.ts#L477-L579",
+     "apps/server/src/modules/ai/feedback-loop.service.ts#L60-L271",
+     "apps/server/src/modules/ai/plan-executor.service.ts#L126-L232",
+     "apps/server/src/modules/ai/plan-executor.service.ts#L275-L403",
+     "apps/server/src/modules/ai/plan-executor.service.ts#L472-L487",
+     "apps/server/src/modules/ai/ai.controller.ts#L603-L627",
+     "apps/server/src/modules/ai/planner.service.ts#L339-L369",
+     "apps/server/src/modules/ai/plan-step-authority.ts#L178-L199",
+     "apps/server/src/modules/ai/ai-memory.service.ts#L616-L630",
+     "packages/db/prisma/schema.prisma#L8348-L8380",
+     "apps/server/src/modules/key-cortex/d02-d03-adversarial-acceptance.spec.ts#L282-L326",
+     "apps/server/src/modules/ai/feedback-loop-wiring.spec.ts#L18-L110",
+     "apps/server/src/modules/ai/learned-corrections-loop.spec.ts#L51-L110"
+    ],
+    "findingsConfirmed": [
+     "D03-AUD-01",
+     "D03-AUD-02",
+     "D03-AUD-03",
+     "D03-AUD-04"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00065",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/07 Acceptance and Runtime Evidence/D03-feedback-contract-results-20261216T0512Z.json",
+   "driveId": "1cKcPY8ycS_46UD5LmgYi47S3PZ3LrMpN",
+   "format": "json",
+   "sha256": "e9bbbc870f9ad98bd555cf268581cff06fa9cd02693ff72288cee27abd566e92",
+   "bytes": 1417,
+   "sections": [
+    "C08.27"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r17",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D03-feedback-contract-checks-20261216T0512Z.mjs",
+    "companionScriptDriveId": "1CtKoDu4jn1H_Wevhrgr3dKTtGV79r2aJ",
+    "companionScriptBytes": 2907,
+    "companionScriptSha256": "c57600993ff4018adeee6a6bdba40f11152a918f9f659f9169ed0c162b6f7327",
+    "nodeVersionExecuted": "v22.23.4",
+    "checksMatchedExact": 8,
+    "checkIds": [
+     "C01-primary-admits-proposed-status",
+     "C02-secondary-refuses-proposed-status",
+     "C03-positive-and-terminal-controls",
+     "C04-completed-dependency-and-auto-allowed",
+     "C05-string-boolean-is-truthy",
+     "C06-valid-false-control",
+     "C07-missing-dependency-vacuity",
+     "C08-dependency-controls"
+    ],
+    "confirmed": true
+   }
+  }
+ ]
+}
