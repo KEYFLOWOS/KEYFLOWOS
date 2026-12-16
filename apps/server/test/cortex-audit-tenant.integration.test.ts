@@ -162,6 +162,7 @@ function auditView(route: (typeof ROUTES)[number], body: AuditBody | undefined):
         businessId: body?.businessId,
         reportBusinessId: body?.report?.businessId,
         autonomyConsistencyScore: body?.report?.autonomyConsistencyScore,
+        policyBlockRate: (body?.report as { policyBlockRate?: unknown } | undefined)?.policyBlockRate,
         valueDriftScore: body?.report?.valueDriftScore,
       };
     case 'audit/acceptance':
@@ -181,17 +182,37 @@ const ONLY_A: Record<(typeof ROUTES)[number], Record<string, unknown>> = {
   'audit/values': {
     businessId: ID.bizA,
     constraints: [`${P}valA_honesty`, `${P}valA_drift`],
-    drift: { driftScore: 0.2, conflicting: [`${P}valA_drift`] },
+    drift: { driftScore: 0.2, status: 'MEASURED', sampleSize: 2, conflicting: [`${P}valA_drift`] },
   },
   'audit/assessment': {
     businessId: ID.bizA,
     reportBusinessId: ID.bizA,
-    autonomyConsistencyScore: 1 - 1 / 3,
+    autonomyConsistencyScore: null,
+    policyBlockRate: 1 / 3,
     valueDriftScore: 0.8,
   },
   'audit/acceptance': {
     businessId: ID.bizA,
-    result: { scenario: 'one_week_routine_operations', score: 2 / 3 - 1 / 3, passed: false, gaps: [] },
+    result: {
+      scenario: 'one_week_routine_operations',
+      status: 'INSUFFICIENT_DATA',
+      score: null,
+      passed: false,
+      sampleSize: 3,
+      routineTasksCovered: [],
+      missingRoutineTasks: [
+        'process_inbox',
+        'send_follow_up_emails',
+        'update_crm_status',
+        'draft_invoices',
+        'schedule_meetings',
+        'generate_morning_brief',
+      ],
+      gaps: [
+        'Insufficient verdicts (3/10 minimum required for acceptance evaluation)',
+        'Missing routine task coverage (0/6): process_inbox, send_follow_up_emails, update_crm_status, draft_invoices, schedule_meetings, generate_morning_brief',
+      ],
+    },
   },
 };
 
@@ -477,11 +498,7 @@ describe('a member of A sees only A through the cortex audit routes', () => {
       businessId: res.body.businessId,
       constraints: (res.body.constraints ?? []).map((c: any) => c.valueKey),
       drift: res.body.drift,
-    }).toEqual({
-      businessId: ID.bizA,
-      constraints: [`${P}valA_honesty`, `${P}valA_drift`],
-      drift: { driftScore: 0.2, conflicting: [`${P}valA_drift`] },
-    });
+    }).toEqual(ONLY_A['audit/values']);
     expectNothingOfB(res.body);
     expect(serviceCalls).toEqual([
       { service: 'ValueLearningService.getValueConstraints', businessId: ID.bizA, ambientTenant: ID.bizA },
@@ -498,16 +515,16 @@ describe('a member of A sees only A through the cortex audit routes', () => {
       businessId: res.body.businessId,
       reportBusinessId: report.businessId,
       autonomyConsistencyScore: report.autonomyConsistencyScore,
+      policyBlockRate: report.policyBlockRate,
       memoryRetrievalPrecisionScore: report.memoryRetrievalPrecisionScore,
       valueDriftScore: report.valueDriftScore,
       knowledgeGapCount: report.knowledgeGapCount,
     }).toEqual({
       businessId: ID.bizA,
       reportBusinessId: ID.bizA,
-      // 1 - blocked/total over A's rows only: 1 - 1/3 (the service's own formula,
-      // so the float is exactly the one it computes).
-      autonomyConsistencyScore: 1 - 1 / 3,
-      memoryRetrievalPrecisionScore: 0,
+      autonomyConsistencyScore: null,
+      policyBlockRate: 1 / 3,
+      memoryRetrievalPrecisionScore: null,
       valueDriftScore: 0.8,
       knowledgeGapCount: 0,
     });
@@ -523,10 +540,7 @@ describe('a member of A sees only A through the cortex audit routes', () => {
     serviceCalls = [];
     const res = await get('audit/acceptance', ID.ownerA, ID.bizA);
     expect(res.status).toBe(200);
-    expect({ businessId: res.body.businessId, result: res.body.result }).toEqual({
-      businessId: ID.bizA,
-      result: { scenario: 'one_week_routine_operations', score: 2 / 3 - 1 / 3, passed: false, gaps: [] },
-    });
+    expect({ businessId: res.body.businessId, result: res.body.result }).toEqual(ONLY_A['audit/acceptance']);
     expect(res.body.scenario?.name).toBe('one_week_routine_operations');
     expectNothingOfB(res.body);
     expect(serviceCalls).toEqual([
