@@ -874,7 +874,10 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/identity/identity.service.ts",
+        "apps/server/src/core/auth/auth.middleware.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/identity-local-auth.integration.test.ts",
         "apps/web/e2e/release0-live.spec.ts",
@@ -1168,7 +1171,10 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        ".nvmrc",
+        ".github/workflows/ci-cd.yml"
+      ],
       "proofSpecFiles": [
         "scripts/ci/runtime-pin.spec.mjs"
       ],
@@ -1275,7 +1281,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/automation/automation.service.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/cross-module-job-poller.integration.test.ts"
       ],
@@ -3295,7 +3303,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/web/src/app/app/payroll/page.tsx"
+      ],
       "proofSpecFiles": [
         "apps/web/src/app/app/payroll/__tests__/payroll-accounts-refusal.test.tsx"
       ],
@@ -3544,7 +3554,7 @@
         "apps/web/e2e/journeys/e-invoice-paid.spec.ts"
       ],
       "verificationKind": "unit_contract",
-      "notes": "How WhatsApp works in v1: Outbound only: every quote, invoice, receipt and booking gets a WhatsApp button that opens a chat with the customer\u2019s own number and t"
+      "notes": "How WhatsApp works in v1: Outbound only: every quote, invoice, receipt and booking gets a WhatsApp button that opens a chat with the customer’s own number and t"
     },
     {
       "ruleId": "RULE-D-154",
@@ -3568,7 +3578,7 @@
         "apps/web/e2e/sweep-owner-alerts.spec.ts"
       ],
       "verificationKind": "unit_contract",
-      "notes": "How you hear about a booking, a paid order or an \u201cI\u2019ve paid\u201d claim when the app is closed: Phone push first, with an email to the owner as a fallback. (`alerts`"
+      "notes": "How you hear about a booking, a paid order or an “I’ve paid” claim when the app is closed: Phone push first, with an email to the owner as a fallback. (`alerts`"
     },
     {
       "ruleId": "RULE-D-155",
@@ -3646,7 +3656,7 @@
       ],
       "proofSpecFiles": [],
       "verificationKind": "deferred_post_v1",
-      "notes": "Settings \u203a Developers (API keys) and Webhooks: Hide both until V1.5. (`devhooks`)"
+      "notes": "Settings › Developers (API keys) and Webhooks: Hide both until V1.5. (`devhooks`)"
     },
     {
       "ruleId": "RULE-D-159",
@@ -3710,7 +3720,7 @@
         "apps/web/src/components/ui/__tests__/upgrade-modal-plan-table.test.tsx"
       ],
       "verificationKind": "unit_contract",
-      "notes": "How the plans read: Rename it \u201cKEY assistant\u201d, drop autopilot and the switched-off features, add \u201cWhatsApp sharing\u201d and \u201cOnline store\u201d, and describe AI use as f"
+      "notes": "How the plans read: Rename it “KEY assistant”, drop autopilot and the switched-off features, add “WhatsApp sharing” and “Online store”, and describe AI use as f"
     },
     {
       "ruleId": "RULE-D-162",
@@ -3719,7 +3729,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/subscriptions/plans.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/plan-table.integration.test.ts"
       ],
@@ -3858,7 +3870,7 @@
         "apps/web/src/app/app/expenses/__tests__/bill-pay-dialog.test.tsx"
       ],
       "verificationKind": "unit_contract",
-      "notes": "Which account a bill is paid from (BUG-025): The app always asks. A request that names no account keeps today\u2019s Cash default until you rule otherwise. (`billpay"
+      "notes": "Which account a bill is paid from (BUG-025): The app always asks. A request that names no account keeps today’s Cash default until you rule otherwise. (`billpay"
     },
     {
       "ruleId": "RULE-D-169",
@@ -3901,7 +3913,7 @@
         "apps/web/src/app/app/expenses/__tests__/expense-detail-truth.test.tsx"
       ],
       "verificationKind": "unit_contract",
-      "notes": "Correcting a posted expense (BUG-058): Add a \u201cVoid expense\u201d action, with a confirm step, on posted expenses. (`voidexpense`)"
+      "notes": "Correcting a posted expense (BUG-058): Add a “Void expense” action, with a confirm step, on posted expenses. (`voidexpense`)"
     },
     {
       "ruleId": "RULE-D-171",
@@ -3926,7 +3938,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/ai/action-dispatcher.service.ts"
+      ],
       "proofSpecFiles": [
         "apps/web/e2e/journeys/k-key.spec.ts",
         "scripts/agent-memory/tests/status-recorded-delivery.spec.mjs"
@@ -3944,7 +3958,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "A staging server and sandbox provider accounts: Yes, I\u2019ll set these up when you send the steps. (`staging`)"
+      "notes": "A staging server and sandbox provider accounts: Yes, I’ll set these up when you send the steps. (`staging`)"
     },
     {
       "ruleId": "RULE-D-174",
@@ -3953,7 +3967,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/core/config/env.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/token-encryption-key-census.integration.test.ts"
       ],
@@ -3979,7 +3995,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/core/auth/business.guard.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/src/core/config/d11-owner-writes.spec.ts"
       ],
@@ -4050,7 +4068,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "deferred_post_v1",
-      "notes": "Webhooks that outlive their creator\u2019s access: Decide when Webhooks returns in V1.5; add creator tracking then. (`webhookcreator`)"
+      "notes": "Webhooks that outlive their creator’s access: Decide when Webhooks returns in V1.5; add creator tracking then. (`webhookcreator`)"
     },
     {
       "ruleId": "RULE-D-181",
@@ -4118,7 +4136,7 @@
         "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
       ],
       "verificationKind": "unit_contract",
-      "notes": "A website or chat visitor gives an email you already have: Create a new lead marked \u201cpossible duplicate\u201d for you to merge; the visitor sees the same neutral ans"
+      "notes": "A website or chat visitor gives an email you already have: Create a new lead marked “possible duplicate” for you to merge; the visitor sees the same neutral ans"
     },
     {
       "ruleId": "RULE-D-185",
@@ -4137,7 +4155,7 @@
         "apps/web/src/app/book/[slug]/__tests__/catalog-items-once.test.tsx"
       ],
       "verificationKind": "unit_contract",
-      "notes": "Which products show on your public store (BUG-055): Only products added with \u201cAdd to store\u201d. (`storelisting`)"
+      "notes": "Which products show on your public store (BUG-055): Only products added with “Add to store”. (`storelisting`)"
     },
     {
       "ruleId": "RULE-D-186",
@@ -4173,7 +4191,7 @@
         "apps/web/src/app/__tests__/homepage-true-only.test.tsx"
       ],
       "verificationKind": "unit_contract",
-      "notes": "Where the \u201cView demo\u201d button goes (BUG-126): The pricing page. (`viewdemo`)"
+      "notes": "Where the “View demo” button goes (BUG-126): The pricing page. (`viewdemo`)"
     },
     {
       "ruleId": "RULE-D-188",
@@ -4193,7 +4211,7 @@
         "apps/server/test/contact-website-enrichment.integration.test.ts"
       ],
       "verificationKind": "unit_contract",
-      "notes": "Looking up a contact\u2019s website for extra details: Only when a member who may edit the contact taps \u201cEnrich\u201d; never in the background. (`enrichment`)"
+      "notes": "Looking up a contact’s website for extra details: Only when a member who may edit the contact taps “Enrich”; never in the background. (`enrichment`)"
     },
     {
       "ruleId": "RULE-D-189",
@@ -4209,7 +4227,7 @@
         "apps/server/test/key-cortex-self-model.integration.test.ts"
       ],
       "verificationKind": "runtime_guard",
-      "notes": "KEY\u2019s knowledge of its own setup (#162): Owner-only, inside KEY\u2019s context; not in staff chats. (`keyself`)"
+      "notes": "KEY’s knowledge of its own setup (#162): Owner-only, inside KEY’s context; not in staff chats. (`keyself`)"
     },
     {
       "ruleId": "RULE-D-190",
@@ -4281,7 +4299,7 @@
         "apps/server/src/core/connectors/implementations/whatsapp.connector.spec.ts"
       ],
       "verificationKind": "unit_contract",
-      "notes": "The WhatsApp \u201ctest connection\u201d button: The test only reports the result and never switches WhatsApp back on, so any member may run it. (`whatsappsmoke`)"
+      "notes": "The WhatsApp “test connection” button: The test only reports the result and never switches WhatsApp back on, so any member may run it. (`whatsappsmoke`)"
     },
     {
       "ruleId": "RULE-D-195",
@@ -4312,7 +4330,7 @@
         "apps/server/test/storefront-own-payment-keys.integration.test.ts"
       ],
       "verificationKind": "unit_contract",
-      "notes": "Store orders settle only with the store\u2019s own Stripe account: Update that locked test so the platform\u2019s signature never settles a store order. (`storestripe`)"
+      "notes": "Store orders settle only with the store’s own Stripe account: Update that locked test so the platform’s signature never settles a store order. (`storestripe`)"
     },
     {
       "ruleId": "RULE-D-197",
@@ -4329,7 +4347,7 @@
         "apps/web/src/app/pricing/__tests__/pricing-plan-table.test.tsx"
       ],
       "verificationKind": "unit_contract",
-      "notes": "PayPal on your public store: Offer PayPal on the store only once a webhook ID is entered (adds that field to Settings \u203a Payments). (`storepaypal`)"
+      "notes": "PayPal on your public store: Offer PayPal on the store only once a webhook ID is entered (adds that field to Settings › Payments). (`storepaypal`)"
     },
     {
       "ruleId": "RULE-D-198",
@@ -4440,7 +4458,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/crm/crm.service.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/contacts-persistence.integration.test.ts"
       ],
@@ -4789,7 +4809,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/whatsapp/whatsapp.service.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/staff-bridge-boundary.integration.test.ts"
       ],
@@ -4803,7 +4825,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/whatsapp/whatsapp.service.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/staff-bridge-boundary.integration.test.ts"
       ],
@@ -5310,7 +5334,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        ".github/workflows/ci-cd.yml"
+      ],
       "proofSpecFiles": [
         "scripts/ci/script-specs-in-ci.spec.mjs"
       ],
@@ -5677,7 +5703,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        ".github/workflows/ci-cd.yml"
+      ],
       "proofSpecFiles": [
         "scripts/ci/ci-pg-no-password.spec.mjs"
       ],
@@ -5733,7 +5761,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        ".github/workflows/ci-cd.yml"
+      ],
       "proofSpecFiles": [
         "scripts/ci/merge-queue.spec.mjs",
         "scripts/ci/worker-proof-workflow.spec.mjs"
@@ -5748,7 +5778,10 @@
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "scripts/ci/worker-proof-aggregate.mjs",
+        "scripts/ci/worker-proof-inputs.mjs"
+      ],
       "proofSpecFiles": [
         "scripts/ci/worker-proof-aggregate.mjs",
         "scripts/ci/worker-proof-inputs.mjs",
@@ -6047,7 +6080,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/web/src/app/app/command-center/page.tsx"
+      ],
       "proofSpecFiles": [
         "apps/web/src/app/app/command-center/__tests__/command-actions-ops-scope.test.tsx",
         "apps/web/src/app/app/command-center/today/__tests__/today-blocks.test.tsx"
@@ -6240,7 +6275,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/site/store-order.service.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/storefront-checkout-gate.integration.test.ts",
         "apps/web/e2e/journeys/g-sell-online.spec.ts",
@@ -6280,7 +6317,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/web/src/app/app/expenses/page.tsx"
+      ],
       "proofSpecFiles": [
         "apps/web/src/app/app/expenses/__tests__/expenses-hub3-repair25-detail.test.tsx",
         "apps/web/src/app/app/expenses/__tests__/expenses-hub3-repair25.test.tsx",
@@ -6412,7 +6451,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/web/src/app/page.tsx"
+      ],
       "proofSpecFiles": [
         "apps/web/src/app/__tests__/homepage-true-only.test.tsx"
       ],
@@ -6515,7 +6556,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/commerce/commerce.service.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/commerce-contact-bind-visibility.integration.test.ts"
       ],
@@ -6529,7 +6572,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/payments/payments.service.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/public-payment-intent.integration.test.ts"
       ],
@@ -6645,7 +6690,10 @@
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/package.json",
+        "apps/server/src/core/filters/http-exception.filter.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/src/core/config/dev-tooling-deps-p304.spec.ts",
         "apps/server/src/core/config/high-deps-p305a.spec.ts",
@@ -6682,7 +6730,10 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/core/auth/default-deny-auth.guard.ts",
+        "packages/db/src/rls.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/src/core/auth/public-surface.spec.ts",
         "apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts",
@@ -7731,7 +7782,9 @@
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "apps/server/src/modules/crm/crm.controller.ts"
+      ],
       "proofSpecFiles": [
         "apps/server/test/crm.e2e.test.ts"
       ],
@@ -7745,7 +7798,10 @@
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
-      "productionFiles": [],
+      "productionFiles": [
+        "scripts/agent-memory/status.mjs",
+        "scripts/agent-memory/lib.mjs"
+      ],
       "proofSpecFiles": [
         "scripts/agent-memory/tests/status-recorded-delivery.spec.mjs"
       ],
@@ -8135,7 +8191,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "Prefer strengthening existing architectural seams before\u2026 (`[TARGET]` (ACCEPTED METHODOLOGICAL RULE))"
+      "notes": "Prefer strengthening existing architectural seams before… (`[TARGET]` (ACCEPTED METHODOLOGICAL RULE))"
     },
     {
       "ruleId": "RULE-KF-DEC-019",
@@ -8179,7 +8235,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "Every material statement carries a truth class (\u00a7C01.6). `[LC]` marks a statement this constitution now governs by owner decision. Source references use the lib"
+      "notes": "Every material statement carries a truth class (§C01.6). `[LC]` marks a statement this constitution now governs by owner decision. Source references use the lib"
     },
     {
       "ruleId": "RULE-C01-LC-002",
@@ -8342,7 +8398,7 @@
         "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
       ],
       "verificationKind": "runtime_guard",
-      "notes": "**The organization loop:** observe \u2192 understand \u2192 prioritize \u2192 decide \u2192 authorize \u2192 act \u2192 verify \u2192 learn \u2192 adapt. [LC]"
+      "notes": "**The organization loop:** observe → understand → prioritize → decide → authorize → act → verify → learn → adapt. [LC]"
     },
     {
       "ruleId": "RULE-C01-LC-014",
@@ -8360,7 +8416,7 @@
         "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
       ],
       "verificationKind": "runtime_guard",
-      "notes": "**KEY's loop, nested inside it:** perception \u2192 context \u2192 reasoning \u2192 governance \u2192 action \u2192 observation \u2192 evidence \u2192 memory and learning. [LC] (LIB-00496)"
+      "notes": "**KEY's loop, nested inside it:** perception → context → reasoning → governance → action → observation → evidence → memory and learning. [LC] (LIB-00496)"
     },
     {
       "ruleId": "RULE-C01-LC-015",
@@ -8407,7 +8463,7 @@
         "apps/server/src/modules/key-autonomy/action-boundary/generalized-boundary.spec.ts"
       ],
       "verificationKind": "runtime_guard",
-      "notes": "- **Clearance and execution claim are distinct.** The claim lifecycle is CLEARANCE_GRANTED \u2192 atomic claim \u2192 CLAIMED \u2192 RUNNING \u2192 SUCCEEDED or FAILED. [LC][TARGET"
+      "notes": "- **Clearance and execution claim are distinct.** The claim lifecycle is CLEARANCE_GRANTED → atomic claim → CLAIMED → RUNNING → SUCCEEDED or FAILED. [LC][TARGET"
     },
     {
       "ruleId": "RULE-C01-LC-018",
@@ -8635,7 +8691,7 @@
         "scripts/ci/constitution-ratchets.spec.mjs"
       ],
       "verificationKind": "ast_ci_gate",
-      "notes": "2. **Five-Way Automation Accounting (`LC-D7c`, `LC-D40a`) `[LC]`:** Every duty or operation is accounted into exactly one of five dispositions \u2014 `eliminated`, `"
+      "notes": "2. **Five-Way Automation Accounting (`LC-D7c`, `LC-D40a`) `[LC]`:** Every duty or operation is accounted into exactly one of five dispositions — `eliminated`, `"
     },
     {
       "ruleId": "RULE-C01-LC-033",
@@ -8719,7 +8775,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "### Live Post-`LC-D16` Owner Decisions (`LC-D17`\u2013`LC-D55`, `44` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`"
+      "notes": "### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D55`, `44` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`"
     },
     {
       "ruleId": "RULE-C02-LC-007",
@@ -8767,7 +8823,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "4. **`[LC]` Explicit amendment chain \u2014 Production redeploy timing (`D-266` \u2192 `D-321` \u2192 `D-341`):** `D-266` (2026-11-24) ordered redeploy now by the owner; `D-32"
+      "notes": "4. **`[LC]` Explicit amendment chain — Production redeploy timing (`D-266` → `D-321` → `D-341`):** `D-266` (2026-11-24) ordered redeploy now by the owner; `D-32"
     },
     {
       "ruleId": "RULE-C02-LC-011",
@@ -8790,7 +8846,7 @@
         "apps/server/src/core/config/server-runtime-deps-p303.spec.ts"
       ],
       "verificationKind": "unit_contract",
-      "notes": "5. **`[LC]` Explicit amendment chain \u2014 Review NIT blocking rule (`D-331` \u2192 `D-339`):** `D-331` withdrew `D-327` so every finding blocked merge, and `D-339` expl"
+      "notes": "5. **`[LC]` Explicit amendment chain — Review NIT blocking rule (`D-331` → `D-339`):** `D-331` withdrew `D-327` so every finding blocked merge, and `D-339` expl"
     },
     {
       "ruleId": "RULE-C04-LC-001",
@@ -8818,7 +8874,7 @@
         "scripts/ci/constitution-ratchets.spec.mjs"
       ],
       "verificationKind": "ast_ci_gate",
-      "notes": "Every material statement carries a truth class (\u00a7C01.6). `[LC]` marks rules governed by this Living Constitution. Delivery numbers preserve the exact revision t"
+      "notes": "Every material statement carries a truth class (§C01.6). `[LC]` marks rules governed by this Living Constitution. Delivery numbers preserve the exact revision t"
     },
     {
       "ruleId": "RULE-C06-LC-002",
@@ -8878,7 +8934,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "- **Eight draft user-visible promises (`LIB-01152` \u00a73):** (1) one business memory; (2) immediate useful outcome (60-second target remains a test hypothesis); (3"
+      "notes": "- **Eight draft user-visible promises (`LIB-01152` §3):** (1) one business memory; (2) immediate useful outcome (60-second target remains a test hypothesis); (3"
     },
     {
       "ruleId": "RULE-C06-LC-006",
@@ -8911,7 +8967,7 @@
         "scripts/ci/playwright-spec-census.spec.mjs"
       ],
       "verificationKind": "ast_ci_gate",
-      "notes": "- V1 completion requires all 12 customer/operator Playwright journeys (`apps/web/e2e/journeys/`, A through L) to pass on both mobile (`375\u00d7812`) and desktop (`1"
+      "notes": "- V1 completion requires all 12 customer/operator Playwright journeys (`apps/web/e2e/journeys/`, A through L) to pass on both mobile (`375×812`) and desktop (`1"
     },
     {
       "ruleId": "RULE-C06-LC-008",
@@ -9093,7 +9149,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "- `server` lane \u2192 **Antigravity** (`WIP limit: 6`); `web`, `docs`, `gate`, `both` \u2192 **Claude** (`WIP limit: 3`, owner asked to raise to 6). `[LC]` (`LIB-01144`,"
+      "notes": "- `server` lane → **Antigravity** (`WIP limit: 6`); `web`, `docs`, `gate`, `both` → **Claude** (`WIP limit: 3`, owner asked to raise to 6). `[LC]` (`LIB-01144`,"
     },
     {
       "ruleId": "RULE-C06-LC-021",
@@ -9121,7 +9177,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "- **M3 (Phase 6 three-business beta on core engines E1\u2013E4, E8, E10, E12; KEY Stage 2 Bounded):** `177` packets / `279.5` pts left (`2.3%` done), `2.2\u20135.5` build"
+      "notes": "- **M3 (Phase 6 three-business beta on core engines E1–E4, E8, E10, E12; KEY Stage 2 Bounded):** `177` packets / `279.5` pts left (`2.3%` done), `2.2–5.5` build"
     },
     {
       "ruleId": "RULE-C06-LC-023",
@@ -9133,7 +9189,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "- **M4 (Phase 7 governance & AI switched on for beta; E5, E6, E7, E9, E11; KEY Stages 3\u20134):** `186` packets / `334.5` pts left (`1%` done), `2.6\u20136.6` build wks "
+      "notes": "- **M4 (Phase 7 governance & AI switched on for beta; E5, E6, E7, E9, E11; KEY Stages 3–4):** `186` packets / `334.5` pts left (`1%` done), `2.6–6.6` build wks "
     },
     {
       "ruleId": "RULE-C06-LC-024",
@@ -9237,7 +9293,7 @@
       "productionFiles": [],
       "proofSpecFiles": [],
       "verificationKind": "non_code_ruling",
-      "notes": "### Store Ownership & Non-Instruction Boundary `[LC]` (`PROTOCOL.md` \u00a7\u00a71\u20135)"
+      "notes": "### Store Ownership & Non-Instruction Boundary `[LC]` (`PROTOCOL.md` §§1–5)"
     }
   ]
 }
