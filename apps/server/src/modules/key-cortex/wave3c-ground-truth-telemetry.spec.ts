@@ -126,4 +126,47 @@ describe('Wave 3C (G8 Second Half) — Ground-Truth Autonomy & Labeled Memory Pr
     expect(report.securityGatePassed).toBe(false);
     expect(report.score).toBe(0);
   });
+
+  it('6. SelfAssessmentService.generate consumes GroundTruthTelemetryService live for populated tenants while still abstaining on empty tenants', async () => {
+    const { SelfAssessmentService } = await import('./self-assessment.service');
+    const prisma = {
+      client: {
+        autonomyVerdict: { count: vi.fn().mockResolvedValue(10) },
+        aiMemory: { count: vi.fn().mockResolvedValue(12) },
+        knowledgeSource: { count: vi.fn().mockResolvedValue(1) },
+        cognitionMemory: {
+          findMany: vi.fn().mockResolvedValue([
+            { userResponse: 'accepted' },
+            { userResponse: 'accepted' },
+            { userResponse: 'accepted' },
+            { userResponse: 'accepted' },
+            { userResponse: 'rejected' },
+          ]),
+        },
+        keyActionProposal: { findMany: vi.fn().mockResolvedValue([]) },
+      },
+    };
+    const groundTruth = new GroundTruthTelemetryService(prisma as never);
+    const valueLearning = {
+      detectDrift: vi.fn().mockResolvedValue({ status: 'MEASURED', driftScore: 0.1, sampleSize: 10, conflicting: [{}] }),
+    };
+    const selfAssess = new SelfAssessmentService(prisma as never, valueLearning as never, groundTruth);
+
+    const report = await selfAssess.generate('biz_live_g8');
+    expect(report.autonomyConsistencyScore).toBe(0.8);
+    expect(report.metrics.autonomyConsistency.status).toBe('MEASURED');
+    expect(report.memoryRetrievalPrecisionScore).toBeGreaterThan(0.8);
+    expect(report.metrics.memoryRetrievalPrecision.status).toBe('MEASURED');
+
+    // Empty tenant still abstains with null + INSUFFICIENT_DATA
+    prisma.client.autonomyVerdict.count.mockResolvedValue(0);
+    prisma.client.aiMemory.count.mockResolvedValue(0);
+    prisma.client.cognitionMemory.findMany.mockResolvedValue([]);
+    valueLearning.detectDrift.mockResolvedValue({ status: 'INSUFFICIENT_DATA', driftScore: null, sampleSize: 0, conflicting: [] });
+    const empty = await selfAssess.generate('biz_empty_g8');
+    expect(empty.autonomyConsistencyScore).toBeNull();
+    expect(empty.memoryRetrievalPrecisionScore).toBeNull();
+    expect(empty.metrics.autonomyConsistency.status).toBe('INSUFFICIENT_DATA');
+    expect(empty.metrics.memoryRetrievalPrecision.status).toBe('INSUFFICIENT_DATA');
+  });
 });
