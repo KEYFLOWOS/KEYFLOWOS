@@ -16,6 +16,12 @@ import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperations
 import { sectionsForKey } from "./key-nav";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
 import { morphHubLabel, resolveGenomeMobileMorph, type GenomeMobileHubId } from "@keyflow/shared";
+import {
+  partitionNavItemsForAdaptiveShell,
+  partitionSectionsForAdaptiveShell,
+  prioritizeBottomBarHubsForAdaptiveShell,
+  useAdaptiveWorkspaceShell,
+} from "@/lib/adaptive-workspace-store";
 
 interface MobileBottomNavV2Props {
   pathname: string;
@@ -86,10 +92,28 @@ export function MobileBottomNavV2({
   const genomeMorph = useMemo(() => resolveGenomeMobileMorph(businessIndustry), [businessIndustry]);
   // W7-WEB-OPS-SCOPE (D-40): the launcher lists no Purchasing entry for a member the server refuses operations.
   const operationsAccess = useOperationsAccess();
-  const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
+  const baseOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
   const { enabled: keyEnabled } = useKeyEnabled();
-  const visibleBuildSections = sectionsForKey(sectionsForOperationsAccess(buildSectionsIn, operationsAccess), keyEnabled);
-  const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
+  const baseBuildSections = sectionsForKey(sectionsForOperationsAccess(buildSectionsIn, operationsAccess), keyEnabled);
+  const baseMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
+  const { plan: adaptivePlan, shellFocusActive } = useAdaptiveWorkspaceShell();
+
+  const { activeSections: visibleOperateSections, dormantItems: dormantOperateItems } = useMemo(
+    () => partitionSectionsForAdaptiveShell(baseOperateSections, adaptivePlan, shellFocusActive),
+    [baseOperateSections, adaptivePlan, shellFocusActive],
+  );
+  const { activeSections: visibleBuildSections, dormantItems: dormantBuildItems } = useMemo(
+    () => partitionSectionsForAdaptiveShell(baseBuildSections, adaptivePlan, shellFocusActive),
+    [baseBuildSections, adaptivePlan, shellFocusActive],
+  );
+  const { activeItems: visibleMoreNav, dormantItems: dormantMoreItems } = useMemo(
+    () => partitionNavItemsForAdaptiveShell(baseMoreNav, adaptivePlan, shellFocusActive),
+    [baseMoreNav, adaptivePlan, shellFocusActive],
+  );
+  const adaptiveBottomBarHubs = useMemo(
+    () => prioritizeBottomBarHubsForAdaptiveShell(bottomBarHubs, adaptivePlan, shellFocusActive),
+    [bottomBarHubs, adaptivePlan, shellFocusActive],
+  );
 
   // The module launcher still opens from its gesture and its shortcut (kf:open-module-launcher).
   useEffect(() => {
@@ -114,12 +138,36 @@ export function MobileBottomNavV2({
           }
         : null;
 
+    const allDormant = [...dormantOperateItems, ...dormantBuildItems, ...dormantMoreItems];
+    const dormantSection: ModuleLauncherSection | null =
+      allDormant.length > 0
+        ? {
+            id: "dormant-capacity",
+            label: `Dormant capacity (${allDormant.length})`,
+            items: allDormant.map((item) => ({
+              id: `dormant-${item.href}-${item.label}`,
+              label: item.label,
+              icon: item.icon,
+              href: item.href,
+              tone: "default" as const,
+            })),
+          }
+        : null;
+
     return [
       ...visibleOperateSections.map((s) => sectionToLauncher(s, "primary")),
       ...visibleBuildSections.map((s) => sectionToLauncher(s, "teal")),
       ...(more ? [more] : []),
+      ...(dormantSection ? [dormantSection] : []),
     ];
-  }, [visibleOperateSections, visibleBuildSections, visibleMoreNav]);
+  }, [
+    visibleOperateSections,
+    visibleBuildSections,
+    visibleMoreNav,
+    dormantOperateItems,
+    dormantBuildItems,
+    dormantMoreItems,
+  ]);
 
   const hubLink = (hub: HubNavItem) => {
     const Icon = hub.icon;
@@ -142,7 +190,7 @@ export function MobileBottomNavV2({
     );
   };
 
-  const [first, second] = bottomBarHubs;
+  const [first, second] = adaptiveBottomBarHubs;
 
   return (
     <>

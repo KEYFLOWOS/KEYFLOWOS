@@ -14,12 +14,18 @@ import {
   Shield,
   Sparkles,
   LogOut,
+  Layers,
 } from "lucide-react";
 import type { NavItem, NavSection } from "@/lib/nav-config";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
 import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperationsAccess } from "./operations-nav";
 import { sectionsForKey } from "./key-nav";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
+import {
+  partitionNavItemsForAdaptiveShell,
+  partitionSectionsForAdaptiveShell,
+  useAdaptiveWorkspaceShell,
+} from "@/lib/adaptive-workspace-store";
 
 interface MobileDrawerProps {
   mobileDrawerOpen: boolean;
@@ -162,12 +168,27 @@ export function MobileDrawer({
   signingOut = false,
 }: MobileDrawerProps) {
   const [moreExpanded, setMoreExpanded] = useState(false);
+  const [dormantExpanded, setDormantExpanded] = useState(false);
   // W7-WEB-OPS-SCOPE (D-40): no Purchasing entry for a member the server refuses operations; the cockpit stays (D-96).
   const operationsAccess = useOperationsAccess();
-  const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
+  const baseOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
   const { enabled: keyEnabled } = useKeyEnabled();
-  const visibleBuildSections = sectionsForKey(sectionsForOperationsAccess(buildSectionsIn, operationsAccess), keyEnabled);
-  const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
+  const baseBuildSections = sectionsForKey(sectionsForOperationsAccess(buildSectionsIn, operationsAccess), keyEnabled);
+  const baseMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
+
+  // D01: Self-adapting global shell focus — keeps dormant platform capacity tucked away until turned on.
+  const { plan: adaptivePlan, shellFocusActive } = useAdaptiveWorkspaceShell();
+  const { activeSections: visibleOperateSections, dormantItems: dormantOperateItems } =
+    partitionSectionsForAdaptiveShell(baseOperateSections, adaptivePlan, shellFocusActive);
+  const { activeSections: visibleBuildSections, dormantItems: dormantBuildItems } =
+    partitionSectionsForAdaptiveShell(baseBuildSections, adaptivePlan, shellFocusActive);
+  const { activeItems: visibleMoreNav, dormantItems: dormantMoreItems } =
+    partitionNavItemsForAdaptiveShell(baseMoreNav, adaptivePlan, shellFocusActive);
+  const dormantShellItems: NavItem[] = [
+    ...dormantOperateItems,
+    ...dormantBuildItems,
+    ...dormantMoreItems,
+  ];
 
   useEffect(() => {
     const handler = () => {
@@ -374,6 +395,52 @@ export function MobileDrawer({
                   </motion.div>
                 )}
               </AnimatePresence>
+            </div>
+          )}
+
+          {/* D01 — Dormant platform capacity tucked until expanded or customized */}
+          {shellFocusActive && dormantShellItems.length > 0 && (
+            <div className="mt-2 pt-2 border-t border-dashed border-border/60" data-testid="mobile-dormant-section">
+              <button
+                type="button"
+                data-testid="mobile-dormant-toggle"
+                onClick={() => setDormantExpanded((v) => !v)}
+                className="flex items-center gap-1.5 px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80 hover:text-foreground transition-colors w-full"
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Dormant capacity ({dormantShellItems.length})</span>
+                <ChevronDown
+                  className={cn(
+                    "w-3 h-3 ml-auto transition-transform",
+                    dormantExpanded && "rotate-180"
+                  )}
+                />
+              </button>
+              {dormantExpanded && (
+                <div className="flex flex-col gap-px mt-1" data-testid="mobile-dormant-list">
+                  {dormantShellItems.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={`mobile-dormant-${item.href}-${item.label}`}
+                        href={item.href}
+                        onClick={closeDrawer}
+                        className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-muted-foreground/75 hover:text-foreground hover:bg-muted/40 transition-colors"
+                      >
+                        <Icon className="w-[18px] h-[18px] flex-shrink-0" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                  <Link
+                    href="/app/workspace"
+                    onClick={closeDrawer}
+                    className="mt-1 px-2.5 py-2 text-[12px] font-medium text-primary hover:underline"
+                  >
+                    Customize active workspace →
+                  </Link>
+                </div>
+              )}
             </div>
           )}
 

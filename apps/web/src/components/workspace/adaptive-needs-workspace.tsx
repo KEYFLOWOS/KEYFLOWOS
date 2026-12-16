@@ -11,58 +11,54 @@ import {
   Check,
   SlidersHorizontal,
   Layers,
+  Activity,
+  AlertTriangle,
+  CalendarClock,
+  ClipboardCheck,
+  PackageCheck,
 } from "lucide-react";
 import {
   PACK_DEFAULT_NEEDS,
   listAvailableArchetypeSummaries,
   parseNeedsFromPlainEnglish,
-  resolveAdaptiveWorkspace,
   type OperationalNeedId,
 } from "@keyflow/shared";
 import { apiGet } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
+import {
+  useAdaptiveWorkspaceShell,
+  type PersistedAdaptiveWorkspacePrefs,
+} from "@/lib/adaptive-workspace-store";
 
-const STORAGE_KEY = "keyflow.adaptiveWorkspace.v1";
-
-interface PersistedWorkspacePrefs {
-  packId: string | null;
-  selectedNeeds: OperationalNeedId[];
-  plainEnglishNeeds: string;
+interface LiveOperationalPulse {
+  pendingApprovalsCount: number | null;
+  overdueInvoicesCount: number | null;
+  actionableBottlenecksCount: number | null;
+  rebookingSuggestionsCount: number | null;
+  inventoryAlertsCount: number | null;
 }
 
-function loadInitialPrefs(): PersistedWorkspacePrefs {
-  if (typeof window === "undefined") {
-    return { packId: null, selectedNeeds: [], plainEnglishNeeds: "" };
-  }
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { packId: null, selectedNeeds: [], plainEnglishNeeds: "" };
-    const parsed = JSON.parse(raw) as Partial<PersistedWorkspacePrefs>;
-    return {
-      packId: typeof parsed.packId === "string" ? parsed.packId : null,
-      selectedNeeds: Array.isArray(parsed.selectedNeeds) ? parsed.selectedNeeds : [],
-      plainEnglishNeeds: typeof parsed.plainEnglishNeeds === "string" ? parsed.plainEnglishNeeds : "",
-    };
-  } catch {
-    return { packId: null, selectedNeeds: [], plainEnglishNeeds: "" };
-  }
-}
-
-function persistPrefs(prefs: PersistedWorkspacePrefs) {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
-  } catch {
-    // Ignore storage quota errors in restricted browsers.
-  }
-}
+const EMPTY_PULSE: LiveOperationalPulse = {
+  pendingApprovalsCount: null,
+  overdueInvoicesCount: null,
+  actionableBottlenecksCount: null,
+  rebookingSuggestionsCount: null,
+  inventoryAlertsCount: null,
+};
 
 export function AdaptiveNeedsWorkspace() {
   const archetypes = useMemo(() => listAvailableArchetypeSummaries(), []);
-  const [prefs, setPrefs] = useState<PersistedWorkspacePrefs>(() => loadInitialPrefs());
+  const { prefs, plan, shellFocusActive, setPrefs, setShellFocusEnabled } = useAdaptiveWorkspaceShell();
   const [draftInput, setDraftInput] = useState<string>(prefs.plainEnglishNeeds);
   const [showDormant, setShowDormant] = useState(false);
+  const [pulse, setPulse] = useState<LiveOperationalPulse>(EMPTY_PULSE);
 
+  const activeNeedIds = useMemo(
+    () => new Set<OperationalNeedId>(plan.activeSteps.map((s) => s.id)),
+    [plan.activeSteps],
+  );
+
+  // Hydrate initial workspace profile from live business archetype/industry when user has not customized yet.
   useEffect(() => {
     const businessId = getStoredBusinessId();
     if (!businessId || prefs.packId || prefs.selectedNeeds.length > 0) return;
@@ -70,64 +66,144 @@ export function AdaptiveNeedsWorkspace() {
     void apiGet<{ archetype?: string | null; industry?: string | null }>(
       `/identity/businesses/${encodeURIComponent(businessId)}`,
       { signal: controller.signal },
-    ).then((res) => {
-      const biz = res?.data;
-      if (!biz || controller.signal.aborted) return;
-      if (biz.archetype && PACK_DEFAULT_NEEDS[biz.archetype]) {
-        const next: PersistedWorkspacePrefs = {
-          packId: biz.archetype,
-          selectedNeeds: [...PACK_DEFAULT_NEEDS[biz.archetype]],
-          plainEnglishNeeds: "",
-        };
-        setPrefs(next);
-        persistPrefs(next);
-      } else if (biz.industry) {
-        const inferred = parseNeedsFromPlainEnglish(biz.industry);
-        const next: PersistedWorkspacePrefs = {
-          packId: inferred.recommendedPackId,
-          selectedNeeds: [...inferred.inferredNeeds],
-          plainEnglishNeeds: biz.industry,
-        };
-        setPrefs(next);
-        setDraftInput(biz.industry);
-        persistPrefs(next);
-      }
-    }).catch(() => {
-      // Fail gracefully into interactive local needs intake when offline or unauthenticated.
-    });
+    )
+      .then((res) => {
+        const biz = res?.data;
+        if (!biz || controller.signal.aborted) return;
+        if (biz.archetype && PACK_DEFAULT_NEEDS[biz.archetype]) {
+          const next: PersistedAdaptiveWorkspacePrefs = {
+            packId: biz.archetype,
+            selectedNeeds: [...PACK_DEFAULT_NEEDS[biz.archetype]],
+            plainEnglishNeeds: "",
+            shellFocusEnabled: true,
+          };
+          setPrefs(next);
+        } else if (biz.industry) {
+          const inferred = parseNeedsFromPlainEnglish(biz.industry);
+          const next: PersistedAdaptiveWorkspacePrefs = {
+            packId: inferred.recommendedPackId,
+            selectedNeeds: [...inferred.inferredNeeds],
+            plainEnglishNeeds: biz.industry,
+            shellFocusEnabled: true,
+          };
+          setPrefs(next);
+          setDraftInput(biz.industry);
+        }
+      })
+      .catch(() => {
+        // Fail gracefully into interactive local needs intake when offline or unauthenticated.
+      });
     return () => controller.abort();
-  }, [prefs.packId, prefs.selectedNeeds.length]);
+  }, [prefs.packId, prefs.selectedNeeds.length, setPrefs]);
 
-  const plan = useMemo(
-    () =>
-      resolveAdaptiveWorkspace({
-        packId: prefs.packId,
-        selectedNeeds: prefs.selectedNeeds.length > 0 ? prefs.selectedNeeds : undefined,
-        plainEnglishNeeds: prefs.plainEnglishNeeds || undefined,
-      }),
-    [prefs],
-  );
+  // D01: Hydrate live inline operational pulse cards ONLY for active operational needs (zero fabricated numbers).
+  useEffect(() => {
+    const businessId = getStoredBusinessId();
+    if (!businessId) return;
+    const controller = new AbortController();
+    const bid = encodeURIComponent(businessId);
+    const wantsSweep =
+      activeNeedIds.has("daily_brief_sweep") ||
+      activeNeedIds.has("quotes_invoices") ||
+      activeNeedIds.has("client_inbox_outreach");
+    const wantsApprovals =
+      activeNeedIds.has("quotes_invoices") ||
+      activeNeedIds.has("supplier_orders") ||
+      activeNeedIds.has("daily_brief_sweep");
+    const wantsRecalls = activeNeedIds.has("appointments_recalls");
+    const wantsInventory = activeNeedIds.has("fefo_lot_inventory");
 
-  const applyPrefs = (next: PersistedWorkspacePrefs) => {
-    setPrefs(next);
-    persistPrefs(next);
-  };
+    const tasks: Array<Promise<void>> = [];
+
+    if (wantsSweep) {
+      tasks.push(
+        apiGet<{
+          summary?: {
+            overdueInvoicesCount?: number;
+            totalActionableBottlenecks?: number;
+            pendingApprovalsCount?: number;
+          };
+        }>(`/ai/businesses/${bid}/ai/evening-sweep`, { signal: controller.signal })
+          .then((res) => {
+            if (controller.signal.aborted || !res?.data?.summary) return;
+            const s = res.data.summary;
+            setPulse((prev) => ({
+              ...prev,
+              overdueInvoicesCount: typeof s.overdueInvoicesCount === "number" ? s.overdueInvoicesCount : prev.overdueInvoicesCount,
+              actionableBottlenecksCount:
+                typeof s.totalActionableBottlenecks === "number"
+                  ? s.totalActionableBottlenecks
+                  : prev.actionableBottlenecksCount,
+              pendingApprovalsCount:
+                prev.pendingApprovalsCount ??
+                (typeof s.pendingApprovalsCount === "number" ? s.pendingApprovalsCount : null),
+            }));
+          })
+          .catch(() => {}),
+      );
+    }
+
+    if (wantsApprovals) {
+      tasks.push(
+        apiGet<{ pending?: number }>(`/ai-approvals/businesses/${bid}/stats`, { signal: controller.signal })
+          .then((res) => {
+            if (controller.signal.aborted || typeof res?.data?.pending !== "number") return;
+            const pending = res.data.pending;
+            setPulse((prev) => ({ ...prev, pendingApprovalsCount: pending }));
+          })
+          .catch(() => {}),
+      );
+    }
+
+    if (wantsRecalls) {
+      tasks.push(
+        apiGet<unknown[]>(`/bookings/businesses/${bid}/optimizer/rebooking-suggestions`, {
+          signal: controller.signal,
+        })
+          .then((res) => {
+            if (controller.signal.aborted || !Array.isArray(res?.data)) return;
+            const count = res.data.length;
+            setPulse((prev) => ({ ...prev, rebookingSuggestionsCount: count }));
+          })
+          .catch(() => {}),
+      );
+    }
+
+    if (wantsInventory) {
+      tasks.push(
+        apiGet<unknown[]>(`/marketplace/businesses/${bid}/inventory/alerts`, {
+          signal: controller.signal,
+        })
+          .then((res) => {
+            if (controller.signal.aborted || !Array.isArray(res?.data)) return;
+            const count = res.data.length;
+            setPulse((prev) => ({ ...prev, inventoryAlertsCount: count }));
+          })
+          .catch(() => {}),
+      );
+    }
+
+    void Promise.all(tasks);
+    return () => controller.abort();
+  }, [activeNeedIds]);
 
   const handleAnalyzeNeeds = () => {
     const parsed = parseNeedsFromPlainEnglish(draftInput);
-    applyPrefs({
+    setPrefs({
       packId: parsed.recommendedPackId,
       selectedNeeds: [...parsed.inferredNeeds],
       plainEnglishNeeds: draftInput,
+      shellFocusEnabled: true,
     });
   };
 
   const handleSelectArchetype = (packId: string) => {
     const defaults = PACK_DEFAULT_NEEDS[packId] ?? [];
-    applyPrefs({
+    setPrefs({
       packId,
       selectedNeeds: [...defaults],
       plainEnglishNeeds: draftInput,
+      shellFocusEnabled: true,
     });
   };
 
@@ -139,11 +215,82 @@ export function AdaptiveNeedsWorkspace() {
     } else {
       current.add(needId);
     }
-    applyPrefs({
+    setPrefs({
       ...prefs,
       selectedNeeds: [...current],
+      shellFocusEnabled: true,
     });
   };
+
+  const livePulseCards = useMemo(() => {
+    const cards: Array<{
+      id: string;
+      needId: OperationalNeedId;
+      label: string;
+      value: number;
+      href: string;
+      Icon: typeof Activity;
+      tone: "alert" | "neutral";
+    }> = [];
+
+    if (
+      (activeNeedIds.has("daily_brief_sweep") || activeNeedIds.has("quotes_invoices")) &&
+      pulse.actionableBottlenecksCount !== null
+    ) {
+      cards.push({
+        id: "evening-sweep-bottlenecks",
+        needId: "daily_brief_sweep",
+        label: "Evening Sweep Bottlenecks",
+        value: pulse.actionableBottlenecksCount,
+        href: "/app/briefing",
+        Icon: AlertTriangle,
+        tone: pulse.actionableBottlenecksCount > 0 ? "alert" : "neutral",
+      });
+    }
+
+    if (
+      (activeNeedIds.has("quotes_invoices") ||
+        activeNeedIds.has("supplier_orders") ||
+        activeNeedIds.has("daily_brief_sweep")) &&
+      pulse.pendingApprovalsCount !== null
+    ) {
+      cards.push({
+        id: "pending-approvals",
+        needId: "quotes_invoices",
+        label: "Pending Approvals",
+        value: pulse.pendingApprovalsCount,
+        href: "/app/approvals",
+        Icon: ClipboardCheck,
+        tone: pulse.pendingApprovalsCount > 0 ? "alert" : "neutral",
+      });
+    }
+
+    if (activeNeedIds.has("appointments_recalls") && pulse.rebookingSuggestionsCount !== null) {
+      cards.push({
+        id: "due-recalls",
+        needId: "appointments_recalls",
+        label: "Due Recalls & Rebookings",
+        value: pulse.rebookingSuggestionsCount,
+        href: "/app/bookings",
+        Icon: CalendarClock,
+        tone: pulse.rebookingSuggestionsCount > 0 ? "alert" : "neutral",
+      });
+    }
+
+    if (activeNeedIds.has("fefo_lot_inventory") && pulse.inventoryAlertsCount !== null) {
+      cards.push({
+        id: "fefo-inventory-alerts",
+        needId: "fefo_lot_inventory",
+        label: "Stock & FEFO Alerts",
+        value: pulse.inventoryAlertsCount,
+        href: "/app/inventory",
+        Icon: PackageCheck,
+        tone: pulse.inventoryAlertsCount > 0 ? "alert" : "neutral",
+      });
+    }
+
+    return cards;
+  }, [activeNeedIds, pulse]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 md:p-6">
@@ -180,6 +327,22 @@ export function AdaptiveNeedsWorkspace() {
               <Layers className="h-3.5 w-3.5" />
               {plan.activeCount} active · {plan.dormantCount} dormant
             </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={shellFocusActive}
+              data-testid="shell-focus-toggle"
+              onClick={() => setShellFocusEnabled(!prefs.shellFocusEnabled)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
+                shellFocusActive
+                  ? "border-primary/50 bg-primary/10 text-primary"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+              }`}
+              title="Keep unused modules tucked into Dormant capacity across the global sidebar and mobile drawer"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              {shellFocusActive ? "Global Sidebar Adapted" : "Adapt Global Sidebar"}
+            </button>
           </div>
         </div>
       </header>
@@ -198,7 +361,7 @@ export function AdaptiveNeedsWorkspace() {
             type="text"
             value={draftInput}
             onChange={(e) => setDraftInput(e.target.value)}
-            placeholder="e.g. We fit hearing aids, send quotes, order ITE devices from suppliers, split bills with insurers, and remind clients every 6 months..."
+            placeholder="e.g. We fit hearing aids, send quotes, order custom devices from suppliers, split bills with insurers, and remind clients every 6 months..."
             className="flex-1 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
           />
           <button
@@ -234,6 +397,45 @@ export function AdaptiveNeedsWorkspace() {
           })}
         </div>
       </section>
+
+      {/* D01: Live Inline Operational Pulse (filtered strictly to active needs) */}
+      {livePulseCards.length > 0 && (
+        <section
+          aria-label="Live operational pulse"
+          data-testid="workspace-live-pulse"
+          className="space-y-3"
+        >
+          <div className="flex items-center gap-2 text-sm font-semibold">
+            <Activity className="h-4 w-4 text-primary" />
+            Live Operational Pulse (Active Needs Only)
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {livePulseCards.map((card) => {
+              const Icon = card.Icon;
+              return (
+                <Link
+                  key={card.id}
+                  href={card.href}
+                  data-testid={`pulse-card-${card.id}`}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card p-4 shadow-sm transition hover:border-primary/50"
+                >
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="text-xs text-muted-foreground truncate">{card.label}</div>
+                    <div
+                      className={`text-xl font-bold tabular-nums ${
+                        card.tone === "alert" ? "text-amber-600 dark:text-amber-400" : "text-foreground"
+                      }`}
+                    >
+                      {card.value}
+                    </div>
+                  </div>
+                  <Icon className="h-5 w-5 shrink-0 text-primary/80" />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Step 2: Clean End-to-End Active Flow */}
       <section className="space-y-3" aria-label="Active end-to-end workflows">
