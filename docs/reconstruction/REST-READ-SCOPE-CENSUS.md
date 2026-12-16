@@ -904,6 +904,16 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyCortexController.streamChat` | SSE | `/api/v1/cortex/chat/stream` | open | follow-up: `ai:read` (KEY cortex chat SSE stream; per-session ownership enforced via `check:ownSessionId`) |
 | `KeyCortexController.streamEvents` | SSE | `/api/v1/cortex/stream` | open | follow-up: `ai:read` (KEY cortex SSE event stream; authenticated caller scoped via `check:requestActorId`) |
 
+### `modules/key-cortex/self-model/key-genesis-cognition.controller.ts` (5)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `KeyGenesisCognitionController.diff` | GET | `/api/cognition/self-model/diff` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
+| `KeyGenesisCognitionController.getConstitution` | GET | `/api/cognition/constitution` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
+| `KeyGenesisCognitionController.getCurrent` | GET | `/api/cognition/self-model/current` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
+| `KeyGenesisCognitionController.getEpistemic` | GET | `/api/cognition/self-model/epistemic` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
+| `KeyGenesisCognitionController.getHistory` | GET | `/api/cognition/self-model/history` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
+
 ### `modules/keyflow-command/keyflow-command.controller.ts` (2)
 
 | route | verb | path | disposition | reason |

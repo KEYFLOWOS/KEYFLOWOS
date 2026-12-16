@@ -134,6 +134,9 @@ import { KeyCortexReflectionService } from './key-cortex-reflection.service';
 import { KeyCortexIntuitionService } from './key-cortex-intuition.service';
 import { KeyCortexMetacognitionService } from './key-cortex-metacognition.service';
 import { KeyCortexOperationalSelfModelService } from './key-cortex-operational-self-model.service';
+import { KeySelfModelDiscoveryService } from './self-model/key-self-model-discovery.service';
+import { KeySelfModelService } from './self-model/key-self-model.service';
+import { KeyGenesisCognitionController } from './self-model/key-genesis-cognition.controller';
 import { KeyCortexConsciousnessService } from './key-cortex-consciousness.service';
 import { KeyCortexMoodDetectionService } from './key-cortex-mood-detection.service';
 import { KeyCortexSuggestionService } from './key-cortex-suggestion.service';
@@ -310,6 +313,8 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeyCortexGoalsController,
     // Business knowledge upload + approval surface (P110, #134)
     KnowledgeIngestionController,
+    // KEY-GENESIS-001 (KG-02/KG-03): Persistent Bitemporal Self-Model & Constitutional Cognition API
+    KeyGenesisCognitionController,
   ],
 
   providers: [
@@ -342,6 +347,8 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeyCortexIntuitionService,
     KeyCortexMetacognitionService,
     KeyCortexOperationalSelfModelService,
+    KeySelfModelDiscoveryService,
+    KeySelfModelService,
     KeyCortexConsciousnessService,
     KeyCortexSuggestionService,
     KeyCortexGenomeContextService,
@@ -741,6 +748,8 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeyCortexSagaService,
     KeyCortexCompensationService,
     KeyCortexSagaExecutorService,
+    KeySelfModelDiscoveryService,
+    KeySelfModelService,
   ],
 })
 export class KeyCortexModule {}
