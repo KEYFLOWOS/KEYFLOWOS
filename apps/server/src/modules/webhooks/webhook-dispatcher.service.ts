@@ -450,7 +450,7 @@ export class WebhookDispatcherService implements OnModuleInit {
     const signature = createHmac('sha256', webhook.secret).update(body).digest('hex');
     const pinned = new PinnedDispatcher(target);
     let statusCode: number | null = null;
-    let errorMsg: string | null = null;
+    let errorMsg: string | null;
     try {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 10000);
