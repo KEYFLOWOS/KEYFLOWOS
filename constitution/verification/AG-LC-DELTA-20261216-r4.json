@@ -1,0 +1,66 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T02:14:00Z",
+ "repoMainCommit": "23851495b23ee9383d894429c059ec68ceda42b8",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/05 Code and Constitution Traceability/G0-independent-tree-proof-20261216T0206Z.md (DELTA-00058) and G0-independent-verification-result-20261216.json (DELTA-00059), with companion verify_g0_manifest.py (1_klfjk8EK79m3LTaUtrDfS1h8_ScBC3N, sha256 44d2b6cbcb2e701f485580f6647c898ae61e76d63fc6db58991619f9a247963d), into C08.24 / C08-r14. Independently reproduced verify_g0_manifest.py against G0-MANIFEST-23851495b-20261215.json (DELTA-00041, 1_AX1EDIN6-egP9_UWDYzNeI0ZP8lmxHO) and verified 9,146 recursive tree entries (7,878 blobs + 1,268 trees) and all 18 partition counts directly via GitHub API on tree 833478aa77b50992bc05ee483aaa5681fc4ece24.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00058",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/05 Code and Constitution Traceability/G0-independent-tree-proof-20261216T0206Z.md",
+   "driveId": "1H610QpB_k8Y7UUxxWRTTTNO0Oc0p6_k7",
+   "format": "md",
+   "sha256": "2d426ce9ba01ce772a83c57525bf58a5ae4b2fc2ed92cd53c57ff7fe599b3dda",
+   "bytes": 4882,
+   "sections": [
+    "C08.24"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r14",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "23851495b23ee9383d894429c059ec68ceda42b8",
+    "expectedTreeSha1": "833478aa77b50992bc05ee483aaa5681fc4ece24",
+    "reconstructedTreeSha1": "833478aa77b50992bc05ee483aaa5681fc4ece24",
+    "githubRecursiveTreeTruncated": false,
+    "githubRecursiveEntries": 9146,
+    "blobsMatched": 7878,
+    "treesMatched": 1268,
+    "negativeControlsPassed": 5,
+    "metadataSizeAuthenticatedByTree": false,
+    "companionScriptDriveId": "1_klfjk8EK79m3LTaUtrDfS1h8_ScBC3N",
+    "companionScriptSha256": "44d2b6cbcb2e701f485580f6647c898ae61e76d63fc6db58991619f9a247963d",
+    "openDiscrepancies": [
+     "Git tree reconstruction authenticates path/mode/blob-SHA1 identity only; downloaded blob bytes, semantic content review, runtime journeys, and product closure remain unmeasured",
+     "Document references r130 (lean 455) and WORK-LEDGER/NEXT from 619d61ed; live atlas-coordination is at lean 459 (A243-A245) with 22 non-Dependabot open PRs (#310, #655-#665, #667-#676)"
+    ],
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00059",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/05 Code and Constitution Traceability/G0-independent-verification-result-20261216.json",
+   "driveId": "1M5BMCEVKbGec2tbmSDQURyvwhq7d3ieZ",
+   "format": "json",
+   "sha256": "cf48ef18eebbd210cf468514ca036dc916a9756d69dfaaf945c09a427b672cb0",
+   "bytes": 1570,
+   "sections": [
+    "C08.24"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r14",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "manifestDriveId": "1_AX1EDIN6-egP9_UWDYzNeI0ZP8lmxHO",
+    "manifestSha256": "52890a0c6e14569c8c43a328ea7a03cece53e30d9259bacebdd87d9d997a0331",
+    "executedScriptOutputMatch": true,
+    "all18PartitionCountsMatchGithubApi": true,
+    "confirmed": true
+   }
+  }
+ ]
+}
