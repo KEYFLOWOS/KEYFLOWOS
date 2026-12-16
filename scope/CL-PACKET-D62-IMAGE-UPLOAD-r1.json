@@ -37,8 +37,8 @@
   "heic": "Yes, convert them in the browser",
   "variantPhotos": "Not now",
   "oldImages": "Yes, delete the old file when a photo is replaced or the product deleted",
-  "deleteWhen": "On permanent delete: archived or trashed products keep their photo until emptied from Trash",
+  "deleteWhen": "Only on replace (or when the user removes the photo): a trashed or archived product keeps its photo so it can be restored. Corrects the earlier 'on permanent delete' answer, which had no trigger (products cannot be permanently deleted: trash.controller.ts:114-117, :854-856 at 23851495b).",
   "pre1": "Yes: fixing file serving for /objects/* (logos and avatars) is a prerequisite step before image upload is built"
  },
- "next": "packet r3 folds in deleteWhen and pre1, then a delta review"
+ "next": "packet r4 folds in the corrected deleteWhen and the r2 review minor, then a delta review"
 }
