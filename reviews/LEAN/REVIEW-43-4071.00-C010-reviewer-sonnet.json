@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C010",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4071.00-L077c1.json",
+  "sha256": "531b7dfde3f68a34be66af56d9bda902ac8c0526e0719806734f66bcf7dca96b"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-4071.00-L077r2.json",
+  "sha256": "d559c0f0ac08bd09fa38e9b421515840102e755b849bb571cb9bd270013bc3c8"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-43-4071.00-L077r2.json) and the c1 (LEAN-43-4071.00-L077c1.json) match the manifest, and the manifest sha256 is 3c7d2750...7651; the original's sha256 equals the payload named by CL-LEAN-20261212-A092-r1.json, the only and latest-timestamp ledger entry naming this id as leanCertified (own walk of ledgers/*.json; git grep of origin/atlas-coordination ledgers finds no superseding entry, only CL-ADMIT entries beside it where listed). Own script (corr-C010/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 5 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (6: 5 LC-D62c, 1 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path, counts equal the manifest; reason 'LC-D62c wording correction (owner 2026-12-15) and LC-D61' names exactly the rules used. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag; flag :221-222, hiddenModule/legacy :223-225), or says 'no More entry there'. Modules stated under the condition, each checked with git show 23851495b2:apps/web/src/lib/nav-config.ts for a dormantFlag: Capture (:329); Asset library (:397); Data Inbox (:328); Contracts (:374); Projects (:338); Content operations (Content :360); Campaigns (:355); none names Referrals, Governance and risks, Keystore or the Website pages builder. No module is stated as having no More entry. No self-contradiction: where a module is excepted the sentence says so after the condition, and the pin-based cites are unchanged. LC-D61: ', a product image' removed from the 'v1 keeps uploaded files on a few records, among them ...' list (productGaps[3]); see the special item 2 finding (not in the D61 scope file, a genuine claim). Searched by regex every string of the c1 outside revision (product image, product photo, product-detail-panel, image upload, imageUrl, upload...image, picture; and More, reachable, NAV-B-HIDE, until NAV, sidebar, dormant): no product-image upload claim remains (the only 'product image' strings are the two D61 notes that say it is left out) and no unconditional More claim outside the corrected fragments (remaining hits are 'reachable pages', 'dormant' CustomsTab/feature-gate, calendar filter-sidebar.tsx, none a More claim; 43-3051.00's Capacity sentence is the judged exception). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK /home/user/work/lean-L077/LEAN-43-4071.00-L077c1.json; lane_check: LANE_OK; corrector's diffcheck.py (C010 copy, reviewed against the C009 copy: diffcheck additions weaken nothing, see findings on 37-1012.00/39-3092.00/39-5091.00/43-4071.00): DIFFCHECK_OK. fix.py one-line change (drop a hand entry whose new equals old) removes only no-op entries and cannot alter text.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "At the dossier's own pin the nav entries named under the condition carry no dormantFlag (the NAV-B-HIDE comment, 'until then they stay reachable under More', is at nav-config.ts:82), so the pin-time unconditional statement was true there; the corrected sentence states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit and does not contradict the pin cites kept.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "SPECIAL ITEM 2. 43-4071.00 is not in scope/CL-CORRECTION-D61-PRODUCT-IMAGE-r1.json (grep of the file: absent; it is in the D62 scope file). The original sentence (productGaps[3].product) read 'v1 keeps uploaded files on a few records, among them the expense receipt (cite), a payment's evidence (cite), a product image, the business logo (cite), a member's avatar (cite) and KEY chat attachments (cite)'. That is a real product-image upload claim: it lists a product image as a file v1 keeps by upload, and at 23851495b2 and at every D61 pin a local image file is refused (use-products.ts:384-387, LOCAL_IMAGE_REFUSAL) and the product image is an https link only (isHttpsImageLink, :388-391), so the claim is false. The detector missed it only because the cites between 'uploaded files' and 'a product image' exceed its 120-character window (my own regex run on the original returns no match), so the correction is right and within owner decision D61; it should be added to the D61 scope file as a coordinator follow-up (the scope omission is not a defect of the c1). The correction deletes only ', a product image' (no word added), reason names both rules, lane_check LANE_OK.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "diffcheck.py addition (3) in this file's rule path (a sentence naming 'upload' and 'product image' beyond the detector's reach: product image removed, nothing added, only {a, an, product, image, images} deleted) can only delete those words and cannot add a claim; it weakens nothing.",
+   "fix": "none"
+  }
+ ]
+}

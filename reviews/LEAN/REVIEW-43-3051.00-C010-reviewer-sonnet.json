@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C010",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3051.00-L090c1.json",
+  "sha256": "28ee01cfc0868ab81bf1f5bdcd4fbf2e8720f59d65f849b3648e26a0b6aa3935"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-3051.00-L090r2.json",
+  "sha256": "0f394db60021510d59b3b980fbb7bd57d45bcaba037831b66226b0dfb587eb95"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-43-3051.00-L090r2.json) and the c1 (LEAN-43-3051.00-L090c1.json) match the manifest, and the manifest sha256 is 3c7d2750...7651; the original's sha256 equals the payload named by CL-LEAN-20261212-A105-r1.json, the only and latest-timestamp ledger entry naming this id as leanCertified (own walk of ledgers/*.json; git grep of origin/atlas-coordination ledgers finds no superseding entry, only CL-ADMIT entries beside it where listed). Own script (corr-C010/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 5 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (5: 5 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path, counts equal the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag; flag :221-222, hiddenModule/legacy :223-225), or says 'no More entry there'. Modules stated under the condition, each checked with git show 23851495b2:apps/web/src/lib/nav-config.ts for a dormantFlag: Payroll (:248); Time tracking (:341); none names Referrals, Governance and risks, Keystore or the Website pages builder. No module is stated as having no More entry. The one sentence kept unchanged (Capacity under More) is judged in the findings. No self-contradiction: where a module is excepted the sentence says so after the condition, and the pin-based cites are unchanged. Searched by regex every string of the c1 outside revision (product image, product photo, product-detail-panel, image upload, imageUrl, upload...image, picture; and More, reachable, NAV-B-HIDE, until NAV, sidebar, dormant): no product-image upload claim remains (the only 'product image' strings are the two D61 notes that say it is left out) and no unconditional More claim outside the corrected fragments (remaining hits are 'reachable pages', 'dormant' CustomsTab/feature-gate, calendar filter-sidebar.tsx, none a More claim; 43-3051.00's Capacity sentence is the judged exception). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK /home/user/work/lean-L090/LEAN-43-3051.00-L090c1.json; lane_check: LANE_OK; corrector's diffcheck.py (C010 copy, reviewed against the C009 copy: diffcheck additions weaken nothing, see findings on 37-1012.00/39-3092.00/39-5091.00/43-4071.00): DIFFCHECK_OK. fix.py one-line change (drop a hand entry whose new equals old) removes only no-op entries and cannot alter text.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "At the dossier's own pin the nav entries named under the condition carry no dormantFlag (the NAV-B-HIDE comment, 'until then they stay reachable under More', is at nav-config.ts:82), so the pin-time unconditional statement was true there; the corrected sentence states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit and does not contradict the pin cites kept.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "SPECIAL ITEM 1. The retained sentence (roleAccess[3].why: 'the Capacity list of staff weekly hours, rates and utilization ..., shown under More to an operations reader (nav-config.ts:287, 533-539)') is exactly true at 23851495b2 and at the pin a34a5d716d. Source: Capacity is not a nav entry; it is the default first tab (TABS and useState('capacity'), apps/web/src/app/app/settings/ai/page.tsx:48-52, 189) of the page /app/settings/ai, which is the Settings-hub entry { label: 'KEY AI', href: '/app/settings/ai', module: 'operations' } with NO dormantFlag and NO hiddenModule (nav-config.ts:291 at 23851495b2; :287 at the pin). More draws the hub sections as well as the other sections: menuSectionsFor returns hubSections (operateSections filtered by hubsForSells and canOpenModule) and moreSections (nav-config.ts:532-545); use-app-layout.ts:232-239 applies isItemHiddenByDormantFlag, which returns false at once for an item with no dormantFlag; desktop-sidebar.tsx:394-421 renders drawerSurface 'operate' (heading 'More') with visibleOperateSections and then the build sections, and mobile-bottom-nav-v2.tsx:118 puts the same sections in the launcher. So at 23851495b2 Capacity (via More > Settings > KEY AI) appears ALWAYS for every business (hubsForSells only drops the Schedule hub) and for every member except one whose operations module level is a known 'none' (canOpenModule, nav-config.ts:448-453; the operations-nav filter hides only /app/procurement, module-access.ts:64-95), which the words 'to an operations reader' state. It is therefore not a deferred module and carries no dormant flag; fix.py's rewrite to the flag condition would have been false, and keeping it unchanged is right. The c1 shows no change at that path (replay: 5 real edits, none at roleAccess[3]).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Optional precision only: the More entry is labelled 'KEY AI' (Settings section) and Capacity is its first tab; the sentence names the list, not the entry. Not false, so not a hold.",
+   "fix": "optional"
+  }
+ ]
+}

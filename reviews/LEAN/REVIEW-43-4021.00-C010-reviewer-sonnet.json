@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C010",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4021.00-L118c1.json",
+  "sha256": "43b50adf9cd01bd34437382f4b3845db18f19348bd619dc4492e01aabebe6684"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-4021.00-L118r2.json",
+  "sha256": "a299f595318697c6f10cf469e7d67a82175913c4aee5a7ede82b5a7d02e47f27"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-43-4021.00-L118r2.json) and the c1 (LEAN-43-4021.00-L118c1.json) match the manifest, and the manifest sha256 is 3c7d2750...7651; the original's sha256 equals the payload named by CL-LEAN-20261212-A133-r1.json, the only and latest-timestamp ledger entry naming this id as leanCertified (own walk of ledgers/*.json; git grep of origin/atlas-coordination ledgers finds no superseding entry, only CL-ADMIT entries beside it where listed). Own script (corr-C010/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 4 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (4: 4 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path, counts equal the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag; flag :221-222, hiddenModule/legacy :223-225), or says 'no More entry there'. Modules stated under the condition, each checked with git show 23851495b2:apps/web/src/lib/nav-config.ts for a dormantFlag: Helpdesk (Support :203); Projects (:338); Campaigns (:355); Content operations (Content :360); KEY inbox (Inbox :324); none names Referrals, Governance and risks, Keystore or the Website pages builder. Modules stated as having no More entry, verified by git grep at 23851495b2 over nav-config.ts, components/layout and hooks: message intake inbox (module 'inbox', v1-modules.ts:201-209, route /app/inbox). No self-contradiction: where a module is excepted the sentence says so after the condition, and the pin-based cites are unchanged. Searched by regex every string of the c1 outside revision (product image, product photo, product-detail-panel, image upload, imageUrl, upload...image, picture; and More, reachable, NAV-B-HIDE, until NAV, sidebar, dormant): no product-image upload claim remains (the only 'product image' strings are the two D61 notes that say it is left out) and no unconditional More claim outside the corrected fragments (remaining hits are 'reachable pages', 'dormant' CustomsTab/feature-gate, calendar filter-sidebar.tsx, none a More claim; 43-3051.00's Capacity sentence is the judged exception). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK /home/user/work/lean-L118/LEAN-43-4021.00-L118c1.json; lane_check: LANE_OK; corrector's diffcheck.py (C010 copy, reviewed against the C009 copy: diffcheck additions weaken nothing, see findings on 37-1012.00/39-3092.00/39-5091.00/43-4071.00): DIFFCHECK_OK. fix.py one-line change (drop a hand entry whose new equals old) removes only no-op entries and cannot alter text.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "At the dossier's own pin the nav entries named under the condition carry no dormantFlag (the NAV-B-HIDE comment, 'until then they stay reachable under More', is at nav-config.ts:82), so the pin-time unconditional statement was true there; the corrected sentence states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit and does not contradict the pin cites kept.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The message intake inbox (module 'inbox', route /app/inbox) has no nav-config.ts entry; the More 'Inbox' (nav-config.ts:324, /app/key-inbox) is the KEY inbox, a separate module, and the c1 names the KEY inbox under the condition and only the intake inbox as having no More entry; /app/inbox is reached from in-page links (cockpit-key-panel.tsx:267, contact-detail-header.tsx:89), not More, so 'no More entry' is true.",
+   "fix": "none"
+  }
+ ]
+}
