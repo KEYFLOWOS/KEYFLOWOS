@@ -1,10 +1,13 @@
-import { Body, Controller, Inject, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Optional, Param, Post, ServiceUnavailableException, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service';
+import { GenesisCognitiveRouterService } from '../../core/deterministic/genesis-cognitive-router.service';
+import { GenesisMissionOrchestratorService } from '../../core/deterministic/genesis-mission-orchestrator.service';
 import {
   DeliveryQuoteDto,
+  EvaluateMechanismDto,
   EvaluatePolicyDto,
   ForecastDemandEoqDto,
   ParseFinancialDocumentDto,
@@ -15,7 +18,8 @@ import {
 
 /**
  * Step 2 Runtime Wiring — Live Tenant-Isolated & Module-Scope Governed HTTP Surface
- * for CCA Deterministic Engines (E01–E08). Zero LLM calls.
+ * for CCA Deterministic Engines (E01–E08) and KEY GENESIS Mission / Mechanism Routing.
+ * Zero LLM calls.
  * Lives under `modules/deterministic/` so Release 0 decorator-to-tool derivation
  * proves 1:1 parity between REST routes (`revenue:read`) and KEY tools.
  */
@@ -25,6 +29,12 @@ export class DeterministicController {
   constructor(
     @Inject(DeterministicRuntimeService)
     private readonly runtime: DeterministicRuntimeService,
+    @Optional()
+    @Inject(GenesisCognitiveRouterService)
+    private readonly cognitiveRouter?: GenesisCognitiveRouterService,
+    @Optional()
+    @Inject(GenesisMissionOrchestratorService)
+    private readonly missionOrchestrator?: GenesisMissionOrchestratorService,
   ) {}
 
   @Post('businesses/:businessId/simulate/cashflow-runway')
@@ -180,6 +190,48 @@ export class DeterministicController {
       zeroAi: true,
       machine: dto.machine,
       result,
+    };
+  }
+
+  @Get('businesses/:businessId/genesis/missions/:missionId')
+  @RequireModuleScope('revenue', 'read')
+  async getGenesisMission(
+    @Param('businessId') businessId: string,
+    @Param('missionId') missionId: string,
+  ) {
+    if (!this.missionOrchestrator) {
+      throw new ServiceUnavailableException('Genesis mission orchestrator is not available');
+    }
+    const mission = await this.missionOrchestrator.getMission(businessId, missionId);
+    return {
+      businessId,
+      engine: 'E01+E02',
+      zeroAi: true,
+      mission,
+    };
+  }
+
+  @Post('businesses/:businessId/genesis/evaluate-mechanism')
+  @RequireModuleScope('revenue', 'read')
+  async evaluateGenesisMechanism(
+    @Param('businessId') businessId: string,
+    @Body() dto: EvaluateMechanismDto,
+  ) {
+    if (!this.cognitiveRouter) {
+      throw new ServiceUnavailableException('Genesis cognitive router is not available');
+    }
+    const execution = await this.cognitiveRouter.execute({
+      operationId: dto.operationId,
+      deterministicSolve: async () => ({
+        resolved: true,
+        value: { operationId: dto.operationId, mode: 'deterministic_check' },
+      }),
+    });
+    return {
+      businessId,
+      engine: 'E03',
+      zeroAi: true,
+      receipt: execution.receipt,
     };
   }
 }

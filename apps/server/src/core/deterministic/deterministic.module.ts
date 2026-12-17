@@ -3,6 +3,8 @@ import { assertMcpPermitted } from '@keyflow/shared';
 import { DeterministicRuntimeService } from './phase-b-runtime.service';
 import { ComputeSidecarClient } from './compute-sidecar.client';
 import { DurableOutboxService } from './durable-outbox.service';
+import { GenesisCognitiveRouterService } from './genesis-cognitive-router.service';
+import { GenesisMissionOrchestratorService } from './genesis-mission-orchestrator.service';
 import { DeterministicController } from '../../modules/deterministic/deterministic.controller';
 
 @Global()
@@ -18,8 +20,16 @@ import { DeterministicController } from '../../modules/deterministic/determinist
       useFactory: () => new ComputeSidecarClient(),
     },
     DurableOutboxService,
+    GenesisCognitiveRouterService,
+    GenesisMissionOrchestratorService,
   ],
-  exports: [DeterministicRuntimeService, ComputeSidecarClient, DurableOutboxService],
+  exports: [
+    DeterministicRuntimeService,
+    ComputeSidecarClient,
+    DurableOutboxService,
+    GenesisCognitiveRouterService,
+    GenesisMissionOrchestratorService,
+  ],
 })
 export class DeterministicModule implements OnModuleInit {
   onModuleInit(): void {
