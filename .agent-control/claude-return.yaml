@@ -1,7 +1,7 @@
 packet_id: KF-ATLAS-E1-NON-PHI-GUARD
 source_main: a7173e78df4bc7f432794a13b848f70a90fb0c4b
 source_head: ebd714f5ac1aef6d2dc2848ed52dde68e45dbf0e
-implementation_branch: pkt/ATLAS-E1-NON-PHI-GUARD
+implementation_branch: impl/atlas-e1-non-phi-guard
 pr_number: 701
 state: RETURNED
 health: GREEN
