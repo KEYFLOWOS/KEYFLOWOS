@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D17",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2051.01-L198c2.json",
+  "sha256": "b65ee895eea5adc73e5cdfef3eca6f32c2744933531b75a5b8a2d65c4a10cad9"
+ },
+ "originalPayload": {
+  "file": "LEAN-15-2051.01-L198c1.json",
+  "sha256": "d050f80ab841ad39179947fa683827786e9e9c9428cc7b9c2cbb00931c7cd8ef"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original LEAN-15-2051.01-L198c1.json sha256 d050f80ab841 equals the file in /home/user/work/current and the chunk list; revision.prior equals its own revision; batch and authorSession unchanged. Own script (D17/review/scripts/rv.py, cd.py, sw.py, sw2.py): leaf walk apart from revision gives exactly the listed changes (old and new replay exact, none unlisted, none listed-unchanged); all statuses unchanged. Chunk rows ['approvals.0.product', 'productGaps.15.product'] all rewritten; sweep changes ['productGaps.0.product', 'productGaps.5.product', 'productGaps.8.product', 'productGaps.14.product'] each tagged (sweep) and true. reason names 'LC-D63 item (3)' and the r2 scope path; each rule 'LC-D63 item (3) <letter>'. Facts read with git show at d37089a71f: plans.ts Free warehouses 1 at :358-360 (comment 358-359, value 360), Flow 3 :408, KEY -1 :456, products :344/:398 not cited; documents.service.ts:491-498 and 514-524 (approver identity required, approvedBy/approvedAt); business-assets.service.ts:71-80 and :153-166; asset-registry-panel.tsx:220-237 ('Upcoming expirations'); v1-modules.ts:850-857 (flow_hubs, /app/temporal-flow, defer); book/[slug]/page.tsx:1501-1504 and 1529-1532; policy-editor.tsx:201-203. Searched all non-revision text for not who / who approved / remind / expiring / no warehouse / paid plan / plans.ts:357/405/453 / Free 0 / FAQ / polic / /book / clinical text / stops / guard: no item-3 false fact remains outside timing notes and other-dossier quotes; no sentence says clinical text can be typed into a contact note, tag or custom field, so no Non-PHI qualifier is needed; no Asset Registry sentence claims a reminder is sent. lean_check LEAN_OK, lane_check LANE_OK (r2 view tools)."
+}
