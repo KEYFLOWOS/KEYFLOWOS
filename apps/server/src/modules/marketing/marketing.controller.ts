@@ -24,6 +24,15 @@ import {
   UpsertTriggerRuleDto,
   VerifyMarketingEnvelopeDto,
 } from './dto/viral-growth.dto';
+import {
+  DraftGbpReplyDto,
+  FetchGbpReviewsDto,
+  PlanShortVideoRenderDto,
+  RunResearchSurveillanceDto,
+} from './dto/b08-operations.dto';
+import { buildApprovalGatedGbpReply, fetchGbpLocationReviews } from './google-business-profile-ops';
+import { buildBoundedShortVideoRenderJob } from './short-video-render-bridge';
+import { runResearchSurveillanceMission } from './research-surveillance-mission';
 import type { MarketingAutonomyEnvelopeSettings } from '@keyflow/shared';
 
 @HiddenModuleWrites('marketing', 'content')
@@ -217,5 +226,67 @@ export class MarketingController {
   @RequireModuleScope('content', 'read')
   async getViralTelemetryOverview(@Param('businessId') businessId: string) {
     return this.conversionLoop.getViralTelemetryOverview(businessId);
+  }
+
+  // --- B08: Google Business Profile Ops, Bounded Short-Video Bridge & Research Surveillance ---
+
+  @Post('gbp/reviews/fetch')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  async fetchGbpReviews(
+    @Param('businessId') _businessId: string,
+    @Body() body: FetchGbpReviewsDto,
+  ) {
+    return fetchGbpLocationReviews({
+      accessToken: body.accessToken,
+      accountResource: body.accountResource,
+      locationResource: body.locationResource,
+    });
+  }
+
+  @Post('gbp/reviews/draft-reply')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'write')
+  async draftGbpReviewReply(
+    @Param('businessId') _businessId: string,
+    @Body() body: DraftGbpReplyDto,
+  ) {
+    return buildApprovalGatedGbpReply({
+      businessName: body.businessName,
+      contactChannelHint: body.contactChannelHint,
+      review: body.review,
+      complianceMode: body.complianceMode ?? 'STANDARD',
+    });
+  }
+
+  @Post('media/short-video/plan')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'write')
+  async planShortVideoRender(
+    @Param('businessId') businessId: string,
+    @Body() body: PlanShortVideoRenderDto,
+  ) {
+    return buildBoundedShortVideoRenderJob({
+      businessId,
+      assetId: body.assetId,
+      aspectRatio: body.aspectRatio,
+      durationSec: body.durationSec,
+      headlineOverlay: body.headlineOverlay,
+      sourceMediaUrl: body.sourceMediaUrl,
+      complianceMode: body.complianceMode ?? 'STANDARD',
+    });
+  }
+
+  @Post('research/surveillance/run')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  async runMarketSurveillance(
+    @Param('businessId') businessId: string,
+    @Body() body: RunResearchSurveillanceDto,
+  ) {
+    return runResearchSurveillanceMission({
+      businessId,
+      observations: body.observations,
+    });
   }
 }

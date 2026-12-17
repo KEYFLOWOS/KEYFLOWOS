@@ -79,14 +79,17 @@ export interface ToolWithMetadata
 export interface ReviewedReadCitation {
   tool: string;
   handlerFile: string;
-  handlerLine: number;
+  handlerSymbol?: string;
+  handlerLine?: number;
   reason: string;
 }
 
 export interface ReviewedMoneyGuardCitation {
   tool: string;
   guardFile: string;
-  guardLine: number;
+  guardSymbol?: string;
+  guardPattern?: string;
+  guardLine?: number;
   reason: string;
 }
 
@@ -207,6 +210,96 @@ function extractSwitchCaseBody(
     endIdx += 1;
   }
   return lines.slice(startIdx, endIdx).join('\n');
+}
+
+function isCommentOnlyLine(line: string): boolean {
+  const trimmed = line.trim();
+  return (
+    trimmed.length === 0 ||
+    trimmed.startsWith('//') ||
+    trimmed.startsWith('/*') ||
+    trimmed.startsWith('*')
+  );
+}
+
+function resolveReadHandlerLine(
+  lines: readonly string[],
+  citation: ReviewedReadCitation,
+): { lineNumber?: number; error?: string } {
+  if (typeof citation.handlerSymbol === 'string' && citation.handlerSymbol.trim().length > 0) {
+    const matches: number[] = [];
+    for (let i = 0; i < lines.length; i += 1) {
+      if (!isCommentOnlyLine(lines[i]) && lines[i].includes(citation.handlerSymbol)) {
+        matches.push(i + 1);
+      }
+    }
+    if (matches.length === 0) {
+      return { error: `symbol ${JSON.stringify(citation.handlerSymbol)} not found in ${citation.handlerFile}` };
+    }
+    if (matches.length > 1) {
+      return {
+        error: `symbol ${JSON.stringify(citation.handlerSymbol)} matched ${matches.length} ambiguous lines in ${citation.handlerFile}`,
+      };
+    }
+    return { lineNumber: matches[0] };
+  }
+  if (
+    typeof citation.handlerLine !== 'number' ||
+    !Number.isInteger(citation.handlerLine) ||
+    citation.handlerLine < 1 ||
+    citation.handlerLine > lines.length
+  ) {
+    return {
+      error: `reviewed-READ handler line ${String(citation.handlerLine)} out of range for ${citation.handlerFile}`,
+    };
+  }
+  return { lineNumber: citation.handlerLine };
+}
+
+function resolveMoneyGuardLine(
+  lines: readonly string[],
+  guard: ReviewedMoneyGuardCitation,
+): { lineNumber?: number; error?: string } {
+  if (typeof guard.guardSymbol === 'string' && guard.guardSymbol.trim().length > 0) {
+    const symbolMatches: number[] = [];
+    for (let i = 0; i < lines.length; i += 1) {
+      if (!isCommentOnlyLine(lines[i]) && lines[i].includes(guard.guardSymbol)) {
+        symbolMatches.push(i + 1);
+      }
+    }
+    if (symbolMatches.length === 0) {
+      return { error: `method symbol ${JSON.stringify(guard.guardSymbol)} not found in ${guard.guardFile}` };
+    }
+    if (symbolMatches.length > 1) {
+      return {
+        error: `method symbol ${JSON.stringify(guard.guardSymbol)} matched ${symbolMatches.length} ambiguous lines in ${guard.guardFile}`,
+      };
+    }
+    const startIdx = symbolMatches[0] - 1;
+    const endIdx = Math.min(lines.length, startIdx + 160);
+    const pattern = guard.guardPattern?.trim();
+    for (let i = startIdx; i < endIdx; i += 1) {
+      if (isCommentOnlyLine(lines[i])) continue;
+      const trimmed = lines[i].trim();
+      if ((!pattern || trimmed.includes(pattern)) && GUARD_LINE_RE.test(trimmed)) {
+        return { lineNumber: i + 1 };
+      }
+    }
+    return {
+      error: `no live idempotency guard${pattern ? ` matching ${JSON.stringify(pattern)}` : ''} found within ${guard.guardSymbol} in ${guard.guardFile}`,
+    };
+  }
+  if (
+    typeof guard.guardLine !== 'number' ||
+    !Number.isInteger(guard.guardLine) ||
+    guard.guardLine < 1 ||
+    guard.guardLine > lines.length
+  ) {
+    return {
+      error: `money guard line ${String(guard.guardLine)} out of range for ${guard.guardFile}`,
+    };
+  }
+  return { lineNumber: guard.guardLine };
 }
 
 export interface ValidateMetadataOptions {
@@ -344,24 +437,21 @@ export function validateToolEffectMetadata(
           problems.push(
             `${tool.name}: Rule 3 violation — money guard file not found (${JSON.stringify(guard.guardFile)})`,
           );
-        } else if (
-          !Number.isInteger(guard.guardLine) ||
-          guard.guardLine < 1 ||
-          guard.guardLine > lines.length
-        ) {
-          problems.push(
-            `${tool.name}: Rule 3 violation — money guard line ${guard.guardLine} out of range for ${guard.guardFile}`,
-          );
         } else {
-          const lineText = lines[guard.guardLine - 1].trim();
-          if (
-            lineText.length === 0 ||
-            lineText.startsWith('//') ||
-            !GUARD_LINE_RE.test(lineText)
-          ) {
-            problems.push(
-              `${tool.name}: Rule 3 violation — cited line ${guard.guardFile}:${guard.guardLine} does not contain an idempotency guard (${JSON.stringify(lineText)})`,
-            );
+          const resolved = resolveMoneyGuardLine(lines, guard);
+          if (resolved.error || !resolved.lineNumber) {
+            problems.push(`${tool.name}: Rule 3 violation — ${resolved.error}`);
+          } else {
+            const lineText = lines[resolved.lineNumber - 1].trim();
+            if (
+              lineText.length === 0 ||
+              lineText.startsWith('//') ||
+              !GUARD_LINE_RE.test(lineText)
+            ) {
+              problems.push(
+                `${tool.name}: Rule 3 violation — cited line ${guard.guardFile}:${resolved.lineNumber} does not contain an idempotency guard (${JSON.stringify(lineText)})`,
+              );
+            }
           }
         }
       }
@@ -387,27 +477,24 @@ export function validateToolEffectMetadata(
           problems.push(
             `${tool.name}: Rule 4 violation — reviewed-READ handler file not found (${JSON.stringify(citation.handlerFile)})`,
           );
-        } else if (
-          !Number.isInteger(citation.handlerLine) ||
-          citation.handlerLine < 1 ||
-          citation.handlerLine > lines.length
-        ) {
-          problems.push(
-            `${tool.name}: Rule 4 violation — reviewed-READ handler line ${citation.handlerLine} out of range for ${citation.handlerFile}`,
-          );
         } else {
-          const citedLine = lines[citation.handlerLine - 1];
-          if (!citedLine.includes(`case '${tool.name}':`)) {
-            problems.push(
-              `${tool.name}: Rule 4 violation — cited line ${citation.handlerFile}:${citation.handlerLine} does not open case '${tool.name}':`,
-            );
+          const resolved = resolveReadHandlerLine(lines, citation);
+          if (resolved.error || !resolved.lineNumber) {
+            problems.push(`${tool.name}: Rule 4 violation — ${resolved.error}`);
           } else {
-            const body = extractSwitchCaseBody(lines, citation.handlerLine);
-            const match = body.match(HANDLER_MUTATION_OR_EXTERNAL_RE);
-            if (match) {
+            const citedLine = lines[resolved.lineNumber - 1];
+            if (!citedLine.includes(`case '${tool.name}':`)) {
               problems.push(
-                `${tool.name}: Rule 4 violation — reviewed-READ handler contains write/send/provider call (${match[0]})`,
+                `${tool.name}: Rule 4 violation — cited line ${citation.handlerFile}:${resolved.lineNumber} does not open case '${tool.name}':`,
               );
+            } else {
+              const body = extractSwitchCaseBody(lines, resolved.lineNumber);
+              const match = body.match(HANDLER_MUTATION_OR_EXTERNAL_RE);
+              if (match) {
+                problems.push(
+                  `${tool.name}: Rule 4 violation — reviewed-READ handler contains write/send/provider call (${match[0]})`,
+                );
+              }
             }
           }
         }
@@ -473,7 +560,7 @@ describe('RR-TOOL-EFFECT-METADATA: FLOW_TOOLS effect metadata census and consist
     expect(problems, `\n${problems.join('\n')}\n`).toEqual([]);
   });
 
-  it('DoD RED: registry exports REVIEWED_NON_READ_FAMILY_READ_TOOLS and REVIEWED_NATURAL_MONEY_GUARDS tables', () => {
+  it('DoD RED: registry exports REVIEWED_NON_READ_FAMILY_READ_TOOLS and REVIEWED_NATURAL_MONEY_GUARDS tables with symbol anchors', () => {
     const { reviewedReads, reviewedMoneyGuards } = readRegistryTables();
     expect(Array.isArray(reviewedReads)).toBe(true);
     expect(Array.isArray(reviewedMoneyGuards)).toBe(true);
@@ -481,15 +568,19 @@ describe('RR-TOOL-EFFECT-METADATA: FLOW_TOOLS effect metadata census and consist
     for (const entry of reviewedReads ?? []) {
       const lines = lookup(entry.handlerFile);
       expect(lines, `${entry.tool}: ${entry.handlerFile}`).not.toBeNull();
-      expect(lines?.[entry.handlerLine - 1], entry.tool).toContain(
+      const resolved = resolveReadHandlerLine(lines ?? [], entry);
+      expect(resolved.error, entry.tool).toBeUndefined();
+      expect(lines?.[(resolved.lineNumber ?? 0) - 1], entry.tool).toContain(
         `case '${entry.tool}':`,
       );
     }
     for (const guard of reviewedMoneyGuards ?? []) {
       const lines = lookup(guard.guardFile);
       expect(lines, `${guard.tool}: ${guard.guardFile}`).not.toBeNull();
+      const resolved = resolveMoneyGuardLine(lines ?? [], guard);
+      expect(resolved.error, guard.tool).toBeUndefined();
       expect(
-        lines?.[guard.guardLine - 1]?.trim().length ?? 0,
+        lines?.[(resolved.lineNumber ?? 0) - 1]?.trim().length ?? 0,
         guard.tool,
       ).toBeGreaterThan(0);
     }
@@ -822,5 +913,96 @@ describe('RR-TOOL-EFFECT-METADATA: FLOW_TOOLS effect metadata census and consist
       },
     );
     expect(problems).toEqual([]);
+  });
+
+  it('symbol anchors: survive arbitrary line shifts while failing closed on missing, ambiguous, or comment-only symbols', () => {
+    const readTool = makeFixture({ name: 'sym_read', family: 'crud', effectClass: 'READ' });
+    const moneyTool = makeFixture({
+      name: 'sym_money',
+      family: 'execute',
+      effectClass: 'MONEY',
+      idempotency: 'NATURAL',
+      reversibility: 'COMPENSABLE',
+      changedEntities: ['invoice'],
+    });
+
+    const shiftedSources = new Map<string, readonly string[]>([
+      [
+        'fake/orch.ts',
+        [
+          '// 50 new lines inserted above handler without breaking symbol anchor',
+          "      case 'sym_read': {",
+          '        return await this.prisma.client.contact.findMany({ where: { businessId } });',
+          '      }',
+        ],
+      ],
+      [
+        'fake/pay.ts',
+        [
+          '// shifted lines above method',
+          '  private async markPaidSafe() {',
+          "    if (existing.status === 'PAID') return existing;",
+          '  }',
+        ],
+      ],
+    ]);
+
+    const ok = validateToolEffectMetadata(
+      [readTool, moneyTool],
+      [
+        {
+          tool: 'sym_read',
+          handlerFile: 'fake/orch.ts',
+          handlerSymbol: "case 'sym_read':",
+          reason: 'pure read query',
+        },
+      ],
+      [
+        {
+          tool: 'sym_money',
+          guardFile: 'fake/pay.ts',
+          guardSymbol: 'private async markPaidSafe(',
+          guardPattern: "existing.status === 'PAID'",
+          reason: 'idempotent early return',
+        },
+      ],
+      shiftedSources,
+    );
+    expect(ok).toEqual([]);
+
+    // Negative control: ambiguous duplicate handlerSymbol must fail closed
+    const ambiguous = validateToolEffectMetadata(
+      [readTool],
+      [
+        {
+          tool: 'sym_read',
+          handlerFile: 'fake/dup.ts',
+          handlerSymbol: "case 'sym_read':",
+          reason: 'ambiguous duplicate',
+        },
+      ],
+      [],
+      new Map([['fake/dup.ts', ["case 'sym_read': {", "case 'sym_read': {"]]]),
+    );
+    expect(ambiguous).toHaveLength(1);
+    expect(ambiguous[0]).toContain('ambiguous');
+
+    // Negative control: guardPattern appearing only in a comment must fail closed
+    const commentOnlyGuard = validateToolEffectMetadata(
+      [moneyTool],
+      [],
+      [
+        {
+          tool: 'sym_money',
+          guardFile: 'fake/comment.ts',
+          guardSymbol: 'async pay()',
+          guardPattern: "existing.status === 'PAID'",
+          reason: 'commented out guard',
+        },
+      ],
+      new Map([['fake/comment.ts', ['async pay() {', "  // if (existing.status === 'PAID') return;", '}']]]),
+    );
+    expect(commentOnlyGuard).toHaveLength(1);
+    expect(commentOnlyGuard[0]).toContain('Rule 3');
   });
 });
