@@ -1,0 +1,270 @@
+{
+  "schema": "keyflowos.genesis.mission-state.v1",
+  "missionId": "KEY-GENESIS-001",
+  "title": "KEY GENESIS — Persistent Computational Self-Cognition and Governed Evolution",
+  "priority": "FOUNDATIONAL_ARCHITECTURE",
+  "scope": ["KEY", "KEYFLOWOS"],
+  "auditAnchorCommit": "23851495b",
+  "createdAtUtc": "2026-12-15T23:45:00Z",
+  "updatedAtUtc": "2026-12-15T23:46:00Z",
+  "coordination": {
+    "controlRoomIssue": 273,
+    "ledgerPath": "architecture/genesis/MISSION-STATE.json",
+    "stagingHubProject": "osbfsyetfhlgxebyjsly",
+    "modelNeutralHandoffFields": [
+      "packetId",
+      "actorId",
+      "expectedRevision",
+      "fencingToken",
+      "sourceSha",
+      "proofCommands",
+      "independentReviewReceipt",
+      "blockedConditions"
+    ]
+  },
+  "forbiddenBoundaryPaths": [
+    ".github/workflows/",
+    "architecture/os/OS.md",
+    "packages/shared/src/constitution.ts",
+    "scripts/deploy.sh",
+    "scripts/deploy-by-key.sh"
+  ],
+  "prohibitedShortcuts": [
+    "DOCUMENTATION_ALONE_IS_NOT_IMPLEMENTATION",
+    "MERGED_PR_IS_NOT_RUNTIME_PROOF",
+    "MOCKED_INTEGRATION_IS_NOT_LIVE_PROOF",
+    "SELF_REPORTED_SUCCESS_IS_NOT_INDEPENDENT_VERIFICATION",
+    "LLM_REASONING_DOES_NOT_REPLACE_DETERMINISTIC_ENFORCEMENT"
+  ],
+  "initialMilestone": {
+    "id": "KEY-GENESIS-MILESTONE-001",
+    "description": "Complete, reproducible isolated improvement cycle: discover deliberate deficiency -> locate code & constitutional clause -> deterministic-first LLM necessity gate -> propose/implement/test in isolated worktree -> submit draft corrective PR -> ingest independent review receipt -> update persistent bitemporal self-model.",
+    "status": "PENDING",
+    "requiredPackets": ["KG-01", "KG-02", "KG-03", "KG-04", "KG-05", "KG-06", "KG-07", "KG-08"],
+    "proofBundleSha256": null,
+    "independentReviewReceipt": null
+  },
+  "packets": [
+    {
+      "packetId": "KG-01",
+      "title": "Mission Registry, Coordination Anchor & 12-Domain Research Register",
+      "state": "IMPLEMENTING",
+      "health": "GREEN",
+      "ownerLane": "antigravity-server-lane",
+      "revision": 1,
+      "fencingToken": 1,
+      "dependsOn": [],
+      "researchIds": [
+        "RD-016",
+        "RD-017",
+        "RD-018",
+        "RD-019",
+        "RD-020",
+        "RD-021",
+        "RD-022",
+        "RD-023",
+        "RD-024",
+        "RD-025",
+        "RD-026",
+        "RD-027"
+      ],
+      "constitutionalAlignment": ["LC-D42", "LC-D40a", "ARCH-GRAPH-03", "EXECUTION_CONTROL_STANDARD"],
+      "writeScope": [
+        "architecture/genesis/",
+        "architecture/rd-atlas/source-register.json",
+        "scripts/agent-memory/tests/genesis-mission-state.spec.mjs"
+      ],
+      "acceptanceCriteria": [
+        "node --test scripts/agent-memory/tests/genesis-mission-state.spec.mjs passes with negative controls",
+        "node --test scripts/ci/rd-atlas-integrity.spec.mjs passes with RD-001..RD-027",
+        "node --test scripts/ci/script-specs-in-ci.spec.mjs passes",
+        "architecture/genesis/system-graph-baseline.json matches live compile-system-graph.mjs output"
+      ],
+      "proofEvidence": [],
+      "independentReviewReceipt": null,
+      "blockers": []
+    },
+    {
+      "packetId": "KG-02",
+      "title": "Persistent Versioned Bitemporal Self-Model & Auto-Discovery Engine",
+      "state": "CHARACTERIZING",
+      "health": "GREEN",
+      "ownerLane": "antigravity-server-lane",
+      "revision": 1,
+      "fencingToken": 1,
+      "dependsOn": ["KG-01"],
+      "researchIds": ["RD-018", "RD-019", "RD-022", "RD-023", "RD-025", "RD-026"],
+      "constitutionalAlignment": ["D-129", "D-141", "EG-011", "EG-024", "ARCH-DAG-02"],
+      "writeScope": [
+        "packages/shared/src/self-model/",
+        "packages/shared/src/index.ts",
+        "packages/db/prisma/schema.prisma",
+        "packages/db/prisma/migrations/",
+        "apps/server/src/modules/key-cortex/self-model/",
+        "apps/server/src/modules/key-cortex/key-cortex.module.ts",
+        "apps/server/src/modules/key-cortex/key-cortex.controller.ts"
+      ],
+      "acceptanceCriteria": [
+        "Pure deterministic @keyflow/shared self-model contracts with zero external/LLM imports",
+        "Live Postgres 16 bitemporal HISTORICAL/CURRENT/PROPOSED snapshot persistence & diff proof",
+        "4-valued epistemic claims (TRUE|FALSE|UNKNOWN|CONFLICT) fail closed on contradictions",
+        "D-141 honest unavailable reporting when any facet source fails",
+        "RLS tenant coverage and ARCH-DAG-02 acyclic module graph pass"
+      ],
+      "proofEvidence": [],
+      "independentReviewReceipt": null,
+      "blockers": []
+    },
+    {
+      "packetId": "KG-03",
+      "title": "Constitutional-to-Runtime Evidence Binding & Formal Invariant #7",
+      "state": "CHARACTERIZING",
+      "health": "GREEN",
+      "ownerLane": "antigravity-server-lane",
+      "revision": 1,
+      "fencingToken": 1,
+      "dependsOn": ["KG-02"],
+      "researchIds": ["RD-016", "RD-024"],
+      "constitutionalAlignment": ["LC-D42", "CONSTITUTION-529", "E10-FORMAL"],
+      "writeScope": [
+        "packages/shared/src/self-model/constitutional-binder.ts",
+        "apps/server/src/modules/key-cortex/self-model/constitutional-runtime-binder.service.ts",
+        "architecture/formal/crown-jewel-invariants.smt2",
+        "architecture/formal/verify_invariants.py"
+      ],
+      "acceptanceCriteria": [
+        "Maps all 529 clauses across STATIC_CODE, CI_PROOF, DEPLOYED_SHA, and RUNTIME_PROBE tiers",
+        "Stale SHA receipts marked STALE/DRIFTED, never VERIFIED",
+        "Z3 formal invariant #7 (Privilege Non-Escalation & Independent-Review Monotonicity) proves UNSAT with passing mutation negative control"
+      ],
+      "proofEvidence": [],
+      "independentReviewReceipt": null,
+      "blockers": []
+    },
+    {
+      "packetId": "KG-04",
+      "title": "Deterministic-First Cognitive Router & Governed LLM Escalation",
+      "state": "CHARACTERIZING",
+      "health": "GREEN",
+      "ownerLane": "antigravity-server-lane",
+      "revision": 1,
+      "fencingToken": 1,
+      "dependsOn": ["KG-02"],
+      "researchIds": ["RD-016", "RD-021"],
+      "constitutionalAlignment": ["LC-D40a", "MECH:M01-M12", "LC-D56"],
+      "writeScope": [
+        "apps/server/src/modules/ai/llm-mechanism-registry.ts",
+        "apps/server/src/modules/key-cortex/self-model/cognitive-mechanism-router.service.ts"
+      ],
+      "acceptanceCriteria": [
+        "DETERMINISTIC_ONLY genesis operations unconditionally rejected at ModelGatewayService",
+        "DETERMINISTIC_FIRST_LLM_FALLBACK executes deterministic pass first and logs MechanismSelectionReceipt",
+        "Mission LLM token/spend ceilings fail closed before any external call",
+        "direct-provider-census.spec.ts and llm-cost-coverage.spec.ts pass"
+      ],
+      "proofEvidence": [],
+      "independentReviewReceipt": null,
+      "blockers": ["Wait for PR #655 (u05-r1/deterministic-first-model-auth) to merge before editing llm-mechanism-registry.ts"]
+    },
+    {
+      "packetId": "KG-05",
+      "title": "Durable Mission Decomposition, Fencing & Crash-Recovery Orchestrator",
+      "state": "CHARACTERIZING",
+      "health": "GREEN",
+      "ownerLane": "antigravity-server-lane",
+      "revision": 1,
+      "fencingToken": 1,
+      "dependsOn": ["KG-02", "KG-03"],
+      "researchIds": ["RD-017", "RD-020", "RD-021"],
+      "constitutionalAlignment": ["E01", "E02", "E09", "D-380"],
+      "writeScope": [
+        "packages/shared/src/self-model/mission-machine.ts",
+        "packages/db/prisma/schema.prisma",
+        "packages/db/prisma/migrations/",
+        "apps/server/src/modules/key-cortex/genesis/"
+      ],
+      "acceptanceCriteria": [
+        "E01 mission state machine blocks illegal state skips (e.g. IMPLEMENTING -> MERGED)",
+        "Live Postgres 16 concurrency test proves single-winner lease claim and stale fencingToken rejection",
+        "Crash-resume recovers from step checkpoint without re-running committed steps",
+        "D-380 settingsHash tamper halts execution fail-closed"
+      ],
+      "proofEvidence": [],
+      "independentReviewReceipt": null,
+      "blockers": []
+    },
+    {
+      "packetId": "KG-06",
+      "title": "Isolated Git Worktree Evolution Sandbox & Independent Review Gate",
+      "state": "CHARACTERIZING",
+      "health": "GREEN",
+      "ownerLane": "antigravity-server-lane",
+      "revision": 1,
+      "fencingToken": 1,
+      "dependsOn": ["KG-03", "KG-05"],
+      "researchIds": ["RD-024", "RD-027"],
+      "constitutionalAlignment": ["LC-D59", "D-403", "FORBIDDEN_BOUNDARY_GUARD"],
+      "writeScope": [
+        "packages/shared/src/self-model/review-verifier.ts",
+        "scripts/genesis/run-evolution-sandbox.mjs",
+        "scripts/agent-memory/tests/genesis-evolution-sandbox.spec.mjs"
+      ],
+      "acceptanceCriteria": [
+        "Executes real pre-fix RED -> patch -> real tsc/vitest/negative-control GREEN inside ephemeral git worktree",
+        "Aborts fail-closed on forbidden boundary paths or test-weakening diffs",
+        "IndependentReviewVerifier rejects self-review (reviewerId === authorId) and mismatched commit SHAs",
+        "Emits keyflowos.genesis.evolution-receipt.v1 JSON"
+      ],
+      "proofEvidence": [],
+      "independentReviewReceipt": null,
+      "blockers": []
+    },
+    {
+      "packetId": "KG-07",
+      "title": "Live Cognition Centre UI (/admin/cognition)",
+      "state": "CHARACTERIZING",
+      "health": "GREEN",
+      "ownerLane": "antigravity-server-lane",
+      "revision": 1,
+      "fencingToken": 1,
+      "dependsOn": ["KG-02", "KG-03", "KG-05"],
+      "researchIds": ["RD-019", "RD-022", "RD-023"],
+      "constitutionalAlignment": ["D-141", "NO_FABRICATED_SCREENS", "OVERLAY_LAYER_GUARD"],
+      "writeScope": [
+        "apps/web/src/app/admin/cognition/",
+        "apps/web/src/app/admin/layout.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Renders live 8-dimension self-model, bitemporal diff, 529-clause matrix, uncertainty ledger, and missions",
+        "Displays explicit unavailable badges on partial failure (never fabricated healthy defaults)",
+        "Passes web lint, typecheck, Vitest component tests, and next build"
+      ],
+      "proofEvidence": [],
+      "independentReviewReceipt": null,
+      "blockers": []
+    },
+    {
+      "packetId": "KG-08",
+      "title": "Initial Milestone Reproducible End-to-End Proof (KEY-GENESIS-MILESTONE-001)",
+      "state": "CHARACTERIZING",
+      "health": "GREEN",
+      "ownerLane": "antigravity-server-lane",
+      "revision": 1,
+      "fencingToken": 1,
+      "dependsOn": ["KG-04", "KG-05", "KG-06", "KG-07"],
+      "researchIds": ["RD-017", "RD-018", "RD-024", "RD-026", "RD-027"],
+      "constitutionalAlignment": ["KEY-GENESIS-MILESTONE-001", "LC-D42", "LC-D40a"],
+      "writeScope": [
+        "scripts/genesis/milestone-001-proof.mjs",
+        "apps/server/test/genesis-milestone-001.integration.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Injects deliberate deficiency in isolated worktree -> discovers via self-model -> routes via deterministic-first gate -> proves RED -> applies fix -> proves GREEN -> generates draft corrective PR artifact -> rejects promotion without independent review -> records verified outcome after valid independent review receipt",
+        "Live Postgres 16 integration proof passes with zero skipped assertions"
+      ],
+      "proofEvidence": [],
+      "independentReviewReceipt": null,
+      "blockers": []
+    }
+  ]
+}

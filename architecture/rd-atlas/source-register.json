@@ -303,6 +303,210 @@
       "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
       "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-016",
+      "citation": "Ashby (1956), An Introduction to Cybernetics; Beer (1972), Brain of the Firm (VSM)",
+      "sources": [
+        {
+          "label": "Ashby Cybernetics (1956)",
+          "url": "https://doi.org/10.5962/bhl.title.5851"
+        }
+      ],
+      "evidenceSummary": "Law of Requisite Variety and Viable System Model S1-S5 separation prevent operational loops from mutating constitutional policy",
+      "proposedTransfer": "KEY-GENESIS S1-S5 boundary enforcement separating runtime modules from S5 constitutional registry",
+      "engineIds": ["E03", "E09"],
+      "reviewDepth": "Bibliographic record/principles consolidated",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-017",
+      "citation": "Kephart & Chess (2003), The Vision of Autonomic Computing (MAPE-K)",
+      "sources": [
+        {
+          "label": "IEEE Computer 36(1)",
+          "url": "https://doi.org/10.1109/MC.2003.1160055"
+        }
+      ],
+      "evidenceSummary": "Monitor-Analyze-Plan-Execute loop over shared Knowledge base enables governed self-configuration and self-healing",
+      "proposedTransfer": "KEY-GENESIS closed cognitive loop over persistent KeySelfModelSnapshot and fenced E02 mission sagas",
+      "engineIds": ["E01", "E02", "E09"],
+      "reviewDepth": "Article principles inspected; milestone loop pending KG-08",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-018",
+      "citation": "Maes (1987), Concepts and Experiments in Computational Reflection",
+      "sources": [
+        {
+          "label": "OOPSLA 1987",
+          "url": "https://doi.org/10.1145/38765.38821"
+        }
+      ],
+      "evidenceSummary": "Causally connected self-representation keeps meta-model synchronized with base-level system structure and behavior",
+      "proposedTransfer": "Deterministic auto-discovery self-model bound to AST module graph, capability contracts, and deployed commit SHA",
+      "engineIds": ["E07", "E10"],
+      "reviewDepth": "Abstract/principles inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-019",
+      "citation": "Kounev, Kephart, Milenkoski & Zhu (2017), Self-Aware Computing Systems (LRA-M)",
+      "sources": [
+        {
+          "label": "Springer Self-Aware Computing Systems",
+          "url": "https://doi.org/10.1007/978-3-319-47474-8"
+        }
+      ],
+      "evidenceSummary": "Learn-Reason-Act over explicit multi-faceted models with honest uncertainty and degradation reporting",
+      "proposedTransfer": "8-dimension KeySelfModelService (structural, spatial, temporal, functional, operational, constitutional, causal, metacognitive) with D-141 unavailable reporting",
+      "engineIds": ["E07", "E09"],
+      "reviewDepth": "Framework architecture inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-020",
+      "citation": "Kleppmann (2016), How to Do Distributed Locking (Monotonic Fencing Tokens)",
+      "sources": [
+        {
+          "label": "Designing Data-Intensive Applications / Distributed Locking",
+          "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html"
+        }
+      ],
+      "evidenceSummary": "Monotonic fencing tokens prevent split-brain writes from paused or stale workers after lease expiry",
+      "proposedTransfer": "E02 KeyGenesisMissionLease fencing tokens and expectedRevision guards across multi-agent coordination",
+      "engineIds": ["E02"],
+      "reviewDepth": "Technical design inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-021",
+      "citation": "Hellerstein, Diao, Parekh & Tilbury (2004), Feedback Control of Computing Systems",
+      "sources": [
+        {
+          "label": "Wiley-IEEE Press",
+          "url": "https://doi.org/10.1002/047166880X"
+        }
+      ],
+      "evidenceSummary": "Bounded-gain feedback, hysteresis, and saturation limits prevent oscillation and runaway resource consumption",
+      "proposedTransfer": "E09 CircuitBreakerRegistry, SRE burn-rate gating, and hard token/iteration/spend repair ceilings",
+      "engineIds": ["E09"],
+      "reviewDepth": "Control-loop principles inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-022",
+      "citation": "Snodgrass (1999), Developing Time-Oriented Database Applications in SQL (Bitemporal Data)",
+      "sources": [
+        {
+          "label": "Morgan Kaufmann / Bitemporal SQL",
+          "url": "https://www2.cs.arizona.edu/~rts/tdbbook.pdf"
+        }
+      ],
+      "evidenceSummary": "Orthogonal valid-time and transaction-time axes preserve auditable history without erasing prior beliefs",
+      "proposedTransfer": "Bitemporal KeySelfModelSnapshot (validFrom, validTo, recordedAt, HISTORICAL|CURRENT|PROPOSED) in PostgreSQL",
+      "engineIds": ["E07"],
+      "reviewDepth": "Data model specification inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-023",
+      "citation": "Belnap (1977), A Useful Four-Valued Logic (TRUE, FALSE, UNKNOWN, CONFLICT)",
+      "sources": [
+        {
+          "label": "Modern Uses of Multiple-Valued Logic",
+          "url": "https://doi.org/10.1007/978-94-010-1161-7_2"
+        }
+      ],
+      "evidenceSummary": "Four-valued epistemic lattice represents incomplete knowledge and contradictory evidence without logical explosion",
+      "proposedTransfer": "Typed KeyEpistemicClaim ledger blocking autonomous promotion whenever unresolved CONFLICT exists",
+      "engineIds": ["E03", "E07"],
+      "reviewDepth": "Formal lattice semantics inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-024",
+      "citation": "De Moura & Bjorner (2008), Z3: An Efficient SMT Solver",
+      "sources": [
+        {
+          "label": "TACAS 2008",
+          "url": "https://doi.org/10.1007/978-3-540-78800-3_24"
+        }
+      ],
+      "evidenceSummary": "Automated SMT proving verifies safety invariants exhaustively with counterexample generation on mutations",
+      "proposedTransfer": "E10 crown-jewel-invariants.smt2 invariant #7 proving Privilege Non-Escalation and Independent-Review Monotonicity",
+      "engineIds": ["E10"],
+      "reviewDepth": "Solver already active in architecture/formal/",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-025",
+      "citation": "Nelson & Narens (1990), Metamemory: A Theoretical Framework; Brier (1950), Verification of Forecasts",
+      "sources": [
+        {
+          "label": "Brier Score (1950)",
+          "url": "https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2"
+        }
+      ],
+      "evidenceSummary": "Meta-level monitoring and control calibrated via proper scoring rules (Brier/ECE) detect overconfidence drift",
+      "proposedTransfer": "Deterministic Brier/ECE calibration in KeyCortexMetacognitionService triggering automatic autonomy damping",
+      "engineIds": ["E05", "E09"],
+      "reviewDepth": "Scoring equations inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-026",
+      "citation": "Pearl (2009), Causality: Models, Reasoning, and Inference",
+      "sources": [
+        {
+          "label": "Cambridge University Press",
+          "url": "https://doi.org/10.1017/CBO9780511803161"
+        }
+      ],
+      "evidenceSummary": "Structural causal DAGs and counterfactual controls distinguish genuine intervention lift from confounding drift",
+      "proposedTransfer": "E07 blast-radius causal graph combined with counterfactual placebo controls in ShadowReplayOptimizerService",
+      "engineIds": ["E05", "E07"],
+      "reviewDepth": "Causal DAG principles inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-027",
+      "citation": "DeMillo, Lipton & Sayward (1978), Hints on Test Data Selection (Mutation Analysis)",
+      "sources": [
+        {
+          "label": "IEEE Computer 11(4)",
+          "url": "https://doi.org/10.1109/C-M.1978.218136"
+        }
+      ],
+      "evidenceSummary": "Mutation negative controls prove test suites reject faulty code and catch weakened assertions",
+      "proposedTransfer": "Isolated git worktree evolution harness with mandatory pre-fix RED, post-fix GREEN, and test-weakening rejection",
+      "engineIds": ["E10"],
+      "reviewDepth": "Principles inspected; harness pending KG-06",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
     }
   ]
 }
