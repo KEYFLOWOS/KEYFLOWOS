@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L250",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3091.00-L250.json",
+  "sha256": "7f652c75c0cdbee2f1e4e91bdeb2caf38a4cf36ff83bc5fad67b6cb9f78079ca"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cf63145a1a5a918251177627ccfbe1e9d720eaaac8338870845f86e47e4567eb"
+ },
+ "result": "HOLD",
+ "checked": "Interpreters and Translators 27-3091.00. Hash verified; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 17 tasks (8 Core, 9 Supplemental) at task_statements.csv:8117-8133, every statement, type, IM value and task_ratings row, the 17 'above N' ranks and the Core-first order, 153 rating rows, 28 software rows at :22000-22027 with 7 Hot Technology and 4 In Demand and each tool row. Term searches reproduced on a fresh archive of 86e768fc87 (3,314 files; 19 lines in 12 files, 20 in 6, 1 in 1, 0). Status counts 0 covered, 4 partial, 13 missing reproduced from productGaps. Cites read with git show on the pin: Settings > Team presets and 'Only their book' (team/page.tsx:108-128, 582-615), module-vocabulary, quote, booking and invoice routes, the Service create guard (catalog.controller.ts:91-94), approval types and deciders, policy-engine tiers, commerce policy authority, schema Quote/QuoteItem/Service/Booking/DocumentInstance, custom field types (nine), Gmail send DTO (no attachment), Drive copy of quotes, KEY inbox hidden-module entries, flow-bridge patterns (booking., quote., /^calendar\\./ line 91), booking.created and booking.completed emitters, Non-PHI guard, S3-HD-ACCESS-LOG, D-395, OQ-ALB-01. Absolute-word sentences scanned by script (78 hits) and the upload, Gmail, access-log and document-generator claims tested against the code. Partials 9326, 9333, 9337 and 9338 tested against the rating rule and against certified same-group precedents found by script in the payloads of the ledgers, and 9338 against scope/CL-CORRECTION-D55C-r1.json items.j.beyondSearch. followups.json: no rows, no amendments; every referenced draft read in the file named (L011 RECORD-FILING, L129 SENSITIVE-SERVICE-FOLLOWUPS, L036 DELIVERABLE-REVISION with L152 and L155, L033 PUBLIC-BODY-SCOPE); WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue) pattern searches reproduced (0 hits each).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 9338 ('Discuss translation requirements with clients and determine any fees to be charged') is partial on 'determining the fee', and the product text rests that half on pricing the job as quote lines, accepted at the quote's link and converted to an invoice, with a Service price as a standard rate. That is the quote-as-the-estimate reading that the owner has not ruled: scope/CL-CORRECTION-D55C-r1.json items.j.beyondSearch.flagForOwner says the 30 partial cost-estimate rows 'rest on the quote as the estimate' and 'Needs an owner ruling before a correction pass touches them'. Under the rating rule the task is a conversation and a judgement; a quote or invoice line that records a price is not the duty. The cited partial precedents do not carry it: L022 row 2570 rests on an invoice line a clerk types for a fee already due, and L155c1 row 8654 on billing a transcript order, whereas the certified rows nearest in wording, L208r3 row 13008 (settle fees at an initial meeting, quote named as context only) and L146c1 row 9794, are missing, and L051c3 row 1719 (27-1023.00, 'Confer with clients regarding price and type of arrangement', A267 correction) is missing too. A partial may not rest on an unruled owner question.",
+   "fix": "Rate 9338 missing, naming the quote, the invoice and the Service price as context around the conversation and the fee judgement (as L208r3 row 13008 does), and update productGapsNote and the counts to 0 covered, 3 partial, 14 missing and the 9338 sibling entry (L208r3 row 13008 and L146c1 row 9794 then share its status). If it stays partial, the row must rest on something other than the quote-as-estimate question and say which ruling allows it."
+  },
+  {
+   "severity": "minor",
+   "text": "9326 ('Follow ethical codes that protect the confidentiality of information') is partial only on keeping the practice's own client records from members who should not read them (module levels, 'Only their book', ai none). The dossier itself says what is said or written in an assignment is not typed into KEYFLOW, so the information the code protects is not what the page holds, and the interpreter's own conduct is missing. The rating follows L116c2 row 1591 and L037r2 row 4662 ('maintain confidentiality of records') and is a stretch for a conduct task, but it is stated openly and does not rest on an owner question. Accepted.",
+   "fix": "none required; consider a short line that the half rated is access to the practice's records, not adherence to a code."
+  },
+  {
+   "severity": "minor",
+   "text": "9333 and 9337 are partial on a client's term list or job brief kept as free text in a contact note, quote note, booking note or Text custom field. Under the rating rule a note that merely exists around an act does not make a row partial, and the dossier concedes the nearest certified conferring row L176c1 9287 is missing. The corpus still rates 'compile or gather information' rows partial after the A265-A270 corrections (by script: 17 partial and 9 missing rows matching compile/gather/collect + information in ledgers A265 or later, for example 39-9041.00, 21-1013.00 and 43-5061.00 row 11371), so the ratings are consistent with the current corpus and each names its half. Accepted.",
+   "fix": "none required."
+  },
+  {
+   "severity": "note",
+   "text": "Verified true and not held: roleAccess (Staff preset gives bookings write, settings/team/ai/connect none, read elsewhere, team/page.tsx:113-126; the interpreter's crm write and revenue none are stated as grants); no role uses the document generator, so the operations write rule is not engaged (documents.controller.ts:21); ownedEvents booking. and quote. both have v1 emitters and flow-bridge patterns, and calendar_event.* is correctly excluded; approvals filing and deciding levels, tiers 2 and 3, the Autonomy and Authority Grants limits are as stated; 'no file a member attaches is filed against a contact, booking or quote' holds (the CRM file upload routes are contact imports and a card scan) and the upload list says 'include ... not a complete list'; the Gmail send takes to, subject and htmlBody only; the review-request wording is not tied to price; the Non-PHI guard claim and the bookings search (no hit) hold; no clinical datum or clinically named session is proposed; no law, board, licence or standard is named (ttNote and licensing UNVERIFIED). All cited follow-up drafts exist and say what is claimed.",
+   "fix": "none"
+  }
+ ]
+}

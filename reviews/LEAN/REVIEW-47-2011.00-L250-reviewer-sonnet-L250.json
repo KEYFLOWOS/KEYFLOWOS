@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L250",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2011.00-L250.json",
+  "sha256": "2d0898db4a4e15ab7b4a33d1e3fe6861017133b86ac40b0edf695843ce51f332"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cf63145a1a5a918251177627ccfbe1e9d720eaaac8338870845f86e47e4567eb"
+ },
+ "result": "PASS",
+ "checked": "Boilermakers 47-2011.00. Hash verified; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 18 tasks (16 Core, 2 Supplemental) at task_statements.csv:13660-13677, each statement, type, IM value and task_ratings row, the 18 'above N' ranks (including the 3.52 tie, above 6 each) and the Core-first order, 162 rating rows, 8 software rows at :28668-28675 with 7 Hot Technology (AutoCAD, Excel, Office, Outlook, Windows, Word, SAP) and 0 In Demand, each tool row. Term searches reproduced on a fresh archive of 86e768fc87 (3,314 files; boiler, pressure vessel, refractory, rigging, manhole and heat exchanger patterns 0; welding pattern 3 lines in 3 files, read). The 18 rows are all physical, on-site test, inspection or drawing-reading acts and all missing, which matches the certified Structural Iron and Steel, Plumbers, Electricians and Carpenters dossiers and the rating rule; no task names a record, estimate, order or schedule (checked against all 18 statements); the differing siblings the dossier names (L075c2 23581 and 23553, L080c1 11636, L101c2 4297, L057c1 14976 and others) were read by script: they are partial because a result or note can be typed into booking notes or stock kept, which the rating rule treats as context, so this dossier's missing is the rule's rating (minor finding below). Status counts 0 covered, 0 partial, 18 missing reproduced. Cites read on the pin: booking routes, notes route, status route and form staff requirement, booking Complete button, quote and invoice routes, expense route (contactId on Expense), bill route, InventoryStock fields, inventory upsert, adjust and transfer routes at storefront write, product create at revenue write, Settings > Compliance equipment register fields (label, serial, site, warranty, next PM; the Compliance nav entry is not hidden), plan limits (Free 1 staff member, Flow 5, plans.ts:343, 397), approval types and deciders, policy-engine tiers, quote immutability after acceptance (commerce.service.ts:311-316), flow-bridge patterns and emitters, v1-modules entries, trades template keywords, T&T checklist regulatedIndustry rule. Absolute-word sentences scanned by script (70 hits) and checked. followups.json: no rows, no amendments; referenced drafts FU-ATLAS-WORK-ORDER (L064, L223), L170's ROUTINE-CHECKLIST amendment, L011 RECORD-FILING, L001 SERVICE-CONSUMPTION, L097 PERMIT-TO-WORK with L131 read in the files named; WORK-LEDGER searches reproduced (0 hits); follow-up counts reproduced (179 folders, 281 files up to L249; 71 certified files; WORK-LEDGER 106, 361, 171).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Every row is a physical act, an on-site test or inspection, or reading drawings, and is correctly missing; bookings, notes, quotes, expenses, stock and the Compliance equipment register are named only as context. The reverse check holds: the register keeps asset label, serial, site, warranty expiry and next PM or calibration date and no test result or defect. 'No task names a record, estimate, order or schedule' holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess is honest: the boilermaker has bookings write (Staff preset) to type work done and test results into booking notes, crm read and revenue none; no role uses the document generator, so the operations write rule is not engaged; the owner holds operations write for deciding approvals, storefront write for stock and expenses write. ownedEvents booking. and quote. have v1 emitters and flow-bridge patterns; the 'Intended, not emitted' take-off is marked as such. Approvals, the Autonomy and Authority Grants limits and the nine approval types are as the code has them (General request at operations write, approval-request.service.ts:24).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "No boiler, pressure vessel, welding, lifting, safety or licensing law, code, standard, scheme or regulator is named; ttNote and licensing are UNVERIFIED and nothing is called regulated. No clinical datum is involved.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The corpus is not uniform on physical test and repair rows: some certified partials of the current ledgers (for example L075c2 row 23581 'Test pipes, lines, components, and connections for leaks', 49-9021.00, A269, and row 23553 'Repair or replace defective equipment') rest on a result or note typed into booking notes. This dossier rates the equivalent rows (24011, 11438, 11440, 11441) missing and names those siblings with reasons. Missing is the rating the rating rule gives (physical, inspecting and testing acts, booking notes only context) and matches the certified 47-2221.00, 47-2152.00 main body and 47-2053.00 dossiers, so it is not a wrong status; the inconsistency is in those older partials, not here.",
+   "fix": "none for this dossier; the A269 partials above may warrant a corpus note."
+  }
+ ]
+}

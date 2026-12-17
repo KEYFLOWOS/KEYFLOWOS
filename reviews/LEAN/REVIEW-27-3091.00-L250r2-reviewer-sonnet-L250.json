@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L250",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3091.00-L250r2.json",
+  "sha256": "6f1909ca026bdcb7a84262563714301e7444a27f1f86b8a6188d4060de747e74"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cf63145a1a5a918251177627ccfbe1e9d720eaaac8338870845f86e47e4567eb"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 27-3091.00 r1 (sha 7f652c75...) to r2 by script: the only differing paths are revision, batch, mechanismNote, productGaps[9338] status/product/followUp, productGapsNote, notes.precedentsUsed, notes.holdReview, timing.r2Utc and siblingCheck[9338] (thisStatus, count, differingSiblings), each listed in revision.changes and nothing else; status counts recomputed 0 covered, 3 partial, 14 missing; the new 9338 wording reads as a conversation and pricing judgement, missing after L208r3 13008, L146c1 9794 and L051c3 1719, quote, invoice and Service price as context with the same cites I verified in r1, and no part rests on the quote-as-estimate question; lean_check LEAN_OK and lane_check LANE_OK rerun on r2. Partial rows 9326, 9333, 9337 unchanged from r1 and accepted as noted there.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 hold on row 9338 is resolved; every change is listed; no new claim added beyond cites already verified.",
+   "fix": "none"
+  }
+ ]
+}
