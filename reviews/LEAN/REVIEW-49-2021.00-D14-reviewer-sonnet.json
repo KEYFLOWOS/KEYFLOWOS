@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D14",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2021.00-L156c2.json",
+  "sha256": "0e700eab01472014c5a33d9f49bb560017661b73b9fa8948eb22fa062ddb0de1"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-2021.00-L156c1.json",
+  "sha256": "d88c15341b7a94d869b45b9ba7c97ccb923efef7dd06ff6fe488cf979fa6c936"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "productGaps.10 (row 19415) still says 'the server schedules an expiring-soon event 30 days before it' (business-assets.service.ts:69-80, older pin) with no note that the event is read only on the deferred /app/temporal-flow and no reminder is sent. It names an event, not a reminder, and is true as written, so not an item-3(c) false fact; the row is not in the chunk. scopeStatement keeps older-pin staff cites plans.ts:342 and :394 (staffMembers is at 343 and 397 at d37089a71f); unchanged text, not given 'at d37089a71f'.",
+   "fix": "optional: add the temporal-flow/no-reminder note and re-pin in a later pass"
+  }
+ ],
+ "checked": "Original sha256 d88c15341b7a matches chunk_D14; revision.of/ofSha256/prior/batch/authorSession/key order verified. Own script review/scripts/review.py walked both JSONs leaf by leaf: 4 changed string leaves, all inside 4 revision.changes entries (2 named-row, 2 sweep); replaying old->new over the certified payload reproduces the new file exactly; no productGaps status changed (covered/partial/missing 0/1/11, unchanged, so counts reproduce). All 2 chunk rows (productGaps.1.product, productGaps.3.product) are changed with the right sub-item rule. Every plans.ts cite in new text is 358-360 (Free warehouses: 1 at 360) or 408 (Flow 3) at d37089a71f, read with git show: 344 products 25, 398 products 100, 360 warehouses 1, 408 warehouses 3, 456 warehouses -1; business-assets.service.ts:71-80 (asset.expiring_soon event, reminderAt 30 days before), :153-166 (risks list), asset-registry-panel.tsx:220-237 (Upcoming expirations), v1-modules.ts:850-857 (/app/temporal-flow deferred) read at the pin. Searched every string outside revision/timing/siblingCheck for no warehouse, allows no, warehouses 0, plans.ts:357/405, paid plan only, paid-plan record, remind, expiring, not who, who approved, approver, FAQ, polic, /book, clinical, PHI, stops, guard, non-phi: no item-3 false fact remains; no sentence says clinical text can be typed into a contact note, tag or custom field (trade notes only), so no Non-PHI qualifier is owed. lean_check LEAN_OK; lane_check LANE_OK. One residual noted as minor: an unchanged missing-rated row still says the server schedules an expiring-soon event 30 days before the expiry (names an event, claims no reminder, true as written; not in the chunk)."
+}

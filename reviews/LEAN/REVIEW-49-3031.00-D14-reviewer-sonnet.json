@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D14",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3031.00-L117c2.json",
+  "sha256": "24fe5407a4fcbeaf4c7986d5ef6e66f5be3ef155c9065bf747402e340a517822"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3031.00-L117c1.json",
+  "sha256": "4f9fe402ebe4697fce9c35482490195419f967d0a1a0115dc50c887a4508d213"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original sha256 4f9fe402ebe4 matches chunk_D14; revision.of/ofSha256/prior/batch/authorSession/key order verified. Own script review/scripts/review.py walked both JSONs leaf by leaf: 16 changed string leaves, all inside 16 revision.changes entries (14 named-row, 2 sweep); replaying old->new over the certified payload reproduces the new file exactly; no productGaps status changed (covered/partial/missing 0/0/23, unchanged, so counts reproduce). All 14 chunk rows (productGaps.3.product, productGaps.5.product, productGaps.8.product, productGaps.10.product, productGaps.11.product, productGaps.13.product, productGaps.14.product, productGaps.15.product, productGaps.16.product, productGaps.17.product, productGaps.18.product, productGaps.19.product, productGaps.20.product, productGaps.22.product) are changed with the right sub-item rule. Every plans.ts cite in new text is 358-360 (Free warehouses: 1 at 360) or 408 (Flow 3) at d37089a71f, read with git show: 344 products 25, 398 products 100, 360 warehouses 1, 408 warehouses 3, 456 warehouses -1; business-assets.service.ts:71-80 (asset.expiring_soon event, reminderAt 30 days before), :153-166 (risks list), asset-registry-panel.tsx:220-237 (Upcoming expirations), v1-modules.ts:850-857 (/app/temporal-flow deferred) read at the pin. Searched every string outside revision/timing/siblingCheck for no warehouse, allows no, warehouses 0, plans.ts:357/405, paid plan only, paid-plan record, remind, expiring, not who, who approved, approver, FAQ, polic, /book, clinical, PHI, stops, guard, non-phi: no item-3 false fact remains; no sentence says clinical text can be typed into a contact note, tag or custom field (trade notes only), so no Non-PHI qualifier is owed. lean_check LEAN_OK; lane_check LANE_OK."
+}

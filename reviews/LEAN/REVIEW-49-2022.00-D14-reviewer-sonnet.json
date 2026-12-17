@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D14",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2022.00-L200c2.json",
+  "sha256": "ea023ce75e8a8d151e571f66b623872603cac41cede17676e9f6358c98d87ed6"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-2022.00-L200c1.json",
+  "sha256": "ee7cf14b6b9f8d1d572840217f3382e31c5a56eb36c888359064e1836c27fbfe"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "roleAccessNote cites plans.ts:342 for staffMembers: 1 (line 343 at d37089a71f); unchanged text, not given 'at d37089a71f'.",
+   "fix": "optional re-pin"
+  }
+ ],
+ "checked": "Original sha256 ee7cf14b6b9f matches chunk_D14; revision.of/ofSha256/prior/batch/authorSession/key order verified. Own script review/scripts/review.py walked both JSONs leaf by leaf: 17 changed string leaves, all inside 17 revision.changes entries (8 named-row, 9 sweep); replaying old->new over the certified payload reproduces the new file exactly; no productGaps status changed (covered/partial/missing 0/2/38, unchanged, so counts reproduce). All 9 chunk rows (records.3.basis, productGaps.3.product, productGaps.4.product, productGaps.9.product, productGaps.10.product, productGaps.11.product, productGaps.20.product, productGaps.33.product, productGaps.38.product) are changed with the right sub-item rule. Every plans.ts cite in new text is 358-360 (Free warehouses: 1 at 360) or 408 (Flow 3) at d37089a71f, read with git show: 344 products 25, 398 products 100, 360 warehouses 1, 408 warehouses 3, 456 warehouses -1; business-assets.service.ts:71-80 (asset.expiring_soon event, reminderAt 30 days before), :153-166 (risks list), asset-registry-panel.tsx:220-237 (Upcoming expirations), v1-modules.ts:850-857 (/app/temporal-flow deferred) read at the pin. Searched every string outside revision/timing/siblingCheck for no warehouse, allows no, warehouses 0, plans.ts:357/405, paid plan only, paid-plan record, remind, expiring, not who, who approved, approver, FAQ, polic, /book, clinical, PHI, stops, guard, non-phi: no item-3 false fact remains; no sentence says clinical text can be typed into a contact note, tag or custom field (trade notes only), so no Non-PHI qualifier is owed. lean_check LEAN_OK; lane_check LANE_OK."
+}

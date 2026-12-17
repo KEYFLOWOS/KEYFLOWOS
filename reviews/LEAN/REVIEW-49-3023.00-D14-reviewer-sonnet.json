@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D14",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3023.00-L114c2.json",
+  "sha256": "dd2a86bacf5f236b07c028a64f66ee2ae00ea4e56d9f3099773f9d54035bf03b"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3023.00-L114c1.json",
+  "sha256": "febb6c467b30099feaaeb7f3af6a5a99b7c6e5dd1e466571111ffe26fde0f0ad"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original sha256 febb6c467b30 matches chunk_D14; revision.of/ofSha256/prior/batch/authorSession/key order verified. Own script review/scripts/review.py walked both JSONs leaf by leaf: 12 changed string leaves, all inside 12 revision.changes entries (10 named-row, 2 sweep); replaying old->new over the certified payload reproduces the new file exactly; no productGaps status changed (covered/partial/missing 0/4/22, unchanged, so counts reproduce). All 10 chunk rows (productGaps.2.product, productGaps.5.product, productGaps.6.product, productGaps.8.product, productGaps.15.product, productGaps.17.product, productGaps.19.product, productGaps.22.product, productGaps.23.product, productGaps.24.product) are changed with the right sub-item rule. Every plans.ts cite in new text is 358-360 (Free warehouses: 1 at 360) or 408 (Flow 3) at d37089a71f, read with git show: 344 products 25, 398 products 100, 360 warehouses 1, 408 warehouses 3, 456 warehouses -1; business-assets.service.ts:71-80 (asset.expiring_soon event, reminderAt 30 days before), :153-166 (risks list), asset-registry-panel.tsx:220-237 (Upcoming expirations), v1-modules.ts:850-857 (/app/temporal-flow deferred) read at the pin. Searched every string outside revision/timing/siblingCheck for no warehouse, allows no, warehouses 0, plans.ts:357/405, paid plan only, paid-plan record, remind, expiring, not who, who approved, approver, FAQ, polic, /book, clinical, PHI, stops, guard, non-phi: no item-3 false fact remains; no sentence says clinical text can be typed into a contact note, tag or custom field (trade notes only), so no Non-PHI qualifier is owed. lean_check LEAN_OK; lane_check LANE_OK."
+}
