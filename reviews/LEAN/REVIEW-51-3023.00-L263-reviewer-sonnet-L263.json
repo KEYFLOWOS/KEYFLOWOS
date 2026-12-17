@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L263",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-3023.00-L263.json",
+  "sha256": "7f4888d03115823c49c8ac8c71b04255f7952a302fb2a49c9b92376feb0510d5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f25196f87add2e1f5d6c5dc20cde65f2297801518ab0250f579d59fd5bdcd3a8"
+ },
+ "result": "PASS",
+ "checked": "51-3023.00 Slaughterers and Meat Packers only. Hashes of both files matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier (lane_check on followups.json alone reports CODE_NOT_CLAUDE_LANE None, not a dossier defect). O*NET by my own script: 14 tasks at task_statements.csv:15994-16007, all Supplemental, text, IM values, row numbers and ranks (13997 and 13996 both above 3) reproduce; 126 rating rows; 8 software rows at software_skills.csv:30172-30179 with Hot Technology Y on 2 and In Demand on 0; occupation_data.csv:842 and relevance.csv:842 (tier C, 35.0). Pin d37089a71f archived by me from /home/user/KEYFLOWOS (git archive, no checkout); the 13-file diff from 86e768fc87 matches. Re-ran the term search over 3,315 .ts/.tsx/.prisma files with the stated filters: every zero count, 6 lines in 5 files for traceability, 20 lines in 13 files for kilograms and 1 line for hamburger reproduce; read all 6 traceability lines and the 3 weight lines. Read the cites: commerce.controller 359-364, 914-921, 2026-2028; expenses.controller 163-168; marketplace.controller 161-166, 531-553, 555; schema 5856-5881; inventory-command-center 1964-1972 (six reason codes); marketplace.service 3037-3040; nav-config 219-223, 292, 339; plans.ts 360, 408 (FREE 1, FLOW 3); team/page 113-127, 582-589 (Staff: bookings write, settings/team/ai/connect none, read elsewhere); approval-request.service 15-25, 105-121 and approval.controller 134-135 (nine types, operations write decides); policy-engine 178-183, 216-221; autonomy page 156 and ai settings 886; approvals page 147-155, 392-414; crm.controller 600-606; module-vocabulary 46-72; trinidad-compliance-rules 60-67; compliance workbench lines 194-243, 569-583 (three sample lots, fixed CASE/BOX/EACH factors); industry-template replay (no keyword is a substring of the five descriptions); emit search for kill or carcass finds exactly the two privacy kill-switch events; WORK-LEDGER 1510-1511 (stock lines stay whole units). Inventory page /app/inventory is a reachable door under Sales at revenue, and none of its cited capabilities sits in V1_HIDDEN_MODULES. Rating: recounted by script, 14 missing, 0 partial, 0 covered; each duty has a row. Compared against certified precedents of 51-3021.00, 51-3022.00 (payload sha 07e46e40 matches ledger A285), 35-2021.00, 29-1131.00, 39-2021.00, 29-2056.00 and 39-4011.00 by script: every cited sibling row exists with the stated status. Rebuilt the certified-corpus sibling search for all 14 patterns over 8,643 rows (and 8,682 with later ledgers): every 'N rows match / share / differ' count reproduces. No partial rests on an owner question; no clinical datum or clinical record name. No document generator use, so the operations-write rule is not triggered; ownedEvents is empty so no prefix lacks an emitter. About 88 absolute-word sentences scanned by script, over 15 checked against code (examples: connect none for every role, none of nine approval types names a write-off, no event records a kill, the template fallback, Staff preset levels, the 'only when regulatedIndustry' checklist item, stock counts whole units). Licensing and T&T are UNVERIFIED, with no law, body or licence named. Follow-ups: base FU-ATLAS-PRODUCTION-ORDER found in lean-L046/followups-r2.json (latest) with L089, L207, L209 amendments in their named files; FU-ATLAS-PRICE-LABELS, RECIPE-STOCK, ITEM-CUSTODY, FARM-PRODUCTION-RECORD and PUBLIC-BODY-SCOPE and their cited points exist; the all-batch follow-up search (365 files) reproduces carcass 2, livestock 6, kill 1, live animals 2, slaughter, abattoir, sausage, offal, eviscerate and dressing percent 0; WORK-LEDGER counts 106/361/171 and the kill hits (4 rows) reproduce.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "followups.json names the L046 base with the L089, L207 and L209 amendments, but an L083 amendment (lean-L083/followups-r2.json, quality side of production, yield and inspection) also exists on FU-ATLAS-PRODUCTION-ORDER and is not listed. It does not mention a kill or dressing percentage, so there is no duplicate.",
+   "fix": "Optional: add L083 to the draftBatch list."
+  },
+  {
+   "severity": "minor",
+   "text": "The term search counts 0 for 'lot numbers?' while the Compliance workbench has sample lotNumber values; the dossier discloses the workbench in productGapsNote, so the statement stays true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts: 0 new rows; the one amendment (kill step, outputs, rejected parts, slaughter for a farmer, carcass-to-cuts link) is additive to the L209 breakdown, not a duplicate of any draft in 365 follow-up files or WORK-LEDGER, and names an existing base in its latest file.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261217-A291-r1",
+ "ledgerSequence": "A291",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L263",
+ "timestampUtc": "2026-12-17T15:17:55Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L263",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "51-3023.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "51-3023.00",
+   "title": "Slaughterers and Meat Packers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L263",
+   "authorBatch": "L263",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-51-3023.00-L263.json",
+    "sha256": "7f4888d03115823c49c8ac8c71b04255f7952a302fb2a49c9b92376feb0510d5",
+    "bytes": 82129,
+    "driveFileId": "1nX2LGAola75utcvMx_X6cGCXHL4-Tw0t",
+    "receiptFile": "LEAN-51-3023.00-L263-receipt.json",
+    "receiptSha256": "acc49d78f313c77d77460eb54632d4573de1a9f8938b499becc99cb49526d992",
+    "receiptDriveFileId": "1Z_WGhxX3gs4EjfZg1jVUe6MALH_C3ugc"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L263",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-51-3023.00-L263-reviewer-sonnet-L263.json",
+    "sha256": "29c80f0147b5ad68b9a2defb5cefdfe0e8ad7bbb358bdc960716a0a375a9d643",
+    "branchPath": "reviews/LEAN/REVIEW-51-3023.00-L263-reviewer-sonnet-L263.json",
+    "driveFileId": "145kBfOmUikPt-EWA84AKRxzZkyRXjAFr",
+    "receiptSha256": "18b0f72d4f3f7e4fde8043aa7b2b2bccf47e8390dbe6c532ebb3d0a712990aea",
+    "receiptDriveFileId": "1NXc0qekM3PdneySbr1LXNCBTeXCnkoOZ",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD). Tier C (relevance.tier C, score 35.0, research/RP-DOSSIER-PURPOSE/relevance.csv:842), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:112, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Rated set: all 14 tasks (task_statements.csv:15994-16007, 0 Core and 14 Supplemental, counted from the CSV by script). Gaps (from the dossier, by script): 0 covered; 0 partial; 14 missing: stunning, shackling, bleeding, skinning, singeing and defeathering, eviscerating, sorting viscera, sawing and splitting, trimming head meat, boning and cutting, grinding, working hides, tending a line and wrapping are physical acts with no record of their own (rating rule as LC-D55c states it); products and stock in whole units, stock adjustments with a reason, expenses and invoices are context only; the pricing of cuts, partial on L209r2 row 8783, is named by no task here. Reviewed in full by reviewer-sonnet-L263 and passed with two minor findings and no blocking finding (14 tasks, IM values and ranks, 126 rating rows, 8 software rows, the term search over 3,315 files, the cites, the template replay, the 14 sibling patterns over 8,643 certified rows and the follow-up searches reproduced on d37089a71f). Rated for a slaughterer or meat packer employed by a small private Trinidad and Tobago slaughterhouse, poultry processor or meat packer, by author judgement (scopeStatement; UNVERIFIED); a public body's slaughterhouse stays with L033 FU-ATLAS-PUBLIC-BODY-SCOPE (referenced, not amended); no animal-welfare, slaughter, meat-inspection, food-safety, labelling or weights-and-measures law, standard, licence or regulator named; no clinical datum. Pin KEYFLOWOS d37089a71f (origin/main d37089a71f24b3303903520366fed16bc8e23c7a, commit time 11:49:18 UTC on 2026-12-17, merge of PR #688 'feat/wire-b08-and-symbol-anchors', fetched at the batch's survey at 14:55 UTC; the same pin as L262; the 13 files changed from 86e768fc87 are none of them cited). The payload declares authorSession author-L263 and batch 'L263', matching the brief. Not a supersession: 51-3023.00 was never lean-certified before.",
+    "counts": {
+     "rows": 14,
+     "covered": 0,
+     "partial": 0,
+     "missing": 14,
+     "dutyIds": {
+      "covered": [],
+      "partial": [],
+      "missing": [
+       "13986",
+       "13991",
+       "13990",
+       "13994",
+       "13989",
+       "13999",
+       "13995",
+       "13987",
+       "13992",
+       "13997",
+       "13996",
+       "13998",
+       "13993",
+       "14000"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author (derivedFrom and the rows, read by script from the certified payloads): product fragments carried from the L257 builder (51-3022.00 meat, poultry and fish cutters, CL-LEAN-20261217-A285-r1.json), with the rows following the certified L257 and L209r2 (51-3021.00 butchers and meat cutters, CL-LEAN-20261214-A224-r1.json) dossiers; same-status precedents leading the rows: L257 (51-3022.00, missing, A285) rows 8796 (3 rows), 8797, 8798, 8800, 8803 and 8805; L199c1 (35-2021.00, A256) rows 2200 and 2220; L177c1 row 4115 (29-1131.00, euthanize animals, A252); L106c1 row 4492 (39-4011.00, A257). Rows 13994 and 13996 name no lead precedent (row 13994's left empty by hand). The differing sibling L209r2 row 8783 (partial, on the price of cuts) is explained on row 13986.",
+    "keyflowosPin": "KEYFLOWOS d37089a71f (origin/main d37089a71f24b3303903520366fed16bc8e23c7a, commit time 11:49:18 UTC on 2026-12-17, merge of PR #688 'feat/wire-b08-and-symbol-anchors', fetched at the batch's survey at 14:55 UTC; the same pin as L262; the 13 files changed from 86e768fc87 are none of them cited)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, left as backlog (followups.json not edited): the amendment's draftBatch names the L046 base with the L089, L207 and L209 amendments but not the L083 amendment of FU-ATLAS-PRODUCTION-ORDER (lean-L083/followups-r2.json, quality side of production, yield and inspection); it names no kill or dressing percentage, so no duplicate. Suggested fix (optional): add L083 to the draftBatch list.",
+     "Minor in the r1 PASS review, no fix: the term search counts 0 for 'lot numbers?' while the Compliance workbench has sample lotNumber values; the dossier discloses the workbench in productGapsNote, so the statement stays true.",
+     "Note in the r1 PASS review: 0 new follow-up rows; the one amendment (kill step, outputs, rejected parts, slaughter for a farmer, carcass-to-cuts link) is additive to the L209 breakdown, not a duplicate in 365 follow-up files or WORK-LEDGER, and names an existing base in its latest file."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L263",
+    "file": "LEAN-L263-followups.json",
+    "sourceFile": "followups.json (batch folder L263, r1; the only follow-up file of the batch)",
+    "sha256": "f25196f87add2e1f5d6c5dc20cde65f2297801518ab0250f579d59fd5bdcd3a8",
+    "driveFileId": "1_yHfKF49SiIcitfYTcCSxC-Qkvo0ZkhY",
+    "receiptSha256": "9cce273bd0403f1cfe9c3ca137a2a106752096ef9bc8230f10422298bed026cf",
+    "receiptDriveFileId": "1CGM2yZQMfXHU9-vbz-QUgi6IQzZBMqbp",
+    "review": {
+     "files": [
+      "REVIEW-51-3023.00-L263-reviewer-sonnet-L263.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256, finds the base FU-ATLAS-PRODUCTION-ORDER in lean-L046/followups-r2.json (latest) with the L089, L207 and L209 amendments in their named files, reproduces the all-batch search over 365 follow-up files and the WORK-LEDGER counts, and finds the amendment additive to the L209 breakdown; no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L263",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "f25196f87add2e1f5d6c5dc20cde65f2297801518ab0250f579d59fd5bdcd3a8"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap of the dossier is a physical act with no record of its own (rating rule), or is held by an existing draft named on its row; the one remainder, the kill recorded per animal, is the amendment.",
+     "ONE amendment (draft only) of L046 FU-ATLAS-PRODUCTION-ORDER (lean-L046/followups-r2.json, with its L089, L207 and L209 amendments), from LEAN-51-3023.00-L263, additive to the L209 carcass breakdown: (1) the kill as the breakdown's first step, from a live animal or a lot of birds (species, tag or lot mark, head count, live weight, date received, kill date, member); (2) the kill's outputs: dressed carcass or sides with killed and chilled weights and dressing percentage, and edible offal, head meat and hide as products; (3) an unfit carcass or part recorded as waste with its reason, not as stock; (4) slaughter for a farmer: outputs held for collection, fee invoiced per head or per kilogram; (5) each carcass linked to its cuts for trace back to animal and supplier, with a per-supplier list and average dressing percentage. Carcass weights need L004 FU-ATLAS-RECIPE-STOCK (fractional stock, kept out of v1 by V1-DECIMALS-SERVER); farm livestock stays with L070 FU-ATLAS-FARM-PRODUCTION-RECORD point (6), held goods could share L004 FU-ATLAS-ITEM-CUSTODY, public slaughterhouses L033 FU-ATLAS-PUBLIC-BODY-SCOPE (all referenced, not repeated). T&T record-keeping duty UNVERIFIED (counsel); P3 (author judgement).",
+     "Cites pinned to KEYFLOWOS d37089a71f. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L263: NO new row and ONE amendment (L046 FU-ATLAS-PRODUCTION-ORDER, the kill step before the L209 carcass breakdown). followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L263 (one new occupation), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261217-A290-r1.json; relevanceTier 'C' on the entry.",
+  "The dossier is relevance tier C as the file declares (LC-D60): 51-3023.00 relevance.csv:842 (35.0), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:112, newDossiers.Claude.tierC). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: the dossier and followups.json name KEYFLOWOS d37089a71f (origin/main d37089a71f24b3303903520366fed16bc8e23c7a, commit time 11:49:18 UTC on 2026-12-17, merge of PR #688 'feat/wire-b08-and-symbol-anchors', fetched at the batch's survey at 14:55 UTC; the same pin as L262; the 13 files changed from 86e768fc87 are none of them cited); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L263, batch 'L263', matching the brief. Reviewer reviewer-sonnet-L263 (claude-sonnet-5-5); recorder recorder-L263 (this session). No session is two of these.",
+  "Counts (from the file, by script): 51-3023.00: 14 tasks; 0 covered, 0 partial, 14 missing.",
+  "LC-D62a: the dossier counts no Settings > Compliance engine (the Compliance workbench's sample lots are disclosed in productGapsNote and not counted).",
+  "Follow-ups: NO new draft row; ONE AMENDMENT of L046 FU-ATLAS-PRODUCTION-ORDER: the kill step before the L209 carcass breakdown (live animal in, carcass, offal and hide out with weights and dressing percentage, rejects as waste, slaughter for a farmer, carcass-to-cuts trace) (followups.json r1). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): followups.json's draftBatch omits the L083 amendment of FU-ATLAS-PRODUCTION-ORDER (no duplicate); the 'lot numbers?' zero count beside the Compliance workbench's sample lotNumber values (disclosed, no fix).",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 the review names. All three were uploaded to Drive Claude/ (followups.json as LEAN-L263-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L263/receipts/DRIVE-IDS.json.",
+  "Lean total: 525 before (after CL-LEAN-20261217-A290-r1), 526 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 525,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A290-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 526
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}
