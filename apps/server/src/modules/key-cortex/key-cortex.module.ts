@@ -177,6 +177,7 @@ import { KeyCortexMemoryRetrievalService } from './key-cortex-memory-retrieval.s
 import { UnifiedMemoryWriterService } from './unified-memory-writer.service';
 import { EvalHarnessService } from './eval-harness.service';
 import { GroundTruthTelemetryService } from './ground-truth-telemetry.service';
+import { KeyOutcomeCompoundingService } from './key-outcome-compounding.service';
 import { CognitiveEventBusService } from './cognitive-event-bus.service';
 import { ValueLearningService } from './value-learning.service';
 import { KnowledgeIngestionService } from './knowledge-ingestion.service';
@@ -509,6 +510,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     // Automated evaluation harness for Mind / Soul / Evolution
     EvalHarnessService,
     GroundTruthTelemetryService,
+    KeyOutcomeCompoundingService,
 
     // Mind / Soul / Evolution foundation services
     CognitiveEventBusService,
@@ -696,6 +698,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     // Automated evaluation harness
     EvalHarnessService,
     GroundTruthTelemetryService,
+    KeyOutcomeCompoundingService,
 
     // Mind / Soul / Evolution foundation services
     CognitiveEventBusService,

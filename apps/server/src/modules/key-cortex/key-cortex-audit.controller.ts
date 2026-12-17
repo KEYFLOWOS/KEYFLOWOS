@@ -1,9 +1,11 @@
 import {
   Controller,
   Get,
+  Optional,
   Post,
   Body,
   ForbiddenException,
+  ServiceUnavailableException,
   UseGuards,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -18,6 +20,7 @@ import { DigitalEmployeeAcceptanceService } from './digital-employee-acceptance.
 import { ValueLearningService } from './value-learning.service';
 import { RunKeyCortexEvalDto } from './dto/run-key-cortex-eval.dto';
 import { ComplianceMapService } from '../key-autonomy/compliance-map.service';
+import { KeyOutcomeCompoundingService } from './key-outcome-compounding.service';
 
 /**
  * Mounted at `/api/v1/cortex` with no `:businessId` path segment, so the tenant
@@ -44,6 +47,7 @@ export class KeyCortexAuditController {
     private readonly acceptance: DigitalEmployeeAcceptanceService,
     private readonly valueLearning: ValueLearningService,
     private readonly compliance: ComplianceMapService,
+    @Optional() private readonly outcomeCompounding?: KeyOutcomeCompoundingService,
   ) {}
 
   /**
@@ -180,6 +184,19 @@ export class KeyCortexAuditController {
       const scenario = this.acceptance.getScenario();
       const result = await this.acceptance.evaluate(businessId);
       return { businessId, scenario, result };
+    });
+  }
+
+  @Get('audit/outcome-scorecard')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('ai', 'read')
+  async auditOutcomeScorecard(@GuardedBusinessId() guardedBusinessId: string | undefined) {
+    if (!this.outcomeCompounding) {
+      throw new ServiceUnavailableException('Outcome compounding scorecard service is not available');
+    }
+    return this.inGuardedTenant(guardedBusinessId, async (businessId) => {
+      const scorecard = await this.outcomeCompounding!.getScorecard(businessId);
+      return { businessId, scorecard };
     });
   }
 }
