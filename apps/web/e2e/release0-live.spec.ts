@@ -8,7 +8,7 @@ import {
   type Page,
   type TestInfo,
 } from "@playwright/test";
-import { createHmac } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 
 /**
  * R0-25-PLAYWRIGHT-R0: the Release 0 journey (issue #186) in a real browser,
@@ -72,7 +72,7 @@ const API_URL = (process.env.E2E_API_URL ?? "http://localhost:3001").replace(/\/
 const JWT_SECRET = process.env.E2E_JWT_SECRET ?? "";
 
 const PREFIX = "k25a_";
-const RUN = `${PREFIX}${Date.now().toString(36)}`;
+const makeRunId = () => `${PREFIX}${Date.now().toString(36)}_${randomBytes(3).toString("hex")}`;
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 
 const SUBSTITUTION =
@@ -155,14 +155,14 @@ function callsNamingAnotherBusiness(w: Watch, businessId: string): string[] {
   return [...new Set(out)];
 }
 
-async function seedOwner(request: APIRequestContext, label: string): Promise<Owner> {
-  const sub = `${RUN}_${label}`;
+async function seedOwner(request: APIRequestContext, runId: string, label: string): Promise<Owner> {
+  const sub = `${runId}_${label}`;
   const email = `${sub}@k25a.test.local`;
   const token = mintToken(sub, email);
   const res = await request.post(`${API_URL}/identity/bootstrap`, {
     headers: { Authorization: `Bearer ${token}` },
     // What the signup page sends (signup/page.tsx), the company embedding the prefix.
-    data: { email, name: `Owner ${label.toUpperCase()}`, firstName: "Owner", lastName: label.toUpperCase(), company: `${RUN} ${label.toUpperCase()} Trading` },
+    data: { email, name: `Owner ${label.toUpperCase()}`, firstName: "Owner", lastName: label.toUpperCase(), company: `${runId} ${label.toUpperCase()} Trading` },
   });
   const body = await res.text();
   expect(res.status(), `POST /identity/bootstrap for ${label}: ${body}`).toBe(201);
@@ -228,8 +228,9 @@ test.describe(LIVE ? "Release 0 live journey (R0-25)" : "Release 0 live journey 
     const health = await request.get(`${API_URL}/healthz`).catch((e: Error) => e);
     expect(health instanceof Error ? `unreachable: ${health.message}` : health.status(), `API at ${API_URL}/healthz`).toBe(200);
 
+    const runId = makeRunId();
     record(testInfo, "substitution", SUBSTITUTION);
-    record(testInfo, "run", `prefix ${RUN}; API ${API_URL}; web ${baseURL}`);
+    record(testInfo, "run", `prefix ${runId}; API ${API_URL}; web ${baseURL}`);
 
     const contextA = await browser.newContext();
     const watchA = watch(contextA);
@@ -243,9 +244,9 @@ test.describe(LIVE ? "Release 0 live journey (R0-25)" : "Release 0 live journey 
     });
 
     // ── step 1b: the seeded owner, started as the signup page starts one ──────
-    const ownerA = await seedOwner(request, "a");
+    const ownerA = await seedOwner(request, runId, "a");
     await storeSession(page, ownerA);
-    const businessName = `${RUN} Bakery`;
+    const businessName = `${runId} Bakery`;
 
     await test.step("GET /app sends the new owner to /app/onboarding, and the manual path completes it without AI", async () => {
       await page.goto("/app");
@@ -432,12 +433,12 @@ test.describe(LIVE ? "Release 0 live journey (R0-25)" : "Release 0 live journey 
     });
 
     // ── tenant B: denied tenant A's contact and invoice ───────────────────────
-    const ownerB = await seedOwner(request, "b");
+    const ownerB = await seedOwner(request, runId, "b");
     // Tenant B finishes onboarding through the same two routes the manual step uses.
     const auth = { Authorization: `Bearer ${ownerB.token}` };
     const profileB = await request.patch(`${API_URL}/identity/businesses/${ownerB.businessId}`, {
       headers: auth,
-      data: { name: `${RUN} B Bakery`, currency: "TTD", timezone: "America/Port_of_Spain" },
+      data: { name: `${runId} B Bakery`, currency: "TTD", timezone: "America/Port_of_Spain" },
     });
     expect(profileB.status(), await profileB.text()).toBe(200);
     const completeB = await request.post(`${API_URL}/onboarding-concierge/businesses/${ownerB.businessId}/complete`, { headers: auth });
@@ -490,7 +491,7 @@ test.describe(LIVE ? "Release 0 live journey (R0-25)" : "Release 0 live journey 
         ["GET A's contact", () => request.get(contactOnA, { headers: auth })],
         ["GET A's invoice", () => request.get(invoiceOnA, { headers: auth })],
         ["GET A's invoice payments", () => request.get(`${invoiceOnA}/payments`, { headers: auth })],
-        ["PATCH A's contact", () => request.patch(contactOnA, { headers: auth, data: { lastName: `${RUN}_b_overwrote` } })],
+        ["PATCH A's contact", () => request.patch(contactOnA, { headers: auth, data: { lastName: `${runId}_b_overwrote` } })],
         [
           "PATCH A's invoice status to VOID (tenant A named in the body)",
           () =>
@@ -504,7 +505,7 @@ test.describe(LIVE ? "Release 0 live journey (R0-25)" : "Release 0 live journey 
           () =>
             request.post(`${invoiceOnA}/payments`, {
               headers: auth,
-              data: { amount: 150, method: "Cash", idempotencyKey: `${RUN}_b_payment` },
+              data: { amount: 150, method: "Cash", idempotencyKey: `${runId}_b_payment` },
             }),
         ],
       ];
