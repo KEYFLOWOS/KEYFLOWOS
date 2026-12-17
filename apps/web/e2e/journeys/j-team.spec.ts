@@ -405,6 +405,9 @@ test.describe("journey J: work with my team safely", () => {
     // The owner's own secrets, so an answer that carries one is seen: a webhook (its signing secret) and an API
     // key (its raw kf_ key, answered once, on create). The webhook points at a documentation address
     // (TEST-NET-3, never routed) and listens for an event this test never makes, so nothing is delivered.
+    // Webhooks require FLOW+ (@RequirePlanLimit('webhooks')); start the FLOW trial so the owner can create a webhook
+    // whose signing secret J7 then proves a STAFF member cannot read.
+    await api(request, owner, "POST", `/subscriptions/businesses/${owner.businessId}/trial`, { plan: "FLOW", currency: owner.currency });
     const hook = await api<{ id: string; secret: string }>(request, owner, "POST", `/webhooks/businesses/${owner.businessId}/webhooks`, {
       url: "https://203.0.113.10/v62j-journey-j7",
       events: ["invoice.paid"],

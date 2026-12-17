@@ -445,7 +445,14 @@ test.describe("journey E: invoice and get paid", () => {
       const field = page.getByLabel(/vat (registration )?number/i);
       await expect(field, "Business profile has a VAT number field").toBeVisible();
       await field.fill(vat);
+      const saved = page.waitForResponse(
+        (res) =>
+          res.request().method() === "PATCH" &&
+          new URL(res.url()).pathname.endsWith(`/identity/businesses/${owner.businessId}`),
+      );
       await page.getByRole("button", { name: /^save/i }).filter({ visible: true }).first().click();
+      const saveRes = await saved;
+      expect(saveRes.status(), await saveRes.text()).toBe(200);
       const business = await api<{ vatNumber?: string | null }>(request, owner, "GET", `/identity/businesses/${owner.businessId}`);
       expect(business.vatNumber).toBe(vat);
     });

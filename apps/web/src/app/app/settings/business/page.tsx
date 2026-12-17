@@ -18,7 +18,7 @@ function SkeletonBusiness() {
 }
 
 export default function BusinessSettingsPage() {
-  const { loading, business, status, form, setField, saving, handleSave } = useBusinessSettings();
+  const { loading, business, status, form, setField, saving, handleSaveFields } = useBusinessSettings();
 
   if (loading) return <SkeletonBusiness />;
 
@@ -100,7 +100,7 @@ export default function BusinessSettingsPage() {
           <button
             type="button"
             disabled={saving}
-            onClick={() => void handleSave()}
+            onClick={() => void handleSaveFields(["vatNumber", "defaultTaxRate"])}
             className="kf-btn-primary px-4 py-2 text-sm font-medium rounded-lg disabled:opacity-50"
           >
             {saving ? "Saving..." : "Save"}

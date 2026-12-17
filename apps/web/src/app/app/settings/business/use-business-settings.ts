@@ -116,6 +116,48 @@ function validateEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+const OPTIONAL_URL_FIELDS: ReadonlySet<keyof FormState> = new Set([
+  "logoUrl",
+  "website",
+  "facebook",
+  "instagram",
+  "twitter",
+  "linkedin",
+  "tiktok",
+  "youtube",
+]);
+
+export function buildBusinessPatchPayload(
+  form: FormState,
+  fields?: readonly (keyof FormState)[],
+): Record<string, unknown> {
+  const keys: (keyof FormState)[] = fields ? [...fields] : (Object.keys(form) as (keyof FormState)[]);
+  const payload: Record<string, unknown> = {};
+  for (const key of keys) {
+    if (key === "defaultTaxRate") {
+      const trimmed = form.defaultTaxRate.trim();
+      if (trimmed !== "") {
+        const parsed = Number.parseFloat(trimmed);
+        if (Number.isFinite(parsed)) payload.defaultTaxRate = parsed;
+      }
+      continue;
+    }
+    if (key === "vatNumber") {
+      const trimmed = form.vatNumber.trim();
+      payload.vatNumber = trimmed.length > 0 ? trimmed : null;
+      continue;
+    }
+    const value = form[key];
+    if (OPTIONAL_URL_FIELDS.has(key) || key === "email") {
+      const trimmed = value.trim();
+      if (trimmed.length > 0) payload[key] = trimmed;
+      continue;
+    }
+    payload[key] = value;
+  }
+  return payload;
+}
+
 export function useBusinessSettings() {
   const [business, setBusiness] = useState<Business | null>(null);
   const [loading, setLoading] = useState(true);
@@ -132,15 +174,28 @@ export function useBusinessSettings() {
 
   useUnsavedChanges(isDirty);
 
-  const validate = useCallback((): boolean => {
-    const errors: ValidationErrors = {};
-    if (!form.name.trim()) errors.name = "Business name is required";
-    if (!form.email.trim()) errors.email = "Business email is required";
-    else if (!validateEmail(form.email)) errors.email = "Please enter a valid email address";
-    if (!form.currency.trim()) errors.currency = "Currency is required";
-    setValidationErrors(errors);
-    return Object.keys(errors).length === 0;
-  }, [form.name, form.email, form.currency]);
+  const validate = useCallback(
+    (fields?: readonly (keyof FormState)[]): boolean => {
+      const scope = fields ? new Set(fields) : null;
+      const check = (f: keyof FormState) => !scope || scope.has(f);
+      const errors: ValidationErrors = {};
+      if (check("name") && !form.name.trim()) errors.name = "Business name is required";
+      if (check("email")) {
+        if (!form.email.trim()) errors.email = "Business email is required";
+        else if (!validateEmail(form.email)) errors.email = "Please enter a valid email address";
+      }
+      if (check("currency") && !form.currency.trim()) errors.currency = "Currency is required";
+      if (check("defaultTaxRate") && form.defaultTaxRate.trim() !== "") {
+        const parsed = Number.parseFloat(form.defaultTaxRate);
+        if (!Number.isFinite(parsed) || parsed < 0 || parsed > 100) {
+          errors.defaultTaxRate = "Tax rate must be between 0 and 100";
+        }
+      }
+      setValidationErrors(errors);
+      return Object.keys(errors).length === 0;
+    },
+    [form.name, form.email, form.currency, form.defaultTaxRate],
+  );
 
   const setField = (field: keyof FormState, value: string) => {
     setForm((f) => ({ ...f, [field]: value }));
@@ -188,18 +243,15 @@ export function useBusinessSettings() {
     }
   };
 
-  const handleSave = async () => {
+  const saveFields = async (fields?: readonly (keyof FormState)[]) => {
     if (!business) return;
-    if (!validate()) {
+    if (!validate(fields)) {
       toast.error("Please fix the validation errors before saving");
       return;
     }
     setSaving(true);
     setStatus(null);
-    const payload = {
-      ...form,
-      defaultTaxRate: form.defaultTaxRate ? parseFloat(form.defaultTaxRate) : null,
-    };
+    const payload = buildBusinessPatchPayload(form, fields);
     const res = await apiPatch(`/identity/businesses/${business.id}`, payload);
     setSaving(false);
     if (res.error) {
@@ -209,17 +261,25 @@ export function useBusinessSettings() {
       setStatus({ type: "success", message: "Business settings saved" });
       toast.success("Settings saved");
       if (res.data) setBusiness(res.data as Business);
-      setInitialForm({ ...form });
-      setAccent1(form.primaryColor);
-      setAccent2(form.secondaryColor);
+      setInitialForm((prev) => {
+        if (!fields) return { ...form };
+        const next = { ...prev };
+        for (const key of fields) next[key] = form[key];
+        return next;
+      });
+      if (!fields || fields.includes("primaryColor")) setAccent1(form.primaryColor);
+      if (!fields || fields.includes("secondaryColor")) setAccent2(form.secondaryColor);
     }
   };
+
+  const handleSave = async () => saveFields();
+  const handleSaveFields = async (fields: readonly (keyof FormState)[]) => saveFields(fields);
 
   const logoUrl = form.logoUrl ? `${API_BASE}${form.logoUrl}` : null;
 
   return {
     form, setField, loading, saving, uploading, status,
-    business, handleSave, handleLogoUpload, fileInputRef, logoUrl,
+    business, handleSave, handleSaveFields, handleLogoUpload, fileInputRef, logoUrl,
     isDirty, validationErrors,
   };
 }
