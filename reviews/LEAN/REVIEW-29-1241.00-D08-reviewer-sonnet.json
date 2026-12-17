@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D08",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1241.00-L147c2.json",
+  "sha256": "632196d1d3c3122fcc6f62dbb91fc6b53678f72b1b6d04a87f5bfab65ce1b56d"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1241.00-L147c1.json",
+  "sha256": "b91335753efd79ea9722d9e351a3c9b4c073b4cf750cec70d12c0a42d42a7ae2"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "plans.ts:358-360 cites the warehouses value (:360) with its two comment lines; true at d37089a71f, a range wider than the one line.",
+  "'entries expiring within 30 days' follows the scope wording; the list filter (business-assets.service.ts:164) is expiresAt < now + 30 days, so already-expired entries show too.",
+  "plans.ts:357 remains only in timing notes (history, allowed)."
+ ],
+ "checked": "Own script (review/scripts/rv1.py, sw.py, sent.py, f.py): file sha256 632196d1d3c3122f; revision.of LEAN-29-1241.00-L147c1.json and ofSha256 b91335753efd79ea equal the certified payload in work/current and the chunk file (sha256 verified); revision.prior equals the certified payload's own revision; batch and authorSession unchanged; reason names 'LC-D63 item (3)'. Leaf-by-leaf walk of both JSONs apart from revision: 7 changed leaves, each listed in revision.changes with exact old and new and a rule; replaying the 7 changes over the certified payload gives the new file exactly; no extra or missing path. All 6 listed rows (productGaps.0.product (b), productGaps.8.product (b), productGaps.3.product (d), productGaps.4.product (e), productGaps.6.product (e), roleAccess.3.why (e)) are changed, each rule letter matching its subitem; the 1 extra changes are tagged (sweep) (productGaps.12.product). No productGaps status changed (16 rows). Counts untouched and lean_check statuses reproduce. Every cite in the new text read at KEYFLOWOS d37089a71f with git show: documents.controller.ts:163-170 and documents.service.ts:491-498, 514-524 (approver required, approvedBy/approvedAt); plans.ts:360 warehouses 1 (358-359 comment), :408 Flow 3, :344 products; non-phi-boundary.service.ts:37-102, crm-timeline.service.ts:573-580, crm.service.ts:863-876 and 1308-1321, non-phi-guard.ts:208 (STANDARD returns allowed); business-assets.service.ts:71-80 (asset.expiring_soon event, no send), :153-166; v1-modules.ts:850-857 (flow_hubs, temporal-flow defer); asset-registry-panel.tsx:107-118, 220-237; marketplace.controller.ts:125-129 (plan limit guard on warehouses). Letters applied here: b, c, d, e. Sweep searched every string outside revision for 'not who', 'who approved', 'time only', remind(er), expiring, 'no warehouse', 'paid plan', plans.ts:357/343/405, 'Free plan', FAQ, polic, /book, booking page, 'clinical text', 'stops', 'nothing in v1', 'no v1 check', guard, 'not stopped': no item-3 false fact remains outside timing notes and quoted other-dossier text. Statement of lean_check (--onet db_31_0_csv) LEAN_OK; lane_check LANE_OK."
+}

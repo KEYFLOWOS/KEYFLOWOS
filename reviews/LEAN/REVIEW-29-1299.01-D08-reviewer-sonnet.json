@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D08",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1299.01-L124c2.json",
+  "sha256": "1fa1f09954e08c1e3c5bffe9bb918a9d512a58cfd038a661ff0ac9bd3aefa2f2"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1299.01-L124c1.json",
+  "sha256": "08108c0c92967c84436d93c0673ff1dfcf9f272a72e90e47c21f67a84a9b443d"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "plans.ts:358-360 cites the warehouses value (:360) with its two comment lines; true at d37089a71f, a range wider than the one line.",
+  "Pre-existing one-line-off plans.ts cite left in an unchanged clause of changed text productGaps.4.product (plans.ts:343; at d37089a71f Free staffMembers is :343, products :344, Flow staffMembers :397, KEY :445); outside item 3, not changed here, noted for a later consistency pass.",
+  "plans.ts:357 remains only in timing notes (history, allowed)."
+ ],
+ "checked": "Own script (review/scripts/rv1.py, sw.py, sent.py, f.py): file sha256 1fa1f09954e08c1e; revision.of LEAN-29-1299.01-L124c1.json and ofSha256 08108c0c92967c84 equal the certified payload in work/current and the chunk file (sha256 verified); revision.prior equals the certified payload's own revision; batch and authorSession unchanged; reason names 'LC-D63 item (3)'. Leaf-by-leaf walk of both JSONs apart from revision: 7 changed leaves, each listed in revision.changes with exact old and new and a rule; replaying the 7 changes over the certified payload gives the new file exactly; no extra or missing path. All 2 listed rows (productGaps.0.product (b), productGaps.5.product (b)) are changed, each rule letter matching its subitem; the 5 extra changes are tagged (sweep) (scopeStatement, records.2.basis, productGaps.18.product, roleAccess.3.why, productGaps.4.product). No productGaps status changed (19 rows). Counts untouched and lean_check statuses reproduce. Every cite in the new text read at KEYFLOWOS d37089a71f with git show: documents.controller.ts:163-170 and documents.service.ts:491-498, 514-524 (approver required, approvedBy/approvedAt); plans.ts:360 warehouses 1 (358-359 comment), :408 Flow 3, :344 products; non-phi-boundary.service.ts:37-102, crm-timeline.service.ts:573-580, crm.service.ts:863-876 and 1308-1321, non-phi-guard.ts:208 (STANDARD returns allowed); business-assets.service.ts:71-80 (asset.expiring_soon event, no send), :153-166; v1-modules.ts:850-857 (flow_hubs, temporal-flow defer); asset-registry-panel.tsx:107-118, 220-237; marketplace.controller.ts:125-129 (plan limit guard on warehouses). Letters applied here: b, e. Sweep searched every string outside revision for 'not who', 'who approved', 'time only', remind(er), expiring, 'no warehouse', 'paid plan', plans.ts:357/343/405, 'Free plan', FAQ, polic, /book, booking page, 'clinical text', 'stops', 'nothing in v1', 'no v1 check', guard, 'not stopped': no item-3 false fact remains outside timing notes and quoted other-dossier text. Statement of lean_check (--onet db_31_0_csv) LEAN_OK; lane_check LANE_OK."
+}
