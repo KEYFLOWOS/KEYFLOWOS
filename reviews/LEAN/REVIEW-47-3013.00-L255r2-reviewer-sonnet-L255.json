@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L255",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3013.00-L255r2.json",
+  "sha256": "c96f6c914d0af3e070afdaf35e1885561e4fc112a58602be583ee6d106fd3c93"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1b95549f1b2ea9970cd37459ed2c5973d488321ef70b375c906658a567f17894"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Garble fixes only; facts unchanged. PASS stands.",
+   "fix": "none"
+  }
+ ],
+ "checked": "47-3013.00 r2 delta by script against r1: only rows 4834, 4838 and 23977 (duplicated-word removals), batch, notes.priorReview and timing differ, each listed in revision.changes. lean_check LEAN_OK, lane_check LANE_OK. Statuses, counts and cites untouched."
+}

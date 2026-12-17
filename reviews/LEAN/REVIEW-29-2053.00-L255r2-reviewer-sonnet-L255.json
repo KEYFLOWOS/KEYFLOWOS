@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L255",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2053.00-L255r2.json",
+  "sha256": "244ce16bf5b36334457e6e5c5bf8194eba90ac263357639f831b10f54467baa9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1b95549f1b2ea9970cd37459ed2c5973d488321ef70b375c906658a567f17894"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Both r1 holds are repaired and the fixes are true at the pin; no other change. Rating, counts and follow-ups unchanged.",
+   "fix": "none"
+  }
+ ],
+ "checked": "29-2053.00 r2 delta by script against r1: every differing field is in revision.changes and nothing else changed (toolsNote, ownedEventsNote, row 6952, batch, notes.holdReview, timing). lean_check LEAN_OK, lane_check LANE_OK. Medical software count 8 reproduced from software_skills.csv (23899-23904, 23906, 23911; 23911 is Netsmart). Emitter fix checked at 86e768fc87: google-calendar.connector.ts:244, 260 emit created/updated; calendar-action-intelligence.service.ts:63 emits actions_suggested; v1-modules.ts:487-491 is the deferred 'Connections other than Gmail' module; calendar-query.service.ts:328-394 (createManualEvent) contains no emit. Row 6952 garble removed."
+}

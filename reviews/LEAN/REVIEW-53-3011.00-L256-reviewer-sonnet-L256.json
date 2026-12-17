@@ -1,0 +1,53 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L256",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3011.00-L256.json",
+  "sha256": "121474c5be28511f0c55c036d081daeb894c621fa3449442d2f10dd6e88a4989"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6126f926f4ad7920e7d00f7b0c048bdec0be3242806d58a53750b959c4c2ac5b"
+ },
+ "result": "PASS",
+ "checked": [
+  "sha256 of the payload and followups.json against the brief; lean_check LEAN_OK and lane_check LANE_OK (LC-D61, LC-D62a, LC-D62c) rerun on this payload",
+  "O*NET 31.0 CSVs by script: all 11 Core tasks (task_statements.csv:18143-18153; 8606 at :18147), importances, row cites and the 11 rank statements; the 6 software rows (software_skills.csv:31392-31397), 4 Hot Technology, 0 In Demand; occupation_data.csv:953; relevance.csv:953 and lane file line 99",
+  "health-data guard: no clinical datum is placed in any field, no booking, service or record is named after one (OQ-ALB-01), no law, board, statute, licence or standard is named (word scan for Act, law, regulated, board, council, statute, HIPAA, GDPR: only the not-checked sentences); D-381 (BUILD-MAP-001.md:1386), D-395 and D-396 (1) (:1400-1401), OQ-A2-02, OQ-A2-03, OQ-A2-07, OQ-ALB-01 (WORK-LEDGER.json:9180, 9188, 9220, 9268) read on the pin and quoted accurately, all four owner questions open; seven planned items (MD-INV-BATCH-EXPIRY-SERVER, MD-PRIV-NOTES-RULE-SERVER, KP2-HEALTH-INTAKE-BAR-SERVER and -WEB, S3-E6-CREDENTIAL-SERVER, MD-INV-EQUIPMENT-SERVER, MD-INT-CONTRACT-DESIGN) exist, status todo, at the cited lines",
+  "Non-PHI guard claims read at crm-timeline.service.ts:573-580, crm.service.ts:863-876, 1308-1321, non-phi-guard.ts:106-135, and the zero-file search of apps/server/src/modules/bookings for nonphi and non-phi reproduced",
+  "row 8611 (the only partial) tested hard: stock per location (InventoryStock.quantity, reorderAt), transfer route and TRANSFER_OUT/TRANSFER_IN movements (marketplace.controller.ts:544-553, marketplace.service.ts:3192, 3195), Free plan 1 location versus Flow 3 (plans.ts:360, 408), badges, six reasons, SKU on the product DTO; lot and expiry engine reached only on sample data per the D62 survey so batch and use-by are rightly not held; certified partial precedents L249 19363 and L072c2 9644 (A277, A270) versus the four missing siblings the dossier names, which are pre-correction or room-restocking rows; no row rests on medicines or on an unruled owner question",
+  "status recount by script: 11 rows, 0 covered, 1 partial (8611), 10 missing; every stated sibling count (4, 1, 3, 9, 4, 4, 1, 1) equals siblingCheck; 127 certified labels in both dossiers matched against my own rebuilt certified map by sha256 (all reproduce)",
+  "term searches rerun over 3,314 files: ambulances?, paramedics?, stretchers?|gurneys?, emergency medical, restrain\\w*, linens?, patient transport\\w* all 0; first aid 1 (document-blueprints.ts:69); onboarding keyword replay (none of the 12 templates match ambulance or medical transport phrases)",
+  "absolute-word sentences: 98 extracted across both dossiers, 25 checked here (booking context-only rows, no event emit, StaffMember without credential, none of nine approval types names a vehicle, Staff operations read so no generator, Only their book scope at team/page.tsx:615, client portal deferred, calendar_event versus /^calendar\\./, contact form Status, Lifecycle Stage and Tags, review-request email on booking.completed with a contact email and Do Not Contact refusal at transactional-email.service.ts:465)",
+  "roleAccess (owner ai none is a role design under D-381, stated as such), approvals and ownedEvents (booking. emitters at bookings.service.ts:720, 1945)",
+  "followups.json, the one amendment of FU-ATLAS-PUBLIC-BODY-SCOPE: base draft in lean-L033/followups.json exists; checked against every followups*.json of lean-L0* and lean-L1* (L001r2 included) and lean-L243, the 71 certified drive files L172 to L242 (346 files, 925 FU objects, 214 distinct ids, 923 by id key, all reproduced), and L244 to L255 and L257 to L259 (no ambulance or paramedic hit); at the FU-object level only L115 (control rooms) and L236 (fire and rescue) name ambulance or emergency medical, so the amendment adds public ambulance crews, vehicles and patient transport and the contracted-private-operator question; not duplicated by the L243, L244, L247, L248 or L252 amendments (read in full)"
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The wording 'LC-D57 engine surfaces not counted for any row here (LC-D62a)' misstates LC-D62a, which counts an engine where a v1 page reaches it and the row cites that page. Settings > Compliance does reach the equipment register (warranty and next-PM date, due alert), and the survey behind scope/CL-RECHECK-D62-ENGINES-r1.json caps it at partial where a task names the maintenance schedule itself. No status here changes (the rows it could touch are physical or inspecting acts, rated missing by certified precedent), and the same sentence stands in certified L249, so this is a wording note only.",
+   "fix": "Say 'LC-D62a counts an engine only where a v1 page reaches it; the Compliance equipment register is reached, and is context here because no row names keeping a maintenance schedule'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'A patient, family or care home gets no access: the Client portal is deferred'. True of the portal, but a family can still reach the public booking page, a quote link and an invoice payment link. The sentence is about member roles, and no role row relies on it.",
+   "fix": "Say 'no portal login: the Client portal is deferred; a customer still uses public booking, quote and invoice links'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8610 says a member is a StaffMember 'holding a name, weekly hours, an hourly rate and skills' without 'including' (the model also relates to services, bookings and availabilities, schema.prisma:3769-3787). The point that it holds no credential or expiry date is right.",
+   "fix": "Write 'holding fields including a name, ...'."
+  },
+  {
+   "severity": "minor",
+   "text": "8611 is the thinnest partial: certified siblings L113r2 23928, L201c1 15244, L208r3 19335 and L232r2 11189 rate similar restocking rows missing, and the dossier names each. It follows L249 19363 and L072c2 9644, both certified after LC-D55c, and the brief names 8611 as the expected partial, so this is not a hold; the putting-aboard is correctly left missing.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified clean: every O*NET fact, count and certified label; no clinical datum enters KEYFLOW and nothing is named after one; the clinical rows 8608, 8609, 8613, 8612 and 8614 are missing by D-395, D-396 (1) and the rating rule, and the non-PHI guard text matches the repaired L244r2 wording and says it is a risk, not coverage. The review-request sentence ties the email to a contact email, not to price, and names OQ-A2-03. The one amendment is new, names an existing base draft, labels who runs public ambulance services as author judgement and UNVERIFIED, and names no T&T body or law. followups.json: no new row; every named draft and planned item exists.",
+   "fix": "none"
+  }
+ ]
+}

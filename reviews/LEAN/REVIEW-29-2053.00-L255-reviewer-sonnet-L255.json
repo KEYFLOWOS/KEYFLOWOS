@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L255",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2053.00-L255.json",
+  "sha256": "afc341f2fb8f3ae247f78292c9ce0b6dc77c368d1867575369a1d92a26a82d16"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1b95549f1b2ea9970cd37459ed2c5973d488321ef70b375c906658a567f17894"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong count in toolsNote: 'Medical software 7 rows (among them Epic EpicCare..., ICANotes and MEDITECH...)'. Counted by script over software_skills.csv, 29-2053.00 has 8 Medical software rows (23899, 23900, 23901, 23902, 23903, 23904, 23906, 23911; the 13 rows split 8 Medical, 1 Inventory, 4 office/spreadsheet/email/word). The 13-row total, the 4 Hot Technology Y rows and the 0 In Demand rows do reproduce.",
+   "fix": "Change 'Medical software 7 rows' to 'Medical software 8 rows' and name :23911 (Netsmart Avatar Clinical Workstation) if the rows are listed."
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong product fact in ownedEventsNote: 'the calendar_event. events on main are emitted by an AI analysis of calendar events (calendar-action-intelligence.service.ts:55-63)'. That file emits only calendar_event.actions_suggested (:63). calendar_event.created and calendar_event.updated are emitted by the Google Calendar connector (apps/server/src/core/connectors/implementations/google-calendar.connector.ts:244, 260) and consumed at modules/calendar/listeners/connector.listener.ts:20-37. The conclusion (no prefix claimed; the flow bridge /^calendar\\./ at event-emitter-flow-bridge.service.ts:91 does not match calendar_event.) stands, but the stated emitter and the 'D-381 keeps it off' reasoning rest on a false attribution.",
+   "fix": "Say calendar_event.created and .updated are emitted by the Google Calendar connector (google-calendar.connector.ts:244, 260) and calendar_event.actions_suggested by the AI analysis (calendar-action-intelligence.service.ts:63); the app's own calendar dialog does not emit them (author to confirm); keep 'no prefix claimed'."
+  },
+  {
+   "severity": "minor",
+   "text": "Verified and correct: all 16 tasks, types, importance values and the 12 Core / 4 Supplemental split match task_statements.csv and task_ratings.csv; relevance.csv:490 tier C; lean_check LEAN_OK and lane_check LANE_OK. All 16 rows missing, recounted 0/0/16; every stated sibling count (4,3,5,4,4,1,13,2,30,5,4,13,8,4) equals the siblingCheck list length. Rating is consistent with L249 row 19360 (restraint), L115c2 row 18349 (care conference, missing) and LC-D55c item h; the precedent status counts (L243r2 24/20/4, L249 22/19/3, L208r3 33/32/1, L103 10/2/8, L213r3 15/15/0, L116c2 27/22/5, L065c1 13/4/9) and the 501 payloads / 8,316 rows / 268 ledgers at df0ea94 reproduce. Term-search counts reproduce exactly (3,314 files; psychiatr 1 line; admission 22 lines in 13 files; the zero-count terms 0). No clinical datum, no session or record named after one, no law/board/licence/regulated claim (ttNote UNVERIFIED, licensing unknown).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Role access, approvals and the Staff preset check out against the code: Staff = bookings write, crm/operations read, ai none (team/page.tsx:113-114, 126); technician files no approval (every type needs expenses/revenue/content/operations write, approval-request.service.ts:15-25; Time Off needs operations write); 'Only their book' at team/page.tsx:615; calendar create dialog sends no contact/staff (create-event-dialog.tsx:165-174); Mark done at event-drawer.tsx:302-306; no row calls a hidden module usable (Events, Projects, Portal, KEY inbox are deferred, v1-modules.ts:221-233, 511-530, 696-703, 805-814). Follow-ups: followups.json (no new row, no amendment): both rowsNote and amendsDraftsNote hold. WORK-LEDGER.json at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows (reproduced); the four patterns (psychiatric technicians?|aides, electricians? helpers?|helpers--electricians, requisitions?, family conferences?) find no ledger row; over the 358 follow-up files in lean-L*/ and drive/ the patterns for psychiatric technicians, 47-3013|29-2053, family conferences and electricians' helpers find only this batch's file; each named draft (L033/L167/L243 FU-ATLAS-PUBLIC-BODY-SCOPE, L013 MEETING-SCHEDULE, L057/L082/L114/L024 WORK-ORDER, L097/L126/L131 PERMIT-TO-WORK, L001 SERVICE-CONSUMPTION, L006 EXPENSE-CLAIM) exists in the file named.",
+   "fix": "none"
+  }
+ ],
+ "checked": "29-2053.00 Psychiatric Technicians only: sha256; lean_check and lane_check; O*NET task text, type, importance and tools rows against the pinned CSVs (found the Medical software count of 8, not 7); every status truthful (all 16 missing under the rating rule, LC-D55c item h for 6957, D-395/D-396 ruling for clinical and medication rows) against L249, L115c2, L243r2 and the other same-minor-group precedents read from the certified payloads; recounted statuses and sibling counts by script; reproduced the 16 term-search counts on a git archive of 86e768fc87; read the cited lines for CRM, calendar, Gmail, stock, approvals, Staff preset and v1-modules.ts; checked 20+ absolute-word sentences (no/only/none/never/cannot) and found the calendar_event. emitter claim false; checked roleAccess, approvals, ownedEvents (empty, correct), licensing and ttNote for invented legal claims (none)."
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L256",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-5112.00-L256.json",
+  "sha256": "20ecf3e9447d1dcd3185ec8bb66d99b5cebca3af735c1fef2dbb3f8b76f26e33"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6126f926f4ad7920e7d00f7b0c048bdec0be3242806d58a53750b959c4c2ac5b"
+ },
+ "result": "PASS",
+ "checked": [
+  "sha256 of the payload and followups.json against the brief; lean_check LEAN_OK and lane_check LANE_OK rerun on this payload",
+  "O*NET 31.0 CSVs by script: all 23 tasks (17 Core, 6 Supplemental; task_statements.csv:16548-16570), text, type, importance and both row cites; the 23 importance ranks in coreDutiesSelectionNote; the 28 software rows (software_skills.csv:30426-30453), 9 Hot Technology, 0 In Demand; occupation_data.csv:872; relevance.csv:872 and lane file line 98",
+  "every product cite resolved on 86e768fc87 (172 path:line cites, all files and lines exist) and the load-bearing ones read: Staff preset (team/page.tsx:113-126), bookings controller write routes and booking.completed emit, booking-form.tsx:245, bookings.service.ts:1366-1380, Booking schema, inventory page tabs, six adjustment reasons, plans.ts warehouses, nav-config doors, Reports door, approval-request.service.ts map, approval page form, policy-engine tiers, Gmail send DTO, compose modal, email-editor, Asset Registry panel, calendar dialog body and Mark done, uploads controller types",
+  "v1-modules.ts: Time tracking, Projects, Procurement, KEY inbox, Continental operations are hidden; no row counts one as coverage or calls one unreachable; assets (Assets library) versus business-assets checked",
+  "term searches rerun by script over apps and packages .ts/.tsx/.prisma (3,314 files, test paths and node_modules skipped, case-insensitive, no letter or digit either side): the six print-shop patterns all 0; WORK-LEDGER.json at 86e768fc87 counted 106 in_flight, 361 follow_ups, 171 owner_queue and searched (0 hits for the five stated patterns)",
+  "status recount by script: 23 rows, 0 covered, 3 partial (19435, 19437, 19432), 20 missing; every stated sibling count (14, 47, 5, 3, 2, 1 and the not-comparable counts) equals siblingCheck; all 127 certified labels in both dossiers matched against a certified-payload map I rebuilt from state/ATLAS-STATE.json (507 current payloads, 8,433 rows) by sha256: occupation, status and ledger all reproduce",
+  "rating rule tested row by row against certified precedents (L085c3 13296, 13300, 13288, 13304, 13298; L221r2 23445; L069c2 11202; the five missing 19432 siblings are planning, reviewing, conferring or no-schedule rows); each of the three partials keeps a schedule, stock or production record itself on a reachable page; the physical, inspecting, reading, operating and supervising rows are missing",
+  "absolute-word sentences: 98 distinct sentences extracted by script from both dossiers, 24 checked against code (no upload filed on a contact or booking: ContactMedia is written only by the hidden capture module; nine approval types; connect none for every role; StaffMember has no credential; stock service has no emit; term zeros; no attachment on the Gmail DTO; no items or amount on the approval form; Staff operations read so no generator; calendar_event versus /^calendar\\./)",
+  "roleAccess, approvals (money limits null, 20% and 500 tiers, Autonomy and Authority Grants wording), licensing and ttNote: no law, board, licence or standard is named; ownedEvents booking. has real emitters (bookings.service.ts:720, 1945) and the bridge pattern",
+  "followups.json: rows empty; no amendment; every draft the rows cite exists in the file named (26 id and file pairs checked by script); no clinical datum applies to this dossier"
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The wording 'LC-D57 engine surfaces not counted for any row here (LC-D62a)' misstates LC-D62a, which counts an engine where a v1 page reaches it and the row cites that page. Settings > Compliance does reach the equipment register (warranty and next-PM date, due alert), and the survey behind scope/CL-RECHECK-D62-ENGINES-r1.json caps it at partial where a task names the maintenance schedule itself. No status here changes (the rows it could touch are physical or inspecting acts, rated missing by certified precedent), and the same sentence stands in certified L249, so this is a wording note only.",
+   "fix": "Say 'LC-D62a counts an engine only where a v1 page reaches it; the Compliance equipment register is reached, and is context here because no row names keeping a maintenance schedule'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 19432 says 'a booking carries the operator or a staff-less Service standing for the press, never both'. A booking always carries a serviceId; staffId is optional, and the overlap check guards the staff member when one is named and the Service only when none is (bookings.service.ts:1378-1380). A Service with no staff member is bookable from the public booking pages only, and the in-app form needs a staff member (booking-form.tsx:245), which the same row already says. The conclusion (the press is not protected from double booking when an operator is named) is right.",
+   "fix": "Reword to 'the overlap check guards the operator when one is named and the Service only when none is, which only the public booking page allows'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'no role here uses the document generator'. The owner role holds operations write and can generate documents in Settings > Business profile > Outputs (documents.controller.ts:21); the intended meaning is that no task here names one. The operator row correctly gives operations read and says the generator needs operations write.",
+   "fix": "Say 'no task here names a generated document'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified clean: every O*NET fact, every count, all 127 certified labels, the term searches, the three partials and the 20 missing rows. The three partials are honest: 19435 and 19437 follow certified L085c3 13300 and 13296 (A269, after LC-D55c), and 19432 keeps a schedule and its status on the booking, with job tickets and queues correctly left to L046 FU-ATLAS-PRODUCTION-ORDER with its L085 amendment (text checked: ticket, queue, issue against job, spoilage, production report, reprint). The upload claims say 'include ... not a complete list' and hold. No legal, licensing or standard claim is made. followups.json: no new row for this dossier and every named draft exists.",
+   "fix": "none"
+  }
+ ]
+}

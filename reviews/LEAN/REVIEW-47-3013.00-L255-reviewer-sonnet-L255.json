@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L255",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3013.00-L255.json",
+  "sha256": "9e7ddb96b8422f18c6991da73eea445e217ee6884d13821d957d152a4aee96e0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1b95549f1b2ea9970cd37459ed2c5973d488321ef70b375c906658a567f17894"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 4849 partial does not rest on a hidden capability: the Purchase Order type is a live option on the Approvals page (approvals/page.tsx:406; form has title, Description, Type, Approver IDs, no item/amount/supplier field), filed at expenses write and decided at operations write (approval-request.service.ts:15-25, approval.controller.ts:134-135), and the Approvals nav entry (nav-config.ts:339) carries no hiddenModule; Procurement (v1-modules.ts:658-674, the module's own routes and Purchase Orders tab) is correctly named as deferred and not counted. Rating matches the certified L134c1 row 8442 (49-9061.00, partial, same PO approval basis) and L111c2 row 11429 (partial). Row 4834 partial on the stock half only matches L249 row 19363 and L126c1 row 11756; the maintenance half is missing as L200c1 row 11671. Stock facts verified: six adjustment reasons, Manual needs a note (marketplace.controller.ts:540; inventory-command-center.tsx:1966-1971), InventoryStock fields (schema.prisma:5856-5859), Free plan 1 location / Flow 3 (plans.ts:360, 408), Staff preset storefront read. Recount: 25 rows, 0 covered, 2 partial (4834, 4849), 23 missing.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Two garbled phrases in row prose: row 4834 'wire, conduit, fittings, breakers and other parts can be they can be products', and row 4838 'fuel for the truck can be a purchase is an expense'. Not truncation, facts unaffected.",
+   "fix": "Delete the duplicated words ('can be they can be' -> 'can be'; 'can be a purchase is an expense' -> 'is an expense')."
+  },
+  {
+   "severity": "minor",
+   "text": "Verified and correct: 25 tasks (18 Core, 7 Supplemental), text, type and importance equal the pinned CSVs; software rows 29073-29077 with 2 Hot Technology Y reproduce; relevance.csv:746 tier C; lean_check LEAN_OK, lane_check LANE_OK. Every stated sibling count equals its siblingCheck list. All 9 term-search counts reproduce on a git archive of the pin (electricians 3 lines in 3 files; requisitions 1 at flow-tool-registry.ts:4604; grounding 10 lines in 3 files; the others 0). Precedent status counts (L161c1 15/15/0, L141c1 19/19/0, L171c1 11/11/0, L206r3 21/18/3, L190c1 26/25/1, L241r4 14/12/2, L249 22/19/3) reproduce. roleAccess is honest (helper holds expenses read so files no PO; electrician needs a per-module grant; Time Off needs operations write). ownedEvents ['booking.'] has real emitters (bookings.service.ts:720 booking.completed, :1945 booking.created; bridge pattern event-emitter-flow-bridge.service.ts:32), and the calendar_event. note is accurate (the AI file does emit calendar_event.actions_suggested at :63; the /^calendar\\./ bridge pattern at :91 does not match). Money-limit facts (Autonomy Max daily spend, Authority Grants Max Amount) correct. No law, code, standard, licence or regulated claim; ttNote and licensing UNVERIFIED with no body named. Follow-ups: followups.json (no new row, no amendment): both rowsNote and amendsDraftsNote hold. WORK-LEDGER.json at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows (reproduced); the four patterns (psychiatric technicians?|aides, electricians? helpers?|helpers--electricians, requisitions?, family conferences?) find no ledger row; over the 358 follow-up files in lean-L*/ and drive/ the patterns for psychiatric technicians, 47-3013|29-2053, family conferences and electricians' helpers find only this batch's file; each named draft (L033/L167/L243 FU-ATLAS-PUBLIC-BODY-SCOPE, L013 MEETING-SCHEDULE, L057/L082/L114/L024 WORK-ORDER, L097/L126/L131 PERMIT-TO-WORK, L001 SERVICE-CONSUMPTION, L006 EXPENSE-CLAIM) exists in the file named.",
+   "fix": "none"
+  }
+ ],
+ "checked": "47-3013.00 Helpers--Electricians only: sha256; lean_check and lane_check; 25 O*NET tasks and 5 software rows against the pinned CSVs; recounted 0/2/23 statuses and every sibling count by script; tested both partials hard (4849 PO approval request is reachable in v1, Procurement deferral named correctly; 4834 stock half only) against L134c1, L111c2, L249, L126c1, L200c1 and the helpers' dossiers; reproduced the 9 term-search counts on a git archive of 86e768fc87; read the cited lines for Approvals page and nav, approval-request.service levels, Staff preset, inventory adjust reasons, plans, bookings status/notes, quotes, expenses, compliance equipment register and workbench tabs; sampled 20+ absolute-word sentences (no/only/none/cannot/never) against the code and found none false; checked ownedEvents emitters and the roleAccess/approvals/licensing sections."
+}
