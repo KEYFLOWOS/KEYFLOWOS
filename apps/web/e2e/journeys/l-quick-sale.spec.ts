@@ -84,7 +84,7 @@ interface Item {
   price: number;
 }
 
-/** A product with `stock` tracked units at `cost` a unit, in a warehouse of its own. */
+/** A product with `stock` tracked units at `cost` a unit, stored in the business's counter warehouse (reused to honour FREE plan's 1-warehouse limit). */
 async function seedItem(request: APIRequestContext, owner: Tenant, name: string, price: number, stock: number, cost: number): Promise<Item> {
   const product = await api<{ id: string; name: string }>(request, owner, "POST", `/commerce/businesses/${owner.businessId}/products`, {
     name,
@@ -93,7 +93,15 @@ async function seedItem(request: APIRequestContext, owner: Tenant, name: string,
     category: "PRODUCT",
     inventoryMode: "tracked",
   });
-  const warehouse = await api<{ id: string }>(request, owner, "POST", `/marketplace/businesses/${owner.businessId}/warehouses`, { name: `Counter ${stamp()}` });
+  const existingWarehouses = rowsOf<{ id: string }>(
+    await api(request, owner, "GET", `/marketplace/businesses/${owner.businessId}/warehouses`),
+    "warehouses",
+  );
+  const warehouse =
+    existingWarehouses[0] ??
+    (await api<{ id: string }>(request, owner, "POST", `/marketplace/businesses/${owner.businessId}/warehouses`, {
+      name: `Counter ${stamp()}`,
+    }));
   await api(request, owner, "POST", `/marketplace/businesses/${owner.businessId}/inventory`, { productId: product.id, warehouseId: warehouse.id, quantity: stock, costPerUnit: cost, currency: owner.currency });
   return { id: product.id, name: product.name, price };
 }

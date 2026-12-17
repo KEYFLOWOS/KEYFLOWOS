@@ -67,7 +67,7 @@ jobs:
     # Redis to boot. pgvector/pg16 matches docker-compose.
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: mirror.gcr.io/pgvector/pgvector:pg16
         env:
           POSTGRES_USER: keyflow
           POSTGRES_DB: keyflowos
@@ -82,7 +82,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
       redis:
-        image: redis:7-alpine
+        image: mirror.gcr.io/library/redis:7-alpine
         ports:
           - 6379:6379
         options: >-
