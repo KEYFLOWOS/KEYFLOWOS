@@ -97,6 +97,7 @@ services:
       APP_URL: ${APP_URL}
       PUBLIC_API_URL: ${PUBLIC_API_URL}
       DOCLING_URL: http://docling:5001
+      COMPUTE_ENGINE_URL: http://compute-engine:8090
       LIVEKIT_URL: http://livekit:7880
       LIVEKIT_WS_URL: ${PUBLIC_LIVEKIT_WS_URL}
       CHATWOOT_URL: http://chatwoot:3000
@@ -113,6 +114,8 @@ services:
       redis:
         condition: service_healthy
       livekit:
+        condition: service_started
+      compute-engine:
         condition: service_started
 
   voice-agent:
@@ -173,6 +176,8 @@ services:
       retries: 5
 
   minio:
+    # Note: public minio/minio registry tags currently return HTTP 401; in
+    # production prefer managed S3 (R2/AWS S3) or a privately mirrored tag.
     image: minio/minio:latest
     restart: unless-stopped
     command: server /data --console-address ":9001"
@@ -188,7 +193,7 @@ services:
       retries: 5
 
   docling:
-    image: quay.io/docling-project/docling-serve:latest
+    image: quay.io/docling-project/docling-serve:v1.43.0
     restart: unless-stopped
     environment:
       DOCLING_SERVE_ENABLE_UI: "false"
@@ -199,6 +204,17 @@ services:
       timeout: 5s
       retries: 20
       start_period: 60s
+
+  compute-engine:
+    build:
+      context: ./apps/compute-engine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
 
   livekit:
     image: livekit/livekit-server:v1.9.12
@@ -227,7 +243,7 @@ services:
       start_period: 20s
 
   chatwoot: &chatwoot
-    image: chatwoot/chatwoot:latest
+    image: chatwoot/chatwoot:v4.21.0
     restart: unless-stopped
     profiles: ["chatwoot"]
     command: sh -c "rm -f /app/tmp/pids/server.pid && bundle exec rails s -p 3000 -b 0.0.0.0"

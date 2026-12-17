@@ -22,8 +22,9 @@ ARG NODE_VERSION=22.23.4
 FROM node:${NODE_VERSION}-alpine AS base
 RUN apk add --no-cache libc6-compat openssl tini
 ENV PNPM_HOME=/pnpm
+ENV COREPACK_HOME=/pnpm/corepack
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
+RUN corepack enable && corepack prepare pnpm@9.15.0 --activate && chmod -R a+rX /pnpm
 WORKDIR /app
 
 
@@ -138,6 +139,8 @@ COPY --from=builder /app/packages/shared/dist    ./packages/shared/dist
 # the container instead of reading one field.
 ARG GIT_COMMIT=unknown
 ENV GIT_COMMIT=${GIT_COMMIT}
+RUN chown -R node:node /app
+USER node
 EXPOSE 3001
 ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["node", "apps/server/dist/main.js"]
@@ -151,8 +154,9 @@ CMD ["node", "apps/server/dist/main.js"]
 FROM node:${NODE_VERSION}-bookworm-slim AS base-glibc
 RUN apt-get update && apt-get install -y --no-install-recommends tini openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 ENV PNPM_HOME=/pnpm
+ENV COREPACK_HOME=/pnpm/corepack
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
+RUN corepack enable && corepack prepare pnpm@9.15.0 --activate && chmod -R a+rX /pnpm
 WORKDIR /app
 
 FROM base-glibc AS voice-agent
@@ -166,6 +170,8 @@ RUN pnpm --filter @keyflow/db run db:generate
 ENV NODE_ENV=production
 COPY --from=builder /app/apps/voice-agent/dist ./apps/voice-agent/dist
 COPY --from=builder /app/packages/db/dist      ./packages/db/dist
+RUN chown -R node:node /app
+USER node
 # LiveKit agents CLI: `node dist/main.js start` runs the worker in production mode
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["node", "apps/voice-agent/dist/main.js", "start"]
@@ -181,6 +187,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=builder /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.yaml ./
 COPY --from=builder /app/apps/web/package.json ./apps/web/
 COPY --from=builder /app/packages/ui/package.json ./packages/ui/
+# Must precede the install: web depends on `@keyflow/shared` (`workspace:*`).
+COPY --from=builder /app/packages/shared/package.json ./packages/shared/
 COPY --from=builder /app/patches ./patches
 RUN pnpm install --frozen-lockfile --prod --filter web... --ignore-scripts
 COPY --from=builder /app/apps/web/.next ./apps/web/.next
@@ -189,10 +197,13 @@ COPY --from=builder /app/apps/web/next.config.ts ./apps/web/
 # next.config.ts imports ./src/lib/env at load time
 COPY --from=builder /app/apps/web/src/lib/env.ts ./apps/web/src/lib/env.ts
 COPY --from=builder /app/packages/ui/src ./packages/ui/src
+COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 # Build identity — see the note on the server stage. This is the one /healthz
 # actually reads, since /api/healthz is served by the web app.
 ARG GIT_COMMIT=unknown
 ENV GIT_COMMIT=${GIT_COMMIT}
+RUN chown -R node:node /app
+USER node
 EXPOSE 5000
 ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["pnpm", "--filter", "web", "start"]
