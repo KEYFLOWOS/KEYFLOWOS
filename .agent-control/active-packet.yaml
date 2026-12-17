@@ -1,6 +1,6 @@
 # Active packet for draft PR 703 (Atlas capability packet, owner ruling LC-D58/LC-D63 build-out).
 packet_id: KF-ATLAS-E1-NON-PHI-GUARD
-source_main: 5983511e784f4d75fa513e2f723d92f9b5f519e8
+source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
 implementation_branch: impl/atlas-e1-non-phi-guard
 pr_number: 703
 state: IMPLEMENTED_AWAITING_REVIEW
