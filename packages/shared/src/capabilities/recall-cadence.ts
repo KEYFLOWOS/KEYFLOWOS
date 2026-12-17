@@ -333,8 +333,8 @@ export interface CadenceRollForward {
  *  - LAST_COMPLETED anchor (default): the next due date counts from the completion.
  *  - EXPLICIT_DATE anchor (renewals, licences): the explicit due date moves forward
  *    by the interval from the date it held (so a renewal done early keeps its
- *    anniversary); with no interval (a one-off date such as a warranty end) there
- *    is nothing further due.
+ *    anniversary), or from the completion when it held none; with no interval
+ *    (a one-off date such as a warranty end) there is nothing further due.
  */
 export function rollForward(
   subject: CadenceScheduleInput,
@@ -345,10 +345,13 @@ export function rollForward(
   const { unit, count } = cadenceRuleInterval(rule);
   const anchor: CadenceAnchor = rule.anchor ?? 'LAST_COMPLETED';
   if (anchor === 'EXPLICIT_DATE') {
-    const held = toCadenceLocalDate(subject.explicitDueAt, timeZone);
-    if (!held || count <= 0) {
+    if (count <= 0) {
       return { lastCompletedAt: completedAt, explicitDueAt: null, next: null };
     }
+    // With no date held yet (a subject enrolled without one), the first
+    // anniversary counts from this completion, and is then held as the date.
+    const held =
+      toCadenceLocalDate(subject.explicitDueAt, timeZone) ?? cadenceLocalDateOf(completedAt, timeZone);
     const nextDate = addCadenceInterval(held, unit, count);
     const explicitDueAt = cadenceStartOfLocalDay(nextDate, timeZone);
     return {

@@ -133,6 +133,7 @@ class Table {
       }
       return 0;
     });
+    if (args.skip) rows = rows.slice(args.skip);
     if (args.take) rows = rows.slice(0, args.take);
     return rows.map((r) => this.shape(r, args));
   }
@@ -179,8 +180,9 @@ interface World {
 
 function makeWorld(): World {
   const businesses: Row[] = [
-    { id: 'biz_a', timezone: 'America/Port_of_Spain', archetype: 'hvac_field_service', complianceData: { archetypePackId: 'hvac_field_service', complianceMode: 'STANDARD' } },
-    { id: 'biz_b', timezone: 'America/Port_of_Spain', archetype: 'hvac_field_service', complianceData: { archetypePackId: 'hvac_field_service', complianceMode: 'STANDARD' } },
+    // No activated pack: the capability is on only through active rules.
+    { id: 'biz_a', timezone: 'America/Port_of_Spain', archetype: null, complianceData: { complianceMode: 'STANDARD' } },
+    { id: 'biz_b', timezone: 'America/Port_of_Spain', archetype: null, complianceData: { complianceMode: 'STANDARD' } },
     { id: 'biz_np', timezone: 'America/Port_of_Spain', archetype: 'audiology_practice_non_phi', complianceData: { archetypePackId: 'audiology_practice_non_phi', complianceMode: 'NON_PHI_PRACTICE' } },
   ];
   const contacts: Row[] = [
@@ -387,6 +389,43 @@ describe('ATLAS-E2 capability gate (AC5)', () => {
     expect(world.enrollments.rows).toEqual([]);
   });
 
+  it('counts only active, non-deleted rules (PR 707 review)', async () => {
+    const world = makeWorld();
+    const svc = makeService(world);
+    await seedHvac(world);
+    const [first, second] = world.rules.rows.filter((r) => r.businessId === 'biz_a');
+    await svc.deleteRule('biz_a', first.id);
+    expect(await svc.isEnabled('biz_a')).toBe(true);
+    await svc.updateRule('biz_a', second.id, { active: false });
+    // Only a deleted and an inactive rule remain: off.
+    expect(await svc.isEnabled('biz_a')).toBe(false);
+    await expectNotEnabled(svc.listRules('biz_a'));
+  });
+
+  it('lets the owner create the first rule when the activated pack enables the capability, and again after deleting them all', async () => {
+    const world = makeWorld();
+    const ctrl = new CadenceController(makeService(world), world.prisma as never);
+    const owner = { user: { id: 'owner_a', role: 'USER' } };
+    const dto = { kind: 'RECALL' as const, label: 'Annual check', intervalUnit: 'YEAR' as const, intervalCount: 1, leadNoticeDays: 30 };
+    world.businesses.find((b) => b.id === 'biz_a')!.complianceData = {
+      archetypePackId: 'some_pack', complianceMode: 'STANDARD', enabledCapabilities: ['CAP-LOT-EXPIRY-UOM'],
+    };
+    await expectNotEnabled(ctrl.createRule('biz_a', dto, owner));
+
+    world.businesses.find((b) => b.id === 'biz_a')!.complianceData = {
+      archetypePackId: 'some_pack', complianceMode: 'STANDARD', enabledCapabilities: ['CAP-RECALL-AND-MAINTENANCE-CADENCE'],
+    };
+    const created = await ctrl.createRule('biz_a', dto, owner);
+    await ctrl.deleteRule('biz_a', created.id, owner);
+    const again = await ctrl.createRule('biz_a', { ...dto, label: 'Annual check 2' }, owner);
+    expect(again.deletedAt).toBeNull();
+    // Without stored enabledCapabilities the activated pack itself decides.
+    world.businesses.find((b) => b.id === 'biz_b')!.complianceData = { archetypePackId: 'hvac_field_service' };
+    expect(await makeService(world).isEnabled('biz_b')).toBe(true);
+    world.businesses.find((b) => b.id === 'biz_b')!.complianceData = { archetypePackId: 'hardware_retail' };
+    expect(await makeService(world).isEnabled('biz_b')).toBe(false);
+  });
+
   it('is on once the pack seeded rules', async () => {
     const world = makeWorld();
     const svc = makeService(world);
@@ -462,6 +501,9 @@ describe('ATLAS-E2 access (AC12, Q5 = A)', () => {
     const staffQueue = await svc.queue('biz_a', {}, 'staff_a', asOf);
     expect(staffQueue.items.length).toBeGreaterThan(0);
     expect(staffQueue.items.some((i) => i.contactId === 'c_private')).toBe(false);
+    // Visibility is applied before the page and the total: a full page of what the member may see.
+    expect(staffQueue.total).toBe(staffQueue.items.length);
+    expect((await svc.queue('biz_a', { limit: 1 }, 'staff_a', asOf)).items.map((i) => i.contactId)).toEqual(['c_team']);
     expect((await svc.queue('biz_a', {}, 'owner_a', asOf)).items.some((i) => i.contactId === 'c_private')).toBe(true);
 
     await expect(svc.completeEnrollment('biz_a', hiddenEnrol.id, {}, 'staff_a')).rejects.toBeInstanceOf(NotFoundException);
@@ -586,6 +628,12 @@ describe('ATLAS-E2 queue (AC16)', () => {
       ['Upcoming unit', 'UPCOMING'],
       ['Never serviced', 'NO_DATE'],
     ]);
+
+    // total counts every item, not the page (PR 707 review).
+    const paged = await svc.queue('biz_a', { includeNoDate: true, limit: 2 }, 'owner_a', asOf);
+    expect(paged.items).toHaveLength(2);
+    expect(paged.total).toBe(3);
+    expect(paged.truncated).toBe(false);
 
     const narrow = await svc.queue('biz_a', { windowDays: 2 }, 'owner_a', asOf);
     expect(narrow.items.map((i) => i.subjectLabel)).toEqual(['Overdue unit']);

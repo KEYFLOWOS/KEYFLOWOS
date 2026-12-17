@@ -10,6 +10,7 @@ import {
   cadenceStartOfLocalDay,
   computeNextDue,
   evaluateCadenceSchedule,
+  getIndustryArchetypePack,
   isValidCadenceTimeZone,
   rollForward,
   toCadenceLocalDate,
@@ -50,6 +51,9 @@ export const CADENCE_NOT_ENABLED = {
 
 /** Read caps: findMany on the tenant client is capped at 1000 rows; the queue answers at most 500. */
 const QUEUE_MAX = 500;
+/** The queue reads candidates in batches (the tenant client caps findMany at 1000) up to this many. */
+const QUEUE_SCAN_BATCH = 1000;
+const QUEUE_SCAN_BATCHES = 20;
 const LIST_MAX = 500;
 const DAY_MS = 86_400_000;
 
@@ -122,6 +126,8 @@ type RuleRow = {
   deletedAt: Date | null;
 };
 
+type QueueRow = EnrollmentRow & { rule: RuleRow };
+
 type EnrollmentRow = {
   id: string;
   businessId: string;
@@ -184,8 +190,9 @@ export interface CadenceQueueEntry {
  * NON_PHI_PRACTICE workspace, before anything is written.
  *
  * Capability gate (PRE-E6): until E6 ships a server-side isCapabilityEnabled,
- * the capability is on for a business when it has cadence rules (seeded on pack
- * activation); every route refuses 404 CAPABILITY_NOT_ENABLED otherwise.
+ * the capability is on for a business when it has an active cadence rule or
+ * its activated pack enables the capability (isEnabled); every route refuses
+ * 404 CAPABILITY_NOT_ENABLED otherwise.
  */
 @Injectable()
 export class CadenceService {
@@ -198,12 +205,42 @@ export class CadenceService {
 
   // ── Capability gate ───────────────────────────────────────────────────────
 
+  /**
+   * On when the business has an active, non-deleted cadence rule, or when its
+   * active industry pack enables the capability (so the owner can create the
+   * first rule, or a new one after retiring them all). A retired or deactivated
+   * rule alone does not switch the capability on.
+   */
   async isEnabled(businessId: string): Promise<boolean> {
-    const any = await this.prisma.client.cadenceRule.findFirst({
-      where: { businessId, deletedAt: null },
+    const active = await this.prisma.client.cadenceRule.findFirst({
+      where: { businessId, deletedAt: null, active: true },
       select: { id: true },
     });
-    return any !== null;
+    if (active !== null) return true;
+    return this.packEnablesCadence(businessId);
+  }
+
+  /**
+   * Whether the business's activated pack lists this capability: the
+   * enabledCapabilities the activation route stores, else the pack named by
+   * archetypePackId (or Business.archetype). Read-only; no tenant or pack id
+   * appears here (LC-D57b).
+   */
+  private async packEnablesCadence(businessId: string): Promise<boolean> {
+    const biz = await this.prisma.client.business.findUnique({
+      where: { id: businessId },
+      select: { archetype: true, complianceData: true },
+    });
+    const meta =
+      biz?.complianceData && typeof biz.complianceData === 'object' && !Array.isArray(biz.complianceData)
+        ? (biz.complianceData as Record<string, unknown>)
+        : {};
+    if (Array.isArray(meta.enabledCapabilities)) {
+      return (meta.enabledCapabilities as unknown[]).includes(CADENCE_CAPABILITY_ID);
+    }
+    const packId = typeof meta.archetypePackId === 'string' ? meta.archetypePackId : (biz?.archetype ?? null);
+    const pack = packId ? getIndustryArchetypePack(packId) : null;
+    return pack?.enabledCapabilities.includes(CADENCE_CAPABILITY_ID) ?? false;
   }
 
   async assertEnabled(businessId: string): Promise<void> {
@@ -815,7 +852,7 @@ export class CadenceService {
     opts: { windowDays?: number; kind?: CadenceKind; includeNoDate?: boolean; limit?: number },
     actorUserId?: string,
     asOf: Date = new Date(),
-  ): Promise<{ asOf: string; timeZone: string; total: number; items: CadenceQueueEntry[] }> {
+  ): Promise<{ asOf: string; timeZone: string; total: number; truncated: boolean; items: CadenceQueueEntry[] }> {
     await this.assertEnabled(businessId);
     const tz = await this.timeZoneOf(businessId);
     const take = Math.min(Math.max(opts.limit ?? QUEUE_MAX, 1), QUEUE_MAX);
@@ -827,25 +864,36 @@ export class CadenceService {
       ? { OR: [{ nextDueAt: { lte: horizon } }, { nextDueAt: null, lastCompletedAt: null, explicitDueAt: null }] }
       : { nextDueAt: { lte: horizon } };
 
-    const rows = await this.prisma.client.cadenceEnrollment.findMany({
-      where: {
-        businessId,
-        deletedAt: null,
-        paused: false,
-        rule: { businessId, active: true, deletedAt: null, ...(opts.kind ? { kind: opts.kind } : {}) },
-        ...dueWhere,
-      },
-      include: { rule: true },
-      orderBy: [{ nextDueAt: 'asc' }, { id: 'asc' }],
-      take: 1000,
-    });
-
-    const canOpen = await this.visibleContacts(businessId, actorUserId, rows.map((r) => r.contactId));
-    const visible = canOpen ? rows.filter((r) => r.contactId === null || canOpen(r.contactId)) : rows;
+    // Contact visibility is applied to every candidate before anything is
+    // counted or paged, so a member gets full pages and a true total.
+    const visible: QueueRow[] = [];
+    let truncated = false;
+    for (let batch = 0; ; batch++) {
+      if (batch >= QUEUE_SCAN_BATCHES) {
+        truncated = true;
+        break;
+      }
+      const rows = await this.prisma.client.cadenceEnrollment.findMany({
+        where: {
+          businessId,
+          deletedAt: null,
+          paused: false,
+          rule: { businessId, active: true, deletedAt: null, ...(opts.kind ? { kind: opts.kind } : {}) },
+          ...dueWhere,
+        },
+        include: { rule: true },
+        orderBy: [{ nextDueAt: 'asc' }, { id: 'asc' }],
+        skip: batch * QUEUE_SCAN_BATCH,
+        take: QUEUE_SCAN_BATCH,
+      });
+      const canOpen = await this.visibleContacts(businessId, actorUserId, rows.map((r) => r.contactId));
+      visible.push(...(canOpen ? rows.filter((r) => r.contactId === null || canOpen(r.contactId)) : rows));
+      if (rows.length < QUEUE_SCAN_BATCH) break;
+    }
 
     const rules = new Map<string, EngineCadenceRule>();
     const records: CadenceTargetRecord[] = [];
-    const byId = new Map<string, (typeof visible)[number]>();
+    const byId = new Map<string, QueueRow>();
     for (const row of visible) {
       if (!rules.has(row.ruleId)) rules.set(row.ruleId, toEngineRule(row.rule));
       byId.set(row.id, row);
@@ -887,6 +935,6 @@ export class CadenceService {
         daysUntilDue: i.daysUntilDue,
       };
     });
-    return { asOf: asOf.toISOString(), timeZone: tz, total: items.length, items };
+    return { asOf: asOf.toISOString(), timeZone: tz, total: windowed.length, truncated, items };
   }
 }

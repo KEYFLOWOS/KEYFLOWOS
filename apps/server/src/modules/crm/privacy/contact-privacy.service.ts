@@ -1115,6 +1115,12 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
     const externalMappings = await tx.contactExternalMapping.deleteMany({ where: byContact });
     const crmActivities = await tx.crmActivity.deleteMany({ where: byContact });
     const crmTasks = await tx.crmTask.deleteMany({ where: byContact });
+    // ATLAS-E2: recall / maintenance records name the person (an enrollment's
+    // subject label is a snapshot of their name; their equipment carries its
+    // serial and site). Enrollments of their equipment carry their contactId
+    // too; completions go with their enrollment (FK ON DELETE CASCADE).
+    const cadenceEnrollments = await tx.cadenceEnrollment.deleteMany({ where: byContact });
+    const serviceEquipment = await tx.serviceEquipment.deleteMany({ where: byContact });
     const relationships = await tx.contactRelationship.deleteMany({
       where: { businessId, OR: [{ fromContactId: { in: ids } }, { toContactId: { in: ids } }] },
     });
@@ -1242,6 +1248,8 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
             externalMappings: externalMappings.count,
             crmActivities: crmActivities.count,
             crmTasks: crmTasks.count,
+            cadenceEnrollments: cadenceEnrollments.count,
+            serviceEquipment: serviceEquipment.count,
             relationships: relationships.count,
             auditEntriesScrubbed,
             businessEventsScrubbed,

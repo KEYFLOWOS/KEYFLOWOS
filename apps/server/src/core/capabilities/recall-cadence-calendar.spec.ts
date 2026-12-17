@@ -189,6 +189,12 @@ describe('ATLAS-E2 engine: roll forward on completion', () => {
     expect(r.explicitDueAt?.toISOString()).toBe('2028-01-31T04:00:00.000Z');
   });
 
+  it('EXPLICIT_DATE with an interval but no date held yet counts the next date from the completion (PR 707 review)', () => {
+    const r = rollForward({}, { ...years(1), anchor: 'EXPLICIT_DATE' }, new Date('2027-03-10T15:00:00Z'), POS);
+    expect(r.next?.dueDate).toBe('2028-03-10');
+    expect(r.explicitDueAt?.toISOString()).toBe('2028-03-10T04:00:00.000Z');
+  });
+
   it('EXPLICIT_DATE with no interval (a warranty end date) has nothing further due', () => {
     const r = rollForward({ explicitDueAt: '2027-01-31' }, { intervalDays: 0, anchor: 'EXPLICIT_DATE' }, new Date('2027-01-05T15:00:00Z'), POS);
     expect(r.next).toBeNull();
