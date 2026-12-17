@@ -231,8 +231,6 @@ export class MarketingController {
   // --- B08: Google Business Profile Ops, Bounded Short-Video Bridge & Research Surveillance ---
 
   @Post('gbp/reviews/fetch')
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('content', 'read')
   async fetchGbpReviews(
     @Param('businessId') _businessId: string,
     @Body() body: FetchGbpReviewsDto,
@@ -245,8 +243,6 @@ export class MarketingController {
   }
 
   @Post('gbp/reviews/draft-reply')
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('content', 'write')
   async draftGbpReviewReply(
     @Param('businessId') _businessId: string,
     @Body() body: DraftGbpReplyDto,
@@ -260,8 +256,6 @@ export class MarketingController {
   }
 
   @Post('media/short-video/plan')
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('content', 'write')
   async planShortVideoRender(
     @Param('businessId') businessId: string,
     @Body() body: PlanShortVideoRenderDto,
@@ -278,8 +272,6 @@ export class MarketingController {
   }
 
   @Post('research/surveillance/run')
-  @UseGuards(ModuleScopeGuard)
-  @RequireModuleScope('content', 'read')
   async runMarketSurveillance(
     @Param('businessId') businessId: string,
     @Body() body: RunResearchSurveillanceDto,
