@@ -256,9 +256,7 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(GmailService) private readonly gmail: GmailService,
     @Optional() @Inject(DurableOutboxService) private readonly outbox?: DurableOutboxService,
-  ) {}
-
-  onModuleInit() {
+  ) {
     this.outbox?.registerHandler(TransactionalEmailService.OUTBOX_AGGREGATE_TYPE, async (envelope) => {
       const params = envelope.payload as TransactionalSendParams | null;
       if (!params?.businessId || !params?.type) return;
@@ -267,7 +265,9 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
         throw new Error(`Transactional email outbox delivery failed (${params.type})`);
       }
     });
+  }
 
+  onModuleInit() {
     if (schedulersDisabled()) {
       this.logger.log('Scheduler disabled (DISABLE_SCHEDULERS, KF_DISABLE_SCHEDULERS or NODE_ENV=test)');
       return;
