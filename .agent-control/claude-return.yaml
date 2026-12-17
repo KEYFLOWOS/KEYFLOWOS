@@ -14,7 +14,7 @@ return_message_id: null
 previous_return_message_ids: []
 never_posted_return_message_ids: []
 summary: >-
-  Server slice of ATLAS-E1 (Non-PHI guard reach) with the PR 703 review fixes at source_head:
+  Server slice of ATLAS-E1 (Non-PHI guard reach) with the PR 701 review fixes (now PR 703) at source_head:
   census row for ReusableCapabilitiesController.nonPhiStatus (exempt-membership), the guard
   after the CRM authority and booking existence checks, and the HTTP actor on invoice update.
   Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
