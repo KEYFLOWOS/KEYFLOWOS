@@ -17,10 +17,12 @@ import { BookingNoShowListener } from './booking-no-show.listener';
 import { BookingWaitlistService } from './booking-waitlist.service';
 import { BookingWaitlistListener } from './booking-waitlist.listener';
 import { BookingPaymentStatusListener } from './booking-payment-status.listener';
+import { StaffCredentialsController } from './staff-credentials.controller';
+import { StaffCredentialsService } from './staff-credentials.service';
 
 @Module({
   imports: [CrmModule, PublicEventsModule, CommerceModule, SubscriptionsModule, AiModule, NotificationsModule, TimelineModule],
-  controllers: [BookingsController, BookingsAiController],
+  controllers: [BookingsController, BookingsAiController, StaffCredentialsController],
   providers: [
     BookingsService,
     BookingsAiService,
@@ -32,6 +34,8 @@ import { BookingPaymentStatusListener } from './booking-payment-status.listener'
     BookingWaitlistListener,
     // V1-28 (M42): Booking.paymentStatus follows invoice.paid.
     BookingPaymentStatusListener,
+    // ATLAS-E3 (LC-D57d E3): staff credentials and service credential requirements.
+    StaffCredentialsService,
   ],
   exports: [BookingsService, BookingsAiService, CalendarService, BookingOptimizerService, BookingWaitlistService],
 })

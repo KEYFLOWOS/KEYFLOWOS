@@ -433,6 +433,11 @@ const BUSINESS_ID_MODELS = new Set([
   // Added in the same commit as the ProductTierPrice model so the tenant
   // interceptor scopes every read and write by default from day one.
   'ProductTierPrice',
+
+  // ── ATLAS-E3 (LC-D57d E3), 2026-12-17 ────────────────────────────────────
+  // Added in the same commit as the StaffCredential model; every call site
+  // names businessId in its own where, so scoping only re-states it.
+  'StaffCredential',
 ]);
 
 

@@ -3,7 +3,7 @@
   "ownerDecision": "LC-D40 / LC-D41 (EG-027)",
   "rule": "Every Prisma model in packages/db/prisma/schema.prisma MUST have an explicit canonical semantic owner matching an existing server module or core subsystem (0 unassigned).",
   "totals": {
-    "models": 446,
+    "models": 447,
     "unassigned": 0
   },
   "owners": {
@@ -411,6 +411,7 @@
     "SocialEngagement": "ai",
     "SocialPost": "social",
     "SopDocument": "intelligence",
+    "StaffCredential": "bookings",
     "StaffMember": "bookings",
     "StaffPerformanceSnapshot": "staff-performance",
     "StockCount": "continental-ops",

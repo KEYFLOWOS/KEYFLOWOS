@@ -36,6 +36,8 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { isBusinessOwnerMember, type OwnerActor } from '../../core/auth/business-owner';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
+import { LEVEL_RANK } from '../../core/authority/module-vocabulary';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -299,8 +301,16 @@ export class ReusableCapabilitiesController {
   @Get('state')
   @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
-  getWorkspaceState(@Param('businessId') businessId: string) {
-    return this.store.getDashboardSummary(businessId);
+  async getWorkspaceState(@Param('businessId') businessId: string, @Req() req?: { user?: ModuleLevelActor }) {
+    const summary = await this.store.getDashboardSummary(businessId);
+    // ATLAS-E3 (G6, AC10): operations:read admits STAFF, but staff credential records and
+    // commission defaults are team data; a member without team:read gets the state without them.
+    const teamLevel = await memberModuleLevel(this.prisma, businessId, req?.user, 'team');
+    if (LEVEL_RANK[teamLevel] >= LEVEL_RANK.read) return summary;
+    const state: Partial<typeof summary.state> = { ...summary.state };
+    delete state.staffCredentials;
+    delete state.commissionDefaults;
+    return { ...summary, state };
   }
 
   @Post('intake/filter-fields')

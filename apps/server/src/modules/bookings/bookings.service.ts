@@ -12,6 +12,8 @@ import {
 import {
   WORK_OBLIGATION_RAISED,
   WORK_OBLIGATION_SETTLED,
+  evaluateStaffCredentials,
+  normalizeCapabilityCode,
   type ObligationRaisedPayload,
   type ObligationSettledPayload,
 } from '@keyflow/shared';
@@ -126,7 +128,15 @@ type SlotParams = {
   bufferMins?: number | null;
   excludeBookingId?: string;
   excludeBookingIds?: string[];
+  /**
+   * ATLAS-E3 (LC-D57d E3): Service.requiredQualificationCodes as the caller read it. Required, so
+   * no slot can be built without saying what the service requires; empty = no credential gate.
+   */
+  requiredCredentialCodes: readonly string[];
 };
+
+/** ATLAS-E3: the 409 code a booking gets when its staff member lacks a required credential. */
+export const CREDENTIAL_REQUIRED = 'CREDENTIAL_REQUIRED';
 
 const RELEASABLE_INVOICE_STATUSES: ReadonlySet<string> = new Set(['DRAFT', 'VOID']);
 const BLOCKING_PAYMENT_STATUSES: ReadonlySet<string> = new Set(['SUCCESSFUL', 'COMPLETED', 'PAID', 'PENDING']);
@@ -1207,7 +1217,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
 
     const service = await this.prisma.client.service.findFirst({
       where: { id: serviceId, businessId, deletedAt: null, sourceProductId: null },
-      select: { duration: true, bufferMins: true, leadTimeMins: true },
+      select: { duration: true, bufferMins: true, leadTimeMins: true, requiredQualificationCodes: true },
     });
     if (!service) throw new NotFoundException('Service not found');
 
@@ -1329,6 +1339,8 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
             start,
             end,
             bufferMins: service.bufferMins,
+            // ATLAS-E3 (AC3): the same credential gate the writes apply, so no refused slot is offered.
+            requiredCredentialCodes: service.requiredQualificationCodes ?? [],
           });
           seen.add(iso);
           slots.push(iso);
@@ -1346,7 +1358,10 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
    * `db` is the claim's transaction when called from claimSlot (V1-16), so the
    * re-read sees every booking committed before the lock was granted.
    */
-  private async assertSlotFree(params: SlotParams, db: Pick<PrismaTx, 'booking'> = this.prisma.client): Promise<void> {
+  private async assertSlotFree(
+    params: SlotParams,
+    db: Pick<PrismaTx, 'booking' | 'staffCredential'> = this.prisma.client,
+  ): Promise<void> {
     // W10-BOOKING-BUFFER review repair (SEC-W10BB-1): a buffer only widens the
     // window, so a negative one counts as none, here and on every path that
     // reads it (the picker, assertWithinSchedule, rescheduleBooking).
@@ -1388,6 +1403,74 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
           ? `This time slot is unavailable due to a ${bufferMins}-minute buffer between appointments.`
           : 'That time slot has already been booked. Please choose another.',
       );
+    }
+
+    await this.assertStaffCredentialed(params, db);
+  }
+
+  /**
+   * ATLAS-E3 (LC-D57d E3, packet Claude-RSCH-20261217-E3-r3 AC1-AC3; owner answer OQ1 = A, hard
+   * block everywhere). Part of assertSlotFree, so the picker, every early read and the re-read
+   * inside claimSlot (create, public create, reschedule and a status write that reinstates a
+   * cancelled or no-show booking) apply one rule. Data drives it: a service with no required
+   * codes is not gated (AC5). With codes, the booking's staff member must hold each one,
+   * verified, unexpired on the booking START's calendar day in Business.timezone (a credential
+   * expiring on day D allows D, AC2); missing, expired, unverified or unreadable refuses with
+   * 409 CREDENTIAL_REQUIRED naming only the codes, never a date or another staff member's
+   * record. No staff member chosen refuses too (fail closed): which staff member to assign is
+   * the caller's choice, not this guard's.
+   */
+  private async assertStaffCredentialed(
+    params: SlotParams,
+    db: Pick<PrismaTx, 'staffCredential'>,
+  ): Promise<void> {
+    const required = [
+      ...new Set((params.requiredCredentialCodes ?? []).map(normalizeCapabilityCode).filter((c) => c.length > 0)),
+    ];
+    if (required.length === 0) return;
+    if (!params.staffId) {
+      throw new ConflictException({
+        statusCode: 409,
+        code: CREDENTIAL_REQUIRED,
+        message: 'This service must be booked with a staff member who holds its required credentials. Please choose a staff member.',
+        blockingCodes: required,
+      });
+    }
+    const rows = await db.staffCredential.findMany({
+      where: {
+        businessId: params.businessId,
+        staffMemberId: params.staffId,
+        code: { in: required },
+        deletedAt: null,
+        revokedAt: null,
+      },
+      select: { code: true, expiresOn: true, verifiedAt: true },
+    });
+    const business = await this.prisma.client.business.findUnique({
+      where: { id: params.businessId },
+      select: { timezone: true },
+    });
+    const staffId = params.staffId;
+    const gate = evaluateStaffCredentials(
+      staffId,
+      rows.map((r) => ({
+        staffId,
+        credentialCode: r.code,
+        expiresAt: r.expiresOn,
+        verified: r.verifiedAt !== null,
+      })),
+      required,
+      params.start,
+      30,
+      this.businessZone(business?.timezone),
+    );
+    if (!gate.eligible) {
+      throw new ConflictException({
+        statusCode: 409,
+        code: CREDENTIAL_REQUIRED,
+        message: 'The selected staff member does not hold a valid credential this service requires.',
+        blockingCodes: gate.blockingCodes,
+      });
     }
   }
 
@@ -1451,7 +1534,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     }
     const service = await this.prisma.client.service.findUnique({
       where: { id: booking.serviceId },
-      select: { bufferMins: true },
+      select: { bufferMins: true, requiredQualificationCodes: true },
     });
     const slot: SlotParams = {
       businessId: booking.businessId,
@@ -1461,6 +1544,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       end: booking.endTime,
       bufferMins: service?.bufferMins,
       excludeBookingId: booking.id,
+      requiredCredentialCodes: service?.requiredQualificationCodes ?? [],
     };
     return this.claimSlot(slot, (tx) => write(tx, { id: booking.id }));
   }
@@ -1677,7 +1761,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
 
     const service = await this.prisma.client.service.findUnique({
       where: { id: booking.serviceId },
-      select: { bufferMins: true, leadTimeMins: true },
+      select: { bufferMins: true, leadTimeMins: true, requiredQualificationCodes: true },
     });
 
     if (service?.leadTimeMins && service.leadTimeMins > 0) {
@@ -1697,6 +1781,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       end,
       bufferMins: service?.bufferMins,
       excludeBookingId: booking.id,
+      requiredCredentialCodes: service?.requiredQualificationCodes ?? [],
     };
     await this.assertSlotFree(slot);
 
@@ -1871,7 +1956,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     if (endMs <= startMs) throw new BadRequestException('The end time must be after the start time.');
     const bookedService = await this.prisma.client.service.findFirst({
       where: { id: input.serviceId, businessId: input.businessId, deletedAt: null },
-      select: { bufferMins: true, leadTimeMins: true },
+      select: { bufferMins: true, leadTimeMins: true, requiredQualificationCodes: true },
     });
     if (!bookedService) throw new NotFoundException('Service not found');
     const contactWhere: Prisma.ContactWhereInput = { ...contactWhereWithId(input.businessId, input.contactId) };
@@ -1893,6 +1978,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       start: input.startTime,
       end: input.endTime,
       bufferMins: bookedService.bufferMins,
+      requiredCredentialCodes: bookedService.requiredQualificationCodes ?? [],
     };
     await this.assertSlotFree(slot);
     const business = await this.prisma.client.business.findUnique({
@@ -2483,6 +2569,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       start,
       end,
       bufferMins: service.bufferMins,
+      requiredCredentialCodes: service.requiredQualificationCodes ?? [],
     };
     await this.assertSlotFree(preCheckExcludeIds.length > 0 ? { ...slot, excludeBookingIds: preCheckExcludeIds } : slot);
 
