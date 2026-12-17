@@ -8,13 +8,12 @@ Post-v1 plan: DRAFT with owner answers: cut on 2026-12-01; all 35 questions answ
 | Part | Packets | Points | Done | In progress | Todo | Done by points |
 |---|---|---|---|---|---|---|
 | v1 (phases 0 to 5): V1-PLAN-RECUT | 396 | 570.5 | 303 | 16 | 77 | 79.1% |
-| Board follow-up rows outside the v1 plan | 254 | 233.5 | 119 | 10 | 125 | 48.2% |
 | Phase 6: H1, security remainder, core engines, the three-business beta | 186 | 286 | 9 | 3 | 174 | 2.3% |
 | Phase 7: governance and AI engines, KEY mission acceptance | 192 | 338 | 6 | 0 | 186 | 1% |
 | Phase 8: H2 kernels, H3 JARVIS and Loop 3, research waves | 142 | 255.5 | 5 | 5 | 132 | 1% |
-| **Whole programme** | 1170 | 1683.5 | 442 | 34 | 694 | 34.2% |
+| **Whole programme** | 916 | 1450 | 323 | 24 | 569 | 32% |
 
-**Claimed done: 34.2% of points. Proven done: 32.6% of points.** Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed.
+**Claimed done: 32% of points. Proven done: 30% of points.** Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed.
 
 ## Post-v1 packets
 
@@ -23,5 +22,5 @@ Post-v1 plan: DRAFT with owner answers: cut on 2026-12-01; all 35 questions answ
 ## Limits
 
 - A post-v1 packet is done only when its `status` in PROGRAMME-PLAN-001.json is set with merge evidence; nothing is inferred.
-- Board rows carry no reliable size: a row without a size token counts as S (1 point). Unsized rows: 81.
+- Board rows carry no reliable size: a row without a size token counts as S (1 point). The board was not read in this run.
 - Percentages are by points, as in V1-STATUS. The provisional packets will be re-cut when their designs land, so the total will move.

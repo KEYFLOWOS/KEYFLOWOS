@@ -110,7 +110,7 @@ export function RevenueComposer({
   /* ─── Tier price prefill (TOF-TIER-PRICING-WEB) ─── */
   // A catalog line takes the price the server resolves for the chosen client (a WHOLESALE client's line its product's
   // wholesale price); a typed price is kept. A document being edited keeps the prices it was saved with.
-  const { priceTyped: quotePriceTyped, productPicked: quoteProductPicked } = useTierPricePrefill({
+  const { priceTyped: quotePriceTyped, productPicked: quoteProductPicked, lookupWarning: quotePriceLookupWarning } = useTierPricePrefill({
     businessId,
     contactId: quoteForm.contactId,
     items: quoteForm.items,
@@ -118,7 +118,7 @@ export function RevenueComposer({
     products,
     enabled: !editingQuoteId,
   });
-  const { priceTyped: invoicePriceTyped, productPicked: invoiceProductPicked } = useTierPricePrefill({
+  const { priceTyped: invoicePriceTyped, productPicked: invoiceProductPicked, lookupWarning: invoicePriceLookupWarning } = useTierPricePrefill({
     businessId,
     contactId: invoiceForm.contactId,
     items: invoiceForm.items,
@@ -394,6 +394,7 @@ export function RevenueComposer({
         notes={quoteForm.notes}
         onNotesChange={(v) => setQuoteForm((f) => ({ ...f, notes: v }))}
         businessId={businessId}
+        priceLookupWarning={quotePriceLookupWarning}
       />
 
       <BillingFormModal
@@ -426,6 +427,7 @@ export function RevenueComposer({
         notes={invoiceForm.notes}
         onNotesChange={(v) => setInvoiceForm((f) => ({ ...f, notes: v }))}
         businessId={businessId}
+        priceLookupWarning={invoicePriceLookupWarning}
       />
     </>
   );

@@ -128,7 +128,7 @@ export default function NewInvoicePage() {
   // TOF-TIER-PRICING-WEB: a catalog line takes the price the server resolves for the chosen client (a WHOLESALE
   // client's line its product's wholesale price). A price typed here is kept, and so are a copied invoice's prices.
   const [copiedLineIds] = useState<string[]>(() => (dupDraft?.items ? items.map((i) => i.id) : []));
-  const { priceTyped, productPicked } = useTierPricePrefill({ businessId, contactId, items, updateItems: setItems, products, keep: copiedLineIds });
+  const { priceTyped, productPicked, lookupWarning: priceLookupWarning } = useTierPricePrefill({ businessId, contactId, items, updateItems: setItems, products, keep: copiedLineIds });
   const updateItem = (itemId: string, field: keyof InvoiceLineItem, value: string | boolean) => {
     if (field === "unitPrice") priceTyped(itemId);
     updateLine(itemId, field, value);
@@ -281,6 +281,11 @@ export default function NewInvoicePage() {
               <button onClick={addItem} className="inline-flex items-center gap-1 text-xs font-medium text-[hsl(var(--kf-accent1))] hover:underline"><Plus className="w-3.5 h-3.5" />Add item</button>
             </div>
             <div className="p-5">
+              {priceLookupWarning && (
+                <p role="status" className="mb-3 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                  {priceLookupWarning}
+                </p>
+              )}
               <div className="space-y-3">
                 {items.map((item, _idx) => {
                   const total = lineAmount(formNumber(item.quantity), formNumber(item.unitPrice));

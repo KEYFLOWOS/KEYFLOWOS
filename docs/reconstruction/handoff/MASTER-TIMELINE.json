@@ -10,10 +10,7 @@
   {
    "id": "M1",
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
-   "window": {
-    "earliest": "2026-12-16",
-    "latest": "2026-12-24"
-   },
+   "window": null,
    "packets": 342,
    "left": 45,
    "points_left": 64,
@@ -32,18 +29,15 @@
   {
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
-   "window": {
-    "earliest": "2027-01-01",
-    "latest": "2027-02-17"
-   },
+   "window": null,
    "packets": 415,
    "left": 357,
    "points_left": 313,
    "readiness": {
     "done": 58,
     "in flight": 26,
-    "waits on an owner answer": 5,
-    "design or decision first (provisional)": 171,
+    "waits on an owner answer": 3,
+    "design or decision first (provisional)": 173,
     "waits on earlier packets": 12,
     "ready to code": 143
    },
@@ -54,10 +48,7 @@
   {
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
-   "window": {
-    "earliest": "2027-02-13",
-    "latest": "2027-06-04"
-   },
+   "window": null,
    "packets": 186,
    "left": 177,
    "points_left": 279.5,
@@ -76,10 +67,7 @@
   {
    "id": "M4",
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
-   "window": {
-    "earliest": "2027-03-31",
-    "latest": "2027-09-30"
-   },
+   "window": null,
    "packets": 192,
    "left": 186,
    "points_left": 334.5,
@@ -98,10 +86,7 @@
   {
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
-   "window": {
-    "earliest": "2027-04-13",
-    "latest": "2027-12-08"
-   },
+   "window": null,
    "packets": 142,
    "left": 137,
    "points_left": 253,
@@ -443,9 +428,7 @@
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-ARCH-3K-WAIVER"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [
     "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
@@ -18682,14 +18665,12 @@
    "priority": "P2",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-TIER-LOOKUP-FAIL-FALLBACK"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [],
    "areas": [
@@ -21324,14 +21305,12 @@
    "priority": "P3",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-S2-PART-PAID-REMINDERS"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [],
    "areas": [

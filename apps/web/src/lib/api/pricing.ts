@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { apiGet, apiPut } from "../api";
 import { getStoredBusinessId } from "../workspace";
 import { noBusinessSelected } from "./_defaults";
@@ -106,13 +106,17 @@ function catalogProductId(line: PrefillLine): string | null {
 }
 
 /**
- * TOF-TIER-PRICING-WEB: a document form's catalog lines take the price the server resolves for the chosen client
+ * TOF-TIER-PRICING-WEB / FU-TIER-LOOKUP-FAIL-STALE-PRICE (D-412, OQ-TIER-LOOKUP-FAIL-FALLBACK):
+ * a document form's catalog lines take the price the server resolves for the chosen client
  * (a WHOLESALE client's line its product's WHOLESALE price), and the catalog price again when no client is chosen.
  * A price the owner typed is never overwritten: `priceTyped` marks a line typed, `productPicked` frees it again
  * (picking a product sets the line's price afresh). `keep` names lines whose price is kept from the start (a copied
- * invoice's lines). With `enabled` false (an existing document being edited) nothing is prefilled. A lookup that
- * fails leaves the line as it is.
+ * invoice's lines). With `enabled` false (an existing document being edited) nothing is prefilled. When a client
+ * price lookup fails, untyped lines fall back to the catalog price and `lookupWarning` explains that the client's
+ * tier price could not be read.
  */
+export const TIER_LOOKUP_FALLBACK_WARNING = "Client price could not be read; using catalog price.";
+
 export function useTierPricePrefill<T extends PrefillLine>({
   businessId,
   contactId,
@@ -132,10 +136,13 @@ export function useTierPricePrefill<T extends PrefillLine>({
 }) {
   const typed = useRef<Set<string>>(new Set(keep ?? []));
   const cache = useRef<Map<string, Promise<number | null>>>(new Map());
+  const failedForContext = useRef<{ ctx: string; products: Set<string> }>({ ctx: "", products: new Set() });
+  const [warningState, setWarningState] = useState<{ ctx: string; message: string } | null>(null);
 
   const priceTyped = useCallback((itemId: string) => { typed.current.add(itemId); }, []);
   const productPicked = useCallback((itemId: string) => { typed.current.delete(itemId); }, []);
 
+  const ctx = `${businessId ?? ""}\u0000${contactId}`;
   // The lines the prefill may price: their id, product and price (a change of any re-runs it; lookups are cached).
   const linesKey = items
     .filter((line) => catalogProductId(line))
@@ -143,6 +150,9 @@ export function useTierPricePrefill<T extends PrefillLine>({
     .join("|");
 
   useEffect(() => {
+    if (failedForContext.current.ctx !== ctx) {
+      failedForContext.current = { ctx, products: new Set() };
+    }
     if (!enabled) return;
     const productIds = new Set(
       items.filter((line) => catalogProductId(line) && !typed.current.has(line.id)).map((line) => line.productId as string),
@@ -171,6 +181,11 @@ export function useTierPricePrefill<T extends PrefillLine>({
         if (product) apply(productId, product.price);
         continue;
       }
+      if (failedForContext.current.products.has(productId)) {
+        const product = products.find((p) => p.id === productId);
+        if (product) apply(productId, product.price);
+        continue;
+      }
       const key = `${businessId}\u0000${contactId}\u0000${productId}`;
       let lookup = cache.current.get(key);
       if (!lookup) {
@@ -178,15 +193,32 @@ export function useTierPricePrefill<T extends PrefillLine>({
           .then((res) => (res.data && Number.isFinite(res.data.effectivePrice) ? res.data.effectivePrice : null))
           .catch(() => null);
         cache.current.set(key, lookup);
-        // A failed lookup is not remembered: the next run asks again.
+        // A failed lookup is not remembered in the cross-client cache: switching away and back retries.
         void lookup.then((price) => { if (price === null) cache.current.delete(key); });
       }
-      void lookup.then((price) => { if (price !== null) apply(productId, price); });
+      void lookup.then((price) => {
+        if (cancelled) return;
+        if (price !== null) {
+          failedForContext.current.products.delete(productId);
+          if (failedForContext.current.products.size === 0) {
+            setWarningState((prev) => (prev?.ctx === ctx ? null : prev));
+          }
+          apply(productId, price);
+          return;
+        }
+        // D-412 (OQ-TIER-LOOKUP-FAIL-FALLBACK): fall back to catalog price and show a note instead of keeping a stale tier price.
+        failedForContext.current.products.add(productId);
+        const product = products.find((p) => p.id === productId);
+        if (product) apply(productId, product.price);
+        setWarningState({ ctx, message: TIER_LOOKUP_FALLBACK_WARNING });
+      });
     }
     return () => { cancelled = true; };
     // items is read through linesKey; products and updateItems are read when the key changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, businessId, contactId, linesKey]);
+  }, [enabled, businessId, contactId, ctx, linesKey]);
 
-  return { priceTyped, productPicked };
+  const lookupWarning = enabled && businessId && contactId && linesKey && warningState?.ctx === ctx ? warningState.message : null;
+
+  return { priceTyped, productPicked, lookupWarning };
 }

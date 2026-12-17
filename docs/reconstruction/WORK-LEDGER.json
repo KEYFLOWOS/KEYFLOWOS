@@ -9112,12 +9112,13 @@
    "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ALIAS2-02",
    "question": "May a VERIFIED check that names the delivering merge and commits make a packet done, when every listed commit passes the mechanical checks of RND-STATUS-ID-ALIAS P2.5 item 2 (extends D-404 (3) from wave records to recorded checks)?",
    "default": "yes; until ruled only part 2 of V1-STATUS-RECORDED-DELIVERY (the delivered_by route) waits; part 1 is not blocked",
    "blocking": [],
-   "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04"
+   "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04",
+   "answer": "D-412: yes — a VERIFIED check naming mechanically verified delivered_by commits may mark a delivered packet done"
   },
   {
    "status": "open",
@@ -9352,34 +9353,37 @@
    "source": "FU-WEB-TODAY-DUE-PERMISSION reviews, RETURN #273 7448079269, 2026-12-05"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ARCH-3K-WAIVER",
    "question": "Waive D-394's condition 'after 3k lands' for FU-ARCH-MAP-REFRESH so the refreshed maps (regenerated at main 55144cfe3) can merge now?",
    "default": "no change until ruled; recommended: yes",
    "blocking": [
     "FU-ARCH-MAP-REFRESH"
    ],
-   "source": "FU-ARCH-MAP-REFRESH correctness review at b7fdb69b1 (OQ-STATE-27, D-394), 2026-12-06"
+   "source": "FU-ARCH-MAP-REFRESH correctness review at b7fdb69b1 (OQ-STATE-27, D-394), 2026-12-06",
+   "answer": "D-412: yes — waive D-394's 'after 3k lands' condition for FU-ARCH-MAP-REFRESH"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-TIER-LOOKUP-FAIL-FALLBACK",
    "question": "When the client price lookup fails after the owner changes the client on an invoice or quote line, should the line fall back to the catalog price (and say the client's price could not be read), rather than keep the previous client's tier price?",
    "default": "unchanged until ruled: the line keeps the price it has; recommended answer: fall back to the catalog price and show a note",
    "blocking": [
     "FU-TIER-LOOKUP-FAIL-STALE-PRICE"
    ],
-   "source": "TOF-TIER-PRICING-WEB reviews at c8f4ecca9, RETURN #273 7450298415, 2026-12-06"
+   "source": "TOF-TIER-PRICING-WEB reviews at c8f4ecca9, RETURN #273 7450298415, 2026-12-06",
+   "answer": "D-412: fall back to the catalog price and show a note (implemented in FU-TIER-LOOKUP-FAIL-STALE-PRICE)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-S2-PART-PAID-REMINDERS",
    "question": "On a part-paid invoice the list's row menu offers two reminders: \"Remind\" (WhatsApp, with the balance) and \"Send reminder\" (email). Should a part-paid row offer both?",
    "default": "unchanged until ruled: both entries stay; recommended answer: keep both (they are different channels) and make the sweep step select the exact name",
    "blocking": [
     "FU-S2-02"
    ],
-   "source": "SWEEP-RERUN-S2 checkpoint step-2.md 4.7 (FU-S2-02), RETURN #273 7451744325, 2026-12-06"
+   "source": "SWEEP-RERUN-S2 checkpoint step-2.md 4.7 (FU-S2-02), RETURN #273 7451744325, 2026-12-06",
+   "answer": "D-412: keep both (WhatsApp Remind and email Send reminder) and select exact name in sweep-invoices-list.spec.ts (FU-S2-02)"
   },
   {
    "status": "open",
