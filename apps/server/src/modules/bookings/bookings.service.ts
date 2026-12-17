@@ -16,6 +16,7 @@ import {
   type ObligationSettledPayload,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { CrmService } from '../crm/crm.service';
 import { contactWhereWithId } from '../crm/crm.helpers';
 import { contactPhoneForStorage, phoneKeyReadsAs } from '../crm/crm-data-quality.util';
@@ -363,7 +364,14 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     // only so suites that build BookingsService without it keep working;
     // BookingsModule provides it.
     @Optional() @Inject(BookingWaitlistService) private readonly waitlist?: BookingWaitlistService,
-  ) {}
+    // E1 CAP-NON-PHI-GUARD: injected by NonPhiBoundaryModule (global). Optional only so suites that
+    // build BookingsService by hand keep working; they get a guard over the same Prisma and events.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
+  ) {
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
+  }
+
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
 
   onModuleInit() {
     if (schedulersDisabled()) {
@@ -1086,6 +1094,15 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   }
 
   async updateBookingNotes(businessId: string, bookingId: string, notes: string) {
+    // E1: booking notes describe a person's visit; refused before anything is written.
+    if (notes) {
+      await this.nonPhiBoundary.enforce({
+        businessId,
+        surface: 'bookings.notes.update',
+        payload: { notes },
+        entity: { type: 'booking', id: bookingId },
+      });
+    }
     const booking = await this.prisma.client.booking.findFirst({
       where: { id: bookingId, businessId, deletedAt: null },
     });
@@ -1869,6 +1886,15 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       throw new BadRequestException('startTime and endTime must be valid dates.');
     }
     if (endMs <= startMs) throw new BadRequestException('The end time must be after the start time.');
+    if (input.notes) {
+      await this.nonPhiBoundary.enforce({
+        businessId: input.businessId,
+        surface: 'bookings.create',
+        payload: { notes: input.notes },
+        actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
+        entity: { type: 'booking' },
+      });
+    }
     const bookedService = await this.prisma.client.service.findFirst({
       where: { id: input.serviceId, businessId: input.businessId, deletedAt: null },
       select: { bufferMins: true, leadTimeMins: true },
@@ -2445,6 +2471,19 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       input.paymentMethod,
       input.storefrontSlugAsSent !== undefined ? input.storefrontSlugAsSent : input.storefrontSlug,
     );
+
+    // E1 (Q2=A): a customer's notes that carry medical details are refused with a
+    // customer-safe message asking them to remove it, before any contact, event,
+    // invoice or booking is written; the refusal is recorded with actor 'public'.
+    if (input.notes && input.notes.trim()) {
+      await this.nonPhiBoundary.enforce({
+        businessId: input.businessId,
+        surface: 'bookings.public.create',
+        payload: { notes: input.notes },
+        actor: { kind: 'public' },
+        entity: { type: 'booking' },
+      });
+    }
 
     let service;
     try {

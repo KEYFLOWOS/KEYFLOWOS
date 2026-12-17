@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { Contact, Prisma } from '@prisma/client';
 import {
@@ -137,6 +137,35 @@ type ContactExtraAttributes = {
   favorite?: boolean | null;
   archivedAt?: string | null;
 };
+
+/**
+ * E1 (crm.contact.create / crm.contact.update): the contact attributes the Non-PHI
+ * boundary scans. Every free-text attribute a member can type is included, so
+ * notesInternal and the other text attributes are no longer written unscanned.
+ * Key names here must match NON_PHI_SURFACES' fields for the two surfaces.
+ */
+function contactNonPhiPayload(
+  input: {
+    custom?: unknown;
+    customFieldValues?: Record<string, unknown>;
+    sourceDetail?: string | null;
+    tags?: string[];
+  } & ContactExtraAttributes,
+): Record<string, unknown> {
+  return {
+    custom: input.custom,
+    customFieldValues: input.customFieldValues,
+    sourceDetail: input.sourceDetail,
+    tags: input.tags,
+    notesInternal: input.notesInternal,
+    jobTitle: input.jobTitle,
+    department: input.department,
+    relationshipType: input.relationshipType,
+    nextActionType: input.nextActionType,
+    segment: input.segment,
+    lifecycleStage: input.lifecycleStage,
+  };
+}
 
 /**
  * What a Prisma P2002 `meta.target` may say when a contact write lands on an
@@ -305,7 +334,7 @@ interface AuditContactInput {
 @Injectable()
 export class CrmService {
   private readonly logger = new Logger(CrmService.name);
-  private readonly nonPhiBoundary = new NonPhiBoundaryService();
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -318,7 +347,12 @@ export class CrmService {
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
     @Inject(ContactAuditService) private readonly contactAudit: ContactAuditService,
     @Inject(ContactCustomFieldValueService) private readonly customFieldValues: ContactCustomFieldValueService,
-  ) {}
+    // E1 (PRE-E1-1): injected by NonPhiBoundaryModule (global). Optional only so suites that
+    // build CrmService by hand keep working; they get a guard over the same Prisma and events.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
+  ) {
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
+  }
 
   /**
    * Internal helper: write a per-contact audit entry.
@@ -860,20 +894,13 @@ export class CrmService {
     actorUserId?: string;
   } & ContactExtraAttributes, _audit?: AuditContext) {
     const start = Date.now();
-    const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-      this.prisma.client,
-      input.businessId,
-    );
-    this.nonPhiBoundary.assertPayloadAllowed(
-      {
-        custom: input.custom,
-        customFieldValues: input.customFieldValues,
-        sourceDetail: input.sourceDetail,
-        tags: input.tags,
-      },
-      complianceMode,
-      { businessId: input.businessId, surface: 'crm.createContact' },
-    );
+    await this.nonPhiBoundary.enforce({
+      businessId: input.businessId,
+      surface: 'crm.contact.create',
+      payload: contactNonPhiPayload(input),
+      actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
+      entity: { type: 'contact' },
+    });
     if (input.actorUserId) {
       const access = await this.assertCanCreateContacts(input.businessId, input.actorUserId);
       const privileged = access.isOwner || access.isSuperAdmin;
@@ -1305,20 +1332,13 @@ export class CrmService {
     actorUserId?: string;
   } & ContactExtraAttributes, _audit?: AuditContext) {
     const start = Date.now();
-    const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-      this.prisma.client,
-      input.businessId,
-    );
-    this.nonPhiBoundary.assertPayloadAllowed(
-      {
-        custom: input.custom,
-        customFieldValues: input.customFieldValues,
-        sourceDetail: input.sourceDetail,
-        tags: input.tags,
-      },
-      complianceMode,
-      { businessId: input.businessId, surface: 'crm.updateContact' },
-    );
+    await this.nonPhiBoundary.enforce({
+      businessId: input.businessId,
+      surface: 'crm.contact.update',
+      payload: contactNonPhiPayload(input),
+      actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
+      entity: { type: 'contact', id: input.contactId },
+    });
     const audit = this.memberAuditContext(_audit, input.actorUserId);
     // The row the caller may reach, also read under the lock below.
     const { access, reachableWhere } = await this.assertCanEditContact(input.businessId, input.contactId, input.actorUserId);

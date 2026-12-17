@@ -1,5 +1,6 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import type { CustomFieldType } from './dto/custom-field-definition.dto';
 
 export interface CustomFieldDefinitionInput {
@@ -28,7 +29,34 @@ export interface CustomFieldDefinitionUpdateInput {
 
 @Injectable()
 export class CustomFieldDefinitionService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
+
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    // E1 CAP-NON-PHI-GUARD: injected by NonPhiBoundaryModule (global); hand-built suites get a guard over the same Prisma.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
+  ) {
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma);
+  }
+
+  /**
+   * E1 (crm.customField.definition): in a NON_PHI_PRACTICE workspace a definition that
+   * names a clinical field ("Diagnosis", "Current medications") or carries a clinical
+   * marker in its label, description or options is refused, so no form invites the data.
+   */
+  private async assertDefinitionAllowed(
+    businessId: string,
+    definition: { name?: string | null; label?: string | null; description?: string | null; options?: unknown },
+    definitionId?: string,
+  ): Promise<void> {
+    await this.nonPhiBoundary.enforce({
+      businessId,
+      surface: 'crm.customField.definition',
+      payload: definition,
+      check: 'fieldDefinition',
+      entity: { type: 'custom_field_definition', id: definitionId ?? null },
+    });
+  }
 
   async listDefinitions(businessId: string, opts?: { includeArchived?: boolean }) {
     return this.prisma.client.customFieldDefinition.findMany({
@@ -50,6 +78,12 @@ export class CustomFieldDefinitionService {
 
   async createDefinition(input: CustomFieldDefinitionInput) {
     const normalizedName = input.name.trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_');
+    await this.assertDefinitionAllowed(input.businessId, {
+      name: input.name,
+      label: input.label,
+      description: input.description ?? null,
+      options: input.options ?? null,
+    });
     return this.prisma.client.customFieldDefinition.create({
       data: {
         businessId: input.businessId,
@@ -68,6 +102,13 @@ export class CustomFieldDefinitionService {
 
   async updateDefinition(businessId: string, id: string, input: CustomFieldDefinitionUpdateInput) {
     const existing = await this.getDefinition(businessId, id);
+    if (input.label !== undefined || input.description !== undefined || input.options !== undefined) {
+      await this.assertDefinitionAllowed(
+        businessId,
+        { label: input.label ?? null, description: input.description ?? null, options: input.options ?? null },
+        existing.id,
+      );
+    }
     return this.prisma.client.customFieldDefinition.update({
       where: { id: existing.id },
       data: {

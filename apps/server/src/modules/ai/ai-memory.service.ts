@@ -323,7 +323,7 @@ export async function upsertAiMemoryDroppingStaleCopies(
 @Injectable()
 export class AiMemoryService {
   private readonly logger = new Logger(AiMemoryService.name);
-  private readonly nonPhiBoundary = new NonPhiBoundaryService();
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -331,7 +331,11 @@ export class AiMemoryService {
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
     // FU-MEMORY-COPIES-REWRITE: copies a rewritten row again (upsert). AiModule provides it beside this service.
     @Optional() @Inject(SemanticMemoryService) private readonly semantic?: SemanticMemoryService,
-  ) {}
+    // E1 (PRE-E1-1): injected by NonPhiBoundaryModule (global); hand-built suites get a guard over the same Prisma.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
+  ) {
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma);
+  }
 
   /**
    * The business's AI memory rows that have not expired. FU-MEMORY-COPIES-REWRITE review SEC-FUMCR-2: not the settings
@@ -467,17 +471,13 @@ export class AiMemoryService {
     } = input;
 
     if (!isAiMemorySettingsCategory(category)) {
-      const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-        this.prisma?.client,
+      await this.nonPhiBoundary.enforce({
         businessId,
-      );
-      if (complianceMode === 'NON_PHI_PRACTICE') {
-        this.nonPhiBoundary.assertPayloadAllowed(
-          { category, key, value },
-          complianceMode,
-          { businessId, surface: 'ai_memory.upsert' },
-        );
-      }
+        surface: 'ai.memory.upsert',
+        payload: { category, key, value },
+        entity: { type: 'ai_memory' },
+        modeClient: this.prisma?.client,
+      });
     }
 
     const classified = classifyAiMemoryWrite({

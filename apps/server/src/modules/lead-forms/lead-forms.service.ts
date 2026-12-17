@@ -1,6 +1,7 @@
-import { Inject, Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException, BadRequestException, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { LeadFormCreatedPayload, LeadFormSubmittedPayload } from '../../core/event-bus/events.types';
 import { CONTACT_AGE_GROUPS } from '../crm/crm.constants';
 
@@ -8,10 +9,16 @@ const AGE_GROUP_VALUES = new Set<string>([...CONTACT_AGE_GROUPS]);
 
 @Injectable()
 export class LeadFormsService {
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
+
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-  ) {}
+    // E1 CAP-NON-PHI-GUARD: injected by NonPhiBoundaryModule (global); hand-built suites get a guard over the same Prisma and events.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
+  ) {
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
+  }
 
   async listForms(businessId: string) {
     return this.prisma.client.leadForm.findMany({
@@ -121,6 +128,17 @@ export class LeadFormsService {
         }
       }
     }
+
+    // E1 (Q2=A): the submitted data is checked before any write. The contact this
+    // submission creates or updates is built only from these values, so one check
+    // covers LeadFormSubmission.data and the Contact row; a refusal writes neither.
+    await this.nonPhiBoundary.enforce({
+      businessId: form.businessId,
+      surface: 'leadForms.submit',
+      payload: { data },
+      actor: { kind: 'public' },
+      entity: { type: 'lead_form', id: form.id },
+    });
 
     const email = data.email || data.Email;
     const firstName = data.firstName || data.first_name || data.name || data.Name;

@@ -41,6 +41,17 @@ export class NonPhiCheckDto {
   mode?: WorkspaceComplianceMode;
 }
 
+/** E1: GET non-phi/events query (owner only). */
+export class NonPhiEventsQueryDto {
+  @IsOptional()
+  @IsIn(['REFUSED', 'MODE_CHANGED', 'BACKSCAN_RUN'])
+  kind?: 'REFUSED' | 'MODE_CHANGED' | 'BACKSCAN_RUN';
+
+  @IsOptional()
+  @IsString()
+  cursor?: string;
+}
+
 export class AllocateLotsFefoDto {
   @IsString()
   sku!: string;

@@ -185,16 +185,15 @@ export class WorkspaceCapabilityStoreService {
     state: WorkspaceCapabilityState;
   }> {
     const db = txClient ?? this.prisma.client;
-    const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-      db,
+    // E1: every patch goes through the one registry surface; the caller's own `surface`
+    // label (e.g. reusable_capabilities.save_site_assets) names the entity type only.
+    const complianceMode = await this.nonPhiBoundary.enforce({
       businessId,
-    );
-    if (complianceMode === 'NON_PHI_PRACTICE') {
-      this.nonPhiBoundary.assertPayloadAllowed(patch, complianceMode, {
-        businessId,
-        surface,
-      });
-    }
+      surface: 'capabilities.state.patch',
+      payload: patch,
+      entity: { type: surface },
+      modeClient: db,
+    });
 
     const biz = await db.business.findUnique({
       where: { id: businessId },

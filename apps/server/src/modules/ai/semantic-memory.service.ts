@@ -1,4 +1,4 @@
-import { Injectable, Logger, Inject, HttpException, HttpStatus } from '@nestjs/common';
+import { Injectable, Logger, Inject, HttpException, HttpStatus, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -157,7 +157,7 @@ export interface StoreMemoryInput {
 @Injectable()
 export class SemanticMemoryService {
   private readonly logger = new Logger(SemanticMemoryService.name);
-  private readonly nonPhiBoundary = new NonPhiBoundaryService();
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
   private readonly EMBEDDING_MODEL = 'text-embedding-3-small';
   private readonly EMBEDDING_DIM = 1536;
 
@@ -165,7 +165,11 @@ export class SemanticMemoryService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
-  ) {}
+    // E1 (PRE-E1-1): injected by NonPhiBoundaryModule (global); hand-built suites get a guard over the same Prisma and events.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
+  ) {
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
+  }
 
   /**
    * FU-MEMORY-COPIES-REWRITE review COR-V71I-4: the re-copies started in the background (recopyInBackground) and not
@@ -184,17 +188,13 @@ export class SemanticMemoryService {
    */
   async store(input: StoreMemoryInput): Promise<string> {
     try {
-      const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-        this.prisma?.client,
-        input.businessId,
-      );
-      if (complianceMode === 'NON_PHI_PRACTICE') {
-        this.nonPhiBoundary.assertPayloadAllowed(
-          { sourceType: input.sourceType, content: input.content, metadata: input.metadata },
-          complianceMode,
-          { businessId: input.businessId, surface: 'semantic_memory.store' },
-        );
-      }
+      await this.nonPhiBoundary.enforce({
+        businessId: input.businessId,
+        surface: 'ai.semantic.store',
+        payload: { sourceType: input.sourceType, content: input.content, metadata: input.metadata },
+        entity: { type: input.sourceType, id: input.sourceId },
+        modeClient: this.prisma?.client,
+      });
       if (input.sourceType === AI_MEMORY_COPY_SOURCE_TYPE) {
         await this.recopies.get(input.sourceId);
         if ((await this.copyTarget(input)) !== 'missing') return input.sourceId;

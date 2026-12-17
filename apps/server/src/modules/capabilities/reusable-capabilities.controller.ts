@@ -9,6 +9,7 @@ import {
   Param,
   Post,
   Put,
+  Query,
   Req,
   UnauthorizedException,
   UseGuards,
@@ -51,6 +52,7 @@ import {
   EvaluateCadenceDto,
   FilterIntakeFieldsDto,
   NonPhiCheckDto,
+  NonPhiEventsQueryDto,
   SaveAssociationDto,
   SaveBillingRulesDto,
   SaveCadenceDto,
@@ -182,6 +184,32 @@ export class ReusableCapabilitiesController {
       pack,
       complianceMode: effectiveMode,
     };
+  }
+
+  /**
+   * E1 (AC10, AC16): the Non-PHI boundary's state for this business, readable by any member
+   * so every v1 form can show its in-field notice. Holds no data about people.
+   */
+  @Get('non-phi/status')
+  @RateLimit(120, 60_000)
+  async nonPhiStatus(@Param('businessId') businessId: string) {
+    return { businessId, ...(await this.nonPhiBoundary.getStatus(businessId)) };
+  }
+
+  /**
+   * E1 (AC10, Q4=A): the refused-saves list (and mode changes) for the owner and platform
+   * SUPER_ADMIN only; it names staff and times but never clinical text.
+   */
+  @Get('non-phi/events')
+  @RequireModuleScope('settings', 'read')
+  @RateLimit(60, 60_000)
+  async nonPhiEvents(
+    @Param('businessId') businessId: string,
+    @Query() query: NonPhiEventsQueryDto,
+    @Req() req: { user?: OwnerActor },
+  ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
+    return this.nonPhiBoundary.listEvents(businessId, { kind: query?.kind, cursor: query?.cursor });
   }
 
   @Post('non-phi/check')
