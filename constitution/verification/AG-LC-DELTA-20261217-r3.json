@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-17T15:14:00Z",
+ "repoMainCommit": "31c1ce2afd91a89dd827252cc9f0a0400a3bcae4",
+ "notes": "Absorbed 1 updated origin/main file from PR #688 (d37089a71, merged 2026-12-17T14:31:20Z, B08 MarketingController wiring, flow-tool-registry symbol anchors & MQ-07 CI fix): docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md (DELTA-00098 superseding DELTA-00097) into C06.29 (C06-r51), and synthesized PR #688, PR #681 (8c59fb85b, Wave 4C DurableOutboxService), and PR #693 (31c1ce2af, compute-engine Python pins) into C05.18 (C05-r14). Zero unabsorbed .md drift remains across all 1,245 origin/main .md files.",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00098",
+   "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+   "prNumber": 688,
+   "mergeCommit": "d37089a71f24b3303903520366fed16bc8e23c7a",
+   "format": "md",
+   "sha256": "87e02150d33b6fd4d91c0c7237e9688ed42f1a8299eaa210840232d9f5ccc1fe",
+   "bytes": 333644,
+   "supersedes": "DELTA-00097",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r51",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  }
+ ],
+ "reconciledDiscrepancies": [
+  "PR #688 added 4 B08 MarketingController POST routes (draftGbpReviewReply, fetchGbpReviews, planShortVideoRender, runMarketSurveillance, disposition applied content:write via class-level @HiddenModuleWrites('marketing', 'content'); census-hidden gated 352->356, applied 343->347) to REST-SCOPE-CENSUS-2026-11-13.md (DELTA-00098) without altering top-level census summary counters.",
+  "PR #688 cleared codedButUnwiredRuntimeModulesOnMain to [] (9/9 tracked Stage 2/R&D modules T4_WIRED); PR #689 became DIRTY due to overlapping B08/ledger edits; PRs #681 and #693 merged on 2026-12-17T15:10Z leaving 5 open non-Dependabot PRs (#689, #690, #691, #692, #694)."
+ ],
+ "confirmed": true
+}
