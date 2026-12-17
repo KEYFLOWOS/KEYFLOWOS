@@ -73,11 +73,11 @@ export const DIRECT_PROVIDER_CENSUS: readonly DirectProviderCensusEntry[] = [
   {
     file: 'apps/server/src/modules/key-cortex/key-cortex-document.service.ts',
     kind: 'direct-call',
-    purpose: 'Direct OpenAI embeddings (generateEmbedding) for document indexing and RAG retrieval queries; writes no AiUsageLog row.',
-    metered: false,
+    purpose: 'Direct OpenAI embeddings (generateEmbedding) for document indexing and RAG retrieval queries; metered in AiUsageLog per tenant (UK-03).',
+    metered: true,
     honoursKeyDisabled: true,
     supportsByok: false,
-    migrationTarget: 'Later gateway slice: ModelGatewayService.embed() (credit metering pending OQ-9; D-257 read-only here)',
+    migrationTarget: 'Later gateway slice: ModelGatewayService.embed() (already metered in AiUsageLog per tenant)',
   },
   {
     file: 'apps/server/src/modules/key-cortex/key-cortex-voice.service.ts',

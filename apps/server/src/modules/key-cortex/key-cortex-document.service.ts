@@ -8,6 +8,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
 import { AiUsageService, directOpenAiKey, directOpenAiNotConfigured } from '../ai/ai-usage.service';
+import { priceFor } from '../ai/llm-cost.service';
 import { keyDisabled } from '../../core/config/env';
 import {
   authorizeModelInvocation,
@@ -349,7 +350,7 @@ export class KeyCortexDocumentService {
     }
 
     // Generate embedding for the question
-    const questionEmbedding = await this.generateEmbedding(question);
+    const questionEmbedding = await this.generateEmbedding(question, businessId);
 
     // Search for similar chunks in vector store
     const relevantChunks = await this.vectorSearch(documentId, questionEmbedding, 8);
@@ -458,7 +459,7 @@ export class KeyCortexDocumentService {
     }
 
     // Generate question embedding
-    const questionEmbedding = await this.generateEmbedding(question);
+    const questionEmbedding = await this.generateEmbedding(question, businessId);
 
     // Search across all documents
     const allChunks: Array<DocumentChunk & { fileName: string }> = [];
@@ -1001,6 +1002,7 @@ Respond in this exact shape:
       inputDigest: computeInputDigest(inputPayload),
       modality: 'embeddings',
     });
+    const startedAt = Date.now();
     recordModelProviderAttempt(grant, 'openai-embeddings');
     const response = await client.embeddings.create({
       model: this.EMBEDDING_MODEL,
@@ -1008,6 +1010,40 @@ Respond in this exact shape:
       dimensions: this.EMBEDDING_DIMENSION,
     });
     recordModelProviderSuccess(grant, 'openai-embeddings');
+
+    // UK-03: Meter every tenant document embedding call in AiUsageLog (closes blind spend leak).
+    if (businessId && !businessId.startsWith('system:') && this.prisma?.client?.aiUsageLog?.create) {
+      const promptTokens = response.usage?.prompt_tokens ?? Math.max(1, Math.ceil(truncated.length / 4));
+      const rates = priceFor(this.EMBEDDING_MODEL);
+      const estimatedCost = Math.round(((promptTokens / 1000) * rates.input) * 1_000_000) / 1_000_000;
+      try {
+        await this.prisma.client.aiUsageLog.create({
+          data: {
+            businessId,
+            feature: 'semantic_embedding',
+            model: this.EMBEDDING_MODEL,
+            provider: 'openai',
+            promptTokens,
+            completionTokens: 0,
+            totalTokens: promptTokens,
+            estimatedCost,
+            creditsUsed: 1,
+            billable: true,
+            latencyMs: Math.max(1, Date.now() - startedAt),
+            taskCategory: 'embedding',
+            metadata: {
+              source: 'key-cortex-document',
+              dimensions: this.EMBEDDING_DIMENSION,
+              costStatus: rates.priced ? 'priced' : 'unpriced_estimate',
+            },
+          },
+        });
+      } catch (err) {
+        this.logger.warn(
+          `[KeyCortexDocument] failed to record embedding AiUsageLog for ${businessId}: ${(err as Error).message}`,
+        );
+      }
+    }
 
     return response.data[0].embedding;
   }
@@ -1022,7 +1058,7 @@ Respond in this exact shape:
     businessId: string,
   ): Promise<void> {
     for (const chunk of chunks) {
-      const embedding = await this.generateEmbedding(chunk.text);
+      const embedding = await this.generateEmbedding(chunk.text, businessId);
 
       // Store chunk with embedding in Redis
       const chunkKey = `doc:chunk:${chunk.id}`;
