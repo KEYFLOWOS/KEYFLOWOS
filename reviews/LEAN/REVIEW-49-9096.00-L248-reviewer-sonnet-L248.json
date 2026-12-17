@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L248",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9096.00-L248.json",
+  "sha256": "bd52f3515df839dafc84db335d415f73f020c08a0ce7b09b3c1b7989565c7646"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "507c6587808cf59b0e99599e1c8b513ce58cfa0b040deedc5b512833060a31d1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "No wrong or fabricated fact found. All 14 rows missing is consistent with the rating rule and with the certified physical-act precedents it names; the dossier states the stock, equipment-register and booking records as context only and does not count them.",
+   "fix": "none."
+  },
+  {
+   "severity": "minor",
+   "text": "The journey's duty links (13895, 21206, 13893, 13892, 13898) are chosen by author judgement for a contractor frame; the step order is plausible and labelled as judgement.",
+   "fix": "none."
+  }
+ ],
+ "checked": "Hashes of both payloads and followups.json match the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET, checked myself against the pinned CSVs: 14 tasks at task_statements.csv:15720-15733 (13 Core, 1 Supplemental), every statement, type, IM value and row cite equal to the CSV, order correct; 5 software rows at 29994-29998 (4 Hot, 0 In Demand), tool names and element names equal; 126 rating rows at 138062-138187; description at occupation_data.csv:823. Product: all 122 path:line cites resolve at 86e768fc87, and I read about 40: Gmail send path, booking create and notes, staff create (bookings.controller.ts:539-542, staff plan limit), booking-form.tsx:245, the booking Complete button (booking-detail-drawer.tsx:726-733), quote create and convert (commerce.controller.ts:1291-1298, 1359-1363), the quote accept handler (quotes-panel.tsx:716-735), commerce.service.ts:311-316, createProduct (359-364), inventory upsert, adjust and transfer at storefront write (marketplace.controller.ts:161-166, 531-553), InventoryStock quantity, reorderAt and costPerUnit (schema.prisma:5856-5859), the Free and Flow limits (plans.ts:343/397 staff 1 and 5; 360/408 warehouses 1 and 3), Inventory door in the Sales hub (nav-config.ts:219-223), Expense.contactId and the Client picker, bills.controller.ts:26-31 passing contactId, the approval, policy and Autonomy cites, v1-modules.ts Procurement (657-674), Projects, Events V1.3 and KEY inbox gates, the equipment register fields and the Compliance entry, the Home Trades template keywords (none naming rigging, lifting or machinery), and the ownedEvents emitters. Absolute-word sentences: I extracted 63 by script and checked 18 against code, among them: the term search zero counts for rigg*, cranes, slings, shackles, winch*, pulleys, lift plan, load test, chainfalls and gin poles, and the one hoist line in vitest.unit.config.ts:68 (all reproduce exactly on 3,314 files); the equipment register holds no working load limit or examination result; none of the nine approval types names a lift or a change to agreed work; an accepted quote can no longer be edited; connect is none for every role; no attachment on the Gmail send path. Counts: productGapsNote 14 rows, 0 covered, 0 partial, 14 missing, reproduced by script. All 14 siblingCheck counts reproduce against the 487 certified payloads (e.g. 13892: 20/20/0; 13902: 26/19/7 with 6 listed and 1 not comparable; 13904: 33/29/4), and the cited precedents exist with the stated status. Rating: all 14 are physical acts, an on-site test, signalling or directing hands-on work, or gear selection for a lift; none names a record, estimate, order or schedule kept as the duty (13895 names work schedules only as an input to the choice), so all-missing follows the rule and the certified physical-act precedents. The register and stock records are stated as context, not as a workaround, and are not counted. The lift plan and gear register gaps are held by the L097 FU-ATLAS-PERMIT-TO-WORK draft with its L131 amendment points (1) and (2) and by L003 FU-ATLAS-EQUIPMENT-REGISTER, which I confirmed in the named files. No clinical datum. No law, standard, licence, regulator or body is named; T&T is UNVERIFIED throughout. No role uses the document generator without operations write; ownedEvents prefixes booking. and quote. both have v1 emitters. Follow-ups: rows is empty, so no new row. One amendment, FU-ATLAS-PUBLIC-BODY-SCOPE (public water-resources authority). The base draft exists in lean-L033/followups.json, and its named amendments L184 and L186 exist in drive/LEAN-L184-followups.json and LEAN-L186-followups.json. The point (1) cross-references to the L163, L165 and L166 amendments exist. WORK-LEDGER on 86e768fc87 has 106 in_flight, 361 follow_ups and 171 owner_queue rows, and finds 0 hits for water resources, public waters, abandoned wells, well contractors, hydrolog*, groundwater, aquifer, public body, rigg* and lift plan. A text grep of lean-L*/followups*.json and drive/LEAN-L*-followups.json finds no water-authority entry apart from L183's groundwater-as-medium wording. Today's L243 (e), L244 (planning authority) and L247 (f) amendments do not mention water, wells or hydrology, so no duplicate. The index counts reproduce: 173 folders, 275 files, 71 drive files, 925 objects, 214 distinct ids, 923 by the id key. The referenced drafts and their cited points exist in the named files (L183 (3), L186 (3)/(4), L174 (3), L131 (1)/(2))."
+}

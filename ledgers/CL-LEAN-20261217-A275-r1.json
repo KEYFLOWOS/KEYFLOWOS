@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A275-r1",
+  "ledgerSequence": "A275",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L248",
+  "timestampUtc": "2026-12-17T13:08:26Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L248",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-2043.00",
+    "49-9096.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-2043.00",
+      "title": "Hydrologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L248",
+      "authorBatch": "L248",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-2043.00-L248.json",
+        "sha256": "74a975c1dc865474fd02609dbeb31ed9c7848c460479284a946589a6a49c593b",
+        "bytes": 256970,
+        "driveFileId": "1pB75nqaLymCPX_avn3hj7_EsOtXiRU93",
+        "receiptFile": "LEAN-19-2043.00-L248-receipt.json",
+        "receiptSha256": "823ba3bff4c10abd4c4ebc0d40e87d200822730a229341c289afc5c2c005c262",
+        "receiptDriveFileId": "1hewMC5o5SeGGZwdJ2Sz9FO9q2I7fhFSD"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L248",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-2043.00-L248-reviewer-sonnet-L248.json",
+        "sha256": "134f2089c27fb3bacf0c88a85f41a2f4dc718f2f033498cdccb589ef9985d6a1",
+        "branchPath": "reviews/LEAN/REVIEW-19-2043.00-L248-reviewer-sonnet-L248.json",
+        "driveFileId": "1-6HFaW0CHblUodMlFPHN4fITcZy3u-vi",
+        "receiptSha256": "85dbbd892bbfbf9f1e0191e03bb4760cc0aeeb63c047e8cf38c45b89ebc0c0d1",
+        "receiptDriveFileId": "1ZueqgXL6EUXNKSRuWHTFOaLzS0R0a73f",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 37.1, research/RP-DOSSIER-PURPOSE/relevance.csv:236), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:83, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check prints LEAN_OK on the r1 payload (rerun by this recorder). Passed at r1 by reviewer-sonnet-L248 (no HOLD, no revision; no earlier review). Precedents the author names: the partials 24022 (written report) as certified L183c1 row 15843 and L170c1 row 1465, 9100 (documenting half) as L158c1 row 23491 and L242r2 row 11113, 9102 (coordinating half) as L112c2 row 20480 with supervising missing as L125c1 row 17101; research, modelling, measuring, advice and design rows missing under the rating rule as applied with LC-D55c (A265-A270); related certified dossiers in notes.precedentsUsed (L167c1, L128c1, L226r2, L170c1, L174c1, L112c2, L183c1, L186c1). Rated for a small Trinidad and Tobago private hydrology and hydrogeology consultancy by author judgement (scopeStatement; UNVERIFIED); a public water authority's complaints and draft orders, permit review, well-contractor enforcement and well-sealing programmes (9109, 9118, 9120, 9121) are this batch's amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE, rated missing and outside this frame; no water, environmental, planning or building law, permit, standard or authority is named and the ttNote and licensing stay UNVERIFIED. LC-D62a: no row counts a Settings > Compliance engine (the equipment register on 9112 is context only). Gaps (from the r1 dossier, by script): 0 covered; 3 partial (9100, 24022, 9102); 22 missing (9104, 9107, 9108, 9116, 18617, 9106, 9105, 9112, 9119, 9114, 9115, 9111, 9109, 9103, 9113, 9110, 9118, 9123, 9122, 9117, 9120, 9121). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:37 UTC). The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L248 and batch 'L248', as the brief names. Not a supersession: 19-2043.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors left as backlog in the r1 PASS review, payload not edited: row 9102 partial on the coordinating half while the older certified corpus is mixed on coordinate/supervise/direct-staff rows (57 missing, 47 partial before A265; 37 of 41 partial in LC-D55c ledgers A265-A270), the reviewer suggesting the owner may want one ruling; row 9100's sibling pattern matched 0 certified rows, a looser search showing mixed ratings for analyse-and-record duties; roleAccessNote says no role uses the document generator while row 9111 names it as context (optional wording: the owner could).",
+          "Info: the L248 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE (water authority) is not a duplicate of the L244 planning-authority amendment. Follow-up verdict: followups.json (r1) reviewed PASS in this review."
+        ]
+      }
+    },
+    {
+      "id": "49-9096.00",
+      "title": "Riggers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L248",
+      "authorBatch": "L248",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-49-9096.00-L248.json",
+        "sha256": "bd52f3515df839dafc84db335d415f73f020c08a0ce7b09b3c1b7989565c7646",
+        "bytes": 83096,
+        "driveFileId": "1YcMcdYqA6NoCBGxA9vBNEQVzqhdiiE39",
+        "receiptFile": "LEAN-49-9096.00-L248-receipt.json",
+        "receiptSha256": "ce645ef5c5182318eb6f6037f4ea2fddd396f75a8069e78110bbfb9f80a9a05e",
+        "receiptDriveFileId": "1hgxzOJce6YUKlvWBuD-US-bMwBOpOeC_"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L248",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9096.00-L248-reviewer-sonnet-L248.json",
+        "sha256": "e91913b2fdc554834c110775c5cb990ede733891126bc14540e4b889fbec4f8a",
+        "branchPath": "reviews/LEAN/REVIEW-49-9096.00-L248-reviewer-sonnet-L248.json",
+        "driveFileId": "1ufFZmRBIT7lrXvwwWd6-64zipuiM3UnJ",
+        "receiptSha256": "be90382eb843ff28244cb3ca421e37f3ee9df6442bba22e898d6d08b70d9ea2d",
+        "receiptDriveFileId": "1J5lq1vxOTFBfZO1W9MSFeTBFiUQl7Plq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 37.3, research/RP-DOSSIER-PURPOSE/relevance.csv:823), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:82, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check prints LEAN_OK on the r1 payload (rerun by this recorder). Passed at r1 by reviewer-sonnet-L248 (no HOLD, no revision; no earlier review). Precedents the author names for the all-missing rating, one per row: L218r2 row 10769 (13893), L158c1 row 9906 (13892), L166c1 row 7119 (13897), L141c1 row 8269 (13895), L131c1 row 11559 (13902), L216r2 row 8425 (13894), L131c1 row 24053 (13900), L108c1 row 13808 (13898), L213r3 row 11588 (21206), L233r3 row 13527 (13901), L130c1 row 11833 (13899), L152c1 row 13755 (13904), L122c1 row 23345 (13903); related certified dossiers in notes.precedentsUsed (L218r2, L131c1, L211r2, L130c1, L232r2, L135c1, L206r3, L140c1). Every task is a physical act, an on-site test, directing hands-on work or a judgement for the lift, with no record or schedule kept as the duty (rating rule); stock, bookings and the equipment register are context only. Lift plan and gear register gaps are held by L097 FU-ATLAS-PERMIT-TO-WORK with its L131 amendment and L003 FU-ATLAS-EQUIPMENT-REGISTER. Rated for a small Trinidad and Tobago rigging and machinery-moving contractor by author judgement (scopeStatement; UNVERIFIED); show rigging sits with Events, deferred to V1.3 by the v1 gate; no lifting, crane, workplace-safety or licensing law, standard, licence or regulator is named and licensing stays UNVERIFIED. LC-D62a: no row counts a Settings > Compliance engine. Gaps (from the r1 dossier, by script): 0 covered; 0 partial; 14 missing (13893, 13892, 13896, 13897, 13895, 13902, 13894, 13900, 13898, 21206, 13901, 13899, 13904, 13903). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:37 UTC). The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L248 and batch 'L248', as the brief names. Not a supersession: 49-9096.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor left as backlog in the r1 PASS review, payload not edited: the journey's duty links (13895, 21206, 13893, 13892, 13898) are chosen by author judgement for a contractor frame (labelled as such; no fix asked).",
+          "Info: no wrong or fabricated fact found. Follow-up verdict: followups.json (r1) reviewed PASS in this review."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L248",
+        "file": "LEAN-L248-followups.json",
+        "sourceFile": "followups.json (batch folder L248, r1; the only follow-up file of the batch)",
+        "sha256": "507c6587808cf59b0e99599e1c8b513ce58cfa0b040deedc5b512833060a31d1",
+        "driveFileId": "1iwAu4LcDx274XDbJJWt5jPTNK2t3bK7r",
+        "receiptSha256": "cdbc04d898229aa13b5d4005d17b30b30247ce03820043ddf22303fad8463e94",
+        "receiptDriveFileId": "1ZrVvSkqg5ieh99UCWrr0S2t8I12JF8W_",
+        "review": {
+          "files": [
+            "REVIEW-19-2043.00-L248-reviewer-sonnet-L248.json",
+            "REVIEW-49-9096.00-L248-reviewer-sonnet-L248.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up verdict PASS is given in both r1 dossier reviews, each naming followups.json sha256 507c6587808cf59b0e99599e1c8b513ce58cfa0b040deedc5b512833060a31d1 as followupsPayload; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L248",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "507c6587808cf59b0e99599e1c8b513ce58cfa0b040deedc5b512833060a31d1"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: every gap of both dossiers is a physical act, on-site test, direction or judgement, research, analysis, measurement, advice, design or supervision with no record of its own (rating rule), or is held by an existing draft named on its row, except the public water authority's work.",
+          "ONE amendment (draft only) of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json, with its amendments, among them L184 building control and L186 pollution-control regulator), from LEAN-19-2043.00-L248 rows 9109, 9118, 9120, 9121 and 9110: a public water-resources authority (complaints about public waters and draft orders, site-plan, well and water-use applications, registering and policing well contractors, abandoned-well sealing programmes, public enquiries and monitoring networks; which T&T bodies UNVERIFIED and none named), and whether a private consultancy working under contract to such a body is in v1's audience, the same question as point (1) of the L163, L165, L166, L184 and L186 amendments. Both r1 reviews found no earlier water-authority entry (the L243 (e), L244 and L247 (f) amendments mention no water, wells or hydrology) and passed it.",
+          "Other drafts referenced as they stand: L097 FU-ATLAS-PERMIT-TO-WORK with its L131 amendment, L003 FU-ATLAS-EQUIPMENT-REGISTER with its L087 amendment, L183 FU-ATLAS-SITE-REMEDIATION-FILE with its L186 amendment, L128 FU-ATLAS-NATURE-SURVEY with its L167 amendment, the L174 amendment of L055 FU-ATLAS-METER-READINGS, L051 FU-ATLAS-BUSINESS-CORRESPONDENCE, L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment, L011 FU-ATLAS-RECORD-FILING, L012 FU-ATLAS-WORK-ASSIGNMENT, L061 FU-ATLAS-SITE-DIARY, L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE. Cites pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:37 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L248: NO new row and ONE amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (public water-resources authority). followups.json (r1) is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L248 (two new occupations), both certified from r1 on an r1 PASS review, in the shape of CL-LEAN-20261217-A274-r1.json and CL-LEAN-20261216-A264-r1.json without holdReview, priorReview or fixReview (no earlier review exists); relevanceTier 'C' on each entry.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 49-9096.00 relevance.csv:823 (37.3), 19-2043.00 :236 (37.1), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:82-83, newDossiers.Claude.tierC); tools/lean_queue.py listed both before this ledger. tools/lane_check.py prints LANE_OK, tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads and tools/check_review.py prints REVIEW_CHECK_OK on both reviews (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:37 UTC), the pin of L244 and L246; every product cite is path:line on that pin.",
+    "Certified payloads and reviews: 19-2043.00 r1 and 49-9096.00 r1, each PASS at r1; followups.json r1, follow-up verdict PASS in both reviews. Both reviews are by reviewer-sonnet-L248, model claude-sonnet-5-5, and go to reviews/LEAN.",
+    "Authors, as each file declares: payloads and followups.json author-L248, batch 'L248', as the brief names. Reviewer reviewer-sonnet-L248; recorder recorder-L248 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 19-2043.00: 25 tasks; 0 covered, 3 partial (9100, 24022, 9102), 22 missing. 49-9096.00: 14 tasks; 0 covered, 0 partial, 14 missing. Both match each productGapsNote and each review.",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine; the equipment register and engines workbench are named as context only.",
+    "Reviewer minors left as backlog (in the r1 review files, payloads not edited): 19-2043.00 row 9102 partial against a mixed older corpus (owner may want one ruling on coordinating staff by booking or task), row 9100's sibling pattern matching 0 rows, the roleAccessNote and row 9111 wording on the document generator; 49-9096.00 the journey's duty links chosen by author judgement.",
+    "Inputs verified: every file hashed in full before upload (two payloads, followups.json, two reviews), matching the sha256 each review names. All five files were uploaded to Drive Claude/ (followups.json as LEAN-L248-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L248/receipts/DRIVE-IDS.json.",
+    "Lean total: 493 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A274-r1), 495 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 493,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A274-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 495
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

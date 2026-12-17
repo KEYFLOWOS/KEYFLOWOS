@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L248",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2043.00-L248.json",
+  "sha256": "74a975c1dc865474fd02609dbeb31ed9c7848c460479284a946589a6a49c593b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "507c6587808cf59b0e99599e1c8b513ce58cfa0b040deedc5b512833060a31d1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 9102 is partial on the coordinating half although the older certified corpus is mixed on 'coordinate/supervise/direct staff' rows (57 missing, 47 partial before A265; the 20 siblings named in siblingCheck are missing). The LC-D55c ledgers A265-A270 recorded today rate such rows partial in 37 of 41 cases, so the rating is consistent with the current corpus and with L112c2 20480, and the siblingCheck names every differing sibling honestly.",
+   "fix": "none required; the owner may still want one ruling on whether coordinating staff by booking or task is partial, since the corpus is not uniform."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9100 is partial on documenting only; the siblingCheck pattern matched 0 certified rows, so 'no comparable duty rated differently' rests on two near precedents. A looser search shows mixed certified ratings for 'analyze and record/report' duties (some partial, some missing).",
+   "fix": "none required."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says no role uses the document generator, while row 9111 names it as context for drafting a method; only the owner (operations write) could use it, so the two statements agree in effect.",
+   "fix": "optional wording: say the owner could."
+  },
+  {
+   "severity": "info",
+   "text": "The L248 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE speaks of reviewing site plan and permit applications, as the L244 planning-authority amendment does for planning; the bodies differ (water authority against planning authority), so it is not a duplicate.",
+   "fix": "none."
+  }
+ ],
+ "checked": "Hashes of both payloads and followups.json match the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET, checked myself against the pinned CSVs: 25 tasks at task_statements.csv:4739-4763 (21 Core, 4 Supplemental), every statement, type, IM value and row cite equal to the CSV, order Core first by descending IM; 154 software rows at 16750-16903 with 15 Hot and 10 In Demand; the 18 element counts; 225 rating rows at 41204-41428; description at occupation_data.csv:236; the example rows 16774, 16787, 16797, 16801-16813, 16823; followups cites sample_of_reported_titles.csv:1858-1862 and task rows 4754-4763. Product: all 289 path:line cites resolve at 86e768fc87 (origin/main in /home/user/KEYFLOWOS), and I read about 60 of them: Gmail send (commerce.controller.ts:1588-1590, SendGmailMessageDto holds to/subject/htmlBody), notes (crm.controller.ts:1042-1045, 10,000 chars), booking notes and create (bookings.controller.ts:170-179, 204-207), booking-form.tsx:245 requiring staff, six BookingStatus values, Booking.location, ContactCustomFieldValue unique per contact and definition, Staff preset (team/page.tsx:113-114, 126), documents.controller.ts:21 operations write, approval types and operations-write decide (approval-request.service.ts:15-25, 105-121; approval.controller.ts:134-135), policy-engine tiers, the Autonomy and Authority Grants labels, the calendar create-event fields and Mark done (event-drawer.tsx:305), the equipment register fields (workspace-assets-and-state-panel.tsx:116-126, 230-262), the six workbench tabs, the Asset Registry expiry and 30-day reminder, v1-modules.ts gates (projects, time_tracking, key_inbox, content, events V1.3, capture), the industry template keywords, the T&T checklist line, and the ownedEvents emitters (booking.created, booking.completed, quote.created, quote.accepted; flow bridge /^booking\\./ line 32 and /^quote\\./ line 76; /^calendar\\./ line 91 does not match calendar_event.*). Absolute-word sentences: I extracted 75 by script and checked 23 against code, among them: no attachment on the Gmail send path; no v1 upload filed against a contact, booking or generated document (the capture page that files ContactMedia against a contact is behind the hidden capture module); DocumentInstance has no contact link; contact-task forms send no assignee while the DTO accepts one; assignee forms exist in the deferred Projects and content-ops pages; none of the nine approval types names a report; an accepted quote can no longer be edited; the register holds no examination result; the term search zero counts. Counts: productGapsNote 25 rows, 0 covered, 3 partial, 22 missing, reproduced by script. The term search reproduces exactly on the pin (3,314 files; every zero count, flood 1 line at expense-utils.ts:159, water 1 line at chart-of-accounts-seeder.service.ts:114). All 25 siblingCheck counts reproduce against the 487 certified payloads (e.g. 9102: 63 match, 43 same, 20 differ; 24022: 14/12/2; 9110: 78/30/48), and the cited precedents exist with the stated status and ledger. Rating: the three partials tested against the rule and the corpus. 9102 (coordinate and supervise staff): by script, every certified row beginning coordinate, supervise or direct and naming staff, technicians, personnel or workers is partial in 37 of 41 rows certified in the LC-D55c ledgers A265-A270 today (missing in 4: unit nursing staff, plumbing helpers, stretching, committee work), and the older certified rows are mixed (57 missing, 47 partial). Partial on the coordinating half (a booking naming the technician, a dated contact task) with supervision missing is consistent with L112c2 20480 and today's corpus, so I do not hold, but see the minor finding. 9100 (documenting half, as L158c1 23491 and L242r2 11113) and 24022 (written report, as L183c1 15843 and L170c1 1465) are consistent with their precedents and rest on no unruled owner question. The 22 missing rows follow the rule. No clinical datum and no session named after one (OQ-ALB-01). No law, board, licence or standard is named; T&T is UNVERIFIED throughout. No role uses the document generator without operations write; ownedEvents prefixes booking. and quote. both have v1 emitters. Follow-ups: rows is empty, so no new row. One amendment, FU-ATLAS-PUBLIC-BODY-SCOPE (public water-resources authority). The base draft exists in lean-L033/followups.json, and its named amendments L184 and L186 exist in drive/LEAN-L184-followups.json and LEAN-L186-followups.json. The point (1) cross-references to the L163, L165 and L166 amendments exist. WORK-LEDGER on 86e768fc87 has 106 in_flight, 361 follow_ups and 171 owner_queue rows, and finds 0 hits for water resources, public waters, abandoned wells, well contractors, hydrolog*, groundwater, aquifer, public body, rigg* and lift plan. A text grep of lean-L*/followups*.json and drive/LEAN-L*-followups.json finds no water-authority entry apart from L183's groundwater-as-medium wording. Today's L243 (e), L244 (planning authority) and L247 (f) amendments do not mention water, wells or hydrology, so no duplicate. The index counts reproduce: 173 folders, 275 files, 71 drive files, 925 objects, 214 distinct ids, 923 by the id key. The referenced drafts and their cited points exist in the named files (L183 (3), L186 (3)/(4), L174 (3), L131 (1)/(2))."
+}
