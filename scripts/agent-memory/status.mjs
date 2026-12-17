@@ -33,7 +33,8 @@ import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
 export function generate(root, ref, { withBranches = false, shallowChecked = false } = {}) {
   // FU-STATUS-SHALLOW-CLONE (review 3, F2): every caller (bundle.mjs too) hears when history is cut.
-  if (!shallowChecked && isShallowRepository(root)) {
+  const shallow = isShallowRepository(root);
+  if (!shallowChecked && shallow) {
     console.error('warning: this clone is shallow, so the status is computed from part of history and is wrong. Fix: git fetch --unshallow origin');
   }
   const mainSha = revParse(root, ref);
@@ -63,7 +64,13 @@ export function generate(root, ref, { withBranches = false, shallowChecked = fal
   // STATUS-RECORDED-DELIVERY part 1: the build map at the ref, for MOOT checks that cite a ruling (absent: none can).
   const buildMap = tryShow(root, ref, BUILD_MAP_PATH);
   // STATUS-RECORDED-DELIVERY part 2 (D-412, OQ-ALIAS2-02): resolve merges and commits cited by `delivered_by`.
-  const deliveryEntries = (verification?.checks ?? []).flatMap((c) => (Array.isArray(c.delivered_by) ? c.delivered_by : []));
+  // On a shallow clone (--stdout or read-only shallow CI specs only; write/--check/--guard already refuse shallow
+  // clones), historical merges are truncated, so omit delivered_by rather than crashing. Full clones fail closed.
+  const effectiveVerification =
+    shallow && verification
+      ? { ...verification, checks: (verification.checks ?? []).map(({ delivered_by: _omit, ...rest }) => rest) }
+      : verification;
+  const deliveryEntries = (effectiveVerification?.checks ?? []).flatMap((c) => (Array.isArray(c.delivered_by) ? c.delivered_by : []));
   const recordedMerges = deliveryEntries.length ? readDeliveredMerges(root, ref, deliveryEntries.map((e) => e?.merge)) : null;
   const knownCommitShas = new Set(commits.map((c) => String(c.sha ?? '').toLowerCase()));
   const missingDeliveryCommitShas = deliveryEntries
@@ -71,7 +78,7 @@ export function generate(root, ref, { withBranches = false, shallowChecked = fal
     .map((s) => String(s ?? '').toLowerCase())
     .filter((s) => !knownCommitShas.has(s));
   const recordedCommits = missingDeliveryCommitShas.length ? commitsByShas(root, missingDeliveryCommitShas) : [];
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun, ledger, waves, buildMap, recordedMerges, recordedCommits });
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification: effectiveVerification, census, commitsAfterRun, ledger, waves, buildMap, recordedMerges, recordedCommits });
 }
 
 /**
