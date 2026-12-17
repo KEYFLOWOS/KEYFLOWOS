@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D15",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6041.00-L212c1.json",
+  "sha256": "ecb87d595d0a00533322d2a1ee473dd5849148c8d0f3aea4314606c6e6cd9978"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-6041.00-L212.json",
+  "sha256": "699f0fd29c864da6dc3007249ced972a66e52d53a8cd87723c7f38af3e57afaa"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Unchanged non-item-3 plans.ts cites without a pin label (plans.ts:342) are the dossier's own older-pin lines (at d37089a71f Free invoices are :341, staff :343 and products :344); not item-3 facts and not labelled \"at d37089a71f\", so not held.",
+  "revision.prior is null, correct: the certified L212 had no revision block."
+ ],
+ "checked": "Both files' sha256 verified (original 699f0fd29c86 equals the chunk file's payloadSha256 and /home/user/work/current; revision.ofSha256 equal). Own script (D15/review/scripts/rv.py): leaf-by-leaf walk outside revision: same keys in order, every difference lies in exactly the 18 listed revision.changes paths (no extra, none unused, no duplicates, none a no-op); replaying them over the original gives the new file exactly; revision.prior is null as the original's own revision; batch, authorSession, decision, occupationId unchanged; reason names 'LC-D63 item (3)'; rules all of the form LC-D63 item (3) <a-f>[ (sweep)]. 14 chunk rows (records.4.basis, productGaps.0.product, productGaps.1.product, productGaps.4.product, productGaps.6.product, productGaps.9.product, productGaps.10.product, productGaps.11.product, productGaps.15.product, productGaps.16.product, productGaps.19.product, productGaps.20.product, productGaps.23.product, productGaps.25.product) all changed as text only; no productGaps status changed (counts {'missing': 25, 'partial': 1}; every 'N covered, N partial, N missing' sentence matches by script). 4 sweep changes judged. Facts read with git show at d37089a71f: plans.ts products :344/:398, warehouses :360 (Free 1, comment :358-359), :408 (Flow 3), :456 (KEY -1); business-assets.service.ts:71-80 (asset.expiring_soon event with reminderAt 30 days before) and :153-166 (risks within 30 days); asset-registry-panel.tsx:220-237 (Upcoming expirations list); v1-modules.ts:850-857 (flow_hubs, /app/temporal-flow, defer-v1plus); documents.service.ts:491-498, 514-524 (approver identity required; approvedBy/approvedAt). Every cite carrying 'at KEYFLOWOS d37089a71f' in this payload points at the right line. Residual scans by script over every string outside revision and timing (paid plan, no warehouse, warehouses 0, plans.ts:357, remind, expir*, who approved, FAQ/policy/storefrontConfig//book, clinical/PHI/guard, Free plan with stock/warehouse/location sentences): no Free-plan-no-stock sentence, no Asset Registry sentence claiming a reminder is sent or set, no 'not who approved', no FAQ/policy-reaches-/book claim, and no sentence saying clinical text can be typed into a contact note, tag or custom field remains (so none lacks the Non-PHI guard qualifier). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}
