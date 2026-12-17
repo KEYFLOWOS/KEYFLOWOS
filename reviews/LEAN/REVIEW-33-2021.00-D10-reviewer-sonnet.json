@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D10",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-2021.00-L170c2.json",
+  "sha256": "afe2f88011603c8bb1f81cbb93c53257dc392dc24f574e97931647626d31512a"
+ },
+ "originalPayload": {
+  "file": "LEAN-33-2021.00-L170c1.json",
+  "sha256": "ca35e76ac84334945c9917130f50d6f471c6a4ecded0dc0f8132c4ec00f18f17"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own scripts (d63/D10/review/scripts: rv_diff, rv_rows, rv_hits, rv_plans, rv_357, rv_clin, rv_sent): original sha256 ca35e76ac84334945c9917130f50d6f471c6a4ecded0dc0f8132c4ec00f18f17 equals the chunk file's and revision.ofSha256; leaf-by-leaf walk apart from revision: 5 changed leaves, all listed in revision.changes with exact old and new, replay over the certified payload gives the new file exactly; prior equals the certified revision; batch, authorSession, keys and every productGaps status unchanged (no rating change, so counts unchanged); reason names 'LC-D63 item (3)' and the scope file; rules carry the sub-item letters (0 sweep changes: none). Every chunk-listed row (productGaps.24.product (c), productGaps.26.product (c), productGaps.0.product (d), productGaps.11.product (d), approvals.0.product (d)) is changed at its path. Verified at KEYFLOWOS d37089a71f with git show: plans.ts products :344, warehouses :358-360 (value 1, comment 'multi-location ... FLOW / KEYFLOW'), Flow :408, KEY Assistant :456; documents.service.ts:491-498 and 514-524 (DOCUMENT_APPROVER_IDENTITY_REQUIRED, approvedBy/approvedAt); non-phi-guard.ts:208 (STANDARD returns allowed), non-phi-boundary.service.ts:37-102, crm-timeline.service.ts:573-580, crm.service.ts:863-876 and 1308-1321; business-assets.service.ts:71-80 and 153-166, asset-registry-panel.tsx:220-237, v1-modules.ts:850-857 (flow_hubs, /app/temporal-flow deferred), marketplace.service.ts:3118, marketplace.controller.ts:125-129. Searched every string outside revision and timing for: not who, who approved, approver, remind, expiring, no warehouse, no location, paid plan, plans.ts:357, Free plan, warehouse, FAQ, polic, booking page, /book, clinical text, stops, nothing in, privacy tier, NON_PHI, PHI: plans.ts:357 remains only in timing notes (allowed); every sentence saying clinical text can be typed into a contact note, tag or custom field carries the Non-PHI guard qualifier (or none exists in this payload). lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK."
+}
