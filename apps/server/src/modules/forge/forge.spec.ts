@@ -14,17 +14,21 @@ function makeForgePrisma(archetype: string, complianceMode: 'STANDARD' | 'NON_PH
     archetypePackId: archetype,
     complianceMode,
   };
-  return {
-    client: {
-      business: {
-        findUnique: async () => ({ archetype, complianceData }),
-        update: async (args: { data: { complianceData?: Record<string, unknown> } }) => {
-          complianceData = args.data.complianceData ?? complianceData;
-          return { archetype, complianceData };
-        },
+  const client = {
+    // ATLAS-E6 PRE-E6-1: saveBlueprint locks the business row inside a transaction.
+    $queryRaw: async () => [],
+    business: {
+      findUnique: async () => ({ archetype, complianceData, name: 'Forge Test Co' }),
+      update: async (args: { data: { complianceData?: Record<string, unknown> } }) => {
+        complianceData = args.data.complianceData ?? complianceData;
+        return { archetype, complianceData };
       },
     },
   };
+  const withTx = Object.assign(client, {
+    $transaction: async <T>(fn: (tx: typeof client) => Promise<T>): Promise<T> => fn(client),
+  });
+  return { client: withTx };
 }
 
 describe('LC-D59 KEYFLOWOS Forge — Blueprint Compiler, Constitutional Validator & Service', () => {

@@ -13,19 +13,26 @@ function makeStatefulPrisma(initialArchetype: string, initialMode: 'STANDARD' | 
       complianceMode: initialMode,
     },
   };
-  return {
-    client: {
-      business: {
-        findUnique: async () => ({ ...row }),
-        update: async (args: { data: { archetype?: string; complianceData?: Record<string, unknown> } }) => {
-          row = {
-            archetype: args.data.archetype ?? row.archetype,
-            complianceData: args.data.complianceData ?? row.complianceData,
-          };
-          return { ...row };
-        },
+  const client = {
+    // ATLAS-E6 PRE-E6-1: complianceData writers lock the business row inside a transaction.
+    $queryRaw: async () => [],
+    $executeRaw: async () => 1,
+    business: {
+      findUnique: async () => ({ ...row, name: 'Store Test Co' }),
+      update: async (args: { data: { archetype?: string; complianceData?: Record<string, unknown> } }) => {
+        row = {
+          archetype: args.data.archetype ?? row.archetype,
+          complianceData: args.data.complianceData ?? row.complianceData,
+        };
+        return { ...row };
       },
     },
+  };
+  const withTx = Object.assign(client, {
+    $transaction: async <T>(fn: (tx: typeof client) => Promise<T>): Promise<T> => fn(client),
+  });
+  return {
+    client: withTx,
     getRaw: () => row,
   };
 }

@@ -24,6 +24,7 @@ import {
 } from '@keyflow/shared';
 import { isBusinessOwnerMember, type OwnerActor } from '../../core/auth/business-owner';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { lockBusinessComplianceData } from '../../core/prisma/compliance-data';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 
 export interface SavedForgeBlueprintRecord {
@@ -123,39 +124,42 @@ export class ForgeService {
     const canonical = JSON.stringify(plan.e10ModuleSpec);
     const sha256 = createHash('sha256').update(canonical).digest('hex');
 
-    const biz = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { complianceData: true },
-    });
-    const prevMeta = asPlainObject(biz?.complianceData);
-    const existing = Array.isArray(prevMeta.forgeBlueprints)
-      ? (prevMeta.forgeBlueprints as SavedForgeBlueprintRecord[])
-      : [];
+    // ATLAS-E6 PRE-E6-1: read and write complianceData under the business row lock
+    // (lockBusinessComplianceData), so a concurrent pack activation or capability
+    // save is never undone by this write.
+    const record = await this.prisma.client.$transaction(async (tx) => {
+      const locked = await lockBusinessComplianceData(tx, businessId);
+      const prevMeta = locked?.complianceData ?? {};
+      const existing = Array.isArray(prevMeta.forgeBlueprints)
+        ? (prevMeta.forgeBlueprints as SavedForgeBlueprintRecord[])
+        : [];
 
-    const record: SavedForgeBlueprintRecord = {
-      blueprintId: `forge-${plan.kebabName}-${sha256.slice(0, 8)}`,
-      sha256,
-      savedAt: new Date().toISOString(),
-      moduleName: plan.blueprint.moduleName,
-      tableName: plan.blueprint.tableName,
-      mode: plan.blueprint.mode,
-      complianceMode: plan.blueprint.complianceMode,
-      blueprint: plan.blueprint,
-    };
+      const saved: SavedForgeBlueprintRecord = {
+        blueprintId: `forge-${plan.kebabName}-${sha256.slice(0, 8)}`,
+        sha256,
+        savedAt: new Date().toISOString(),
+        moduleName: plan.blueprint.moduleName,
+        tableName: plan.blueprint.tableName,
+        mode: plan.blueprint.mode,
+        complianceMode: plan.blueprint.complianceMode,
+        blueprint: plan.blueprint,
+      };
 
-    const nextList = [
-      ...existing.filter((item) => item.moduleName !== record.moduleName),
-      record,
-    ];
+      const nextList = [
+        ...existing.filter((item) => item.moduleName !== saved.moduleName),
+        saved,
+      ];
 
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: {
-        complianceData: {
-          ...prevMeta,
-          forgeBlueprints: nextList,
-        } as never,
-      },
+      await tx.business.update({
+        where: { id: businessId },
+        data: {
+          complianceData: {
+            ...prevMeta,
+            forgeBlueprints: nextList,
+          } as never,
+        },
+      });
+      return saved;
     });
 
     return { record, plan };
