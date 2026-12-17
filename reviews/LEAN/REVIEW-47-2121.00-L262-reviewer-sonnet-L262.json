@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L262",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2121.00-L262.json",
+  "sha256": "7243a8c151a0239e11a5f5070c3a2da9dc52d19434a0b6cf903c5118f37db057"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1b310ccc22dd99009ed720dd902fab9163bb5c403c109fb1947f77219503fec9"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified: all 27 tasks (22 Core, 5 Supplemental), importances, task and rating line numbers, 27 'above N' ranks, 7 software rows (3 Hot, 0 In Demand) and the description line against the pinned CSVs; lean_check LEAN_OK and lane_check LANE_OK. Counts reproduce: 27 rows, 0 covered, 0 partial, 27 missing. All 27 rows are physical, measuring, judging, conferring or estimating acts and are missing under the rating rule; 11505 is missing under LC-D55c item j and matches certified precedents; precedent statuses (76 'row N (occ, status, ledger)' mentions across both dossiers) match the certified payloads; the 11484 sibling count (79 match, 61 same, 18 differ) reproduces exactly from the certified corpus.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Term-search counts reproduce on a git archive of d37089a71f (3,315 files after exclusions): glaz 0, skylight 0, scaffold 0, putty/mastic/caulk 0, stained/etch/sandblast 0, glass 66 lines in 30 files, plumb 1, tint 24 in 2 files. Industry-template replay reproduces (glazier, window and glass installer and mirror installation fall to consulting; 'glass and glazing contractor' matches trades on 'contractor'). All 327 path:line cites of both dossiers resolve to existing lines; about 60 were read for content (documents.controller.ts:21 operations write, team/page.tsx:113-126 presets, approval-request.service.ts:15-25, bookings.controller.ts:170-179 and 204-207, bookings.service.ts:1366-1381, booking-form.tsx:245, marketplace.controller.ts:161-166 and 531-542, six reason codes, plans.ts:360 and 408, quote and invoice routes, quotes-panel.tsx:716-735, uploads.controller.ts:9-20, policy-engine rules). Absolute-word sample of 30 sentences ('no', 'none', 'only', 'nothing', 'cannot') checked; the 'no v1 upload is filed against a booking or a contact' claim holds (every useUpload caller is receipts, payments, avatar, logo, social, capture or KEY chat, none against a booking or contact). roleAccess is honest: no role uses the document generator, glazier is read on revenue, expenses and storefront. ownedEvents booking. and quote. have real emitters (bookings.service.ts:720, 1945; commerce.service.ts:2467, 3439; bridge patterns :32, :76). No T&T law, licence, standard or regulated claim is made; licensing UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The approval-request form is described as having 'a title, a free-text Description and the approvers' without 'including'; the form (apps/web/src/app/app/approvals/page.tsx:391-414) also has a Type select of nine types.",
+   "fix": "Say 'including a title, a free-text Description, a Type and the approvers'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11509 (and the other rows that repeat the clause) contains the ungrammatical 'glass or mirror bought for the job can be a purchase is an expense'; row 11509 is about film and tinting solution, so 'glass or mirror' is also off.",
+   "fix": "Reword to 'film or tinting solution bought for the job can be an expense'."
+  }
+ ],
+ "checked": "47-2121.00 Glaziers: O*NET tasks, importances, ranks, tools and description from the CSVs; lean_check and lane_check; recount of 27 missing rows and a hard test of 11484, 11485, 11487, 11505 and 11506 against the rating rule, LC-D55c item j and same-minor-group certified rows (49-3022, 47-2xxx); reproduced the glazing term searches, the 3,315-file count and the template replay on the pin; every path:line cite resolved and the load-bearing ones read (booking, quote, stock, expense, approval, roleAccess, events); the 'no v1 upload filed against a booking or contact' claim searched; ownedEvents emitters; followups.json confirms no row and no amendment is owed for this occupation (L110, L138, L097, L001 drafts exist in the files named; WORK-LEDGER has 0 'glaz' or 'glass' rows)."
+}

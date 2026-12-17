@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1254.00-L261.json",
+  "sha256": "359fbdab4751d8b158a73f66dfdcc507cd9e4302ab7243b1c86ad86dd5b164f7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d2aefd0cee224e3cb717fd48325cd146741c5a75a4f920370836705f25ec4bd2"
+ },
+ "result": "HOLD",
+ "checked": "Hashes matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET: all 27 rated tasks (text, type, IM, row numbers, order, 'above N' ranks), the 2 blank-type tasks, 251 software rows with 122 Hot and 37 In Demand and the first ten Hot titles, the named software row numbers, 243 rating rows 21350-21592, occupation_data:126, relevance.csv:126, lane file line 109, all reproduced by script. Product: every path:line cite (52 files, 92 spans) opened at 86e768fc87; documents.controller.ts hidden-write scope (legal -> operations write), business-assets controller (assets -> content write), document statuses and download, document taxonomy lines 206/224/234/248/302, Asset Registry panel and genome tab, contact form fields, create-note DTO 10,000, quote.* emitters and bridge line 76, V1_HIDDEN_MODULES ranges 188-199, 356-372, 374-419, 511-530, 805-839, Gmail composer and DTO. Term-search counts (2; 15 in 6 files; 0; 21 in 10 files; 1; 6) reproduced over 3,314 files and the template replay reproduced. Six partials tested against rule and precedents: 14713, 14726, 14728, 14722, 14727 follow certified 15-1255 and 15-1253 partials of the same task text; 14705 matches the corpus's order/renew/pay partials; statuses 0 covered, 6 partial, 21 missing recounted. siblingCheck: all 27 entries' counts recomputed from the 8,541-row corpus and every labelled sibling checked. ~30 absolute-word sentences checked (no v1 upload filed against a contact or document, received email not on a v1 page, no hosting search hit, Staff preset none levels, approval types). Generator roles all hold operations write and settings read. T&T and licensing UNVERIFIED, no law named. followups.json: rows [] and amendsDrafts [] (no new row, no amendment). Reproduced by script: WORK-LEDGER at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows and the seven stated patterns find 0 rows; the object index over 346 follow-up files (lean-L0*, lean-L1*, L243, drive L172-L242) gives 925 FU objects and exactly 4, 0, 0, 0, 1, 5 hits for the coating, spray booth, viscosity, web develop, domain/registrar and backup patterns as stated; every draft named as holding a gap exists in the named batch file. Verdict: no new row needed, nothing amended, nothing held wrongly.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim on a hidden capability. Records, 'Domains (partly held ...)', lists 'a reminder 30 days before the expiry, set when the entry is created' as held, and row 14705 counts the same emit under 'What a v1 page does'. BusinessAssetsService.create (business-assets.service.ts:71-80) only emits a temporal event with reminderAt. The only surface that reads such reminders is the Temporal hub /app/temporal-flow (temporal-flow-reminders.tsx, remindersDue at temporal-flow.service.ts:850) and its KEY analysis (:952, :1137), which is the flow_hubs module in V1_HIDDEN_MODULES (packages/shared/src/v1-modules.ts:850-857, deferred). The emit sends no notification or email. A v1 user therefore gets no reminder; only the expiry date shown in the Asset Registry list is usable.",
+   "fix": "Remove the reminder from the Domains record fields and from the 14705 'What a v1 page does' list, or say it is stored as a Temporal hub event shown only on the hidden /app/temporal-flow hub (v1-modules.ts:850-857) and not counted. The partial itself stands on the expiry date, the registrar fee as an expense and the invoice line, and matches the corpus's order/renew/pay partials."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 14727 ('Research, document, rate, or select alternatives') is rated partial on the documenting half only. It follows certified L240r2 row 21710 (same task text, partial), so it is accepted, but the research and selection acts are missing and the row is the weakest of the six.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 14713 says received email is not shown on a v1 page. Checked: the Gmail threads GET exists in commerce.controller.ts:1527 but no web page calls it and /app/key-inbox and /app/inbox are hidden, so the claim holds; the contact timeline Email filter shows events typed email.*, none of which Gmail ingestion writes.",
+   "fix": "none"
+  }
+ ]
+}

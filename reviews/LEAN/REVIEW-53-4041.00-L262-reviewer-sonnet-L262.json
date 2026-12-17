@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L262",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-4041.00-L262.json",
+  "sha256": "ae6228bec16a9250436cc34f87985b6f12c8399c4d1848a12672baa52133ca42"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1b310ccc22dd99009ed720dd902fab9163bb5c403c109fb1947f77219503fec9"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified: all 10 Core tasks, importances, line numbers, 10 'above N' ranks, the one software row (Hot Y, In Demand 0) and the description (including 'May handle fares') against the pinned CSVs; lean_check LEAN_OK and lane_check LANE_OK. Counts reproduce: 10 rows, 0 covered, 1 partial (12772), 9 missing. Frame is public-first with the private-operator existence UNVERIFIED, as the brief requires. 12772 partial matches certified L238r2 row 12760 and L096c2 row 8595; it rests on the reachable generator (Incident Report Template, documents.controller.ts:21, operations write, reached via Settings > Business profile > Outputs), booking notes, calendar events and contact notes, not on an unruled owner question; the operator preset (operations read, crm read) correctly cannot use the generator and the manager role carries operations write and settings read. The other nine rows are driving, observing, spoken, evacuation or attending acts and are missing, consistent with L238r2, L230r3 and L197r2 precedents. No clinical datum is introduced.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Term-search counts reproduce on a git archive of d37089a71f (3,315 files): subway/streetcar/tram/trolley/light rail 0, passengers 0, fares 0, timetables 0, shift summaries 0, evacuat 0. Template replay reproduces (streetcar, tram, subway operator, heritage tram rides and light rail all fall to consulting; no template keyword names rail or transit). All cites resolve; read for content: bookings overlap refusal (bookings.service.ts:1366-1381), calendar dialog fields without contact or attendee (create-event-dialog.tsx:165-174), Mark done (event-drawer.tsx:302-306), document statuses (documents/[instanceId]/page.tsx:909-912), approver identity (documents.service.ts:491-498), note maxLength 10000 and ContactNote.authorId, equipment register fields (workspace-assets-and-state-panel.tsx:230-262), MD-HR-LEAVE-SERVER (PROGRAMME-PLAN-001.json:17333), Compliance workbench six tabs, deferred modules in v1-modules.ts. ownedEvents lists only booking., which has real emitters; the calendar_event. note is correct. No T&T law, licence, medical fitness or regulated claim is made.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json: no new row; one amendment of FU-ATLAS-AIR-CARRIER-SCOPE. The base exists (lean-L072/followups.json, the only L072 follow-up file; no r2 exists) and it is the right draft: it is the scope question whose L189, L220 and L228 amendments ask whether small private operators are in v1's audience, and the amendment sends public transit bodies to FU-ATLAS-PUBLIC-BODY-SCOPE (L166) and cash fares to COUNTER-CHECKOUT, so it does not belong on PUBLIC-BODY-SCOPE. Newness reproduces over 364 follow-up files (lean-L*, drive L172-L242, excluding L262 and L263): tram/streetcar/subway/light rail/trolley 1 entry (L218 crane trolley), people-mover 0, heritage 3, shift summary/report/handover 0, glaz/glass 3. WORK-LEDGER at d37089a71f (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for tram, people-mover, transit, passengers, glaz and glass, and 6 for mirror, as stated. Every draft it references is in the file named.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The approval-request form is described as having 'a title, a free-text Description and the approvers' without 'including'; the form (apps/web/src/app/app/approvals/page.tsx:391-414) also has a Type select of nine types.",
+   "fix": "Say 'including a title, a free-text Description, a Type and the approvers'."
+  }
+ ],
+ "checked": "53-4041.00 Subway and Streetcar Operators: O*NET tasks, importances, ranks, software and description from the CSVs; lean_check and lane_check; recount of 9 missing and 1 partial; 12772 tested hard against the rating rule and certified L238r2 12760 and L096c2 8595, and the nine missing rows against L238r2, L230r3, L197r2 and L228r2 precedents; reproduced the rail and passenger term searches and template replay on the pin; resolved all cites and read the document-generator, calendar, booking-overlap, equipment-register and role-preset ones; roleAccess and ownedEvents; the private-operator frame and the scope amendment checked against the L072, L228, L166 and L230 drafts, the 364 follow-up files and WORK-LEDGER."
+}

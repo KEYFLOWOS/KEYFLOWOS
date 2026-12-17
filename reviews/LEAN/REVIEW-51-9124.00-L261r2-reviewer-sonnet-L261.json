@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9124.00-L261r2.json",
+  "sha256": "0ff675448599a1db674f42e129dc0e09e98d4abb84f5ec4cac9ac5ec25fee727"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d2aefd0cee224e3cb717fd48325cd146741c5a75a4f920370836705f25ec4bd2"
+ },
+ "priorReview": {
+  "file": "REVIEW-51-9124.00-L261-reviewer-sonnet-L261.json",
+  "sha256": "fb3e7f093210822a89163ec4f454165c72b6b517d8db448116cb908039b72a9d",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta by script diff of r1 and r2: lean_check LEAN_OK, lane_check LANE_OK, hash matches. Only row 12510 changed: custom field cite now the value write (update-contact.dto.ts:52 customFieldValues, crm.controller.ts:739-743 PATCH contact at crm write, contact-form.tsx:397 submit), all verified at 86e768fc87; plus revision, timing and notes metadata. Nothing else differs.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta by script diff of r1 and r2: lean_check LEAN_OK, lane_check LANE_OK, hash matches. Only row 12510 changed: custom field cite now the value write (update-contact.dto.ts:52 customFieldValues, crm.controller.ts:739-743 PATCH contact at crm write, contact-form.tsx:397 submit), all verified at 86e768fc87; plus revision, timing and notes metadata. Nothing else differs.",
+   "fix": "none"
+  }
+ ]
+}

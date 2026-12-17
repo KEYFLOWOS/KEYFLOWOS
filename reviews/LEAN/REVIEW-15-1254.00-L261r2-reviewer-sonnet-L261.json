@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1254.00-L261r2.json",
+  "sha256": "618cc5b36e0398207eabcec1c4b0744b7ea02b7e027de5a2f4a0d92a84beb5e5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d2aefd0cee224e3cb717fd48325cd146741c5a75a4f920370836705f25ec4bd2"
+ },
+ "priorReview": {
+  "file": "REVIEW-15-1254.00-L261-reviewer-sonnet-L261.json",
+  "sha256": "f1c92e76f4d87df74e611f9464dd4849c1a9bea58d2509793ca47ea350c185c6",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta by script diff of r1 and r2: lean_check LEAN_OK, lane_check LANE_OK, hash matches. Only records[3] (reminder field removed; basis now says no reminder is counted and the event is read only on deferred /app/temporal-flow, v1-modules.ts:850-857, correct) and row 14705 (reminder no longer counted; same cite) changed, plus revision, timing and notes metadata. Hold repaired; partial still rests on the visible expiry date, expense and invoice; revision.changes lists every change; nothing else differs.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta by script diff of r1 and r2: lean_check LEAN_OK, lane_check LANE_OK, hash matches. Only records[3] (reminder field removed; basis now says no reminder is counted and the event is read only on deferred /app/temporal-flow, v1-modules.ts:850-857, correct) and row 14705 (reminder no longer counted; same cite) changed, plus revision, timing and notes metadata. Hold repaired; partial still rests on the visible expiry date, expense and invoice; revision.changes lists every change; nothing else differs.",
+   "fix": "none"
+  }
+ ]
+}

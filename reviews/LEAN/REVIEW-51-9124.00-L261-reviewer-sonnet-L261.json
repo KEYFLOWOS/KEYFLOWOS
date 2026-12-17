@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9124.00-L261.json",
+  "sha256": "307f9fc62a2a420fdbb4e09b33882d7fddc9e8ca80c898064eedff6ff7cb39ff"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d2aefd0cee224e3cb717fd48325cd146741c5a75a4f920370836705f25ec4bd2"
+ },
+ "result": "PASS",
+ "checked": "Hashes matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET: all 23 rated tasks (text, type, IM, task_statements and task_ratings row numbers), order and the 'above N' ranks, the 6 blank-type tasks, 11 software rows with 4 Hot and 0 In Demand, occupation_data:925, relevance.csv:925 and the lane file line 108 reproduced by script. Product: every path:line cite (44 files, 77 spans) opened at 86e768fc87, plus the booking status enum, completion-invoice conditions (bookings.service.ts), plan warehouse limits, Quote/Invoice/Product/Expense model fields, calendar dialog payload, documents/approval/asset controller scopes, Staff preset, V1_HIDDEN_MODULES. Term-search counts (3,314 files; 0,0,0,4,0,0 lines) and the industry-template replay reproduced. Statuses: 12510 partial matches certified partials L061c2 11146 and L256 19435; 22 physical or inspecting rows missing as in the A265-A270 corpus; 0 covered, 1 partial, 22 missing recounted. siblingCheck: all 23 entries' counts recomputed from the 513-payload corpus (8,541 rows) and every labelled sibling checked for status and ledger. ~30 absolute-word sentences checked, among them no v1 upload filed against contact/booking/document, no stock in decimals, no field holds a viscosity, no event emit in adjustInventory, Staff operations read so no document generator, none of nine approval types names a coating inspection. ownedEvents booking. has emitters (bookings.service.ts:720, 1945) and bridge pattern line 32. T&T and licensing are UNVERIFIED and name no law. followups.json: rows [] and amendsDrafts [] (no new row, no amendment). Reproduced by script: WORK-LEDGER at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows and the seven stated patterns find 0 rows; the object index over 346 follow-up files (lean-L0*, lean-L1*, L243, drive L172-L242) gives 925 FU objects and exactly 4, 0, 0, 0, 1, 5 hits for the coating, spray booth, viscosity, web develop, domain/registrar and backup patterns as stated; every draft named as holding a gap exists in the named batch file. Verdict: no new row needed, nothing amended, nothing held wrongly.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: no wrong O*NET fact, no false product claim, no hidden module counted as coverage (Time tracking, Projects, Procurement, KEY inbox, Compliance engines all stated as not counted). Counts in productGapsNote and every siblingCheck count reproduce exactly.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Certified precedent L054c2 row 2938 ('Prime and paint repaired surfaces, using paint sprayguns', 49-3021.00) is still partial in the corpus while rows 12522 and 23664 here are missing for the same act. The dossier names it and gives the reason (rating rule), so it is transparent, but the corpus disagrees with itself.",
+   "fix": "none for this dossier; the L054c2 row may need its own LC-D55c correction."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12510 cites crm-custom-fields.controller.ts:45-47 for a Text custom field holding the data; that line range is the field-definition POST, not the value write.",
+   "fix": "Optional: say the field is defined there and filled on the contact."
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261217-A289-r1",
+ "ledgerSequence": "A289",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L261-L262",
+ "timestampUtc": "2026-12-17T15:12:54Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L261",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "51-9124.00",
+  "15-1254.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "51-9124.00",
+   "title": "Coating, Painting, and Spraying Machine Setters, Operators, and Tenders",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L261",
+   "authorBatch": "L261",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-51-9124.00-L261r2.json",
+    "sha256": "0ff675448599a1db674f42e129dc0e09e98d4abb84f5ec4cac9ac5ec25fee727",
+    "bytes": 115250,
+    "driveFileId": "13OXI0bKC9LBvbODjM5z11ynh27t5hFUs",
+    "receiptFile": "LEAN-51-9124.00-L261r2-receipt.json",
+    "receiptSha256": "db9a4b141f01a26030351b62cea7d2adc15847be9884a9725b2b889db3aa52c2",
+    "receiptDriveFileId": "1XQ0ZoMFobmyTvEGnkjv2PRfXqWYaDCyl"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-51-9124.00-L261r2-reviewer-sonnet-L261.json",
+    "sha256": "6ec3e05020375cad4fda06e6efa2479ef86251858adb061496f13985090ba977",
+    "branchPath": "reviews/LEAN/REVIEW-51-9124.00-L261r2-reviewer-sonnet-L261.json",
+    "driveFileId": "18XHkxQoEpr_0mvkH5QsyAyQglg8EDIBR",
+    "receiptSha256": "7350189a5039591fc3aa30e3ceb2a26e6131f66a061e4dd1b91d1c3dc0f253a9",
+    "receiptDriveFileId": "1O4IhmTXhUEgk0e4cBMxPFJi1Yr_Fl8a-",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload (LEAN-51-9124.00-L261r2.json). Tier C (relevance.tier C, score 35.4, research/RP-DOSSIER-PURPOSE/relevance.csv:925), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:108, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. The r1 payload (LEAN-51-9124.00-L261.json, sha256 307f9fc62a2a420fdbb4e09b33882d7fddc9e8ca80c898064eedff6ff7cb39ff, by author-L261, batch 'L261'; uploaded to Drive with a receipt, not certified) was passed in full by reviewer-sonnet-L261 with two minors and no hold: certified L054c2 row 2938 (49-3021.00, priming and painting with sprayguns) is still partial in the corpus while rows 12522 and 23664 here are missing for the same act (named in the dossier with the rating-rule reason); and row 12510 cited crm-custom-fields.controller.ts:45-47, the field-definition POST, for a Text custom field holding the data. What changed in r2 (revision of L261, r 2, reason: the second minor): row 12510's cite now names the value write, UpdateContactDto.customFieldValues (update-contact.dto.ts:52) on the contact PATCH at crm write (crm.controller.ts:739-743), sent by the contact form (contact-form.tsx:397); notes.priorReview, revision and timing.revisionUtc added. The same reviewer rechecked r2 as a delta (script diff: only row 12510 and metadata differ; the new cites verified on the pin) and passed it. No status changed (the recorder's diff of r1 and r2 finds all 23 statuses identical). Rated set: 23 of the occupation's 29 task statements (task_statements.csv:17591-17613, 16 Core and 7 Supplemental; the other 6, task_statements.csv:17614-17619, have a blank Task Type and no importance row). Gaps (from the r2 dossier, by script): 0 covered; 1 partial (12510, keeping production records, on the job record, stock and custom fields a reachable page holds, as certified L061c2 row 11146 and L256 row 19435); 22 missing: spraying, setting up and tending machines, cleaning, mixing, inspecting and disposing acts with no record of their own (rating rule), as the A265-A270 corrected corpus. Rated for an operator in a small Trinidad and Tobago coating and spray-finishing shop by author judgement (scopeStatement; UNVERIFIED); no law, licence or regulator named. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 14:21 UTC, unchanged by the fetch). The r2 payload declares authorSession author-L261 and batch 'L261' (as does r1), matching the brief. The r1 PASS review is kept as notes.priorReview. Not a supersession: 51-9124.00 was never lean-certified before.",
+    "counts": {
+     "rows": 23,
+     "covered": 0,
+     "partial": 1,
+     "missing": 22,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "12510"
+      ],
+      "missing": [
+       "23656",
+       "12522",
+       "23664",
+       "23659",
+       "23655",
+       "12513",
+       "23654",
+       "23652",
+       "12509",
+       "12504",
+       "12517",
+       "12508",
+       "12503",
+       "12521",
+       "23653",
+       "23665",
+       "12516",
+       "12505",
+       "12512",
+       "12518",
+       "23660",
+       "23663"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author (derivedFrom and the rows, read by script from the certified payloads): the shop frame follows the certified L256 print-shop dossier (51-5112.00, CL-LEAN-20261217-A284-r1.json) and the painters and auto body dossiers L198c2 (47-2141.00) and L054c2 (49-3021.00); on the rows L198c2 is named on 4 rows, L217r2 (51-9071.06) and L256 on 2 each, and L213r3 (47-4041.00), L221r2 (47-2031.00), L183c1 (11-9199.11), L159r2 (29-1151.00) and L162c2 (47-2071.00) on one each. The partial 12510 follows L061c2 row 11146 (35-1011.00, partial, CL-LEAN-20261217-A267-r1.json) and L256 row 19435 (51-5112.00, partial, CL-LEAN-20261217-A284-r1.json). The differing L054c2 row 2938 is named with its reason.",
+    "keyflowosPin": "KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 14:21 UTC, unchanged by the fetch)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, left as backlog (payload not edited): certified L054c2 row 2938 (49-3021.00, 'Prime and paint repaired surfaces, using paint sprayguns') is still partial while rows 12522 and 23664 here are missing for the same act; the dossier names it with the rating-rule reason. Suggested fix: none for this dossier; the L054c2 row may need its own LC-D55c correction (a correction candidate, not changed here).",
+     "Minor in the r1 PASS review, fixed in r2: row 12510's custom-field cite (crm-custom-fields.controller.ts:45-47, the field-definition POST) replaced by the value write (update-contact.dto.ts:52; crm.controller.ts:739-743; contact-form.tsx:397).",
+     "The r2 delta review has no finding beyond a note (only row 12510 changed; new cites verified)."
+    ],
+    "priorReview": {
+     "file": "REVIEW-51-9124.00-L261-reviewer-sonnet-L261.json",
+     "result": "PASS",
+     "sha256": "fb3e7f093210822a89163ec4f454165c72b6b517d8db448116cb908039b72a9d",
+     "payloadSha256": "307f9fc62a2a420fdbb4e09b33882d7fddc9e8ca80c898064eedff6ff7cb39ff",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+     "branchPath": "reviews/LEAN/REVIEW-51-9124.00-L261-reviewer-sonnet-L261.json",
+     "driveFileId": "1Y3JXTzuV7cGJ_AiodOtPBhJspcIE9aAs",
+     "receiptSha256": "ad1fa8b45ac40792602759efb9346ccb38b4e9db88c96c1151f62a34bf126e4b",
+     "receiptDriveFileId": "12PbMNR-LGgZe-OujOUrbu_7uwnOaFlSU",
+     "note": "r1 PASS with two minors (the L054c2 row 2938 inconsistency; the row 12510 field-definition cite); the 12510 minor taken as a revision trigger and superseded by r2 before certification"
+    },
+    "fixReview": {
+     "file": "REVIEW-51-9124.00-L261r2-reviewer-sonnet-L261.json",
+     "result": "PASS",
+     "sha256": "6ec3e05020375cad4fda06e6efa2479ef86251858adb061496f13985090ba977",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+     "payloadSha256": "0ff675448599a1db674f42e129dc0e09e98d4abb84f5ec4cac9ac5ec25fee727"
+    }
+   }
+  },
+  {
+   "id": "15-1254.00",
+   "title": "Web Developers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L261",
+   "authorBatch": "L261",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-15-1254.00-L261r2.json",
+    "sha256": "618cc5b36e0398207eabcec1c4b0744b7ea02b7e027de5a2f4a0d92a84beb5e5",
+    "bytes": 158517,
+    "driveFileId": "1F96Ne8xgP45z_72QDMwP6IXe5HNmQ216",
+    "receiptFile": "LEAN-15-1254.00-L261r2-receipt.json",
+    "receiptSha256": "b138c00c72b88d0a13013d0b244737480c2db4ec41a584473b2d4f4ee430acd5",
+    "receiptDriveFileId": "19jYDPzQUvNogw9ifo-cql_0fBB8hvEDF"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-15-1254.00-L261r2-reviewer-sonnet-L261.json",
+    "sha256": "d6b2391e9e16a4be04164af80689890955e40cbf661e3dea4b9008d932a62204",
+    "branchPath": "reviews/LEAN/REVIEW-15-1254.00-L261r2-reviewer-sonnet-L261.json",
+    "driveFileId": "1uE3cmY3Dc1ckt8kWXXCGe42jL6eS_YrL",
+    "receiptSha256": "5f8e262304102e83ddf18fb2e0d1d41a59da7e12da3c0b563c25ba3e9ce01d01",
+    "receiptDriveFileId": "1hTxzlNjHA9jvo494YsEC5cH8dvJLLlax",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload (LEAN-15-1254.00-L261r2.json). Tier C (relevance.tier C, score 35.3, research/RP-DOSSIER-PURPOSE/relevance.csv:126), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:109, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. The r1 payload (LEAN-15-1254.00-L261.json, sha256 359fbdab4751d8b158a73f66dfdcc507cd9e4302ab7243b1c86ad86dd5b164f7, by author-L261, batch 'L261'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L261 on one hold. Why HOLD: a false product claim on a hidden capability: records[3] 'Domains' listed 'a reminder 30 days before the expiry, set when the entry is created' as held, and row 14705 counted the same emit under what a v1 page does, while BusinessAssetsService.create (business-assets.service.ts:71-80) only emits a temporal event read on the Temporal hub /app/temporal-flow, the flow_hubs module deferred in V1_HIDDEN_MODULES (v1-modules.ts:850-857), with no notification or email, so a v1 user gets no reminder. What changed in r2 (revision of L261, r 2, as revision.changes lists it): the reminder field is removed from records[3] and its basis says the asset.expiring_soon event is read only on the deferred /app/temporal-flow; row 14705 no longer counts the reminder, says the event is not counted, and 'a record and a schedule' becomes 'a record'; the partial stands on the expiry date shown in the Asset Registry, the registrar fee as an expense and the invoice line. The same reviewer rechecked r2 as a delta (script diff of r1 and r2: only records[3], row 14705 and revision, timing and notes metadata differ; revision.changes lists every change) and passed it. No status changed (the recorder's diff of r1 and r2 finds all 27 statuses identical). Rated set: 27 of the occupation's 29 task statements (task_statements.csv:2514-2540, 23 Core and 4 Supplemental; the other 2, task_statements.csv:2541-2542, have a blank Task Type and no importance row). Gaps (from the r2 dossier, by script): 0 covered; 6 partial (14713, 14705, 14726, 14728, 14722, 14727), each on what a reachable page does (client messages and notes, the domain's expiry date with its fee and invoice line, documenting and the quote), 5 of them following certified L240r2 (15-1255.00) or L230r5 (15-1253.00) partials of the same task text and 14705 the corpus's order/renew/pay partials; 21 missing: writing code, building, testing, debugging, backing up, configuring servers and other technical acts with no record of their own (rating rule). Rated for a web developer in a small Trinidad and Tobago web studio or working freelance, using KEYFLOW as the studio's office system, by author judgement (scopeStatement; UNVERIFIED); no law, licence or regulator named. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 14:21 UTC, unchanged by the fetch). The r2 payload declares authorSession author-L261 and batch 'L261' (as does r1), matching the brief. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 15-1254.00 was never lean-certified before.",
+    "counts": {
+     "rows": 27,
+     "covered": 0,
+     "partial": 6,
+     "missing": 21,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "14713",
+       "14705",
+       "14726",
+       "14728",
+       "14722",
+       "14727"
+      ],
+      "missing": [
+       "14707",
+       "14694",
+       "14698",
+       "14711",
+       "14700",
+       "14704",
+       "14710",
+       "14695",
+       "14701",
+       "14702",
+       "14697",
+       "14708",
+       "14706",
+       "14717",
+       "14719",
+       "14714",
+       "14724",
+       "14725",
+       "14723",
+       "14729",
+       "14730"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author (derivedFrom and the rows, read by script from the certified payloads): the web-studio frame and the shared duties follow the certified L240r2 dossier (15-1255.00 Web and Digital Interface Designers, CL-LEAN-20261216-A263-r1.json), named on 17 rows; also L230r5 (15-1253.00, CL-LEAN-20261216-A253-r1.json) on 2 rows, and L216r2 (15-1244.00), L198c1 (15-2051.01), L234r2 (15-1252.00), L202r2 (15-1242.00), L016 (41-3021.00) and L145c1 (25-4031.00) on one row each. Partial rows: 14713 as L240r2 row 21711; 14705 as L016 row 728 (CL-LEAN-20261212-A031-r1.json) and L145c1 row 1688 (CL-LEAN-20261216-A249-r1.json); 14726 as L230r5 row 14648 and L240r2 row 21698; 14728 as L240r2 row 21700; 14722 as L240r2 row 21707; 14727 as L240r2 row 21710. The row builder and product fragments come from the certified L256 builder on the same pin.",
+    "keyflowosPin": "KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 14:21 UTC, unchanged by the fetch)",
+    "minorFindings": [
+     "Hold in the r1 review, repaired in r2: the domain expiry reminder (business-assets.service.ts:71-80) counted on records[3] and row 14705 is only a temporal event read on the hidden /app/temporal-flow (v1-modules.ts:850-857); removed from the record and from row 14705.",
+     "Minor in the r1 review, left as backlog (payload not edited): row 14727 ('Research, document, rate, or select alternatives') is partial on the documenting half only; it follows certified L240r2 row 21710 and is accepted, but is the weakest of the six partials. Suggested fix: none.",
+     "Minor in the r1 review, checked and holding: row 14713's claim that received email is not shown on a v1 page holds (no web page calls the Gmail threads GET; /app/key-inbox and /app/inbox hidden). Suggested fix: none.",
+     "The r2 delta review has no finding beyond a note (hold repaired; partial still rests on the visible expiry date, expense and invoice)."
+    ],
+    "holdReview": {
+     "file": "REVIEW-15-1254.00-L261-reviewer-sonnet-L261.json",
+     "result": "HOLD",
+     "sha256": "f1c92e76f4d87df74e611f9464dd4849c1a9bea58d2509793ca47ea350c185c6",
+     "payloadSha256": "359fbdab4751d8b158a73f66dfdcc507cd9e4302ab7243b1c86ad86dd5b164f7",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+     "branchPath": "reviews/LEAN/REVIEW-15-1254.00-L261-reviewer-sonnet-L261.json",
+     "driveFileId": "1tU_mlzM7-JslxGgDnTSkWtp1LfrGkP5x",
+     "receiptSha256": "efcc9911a03b999d565574f5681c77010c76bbd166a2f8af1c8c1c1ca45e5111",
+     "receiptDriveFileId": "1EHnCW5jxQErq-umBclDYz3Kt_KCtn1KF"
+    },
+    "fixReview": {
+     "file": "REVIEW-15-1254.00-L261r2-reviewer-sonnet-L261.json",
+     "result": "PASS",
+     "sha256": "d6b2391e9e16a4be04164af80689890955e40cbf661e3dea4b9008d932a62204",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+     "payloadSha256": "618cc5b36e0398207eabcec1c4b0744b7ea02b7e027de5a2f4a0d92a84beb5e5"
+    }
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L261",
+    "file": "LEAN-L261-followups.json",
+    "sourceFile": "followups.json (batch folder L261, r1; the only follow-up file of the batch)",
+    "sha256": "d2aefd0cee224e3cb717fd48325cd146741c5a75a4f920370836705f25ec4bd2",
+    "driveFileId": "17sBLwuttfOMQVqKUsYYkpo29A53CTi7t",
+    "receiptSha256": "79f13ced10f26959ffc478232b4dfeddad4677debc31f5bc528b13cf2c4d2cda",
+    "receiptDriveFileId": "1w7tbLK51KZPjH53e5B4W2kZrTPAa6v-6",
+    "review": {
+     "files": [
+      "REVIEW-51-9124.00-L261-reviewer-sonnet-L261.json",
+      "REVIEW-15-1254.00-L261r2-reviewer-sonnet-L261.json",
+      "REVIEW-51-9124.00-L261r2-reviewer-sonnet-L261.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the r1 reviews (both name it as followupsPayload with this sha256 and reproduce its searches: 'no new row needed, nothing amended, nothing held wrongly'; the 15-1254.00 r1 review's HOLD is on the dossier, not on the follow-ups) and named again by both r2 PASS reviews; accepted by the PASS reviews of 51-9124.00 r1 and r2 and 15-1254.00 r2; no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L261",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "d2aefd0cee224e3cb717fd48325cd146741c5a75a4f920370836705f25ec4bd2"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap of both dossiers is a physical, inspecting, programming, testing, technical, judging, conferring or planning act with no record of its own (rating rule), or held by an existing draft named on its row, or by a module deferred by the v1 gate.",
+     "NO amendment: amendsDrafts []. The coating run's records are held by L046 FU-ATLAS-PRODUCTION-ORDER (with L083, L137, L207 amendments), waste by L083 FU-ATLAS-WASTE-LOAD-DISPOSAL (L183, L213) and L207 FU-ATLAS-HAZARDOUS-STOCK, and a client's website, domain, backups, security and capacity readings by FU-ATLAS-MAINTENANCE-PLAN (L202, L211, L216, L240 amendments).",
+     "Its notes.dossiers name the r1 payload files (LEAN-51-9124.00-L261.json, LEAN-15-1254.00-L261.json); the r2 revisions changed no row the follow-ups rest on, and both r2 reviews name this same followups.json sha256 as followupsPayload. Cites pinned to KEYFLOWOS 86e768fc87. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L261: NO new row and NO amendment. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L261 (two new occupations), in the shape of CL-LEAN-20261217-A271-r1.json (L243: an r2 after an r1 HOLD, notes.holdReview; an r2 after an r1 PASS with a minor taken as a revision trigger, notes.priorReview; notes.fixReview on both); relevanceTier 'C' on each entry.",
+  "Both dossiers are relevance tier C as each file declares (LC-D60): 51-9124.00 relevance.csv:925 (35.4), 15-1254.00 :126 (35.3), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:108-109, newDossiers.Claude.tierC). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified r2 payloads (run by this recorder from /home/user/atlas).",
+  "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 14:21 UTC, unchanged by the fetch); every product cite is path:line on that pin.",
+  "Certified payloads and reviews: 15-1254.00 r2, PASS on a delta recheck after an r1 HOLD (the domain expiry reminder read only on the deferred /app/temporal-flow, removed from records[3] and row 14705); 51-9124.00 r2, PASS on a delta recheck after an r1 PASS (row 12510 cite fixed to the custom-field value write). All four reviews are by reviewer-sonnet-L261, model claude-sonnet-5-5, and go to reviews/LEAN.",
+  "Authors, as each file declares, recorded as found: all four payloads and followups.json author-L261, batch 'L261', matching the brief. Reviewer reviewer-sonnet-L261; recorder recorder-L261-L262 (this session). No session is two of these.",
+  "Counts (from each certified file, by script): 15-1254.00: 27 rated tasks; 0 covered, 6 partial (14713, 14705, 14726, 14728, 14722, 14727), 21 missing. 51-9124.00: 23 rated tasks; 0 covered, 1 partial (12510), 22 missing. No status changed at r2 (each delta review says so, and the recorder's diff of r1 against r2 finds every status identical).",
+  "LC-D62a: neither dossier counts a Settings > Compliance engine.",
+  "Follow-ups: NO new draft row and NO amendment (followups.json r1, the only follow-up file). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; payloads not edited): 15-1254.00: row 14727 partial on the documenting half only (follows L240r2 21710; weakest of the six partials). 51-9124.00: certified L054c2 row 2938 (49-3021.00) partial while rows 12522 and 23664 here are missing for the same act; a possible LC-D55c correction candidate for L054c2, not changed here.",
+  "Earlier-revision sha256: 15-1254.00 r1 359fbdab4751d8b158a73f66dfdcc507cd9e4302ab7243b1c86ad86dd5b164f7; 51-9124.00 r1 307f9fc62a2a420fdbb4e09b33882d7fddc9e8ca80c898064eedff6ff7cb39ff.",
+  "Inputs verified: every file was hashed in full before upload (four payloads, followups.json, four reviews), each matching the sha256 the reviews name. All nine files were uploaded to Drive Claude/ (followups.json as LEAN-L261-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L261/receipts/DRIVE-IDS.json. The r1 payloads were uploaded with receipts but not certified.",
+  "Lean total: 521 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A288-r1), 523 after: two net-new ids, none lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 521,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A288-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 523
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261217-A290-r1",
+ "ledgerSequence": "A290",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L261-L262",
+ "timestampUtc": "2026-12-17T15:12:54Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L262",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "47-2121.00",
+  "53-4041.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "47-2121.00",
+   "title": "Glaziers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L262",
+   "authorBatch": "L262",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-47-2121.00-L262.json",
+    "sha256": "7243a8c151a0239e11a5f5070c3a2da9dc52d19434a0b6cf903c5118f37db057",
+    "bytes": 237992,
+    "driveFileId": "1qvJPrW5RrppCux3XdVEyFZ6x6GMMbe-8",
+    "receiptFile": "LEAN-47-2121.00-L262-receipt.json",
+    "receiptSha256": "865222bd28cf499127a05c5a3ae98e00b6c74728f014e3bd9c34e2b77a746fcb",
+    "receiptDriveFileId": "1EsC_IKbNLGvMysK1RhGTde8GsaXSFDn5"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L262",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-47-2121.00-L262-reviewer-sonnet-L262.json",
+    "sha256": "5d893d19230fd1e5198c1366e24f46c2fdbdaaf6495d3db52097bbea4df724dc",
+    "branchPath": "reviews/LEAN/REVIEW-47-2121.00-L262-reviewer-sonnet-L262.json",
+    "driveFileId": "1IelwgLPygoZK2jDTYwMxUP-YbuLLqjKs",
+    "receiptSha256": "20353121b85a1926ea10d9356e713ff641ba813d1c9642ae1b5e6ed0ff203b23",
+    "receiptDriveFileId": "1Y2GL-GeNBBisySZtFUuAutNVkxCDiv3J",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD). Tier C (relevance.tier C, score 35.0, research/RP-DOSSIER-PURPOSE/relevance.csv:730), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:111, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Rated set: all 27 tasks (task_statements.csv:13991-14017, 22 Core and 5 Supplemental, counted from the CSV by script). Gaps (from the dossier, by script): 0 covered; 0 partial; 27 missing: installing, cutting, fitting, lifting, setting and repairing glass are physical acts, reading drawings and choosing glass are judgements, finding plumb and measuring are measuring acts, and estimating and conferring have no record of their own (rating rule as LC-D55c states it); 11505 is missing under LC-D55c item j, matching certified precedents; quotes, bookings, stock, expenses and approvals are context only. Reviewed in full by reviewer-sonnet-L262 and passed with two minor findings and no blocking finding (all 27 tasks, importances and ranks, 7 software rows, 327 path:line cites resolving on the pin, the 11484 sibling count 79/61/18 and 76 precedent mentions reproduced; term searches and template replay reproduced on d37089a71f). Rated for a glazier employed by a small Trinidad and Tobago glass and aluminium contractor by author judgement (scopeStatement; UNVERIFIED); no building, glazing, safety-glass, work-at-height or licensing law, code, standard, licence or regulator named. Pin KEYFLOWOS d37089a71f (origin/main d37089a71f24b3303903520366fed16bc8e23c7a, commit time 11:49:18 UTC on 2026-12-17, merge of PR #688 'feat/wire-b08-and-symbol-anchors', fetched at the batch's survey at 14:38 UTC; the fetch moved origin/main from 86e768fc87, and the 13 files changed are none of them cited). The payload declares authorSession author-L262 and batch 'L262', matching the brief. Not a supersession: 47-2121.00 was never lean-certified before.",
+    "counts": {
+     "rows": 27,
+     "covered": 0,
+     "partial": 0,
+     "missing": 27,
+     "dutyIds": {
+      "covered": [],
+      "partial": [],
+      "missing": [
+       "11484",
+       "11485",
+       "11496",
+       "11486",
+       "11504",
+       "11492",
+       "11490",
+       "11495",
+       "11499",
+       "11487",
+       "11497",
+       "11503",
+       "11498",
+       "11491",
+       "11489",
+       "11500",
+       "11501",
+       "11488",
+       "11493",
+       "11494",
+       "11502",
+       "11507",
+       "11505",
+       "11506",
+       "11509",
+       "11508",
+       "11510"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author (derivedFrom and the rows, read by script from the certified payloads): product fragments carried from the L255 to L261 builders, among them the roofers dossier L259 (47-2181.00, CL-LEAN-20261217-A287-r1.json); same-status precedents named on the rows, most often L148c1 (49-3022.00 automotive glass installers and repairers, 7 rows), L233r3 (47-2081.00, 6), L221r2 (47-2031.00, 5), L161c2 (47-2152.00, 3), L131c1 (47-2221.00, 3), L235c1 (47-2044.00, 3), L161c1 (47-3011.00, 2) and L204r2 (53-3033.00, 2); row 11484 follows L111c2 row 11424 (47-1011.00, missing, CL-LEAN-20261217-A269-r1.json). The estimate build-up, permit-to-work and stock-consumption references go to the follow-up drafts named on the rows.",
+    "keyflowosPin": "KEYFLOWOS d37089a71f (origin/main d37089a71f24b3303903520366fed16bc8e23c7a, commit time 11:49:18 UTC on 2026-12-17, merge of PR #688 'feat/wire-b08-and-symbol-anchors', fetched at the batch's survey at 14:38 UTC; the fetch moved origin/main from 86e768fc87, and the 13 files changed are none of them cited)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, left as backlog (payload not edited): the approval-request form is described as having 'a title, a free-text Description and the approvers' without 'including'; the form (apps/web/src/app/app/approvals/page.tsx:391-414) also has a Type select of nine types. Suggested fix: 'including a title, a free-text Description, a Type and the approvers'.",
+     "Minor in the r1 PASS review, left as backlog (payload not edited): row 11509 (and other rows repeating the clause) reads 'glass or mirror bought for the job can be a purchase is an expense', ungrammatical, and 11509 is about film and tinting solution. Suggested fix: 'film or tinting solution bought for the job can be an expense'.",
+     "Info in the r1 PASS review: followups.json confirms no row and no amendment is owed for this occupation."
+    ]
+   }
+  },
+  {
+   "id": "53-4041.00",
+   "title": "Subway and Streetcar Operators",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L262",
+   "authorBatch": "L262",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-53-4041.00-L262.json",
+    "sha256": "ae6228bec16a9250436cc34f87985b6f12c8399c4d1848a12672baa52133ca42",
+    "bytes": 142417,
+    "driveFileId": "1gTquzuOTnHFek9tASGYTuUDLCc_1To73",
+    "receiptFile": "LEAN-53-4041.00-L262-receipt.json",
+    "receiptSha256": "17ab992d265cfdd07ce90af45b0375e1ab44cbc7213bbb319d90f2b467fb37a5",
+    "receiptDriveFileId": "1D-YJ0JzXBVUdXM3FCwO4nrNFrnJdjn0Y"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L262",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-53-4041.00-L262-reviewer-sonnet-L262.json",
+    "sha256": "461664ed5c28d326f9e0a4d61aeb1818757ab00d238a88ee1cf6cb729f611f57",
+    "branchPath": "reviews/LEAN/REVIEW-53-4041.00-L262-reviewer-sonnet-L262.json",
+    "driveFileId": "1IsmnoDyx4q9n-07qDTO7uQ0VLtgl-iZm",
+    "receiptSha256": "d5657bb61f521a04b2a5d2af2c97bb2f86ada5ce2ebc881ada32437c57391cc1",
+    "receiptDriveFileId": "192zR2d9c17YBtsox-nbBR6Vd7S_JemVy",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD). Tier C (relevance.tier C, score 35.2, research/RP-DOSSIER-PURPOSE/relevance.csv:966), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:110, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Rated set: all 10 tasks (task_statements.csv:18363-18372, 10 Core and 0 Supplemental, counted from the CSV by script). Gaps (from the dossier, by script): 0 covered; 1 partial (12772, completing reports including shift summaries and incident or accident reports, on the reachable document generator's Incident Report Template at operations write, booking notes, calendar events and contact notes, as certified L238r2 row 12760 and L096c2 row 8595, not on an unruled owner question); 9 missing: driving and operating the car, observing signals and traffic, spoken reports and announcements, directing evacuation and attending meetings, with no record of their own (rating rule), as L238r2, L230r3 and L197r2. Reviewed in full by reviewer-sonnet-L262 and passed with one minor finding and no blocking finding (O*NET rows, ranks, software and description reproduced; rail and passenger term searches and template replay reproduced on d37089a71f; the operator preset cannot use the generator and the manager role can). Frame public body first: subway and streetcar lines run by public transit bodies are the L166 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; rated instead for the operator employed by a small private tram, streetcar or people-mover operator on a private line, by author judgement, whose existence in Trinidad and Tobago is UNVERIFIED and whose place in v1's audience this batch puts to the owner in its amendment of L072 FU-ATLAS-AIR-CARRIER-SCOPE; cash fares go with L001 FU-ATLAS-COUNTER-CHECKOUT (D-263), so no row rests on fares. No railway, tramway, transit, safety, licensing or labour law, rule book or regulator named; no clinical datum. Pin KEYFLOWOS d37089a71f (origin/main d37089a71f24b3303903520366fed16bc8e23c7a, commit time 11:49:18 UTC on 2026-12-17, merge of PR #688 'feat/wire-b08-and-symbol-anchors', fetched at the batch's survey at 14:38 UTC; the fetch moved origin/main from 86e768fc87, and the 13 files changed are none of them cited). The payload declares authorSession author-L262 and batch 'L262', matching the brief. Not a supersession: 53-4041.00 was never lean-certified before.",
+    "counts": {
+     "rows": 10,
+     "covered": 0,
+     "partial": 1,
+     "missing": 9,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "12772"
+      ],
+      "missing": [
+       "12767",
+       "12765",
+       "12766",
+       "12770",
+       "12769",
+       "12771",
+       "12768",
+       "12773",
+       "12774"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author (scopeStatement, derivedFrom and the rows, read by script from the certified payloads): the private-operator frame follows the certified L238r2 dossier (53-4011.00 locomotive engineers, CL-LEAN-20261216-A262-r1.json; 4 rows) for a small contract rail operator on a privately owned line; same-status precedents on the rows are most often L230r3 (53-3052.00, 6 rows), L228r2 (53-4022.00, 4) and L197r2 (53-6061.00, 3), with L204r2 (53-3033.00), L010 (39-7011.00), L072c2 (53-2031.00) and L170c1 (33-2021.00) on one each. The partial 12772 follows L238r2 row 12760 (53-4011.00, partial, CL-LEAN-20261216-A262-r1.json) and L096c2 row 8595 (53-1043.00, partial, CL-LEAN-20261217-A270-r1.json).",
+    "keyflowosPin": "KEYFLOWOS d37089a71f (origin/main d37089a71f24b3303903520366fed16bc8e23c7a, commit time 11:49:18 UTC on 2026-12-17, merge of PR #688 'feat/wire-b08-and-symbol-anchors', fetched at the batch's survey at 14:38 UTC; the fetch moved origin/main from 86e768fc87, and the 13 files changed are none of them cited)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, left as backlog (payload not edited): the approval-request form is described as having 'a title, a free-text Description and the approvers' without 'including'; the form (apps/web/src/app/app/approvals/page.tsx:391-414) also has a Type select of nine types. Suggested fix: 'including a title, a free-text Description, a Type and the approvers'.",
+     "Info in the r1 PASS review: followups.json's one amendment of FU-ATLAS-AIR-CARRIER-SCOPE checked against its base (lean-L072/followups.json, no r2) and the L189, L220, L228 amendments and found the right draft; newness reproduced over 364 follow-up files and WORK-LEDGER."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L262",
+    "file": "LEAN-L262-followups.json",
+    "sourceFile": "followups.json (batch folder L262, r1; the only follow-up file of the batch)",
+    "sha256": "1b310ccc22dd99009ed720dd902fab9163bb5c403c109fb1947f77219503fec9",
+    "driveFileId": "1loLQAkEYQrfq4NxmPy9dv6uUqSzebQaG",
+    "receiptSha256": "f5a7c8f6c3c638ba93f9dc9213f0516299f2139c50f300a741a30007690cd8d4",
+    "receiptDriveFileId": "1xrJPlwNShmtpog3LmWoz0HQ60GM6cclj",
+    "review": {
+     "files": [
+      "REVIEW-47-2121.00-L262-reviewer-sonnet-L262.json",
+      "REVIEW-53-4041.00-L262-reviewer-sonnet-L262.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in both PASS dossier reviews, each naming it as followupsPayload with this sha256; the 53-4041.00 review checks the amendment's base, its fit beside the L189, L220 and L228 amendments, and its newness over 364 follow-up files and WORK-LEDGER at d37089a71f; the 47-2121.00 review confirms no row or amendment is owed for glaziers; no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L262",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "1b310ccc22dd99009ed720dd902fab9163bb5c403c109fb1947f77219503fec9"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap of both dossiers is a physical, spoken, observing, measuring, judging, emergency, attending, conferring or estimating act with no record of its own (rating rule), or held by an existing draft named on its row.",
+     "ONE amendment (draft only) of L072 FU-ATLAS-AIR-CARRIER-SCOPE (lean-L072/followups.json, with its amendments among them L189 airfields, L220 small water carriers, L228 small contract rail operators, L233 and L238 run report), from LEAN-53-4041.00-L262: (1) the owner ruling should also say whether a small private operator of a passenger tram, streetcar or people-mover (a heritage or tourist tram, or a shuttle line at a resort, theme park, estate, port or campus, run for the site owner and paid per shift or per run) is in v1's audience; public transit bodies stay with the L166 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE and cash fares with L001 FU-ATLAS-COUNTER-CHECKOUT (D-263); (2) if in, no new record is proposed: the shift summary is the L238 run report with the L087 occurrence-book entries of L061 FU-ATLAS-SITE-DIARY, accidents L003 FU-ATLAS-INCIDENT (L096, L230), stops and times the L197 route amendment of L002 FU-ATLAS-SLOT-CAPACITY, fares by type the L230 amendment of L032 FU-ATLAS-ROUTE-SETTLEMENT. Existence in Trinidad and Tobago and any T&T rule UNVERIFIED; P3 (author judgement). No amendment from LEAN-47-2121.00-L262 (its gaps held by L110 FU-ATLAS-ESTIMATE-BUILDUP with L138, L097 FU-ATLAS-PERMIT-TO-WORK and L001 FU-ATLAS-SERVICE-CONSUMPTION, or acts with no record).",
+     "Cites pinned to KEYFLOWOS d37089a71f. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L262: NO new row and ONE amendment (L072 FU-ATLAS-AIR-CARRIER-SCOPE, small private passenger tram, streetcar or people-mover operators). followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L262 (two new occupations), each certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261217-A288-r1.json; relevanceTier 'C' on each entry.",
+  "Both dossiers are relevance tier C as each file declares (LC-D60): 47-2121.00 relevance.csv:730 (35.0), 53-4041.00 :966 (35.2), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:110-111, newDossiers.Claude.tierC). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+  "Pin: both dossiers and followups.json name KEYFLOWOS d37089a71f (origin/main d37089a71f24b3303903520366fed16bc8e23c7a, commit time 11:49:18 UTC on 2026-12-17, merge of PR #688 'feat/wire-b08-and-symbol-anchors', fetched at the batch's survey at 14:38 UTC; the fetch moved origin/main from 86e768fc87, and the 13 files changed are none of them cited); every product cite is path:line on that pin. This batch is the first recorded on d37089a71f; the L261 batch, recorded in CL-LEAN-20261217-A289-r1.json, pinned 86e768fc87.",
+  "Authors, as each file declares, recorded as found: both payloads and followups.json author-L262, batch 'L262', matching the brief. Reviewer reviewer-sonnet-L262 (claude-sonnet-5-5); recorder recorder-L261-L262 (this session). No session is two of these.",
+  "Counts (from each file, by script): 47-2121.00: 27 tasks; 0 covered, 0 partial, 27 missing. 53-4041.00: 10 tasks; 0 covered, 1 partial (12772), 9 missing.",
+  "LC-D62a: neither dossier counts a Settings > Compliance engine (53-4041.00 names the Compliance workbench tabs as not counted).",
+  "Follow-ups: NO new draft row; ONE AMENDMENT of L072 FU-ATLAS-AIR-CARRIER-SCOPE: whether a small private passenger tram, streetcar or people-mover operator is in v1's audience, with no new record proposed (followups.json r1). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; payloads not edited): both dossiers: the approval-request form described without 'including' (the form also has a Type select, approvals/page.tsx:391-414). 47-2121.00: the ungrammatical 'glass or mirror bought for the job can be a purchase is an expense' clause, off-topic on row 11509 (film and tinting solution).",
+  "Inputs verified: every file was hashed in full before upload (two payloads, followups.json, two reviews), each matching the sha256 the reviews name. All five files were uploaded to Drive Claude/ (followups.json as LEAN-L262-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L262/receipts/DRIVE-IDS.json.",
+  "Lean total: 523 before (after CL-LEAN-20261217-A289-r1, recorded in the same push), 525 after: two net-new ids, none lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 523,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A289-r1 (same push)"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 525
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}
