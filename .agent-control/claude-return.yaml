@@ -1,6 +1,6 @@
 packet_id: ATLAS-E1-NON-PHI-GUARD
-source_main: 31c1ce2afd91a89dd827252cc9f0a0400a3bcae4
-source_head: 56bf614184821da8705b69b9f01485352508f7f3
+source_main: a7173e78df4bc7f432794a13b848f70a90fb0c4b
+source_head: ed04a210e9acb1d4db49713fd762d11e4fb9a255
 implementation_branch: pkt/ATLAS-E1-NON-PHI-GUARD
 pr_number: 701
 state: RETURNED
