@@ -11,9 +11,9 @@ work recorded on 2026-12-17 was done by a new Claude session that took the lane 
 
 ## 1. What changed on 2026-12-17
 
-State at 13:55Z: `v1 705/2211 (31.886%)  v2 817/2666 (30.6452%)  paired 112/455  depth 21/2211  lean 503  errors 0`, latest ledger A279.
+State at 15:20Z: `v1 705/2211 (31.886%)  v2 817/2666 (30.6452%)  paired 112/455  depth 21/2211  lean 526  errors 0`, latest ledger A291; CI atlas-check green.
 
-- **New dossiers (LC-D58b tier C):** L243-L251 certified (A271-A279; lean 485 -> 503). Several needed one r2 after a HOLD; every HOLD and its fix is in the ledger notes.
+- **New dossiers (LC-D58b tier C):** L243-L263 certified (ledgers A271-A291; lean 485 -> 526, of which 104 corrections in A265-A270 count once). **Claude's LC-D58 tier C allocation is complete: `tools/lean_queue.py` lists nothing and `--check` prints QUEUE_OK.** Several needed one r2 after a HOLD; every HOLD and its fix is in the ledger notes.
 - **LC-D55c correction pass, Claude's items h-m, o and A185 (LC-D58d): DONE.** Scope
   `scope/CL-CORRECTION-D55C-r1.json` (168 rows listed over 110 payloads; 156 status changes in 104 dossiers, 155
   partial->missing and 1 covered->partial; item k found no occurrence). Recorded as chunks C016-C021 in ledgers
@@ -24,8 +24,7 @@ State at 13:55Z: `v1 705/2211 (31.886%)  v2 817/2666 (30.6452%)  paired 112/455 
 
 ## 2. Where the queue stands
 
-`python3 tools/lean_queue.py --n 100` lists the codes left in Claude's lane. 23 codes were left at 13:55Z.
-In flight at handoff: L252 (reviewed PASS, not yet recorded), L253 (r2 after a HOLD on a wrong precedent ledger name), L254 (in review), L255 and L256 (being written). Their folders are in the bundle; a later session checks each folder for review/ PASS files before recording, and re-runs authoring for any batch with no final payloads.
+`python3 tools/lean_queue.py --n 100` lists nothing: every code in Claude's newDossiers allocation (held tier A, tier B, tier C >= 35) is certified. Nothing is in flight; no agents or scheduled tasks are running. Going further needs an owner ruling (section 3, item 5).
 
 ## 3. Open owner questions (repeat in every update)
 
@@ -36,7 +35,8 @@ In flight at handoff: L252 (reviewed PASS, not yet recorded), L253 (r2 after a H
 3. **D-381 (healthcare live with AI off):** the document generator always calls an AI model
    (documents.service.ts:233-243). Certified healthcare partials that rest on the generator (L243r2 17316, L120c1
    17249, L143c1 4163, L173c1 20415) should be rechecked once the owner rules; L247 drafts FU-ATLAS-DOCUMENT-WITHOUT-AI.
-4. Still open from 2026-12-13: Q1 GLOBAL tier-A labels (aliases vs dossiers), Q2 regulated gaming (blocks
+4. **What next for the Claude lane?** The allocation is done. Options: (a) O*NET tier C below score 35; (b) implementation of the E1-E6 packets (needs impl/* authorisation); (c) a corpus consistency pass for the backlog in section 4 and the quote-as-estimate rows once item 1 is ruled. Recommended: (c) then (b).
+5. Still open from 2026-12-13: Q1 GLOBAL tier-A labels (aliases vs dossiers), Q2 regulated gaming (blocks
    41-2012.00), Q4 airlines scope (blocks 49-3011.00), Q5 buying gold from the public; the draft follow-ups
    FU-ATLAS-SCHEDULE-FILTERS-INERT, FU-ATLAS-PARKING-NOTICE, FU-ATLAS-COLLECTION-REGISTER need an owner word before
    filing on main.
@@ -57,9 +57,9 @@ In flight at handoff: L252 (reviewed PASS, not yet recorded), L253 (r2 after a H
 
 ## 5. Working files (restore before continuing)
 
-Bundle on Drive `Claude/`: `CL-HANDOFF-20261217T1349Z-bundle.tar.gz` (Drive id 1gNu4qmHAB_9T6B3MKYeGG6bxeNuZodHU, 5,200,976 B, sha256 6479fb7689f13a1eb71965094e50c834ddaad601c885e0811bd4a4ebfa8a888e, read back byte-exact); a later bundle, if any, supersedes it and is named in a later revision of this file. It holds the author/reviewer/recorder brief generators
+Bundle on Drive `Claude/`: `CL-HANDOFF-20261217-final-bundle.tar.gz` (Drive id 1usIDoq7j7cf5Un278bWd9C2Zo4POULGM, 6,060,169 B, sha256 6cf0c039a88123c9ffeb8dda6d089cc98e1ff0ace1f7b7c9debe62c2ca655ae7, read back byte-exact; supersedes the 13:49Z interim bundle). It holds the author/reviewer/recorder brief generators
 (`scratch/mkauth.py`, `scratch/mkrev.py`, `scratch/REC_GENERIC.txt`, `corr/*_BRIEF.txt`, `packets/*BRIEF*.txt`), the
-current queue list, the correction scope scripts, and every batch folder lean-L243 onward. The 485 certified payloads
+current queue list, the correction scope scripts, and every batch folder lean-L243 to lean-L263 with reviews and receipts. The 485 certified payloads
 as of A264 can be re-downloaded by Drive id from the ledgers (`current_payloads.tsv` in the bundle). Paths assumed:
 `/home/user/atlas` (atlas-coordination clone), `/home/user/KEYFLOWOS` (product clone), `/tmp/claude-0/onet31`
 (`tools/fetch_onet31.sh`), `/home/user/work`. Drive refuses file references under `/home/user`: stage uploads under
@@ -68,7 +68,14 @@ as of A264 can be re-downloaded by Drive id from the ledgers (`current_payloads.
 ## 6. Next steps
 
 1. Restore section 5; run `python3 tools/atlas_state.py` and `tools/lean_queue.py --n 100`.
-2. Continue the tier C queue: `python3 scratch/mkauth.py <batch> <i> <j>` (indexes into the queue list, regenerate it
+2. Only if the owner extends the lane: continue with `python3 scratch/mkauth.py <batch> <i> <j>` (indexes into the queue list, regenerate it
    first), author (Opus) -> `mkrev.py` review (Sonnet) -> r2 if held -> recorder with `REC_GENERIC.txt`, one recorder
    at a time. At most about three authors at once.
 3. Put section 3 to the owner.
+
+## 7. Backlog added after the interim handoff
+
+- More certified rows still rated partial where today's corpus rates the same act missing: L054c2 2938 (paint spraying), L075c2 23581 and L087c1 (boilermaker-like rows), 35-3023.01 17593 and 35-2014.00 2172 (meat-cutting siblings), 31-9093 4298 and 43-9071 13298 (vs janitors 9544).
+- Staff-coordination and course-material rows are split across the corpus (e.g. L239r2 5829 partial vs L237r2 17031 missing).
+- New draft follow-ups filed today, for the owner: FU-ATLAS-DOCUMENT-WITHOUT-AI (L247), FU-ATLAS-CALENDAR-MANUAL-MOVE (L253, a confirmed product defect: dialog-made calendar events cannot be dragged). Amendments today: FU-ATLAS-PUBLIC-BODY-SCOPE (L243, L244, L247, L248, L252, L256: renumber when filing), FU-ATLAS-STUDENT-RECORD (L252), FU-ATLAS-POLICY-BOOK (L254), FU-ATLAS-AIR-CARRIER-SCOPE (L262), FU-ATLAS-PRODUCTION-ORDER (L263).
+- Product facts found today that older dossiers may contradict: the Non-PHI guard covers contact notes, tags and custom fields but not booking notes; the Asset Registry expiry reminder is only a temporal event read on the hidden /app/temporal-flow; document approval records the approver; Free plan allows 1 stock location.
