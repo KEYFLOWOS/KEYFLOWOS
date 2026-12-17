@@ -220,9 +220,12 @@ describe('LC-D57 Reusable Horizontal Capability Engines (E1-E6, D-388 Zero-Silo)
         expect(pack?.complianceMode).toBe('NON_PHI_PRACTICE');
         expect(pack?.enabledCapabilities).toContain('CAP-NON-PHI-GUARD');
       }
-      expect(getIndustryArchetypePack('hvac_field_service')?.enabledCapabilities).toContain(
-        'CAP-SERIAL-WARRANTY-DISPATCH',
-      );
+      // ATLAS-E6 OQ2=A: serial & warranty tracking is folded into E2 (cadence) and dispatch into E3;
+      // CAP-SERIAL-WARRANTY-DISPATCH is no longer a capability id.
+      const hvac = getIndustryArchetypePack('hvac_field_service');
+      expect(hvac?.enabledCapabilities as readonly string[]).not.toContain('CAP-SERIAL-WARRANTY-DISPATCH');
+      expect(hvac?.enabledCapabilities).toContain('CAP-RECALL-AND-MAINTENANCE-CADENCE');
+      expect(hvac?.enabledCapabilities).toContain('CAP-CREDENTIALS-RESOURCES-COMMISSIONS');
       expect(getIndustryArchetypePack('salon_studio')?.enabledCapabilities).toContain(
         'CAP-CREDENTIALS-RESOURCES-COMMISSIONS',
       );
