@@ -48,6 +48,12 @@ export function planConvergenceActions(prs, options = {}) {
     ? options.maxUpdatesPerRun
     : 3;
   const baseBranch = options.baseBranch || 'main';
+  // GitHub platform policy: update-branch calls made with the default GITHUB_TOKEN
+  // do NOT trigger pull_request workflows, which strands PRs with 0 CI checks.
+  // Because main uses strict_required_status_checks_policy=false + Merge Queue,
+  // CLEAN PRs enter the Merge Queue directly without update-branch; only enable
+  // update-branch when a workflow-triggering PAT/App token is explicitly configured.
+  const allowUpdateBranch = options.allowUpdateBranch === true;
 
   const actions = {
     enqueue: [],
@@ -101,8 +107,13 @@ export function planConvergenceActions(prs, options = {}) {
       continue;
     }
 
+    if (pr.hasPendingChecks === true) {
+      actions.skipped.push({ number: pr.number, reason: 'CI checks in progress (do not interrupt)' });
+      continue;
+    }
+
     const needsRefresh = pr.mergeStateStatus === 'BEHIND' || (pr.isBehindBase === true && pr.hasFailedChecks === true);
-    if (needsRefresh && !labels.has(LABEL_NEEDS_CONFLICT_RESOLUTION)) {
+    if (allowUpdateBranch && needsRefresh && !labels.has(LABEL_NEEDS_CONFLICT_RESOLUTION)) {
       if (actions.updateBranch.length < maxUpdatesPerRun) {
         actions.updateBranch.push(pr.number);
       } else {
@@ -180,6 +191,9 @@ function fetchOpenPrsAndQueue(owner, repo) {
     const hasFailedChecks = contexts.some(
       (c) => c.conclusion === 'FAILURE' || c.conclusion === 'TIMED_OUT' || c.state === 'FAILURE' || c.state === 'ERROR',
     );
+    const hasPendingChecks = contexts.some(
+      (c) => c.status === 'IN_PROGRESS' || c.status === 'QUEUED' || c.status === 'PENDING' || c.state === 'PENDING',
+    );
     return {
       id: pr.id,
       number: pr.number,
@@ -191,6 +205,7 @@ function fetchOpenPrsAndQueue(owner, repo) {
       isInMergeQueue: queued.has(pr.number),
       labels: (pr.labels?.nodes || []).map((l) => l.name),
       hasFailedChecks,
+      hasPendingChecks,
       isBehindBase: Boolean(mainOid && pr.baseRefOid && pr.baseRefOid !== mainOid),
     };
   });
@@ -203,10 +218,14 @@ function runCli() {
   const fullRepo = process.env.GITHUB_REPOSITORY || 'KEYFLOWOS/KEYFLOWOS';
   const [owner, repo] = fullRepo.split('/');
   const maxUpdates = Number(process.env.MAX_UPDATES_PER_RUN || '3');
+  const allowUpdateBranch = process.env.CONVERGENCE_ALLOW_UPDATE_BRANCH === 'true';
 
   const prs = fetchOpenPrsAndQueue(owner, repo);
   const byNumber = new Map(prs.map((p) => [p.number, p]));
-  const plan = planConvergenceActions(prs, { maxUpdatesPerRun: Number.isFinite(maxUpdates) ? maxUpdates : 3 });
+  const plan = planConvergenceActions(prs, {
+    maxUpdatesPerRun: Number.isFinite(maxUpdates) ? maxUpdates : 3,
+    allowUpdateBranch,
+  });
 
   console.log(JSON.stringify({ repository: fullRepo, dryRun, openPrCount: prs.length, plan }, null, 2));
   if (dryRun) return;
