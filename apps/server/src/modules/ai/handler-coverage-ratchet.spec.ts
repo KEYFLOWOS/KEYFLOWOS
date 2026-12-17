@@ -43,11 +43,12 @@ import { join } from 'node:path';
 const SERVER = join(__dirname, '..', '..', '..');
 
 /**
- * Measured 2026-08-11 at 41% (115 of 282 handler cases named in some spec).
- * Set two points below to absorb ordinary churn — a tool added with its spec in
- * the same commit should never trip this, but a batch added without one will.
+ * Originally measured 2026-08-11 at 41% (floor 39%). Ratcheted upward in UK-03
+ * (2026-12-16) to 86% after measured coverage reached 88% (262+/299 handlers),
+ * keeping two points of headroom for ordinary churn while preventing silent
+ * regression back toward 39%.
  */
-const FLOOR_PCT = 39;
+const FLOOR_PCT = 86;
 
 function specFiles(dir: string): string[] {
   let out: string[] = [];
