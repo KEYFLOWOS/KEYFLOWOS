@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L254",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2053.00-L254.json",
+  "sha256": "e96e92755c68d10be895f5fad9dbef04e140b24cc37adfc2d267fbafc46741b5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d531b78539309bc9854f52af3016b45bde53a0746ed32c9f92b00b2fe8e4474e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked 13-2053.00 Insurance Underwriters. Hashes match; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: description occupation_data.csv:101, 7 Core tasks at task_statements.csv:2019-2025 with every statement, type, importance (task_ratings.csv rows 17316-17370) and row number correct, 63 rating rows (17309-17371), 27 software rows (5560-5586) with 8 Hot Technology and 4 In Demand; the 'above N' ranks reproduce. All 79 path:line cites exist on 86e768fc87; I read about 60 of them (crm.controller 600-606/1042-1046/1279-1282, create-note.dto MaxLength 10000, contact-form Status/Tags/Lifecycle, commerce.controller 1588-1600 Gmail send at revenue write with no attachment field, compose-modal 399-413 one email per recipient, email-editor 146-170 rich text, approvals page 148-155 sends no payload and its nine types 401-409, approval-request.service 15-25, approval.controller 134-135, policy-engine 178-183/216-221, non-phi-guard 208-210, archetype-packs 279-285 (STANDARD, insurance_broker_license label), adaptive-workspace 252-259/272, schema 6496-6497, 10627, trinidad-compliance-rules 60-67, v1-modules 805-814 (key_inbox defer-v1plus), team/page 113-114/123/126/582-589, nav-config 279/285/292/339).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Ratings: 7 rows, 0 covered, 1 partial (1262), 6 missing reproduces from productGaps. The six decision, evaluation, review and reinsurance rows are missing under the rating rule; 1262 is partial only on letters sent from Gmail at revenue write, as L062c1 rows 23322 and 23317 are, and says it does not rest on pricing a quote, on clinical letters or on FU-ATLAS-POLICY-BOOK. No clinical datum or clinically named record is introduced (health details kept out as the author's rule, with the true statement that the Non-PHI guard refuses only in NON_PHI_PRACTICE mode and booking notes have no guard: bookings.service.ts:1088-1100). The KEY inbox (deferred) is not counted as coverage. All 120 sibling statuses named in the dossier (siblingCheck and in-row labels) match the certified payloads by script; the per-row 'rated differently (N)' counts equal the differingSiblings lengths.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Absolute claims sampled (more than 15) and true at the pin: no v1 upload is filed against a contact, client or document (upload callers listed, none files to a contact); the Gmail send carries no attachment; the approvals page sends no payload; no model named Polic/Insur/Claim (0 lines) and the only insurance fields are hasBusinessInsurance and insuranceTypes (the only two 'insur' lines in schema.prisma); 'underwrit' 1 line, 'reinsur' 0, 'endorsements?' 64 lines in 6 files, 'insurer' 7, policyholder 2, 'premiums?' 75 lines in 40 files over 3,314 files (all reproduced by script); nothing emits policy.*; only contact.* is listed in ownedEvents and crm.service.ts:1005 and 1535 emit contact.created and contact.updated, forwarded by the bridge. The upload list says 'not a complete list'; record field lists say 'including'. roleAccess is honest: no role uses the document generator, the underwriter holds revenue write for Gmail, the Staff preset reading (settings, team, ai, connect none, bookings write, read elsewhere) matches team/page.tsx:113-126. No law, board, licence or 'regulated' data claim is made; ttNote and licensing are UNVERIFIED and the only product label named (insurance_broker_license) is called a label.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict (followups.json, shared): PASS. One amendment, no new rows. Base FU-ATLAS-POLICY-BOOK exists in lean-L016/followups.json, and the L055 (followups.json), L062 and L069 (followups-r2.json) amendments are the latest files of those batches. The L014 FU-ATLAS-LOAN-ACCOUNT decision shape it reuses (a named underwriter's decision with a reason and a decline notice) exists in lean-L014/followups-r2.json. No earlier draft keeps an insurer's decision on an application as received (L062 covers reinstatement only). Every search count in checkedAgainst reproduces by script: WORK-LEDGER 106/361/171; 181 folders, 283 files, 929 objects, 215 ids, 71 drive files; 'underwrit' 7, 'reinsur' 1, 'endorsements?' 1, railway 14, crossing/track circuit/interlock 0; docs line counts 0.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Two small points, not holds. (a) The L016 draft already lists 'the underwriter submission and binder (who bound it)', so the new decision-as-received point overlaps it in part; the amendment adds the accepted, rated or declined outcome with reason, which is new. (b) 1262 says no letter template is held; the Gmail window does offer seven fixed built-in templates and an AI draft tab (compose-modal.tsx:107-175), none for underwriting, so the claim holds but could say so.",
+   "fix": "Optional: say the composer's templates are fixed and none is an underwriting letter."
+  }
+ ]
+}

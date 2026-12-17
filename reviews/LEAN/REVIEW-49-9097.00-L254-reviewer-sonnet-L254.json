@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L254",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9097.00-L254.json",
+  "sha256": "8278c2bad8e4389fcd5d61258a9e5e979f004bd2044bd1fe331f1370ba41612d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d531b78539309bc9854f52af3016b45bde53a0746ed32c9f92b00b2fe8e4474e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked 49-9097.00 Signal and Track Switch Repairers. Hashes match; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: description occupation_data.csv:824, 12 Core tasks at task_statements.csv:15734-15745 with each statement, type, importance and row number correct, 108 rating rows (138188-138295), 8 software rows (29999-30006) with 5 Hot Technology and 0 In Demand; the 'above N' ranks, including the 3.90 tie of 13907 and 13911 (both above 4), reproduce. All 81 path:line cites exist on 86e768fc87; I read about 55 (booking.notes route bookings.controller 170-179, booking status six values schema.prisma:3862, Complete button booking-detail-drawer 726-733, drawer notes 526-534, calendar event create at bookings write and Mark done event-drawer 302-306, asset form fields workspace-assets-and-state-panel 230-262 (label, serial, site, warranty, next PM), Compliance page 133-134 and six workbench tabs, plans.ts 343/360/369/397/408, marketplace inventory routes at storefront write, nav Inventory under the revenue hub, quotes-panel accept 716-735, policy-engine/commerce-policy-authority tier checks, documents.service 233-243 always calls AI, documents.controller:21, v1-modules deferred Projects, Procurement and KEY inbox, flow bridge /^booking\\./, /^quote\\./ and /^calendar\\./ patterns).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Ratings: 12 rows, 0 covered, 1 partial (13912), 11 missing reproduces. The inspect, test, repair, replace, lubricate, clean, drive and install rows are physical or inspecting acts and missing under the rating rule, with no row resting on a booking, note, stock item or register entry that merely exists around the act. 13912 (record and report) is a record-keeping duty a v1 page really does: booking notes at bookings write, a dated contact note, a contact Text custom field, a task, a calendar event description marked done, and an emailed report from Gmail, with the gaps (no track-section record, no unit history, no filed report) named as not held, so partial is right, matching L211r2 11822, L223r2 11780, L080c1 11631 and L152c1 13748. All 120+ sibling statuses named match the certified payloads by script and the per-row counts equal the differingSiblings lengths. Hidden modules are not counted as coverage.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Absolute claims sampled (more than 15) and true at the pin: the equipment register holds no test result or repair history (its form sends only the five fields); no v1 upload is filed against a contact, booking or document (uploads list says 'not a complete list'); no file can be attached to the Gmail send; the in-app booking form requires a staff member (booking-form.tsx:245); term searches reproduce exactly over 3,314 files: railway/railroad/siding 3 lines (a hosting-platform comment), level/grade crossing 0, interlock 0, hotbox 0, track circuit/switch/trolley 0, battery 2, mileage 2, lubricat 0, bulb 0. roleAccess is honest: the owner, who uses the document generator, holds operations write and settings read, the repairer does not use it, and the Staff preset reading matches team/page.tsx. ownedEvents lists booking. and quote. only, both emitted (bookings.service.ts:1945 and 720, commerce.service.ts:3439 and 2467), and the note correctly says calendar_event.* is emitted but not matched by /^calendar\\./. No railway, electrical or safety law, rule book, board or licence is named; ttNote and licensing are UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict (shared followups.json): PASS. This dossier drafts no new row and every gap it calls held cites an existing draft that I opened: the FU-ATLAS-WORK-ORDER amendments of L166 (units on a line, patrol or line walk, readings with pass or fail; lean-L166/followups-r2.json), L024 (unit repair history, completed-work check with pass or fail) and L114, the L087 FU-ATLAS-MAINTENANCE-PLAN amendment, L003 FU-ATLAS-EQUIPMENT-REGISTER with its L041 defect-report amendment, and the L166 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (public railways); L011, L051 and L005 drafts also exist in their latest files.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Minor: the Settings > Business profile > Business Genome Asset Registry (EQUIPMENT assets with identifier, owner and expiry, named in the L041 amendment) is a second v1 place to list a signal or crossing as an asset; the dossier names only the Compliance equipment register. It holds no test result either, so no rating changes.",
+   "fix": "Optional: name the Asset Registry beside the Compliance register."
+  }
+ ]
+}

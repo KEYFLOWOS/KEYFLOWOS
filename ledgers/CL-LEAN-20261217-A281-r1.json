@@ -1,0 +1,172 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A281-r1",
+  "ledgerSequence": "A281",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L252-L254",
+  "timestampUtc": "2026-12-17T13:59:39Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L254",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-2053.00",
+    "49-9097.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-2053.00",
+      "title": "Insurance Underwriters",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L254",
+      "authorBatch": "L254",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-13-2053.00-L254.json",
+        "sha256": "e96e92755c68d10be895f5fad9dbef04e140b24cc37adfc2d267fbafc46741b5",
+        "bytes": 106803,
+        "driveFileId": "1-YDT7LxLLfyivle66sfbi8sBdJFVV4pP",
+        "receiptFile": "LEAN-13-2053.00-L254-receipt.json",
+        "receiptSha256": "898845434ed4fd95f14b1f6d2e525dfbc6398f052f085a6e6f2ba090e45e6bc4",
+        "receiptDriveFileId": "1eRFIr28UEGAnl5A-zb7GFVlJE9kc3J9v"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L254",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2053.00-L254-reviewer-sonnet-L254.json",
+        "sha256": "cac1f6cfcaf5c4ba98ff05e3f0df677e7bb07ccc7e319ebbf5460a3d731669ad",
+        "branchPath": "reviews/LEAN/REVIEW-13-2053.00-L254-reviewer-sonnet-L254.json",
+        "driveFileId": "1zyrBGjSQPcymDejKo7GW9P4i4_GS-2UD",
+        "receiptSha256": "e2a47085923172e5ee924b7d53c074eb75dcb23475d05c3dc97326a22eda7086",
+        "receiptDriveFileId": "1KQ_oUAd6B47sWEyo8ithG0VtPEQVPJKY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 36.2, research/RP-DOSSIER-PURPOSE/relevance.csv:101), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:95, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (--onet /tmp/claude-0/onet31/db_31_0_csv) prints LEAN_OK on the r1 payload (rerun by this recorder). Passed at r1 by reviewer-sonnet-L254 (no HOLD, no revision; no earlier review). Rated set: all 7 tasks, all Core (task_statements.csv:2019-2025). Gaps (from the r1 dossier, by script): 0 covered; 1 partial (1262); 6 missing (21045, 1261, 1263, 1265, 1264, 1266); these match the productGapsNote and the review. Precedents the author names (notes.precedentsUsed): 10 certified dossiers of the minor group 13-2 and close relatives: L180r2 13-2041.00, L183c1 13-2054.00, L053c2 13-2072.00, L227r2 13-2061.00, L055c3 13-1031.00, L069c3 13-1032.00, L062c1 43-9041.00, L016 41-3021.00, L014r2 43-4131.00 and L039r2 43-4041.00; the insurance frame follows L062c1 and L016, the decision rows follow L062c1 row 23324 and L180r2 row 1250, and the correspondence row 1262 follows L062c1 rows 23322 and 23317. Rated, by author judgement (scopeStatement), in the frame certified L062c1 set: the general office work of a small Trinidad and Tobago insurance agency or brokerage, where an underwriter or account handler prepares applications for insurers, writes to field representatives and passes on the insurer's decisions; an insurer's own underwriting is put to the owner through L016 FU-ATLAS-POLICY-BOOK (unruled), which this batch amends; whether such an office holds delegated underwriting authority is UNVERIFIED and not assumed; no row rests on the unruled owner question; no insurance law, licence or regulator is named (licensing UNVERIFIED; the pack label insurance_broker_license is called a label). Health details are kept out of notes (the Non-PHI guard refuses only in NON_PHI_PRACTICE mode). ownedEvents ['contact.'] (crm.service.ts:1005 and 1535 emit contact.created and contact.updated, forwarded by the bridge, as the review confirms; nothing emits policy.*). LC-D62a: no row counts a Settings > Compliance engine (productGapsNote). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey). The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L254 and batch 'L254', as the brief names. Not a supersession: 13-2053.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors left as backlog in the r1 PASS review, payload not edited: (a) the L016 draft already lists 'the underwriter submission and binder (who bound it)', so the new decision-as-received point of the FU-ATLAS-POLICY-BOOK amendment overlaps it in part (the accepted, rated or declined outcome with reason is new); (b) row 1262 says no letter template is held; the Gmail composer offers seven fixed built-in templates and an AI draft tab (compose-modal.tsx:107-175), none for underwriting, so the claim holds but could say so.",
+          "Notes (no hold): O*NET, about 60 of 79 cites, ratings, 120 sibling statuses and more than 15 absolute claims reproduce at the pin; the KEY inbox (deferred) is not counted. Follow-up verdict: followups.json (r1, no new row, one amendment) PASS in this review."
+        ]
+      }
+    },
+    {
+      "id": "49-9097.00",
+      "title": "Signal and Track Switch Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L254",
+      "authorBatch": "L254",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-49-9097.00-L254.json",
+        "sha256": "8278c2bad8e4389fcd5d61258a9e5e979f004bd2044bd1fe331f1370ba41612d",
+        "bytes": 144719,
+        "driveFileId": "1jSJkHXUjoaGrXZVH1CUqjc8hjPs2fJ49",
+        "receiptFile": "LEAN-49-9097.00-L254-receipt.json",
+        "receiptSha256": "1d7992b44e3df4957bfaecf42a0a145f59f6a29cf0fce6793199e75f6ecef6e1",
+        "receiptDriveFileId": "1-qg7gg5xdpdYt1Gry2mBp92Zl1mgaUN8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L254",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9097.00-L254-reviewer-sonnet-L254.json",
+        "sha256": "4a2ce2072dac3f1d37e83ffd952e83be6057faf117750534f8bf1b79282cc164",
+        "branchPath": "reviews/LEAN/REVIEW-49-9097.00-L254-reviewer-sonnet-L254.json",
+        "driveFileId": "1tnZ7TtaHA2YiaV87RP--wbRTNi4N81_T",
+        "receiptSha256": "768d01f079fd991b6dcd7a6e3cc736d8b0ffc6d19046ac56ec789f971ac5fd4f",
+        "receiptDriveFileId": "1EFHFSEpLnf0eotLvvj7oxi6TnY8PpQPW",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 36.3, research/RP-DOSSIER-PURPOSE/relevance.csv:824), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:94, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (--onet /tmp/claude-0/onet31/db_31_0_csv) prints LEAN_OK on the r1 payload (rerun by this recorder). Passed at r1 by reviewer-sonnet-L254 (no HOLD, no revision; no earlier review). Rated set: all 12 tasks, all Core (task_statements.csv:15734-15745). Gaps (from the r1 dossier, by script): 0 covered; 1 partial (13912); 11 missing (13906, 13910, 23936, 13908, 13905, 13909, 13907, 13911, 13913, 13914, 13915); these match the productGapsNote and the review. Precedents the author names (notes.precedentsUsed): 10 certified dossiers of the minor group 49-9 and close relatives: L111c1 49-9052.00, L216r2 49-9051.00, L211r2 49-9041.00, L223r2 49-9012.00, L248 49-9096.00, L166c1 47-4061.00, L228r2 53-4022.00, L238r2 53-4011.00, L121c1 49-3043.00 and L126c1 49-2095.00; the rail frame and the public-body reference follow L166c1, L228r2 and L238r2, and the record row 13912 follows the partial record rows L211r2 11822, L223r2 11780, L080c1 11631 and L152c1 13748. Rated, by author judgement (scopeStatement), in the frame certified L166c1 set: a small Trinidad and Tobago signal, crossing and track switch maintenance contractor working on privately owned sidings and industrial lines for the line's owner, and a repairer it employs; public railways stay with the L166 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE, referenced, not rated; whether such lines or contractors exist in T&T is UNVERIFIED; trolley-wire switches (13907) are outside the frame but still rated; no railway, signalling, electrical or safety law, rule book, licence or regulator is named (licensing UNVERIFIED). ownedEvents ['booking.', 'quote.'] (bookings.service.ts:1945 and 720, commerce.service.ts:3439 and 2467, as the review confirms; calendar_event.* is emitted but not matched by /^calendar\\./, as the note says). LC-D62a: no row counts a Settings > Compliance engine; the engines workbench and the equipment register hold no test result or repair history and are named as context only (productGapsNote). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey). The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L254 and batch 'L254', as the brief names. Not a supersession: 49-9097.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor left as backlog in the r1 PASS review, payload not edited: the Settings > Business profile > Business Genome Asset Registry (EQUIPMENT assets, named in the L041 amendment) is a second v1 place to list a signal or crossing as an asset, and the dossier names only the Compliance equipment register; it holds no test result either, so no rating changes (optional: name it beside the register).",
+          "Notes (no hold): O*NET, about 55 of 81 cites, ratings, 120+ sibling statuses and more than 15 absolute claims reproduce at the pin; hidden modules are not counted. Follow-up verdict: followups.json (shared, no new row; every held gap cites an existing draft the reviewer opened) PASS in this review."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L254",
+        "file": "LEAN-L254-followups.json",
+        "sourceFile": "followups.json (batch folder L254, r1; the only follow-up file of the batch)",
+        "sha256": "d531b78539309bc9854f52af3016b45bde53a0746ed32c9f92b00b2fe8e4474e",
+        "driveFileId": "1AP2jhbJCTAzP6buwNN8DtVSDBDWq9Wuc",
+        "receiptSha256": "c09220de064ad551c1f9cf5d78857b5ab66b5a9780ffa1a0f13feac1a9a1f54a",
+        "receiptDriveFileId": "1nOmvDGCihEpt7Jhv5w8x7FMaME06P3c4",
+        "review": {
+          "files": [
+            "REVIEW-13-2053.00-L254-reviewer-sonnet-L254.json",
+            "REVIEW-49-9097.00-L254-reviewer-sonnet-L254.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is verified once, for both dossiers, in both r1 dossier reviews, each naming followups.json sha256 d531b78539309bc9854f52af3016b45bde53a0746ed32c9f92b00b2fe8e4474e as followupsPayload and finding it correct; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L254",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "d531b78539309bc9854f52af3016b45bde53a0746ed32c9f92b00b2fe8e4474e"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: the one gap drafted is an amendment of an existing draft (amendsDrafts).",
+          "ONE amendment (draft only) of L016 FU-ATLAS-POLICY-BOOK (lean-L016/followups.json, with its L055, L062 and L069 amendments), from LEAN-13-2053.00-L254: (1) the owner ruling should also name insurance underwriters, an insurer's own underwriting (judging risk, declining, rating, endorsements, amount in force, reinsurance) staying out of v1's audience as the L055 and L062 amendments propose, and whether an agency with delegated underwriting authority is an agency or an insurer (UNVERIFIED in T&T); (2) if agencies are ruled in, the application gains the insurer's decision as received (accepted, accepted with endorsements or a rating, or declined with the stated reason), recorded by a named member with the date, reusing the L014 FU-ATLAS-LOAN-ACCOUNT decision shape and adding a policy event; KEYFLOW records the decision and does not make it (FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN). The review notes it overlaps in part the L016 'underwriter submission and binder' item (minor).",
+          "Referenced as they stand (amendsDraftsNote): for 49-9097.00 the research draft FU-ATLAS-WORK-ORDER with its L024, L114 and L166 amendments, FU-ATLAS-MAINTENANCE-PLAN with its L087 amendment, L003 FU-ATLAS-EQUIPMENT-REGISTER with its L041 amendment and the L166 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (public railways); for 13-2053.00 L011 FU-ATLAS-RECORD-FILING, L051 FU-ATLAS-BUSINESS-CORRESPONDENCE, L005 FU-ATLAS-INTERACTION-LOG and WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN. Both reviews opened the named drafts and reproduced every search count in checkedAgainst.",
+          "Cites pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 13:30 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L254: NO new row and ONE amendment (L016 FU-ATLAS-POLICY-BOOK: the insurer's own underwriting put to the owner; the decision kept on the application as received). followups.json (r1) is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L254 (two new occupations), both certified from r1 on an r1 PASS review, in the shape of CL-LEAN-20261217-A277-r1.json (L249, r1 PASS) and of the models CL-LEAN-20261217-A271-r1.json and CL-LEAN-20261216-A264-r1.json, without holdReview, priorReview or fixReview (no earlier review exists); relevanceTier 'C' on each entry. Batches L252 and L254 are recorded together by this recorder (CL-LEAN-20261217-A280-r1.json and this ledger), one ledger each, one push.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 13-2053.00 relevance.csv:101 (36.2), 49-9097.00 relevance.csv:824 (36.3), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:94-95, newDossiers.Claude.tierC); both were listed by tools/lean_queue.py before this ledger. tools/lane_check.py prints LANE_OK, tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads and tools/check_review.py prints REVIEW_CHECK_OK on both reviews (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies'), the pin of L244, L246, L248, L249 and L251; every product cite is path:line on that pin.",
+    "Certified payloads and reviews: 13-2053.00 r1 and 49-9097.00 r1, each PASS at r1; followups.json r1, verified in both reviews. Both reviews are by reviewer-sonnet-L254, model claude-sonnet-5-5, and go to reviews/LEAN.",
+    "Authors, as each file declares: payloads and followups.json author-L254, batch 'L254', as the brief names. Reviewer reviewer-sonnet-L254; recorder recorder-L252-L254 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 13-2053.00: 7 tasks; 0 covered, 1 partial (1262), 6 missing; 49-9097.00: 12 tasks; 0 covered, 1 partial (13912), 11 missing. Both match each productGapsNote and each review.",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine.",
+    "Reviewer minors left as backlog (in the r1 review files, payloads not edited): 13-2053.00 the POLICY-BOOK amendment's decision-as-received point overlaps the L016 'underwriter submission and binder' item in part, and row 1262 could say the composer's seven fixed templates include no underwriting letter; 49-9097.00 the Business Genome Asset Registry could be named beside the Compliance equipment register (no rating changes).",
+    "Follow-ups: NO new row and ONE amendment (L016 FU-ATLAS-POLICY-BOOK: the insurer's own underwriting put to the owner; the decision kept on the application as received). Nothing is filed on KEYFLOWOS main.",
+    "Inputs verified: every file hashed in full before upload (two payloads, followups.json, two reviews), matching the sha256 each review names. All five files were uploaded to Drive Claude/ (followups.json as LEAN-L254-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L254/receipts/DRIVE-IDS.json.",
+    "Lean total: 505 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A280-r1), 507 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 505,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A280-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 507
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L252",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-9093.00-L252.json",
+  "sha256": "f06ca3cc0056a32299103c10d218a7949652e43217a3146ffaca89afbdcfe2df"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "afefd55d64ae44219048ab76a36db8d9be3aefe17415ae4237f50a4289b82378"
+ },
+ "result": "PASS",
+ "checked": "33-9093.00 Transportation Security Screeners. Hashes matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 26 tasks (24 Core, 2 Supplemental) text, type, IM value, task_statements.csv:10837-10862 and task_ratings.csv rows, all 26 'above N' rank claims, 234 rating rows (94556-94789), 12 software rows (25124-25135) with 7 Hot Technology and 0 In Demand, occupation_data.csv:553, relevance.csv:553. Product: read all 64 distinct path:line cites on 86e768fc87 (bookings.controller 170-179/204-207/539-542, booking-form.tsx:245, documents.controller.ts:21 operations write, document-taxonomy.ts:282 Incident Report Template, crm notes 1042-1045, review-solicitation 38-44, transactional-email 465, team presets 113-126, approval types 15-25 (nine, all listed), flow-bridge patterns 32/76/91, calendar_event.* emitters, plans.ts:343 Free plan, v1-modules gate rows 511-530/657-674/805-814). roleAccess: owner and supervisor hold operations write plus settings for the generator, screener does not use it; ownedEvents booking. and quote. both have v1 emitters. Term search reproduced exactly (3,314 files; baggage 0, passengers 0, x-ray 0, detectors 0, explosives 0, contraband 0, pat-down 0, screening 13 lines in 7 files, checkpoint 49 in 15, airport/airline 1); onboarding matcher replayed for all five 33 queries (four fall back to Consulting, 'baggage screening contractor' hits Trades on 'contractor'); no-Non-PHI-in-bookings grep reproduced. Counts: 26 rows, 0 covered, 1 partial, 25 missing by script; siblingCheck totals recomputed against all 501 currently certified payloads for 26 rows (24 reproduce exactly; 15348 and 15336 are +1 because A277 certified 31-1132.00 L249 after the author's A276 snapshot, same status as the row, no change to any differing list); all 514 sibling labels in both dossiers match their certified payload status. Rating: 15347 (record information about alarm baggage) is the only record-keeping duty and is partial on booking notes, a calendar event description or a contact note, all real v1 pages; all inspecting, searching, testing, deciding, spoken, following, patrolling, confiscating and conferring rows are missing as in the 33-3011/33-1091/33-9091 precedents; no clinical datum. Framing: private screening contractor only, cites FU-ATLAS-PUBLIC-BODY-SCOPE, T&T and licensing UNVERIFIED with no law named. About 40 absolute-word sentences (no/only/none/nothing/cannot/every) sampled by script and checked against code.\nfollowups.json (afefd55d...) checked once for both dossiers: rows is empty and the rowsNote says so, which holds because every gap is a rating-rule act or is held by a draft that exists in the file the row names (script: all 18 'Lnnn FU-...' base pairs found in lean-L*/ or drive/LEAN-L*-followups.json). Reproduced by script: WORK-LEDGER.json at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows and no row matching screeners?|screening|baggage|luggage|passengers?|x-?rays?|metal detectors?|airports?|seaports?|curricul|lesson plans?|syllab|instructional|teachers?|school districts?|education codes?; 283 followups*.json files in 181 lean-L* folders up to L251, 71 drive files L172-L242, 929 FU- objects (927 by id), 215 distinct ids. Amendment FU-ATLAS-PUBLIC-BODY-SCOPE: base L033 lean-L033/followups.json exists (only file for L033); parts (a) airport/seaport passenger, baggage and cargo screening and (b) ministry curriculum and education-code work are not held by any existing amendment (L172, L178, L179, L189, L239, L142, L165, L117, L145 and today's L243, L244, L247, L248 read: they cover public mental health, labs, hydrology permits, court entrance screening, state-school guidance, airside operations), so not a duplicate. Amendment FU-ATLAS-STUDENT-RECORD: base L068 lean-L068/followups-r2.json (latest) holds the id; objectives per course, curriculum versions and observation against a version are in no L068/L073/L189/L220/L237/L239 amendment (script search of every FU object for curricul, objective, lesson, version), so the 'new here only' claim holds.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No hold. Every gap status, cite, count and follow-up reference checked reproduces. Only one row is partial (15347) and it rests on pages a user can reach (bookings notes at bookings write, calendar event description, contact note at crm write), not on an unruled owner question.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 15333 says a calendar event 'lapses at its end time and is not shown to the members as the site's current status'. It carries no cite and I found no code or earlier certified dossier stating it; it is context on a missing row, so no status depends on it.",
+   "fix": "Cite it or drop it at the next revision."
+  },
+  {
+   "severity": "minor",
+   "text": "Snapshot drift, not an error: the notes say the state replays through A276 (266 CL-LEAN/AG-LEAN ledgers, 497 payloads, 8,249 rows; 266 reproduces as labelled). State now replays A278 with 501 payloads and 8,316 rows. Rows 15348 and 15336 gain one same-status hit (31-1132.00 L249 rows 19352 and 19359, both missing); no differing-sibling list changes.",
+   "fix": "None needed; the labelled counts are true as labelled."
+  },
+  {
+   "severity": "minor",
+   "text": "Part (a) point (1) of the FU-ATLAS-PUBLIC-BODY-SCOPE amendment (is a private screening contractor in v1's audience) overlaps point (1) of the L239 amendment (private security company screening a courthouse). The amendment says so and asks for one ruling, so it is not a duplicate, but the recorder may prefer to merge the two questions.",
+   "fix": "Optional: when filing, fold point (1) into the L239 question and keep the airport/seaport and posted-persons additions."
+  },
+  {
+   "severity": "note",
+   "text": "Export-button claim in toolsNote (CSV or Excel exports include invoices and contacts) checked: Export CSV on the Sales bulk-action bar and Export on the contacts database exist. Marked not rated by the author.",
+   "fix": "none"
+  }
+ ]
+}

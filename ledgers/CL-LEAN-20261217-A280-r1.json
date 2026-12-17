@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A280-r1",
+  "ledgerSequence": "A280",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L252-L254",
+  "timestampUtc": "2026-12-17T13:59:39Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L252",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "25-9031.00",
+    "33-9093.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-9031.00",
+      "title": "Instructional Coordinators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L252",
+      "authorBatch": "L252",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-9031.00-L252.json",
+        "sha256": "ac9ffe601741b220a702bd16c7105236e0ccc690712fee60e8c5808fedb37538",
+        "bytes": 463728,
+        "driveFileId": "1QxCoF7TaJSBjMmgtD92kpivQ64kI96N2",
+        "receiptFile": "LEAN-25-9031.00-L252-receipt.json",
+        "receiptSha256": "e3ac72e10290a55169c0afb6e3cac12d116d41b137601b82a94eb9c8f4b23f6c",
+        "receiptDriveFileId": "1UKQpyjK0a6nmF5jlU1fb5jg4u-iWHfn5"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L252",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-9031.00-L252-reviewer-sonnet-L252.json",
+        "sha256": "19271f2b404c71e05a40ea85864a148f84324a30b46344bfe5c98a84028f6ae0",
+        "branchPath": "reviews/LEAN/REVIEW-25-9031.00-L252-reviewer-sonnet-L252.json",
+        "driveFileId": "1Eqy3gFtP_xiN8dmZL94oTSb8RaV1NW8z",
+        "receiptSha256": "cd2b96228a8298c1e402fb6dfecc860c7888c24d6cbbb8600b15fb80ff51a27f",
+        "receiptDriveFileId": "1SJXX4ZXVEjSluqZ_j6MrePYXImQqTqmO",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 36.5, research/RP-DOSSIER-PURPOSE/relevance.csv:362), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:91, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (--onet /tmp/claude-0/onet31/db_31_0_csv) prints LEAN_OK on the r1 payload (rerun by this recorder). Passed at r1 by reviewer-sonnet-L252 (no HOLD, no revision; no earlier review). Rated set: all 30 tasks, 10 Core, 3 Supplemental and 17 with no Task Type (task_statements.csv:7393-7422), kept so the occupation is complete. Gaps (from the r1 dossier, by script): 0 covered; 5 partial (6866, 6873, 22444, 22445, 22447); 25 missing (6871, 6864, 6867, 6863, 6865, 6877, 6875, 6876, 6870, 6878, 6881, 22437, 22438, 22439, 22440, 22441, 22442, 22443, 22446, 22448, 22449, 22450, 22451, 22452, 22453); these match the productGapsNote and the review. Precedents the author names (notes.precedentsUsed): 7 certified dossiers of the minor group 25-9 and related occupations: L117r2 25-9021.00, L220r2 25-9042.00, L237r2 25-3041.00, L239r2 25-1043.00, L189 13-1151.00, L073c3 11-9032.00 and L178c2 11-9031.00; their teaching, training, planning, observation and attending rows are missing as these rows are, row 6866 (ordering and authorising purchases) follows L178c2 row 5197 (with L025c1 1092 and L073c3 as the review lists them), row 6873 (proposals, budgets, policies) L178c2 row 5205, L073c3 row 5213 and L036c1 20172, and rows 22444, 22445 and 22447 (materials, course documentation and manuals, editing) follow L239r2 row 5829 and L189 row 20475, the more recent line of the corpus, departing from L237r2 row 17031 (missing) with the reason given on the rows. Rated for the private practice only, by author judgement (scopeStatement): a private, fee-charging school or training institute in Trinidad and Tobago (language school, tutoring centre, vocational or professional institute) employing an instructional coordinator, or a small education consultancy selling the same work; a ministry's or state board's curriculum and education-code work (6867, 6878) is a public body's, referred to L033 FU-ATLAS-PUBLIC-BODY-SCOPE, which this batch amends (part (b)); whether such schools use KEYFLOW and which bodies accredit them are UNVERIFIED; no education, accreditation or employment law, licence or regulator is named (licensing UNVERIFIED). No pupil grade or clinical datum enters a record. ownedEvents ['booking.', 'expense.'] (v1 emitters and flow-bridge patterns, as the review confirms). LC-D62a: no row counts a Settings > Compliance engine; the engines workbench and equipment register are named as context only (productGapsNote). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey). The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L252 and batch 'L252', as the brief names. Not a supersession: 25-9031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors left as backlog in the r1 PASS review, payload not edited: 22447 (edit instructional materials) partial is contestable, the certified corpus being split on editing (optional: name L250r2 row 9329 as a differing sibling and soften the L239r2 5828 sentence); row 6864 lists L237r2 row 17031 (materials) in its 'rated as' list, misapplied (drop it); row 22438 cites report-types.ts:8-24 for 'revenue by service' where the tabs say 'service popularity'; approvals name 'Owner or academic head' though roleAccess has no academic-head role with operations write; snapshot drift (the author's corpus stops at A276 with 497 payloads; at A278 with 501, rows 6875 and 22447 each gain one hit from L250r2 27-3091.00 rows 9328 and 9329). No status depends on any of them.",
+          "Note (no hold): the reviewer judged rows 22444, 22445 and 22447 partial defensible on the larger and more recent line (L239r2 after L237r2), 22445 the strongest and 22444 the weakest; if the owner rules generator drafting is not part of the duty for lesson plans or exam papers, 22444 and 22447 move to missing together (3 partial, 27 missing). Follow-up verdict: followups.json (r1, no new row, two amendments) verified and correct in this review."
+        ]
+      }
+    },
+    {
+      "id": "33-9093.00",
+      "title": "Transportation Security Screeners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L252",
+      "authorBatch": "L252",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-9093.00-L252.json",
+        "sha256": "f06ca3cc0056a32299103c10d218a7949652e43217a3146ffaca89afbdcfe2df",
+        "bytes": 174526,
+        "driveFileId": "1OuXcV4WzyqdpIxtWZ7BqvALGyTqDfVwH",
+        "receiptFile": "LEAN-33-9093.00-L252-receipt.json",
+        "receiptSha256": "876326d3c4ee338fb32f203268b8d4aa3b0ee886a26aecacdbad0a80bc11ba12",
+        "receiptDriveFileId": "1_Tq3LgPyRxLYn8pew8ELUcfjNdFP261P"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L252",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-9093.00-L252-reviewer-sonnet-L252.json",
+        "sha256": "59d21ee87b13cfb4a7ee34c270071a1fe0968574b46522ce2f94ede3a78dceac",
+        "branchPath": "reviews/LEAN/REVIEW-33-9093.00-L252-reviewer-sonnet-L252.json",
+        "driveFileId": "1fyzLS9zHnUQ0K9nSIwiK2xjTSu8ecOiz",
+        "receiptSha256": "b499b915d0685a3359ae6363d2c4e39f9d72e08c0abb7b303e99b9815405ee1a",
+        "receiptDriveFileId": "1B8dbsgCGjh-PujIwnjyy0bZszhOmo1w3",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 36.6, research/RP-DOSSIER-PURPOSE/relevance.csv:553), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:90, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (--onet /tmp/claude-0/onet31/db_31_0_csv) prints LEAN_OK on the r1 payload (rerun by this recorder). Passed at r1 by reviewer-sonnet-L252 (no HOLD, no revision; no earlier review). Rated set: all 26 tasks, 24 Core and 2 Supplemental (task_statements.csv:10837-10862). Gaps (from the r1 dossier, by script): 0 covered; 1 partial (15347); 25 missing (15341, 15348, 15332, 15350, 15346, 15345, 15349, 15337, 15354, 15339, 15342, 15331, 15333, 15353, 15355, 15336, 15352, 15335, 15334, 15344, 15340, 15356, 15338, 15351, 15343); these match the productGapsNote and the review. Precedents the author names (notes.precedentsUsed): 9 certified dossiers: L150c1 33-9091.00 (the only certified dossier of the minor group 33-9), L239r3 33-3011.00, L113c1 33-1091.00, L087c1 11-3013.01, L222r2 33-3012.00, L163c1 33-3041.00, L072c2 53-2031.00, L020r2 39-3031.00 and L197r2 53-6061.00; the bailiffs' screening row 20123 and the security supervisors' entry and patrol rows 22949 and 22953 are missing as these rows are, and row 15347 follows the precedents' partial record and report rows. Rated for the private practice only, by author judgement (scopeStatement): a small Trinidad and Tobago private security company contracted by a client (port or ferry-terminal operator, private airstrip or ground handler, courier or cargo handler, venue, office building) to screen people, bags or parcels at its entry points, and a screener it employs; airport and seaport screening by or for a public body is referred to L033 FU-ATLAS-PUBLIC-BODY-SCOPE, which this batch amends (part (a)); who screens at T&T airports and ports, under which law, is UNVERIFIED and no aviation, port, security-services or licensing law, licence or regulator is named (licensing UNVERIFIED). ownedEvents ['booking.', 'quote.'] (both with v1 emitters, as the review confirms). LC-D62a: no row counts a Settings > Compliance engine; the engines workbench and equipment register hold no screening record and are named as context only (productGapsNote). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey). The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L252 and batch 'L252', as the brief names. Not a supersession: 33-9093.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors left as backlog in the r1 PASS review, payload not edited: row 15333's statement that a calendar event 'lapses at its end time' carries no cite (cite or drop it at a next revision; context on a missing row); snapshot drift (the author's corpus stops at A276, 497 payloads; at A278, rows 15348 and 15336 gain one same-status hit each from L249 31-1132.00 rows 19352 and 19359, no differing list changes); point (1) of the FU-ATLAS-PUBLIC-BODY-SCOPE amendment part (a) (is a private screening contractor in v1's audience) overlaps point (1) of the L239 amendment (courthouse screening); the amendment says so and asks for one ruling (optional: fold it into the L239 question when filing).",
+          "Notes (no hold): every status, cite, count and follow-up reference reproduces; the toolsNote export claim checked and not rated. Follow-up verdict: followups.json (r1, no new row, two amendments) verified and correct in this review."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L252",
+        "file": "LEAN-L252-followups.json",
+        "sourceFile": "followups.json (batch folder L252, r1; the only follow-up file of the batch)",
+        "sha256": "afefd55d64ae44219048ab76a36db8d9be3aefe17415ae4237f50a4289b82378",
+        "driveFileId": "1b_A6puQ1bkMlXc-KaXapFzpjfHvTEJIl",
+        "receiptSha256": "596d81639bb29b9a357086380c78a2ab3b6cd708ca9860a3644b01812de1e3c5",
+        "receiptDriveFileId": "1SRYfuim3C2z3QNPe2Fb0bsSC2pGNbMju",
+        "review": {
+          "files": [
+            "REVIEW-25-9031.00-L252-reviewer-sonnet-L252.json",
+            "REVIEW-33-9093.00-L252-reviewer-sonnet-L252.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is verified once, for both dossiers, in both r1 dossier reviews, each naming followups.json sha256 afefd55d64ae44219048ab76a36db8d9be3aefe17415ae4237f50a4289b82378 as followupsPayload and finding it correct; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L252",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "afefd55d64ae44219048ab76a36db8d9be3aefe17415ae4237f50a4289b82378"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: every gap of both dossiers is a physical act, search, inspection, test, judgement, spoken act, teaching, training, observation, planning, design, research, attending or a public body's work with no record of its own (rating rule), or is held by an existing draft named on its row.",
+          "TWO amendments (draft only). (1) L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json, with its amendments among them L189 airside operations and L239 courthouse screening), from both dossiers: (a) the screening of passengers, baggage and cargo at airports and seaports by or for the body that runs or regulates them (33-9093.00), with points on whether a contracted private screening company is in v1's audience (overlapping the L239 point (1), as the amendment says), and that onboarding should not present KEYFLOW as an airport or port screening system; (b) a ministry's or state education board's own curriculum, standards and education-code work, its policy manuals for schools and its curriculum officers (25-9031.00 rows 6867, 6865, 6878).",
+          "(2) L068 FU-ATLAS-STUDENT-RECORD (lean-L068/followups-r2.json, with its L073, L179, L189, L220, L237 and L239 amendments, held and not restated), from 25-9031.00, if fee-charging schools and training institutes are ruled in, new here only: learning objectives per course and per unit, each naming the assessment component that measures it; the curriculum of a course kept as approved, unchanged versions with each course offering naming the version it teaches; and an observation of teaching naming the course offering and the curriculum version taught (the observation itself an evaluation entry of L004 FU-ATLAS-STAFF-FILE).",
+          "Referenced as they stand (amendsDraftsNote), among them L004 FU-ATLAS-SHIFT-ROTA, L061 FU-ATLAS-SITE-DIARY, L003 FU-ATLAS-INCIDENT, L004 FU-ATLAS-ITEM-CUSTODY, L009 FU-ATLAS-VISITOR-LOG, L003 FU-ATLAS-ROUTINE-CHECKLIST (L042 amendment) and the L189 amendment of L072 FU-ATLAS-AIR-CARRIER-SCOPE. Both reviews confirm by script that the amended bases exist, that neither amendment duplicates an earlier one, and that the WORK-LEDGER at the pin holds no screening or curriculum row.",
+          "Cites pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 13:14 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L252: NO new row and TWO amendments (L033 FU-ATLAS-PUBLIC-BODY-SCOPE parts (a) airport/seaport screening and (b) ministry curriculum work; L068 FU-ATLAS-STUDENT-RECORD objectives per course and unit, curriculum by version, observations). followups.json (r1) is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L252 (two new occupations), both certified from r1 on an r1 PASS review, in the shape of CL-LEAN-20261217-A277-r1.json (L249, r1 PASS) and of the models CL-LEAN-20261217-A271-r1.json and CL-LEAN-20261216-A264-r1.json, without holdReview, priorReview or fixReview (no earlier review exists); relevanceTier 'C' on each entry. Batches L252 and L254 are recorded together by this recorder (this ledger and CL-LEAN-20261217-A281-r1.json), one ledger each, one push.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 25-9031.00 relevance.csv:362 (36.5), 33-9093.00 relevance.csv:553 (36.6), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:90-91, newDossiers.Claude.tierC); both were listed by tools/lean_queue.py before this ledger. tools/lane_check.py prints LANE_OK, tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads and tools/check_review.py prints REVIEW_CHECK_OK on both reviews (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies'), the pin of L244, L246, L248, L249 and L251; every product cite is path:line on that pin.",
+    "Certified payloads and reviews: 25-9031.00 r1 and 33-9093.00 r1, each PASS at r1; followups.json r1, verified in both reviews. Both reviews are by reviewer-sonnet-L252, model claude-sonnet-5-5, and go to reviews/LEAN.",
+    "Authors, as each file declares: payloads and followups.json author-L252, batch 'L252', as the brief names. Reviewer reviewer-sonnet-L252; recorder recorder-L252-L254 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 25-9031.00: 30 tasks; 0 covered, 5 partial (6866, 6873, 22444, 22445, 22447), 25 missing; 33-9093.00: 26 tasks; 0 covered, 1 partial (15347), 25 missing. Both match each productGapsNote and each review.",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine.",
+    "Reviewer minors left as backlog (in the r1 review files, payloads not edited): 25-9031.00 row 22447 partial contestable (L250r2 row 9329 unnamed; the 5828 sentence), L237r2 row 17031 misapplied in row 6864's 'rated as' list, row 22438's 'revenue by service' cite, the 'academic head' approver without a role, and the 22444/22447 pair that moves together if the owner rules generator drafting out; 33-9093.00 row 15333's uncited calendar-lapse sentence and the PUBLIC-BODY-SCOPE part (a) point (1) overlap with the L239 amendment (optional fold when filing); both: snapshot drift (author corpus at A276, reviewer at A278; same-status or one-hit changes only, no rating changed).",
+    "Follow-ups: NO new row and TWO amendments (L033 FU-ATLAS-PUBLIC-BODY-SCOPE parts (a) airport/seaport screening and (b) ministry curriculum work; L068 FU-ATLAS-STUDENT-RECORD objectives per course and unit, curriculum by version, observations). Nothing is filed on KEYFLOWOS main.",
+    "Inputs verified: every file hashed in full before upload (two payloads, followups.json, two reviews), matching the sha256 each review names. All five files were uploaded to Drive Claude/ (followups.json as LEAN-L252-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L252/receipts/DRIVE-IDS.json.",
+    "Lean total: 503 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A279-r1), 505 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 503,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A279-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 505
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

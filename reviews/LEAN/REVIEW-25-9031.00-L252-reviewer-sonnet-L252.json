@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L252",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-9031.00-L252.json",
+  "sha256": "ac9ffe601741b220a702bd16c7105236e0ccc690712fee60e8c5808fedb37538"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "afefd55d64ae44219048ab76a36db8d9be3aefe17415ae4237f50a4289b82378"
+ },
+ "result": "PASS",
+ "checked": "25-9031.00 Instructional Coordinators. Hashes matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 30 tasks (10 Core, 3 Supplemental, 17 untyped at task_statements.csv:7406-7422 with no IM row), text, type, IM, row numbers, 13 'above N' rank claims, 117 rating rows (64793-64909), 88 software rows (20596-20683) with 22 Hot Technology and 7 In Demand, occupation_data.csv:362, relevance.csv:362. Product: read all 76 distinct cites on 86e768fc87 not shared with the other dossier plus the shared ones (documents.controller.ts:21/92-109, documents.service.ts:437 and 457-487 (hand edit writes no DocumentVersion and logs previous and new text; AI tweak writes one) and 491-524 (approval needs identity, refused while a review is pending, records approver and time), document page status options 909-912 and text download 725, approval type list incl. 'po' on the web form with no amount field, ApprovalStep fields, InventoryStock quantity/reorderAt/costPerUnit, Free plan warehouses 1, Reports door needs revenue AND analytics (canOpenModule uses every), Budgets dormant, Learn/community and procurement hidden). roleAccess: coordinator and owner hold operations write plus settings read or higher for the generator, teacher does not use it; ownedEvents booking. and expense. have v1 emitters and flow-bridge patterns (32, 43). Google Drive import/save on the document page is a hidden connector tile in v1 (v1-modules.ts:492-508), so the 'file made outside KEYFLOW' Not-held line stands. Term search reproduced exactly (lesson plans 0, syllab 0, instructional 0, learning objectives 0, grant proposals 0, course materials 0, curricul 1, teachers 2, classrooms 1); taxonomy substring search for course, lesson, curricul, training, syllab, exam, teach, manual finds 0 lines; onboarding matcher replayed for all six education queries including the Consulting/Tutoring tie. Counts: 30 rows, 0 covered, 5 partial, 25 missing by script; siblingCheck totals recomputed against 501 current payloads for 30 rows (28 exact; 6875 and 22447 are +1 from A278's 27-3091.00 L250r2 rows 9328 and 9329, certified after the author's A276 snapshot); the 34 labelled 'row n (occ, status)' mentions in the row texts and all 514 sibling labels match certified payload statuses. Partials tested against the rule: 6866 (order/authorise via an Expense or Purchase Order approval request, decided at operations write, plus bill or expense; recommending stays missing; follows certified L025c1 1092, L178c2 5197, L073c3 partials) sound; 6873 (Budget, Proposal, Handbook, SOP drafts; follows L178c2 5205, L073c3 5213, L036c1 20172) sound; 22444, 22445, 22447 judged below. Teaching, training, observing, planning, designing, conferring, attending, researching and public-body rows are missing. No clinical datum or pupil grade enters a record.\nfollowups.json (afefd55d...) checked once for both dossiers: rows is empty and the rowsNote says so, which holds because every gap is a rating-rule act or is held by a draft that exists in the file the row names (script: all 18 'Lnnn FU-...' base pairs found in lean-L*/ or drive/LEAN-L*-followups.json). Reproduced by script: WORK-LEDGER.json at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows and no row matching screeners?|screening|baggage|luggage|passengers?|x-?rays?|metal detectors?|airports?|seaports?|curricul|lesson plans?|syllab|instructional|teachers?|school districts?|education codes?; 283 followups*.json files in 181 lean-L* folders up to L251, 71 drive files L172-L242, 929 FU- objects (927 by id), 215 distinct ids. Amendment FU-ATLAS-PUBLIC-BODY-SCOPE: base L033 lean-L033/followups.json exists (only file for L033); parts (a) airport/seaport passenger, baggage and cargo screening and (b) ministry curriculum and education-code work are not held by any existing amendment (L172, L178, L179, L189, L239, L142, L165, L117, L145 and today's L243, L244, L247, L248 read: they cover public mental health, labs, hydrology permits, court entrance screening, state-school guidance, airside operations), so not a duplicate. Amendment FU-ATLAS-STUDENT-RECORD: base L068 lean-L068/followups-r2.json (latest) holds the id; objectives per course, curriculum versions and observation against a version are in no L068/L073/L189/L220/L237/L239 amendment (script search of every FU object for curricul, objective, lesson, version), so the 'new here only' claim holds.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No hold. Judgement on the course-materials split the brief raised: the certified corpus is split on 'develop teaching or training materials'. Rated partial: L239r2 5829, L189 20475, L174c1 322, L142r2 20236, L151r2 17518. Rated missing: L237r2 17031 and 17028, L236r2 7267, L244r2 17541. L237r2 17031 said the generator was 'context only' and its roles lacked operations write; this dossier's coordinator and owner hold operations write and Settings read, and the generator really drafts and edits text documents (hand edit and AI tweak), so a page does part of the writing. On that, 22444 and 22445 partial is defensible and follows the larger and more recent line (L239r2 A263 after L237r2 A262). 22445 (manuals, SOP and Handbook types exist) is the strongest; 22444 (lesson plans, examination papers) is the weakest of the three on the literal rule, because no taxonomy type fits and the text rides on another type's frame, which the row itself admits.",
+   "fix": "No change required. If the owner later rules generator drafting is not 'part of the duty' for lesson plans or exam papers, 22444 and 22447 move to missing together; recount would be 3 partial, 27 missing."
+  },
+  {
+   "severity": "minor",
+   "text": "22447 (edit instructional materials) partial is contestable: certified rows for editing or revising written material are also split (missing: L221r2 22668, L242r2 11046, L250r2 9329 'Proofread, edit, and revise translated materials' (A278, after the author's snapshot); partial: L221r2 22664, L132c1 1776, L240r2 21713). The row's reading that L239r2 5828 (itself missing) puts revision on 5829 is a stretch, but its reason is stated and the page does edit a generated document's sections and rewrite them on an instruction.",
+   "fix": "Optionally name L250r2 row 9329 as a differing sibling and soften the 5828 sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6864 says it is 'rated as the certified L237r2 row 17031' (develop teaching or training materials, missing). That row is a different act (materials), and the dossier rates the same task type partial on row 22444, so the label is both misapplied and inconsistent. The row's rating (planning and training, missing) is right on its other precedents (L189 20474, L169c1 18642).",
+   "fix": "Drop L237r2 17031 from the 6864 'rated as' list."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22438 cites report-types.ts:8-24 for 'revenue by service'. Those tabs say Revenue Reports 'by source, contact, product' and Bookings Performance 'service popularity'; a Revenue by Service/Product panel exists but is not shown by that cite. No status depends on it.",
+   "fix": "Say 'service popularity' or cite the panel."
+  },
+  {
+   "severity": "minor",
+   "text": "approvals names 'Owner or academic head' as approver of a course manual, but roleAccess has no academic-head role holding operations write, which marking a document Approved needs.",
+   "fix": "Add the role to roleAccess or say the owner."
+  },
+  {
+   "severity": "minor",
+   "text": "Snapshot drift: ledgers notes say A276 and 497 payloads; state now replays A278 with 501. Counts are true as labelled; 6875 and 22447 each gain one hit from 27-3091.00 L250r2.",
+   "fix": "None needed."
+  }
+ ]
+}
