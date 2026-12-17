@@ -894,13 +894,6 @@ export class CrmService {
     actorUserId?: string;
   } & ContactExtraAttributes, _audit?: AuditContext) {
     const start = Date.now();
-    await this.nonPhiBoundary.enforce({
-      businessId: input.businessId,
-      surface: 'crm.contact.create',
-      payload: contactNonPhiPayload(input),
-      actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
-      entity: { type: 'contact' },
-    });
     if (input.actorUserId) {
       const access = await this.assertCanCreateContacts(input.businessId, input.actorUserId);
       const privileged = access.isOwner || access.isSuperAdmin;
@@ -916,6 +909,15 @@ export class CrmService {
         await this.assertNewOwnerIsMember(input.businessId, input.ownerId, 'ownerId');
       }
     }
+    // E1: after the member's create rights are checked (so a member who may not create
+    // contacts gets no REFUSED event and no 422 signal), still before any write.
+    await this.nonPhiBoundary.enforce({
+      businessId: input.businessId,
+      surface: 'crm.contact.create',
+      payload: contactNonPhiPayload(input),
+      actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
+      entity: { type: 'contact' },
+    });
     const normalizeString = (value?: string | null) => {
       const trimmed = value?.trim();
       return trimmed ? trimmed : null;
@@ -1332,6 +1334,10 @@ export class CrmService {
     actorUserId?: string;
   } & ContactExtraAttributes, _audit?: AuditContext) {
     const start = Date.now();
+    const audit = this.memberAuditContext(_audit, input.actorUserId);
+    // The row the caller may reach, also read under the lock below.
+    const { access, reachableWhere } = await this.assertCanEditContact(input.businessId, input.contactId, input.actorUserId);
+    // E1: after the edit-right and reachability checks, still before any write.
     await this.nonPhiBoundary.enforce({
       businessId: input.businessId,
       surface: 'crm.contact.update',
@@ -1339,9 +1345,6 @@ export class CrmService {
       actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
       entity: { type: 'contact', id: input.contactId },
     });
-    const audit = this.memberAuditContext(_audit, input.actorUserId);
-    // The row the caller may reach, also read under the lock below.
-    const { access, reachableWhere } = await this.assertCanEditContact(input.businessId, input.contactId, input.actorUserId);
     const trimOptional = (value?: string | null) => {
       if (value === undefined) return undefined;
       const trimmed = value?.trim();

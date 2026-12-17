@@ -66,13 +66,20 @@ function bookingsOn(mode: Mode) {
 }
 
 describe('E1 bookings.notes.update', () => {
-  it('refuses a clinical note before reading or updating the booking, with one event', async () => {
+  it('refuses a clinical note before updating the booking, with one event', async () => {
     const { svc, events, booking } = bookingsOn('NON_PHI_PRACTICE');
     await expect(svc.updateBookingNotes('biz_1', 'bk_1', CLINICAL)).rejects.toBeInstanceOf(UnprocessableEntityException);
-    expect(booking.findFirst).not.toHaveBeenCalled();
     expect(booking.update).not.toHaveBeenCalled();
     expect(events).toHaveLength(1);
     expect(events[0]).toMatchObject({ kind: 'REFUSED', surface: 'bookings.notes.update', entityId: 'bk_1', violationPaths: ['notes'] });
+  });
+
+  it('records no event against a booking that does not exist (existence checked first)', async () => {
+    const { svc, events, booking } = bookingsOn('NON_PHI_PRACTICE');
+    booking.findFirst.mockResolvedValueOnce(null as never);
+    await expect(svc.updateBookingNotes('biz_1', 'bk_missing', CLINICAL)).rejects.toThrow('Booking not found');
+    expect(booking.update).not.toHaveBeenCalled();
+    expect(events).toHaveLength(0);
   });
 
   it('saves an operational note in NON_PHI_PRACTICE and the clinical note in STANDARD, with no event', async () => {

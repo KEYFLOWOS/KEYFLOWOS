@@ -582,6 +582,7 @@ const RECORD_PAYMENT_TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 } as const;
 @Injectable()
 export class CommerceService {
   private readonly logger = new Logger(CommerceService.name);
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
@@ -598,8 +599,6 @@ export class CommerceService {
   ) {
     this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
   }
-
-  private readonly nonPhiBoundary: NonPhiBoundaryService;
 
   /**
    * @deprecated Use CatalogService.listProducts directly. This pass-through
@@ -5397,11 +5396,13 @@ export class CommerceService {
       throw new NotFoundException('Invoice not found');
     }
     if (input.notes != null || input.items !== undefined) {
+      // Over HTTP the acting member arrives as actorId (commerce.controller updateInvoice).
+      const guardActorId = input.actorUserId ?? actorId;
       await this.nonPhiBoundary.enforce({
         businessId: input.businessId,
         surface: 'commerce.invoice.update',
         payload: invoiceNonPhiPayload(input),
-        actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
+        actor: guardActorId ? { kind: 'member', userId: guardActorId } : undefined,
         entity: { type: 'invoice', id: input.invoiceId },
       });
     }

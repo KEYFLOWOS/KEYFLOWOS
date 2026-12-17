@@ -26,11 +26,11 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 ## Summary
 
-- Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
-- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **587** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Total `@Get` routes scanned in `apps/server/src`: **994** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
+- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **918** (plus **6** member `@Sse` routes)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **330** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **588** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **607** (588 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
@@ -38,7 +38,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
-| exempt-membership | 1 |
+| exempt-membership | 2 |
 | exempt-own | 13 |
 | exempt-owner | 1 |
 | exempt-public | 3 |
@@ -420,6 +420,12 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `CapabilitiesController.get` | GET | `/capabilities/:name` | open | follow-up: `settings:read` (membership-only read; no enforced module scope) |
 | `CapabilitiesController.list` | GET | `/capabilities` | open | follow-up: `settings:read` (membership-only read; no enforced module scope) |
 | `CapabilitiesController.stats` | GET | `/capabilities/stats` | open | follow-up: `settings:read` (membership-only read; no enforced module scope) |
+
+### `modules/capabilities/reusable-capabilities.controller.ts` (1)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `ReusableCapabilitiesController.nonPhiStatus` | GET | `/businesses/:businessId/reusable-capabilities/non-phi/status` | exempt-membership | Non-PHI boundary state (mode, resolvedFrom, since, changedBy) only, no data about people; every member reads it to show the in-field notice (packet E1 rolesAndAccess.statusRead, AC10; owner ruling LC-D63d); no scope by design |
 
 ### `modules/catalog/catalog.controller.ts` (2)
 

@@ -8,7 +8,7 @@
  * with no event. Stateful Prisma stub as in workspace-capability-store.spec.ts.
  */
 import { describe, it, expect, vi } from 'vitest';
-import { UnprocessableEntityException } from '@nestjs/common';
+import { ForbiddenException, UnprocessableEntityException } from '@nestjs/common';
 import { CrmTimelineService } from './crm-timeline.service';
 import { CrmService } from './crm.service';
 import { CustomFieldDefinitionService } from './custom-field-definition.service';
@@ -177,6 +177,85 @@ describe('E1 crm.contact.create — internal notes and text attributes are scann
     ).rejects.toThrow('REACHED_WRITE');
     expect($transaction).toHaveBeenCalledTimes(1);
     expect(b.events).toHaveLength(0);
+  });
+});
+
+describe('E1 crm.contact.create / crm.contact.update — authority is checked before the guard', () => {
+  function crmOn() {
+    const b = boundaryStub('NON_PHI_PRACTICE');
+    const $transaction = vi.fn(async () => {
+      throw new Error('REACHED_WRITE');
+    });
+    const prisma = {
+      client: { business: b.business, complianceBoundaryEvent: b.complianceBoundaryEvent, $transaction },
+    };
+    const service = new CrmService(
+      prisma as never,
+      { emit: vi.fn() } as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+    );
+    return { service, b, $transaction };
+  }
+
+  it('a member who may not create contacts gets 403, not 422, and no REFUSED event', async () => {
+    const { service, b, $transaction } = crmOn();
+    vi.spyOn(service, 'assertCanCreateContacts').mockRejectedValue(
+      new ForbiddenException('You do not have permission to create contacts'),
+    );
+    await expect(
+      service.createContact({
+        businessId: 'biz_1',
+        firstName: 'Ada',
+        notesInternal: 'dx: E11.9, follow up',
+        actorUserId: 'u_viewer',
+      }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect($transaction).not.toHaveBeenCalled();
+    expect(b.events).toHaveLength(0);
+  });
+
+  it('a member who may not edit the contact gets 403, not 422, and no REFUSED event', async () => {
+    const { service, b, $transaction } = crmOn();
+    vi.spyOn(service, 'assertCanEditContact').mockRejectedValue(
+      new ForbiddenException('You do not have permission to edit contacts'),
+    );
+    await expect(
+      service.updateContact({
+        businessId: 'biz_1',
+        contactId: 'ct_1',
+        notesInternal: 'dx: E11.9, follow up',
+        actorUserId: 'u_viewer',
+      }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect($transaction).not.toHaveBeenCalled();
+    expect(b.events).toHaveLength(0);
+  });
+
+  it('a member who may create still has the clinical contact refused with one event', async () => {
+    const { service, b, $transaction } = crmOn();
+    vi.spyOn(service, 'assertCanCreateContacts').mockResolvedValue({
+      isOwner: false,
+      isSuperAdmin: false,
+      editScope: 'any',
+    } as never);
+    await expect422(
+      service.createContact({
+        businessId: 'biz_1',
+        firstName: 'Ada',
+        notesInternal: 'dx: E11.9, follow up',
+        actorUserId: 'u_staff',
+      }),
+    );
+    expect($transaction).not.toHaveBeenCalled();
+    expect(b.events).toHaveLength(1);
+    expect(b.events[0]).toMatchObject({ surface: 'crm.contact.create', actorKind: 'member', actorUserId: 'u_staff' });
   });
 });
 

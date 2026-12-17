@@ -349,6 +349,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   private reminderInterval: ReturnType<typeof setInterval> | null = null;
   private emailWarnedBusinesses = new Set<string>();
   private warnedZones = new Set<string>();
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -370,8 +371,6 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   ) {
     this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
   }
-
-  private readonly nonPhiBoundary: NonPhiBoundaryService;
 
   onModuleInit() {
     if (schedulersDisabled()) {
@@ -1094,7 +1093,14 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   }
 
   async updateBookingNotes(businessId: string, bookingId: string, notes: string) {
-    // E1: booking notes describe a person's visit; refused before anything is written.
+    const booking = await this.prisma.client.booking.findFirst({
+      where: { id: bookingId, businessId, deletedAt: null },
+    });
+    if (!booking) {
+      throw new BadRequestException('Booking not found');
+    }
+    // E1: booking notes describe a person's visit; refused before anything is written. Run
+    // after the existence check so a refusal is only ever recorded against a real booking.
     if (notes) {
       await this.nonPhiBoundary.enforce({
         businessId,
@@ -1102,12 +1108,6 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
         payload: { notes },
         entity: { type: 'booking', id: bookingId },
       });
-    }
-    const booking = await this.prisma.client.booking.findFirst({
-      where: { id: bookingId, businessId, deletedAt: null },
-    });
-    if (!booking) {
-      throw new BadRequestException('Booking not found');
     }
     return this.prisma.client.booking.update({
       where: { id: bookingId },

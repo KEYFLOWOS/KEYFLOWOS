@@ -99,6 +99,15 @@ describe('E1 commerce.invoice.update', () => {
     expect(events[0]).toMatchObject({ surface: 'commerce.invoice.update', entityId: 'inv_1', violationPaths: ['notes'] });
   });
 
+  it('records the HTTP actor (the actorId argument) as the refused member', async () => {
+    const { svc, events } = commerceOn('NON_PHI_PRACTICE');
+    await expect(
+      svc.updateInvoice({ invoiceId: 'inv_1', businessId: 'biz_1', notes: 'Chief Complaint: tinnitus' }, 'u_http'),
+    ).rejects.toBeInstanceOf(UnprocessableEntityException);
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ actorKind: 'member', actorUserId: 'u_http' });
+  });
+
   it('an edit that changes neither notes nor lines is never refused by the boundary', async () => {
     const { svc, events } = commerceOn('NON_PHI_PRACTICE');
     const outcome = await svc.updateInvoice({ invoiceId: 'inv_1', businessId: 'biz_1', dueDate: '2027-02-01' }).then(
