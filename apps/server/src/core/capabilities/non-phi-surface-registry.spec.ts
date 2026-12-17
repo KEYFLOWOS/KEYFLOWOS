@@ -77,6 +77,12 @@ describe('E1 AC1 / T2 — NON_PHI_SURFACES and enforce() call sites agree', () =
   const sites = callSitesById();
   const registry = new Set(NON_PHI_SURFACES.map((s) => s.id));
 
+  it('the reader saw its input: server source files, registry ids and enforce() call sites', () => {
+    expect(sourceFiles(SRC).length).toBeGreaterThan(500);
+    expect(registry.size).toBeGreaterThan(10);
+    expect([...sites.values()].flat().length).toBeGreaterThanOrEqual(registry.size);
+  });
+
   it('every registry id has at least one enforce() call site', () => {
     const missing = [...registry].filter((id) => !sites.has(id));
     expect(missing, `registry ids with no enforce({ surface }) call site: ${missing.join(', ')}`).toEqual([]);

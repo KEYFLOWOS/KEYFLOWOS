@@ -364,7 +364,8 @@ export class NonPhiBoundaryService {
       actorKind,
       actorUserId: actorKind === 'member' || actorKind === 'key_ai' ? userId : null,
       kinds,
-      paths: violations.map((v) => v.path),
+      // One entry per refused location: two kinds found in one field record that field once.
+      paths: [...new Set(violations.map((v) => v.path))],
       requestId: input.requestId ?? null,
     });
     // Kinds and counts only: no matched text, value or caller key reaches the log.
