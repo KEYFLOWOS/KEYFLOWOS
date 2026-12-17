@@ -1,3 +1,5 @@
+> **HISTORICAL ARCHIVE (Legacy Checklist):** This manual checklist has been superseded by automated CI gates, `e2e-live.yml`, `scripts/deploy/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md`, and the canonical status trackers in [`architecture/CANONICAL-STATE.md`](../architecture/CANONICAL-STATE.md) and [`docs/reconstruction/handoff/V1-STATUS.md`](reconstruction/handoff/V1-STATUS.md). Do **not** treat its unticked boxes as live backlog.
+
 # KEYFlowOS Production Readiness Checklist
 
 Use this checklist before shipping KEYFlowOS to real users.

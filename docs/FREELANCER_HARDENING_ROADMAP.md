@@ -1,3 +1,5 @@
+> **HISTORICAL ARCHIVE (Superseded Plan):** This roadmap is an older pre-reconstruction checklist retained for reference only. Do **not** treat its unticked boxes as active backlog — see [`architecture/CANONICAL-STATE.md`](../architecture/CANONICAL-STATE.md) and [`docs/reconstruction/handoff/V1-STATUS.md`](reconstruction/handoff/V1-STATUS.md) for the live canonical status.
+
 # Freelancer Hardening Roadmap
 ## Objective: Upgrade all MODERATE features to STRONG
 ## Target Segment: Freelancers, Consultants, Solo Agencies
