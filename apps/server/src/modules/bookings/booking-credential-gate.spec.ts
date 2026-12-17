@@ -67,11 +67,11 @@ function harness(
         calls.push('tx:check');
         return null;
       }),
-      create: vi.fn(async ({ data }: any) => {
+      create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
         calls.push('tx:create');
         return { id: 'bk_new', createdAt: new Date(), contact: null, ...data };
       }),
-      update: vi.fn(async ({ data }: any) => {
+      update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
         calls.push('tx:update');
         return { ...existing, ...data, contact: null, service: null, staff: null };
       }),
@@ -109,16 +109,16 @@ function harness(
         ),
       },
       booking: {
-        findFirst: vi.fn(async ({ where }: any) => {
+        findFirst: vi.fn(async ({ where }: { where: { id?: unknown } }) => {
           if (typeof where.id === 'string') return existing;
           calls.push('check');
           return null;
         }),
-        findUnique: vi.fn(async ({ where }: any) => (where.id === existing.id ? existing : null)),
+        findUnique: vi.fn(async ({ where }: { where: { id?: unknown } }) => (where.id === existing.id ? existing : null)),
         create: vi.fn(async () => {
           throw new Error('a booking write outside the claim');
         }),
-        update: vi.fn(async ({ data }: any) => {
+        update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
           if (opts.outsideUpdateWrites) {
             calls.push('update');
             return { ...existing, ...data, contact: null, service: null, staff: null };
@@ -132,15 +132,15 @@ function harness(
   };
   const events = { emit: vi.fn() };
   const service = new BookingsService(
-    prisma as any,
-    events as any,
-    { findOrCreateContact: vi.fn(async () => ({ id: 'contact_1' })), logContactEvent: vi.fn() } as any,
-    { computeServiceDeposit: vi.fn(() => 0), createInvoiceForService: vi.fn() } as any,
-    { record: vi.fn() } as any,
-    {} as any,
-    {} as any,
-    { logStorefrontEvent: vi.fn(), backstitchVisitor: vi.fn() } as any,
-    {} as any,
+    prisma as never,
+    events as never,
+    { findOrCreateContact: vi.fn(async () => ({ id: 'contact_1' })), logContactEvent: vi.fn() } as never,
+    { computeServiceDeposit: vi.fn(() => 0), createInvoiceForService: vi.fn() } as never,
+    { record: vi.fn() } as never,
+    {} as never,
+    {} as never,
+    { logStorefrontEvent: vi.fn(), backstitchVisitor: vi.fn() } as never,
+    {} as never,
   );
   return { service, calls, prisma, tx, events };
 }
@@ -299,7 +299,7 @@ describe('ATLAS-E3 AC5: a service with no required credentials behaves exactly a
 
   it('a service row without the column (an older read) is treated as no requirement', async () => {
     const h = harness({ credentials: [] });
-    h.prisma.client.service.findFirst.mockImplementation(async () => ({ bufferMins: null, leadTimeMins: null }) as any);
+    h.prisma.client.service.findFirst.mockImplementation(async () => ({ bufferMins: null, leadTimeMins: null }) as never);
     await expect(create(h)).resolves.toMatchObject({ id: 'bk_new' });
     expect(h.prisma.client.staffCredential.findMany).not.toHaveBeenCalled();
   });

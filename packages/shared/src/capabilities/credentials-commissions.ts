@@ -414,7 +414,9 @@ export function computeCommissionSplit(input: CommissionSplitInput): CommissionS
   const prior = assertMinor('priorPeriodNetMinor', input.priorPeriodNetMinor ?? 0);
   const tiers = input.tiers && input.tiers.length > 0 ? input.tiers : null;
   if (tiers) validateCommissionTiers(tiers);
-  const flatBps = tiers ? 0 : assertBps('flatRateBps', input.flatRateBps ?? 0);
+  // A flat rate is checked even when tiers decide the split, so a bad value is never stored quietly.
+  const flatIn = assertBps('flatRateBps', input.flatRateBps ?? 0);
+  const flatBps = tiers ? 0 : flatIn;
 
   const deduction = Math.min(gross, deductionIn);
   const commissionable = gross - deduction;

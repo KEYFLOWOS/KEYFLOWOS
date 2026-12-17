@@ -145,6 +145,7 @@ describe('E3 engine: commission split (EC5-EC7)', () => {
       { grossAmountMinor: 10_000, flatRateBps: -5_000 },
       { grossAmountMinor: 10_000, flatRateBps: 45.5 },
       { grossAmountMinor: 10_000, tiers: [{ fromMinor: 0, rateBps: 15_000 }] },
+      { grossAmountMinor: 10_000, flatRateBps: 15_000, tiers: [{ fromMinor: 0, rateBps: 4_500 }] },
       { grossAmountMinor: 10_000, tiers: [{ fromMinor: 0, rateBps: -5_000 }] },
       { grossAmountMinor: 10_000, tiers: [{ fromMinor: 500, rateBps: 100 }, { fromMinor: 0, rateBps: 100 }] },
       { grossAmountMinor: 10_000, tiers: [{ fromMinor: 0, rateBps: 100 }, { fromMinor: 0, rateBps: 200 }] },

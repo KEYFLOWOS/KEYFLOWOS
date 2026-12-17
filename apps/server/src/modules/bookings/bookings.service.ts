@@ -12,8 +12,6 @@ import {
 import {
   WORK_OBLIGATION_RAISED,
   WORK_OBLIGATION_SETTLED,
-  evaluateStaffCredentials,
-  normalizeCapabilityCode,
   type ObligationRaisedPayload,
   type ObligationSettledPayload,
 } from '@keyflow/shared';
@@ -30,6 +28,7 @@ import { TransactionalEmailService } from '../notifications/transactional-email.
 import { PublicEventsService } from '../public-events/public-events.service';
 import { TimelineService } from '../timeline/timeline.service';
 import { BookingWaitlistService } from './booking-waitlist.service';
+import { assertBookingStaffCredentialed } from './booking-credential-gate';
 import {
   assertBookingReschedulable,
   assertBookingStatusTransition,
@@ -135,8 +134,7 @@ type SlotParams = {
   requiredCredentialCodes: readonly string[];
 };
 
-/** ATLAS-E3: the 409 code a booking gets when its staff member lacks a required credential. */
-export const CREDENTIAL_REQUIRED = 'CREDENTIAL_REQUIRED';
+export { CREDENTIAL_REQUIRED } from './booking-credential-gate';
 
 const RELEASABLE_INVOICE_STATUSES: ReadonlySet<string> = new Set(['DRAFT', 'VOID']);
 const BLOCKING_PAYMENT_STATUSES: ReadonlySet<string> = new Set(['SUCCESSFUL', 'COMPLETED', 'PAID', 'PENDING']);
@@ -1424,54 +1422,23 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     params: SlotParams,
     db: Pick<PrismaTx, 'staffCredential'>,
   ): Promise<void> {
-    const required = [
-      ...new Set((params.requiredCredentialCodes ?? []).map(normalizeCapabilityCode).filter((c) => c.length > 0)),
-    ];
-    if (required.length === 0) return;
-    if (!params.staffId) {
-      throw new ConflictException({
-        statusCode: 409,
-        code: CREDENTIAL_REQUIRED,
-        message: 'This service must be booked with a staff member who holds its required credentials. Please choose a staff member.',
-        blockingCodes: required,
-      });
-    }
-    const rows = await db.staffCredential.findMany({
-      where: {
+    await assertBookingStaffCredentialed(
+      db,
+      {
         businessId: params.businessId,
-        staffMemberId: params.staffId,
-        code: { in: required },
-        deletedAt: null,
-        revokedAt: null,
+        staffId: params.staffId,
+        start: params.start,
+        requiredCredentialCodes: params.requiredCredentialCodes,
       },
-      select: { code: true, expiresOn: true, verifiedAt: true },
-    });
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: params.businessId },
-      select: { timezone: true },
-    });
-    const staffId = params.staffId;
-    const gate = evaluateStaffCredentials(
-      staffId,
-      rows.map((r) => ({
-        staffId,
-        credentialCode: r.code,
-        expiresAt: r.expiresOn,
-        verified: r.verifiedAt !== null,
-      })),
-      required,
-      params.start,
-      30,
-      this.businessZone(business?.timezone),
+      async () => {
+        const business = await this.prisma.client.business.findUnique({
+          where: { id: params.businessId },
+          select: { timezone: true },
+        });
+        // The zone business hours are read in (an unknown one is reported once, then the server's).
+        return this.businessZone(business?.timezone);
+      },
     );
-    if (!gate.eligible) {
-      throw new ConflictException({
-        statusCode: 409,
-        code: CREDENTIAL_REQUIRED,
-        message: 'The selected staff member does not hold a valid credential this service requires.',
-        blockingCodes: gate.blockingCodes,
-      });
-    }
   }
 
   /**

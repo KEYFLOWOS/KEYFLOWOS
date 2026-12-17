@@ -332,7 +332,12 @@ export class CalendarProjectionService {
     const where = { id: bookingId, businessId, deletedAt: null };
     const target = await this.prisma.client.booking.findFirst({
       where,
-      select: { serviceId: true, staffId: true, service: { select: { bufferMins: true } } },
+      select: {
+        serviceId: true,
+        staffId: true,
+        service: { select: { bufferMins: true, requiredQualificationCodes: true } },
+        business: { select: { timezone: true } },
+      },
     });
     if (!target) return; // the update below would match nothing either
     const resource = { businessId, serviceId: target.serviceId, staffId: target.staffId };
@@ -360,6 +365,9 @@ export class CalendarProjectionService {
           end,
           bufferMins: target.service?.bufferMins,
           excludeBookingId: bookingId,
+          // ATLAS-E3: a move or reinstatement is gated on the staff member's credentials too.
+          requiredCredentialCodes: target.service?.requiredQualificationCodes,
+          timeZone: target.business?.timezone,
         });
       }
       await tx.booking.updateMany({ where, data });
