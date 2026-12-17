@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E3-CREDENTIALS-COMMISSIONS
 source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
-source_head: 4a27b0dc7e07970d04fee7a10ba0abb916c1a74c
+source_head: 2b4522f5914c7752e300584c464af90db5f203da
 implementation_branch: impl/atlas-e3-credentials-commissions
 pr_number: 706
 state: RETURNED
