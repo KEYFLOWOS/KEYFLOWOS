@@ -158,4 +158,24 @@ describe('B08: GBP Reputation Ops, Bounded Short-Video Render Bridge & Research 
     expect(research.businessId).toBe('biz_tenant_1');
     expect(research.proposals.length).toBe(3);
   });
+
+  it('fetchGbpLocationReviews rejects SSRF/path-traversal resource strings fail-closed with 0 network calls', async () => {
+    const spyFetch = vi.fn() as unknown as typeof fetch;
+    for (const [accountResource, locationResource] of [
+      ['accounts/../../evil.example', 'locations/456'],
+      ['accounts/123@evil.example', 'locations/456'],
+      ['accounts/123', 'locations/456?redirect=https://evil.example'],
+      ['https://evil.example/accounts/123', 'locations/456'],
+    ] as const) {
+      const res = await fetchGbpLocationReviews({
+        accessToken: 'tok_live',
+        accountResource,
+        locationResource,
+        fetchImpl: spyFetch,
+      });
+      expect(res.success).toBe(false);
+      expect(res.error).toContain('GBP_INVALID_RESOURCE');
+    }
+    expect(spyFetch).not.toHaveBeenCalled();
+  });
 });

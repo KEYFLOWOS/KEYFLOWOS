@@ -7,6 +7,7 @@ import {
   IsObject,
   IsOptional,
   IsString,
+  Matches,
   Max,
   MaxLength,
   Min,
@@ -24,12 +25,14 @@ export class FetchGbpReviewsDto {
 
   @IsOptional()
   @IsString()
-  @MaxLength(256)
+  @MaxLength(128)
+  @Matches(/^accounts\/[A-Za-z0-9_-]{1,64}$/)
   accountResource?: string;
 
   @IsOptional()
   @IsString()
-  @MaxLength(256)
+  @MaxLength(128)
+  @Matches(/^locations\/[A-Za-z0-9_-]{1,64}$/)
   locationResource?: string;
 }
 
