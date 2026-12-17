@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L243",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "cfe21fa6bf4789df4750b3c48dd953c04949d9be5941dde7b7eb4f15f909531e"
+ },
+ "result": "PASS",
+ "checked": "Delta of followups-r2.json against followups.json (5165d7e4...) by script: only checkedAgainst, batch, authorSession and revision changed, all listed. The restated count (923 objects whose id, draftId, amends or fuId key starts with FU-, 921 by id alone, the two others being the FU-ATLAS-FARM-PRODUCTION-RECORD references in lean-L122/followups.json and followups-r2.json, 214 distinct ids) reproduces by my own count (921 by id; fuidx.json holds 923 with those two). Amendment and rows list unchanged and already verified in the r1 review.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold on the count cleared.",
+   "fix": "None."
+  }
+ ]
+}

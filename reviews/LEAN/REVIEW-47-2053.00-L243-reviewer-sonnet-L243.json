@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L243",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2053.00-L243.json",
+  "sha256": "df6394bd09185d1817ca9ef440e6133a06db6a3ea940d221b758dea758ff48ed"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5165d7e43c657671f0e929303f295aad6f30a896cbbfcedd3029d237ca848bfd"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json verified first (all match). lean_check with the pinned O*NET folder printed LEAN_OK and lane_check printed LANE_OK. O*NET by script: all 26 tasks of 47-2053.00 (18 Core, 8 Supplemental) with exact statement text, task type, IM importance and both row numbers (task_statements.csv:13826-13851, task_ratings.csv 121178-121411, 234 rows), the order rule, all 26 'above N' ranks, 8 software rows (28770-28777; Hot Technology Y on 3, In Demand 0), description occupation_data.csv:722 and relevance.csv:722. Product: every one of the 88 path:line cites resolved with git show on b12c90e06f (no checkout), and I read the cited lines for bookings, quotes, invoices, Gmail send, expenses, bills, stock add/adjust/transfer/import, calendar create, nav-config, plans.ts warehouses, team presets, module-vocabulary, approval types and filing levels, policy-engine tiers, quote-accepted lock, the flow bridge and the booking.* and quote.* emitters. All 26 rows missing is right under the rating rule and matches the cement mason (47-2051.00 L176c1) and tile setter precedents; no core duty is a record or schedule duty. Term search reproduced exactly (3,314 files; terrazzo, grout, mortar, marble, cement, screed all 0; concrete 32 lines in 25 files, the one non-adjective use is industry-templates.ts:198). All 'Lnnn row n (occ, status, ledger)' labels (1,227 across both dossiers) were matched to the 485 certified payloads by script with 0 status differences; every sibling count in all 26 siblingCheck entries (matches, same status, differing, listed, not comparable) reproduced by re-running the stated patterns. 26 absolute-word sentences (no, only, none, cannot, nothing) were read against the code. roleAccess, approvals (nine types and levels, 20 percent Tier 2, refund 500 Tier 3), ownedEvents (booking., quote. both emitted and bridged; calendar_event. correctly not claimed) and the UNVERIFIED ttNote and licensing (no law, board or standard named) are honest. Document generator is not used by any role. The five follow-up drafts it references (L061 SITE-DIARY, L046 PRODUCTION-ORDER, L004 RECIPE-STOCK, L110 and L138 ESTIMATE-BUILDUP) exist in the named files.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 9845 says making blocks adds no stock 'since stock is added by a member with Add Stock Record or the stock import'. That reads as the complete list of ways stock is added, but a stock adjustment also adds stock (a positive quantityChange with a reason such as Initial Stock Count or Customer Return, marketplace.controller.ts:531-542; marketplace.service.ts:3037-3065 writes it). The conclusion (making a block adds no stock by itself) is true.",
+   "fix": "Say 'stock is added by Add Stock Record, the stock import or a positive adjustment' or 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "The journey books each worker as a staff member; the Free plan allows 1 staff member (plans.ts:343) and Flow 5 (plans.ts:397). The dossier cites the Free plan stock-location limit but not the staff limit, which bites a crew of several workers.",
+   "fix": "Add the staff-member limit beside the booking context on row 9825 or in the journey step."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json states the count '923 JSON objects whose id starts with FU-', which does not reproduce as labelled (921 by id; 923 only when the draftId, amends and fuId keys are also counted). It is held in the LEAN-29-1141.02-L243 review because that file carries the amendment; it does not change this dossier's result.",
+   "fix": "See the 29-1141.02 review."
+  },
+  {
+   "severity": "note",
+   "text": "All 26 follow-up gap claims are held as stated: physical or on-site acts with no record of their own, or L061, L046, L004, L110 with L138 drafts that exist. No new follow-up row is needed. The batch's 'No new follow-up row' is right for this occupation.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "none drafted; none needed for 47-2053.00",
+  "amendment": "not applicable to this dossier; see the 29-1141.02 review"
+ }
+}

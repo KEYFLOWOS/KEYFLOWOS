@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L243",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2053.00-L243r2.json",
+  "sha256": "a43d7f2650c7263c6f90054588e9ede11955a7211a7fb7435fc9b9bc91e3e8db"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cfe21fa6bf4789df4750b3c48dd953c04949d9be5941dde7b7eb4f15f909531e"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 against r1 (df6394bd...) by flattened-path script diff: the only content change is productGaps 9845 (stock sentence), plus batch, authorSession, revision, notes.priorReview and timing.r2Utc, all listed in revision.changes; nothing else changed. lean_check LEAN_OK, lane_check LANE_OK, all 89 cites resolve on the pin. Row 9845 now says stock is added including by Add Stock Record, the stock import and a positive stock adjustment with a reason (marketplace.controller.ts:531-542; marketplace.service.ts:3037-3044, read: adjustInventory adds quantityChange); true and no longer exhaustive. All 26 rows still missing.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Change correct. The Free-plan staff-limit minor was left unchanged by the author; it states no false claim and stays a minor.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "none needed"
+ }
+}

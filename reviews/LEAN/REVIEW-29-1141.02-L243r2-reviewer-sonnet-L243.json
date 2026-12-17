@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L243",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1141.02-L243r2.json",
+  "sha256": "2391c2f578be703185f17bf637e0a246d54d96ed4050308b38654acccb3f2bf5"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cfe21fa6bf4789df4750b3c48dd953c04949d9be5941dde7b7eb4f15f909531e"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 against r1 (86d46570...) by flattened-path script diff with character-level opcodes: every changed path is covered by a line of revision.changes (17314, productGapsNote, 17320, 17316, journey[0], [2], [3], records[2], [4], and the batch, authorSession, revision, notes.holdReview, timing.r2Utc and the followups-r2 reference on row 17320 listed in the last change); no other path changed. lean_check LEAN_OK and lane_check LANE_OK on r2; all 177 cites resolve on the pin; the new cites (transactional-email.service.ts:437, 465 and marketplace.service.ts:3037-3044) read and right; sibling labels still match the certified payloads. Status counts unchanged: 4 partial (17320, 17316, 17315, 17314), 20 missing.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 17314 stays partial and no longer rests on HB-MED-LIVE-DECISION: the text now says the rating rests on what the named pages do today (staff member, weekly availability, booking with location), names the ruling as an open scope question bounding the whole dossier (scopeStatement), as L173c1 does, and productGapsNote says the rating does not rest on it. Under the rating rule the directing half (setting who visits which home and when) is a schedule a reachable page keeps in part; the care half stays missing. Consistent with L173c1 18014, L123c1 18404, L234r2 22185. Hold cleared.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Minors fixed and correct: neutral email subject and task title under OQ-ALB-01 (17320, journey, records), Do Not Contact added to the review-email step (verified in code), protocol carries no clinical guidance (17316, journey, records).",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "none",
+  "amendment": "FU-ATLAS-PUBLIC-BODY-SCOPE amendment unchanged and still needed; count now restated correctly (see the followups-r2 review)"
+ }
+}

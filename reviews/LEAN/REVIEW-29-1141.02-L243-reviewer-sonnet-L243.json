@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L243",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1141.02-L243.json",
+  "sha256": "86d46570270c7eb52cddf9da3618f9a4b877fcb14110a8f4525d7f93ba1919dc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5165d7e43c657671f0e929303f295aad6f30a896cbbfcedd3029d237ca848bfd"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both payloads and followups.json verified first (all match). lean_check with the pinned O*NET folder printed LEAN_OK and lane_check LANE_OK. O*NET by script: all 24 tasks of 29-1141.02 (20 Core, 4 Supplemental) with exact text, type, IM importance and both row numbers (task_statements.csv:8772-8795, task_ratings.csv 76862-77077, 216 rows), order, all 24 'above N' ranks, the 31 software rows (22770-22800; 21 Medical software, 7 Hot Technology, 2 In Demand, every element count in toolsNote), the 6 chosen rows, description occupation_data.csv:439, relevance.csv:439. Product: all 175 path:line cites resolved on b12c90e06f; I read the lines behind bookings, staff, contacts, referral email (Gmail send, compose modal one email per recipient, DTO to, subject, htmlBody), contact tasks, relationship types, document generator door (profile Outputs tab, documents-tab, document-taxonomy sop, operations write at documents.controller.ts:21, nav-config settings), document status control and the new approver record (documents.service.ts:491-497, 514-524 and DocumentVersion.approvedBy and approvedAt, verified: approving without an authenticated actor is refused and the approver and time are stored on the current version), stock add, badges and the six adjustment reasons, plans.ts staff 1 and 5, calendar event drawer, review-solicitation (booking.completed with an email, 3 days, type-off check at transactional-email.service.ts:423), healthcare-privacy consent route with 0 web callers (searched), Events, portal and KEY inbox as deferred in v1-modules.ts. Term searches reproduced exactly (3,314 files; psychiatr 1 line, psychotherap 0, mental 19 lines in 5 files with the 18 plus 1 split, prescri 18 lines in 5 files). D-395, D-396 (1), D-381, OQ-A2-02, -03, -07, OQ-ALB-01, HB-MED-LIVE-DECISION (todo), MD-* and S3-* planned items all quoted accurately with status todo. 1,227 sibling labels matched to certified payloads with 0 status differences; every siblingCheck count for the 24 rows reproduced by re-running the stated patterns. The four partials were tested against the rating rule and precedents: 17320 (consistent with 22+ certified referral rows, partial in L234r2 22178, L123c1 18387, L116c1 1602; the missing L075c1 7777 and L058r2 1818 differ on clinical reason), 17316 (matches L173c1 18008, 18005, 20415 and L123c1 18403 writing the practice's own protocol), 17315 (matches L098c1 18550, L101c1 18703, L133c1 19230 stock), 17314 (see hold). The 20 missing rows are clinical acts, by ruling, attending or conferring, teaching or planning, as in the L173c1, L123c1, L135c1 and L234r2 precedents; no clinical datum, diagnosis or mental-health detail is entered in any KEYFLOW field named. About 40 absolute-word sentences were read against the code. roleAccess is honest: the owner holds operations write and settings read for the generator, the clinician has operations read and does not use it, the administrator (Front desk) has none; ownedEvents lists only booking. (emitted at bookings.service.ts:720, 1945 and bridged); no health law, board or licence is named and the ttNote and licensing stay UNVERIFIED. Amendment checked: base FU-ATLAS-PUBLIC-BODY-SCOPE is a row of lean-L033/followups.json; I searched every FU- object in lean-L0*, lean-L1* and drive LEAN-L172 to L242 follow-up files and all 638 WORK-LEDGER rows at the pin for terrazzo, psychiatr, mental health, community mental, crisis response, psychotherap: 0 hits, and read the L142, L167 and L236 amendments, which do not cover community mental health or crisis services.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 17314 (Direct or provide home health services) is rated partial, but its own text says 'Whether a strict-tier business may hold even non-clinical home-visit records of real clients before the health-data gate is the open ruling HB-MED-LIVE-DECISION (PROGRAMME-PLAN-001.json:16343, todo), so the directing half holds only once that is ruled', and productGapsNote repeats 'holding only once HB-MED-LIVE-DECISION is ruled'. A partial that is said to hold only once an open ruling is made rests on an unruled question. HB-MED-LIVE-DECISION is todo at the pin (verified). The certified L173c1 row 18014 and L123c1 row 18404 rated the same directing half partial without making the rating depend on it (the question sits in L173c1's scopeStatement as a bound on the whole dossier). What a v1 page does (staff member, availability, booking with location) is true, so the status can stand once the dependency is removed.",
+   "fix": "Either keep partial and reword row 17314 and productGapsNote so the rating rests only on what the pages do, naming HB-MED-LIVE-DECISION as the open scope question for any real-client home visit (as L173c1 does), with no 'holds only once ruled'; or rate 17314 missing until it is ruled and change the expected counts to 3 partial and 21 missing."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json 'checkedAgainst' says the follow-up files were 'indexed by script (fuidx.py) into the 923 JSON objects whose id starts with FU-'. By id alone the count is 921 (273 files of lean-L001 to L171 give 774; 71 certified drive files L172 to L242 give 147; I counted dict objects with id starting FU- and also the raw '\"id\": \"FU-' matches, both 921). The author's script reaches 923 only because it also counts objects whose draftId, amends or fuId key starts with FU- (the two FU-ATLAS-FARM-PRODUCTION-RECORD references in lean-L122/followups.json and followups-r2.json). The 214 distinct ids do reproduce. A count must reproduce as labelled.",
+   "fix": "Write '923 JSON objects whose id, draftId, amends or fuId starts with FU- (921 by id alone), 214 distinct ids', or give 921."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17320 (and the journey and the Referral record) have the nurse send a covering email and set a follow-up task on the client's contact 'with no clinical content'. An email to a psychiatrist, or a task titled after the referral, itself shows that the client is in mental-health care, which is the mental-health detail OQ-ALB-01 is about for anything that leaves the business. The dossier says sessions are named neutrally but not the task title or email subject.",
+   "fix": "Add that the follow-up task title and the email subject are neutral (for example 'follow-up call'), and that whether a referral may be named at all is part of OQ-ALB-01."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 3 says a completed booking with a contact email schedules a review-request email 'unless that type is off'; it omits that a contact marked Do Not Contact also stops the email (transactional-email.service.ts:437-465). The statement is true as far as it goes.",
+   "fix": "Add 'or the contact is marked Do Not Contact'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17316: a protocol for mental health problems typed into the document generator can carry clinical guidance (drug choices, doses) even with no patient named. The row says 'naming no patient' but not that the text holds no clinical content; D-395 keeps clinical records and medications out.",
+   "fix": "Say the protocol holds practice procedure and no clinical guidance for named people, or that the content bound is OQ-A2-03 and D-395 as applied by author judgement."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. Amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (public community mental health and crisis services): NEEDED (not held by the L142 health education amendment, the L167 point (d) public hospital wards, staff and records, or the L236 disaster and emergency management amendment; 0 hits for community mental, crisis response or psychiatric in any FU object or WORK-LEDGER row) and its base exists (lean-L033/followups.json, row id FU-ATLAS-PUBLIC-BODY-SCOPE); its task and importance citations (17317 3.29 at task_statements.csv:8791, 17331 4.91, 17334 4.87, 17335 4.41, occupation_data.csv:439) are right. No new row: correct for 29-1141.02; every named gap is held by D-395 and D-396 (1), by the clinical-act rule, or by a draft or planned item that exists (L004 SHIFT-ROTA and STAFF-FILE, L013 MEETING-SCHEDULE, L078 PROGRAMME-PARTICIPATION, L104 JOINT-SESSION, and the PROGRAMME-PLAN items, all todo at the pin). The only follow-up defect is the count above.",
+   "fix": "None beyond the count."
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "none drafted; none needed",
+  "amendment": "FU-ATLAS-PUBLIC-BODY-SCOPE (community mental health and crisis services): needed, base in lean-L033/followups.json, content correct; followups.json held only for the 923 count that does not reproduce as labelled (921 by id)"
+ }
+}
