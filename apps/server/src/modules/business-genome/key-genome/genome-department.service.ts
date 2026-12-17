@@ -87,38 +87,81 @@ function definitionToInput(
   };
 }
 
+function isUniqueConstraintError(err: unknown): boolean {
+  return (err as { code?: string } | null)?.code === 'P2002';
+}
+
 @Injectable()
 export class GenomeDepartmentService {
   constructor(private readonly prisma: PrismaService) {}
+
+  private async upsertRow(
+    businessId: string,
+    code: string,
+    updateData: Prisma.GenomeDepartmentUpdateInput,
+    createData: Prisma.GenomeDepartmentCreateInput,
+  ): Promise<Parameters<typeof toDomain>[0]> {
+    const repo = this.prisma.client.genomeDepartment;
+    if (typeof repo.upsert === 'function') {
+      try {
+        return await repo.upsert({
+          where: { businessId_code: { businessId, code } },
+          update: updateData,
+          create: createData,
+        });
+      } catch (err) {
+        if (!isUniqueConstraintError(err)) throw err;
+        return await repo.update({
+          where: { businessId_code: { businessId, code } },
+          data: updateData,
+        });
+      }
+    }
+
+    const existing = await repo.findUnique({
+      where: { businessId_code: { businessId, code } },
+    });
+    if (existing) {
+      return await repo.update({
+        where: { id: existing.id },
+        data: updateData,
+      });
+    }
+    try {
+      return await repo.create({ data: createData });
+    } catch (err) {
+      if (!isUniqueConstraintError(err)) throw err;
+      const raced = await repo.findUnique({
+        where: { businessId_code: { businessId, code } },
+      });
+      if (!raced) throw err;
+      return await repo.update({
+        where: { id: raced.id },
+        data: updateData,
+      });
+    }
+  }
 
   async seedDepartments(businessId: string): Promise<GenomeDepartmentData[]> {
     const results: GenomeDepartmentData[] = [];
 
     for (const definition of KEY_GENOME_DEPARTMENTS) {
-      const existing = await this.prisma.client.genomeDepartment.findUnique({
-        where: { businessId_code: { businessId, code: definition.code } },
-      });
-
-      if (existing) {
-        const updated = await this.prisma.client.genomeDepartment.update({
-          where: { id: existing.id },
-          data: {
-            name: definition.name,
-            description: definition.description,
-            primarySections: asJsonValue(definition.primarySections),
-            supportingSections: asJsonValue(definition.supportingSections),
-            impactedModules: asJsonValue(definition.impactedModules),
-            coreCapabilities: asJsonValue(definition.coreCapabilities),
-            autonomySensitive: definition.autonomySensitive,
-          },
-        });
-        results.push(toDomain(updated));
-      } else {
-        const created = await this.prisma.client.genomeDepartment.create({
-          data: definitionToInput(businessId, definition),
-        });
-        results.push(toDomain(created));
-      }
+      const updateData: Prisma.GenomeDepartmentUpdateInput = {
+        name: definition.name,
+        description: definition.description,
+        primarySections: asJsonValue(definition.primarySections),
+        supportingSections: asJsonValue(definition.supportingSections),
+        impactedModules: asJsonValue(definition.impactedModules),
+        coreCapabilities: asJsonValue(definition.coreCapabilities),
+        autonomySensitive: definition.autonomySensitive,
+      };
+      const row = await this.upsertRow(
+        businessId,
+        definition.code,
+        updateData,
+        definitionToInput(businessId, definition),
+      );
+      results.push(toDomain(row));
     }
 
     return results;
@@ -167,10 +210,6 @@ export class GenomeDepartmentService {
     businessId: string,
     data: Partial<GenomeDepartmentData> & { code: string },
   ): Promise<GenomeDepartmentData> {
-    const existing = await this.prisma.client.genomeDepartment.findUnique({
-      where: { businessId_code: { businessId, code: data.code } },
-    });
-
     const updateData: Prisma.GenomeDepartmentUpdateInput = {
       maturityScore: data.maturityScore !== undefined ? clamp(data.maturityScore) : undefined,
       readinessScore: data.readinessScore !== undefined ? clamp(data.readinessScore) : undefined,
@@ -182,6 +221,10 @@ export class GenomeDepartmentService {
         data.recommendedActions !== undefined ? asJsonValue(data.recommendedActions) : undefined,
       lastComputedAt: new Date(),
     };
+
+    const existing = await this.prisma.client.genomeDepartment.findUnique({
+      where: { businessId_code: { businessId, code: data.code } },
+    });
 
     if (existing) {
       const updated = await this.prisma.client.genomeDepartment.update({
@@ -196,29 +239,27 @@ export class GenomeDepartmentService {
       throw new NotFoundException(`Unknown department code: ${data.code}`);
     }
 
-    const created = await this.prisma.client.genomeDepartment.create({
-      data: {
-        business: { connect: { id: businessId } },
-        code: definition.code,
-        name: definition.name,
-        description: definition.description,
-        primarySections: asJsonValue(definition.primarySections),
-        supportingSections: asJsonValue(definition.supportingSections),
-        impactedModules: asJsonValue(definition.impactedModules),
-        coreCapabilities: asJsonValue(definition.coreCapabilities),
-        autonomySensitive: definition.autonomySensitive,
-        maturityScore: clamp(data.maturityScore ?? 0),
-        readinessScore: clamp(data.readinessScore ?? 0),
-        confidenceScore: clamp(data.confidenceScore ?? 0),
-        riskLevel: data.riskLevel ?? 'MEDIUM',
-        automationAllowed: data.automationAllowed ?? false,
-        gapSummary: asJsonValue(data.gapSummary ?? []),
-        recommendedActions: asJsonValue(data.recommendedActions ?? []),
-        lastComputedAt: new Date(),
-      },
+    const row = await this.upsertRow(businessId, data.code, updateData, {
+      business: { connect: { id: businessId } },
+      code: definition.code,
+      name: definition.name,
+      description: definition.description,
+      primarySections: asJsonValue(definition.primarySections),
+      supportingSections: asJsonValue(definition.supportingSections),
+      impactedModules: asJsonValue(definition.impactedModules),
+      coreCapabilities: asJsonValue(definition.coreCapabilities),
+      autonomySensitive: definition.autonomySensitive,
+      maturityScore: clamp(data.maturityScore ?? 0),
+      readinessScore: clamp(data.readinessScore ?? 0),
+      confidenceScore: clamp(data.confidenceScore ?? 0),
+      riskLevel: data.riskLevel ?? 'MEDIUM',
+      automationAllowed: data.automationAllowed ?? false,
+      gapSummary: asJsonValue(data.gapSummary ?? []),
+      recommendedActions: asJsonValue(data.recommendedActions ?? []),
+      lastComputedAt: new Date(),
     });
 
-    return toDomain(created);
+    return toDomain(row);
   }
 
   async summary(businessId: string): Promise<DepartmentGenomeSummary> {
