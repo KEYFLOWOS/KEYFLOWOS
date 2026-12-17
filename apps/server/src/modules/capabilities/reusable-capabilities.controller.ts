@@ -23,7 +23,6 @@ import {
   filterCredentialedWorkers,
   filterIntakeFieldsForComplianceMode,
   getCustomOrderSchema,
-  getIndustryArchetypePack,
   listCustomOrderSchemas,
   listIndustryArchetypePacks,
   scanLotExpiryAlerts,
@@ -41,7 +40,6 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
 import {
-  ActivateArchetypePackDto,
   AllocateLotsFefoDto,
   AssociationStandingDto,
   CalculateCommissionDto,
@@ -130,59 +128,8 @@ export class ReusableCapabilitiesController {
     };
   }
 
-  @Post('archetypes/activate')
-  @RequireModuleScope('settings', 'write')
-  @RateLimit(20, 60_000)
-  async activateArchetype(
-    @Param('businessId') businessId: string,
-    @Body() dto: ActivateArchetypePackDto,
-    @Req() req: { user?: OwnerActor },
-  ) {
-    await this.assertCapabilitiesOwner(businessId, req?.user);
-    const pack = getIndustryArchetypePack(dto.packId);
-    if (!pack) {
-      throw new BadRequestException(`Unknown industry archetype pack: ${dto.packId}`);
-    }
-    // Fail-safe: a pack requiring NON_PHI_PRACTICE cannot be downgraded to STANDARD via activate.
-    const effectiveMode =
-      pack.complianceMode === 'NON_PHI_PRACTICE'
-        ? 'NON_PHI_PRACTICE'
-        : (dto.complianceMode ?? pack.complianceMode);
-
-    const existing = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { complianceData: true },
-    });
-    const prev =
-      existing?.complianceData &&
-      typeof existing.complianceData === 'object' &&
-      !Array.isArray(existing.complianceData)
-        ? (existing.complianceData as Record<string, unknown>)
-        : {};
-
-    const nextComplianceData = {
-      ...prev,
-      archetypePackId: pack.packId,
-      complianceMode: effectiveMode,
-      enabledCapabilities: [...pack.enabledCapabilities],
-      activatedAt: new Date().toISOString(),
-    };
-
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: {
-        archetype: pack.packId,
-        complianceData: nextComplianceData,
-      },
-    });
-
-    return {
-      businessId,
-      activated: true,
-      pack,
-      complianceMode: effectiveMode,
-    };
-  }
+  // ATLAS-E6: POST archetypes/activate (same path) moved to BusinessCapabilityProfileController,
+  // which writes the full capability snapshot under the row lock with its history row.
 
   @Post('non-phi/check')
   @RequireModuleScope('operations', 'read')

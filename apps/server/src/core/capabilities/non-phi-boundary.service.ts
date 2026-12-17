@@ -15,12 +15,11 @@ interface BusinessComplianceLookup {
   };
 }
 
+// ATLAS-E6 (AC11): no pack id here; a NON_PHI pack is resolved from its pack data
+// (getIndustryArchetypePack(...).complianceMode) above this fallback. The 'clinic'
+// keyword follows E1 Q3.
 const NON_PHI_ARCHETYPE_KEYWORDS = new Set<string>([
   'clinic',
-  'medical_distribution',
-  'audiology_practice_non_phi',
-  'clinic_operations_non_phi',
-  'professional_association',
 ]);
 
 /**

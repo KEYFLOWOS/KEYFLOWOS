@@ -7,6 +7,8 @@ import { apiGet, apiPostSimple } from "@/lib/api";
 
 interface ArchetypePackItem {
   packId: string;
+  /** ATLAS-E6: sent back as expectedPackVersion so a pack changed since it was shown is refused (409). */
+  packVersion: number;
   label: string;
   complianceMode: "STANDARD" | "NON_PHI_PRACTICE";
   enabledCapabilities: string[];
@@ -92,7 +94,7 @@ export function IndustryCapabilitiesPanel({ businessId }: { businessId: string |
     };
   }, [businessId, fetchArchetypes]);
 
-  const handleActivate = async (packId: string) => {
+  const handleActivate = async (packId: string, packVersion: number) => {
     if (!businessId) return;
     setActivatingId(packId);
     try {
@@ -100,7 +102,7 @@ export function IndustryCapabilitiesPanel({ businessId }: { businessId: string |
         activated: boolean;
         pack: ArchetypePackItem;
         complianceMode: "STANDARD" | "NON_PHI_PRACTICE";
-      }>(`/businesses/${businessId}/reusable-capabilities/archetypes/activate`, { packId });
+      }>(`/businesses/${businessId}/reusable-capabilities/archetypes/activate`, { packId, expectedPackVersion: packVersion });
       if (res.error) throw new Error(res.error);
       toast.success(`Activated "${res.data?.pack.label ?? packId}" (${res.data?.complianceMode})`);
       await load();
@@ -207,7 +209,7 @@ export function IndustryCapabilitiesPanel({ businessId }: { businessId: string |
                 <button
                   type="button"
                   disabled={active || activatingId === pack.packId}
-                  onClick={() => void handleActivate(pack.packId)}
+                  onClick={() => void handleActivate(pack.packId, pack.packVersion)}
                   className={`w-full inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     active
                       ? "bg-sky-500/15 text-sky-300 border border-sky-500/30 cursor-default"

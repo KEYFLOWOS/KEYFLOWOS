@@ -103,6 +103,10 @@ export interface CapabilityProfile {
   needs: OperationalNeedId[];
 }
 
+function isNonNegativeInt(v: unknown): boolean {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0;
+}
+
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
@@ -240,6 +244,85 @@ export function resolveCapabilityProfile(
     terminology: pack ? { ...pack.terminology } : null,
     needs: needsFor(pack, enabled),
   };
+}
+
+/** The scalar options an owner may set per engine, with their type (E5 r2 packOptions). */
+export const CAPABILITY_OPTION_TYPES: Readonly<Record<ReusableCapabilityId, Readonly<Record<string, 'boolean' | 'int'>>>> =
+  Object.freeze({
+    'CAP-NON-PHI-GUARD': {},
+    'CAP-RECALL-AND-MAINTENANCE-CADENCE': {},
+    'CAP-CREDENTIALS-RESOURCES-COMMISSIONS': {},
+    'CAP-SPLIT-PAYER-AND-DUES': {},
+    'CAP-LOT-EXPIRY-UOM': {
+      enabled: 'boolean',
+      defaultWarningDays: 'int',
+      defaultCriticalDays: 'int',
+      minRemainingShelfLifeDays: 'int',
+      traceLotsToCustomers: 'boolean',
+      invoiceStockOut: 'boolean',
+    },
+  });
+
+/**
+ * The problems of an owner adjustment body (PUT capability-profile/:capabilityId):
+ * known engine, adjustable, known parts with boolean values, known options of
+ * the right type (integers non-negative), and for lots critical <= warning once
+ * merged over `current` options. Empty when acceptable.
+ */
+export function capabilityAdjustmentProblems(
+  capabilityId: string,
+  body: { on?: unknown; parts?: unknown; options?: unknown },
+  current: Record<string, CapabilityOptionValue> = {},
+): string[] {
+  if (!isReusableCapabilityId(capabilityId)) return [`unknown capability ${capabilityId.slice(0, 64)}`];
+  if (NON_ADJUSTABLE_CAPABILITIES.includes(capabilityId)) {
+    return [`${capabilityId} is not adjustable here: the compliance mode has its own endpoint`];
+  }
+  const problems: string[] = [];
+  if (typeof body.on !== 'boolean') problems.push('on must be a boolean');
+  if (body.parts !== undefined) {
+    if (!isPlainObject(body.parts)) problems.push('parts must be an object of booleans');
+    else {
+      for (const [name, value] of Object.entries(body.parts)) {
+        if (!CAPABILITY_PARTS[capabilityId].includes(name)) problems.push(`unknown part ${name.slice(0, 32)}`);
+        else if (typeof value !== 'boolean') problems.push(`part ${name} must be a boolean`);
+      }
+    }
+  }
+  if (body.options !== undefined) {
+    if (!isPlainObject(body.options)) problems.push('options must be an object');
+    else {
+      const types = CAPABILITY_OPTION_TYPES[capabilityId];
+      for (const [name, value] of Object.entries(body.options)) {
+        const type = types[name];
+        if (!type) problems.push(`unknown option ${name.slice(0, 32)}`);
+        else if (type === 'boolean' && typeof value !== 'boolean') problems.push(`option ${name} must be a boolean`);
+        else if (type === 'int' && !isNonNegativeInt(value)) problems.push(`option ${name} must be a non-negative integer`);
+      }
+      if (capabilityId === 'CAP-LOT-EXPIRY-UOM' && problems.length === 0) {
+        const merged = { ...current, ...(body.options as Record<string, CapabilityOptionValue>) };
+        if (
+          typeof merged.defaultCriticalDays === 'number' &&
+          typeof merged.defaultWarningDays === 'number' &&
+          merged.defaultCriticalDays > merged.defaultWarningDays
+        ) {
+          problems.push('defaultCriticalDays must not exceed defaultWarningDays');
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+/**
+ * A stored profile with one more owner adjustment applied (OQ3=B). The stored
+ * snapshot already holds earlier adjustments, so only the new one is applied;
+ * the mode and pack are kept.
+ */
+export function applyAdjustmentToProfile(profile: CapabilityProfile, adjustment: CapabilityAdjustment): CapabilityProfile {
+  const pack = profile.packId ? getIndustryArchetypePack(profile.packId) : null;
+  const enabled = applyCapabilityAdjustments(profile.enabled, [adjustment], pack);
+  return { ...profile, enabled, needs: needsFor(pack, enabled) };
 }
 
 /** isCapabilityOn(profile, id, part?): part is ignored for an engine without parts; an unknown part is off. */
@@ -504,7 +587,6 @@ export interface PackLintProblem {
   detail: string;
 }
 
-const isNonNegativeInt = (v: unknown): boolean => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 const isBps = (v: unknown): boolean => isNonNegativeInt(v) && (v as number) <= 10_000;
 
 function lintCadence(list: readonly unknown[] | undefined, where: string, problems: PackLintProblem[]): void {
