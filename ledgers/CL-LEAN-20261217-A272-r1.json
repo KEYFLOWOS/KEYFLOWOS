@@ -1,0 +1,174 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A272-r1",
+  "ledgerSequence": "A272",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L245-L246",
+  "timestampUtc": "2026-12-17T12:45:33Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L245",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-2031.00",
+    "27-4031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-2031.00",
+      "title": "Dancers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L245",
+      "authorBatch": "L245",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-27-2031.00-L245.json",
+        "sha256": "7235a306d19d24449598fbcfeff132530a7bb78fb907d43306f10541e04efa57",
+        "bytes": 157758,
+        "driveFileId": "1kHZsYhbvTI3kM1K9_eeh055-jUuvWi1R",
+        "receiptFile": "LEAN-27-2031.00-L245-receipt.json",
+        "receiptSha256": "b97c489ab98fd03a64f1eae3ab3a2b13b68bae5fa2596b67b6919c48f910f9da",
+        "receiptDriveFileId": "1vrAjexrOqRBt_EOJftzXPg7dajLAcbQY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L245",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2031.00-L245-reviewer-sonnet-L245.json",
+        "sha256": "3672b57ec96eb8a166390b22696feb5173ec2aa5629c158303744c42e5319f0a",
+        "branchPath": "reviews/LEAN/REVIEW-27-2031.00-L245-reviewer-sonnet-L245.json",
+        "driveFileId": "12cdmKNs76XHcAjstzAmJjzzkGLWrb-ae",
+        "receiptSha256": "ef91340122c9d409fc7e3cc85567dd500b11a5fe61bbb7d0c84439a9d71f3d65",
+        "receiptDriveFileId": "1T6x6m4-oxKieW0bRbzx8JsMoB-f8336v",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 37.5, research/RP-DOSSIER-PURPOSE/relevance.csv:389), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:76, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. No HOLD: reviewer-sonnet-L245 passed the r1 payload in full review on its first reading, so there is no earlier revision, holdReview or priorReview. Rated set: all 14 tasks, 10 Core and 4 Supplemental (task_statements.csv:7865-7878). Gaps (from the r1 dossier, recounted by the recorder by script from productGaps): 0 covered; 0 partial; 14 missing (7686, 7687, 7685, 7690, 7693, 7688, 7689, 7692, 7691, 7694, 21141, 7697, 7695, 7696); the review recounted the same. Rated for a freelance dancer or a small Trinidad and Tobago dance troupe or company engaged for shows, weddings, hotels, festivals, corporate events and stage or video productions, and a dancer working for one, by author judgement (scopeStatement; UNVERIFIED); no performance, employment, copyright or safety law, standard, licence or regulator is named (ttNote). Precedents named by the author (notes.precedentsUsed, statuses counted by script from the certified payloads): the 27-2 minor group, Actors L219 (18 missing), Choreographers L144c1 (rows 11043, 11036 and 11045 partial, 14 missing), Musicians and Singers L079c2 (6 partial, row 22600 missing), Athletes L143c1 (9 missing), Coaches and Scouts L192c1, Talent Directors L091c2, Producers and Directors L177c1, Music Directors and Composers L225r2, Disc Jockeys L029, and Makeup Artists, Theatrical and Performance L050c2 (39-5091.00); where a precedent's certified rating differs, siblingCheck names it with the reason. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:16 UTC); every product cite is path:line on that pin. LC-D62a: no row counts a Settings > Compliance engine: the productGapsNote's reverse check finds the Compliance workbench holds no dance work, so under the rating rule and LC-D62 none makes a row partial. The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L245 and batch 'L245', recorded as found. Not a supersession: 27-2031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer notes: Certified musician rows of the same minor group (L079c2 rows 22574, 22603, 22581, recertified partial in A267) still rate performing and practising partial on the quote, booking and calendar record around the act. This dossier rates its performing, practising and attending rows missing under the rating rule. The dossier names each such sibling with a reason in siblingCheck, so the split is disclosed. The rating is right under the rule, but the corpus is not yet consistent.; Quoted O*NET opening words in the row text and sibling labels end in ' ...'. They are labelled as opening words, so I did not treat them as truncated strings.",
+          "Follow-up verdict: PASS: followups.json has no new row and no amendment. WORK-LEDGER.json at the pin (106 in_flight, 361 follow_ups, 171 owner_queue) holds no row matching danc, choreograph, audition, pointe, camera, ... (accepted at r1; LEAN-L245-followups.json is the r1 followups.json)."
+        ],
+        "fixReview": {
+          "file": "REVIEW-27-2031.00-L245-reviewer-sonnet-L245.json",
+          "result": "PASS",
+          "sha256": "3672b57ec96eb8a166390b22696feb5173ec2aa5629c158303744c42e5319f0a",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L245",
+          "payloadSha256": "7235a306d19d24449598fbcfeff132530a7bb78fb907d43306f10541e04efa57"
+        }
+      }
+    },
+    {
+      "id": "27-4031.00",
+      "title": "Camera Operators, Television, Video, and Film",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L245",
+      "authorBatch": "L245",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-27-4031.00-L245.json",
+        "sha256": "f23ad38cd9fc1443d508541772d8d51bee255dc234587cafbf4339f521d15d69",
+        "bytes": 761586,
+        "driveFileId": "1UStk0jh2viLePo_50KmHfuVF5pQsOgRT",
+        "receiptFile": "LEAN-27-4031.00-L245-receipt.json",
+        "receiptSha256": "f6826c3f669f16030ccbd650337a42c27aa26c970589a721734e7dce534f97ed",
+        "receiptDriveFileId": "1Nzz_7rjLNNRW-De4nzpklqFQ62Gyfe3T"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L245",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-4031.00-L245-reviewer-sonnet-L245.json",
+        "sha256": "24f2ea7b8e51d549e66c305125ff62d7f26c9ab7bd146c9097cbb334b05215de",
+        "branchPath": "reviews/LEAN/REVIEW-27-4031.00-L245-reviewer-sonnet-L245.json",
+        "driveFileId": "1qr89cKvSdnA5kilK2ldpilCKtRtmrwre",
+        "receiptSha256": "9686a44cca8c916cb4a5e34c6282de5f9b26527289af64792d8db03b3b7915f5",
+        "receiptDriveFileId": "1zsdP325Y67_BxadEwFL7x0RJLA0h7erB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 37.5, research/RP-DOSSIER-PURPOSE/relevance.csv:410), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:77, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. No HOLD: reviewer-sonnet-L245 passed the r1 payload in full review on its first reading, so there is no earlier revision, holdReview or priorReview. Rated set: all 21 tasks, 9 Core and 12 Supplemental (task_statements.csv:8264-8284). Gaps (from the r1 dossier, recounted by the recorder by script from productGaps): 0 covered; 0 partial; 21 missing (4031, 4030, 4035, 4037, 4032, 4038, 18664, 4033, 18666, 18663, 4039, 18665, 4046, 4044, 18669, 4043, 4042, 18668, 18671, 18670, 18667); the review recounted the same. Rated for a small Trinidad and Tobago video production business or freelance videographer filming weddings, events, commercials, corporate and music videos, owning or hiring its kit and editing and delivering the footage, and a camera operator working for one (a broadcaster's own studio is not rated), by author judgement (scopeStatement; UNVERIFIED); no broadcasting, copyright, privacy, aviation (drones) or safety law, standard, licence or regulator is named; drones are UNVERIFIED (ttNote). Precedents named by the author (notes.precedentsUsed, statuses counted by script from the certified payloads): the 27-4 minor group, Audio and Video Technicians L175c1 (24 missing, 5 partial: reserving, inventory, compliance-information, data-log and manual-writing rows), Photographers L078c1 (9 partial, among them 9343, 9349 and 9353), Film and Video Editors L219 (22 missing), and Media Technical Directors/Managers L154c1 (8 missing, 3 partial: 3900, 3899, 3901) and Producers and Directors L177c1; where a precedent's certified rating differs, siblingCheck names it with the reason. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:16 UTC); every product cite is path:line on that pin. LC-D62a: no row counts a Settings > Compliance engine: row 18666 (testing and maintaining equipment) names the equipment register beside the Compliance workbench (compliance/page.tsx:134) as context only, a next PM or calibration date kept around the act, not the act, so it stays missing under the rating rule and LC-D62. The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L245 and batch 'L245', recorded as found. Not a supersession: 27-4031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer notes: Row 18666 (testing, maintaining equipment) departs from certified L078c1 rows 9349 and 9353 (partial) and says so, following the rating rule as the certified L175c1 row 3985 and L154c1 row 3895 did. The departure is disclosed in productGapsNote and siblingCheck. The corpus is still split on equipment maintenance (205 differing rows listed).; The drone emerging task (emerging_tasks.csv:165) is named in sources, toolsNote, ttNote and licensing, but it is not a task statement and has no productGaps row. That fits the lean checker, and operating drones is a physical act that would be missing.",
+          "Follow-up verdict: PASS: followups.json has no new row and no amendment. WORK-LEDGER.json at the pin (106 in_flight, 361 follow_ups, 171 owner_queue) holds no row matching danc, choreograph, audition, pointe, camera, ... (accepted at r1; LEAN-L245-followups.json is the r1 followups.json)."
+        ],
+        "fixReview": {
+          "file": "REVIEW-27-4031.00-L245-reviewer-sonnet-L245.json",
+          "result": "PASS",
+          "sha256": "24f2ea7b8e51d549e66c305125ff62d7f26c9ab7bd146c9097cbb334b05215de",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L245",
+          "payloadSha256": "f23ad38cd9fc1443d508541772d8d51bee255dc234587cafbf4339f521d15d69"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L245",
+        "file": "LEAN-L245-followups.json",
+        "sourceFile": "followups.json (batch folder L245, sha256 9a11ee437f9b389f8010cc4f47d76a09f57d09689417a70f97fb8eabc30a57e6; checked and accepted by both r1 PASS reviews, which name this sha256; the only follow-up file of the batch)",
+        "sha256": "9a11ee437f9b389f8010cc4f47d76a09f57d09689417a70f97fb8eabc30a57e6",
+        "driveFileId": "1W2PgjpxZbvkfLDgHKcnqE63FTjdBx394",
+        "receiptSha256": "f9632512cc2b267b0eac8ba096b7fb28b4eed7d403e971e8655161ce73e23312",
+        "receiptDriveFileId": "1cTwAe98qHOdaUZx3pVfBNYnJyP5furCs",
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: No new row: the gaps of both dossiers are physical, performing, technical or creative acts, attendance, conferring, inspecting, reading, teaching, directing or learning with no record of their own (rating rule), or are held by the existing drafts and amendments named on each row and in checkedAgainst.",
+          "NO amendment: amendsDrafts []. Its note: No amendment: each record named on the rows of LEAN-27-2031.00-L245 and LEAN-27-4031.00-L245 is already described by the draft or amendment named for it, read in full for that purpose (checkedAgainst).",
+          "Pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:16 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L245: NO new row and NO amendment; followups.json (r1) is the file of record, accepted by both PASS reviews."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L245 (two new occupations, 27-2031.00 (Dancers) and 27-4031.00 (Camera Operators, Television, Video, and Film)), in the shape of CL-LEAN-20261217-A271-r1.json (L243) and CL-LEAN-20261216-A264-r1.json: per-entry form with notes.fixReview; relevanceTier 'C' on each entry. Both dossiers passed at r1, so no entry carries notes.holdReview or notes.priorReview.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 27-2031.00 relevance.csv:389, 27-4031.00 relevance.csv:410, in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:76-77, newDossiers.Claude.tierC); both were listed by tools/lean_queue.py before this ledger. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads, and tools/check_review.py prints REVIEW_CHECK_OK on both reviews (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:16 UTC).",
+    "Certified payloads and reviews: both r1, each PASS in full review by reviewer-sonnet-L245 (model claude-sonnet-5-5); both reviews go to reviews/LEAN.",
+    "Authors, as each file declares, recorded as found: author-L245, batch 'L245' (the brief names author-L245). Reviewer reviewer-sonnet-L245; recorder recorder-L245-L246 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 27-2031.00: 14 tasks; 0 covered; 0 partial; 14 missing. 27-4031.00: 21 tasks; 0 covered; 0 partial; 21 missing.",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine.",
+    "Follow-ups: NO new draft row and NO amendment (rows [], amendsDrafts []); followups.json accepted PASS by both reviews. Nothing is filed on KEYFLOWOS main.",
+    "Reviewer minors: none; each review has notes only, kept in the review files.",
+    "Inputs verified: every file was hashed in full and matched the sha256 each review names before any upload. All five files (two payloads, two reviews, followups.json as LEAN-L245-followups.json) were uploaded to Drive Claude/, each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L245/receipts/DRIVE-IDS.json.",
+    "Lean total: 487 before (state/ATLAS-STATE.json), 489 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 487,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A271-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 489
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

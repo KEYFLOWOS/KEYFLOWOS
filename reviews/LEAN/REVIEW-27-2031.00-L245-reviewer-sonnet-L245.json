@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L245",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2031.00-L245.json",
+  "sha256": "7235a306d19d24449598fbcfeff132530a7bb78fb907d43306f10541e04efa57"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9a11ee437f9b389f8010cc4f47d76a09f57d09689417a70f97fb8eabc30a57e6"
+ },
+ "result": "PASS",
+ "checked": "lean_check LEAN_OK and lane_check LANE_OK rerun; payload and followups.json sha256 verified before review. Dancers: all 14 tasks (10 Core, 4 Supplemental), IM values, row numbers 7865-7878 and 68861-68986, 12 software rows (4 Hot, 0 In Demand), occupation_data.csv:389 and the 'above N' ranks rechecked against the pinned CSVs by script. All 182 path:line cites (both dossiers) resolve on 86e768fc87, and I read the booking, quote, invoice, expense, contact-note, calendar (bookings write, create-event-dialog fields, Mark done), approval, policy-engine, Staff preset (team/page.tsx:114,126), flow-bridge, v1-modules (Events, Projects, Social deferred) and Compliance tab cites. Term searches (danc, choreograph, ballet, pointe, audition, rehears, costume; 3,314 files) reproduce exactly (0,0,0,0,0,0,2); the template-matcher results reproduce. All 14 rows are missing, and the 0/0/14 count matches. I recounted every siblingCheck search by script over the 487 current certified payloads (8,081 rows) and every match/same/differ count and every named-sibling count reproduces. 811 precedent labels (batch, row, occupation, status, ledger) were checked by script and match, and the precedentsUsed counts for Actors L219, Choreographers L144c1, Musicians L079c2 and Athletes L143c1 reproduce. I tested every row against the rating rule and looked for the reverse error (a v1 page doing part of the duty itself), including 7695 teaching and 7692 audition. I found none, and the certified L144c1, L192c1, L219 and L143c1 rows are missing on the same acts. roleAccess (Dancer bookings write and crm read from the Staff preset, revenue none by judgement), approvals (nine types and filing levels) and ownedEvents (booking., quote. emitted and bridged) are honest. No role uses the document generator. ttNote and licensing name no law, board or licence. No clinical datum or session naming is introduced. About 40 absolute-word sentences were checked against the code.",
+ "followupsVerdict": "PASS: followups.json has no new row and no amendment. WORK-LEDGER.json at the pin (106 in_flight, 361 follow_ups, 171 owner_queue) holds no row matching danc, choreograph, audition, pointe, camera, videograph, footage, film or call sheet. I rebuilt the follow-up index over lean-L0*, lean-L1*, lean-L243 and drive/LEAN-L*-followups.json by script. The matches (danc: CASTING-BREAKDOWN, ENGAGEMENT-RECORD, REPERTOIRE-WORK; camera: EQUIPMENT-REGISTER, WORK-ORDER; footage: CASTING-BREAKDOWN, INCIDENT, PROOF-APPROVAL, WORK-ORDER; call sheet: CASTING-BREAKDOWN, SHIFT-ROTA) equal the author's list. Every draft named on a gap row exists, and no row is partial on an unruled owner question.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Certified musician rows of the same minor group (L079c2 rows 22574, 22603, 22581, recertified partial in A267) still rate performing and practising partial on the quote, booking and calendar record around the act. This dossier rates its performing, practising and attending rows missing under the rating rule. The dossier names each such sibling with a reason in siblingCheck, so the split is disclosed. The rating is right under the rule, but the corpus is not yet consistent.",
+   "fix": "None for this batch; a later correction item could align L079c2."
+  },
+  {
+   "severity": "note",
+   "text": "Quoted O*NET opening words in the row text and sibling labels end in ' ...'. They are labelled as opening words, so I did not treat them as truncated strings.",
+   "fix": "None."
+  }
+ ]
+}

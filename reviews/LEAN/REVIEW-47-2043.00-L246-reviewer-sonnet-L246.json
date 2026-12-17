@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L246",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c70573ea051c3c8eb917e46284338de90a7459afe3ed94c79c1bae0ff99c325c"
+ },
+ "payload": {
+  "file": "LEAN-47-2043.00-L246.json",
+  "sha256": "535aa4c031cd24745a52c85d776968935d5f4b5fea2189a9c9a5ba10445f009a"
+ },
+ "result": "PASS",
+ "checked": "47-2043.00 Floor Sanders and Finishers. (a) Hashes verified; lean_check LEAN_OK and lane_check LANE_OK; all 7 tasks (task_statements.csv:13768-13774) with Task IDs, Core type, IM importance and both row cites, the 7 software rows (28743-28749, Hot Y on Excel only, In Demand 0), rating rows 120656-120718 (63), occupation_data.csv:719, ranks 'above N', and the absence of a tools file all reproduced from the pinned CSVs by script. (b) Term search reproduced on the pin: 3,314 files and every count (sanding 0, refinish 0, hardwood 0, varnish 0, snag 0, 'flooring|floors' 7 lines in 3 files, each line read as a variable name or code comment). (c) 7 rows, 0 covered, 0 partial, 7 missing recounted; all are physical acts or an on-site inspection, consistent with certified precedents of 47-2041/2042/2044/2053/2141/2142/3014 (statuses recounted from the certified payloads by sha256: 14/14/24+1/26/16+1/19/11), and the only partials there are ordering, selecting-and-purchasing, drawing and records duties this occupation does not name. All 7 siblingCheck counts (251/180/71/48+23, 26, 133, 153, 49, 23, 23 and their splits) reproduced by script from the 8,081 certified rows. (d) Every cited path:line read at 86e768fc87: crm 600-606 and 1042-1045, commerce 1291-1298, 914-921, 1359-1363, 359-364, bookings 204-207, 170-179, 139-140, 539-542, Booking schema 3862-3884 (six statuses), InventoryStock 5847-5859, Expense 4946/4968, bills contactId, marketplace 161-166 and 531-555, plans.ts 343/397/360/408, nav-config 219/223/292/339, drawer Complete at 726-733, booking-form.tsx:245, quotes-panel 716-735, expense Client picker, approval-request.service 15-25 and 105-121 (nine types), approval.controller 134-135, policy-engine 178-183 and 216-221, commerce-policy-authority 113-118, commerce.service 311-316/1131/3372, Staff preset (team/page.tsx 113-114, 123, 126; connect none for every role; settings, team, ai none), module vocabulary, v1-modules 511-530/657-674/805-814 (all defer-v1plus and none counted as coverage), the Compliance workbench (six tabs) and equipment register (five fields, complete), industry template keywords at 172-174 with substring matcher at 296, Autonomy and Authority Grants labels, trinidad-compliance-rules 60-67. (e) ownedEvents booking. and quote. have real emitters (bookings.service 1945 and 720, commerce.service 3439 and 2467) and bridge patterns (32, 76); calendar_event. correctly not matched by /^calendar\\./. No document-generator use in roleAccess. No law, board, licence or 'regulated' health claim is made; T&T note is UNVERIFIED and names nothing. About 40 absolute sentences (no, none, only, cannot, nothing, every) were scanned by script and each tested against code or CSV; none is disproved. followups.json (no new rows, no amendments) checked: WORK-LEDGER.json at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows (script) and the patterns floor sand, sanding, refinish, hardwood, drywall, taper/taping, wallboard/plasterboard/gypsum, joint compound, varnish/polyurethane, scaffold, stilts, work at height, permit to work and snag find no row; the follow-up index reproduces (275 files in 173 lean-L* folders L001-L171, L001r2, L243, plus 71 certified drive files L172-L242; 925 FU objects, 923 by id key, 214 distinct ids; 'floor' 26 entries, 14 ids); the referenced drafts FU-ATLAS-SITE-DIARY (lean-L061/followups-r3.json, point 4 snag list), FU-ATLAS-SERVICE-RECORD and FU-ATLAS-SERVICE-CONSUMPTION (lean-L001r2/followups.json), FU-ATLAS-PERMIT-TO-WORK (lean-L097/followups-r2.json) and the L138 amendment of FU-ATLAS-ESTIMATE-BUILDUP (lean-L138/followups-r2.json) exist as described. Empty rows is right under the rating rule.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records 'Job' lists 'one staff member per booking'; Booking.staffId is optional (schema.prisma:3870) and a Service with no staff member is bookable from the public booking pages. The row text itself says only that the in-app form requires one (booking-form.tsx:245), which is true.",
+   "fix": "Optional: say 'at most one staff member per booking'."
+  },
+  {
+   "severity": "minor",
+   "text": "approvals row 2 names Purchase Order approval requests; the Procurement and purchase orders module is deferred by the v1 gate (v1-modules.ts:657-674), though the approval type exists server-side. No row counts it as coverage.",
+   "fix": "Optional: add 'purchase orders are hidden in v1' to the row."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently: sibling counts, precedent counts, follow-up index counts, term-search counts, O*NET facts, ranks and every cited line reproduce. No wrong status, no missed gap for a core duty (all duties are physical acts or inspections), no invented legal or licensing claim.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L246",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c70573ea051c3c8eb917e46284338de90a7459afe3ed94c79c1bae0ff99c325c"
+ },
+ "payload": {
+  "file": "LEAN-47-2082.00-L246.json",
+  "sha256": "81b732897dfbb668c83d0970d96621491c23ec5c99405a0d6bb317103dfe014d"
+ },
+ "result": "PASS",
+ "checked": "47-2082.00 Tapers. (a) Hashes verified; lean_check LEAN_OK and lane_check LANE_OK; all 16 tasks (task_statements.csv:13954-13969) with Task IDs, Core type, IM importance and both row cites, the 8 software rows (28817-28824; Hot Y on Intuit QuickBooks and Microsoft Office software, In Demand 0), rating rows 122330-122473 (144), occupation_data.csv:728 and the 16 rank statements ('above N', incl. the 4.22 tie of 13534 and 13537 above 10) reproduced from the pinned CSVs by script. (b) Term search reproduced on the pin (3,314 files): drywall 0, plasterboard/wallboard/gypsum/sheetrock 0, joint compound/spackle/taping/tapers 0, plaster 0, permit to work/work at height 0, scaffold 0, stilts 0, tape 0. (c) 16 rows, 0 covered, 0 partial, 16 missing recounted. Each row tested against the rating rule and certified precedents of 47-2081, 47-2161, 47-2141, 47-2142, 47-3014 and 47-2053 (recounted by script: 24, 14+1, 16+1, 19, 11, 26 missing/partial); 13541 'Select the correct sealing compound or tape' names no order or purchase, so it does not follow the partials L198c2 11522 and L204r2 20792 (select and purchase, select and order); 13543 and 20788 are on-site check and work-at-height acts, with the held drafts FU-ATLAS-PERMIT-TO-WORK and FU-ATLAS-SERVICE-RECORD/CONSUMPTION named and existing. All 16 siblingCheck counts (30, 26, 17, 19, 4, 12, 28, 18, 340, 56, 146, 13, 59, 31, 11, 35 and their same/differ/named/not-comparable splits, including 126+1 for 13535) reproduced by script; the not-comparable reasons (tape in another sense, grooming, nails, brushes) read and are fair. (d) Every cited path:line read at 86e768fc87 (same set as the product cites in the 47-2043.00 review, plus scaffold hire as an expense with Client picker and bills contactId); v1 gate rows 511-530, 657-674, 805-814 are deferred and none counts. ownedEvents booking. and quote. have real emitters; calendar_event. note correct. No document-generator or Asset Registry use in roleAccess; Taper preset reading (bookings write, crm read, revenue none) matches Staff preset at team/page.tsx:114,126 and is marked author judgement. T&T and licensing are UNVERIFIED and name no law, board, licence or standard; no construction-safety, scaffold or height rule is named. About 40 absolute sentences scanned by script and tested against code or CSV; none is disproved. followups.json (no new rows, no amendments) checked: WORK-LEDGER.json at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows (script) and the patterns floor sand, sanding, refinish, hardwood, drywall, taper/taping, wallboard/plasterboard/gypsum, joint compound, varnish/polyurethane, scaffold, stilts, work at height, permit to work and snag find no row; the follow-up index reproduces (275 files in 173 lean-L* folders L001-L171, L001r2, L243, plus 71 certified drive files L172-L242; 925 FU objects, 923 by id key, 214 distinct ids; 'floor' 26 entries, 14 ids); the referenced drafts FU-ATLAS-SITE-DIARY (lean-L061/followups-r3.json, point 4 snag list), FU-ATLAS-SERVICE-RECORD and FU-ATLAS-SERVICE-CONSUMPTION (lean-L001r2/followups.json), FU-ATLAS-PERMIT-TO-WORK (lean-L097/followups-r2.json) and the L138 amendment of FU-ATLAS-ESTIMATE-BUILDUP (lean-L138/followups-r2.json) exist as described. Empty rows is right under the rating rule.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records 'Job' lists 'one staff member per booking'; Booking.staffId is optional (schema.prisma:3870) and a Service with no staff member is bookable from the public booking pages. The in-app form does require one (booking-form.tsx:245), as the rows say.",
+   "fix": "Optional: say 'at most one staff member per booking'."
+  },
+  {
+   "severity": "minor",
+   "text": "approvals row 2 names Purchase Order approval requests; Procurement and purchase orders is deferred by the v1 gate (v1-modules.ts:657-674). No row counts it as coverage.",
+   "fix": "Optional: note it is hidden in v1."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently: O*NET facts, all counts, precedents, cites and follow-up statements reproduce; no wrong status, missed core-duty gap, or invented legal claim.",
+   "fix": "none"
+  }
+ ]
+}

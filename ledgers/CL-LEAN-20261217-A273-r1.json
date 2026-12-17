@@ -1,0 +1,176 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A273-r1",
+  "ledgerSequence": "A273",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L245-L246",
+  "timestampUtc": "2026-12-17T12:45:33Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L246",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2043.00",
+    "47-2082.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2043.00",
+      "title": "Floor Sanders and Finishers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L246",
+      "authorBatch": "L246",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-2043.00-L246.json",
+        "sha256": "535aa4c031cd24745a52c85d776968935d5f4b5fea2189a9c9a5ba10445f009a",
+        "bytes": 172147,
+        "driveFileId": "18r-2EmtPhlJ4W_r7V4EI-a8O_xnXIcaA",
+        "receiptFile": "LEAN-47-2043.00-L246-receipt.json",
+        "receiptSha256": "15866db2eb26196a6620883fa4af8d176b48298e45ddcb8e2247292ba1102450",
+        "receiptDriveFileId": "1lRWz9jvP3ZY-fvPVp18YUUPAMnw1t1_n"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L246",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2043.00-L246-reviewer-sonnet-L246.json",
+        "sha256": "f27147969b7a528755ac22ad6ab53efa01bcf1f48266d53d54e59216c0e72fd2",
+        "branchPath": "reviews/LEAN/REVIEW-47-2043.00-L246-reviewer-sonnet-L246.json",
+        "driveFileId": "1n2BWcNmzj7rOmueKzZWXv_6WDDxu88tg",
+        "receiptSha256": "9c1da0159f983fc25ce8951271e366b5ad49d24748f541e4917ea61930357adf",
+        "receiptDriveFileId": "1g04yDank8RiC3s7byj5nu9VfuX5N3dw8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 37.5, research/RP-DOSSIER-PURPOSE/relevance.csv:719), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:78, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. No HOLD: reviewer-sonnet-L246 passed the r1 payload in full review on its first reading, so there is no earlier revision, holdReview or priorReview. Rated set: all 7 tasks, 7 Core and 0 Supplemental (task_statements.csv:13768-13774). Gaps (from the r1 dossier, recounted by the recorder by script from productGaps): 0 covered; 0 partial; 7 missing (23933, 14870, 14869, 14872, 14871, 14873, 14874); the review recounted the same. Rated for a small Trinidad and Tobago floor sanding and refinishing contractor that sands, fills and refinishes wooden floors and stairs for homes, shops and offices, and a worker employed by one, by author judgement (scopeStatement; UNVERIFIED); no building, flooring, trade or safety law, code, standard, licence or regulator is named (ttNote). Precedents named by the author (notes.precedentsUsed, statuses counted by script from the certified payloads): 47-2042.00 Floor Layers L149c1 (14 missing), 47-2041.00 Carpet Installers L151c1 (14 missing, row 2845 partial), 47-2044.00 Tile and Stone Setters L235c1 (24 missing, row 2868 partial), 47-2053.00 Terrazzo Workers L243r2 (26 missing), 47-2141.00 Painters L198c2 (16 missing, row 11522 partial), 47-2142.00 Paperhangers L138c1 (19 missing) and 47-3014.00 Helpers--Painters L171c1 (11 missing); their partials are selecting and ordering, buying, drawing and recording duties this occupation's tasks do not name. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:16 UTC); every product cite is path:line on that pin. LC-D62a: no row counts a Settings > Compliance engine: the reverse check names the Compliance workbench and the equipment register beside it (compliance/page.tsx:134) and counts neither on any row. The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L246 and batch 'L246', recorded as found. Not a supersession: 47-2043.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors left as backlog (payload not edited): records 'Job' lists 'one staff member per booking'; Booking.staffId is optional (schema.prisma:3870) and a Service with no staff member is bookable from the public booking pages. The row text itself says only that the in-app form requires one (booking-form.tsx:245), which is true. (fix: Optional: say 'at most one staff member per booking'.); approvals row 2 names Purchase Order approval requests; the Procurement and purchase orders module is deferred by the v1 gate (v1-modules.ts:657-674), though the approval type exists server-side. No row counts it as coverage. (fix: Optional: add 'purchase orders are hidden in v1' to the row.)",
+          "Reviewer notes: Verified independently: sibling counts, precedent counts, follow-up index counts, term-search counts, O*NET facts, ranks and every cited line reproduce. No wrong status, no missed gap for a core duty (all duties are physical acts or inspections), no invented legal or licensing claim.",
+          "Follow-up verdict: PASS (in the review's 'checked' text): followups.json, no new rows and no amendments, checked against WORK-LEDGER.json at the pin and the follow-up index, and the drafts it references exist as ... (accepted at r1; LEAN-L246-followups.json is the r1 followups.json)."
+        ],
+        "fixReview": {
+          "file": "REVIEW-47-2043.00-L246-reviewer-sonnet-L246.json",
+          "result": "PASS",
+          "sha256": "f27147969b7a528755ac22ad6ab53efa01bcf1f48266d53d54e59216c0e72fd2",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L246",
+          "payloadSha256": "535aa4c031cd24745a52c85d776968935d5f4b5fea2189a9c9a5ba10445f009a"
+        }
+      }
+    },
+    {
+      "id": "47-2082.00",
+      "title": "Tapers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L246",
+      "authorBatch": "L246",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-2082.00-L246.json",
+        "sha256": "81b732897dfbb668c83d0970d96621491c23ec5c99405a0d6bb317103dfe014d",
+        "bytes": 252674,
+        "driveFileId": "1mQndzEYRxW5T31iw6OeJJ1ex_6hluod2",
+        "receiptFile": "LEAN-47-2082.00-L246-receipt.json",
+        "receiptSha256": "7d0c3250d3c9b1eb4c32274d770834f5d58f4cb5abef4f3cd2eed1d518887de1",
+        "receiptDriveFileId": "1zxCKeQ1KQrs8k41eO7TCV_UqSIlew6Qa"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L246",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2082.00-L246-reviewer-sonnet-L246.json",
+        "sha256": "ed15f4ac1e458098cdd0f607f4c99f3190b7b8b360e430ae85691e1057bc8737",
+        "branchPath": "reviews/LEAN/REVIEW-47-2082.00-L246-reviewer-sonnet-L246.json",
+        "driveFileId": "1qyMKTv_IJG2DMq41aB_0XXqX-ZwiIbr4",
+        "receiptSha256": "fde3b057074f5a8ec3757ff4664b202f171fb56cd4117a80218a80b25af5bf60",
+        "receiptDriveFileId": "1gNQiZXtmDc5mV-XYHhJU3_2nupaHh1Vh",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 37.5, research/RP-DOSSIER-PURPOSE/relevance.csv:728), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:79, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. No HOLD: reviewer-sonnet-L246 passed the r1 payload in full review on its first reading, so there is no earlier revision, holdReview or priorReview. Rated set: all 16 tasks, 16 Core and 0 Supplemental (task_statements.csv:13954-13969). Gaps (from the r1 dossier, recounted by the recorder by script from productGaps): 0 covered; 0 partial; 16 missing (13531, 13533, 13530, 20788, 13534, 13537, 13540, 13532, 13535, 13541, 13538, 13536, 13543, 13539, 13529, 13542); the review recounted the same. Rated for a small Trinidad and Tobago drywall taping and finishing contractor that tapes, fills, sands and primes plasterboard walls and ceilings for builders, homes, shops and offices, and a taper employed by one, by author judgement (scopeStatement; UNVERIFIED); no building, trade or safety law, code, standard, licence or regulator is named; no scaffold or work-at-height rule is named (ttNote). Precedents named by the author (notes.precedentsUsed, statuses counted by script from the certified payloads): 47-2081.00 Drywall and Ceiling Tile Installers L233r3 (24 missing), 47-2161.00 Plasterers and Stucco Masons L204r2 (14 missing, row 20792 partial), 47-2141.00 Painters L198c2 (16 missing, row 11522 partial), 47-2142.00 Paperhangers L138c1 (19 missing), 47-3014.00 Helpers--Painters L171c1 (11 missing) and 47-2053.00 Terrazzo Workers L243r2 (26 missing); task 13541 names choosing the compound or tape only, with no purchase or order, so it does not follow the partials 11522 and 20792. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:16 UTC); every product cite is path:line on that pin. LC-D62a: no row counts a Settings > Compliance engine: the reverse check names the Compliance workbench and the equipment register beside it (compliance/page.tsx:134) and counts neither on any row. The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L246 and batch 'L246', recorded as found. Not a supersession: 47-2082.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors left as backlog (payload not edited): records 'Job' lists 'one staff member per booking'; Booking.staffId is optional (schema.prisma:3870) and a Service with no staff member is bookable from the public booking pages. The in-app form does require one (booking-form.tsx:245), as the rows say. (fix: Optional: say 'at most one staff member per booking'.); approvals row 2 names Purchase Order approval requests; Procurement and purchase orders is deferred by the v1 gate (v1-modules.ts:657-674). No row counts it as coverage. (fix: Optional: note it is hidden in v1.)",
+          "Reviewer notes: Verified independently: O*NET facts, all counts, precedents, cites and follow-up statements reproduce; no wrong status, missed core-duty gap, or invented legal claim.",
+          "Follow-up verdict: PASS (in the review's 'checked' text): followups.json, no new rows and no amendments, checked against WORK-LEDGER.json at the pin and the follow-up index, and the drafts it references exist as ... (accepted at r1; LEAN-L246-followups.json is the r1 followups.json)."
+        ],
+        "fixReview": {
+          "file": "REVIEW-47-2082.00-L246-reviewer-sonnet-L246.json",
+          "result": "PASS",
+          "sha256": "ed15f4ac1e458098cdd0f607f4c99f3190b7b8b360e430ae85691e1057bc8737",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L246",
+          "payloadSha256": "81b732897dfbb668c83d0970d96621491c23ec5c99405a0d6bb317103dfe014d"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L246",
+        "file": "LEAN-L246-followups.json",
+        "sourceFile": "followups.json (batch folder L246, sha256 c70573ea051c3c8eb917e46284338de90a7459afe3ed94c79c1bae0ff99c325c; checked and accepted by both r1 PASS reviews, which name this sha256; the only follow-up file of the batch)",
+        "sha256": "c70573ea051c3c8eb917e46284338de90a7459afe3ed94c79c1bae0ff99c325c",
+        "driveFileId": "1s-lBOGr31kdhMWv-ybRgKLlq6GF6meao",
+        "receiptSha256": "ee6b29ffac81c0fd4aa8d322383a0250879291b21b023f92d6318b33067629aa",
+        "receiptDriveFileId": "1pBsRPipmilMk77uAJ2znB29ik8p5yK5o",
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: No new row: every gap of both dossiers is a physical act, an on-site inspection or check, or a judgement made on the job, with no record of its own (rating rule), or is held by an existing draft named on its row.",
+          "NO amendment: amendsDrafts []. Its note: No draft is amended; the drafts named on the rows are referenced as they stand: L061 FU-ATLAS-SITE-DIARY (47-2043.00 row 14869), L001 FU-ATLAS-SERVICE-RECORD (47-2043.00 row 14873; 47-2082.00 rows 13541, 13542), L001 FU-ATLAS-SERVICE-CONSUMPTION (47-2043.00 row 14873; 47-2082.00 row 13532) and L097 FU-ATLAS-PERMIT-TO-WORK (47-2082.00 row 20788).",
+          "Pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:16 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L246: NO new row and NO amendment; followups.json (r1) is the file of record, accepted by both PASS reviews."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L246 (two new occupations, 47-2043.00 (Floor Sanders and Finishers) and 47-2082.00 (Tapers)), in the shape of CL-LEAN-20261217-A271-r1.json (L243) and CL-LEAN-20261216-A264-r1.json: per-entry form with notes.fixReview; relevanceTier 'C' on each entry. Both dossiers passed at r1, so no entry carries notes.holdReview or notes.priorReview.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 47-2043.00 relevance.csv:719, 47-2082.00 relevance.csv:728, in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:78-79, newDossiers.Claude.tierC); both were listed by tools/lean_queue.py before this ledger. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads, and tools/check_review.py prints REVIEW_CHECK_OK on both reviews (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 12:16 UTC).",
+    "Certified payloads and reviews: both r1, each PASS in full review by reviewer-sonnet-L246 (model claude-sonnet-5-5); both reviews go to reviews/LEAN.",
+    "Authors, as each file declares, recorded as found: author-L246, batch 'L246' (the brief names author-L246). Reviewer reviewer-sonnet-L246; recorder recorder-L245-L246 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 47-2043.00: 7 tasks; 0 covered; 0 partial; 7 missing. 47-2082.00: 16 tasks; 0 covered; 0 partial; 16 missing.",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine.",
+    "Follow-ups: NO new draft row and NO amendment (rows [], amendsDrafts []); followups.json accepted PASS by both reviews. Nothing is filed on KEYFLOWOS main.",
+    "Reviewer minors left as backlog: 47-2043.00: records 'Job' lists 'one staff member per booking'; Booking.staffId is optional (schema.prisma:3870) and a Service with no staff member is bookable from the ...; 47-2043.00: approvals row 2 names Purchase Order approval requests; the Procurement and purchase orders module is deferred by the v1 gate (v1-modules.ts:657-674), though ...; 47-2082.00: records 'Job' lists 'one staff member per booking'; Booking.staffId is optional (schema.prisma:3870) and a Service with no staff member is bookable from the ...; 47-2082.00: approvals row 2 names Purchase Order approval requests; Procurement and purchase orders is deferred by the v1 gate (v1-modules.ts:657-674). No row counts it as ...",
+    "Inputs verified: every file was hashed in full and matched the sha256 each review names before any upload. All five files (two payloads, two reviews, followups.json as LEAN-L246-followups.json) were uploaded to Drive Claude/, each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L246/receipts/DRIVE-IDS.json.",
+    "Lean total: 489 before (state/ATLAS-STATE.json), 491 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 489,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A271-r1, plus CL-LEAN-20261217-A272-r1 (L245, +2)"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 491
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
