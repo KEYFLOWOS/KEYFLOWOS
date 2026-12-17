@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3022.00-L170c2.json",
+  "sha256": "7ca3b784eaa56aae7cbf2809e117da870727c87d6cba966883e681dd31bc7b94"
+ },
+ "originalPayload": {
+  "file": "LEAN-17-3022.00-L170c1.json",
+  "sha256": "b8360f2dfb36ba02e2c295b6c31d208c675d622a00cd0f9c487906440dc9de6e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess.7.why now says the quotes carry the figures around the cost estimates (rows 1469 and 20965 missing by LC-D63b): fixed. notes.holdReview.findings.2 is a dated record of the earlier review ('4 partial and 10 missing'); not held.",
+   "fix": "optional"
+  }
+ ],
+ "checked": "Payload sha256 7ca3b784eaa5; original b8360f2dfb36 = chunk payloadSha256. Status rows changed: ['1469', '20965']; text-only rows: ['1471', '1465', 'approvals.0.product']; sweep changes: none; statuses now {'missing': 12, 'partial': 2}. Item 1: rows 1469 and 20965 are internal costing, no customer price: missing. 3(c) row 1471: business-assets.service.ts:71-80 (event with reminderAt), :153-166 (risks within 30 days), asset-registry-panel.tsx:220-237 (Upcoming expirations), v1-modules.ts:850-857 flow_hubs defer: true. 3(d) rows 1465 and approvals.0: documents.controller.ts:168-170, documents.service.ts:491-498, 514-524: true. Own scripts (review/scripts/rv.py, sweep.py, cnt.py, abs.py, mention.py): original sha256 equals the chunk's and revision.ofSha256; revision.of, prior (equals the certified payload's own revision), batch, authorSession, occupationId, schema and key order unchanged; leaf-by-leaf walk outside revision finds no leaf changed outside revision.changes; replaying revision.changes (old checked, new applied) over the certified payload gives the new file exactly; revision.reason names the items used and ends with the scope path; every rule is 'LC-D63 item (n)' with a letter for item 3 and '(sweep)' on extra changes. Every chunk row path appears in revision.changes; status changes equal the chunk's change:true rows exactly; no other status changed. Count sentences recounted by script against productGaps (id lists compared as sets). Sweep search of the whole payload (not revision) for: not who, who approved, remind near asset/expiry, expiring, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, polic, booking page, /book, clinical text, Non-PHI, guard, unruled/owner question; every hit read: no item-3 false fact remains except as stated in holds. Inserted words searched for only/no/none/nothing/cannot/never/every/all/law/licence/regulated: the new absolutes ('read only on /app/temporal-flow', 'no editor writes', 'no reminder is sent', 'no second') were checked against git show d37089a71f (temporal-flow.service.ts:952,1137 is the only consumer of asset.expiring_soon; page.tsx:1501-1532). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

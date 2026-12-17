@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1023.00-L051c4.json",
+  "sha256": "58779e1f0dc02b86b5bad72b259e384f12067784b45be6485117be190c33904d"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-1023.00-L051c3.json",
+  "sha256": "5d696f380d3714ad1e812a7e74d38b923cf5c8fb42bd825731a90a3dd7d6bf04"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Payload sha256 58779e1f0dc0; original 5d696f380d37 = chunk payloadSha256. Status rows changed: ['1729']; text-only rows: none; sweep changes: none; statuses now {'partial': 10, 'missing': 2}. Cleaning the shop is a physical act: missing. scopeStatement and productGapsNote 10/2 reproduce. Own scripts (review/scripts/rv.py, sweep.py, cnt.py, abs.py, mention.py): original sha256 equals the chunk's and revision.ofSha256; revision.of, prior (equals the certified payload's own revision), batch, authorSession, occupationId, schema and key order unchanged; leaf-by-leaf walk outside revision finds no leaf changed outside revision.changes; replaying revision.changes (old checked, new applied) over the certified payload gives the new file exactly; revision.reason names the items used and ends with the scope path; every rule is 'LC-D63 item (n)' with a letter for item 3 and '(sweep)' on extra changes. Every chunk row path appears in revision.changes; status changes equal the chunk's change:true rows exactly; no other status changed. Count sentences recounted by script against productGaps (id lists compared as sets). Sweep search of the whole payload (not revision) for: not who, who approved, remind near asset/expiry, expiring, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, polic, booking page, /book, clinical text, Non-PHI, guard, unruled/owner question; every hit read: no item-3 false fact remains except as stated in holds. Inserted words searched for only/no/none/nothing/cannot/never/every/all/law/licence/regulated: the new absolutes ('read only on /app/temporal-flow', 'no editor writes', 'no reminder is sent', 'no second') were checked against git show d37089a71f (temporal-flow.service.ts:952,1137 is the only consumer of asset.expiring_soon; page.tsx:1501-1532). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

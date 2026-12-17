@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9199.09-L097c2.json",
+  "sha256": "977c83a496d71d6607a30e8483802f7d6ce7c2d4f40c24f6e9e1f29d667b4db1"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9199.09-L097c1.json",
+  "sha256": "f04e655d3907b217b509cb454337a0b65a570d49f074343d512c442de2c4892f"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Payload sha256 977c83a496d7; original f04e655d3907 = chunk payloadSha256. Status rows changed: ['15817']; text-only rows: ['15814', '15814', '15809', '15812']; sweep changes: ['scopeStatement', 'productGaps.3.product', 'productGaps.13.product', 'approvals.1.product']; statuses now {'partial': 13, 'missing': 2}. 15817 (arguable, costs of the operator's own operations): internal costing, missing. 3(c) and 3(d) on row 15814 and sweeps on rows 3 and 13, approvals.1, scopeStatement and 3(e) rows 15809, 15812 verified at d37089a71f (asset-registry-panel.tsx:39 is CONTRACT, :37-38 LICENSE/EQUIPMENT, :220-237 Upcoming expirations; documents.service.ts:491-498, 514-524; plans.ts:344, 360, 398, 408, 446, 456). The three holds of the first review are fixed. Own scripts (review/scripts/rv.py, sweep.py, cnt.py, abs.py, mention.py): original sha256 equals the chunk's and revision.ofSha256; revision.of, prior (equals the certified payload's own revision), batch, authorSession, occupationId, schema and key order unchanged; leaf-by-leaf walk outside revision finds no leaf changed outside revision.changes; replaying revision.changes (old checked, new applied) over the certified payload gives the new file exactly; revision.reason names the items used and ends with the scope path; every rule is 'LC-D63 item (n)' with a letter for item 3 and '(sweep)' on extra changes. Every chunk row path appears in revision.changes; status changes equal the chunk's change:true rows exactly; no other status changed. Count sentences recounted by script against productGaps (id lists compared as sets). Sweep search of the whole payload (not revision) for: not who, who approved, remind near asset/expiry, expiring, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, polic, booking page, /book, clinical text, Non-PHI, guard, unruled/owner question; every hit read: no item-3 false fact remains except as stated in holds. Inserted words searched for only/no/none/nothing/cannot/never/every/all/law/licence/regulated: the new absolutes ('read only on /app/temporal-flow', 'no editor writes', 'no reminder is sent', 'no second') were checked against git show d37089a71f (temporal-flow.service.ts:952,1137 is the only consumer of asset.expiring_soon; page.tsx:1501-1532). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9093.00-L101c3.json",
+  "sha256": "f349d5f4f5af20fca8da79d1ce438aceee536fbc0978dae06e8c32b0a857cec7"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-9093.00-L101c2.json",
+  "sha256": "2361a13e303dd3e37c5ca7ecf72ba397e89cb0d5676d8a51ebac963ce509991d"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Payload sha256 f349d5f4f5af; original 2361a13e303d = chunk payloadSha256. Status rows changed: ['4298']; text-only rows: ['4297', '4299', '4291', '4292', '18703']; sweep changes: ['scopeStatement', 'records.4.basis', 'roleAccess.1.why']; statuses now {'partial': 10, 'missing': 2}. Row 4298 reporting defective equipment is telling a supervisor: missing. 3(e) rows 4297, 4299, 4291, 4292, 18703 and sweeps (scopeStatement, records.4.basis, roleAccess.1.why) true at d37089a71f (plans.ts:360, 408, 456). Own scripts (review/scripts/rv.py, sweep.py, cnt.py, abs.py, mention.py): original sha256 equals the chunk's and revision.ofSha256; revision.of, prior (equals the certified payload's own revision), batch, authorSession, occupationId, schema and key order unchanged; leaf-by-leaf walk outside revision finds no leaf changed outside revision.changes; replaying revision.changes (old checked, new applied) over the certified payload gives the new file exactly; revision.reason names the items used and ends with the scope path; every rule is 'LC-D63 item (n)' with a letter for item 3 and '(sweep)' on extra changes. Every chunk row path appears in revision.changes; status changes equal the chunk's change:true rows exactly; no other status changed. Count sentences recounted by script against productGaps (id lists compared as sets). Sweep search of the whole payload (not revision) for: not who, who approved, remind near asset/expiry, expiring, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, polic, booking page, /book, clinical text, Non-PHI, guard, unruled/owner question; every hit read: no item-3 false fact remains except as stated in holds. Inserted words searched for only/no/none/nothing/cannot/never/every/all/law/licence/regulated: the new absolutes ('read only on /app/temporal-flow', 'no editor writes', 'no reminder is sent', 'no second') were checked against git show d37089a71f (temporal-flow.service.ts:952,1137 is the only consumer of asset.expiring_soon; page.tsx:1501-1532). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

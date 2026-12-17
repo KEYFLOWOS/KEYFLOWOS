@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9081.00-L023c2.json",
+  "sha256": "6e7f76fccc264741fb4e66077700b292a10e62749e232252067799e19aa327c9"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9081.00-L023c1.json",
+  "sha256": "8ccb6c5e603221178bb2667fac022eb307e7c142154bae08fafd814fb4411a07"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "Row 1115 says no reachable page does part of it while a policy editor exists; wording slightly strong, rating defensible.",
+   "fix": "optional"
+  }
+ ],
+ "checked": "Payload sha256 6e7f76fccc26; original 8ccb6c5e6032 = chunk payloadSha256. Status rows changed: ['1115']; text-only rows: ['1115', '1121', 'roleAccess.1.why']; sweep changes: none; statuses now {'missing': 5, 'partial': 18}. Row 1115 (develop and implement policies): the only partial basis was the false booking-page publication; missing is defensible. 3(a) rows 1115, 1121, roleAccess.1.why verified: book/[slug]/page.tsx:1501-1505 reads storefrontConfig.faq.entries, :1529-1532 policies.pages; site.controller.ts:116-118 is the storefront PUT; the other FAQ sentences (rows 1108 and 20) already say they do not reach the page. Own scripts (review/scripts/rv.py, sweep.py, cnt.py, abs.py, mention.py): original sha256 equals the chunk's and revision.ofSha256; revision.of, prior (equals the certified payload's own revision), batch, authorSession, occupationId, schema and key order unchanged; leaf-by-leaf walk outside revision finds no leaf changed outside revision.changes; replaying revision.changes (old checked, new applied) over the certified payload gives the new file exactly; revision.reason names the items used and ends with the scope path; every rule is 'LC-D63 item (n)' with a letter for item 3 and '(sweep)' on extra changes. Every chunk row path appears in revision.changes; status changes equal the chunk's change:true rows exactly; no other status changed. Count sentences recounted by script against productGaps (id lists compared as sets). Sweep search of the whole payload (not revision) for: not who, who approved, remind near asset/expiry, expiring, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, polic, booking page, /book, clinical text, Non-PHI, guard, unruled/owner question; every hit read: no item-3 false fact remains except as stated in holds. Inserted words searched for only/no/none/nothing/cannot/never/every/all/law/licence/regulated: the new absolutes ('read only on /app/temporal-flow', 'no editor writes', 'no reminder is sent', 'no second') were checked against git show d37089a71f (temporal-flow.service.ts:952,1137 is the only consumer of asset.expiring_soon; page.tsx:1501-1532). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

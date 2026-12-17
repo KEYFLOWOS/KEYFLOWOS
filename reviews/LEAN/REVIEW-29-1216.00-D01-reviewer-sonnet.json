@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1216.00-L102c2.json",
+  "sha256": "eb4b20923e3ce4215efb91bf9926244de05e3b226f484e06fbef199f8335ce5f"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1216.00-L102c1.json",
+  "sha256": "7371aa456c8d56883a1f46e72ce4c1d16f2aa376739183cbc5e092eb661f594b"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "7775 (same task text as 7793) stays partial under D-381; recorded in derivedFrom.",
+   "fix": "optional"
+  }
+ ],
+ "checked": "Payload sha256 eb4b20923e3c; original 7371aa456c8d = chunk payloadSha256. Status rows changed: ['7790', '7793', '7794']; text-only rows: ['7796']; sweep changes: ['records.4.basis', 'productGaps.2.product', 'productGaps.1.product', 'productGaps.10.product']; statuses now {'missing': 7, 'partial': 9}. Three clinical or conferring rows (7793, 7794, 7790): missing, same task text as certified missing rows; 7775 stays partial under the D-381 exclusion and derivedFrom says so. Item 3(e) row 7796 and sweeps (3)e (records.4.basis, productGaps.2) and (3)b (productGaps.1, .10: guard runs only in NON_PHI_PRACTICE, not on booking notes) read at d37089a71f: crm-timeline.service.ts:573-580, crm.service.ts:863-876 and 1308-1321, non-phi-boundary.service.ts resolveBusinessComplianceMode (STANDARD allowed). Own scripts (review/scripts/rv.py, sweep.py, cnt.py, abs.py, mention.py): original sha256 equals the chunk's and revision.ofSha256; revision.of, prior (equals the certified payload's own revision), batch, authorSession, occupationId, schema and key order unchanged; leaf-by-leaf walk outside revision finds no leaf changed outside revision.changes; replaying revision.changes (old checked, new applied) over the certified payload gives the new file exactly; revision.reason names the items used and ends with the scope path; every rule is 'LC-D63 item (n)' with a letter for item 3 and '(sweep)' on extra changes. Every chunk row path appears in revision.changes; status changes equal the chunk's change:true rows exactly; no other status changed. Count sentences recounted by script against productGaps (id lists compared as sets). Sweep search of the whole payload (not revision) for: not who, who approved, remind near asset/expiry, expiring, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, polic, booking page, /book, clinical text, Non-PHI, guard, unruled/owner question; every hit read: no item-3 false fact remains except as stated in holds. Inserted words searched for only/no/none/nothing/cannot/never/every/all/law/licence/regulated: the new absolutes ('read only on /app/temporal-flow', 'no editor writes', 'no reminder is sent', 'no second') were checked against git show d37089a71f (temporal-flow.service.ts:952,1137 is the only consumer of asset.expiring_soon; page.tsx:1501-1532). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}
