@@ -1,0 +1,107 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-17T04:11:30Z",
+ "repoMainCommit": "d9c698f302397a164a12cc4bbeb4f987bed6e6a6",
+ "notes": "Absorbed 5 new/updated origin/main files from PR #656 (c81078f34, merged 2026-12-17T03:38:42Z: architecture/genesis/ARCHITECTURE-AUDIT.md, architecture/genesis/MISSION-STATE.json, architecture/rd-atlas/source-register.json) and PR #657 (5dae38eff, merged 2026-12-17T03:38:42Z: docs/reconstruction/REST-READ-SCOPE-CENSUS.md, docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md), along with PR #660 (8a89bcb60, merged 2026-12-17T03:45:41Z) and PR #658 (d9c698f30, merged 2026-12-17T04:07:53Z), into C05.18 (C05-r11), C08.39 (C08-r28), and C06.29 (C06-r44). Zero unabsorbed .md drift remains across all 1,245 origin/main .md files.",
+ "verifiedCount": 5,
+ "entries": [
+  {
+   "deltaId": "DELTA-00092",
+   "path": "architecture/genesis/ARCHITECTURE-AUDIT.md",
+   "prNumber": 656,
+   "mergeCommit": "c81078f34168541788813be8c6a06aa6f78ea26a",
+   "format": "md",
+   "sha256": "7b99208c6ff1580c302930054c8af3dc28020beef3b5e2cff9cfab01b8d67b49",
+   "bytes": 5853,
+   "supersedes": null,
+   "sections": [
+    "C05.18"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r11",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00093",
+   "path": "architecture/genesis/MISSION-STATE.json",
+   "prNumber": 656,
+   "mergeCommit": "c81078f34168541788813be8c6a06aa6f78ea26a",
+   "format": "json",
+   "sha256": "27bd93ec295e50285005b6c29f1c5b5d005af1e0c5a0ff41d17a661cd00b38bd",
+   "bytes": 11493,
+   "supersedes": null,
+   "sections": [
+    "C05.18"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r11",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00094",
+   "path": "architecture/rd-atlas/source-register.json",
+   "prNumber": 656,
+   "mergeCommit": "c81078f34168541788813be8c6a06aa6f78ea26a",
+   "format": "json",
+   "sha256": "0d4a719b7b0da6d35be86b312ab1a5487716e9594b74b9c15f4c5b55cd2d316d",
+   "bytes": 19650,
+   "supersedes": null,
+   "sections": [
+    "C08.39"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r28",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00095",
+   "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+   "prNumber": 657,
+   "mergeCommit": "5dae38eff7ce9a44fc238608cae4fcb30471a1f5",
+   "format": "md",
+   "sha256": "fb31e0784b04f737287fb94ebff89c499633bababb4f6d4ba16c9566e08667c6",
+   "bytes": 140162,
+   "supersedes": "DELTA-00020",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r44",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00096",
+   "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+   "prNumber": 657,
+   "mergeCommit": "5dae38eff7ce9a44fc238608cae4fcb30471a1f5",
+   "format": "md",
+   "sha256": "2299cc82e2cfc26b961c624bfedb45a904c1a90e0fac6cae12e1c756b2d0ee89",
+   "bytes": 332568,
+   "supersedes": "DELTA-00025",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r44",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  }
+ ],
+ "reconciledDiscrepancies": [
+  "MISSION-STATE.json (DELTA-00093) was initialized with 2026-12-15 packet states (KG-01 IMPLEMENTING, KG-02 CHARACTERIZING, initialMilestone PENDING) before PRs #656, #657, and #660 merged onto origin/main@8a89bcb60; downstream KG-06..KG-09 PRs (#658, #663, #664, #671) remain OPEN on GitHub.",
+  "Every entry RD-001..RD-027 in architecture/rd-atlas/source-register.json (DELTA-00094) remains RESEARCH_ONLY / NOT_RUN / NOT_VERIFIED.",
+  "PR #657 added 5 admin-guarded GET routes to REST-READ-SCOPE-CENSUS.md (DELTA-00095) and 2 admin-guarded POST routes to REST-SCOPE-CENSUS-2026-11-13.md (DELTA-00096) for KeyGenesisCognitionController."
+ ],
+ "confirmed": true
+}
