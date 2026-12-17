@@ -1,6 +1,6 @@
 # Active packet for draft PR #700 (Atlas capability packet, owner ruling LC-D58/LC-D63 build-out).
 packet_id: ATLAS-E6-ARCHETYPE-PACKS
-source_main: 31c1ce2afd91a89dd827252cc9f0a0400a3bcae4
+source_main: a7173e78df4bc7f432794a13b848f70a90fb0c4b
 implementation_branch: pkt/ATLAS-E6-ARCHETYPE-PACKS
 pr_number: 700
 state: IMPLEMENTED_AWAITING_REVIEW
