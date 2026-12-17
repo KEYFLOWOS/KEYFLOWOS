@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4031.00-L247.json",
+  "sha256": "26c1fccee04a6abfcda6632c1da8c90e033fd0507930cb77bd6f5cbb6dc1c641"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4d1f7ed8cdc6d5a64e80414d4dfba295c2d37ae24107823154efda4a93500c11"
+ },
+ "result": "PASS",
+ "checked": "Hashes matched the brief. lean_check LEAN_OK with the pinned O*NET folder and lane_check LANE_OK, rerun. O*NET by script: the 20 tasks (task_statements.csv:14415-14434, 19 Core and 1 Supplemental), statements, task types, IM importance and both row cites per task, the Core-first order with ties in file order, all 20 'above N' ranks (13634 and 13629 tie at 4.11, both above 10), the 6 software rows (:29201-29206; Hot Technology Y on AutoCAD, Facebook and Excel, In Demand 0), no tools file in the folder, occupation_data.csv:754, relevance.csv:754 (37.5, tier C). Product: the dossier's cites opened at 86e768fc87 (all lines exist) and read for content, among them the quote routes and QuoteItem and Quote schema (commerce.controller.ts:1259-1260, 1291-1298, 1359-1363, 1621-1623; schema.prisma:3556-3558, 3565, 3592-3602), quotes-panel.tsx:716-735 and :918, the booking notes and status routes (bookings.controller.ts:139-140, 170-179), booking-form.tsx:245, the expense route and Client picker, InventoryStock, the Staff preset, the nine approval types and the discount tier path (policy-engine.ts:216-221, commerce-policy-authority.ts:113-118, commerce.service.ts:1131, 3372, 311-316), the event emitters (bookings.service.ts:720, 1945; commerce.service.ts:2467, 3439) and the bridge patterns (:32 booking, :76 quote, :91 calendar), and v1-modules.ts (projects, procurement, key_inbox deferred). Term searches rerun over the 3,314 files: post ?holes?, augers?, chain[- ]?link, picket, trellis, retaining walls? all 0; weld 3 lines in 3 files; fenc 189 lines in 28 files; the bookings module has no inventoryStock or stockMovement line; industry-templates.ts:172-174 and :296 as stated. Counts: 20 rows, 0 covered, 1 partial (13628), 19 missing; all 20 siblingCheck counts recomputed from the 487-payload, 8,081-row corpus and equal (13628: 57 match, 30 same, 27 differ, 23 named, 4 not comparable); all 40 'batch row (occupation, status, ledger)' labels matched the certified payloads. Row 13628 against the LC-D55c estimate rule and scope/CL-CORRECTION-D55C-r1.json items.j (rule text and beyondSearch.flagForOwner) and against the certified post-correction quoting rows L186c2 8578, L043c1 23236, L006c1 8116 ('Estimate or quote prices', A268). Every referenced draft and amendment (L097, L111, L158, L011, L061, L110, L138) exists in the file named, with points (2) of L111 and (1) of L158 as cited. Absolute-word scan of 85 sentences (siblingCheck excluded), 20 checked against the code; no law, licence, board or standard is named, nothing is called regulated; no document-generator or Asset Registry role is claimed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 13628 is partial on its quoting half only, with discussing and estimating missing. That does not rest on the open LC-D55c item (j) question (scope/CL-CORRECTION-D55C-r1.json items.j.beyondSearch.flagForOwner: 30 partial cost-estimate rows rest on the quote as the estimate): the estimate half is rated missing here, and the quoting half matches certified post-correction rows L186c2 8578, L043c1 23236 and L006c1 8116, so the status stands. The dossier does not mention that open question.",
+   "fix": "Optional: one clause on row 13628 that the partial rests on the quote only, not on the quote as the estimate, so a later ruling on item (j) leaves it unchanged."
+  },
+  {
+   "severity": "minor",
+   "text": "Records 'Estimate' and row 13628 describe quote lines as 'each a description, quantity and unit price and an optional product'. QuoteItem also stores a total (schema.prisma:3597) and the quote itself holds subtotal, tax, discount and total, so the list is not complete and does not say 'including'.",
+   "fix": "Write 'lines, each including a description, quantity, unit price and an optional product'."
+  },
+  {
+   "severity": "note",
+   "text": "The nineteen missing rows are physical acts or on-site judgement with no record of their own, rated as certified L216r2, L166c1, L131c1, L158c1 and L213r3 rate the same tasks; the four 47-40xx partials the dossier names (L083c1 11610, 11612, 11620; L095c2 17790) are correctly not followed. ownedEvents 'booking.' and 'quote.' both have real emitters on v1 paths and are forwarded by the bridge; 'calendar_event.' is correctly left out. The buried-services, blasting, controlled-material, filing, site-diary and estimate build-up gaps are each held by the draft named and checked. No new follow-up row is needed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up file verdict (both dossiers): PASS. FU-ATLAS-DOCUMENT-WITHOUT-AI is new: no row of WORK-LEDGER.json on 86e768fc87 (106 in_flight, 361 follow_ups, 171 owner_queue, counted) and no entry among the 925 FU objects and 214 ids of the 346 follow-up files (lean-L0*, lean-L1*, lean-L243, drive L172-L242, reproduced) nor the uncertified L244-L248 drafts mentions AI off, a model call, document generation without AI, a laboratory or a reference laboratory; its claims are true (D-381 at BUILD-MAP-001.md:1386; generateDocument always calls the model, documents.service.ts:233-243; status options page.tsx:909-912; approver and time on the version, documents.service.ts:491-497, 514-524; hand edits write a change log, not a version; HB-BIZ-AI-SWITCH-SERVER :16208 and MD-KNOW-SOP-REGISTER-SERVER :17972 are todo and name no non-AI path). Its row shape matches WORK-LEDGER follow_ups. The FU-ATLAS-PUBLIC-BODY-SCOPE amendment names base L033 in lean-L033/followups.json, which exists (only that file), cites the L142, L167 (d) and L243 (e) amendments in files that exist, and its letter (f) follows them; no existing entry names a public health or reference laboratory. Counts (1 row, 1 amendment) reproduce. Recording note: the unfiled L244 and L248 drafts also amend PUBLIC-BODY-SCOPE, so the recorder should check point letters when filing.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2011.00-L247r2.json",
+  "sha256": "5f4a3173a8b556546cb873e0b8d9351f8e1f0db245dce01f98d8304aba722730"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4d1f7ed8cdc6d5a64e80414d4dfba295c2d37ae24107823154efda4a93500c11"
+ },
+ "result": "PASS",
+ "checked": "Script diff r1 to r2 by flattened path: only productGaps 1886 and 1889, journey step 4, roleAccess (three Receptionist rows added; technician rows moved to indices 13-15 unchanged), batch, authorSession, revision, notes.holdReview and timing.r2Utc differ; every one is in revision.changes. lean_check LEAN_OK and lane_check LANE_OK rerun. At 86e768fc87: the 1889 text matches crm-timeline.service.ts:573-580, crm.service.ts:863-876, 1308-1321, non-phi-boundary.service.ts:70-102 (fails closed to NON_PHI_PRACTICE) and non-phi-guard.ts; the bookings-module search 'assertPayloadAllowed' and 'nonPhi' gives 0 lines; step 4 no longer says paid plan. New receptionist rows are true: bookings write at bookings.controller.ts:139-140, 204-207 and the Front desk preset gives bookings write (team/page.tsx:153-159); crm write at crm.controller.ts:600-606 with the preset giving crm read, so write is a grant; revenue write at commerce.controller.ts:914-921, 2026-2028 with the preset giving revenue none, so write is a grant.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds repaired; no new issue. Follow-ups unchanged and still sound.",
+   "fix": "none"
+  }
+ ]
+}

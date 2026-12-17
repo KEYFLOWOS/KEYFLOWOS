@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4031.00-L247r2.json",
+  "sha256": "e776c5231680654638f7bc26fb1faaa9b119818f498ea3397250e9d8f9145376"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4d1f7ed8cdc6d5a64e80414d4dfba295c2d37ae24107823154efda4a93500c11"
+ },
+ "result": "PASS",
+ "checked": "Script diff r1 to r2: only productGaps 13628 and 13639 text, batch, authorSession, revision, notes.priorReview and timing.r2Utc differ, all in revision.changes. lean_check LEAN_OK and lane_check LANE_OK rerun. The new wording 'each including a description, quantity, unit price and an optional product' and 'fields including a description, quantity and unit price' is true against QuoteItem (schema.prisma:3592-3602, which also holds a total). Statuses and counts unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Minor from r1 repaired. Follow-ups unchanged and still sound.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A276-r1",
+  "ledgerSequence": "A276",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L247",
+  "timestampUtc": "2026-12-17T13:17:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L247",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2011.00",
+    "47-4031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2011.00",
+      "title": "Medical and Clinical Laboratory Technologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L247r2",
+      "authorBatch": "L247",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-2011.00-L247r2.json",
+        "sha256": "5f4a3173a8b556546cb873e0b8d9351f8e1f0db245dce01f98d8304aba722730",
+        "bytes": 234929,
+        "driveFileId": "1ISz8zCJsnAHPzfeDoBarVyb-NgHsbMXw",
+        "receiptFile": "LEAN-29-2011.00-L247r2-receipt.json",
+        "receiptSha256": "ab1cc544606392391cbd2d47909e8e5a83bb57c349b44bc48114811abd4fa71d",
+        "receiptDriveFileId": "1IoVI_dpVx3h9QUQAefO69okhxjTuoCsX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2011.00-L247r2-reviewer-sonnet-L247.json",
+        "sha256": "81f821b06cf81d2efd22d7f283110e6b37ffd2b1bb938b6c5a017f2d41db9678",
+        "branchPath": "reviews/LEAN/REVIEW-29-2011.00-L247r2-reviewer-sonnet-L247.json",
+        "driveFileId": "14p9qvCm3r8TEVxsP7nqTq-6j45bdukjP",
+        "receiptSha256": "67fea53076e113395a25458764f9d290e407c9be961e3fe4107b408447936b10",
+        "receiptDriveFileId": "13IYXMQvaShTFvu-_A1EhzeqpjHePOkZe",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 37.4, research/RP-DOSSIER-PURPOSE/relevance.csv:474), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:81, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-29-2011.00-L247.json, sha256 d079fade3709d0968977de32c086201416e43a873303e383cdb0e38333ed153a, by author-L247, batch 'L247'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L247. Why HOLD: (1) row 1889 said no v1 check stops clinical text from being typed into a booking note or a contact note, which is false for the contact note: the Non-PHI guard (NonPhiBoundaryService.assertPayloadAllowed) runs on every contact note and on contact tags, custom fields, custom field values and source detail in NON_PHI_PRACTICE mode (crm-timeline.service.ts:573-580; crm.service.ts:863-876, 1308-1321; non-phi-guard.ts); only the booking note has no such check; (2) journey step 4 put the stock adjustment 'on a paid plan', while the Free plan allows 1 stock location (plans.ts:357-360) and the adjust route has no plan guard (marketplace.controller.ts:531-542), contradicting the dossier's own row 1899. Minors: rows 15232 and 1895 missing on the unruled D-381 question (see below); no receptionist roleAccess row and ownedEvents [] though the note assigns 'booking.' and 'asset.expiring_soon'. The r2 change (revision of L247, r 2), as its revision.changes lists it: row 1889 now states what the Non-PHI guard checks, what was not checked (whether a medical laboratory's archetype resolves to NON_PHI_PRACTICE) and what it does not cover (booking notes, invoice text, Gmail); row 1886 says no KEYFLOW record is meant to hold a patient's result (D-395) though a booking or contact note could carry free text the guard does not catch; 'on a paid plan' removed from journey step 4; three Receptionist (member) roleAccess rows added (bookings write, crm write, revenue write, with the Front desk preset and per-module grants stated). The same reviewer rechecked r2 as a delta (flattened-path script diff against r1, every changed path in revision.changes) and passed it. No status changed (the recorder's diff of r1 and r2 finds all 15 statuses identical). Rated set: all 15 tasks, 13 Core and 2 Supplemental (task_statements.csv:9399-9413). Gaps (from the r2 dossier, by script): 0 covered; 0 partial; 15 missing (1890, 1886, 1887, 1889, 15233, 1892, 1888, 15232, 1894, 1899, 1898, 1893, 1895, 1896, 1901): testing, analysing and bench acts whose output is a test result (missing by ruling, D-395, D-396 (1)), equipment work at the machine, quality-programme and method planning (15232, 1895), supervising and training (1894), conferring about results (1893), and entering test data (1889, record keeping whose every content is a test result, missing by ruling). No clinical datum enters KEYFLOW. Precedents named by the author (notes.precedentsUsed): the 29-20xx minor group, nearest L164r2 29-2012.00 (all missing, followed row for row on 1902, 1905, 18535, 1914, 1908, 24036), L210r2 29-1222.00 (all missing) and L243r2 29-1141.02; the 29-20xx partials on equipment, procedures or training (L100c1 17426, 17436; L143c1 4163; L102c1 4138) named in siblingCheck with the reason this dossier differs. Rated for a small Trinidad and Tobago private medical laboratory by author judgement (scopeStatement; UNVERIFIED); public hospital laboratories are point (d) of the L167 amendment and public health and reference laboratories this batch's point (f) amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE, both outside this rating; no health law, board or licence is named and ttNote and licensing stay UNVERIFIED. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:31 UTC). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L247r2 and batch 'L247r2' (the r1 payload declares author-L247 and batch 'L247'; the brief names author-L247), recorded as found. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 29-2011.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (row 1889 contact-note guard claim; journey step 4 paid-plan claim) and the receptionist roleAccess minor were repaired in r2; the ownedEvents [] minor (note assigns 'booking.' and 'asset.expiring_soon' but the field is empty) was not changed and stays in the r1 HOLD review as backlog.",
+          "The reviewer's r1 minor on rows 15232 and 1895 (kept in the r1 HOLD review, no change to this dossier): both are rated missing because generateDocument always makes a model call (documents.service.ts:233-243) and D-381 has healthcare businesses live with AI off (BUILD-MAP-001.md:1386), an unruled owner question; the same reason applies to the certified healthcare partials L243r2 17316, L120c1 17249, L143c1 4163 and L173c1 20415, which rate writing the practice's own SOP partial on the document generator and therefore rest on the same unruled D-381 question. The reviewer asks that they be listed for a reread when FU-ATLAS-DOCUMENT-WITHOUT-AI and the D-381 'AI off' reading are ruled; this ledger records that and changes none of them.",
+          "The r2 review has no finding beyond a note (both r1 holds repaired; no new issue; follow-ups unchanged and still sound)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-2011.00-L247-reviewer-sonnet-L247.json",
+          "result": "HOLD",
+          "sha256": "fe57fedd8bd8bd433a7aa2cbc6371c62cd2b4f6286ebf309ffa771b50ce64651",
+          "payloadSha256": "d079fade3709d0968977de32c086201416e43a873303e383cdb0e38333ed153a",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+          "branchPath": "reviews/LEAN/REVIEW-29-2011.00-L247-reviewer-sonnet-L247.json",
+          "driveFileId": "1iLlWtvMDwOKz0StgwNiBi9Ov_zSfnuJr",
+          "receiptSha256": "75c5a755aca200160a8fe53c80213bb641ced8803ca214324ffac3ff16508c3e",
+          "receiptDriveFileId": "1SvdLcPqOqCtR_-e8tA_06y5ZhlEPfl8L"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2011.00-L247r2-reviewer-sonnet-L247.json",
+          "result": "PASS",
+          "sha256": "81f821b06cf81d2efd22d7f283110e6b37ffd2b1bb938b6c5a017f2d41db9678",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+          "payloadSha256": "5f4a3173a8b556546cb873e0b8d9351f8e1f0db245dce01f98d8304aba722730"
+        }
+      }
+    },
+    {
+      "id": "47-4031.00",
+      "title": "Fence Erectors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L247r2",
+      "authorBatch": "L247",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-4031.00-L247r2.json",
+        "sha256": "e776c5231680654638f7bc26fb1faaa9b119818f498ea3397250e9d8f9145376",
+        "bytes": 111605,
+        "driveFileId": "1U6-t6LJQ-Gehdk13lJWcXhM0w13_X0x-",
+        "receiptFile": "LEAN-47-4031.00-L247r2-receipt.json",
+        "receiptSha256": "f08d31d3e92184ab5cb4cdff79cf850f31b28a86f6e74f821bfa6dbf80ad1cb7",
+        "receiptDriveFileId": "1HYkFWtpIKkqrU9iEt49smsbkkzjNPXpe"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-4031.00-L247r2-reviewer-sonnet-L247.json",
+        "sha256": "78a04004a5ba7fef8d068d829cec2409a1bd5eb585508745c34d28421b3485da",
+        "branchPath": "reviews/LEAN/REVIEW-47-4031.00-L247r2-reviewer-sonnet-L247.json",
+        "driveFileId": "1zsK_2sSmm12uItytrnBeh4cggVS2C6SD",
+        "receiptSha256": "2d5df2e87df08dd3d5fc16acf803e11401293e9d735e4706c2da5089d78294b4",
+        "receiptDriveFileId": "1UMwK5AgXWruwB_n6U86DZS2zbIft_Nhs",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 37.5, research/RP-DOSSIER-PURPOSE/relevance.csv:754), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:80, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C. The r1 payload (LEAN-47-4031.00-L247.json, sha256 26c1fccee04a6abfcda6632c1da8c90e033fd0507930cb77bd6f5cbb6dc1c641, by author-L247, batch 'L247'; uploaded to Drive with a receipt, not certified) was passed by reviewer-sonnet-L247 with minors: row 13628 does not say its partial rests on the quote only, not on the quote as the estimate (the open LC-D55c item (j) question, scope/CL-CORRECTION-D55C-r1.json items.j.beyondSearch.flagForOwner), though the status stands; the Estimate record and row 13628 listed quote lines as 'a description, quantity and unit price and an optional product' without 'including', while QuoteItem also stores a total (schema.prisma:3597). The coordinator treated the second minor as a revision trigger. The r2 change (revision of L247, r 2), as its revision.changes lists it: row 13628's quote lines now read 'each including a description, quantity, unit price and an optional product', and row 13639's 'whose lines each hold fields including a description, quantity and unit price'; nothing else changed. The same reviewer rechecked r2 as a delta and passed it. No status changed (the recorder's diff of r1 and r2 finds all 20 statuses identical). Rated set: all 20 tasks, 19 Core and 1 Supplemental (task_statements.csv:14415-14434). Gaps (from the r2 dossier, by script): 0 covered; 1 partial (13628), on its quoting half only; 19 missing (13623, 13627, 13625, 13624, 13637, 13626, 13633, 13634, 13629, 13630, 13631, 13632, 13635, 13641, 13636, 13638, 13639, 13640, 13642): physical acts or on-site judgement with no record of their own (rating rule), and discussing and estimating. Precedents named by the author (notes.precedentsUsed): the 47-40xx minor group (L184r2 47-4011.00, L207r2 47-4011.01, L131c1 47-4021.00, L213r3 47-4041.00, L165c1 47-4051.00, L166c1 47-4061.00, L083c1 47-4071.00, L155c1 47-4091.00 (all missing, its row 8292 the precedent for discussing), L095c2 47-4099.03) and the construction trades L243r2 47-2053.00, L176c1 47-2051.00, L221r2 47-2031.00, L131c1 47-2221.00, L161c2 47-2152.00, L198c2 47-2141.00; quoting as L186c2 8578 and L043c1 23236; the four 47-40xx partials on a physical act (L083c1 11610, 11612, 11620; L095c2 17790) deliberately not followed under the rating rule. Rated for a small Trinidad and Tobago fencing contractor by author judgement (scopeStatement; UNVERIFIED); no building, planning, boundary, utility-protection, explosives or safety law, code, licence or regulator is named. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:31 UTC). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L247r2 and batch 'L247r2' (the r1 payload declares author-L247 and batch 'L247'; the brief names author-L247), recorded as found. The r1 PASS review is kept as notes.priorReview. Not a supersession: 47-4031.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors: the QuoteItem 'including' wording was fixed in r2; the optional clause on row 13628 (its partial rests on the quote only, so a later ruling on LC-D55c item (j) leaves it unchanged) was not added and stays as backlog in the r1 PASS review (priorReview).",
+          "The r2 review has no finding beyond a note (minor repaired; follow-ups unchanged and still sound). Follow-up verdict: PASS for the batch file in the r1 review (file-level verdict for both dossiers); no new row needed for 47-4031.00."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-4031.00-L247-reviewer-sonnet-L247.json",
+          "result": "PASS",
+          "sha256": "fae8a9def7ceb4af7dc4518cae507406082bbe6df3f477b563eaceb87827586d",
+          "payloadSha256": "26c1fccee04a6abfcda6632c1da8c90e033fd0507930cb77bd6f5cbb6dc1c641",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+          "branchPath": "reviews/LEAN/REVIEW-47-4031.00-L247-reviewer-sonnet-L247.json",
+          "driveFileId": "11_WaJMZLK8yzz-iqyLzTkg5doJeiOABg",
+          "receiptSha256": "045534b523fd7419aa45c8090d20d9ac5db1f0d29ab9c5016998e43aa11237fd",
+          "receiptDriveFileId": "1AB-UZ5HVjWiu1P6Y8oZU7u0Sj0-Sz99w",
+          "note": "r1 PASS with minors (row 13628 not mentioning the open LC-D55c item (j) question; the QuoteItem field list not saying 'including'); the second minor treated as a revision trigger and superseded by r2 before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-4031.00-L247r2-reviewer-sonnet-L247.json",
+          "result": "PASS",
+          "sha256": "78a04004a5ba7fef8d068d829cec2409a1bd5eb585508745c34d28421b3485da",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+          "payloadSha256": "e776c5231680654638f7bc26fb1faaa9b119818f498ea3397250e9d8f9145376"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L247",
+        "file": "LEAN-L247-followups.json",
+        "sourceFile": "followups.json (batch folder L247, r1; the only follow-up file of the batch, unchanged at r2)",
+        "sha256": "4d1f7ed8cdc6d5a64e80414d4dfba295c2d37ae24107823154efda4a93500c11",
+        "driveFileId": "1yIVx-9zxsy99dlTkJW34q4Y1V3yjuYP0",
+        "receiptSha256": "0aee1d2330f6df0a506c0130efe439514402ae60ae6a77bcef8a535a6817c658",
+        "receiptDriveFileId": "14BvnPXehMIDo4dohi5vMMWDmJL6nCzbF",
+        "review": {
+          "files": [
+            "REVIEW-29-2011.00-L247-reviewer-sonnet-L247.json",
+            "REVIEW-47-4031.00-L247-reviewer-sonnet-L247.json",
+            "REVIEW-29-2011.00-L247r2-reviewer-sonnet-L247.json",
+            "REVIEW-47-4031.00-L247r2-reviewer-sonnet-L247.json"
+          ],
+          "result": "PASS",
+          "note": "the file-level follow-up verdict PASS is given in the r1 47-4031.00 review (the r1 29-2011.00 review defers to it and finds both entries sound and needing no change, its HOLD resting on the dossier only); both r2 reviews say the follow-ups are unchanged and still sound; all four reviews name followups.json sha256 4d1f7ed8cdc6d5a64e80414d4dfba295c2d37ae24107823154efda4a93500c11 as followupsPayload; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L247",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "4d1f7ed8cdc6d5a64e80414d4dfba295c2d37ae24107823154efda4a93500c11"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "ONE new draft row, FU-ATLAS-DOCUMENT-WITHOUT-AI (from LEAN-29-2011.00-L247 rows 15232 and 1895): a business whose AI is off (a healthcare business under D-381, BUILD-MAP-001.md:1386) can still create, approve and version its own documents (SOPs, quality-control procedures, checklists, naming no patient and holding no result) with no model call; today the one documents route that creates a document always calls the model (documents.service.ts:233-243); lane both, size S, P2, status todo. The reviewer found it new against WORK-LEDGER and the 925 FU objects / 214 ids of the follow-up files, and its claims true.",
+          "ONE amendment (draft only) of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json, with its amendments, among them L142, L167 point (d) and L243 (e)), from LEAN-29-2011.00-L247 scopeStatement: adding (f) public health and reference laboratories run by a ministry or a public health authority, and laboratory services a public health authority runs outside a hospital's wards (which T&T bodies UNVERIFIED, none named); their test records are outside KEYFLOW by D-395 and D-396 (1). The reviewer found no existing entry naming a public health or reference laboratory and passed it. Recording note from the reviewer: the unfiled L244 and L248 drafts also amend PUBLIC-BODY-SCOPE, so point letters should be checked when filing (L248 is recorded in A275 with its own unlettered water-authority amendment).",
+          "LEAN-47-4031.00-L247 proposes no new row: its gaps are physical acts, on-site judgement, conferring or estimating, or held by existing drafts named on each row (L097 FU-ATLAS-PERMIT-TO-WORK with its L111 locate and L158 blasting amendments, FU-ATLAS-CONTROLLED-MATERIAL-REGISTER, L011 FU-ATLAS-RECORD-FILING, L061 FU-ATLAS-SITE-DIARY, L110 FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment). Cites pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:31 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L247: ONE new draft row (FU-ATLAS-DOCUMENT-WITHOUT-AI) and ONE amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (point (f), public health and reference laboratories). followups.json (r1) is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L247 (two new occupations), in the shape of CL-LEAN-20261217-A271-r1.json (L243: r2 after a HOLD, r2 with a prior PASS) and CL-LEAN-20261216-A264-r1.json: per-entry form with notes.holdReview (29-2011.00) or notes.priorReview (47-4031.00, an r1 PASS with minors treated as a revision trigger) and notes.fixReview; relevanceTier 'C' on each entry. Unlike L243 the follow-up file was not revised: followups.json r1 is the file of record.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 47-4031.00 relevance.csv:754 (37.5), 29-2011.00 :474 (37.4), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:80-81, newDossiers.Claude.tierC); these were the first two codes tools/lean_queue.py listed before this ledger. tools/lane_check.py prints LANE_OK, tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads and tools/check_review.py prints REVIEW_CHECK_OK on the four reviews (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:31 UTC), the pin of L244, L246 and L248; every product cite is path:line on that pin.",
+    "Certified payloads and reviews: 29-2011.00 r2, PASS on a delta recheck after an r1 HOLD; 47-4031.00 r2, PASS on a delta recheck after an r1 PASS with minors; followups.json r1, follow-up verdict PASS. All four reviews are by reviewer-sonnet-L247, model claude-sonnet-5-5, and go to reviews/LEAN.",
+    "Authors, as each file declares, recorded as found: r1 payloads and followups.json author-L247, batch 'L247'; r2 payloads author-L247r2, batch 'L247r2' (the brief names author-L247 as the author session). Reviewer reviewer-sonnet-L247; recorder recorder-L247 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 29-2011.00: 15 tasks; 0 covered, 0 partial, 15 missing. 47-4031.00: 20 tasks; 0 covered, 1 partial (13628), 19 missing. No status changed at r2 (each delta review says so, and the recorder's diff of r1 against r2 finds every status identical).",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine; the Compliance equipment register is named as context only.",
+    "Reviewer note recorded for the owner (r1 29-2011.00 review, minor 3): the certified healthcare partials L243r2 17316, L120c1 17249, L143c1 4163 and L173c1 20415 rate writing the practice's own SOP partial on the document generator, which always makes a model call (documents.service.ts:233-243), and so rest on the unruled D-381 question (healthcare businesses live with AI off, BUILD-MAP-001.md:1386; per-business AI switch HB-BIZ-AI-SWITCH-SERVER todo, PROGRAMME-PLAN-001.json:16208). They are listed for a reread when FU-ATLAS-DOCUMENT-WITHOUT-AI and the D-381 'AI off' reading are ruled; this ledger changes none of them.",
+    "Reviewer minors left as backlog (in the r1 review files, payloads not edited): 29-2011.00 ownedEvents left [] although its note assigns 'booking.' and 'asset.expiring_soon' to named roles; 47-4031.00 the optional clause on row 13628 that its partial rests on the quote only (LC-D55c item (j)).",
+    "Follow-ups: ONE NEW draft row FU-ATLAS-DOCUMENT-WITHOUT-AI (create, approve and version a business's own documents with no model call, for a business with AI off) and ONE AMENDMENT of L033 FU-ATLAS-PUBLIC-BODY-SCOPE adding (f) public health and reference laboratories. Nothing is filed on KEYFLOWOS main.",
+    "Inputs verified: every file was hashed in full before upload (four payloads, followups.json, four reviews), each matching the sha256 the reviews and revision.r1Payload name. All nine files were uploaded to Drive Claude/ (followups.json as LEAN-L247-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L247/receipts/DRIVE-IDS.json. The r1 payloads were uploaded with receipts but not certified.",
+    "Earlier-revision sha256: 29-2011.00 r1 d079fade3709d0968977de32c086201416e43a873303e383cdb0e38333ed153a; 47-4031.00 r1 26c1fccee04a6abfcda6632c1da8c90e033fd0507930cb77bd6f5cbb6dc1c641.",
+    "Lean total: 495 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A275-r1; L247 is recorded after L248), 497 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 495,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A275-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 497
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
