@@ -2,20 +2,34 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-17",
-  "v1_main_sha": "619d61edc66554dfcbf4991be76a29ed71a575ac",
+  "v1_main_sha": "7e665b2b96dbbffc3462571de571d7f5346eab69",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
-  "low": 0,
-  "high": 0,
-  "weeks_used": [],
+  "low": 32,
+  "high": 128,
+  "weeks_used": [
+   "2026-W48 (128)",
+   "2026-W49 (0)",
+   "2026-W50 (0)",
+   "2026-W51 (0)"
+  ],
   "unit": "points per week, v1 compacted packets on main",
-  "weeks": []
+  "weeks": [
+   {
+    "week": "2026-W47",
+    "points": 24
+   },
+   {
+    "week": "2026-W48",
+    "points": 128
+   }
+  ]
  },
  "total": {
-  "points_remaining": 1226.5,
-  "points_done": 463.5,
-  "pct_done": 27.4
+  "points_remaining": 1203,
+  "points_done": 487,
+  "pct_done": 28.8
  },
  "milestones": [
   {
@@ -36,7 +50,10 @@
    ],
    "points_done": 0,
    "pct_done": 0,
-   "build_weeks": null,
+   "build_weeks": [
+    0,
+    0
+   ],
    "beta_weeks": [
     0,
     0
@@ -48,8 +65,12 @@
     "Production runs main, deployed by owner approval on GitHub"
    ],
    "in_flight": 22,
-   "uncertain_done": 19,
-   "owner_questions_open": 49
+   "uncertain_done": 4,
+   "owner_questions_open": 49,
+   "window": {
+    "earliest": "2026-12-17",
+    "latest": "2026-12-17"
+   }
   },
   {
    "id": "M1",
@@ -59,16 +80,19 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 45,
-   "packets_done": 297,
-   "points_remaining": 64,
+   "packets_remaining": 30,
+   "packets_done": 312,
+   "points_remaining": 40.5,
    "points_remaining_range": [
-    64,
-    64
+    40.5,
+    40.5
    ],
-   "points_done": 444,
-   "pct_done": 87.4,
-   "build_weeks": null,
+   "points_done": 467.5,
+   "pct_done": 92,
+   "build_weeks": [
+    0.3,
+    1.3
+   ],
    "beta_weeks": [
     0,
     0
@@ -82,7 +106,11 @@
     "Team and permissions: each member sees only what their role allows (D-100 money sight)",
     "KEY switched fully off for the platform or one business, with nothing left showing (KEY stage 1, Contained)",
     "The four-part gate passes: launch journeys A to F and H to J (D-263), owner test, sweep, release evidence (step 8)"
-   ]
+   ],
+   "window": {
+    "earliest": "2026-12-19",
+    "latest": "2026-12-26"
+   }
   },
   {
    "id": "M2",
@@ -100,7 +128,10 @@
    ],
    "points_done": 7,
    "pct_done": 2.3,
-   "build_weeks": null,
+   "build_weeks": [
+    2.3,
+    9.2
+   ],
    "beta_weeks": [
     0,
     0
@@ -109,7 +140,11 @@
     "Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded",
     "Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite",
     "Remaining follow-up rows from merged waves closed or retired in writing"
-   ]
+   ],
+   "window": {
+    "earliest": "2027-01-04",
+    "latest": "2027-03-01"
+   }
   },
   {
    "id": "M3",
@@ -127,7 +162,10 @@
    ],
    "points_done": 6.5,
    "pct_done": 2.3,
-   "build_weeks": null,
+   "build_weeks": [
+    2.2,
+    8.7
+   ],
    "beta_weeks": [
     4,
     8
@@ -253,7 +291,11 @@
     "MD-OPS-BACKUP-RESTORE-DRILL",
     "MD-OPS-INCIDENT-DRILL",
     "MD-OPS-ACCEPTANCE"
-   ]
+   ],
+   "window": {
+    "earliest": "2027-02-17",
+    "latest": "2027-06-25"
+   }
   },
   {
    "id": "M4",
@@ -271,7 +313,10 @@
    ],
    "points_done": 3.5,
    "pct_done": 1,
-   "build_weeks": null,
+   "build_weeks": [
+    2.6,
+    10.5
+   ],
    "beta_weeks": [
     4,
     8
@@ -369,7 +414,11 @@
     "S3-GATE-STAGE-3",
     "MD-INT-SYNTHETIC-CONTRACT-TEST",
     "MD-GATE-ENTERPRISE"
-   ]
+   ],
+   "window": {
+    "earliest": "2027-04-04",
+    "latest": "2027-11-02"
+   }
   },
   {
    "id": "M5",
@@ -387,7 +436,10 @@
    ],
    "points_done": 2.5,
    "pct_done": 1,
-   "build_weeks": null,
+   "build_weeks": [
+    1.8,
+    11.8
+   ],
    "beta_weeks": [
     0,
     0
@@ -475,7 +527,11 @@
     "H3-L3-AGENT-CONTROL-RETIRE",
     "H3-L3-PROPOSAL-ADMISSION-GATE",
     "KP2-PORTAL-L6-GATE"
-   ]
+   ],
+   "window": {
+    "earliest": "2027-04-16",
+    "latest": "2028-01-24"
+   }
   }
  ],
  "overlays": [
@@ -495,7 +551,10 @@
    ],
    "points_done": 3.5,
    "pct_done": 2.9,
-   "build_weeks": null,
+   "build_weeks": [
+    0.9,
+    3.6
+   ],
    "beta_weeks": [
     2,
     4
@@ -508,7 +567,10 @@
     "Med Domain with real clients only after the owner and counsel rule (HB-MED-LIVE-DECISION)",
     "Every capability is general and configured per business (D-388)"
    ],
-   "window": null
+   "window": {
+    "earliest": "2027-01-08",
+    "latest": "2027-02-17"
+   }
   },
   {
    "id": "MD",
@@ -526,7 +588,10 @@
    ],
    "points_done": 3,
    "pct_done": 2.2,
-   "build_weeks": null,
+   "build_weeks": [
+    1,
+    4.1
+   ],
    "beta_weeks": [
     2,
     4
@@ -540,7 +605,10 @@
     "No patient information reaches marketing, AI or another business, including businesses with shared owners",
     "Everything works with KEY and AI off"
    ],
-   "window": null
+   "window": {
+    "earliest": "2027-01-09",
+    "latest": "2027-02-21"
+   }
   }
  ],
  "calendar_assumption": "Delivery time is projected from measured points per week. Time a beta needs in real use cannot be compressed: beta_weeks below are a planning default until the owner sets them."
