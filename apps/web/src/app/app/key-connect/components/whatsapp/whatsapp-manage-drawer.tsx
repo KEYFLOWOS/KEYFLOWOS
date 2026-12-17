@@ -1,10 +1,30 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MessageCircle, Send, Plus, Loader2, Calendar, AlertCircle, CheckCircle2, Clock, Lock } from "lucide-react";
+import { MessageCircle, Send, Plus, Loader2, Calendar, AlertCircle, CheckCircle2, Clock, Lock, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button, Badge } from "@keyflow/ui";
 import { apiGet, apiPostSimple } from "@/lib/api";
+
+interface GroundedDraftResponse {
+  conversationId: string;
+  allowed: boolean;
+  blockedCode?: string;
+  blockedReason?: string;
+  withinWindow: boolean;
+  suggestedMode: "free_text" | "template_required";
+  draftText: string;
+  groundedSignals: {
+    contactName: string;
+    businessName: string;
+    detectedIntent: "payment" | "booking" | "pricing" | "general";
+    openInvoicesCount: number;
+    openInvoicesTotal: number;
+    currency: string;
+    nextBookingAt: string | null;
+    nextBookingService: string | null;
+  };
+}
 
 interface ConversationItem {
   id: string;
@@ -91,6 +111,8 @@ export function WhatsAppManageDrawer({ businessId }: { businessId: string }) {
   const [crmContacts, setCrmContacts] = useState<CrmContact[]>([]);
   const [newPhone, setNewPhone] = useState("");
   const [newContactId, setNewContactId] = useState<string>("");
+  const [drafting, setDrafting] = useState(false);
+  const [groundedDraft, setGroundedDraft] = useState<GroundedDraftResponse | null>(null);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
@@ -112,6 +134,7 @@ export function WhatsAppManageDrawer({ businessId }: { businessId: string }) {
   }, [loadAll]);
 
   const loadConversation = useCallback(async (id: string) => {
+    setGroundedDraft(null);
     const r = await apiGet<ConversationDetail>(`/whatsapp/businesses/${businessId}/conversations/${id}`);
     setConversation(r.data ?? null);
   }, [businessId]);
@@ -134,6 +157,28 @@ export function WhatsAppManageDrawer({ businessId }: { businessId: string }) {
     if (tpl) setTemplateParams(Array.from({ length: tpl.variableCount }, () => ""));
     else setTemplateParams([]);
   }, [tpl]);
+
+  async function handleDraftWithKey() {
+    if (!conversation) return;
+    setDrafting(true);
+    const r = await apiPostSimple<GroundedDraftResponse>(
+      `/whatsapp/businesses/${businessId}/conversations/${conversation.id}/draft-reply`,
+      {},
+    );
+    setDrafting(false);
+    if (r.error || !r.data) {
+      toast.error(r.error ?? "Could not draft reply right now");
+      return;
+    }
+    setGroundedDraft(r.data);
+    if (!r.data.allowed) {
+      toast.error(r.data.blockedReason ?? "Contact is marked Do Not Contact");
+      return;
+    }
+    setSelectedTemplate("");
+    setComposer(r.data.draftText);
+    toast.success("KEY drafted a grounded reply");
+  }
 
   async function handleSend() {
     if (!conversation) return;
@@ -406,8 +451,46 @@ export function WhatsAppManageDrawer({ businessId }: { businessId: string }) {
                   />
                 )}
 
-                <div className="flex justify-end">
-                  <Button size="sm" onClick={handleSend} disabled={sending}>
+                {groundedDraft && !groundedDraft.allowed && (
+                  <div className="text-xs text-red-700 bg-red-50 border border-red-200 px-2.5 py-1.5 rounded">
+                    Outbound blocked ({groundedDraft.blockedCode ?? "DNC"}): {groundedDraft.blockedReason ?? "Do Not Contact"}.
+                  </div>
+                )}
+
+                {groundedDraft && groundedDraft.allowed && (
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded">
+                    <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span className="font-medium">KEY grounded:</span>
+                    <span>intent {groundedDraft.groundedSignals.detectedIntent}</span>
+                    {groundedDraft.groundedSignals.openInvoicesCount > 0 && (
+                      <span>
+                        · {groundedDraft.groundedSignals.openInvoicesCount} open invoice
+                        {groundedDraft.groundedSignals.openInvoicesCount === 1 ? "" : "s"} ({groundedDraft.groundedSignals.currency}{" "}
+                        {groundedDraft.groundedSignals.openInvoicesTotal.toFixed(2)})
+                      </span>
+                    )}
+                    {groundedDraft.groundedSignals.nextBookingService && (
+                      <span>· next booking: {groundedDraft.groundedSignals.nextBookingService}</span>
+                    )}
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={handleDraftWithKey}
+                    disabled={drafting || sending}
+                  >
+                    {drafting ? (
+                      <Loader2 className="w-4 h-4 animate-spin mr-1" />
+                    ) : (
+                      <Sparkles className="w-4 h-4 mr-1" />
+                    )}
+                    Draft with KEY
+                  </Button>
+                  <Button size="sm" onClick={handleSend} disabled={sending || groundedDraft?.allowed === false}>
                     {sending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : scheduleAt ? (

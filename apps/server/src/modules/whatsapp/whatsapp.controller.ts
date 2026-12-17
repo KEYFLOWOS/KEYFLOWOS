@@ -12,7 +12,7 @@ import { EffectiveAuthorityResolver } from '../../core/authority/effective-autho
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { WebhookIngressLoggerService } from '../../core/connectors/webhook-ingress-logger.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { SendWhatsAppDrawerMessageDto, SendWhatsAppMessageDto } from './dto/whatsapp-send.dto';
+import { DraftWhatsAppReplyDto, SendWhatsAppDrawerMessageDto, SendWhatsAppMessageDto } from './dto/whatsapp-send.dto';
 import { Public } from '../../core/auth/public.decorator';
 
 /**
@@ -212,6 +212,19 @@ export class WhatsAppController {
   ) {
     if (!body?.toPhone) throw new BadRequestException('toPhone is required');
     return this.service.sendFromDrawer(businessId, { ...body, toPhone: body.toPhone });
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, WhatsAppOperationsScopeGuard)
+  @RequireModuleScope('operations', 'read')
+  @Post('businesses/:businessId/conversations/:conversationId/draft-reply')
+  async draftReply(
+    @Param('businessId') businessId: string,
+    @Param('conversationId') conversationId: string,
+    @Body() body: DraftWhatsAppReplyDto,
+  ) {
+    const draft = await this.service.draftGroundedReply(businessId, conversationId, body?.intentHint);
+    if (!draft) throw new NotFoundException('Conversation not found');
+    return draft;
   }
 
   // ─── Public webhook for inbound messages (verified by provider signature) ───
