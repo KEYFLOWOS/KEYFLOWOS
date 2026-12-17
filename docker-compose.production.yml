@@ -173,7 +173,7 @@ services:
       retries: 5
 
   minio:
-    image: minio/minio:latest
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
@@ -188,7 +188,7 @@ services:
       retries: 5
 
   docling:
-    image: quay.io/docling-project/docling-serve:latest
+    image: quay.io/docling-project/docling-serve:v0.14.0
     restart: unless-stopped
     environment:
       DOCLING_SERVE_ENABLE_UI: "false"
@@ -227,7 +227,7 @@ services:
       start_period: 20s
 
   chatwoot: &chatwoot
-    image: chatwoot/chatwoot:latest
+    image: chatwoot/chatwoot:v4.1.0
     restart: unless-stopped
     profiles: ["chatwoot"]
     command: sh -c "rm -f /app/tmp/pids/server.pid && bundle exec rails s -p 3000 -b 0.0.0.0"

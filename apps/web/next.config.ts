@@ -310,6 +310,26 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ];
+    // Audit Finding 1: Strict script-src Content-Security-Policy across all routes.
+    // Dev allows 'unsafe-eval' for webpack HMR; production disallows inline scripts and eval.
+    const buildCsp = (frameAncestorsValue: string) =>
+      [
+        "default-src 'self'",
+        isProd ? "script-src 'self'" : "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https:",
+        "font-src 'self' data: https:",
+        "connect-src 'self' https: wss: http://localhost:* ws://localhost:*",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        `frame-ancestors ${frameAncestorsValue}`,
+      ].join("; ");
+
+    securityHeaders.push({
+      key: "Content-Security-Policy",
+      value: buildCsp("'none'"),
+    });
     // P415 (Owner Ruling Option A #273 7257301298): authenticated /app routes
     // require microphone=(self) for KEY voice input and camera=(self) for
     // contact/receipt capture; all public routes stay denied via securityHeaders.
@@ -338,7 +358,7 @@ const nextConfig: NextConfig = {
       { source: "/((?!widgets(?:/|$)).*)", headers: [{ key: "X-Frame-Options", value: "DENY" }] },
       ...["/widgets", "/widgets/:path*"].map((source) => ({
         source,
-        headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }],
+        headers: [{ key: "Content-Security-Policy", value: buildCsp("*") }],
       })),
       // Later rules replace earlier values for the same header: /book trades
       // DENY for SAMEORIGIN and adds frame-ancestors 'self'.
@@ -346,7 +366,7 @@ const nextConfig: NextConfig = {
         source,
         headers: [
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Content-Security-Policy", value: buildCsp("'self'") },
         ],
       })),
     ];

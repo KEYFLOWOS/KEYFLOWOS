@@ -14,6 +14,12 @@ import {
   getRemovedBusinessNoticeUserId,
   raiseRemovedBusinessNotice,
 } from "./removed-business-notice";
+import {
+  getInMemoryAccessToken,
+  getInMemoryAdminToken,
+  setInMemoryAccessToken,
+  setInMemoryAdminToken,
+} from "./auth-memory";
 
 const BUSINESS_ID_KEY = "kf_business_id";
 const TOKEN_KEY = "kf_token";
@@ -34,15 +40,16 @@ export const ADMIN_SESSION_KEYS = [ADMIN_TOKEN_KEY, ADMIN_USER_CACHE_KEY, AUTH_M
 
 const TOKEN_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 
+// Audit Finding 1: Access and admin tokens live in module memory only (never
+// persisted to localStorage or script-readable document.cookie). Long-lived
+// refresh tokens and middleware auth cookies are stored exclusively in
+// server-set HttpOnly cookies via /api/auth/session and /api/auth/refresh.
+let hasRefreshSession = false;
+let sessionGeneration = 0;
+
 function isHttps(): boolean {
   if (typeof window === "undefined") return false;
   return window.location.protocol === "https:";
-}
-
-function writeTokenCookie(token: string) {
-  if (typeof document === "undefined") return;
-  const secure = isHttps() ? "; Secure" : "";
-  document.cookie = `${TOKEN_KEY}=${encodeURIComponent(token)}; Path=/; Max-Age=${TOKEN_COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
 }
 
 function clearTokenCookie() {
@@ -50,40 +57,88 @@ function clearTokenCookie() {
   document.cookie = `${TOKEN_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
 }
 
-function readTokenCookie(): string | null {
-  if (typeof document === "undefined") return null;
-  const m = document.cookie.match(new RegExp(`(?:^|; )${TOKEN_KEY}=([^;]*)`));
-  return m ? decodeURIComponent(m[1]) : null;
+/**
+ * Best-effort sync of auth tokens into server-set `HttpOnly; SameSite=Lax`
+ * (`Secure` on HTTPS/prod) cookies via Next.js BFF `/api/auth/session`.
+ */
+export async function syncHttpOnlySession(payload: {
+  accessToken?: string;
+  refreshToken?: string;
+  adminToken?: string;
+}): Promise<boolean> {
+  if (typeof window === "undefined" || typeof fetch !== "function") return false;
+  try {
+    const res = await fetch("/api/auth/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify(payload),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function clearHttpOnlySession(scope?: "admin"): Promise<void> {
+  if (typeof window === "undefined" || typeof fetch !== "function") return;
+  try {
+    const url = scope === "admin" ? "/api/auth/session?scope=admin" : "/api/auth/session";
+    await fetch(url, { method: "DELETE", credentials: "include" });
+  } catch {
+    // Local in-memory clearing already completed.
+  }
 }
 
 /**
- * Persist the auth token in BOTH localStorage (for fetch headers) and a
- * `kf_token` cookie (so the Next.js edge middleware can fast-path-gate
- * `/app/*` without server round-trip). Always call this from auth flows
- * instead of touching localStorage directly.
+ * Store the short-lived access token in memory only and sync the `HttpOnly`
+ * `kf_token` cookie for edge middleware gating. Scrubs any legacy localStorage
+ * or script-readable cookie copies so XSS cannot harvest tokens from storage.
  */
 export function setStoredToken(token: string) {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(TOKEN_KEY, token);
-  writeTokenCookie(token);
+  setInMemoryAccessToken(token);
+  sessionGeneration += 1;
+  window.localStorage.removeItem(TOKEN_KEY);
+  clearTokenCookie();
+  void syncHttpOnlySession({ accessToken: token });
 }
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
-  return window.localStorage.getItem(TOKEN_KEY);
+  return getInMemoryAccessToken() ?? window.localStorage.getItem(TOKEN_KEY);
 }
 
 /**
- * Migration helper: if a token exists in localStorage but not in the cookie
- * (e.g. session predates the cookie-sync work), mirror it across so the
- * middleware sees it on the next navigation. Returns true if a mirror happened.
+ * Store the admin session token in memory only and persist it in an `HttpOnly`
+ * cookie via `/api/auth/session`. Returns the sync promise so `/admin/login`
+ * can await cookie installation before navigating to `/admin`.
+ */
+export function setStoredAdminToken(token: string): Promise<boolean> {
+  if (typeof window === "undefined") return Promise.resolve(false);
+  setInMemoryAdminToken(token);
+  sessionGeneration += 1;
+  window.localStorage.removeItem(ADMIN_TOKEN_KEY);
+  if (typeof document !== "undefined") {
+    document.cookie = `${ADMIN_TOKEN_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
+  }
+  return syncHttpOnlySession({ adminToken: token });
+}
+
+export function getStoredAdminToken(): string | null {
+  if (typeof window === "undefined") return null;
+  return getInMemoryAdminToken() ?? window.localStorage.getItem(ADMIN_TOKEN_KEY);
+}
+
+/**
+ * Legacy migration helper: if a pre-upgrade browser still has `kf_token` in
+ * localStorage, move it into memory + HttpOnly cookie and scrub localStorage.
  */
 export function ensureTokenCookieMirror(): boolean {
   if (typeof window === "undefined") return false;
   const ls = window.localStorage.getItem(TOKEN_KEY);
   if (!ls) return false;
-  if (readTokenCookie()) return false;
-  writeTokenCookie(ls);
+  setStoredToken(ls);
   return true;
 }
 
@@ -189,24 +244,31 @@ export function setStoredBusinessId(id: string) {
 }
 
 /**
- * Wipe every piece of cached identity state from the browser. Called from:
- *   - Explicit sign-out
- *   - Global 401 interceptor (token rejected by server → force re-auth)
- *   - <RequireAuth> when /identity/me reports no session
+ * Audit Finding 1: Never persist `kf_refresh_token` in localStorage.
+ * Forward the refresh token to `/api/auth/session` so only the server-set
+ * `HttpOnly; SameSite=Lax` (`Secure` on HTTPS/prod) cookie holds it.
  */
 export function setStoredRefreshToken(token: string) {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(REFRESH_TOKEN_KEY, token);
+  hasRefreshSession = true;
+  sessionGeneration += 1;
+  window.localStorage.removeItem(REFRESH_TOKEN_KEY);
+  void syncHttpOnlySession({ refreshToken: token });
 }
 
 export function getStoredRefreshToken(): string | null {
   if (typeof window === "undefined") return null;
+  // Never exposes a refresh token written by this module; only returns any
+  // pre-upgrade legacy localStorage value so refreshAccessToken can migrate it.
   return window.localStorage.getItem(REFRESH_TOKEN_KEY);
 }
 
 export function clearStoredRefreshToken() {
   if (typeof window === "undefined") return;
+  hasRefreshSession = false;
+  sessionGeneration += 1;
   window.localStorage.removeItem(REFRESH_TOKEN_KEY);
+  void clearHttpOnlySession();
 }
 
 const TOKEN_EXPIRY_KEY = "kf_token_expires_at";
@@ -232,87 +294,73 @@ export function getStoredTokenExpiry(): number | null {
 }
 
 /**
- * The refresh in flight, with the refresh token it sent. FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): a caller shares it only
- * while that token is still the stored one, so a session that started after it (a sign-out, then a sign-in) asks for
- * its own refresh instead of waiting on the previous session's.
+ * The refresh in flight, bound to the session generation it started under.
+ * FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): a caller shares it only while that
+ * session generation is still active, so a sign-out or new sign-in never
+ * inherits or gets overwritten by a previous session's in-flight refresh.
  */
-let inFlightRefresh: { token: string; promise: Promise<boolean> } | null = null;
-
+let inFlightRefresh: { generation: number; promise: Promise<boolean> } | null = null;
 
 /**
- * Attempt to refresh the Supabase access token using the stored refresh token.
- * Returns true if successful and the new token is stored. Safe to call multiple
- * times concurrently — only one refresh request will be in flight.
+ * Attempt to refresh the Supabase access token using the server-side `HttpOnly`
+ * `kf_refresh_token` cookie via `/api/auth/refresh`. Returns true if successful
+ * and the fresh access token is stored in memory. Safe to call concurrently.
  */
 export async function refreshAccessToken(): Promise<boolean> {
   if (typeof window === "undefined") return false;
-  const refreshToken = getStoredRefreshToken();
-  if (!refreshToken) return false;
-  // The user this refresh is for, as the stored access token names them, and that token itself (R3: an opaque token,
-  // or none, names no user, so only the very token the refresh started with identifies its session).
+  const legacyRefresh = getStoredRefreshToken();
   const startedWith = getStoredToken();
-  const startedFor = tokenSubject(startedWith);
-  /**
-   * Review R1 (MAJOR) and R2 (MINOR): whether another tab of the same user stored a rotated pair while this refresh was
-   * in flight (the stored refresh token changed, one is still stored, and the stored access token names this refresh's
-   * user). That session goes on: the caller retries with the stored token, whatever this tab's own answer was.
-   */
-  const rotatedBySameUser = () =>
-    getStoredRefreshToken() !== refreshToken && startedFor !== null && getStoredRefreshToken() !== null && tokenSubject(getStoredToken()) === startedFor;
+  if (!hasRefreshSession && !legacyRefresh && !startedWith) return false;
 
-  if (inFlightRefresh && inFlightRefresh.token === refreshToken) {
+  const startedGen = sessionGeneration;
+  const startedFor = tokenSubject(startedWith);
+  const rotatedBySameUser = () =>
+    hasRefreshSession &&
+    sessionGeneration !== startedGen &&
+    startedFor !== null &&
+    getStoredToken() !== null &&
+    tokenSubject(getStoredToken()) === startedFor;
+
+  if (inFlightRefresh && inFlightRefresh.generation === startedGen) {
     return inFlightRefresh.promise;
   }
 
-  // Registered before the request starts: a request that fails at once (fetch throwing synchronously) runs the finally
-  // below before this function returns, and must find its own entry there to clear.
-  const entry: { token: string; promise: Promise<boolean> } = { token: refreshToken, promise: Promise.resolve(false) };
+  const entry: { generation: number; promise: Promise<boolean> } = {
+    generation: startedGen,
+    promise: Promise.resolve(false),
+  };
   inFlightRefresh = entry;
   entry.promise = (async () => {
     try {
-      // Goes through our server rather than straight to Supabase. Refresh was
-      // the last auth flow that never crossed the backend, so a failed refresh
-      // — an expired, already-spent, or revoked token, which is what a replayed
-      // one looks like — was invisible in the audit ledger.
-      const res = await fetch(`${getApiBase()}/identity/refresh`, {
+      // Scrub legacy localStorage refresh token once sent to BFF for migration.
+      if (legacyRefresh) window.localStorage.removeItem(REFRESH_TOKEN_KEY);
+
+      const res = await fetch("/api/auth/refresh", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refreshToken }),
+        credentials: "include",
+        body: legacyRefresh ? JSON.stringify({ refreshToken: legacyRefresh }) : "{}",
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.accessToken) {
-        // R2 (MINOR): refused (for example, the other tab already spent the token) is not signed out when that tab
-        // stored its pair.
         return rotatedBySameUser();
       }
-      // FU-REFRESH-AFTER-SIGNOUT (D-319 Q41): the answer belongs to the session that sent this refresh token. If it is
-      // no longer the stored one, nothing is written: writing it would sign the device back in as the person who left
-      // (a sign-out cleared it), over the account now signed in (another account's sign-in replaced it), or over a
-      // newer pair. Review R1 (MAJOR): another tab of the same user may have refreshed with the same token and stored
-      // its rotated pair first; that session goes on, so the refresh reports true and the caller retries with the
-      // stored token. Only a signed-out device or another user's token reports false.
-      if (getStoredRefreshToken() !== refreshToken) {
+      if (sessionGeneration !== startedGen) {
         return rotatedBySameUser();
       }
-      // R2 (MINOR): the refresh key alone does not name the session: a sign-in that has no refresh token to write
-      // stores another user's access token and leaves the key. The answer is written only over this refresh's user.
-      // R3 (review A, ruling): with no user to read (an opaque or missing access token), the answer is written only over
-      // the very token the refresh started with, byte for byte.
-      const stillThisSession = startedFor !== null ? tokenSubject(getStoredToken()) === startedFor : getStoredToken() === startedWith;
+      const stillThisSession =
+        startedFor !== null
+          ? tokenSubject(getStoredToken()) === startedFor
+          : getStoredToken() === startedWith;
       if (!stillThisSession) {
         return false;
       }
-      setStoredToken(data.accessToken);
-      // Supabase ROTATES the refresh token on use, and the server passes the
-      // new one straight through. Keeping the old value here would leave the
-      // client holding a token that has already been spent, and the next
-      // refresh would fail looking like an expiry rather than a bug.
-      if (data.refreshToken) {
-        setStoredRefreshToken(data.refreshToken);
-      }
+      setInMemoryAccessToken(data.accessToken);
+      hasRefreshSession = true;
+      sessionGeneration += 1;
+      window.localStorage.removeItem(TOKEN_KEY);
       return true;
     } catch {
-      // R2 (MINOR): a request that failed outright, the same.
       return rotatedBySameUser();
     } finally {
       if (inFlightRefresh === entry) inFlightRefresh = null;
@@ -365,9 +413,11 @@ export function dismissSessionToasts() {
   }
 }
 
-/** Remove the admin session from localStorage and the cookies. Never throws. */
+/** Remove the admin session from memory, localStorage, and cookies. Never throws. */
 export function clearAdminSession() {
   if (typeof window === "undefined") return;
+  setInMemoryAdminToken(null);
+  sessionGeneration += 1;
   // Every sign-in and sign-out runs this first: the previous session's toasts are not the next person's
   // (FU-UNDO-TOAST-SIGNOUT).
   dismissSessionToasts();
@@ -381,6 +431,7 @@ export function clearAdminSession() {
       document.cookie = `${key}=; Path=/; Max-Age=0; SameSite=Lax`;
     }
   }
+  void clearHttpOnlySession("admin");
 }
 
 /**
@@ -393,11 +444,12 @@ export function clearAdminSession() {
  */
 export async function adminSignOut(): Promise<void> {
   if (typeof window === "undefined") return;
-  const token = window.localStorage.getItem(ADMIN_TOKEN_KEY);
+  const token = getStoredAdminToken();
   clearAdminSession();
   try {
     await fetch(`${getApiBase()}/api/admin/auth/logout`, {
       method: "POST",
+      credentials: "include",
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
   } catch {
@@ -435,11 +487,17 @@ function noteRemovedBusiness(stored: string, signedIn: CachedUser | null) {
 
 export function clearStoredBusinessId(options: { keepAdminSession?: boolean } = {}) {
   if (typeof window === "undefined") return;
+  setInMemoryAccessToken(null);
+  hasRefreshSession = false;
+  sessionGeneration += 1;
   dismissRemovedBusinessNotice({ silent: true });
   purgeOnboardingTranscripts();
   // RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind. P241 R5: except an admin session that is someone
   // else's (one that signed in at /admin/login while a member's sign-out was under way): the caller says so.
-  if (!options.keepAdminSession) clearAdminSession();
+  if (!options.keepAdminSession) {
+    clearAdminSession();
+    void clearHttpOnlySession();
+  }
   window.localStorage.removeItem(BUSINESS_ID_KEY);
   window.localStorage.removeItem(TOKEN_KEY);
   window.localStorage.removeItem(REFRESH_TOKEN_KEY);
@@ -681,7 +739,7 @@ export function isSuperAdmin(): boolean {
 export function hasAdminSession(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return isAdminTokenUsable(window.localStorage.getItem(ADMIN_TOKEN_KEY));
+    return isAdminTokenUsable(getStoredAdminToken());
   } catch {
     return false;
   }

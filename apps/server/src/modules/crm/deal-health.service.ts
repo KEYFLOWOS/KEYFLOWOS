@@ -118,7 +118,7 @@ export class DealHealthService {
    */
   computeScore(input: {
     deal: {
-      value: number | null;
+      value: number | { toNumber(): number } | null;
       createdAt: Date;
       lastStageChangedAt: Date | null;
       stageId: string;
@@ -176,7 +176,7 @@ export class DealHealthService {
     }
 
     let valueFit = 0;
-    const v = input.deal.value ?? 0;
+    const v = Number(input.deal.value ?? 0);
     if (input.stageAvgValue > 0 && v > 0) {
       const ratio = v / input.stageAvgValue;
       if (ratio >= 0.5 && ratio <= 2) valueFit = 5;

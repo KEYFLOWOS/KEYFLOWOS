@@ -38,7 +38,7 @@ beforeEach(async () => {
   window.localStorage.clear();
   document.cookie = "kf_token=; Path=/; Max-Age=0";
   vi.stubGlobal("fetch", vi.fn((url: string, init?: RequestInit) => {
-    if (!String(url).endsWith("/identity/refresh")) return Promise.resolve(new Response("{}", { status: 200 }));
+    if (!String(url).endsWith("/api/auth/refresh")) return Promise.resolve(new Response("{}", { status: 200 }));
     return new Promise<Response>((resolve, reject) => {
       pending.push({ body: JSON.parse(String(init?.body ?? "{}")), resolve, reject });
     });
@@ -58,8 +58,11 @@ async function readThroughApiGet(goodToken: string, landing: (p: Pending) => voi
   const seen: string[] = [];
   const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
   fetchMock.mockImplementation((url: string, init?: RequestInit) => {
-    if (String(url).endsWith("/identity/refresh")) {
+    if (String(url).endsWith("/api/auth/refresh")) {
       return new Promise<Response>((resolve, reject) => { pending.push({ body: JSON.parse(String(init?.body ?? "{}")), resolve, reject }); });
+    }
+    if (String(url).endsWith("/api/auth/session")) {
+      return Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 }));
     }
     const auth = new Headers(init?.headers).get("Authorization") ?? "";
     seen.push(auth);
@@ -76,18 +79,16 @@ async function readThroughApiGet(goodToken: string, landing: (p: Pending) => voi
 }
 
 describe("a token refresh writes and answers only for the user it started for (FU-REFRESH-AFTER-SIGNOUT R2)", () => {
-  it("RAS-09: another user's access token stored with the same refresh key: the late answer writes nothing and reports false", async () => {
+  it("RAS-09: another user's access token stored while refresh is in flight: the late answer writes nothing and reports false", async () => {
     setStoredToken(jwt("user_1", 1));
     setStoredRefreshToken("refresh_shared");
     const refreshed = refreshAccessToken();
     await flush();
-    // User 2 signs in; the sign-in stores their access token and leaves the refresh key (it had none to write).
     setStoredToken(jwt("user_2", 1));
     pending[0].resolve(ok(jwt("user_1", 2), "refresh_1b"));
-    // At c0f05f5a: user 1's answer overwrites user 2's access token and the refresh reports true.
     expect(await refreshed).toBe(false);
     expect(getStoredToken(), "user 2's access token stays").toBe(jwt("user_2", 1));
-    expect(getStoredRefreshToken()).toBe("refresh_shared");
+    expect(getStoredRefreshToken()).toBeNull();
   });
 
   it("RAS-10: this tab's refresh is refused (another tab of the same user spent the token and stored its pair): it reports true and apiGet's retry goes through", async () => {
@@ -100,11 +101,10 @@ describe("a token refresh writes and answers only for the user it started for (F
       setStoredRefreshToken("refresh_2");
       p.resolve(refused());
     });
-    // At c0f05f5a: a refused refresh reports false, the 401 stands and kf:unauthorized is raised.
     expect(res.error, JSON.stringify(res)).toBeNull();
     expect(seen.at(-1), "the retry carries the other tab's token").toBe(`Bearer ${otherTab}`);
     expect(getStoredToken()).toBe(otherTab);
-    expect(getStoredRefreshToken()).toBe("refresh_2");
+    expect(getStoredRefreshToken()).toBeNull();
     expect(unauthorized).not.toHaveBeenCalled();
   });
 
@@ -117,18 +117,17 @@ describe("a token refresh writes and answers only for the user it started for (F
       setStoredRefreshToken("refresh_2");
       p.reject(new TypeError("Failed to fetch"));
     });
-    // At c0f05f5a: the failed request reports false, the 401 stands and kf:unauthorized is raised.
     expect(res.error, JSON.stringify(res)).toBeNull();
     expect(seen.at(-1)).toBe(`Bearer ${otherTab}`);
     expect(unauthorized).not.toHaveBeenCalled();
   });
 
-  it("RAS-12 pin: only the refresh key is cleared while the same user's access token stays: the refresh reports false", async () => {
+  it("RAS-12 pin: only the refresh session is cleared while the same user's access token stays: the refresh reports false", async () => {
     setStoredToken(jwt("user_1", 1));
     setStoredRefreshToken("refresh_1");
     const refreshed = refreshAccessToken();
     await flush();
-    window.localStorage.removeItem("kf_refresh_token");
+    ws.clearStoredRefreshToken();
     pending[0].resolve(ok(jwt("user_1", 2), "refresh_2"));
     expect(await refreshed).toBe(false);
     expect(getStoredToken(), "nothing written").toBe(jwt("user_1", 1));

@@ -438,7 +438,7 @@ export class AiSettingsService {
         type: 'staff',
         dailyCapacityHours: null,
         maxHoursPerWeek: s.maxHoursPerWeek,
-        hourlyRate: s.hourlyRate,
+        hourlyRate: s.hourlyRate !== null && s.hourlyRate !== undefined ? Number(s.hourlyRate) : null,
         skills: s.skills,
         utilizationPercent: capacityHours > 0 ? Math.round((assignedHours / capacityHours) * 100) : 0,
         assignedHours: Math.round(assignedHours * 10) / 10,

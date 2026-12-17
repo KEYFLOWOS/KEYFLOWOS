@@ -30,13 +30,22 @@ vi.mock("@/lib/api", () => ({
 
 import AdminLoginPage from "@/app/admin/login/page";
 
-const NAMES = ["kf_admin_token", "kf_admin_user_cache", "kf_auth_mode"] as const;
+const HINT_NAMES = ["kf_admin_user_cache", "kf_auth_mode"] as const;
 let writes: string[] = [];
+let sessionPosts: Array<{ url: string; body: Record<string, unknown> }> = [];
 
 beforeEach(() => {
   writes = [];
+  sessionPosts = [];
   window.localStorage.clear();
   nav.router.replace.mockReset();
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init?: RequestInit) => {
+      sessionPosts.push({ url: String(url), body: init?.body ? JSON.parse(String(init.body)) : {} });
+      return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }),
+  );
   const desc = Object.getOwnPropertyDescriptor(Document.prototype, "cookie")!;
   Object.defineProperty(document, "cookie", {
     configurable: true,
@@ -50,17 +59,21 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   delete (document as unknown as { cookie?: string }).cookie;
   window.localStorage.clear();
 });
 
-/** Sign in through the real form; returns each admin cookie's attributes (lower-cased) as last written. */
+/** Sign in through the real form; returns each non-secret hint cookie's attributes as last written. */
 async function signIn(): Promise<Map<string, string[]>> {
   render(<AdminLoginPage />);
   fireEvent.change(screen.getByPlaceholderText("admin@example.com"), { target: { value: "admin@alc.test" } });
   fireEvent.change(screen.getByPlaceholderText("••••••••"), { target: { value: "pw" } });
   fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
   await waitFor(() => expect(nav.router.replace).toHaveBeenCalledWith("/admin"));
+  // Audit Finding 1: kf_admin_token must never be written to localStorage or script-readable document.cookie
+  expect(window.localStorage.getItem("kf_admin_token")).toBeNull();
+  expect(sessionPosts.some((p) => p.url === "/api/auth/session" && p.body.adminToken === "h.p.s")).toBe(true);
   const byName = new Map<string, string[]>();
   for (const w of writes) {
     const name = w.split("=")[0].trim();
@@ -72,26 +85,26 @@ async function signIn(): Promise<Map<string, string[]>> {
         .map((a) => a.trim().toLowerCase()),
     );
   }
-  for (const n of NAMES) expect(byName.has(n), `${n} is written`).toBe(true);
+  for (const n of HINT_NAMES) expect(byName.has(n), `${n} is written`).toBe(true);
   return byName;
 }
 
 const onHttps = window.location.protocol === "https:";
 
 describe(`the admin sign-in's cookies (${window.location.protocol})`, () => {
-  it("ALC-01 each admin cookie is SameSite=Lax", async () => {
+  it("ALC-01 each admin hint cookie is SameSite=Lax and kf_admin_token is synced HttpOnly via /api/auth/session", async () => {
     const byName = await signIn();
-    for (const n of NAMES) expect(byName.get(n), n).toContain("samesite=lax");
+    for (const n of HINT_NAMES) expect(byName.get(n), n).toContain("samesite=lax");
   });
 
   it(`ALC-02 Secure is ${onHttps ? "set" : "left off"}`, async () => {
     const byName = await signIn();
-    for (const n of NAMES) expect(byName.get(n)!.includes("secure"), n).toBe(onHttps);
+    for (const n of HINT_NAMES) expect(byName.get(n)!.includes("secure"), n).toBe(onHttps);
   });
 
   it("ALC-03 path=/ and max-age=86400 are kept", async () => {
     const byName = await signIn();
-    for (const n of NAMES) {
+    for (const n of HINT_NAMES) {
       expect(byName.get(n), n).toContain("path=/");
       expect(byName.get(n), n).toContain("max-age=86400");
     }

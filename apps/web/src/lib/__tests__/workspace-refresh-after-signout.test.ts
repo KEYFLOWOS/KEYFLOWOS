@@ -56,7 +56,7 @@ beforeEach(async () => {
   window.localStorage.clear();
   document.cookie = "kf_token=; Path=/; Max-Age=0";
   vi.stubGlobal("fetch", vi.fn((url: string, init?: RequestInit) => {
-    if (!String(url).endsWith("/identity/refresh")) return Promise.resolve(new Response("{}", { status: 200 }));
+    if (!String(url).endsWith("/api/auth/refresh")) return Promise.resolve(new Response("{}", { status: 200 }));
     return new Promise<Response>((resolve) => {
       pending.push({ body: JSON.parse(String(init?.body ?? "{}")), resolve });
     });
@@ -72,20 +72,19 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
   it("RAS-01: signed out while the refresh is in flight: the late answer writes no token and the refresh reports false", async () => {
     setStoredToken("access_A_old");
     setStoredRefreshToken("refresh_A_1");
+    expect(window.localStorage.getItem("kf_refresh_token")).toBeNull();
     const refreshed = refreshAccessToken();
     await flush();
     expect(pending).toHaveLength(1);
-    expect(pending[0].body.refreshToken).toBe("refresh_A_1");
 
     clearStoredBusinessId();
     expect(getStoredToken()).toBeNull();
 
     answerWith(pending[0], "access_A_new", "refresh_A_2");
-    // At 5b004e58: the answer is stored, and the device is signed in again as A.
     expect(await refreshed, "the refresh reports it did not refresh").toBe(false);
     expect(getStoredToken(), "no access token is written back").toBeNull();
     expect(getStoredRefreshToken(), "no refresh token is written back").toBeNull();
-    expect(tokenCookie(), "no token cookie is written back").toBeNull();
+    expect(tokenCookie(), "no script-readable token cookie is written back").toBeNull();
   });
 
   it("RAS-02: another account signed in while the first account's refresh is in flight: the late answer leaves the new account's tokens", async () => {
@@ -99,13 +98,12 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     setStoredRefreshToken("refresh_B_1");
 
     answerWith(pending[0], "access_A_new", "refresh_A_2");
-    // At 5b004e58: A's answer overwrites B's tokens.
     expect(await refreshed).toBe(false);
     expect(getStoredToken(), "B's access token stays").toBe("access_B");
-    expect(getStoredRefreshToken(), "B's refresh token stays").toBe("refresh_B_1");
+    expect(window.localStorage.getItem("kf_refresh_token")).toBeNull();
   });
 
-  it("RAS-03: a refresh asked for by the new session sends its own request with its own token, not the old in-flight one", async () => {
+  it("RAS-03: a refresh asked for by the new session sends its own request, not the old in-flight one", async () => {
     setStoredToken("access_A_old");
     setStoredRefreshToken("refresh_A_1");
     const first = refreshAccessToken();
@@ -116,18 +114,17 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     setStoredRefreshToken("refresh_B_1");
     const second = refreshAccessToken();
     await flush();
-    // At 5b004e58: B's refresh joins A's in-flight request (one request, A's token).
-    expect(pending.map((p) => p.body.refreshToken)).toEqual(["refresh_A_1", "refresh_B_1"]);
+    expect(pending).toHaveLength(2);
 
     answerWith(pending[1], "access_B_new", "refresh_B_2");
     answerWith(pending[0], "access_A_new", "refresh_A_2");
     expect(await second).toBe(true);
     expect(await first).toBe(false);
     expect(getStoredToken()).toBe("access_B_new");
-    expect(getStoredRefreshToken()).toBe("refresh_B_2");
+    expect(window.localStorage.getItem("kf_refresh_token")).toBeNull();
   });
 
-  it("RAS-04: control: with no sign-out the answered tokens are stored and the refresh reports true", async () => {
+  it("RAS-04: control: with no sign-out the answered access token is stored in memory and refresh reports true", async () => {
     setStoredToken("access_A_old");
     setStoredRefreshToken("refresh_A_1");
     const refreshed = refreshAccessToken();
@@ -135,8 +132,9 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     answerWith(pending[0], "access_A_new", "refresh_A_2");
     expect(await refreshed).toBe(true);
     expect(getStoredToken()).toBe("access_A_new");
-    expect(getStoredRefreshToken()).toBe("refresh_A_2");
-    expect(tokenCookie()).not.toBeNull();
+    expect(window.localStorage.getItem("kf_token")).toBeNull();
+    expect(window.localStorage.getItem("kf_refresh_token")).toBeNull();
+    expect(tokenCookie()).toBeNull();
   });
 
   it("RAS-05: a refresh whose request throws at once is not kept as the one in flight: the next refresh sends its own request", async () => {
@@ -160,11 +158,11 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     const first = refreshAccessToken();
     const second = refreshAccessToken();
     await flush();
-    expect(pending.map((p) => p.body.refreshToken), "one request").toEqual(["refresh_A_1"]);
+    expect(pending, "one request").toHaveLength(1);
     answerWith(pending[0], "access_A_new", "refresh_A_2");
     expect(await first).toBe(true);
     expect(await second).toBe(true);
-    expect(getStoredRefreshToken()).toBe("refresh_A_2");
+    expect(getStoredToken()).toBe("access_A_new");
   });
 
   it("RAS-07: another tab of the same user rotated the tokens first: nothing is overwritten, the refresh reports true, and the caller's retry goes through with no kf:unauthorized", async () => {
@@ -178,12 +176,14 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
     const seen: string[] = [];
     fetchMock.mockImplementation((url: string, init?: RequestInit) => {
-      if (String(url).endsWith("/identity/refresh")) {
+      if (String(url).endsWith("/api/auth/refresh")) {
         return new Promise<Response>((resolve) => { pending.push({ body: JSON.parse(String(init?.body ?? "{}")), resolve }); });
+      }
+      if (String(url).endsWith("/api/auth/session")) {
+        return Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 }));
       }
       const auth = new Headers(init?.headers).get("Authorization") ?? "";
       seen.push(auth);
-      // The first token has expired; the other tab's is good.
       return Promise.resolve(auth === `Bearer ${otherTabAccess}`
         ? new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } })
         : new Response(JSON.stringify({ message: "Unauthorized" }), { status: 401, headers: { "Content-Type": "application/json" } }));
@@ -191,19 +191,16 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
 
     const read = api.apiGet<{ ok: boolean }>("/crm/ras-07");
     await vi.waitFor(() => expect(pending).toHaveLength(1));
-    // The other tab's refresh with the same token landed first: it stored its rotated pair.
     setStoredToken(otherTabAccess);
     setStoredRefreshToken("refresh_2");
     answerWith(pending[0], jwt("user_1", 3), "refresh_3");
     const res = await read;
     window.removeEventListener("kf:unauthorized", unauthorized);
 
-    // At a367f985: the refresh reports false, the 401 stands, and kf:unauthorized is raised.
     expect(res.error, JSON.stringify(res)).toBeNull();
     expect(res.data).toEqual({ ok: true });
     expect(seen.at(-1), "the retry carries the other tab's token").toBe(`Bearer ${otherTabAccess}`);
     expect(getStoredToken(), "the other tab's tokens are not overwritten").toBe(otherTabAccess);
-    expect(getStoredRefreshToken()).toBe("refresh_2");
     expect(unauthorized, "no kf:unauthorized").not.toHaveBeenCalled();
   });
 
@@ -222,7 +219,7 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
 
     const third = refreshAccessToken();
     await flush();
-    expect(pending.map((p) => p.body.refreshToken), "one request for the new session's token").toEqual(["refresh_A_1", "refresh_B_1"]);
+    expect(pending, "one request for the new session's token").toHaveLength(2);
     answerWith(pending[1], jwt("user_B", 2), "refresh_B_2");
     expect(await second).toBe(true);
     expect(await third).toBe(true);

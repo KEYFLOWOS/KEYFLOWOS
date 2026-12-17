@@ -138,7 +138,7 @@ export class DealVelocityService {
           daysInStage: days,
           avgDaysInStage: sv.avgDaysInStage,
           multiple: Number((days / Math.max(1, sv.avgDaysInStage)).toFixed(2)),
-          value: d.value,
+          value: d.value !== null ? Number(d.value) : null,
           currency: d.currency,
           contact: d.contact
             ? { id: d.contact.id, displayName: d.contact.displayName ?? (`${d.contact.firstName ?? ''} ${d.contact.lastName ?? ''}`.trim() || null) }

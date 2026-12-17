@@ -11,6 +11,7 @@ const API_BASE = (() => {
 const AI_SUGGEST_URL = process.env.NEXT_PUBLIC_AI_SUGGEST_URL;
 
 import { fetchWithRetry, providerUnavailableCode, type ProviderUnavailableCode } from "./fetch-with-retry";
+import { getInMemoryAccessToken, getInMemoryAdminToken } from "./auth-memory";
 import { refreshAccessToken } from "./workspace";
 import { unsendableRequest } from "./api/_defaults";
 import { flightRecorder } from "./telemetry/flight-recorder";
@@ -102,8 +103,8 @@ function buildHeaders(initHeaders?: HeadersInit) {
 function getAuthHeaders(): Record<string, string> {
   if (typeof window === "undefined") return {};
   // Admin tokens take precedence on admin routes; regular tokens are the default.
-  const adminToken = window.localStorage?.getItem("kf_admin_token");
-  const userToken = window.localStorage?.getItem("kf_token");
+  const adminToken = getInMemoryAdminToken() ?? window.localStorage?.getItem("kf_admin_token");
+  const userToken = getInMemoryAccessToken() ?? window.localStorage?.getItem("kf_token");
   const token = adminToken ?? userToken;
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
@@ -115,7 +116,7 @@ function fetchWithTimeout(
   init: RequestInit,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<Response> {
-  return fetchWithRetry(url, init, { timeoutMs, retries: 3 });
+  return fetchWithRetry(url, { credentials: "include", ...init }, { timeoutMs, retries: 3 });
 }
 
 /**

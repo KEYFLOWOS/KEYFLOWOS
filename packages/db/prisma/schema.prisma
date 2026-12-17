@@ -2612,7 +2612,7 @@ model Contact {
   // Contact Intelligence Engine (Phase 1 MD)
   conversionProbability Float?  @map("conversion_probability")
   lifetimeValue         Decimal? @db.Decimal(18, 4) @map("lifetime_value")
-  averageSpend          Float?  @map("average_spend")
+  averageSpend          Decimal? @db.Decimal(18, 4) @map("average_spend")
   paymentReliability    Int?    @map("payment_reliability")
   bookingFrequency      Int?    @map("booking_frequency")
   cancellationRate      Float?  @map("cancellation_rate")
@@ -2823,9 +2823,9 @@ model Deal {
 
   title       String
   description String?
-  companyName String? @map("company_name")
-  value       Float?
-  currency    String  @default("TTD")
+  companyName String?  @map("company_name")
+  value       Decimal? @db.Decimal(18, 4)
+  currency    String   @default("TTD")
 
   stageId String    @map("stage_id")
   stage   DealStage @relation(fields: [stageId], references: [id])
@@ -3774,8 +3774,8 @@ model StaffMember {
   business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 
   // L4 Manager — capacity tracking
-  maxHoursPerWeek Float?  @default(40) @map("max_hours_per_week")
-  hourlyRate      Float?  @map("hourly_rate")
+  maxHoursPerWeek Float?   @default(40) @map("max_hours_per_week")
+  hourlyRate      Decimal? @db.Decimal(18, 4) @map("hourly_rate")
   skills          Skill[]
 
   services       Service[]
@@ -4360,7 +4360,7 @@ model Project {
   color       String?
 
   // Time tracking
-  hourlyRate Float? @map("hourly_rate")
+  hourlyRate Decimal? @db.Decimal(18, 4) @map("hourly_rate")
 
   // Scheduling & Budgeting (Phase 2/5)
   startDate    DateTime? @map("start_date")
@@ -4447,8 +4447,8 @@ model TimeEntry {
   durationMinutes Int?      @map("duration_minutes")
 
   billable   Boolean @default(true)
-  billed     Boolean @default(false)
-  hourlyRate Float?  @map("hourly_rate")
+  billed     Boolean  @default(false)
+  hourlyRate Decimal? @db.Decimal(18, 4) @map("hourly_rate")
 
   userId     String   @map("user_id")
   businessId String   @map("business_id")
@@ -6005,12 +6005,12 @@ model CustomsDeclaration {
   originCountry      String? @map("origin_country")
   destinationCountry String? @map("destination_country")
 
-  declaredValue Float? @map("declared_value")
-  currency      String @default("TTD")
-  dutyRate      Float? @map("duty_rate")
+  declaredValue Decimal? @db.Decimal(18, 4) @map("declared_value")
+  currency      String   @default("TTD")
+  dutyRate      Float?   @map("duty_rate")
   dutyAmount    Decimal? @db.Decimal(18, 4) @map("duty_amount")
   vatAmount     Decimal? @db.Decimal(18, 4) @map("vat_amount")
-  totalCharges  Float? @map("total_charges")
+  totalCharges  Decimal? @db.Decimal(18, 4) @map("total_charges")
 
   documents Json?
   notes     String?

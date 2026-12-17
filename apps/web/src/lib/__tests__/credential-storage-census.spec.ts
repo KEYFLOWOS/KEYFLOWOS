@@ -176,6 +176,11 @@ interface RegistryRow {
    */
   nonCredential?: true;
   writes?: number;
+  /**
+   * Audit Finding 1: a server-side Next.js BFF `response-cookie` row that sets
+   * an HttpOnly; SameSite=Lax session cookie (never readable by page scripts).
+   */
+  httpOnlySession?: true;
 }
 
 /**
@@ -191,19 +196,21 @@ const CREDENTIAL_PATTERN = /token|refresh|secret|session|auth|admin|verifier|pas
  * nor sessionStorage by name (presence-sdk.ts: `safeStorage()`, which returns window.localStorage).
  */
 const REGISTRY: RegistryRow[] = [
-  // The user session (Supabase access token, refresh token, expiry), lib/workspace.ts.
-  { store: "localStorage", key: "kf_token", file: "src/lib/workspace.ts", why: "User access token; api.ts reads it for the Authorization header. Script-readable (the HttpOnly move is an owner question)." },
-  { store: "cookie", key: "kf_token", file: "src/lib/workspace.ts", why: "Mirror of the access token so the edge middleware can gate /app/*. Script-readable, SameSite=Lax, Secure on https.", attrs: ["path=/", "max-age=604800", "samesite=lax", "secure-on-https"] },
-  { store: "localStorage", key: "kf_refresh_token", file: "src/lib/workspace.ts", why: "User refresh token, used to renew the session. Script-readable: the first thing the HttpOnly move would take out." },
+  // Audit Finding 1: Access, refresh, and admin session tokens are stored exclusively
+  // in server-set HttpOnly; SameSite=Lax (Secure on HTTPS/prod) response cookies via
+  // /api/auth/session and /api/auth/refresh — zero tokens in localStorage or document.cookie.
+  { store: "response-cookie", key: "kf_token", file: "src/app/api/auth/session/route.ts", why: "Server-set HttpOnly user access token cookie for edge middleware gating (Audit Finding 1).", httpOnlySession: true },
+  { store: "response-cookie", key: "kf_refresh_token", file: "src/app/api/auth/session/route.ts", why: "Server-set HttpOnly user refresh token cookie; unreadable by page scripts (Audit Finding 1).", httpOnlySession: true },
+  { store: "response-cookie", key: "kf_admin_token", file: "src/app/api/auth/session/route.ts", why: "Server-set HttpOnly admin bearer cookie for /admin edge gate; unreadable by page scripts (Audit Finding 1).", httpOnlySession: true },
+  { store: "response-cookie", key: "kf_token", file: "src/app/api/auth/refresh/route.ts", why: "Server-rotated HttpOnly user access token cookie issued on /api/auth/refresh (Audit Finding 1).", httpOnlySession: true },
+  { store: "response-cookie", key: "kf_refresh_token", file: "src/app/api/auth/refresh/route.ts", why: "Server-rotated HttpOnly user refresh token cookie issued on /api/auth/refresh (Audit Finding 1).", httpOnlySession: true },
   { store: "localStorage", key: "kf_token_expires_at", file: "src/lib/workspace.ts", why: "Access token expiry (ms), not a secret; read to refresh before expiry." },
 
-  // The admin session, app/admin/login/page.tsx.
-  { store: "localStorage", key: "kf_admin_token", file: "src/app/admin/login/page.tsx", why: "Admin bearer from /api/admin/auth/login; api.ts prefers it over kf_token. Script-readable." },
-  { store: "cookie", key: "kf_admin_token", file: "src/app/admin/login/page.tsx", why: `Mirror of the admin bearer for the edge middleware. Script-readable; SameSite=Lax, Secure on https. The attributes come from the local \`const attrs\` in admin/login/page.tsx, which the key resolver does not prove (round 14), so none are read here. They are pinned on main by admin/login/__tests__/admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx: \`expect(byName.get(n), n).toContain("samesite=lax")\`, \`expect(byName.get(n)!.includes("secure"), n).toBe(onHttps)\`, \`toContain("path=/")\` and \`toContain("max-age=86400")\`.`, attrs: [] },
+  // Non-secret admin UI shell hints, app/admin/login/page.tsx (kf_admin_token moved to HttpOnly cookie above).
   { store: "localStorage", key: "kf_admin_user_cache", file: "src/app/admin/login/page.tsx", why: "Admin user (id, email, role); isSuperAdmin reads it. Not a secret, but it decides what the shell shows." },
-  { store: "cookie", key: "kf_admin_user_cache", file: "src/app/admin/login/page.tsx", why: `Cookie mirror of the admin user cache; SameSite=Lax, Secure on https. The attributes come from the local \`const attrs\` in admin/login/page.tsx, which the key resolver does not prove (round 14), so none are read here. They are pinned on main by admin/login/__tests__/admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx: \`expect(byName.get(n), n).toContain("samesite=lax")\`, \`expect(byName.get(n)!.includes("secure"), n).toBe(onHttps)\`, \`toContain("path=/")\` and \`toContain("max-age=86400")\`.`, attrs: [] },
+  { store: "cookie", key: "kf_admin_user_cache", file: "src/app/admin/login/page.tsx", why: `Cookie mirror of the admin user cache; SameSite=Lax, Secure on https. Pinned by admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx.`, attrs: [] },
   { store: "localStorage", key: "kf_auth_mode", file: "src/app/admin/login/page.tsx", why: "'admin' marks the admin session; admin/layout.tsx reads it. Not a secret." },
-  { store: "cookie", key: "kf_auth_mode", file: "src/app/admin/login/page.tsx", why: `Cookie mirror of the auth mode; SameSite=Lax, Secure on https. The attributes come from the local \`const attrs\` in admin/login/page.tsx, which the key resolver does not prove (round 14), so none are read here. They are pinned on main by admin/login/__tests__/admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx: \`expect(byName.get(n), n).toContain("samesite=lax")\`, \`expect(byName.get(n)!.includes("secure"), n).toBe(onHttps)\`, \`toContain("path=/")\` and \`toContain("max-age=86400")\`.`, attrs: [] },
+  { store: "cookie", key: "kf_auth_mode", file: "src/app/admin/login/page.tsx", why: `Cookie mirror of the auth mode; SameSite=Lax, Secure on https. Pinned by admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx.`, attrs: [] },
 
   // OAuth sign-in, lib/oauth-state.ts and lib/oauth-pkce.ts.
   { store: "cookie", key: "kf_oauth_state", file: "src/lib/oauth-state.ts", why: "OAuth state (CSRF) for 10 minutes; the client must read it to compare, so not HttpOnly (see the file).", attrs: ["path=/", "max-age=600", "samesite=lax", "secure-on-https"] },
@@ -1689,12 +1696,14 @@ function compare(writes: Write[], registry: RegistryRow[]) {
 function csc05Bad(writes: Write[], registry: RegistryRow[]): string[] {
   const covered = (r: RegistryRow) => writes.filter((w) => covers(r, w)).length;
   const admitted = (w: Write) =>
-    w.store !== "window.name" &&
-    w.key === UNRESOLVED &&
-    !CREDENTIAL_PATTERN.test(w.expr) &&
-    !VALUE_PATTERN.test(w.value) &&
-    !HEADERS_PATTERN.test(w.value) &&
-    registry.some((r) => r.nonCredential === true && r.writes !== undefined && covers(r, w) && covered(r) === r.writes);
+    (w.store === "response-cookie" &&
+      registry.some((r) => r.httpOnlySession === true && covers(r, w))) ||
+    (w.store !== "window.name" &&
+      w.key === UNRESOLVED &&
+      !CREDENTIAL_PATTERN.test(w.expr) &&
+      !VALUE_PATTERN.test(w.value) &&
+      !HEADERS_PATTERN.test(w.value) &&
+      registry.some((r) => r.nonCredential === true && r.writes !== undefined && covers(r, w) && covered(r) === r.writes));
   return writes
     .filter(
       (w) =>
@@ -1763,9 +1772,15 @@ describe("CSC-02/03 the census matches the registry", () => {
   if (process.env.CSC_DUMP) for (const line of dumpLines(writes)) console.log(line);
   if (process.env.CSC_PINS) for (const w of writes.filter((x) => isCredential(x) && !REGISTRY.some((r) => covers(r, x)))) console.log("PIN", JSON.stringify({ store: w.store, key: w.key, file: w.file, line: w.line, keyExpr: w.expr, valueExpr: w.value }));
 
-  it("the scan reads the web app (sanity: it finds the session token writes)", () => {
+  it("the scan reads the web app (sanity: session tokens live exclusively in HttpOnly response cookies, never localStorage or document.cookie)", () => {
     expect(writes.length).toBeGreaterThan(50);
-    expect(writes.some((w) => w.key === "kf_token" && w.file === "src/lib/workspace.ts")).toBe(true);
+    expect(writes.some((w) => w.store === "response-cookie" && w.key === "kf_token" && w.file === "src/app/api/auth/session/route.ts")).toBe(true);
+    for (const key of ["kf_token", "kf_refresh_token", "kf_admin_token"]) {
+      expect(
+        writes.filter((w) => (w.store === "localStorage" || w.store === "cookie") && w.key === key),
+        `${key} must never be written to localStorage or script-readable document.cookie`,
+      ).toEqual([]);
+    }
   });
 
   it("CSC-02 every credential write is registered", () => {

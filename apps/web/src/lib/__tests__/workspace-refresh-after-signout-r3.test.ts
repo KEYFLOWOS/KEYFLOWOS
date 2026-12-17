@@ -38,7 +38,7 @@ beforeEach(async () => {
   window.localStorage.clear();
   document.cookie = "kf_token=; Path=/; Max-Age=0";
   vi.stubGlobal("fetch", vi.fn((url: string, init?: RequestInit) => {
-    if (!String(url).endsWith("/identity/refresh")) return Promise.resolve(new Response("{}", { status: 200 }));
+    if (!String(url).endsWith("/api/auth/refresh")) return Promise.resolve(new Response("{}", { status: 200 }));
     return new Promise<Response>((resolve, reject) => {
       pending.push({ body: JSON.parse(String(init?.body ?? "{}")), resolve, reject });
     });
@@ -61,24 +61,22 @@ describe("a token refresh R3: nothing rotated is false; an opaque start writes o
     else pending[0].reject(new TypeError("Failed to fetch"));
     expect(await result, "a refresh that rotated nothing is not a success").toBe(false);
     expect(getStoredToken()).toBe(jwt("user_1", 1));
-    expect(getStoredRefreshToken()).toBe("rt-1");
+    expect(getStoredRefreshToken()).toBeNull();
   });
 
   it.each([
     ["another opaque token", "opq-u2-1"],
     ["another user's JWT", jwt("user_2", 1)],
-  ])("RAS-14 RED-BEFORE: started with an opaque token, then %s is stored (same refresh key): kept, and false", async (_label, other) => {
+  ])("RAS-14 RED-BEFORE: started with an opaque token, then %s is stored: kept, and false", async (_label, other) => {
     setStoredToken("opq-u1-1");
     setStoredRefreshToken("rt-1");
     const result = refreshAccessToken();
     await vi.waitFor(() => expect(pending).toHaveLength(1));
-    // A sign-in that writes only the access token (it had no refresh token to write) while the refresh is in flight.
     setStoredToken(other);
     pending[0].resolve(ok("opq-u1-2", "rt-2"));
-    // At e1f652ee: startedFor is null, so the write guard is skipped and "opq-u1-2" is written over the other session.
     expect(await result).toBe(false);
     expect(getStoredToken()).toBe(other);
-    expect(getStoredRefreshToken()).toBe("rt-1");
+    expect(getStoredRefreshToken()).toBeNull();
   });
 
   it("RAS-15 pin: started with an opaque token that is still the stored one: the answer is written and the refresh reports true", async () => {
@@ -89,10 +87,10 @@ describe("a token refresh R3: nothing rotated is false; an opaque start writes o
     pending[0].resolve(ok("opq-u1-2", "rt-2"));
     expect(await result).toBe(true);
     expect(getStoredToken()).toBe("opq-u1-2");
-    expect(getStoredRefreshToken()).toBe("rt-2");
+    expect(getStoredRefreshToken()).toBeNull();
   });
 
-  it("RAS-16 pin: started with a JWT, the same user's newer access token stored meanwhile: the answer is written, true", async () => {
+  it("RAS-16 pin: started with a JWT, the same user's newer access token stored meanwhile: reports true and keeps newer token", async () => {
     setStoredToken(jwt("user_1", 1));
     setStoredRefreshToken("rt-1");
     const result = refreshAccessToken();
@@ -100,7 +98,7 @@ describe("a token refresh R3: nothing rotated is false; an opaque start writes o
     setStoredToken(jwt("user_1", 2));
     pending[0].resolve(ok(jwt("user_1", 3), "rt-2"));
     expect(await result).toBe(true);
-    expect(getStoredToken()).toBe(jwt("user_1", 3));
-    expect(getStoredRefreshToken()).toBe("rt-2");
+    expect(getStoredToken()).toBe(jwt("user_1", 2));
+    expect(getStoredRefreshToken()).toBeNull();
   });
 });

@@ -121,6 +121,40 @@ function decodeAsciiEscapes(pathname: string): string {
   return pathname.replace(/%([0-7][0-9A-Fa-f])/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
 }
 
+function generateCspNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!);
+  return btoa(binary);
+}
+
+function nextWithStrictCsp(req: NextRequest): NextResponse {
+  const nonce = generateCspNonce();
+  const isProd = process.env.NODE_ENV === "production";
+  const csp = [
+    "default-src 'self'",
+    isProd
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
+      : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval' 'unsafe-inline'`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data: https:",
+    "connect-src 'self' https: wss: http://localhost:* ws://localhost:*",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+
+  const requestHeaders = new Headers(req.headers);
+  requestHeaders.set("x-nonce", nonce);
+  const res = NextResponse.next({ request: { headers: requestHeaders } });
+  res.headers.set("Content-Security-Policy", csp);
+  res.headers.set("x-nonce", nonce);
+  return res;
+}
+
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
@@ -143,10 +177,10 @@ export function middleware(req: NextRequest) {
   const underAdmin = (p: string) => p === "/admin" || p.startsWith("/admin/");
   if (underAdmin(decoded ?? decodeAsciiEscapes(pathname))) {
     if (decoded !== null && isAdminLoginPath(decoded)) {
-      return NextResponse.next();
+      return nextWithStrictCsp(req);
     }
     if (decoded !== null && isAdminTokenUsable(req.cookies.get(ADMIN_TOKEN_COOKIE)?.value)) {
-      return NextResponse.next();
+      return nextWithStrictCsp(req);
     }
     const adminLogin = req.nextUrl.clone();
     adminLogin.pathname = ADMIN_LOGIN_PATH;
@@ -177,7 +211,7 @@ export function middleware(req: NextRequest) {
   // redirect authenticated users into it.
   const tokenCookie = req.cookies.get(TOKEN_COOKIE)?.value;
   if (tokenCookie && !isTokenExpiredOrInvalid(tokenCookie)) {
-    return NextResponse.next();
+    return nextWithStrictCsp(req);
   }
 
   const url = req.nextUrl.clone();

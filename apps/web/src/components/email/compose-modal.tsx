@@ -28,6 +28,7 @@ import { SideSheet } from "@/components/ui/side-sheet";
 import { EmailEditor } from "@/app/app/marketing/components/email-editor";
 import { apiPostSimple } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { sanitizeEmailPreview } from "@/lib/sanitize";
 import { fetchContacts, aiGenerateDraft, aiRewriteContent, aiSuggestSubjects } from "@/lib/client";
 import type { ContactListResponse } from "@/lib/client";
 
@@ -179,7 +180,8 @@ const TONES = [
   { key: "empathetic", label: "Empathetic", desc: "Understanding and supportive" },
 ];
 
-const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
@@ -218,10 +220,11 @@ function applyTemplate(template: EmailTemplate, context?: ComposePrefill["contex
   const linkParagraph = link
     ? `<p>You can view and accept it here: <a href="${escapeHtml(link)}">${escapeHtml(link)}</a></p>`
     : `<p>The link to view and accept it is in this email.</p>`;
-  body = body.replace(/{{linkParagraph}}/g, linkParagraph);
+  body = body.replace(/{{linkParagraph}}/g, () => linkParagraph);
   Object.entries(vars).forEach(([key, value]) => {
-    subject = subject.replace(new RegExp(`{{${key}}}`, "g"), value);
-    body = body.replace(new RegExp(`{{${key}}}`, "g"), value);
+    const pattern = new RegExp(`{{${key}}}`, "g");
+    subject = subject.replace(pattern, () => value);
+    body = body.replace(pattern, () => escapeHtml(value));
   });
   return { subject, body };
 }
@@ -449,7 +452,7 @@ export function ComposeModal({ open, onClose, prefill, onSent }: ComposeModalPro
         businessId
       );
       if (res.data?.body) {
-        setBody(res.data.body);
+        setBody(sanitizeEmailPreview(res.data.body));
         if (res.data.subject && !subject) setSubject(res.data.subject);
         toast.success("AI draft generated");
       } else {
@@ -474,7 +477,7 @@ export function ComposeModal({ open, onClose, prefill, onSent }: ComposeModalPro
         businessId
       );
       if (res.data?.body) {
-        setBody(res.data.body);
+        setBody(sanitizeEmailPreview(res.data.body));
         toast.success(`Rewritten in ${tone} tone`);
       }
     } catch {
@@ -712,7 +715,7 @@ export function ComposeModal({ open, onClose, prefill, onSent }: ComposeModalPro
             <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Message</label>
             {showPreview ? (
               <div className="min-h-[260px] rounded-xl border border-border/40 bg-white text-slate-900 p-5 prose prose-sm max-w-none">
-                <div dangerouslySetInnerHTML={{ __html: body }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeEmailPreview(body) }} />
               </div>
             ) : (
               <div className="rounded-xl border border-border/40 overflow-hidden bg-muted/20">
