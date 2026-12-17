@@ -99,4 +99,83 @@ describe('B08: GBP Reputation Ops, Bounded Short-Video Render Bridge & Research 
     expect(report.proposals.length).toBe(3);
     expect(report.proposals.every((p) => p.requiresApproval && !p.autoExecuted)).toBe(true);
   });
+
+  it('MarketingController exposes live tenant-scoped B08 endpoints wired to GBP ops, Short-Video Bridge & Research Surveillance', async () => {
+    const { MarketingController } = await import('./marketing.controller');
+    const controller = new MarketingController(
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+    );
+
+    const gbpMissing = await controller.fetchGbpReviews('biz_tenant_1', {});
+    expect(gbpMissing.success).toBe(false);
+    expect(gbpMissing.error).toContain('GBP_NOT_CONFIGURED');
+
+    const reply = await controller.draftGbpReviewReply('biz_tenant_1', {
+      businessName: 'Island Service Co',
+      contactChannelHint: 'our support desk',
+      review: {
+        reviewId: 'rev_99',
+        reviewerName: 'A. Customer',
+        starRating: 2,
+        comment: 'Delayed callback.',
+        createTime: '2026-12-16T12:00:00Z',
+        hasReply: false,
+      },
+      complianceMode: 'NON_PHI_PRACTICE',
+    });
+    expect(reply.requiresHumanApproval).toBe(true);
+    expect(reply.autoPublished).toBe(false);
+    expect(reply.urgency).toBe('URGENT_NEGATIVE');
+
+    const video = await controller.planShortVideoRender('biz_tenant_1', {
+      assetId: 'clip_42',
+      aspectRatio: '9:16',
+      durationSec: 25,
+      headlineOverlay: 'Book Your Appointment Online',
+      sourceMediaUrl: 'https://cdn.keyflowos.com/media/demo.mp4',
+      complianceMode: 'STANDARD',
+    });
+    expect(video.accepted).toBe(true);
+    expect(video.ffmpegArgs).toContain('render_clip_42.mp4');
+
+    const research = await controller.runMarketSurveillance('biz_tenant_1', {
+      observations: [
+        {
+          observationId: 'obs_ctrl_1',
+          competitorName: 'Competitor X',
+          offeringName: 'Annual Service Plan',
+          observedPriceCents: 50000,
+          ourPriceCents: 35000,
+          averageRating: 3.2,
+          observedGapTag: 'weekend booking',
+        },
+      ],
+    });
+    expect(research.businessId).toBe('biz_tenant_1');
+    expect(research.proposals.length).toBe(3);
+  });
+
+  it('fetchGbpLocationReviews rejects SSRF/path-traversal resource strings fail-closed with 0 network calls', async () => {
+    const spyFetch = vi.fn() as unknown as typeof fetch;
+    for (const [accountResource, locationResource] of [
+      ['accounts/../../evil.example', 'locations/456'],
+      ['accounts/123@evil.example', 'locations/456'],
+      ['accounts/123', 'locations/456?redirect=https://evil.example'],
+      ['https://evil.example/accounts/123', 'locations/456'],
+    ] as const) {
+      const res = await fetchGbpLocationReviews({
+        accessToken: 'tok_live',
+        accountResource,
+        locationResource,
+        fetchImpl: spyFetch,
+      });
+      expect(res.success).toBe(false);
+      expect(res.error).toContain('GBP_INVALID_RESOURCE');
+    }
+    expect(spyFetch).not.toHaveBeenCalled();
+  });
 });

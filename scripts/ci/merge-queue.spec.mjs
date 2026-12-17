@@ -649,18 +649,26 @@ test('MQ-07: Multi-Chat PR Convergence Conductor enforces label contract, hold-f
       { number: 707, baseRefName: 'genesis/kg01', headRefName: 'genesis/kg02', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
       // Negative control 6: CONFLICTING PR gets labeled needs-conflict-resolution, NEVER enqueued
       { number: 708, baseRefName: 'main', headRefName: 'genesis/kg04', isDraft: false, mergeable: 'CONFLICTING', mergeStateStatus: 'DIRTY', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
-      // Throttled update-branch: 3 stale PRs with maxUpdatesPerRun=2 -> only 2 updated
-      { number: 709, baseRefName: 'main', headRefName: 'fix/stale-1', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BEHIND', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
-      { number: 710, baseRefName: 'main', headRefName: 'fix/stale-2', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BLOCKED', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE], isBehindBase: true, hasFailedChecks: true },
-      { number: 711, baseRefName: 'main', headRefName: 'fix/stale-3', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BEHIND', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      // Negative control 7: in-progress CI MUST NEVER be interrupted by update-branch
+      { number: 709, baseRefName: 'main', headRefName: 'fix/running-ci', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BEHIND', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE], hasPendingChecks: true },
+      // Throttled update-branch (when opt-in allowUpdateBranch=true): 3 stale PRs with maxUpdatesPerRun=2 -> only 2 updated
+      { number: 710, baseRefName: 'main', headRefName: 'fix/stale-1', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BEHIND', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+      { number: 711, baseRefName: 'main', headRefName: 'fix/stale-2', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BLOCKED', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE], isBehindBase: true, hasFailedChecks: true },
+      { number: 712, baseRefName: 'main', headRefName: 'fix/stale-3', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BEHIND', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
       // Already labeled needs-conflict-resolution should not be re-labeled
-      { number: 712, baseRefName: 'main', headRefName: 'fix/dirty', isDraft: false, mergeable: 'CONFLICTING', mergeStateStatus: 'DIRTY', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE, LABEL_NEEDS_CONFLICT_RESOLUTION] },
+      { number: 713, baseRefName: 'main', headRefName: 'fix/dirty', isDraft: false, mergeable: 'CONFLICTING', mergeStateStatus: 'DIRTY', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE, LABEL_NEEDS_CONFLICT_RESOLUTION] },
     ],
-    { maxUpdatesPerRun: 2 },
+    { maxUpdatesPerRun: 2, allowUpdateBranch: true },
   );
 
   assert.deepEqual(plan.enqueue, [701, 702], 'only non-draft, CLEAN, auto-converge main PRs without hold-for-audit should enqueue in FIFO order');
   assert.deepEqual(plan.markConflicting, [708], 'only unlabeled conflicting PRs should be marked needs-conflict-resolution');
-  assert.deepEqual(plan.updateBranch, [709, 710], 'stale-base branch updates must be capped at maxUpdatesPerRun');
+  assert.deepEqual(plan.updateBranch, [710, 711], 'stale-base branch updates must skip active CI (#709) and cap at maxUpdatesPerRun');
+
+  // Default safe mode (allowUpdateBranch omitted/false) must NEVER call update-branch with GITHUB_TOKEN
+  const defaultSafePlan = planConvergenceActions([
+    { number: 710, baseRefName: 'main', headRefName: 'fix/stale-1', isDraft: false, mergeable: 'MERGEABLE', mergeStateStatus: 'BEHIND', isInMergeQueue: false, labels: [LABEL_AUTO_CONVERGE] },
+  ]);
+  assert.deepEqual(defaultSafePlan.updateBranch, [], 'default safe mode must not invoke GITHUB_TOKEN update-branch (which does not re-trigger CI)');
 });
 

@@ -229,23 +229,26 @@
       "lens": "LENS-4",
       "title": "Server-Authoritative Approval Identity & Contract Risk Legal Gate",
       "principle": "Approver and reviewer identities are bound strictly from authenticated server context; high-risk contract clauses trigger mandatory legal escalation.",
-      "evidenceTier": "T3",
+      "evidenceTier": "T4",
       "codePaths": [
         "apps/server/src/modules/ai/decision-rule-extractor.service.ts",
-        "apps/server/src/modules/contracts/contract-risk-evaluator.ts"
+        "apps/server/src/modules/contracts/contract-risk-evaluator.ts",
+        "apps/web/src/app/app/approvals/page.tsx"
       ],
-      "remainingGap": "Decision-rule extractor and contract-risk evaluator currently have 0 live runtime callers on origin/main; PR #674 (D02) wires both into the Approvals Governance UI and reusable-capabilities API."
+      "remainingGap": "Wired into Approvals Governance & Screening UI via PR #674 (D02); awaiting production deploy & live operator proof."
     },
     {
       "id": "ML-17",
       "lens": "LENS-4",
       "title": "Global Declarative Custom-Order & ITE Completeness Validation",
       "principle": "Reusable vertical-agnostic schema validation with dual commercial/clinical approval and Non-PHI enforcement (D-388: never hard-code tenant forks).",
-      "evidenceTier": "T3",
+      "evidenceTier": "T4",
       "codePaths": [
-        "apps/server/src/modules/capabilities/ite-order-validator.ts"
+        "apps/server/src/modules/capabilities/ite-order-validator.ts",
+        "packages/shared/src/capabilities/custom-order-validator.ts",
+        "apps/server/src/modules/capabilities/reusable-capabilities.controller.ts"
       ],
-      "remainingGap": "0 live runtime callers on origin/main; PR #674 (D02) generalizes to 5 global vertical schemas + arbitrary runtime schemas wired to live REST endpoints."
+      "remainingGap": "Wired to live REST endpoints via PR #674 (D02); awaiting live tenant usage proof."
     },
     {
       "id": "ML-18",
@@ -264,13 +267,14 @@
       "lens": "LENS-4",
       "title": "Digital Presence & Market Surveillance Engines (GBP, Video Bridge, Research)",
       "principle": "Google Business Profile review ops, bounded off-critical-path video render bridge, and recurring competitor surveillance missions.",
-      "evidenceTier": "T3",
+      "evidenceTier": "T4",
       "codePaths": [
         "apps/server/src/modules/marketing/google-business-profile-ops.ts",
         "apps/server/src/modules/marketing/short-video-render-bridge.ts",
-        "apps/server/src/modules/marketing/research-surveillance-mission.ts"
+        "apps/server/src/modules/marketing/research-surveillance-mission.ts",
+        "apps/server/src/modules/marketing/marketing.controller.ts"
       ],
-      "remainingGap": "UNWIRED (0 non-test runtime callers on origin/main): needs live NestJS controller/scheduler wiring + external GBP OAuth & FFmpeg worker runtime verification."
+      "remainingGap": "Wired to tenant-scoped MarketingController routes; external GBP OAuth token & off-critical-path FFmpeg worker runtime proof pending live tenant deployment."
     },
     {
       "id": "ML-20",

@@ -45,76 +45,78 @@ export const TOOL_REVERSIBILITY_CLASSES: readonly ToolReversibility[] = [
 export interface ReviewedReadToolCitation {
   tool: string;
   handlerFile: string;
-  handlerLine: number;
+  handlerSymbol: string;
+  handlerLine?: number;
   reason: string;
 }
 
 /**
  * RR-TOOL-EFFECT-METADATA (D-261, D-262): the only non-`read`-family tools
  * permitted to declare `effectClass: 'READ'`. Each entry cites the exact
- * handler case proving no DB mutation, external send, or provider call, and
- * every entry carries empty `changedEntities`. Enforced by
- * `flow-tool-effect-metadata.spec.ts` Rule 4.
+ * handler case symbol proving no DB mutation, external send, or provider call,
+ * and every entry carries empty `changedEntities`. Enforced by
+ * `flow-tool-effect-metadata.spec.ts` Rule 4 using fail-closed symbol anchoring
+ * (immune to unrelated line-number drift across parallel PRs).
  */
 export const REVIEWED_NON_READ_FAMILY_READ_TOOLS: readonly ReviewedReadToolCitation[] = [
   {
     tool: 'crm_search_contacts',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 4824,
+    handlerSymbol: "case 'crm_search_contacts':",
     reason: 'Pure prisma.client.contact.findMany with read-only contactReadAccess visibility clause',
   },
   {
     tool: 'crm_list_contacts',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 4850,
+    handlerSymbol: "case 'crm_list_contacts':",
     reason: 'Pure prisma.client.contact.findMany with read-only contactReadAccess visibility clause',
   },
   {
     tool: 'commerce_list_invoices',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 5433,
+    handlerSymbol: "case 'commerce_list_invoices':",
     reason: 'Pure prisma.client.invoice.findMany with ownRelations tenant filter',
   },
   {
     tool: 'bookings_list_bookings',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 5538,
+    handlerSymbol: "case 'bookings_list_bookings':",
     reason: 'Pure prisma.client.booking.findMany with ownRelations and contactVisibilityFilter',
   },
   {
     tool: 'bookings_list_services',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 5565,
+    handlerSymbol: "case 'bookings_list_services':",
     reason: 'Pure prisma.client.service.findMany read query',
   },
   {
     tool: 'bookings_list_waitlist',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 5679,
+    handlerSymbol: "case 'bookings_list_waitlist':",
     reason: 'Delegates to BookingWaitlistService.listWaitlist (pure findMany + count) with contactVisibilityFilter',
   },
   {
     tool: 'marketing_list_campaigns',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 5727,
+    handlerSymbol: "case 'marketing_list_campaigns':",
     reason: 'Pure prisma.client.emailCampaign.findMany read query',
   },
   {
     tool: 'social_list_posts',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 5825,
+    handlerSymbol: "case 'social_list_posts':",
     reason: 'Pure prisma.client.socialPost.findMany read query',
   },
   {
     tool: 'automations_list_playbooks',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 5859,
+    handlerSymbol: "case 'automations_list_playbooks':",
     reason: 'Pure prisma.client.automation.findMany read query',
   },
   {
     tool: 'segment_contacts',
     handlerFile: 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
-    handlerLine: 6493,
+    handlerSymbol: "case 'segment_contacts':",
     reason: 'Pure prisma.client.contact.findMany and optional invoice.groupBy read query',
   },
 ];
@@ -122,27 +124,31 @@ export const REVIEWED_NON_READ_FAMILY_READ_TOOLS: readonly ReviewedReadToolCitat
 export interface ReviewedNaturalMoneyGuard {
   tool: string;
   guardFile: string;
-  guardLine: number;
+  guardSymbol: string;
+  guardPattern: string;
+  guardLine?: number;
   reason: string;
 }
 
 /**
  * RR-TOOL-EFFECT-METADATA (D-261, D-262): the only `MONEY` tools permitted to
  * declare `idempotency: 'NATURAL'`. Each entry cites the real server-side
- * idempotency guard that prevents duplicate money/ledger writes on retry.
- * Enforced by `flow-tool-effect-metadata.spec.ts` Rule 3.
+ * method symbol + idempotency guard expression preventing duplicate money/ledger
+ * writes on retry. Enforced by `flow-tool-effect-metadata.spec.ts` Rule 3.
  */
 export const REVIEWED_NATURAL_MONEY_GUARDS: readonly ReviewedNaturalMoneyGuard[] = [
   {
     tool: 'commerce_mark_invoice_paid',
     guardFile: 'apps/server/src/modules/commerce/commerce.service.ts',
-    guardLine: 2097,
+    guardSymbol: 'private async markInvoicePaidFor(',
+    guardPattern: "existingInvoice.status === 'PAID'",
     reason: 'CommerceService.markInvoicePaidFor returns existing PAID invoice without writing payment/ledger rows and serializes concurrent calls on the invoice lock',
   },
   {
     tool: 'finance_pay_bill',
     guardFile: 'apps/server/src/modules/expenses/expenses.service.ts',
-    guardLine: 841,
+    guardSymbol: 'async markBillPaid(',
+    guardPattern: "existing.status === 'PAID'",
     reason: 'ExpensesService.markBillPaid locks the expense row FOR UPDATE and returns { newlyPaid: false } without posting when status is already PAID',
   },
 ];

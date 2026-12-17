@@ -29,6 +29,10 @@ export interface GbpReviewReplyProposal {
   readonly llmCalls: 0;
 }
 
+const GBP_ACCOUNT_RESOURCE_RE = /^accounts\/([A-Za-z0-9_-]{1,64})$/;
+const GBP_LOCATION_RESOURCE_RE = /^locations\/([A-Za-z0-9_-]{1,64})$/;
+const GBP_API_ORIGIN = 'https://mybusiness.googleapis.com';
+
 export async function fetchGbpLocationReviews(input: {
   accessToken?: string | null;
   accountResource?: string | null;
@@ -43,10 +47,35 @@ export async function fetchGbpLocationReviews(input: {
     };
   }
 
+  const accountMatch = GBP_ACCOUNT_RESOURCE_RE.exec(input.accountResource.trim());
+  const locationMatch = GBP_LOCATION_RESOURCE_RE.exec(input.locationResource.trim());
+  if (!accountMatch || !locationMatch) {
+    return {
+      success: false,
+      reviews: [],
+      error:
+        'GBP_INVALID_RESOURCE: accountResource must match accounts/<id> and locationResource must match locations/<id>.',
+    };
+  }
+
+  const safeAccountId = encodeURIComponent(accountMatch[1]);
+  const safeLocationId = encodeURIComponent(locationMatch[1]);
+  const endpoint = new URL(
+    `/v4/accounts/${safeAccountId}/locations/${safeLocationId}/reviews`,
+    GBP_API_ORIGIN,
+  );
+  endpoint.searchParams.set('pageSize', '25');
+  if (endpoint.origin !== GBP_API_ORIGIN) {
+    return {
+      success: false,
+      reviews: [],
+      error: 'GBP_INVALID_RESOURCE: resolved URL escaped allowed Google Business Profile origin.',
+    };
+  }
+
   const doFetch = input.fetchImpl ?? fetch;
   try {
-    const url = `https://mybusiness.googleapis.com/v4/${input.accountResource}/${input.locationResource}/reviews?pageSize=25`;
-    const res = await doFetch(url, {
+    const res = await doFetch(endpoint.toString(), {
       headers: { Authorization: `Bearer ${input.accessToken}` },
     });
     if (!res.ok) {

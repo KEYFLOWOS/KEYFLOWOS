@@ -66,44 +66,7 @@
       "directModelGatewayCallers": 6
     }
   },
-  "codedButUnwiredRuntimeModulesOnMain": [
-    {
-      "path": "apps/server/src/modules/capabilities/ite-order-validator.ts",
-      "originPacket": "B06 (#652)",
-      "evidenceTier": "T3",
-      "wiringOwner": "PR #674 (Stage 3 D02 — wires via custom-order-validator.ts into reusable-capabilities.controller.ts)"
-    },
-    {
-      "path": "apps/server/src/modules/ai/decision-rule-extractor.service.ts",
-      "originPacket": "B07 (#653)",
-      "evidenceTier": "T3",
-      "wiringOwner": "PR #674 (Stage 3 D02 — wires into Approvals UI Governance & Screening tab)"
-    },
-    {
-      "path": "apps/server/src/modules/contracts/contract-risk-evaluator.ts",
-      "originPacket": "B07 (#653)",
-      "evidenceTier": "T3",
-      "wiringOwner": "PR #674 (Stage 3 D02 — wires into Approvals UI Governance & Screening tab)"
-    },
-    {
-      "path": "apps/server/src/modules/marketing/google-business-profile-ops.ts",
-      "originPacket": "B08 (#654)",
-      "evidenceTier": "T3",
-      "wiringOwner": "UNASSIGNED — requires live NestJS controller & GBP OAuth wiring"
-    },
-    {
-      "path": "apps/server/src/modules/marketing/short-video-render-bridge.ts",
-      "originPacket": "B08 (#654)",
-      "evidenceTier": "T3",
-      "wiringOwner": "UNASSIGNED — requires live media render worker & controller wiring"
-    },
-    {
-      "path": "apps/server/src/modules/marketing/research-surveillance-mission.ts",
-      "originPacket": "B08 (#654)",
-      "evidenceTier": "T3",
-      "wiringOwner": "UNASSIGNED — requires live scheduled surveillance runner & controller wiring"
-    }
-  ],
+  "codedButUnwiredRuntimeModulesOnMain": [],
   "rdAtlasTruth": {
     "ccaEnginesProven": 15,
     "taxonomyDivisionsTotal": 50,
