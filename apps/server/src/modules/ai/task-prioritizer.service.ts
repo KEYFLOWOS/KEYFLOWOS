@@ -86,7 +86,7 @@ export class TaskPrioritizerService {
     for (const task of projectTasks) {
       const dueDate = task.dueDate;
       const daysUntilDue = dueDate ? Math.ceil((dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)) : 999;
-      const revenueImpact = this.scoreRevenue((task.project?.hourlyRate ?? 0) * (task.estimatedHours ?? 0));
+      const revenueImpact = this.scoreRevenue(Number(task.project?.hourlyRate ?? 0) * (task.estimatedHours ?? 0));
       const deadlineProximity = this.scoreDeadline(daysUntilDue);
       const dependencyScore = 0.5; // would need dependency graph
       const aiConfidence = 0.5;

@@ -408,13 +408,14 @@ export class TimeEntryService {
         (e.project?.name ? `${e.project.name} — time` : 'Billable time');
       const existing = byLine.get(label);
       const minutes = e.durationMinutes ?? 0;
-      if (existing && existing.rate === e.hourlyRate) {
+      const rate = Number(e.hourlyRate!);
+      if (existing && existing.rate === rate) {
         existing.minutes += minutes;
       } else if (existing) {
         // Same label at a different rate is a genuinely different line.
-        byLine.set(`${label} (@ ${e.hourlyRate})`, { minutes, rate: e.hourlyRate! });
+        byLine.set(`${label} (@ ${rate})`, { minutes, rate });
       } else {
-        byLine.set(label, { minutes, rate: e.hourlyRate! });
+        byLine.set(label, { minutes, rate });
       }
     }
 

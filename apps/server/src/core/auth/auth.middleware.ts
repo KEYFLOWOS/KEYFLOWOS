@@ -13,6 +13,7 @@ import {
   updateUserMetaLocked,
 } from './sign-in-cutoff';
 import type { AuthenticatedUser, AuthKind } from '../decorators/current-user.decorator';
+import { extractAuthTokenFromRequest } from './session-cookie.util';
 
 export type { AuthKind };
 
@@ -558,11 +559,7 @@ export class AuthMiddleware implements NestMiddleware {
     // D-291: never inherit a pre-populated authKind; only a verified token below sets it.
     delete (req as { authKind?: unknown }).authKind;
 
-    const header = req.headers['authorization'];
-    const token =
-      typeof header === 'string' && header.startsWith('Bearer ')
-        ? header.replace('Bearer ', '').trim()
-        : undefined;
+    const token = extractAuthTokenFromRequest(req);
 
     if (!token) {
       next();

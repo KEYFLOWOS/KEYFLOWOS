@@ -713,7 +713,7 @@ export class CrmDealsService {
     const map = new Map<string, { id: string; title: string; value: number | null; stage: { id: string; name: string; slug: string } }>();
     for (const d of deals) {
       if (!map.has(d.contactId)) {
-        map.set(d.contactId, { id: d.id, title: d.title, value: d.value, stage: d.stage });
+        map.set(d.contactId, { id: d.id, title: d.title, value: d.value !== null ? Number(d.value) : null, stage: d.stage });
       }
     }
     return map;

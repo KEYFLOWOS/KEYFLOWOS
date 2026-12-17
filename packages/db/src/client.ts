@@ -55,13 +55,32 @@ if (connectionString) {
   adapter = new PrismaPg(pool as any);
 }
 
-// Default pagination guard: prevents unbounded findMany queries
+export const DEFAULT_FIND_MANY_CAP = 1000;
+
+// Default pagination guard: prevents unbounded findMany queries and makes
+// silent truncation loud when an unpaginated query exceeds 1,000 rows (Audit Finding 5).
 const defaultTakeExtension = Prisma.defineExtension({
   query: {
     $allModels: {
-      async findMany({ args, query }) {
-        const take = args.take ? Math.min(args.take as number, 1000) : 1000;
-        return query({ ...args, take });
+      async findMany({ model, args, query }) {
+        if (typeof args.take === "number") {
+          const take = Math.min(args.take, DEFAULT_FIND_MANY_CAP);
+          return query({ ...args, take });
+        }
+        const rows = (await query({ ...args, take: DEFAULT_FIND_MANY_CAP + 1 })) as unknown[];
+        if (Array.isArray(rows) && rows.length > DEFAULT_FIND_MANY_CAP) {
+          const msg =
+            `[PrismaDefaultTakeCap] Silent truncation detected on ${model}.findMany(): ` +
+            `returned >${DEFAULT_FIND_MANY_CAP} rows without an explicit take. ` +
+            `Use cursor pagination (readAllPages) or DB groupBy/aggregate.`;
+          if (process.env.PRISMA_THROW_ON_DEFAULT_TRUNCATION === "1") {
+            throw new Error(msg);
+          }
+          // eslint-disable-next-line no-console
+          console.warn(msg);
+          return rows.slice(0, DEFAULT_FIND_MANY_CAP);
+        }
+        return rows;
       },
       async findFirst({ args, query }) {
         // findFirst is already implicitly limited to 1, but guard depth
@@ -76,7 +95,7 @@ const defaultTakeExtension = Prisma.defineExtension({
 // (polymorphic taskType+taskId). Injecting businessId here throws
 // PrismaClientValidationError. Its tenancy is enforced at the service layer via
 // TaskAssignmentService's task/assignable ownership checks.
-const BUSINESS_ID_MODELS = new Set([
+export const BUSINESS_ID_MODELS = new Set([
   'BusinessEvent', 'Evidence', 'ContentRequest',
   'ContentDeliveryPackage', 'CallLog', 'ApprovalRequest', 
   'Asset', 'Contact', 'Account', 'Deal', 'Invoice', 'Quote', 'Product',
@@ -434,6 +453,26 @@ const BUSINESS_ID_MODELS = new Set([
   // interceptor scopes every read and write by default from day one.
   'ProductTierPrice',
 ]);
+
+/**
+ * Audit Finding 4: Authoritative registry of schema models carrying a
+ * `businessId` column that are intentionally excluded from automatic Prisma
+ * tenant injection. Every other model with `businessId` MUST be in
+ * `BUSINESS_ID_MODELS` — enforced by `scripts/ci/tenant-model-coverage.spec.mjs`
+ * and `apps/server/src/core/prisma/tenant-model-list.spec.ts`.
+ */
+export const EXPLICITLY_UNSCOPED_BUSINESS_ID_MODELS: Readonly<Record<string, string>> = Object.freeze({
+  Payment: 'Resolved by global provider payment keys in unauthenticated webhooks (BAN-005); authenticated routes pass explicit where.businessId.',
+  MarketplaceOrder: 'Resolved by global provider/order keys in unauthenticated webhooks (BAN-005); authenticated routes pass explicit where.businessId.',
+  WebhookEvent: 'Deduplicated by global @@unique([provider, providerEventId]) in unauthenticated webhook ingestion (BAN-005).',
+  ApiKey: 'Pre-tenant authentication lookup by { prefix, hashedKey } derives businessId as the output of auth; management queries pass explicit where.businessId.',
+  BusinessReputation: 'Cross-tenant percentile ranking queries count across all businesses by design.',
+  ContactExportJob: 'Public GDPR download links redeem unique token with no tenant session; tenant is read from the matched job.',
+  VoiceSession: 'LiveKit webhooks match active sessions by room metadata with no tenant context; HTTP routes pass explicit where.businessId.',
+  PortalAccess: 'Customer portal links redeem unique token with no tenant session; tenant write routes pass explicit where: { id, businessId }.',
+  PushSubscription: 'Device endpoints are globally unique per browser and swept across businesses on expiry/logout.',
+  ContactForgetRequest: 'Scheduled GDPR purge cycles process due erasure obligations across all tenants.',
+});
 
 
 
@@ -838,9 +877,12 @@ export type { CrmAccess, CrmAccessResolution, CrmVisibilityClause } from "./crm-
 export {
   assertValidRlsBusinessId,
   BAN_005_EXCLUDED_RLS_TABLES,
+  RLS_STRICT_SETTING_KEY,
   RLS_TENANT_SETTING_KEY,
+  SET_LOCAL_STRICT_RLS_SQL,
   SET_LOCAL_TENANT_RLS_SQL,
   TENANT_RLS_TABLES,
+  withStrictTenantRlsContext,
   withTenantRlsContext,
 } from "./rls";
 export type { RlsTransactionalClient, RlsTransactionExecutor } from "./rls";

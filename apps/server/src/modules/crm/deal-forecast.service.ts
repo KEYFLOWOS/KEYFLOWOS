@@ -67,7 +67,7 @@ export class DealForecastService {
     let expectedWeighted = 0;
 
     for (const d of openDeals) {
-      const v = d.value ?? 0;
+      const v = Number(d.value ?? 0);
       const wr = winRates.get(d.stageId);
       const winRate = d.probability != null ? d.probability / 100 : (wr?.rate ?? 0.2);
       const weighted = v * winRate;
@@ -95,8 +95,8 @@ export class DealForecastService {
     let totalWon = 0;
     let totalLost = 0;
     for (const d of closed) {
-      if (d.status === 'WON') totalWon += d.value ?? 0;
-      else if (d.status === 'LOST') totalLost += d.value ?? 0;
+      if (d.status === 'WON') totalWon += Number(d.value ?? 0);
+      else if (d.status === 'LOST') totalLost += Number(d.value ?? 0);
     }
 
     const byStage: StageForecast[] = stages

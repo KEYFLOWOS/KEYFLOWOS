@@ -6,6 +6,21 @@ import { readInvoiceMoney } from '../commerce/commerce-stats.service';
 import { normalizeCurrency } from '../finance/posting.service';
 import { sumMoney } from '../commerce/money';
 
+const REPORT_PAGE_SIZE = 500;
+
+async function readAllReportPages<T extends { id: string }>(
+  fetchPage: (cursor: string | undefined) => Promise<T[]>,
+): Promise<T[]> {
+  const out: T[] = [];
+  let cursor: string | undefined;
+  for (;;) {
+    const batch = await fetchPage(cursor);
+    out.push(...batch);
+    if (batch.length < REPORT_PAGE_SIZE) return out;
+    cursor = batch[batch.length - 1]!.id;
+  }
+}
+
 @Injectable()
 export class ReportsService {
   private readonly logger = new Logger(ReportsService.name);
@@ -48,30 +63,35 @@ export class ReportsService {
 
     const currency = business?.currency || 'TTD';
 
+    // Audit Finding 5: Use DB-level groupBy/aggregate and cursor pagination
+    // (readAllReportPages) so businesses with >1,000 invoices, expenses, or
+    // bookings in a period never silently truncate at the 1,000-row cap.
     const [
-      allInvoices,
+      invoiceStatusGroups,
       paidInvoicesInPeriod,
-      allExpensesInPeriod,
+      expensePeriodTotals,
       expensesByCategory,
+      expensesByVendor,
       contacts,
       contactsByStatus,
       bookings,
       products,
     ] = await Promise.all([
-      this.prisma.client.invoice.findMany({
+      this.prisma.client.invoice.groupBy({
+        by: ['status'],
         where: { businessId, deletedAt: null, createdAt: { gte: start, lte: end } },
-        select: { id: true, invoiceNumber: true, total: true, status: true, createdAt: true, dueDate: true, paidAt: true, currency: true },
-        orderBy: { createdAt: 'desc' },
+        _count: true,
+        _sum: { total: true },
       }),
       this.prisma.client.invoice.aggregate({
         where: { businessId, deletedAt: null, status: 'PAID', paidAt: { gte: start, lte: end } },
         _sum: { total: true },
         _count: true,
       }),
-      this.prisma.client.expense.findMany({
+      this.prisma.client.expense.aggregate({
         where: { businessId, deletedAt: null, date: { gte: start, lte: end } },
-        select: { id: true, description: true, amount: true, date: true, vendor: true, categoryId: true, category: { select: { name: true } } },
-        orderBy: { date: 'desc' },
+        _sum: { amount: true },
+        _count: true,
       }),
       this.prisma.client.expense.groupBy({
         by: ['categoryId'],
@@ -79,16 +99,28 @@ export class ReportsService {
         _sum: { amount: true },
         _count: true,
       }),
+      this.prisma.client.expense.groupBy({
+        by: ['vendor'],
+        where: { businessId, deletedAt: null, date: { gte: start, lte: end } },
+        _sum: { amount: true },
+        orderBy: { _sum: { amount: 'desc' } },
+        take: 10,
+      }),
       this.prisma.client.contact.count({ where: { businessId, deletedAt: null } }),
       this.prisma.client.contact.groupBy({
         by: ['status'],
         where: { businessId, deletedAt: null },
         _count: true,
       }),
-      this.prisma.client.booking.findMany({
-        where: { businessId, deletedAt: null, startTime: { gte: start, lte: end } },
-        select: { id: true, status: true, startTime: true },
-      }),
+      readAllReportPages((cursor) =>
+        this.prisma.client.booking.findMany({
+          where: { businessId, deletedAt: null, startTime: { gte: start, lte: end } },
+          select: { id: true, status: true, startTime: true },
+          orderBy: { id: 'asc' },
+          take: REPORT_PAGE_SIZE,
+          ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+        }),
+      ),
       this.prisma.client.product.count({ where: { businessId, deletedAt: null } }),
     ]);
 
@@ -96,25 +128,10 @@ export class ReportsService {
     const categories = categoryIds.length > 0 ? await this.prisma.client.expenseCategory.findMany({
       where: { id: { in: categoryIds as string[] } },
       select: { id: true, name: true },
+      take: Math.min(categoryIds.length, 1000),
     }) : [];
     const categoryMap = new Map(categories.map(c => [c.id, c.name]));
 
-    // V1-64 (SWP-INV-MONEY-TOTALS; sweep BUG-020; D-13, D-14, D-75): what is
-    // owed is the remaining balance of the open receivables
-    // (OPEN_RECEIVABLE_STATUSES: PENDING, owner ruling D-256, SENT, OVERDUE,
-    // PARTIALLY_PAID, PARTIALLY_CREDITED) over their own-tenant payment rows,
-    // the read the commerce stats total from (readInvoiceMoney) and the figure
-    // the A/R aging states (D-251: the aging reads the same invoices through
-    // the same read; on an ACCRUAL book it trusts the AR ledger per invoice,
-    // owner ruling D-255, so the two agree wherever the ledger agrees with the
-    // rows, and a difference is a reconciliation finding). It summed the totals of SENT and DRAFT invoices: a
-    // draft nobody was sent counted as owed, a part-paid invoice did not, and a
-    // deposit never reduced it. The report is labelled in the business
-    // currency, so the figure and its counts are that currency's invoices only
-    // (another currency's are not added to it).
-    // Review SEC-1: the open receivables alone are read (no other invoice owes
-    // anything). Review COR-4: what is owed in each currency is stated under
-    // outstandingByCurrency, so another currency's receivable is not lost.
     const reportCurrency = normalizeCurrency(currency) || 'TTD';
     const owedInvoices = (await readInvoiceMoney(this.prisma.client, businessId, now, { openOnly: true })).filter(
       (inv) => inv.remaining > 0 && inv.currency !== '',
@@ -132,46 +149,46 @@ export class ReportsService {
     const outstandingInvoices = { total: home.outstanding, count: home.count };
     const overdueInvoices = home.overdueCount;
 
-    // FIN4 — Source of truth: derive revenue/expense from the ledger so
-    // these figures match the PnL/Balance Sheet endpoints exactly. Falls
-    // back to source-row sums only if the ledger query fails (e.g. on a
-    // brand-new business before any postings).
     const basis = await this.resolveBasis(businessId);
     let totalRevenue: number;
     let totalExpenses: number;
     let netProfit: number;
     try {
       const pnl = await this.ledger.getPnl(businessId, start, end, basis);
-      totalRevenue = pnl.revenue.total - pnl.discounts.total;
-      totalExpenses = pnl.cogs.total + pnl.operatingExpenses.total;
+      totalRevenue = sumMoney([pnl.revenue.total, -pnl.discounts.total]);
+      totalExpenses = sumMoney([pnl.cogs.total, pnl.operatingExpenses.total]);
       netProfit = pnl.netProfit;
     } catch (err: any) {
       this.logger.warn(`PnL ledger fallback: ${(err as Error).message}`);
-      totalRevenue = Number(paidInvoicesInPeriod._sum.total ?? 0);
-      totalExpenses = allExpensesInPeriod.reduce((sum, e) => sum + Number(e.amount), 0);
-      netProfit = totalRevenue - totalExpenses;
+      totalRevenue = sumMoney([Number(paidInvoicesInPeriod._sum.total ?? 0)]);
+      totalExpenses = sumMoney([Number(expensePeriodTotals._sum.amount ?? 0)]);
+      netProfit = sumMoney([totalRevenue, -totalExpenses]);
     }
     const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
 
     const invoicesByStatus: Record<string, { count: number; total: number }> = {};
-    for (const inv of allInvoices) {
-      if (!invoicesByStatus[inv.status]) invoicesByStatus[inv.status] = { count: 0, total: 0 };
-      invoicesByStatus[inv.status].count++;
-      invoicesByStatus[inv.status].total += Number(inv.total);
+    for (const grp of invoiceStatusGroups) {
+      invoicesByStatus[grp.status] = {
+        count: typeof grp._count === 'number' ? grp._count : 0,
+        total: sumMoney([Number(grp._sum?.total ?? 0)]),
+      };
     }
 
     const expenseCategoryBreakdown = expensesByCategory.map(e => ({
       category: categoryMap.get(e.categoryId ?? '') || 'Uncategorized',
-      total: Number(e._sum.amount ?? 0),
+      total: sumMoney([Number(e._sum.amount ?? 0)]),
       count: e._count,
     })).sort((a, b) => b.total - a.total);
 
-    const topExpenseVendors: Record<string, number> = {};
-    for (const exp of allExpensesInPeriod) {
-      const vendor = exp.vendor || 'Unknown';
-      topExpenseVendors[vendor] = (topExpenseVendors[vendor] || 0) + Number(exp.amount);
-    }
-    const sortedVendors = Object.entries(topExpenseVendors).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([vendor, total]) => ({ vendor, total }));
+    const sortedVendors = expensesByVendor
+      .map((v) => ({
+        vendor: v.vendor || 'Unknown',
+        total: sumMoney([Number(v._sum?.amount ?? 0)]),
+      }))
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 10);
+
+    const expenseCount = typeof expensePeriodTotals._count === 'number' ? expensePeriodTotals._count : 0;
 
     const confirmedBookings = bookings.filter(b => b.status === 'CONFIRMED').length;
     const completedBookings = bookings.filter(b => b.status === 'COMPLETED').length;
@@ -183,18 +200,39 @@ export class ReportsService {
       count: c._count,
     }));
 
-    const clientInvoiceTotals: Record<string, number> = {};
-    const invoicesWithContacts = await this.prisma.client.invoice.findMany({
-      where: { businessId, deletedAt: null, status: 'PAID', paidAt: { gte: start, lte: end } },
-      select: { total: true, contact: { select: { id: true, firstName: true, lastName: true, displayName: true } } },
+    const topClientGroups = await this.prisma.client.invoice.groupBy({
+      by: ['contactId'],
+      where: {
+        businessId,
+        deletedAt: null,
+        status: 'PAID',
+        paidAt: { gte: start, lte: end },
+      },
+      _sum: { total: true },
+      orderBy: { _sum: { total: 'desc' } },
+      take: 10,
     });
-    for (const inv of invoicesWithContacts) {
-      if (inv.contact) {
-        const name = inv.contact.displayName || `${inv.contact.firstName || ''} ${inv.contact.lastName || ''}`.trim() || 'Unknown';
-        clientInvoiceTotals[name] = (clientInvoiceTotals[name] || 0) + Number(inv.total);
-      }
-    }
-    const topClients = Object.entries(clientInvoiceTotals).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([name, total]) => ({ name, total }));
+    const topContactIds = topClientGroups.map((g) => g.contactId).filter((id): id is string => Boolean(id));
+    const topContactRows = topContactIds.length > 0
+      ? await this.prisma.client.contact.findMany({
+          where: { businessId, id: { in: topContactIds } },
+          select: { id: true, firstName: true, lastName: true, displayName: true },
+          take: topContactIds.length,
+        })
+      : [];
+    const topContactMap = new Map(topContactRows.map((c) => [c.id, c]));
+    const topClients = topClientGroups
+      .filter((g) => g.contactId && topContactMap.has(g.contactId))
+      .map((g) => {
+        const contact = topContactMap.get(g.contactId!)!;
+        const name =
+          contact.displayName ||
+          `${contact.firstName || ''} ${contact.lastName || ''}`.trim() ||
+          'Unknown';
+        return { name, total: sumMoney([Number(g._sum?.total ?? 0)]) };
+      })
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 10);
 
     const metrics = {
       period: { start: start.toISOString(), end: end.toISOString() },
@@ -212,8 +250,8 @@ export class ReportsService {
       },
       expenses: {
         total: totalExpenses,
-        count: allExpensesInPeriod.length,
-        averageExpense: allExpensesInPeriod.length > 0 ? totalExpenses / allExpensesInPeriod.length : 0,
+        count: expenseCount,
+        averageExpense: expenseCount > 0 ? totalExpenses / expenseCount : 0,
         byCategory: expenseCategoryBreakdown,
         topVendors: sortedVendors,
       },
@@ -442,10 +480,15 @@ Use ${currency} for all monetary values${otherCurrencyLine ? `, except the recei
     const prevEnd = new Date(start.getTime() - 1);
     const prevStart = new Date(prevEnd.getTime() - periodMs);
 
-    const prevBookings = await this.prisma.client.booking.findMany({
-      where: { businessId, deletedAt: null, startTime: { gte: prevStart, lte: prevEnd } },
-      select: { id: true, status: true, startTime: true },
-    });
+    const prevBookings = await readAllReportPages((cursor) =>
+      this.prisma.client.booking.findMany({
+        where: { businessId, deletedAt: null, startTime: { gte: prevStart, lte: prevEnd } },
+        select: { id: true, status: true, startTime: true },
+        orderBy: { id: 'asc' },
+        take: REPORT_PAGE_SIZE,
+        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+      }),
+    );
 
     return this.buildBookingTimeSeries(prevBookings, prevStart, prevEnd);
   }

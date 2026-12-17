@@ -194,4 +194,69 @@ describe('CodeExecutorService (SEC-KEY-CUSTOM-LOGIC, P0, D-272.4)', () => {
     const badToken = await service.handleToolBridge('forged-token', { name: 'crm_list_contacts', args: {} });
     expect(badToken.error).toMatch(/Invalid or expired execution token/i);
   });
+
+  it('SEC-CL-07 (Finding 7): Redis-backed execution tokens work across separate server instances and enforce MAX_TOOL_CALLS atomically', async () => {
+    const store = new Map<string, Record<string, string>>();
+    const fakeRedis = {
+      hset: vi.fn(async (key: string, fields: Record<string, string>) => {
+        store.set(key, { ...(store.get(key) ?? {}), ...fields });
+        return 1;
+      }),
+      pexpire: vi.fn(async () => 1),
+      hgetall: vi.fn(async (key: string) => ({ ...(store.get(key) ?? {}) })),
+      hget: vi.fn(async (key: string, field: string) => store.get(key)?.[field] ?? null),
+      hincrby: vi.fn(async (key: string, field: string, inc: number) => {
+        const hash = store.get(key) ?? {};
+        const next = Number(hash[field] ?? 0) + inc;
+        hash[field] = String(next);
+        store.set(key, hash);
+        return next;
+      }),
+      del: vi.fn(async (key: string) => {
+        store.delete(key);
+        return 1;
+      }),
+    };
+
+    const instanceA = new CodeExecutorService(fakeRedis as never);
+    const instanceB = new CodeExecutorService(fakeRedis as never);
+    const remoteExecutor = vi.fn(async (businessId: string, name: string) => ({ businessId, name, ok: true }));
+    instanceB.registerDefaultToolExecutor(remoteExecutor);
+
+    process.env.E2B_API_KEY = 'e2b_test_key';
+    process.env.PUBLIC_API_URL = 'https://api.example.test';
+
+    vi.spyOn(instanceA as unknown as { loadE2bSdk: () => Promise<unknown> }, 'loadE2bSdk').mockResolvedValueOnce({
+      Sandbox: {
+        create: async () => ({
+          runCode: async (_src: string, opts: { envs: { KF_EXEC_TOKEN: string } }) => {
+            const mintedToken = opts.envs.KF_EXEC_TOKEN;
+            // Callback hits replica instance B (which never saw execute())!
+            const bridgeResp = await instanceB.handleToolBridge(mintedToken, {
+              name: 'crm_list_contacts',
+              args: { limit: 5 },
+            });
+            expect(bridgeResp.error).toBeUndefined();
+            expect(bridgeResp.result).toEqual({ businessId: 'biz_replica', name: 'crm_list_contacts', ok: true });
+            return {
+              logs: { stdout: [`__KF_RESULT__${JSON.stringify({ ok: true, value: 'cross-instance-ok', logs: [] })}`] },
+            };
+          },
+          kill: async () => {},
+        }),
+      },
+    });
+
+    const res = await instanceA.execute({
+      businessId: 'biz_replica',
+      code: 'return "ok";',
+      innerToolExecutor: vi.fn(),
+    });
+    expect(res.ok).toBe(true);
+    expect(res.value).toBe('cross-instance-ok');
+    expect(res.toolCalls).toBe(1);
+    expect(remoteExecutor).toHaveBeenCalledTimes(1);
+    // Token is cleaned up from Redis after execution completes
+    expect(store.size).toBe(0);
+  });
 });
