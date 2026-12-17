@@ -2226,6 +2226,7 @@ Every other route is applied (above).
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
+| `WhatsAppController.draftReply` | POST | `/whatsapp/businesses/:businessId/conversations/:conversationId/draft-reply` | exempt-guard | guard:WhatsAppOperationsScopeGuard (operations scope on the WhatsApp inbox routes) |
 | `WhatsAppController.saveConfig` | PATCH | `/whatsapp/businesses/:businessId/config` | exempt-check | check:assertConfigOwner (the sending identity is the owner's, D-11, R0-SEC2b) |
 | `WhatsAppController.sendFromDrawer` | POST | `/whatsapp/businesses/:businessId/messages` | exempt-guard | guard:WhatsAppOperationsScopeGuard (operations scope on the send routes) |
 | `WhatsAppController.sendMessage` | POST | `/whatsapp/businesses/:businessId/send` | exempt-guard | guard:WhatsAppOperationsScopeGuard (operations scope on the send routes) |

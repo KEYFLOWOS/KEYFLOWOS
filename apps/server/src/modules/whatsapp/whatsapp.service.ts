@@ -12,6 +12,30 @@ import { KEY_INBOX_CHANNELS } from '../key-inbox/key-inbox.constants';
 import type { ResolvedEntity } from '../../core/connectors/entity-resolution.service';
 import { StaffChatBridgeService } from '../structure/staff-chat-bridge.service';
 import { schedulersDisabled } from '../../core/config/env';
+import {
+  evaluateOutboundContactEligibility,
+  type DncGuardDbClient,
+} from '../../core/communications/outbound-dnc-guard';
+
+export interface WhatsAppGroundedDraftResult {
+  readonly conversationId: string;
+  readonly allowed: boolean;
+  readonly blockedCode?: string;
+  readonly blockedReason?: string;
+  readonly withinWindow: boolean;
+  readonly suggestedMode: 'free_text' | 'template_required';
+  readonly draftText: string;
+  readonly groundedSignals: {
+    readonly contactName: string;
+    readonly businessName: string;
+    readonly detectedIntent: 'payment' | 'booking' | 'pricing' | 'general';
+    readonly openInvoicesCount: number;
+    readonly openInvoicesTotal: number;
+    readonly currency: string;
+    readonly nextBookingAt: string | null;
+    readonly nextBookingService: string | null;
+  };
+}
 
 export interface WhatsAppMessage {
   to: string;
@@ -751,6 +775,152 @@ export class WhatsAppService {
   }
 
   /**
+   * UK-02 — KEY Grounded WhatsApp Reply Drafter (Deterministic-First).
+   *
+   * Inspects the tenant's WhatsApp thread, enforces the B02 universal DNC &
+   * consent guard fail-closed, checks the Meta 24h window, and synthesizes a
+   * concise, grounded reply backed by live CRM invoices and upcoming bookings
+   * with zero mandatory LLM call latency or spend.
+   */
+  async draftGroundedReply(
+    businessId: string,
+    conversationId: string,
+    intentHint?: string,
+  ): Promise<WhatsAppGroundedDraftResult | null> {
+    const conversation = await this.getConversation(businessId, conversationId);
+    if (!conversation) return null;
+
+    const dnc = await evaluateOutboundContactEligibility(
+      this.prisma.client as unknown as DncGuardDbClient,
+      { businessId, contactId: conversation.contactId, channel: 'whatsapp' },
+    );
+
+    const [business, openInvoices, nextBooking] = await Promise.all([
+      this.prisma.client.business.findUnique({
+        where: { id: businessId },
+        select: { name: true },
+      }),
+      conversation.contactId
+        ? this.prisma.client.invoice.findMany({
+            where: {
+              businessId,
+              contactId: conversation.contactId,
+              deletedAt: null,
+              status: { in: ['SENT', 'OVERDUE', 'PARTIALLY_PAID', 'PENDING'] },
+            },
+            orderBy: { dueDate: 'asc' },
+            take: 10,
+            select: { invoiceNumber: true, total: true, currency: true, status: true, dueDate: true },
+          })
+        : Promise.resolve([]),
+      conversation.contactId
+        ? this.prisma.client.booking.findFirst({
+            where: {
+              businessId,
+              contactId: conversation.contactId,
+              deletedAt: null,
+              startTime: { gte: new Date() },
+              status: { notIn: ['CANCELLED', 'NO_SHOW'] },
+            },
+            orderBy: { startTime: 'asc' },
+            select: { startTime: true, status: true, service: { select: { name: true } } },
+          })
+        : Promise.resolve(null),
+    ]);
+
+    const businessName = business?.name?.trim() || 'our team';
+    const contactName = conversation.displayName || 'there';
+    const firstName = contactName.split(/\s+/)[0] || 'there';
+    const openInvoicesTotal = Math.round(
+      openInvoices.reduce((acc, inv) => acc + (Number(inv.total ?? 0) || 0), 0) * 100,
+    ) / 100;
+    const currency = openInvoices[0]?.currency || 'TTD';
+    const nextBookingAt = nextBooking?.startTime ? new Date(nextBooking.startTime).toISOString() : null;
+    const nextBookingService = nextBooking?.service?.name ?? null;
+
+    const lastInboundText = [...conversation.messages]
+      .reverse()
+      .find((m) => m.direction === 'INBOUND' && m.body)?.body ?? '';
+    const signalText = `${intentHint ?? ''} ${lastInboundText}`.toLowerCase();
+
+    let detectedIntent: 'payment' | 'booking' | 'pricing' | 'general' = 'general';
+    if (/(pay|invoice|balance|receipt|deposit|overdue|bill|transfer|wipay|linx)/.test(signalText)) {
+      detectedIntent = 'payment';
+    } else if (/(book|appointment|slot|reschedule|cancel|time|tomorrow|today|calendar|schedule)/.test(signalText)) {
+      detectedIntent = 'booking';
+    } else if (/(price|quote|cost|how much|rate|package|estimate)/.test(signalText)) {
+      detectedIntent = 'pricing';
+    }
+
+    const suggestedMode: 'free_text' | 'template_required' = conversation.withinWindow
+      ? 'free_text'
+      : 'template_required';
+
+    const groundedSignals = {
+      contactName,
+      businessName,
+      detectedIntent,
+      openInvoicesCount: openInvoices.length,
+      openInvoicesTotal,
+      currency,
+      nextBookingAt,
+      nextBookingService,
+    };
+
+    if (!dnc.allowed) {
+      return {
+        conversationId: conversation.id,
+        allowed: false,
+        blockedCode: dnc.code,
+        blockedReason: dnc.reason,
+        withinWindow: conversation.withinWindow,
+        suggestedMode,
+        draftText: '',
+        groundedSignals,
+      };
+    }
+
+    let draftText: string;
+    if (detectedIntent === 'payment' && openInvoices.length > 0) {
+      const ref = openInvoices[0].invoiceNumber ? ` (${openInvoices[0].invoiceNumber})` : '';
+      draftText = `Hi ${firstName}, thanks for reaching out to ${businessName}! You currently have ${openInvoices.length} open invoice${openInvoices.length === 1 ? '' : 's'}${ref} totaling ${currency} ${openInvoicesTotal.toFixed(2)}. Let me know if you'd like me to resend the payment link or confirm a transfer.`;
+    } else if (detectedIntent === 'booking' && nextBookingAt) {
+      const when = new Date(nextBookingAt).toLocaleString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+      });
+      draftText = `Hi ${firstName}, thanks for messaging ${businessName}! I see your ${nextBookingService ?? 'appointment'} scheduled for ${when}. Let us know if you'd like to confirm or adjust the time.`;
+    } else if (detectedIntent === 'pricing') {
+      draftText = `Hi ${firstName}, thanks for contacting ${businessName}! Tell me the specific service or quantity you need and your preferred date, and I'll put together a clear quote for you right away.`;
+    } else if (openInvoices.length > 0) {
+      draftText = `Hi ${firstName}, thanks for your message to ${businessName}! How can we help today? (Quick note: we also have ${openInvoices.length} open invoice${openInvoices.length === 1 ? '' : 's'} totaling ${currency} ${openInvoicesTotal.toFixed(2)} whenever you're ready.)`;
+    } else if (nextBookingAt) {
+      const when = new Date(nextBookingAt).toLocaleString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+      });
+      draftText = `Hi ${firstName}, thanks for reaching out to ${businessName}! Looking forward to your ${nextBookingService ?? 'appointment'} on ${when} — let us know if you need anything beforehand.`;
+    } else {
+      draftText = `Hi ${firstName}, thanks for messaging ${businessName}! We received your note and are here to help — how would you like to proceed?`;
+    }
+
+    return {
+      conversationId: conversation.id,
+      allowed: true,
+      withinWindow: conversation.withinWindow,
+      suggestedMode,
+      draftText,
+      groundedSignals,
+    };
+  }
+
+  /**
    * Send or schedule from the manage drawer.
    *
    * Returns the history row's id and status so the drawer can render the
@@ -793,12 +963,33 @@ export class WhatsAppService {
     // the 400-vs-200 difference on a foreign id leaks its existence. Drop an
     // unowned or unknown id rather than reject it, so no oracle remains.
     let contactId = input.contactId ?? null;
+    let ownedContactSnapshot: { doNotContact?: boolean | null } | undefined;
     if (contactId) {
       const owned = await this.prisma.client.contact.findFirst({
         where: { id: contactId, businessId, deletedAt: null },
-        select: { id: true },
+        select: { id: true, doNotContact: true },
       });
-      contactId = owned ? contactId : null;
+      if (owned) {
+        ownedContactSnapshot = { doNotContact: owned.doNotContact };
+      } else {
+        contactId = null;
+      }
+    }
+
+    // B02 / UK-02: Enforce universal fail-closed Do-Not-Contact & revoked consent guard.
+    if (contactId) {
+      const dnc = await evaluateOutboundContactEligibility(
+        this.prisma.client as unknown as DncGuardDbClient,
+        {
+          businessId,
+          contactId,
+          channel: 'whatsapp',
+          contactSnapshot: ownedContactSnapshot,
+        },
+      );
+      if (!dnc.allowed) {
+        throw new ForbiddenException({ code: dnc.code, message: dnc.reason });
+      }
     }
 
     const conversationId = await this.upsertConversation(businessId, to, {
