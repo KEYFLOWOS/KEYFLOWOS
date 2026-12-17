@@ -18,6 +18,10 @@ const NOT_CONTACT_WRITERS: Record<string, { writes: number; why: string }> = {
   'modules/projects/project-revenue.listener.ts': { writes: 1, why: "subject 'project'; before/after a status, metadata invoice id and reason" },
   'modules/procurement/procurement.service.ts': { writes: 1, why: 'a procurement request decision, inside its transaction' },
   'modules/device/device.service.ts': { writes: 1, why: "createCapture: subject 'media_asset'; the card flow's contact event is guarded" },
+  'modules/capabilities/business-capability-profile.service.ts': {
+    writes: 2,
+    why: "ATLAS-E6 pack activation and owner adjustment history: subject 'business' (the business id); before/after are capability flags, options and versions, metadata the profile diff; inside the complianceData lock transaction",
+  },
 };
 
 /** Direct writers that run withoutForgottenPersonalData before their write (file -> number of guarded writes). */
