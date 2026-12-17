@@ -216,7 +216,8 @@ describe('CR-2 — SupabaseAdminService.signOut takes the JWT auth-js admin.sign
     try {
       await expect(unconfigured.signOut(token, 'global')).resolves.toBe(false);
     } finally {
-      process.env = saved;
+      for (const k of Object.keys(process.env)) { if (!(k in saved) || saved[k] === undefined) delete process.env[k]; }
+      for (const [k, val] of Object.entries(saved)) { if (val !== undefined) process.env[k] = val; }
     }
 
     for (const calls of [warn.mock.calls, warn2.mock.calls]) {
@@ -772,7 +773,8 @@ describe('R0-ID-F4 review F4-C (R0-ID-F7) — a RISC event revokes the sessions 
 
   afterEach(() => {
     vi.restoreAllMocks();
-    process.env = { ...savedEnv };
+    for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
   });
 
   type Call = { call: string; authorization: string | null; body: unknown };

@@ -23,7 +23,8 @@ describe('IdentitySignupService — verification-required path', () => {
   });
 
   afterEach(() => {
-    process.env = originalEnv;
+    for (const k of Object.keys(process.env)) { if (!(k in originalEnv) || originalEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(originalEnv)) { if (val !== undefined) process.env[k] = val; }
   });
 
   function buildService(overrides?: {

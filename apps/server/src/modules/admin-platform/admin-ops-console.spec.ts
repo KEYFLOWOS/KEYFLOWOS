@@ -50,11 +50,13 @@ describe('OPS-CONSOLE-READONLY (server half, D-237 / D-291)', () => {
   const origEnv = { ...process.env };
 
   beforeEach(() => {
-    process.env = { ...origEnv };
+    for (const k of Object.keys(process.env)) { if (!(k in origEnv) || origEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(origEnv)) { if (val !== undefined) process.env[k] = val; }
   });
 
   afterEach(() => {
-    process.env = { ...origEnv };
+    for (const k of Object.keys(process.env)) { if (!(k in origEnv) || origEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(origEnv)) { if (val !== undefined) process.env[k] = val; }
     vi.restoreAllMocks();
     while (tempDirs.length) {
       const d = tempDirs.pop()!;
