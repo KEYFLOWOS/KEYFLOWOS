@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-2021.00-L045c2.json",
+  "sha256": "3e12357f1650dfd2d46d40c8104910cf4bafb1b2b868934d33417390590b1e00"
+ },
+ "originalPayload": {
+  "file": "LEAN-37-2021.00-L045c1.json",
+  "sha256": "d5583cb907014d2b6a01894e371d58420065c1a996e6a32948b1a504feeca4c7"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 4 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 1 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Row productGaps 1 (20760, item 1, arguable) missing -> partial: kept under LC-D63b; 'estimate cost for service' is the price estimate to the customer and a v1 quote keeps it; measuring and calculating fumigant stay missing within the row and the text says so; follows LC-D63b. productGapsNote and scopeStatement now 0 covered, 10 partial, 0 missing and match by script; no other sentence restates missing (grep 20760)."
+}

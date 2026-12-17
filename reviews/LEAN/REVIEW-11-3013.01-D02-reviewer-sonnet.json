@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3013.01-L087c2.json",
+  "sha256": "1ceb2a8c2406c30a6f86b4c5b0dd141504e5bdbf01f3422d342b14de7185cfc7"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3013.01-L087c1.json",
+  "sha256": "ffdaf541dc2421ba00c246e8ea1e6c043a4f1b8e80cb51c03bd06633faa39b11"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 5 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 3 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Rows productGaps 3, 6, 12 (item 3(d)) and 13 (item 3(e)) plus sweep approvals[2].product (item 3(d), now 'records who approved and when', 493-498, 514-524, the stale sentence the first review held on); counts 0/13/1 match. Sweep: broad regex search of every non-timing string for the item-3 classes (approver time-not-who, plans.ts:357/405/453 and 'paid plan only', no warehouse on Free, schedules/sets a reminder, FAQ or policy on /book, clinical text or guard reach) finds no remaining false sentence; each '(sweep)' change read and true at d37089a71f. Item 3(d) text: documents.service.ts at d37089a71f read with git show: updateStatus lines 491-498 refuse APPROVED without an actor (DOCUMENT_APPROVER_IDENTITY_REQUIRED) and 514-524 stamp approvedBy and approvedAt on the current version, so 'who approved and when (493-498, 514-524)' is true; only the named clause changed in each row. Item 3(e) text: plans.ts at d37089a71f: FREE id line 322, warehouses: 1 at 360 with the comment at 358-359 (multi-location gated to FLOW/KEYFLOW), FLOW warehouses: 3 at 408; the new wording 'one warehouse, more needing a paid plan (358-360)' is true. "
+}

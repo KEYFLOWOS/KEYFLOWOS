@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2121.00-L262c1.json",
+  "sha256": "6aeb81f9c70ba858fd4edc716cebc15a775ad5fa5eca6a9ded29e3476c124f3e"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-2121.00-L262.json",
+  "sha256": "7243a8c151a0239e11a5f5070c3a2da9dc52d19434a0b6cf903c5118f37db057"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "The sentence naming 'the 2 covered ones (L015 row 9757, L027c1 row 4586)' is true of the certified L027c1; once L027c2 (this chunk) is certified that sibling is partial, a pass note for the coordinator."
+ ],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 46 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 1 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Row productGaps 22 (11505, confer with customers to determine requirements or provide cost estimates, item 1) missing -> partial: kept under LC-D63b; the customer-estimate half is a quote, conferring stays missing and the text says so; precedents L180r2 row 9254 and L161c2 row 23477 are missing. The 46 changes: status, product, followUp, productGapsNote (27 rows: 0/1/26, matches by script), records[1] name and basis, ownedEventsNote, notes.precedentsUsed, siblingCheck[22] thisStatus and count, and 36 differingSiblings reasons (two distinct texts, 34 partial siblings and 2 covered siblings), each required by the row change; other fields of every sibling entry identical. Counts 65 / 28 then shared / 37 differed / 36 named reproduce. Item 3(e): Free allows 1 stock location, plans.ts:360, 408 present and true."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D05",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2012.00-L177c2.json",
+  "sha256": "459176fe8da12fb54e5f5a3d95bd589c3e194163e4181a637b2074d55a93fc12"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-2012.00-L177c1.json",
+  "sha256": "6954e6e3cac9cb096484b94d5f7d62bd4493d5093844414244a96e1596f54887"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script review/scripts/rv.py (not the corrector's diffcheck): original LEAN-27-2012.00-L177c1.json sha256 6954e6e3cac9 verified; revision.of, ofSha256, prior (equals the original's own revision) and r right; batch, authorSession, top-level key order unchanged; leaf-by-leaf walk outside revision shows every difference lies under a listed revision.changes path, each change's old equals the original and replaying all 2 changes over the original gives the new file exactly; no productGaps status, duty id or count changed (statuses identical row by row; counts {'missing': 25, 'partial': 5} match productGapsNote/scopeStatement by script). Changes: productGaps.10.product [item (3) e], productGaps.13.product [item (3) d (sweep)]. Every chunk-listed row is changed or is its listed text-only sentence; 1 sweep change(s) judged for truth. Facts read with git show at d37089a71f: documents.service.ts:491-498 and 514-524 (DOCUMENT_APPROVER_IDENTITY_REQUIRED, approvedBy/approvedAt), documents.controller.ts:168-170 (req.user id passed), schema.prisma:7068-7069; plans.ts:360 (warehouses 1, comment 358-359), 408 (Flow 3), 456 (-1); non-phi-guard.ts:208 (only NON_PHI_PRACTICE scans), non-phi-boundary.service.ts:38-102, crm-timeline.service.ts:573-580, crm.service.ts:863-876 and 1308-1321 (no guard in bookings module); business-assets.service.ts:71-80 (asset.expiring_soon event), 153-166 (risks within 30 days incl. expired), asset-registry-panel.tsx:220-237, v1-modules.ts:850-857 (/app/temporal-flow deferred). Broad sweep by script over every string outside revision and timing (patterns for FAQ/policy/booking page, clinical text/non-PHI/guard/stops, remind/expir/Asset Registry, approver/who approved/time not, no warehouse/allows none/paid plan/plans.ts:357/405/453/Free plan/stock location, unruled quote) and every hit read: no item-3 false fact and no stale sentence about a changed row remains. lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

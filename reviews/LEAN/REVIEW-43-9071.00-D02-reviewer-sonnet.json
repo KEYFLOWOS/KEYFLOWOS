@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9071.00-L085c4.json",
+  "sha256": "fc4d45b2d8dcf99784b6b1195250fef6c4dd915bb2f513d729d88919ac829752"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-9071.00-L085c3.json",
+  "sha256": "a9822207cbae0e85e659ce7c555c2cd3148e287487a18cc2a65755acfd3ddab5"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 5 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 2, 3 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Item 2 row productGaps 4 (13298, clean machines, minor repairs, report repair needs) partial -> missing: kept; physical acts plus a notice, as L260 row 9544 (missing). Item 3(e) row productGaps 6 text only: Free allows one warehouse, more needing a paid plan (plans.ts:358-360 verified). productGapsNote 0/4/4 and scopeStatement 4 partial, 4 missing match productGaps by script; no other sentence calls row 4 partial. Sweep: broad regex search of every non-timing string for the item-3 classes (approver time-not-who, plans.ts:357/405/453 and 'paid plan only', no warehouse on Free, schedules/sets a reminder, FAQ or policy on /book, clinical text or guard reach) finds no remaining false sentence; each '(sweep)' change read and true at d37089a71f. Item 3(e) text: plans.ts at d37089a71f: FREE id line 322, warehouses: 1 at 360 with the comment at 358-359 (multi-location gated to FLOW/KEYFLOW), FLOW warehouses: 3 at 408; the new wording 'one warehouse, more needing a paid plan (358-360)' is true. "
+}

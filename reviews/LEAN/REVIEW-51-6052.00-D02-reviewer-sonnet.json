@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6052.00-L091c3.json",
+  "sha256": "1e1cc4f5251c924c7c3391a21183ac2ebbc93d71bf710ece2da6e83f1fda265f"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-6052.00-L091c2.json",
+  "sha256": "743c176ce98a1a44b9eed1be062d4f144ca5cea1551eda4c71cb0b97c9fdcee9"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 5 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 1, 3 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Item 1 row productGaps 3 (12191, estimate how much a garment costs to make from time and material) partial -> missing (arguable): kept; internal costing of labour and materials is missing under LC-D63b, the quote carrying the price is context. Item 3(e) rows productGaps 5 and sweep scopeStatement: Free allows one warehouse (plans.ts:358-360 verified). productGapsNote 'Four rows are partial and three are missing' matches by script; no other sentence restates row 3 as partial. Sweep: broad regex search of every non-timing string for the item-3 classes (approver time-not-who, plans.ts:357/405/453 and 'paid plan only', no warehouse on Free, schedules/sets a reminder, FAQ or policy on /book, clinical text or guard reach) finds no remaining false sentence; each '(sweep)' change read and true at d37089a71f. Item 3(e) text: plans.ts at d37089a71f: FREE id line 322, warehouses: 1 at 360 with the comment at 358-359 (multi-location gated to FLOW/KEYFLOW), FLOW warehouses: 3 at 408; the new wording 'one warehouse, more needing a paid plan (358-360)' is true. "
+}

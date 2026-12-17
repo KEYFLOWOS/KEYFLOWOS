@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-1021.00-L052c1.json",
+  "sha256": "12416b860b6b36e1679f4f4d12f2f27967831e639e4d1af81a51cba0334554d8"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-1021.00-L052r2.json",
+  "sha256": "73de83be4d7199ffb7440745c979302c1fc8186f3cad460f1fc6a6c9d9ffd3fd"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 1 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 3 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Only row productGaps 9 changed (item 3(e)): Free allows one warehouse, a second needs a paid plan (warehouses: 1, plans.ts:358-360). Counts 0/13/0 match. Sweep: broad regex search of every non-timing string for the item-3 classes (approver time-not-who, plans.ts:357/405/453 and 'paid plan only', no warehouse on Free, schedules/sets a reminder, FAQ or policy on /book, clinical text or guard reach) finds no remaining false sentence; each '(sweep)' change read and true at d37089a71f. Item 3(e) text: plans.ts at d37089a71f: FREE id line 322, warehouses: 1 at 360 with the comment at 358-359 (multi-location gated to FLOW/KEYFLOW), FLOW warehouses: 3 at 408; the new wording 'one warehouse, more needing a paid plan (358-360)' is true. "
+}

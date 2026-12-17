@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D05",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1014.00-L116c3.json",
+  "sha256": "fc58de2476a2be5217aa077ad203e8eb5fbfd3f86c527f3290fc327071505b6c"
+ },
+ "originalPayload": {
+  "file": "LEAN-21-1014.00-L116c2.json",
+  "sha256": "8ddac7e6e164e7141029fd6c7a1a5bdae1f38b8a5d20b8bed40505ca3e05ae80"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script review/scripts/rv.py (not the corrector's diffcheck): original LEAN-21-1014.00-L116c2.json sha256 8ddac7e6e164 verified; revision.of, ofSha256, prior (equals the original's own revision) and r right; batch, authorSession, top-level key order unchanged; leaf-by-leaf walk outside revision shows every difference lies under a listed revision.changes path, each change's old equals the original and replaying all 1 changes over the original gives the new file exactly; no productGaps status, duty id or count changed (statuses identical row by row; counts {'partial': 5, 'missing': 22} match productGapsNote/scopeStatement by script). Changes: productGaps.8.product [item (3) b]. Every chunk-listed row is changed or is its listed text-only sentence; 0 sweep change(s) judged for truth. Facts read with git show at d37089a71f: documents.service.ts:491-498 and 514-524 (DOCUMENT_APPROVER_IDENTITY_REQUIRED, approvedBy/approvedAt), documents.controller.ts:168-170 (req.user id passed), schema.prisma:7068-7069; plans.ts:360 (warehouses 1, comment 358-359), 408 (Flow 3), 456 (-1); non-phi-guard.ts:208 (only NON_PHI_PRACTICE scans), non-phi-boundary.service.ts:38-102, crm-timeline.service.ts:573-580, crm.service.ts:863-876 and 1308-1321 (no guard in bookings module); business-assets.service.ts:71-80 (asset.expiring_soon event), 153-166 (risks within 30 days incl. expired), asset-registry-panel.tsx:220-237, v1-modules.ts:850-857 (/app/temporal-flow deferred). Broad sweep by script over every string outside revision and timing (patterns for FAQ/policy/booking page, clinical text/non-PHI/guard/stops, remind/expir/Asset Registry, approver/who approved/time not, no warehouse/allows none/paid plan/plans.ts:357/405/453/Free plan/stock location, unruled quote) and every hit read: no item-3 false fact and no stale sentence about a changed row remains. lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

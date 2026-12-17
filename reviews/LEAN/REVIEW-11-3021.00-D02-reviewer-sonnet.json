@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3021.00-L057c2.json",
+  "sha256": "b757b7f56ec1ec2e4fbe3696718ece3018f1395862f8117f55407737abde1bb5"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3021.00-L057c1.json",
+  "sha256": "7fd340ed52158b99b06ebb53a5ec6ba7c43272cc55b3a81e45ea6b730ccc7f39"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "derivedFrom and scopeStatement still say 'an expiry warning'; true of the Upcoming expirations list, so minor. timing.lateCorrectionUtc note is dated history."
+ ],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 1 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 3 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Only row productGaps 8 (item 3(c)) changed: emits an 'Asset expiring soon' event dated 30 days before, read only on /app/temporal-flow (deferred, v1-modules.ts:850-857), no reminder sent; Upcoming expirations list sentence stays and is true. Item 3(c) text: business-assets.service.ts 71-80 emits asset.expiring_soon with reminderAt 30 days before expiry, emitAssetEvent 130-150 calls temporal.emit, summarizeForGenome 153-166 builds risks for expiry within 30 days (includes already expired); asset-registry-panel.tsx 220-237 renders 'Upcoming expirations'; v1-modules.ts 850-857 flow_hubs lists /app/temporal-flow as defer-v1plus; so 'read only on /app/temporal-flow, deferred, so no reminder is sent' and the panel list are true.  gapSummary 0/11/3 matches."
+}

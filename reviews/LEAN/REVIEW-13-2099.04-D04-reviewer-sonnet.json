@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D04",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2099.04-L215c1.json",
+  "sha256": "e7ed70b57d09bb433607cf97a6ce2eaf0ce1508a7a7e54a17be3ead73db6d36a"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-2099.04-L215r2.json",
+  "sha256": "a3d6067bb5d243f80424c00d69f7261566b5154d434f73902f7fbc42077cf2be"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the file LEAN-13-2099.04-L215c1.json and of the certified original LEAN-13-2099.04-L215r2.json (named by revision.of and ofSha256, equal to the chunk file's payloadSha256) verified. Own script (review/scripts/rv.py): leaf-by-leaf walk apart from the revision field: same keys in order and shape, every non-string leaf identical, only 5 string leaves differ, and exactly those 5 paths are listed in revision.changes with exact old and new; replaying revision.changes over the certified payload gives the new file exactly; revision.prior equals the certified payload's own revision (present); batch and authorSession unchanged; revision.r c1; revision.reason names LC-D63 item (3) and the scope file; change rules used: LC-D63 item (3) d. All productGaps statuses are identical to the certified file, so every count sentence (productGapsNote, scopeStatement) still matches by script. Chunk rows productGaps.0.product, productGaps.1.product, productGaps.2.product, productGaps.11.product, productGaps.16.product are all changed (text only, none skipped). Truth at KEYFLOWOS d37089a71f (git show, no checkout): document approval: documents.service.ts:491-498 (updateStatus, DOCUMENT_APPROVER_IDENTITY_REQUIRED when no actor) and 514-524 (approvedBy: resolvedActorId, approvedAt on the current version), controller passes req.user?.id (documents.controller.ts:164-170); Free-plan stock: plans.ts:358-360 comment and warehouses: 1 (Flow 3 at :408); Asset Registry: business-assets.service.ts:71-80 emits asset.expiring_soon dated 30 days before, consumed only in temporal-flow.service.ts:952, 1137, v1-modules.ts:850-857 defers /app/temporal-flow, panel 'Upcoming expirations' at asset-registry-panel.tsx:220-237 fed by summarizeForGenome :153-166; FAQ: book/[slug]/page.tsx:1501-1504 reads storefrontConfig.faq.entries while the editor (faq-manager.tsx) saves faqEntries; whichever of these the file uses, each cite resolves and reads as stated. Residual search by script over every string outside revision (review/scripts/sweep.py and neg.py: 'not who', 'who approved', 'approver', 'remind', 'expiring', 'no warehouse', 'paid plan', 'plans.ts:357', 'Free plan', 'FAQ', 'polic', 'booking page', '/book', 'clinical text', 'stops', 'Non-PHI', 'unruled', 'time, not', stale documents.service.ts 499-505/500-506/:504 cites), every hit read: no item-3 false fact and no 'unruled quote' sentence remains outside timing notes, quoted other-dossier text and a dated sibling record. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK."
+}

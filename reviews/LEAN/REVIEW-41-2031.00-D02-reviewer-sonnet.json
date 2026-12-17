@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-2031.00-L005c1.json",
+  "sha256": "6e2f0a4693cb46ab9af7a4f40e5e1e71df193c541eb52eae0c5ae3701c71ec39"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-2031.00-L005.json",
+  "sha256": "c5a9c7c0d1c71bf136944c7514f9dbd999c5467525c90d0964f8b0ad5dfe399a"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "'so a walk-in sale needs a contact first' is true of an invoice or quote but productGaps[1] of the same payload names the quick sale with a shared Walk-in customer; wording could say 'an invoice or quote'."
+ ],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 3 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 2 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Row productGaps 10 (704, prepare sales slips or contracts, item 2) covered -> partial: kept; same task text as certified L031r2 row 2429 (41-2022.00, partial). New cites verified at d37089a71f: Invoice.contactId schema.prisma:3633, Quote.contactId 3575 (required String); invoices/new/page.tsx:108, 294-297; use-commerce-shell.ts:66; client.ts:764-777; commerce.controller.ts:346-356; catalog.service.ts:216-226; v1-modules.ts:559-563. followUp added (was null) names drafts that exist. Statuses 2 covered, 8 partial, 2 missing; the dossier has no count sentence and none calls row 10 covered. shape_ok false in rv.py is only followUp null -> string."
+}

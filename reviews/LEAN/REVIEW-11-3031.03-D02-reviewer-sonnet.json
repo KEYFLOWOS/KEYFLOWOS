@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3031.03-L181c1.json",
+  "sha256": "0e372fd94e7594d65493d7b6d3ef7f3166010e3ad9c7656528d76113160ecb76"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3031.03-L181r2.json",
+  "sha256": "481c73d8a3bee3d5699669d6cac4c971ec21d0acd55826a28f89b8472f0c157a"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 8 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 3 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Rows productGaps 4, 7, 14, 17 (item 3(d)) plus sweep records[2].fields[2], journey[0].decision.branches[0] and approvals[0].product, now 'who approved and when' (the stale sentences the first review held on); counts 0/3/17 match; row 17 'a review leaves the approver and the time of approval and not the reviewer or the rule checked' is true. Sweep: broad regex search of every non-timing string for the item-3 classes (approver time-not-who, plans.ts:357/405/453 and 'paid plan only', no warehouse on Free, schedules/sets a reminder, FAQ or policy on /book, clinical text or guard reach) finds no remaining false sentence; each '(sweep)' change read and true at d37089a71f. Item 3(d) text: documents.service.ts at d37089a71f read with git show: updateStatus lines 491-498 refuse APPROVED without an actor (DOCUMENT_APPROVER_IDENTITY_REQUIRED) and 514-524 stamp approvedBy and approvedAt on the current version, so 'who approved and when (493-498, 514-524)' is true; only the named clause changed in each row. "
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3021.00-L054c3.json",
+  "sha256": "0030005ba5952cd8efe1643b6d2b97924d155fdb593a69ef65c695181686e6d5"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3021.00-L054c2.json",
+  "sha256": "d0743227d48efe8c9ffd2838f01adb0ef40ab3c69c3bfdd438602f4fc6dca233"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 3 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 2 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Row productGaps 2 (2938, prime and paint repaired surfaces, item 2) partial -> missing: kept; priming and painting is a physical act, stock, bills and the paint-code custom field are context; precedents L243r2 and L251r2 exist. gapSummary 0 covered, 4 partial, 3 missing matches by script; no other sentence calls row 2 partial."
+}

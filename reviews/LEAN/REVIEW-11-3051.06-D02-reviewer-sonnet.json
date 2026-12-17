@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.06-L200c2.json",
+  "sha256": "a3f7966d70550b8aa24e91795d4188ce1e7f8108da4718e2e3e6cf7a30cddbf0"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3051.06-L200c1.json",
+  "sha256": "9de11c6381e79821d9ef220ba012c7c0f54cc1571d3dfb423eeecdb15fe8c273"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 12 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 3 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Rows journey[4].decision.branches[0], productGaps 14, approvals[1] (3(d)); sweep productGaps 0, 2, 3, 4, 10 (3(c) expiry event, no reminder) and productGaps 2, scopeStatement, records[1].fields[2], journey[2].step, roleAccess[7].why (3(e)). Counts 0/4/14 match; the five 'schedules an expiring-soon reminder' sentences and the 'Free plan allows none (plans.ts:357)' sentence the first review held on are fixed. Sweep: broad regex search of every non-timing string for the item-3 classes (approver time-not-who, plans.ts:357/405/453 and 'paid plan only', no warehouse on Free, schedules/sets a reminder, FAQ or policy on /book, clinical text or guard reach) finds no remaining false sentence; each '(sweep)' change read and true at d37089a71f. Item 3(d) text: documents.service.ts at d37089a71f read with git show: updateStatus lines 491-498 refuse APPROVED without an actor (DOCUMENT_APPROVER_IDENTITY_REQUIRED) and 514-524 stamp approvedBy and approvedAt on the current version, so 'who approved and when (493-498, 514-524)' is true; only the named clause changed in each row. Item 3(e) text: plans.ts at d37089a71f: FREE id line 322, warehouses: 1 at 360 with the comment at 358-359 (multi-location gated to FLOW/KEYFLOW), FLOW warehouses: 3 at 408; the new wording 'one warehouse, more needing a paid plan (358-360)' is true. Item 3(c) text: business-assets.service.ts 71-80 emits asset.expiring_soon with reminderAt 30 days before expiry, emitAssetEvent 130-150 calls temporal.emit, summarizeForGenome 153-166 builds risks for expiry within 30 days (includes already expired); asset-registry-panel.tsx 220-237 renders 'Upcoming expirations'; v1-modules.ts 850-857 flow_hubs lists /app/temporal-flow as defer-v1plus; so 'read only on /app/temporal-flow, deferred, so no reminder is sent' and the panel list are true. "
+}

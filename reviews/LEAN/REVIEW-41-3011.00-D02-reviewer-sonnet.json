@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-3011.00-L027c2.json",
+  "sha256": "12d66afcc8faaa7cd0bd7a8c93ae1108c005f60b8d3b0a9c8973c88ccc220878"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-3011.00-L027c1.json",
+  "sha256": "8d5dc7d9f4b8fbfc5664f4f1d8797e150e7fcc9bb4823f4e6d517ad0583513ee"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the original equals the chunk file's payloadSha256, revision.ofSha256 and /home/user/work/current_payloads2.tsv; own script review/scripts/rv.py: leaf-by-leaf walk apart from revision, replay of the 3 revision.changes over the certified payload gives the new file exactly, no extra and no unused path, prior equals the certified payload's own revision, batch and authorSession unchanged, reason names item(s) 1 and each change's rule matches; lean_check --onet LEAN_OK; lane_check LANE_OK; the corrector's diffcheck DIFF_OK re-run. Row productGaps 3 (4586, estimates of advertising costs to clients, item 1) covered -> partial: kept under LC-D63b; the quote is the estimate the client receives, partial not covered because a quote line records price lines and not the working out (QuoteItem 3592-3602 at d37089a71f). followUp added (was null) names FU-ATLAS-ESTIMATE-BUILDUP, present in lean-L110/followups-r2.json. No count sentence; 17 partial, 2 missing, 1 covered by cnt.py; no sentence still calls row 3 covered. shape_ok false in rv.py is only followUp null -> string."
+}
