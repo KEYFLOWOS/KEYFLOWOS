@@ -1,0 +1,109 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-17T21:10:00Z",
+ "repoMainCommit": "5983511e784f4d75fa513e2f723d92f9b5f519e8",
+ "notes": "Absorbed 5 updated origin/main .md files from PR #695 (5983511e7, merged 2026-12-17T20:51:54Z, feat(d412): record owner rulings D-412 & implement FU-TIER-LOOKUP-FAIL-STALE-PRICE and FU-S2-02): docs/reconstruction/BUILD-MAP-001.md (DELTA-00099 -> C02.3/C02.10 C02-r7) and docs/reconstruction/handoff/{BOARD,MASTER-TIMELINE,PROGRAMME-STATUS,ROADMAP}.md (DELTA-00100..00103 superseding DELTA-00008, DELTA-00009, DELTA-00013, DELTA-00014 -> C06.29 C06-r57), plus synthesized FU-TIER-LOOKUP-FAIL-STALE-PRICE and FU-S2-02 code changes into C05.18 (C05-r18). Zero unabsorbed .md drift remains across all 1,245 origin/main .md files.",
+ "verifiedCount": 5,
+ "entries": [
+  {
+   "deltaId": "DELTA-00099",
+   "path": "docs/reconstruction/BUILD-MAP-001.md",
+   "prNumber": 695,
+   "mergeCommit": "5983511e784f4d75fa513e2f723d92f9b5f519e8",
+   "format": "md",
+   "sha256": "7820425742cf6891027e1bfab613e10e9113853a1e4a6ac51a5d9a3e553146d6",
+   "bytes": 348274,
+   "supersedes": null,
+   "baselineLibId": "LIB-01129",
+   "sections": [
+    "C02.3",
+    "C02.10"
+   ],
+   "chapterFile": "constitution/chapters/C02-governance-and-decisions.md",
+   "chapterRevision": "C02-r7",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00100",
+   "path": "docs/reconstruction/handoff/BOARD.md",
+   "prNumber": 695,
+   "mergeCommit": "5983511e784f4d75fa513e2f723d92f9b5f519e8",
+   "format": "md",
+   "sha256": "643d08f9f3cd8162ece13e9b538ca000336add5a2df2499694a3b93f385c9f58",
+   "bytes": 176853,
+   "supersedes": "DELTA-00008",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r57",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00101",
+   "path": "docs/reconstruction/handoff/MASTER-TIMELINE.md",
+   "prNumber": 695,
+   "mergeCommit": "5983511e784f4d75fa513e2f723d92f9b5f519e8",
+   "format": "md",
+   "sha256": "bfa121aca535edb8b49953100c708c46843294b6f695d9fac3341945f65c7d6b",
+   "bytes": 440362,
+   "supersedes": "DELTA-00009",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r57",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00102",
+   "path": "docs/reconstruction/handoff/PROGRAMME-STATUS.md",
+   "prNumber": 695,
+   "mergeCommit": "5983511e784f4d75fa513e2f723d92f9b5f519e8",
+   "format": "md",
+   "sha256": "d194687e56bd81b47e3ab6223da71c3ec019fe27dabd3c2de7653376517412ef",
+   "bytes": 1905,
+   "supersedes": "DELTA-00013",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r57",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00103",
+   "path": "docs/reconstruction/handoff/ROADMAP.md",
+   "prNumber": 695,
+   "mergeCommit": "5983511e784f4d75fa513e2f723d92f9b5f519e8",
+   "format": "md",
+   "sha256": "1494fcf9db2c479a8af0cce390cd99571b93780060637a457a441f54f7d5b80f",
+   "bytes": 11884,
+   "supersedes": "DELTA-00014",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r57",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  }
+ ],
+ "reconciledDiscrepancies": [
+  "PR #695 recorded owner ruling D-412 (OWNER-DIR-OQ-BATCH-2026-12-17) in BUILD-MAP-001.md (DELTA-00099) and lowered BOARD.md owner questions from 53 open / 118 answered to 49 open / 122 answered (DELTA-00100).",
+  "Preserved [OPEN] regeneration artifact in PR #695: PROGRAMME-STATUS.md ('The board was not read in this run') omitted the 254 board follow-up rows (Whole programme 1,170 -> 916 packets) and ROADMAP.md / MASTER-TIMELINE.md cleared measured speed and projected date windows to '-' (DELTA-00101..00103).",
+  "Note LC-D33 scan_repo_main_md_drift shallow-clone blind spot: git diff 7e14a152..origin/main fails rc=128 in shallow/tip clones without fetching 7e14a152; verified all 1,245 origin/main .md files directly via git ls-tree + SHA-256 comparison."
+ ],
+ "confirmed": true
+}
