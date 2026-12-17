@@ -12931,3 +12931,101 @@ model SupportTicketMessage {
   @@index([businessId])
   @@map("support_ticket_messages")
 }
+
+// ============================================================================
+// KEY GENESIS (KEY-GENESIS-001) — Persistent Bitemporal Self-Model
+// ============================================================================
+
+model KeySelfModelSnapshot {
+  id              String    @id @default(cuid())
+  scope           String    @default("PLATFORM")
+  businessId      String?   @map("business_id")
+  stateKind       String    @default("CURRENT") @map("state_kind")
+  version         Int
+  commitSha       String    @map("commit_sha")
+  contentHash     String    @map("content_hash")
+  parentHash      String?   @map("parent_hash")
+  validFrom       DateTime  @default(now()) @map("valid_from")
+  validTo         DateTime? @map("valid_to")
+  recordedAt      DateTime  @default(now()) @map("recorded_at")
+  facets          Json      @default("{}")
+  unavailable     Json      @default("[]")
+  calibration     Json      @default("{}")
+  summary         Json      @default("{}")
+  createdBy       String    @map("created_by")
+  verifiedReceipt Json?     @map("verified_receipt")
+
+  entities KeySelfModelEntity[]
+  edges    KeySelfModelEdge[]
+  claims   KeyEpistemicClaim[]
+
+  @@unique([scope, businessId, version])
+  @@index([scope, stateKind, validFrom])
+  @@index([businessId, stateKind])
+  @@index([contentHash])
+  @@index([commitSha])
+  @@map("key_self_model_snapshots")
+}
+
+model KeySelfModelEntity {
+  id         String   @id @default(cuid())
+  snapshotId String   @map("snapshot_id")
+  businessId String?  @map("business_id")
+  entityKey  String   @map("entity_key")
+  entityType String   @map("entity_type")
+  dimension  String
+  label      String
+  sourcePath String?  @map("source_path")
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  snapshot KeySelfModelSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+
+  @@unique([snapshotId, entityKey])
+  @@index([snapshotId, dimension])
+  @@index([businessId])
+  @@map("key_self_model_entities")
+}
+
+model KeySelfModelEdge {
+  id           String   @id @default(cuid())
+  snapshotId   String   @map("snapshot_id")
+  businessId   String?  @map("business_id")
+  fromKey      String   @map("from_key")
+  toKey        String   @map("to_key")
+  relationType String   @map("relation_type")
+  dimension    String
+  metadata     Json     @default("{}")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  snapshot KeySelfModelSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+
+  @@index([snapshotId, fromKey])
+  @@index([snapshotId, toKey])
+  @@index([businessId])
+  @@map("key_self_model_edges")
+}
+
+model KeyEpistemicClaim {
+  id              String    @id @default(cuid())
+  snapshotId      String    @map("snapshot_id")
+  businessId      String?   @map("business_id")
+  subjectKey      String    @map("subject_key")
+  predicate       String
+  truthValue      String    @map("truth_value")
+  claimedValue    Json?     @map("claimed_value")
+  confidence      Decimal   @default(0) @db.Decimal(6, 4)
+  provenanceUri   String    @map("provenance_uri")
+  provenanceHash  String    @map("provenance_hash")
+  conflictSources Json      @default("[]") @map("conflict_sources")
+  observedAt      DateTime  @default(now()) @map("observed_at")
+  expiresAt       DateTime? @map("expires_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  snapshot KeySelfModelSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+
+  @@index([snapshotId, truthValue])
+  @@index([subjectKey, predicate])
+  @@index([businessId])
+  @@map("key_epistemic_claims")
+}

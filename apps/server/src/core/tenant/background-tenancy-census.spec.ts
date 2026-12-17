@@ -1013,6 +1013,14 @@ export const BACKGROUND_TENANCY_CENSUS: readonly BackgroundTenancyRow[] = [
     mode: 'PER_TENANT_OPEN',
     followUpSlice: 'RR-JOB-TENANT-OPS-FLOW-ANALYTICS',
   },
+  {
+    key: 'KeyGenesisSustainedLoopService.scheduledSustainedTick',
+    file: 'modules/key-cortex/self-model/key-genesis-sustained-loop.service.ts',
+    kind: '@Cron',
+    mode: 'GLOBAL',
+    reason:
+      'Platform-scoped (businessId: null) observational self-model snapshot & structural drift heartbeat; never reads or mutates per-tenant business rows.',
+  },
 ];
 
 describe('P148 (RR-JOB-TENANT-CONTEXT): background tenancy census', () => {

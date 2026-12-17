@@ -199,3 +199,9 @@ export class ValidateTransitionDto {
   @IsObject()
   context!: Record<string, unknown>;
 }
+
+export class EvaluateMechanismDto {
+  @IsString()
+  operationId!: string;
+}
+

@@ -1845,6 +1845,11 @@
       "prefix": "v67g_",
       "owner": "apps/server/test/key-tool-sight-writers.integration.test.ts",
       "packet": "V1-67 (GUARD-KEY-TOOL-SIGHT, FU-KTDH-NESTED-PLAN; follow-up of KEY-TOOL-DOMAIN-HIDE)"
+    },
+    {
+      "prefix": "v95a_",
+      "owner": "apps/server/test/key-genesis-mission-orchestrator.integration.test.ts",
+      "packet": "V1-95 (KEY-GENESIS-001 KG-05 durable mission, fencing & crash-resume)"
     }
   ],
   "pendingRenames": [],
@@ -1860,6 +1865,10 @@
     {
       "file": "apps/server/test/contract-fetch-body-cap.integration.test.ts",
       "reason": "Tests ContractClauseService decompressed body cap against a real local HTTP server with an in-memory Prisma double; touches no database rows."
+    },
+    {
+      "file": "apps/server/test/key-genesis-self-model.integration.test.ts",
+      "reason": "Seeds isolated KeySelfModelSnapshot rows under a unique timestamp businessId and deletes them by exact businessId; writes no User, Business, Payment, PaymentLink, or Site rows and uses no LIKE cleanup."
     },
     {
       "file": "apps/server/test/key-inbox-intelligence.integration.test.ts",
