@@ -40,6 +40,7 @@ import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
+import { CadenceService } from './cadence.service';
 import { validateIteSupplierOrderForm } from './ite-order-validator';
 import { extractDecisionsAndRuleProposals } from '../ai/decision-rule-extractor.service';
 import { evaluateContractRisk } from '../contracts/contract-risk-evaluator';
@@ -96,6 +97,9 @@ export class ReusableCapabilitiesController {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(NonPhiBoundaryService) private readonly nonPhiBoundary: NonPhiBoundaryService,
     @Optional() @Inject(WorkspaceCapabilityStoreService) store?: WorkspaceCapabilityStoreService,
+    // ATLAS-E2: seeds the pack's cadence rules on activation. Provided by CapabilitiesModule;
+    // absent only where a test builds the controller by hand.
+    @Optional() @Inject(CadenceService) private readonly cadence?: CadenceService,
   ) {
     this.store = store ?? new WorkspaceCapabilityStoreService(prisma, nonPhiBoundary);
   }
@@ -181,11 +185,15 @@ export class ReusableCapabilitiesController {
       },
     });
 
+    // ATLAS-E2 (AC4): the pack's default cadence rules, once, never over an owner's edit.
+    const cadenceRules = this.cadence ? await this.cadence.seedFromPack(businessId, pack) : undefined;
+
     return {
       businessId,
       activated: true,
       pack,
       complianceMode: effectiveMode,
+      ...(cadenceRules ? { cadenceRules } : {}),
     };
   }
 
