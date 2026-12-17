@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D12",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5111.00-L137c2.json",
+  "sha256": "88dbbb99fbf6cbbf8873504f98fb0ba7a48582da1bda56964ea5bc3167ee7341"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-5111.00-L137c1.json",
+  "sha256": "598d47ca1255a1f32b663781e733efe8db6e86a8a4854f2a3048845afd65faf4"
+ },
+ "result": "PASS",
+ "holds": [],
+ "checked": "Own script review/scripts/rv.py: original LEAN-43-5111.00-L137c1.json sha256 598d47ca1255 verified and equals revision.of/ofSha256; revision.prior equals the original's own revision; batch and authorSession unchanged; same top-level keys; leaf-by-leaf walk of every key outside revision shows no difference outside revision.changes and none listed but unchanged; replaying the 8 changes (old matched, new applied) over the original gives the new file exactly; revision.reason matches the LC-D63 item (3) form and every rule names item (3) with its letter (2 tagged sweep). Chunk rows ['productGaps.1.product', 'approvals.4.product', 'productGaps.0.product', 'productGaps.1.product', 'productGaps.10.product', 'productGaps.11.product', 'roleAccessNote']: all changed at their path; productGaps statuses identical to the original (0 covered, 4 partial, 9 missing, so every count sentence still reproduces by script). Changed paths: ['approvals.4.product', 'productGaps.0.product', 'productGaps.1.product', 'productGaps.10.product', 'productGaps.11.product', 'records.2.basis', 'roleAccessNote', 'toolsNote']. Each new fact read at KEYFLOWOS d37089a71f with git show: plans.ts warehouses 358-360 (Free 1), Flow 408 (3), KEY 456 (-1), products 344/398 not cited; book/[slug]/page.tsx 1501-1504 and 1529-1532 read storefrontConfig.faq.entries and policies.pages (no editor writes them: only faqEntries is saved); documents.service.ts 491-498 and 514-524 (approver required, approvedBy/approvedAt stamped); asset-registry-panel.tsx 220-237 (Upcoming expirations list) and business-assets.service.ts 153-166 (risks) and 71-80 (expiring_soon event read only by temporal-flow.service.ts, hidden at v1-modules.ts:850-857). Sweep over every string outside revision and timing for: remind*, expir*, Asset Registry, plans.ts:NNN, paid plan/paid-plan, no warehouse, allows no, Free plan, stock location, FAQ, polic*, booking page, /book, Your page, clinical, Non-PHI, guard, nothing stops, approver, who approved, records the time, followUp statuses: no remaining false item-3 sentence; no plans.ts:357 or 405/453 left; no Asset Registry reminder sent or set; no sentence says clinical text can be typed into a contact note, tag or custom field (the one guard sentence, 43-5021 row 7011 where present, carries the NON-PHI qualifier). lean_check --onet: LEAN_OK; lane_check: LANE_OK.",
+ "minorFindings": []
+}
