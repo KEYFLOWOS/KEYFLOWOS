@@ -15,7 +15,7 @@ page (LC-D62a); it is an LC-D62 correction outside scope/CL-CORRECTION-D62-MORE-
 or it is a new dossier
 (including a review r2/r3 of one not yet certified) for a code that is not in Claude's newDossiers list.
 Prints LANE_OK or LANE_PROBLEMS with one line per problem; exit 0 / 1."""
-import csv, json, os, re, sys
+import csv, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOC = os.path.join(ROOT, "scope", "CL-LANE-ALLOCATION-20261214-r1.json")
@@ -98,9 +98,9 @@ def product_image_claims(d):
 D62_MORE = os.path.join(ROOT, "scope", "CL-CORRECTION-D62-MORE-r1.json")
 # LC-D63 (owner 2026-12-17 live): consistency pass; a correction whose reason names 'LC-D63 item (n)' must be for an
 # occupation listed in this scope file, under an item the scope file defines.
-D63 = os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r2.json")  # r2 supersedes r1 (adds the out-of-scope detector rows)
-if not os.path.exists(D63):
-    D63 = os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r1.json")
+D63_REVS = sorted(glob.glob(os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r*.json")),
+                  key=lambda f: int(re.search(r"-r(\d+)\.json$", f).group(1)))
+D63 = D63_REVS[-1] if D63_REVS else os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r1.json")  # newest revision
 D63_RE = re.compile(r"LC-D63 item \(([0-9a-z]+)\)")
 D62_ENGINES = os.path.join(ROOT, "scope", "CL-RECHECK-D62-ENGINES-r1.json")
 # LC-D62c (owner 2026-12-15 live): a deferred module is under More only when its dormant flag is on or the business
@@ -182,7 +182,7 @@ def check_payload(a, path, certified=None):
     if rev and d.get("occupationId") in certified and "LC-D63" in reason:
         occ = d.get("occupationId")
         if not os.path.exists(D63):
-            return ["LC_D63_NO_SCOPE: scope/CL-CORRECTION-D63-CONSISTENCY-r1.json or -r2.json is missing"]
+            return ["LC_D63_NO_SCOPE: no scope/CL-CORRECTION-D63-CONSISTENCY-r<n>.json"]
         sc = json.load(open(D63))
         items = {str(k) for k in sc.get("items", {})}
         found = D63_RE.findall(reason)

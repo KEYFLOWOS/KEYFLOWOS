@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-17T22:54:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261217-D64-r1",
+ "alias": "LC-D64",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-17 18:54 America/Port_of_Spain (live)",
+   "question": "Three split questions (staff coordination 81 partial vs 55 missing; course materials drafted with the document generator 10 vs 7; patient information rows 7774/7791 partial vs 7822 missing). Suggested rule: partial only where the app keeps the actual record or schedule the task produces; otherwise missing.",
+   "verbatim": "Procred as recommemded. What are we waiting on",
+   "readAs": "Proceed as recommended: the suggested rule is adopted for all three questions."
+  }
+ ],
+ "basis": "scope/CL-CORRECTION-D63-CONSISTENCY-r2.json items.2.forOwner (questions, counts, regexes, per-question recommendations)",
+ "decision": {
+  "LC-D64": "Split rule: a row is partial only where a v1 page keeps the actual record or schedule the task produces; otherwise missing.",
+  "LC-D64(1)": "Staff coordination: partial where the task names coordinating, scheduling or assigning staff work (a booking or calendar assigns a staff member to a job, so the schedule is kept); missing where it names supervising, directing, training or evaluating staff only.",
+  "LC-D64(2)": "Course and teaching materials: partial where the material is written text the document generator drafts and keeps (syllabus, handout, manual, worksheet, quiz text) and the role holds documents write; missing for physical aids, displays, demonstrations and designed or recorded media. D-381 still applies to healthcare roles (the generator always calls an AI model).",
+  "LC-D64(3)": "Patient information: partial where the task is to collect or keep patient information and a v1 page keeps the non-clinical part of that record (contact, registration fields, service-detail notes within D-395); clinical history, results and reports stay not held. So 29-1221.00 row 7822 (same task text as 7774 and 7791) becomes partial."
+ },
+ "enforcement": [
+  "scope/CL-CORRECTION-D63-CONSISTENCY-r3.json (item 4)",
+  "tools/lane_check.py (LC-D63 corrections must name an item present in the scope)",
+  "tests/test_lc_d63.py"
+ ],
+ "relatesTo": "decisions/CL-OWNER-DECISION-20261217-D63-r1.json: answers the three split questions LC-D63 left for the owner (scope/CL-CORRECTION-D63-CONSISTENCY-r2.json items.2.forOwner). Applied as item 4 of the next LC-D63 scope revision, so corrections name 'LC-D63 item (4)' and cite LC-D64."
+}
