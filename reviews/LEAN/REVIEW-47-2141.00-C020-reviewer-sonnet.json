@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2141.00-L198c2.json",
+  "sha256": "59100c1c12dbf33b4acdb06246f8e22d20757ca356fa6956f9ed50c4cdfe2314"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-2141.00-L198c1.json",
+  "sha256": "67ddc3d5fdb3442ae01abee57a4ebb1a87bae6ba320198db09f0b499e174db20"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "records[1] is still named 'Estimate (quote, partly held)' (the quote holds the price, the row now says it is not the estimate); descriptive record name, not a rating sentence."
+ ],
+ "checked": "Own script review/scripts/rv.py (leaf-by-leaf walk of both JSONs outside revision, comparing key order, list lengths and every leaf): original LEAN-47-2141.00-L198c1.json sha256 67ddc3d5fdb3442ae01abee57a4ebb1a87bae6ba320198db09f0b499e174db20 equals chunk_C020.json payloadSha256 and revision.ofSha256, revision.of equals the original file name; revision.prior is the original payload revision object exactly; batch L198r2 and authorSession unchanged; revision.r c2; revision.reason names each of the items as 'LC-D55c item (x)'. All 5 revision.changes entries have a rule; every differing leaf outside revision is in revision.changes and nothing listed is unchanged; each old equals the original at its path; replaying all changes over the original gives the new file exactly (including list lengths and key order). Chunk rows 11515 (index 8, item j): each is productGaps status partial->missing as proposed, duty id matches, followUp unchanged; no other productGaps status changed and no unlisted row text changed. Status counts by script: {'missing': 16, 'partial': 1} of 17; every count sentence found in the payload (number-near-covered/partial/missing search over all strings, plus the sentence scan of review/scripts/sent.py for the changed duty ids) matches. Cites: the set of file:line cites in every changed string equals the original's (only trailing punctuation differs), so no cite was moved; added sentences contain no new only/no/none/nothing/cannot/never/every/all/regulated/Act/Law claim beyond pre-existing text and the word 'act' as in 'spoken act'; no law or licensing claim added. lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check.py: LANE_OK. Rating judgement: Row 11515 (calculate amounts of required materials and estimate costs; item j) missing: both halves (quantity calculation and cost estimate) are calculating acts; the quote records the price; agreed. The row's old reasoning sentence ('estimating ... a record a reachable page keeps in part, so partial') is replaced. Summary edits judged true: productGapsNote 17 rows: 0 covered, 1 partial (11522), 16 missing, and the 16 listed ids equal the missing rows by script; the Partial paragraph now names only 11522; 'quote counts in 11515 only' became 'context on 11515 and 11516'; the reverse-check sentence says 11515 rated missing; scopeStatement '1 is partial and 16 are missing'; toolsNote reworded. The claim that LC-D55c item (j) names L045 row 20760 as an error and lists L161c1 row 23477 is true (scope file; chunk C020)."
+}

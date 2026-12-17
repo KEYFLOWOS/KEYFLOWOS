@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C021",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-1044.00-L029c1.json",
+  "sha256": "e6c5fc2a31343e99525894be9622e8eb63df7b958d3cd3f4505e34a6045ea749"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-1044.00-L029.json",
+  "sha256": "05af8409027b7d785081c06ca811266189d76718d5f1f5dbbeb0865793d2b92b"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Changed rows: 2 (productGaps 9, 15), both in the chunk, followUps unchanged (FU-ATLAS-MEETING-SCHEDULE and INTERACTION-LOG still correct as gap references). Other changed leaf: productGapsNote.",
+  "Top-level key order differs from the original only because the revision key was added; not a content change."
+ ],
+ "checked": "This payload: sha256 of the certified original in /home/user/work/payloads/ equals revision.ofSha256 and the chunk file's payloadSha256; revision.of names it; revision.prior equals the certified payload's own revision; batch and authorSession unchanged; revision.reason names each item as 'LC-D55c item (x)'. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside the top-level revision: every differing leaf is in revision.changes, no change unused, no duplicate path, old equals the certified leaf and new equals the new leaf exactly; replaying revision.changes over the certified payload and attaching the new revision gives the new file exactly (key order too, except where the original had no revision). Every status change equals the chunk's proposedStatus; no unlisted productGaps status changed. Cites in the rewritten rows read with git show at b12c90e06f in /home/user/KEYFLOWOS (the row pins are not in this clone); the cites in the changed rows are unchanged certified text and the new sentences add none; in the 1043 row 14 text two cites do not resolve at b12c90e06f (nav-config.ts:247 and a schema line drift), unrefreshed from the certified text and outside this correction. New absolutes: diffed only/no/none/nothing/cannot/never/every/all/regulated before against after in each changed text: only 'only if' inside the quoted rating rule, no new law or 'regulated'. lean_check --onet: LEAN_OK; lane_check: LANE_OK. Rows 9 (23706, meet with managers to stay informed; item h) and 15 (23699, confer; item h): partial to missing; spoken acts, with the calendar event, business note, activity feed, contacts, notes, tasks and Gmail only around them. productGapsNote recounted by script: 18 rows, 0 covered, 16 partial, 2 missing (23706, 23699), matching. The previous payload had no revision, so revision.prior is null (verified equal to the certified payload's own revision, absent); the only structural difference is the new top-level revision key, placed after batch/authorSession. Searched scopeStatement, journey, records, roleAccess (tasks 23706, 23699 appear only as task references), ownedEventsNote and other rows: no sentence restates the old rating. Remaining 16 rows unchanged."
+}

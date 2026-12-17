@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "41-3091.00",
+ "payload": {
+  "file": "LEAN-41-3091.00-L043c1.json",
+  "sha256": "36f6057d20097c72ac547f23a8bca6c8a866be16215584bc921f317a90d549b0"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-3091.00-L043.json",
+  "sha256": "6ed3138c0786cd9f4cd923b9fea008f2792d1874a927b0a6d4ae9b37d067ae78"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 0 (23225, consult with clients after sales or contract signings, item h, arguable) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Arguable row decided missing: consulting is spoken; the notes, tasks, Gmail email, Recommendations page, credit note and refund are workarounds around it and the row says so (the refund stays a workaround for paying money back). productGapsNote now reads 2 covered, 10 partial, 1 missing and reproduces; no scopeStatement count exists (searched). Final status counts by script: {\"missing\": 1, \"partial\": 10, \"covered\": 2}."
+}

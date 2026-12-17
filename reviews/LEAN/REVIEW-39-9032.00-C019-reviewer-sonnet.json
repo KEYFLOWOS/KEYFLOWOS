@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-9032.00",
+ "payload": {
+  "file": "LEAN-39-9032.00-L038c1.json",
+  "sha256": "52df9a83d650a800f3171e732e14eccae0d3f10c459e981ee3c2fc2ef70cb695"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-9032.00-L038.json",
+  "sha256": "707ceddb5332324d34ab1badf4acf5b5e4546e7a57e171290f0275345dcdf303"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 10 (2389, confer with management to discuss and resolve participant complaints, item h) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Conferring with management is spoken; the contact note, follow-up task and refund workaround stay as workarounds around it. Counts 0/11/1 in productGapsNote and scopeStatement reproduce (old 0/12/0). Final status counts by script: {\"partial\": 11, \"missing\": 1}."
+}

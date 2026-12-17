@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C021",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-2031.00-L072c2.json",
+  "sha256": "55ec3013dd9b8ac7a2f447aa8a946fa6563d28a9ef66aebf03ae9ca750850416"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-2031.00-L072c1.json",
+  "sha256": "6a872307b806615f63fabec254d6b9cd900b7c671354e159d8210889f7712915"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Changed rows: 1 (productGaps 4), in the chunk, followUp unchanged. Other changed leaf: scopeStatement."
+ ],
+ "checked": "This payload: sha256 of the certified original in /home/user/work/payloads/ equals revision.ofSha256 and the chunk file's payloadSha256; revision.of names it; revision.prior equals the certified payload's own revision; batch and authorSession unchanged; revision.reason names each item as 'LC-D55c item (x)'. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside the top-level revision: every differing leaf is in revision.changes, no change unused, no duplicate path, old equals the certified leaf and new equals the new leaf exactly; replaying revision.changes over the certified payload and attaching the new revision gives the new file exactly (key order too, except where the original had no revision). Every status change equals the chunk's proposedStatus; no unlisted productGaps status changed. Cites in the rewritten rows read with git show at b12c90e06f in /home/user/KEYFLOWOS (the row pins are not in this clone); the cites in the changed rows are unchanged certified text and the new sentences add none; in the 1043 row 14 text two cites do not resolve at b12c90e06f (nav-config.ts:247 and a schema line drift), unrefreshed from the certified text and outside this correction. New absolutes: diffed only/no/none/nothing/cannot/never/every/all/regulated before against after in each changed text: only 'only if' inside the quoted rating rule, no new law or 'regulated'. lean_check --onet: LEAN_OK; lane_check: LANE_OK. Row 4 (9641, attend preflight briefings; item h): partial to missing; attending is the attendant's own act, the calendar event and crew booking exist around it. scopeStatement count 'No row is covered; 11 are partial and none missing' corrected to '10 are partial and 1 is missing (9641 ...)': recounted by script on productGaps: 0 covered, 10 partial, 1 missing. The payload has no productGapsNote. Searched toolsNote, records ('Crew briefing', whose basis describes the event with no attendees, a factual description), journey step 0, roleAccess, physicalDutiesOutOfProductScope ('the briefing that prepares it is row 9641') and the other rows for 9641, brief, attend: no sentence still says the briefing row is partial or does part of the duty. The other 10 statuses unchanged."
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "41-1011.00",
+ "payload": {
+  "file": "LEAN-41-1011.00-L007c1.json",
+  "sha256": "d53d267dd0a00e2769492ad6352cc2d2e303ffe6d8ea0e71f5b658e0de6911b5"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-1011.00-L007.json",
+  "sha256": "b39f9d26a58585880a89f6946eb91d35cb12154e856445b3430b13c4f22cf635"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "text": "productGaps[11].followUp (unchanged) is 'Not drafted' with the reasoning that deciding what to stock is the supervisor's judgement; this fits the new rating."
+  }
+ ],
+ "checked": "Rows required by chunk_C019.json: row 11 (670, estimate consumer demand and determine types and amounts of goods to be sold, item j, arguable) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Arguable row decided: estimating demand and deciding amounts is the judgement itself; the revenue-by-product report (reports.controller.ts:192, the dimension 'product' branch) and stock movements (marketplace.controller.ts:523-529) are inputs. No new absolutes (word-level diff of the product text; the 'no forecast' clause is original). No count statement in the payload (searched); 10 partial, 7 missing by script. Journey step 10 'Estimate demand and decide what to stock' is a step, not a rating. Final status counts by script: {\"partial\": 10, \"missing\": 7}."
+}

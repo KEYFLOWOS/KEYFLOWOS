@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4099.03-L095c2.json",
+  "sha256": "8ef117258dc024f7124276334385b9b24625f8f839195ca3e26ad4fa1e8f8437"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-4099.03-L095c1.json",
+  "sha256": "aa2eec97f6a745644f620a6504d4147a3ff3f0cd4fe5ef5624e8b3405a453ff1"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Arguable row: a calibration reminder does schedule instrument upkeep, but the duty is the cleaning and maintenance act; call stands."
+ ],
+ "checked": "Own script review/scripts/rv.py (leaf-by-leaf walk of both JSONs outside revision, comparing key order, list lengths and every leaf): original LEAN-47-4099.03-L095c1.json sha256 aa2eec97f6a745644f620a6504d4147a3ff3f0cd4fe5ef5624e8b3405a453ff1 equals chunk_C020.json payloadSha256 and revision.ofSha256, revision.of equals the original file name; revision.prior is the original payload revision object exactly; batch L095r2 and authorSession unchanged; revision.r c2; revision.reason names each of the items as 'LC-D55c item (x)'. All 2 revision.changes entries have a rule; every differing leaf outside revision is in revision.changes and nothing listed is unchanged; each old equals the original at its path; replaying all changes over the original gives the new file exactly (including list lengths and key order). Chunk rows 17800 (index 7, item o): each is productGaps status partial->missing as proposed, duty id matches, followUp unchanged; no other productGaps status changed and no unlisted row text changed. Status counts by script: {'partial': 9, 'missing': 1} of 10; every count sentence found in the payload (number-near-covered/partial/missing search over all strings, plus the sentence scan of review/scripts/sent.py for the changed duty ids) matches. Cites: the set of file:line cites in every changed string equals the original's (only trailing punctuation differs), so no cite was moved; added sentences contain no new only/no/none/nothing/cannot/never/every/all/regulated/Act/Law claim beyond pre-existing text and the word 'act' as in 'spoken act'; no law or licensing claim added. lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check.py: LANE_OK. Rating judgement: Row 17800 (clean and maintain tools and equipment; arguable, item o) judged missing: cleaning and maintaining is a physical act; the Asset Registry expiry used as a calibration due date and the repair/calibration bill are a reminder and a payment around it, not the maintaining; keeping a schedule is not the duty here; agreed (cites unchanged: asset-registry-panel.tsx:38, 231 read at b12c90e06f for the type list, expiry field and Upcoming expirations block). No count or summary sentence in the payload gives a partial/missing number (scopeStatement says only 'No row is covered')."
+}

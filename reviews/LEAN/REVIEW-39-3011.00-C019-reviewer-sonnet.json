@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-3011.00",
+ "payload": {
+  "file": "LEAN-39-3011.00-L047c1.json",
+  "sha256": "687b58a7b688682be5b1ee26e67d913232deb79e514b28e58d92474f3f5feee5"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-3011.00-L047.json",
+  "sha256": "fffc879ebb245f198bfc7809c0684136b9ac40c8a2f50ef497e0ac52ff3724a6"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "text": "productGaps[4] (unlisted, missing, duty running the game) still says the only rule text within reach is a policy page on the public booking page (page.tsx:1528-1532), which restates the pre-L139 belief; the rating is unaffected. Out of scope for a hold (unlisted row); fix in a later pass."
+  }
+ ],
+ "checked": "Rows required by chunk_C019.json: row 8 (4457, answer questions about game rules and casino policies, item l) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. FAQ/policy claim re-read at b12c90e06f (the row's pin 6a29120308 is not in the local clone): site.controller.ts:115-118 is the storefront PUT with the storefront write scope; book/[slug]/page.tsx:1499-1505 reads faq.entries and :1528-1532 reads policies.pages while policy-editor.tsx:199-203 saves policies.<key> (matches the L139 review of FU-ATLAS-BOOKING-PAGE-FAQ). Rewritten sentence says no booking-page reach and that answering is the duty; productGapsNote and scopeStatement counts 0/6/5 reproduce by script (old 0/7/4); the scopeStatement list of what general records could carry no longer includes answering patrons' questions. Final status counts by script: {\"missing\": 5, \"partial\": 6}."
+}

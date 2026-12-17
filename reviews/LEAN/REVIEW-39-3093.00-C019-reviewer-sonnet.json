@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-3093.00",
+ "payload": {
+  "file": "LEAN-39-3093.00-L035c1.json",
+  "sha256": "d99c1a4a92a1e8402f1af2c8e8d1964e04d79c12ebcda539a0cf0b87e6574f3c"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-3093.00-L035r2.json",
+  "sha256": "e36646c16a9a124cc403447d31b242cc2ac0db1ec633fb530296855afef0b323"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "text": "productGaps[9] (unlisted, partial, answering inquiries about policies and procedures) still lists the FAQ (page.tsx:1499-1505) and policy pages (page.tsx:1528-1532) on the public booking page as what the attendant can answer from, which L139 shows do not reach that page. Unlisted row, so not a hold; it should be looked at under item (l)."
+  }
+ ],
+ "checked": "Rows required by chunk_C019.json: row 10 (4474, activate emergency action plans and administer first aid, item l) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior equals the original payload's own revision object; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. FAQ/policy claim re-read at b12c90e06f (the row's pin 6a29120308 is not in the local clone): site.controller.ts:115-118 is the storefront PUT with the storefront write scope; book/[slug]/page.tsx:1499-1505 reads faq.entries and :1528-1532 reads policies.pages while policy-editor.tsx:199-203 saves policies.<key> (matches the L139 review of FU-ATLAS-BOOKING-PAGE-FAQ). Duty is physical (first aid) and the calendar event, contact note and policy page exist only around it: missing is right. No count sentence exists in the payload (searched). Final status counts by script: {\"partial\": 10, \"missing\": 2}."
+}

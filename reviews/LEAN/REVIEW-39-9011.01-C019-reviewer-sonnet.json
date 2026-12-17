@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-9011.01",
+ "payload": {
+  "file": "LEAN-39-9011.01-L081c2.json",
+  "sha256": "19252977b38b5fc95cb4d7f48f793c2f729a9f2bb6bb88e2afa56a36679535cd"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-9011.01-L081c1.json",
+  "sha256": "564e6c029b6eedf7143dad9b49894cd1675c6b383b0358acc36ce3cda943e5aa"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: rows 2 (2353 meet regularly with parents), 9 (2359 work with parents on discipline programs) and 10 (2356 organize and conduct recreational activities), item h, partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior equals the original payload's own revision object; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. All three are spoken, face-to-face or planning acts; the booking, calendar event, notes, emails and expense are kept around them. scopeStatement count 'all 11 partial' replaced by 0 covered, 8 partial and 3 missing (reproduces); the payload has no productGapsNote. Journey step 7 and physicalDuties notes refer to rows 2353/2356/2359 without stating a rating. The earlier More/23851495b2 wording is untouched. Final status counts by script: {\"partial\": 8, \"missing\": 3}."
+}

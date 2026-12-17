@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-5091.00",
+ "payload": {
+  "file": "LEAN-39-5091.00-L050c2.json",
+  "sha256": "ecf6668d94ab0cf078ec4f4d0648e5817b15f4c93e3f03046234f68df4082189"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-5091.00-L050c1.json",
+  "sha256": "7d0554af3cb98d6382dd852671c8eb55ea24bd9729d7b5839da33e2efb8a7732"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 4 (14797, confer with stage or motion picture officials and performers, item h) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior equals the original payload's own revision object; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Conferring is spoken; the contacts, contact note and booking notes cited are records kept around it. Counts 0/11/1 in productGapsNote and scopeStatement reproduce (old 0/12/0; 'all 12 are partial' replaced). Journey step 'Meet the director...' and approvals row do not state a rating. No new cite. Final status counts by script: {\"partial\": 11, \"missing\": 1}."
+}

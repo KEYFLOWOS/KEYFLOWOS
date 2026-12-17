@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-9041.00",
+ "payload": {
+  "file": "LEAN-39-9041.00-L042c1.json",
+  "sha256": "c39560b34bb15555e7bf37b36d33f0374c82628818b54ec47a9d3e4a9bea5a42"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-9041.00-L042r2.json",
+  "sha256": "2eb2d82d1ab05ccc30023c684532ece26457b796c25e8f25bc174a6a9f400cc9"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 13 (6981, hold regular meetings with each assigned unit, item h) and row 6 (6970, enforce rules and regulations, item l), both partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior equals the original payload's own revision object; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. FAQ/policy claim re-read at b12c90e06f (the row's pin 6a29120308 is not in the local clone): site.controller.ts:115-118 is the storefront PUT with the storefront write scope; book/[slug]/page.tsx:1499-1505 reads faq.entries and :1528-1532 reads policies.pages while policy-editor.tsx:199-203 saves policies.<key> (matches the L139 review of FU-ATLAS-BOOKING-PAGE-FAQ). Row 13: holding the meeting is the duty; the calendar event is around it. Row 6: enforcing is face to face; the policy text, waiver template and breach note are around it, and the policy-editor.tsx:199 and site.controller.ts:116-118 cites hold. Counts 0/18/4 in productGapsNote and scopeStatement reproduce (old 0/20/2). The two changes to productGapsNote and scopeStatement carry both item rules, which is right because both items affect them. Final status counts by script: {\"partial\": 18, \"missing\": 4}."
+}

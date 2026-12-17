@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-1011.00-L024c1.json",
+  "sha256": "64912e95f47a58baa9d457d33ed276b85babe1ab5c813cf14f873ae919e800db"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-1011.00-L024.json",
+  "sha256": "e4cdd8a78cbbea740cdfbf4b583b6fbd8ba893c58bd986bdd5d84e0b3f07387a"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script review/scripts/rv.py (leaf-by-leaf walk of both JSONs outside revision, comparing key order, list lengths and every leaf): original LEAN-49-1011.00-L024.json sha256 e4cdd8a78cbbea740cdfbf4b583b6fbd8ba893c58bd986bdd5d84e0b3f07387a equals chunk_C020.json payloadSha256 and revision.ofSha256, revision.of equals the original file name; revision.prior is null as the original has no revision; batch L024 and authorSession unchanged; revision.r c1; revision.reason names each of the items as 'LC-D55c item (x)'. All 7 revision.changes entries have a rule; every differing leaf outside revision is in revision.changes and nothing listed is unchanged; each old equals the original at its path; replaying all changes over the original gives the new file exactly (including list lengths and key order). Chunk rows 2923 (index 6, item h), 2930 (index 14, item h), 2919 (index 3, item j): each is productGaps status partial->missing as proposed, duty id matches, followUp unchanged; no other productGaps status changed and no unlisted row text changed. Status counts by script: {'partial': 16, 'missing': 3} of 19; every count sentence found in the payload (number-near-covered/partial/missing search over all strings, plus the sentence scan of review/scripts/sent.py for the changed duty ids) matches. Cites: the set of file:line cites in every changed string equals the original's (only trailing punctuation differs), so no cite was moved; added sentences contain no new only/no/none/nothing/cannot/never/every/all/regulated/Act/Law claim beyond pre-existing text and the word 'act' as in 'spoken act'; no law or licensing claim added. lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check.py: LANE_OK. Rating judgement: Rows 2923 and 2930 (confer; meet with vendors; item h) missing: spoken acts; contacts, notes, tasks, Gmail and calendar events sit around them; agreed. Row 2919 (compute estimates and actual costs; arguable, item j) judged missing: computing is the duty; quote lines and client-linked expenses/bills record prices and spend; the old 'an estimate is a quote' was reworded to 'the price that results from an estimate can be a quote'; agreed. productGapsNote recounted 19 rows: 0 covered, 16 partial, 3 missing and says so with the three ids. journey branches 'estimate it (2919)' carry no rating. followUps unchanged and valid."
+}

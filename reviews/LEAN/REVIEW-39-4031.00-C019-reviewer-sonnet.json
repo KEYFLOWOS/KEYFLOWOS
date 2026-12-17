@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-4031.00",
+ "payload": {
+  "file": "LEAN-39-4031.00-L002c1.json",
+  "sha256": "ab979bbfbfe3b43e342852a3ec7960941fb5ece939076796ab396a75b87872a8"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-4031.00-L002.json",
+  "sha256": "51216e3fdca68d2380057853f6f3e6d57d134b8d1c47c5b34b54facad83b6368"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "text": "productGaps[5] followUp (unlisted) says in-person information is 'covered by the catalogue and quote' while the row is partial; wording only."
+  }
+ ],
+ "checked": "Rows required by chunk_C019.json: rows 2 (3332, consult with families to arrange funeral details) and 6 (3345, discuss and negotiate prearranged funerals), item h, both arguable, partial->missing; row 2 followUp 'Selections and price are covered' reworded to 'recorded on the quote' (it stated the old rating) and listed. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Arguable rows decided: both are consulting or negotiating (spoken); the quote, accepted-ahead quote and instalment recurring invoice are records kept around the conversation, so missing is right under the rating rule. The payload has no scopeStatement or productGapsNote count (searched every string); 3 missing, 8 partial by script. Cites untouched. Final status counts by script: {\"missing\": 3, \"partial\": 8}."
+}

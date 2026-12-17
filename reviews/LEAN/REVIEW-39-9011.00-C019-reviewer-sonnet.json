@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-9011.00",
+ "payload": {
+  "file": "LEAN-39-9011.00-L045c1.json",
+  "sha256": "d24d5bc16084b6f5365c033a3c2a5c054398880fc9a975c97baec64cddbc6b4e"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-9011.00-L045.json",
+  "sha256": "73e8a33b1586e3abbec8ec497e39b3ae4387721bd3823f3094efd7cee3b5fec2"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 9 (18762, organize and participate in recreational activities and outings, item h) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Leading games and organising outings are face-to-face and planning acts; the calendar event and fee invoice line are around them. Counts 0/11/1 in productGapsNote and scopeStatement reproduce (old 0/12/0; 'all 12 are partial' replaced). Final status counts by script: {\"partial\": 11, \"missing\": 1}."
+}

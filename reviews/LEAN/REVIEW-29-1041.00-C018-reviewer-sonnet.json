@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C018",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1041.00-L074c1.json",
+  "sha256": "9dbd835d5b310164914f1b82b7c55445dc528c85f38d8fcaf5d975dd92901287"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1041.00-L074r2.json",
+  "sha256": "684d790176bae98175031e89372cba6f292fd3a21a4c3d4c28dd283c647f4ef2"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Row 0 and other rows cite bookings.service.ts:87 and 524-528 at pin 2476b5bf; that commit is not in /home/user/KEYFLOWOS so those pre-existing cites could not be re-read (at b12c90e06f REBOOK_AFTER_DAYS is at line 92). The corrector did not touch the cites."
+ ],
+ "checked": "Original LEAN-29-1041.00-L074r2.json sha256 equals the chunk file's payloadSha256 and revision.ofSha256; own script (review/scripts/rv.py) walked both JSONs leaf by leaf: same shape, 2 differing leaves outside revision, all and only those listed in revision.changes with exact old/new; replay over the certified payload reproduces the new file exactly; revision.prior equals the certified payload's own revision (the earlier revision object); batch and authorSession unchanged; revision.reason names LC-D55c item (m). Listed rows 337 (listed) all changed partial->missing, no unlisted productGaps status changed, duty ids unchanged. Counts of covered/partial/missing in every string checked against productGaps by script (review/scripts/cnt.py); other strings citing the changed duty ids read (refs.py); inserted text scanned for new absolutes (only the word 'act' matched) and law/regulated words (none); cites in the changed rows identical to the original set. Rating judged against the RATING RULE: Row 337 (item m, examine eyes): clinical act, missing, matches L147c1 row 17175 (29-1241.00, read: missing). Statuses/counts: no count sentence in the payload. lean_check LEAN_OK; lane_check LANE_OK."
+}

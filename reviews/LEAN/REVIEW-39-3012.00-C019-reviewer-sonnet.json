@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-3012.00",
+ "payload": {
+  "file": "LEAN-39-3012.00-L030c1.json",
+  "sha256": "d7203a14b5f597f6c5471b137aa343b40c385efcbfa1a7c922eea66e0cd48642"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-3012.00-L030.json",
+  "sha256": "5f77e8eeaff947cecaf72ef3079e96ec6135d2f9a771efc5c3d5d5687d21d22a"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 0 (8009, answer questions about game rules or casino policies, item l) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. FAQ/policy claim re-read at b12c90e06f (the row's pin 6a29120308 is not in the local clone): site.controller.ts:115-118 is the storefront PUT with the storefront write scope; book/[slug]/page.tsx:1499-1505 reads faq.entries and :1528-1532 reads policies.pages while policy-editor.tsx:199-203 saves policies.<key> (matches the L139 review of FU-ATLAS-BOOKING-PAGE-FAQ). This payload has no productGapsNote or scopeStatement count (searched every string for N covered/partial/missing; none); journey step 'Answer patrons' questions' is a step, not a rating, and stays true. Final status counts by script: {\"missing\": 2, \"partial\": 7}."
+}

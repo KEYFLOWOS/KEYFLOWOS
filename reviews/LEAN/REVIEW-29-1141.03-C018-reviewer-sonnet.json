@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C018",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1141.03-L115c2.json",
+  "sha256": "3683394908955ef41d7f6a30ef8a2d005dd2226bc75671de5ced40914af135fa"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1141.03-L115c1.json",
+  "sha256": "7e834ecad6a9890a25f937d901aa6407c9981bc4d09beacfdd0613e67e84206e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original LEAN-29-1141.03-L115c1.json sha256 equals the chunk file's payloadSha256 and revision.ofSha256; own script (review/scripts/rv.py) walked both JSONs leaf by leaf: same shape, 6 differing leaves outside revision, all and only those listed in revision.changes with exact old/new; replay over the certified payload reproduces the new file exactly; revision.prior equals the certified payload's own revision (the earlier revision object); batch and authorSession unchanged; revision.reason names LC-D55c item (h), LC-D55c item (m). Listed rows 18349 (arguable), 18352 (listed) all changed partial->missing, no unlisted productGaps status changed, duty ids unchanged. Counts of covered/partial/missing in every string checked against productGaps by script (review/scripts/cnt.py); other strings citing the changed duty ids read (refs.py); inserted text scanned for new absolutes (only the word 'act' matched) and law/regulated words (none); cites in the changed rows identical to the original set. Rating judged against the RATING RULE: Rows 18349 (coordinate care conferences) and 18352 (plan/provide/evaluate education): missing right; cited L080 row 18701 and L103 row 2376 read in certified payloads: both missing; L147c1 29-1161 row 18460 missing. scopeStatement 28/29 and productGapsNote 1 partial/28 missing reproduce. lean_check LEAN_OK; lane_check LANE_OK."
+}

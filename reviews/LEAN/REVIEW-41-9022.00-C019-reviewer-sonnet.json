@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "41-9022.00",
+ "payload": {
+  "file": "LEAN-41-9022.00-L008c1.json",
+  "sha256": "ab5edb7ec27825b68d0d1adb672e0796a8d2eb3d9749ed463dce39fb7f2952ea"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-9022.00-L008.json",
+  "sha256": "181d47d6a3d4b2a0eea9b2dc971dd340edb39b9cc6165b09f9d5c5a89109bfba"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 2 (2441, confer with escrow companies, lenders, inspectors and pest control operators, item h, arguable) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Arguable row decided missing: the duty verb is confer; the contact tasks with due dates exist around the conversation and the row itself says no checklist of conditions per sale exists. No count statement in the payload (searched); 7 partial, 5 missing, 1 covered by script. Final status counts by script: {\"partial\": 7, \"missing\": 5, \"covered\": 1}."
+}

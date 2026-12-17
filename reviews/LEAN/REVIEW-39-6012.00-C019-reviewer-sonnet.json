@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-6012.00",
+ "payload": {
+  "file": "LEAN-39-6012.00-L004c1.json",
+  "sha256": "1e194b76270e95552a2d82479b744f2f3fc039d67d84108a6b67f79e0c7856de"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-6012.00-L004.json",
+  "sha256": "0d517727ecefef6b22ce367c5f05ac8a6eb16a53fc1b1a87d0ce19fb07626e2e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 4 (20262, plan special events, parties or meetings, item h) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Planning an event is the duty itself (a planning act); the quote and contact task are around it and the row names the hidden Events and Projects modules as before. No count statement exists in the payload (searched); 1 covered, 6 partial, 2 missing by script. followUp unchanged and does not state a rating. Final status counts by script: {\"partial\": 6, \"covered\": 1, \"missing\": 2}."
+}

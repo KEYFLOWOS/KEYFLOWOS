@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C021",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-1042.00-L186c2.json",
+  "sha256": "c7fd8037191be053e38a546def97a97419f7ea215711f82d0dff717a92ac333d"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-1042.00-L186c1.json",
+  "sha256": "b157f656266a70d36dc5cbcd14aa576ab490ffd235aab36cac84e5a4a6a64ab3"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Changed rows: 1 (productGaps 9), listed in the chunk; its followUp unchanged. Other changed leaf: productGapsNote only."
+ ],
+ "checked": "This payload: sha256 of the certified original in /home/user/work/payloads/ equals revision.ofSha256 and the chunk file's payloadSha256; revision.of names it; revision.prior equals the certified payload's own revision; batch and authorSession unchanged; revision.reason names each item as 'LC-D55c item (x)'. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside the top-level revision: every differing leaf is in revision.changes, no change unused, no duplicate path, old equals the certified leaf and new equals the new leaf exactly; replaying revision.changes over the certified payload and attaching the new revision gives the new file exactly (key order too, except where the original had no revision). Every status change equals the chunk's proposedStatus; no unlisted productGaps status changed. Cites in the rewritten rows read with git show at b12c90e06f in /home/user/KEYFLOWOS (the row pins are not in this clone); the cites in the changed rows are unchanged certified text and the new sentences add none; in the 1043 row 14 text two cites do not resolve at b12c90e06f (nav-config.ts:247 and a schema line drift), unrefreshed from the certified text and outside this correction. New absolutes: diffed only/no/none/nothing/cannot/never/every/all/regulated before against after in each changed text: only 'only if' inside the quoted rating rule, no new law or 'regulated'. lean_check --onet: LEAN_OK; lane_check: LANE_OK. Row 9 (8579, estimating material, time and staffing; item j, not arguable): partial to missing. The duty is a calculating act; quote lines record prices only, so missing is right under the RATING RULE. Product text keeps every old fact and cite, now labelled as context around the act, and names the L161r2/L183r2 precedent as itself under correction (verified: chunk_C020 lists L161c1 row 23477 as item j to missing). productGapsNote recounted by script: 24 rows, 0 covered, 6 partial, 18 missing, with the id lists matching (8579 moved from the partial list to the missing list, and the rule sentence and the 'quote counts in 8578 and is listed around 8579' sentence rewritten). Searched toolsNote, mechanismNote, journey, records, roleAccess and all unlisted rows for 8579, estimate and quote: no sentence still restates the old rating (toolsNote and journey say the estimate is worked outside KEYFLOW, which is consistent). Row 21 (quoting prices, partial) and the other 23 statuses unchanged."
+}

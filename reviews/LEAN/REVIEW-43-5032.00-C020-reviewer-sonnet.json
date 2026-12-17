@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5032.00-L030c1.json",
+  "sha256": "5ca78ad55da044ad7c9432fd768534bdfe81d1e1722f118da275d9034f4708bf"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-5032.00-L030r2.json",
+  "sha256": "f4d474773ee60dd2f4d6f7079f7cd82ffb156deef8cc701caa9a85fa15120593"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script review/scripts/rv.py (leaf-by-leaf walk of both JSONs outside revision, comparing key order, list lengths and every leaf): original LEAN-43-5032.00-L030r2.json sha256 f4d474773ee60dd2f4d6f7079f7cd82ffb156deef8cc701caa9a85fa15120593 equals chunk_C020.json payloadSha256 and revision.ofSha256, revision.of equals the original file name; revision.prior is the original payload revision object exactly; batch L030r2 and authorSession unchanged; revision.r c1; revision.reason names each of the items as 'LC-D55c item (x)'. All 2 revision.changes entries have a rule; every differing leaf outside revision is in revision.changes and nothing listed is unchanged; each old equals the original at its path; replaying all changes over the original gives the new file exactly (including list lengths and key order). Chunk rows 2732 (index 8, item j): each is productGaps status partial->missing as proposed, duty id matches, followUp unchanged; no other productGaps status changed and no unlisted row text changed. Status counts by script: {'partial': 11, 'missing': 1} of 12; every count sentence found in the payload (number-near-covered/partial/missing search over all strings, plus the sentence scan of review/scripts/sent.py for the changed duty ids) matches. Cites: the set of file:line cites in every changed string equals the original's (only trailing punctuation differs), so no cite was moved; added sentences contain no new only/no/none/nothing/cannot/never/every/all/regulated/Act/Law claim beyond pre-existing text and the word 'act' as in 'spoken act'; no law or licensing claim added. lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check.py: LANE_OK. Rating judgement: Row 2732 (determine types or amounts of equipment, vehicles, materials, personnel; arguable, item j) judged missing: the service's named staff and duration are a per-service standard, the row text itself says numbers of workers, vehicles, equipment and materials are not held, so no reachable page does part of the determination; agreed. No count or summary sentence in the payload states a partial/missing number (searched every string); journey step 'Decide the crew, vehicle, equipment and materials' and records carry no rating."
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "41-3011.00",
+ "payload": {
+  "file": "LEAN-41-3011.00-L027c1.json",
+  "sha256": "8d5dc7d9f4b8fbfc5664f4f1d8797e150e7fcc9bb4823f4e6d517ad0583513ee"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-3011.00-L027r2.json",
+  "sha256": "c01a42fd50d0dfcd0d9fcdb6e0b0be5bde05e4e28909eaec5344dcdd031d3e35"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 10 (4591, consult with officials, sales departments and agencies to develop promotional plans, item h) and row 18 (4595, attend sales meetings and trade shows, item h, arguable), partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior equals the original payload's own revision object; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Arguable row 18 decided missing: attending and promoting are the duty; calendar event, business-card contacts and the stand's expense are records kept around it. No count statement in the payload (searched); 16 partial, 2 covered, 2 missing by script. The coreDutiesSelectionNote says trade-show attendance is physical but gathers something on record, a selection reason, not a rating. Final status counts by script: {\"partial\": 16, \"covered\": 2, \"missing\": 2}."
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "39-5094.00",
+ "payload": {
+  "file": "LEAN-39-5094.00-L044c1.json",
+  "sha256": "30b71d9b6cf0ebe7f18c2fad75a2ff24158cfa37ddee26ad1d9761d581c1c7c7"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-5094.00-L044.json",
+  "sha256": "e813653dda1e56a0ed9fb25f1780a0f644e1e146afa04ceaf438200271a7829b"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 6 (8084, collaborate with plastic surgeons and dermatologists, item h) partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Collaboration with doctors is conferring; the doctor contact and notes are kept around it. Counts 0/12/1 in productGapsNote and scopeStatement reproduce (old 0/13/0). The coreDutiesSelectionNote lists 8084 as a task the product could carry a record for, which is a selection statement, not a rating. D-395 line cite (BUILD-MAP-001.md:1400) unchanged. Final status counts by script: {\"partial\": 12, \"missing\": 1}."
+}

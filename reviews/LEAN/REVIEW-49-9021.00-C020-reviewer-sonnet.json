@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9021.00-L075c2.json",
+  "sha256": "0dd83e5102bd818149c12498bcd332e025cbe4298daa9bf26be8c0fe0330acf9"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9021.00-L075c1.json",
+  "sha256": "73ed07fb3625ac057dfe8a900e962c62f0131856539ac77bb5a02594189189d1"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script review/scripts/rv.py (leaf-by-leaf walk of both JSONs outside revision, comparing key order, list lengths and every leaf): original LEAN-49-9021.00-L075c1.json sha256 73ed07fb3625ac057dfe8a900e962c62f0131856539ac77bb5a02594189189d1 equals chunk_C020.json payloadSha256 and revision.ofSha256, revision.of equals the original file name; revision.prior is the original payload revision object exactly; batch L075r3 and authorSession unchanged; revision.r c2; revision.reason names each of the items as 'LC-D55c item (x)'. All 4 revision.changes entries have a rule; every differing leaf outside revision is in revision.changes and nothing listed is unchanged; each old equals the original at its path; replaying all changes over the original gives the new file exactly (including list lengths and key order). Chunk rows 23554 (index 0, item h): each is productGaps status partial->missing as proposed, duty id matches, followUp unchanged; no other productGaps status changed and no unlisted row text changed. Status counts by script: {'missing': 1, 'partial': 16} of 17; every count sentence found in the payload (number-near-covered/partial/missing search over all strings, plus the sentence scan of review/scripts/sent.py for the changed duty ids) matches. Cites: the set of file:line cites in every changed string equals the original's (only trailing punctuation differs), so no cite was moved; added sentences contain no new only/no/none/nothing/cannot/never/every/all/regulated/Act/Law claim beyond pre-existing text and the word 'act' as in 'spoken act'; no law or licensing claim added. lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check.py: LANE_OK. Rating judgement: Row 23554 (discuss malfunctions with users to isolate problems or verify repairs; item h) missing: spoken act; the fault-report booking and notes sit around it; agreed. productGapsNote '0 covered, 16 partial, 1 missing' and scopeStatement '16 are partial and 1 missing' reproduce (17 rows). The sentence 'Every row has a v1 workaround' was correctly reworded to 'Every row names a v1 workaround or, for 23554, what v1 holds around the act'; true. records[5] 'customer and units covered' is a field label, not a rating."
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C018",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-9091.00-L112c3.json",
+  "sha256": "6b18f93569d3c6a0de391209b95ce574fe0a95c6a8098847d3fbf3f00b09cba3"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-9091.00-L112c1.json",
+  "sha256": "2e2a1a8473f8587e1f7bb278b174eed4de0fda13d1ba222a76712437050c55a3"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "revision carries an extra key supersedes (naming c2 and the C018 HOLD); lean_check and lane_check accept it."
+ ],
+ "checked": "Re-review of the HOLD. Delta c3 vs c2 by script: only scopeStatement, revision.changes, revision.r (c3) and revision.supersedes differ. Full checks of c3 against certified L112c1 (ofSha256 matches): leaf diff outside revision equals revision.changes paths (productGaps 13 status and product, productGapsNote, scopeStatement); replay reproduces c3 exactly; prior equals original's own revision; batch and authorSession unchanged; only row 4236 changed status; counts 0 covered, 10 partial, 12 missing match scopeStatement and productGapsNote. New scopeStatement sentence now names 4236 as missing as a spoken act, which is true and matches productGapsNote; no stale reasoning remains. lean_check LEAN_OK; lane_check LANE_OK."
+}

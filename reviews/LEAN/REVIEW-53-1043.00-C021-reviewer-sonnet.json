@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C021",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-1043.00-L096c2.json",
+  "sha256": "bef6958e64a92c6bbb34d8faae97b7b25a9a695e47f8443003ccf4a44fb47720"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-1043.00-L096c1.json",
+  "sha256": "5f1ed86159df696ac3cf3894884960ba7243b05c1aceeda7acea1bbab95bfed6"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Changed rows: 3 (productGaps 2, 6, 14), all in the chunk, followUps unchanged. Other changed leaf: toolsNote.",
+  "Row 6 (8589) cites 'LC-D55c item (j): a quote or invoice line that records a price is not the estimate' though the duty is review and sequencing, not pricing: wording is slightly off but the rating and facts are right.",
+  "Cites nav-config.ts:247 (row 14) and schema.prisma:3777/5831 do not resolve at b12c90e06f; certified text, not refreshed by instruction, pin 3c68a23 absent from the clone."
+ ],
+ "checked": "This payload: sha256 of the certified original in /home/user/work/payloads/ equals revision.ofSha256 and the chunk file's payloadSha256; revision.of names it; revision.prior equals the certified payload's own revision; batch and authorSession unchanged; revision.reason names each item as 'LC-D55c item (x)'. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside the top-level revision: every differing leaf is in revision.changes, no change unused, no duplicate path, old equals the certified leaf and new equals the new leaf exactly; replaying revision.changes over the certified payload and attaching the new revision gives the new file exactly (key order too, except where the original had no revision). Every status change equals the chunk's proposedStatus; no unlisted productGaps status changed. Cites in the rewritten rows read with git show at b12c90e06f in /home/user/KEYFLOWOS (the row pins are not in this clone); the cites in the changed rows are unchanged certified text and the new sentences add none; in the 1043 row 14 text two cites do not resolve at b12c90e06f (nav-config.ts:247 and a schema line drift), unrefreshed from the certified text and outside this correction. New absolutes: diffed only/no/none/nothing/cannot/never/every/all/regulated before against after in each changed text: only 'only if' inside the quoted rating rule, no new law or 'regulated'. lean_check --onet: LEAN_OK; lane_check: LANE_OK. Rows 2 (8586, confer; item h) and 6 (8589, review orders and schedules to set sequences and dates; item j, arguable) and 14 (8600, compute or estimate cash, payroll, transport, personnel, storage; item j, arguable): partial to missing. 8586 conferring is spoken; notes, tasks and Gmail only surround it. 8589 is reviewing and sequencing judgement; orders read as quotes or invoices, the recurring schedule and delivery events are inputs. 8600 is a calculating duty; the per cent full figure is not even shown to a v1 business (inventory page makes a warehouse with a name only, as the row says), expense reports and maxHoursPerWeek are inputs. I decide all three missing (arguable rows: no HOLD). Each appended sentence adds no new cite. toolsNote also changed (8600 now named as 'rated missing' beside the WMS overlap): correct and listed. This payload has no productGapsNote or other count of covered/partial/missing (searched all strings for counts and for 'every row/each row/no row'); final tally by script 0 covered, 11 partial, 4 missing, nothing in the file restates it. Searched journey, records, roleAccess, dutiesOutOfProductScope and unlisted rows for 8586, 8589, 8600, confer, estimat and sequenc: no stale rating sentence; row 8589 mentions in rows 1 and 14 and in records are references, not ratings. Unlisted rows 0,1,3-5,7-13 unchanged."
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-1011.00-L111c2.json",
+  "sha256": "ea71056d6245e5ca90b5971f18580a62cdb1a0a08b72d9bda55205f4b368515e"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-1011.00-L111c1.json",
+  "sha256": "836d809d77532114f4c255c8baaf37481650bcf661b0cc641ade42df18a63b74"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "scopeStatement keeps the pre-existing sentence that the Governance and risks and Suppliers modules have 'no More entry'; unchanged, outside this correction."
+ ],
+ "checked": "Own script review/scripts/rv.py (leaf-by-leaf walk of both JSONs outside revision, comparing key order, list lengths and every leaf): original LEAN-47-1011.00-L111c1.json sha256 836d809d77532114f4c255c8baaf37481650bcf661b0cc641ade42df18a63b74 equals chunk_C020.json payloadSha256 and revision.ofSha256, revision.of equals the original file name; revision.prior is the original payload revision object exactly; batch L111 and authorSession unchanged; revision.r c2; revision.reason names each of the items as 'LC-D55c item (x)'. All 7 revision.changes entries have a rule; every differing leaf outside revision is in revision.changes and nothing listed is unchanged; each old equals the original at its path; replaying all changes over the original gives the new file exactly (including list lengths and key order). Chunk rows 11427 (index 10, item h), 11425 (index 5, item j): each is productGaps status partial->missing as proposed, duty id matches, followUp unchanged; no other productGaps status changed and no unlisted row text changed. Status counts by script: {'partial': 10, 'missing': 5} of 15; every count sentence found in the payload (number-near-covered/partial/missing search over all strings, plus the sentence scan of review/scripts/sent.py for the changed duty ids) matches. Cites: the set of file:line cites in every changed string equals the original's (only trailing punctuation differs), so no cite was moved; added sentences contain no new only/no/none/nothing/cannot/never/every/all/regulated/Act/Law claim beyond pre-existing text and the word 'act' as in 'spoken act'; no law or licensing claim added. lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check.py: LANE_OK. Rating judgement: Row 11427 (confer with managers/technical staff/contractors) missing: spoken act; contacts, notes, Gmail, site-meeting event and Meeting Agenda Template draft sit around it; agreed. Row 11425 (estimate material or worker requirements) missing: the old text 'estimating is a record act' (the reasoning) is replaced; the quote/stock/hours facts and cites are kept as context. Summary edits judged: productGapsNote now '0 covered, 10 partial, 5 missing' with Missing list 11424, 11430, 11433, 11425, 11427 and the Partial list drops 11425 and 11427 leaving exactly the ten partial ids (checked against productGaps by script); the rule sentence and the scopeStatement ('10 are partial and 5 are missing') and coreDutiesSelectionNote (adds 11425, 11427 as rated missing under the rating rule) are true; no remaining sentence restates the old partial reasoning for these two rows (searched for 'estimating', 'conferring', both ids in every string)."
+}

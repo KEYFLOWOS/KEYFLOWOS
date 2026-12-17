@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "occupationId": "41-9031.00",
+ "payload": {
+  "file": "LEAN-41-9031.00-L026c1.json",
+  "sha256": "6cd7543a27cedca99e4ede86faa6cd965851374208b66628ec1681681076559c"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-9031.00-L026.json",
+  "sha256": "5c4d2fb9d7425ea24008be942d1d665a9443a1f1f2179173b2a973e7063c1f8f"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Rows required by chunk_C019.json: row 2 (9680, collaborate with sales teams) and row 6 (9679, confer with customers and engineers to assess equipment needs), item h, partial->missing. Sha256 of the file and of the certified original in /home/user/work/payloads/ both equal the chunk file payloadSha256 and revision.ofSha256; revision.of equals the chunk file name; revision.prior is null and the original has none; batch and authorSession unchanged. Own script review/scripts/rv.py: leaf-by-leaf walk of both JSONs outside revision: every differing leaf is in revision.changes with exact old and new (no unlisted, none listed without a diff), replaying revision.changes over the certified payload reproduces the new file exactly (json equal), shape of keys unchanged, productGaps length unchanged, and only the listed rows changed status. revision.reason names 'LC-D55c item (x)' for each item. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK. Word-level diff of every rewritten product text for new absolutes (only, no, none, nothing, cannot, never, every, all, regulated, law, act as a statute): none introduced; no law or 'regulated' added. Searched every string outside revision for count statements (N covered/partial/missing), FAQ/policy/booking-page wording and the changed duty's own keywords. Both spoken; shared contact owner, notes, tasks, calendar event and custom fields are around them. productGapsNote 1/16/2 and scopeStatement ('one covered; two missing; the rest partial') reproduce (old 1/18/0). Remaining absolutes ('nothing records the engineer as a second person', 'nothing ties the requirements to the quote') are original text in the row. Final status counts by script: {\"partial\": 16, \"missing\": 2, \"covered\": 1}."
+}
