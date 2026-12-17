@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D18",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3021.00-L119c2.json",
+  "sha256": "be25503534bad25a6e5584f5d6dd2190b9a4964513ccaa865346bcf75e0d407e"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-3021.00-L119c1.json",
+  "sha256": "246f3c7375c052d7a7d41d6bb275f47e16b7049d3c2e43e1a001dd19cddcf017"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "v1-modules.ts:850-857 cites the flow_hubs block without a pin and stops before its note line; the routes and defer treatment it relies on are inside the range."
+ ],
+ "checked": "revision.of/ofSha256 match the certified payload in /home/user/work/current and the chunk list; prior equals the certified payload's own revision; batch/authorSession unchanged; leaf-by-leaf walk (review/scripts/verify.py) found every difference outside revision listed in revision.changes with exact old/new, replay reproduces the file exactly, productGaps statuses unchanged; reason names the r2 scope and 'LC-D63 item (3)'; lean_check LEAN_OK and lane_check LANE_OK from the r2 view copy; broad pattern scans (review/scripts/scan*.py) of every non-timing field for item-3 false facts (clinical-text/non-PHI, Asset Registry reminder, approver, Free-plan stock, FAQ/policy) and cite lines were read with git show at d37089a71f (plans.ts products :344 Free and :398 Flow, warehouses :360 Free, :408 Flow, :456 KEY). Every chunk-listed row (productGaps.4.product, roleAccess.11.why) is changed. This payload: Row 4 and roleAccess.11 (3e) corrected to one location on Free, plans.ts:358-360. Sweep ownedEventsNote (3c): asset.expiring_soon is a temporal-stream event (service 71-80), read only on /app/temporal-flow (v1-modules.ts:850-857 defer), no reminder sent; verified, no consumer sends anything."
+}

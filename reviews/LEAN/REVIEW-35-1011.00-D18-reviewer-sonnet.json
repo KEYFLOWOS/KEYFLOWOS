@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D18",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-1011.00-L061c3.json",
+  "sha256": "4c0fc42690310b2a057823976f3da72f0e74cf8fc272f336f4e73b33c6728db8"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-1011.00-L061c2.json",
+  "sha256": "6ba08172c61aece58752af57000bf45d495f455201687ebfef3d29e43c2b2704"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the certified payload in /home/user/work/current and the chunk list; prior equals the certified payload's own revision; batch/authorSession unchanged; leaf-by-leaf walk (review/scripts/verify.py) found every difference outside revision listed in revision.changes with exact old/new, replay reproduces the file exactly, productGaps statuses unchanged; reason names the r2 scope and 'LC-D63 item (3)'; lean_check LEAN_OK and lane_check LANE_OK from the r2 view copy; broad pattern scans (review/scripts/scan*.py) of every non-timing field for item-3 false facts (clinical-text/non-PHI, Asset Registry reminder, approver, Free-plan stock, FAQ/policy) and cite lines were read with git show at d37089a71f (plans.ts products :344 Free and :398 Flow, warehouses :360 Free, :408 Flow, :456 KEY). Every chunk-listed row (productGaps.10.product) is changed. This payload: Row 10 (3e): Free has one warehouse; transfer needs two (marketplace.service.ts:3118 source and destination must differ, verified; warehouse create gated by RequirePlanLimit('warehouses') with count < limit), plans.ts:358-360 and :408 (Flow 3) verified."
+}

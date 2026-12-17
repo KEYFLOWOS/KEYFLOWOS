@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D18",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-1011.03-L072c3.json",
+  "sha256": "e259cd8cbf69449f2aa4a9ace680253d437831d5ca5c7cba650c4e5c098ad749"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-1011.03-L072c2.json",
+  "sha256": "5e47f10f6e407f892a77636a00c198fb168376ab3a0bf3b033faa5c4c406be23"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the certified payload in /home/user/work/current and the chunk list; prior equals the certified payload's own revision; batch/authorSession unchanged; leaf-by-leaf walk (review/scripts/verify.py) found every difference outside revision listed in revision.changes with exact old/new, replay reproduces the file exactly, productGaps statuses unchanged; reason names the r2 scope and 'LC-D63 item (3)'; lean_check LEAN_OK and lane_check LANE_OK from the r2 view copy; broad pattern scans (review/scripts/scan*.py) of every non-timing field for item-3 false facts (clinical-text/non-PHI, Asset Registry reminder, approver, Free-plan stock, FAQ/policy) and cite lines were read with git show at d37089a71f (plans.ts products :344 Free and :398 Flow, warehouses :360 Free, :408 Flow, :456 KEY). Every chunk-listed row (scopeStatement) is changed. This payload: scopeStatement (3e): one location on Free, per location on a paid plan, warehouses 1 Free and 3 Flow, plans.ts:358-360, 408 at d37089a71f; verified."
+}

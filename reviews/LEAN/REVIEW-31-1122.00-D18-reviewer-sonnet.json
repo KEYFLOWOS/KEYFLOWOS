@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D18",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-1122.00-L103c2.json",
+  "sha256": "40b1637a01c6a6297e438076290d26b4e54675d6d2c9bb0846822733032af2d8"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-1122.00-L103c1.json",
+  "sha256": "e389539f865d69d009fcfea38c5c0655f1451cfc4225e8bce1793c1362d47984"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the certified payload in /home/user/work/current and the chunk list; prior equals the certified payload's own revision; batch/authorSession unchanged; leaf-by-leaf walk (review/scripts/verify.py) found every difference outside revision listed in revision.changes with exact old/new, replay reproduces the file exactly, productGaps statuses unchanged; reason names the r2 scope and 'LC-D63 item (3)'; lean_check LEAN_OK and lane_check LANE_OK from the r2 view copy; broad pattern scans (review/scripts/scan*.py) of every non-timing field for item-3 false facts (clinical-text/non-PHI, Asset Registry reminder, approver, Free-plan stock, FAQ/policy) and cite lines were read with git show at d37089a71f (plans.ts products :344 Free and :398 Flow, warehouses :360 Free, :408 Flow, :456 KEY). Every chunk-listed row (productGaps.0.product, productGaps.2.product, productGaps.3.product, productGaps.8.product) is changed. This payload: Rows 0,2,3,8 (3b) each keep the booking-note claim and add the qualified guard sentence; cites verified at d37089a71f. No other clinical-text-in-contact-note claim; the 'family member noted as free text in a contact note, tag or custom field' sentences (rows 4, 7) are not about clinical text."
+}

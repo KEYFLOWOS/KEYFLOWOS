@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D18",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5031.00-L115c2.json",
+  "sha256": "eaca5acea99eb56e69f708803aef5d27f733b44cc8f6b9757818ee52aa986d4b"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-5031.00-L115c1.json",
+  "sha256": "4a12b8f4e0ad74aa054ffd9181da8a91e5eaf631c28b6737204a1b51a0945edf"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the certified payload in /home/user/work/current and the chunk list; prior equals the certified payload's own revision; batch/authorSession unchanged; leaf-by-leaf walk (review/scripts/verify.py) found every difference outside revision listed in revision.changes with exact old/new, replay reproduces the file exactly, productGaps statuses unchanged; reason names the r2 scope and 'LC-D63 item (3)'; lean_check LEAN_OK and lane_check LANE_OK from the r2 view copy; broad pattern scans (review/scripts/scan*.py) of every non-timing field for item-3 false facts (clinical-text/non-PHI, Asset Registry reminder, approver, Free-plan stock, FAQ/policy) and cite lines were read with git show at d37089a71f (plans.ts products :344 Free and :398 Flow, warehouses :360 Free, :408 Flow, :456 KEY). Every chunk-listed row (approvals.1.product) is changed. This payload: approvals.1 (3d): approval records who approved and when, refused without a signed-in approver, documents.service.ts:491-498, 514-524 at d37089a71f (verified: guard DOCUMENT_APPROVER_IDENTITY_REQUIRED, approvedBy/approvedAt written)."
+}

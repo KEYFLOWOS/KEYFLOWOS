@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D18",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-9031.00-L035c1.json",
+  "sha256": "969dbb0a3d8ba206f20c088cfdc4a5a2366d8707606f6ad83ba2ce2f95979d1f"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-9031.00-L035r2.json",
+  "sha256": "8c7e12f12b64170b0b328487b6a31ad75bd037ce1538b08fc1d4219728df7b23"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the certified payload in /home/user/work/current and the chunk list; prior equals the certified payload's own revision; batch/authorSession unchanged; leaf-by-leaf walk (review/scripts/verify.py) found every difference outside revision listed in revision.changes with exact old/new, replay reproduces the file exactly, productGaps statuses unchanged; reason names the r2 scope and 'LC-D63 item (3)'; lean_check LEAN_OK and lane_check LANE_OK from the r2 view copy; broad pattern scans (review/scripts/scan*.py) of every non-timing field for item-3 false facts (clinical-text/non-PHI, Asset Registry reminder, approver, Free-plan stock, FAQ/policy) and cite lines were read with git show at d37089a71f (plans.ts products :344 Free and :398 Flow, warehouses :360 Free, :408 Flow, :456 KEY). Every chunk-listed row (productGaps.13.product) is changed. This payload: Row 13 (3a): FAQ entries do not reach the public page: page.tsx:1501-1504 reads storefrontConfig.faq.entries, faq-manager.tsx:45 writes faqEntries, merchandising-mode.tsx:514-516 holds FaqManager (all verified at d37089a71f); FAQ removed from the 'carries' list and the cite 514 dropped from it. Testimonials and SEO text untouched."
+}

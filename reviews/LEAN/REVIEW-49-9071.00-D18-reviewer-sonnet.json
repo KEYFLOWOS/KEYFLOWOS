@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D18",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9071.00-L059c2.json",
+  "sha256": "f918b17bbd487c94950fdf8356c1f2fa3736bf5d169b0ad192974c1059a807d9"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9071.00-L059c1.json",
+  "sha256": "87d39230c4e7987411fc15a67f482ba52bd02429493ce45ef8e96cf839af986e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "approvals.1 'the quote records the status, not who approved' left unchanged: arguable, concerns quote acceptance not document approval."
+ ],
+ "checked": "revision.of/ofSha256 match the certified payload in /home/user/work/current and the chunk list; prior equals the certified payload's own revision; batch/authorSession unchanged; leaf-by-leaf walk (review/scripts/verify.py) found every difference outside revision listed in revision.changes with exact old/new, replay reproduces the file exactly, productGaps statuses unchanged; reason names the r2 scope and 'LC-D63 item (3)'; lean_check LEAN_OK and lane_check LANE_OK from the r2 view copy; broad pattern scans (review/scripts/scan*.py) of every non-timing field for item-3 false facts (clinical-text/non-PHI, Asset Registry reminder, approver, Free-plan stock, FAQ/policy) and cite lines were read with git show at d37089a71f (plans.ts products :344 Free and :398 Flow, warehouses :360 Free, :408 Flow, :456 KEY). Every chunk-listed row (productGaps.3.product) is changed. This payload: Row 3 (3e): Free has one warehouse, stock counted in one location; plans.ts:358-360 verified. Asset Registry row 0 and ownedEventsNote say only that a temporal event is raised and listed; no reminder claim. approvals.1 'the quote records the status, not who approved' is about quote acceptance (Quote holds acceptedAt, no accepter), not document approval, so left unchanged (arguable, not an item-3 fact)."
+}

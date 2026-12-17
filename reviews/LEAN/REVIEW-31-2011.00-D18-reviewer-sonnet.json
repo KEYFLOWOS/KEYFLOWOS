@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D18",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2011.00-L080c1.json",
+  "sha256": "684cd112206ee8e83b60674bb88e3a282aa3758c8f585348e8c240eeb99cebef"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-2011.00-L080r2.json",
+  "sha256": "8c83fbcc62b41b8f1ffcbf9cddc3f790d21b96025e3ada44b3318e68b308cd0e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the certified payload in /home/user/work/current and the chunk list; prior equals the certified payload's own revision; batch/authorSession unchanged; leaf-by-leaf walk (review/scripts/verify.py) found every difference outside revision listed in revision.changes with exact old/new, replay reproduces the file exactly, productGaps statuses unchanged; reason names the r2 scope and 'LC-D63 item (3)'; lean_check LEAN_OK and lane_check LANE_OK from the r2 view copy; broad pattern scans (review/scripts/scan*.py) of every non-timing field for item-3 false facts (clinical-text/non-PHI, Asset Registry reminder, approver, Free-plan stock, FAQ/policy) and cite lines were read with git show at d37089a71f (plans.ts products :344 Free and :398 Flow, warehouses :360 Free, :408 Flow, :456 KEY). Every chunk-listed row (productGaps.13.product) is changed. This payload: Row 13 (3e): Free allows one, plans.ts:358-360 at d37089a71f, verified. Sweep rows 1 and 3 (3b) qualified. Asset Registry row 10 says entries due within 30 days are listed as upcoming expirations; no reminder claim."
+}
