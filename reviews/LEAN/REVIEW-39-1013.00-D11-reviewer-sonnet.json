@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D11",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-1013.00-L017c1.json",
+  "sha256": "da19e6fbd8a527eb627c05aa64c424126997fbc9ec3c6aa5c557e30449cab842"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-1013.00-L017.json",
+  "sha256": "ae187115d9fd44164b7411c8e6c772c82ddd3dbfae25ada85defadaaa0756881"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original LEAN-39-1013.00-L017.json sha256 ae187115d9fd matches the chunk list and revision.ofSha256; revision.prior is null because the certified original has no revision block. Own script (review/scripts/rv.py): leaf-by-leaf walk apart from revision: same key order, batch/authorSession unchanged, no productGaps status changed, every difference covered by revision.changes, old values equal the original, replaying the 2 changes over the original reproduces the new file exactly; rules all of form 'LC-D63 item (3) <letter>[ (sweep)]'; reason names item (3) and the scope file. Changed paths: physicalDutiesOutOfProductScope.3.note, productGaps.0.product. 1 sweep change(s) judged for truth. Listed chunk rows (physicalDutiesOutOfProductScope.3.note) all changed. Counts {'missing': 9, 'partial': 10} reproduce by script and equal the original (no status change). Cites read with git show at d37089a71f in /home/user/KEYFLOWOS: plans.ts products 344 (Flow 398, KEY 446), staff 343, bookings 342, warehouses Free 358-360 (warehouses: 1, comment on 1 primary location, multi-location FLOW/KEYFLOW), Flow 408, KEY 456, recurringInvoices 369; page.tsx faq 1501-1504 and policies 1529-1532 read storefrontConfig.faq.entries / policies.pages; marketplace.controller 124-130 PlanLimitGuard warehouses; documents.service approver 491-498, 514-524 (no item-(d) sentence in this payload). Own broad sweep over every string outside revision/timing (not who, who approved, approver, remind, expir, no warehouse, paid plan, plans.ts:357/405/453, warehouses 0, allows none/no, Free plan, FAQ, polic, booking page, /book, clinical text, stops, guard, PHI, Asset Registry, contact notes/custom fields/tags with clinical/health words): no item-3 false fact remains (a FAQ/policy reach /book, b clinical text in contact notes/tags/custom fields without the Non-PHI guard qualifier, c Asset Registry reminder, d approver, e Free plan no stock location, f status mismatch); no sentence in this payload says clinical text can be typed into a contact note, tag or custom field. lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}
