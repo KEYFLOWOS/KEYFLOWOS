@@ -953,6 +953,23 @@ export class CatalogService {
     return serializeService(service);
   }
 
+  /**
+   * ATLAS-E3 (LC-D57d E3): the staff credential codes every booking of a service needs (the
+   * booking credential gate reads them). The caller (StaffCredentialsService, under team:write)
+   * normalises and checks the codes; this is the Service write, kept inside the Catalog module.
+   */
+  async setServiceRequiredQualificationCodes(
+    businessId: string,
+    serviceId: string,
+    codes: string[],
+  ): Promise<{ id: string; requiredQualificationCodes: string[] }> {
+    return this.prisma.client.service.update({
+      where: { id: serviceId, businessId },
+      data: { requiredQualificationCodes: codes },
+      select: { id: true, requiredQualificationCodes: true },
+    });
+  }
+
   async deleteService(businessId: string, serviceId: string, tx?: TransactionClient) {
     const client = tx ?? this.prisma.client;
     const existing = await client.service.findFirst({

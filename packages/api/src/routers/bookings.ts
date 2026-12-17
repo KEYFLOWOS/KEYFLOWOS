@@ -94,9 +94,20 @@ export const bookingsRouter: AnyRouter = router({
       }
       const service = await ctx.db.service.findFirst({
         where: { id: input.serviceId, businessId: input.businessId, deletedAt: null },
-        select: { bufferMins: true },
+        select: { bufferMins: true, requiredQualificationCodes: true },
       });
       if (!service) throw new TRPCError({ code: 'NOT_FOUND', message: 'Service not found' });
+      // ATLAS-E3 (LC-D57d E3, OQ1 = A hard block): a service that requires staff credentials is
+      // booked only through the server's writers, which apply the credential gate
+      // (apps/server/src/modules/bookings/booking-credential-gate.ts). This package cannot import
+      // that gate (@keyflow/shared is not one of its dependencies), so it refuses rather than book
+      // ungated. A service with no required codes books here as before.
+      if ((service.requiredQualificationCodes ?? []).some((c) => c.trim().length > 0)) {
+        throw new TRPCError({
+          code: 'CONFLICT',
+          message: 'CREDENTIAL_REQUIRED: this service requires staff credentials; book it in the app.',
+        });
+      }
 
       const slot: SlotClaim = {
         businessId: input.businessId,

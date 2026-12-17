@@ -7,6 +7,7 @@ import {
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
+import { CatalogService } from '../catalog/catalog.service';
 import type {
   CreateStaffCredentialDto,
   SetServiceRequiredCredentialsDto,
@@ -94,7 +95,10 @@ function parseCalendarDate(field: string, value: string): Date {
 export class StaffCredentialsService {
   private readonly nonPhiBoundary = new NonPhiBoundaryService();
 
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(CatalogService) private readonly catalog: CatalogService,
+  ) {}
 
   async list(businessId: string, staffId: string): Promise<StaffCredentialView[]> {
     await this.assertStaffMember(businessId, staffId);
@@ -249,11 +253,8 @@ export class StaffCredentialsService {
         });
       }
     }
-    const updated = await this.prisma.client.service.update({
-      where: { id: service.id, businessId },
-      data: { requiredQualificationCodes: codes },
-      select: { id: true, requiredQualificationCodes: true },
-    });
+    // The Service write itself belongs to the Catalog module (catalog.boundary.spec.ts).
+    const updated = await this.catalog.setServiceRequiredQualificationCodes(businessId, service.id, codes);
     return { id: updated.id, requiredCredentialCodes: updated.requiredQualificationCodes };
   }
 

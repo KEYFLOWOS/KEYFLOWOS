@@ -142,7 +142,14 @@ function harness(opts: { mode?: 'NON_PHI_PRACTICE' | 'STANDARD'; staffExists?: b
       },
     },
   };
-  const service = new StaffCredentialsService(prisma as never);
+  const catalog = {
+    setServiceRequiredQualificationCodes: vi.fn(async (businessId: string, serviceId: string, codes: string[]) => {
+      expect(businessId).toBe(BIZ);
+      serviceUpdates.push({ requiredQualificationCodes: codes });
+      return { id: serviceId, requiredQualificationCodes: codes };
+    }),
+  };
+  const service = new StaffCredentialsService(prisma as never, catalog as never);
   return { service, prisma, created, serviceUpdates };
 }
 
