@@ -18,6 +18,7 @@ import {
   Brain,
   Terminal,
   Flame,
+  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { adminSignOut, canOpenOwnerConsole } from "@/lib/workspace";
@@ -29,6 +30,7 @@ const getServerAdminAccess = () => false;
 
 const navItems = [
   { label: "Overview", href: "/admin", icon: Home },
+  { label: "Cognition Centre", href: "/admin/cognition", icon: Sparkles },
   { label: "Users", href: "/admin/users", icon: Users },
   { label: "Businesses", href: "/admin/businesses", icon: Building2 },
   { label: "Analytics", href: "/admin/analytics", icon: Activity },
