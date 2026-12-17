@@ -2,7 +2,7 @@ packet_id: KF-ATLAS-E6-ARCHETYPE-PACKS
 source_main: a7173e78df4bc7f432794a13b848f70a90fb0c4b
 source_head: 10404e9b898e685c5d1e146c319e429be81a5649
 implementation_branch: impl/atlas-e6-archetype-packs
-pr_number: 700
+pr_number: 704
 state: RETURNED
 health: GREEN
 scope_changed: false
@@ -14,7 +14,7 @@ return_message_id: null
 previous_return_message_ids: []
 never_posted_return_message_ids: []
 summary: >-
-  Server slice of ATLAS-E6 with the PR 700 review fixes at source_head. Exact-head
+  Server slice of ATLAS-E6 with the PR 704 review fixes at source_head. Exact-head
   checks run on the PR head that carries this artifact commit and are PENDING.
 exact_head_proof:
   - gate: CI/CD Pipeline
@@ -36,4 +36,4 @@ proof_matrix:
   - obligation: local vitest, tsc and prisma generate
     evidence_scope: semantic_head
     result: NOT_RUN
-proof: CI on draft PR 700 at the artifact head; local tests could not run (no registry access).
+proof: CI on draft PR 704 at the artifact head; local tests could not run (no registry access).
