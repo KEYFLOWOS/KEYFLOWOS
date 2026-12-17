@@ -1445,9 +1445,10 @@
    "ruling": "D-394",
    "later_rows_read": [
     "D-397",
-    "D-399"
+    "D-399",
+    "D-412"
    ],
-   "note": "Never delivered and never to be: BUILD-MAP-001.md D-394 (owner, 2026-12-02, \"All recommended\") holds the sentence \"`S0-SEC-LANE-DEPLOY` is moot.\" (OQ-S0-SEC-LANE-MOOT; RND-STATUS-ID-ALIAS P2.2). The later rows that cite D-394 were read and neither undoes it: D-397 (Med Domain readiness plan, under the mandate of D-396 and D-394) and D-399 (4) (Sentry DSN only after Sentry is on the D-394 processor list); neither names this packet."
+   "note": "Never delivered and never to be: BUILD-MAP-001.md D-394 (owner, 2026-12-02, \"All recommended\") holds the sentence \"`S0-SEC-LANE-DEPLOY` is moot.\" (OQ-S0-SEC-LANE-MOOT; RND-STATUS-ID-ALIAS P2.2). The later rows that cite D-394 were read and none undoes it: D-397 (Med Domain readiness plan, under the mandate of D-396 and D-394), D-399 (4) (Sentry DSN only after Sentry is on the D-394 processor list), and D-412 (OQ-ARCH-3K-WAIVER for FU-ARCH-MAP-REFRESH only); none names this packet."
   },
   {
    "id": "NAV-B-HIDE-2",
