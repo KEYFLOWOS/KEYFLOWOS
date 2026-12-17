@@ -182,6 +182,10 @@ export class WorkspaceCapabilityStoreService {
     state: WorkspaceCapabilityState;
   }> {
     return this.inComplianceTransaction(tx, async (db) => {
+      // Lock first (PR 700 review): the mode is resolved and the payload checked
+      // under the row lock, so a pack activation that raises the business to
+      // NON_PHI_PRACTICE cannot commit between the check and this write.
+      const locked = await lockBusinessComplianceData(db, businessId);
       const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(db, businessId);
       if (complianceMode === 'NON_PHI_PRACTICE') {
         this.nonPhiBoundary.assertPayloadAllowed(patch, complianceMode, {
@@ -190,7 +194,6 @@ export class WorkspaceCapabilityStoreService {
         });
       }
 
-      const locked = await lockBusinessComplianceData(db, businessId);
       const prevMeta = locked?.complianceData ?? {};
       const current = this.normalizeState(prevMeta.capabilityState);
       const nextState: WorkspaceCapabilityState = {

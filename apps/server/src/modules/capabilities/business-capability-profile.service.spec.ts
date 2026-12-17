@@ -31,6 +31,7 @@ import {
   CAPABILITY_PROFILE_CHANGED_EVENT,
 } from './business-capability-profile.service';
 import { CapabilityGuard, RequireCapability } from './capability.guard';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 
 const BUSINESS_ID = 'biz_1';
 const BUSINESS_NAME = 'Harbour Practice';
@@ -114,7 +115,7 @@ async function codeOf(p: Promise<unknown>): Promise<string | undefined> {
 
 function makeService(db: ReturnType<typeof makeDb>) {
   const events = { emit: vi.fn() };
-  const service = new BusinessCapabilityProfileService(db.prisma as never, events as never);
+  const service = new BusinessCapabilityProfileService(db.prisma as never, new NonPhiBoundaryService(), events as never);
   return { service, events };
 }
 
@@ -307,6 +308,46 @@ describe('ATLAS-E6 T2/T9: pack activation (AC3, AC4, AC15)', () => {
     expect(db.state.business!.complianceData.complianceMode).toBe('STANDARD');
     expect(db.state.business!.complianceData.modeChangedBy).toBe(OWNER.id);
     expect(events.emit.mock.calls[0][1]).toMatchObject({ modeFrom: 'NON_PHI_PRACTICE', modeTo: 'STANDARD' });
+  });
+
+  it('AC4 (PR 700 review): Business.archetype CLINIC with no pack reads as NON_PHI_PRACTICE through the resolver; a STANDARD pack needs the business name', async () => {
+    const db = makeDb({ archetype: 'CLINIC' });
+    const { service, events } = makeService(db);
+    const salon = { packId: 'salon_studio', expectedPackVersion: INDUSTRY_ARCHETYPE_PACKS.salon_studio.packVersion };
+
+    expect(await codeOf(service.activatePack(BUSINESS_ID, OWNER, salon))).toBe('MODE_CHANGE_CONFIRMATION_REQUIRED');
+    expect(db.prisma.client.business.update).not.toHaveBeenCalled();
+    expect(db.state.business!.archetype).toBe('CLINIC');
+    expect(db.state.business!.complianceData).toEqual({});
+    expect(db.state.events).toHaveLength(0);
+    expect(events.emit).not.toHaveBeenCalled();
+    // The resolver reads on the transaction after the row lock: the lock's own read and the resolver's both follow it.
+    const lockAt = db.prisma.client.$queryRaw.mock.invocationCallOrder[0];
+    expect(lockAt).toBeDefined();
+    expect(db.prisma.client.business.findUnique.mock.invocationCallOrder.filter((o) => o > lockAt).length).toBeGreaterThanOrEqual(2);
+
+    const preview = await service.preview(BUSINESS_ID, OWNER, { packId: 'salon_studio' });
+    expect(preview.modeChangeNeedsConfirmation).toBe(true);
+    expect(preview.diff.modeFrom).toBe('NON_PHI_PRACTICE');
+
+    const ok = await service.activatePack(BUSINESS_ID, OWNER, { ...salon, confirmText: BUSINESS_NAME });
+    expect(ok.complianceMode).toBe('STANDARD');
+    expect(ok.diff.modeFrom).toBe('NON_PHI_PRACTICE');
+    expect(db.state.business!.complianceData.modeChangedBy).toBe(OWNER.id);
+    expect(db.state.events[0].before).toMatchObject({ complianceMode: 'NON_PHI_PRACTICE' });
+    expect(events.emit.mock.calls[0][1]).toMatchObject({ modeFrom: 'NON_PHI_PRACTICE', modeTo: 'STANDARD' });
+  });
+
+  it('AC4: a NON_PHI pack over a CLINIC archetype needs no confirmation (the boundary is not lowered)', async () => {
+    const db = makeDb({ archetype: 'clinic' });
+    const { service } = makeService(db);
+    const res = await service.activatePack(BUSINESS_ID, OWNER, {
+      packId: 'clinic_operations_non_phi',
+      expectedPackVersion: INDUSTRY_ARCHETYPE_PACKS.clinic_operations_non_phi.packVersion,
+    });
+    expect(res.complianceMode).toBe('NON_PHI_PRACTICE');
+    expect(res.diff.modeFrom).toBe('NON_PHI_PRACTICE');
+    expect(db.state.business!.complianceData.modeChangedAt).toBeUndefined();
   });
 
   it('a NON_PHI pack over a STANDARD one needs no confirmation (raising the boundary)', async () => {

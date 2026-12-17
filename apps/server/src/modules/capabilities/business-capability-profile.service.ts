@@ -32,6 +32,7 @@ import {
 } from '@keyflow/shared';
 import { isBusinessOwnerMember, type OwnerActor } from '../../core/auth/business-owner';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { asComplianceBag, lockBusinessComplianceData } from '../../core/prisma/compliance-data';
 
 /** The event every engine subscribes to for its own seeding (E2 seedFromPack, E3 checklist, E4 seeds). */
@@ -111,6 +112,14 @@ function historySnapshot(profile: CapabilityProfile): Prisma.InputJsonValue {
  * false (engine off); the non-PHI mode resolver keeps failing closed to
  * NON_PHI_PRACTICE on its own (non-phi-boundary.service.ts).
  *
+ * Mode-change rule (PR 700 review): whether a pack change leaves non-PHI mode
+ * is decided from the business's effective mode as the fail-closed resolver
+ * (NonPhiBoundaryService.resolveBusinessComplianceMode) reads it, not from the
+ * mode stored in the profile snapshot. The two differ for a business whose
+ * archetype alone makes it NON_PHI_PRACTICE (e.g. 'CLINIC'), and for a resolver
+ * failure (which reads as NON_PHI_PRACTICE). E1's resolver is not on main yet;
+ * this uses the resolver on main (core/capabilities/non-phi-boundary.service.ts).
+ *
  * Writes (pack activation, owner adjustments) take the business row lock
  * (lockBusinessComplianceData), write the history row in the same transaction
  * (so a failed history insert rolls the snapshot back), and emit
@@ -125,6 +134,7 @@ export class BusinessCapabilityProfileService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(NonPhiBoundaryService) private readonly nonPhiBoundary: NonPhiBoundaryService,
     @Inject(EventEmitter2) @Optional() private readonly events: EventEmitter2 | null = null,
   ) {}
 
@@ -282,7 +292,9 @@ export class BusinessCapabilityProfileService {
       extra.push({ ...(a as CapabilityAdjustment), packId: pack.packId, byUserId: '', at: '' });
     }
     const proposed = resolveCapabilityProfile(pack, [...kept, ...extra]);
-    const diff = diffProfiles(current, proposed);
+    // The effective mode from the fail-closed resolver, not the stored snapshot's mode.
+    const modeBefore = await this.nonPhiBoundary.resolveBusinessComplianceMode(this.prisma.client, businessId);
+    const diff = diffProfiles({ ...current, complianceMode: modeBefore }, proposed);
     const rowsTurningOff: Array<{ capabilityId: ReusableCapabilityId; part?: string; rows: number }> = [];
     for (const id of diff.turnedOff) rowsTurningOff.push({ capabilityId: id, rows: await this.countRows(businessId, id) });
     for (const change of diff.partsChanged) {
@@ -334,7 +346,11 @@ export class BusinessCapabilityProfileService {
       const locked = await lockBusinessComplianceData(tx, businessId);
       if (!locked) throw new NotFoundException('Business not found');
       const bag = locked.complianceData;
-      const before = readStoredCapabilityProfile(bag, locked.archetype);
+      // The mode the business is in now, from the fail-closed resolver on the same
+      // transaction after the lock (not the snapshot's stored mode): an archetype
+      // such as 'CLINIC' or a failed read counts as NON_PHI_PRACTICE.
+      const modeBefore = await this.nonPhiBoundary.resolveBusinessComplianceMode(tx, businessId);
+      const before: CapabilityProfile = { ...readStoredCapabilityProfile(bag, locked.archetype), complianceMode: modeBefore };
       const kept = adjustmentsKeptOnActivation(readStoredAdjustments(bag), pack.packId);
       const after = resolveCapabilityProfile(pack, kept);
       const lowersBoundary = before.complianceMode === 'NON_PHI_PRACTICE' && after.complianceMode === 'STANDARD';
