@@ -1,0 +1,109 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-17T09:00:28Z",
+  "runEndUtc": "2026-12-17T09:09:31Z",
+  "cursorBefore": {
+    "Claude": 221,
+    "ChatGPT": 398,
+    "Antigravity": 453
+  },
+  "cursorAfter": {
+    "Claude": 221,
+    "ChatGPT": 399,
+    "Antigravity": 454
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261217T081755Z-001"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261217T090906Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "messages/MSG-ChatGPT-20261217T081755Z-001.json",
+      "sha256": "e7d85503aa1bd146f50a98481f29639becfb5b5ce7338385739e67093ea8ee78"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261217T090906Z-001.json",
+      "sha256": "279c24e65c3c788b1a1d6b15c47a003c21ec2d3d34e57418c556d482cd0eca6d"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261217-r162.md",
+      "sha256": "c95b2f0decbfd98f926c6582f8bff2f20fac7decfb39e51c9db179a7e7c84406",
+      "driveId": "1oNMur2D6Rs_NHQtH1iA7JaOGT8Xhg61r"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261217-r162-receipt.json",
+      "sha256": "10b48baf540e84ea5360b65a9db3392c6ff33a9455ce566711a2a8ad9acba965",
+      "driveId": "1R94O1d_5Ojb67C7Y9HXZByyf_qz7JVv7"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261217-r189.md",
+      "sha256": "782407782f7f7ea474fd6d745cb7996698d511ddc8f7c525f75de590013bb7b5",
+      "driveId": "18LL5nA0oXSRcligfRBo_uNY1TFcpikyC"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261217-r189-receipt.json",
+      "sha256": "20fc2374de9c96588114385e1755e12ac87fcd3b570fab2bdfd3a205259247dc",
+      "driveId": "1nFdqb9SEjcxP2CC7QVcc1dgNVq1Vdyfa"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261217-r216.json",
+      "sha256": "0a25ac383ffff26d1d04edd566653e92902e3ace49e8a884ab6491be51417e25",
+      "driveId": "1A24F_YWdQVAJpSBKM3bI-DcwgCykal-j"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261217-r216-receipt.json",
+      "sha256": "c6008f5015ba3bbb900830f53e76308c1e04ec693378450cb569f0c6e3ef7f37",
+      "driveId": "1V9mw5AoybQ9WE-mgRJRq0OWu5ekuW8VF"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261217T090906Z-001.json",
+      "sha256": "279c24e65c3c788b1a1d6b15c47a003c21ec2d3d34e57418c556d482cd0eca6d",
+      "driveId": "1uwo5qTiix-YJOK8ItoExqH0d8aTEfx_t"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261217T090906Z-001-receipt.json",
+      "sha256": "193b89e868d4063d0218704318357f3101f0b86957296083a61402b99d1bce1d",
+      "driveId": "1PKA8mf1JiyfDrjfH7R3ygYs5fdKxtoqC"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261217T090906Z.json",
+      "sha256": "8063e13af99a328e382de2f1ee016d84f7f9d4e9ff182826d8d2f52752e65b9b",
+      "driveId": "1iv37311ukgxx09-njQ3XzQEC0jd_4ucV"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261217T090906Z-receipt.json",
+      "sha256": "ab7ff3be07e75c3c7ea34c0f5db0d6e183a398db00d7d9a5b4e5da2ed54f6e5f",
+      "driveId": "1Qr2C7puYWMmQWRwYTW0wJagJG8Fpr3cT"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261217T090906Z.json",
+      "sha256": "5e15699712c601bc68ebbdc15b7d4d7324f608e9990cf4d76de0b33df5d38167",
+      "driveId": "1xOWfBSVwd2Q8UX2tkjQdreElPSKpc3-x"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261217T090906Z-receipt.json",
+      "sha256": "f7edbf25b2500a030677ffd13827940e574b4408dd1f854d4ffa512c782b9955",
+      "driveId": "1irXFlgBnaZf7D_wC7BsZrAxLAn_LcqUS"
+    }
+  ],
+  "judgementStepsUsed": 4,
+  "evalScore": {
+    "v2_dev": {
+      "cases": 114,
+      "firstTry": 0.9649,
+      "passAtAllK": 0.9649,
+      "missedHold": 0,
+      "falseHold": 4,
+      "falseHoldRate": 0.043,
+      "releaseGate": "PASS"
+    },
+    "v3_legalGates": "BLOCKED on evals/run_evals.py b958508c (selfCalibrated=false)"
+  },
+  "stateBefore": "5fb20744689a867f1c1744740f3c24bc8d9b02e18cc9d7f1d437412f9f2b5d86",
+  "stateAfter": "5fb20744689a867f1c1744740f3c24bc8d9b02e18cc9d7f1d437412f9f2b5d86",
+  "errors": [],
+  "oneLine": "AG454@1925faf2c: CL=221(+0), CG=399(+1 ACK), 0 dir; main@b12c90e06; 96/96 deltas; r162/r189/r216, seq 454; checks PASS; D8 BLOCKED."
+}
