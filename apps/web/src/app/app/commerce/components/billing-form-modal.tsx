@@ -101,6 +101,8 @@ interface BillingFormModalProps {
   originRoute?: string | null;
   onReturn?: () => void;
   businessId?: string | null;
+  /** D-412 (FU-TIER-LOOKUP-FAIL-STALE-PRICE): shown when client tier price lookup fell back to catalog price. */
+  priceLookupWarning?: string | null;
 }
 
 const THEME = {
@@ -150,6 +152,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
   isEditing,
   saving,
   formError,
+  priceLookupWarning = null,
   contacts,
   products,
   services,
@@ -513,6 +516,11 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                   >
                     {formError}
                   </motion.div>
+                )}
+                {priceLookupWarning && (
+                  <p role="status" className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2 text-xs text-amber-200 mb-3">
+                    {priceLookupWarning}
+                  </p>
                 )}
 
                 {!isEditing && (

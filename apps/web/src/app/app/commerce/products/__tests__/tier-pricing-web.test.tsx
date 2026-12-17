@@ -261,6 +261,33 @@ describe("TOF-TIER-PRICING-WEB: New invoice prefills the client's tier price", (
     expect(invoiceLine(0).price.value).toBe("95");
     expect(invoiceLine(1).price.value).toBe("82.50");
   });
+
+  it("D-412 (FU-TIER-LOOKUP-FAIL-STALE-PRICE): falls back to catalog price and shows a warning when the client price lookup fails", async () => {
+    installServer();
+    const baseFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url);
+      if (url.pathname === PRICE_PATH && url.searchParams.get("contactId") === "ct_retail") {
+        return new Response(JSON.stringify({ message: "Transient pricing lookup outage" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return baseFetch(input, init);
+    });
+
+    render(<NewInvoicePage />);
+    await screen.findByPlaceholderText("Item description");
+
+    chooseClient("ct_wholesale");
+    fireEvent.change(invoiceLine(0).product, { target: { value: "prod_widget" } });
+    await waitFor(() => expect(invoiceLine(0).price.value).toBe("80"));
+
+    // Switching to another client whose price lookup fails must fall back to the catalog price (100), not keep 80.
+    chooseClient("ct_retail");
+    await waitFor(() => expect(invoiceLine(0).price.value).toBe("100"));
+    expect(await screen.findByRole("status")).toHaveTextContent(/client price could not be read; using catalog price/i);
+  });
 });
 
 describe("TOF-TIER-PRICING-WEB: the Sales composer prefills the client's tier price", () => {

@@ -525,8 +525,8 @@ test('SRD-05d (F1): the real build map: D-394 rules S0-SEC-LANE-DEPLOY moot, D-1
   const real = fs.readFileSync(path.join(root, lib.BUILD_MAP_PATH), 'utf8');
   const rulings = lib.sectionGRulings(real);
   const check = (ruling, extra = {}) => lib.mootRulingError({ id: 'S0-SEC-LANE-DEPLOY', verdict: 'MOOT', ruling, ...extra }, rulings);
-  // D-397 and D-399 cite D-394 later: the check must list them, and then it passes.
-  assert.equal(check('D-394', { later_rows_read: ['D-397', 'D-399'] }), null);
+  // D-397, D-399 and D-412 cite D-394 later: the check must list them, and then it passes.
+  assert.equal(check('D-394', { later_rows_read: ['D-397', 'D-399', 'D-412'] }), null);
   assert.match(String(check('D-394')), /D-397.*D-399|later_rows_read/);
   assert.match(String(check('D-172', { later_rows_read: [] })), /moot|later_rows_read/);
   // Only D-394 holds a sentence that rules any plan packet moot.
