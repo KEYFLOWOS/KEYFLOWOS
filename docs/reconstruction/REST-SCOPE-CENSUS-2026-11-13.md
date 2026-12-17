@@ -1840,6 +1840,13 @@ Every other route is applied (above).
 | `KeyCortexGoalsController.executePlan` | POST | `//api/v1/cortex/plans/:planId/execute` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
 | `KeyCortexGoalsController.updateTriggerRule` | PATCH | `//api/v1/cortex/triggers/:id` | applied | ai:write (SWP-CENSUS-KEY-B, Ruling B2) |
 
+### KeyGenesisCognitionController (`key-cortex/self-model/key-genesis-cognition.controller.ts`)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `KeyGenesisCognitionController.discover` | POST | `/api/cognition/self-model/discover` | exempt-guard | guard:AdminGuard (platform super-admin self-model discovery, D-291) |
+| `KeyGenesisCognitionController.promote` | POST | `/api/cognition/self-model/proposals/:proposalId/promote` | exempt-guard | guard:AdminGuard (platform super-admin fail-closed self-model proposal promotion, D-291 / GEN-INV-02) |
+
 ### KeyCortexController (`key-cortex/key-cortex.controller.ts`)
 
 | route | verb | path | disposition | reason |

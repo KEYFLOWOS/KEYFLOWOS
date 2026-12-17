@@ -243,6 +243,10 @@ export const CRON_OCCURRENCE_CENSUS: Record<string, CronOccurrenceCensusEntry> =
     mode: 'CLAIMED',
     job: 'key-cortex-memory-consolidation',
   },
+  'src/modules/key-cortex/self-model/key-genesis-sustained-loop.service.ts#scheduledSustainedTick': {
+    mode: 'CLAIMED',
+    job: 'key-genesis-sustained-self-model',
+  },
   'src/modules/risc/risc-retention.service.ts#scheduledPurgeExpiredEvents': {
     mode: 'IDEMPOTENT',
     reason: 'Single riscEvent.deleteMany older than retention cutoff; re-running deletes 0 rows.',
