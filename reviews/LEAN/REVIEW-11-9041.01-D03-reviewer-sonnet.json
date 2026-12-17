@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9041.01-L222c1.json",
+  "sha256": "0744ae7c83b14d2c1f7e0b0e44c41b75a0888de165f20329b2de14f78158c4f0"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9041.01-L222r2.json",
+  "sha256": "fd497f6e52b93b2d03c7e995ccb3a90def2e85e9c12f655518bcd095dced8efb"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-11-9041.01-L222r2.json sha256 fd497f6e52b9 equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 7 revision.changes paths (productGaps.5.product, productGaps.9.product, productGaps.11.product, productGaps.12.product, productGaps.16.product, scopeStatement, roleAccess.5.why), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (scopeStatement, roleAccess.5.why); productGaps statuses identical to the original ({'missing': 18}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item e. Facts re-read with git show at KEYFLOWOS d37089a71f: plans.ts:358-360 Free warehouses: 1 (comment: multi-location gated to FLOW/KEYFLOW), :408 Flow 3, :456 KEYFLOW -1. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-11-9041.01-L222c1.json; LANE_OK."
+}

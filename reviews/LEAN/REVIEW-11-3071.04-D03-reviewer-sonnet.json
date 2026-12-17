@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3071.04-L203c2.json",
+  "sha256": "3311908cc8a0a64d2f90b551621dbc8859a467da3aafd13fe827565e4350c6e9"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3071.04-L203c1.json",
+  "sha256": "2ebe7188e37db6e86b2700d9a19a62e041182c5a0adf71b57c2d70b252d69efd"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-11-3071.04-L203c1.json sha256 2ebe7188e37d equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 9 revision.changes paths (scopeStatement, productGaps.1.product, productGaps.16.product, toolsNote, records.0.name, records.0.basis, productGapsNote, productGaps.0.product, productGaps.21.product), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (scopeStatement, toolsNote, records.0.name, records.0.basis, productGapsNote, productGaps.0.product, productGaps.21.product); productGaps statuses identical to the original ({'missing': 25, 'partial': 5}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item c, e. Facts re-read with git show at KEYFLOWOS d37089a71f: asset.expiring_soon emitted at business-assets.service.ts:71-80, read only in temporal-flow.service.ts:952,1137 (/app/temporal-flow, defer-v1plus at v1-modules.ts:850-857), Upcoming expirations list at asset-registry-panel.tsx:220-237 from summarizeForGenome (service 153-166); plans.ts:358-360 Free warehouses: 1 (comment: multi-location gated to FLOW/KEYFLOW), :408 Flow 3, :456 KEYFLOW -1. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-11-3071.04-L203c2.json; LANE_OK."
+}

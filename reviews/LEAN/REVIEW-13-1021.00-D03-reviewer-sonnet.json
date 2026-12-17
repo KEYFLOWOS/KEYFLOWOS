@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1021.00-L040c2.json",
+  "sha256": "80e1bbbbad1d965890b8c649c4731e4eeb5c3c10035e357c00fa02b40e9fd275"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1021.00-L040c1.json",
+  "sha256": "9ca86f3c437e0fbf117daeea4524db9582fd6cbace4f628b01c64e19484ace37"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-13-1021.00-L040c1.json sha256 9ca86f3c437e equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 2 revision.changes paths (productGaps.0.product, productGaps.4.product), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (productGaps.4.product); productGaps statuses identical to the original ({'partial': 6, 'missing': 3}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item e. Facts re-read with git show at KEYFLOWOS d37089a71f: plans.ts:358-360 Free warehouses: 1 (comment: multi-location gated to FLOW/KEYFLOW), :408 Flow 3, :456 KEYFLOW -1. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-13-1021.00-L040c2.json; LANE_OK."
+}

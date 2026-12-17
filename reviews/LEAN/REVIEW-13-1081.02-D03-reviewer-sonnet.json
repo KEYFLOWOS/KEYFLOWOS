@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1081.02-L191c2.json",
+  "sha256": "21de82914ca2f1d50ed59a6fce15e019d5cf31e76e4a173d204f957fbb997e11"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1081.02-L191c1.json",
+  "sha256": "6f4b0c6b2affa6d2e2abcc9f02944c1b818ef7bd96da47582890b0cc4a27daeb"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-13-1081.02-L191c1.json sha256 6f4b0c6b2aff equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 11 revision.changes paths (scopeStatement, productGaps.0.product, productGaps.1.product, productGaps.3.product, productGaps.8.product, productGaps.12.product, productGaps.18.product, toolsNote, records.0.name, records.0.basis, productGapsNote), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (toolsNote, records.0.name, records.0.basis, productGapsNote); productGaps statuses identical to the original ({'partial': 10, 'missing': 21}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item e. Facts re-read with git show at KEYFLOWOS d37089a71f: plans.ts:358-360 Free warehouses: 1 (comment: multi-location gated to FLOW/KEYFLOW), :408 Flow 3, :456 KEYFLOW -1. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-13-1081.02-L191c2.json; LANE_OK."
+}

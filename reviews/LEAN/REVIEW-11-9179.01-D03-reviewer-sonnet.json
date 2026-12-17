@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9179.01-L187c2.json",
+  "sha256": "ef3f7b41fbdc9d23477cfc47b5a52b03b7aad34718ca037ddb06a608eeaec974"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9179.01-L187c1.json",
+  "sha256": "c5c6552f91ad19ebb3918bd02aeb982263a5caecfee27fad3ea45a0511914c59"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-11-9179.01-L187c1.json sha256 c5c6552f91ad equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 4 revision.changes paths (productGaps.8.product, approvals.2.product, productGaps.3.product, productGaps.7.product), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (productGaps.3.product, productGaps.7.product); productGaps statuses identical to the original ({'partial': 10, 'missing': 14}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item c, d. Facts re-read with git show at KEYFLOWOS d37089a71f: asset.expiring_soon emitted at business-assets.service.ts:71-80, read only in temporal-flow.service.ts:952,1137 (/app/temporal-flow, defer-v1plus at v1-modules.ts:850-857), Upcoming expirations list at asset-registry-panel.tsx:220-237 from summarizeForGenome (service 153-166); documents.service.ts:493-497 refuses approval without an identified actor, 514-524 stores approvedBy and approvedAt, 528-537 logs the actor. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-11-9179.01-L187c2.json; LANE_OK."
+}

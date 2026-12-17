@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.04-L172c2.json",
+  "sha256": "324ea60a86b84903d74b1873a48670ff890b6e1518c38e1aa5e96f2de50833eb"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1041.04-L172c1.json",
+  "sha256": "58a66028879f41887d742a24ea5ce240ba735efb00595ff90531f8af5a4458c3"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-13-1041.04-L172c1.json sha256 58a66028879f equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 2 revision.changes paths (productGaps.0.product, approvals.1.product), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (none); productGaps statuses identical to the original ({'partial': 1, 'missing': 12}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item d. Facts re-read with git show at KEYFLOWOS d37089a71f: documents.service.ts:493-497 refuses approval without an identified actor, 514-524 stores approvedBy and approvedAt, 528-537 logs the actor. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-13-1041.04-L172c2.json; LANE_OK."
+}

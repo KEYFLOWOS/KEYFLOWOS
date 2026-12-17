@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9121.01-L068c2.json",
+  "sha256": "ee2ff4a3892aaf26205943f15c550cb0bfa40a9f8723a0bf3f46253fd0055bb2"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9121.01-L068c1.json",
+  "sha256": "5ba4804b54f108faa21f8e87f2d42e8fc7ab9a3eb13b6f7d588d4af6fa0d28bb"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-11-9121.01-L068c1.json sha256 5ba4804b54f1 equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 5 revision.changes paths (scopeStatement, productGaps.0.product, productGaps.1.product, productGaps.4.product, productGaps.13.product), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (productGaps.1.product, productGaps.4.product, productGaps.13.product); productGaps statuses identical to the original ({'partial': 11, 'missing': 8}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item b, e. Facts re-read with git show at KEYFLOWOS d37089a71f: non-PHI guard: crm-timeline.service.ts:573-580 (notes), crm.service.ts:863-876 and 1308-1321 (tags, custom fields, sourceDetail), non-phi-guard.ts:208-210 allows all unless NON_PHI_PRACTICE, non-phi-boundary.service.ts:37-102 resolves mode from complianceData/archetype, no guard call in the bookings module; plans.ts:358-360 Free warehouses: 1 (comment: multi-location gated to FLOW/KEYFLOW), :408 Flow 3, :456 KEYFLOW -1. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-11-9121.01-L068c2.json; LANE_OK."
+}

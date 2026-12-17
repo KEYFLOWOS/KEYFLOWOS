@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.03-L193c2.json",
+  "sha256": "c395e941518e522458bb2008b2135c010d1cf52737bf9d8aee94964e1b634d9e"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1041.03-L193c1.json",
+  "sha256": "a7e3625cf50685c4614b2282509a44a4c90bb3e60c01b1cf234c72ae63f6a094"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "approvals.1.product cites documents.service.ts:487-491 (older pin) next to 493-497, 514-524 at d37089a71f; the pending-review refusal is 502-507 at d37089a71f. Not an item-3 fact."
+ ],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-13-1041.03-L193c1.json sha256 a7e3625cf506 equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 8 revision.changes paths (productGaps.1.product, productGaps.6.product, productGaps.8.product, productGaps.11.product, productGaps.14.product, productGaps.15.product, approvals.1.product, journey.1.decision.branches.0), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (journey.1.decision.branches.0); productGaps statuses identical to the original ({'missing': 13, 'partial': 5}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item d. Facts re-read with git show at KEYFLOWOS d37089a71f: documents.service.ts:493-497 refuses approval without an identified actor, 514-524 stores approvedBy and approvedAt, 528-537 logs the actor. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (recheck after the corrector's fix: 9199.02 productGaps.7 now says approval stores approver and time and the change log and resolved review name the signed-in member, resolvedBy 'user' ignored, verified at documents.service.ts:493-497, 514-537, 618-646; 13-1041.03 journey.1 now says who approved and when, cited 493-497, 514-524; both sweep-tagged) (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-13-1041.03-L193c2.json; LANE_OK."
+}

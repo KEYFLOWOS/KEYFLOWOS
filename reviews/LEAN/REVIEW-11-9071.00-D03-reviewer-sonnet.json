@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9071.00-L019c1.json",
+  "sha256": "6f0106dcd79a96309bda9a04a9bec5e366b7e2679f58ea01d0e15a4b7b579d61"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9071.00-L019.json",
+  "sha256": "fa44377a249420603ea42a5be84ae41d904e8327ef58382904f9b3a33852800d"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "roleAccess.5.why reads 'the booking page and the policy pages (site.controller.ts:116), which do not reach the public booking page': the relative clause attaches ambiguously to both nouns. Meaning is recoverable from the FU tag; suggest 'the policy pages ..., which do not reach' wording."
+ ],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-11-9071.00-L019.json sha256 fa44377a2494 equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 4 revision.changes paths (derivedFrom, physicalDutiesOutOfProductScope.0.note, productGaps.9.product, roleAccess.5.why), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (none); productGaps statuses identical to the original ({'partial': 11, 'missing': 5}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item a. Facts re-read with git show at KEYFLOWOS d37089a71f: FAQ/policy pages: book page.tsx reads storefrontConfig.faq.entries (1501-1504) and policies.pages (1529-1532) while faq-manager.tsx:45 saves faqEntries and policy-editor.tsx:203 saves policies by type. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-11-9071.00-L019c1.json; LANE_OK."
+}

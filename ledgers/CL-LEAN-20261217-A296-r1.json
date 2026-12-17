@@ -1,0 +1,903 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261217-A296-r1",
+ "ledgerSequence": "A296",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-D03",
+ "timestampUtc": "2026-12-17T20:45:06Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), the consistency pass of the certified corpus; scope/CL-CORRECTION-D63-CONSISTENCY-r1.json; authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "D03",
+ "exactIdCount": 20,
+ "exactIdList": [
+  "11-3071.00",
+  "11-3071.04",
+  "11-9013.00",
+  "11-9031.00",
+  "11-9041.01",
+  "11-9071.00",
+  "11-9121.01",
+  "11-9131.00",
+  "11-9161.00",
+  "11-9179.01",
+  "11-9179.02",
+  "11-9199.02",
+  "13-1021.00",
+  "13-1041.03",
+  "13-1041.04",
+  "13-1041.06",
+  "13-1074.00",
+  "13-1081.00",
+  "13-1081.01",
+  "13-1081.02"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "11-3071.00",
+   "title": "Transportation, Storage, and Distribution Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-11-3071.00-L041c1.json",
+    "sha256": "51b761b69046c065f4e386b5df8381175ea47af8d4e53f9882cb4d42a484ed20",
+    "bytes": 41625,
+    "driveFileId": "1-pUhoPKlJDN4p5b0SpGc36kDMOrxYOUW",
+    "receiptFile": "LEAN-11-3071.00-L041c1-receipt.json",
+    "receiptSha256": "305590e5efef7ed3a4c7ac4d962002d5f0001a8e7bfbf9da7011428f2b2ef99b",
+    "receiptDriveFileId": "1Qe4CujjI7bHQqwZbs13NZ8kS4OyFRew2"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-3071.00-D03-reviewer-sonnet.json",
+    "sha256": "bbbf241f3337e8c290e2e5265a1f81195d63165dd7cd1ba133175c620419c5c9",
+    "branchPath": "reviews/LEAN/REVIEW-11-3071.00-D03-reviewer-sonnet.json",
+    "driveFileId": "17ZYhYsKJOFf8yeGUyqfkdV9nix4WBvKM",
+    "receiptSha256": "aacfed26af8402723027c693c142fb12d62db39452e7e8d4c1823c0d3838393e",
+    "receiptDriveFileId": "16BmC325URbFKnKY1d37IKzNKxDXisdjF",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261212-A056-r1.json",
+    "payloadSha256": "c9f121356247c9ea80ea035d7b594e3d89459963c1bcddac65a40415b424a9ba",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-3071.00-L041.json (sha256 c9f121356247c9ea80ea035d7b594e3d89459963c1bcddac65a40415b424a9ba, certified by CL-LEAN-20261212-A056-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L041 and batch 'L041' and carries revision r 'c1' with of and ofSha256 naming the certified payload and 1 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 1 (1 named in the scope, 0 by the sweep rule): productGaps[0].product ((3) e). Counts after: covered 0, partial 11, missing 2 (13 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-3071.00-L041c1.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-3071.04",
+   "title": "Supply Chain Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-11-3071.04-L203c2.json",
+    "sha256": "3311908cc8a0a64d2f90b551621dbc8859a467da3aafd13fe827565e4350c6e9",
+    "bytes": 143885,
+    "driveFileId": "1L22AfZnTBX84NXmbPEPLc9wihSp14tHg",
+    "receiptFile": "LEAN-11-3071.04-L203c2-receipt.json",
+    "receiptSha256": "267df0715fc0a551ae27601e5f3589bfe9d77ae8b122f88c6764ff2362152e81",
+    "receiptDriveFileId": "1E_zZKApTXWd9K-RcmdGmNEKUGO7g49ww"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-3071.04-D03-reviewer-sonnet.json",
+    "sha256": "6a45a00c591ddfa63f5fa33c88cac0fbdd5c01bddb602511135ac43df4c957a9",
+    "branchPath": "reviews/LEAN/REVIEW-11-3071.04-D03-reviewer-sonnet.json",
+    "driveFileId": "1f3qcaVouzkrKzr74Ryoy0av44bCRhdyz",
+    "receiptSha256": "02740fcf2aebcb6a023d6966520e11b59825dad9fe5552ceda58babe0fef1671",
+    "receiptDriveFileId": "1yuUkVxeGHf6EWJ4MBwViUYWZgn1G-TQc",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A259-r1.json",
+    "payloadSha256": "2ebe7188e37db6e86b2700d9a19a62e041182c5a0adf71b57c2d70b252d69efd",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-3071.04-L203c1.json (sha256 2ebe7188e37db6e86b2700d9a19a62e041182c5a0adf71b57c2d70b252d69efd, certified by CL-LEAN-20261216-A259-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L203 and batch 'L203r2' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 9 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 9 (2 named in the scope, 7 by the sweep rule): productGaps[1].product ((3) e); productGaps[16].product ((3) e); scopeStatement ((3) e, (3) e (sweep)); toolsNote ((3) e (sweep)); records[0].name ((3) e (sweep)); records[0].basis ((3) e (sweep)); productGapsNote ((3) e (sweep)); productGaps[0].product ((3) c (sweep)); productGaps[21].product ((3) c (sweep)). Counts after: covered 0, partial 5, missing 25 (30 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-3071.04-L203c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-9013.00",
+   "title": "Farmers, Ranchers, and Other Agricultural Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-11-9013.00-L070c3.json",
+    "sha256": "2bfc3b261fa715bef1891a72073a39c65593ad8df335d29bba2ded4635d4d1fa",
+    "bytes": 51938,
+    "driveFileId": "1uUKn7wHPmMaOcl---iudpihDiWJWCDyS",
+    "receiptFile": "LEAN-11-9013.00-L070c3-receipt.json",
+    "receiptSha256": "32eef54d788e4d29572ecb30da9cafdb0e4df53c935198ec0bd0ea0840043803",
+    "receiptDriveFileId": "1FWLF8kPSuQR6RyqmacxBBBjHNXQjXweF"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9013.00-D03-reviewer-sonnet.json",
+    "sha256": "691a54f74cb37e0faa33af45cc89150f1cb996a352683bd26d32246d50898640",
+    "branchPath": "reviews/LEAN/REVIEW-11-9013.00-D03-reviewer-sonnet.json",
+    "driveFileId": "1rUBCktjq4vnx-BMmAACn-yYJrMEeZ-Uu",
+    "receiptSha256": "263a8f4f1337ede0e9c99baade956968c56c6ba33df0c218636f3713e1041a7e",
+    "receiptDriveFileId": "1HMuO-4oi3l1k62wOQAIDgUDsms0CJaB6",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261215-A243-r1.json",
+    "payloadSha256": "3cba28079c6ab52ac3f6290ef66b1a696fa903d22f76944c0c1fd846c2b210a3",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9013.00-L070c2.json (sha256 3cba28079c6ab52ac3f6290ef66b1a696fa903d22f76944c0c1fd846c2b210a3, certified by CL-LEAN-20261215-A243-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L070 and batch 'L070' and carries revision r 'c3' with of and ofSha256 naming the certified payload and 2 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 2 (1 named in the scope, 1 by the sweep rule): productGaps[1].product ((3) e); scopeStatement ((3) e (sweep)). Counts after: covered 0, partial 16, missing 0 (16 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9013.00-L070c3.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-9031.00",
+   "title": "Education and Childcare Administrators, Preschool and Daycare",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-11-9031.00-L178c3.json",
+    "sha256": "7de0a59ece96d94550051c0abf3062604bf4a49d432af645ad5d511c3b9ca0ad",
+    "bytes": 80280,
+    "driveFileId": "1XDG67SPpmQjb5rSwg1_be3t03WEDhagK",
+    "receiptFile": "LEAN-11-9031.00-L178c3-receipt.json",
+    "receiptSha256": "1c568813039cc65bac8b73f7715cde26371a429af4d5ba6da49ec4497c2715d2",
+    "receiptDriveFileId": "1KzGGzSzbP3TxvQJOm9zgP3R9qboNZu0E"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9031.00-D03-reviewer-sonnet.json",
+    "sha256": "c6ea9ca416a79503aa70b4ced60415cbb4015051975383ff3fd0aad61168e70d",
+    "branchPath": "reviews/LEAN/REVIEW-11-9031.00-D03-reviewer-sonnet.json",
+    "driveFileId": "14AphzFipd8fWiv6jQYJgsbyaoO6rpCcS",
+    "receiptSha256": "6d0c1c5d705a799e906f5883fdf56413f61409b1e73792902a327f9b917b1b67",
+    "receiptDriveFileId": "1E1yS7RmNOmhTAVi3lykBsILERVR8l_DW",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261215-A243-r1.json",
+    "payloadSha256": "e785996051653058e516d68d3cebcfce51581d1c2d6654a3d66979428a813192",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9031.00-L178c2.json (sha256 e785996051653058e516d68d3cebcfce51581d1c2d6654a3d66979428a813192, certified by CL-LEAN-20261215-A243-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L178 and batch 'L178r2' and carries revision r 'c3' with of and ofSha256 naming the certified payload and 1 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 1 (1 named in the scope, 0 by the sweep rule): approvals[1].product ((3) d). Counts after: covered 0, partial 6, missing 11 (17 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9031.00-L178c3.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-9041.01",
+   "title": "Biofuels/Biodiesel Technology and Product Development Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-11-9041.01-L222c1.json",
+    "sha256": "0744ae7c83b14d2c1f7e0b0e44c41b75a0888de165f20329b2de14f78158c4f0",
+    "bytes": 115701,
+    "driveFileId": "1NMDR01APCwShAR9Ir5GblSADX_2p985I",
+    "receiptFile": "LEAN-11-9041.01-L222c1-receipt.json",
+    "receiptSha256": "2442627d00693c60e58e454c987dd98acd386707e8eba0192082ee4f91a80081",
+    "receiptDriveFileId": "1NXoX18tMBq7iqLUG1eR_PwUnOQjps_7X"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9041.01-D03-reviewer-sonnet.json",
+    "sha256": "b59e6cd56c916dac5979f7d58624ca7883ecd7849541047c7c593051bd8714c3",
+    "branchPath": "reviews/LEAN/REVIEW-11-9041.01-D03-reviewer-sonnet.json",
+    "driveFileId": "1ssoDwXkLY_BdxSoKT5pbTGwf6RrPb4Vv",
+    "receiptSha256": "b444700c78b5be4b00c7b5b5bbe9362f6681f1d645a84329c81a6e4ba30d17f3",
+    "receiptDriveFileId": "1qTj43POTCScmMYUUSlWKPPeOoqvSi_Gh",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261214-A237-r1.json",
+    "payloadSha256": "fd497f6e52b93b2d03c7e995ccb3a90def2e85e9c12f655518bcd095dced8efb",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9041.01-L222r2.json (sha256 fd497f6e52b93b2d03c7e995ccb3a90def2e85e9c12f655518bcd095dced8efb, certified by CL-LEAN-20261214-A237-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L222 and batch 'L222r2' and carries revision r 'c1' with of and ofSha256 naming the certified payload and 7 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 7 (5 named in the scope, 2 by the sweep rule): productGaps[5].product ((3) e); productGaps[9].product ((3) e); productGaps[11].product ((3) e); productGaps[12].product ((3) e); productGaps[16].product ((3) e); scopeStatement ((3) e (sweep)); roleAccess[5].why ((3) e (sweep)). Counts after: covered 0, partial 0, missing 18 (18 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9041.01-L222c1.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-9071.00",
+   "title": "Gambling Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-11-9071.00-L019c1.json",
+    "sha256": "6f0106dcd79a96309bda9a04a9bec5e366b7e2679f58ea01d0e15a4b7b579d61",
+    "bytes": 34938,
+    "driveFileId": "18_2BHAUMe52doE72GDZbCkrpXwhK-G4i",
+    "receiptFile": "LEAN-11-9071.00-L019c1-receipt.json",
+    "receiptSha256": "e4c06bda6cd66d5862e6d7d05a61e92480bd0dbd62dc55b2484115e98d5e1f1d",
+    "receiptDriveFileId": "1iwLonhHNhstzObyLVTDBZwzIqdU6-lzH"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9071.00-D03-reviewer-sonnet.json",
+    "sha256": "8fbb6fca063afa85f8c384a2afb83a742741adf0a1d59489ac2e3b3a27e0b4ea",
+    "branchPath": "reviews/LEAN/REVIEW-11-9071.00-D03-reviewer-sonnet.json",
+    "driveFileId": "1Qip9jiSA0F5JrIv1CLIUxcZsrew0o0as",
+    "receiptSha256": "1b97ef2c496e3260e1df27fc37a9356fba89c15b2d0964d9f3e03e1d5e694713",
+    "receiptDriveFileId": "13PyfyqcKm8PLYJm0Ol_sELUOzbCz9Mby",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261212-A034-r1.json",
+    "payloadSha256": "fa44377a249420603ea42a5be84ae41d904e8327ef58382904f9b3a33852800d",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9071.00-L019.json (sha256 fa44377a249420603ea42a5be84ae41d904e8327ef58382904f9b3a33852800d, certified by CL-LEAN-20261212-A034-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L019 and batch 'L019' and carries revision r 'c1' with of and ofSha256 naming the certified payload and 4 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 4 (4 named in the scope, 0 by the sweep rule): derivedFrom ((3) a); physicalDutiesOutOfProductScope[0].note ((3) a); productGaps[9].product ((3) a); roleAccess[5].why ((3) a). Counts after: covered 0, partial 11, missing 5 (16 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9071.00-L019c1.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Minor in the PASS review, left as backlog: roleAccess.5.why reads 'the booking page and the policy pages (site.controller.ts:116), which do not reach the public booking page': the relative clause attaches ambiguously to both nouns. Meaning is recoverable from the FU tag; suggest 'the policy pages ..., which do not reach' wording."
+    ]
+   }
+  },
+  {
+   "id": "11-9121.01",
+   "title": "Clinical Research Coordinators",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-11-9121.01-L068c2.json",
+    "sha256": "ee2ff4a3892aaf26205943f15c550cb0bfa40a9f8723a0bf3f46253fd0055bb2",
+    "bytes": 82305,
+    "driveFileId": "1HWk2K6OjYgFy8k1qB1eLhOECg5QBE4So",
+    "receiptFile": "LEAN-11-9121.01-L068c2-receipt.json",
+    "receiptSha256": "897ff87da973edd40eaa70e1b272d587b8fdea2c4e0796673d0dd100987d94ca",
+    "receiptDriveFileId": "1AE1Zg1wtsGYqiTQP83Qjvf_qOAvGegG8"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9121.01-D03-reviewer-sonnet.json",
+    "sha256": "b8005c25883738c988ead5c4f844393ab453f9be6219090a521ab032da383d73",
+    "branchPath": "reviews/LEAN/REVIEW-11-9121.01-D03-reviewer-sonnet.json",
+    "driveFileId": "10WWKRYPOYg6IfIEC55LjqbqD67E1vePp",
+    "receiptSha256": "98e8803a10b62699bc22eb176e49733b2bf71cc5b1aff56b834cd6293272b713",
+    "receiptDriveFileId": "1q1pmFJC_PaAgL05k6wxQdJnwx38eTAVA",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A247-r1.json",
+    "payloadSha256": "5ba4804b54f108faa21f8e87f2d42e8fc7ab9a3eb13b6f7d588d4af6fa0d28bb",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9121.01-L068c1.json (sha256 5ba4804b54f108faa21f8e87f2d42e8fc7ab9a3eb13b6f7d588d4af6fa0d28bb, certified by CL-LEAN-20261216-A247-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L068 and batch 'L068' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 5 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 5 (2 named in the scope, 3 by the sweep rule): scopeStatement ((3) b); productGaps[0].product ((3) b); productGaps[1].product ((3) b (sweep)); productGaps[4].product ((3) b (sweep)); productGaps[13].product ((3) e (sweep)). Counts after: covered 0, partial 11, missing 8 (19 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9121.01-L068c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-9131.00",
+   "title": "Postmasters and Mail Superintendents",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-11-9131.00-L073c2.json",
+    "sha256": "29dae16cff7ce0c1817c6430ce8a2816f93ae042c1868ce6b6ad1f6ad5a7911f",
+    "bytes": 45503,
+    "driveFileId": "17LZaqBmD6s1ObhWp6zU5DTNcscxs2it0",
+    "receiptFile": "LEAN-11-9131.00-L073c2-receipt.json",
+    "receiptSha256": "b16b98e408eb53b5d0bac159e4e15e75374ed93dedeb9c7fbf308ac84f81065b",
+    "receiptDriveFileId": "10PHfvYONOYOsMWHS0dOEv2VBP0CP9dHO"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9131.00-D03-reviewer-sonnet.json",
+    "sha256": "f213f5a1ea91051abaf662e72e433cf67308bb5642c3b5bcb75ae572f78b6bc2",
+    "branchPath": "reviews/LEAN/REVIEW-11-9131.00-D03-reviewer-sonnet.json",
+    "driveFileId": "1xKnmSowaGPSCXpU6hiD2rM8-ZdLfGVPx",
+    "receiptSha256": "3afabf353883ea29394f1455b72fff560b118773ffbfda7a0fa718436fec7d13",
+    "receiptDriveFileId": "1B4xCC-vRfAYEko1aCrj6JyDjuCLNtnXV",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A247-r1.json",
+    "payloadSha256": "108b4007394a1d95751ff44f311a51c4d22b32387450a14b59754e4d7b6ea771",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9131.00-L073c1.json (sha256 108b4007394a1d95751ff44f311a51c4d22b32387450a14b59754e4d7b6ea771, certified by CL-LEAN-20261216-A247-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L073 and batch 'L073' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 1 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 1 (1 named in the scope, 0 by the sweep rule): productGaps[8].product ((3) a). Counts after: covered 0, partial 10, missing 3 (13 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9131.00-L073c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-9161.00",
+   "title": "Emergency Management Directors",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-11-9161.00-L236c1.json",
+    "sha256": "937260e4a82f3f370276469d0b961d0512f2c9d6a2d5f4ed68e75bae235527a8",
+    "bytes": 545525,
+    "driveFileId": "1TzmK1g3_F3z3svTLArJG3dzAD2Uig3qv",
+    "receiptFile": "LEAN-11-9161.00-L236c1-receipt.json",
+    "receiptSha256": "53e5f7f0b246da9ec62eaa74e77879f63296f9fda5e9b54760df7c77dab989c8",
+    "receiptDriveFileId": "1V10JxtfpaMj6gCGaX5HI2-Xp100jikbp"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9161.00-D03-reviewer-sonnet.json",
+    "sha256": "966df5fdae055fc796ca684c0edd7764c7dc1d9f334295a79a2b6a8b6fbf84b6",
+    "branchPath": "reviews/LEAN/REVIEW-11-9161.00-D03-reviewer-sonnet.json",
+    "driveFileId": "1UlhgX8nuL0EohYxSZ9dqiSckFWdnLQ9g",
+    "receiptSha256": "8deb04be6bfc419b4b0a02cda1421300b5bb8f4c0a97ee6af9c8a25459ec5bd6",
+    "receiptDriveFileId": "1nEaVUc3Yykj3rPcsGYpRNLINnFj07-vZ",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A261-r1.json",
+    "payloadSha256": "1a06d4293cf46a910981a47717c26e6b0fb142f1751054d732e1f2c2103c6615",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9161.00-L236r2.json (sha256 1a06d4293cf46a910981a47717c26e6b0fb142f1751054d732e1f2c2103c6615, certified by CL-LEAN-20261216-A261-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier C, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L236r2 and batch 'L236r2' and carries revision r 'c1' with of and ofSha256 naming the certified payload and 3 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 3 (3 named in the scope, 0 by the sweep rule): productGaps[4].product ((3) c); productGaps[10].product ((3) c); productGaps[22].product ((3) c). Counts after: covered 0, partial 5, missing 18 (23 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9161.00-L236c1.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Minor in the PASS review, left as backlog: productGaps.22 and sources.product cite plans.ts:359 and :359, 407 for the Free and Flow warehouse limits; at d37089a71f the lines are 360 and 408 (plans.ts:358-360 comment and value). The statements are true; only the line numbers are one off. Not an item-3 sentence."
+    ]
+   }
+  },
+  {
+   "id": "11-9179.01",
+   "title": "Fitness and Wellness Coordinators",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-11-9179.01-L187c2.json",
+    "sha256": "ef3f7b41fbdc9d23477cfc47b5a52b03b7aad34718ca037ddb06a608eeaec974",
+    "bytes": 124221,
+    "driveFileId": "1TD-yjNhSZjgKAAfe7hxQBZ5fBsdL0Dqr",
+    "receiptFile": "LEAN-11-9179.01-L187c2-receipt.json",
+    "receiptSha256": "3ccb50dd95995d484cda3da1bd6e6f8f1c01b94fcaa676c6d7b1ca5e74161df4",
+    "receiptDriveFileId": "1WK3BN9i_skInirR4WNyg3UzsuF_sG0EX"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9179.01-D03-reviewer-sonnet.json",
+    "sha256": "9e950a5c7585deac5fcdb9774df3d9c1c5da8ef6eea0de201fa1bb26dd890ebf",
+    "branchPath": "reviews/LEAN/REVIEW-11-9179.01-D03-reviewer-sonnet.json",
+    "driveFileId": "1GghSPqkCkCXOMQQS1iy1YcqCX0zeKhmz",
+    "receiptSha256": "cf0b2000cd50bf419e64bb6b3ce9c60cff30175093fff170676aceb1991e27d6",
+    "receiptDriveFileId": "1hjL3C2RZG0JSGof5Y5VwtDJuR2USjn7n",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A247-r1.json",
+    "payloadSha256": "c5c6552f91ad19ebb3918bd02aeb982263a5caecfee27fad3ea45a0511914c59",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9179.01-L187c1.json (sha256 c5c6552f91ad19ebb3918bd02aeb982263a5caecfee27fad3ea45a0511914c59, certified by CL-LEAN-20261216-A247-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L187 and batch 'L187r2' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 4 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 4 (2 named in the scope, 2 by the sweep rule): productGaps[8].product ((3) d); approvals[2].product ((3) d); productGaps[3].product ((3) c (sweep)); productGaps[7].product ((3) c (sweep)). Counts after: covered 0, partial 10, missing 14 (24 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9179.01-L187c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-9179.02",
+   "title": "Spa Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-11-9179.02-L020c1.json",
+    "sha256": "6d6cf5c01263b9b3e5790bdd1300494acd55444bcc6dcead3723d4f3dd0e9945",
+    "bytes": 40397,
+    "driveFileId": "1JIq4rRo9wx6mQYLxYlg8L14EIG9XvgxK",
+    "receiptFile": "LEAN-11-9179.02-L020c1-receipt.json",
+    "receiptSha256": "bff7996b71993eafccd3b56959c6016da1a264bc8f8429346b70144f39f0f882",
+    "receiptDriveFileId": "1MUYBc5oN7RFMNu5AETLy8Ocqz4t8V74g"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9179.02-D03-reviewer-sonnet.json",
+    "sha256": "9bc519c829c68e9e4ac8fb94f4b944076e976f6935d2a5c3c852be0c8530d4e5",
+    "branchPath": "reviews/LEAN/REVIEW-11-9179.02-D03-reviewer-sonnet.json",
+    "driveFileId": "12TuJZAUbKMzm2uVhU00446IchluXtGvw",
+    "receiptSha256": "ee212d982d3da4aa49ae9529ab98faea1e88c7eae0e7a30f6175a6ac6f6a9704",
+    "receiptDriveFileId": "1sZdazXr6EOTpXV_fJVodIYJqxgBc1SPS",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261212-A035-r1.json",
+    "payloadSha256": "64b7f661b3502787252ed29286f9c9be8a8f983a1ad4898d3d5ada7ffb967cfb",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9179.02-L020r2.json (sha256 64b7f661b3502787252ed29286f9c9be8a8f983a1ad4898d3d5ada7ffb967cfb, certified by CL-LEAN-20261212-A035-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L020 and batch 'L020r2' and carries revision r 'c1' with of and ofSha256 naming the certified payload and 1 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 1 (1 named in the scope, 0 by the sweep rule): productGaps[17].product ((3) a). Counts after: covered 1, partial 19, missing 0 (20 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9179.02-L020c1.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "11-9199.02",
+   "title": "Compliance Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-11-9199.02-L084c3.json",
+    "sha256": "a908c75493b46c20134fde5cc91f6b3d9a624204ac222adafd6a35bb551eefca",
+    "bytes": 80016,
+    "driveFileId": "1OIddZwhUCHqYZfI8FkDoC3AsGdaHzqZl",
+    "receiptFile": "LEAN-11-9199.02-L084c3-receipt.json",
+    "receiptSha256": "94caf1bf6a0a1b49e7a5a4c2f90affd1d15fceeead9b046e126a8b74f24fe966",
+    "receiptDriveFileId": "1bMXpAHCy-TOOTN0qQ52_GxbCLHEr-AS4"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9199.02-D03-reviewer-sonnet.json",
+    "sha256": "75e5af4bb19a5f4863f9ca523986eaf2129d8e9725760e7fb3325b02fc62e4c8",
+    "branchPath": "reviews/LEAN/REVIEW-11-9199.02-D03-reviewer-sonnet.json",
+    "driveFileId": "1W8DVV5ejXj5CLhsq-i6PeNC6Rp5LkZg6",
+    "receiptSha256": "5ca6392a8d49a08fa9aea5c04513055422ff3c74dcf5cbfeba8a423217837904",
+    "receiptDriveFileId": "1iGl1jFgfKedgVEuyx7E0vJSNnDp85FGR",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261217-A265-r1.json",
+    "payloadSha256": "13a587d08eac7756cbf59abbdf9b481377212b1f90376c2cc9599d95bbaa862b",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-11-9199.02-L084c2.json (sha256 13a587d08eac7756cbf59abbdf9b481377212b1f90376c2cc9599d95bbaa862b, certified by CL-LEAN-20261217-A265-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L084 and batch 'L084r2' and carries revision r 'c3' with of and ofSha256 naming the certified payload and 2 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 2 (1 named in the scope, 1 by the sweep rule): approvals[0].product ((3) d); productGaps[7].product ((3) d (sweep)). Counts after: covered 0, partial 12, missing 2 (14 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-11-9199.02-L084c3.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change. The current review file (same name as the first review) records a delta recheck after an in-place corrector fix; the earlier review under that name was overwritten and no longer exists, so no notes.holdReview is recorded.",
+    "minorFindings": [
+     "Minor in the PASS review, left as backlog: approvals.0.product mixes pins in one sentence: 'refused while a review task is pending (documents.service.ts:484-491)' is an older line range while the next clause cites 493-497, 514-524 at d37089a71f; at d37089a71f the pending-review refusal is 502-507. Not an item-3 sentence."
+    ]
+   }
+  },
+  {
+   "id": "13-1021.00",
+   "title": "Buyers and Purchasing Agents, Farm Products",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-13-1021.00-L040c2.json",
+    "sha256": "80e1bbbbad1d965890b8c649c4731e4eeb5c3c10035e357c00fa02b40e9fd275",
+    "bytes": 33573,
+    "driveFileId": "1bbZsZbKfkY679vOe-skghPJXECdbeo_k",
+    "receiptFile": "LEAN-13-1021.00-L040c2-receipt.json",
+    "receiptSha256": "445a23d4baf58bbcb217d92ca31418adf9c73a191a6ffb84296c9689865cd3b8",
+    "receiptDriveFileId": "10O95q2mPVGp_CEU2uGdvXURCFpzkI5bO"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-1021.00-D03-reviewer-sonnet.json",
+    "sha256": "e5af18ee088267cde583f581a14738bd29a7067b4c298b94441632db0c536315",
+    "branchPath": "reviews/LEAN/REVIEW-13-1021.00-D03-reviewer-sonnet.json",
+    "driveFileId": "14ZYEj5hU03zPzZL2ghvkelhA5BMrN-lg",
+    "receiptSha256": "2afb0709e7e11ff1953c2644a718bfe63ecae7b21cab47f3c583ee8f54a3a79c",
+    "receiptDriveFileId": "1rxzODtBz8l77QGdxGfLDWZ2BXwaOcAtn",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261217-A265-r1.json",
+    "payloadSha256": "9ca86f3c437e0fbf117daeea4524db9582fd6cbace4f628b01c64e19484ace37",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-13-1021.00-L040c1.json (sha256 9ca86f3c437e0fbf117daeea4524db9582fd6cbace4f628b01c64e19484ace37, certified by CL-LEAN-20261217-A265-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L040 and batch 'L040' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 2 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 2 (1 named in the scope, 1 by the sweep rule): productGaps[0].product ((3) e); productGaps[4].product ((3) e (sweep)). Counts after: covered 0, partial 6, missing 3 (9 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-13-1021.00-L040c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "13-1041.03",
+   "title": "Equal Opportunity Representatives and Officers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-13-1041.03-L193c2.json",
+    "sha256": "c395e941518e522458bb2008b2135c010d1cf52737bf9d8aee94964e1b634d9e",
+    "bytes": 103185,
+    "driveFileId": "1Hx0IZ7EVtN4tO0RKgqkmdpBUdffZ-yJs",
+    "receiptFile": "LEAN-13-1041.03-L193c2-receipt.json",
+    "receiptSha256": "026fbc8b3d820192254a361dc9c8362b7f9c93e1372bcafba16b8a1b85a2d624",
+    "receiptDriveFileId": "13clRPyTkoIWvD0KLMvqo93o6t-iMFGej"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-1041.03-D03-reviewer-sonnet.json",
+    "sha256": "a7a23e2fbd141f2f3b533fcc4d12c7bee092b946f66c96ffdeb807e32fe3dac7",
+    "branchPath": "reviews/LEAN/REVIEW-13-1041.03-D03-reviewer-sonnet.json",
+    "driveFileId": "1IjjtKbR_WtlpssOJ-auKsuBpUQVENHCa",
+    "receiptSha256": "78e3d3942bd6c4fe1759ee46f0834559f28fe3f55f3827046a42094dcb3166aa",
+    "receiptDriveFileId": "16PH0lRvw9-pONYcvtU_YXi1Cpgs-mFmE",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A247-r1.json",
+    "payloadSha256": "a7e3625cf50685c4614b2282509a44a4c90bb3e60c01b1cf234c72ae63f6a094",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-13-1041.03-L193c1.json (sha256 a7e3625cf50685c4614b2282509a44a4c90bb3e60c01b1cf234c72ae63f6a094, certified by CL-LEAN-20261216-A247-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L193 and batch 'L193r2' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 8 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 8 (7 named in the scope, 1 by the sweep rule): productGaps[1].product ((3) d); productGaps[6].product ((3) d); productGaps[8].product ((3) d); productGaps[11].product ((3) d); productGaps[14].product ((3) d); productGaps[15].product ((3) d); approvals[1].product ((3) d); journey[1].decision.branches[0] ((3) d (sweep)). Counts after: covered 0, partial 5, missing 13 (18 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-13-1041.03-L193c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change. The current review file (same name as the first review) records a delta recheck after an in-place corrector fix; the earlier review under that name was overwritten and no longer exists, so no notes.holdReview is recorded.",
+    "minorFindings": [
+     "Minor in the PASS review, left as backlog: approvals.1.product cites documents.service.ts:487-491 (older pin) next to 493-497, 514-524 at d37089a71f; the pending-review refusal is 502-507 at d37089a71f. Not an item-3 fact."
+    ]
+   }
+  },
+  {
+   "id": "13-1041.04",
+   "title": "Government Property Inspectors and Investigators",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-13-1041.04-L172c2.json",
+    "sha256": "324ea60a86b84903d74b1873a48670ff890b6e1518c38e1aa5e96f2de50833eb",
+    "bytes": 74780,
+    "driveFileId": "16vu2-_Uk8VbIshJMGrd-JpJZeVb2TqcU",
+    "receiptFile": "LEAN-13-1041.04-L172c2-receipt.json",
+    "receiptSha256": "2f67e04db9cbf8dc0538c4eb3104c067cd9d8d8c12876df998fb11de6e24cef8",
+    "receiptDriveFileId": "14aNWeFeAp4qXAbAlUjm42_lT3wyc5pdO"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-1041.04-D03-reviewer-sonnet.json",
+    "sha256": "6adf604f10e8016bff966ecbe333ef30919da85207f1944c498d0fbe44eea676",
+    "branchPath": "reviews/LEAN/REVIEW-13-1041.04-D03-reviewer-sonnet.json",
+    "driveFileId": "1o_GpLEmrEftpA2b7sd_MaP0ay3G-bSwa",
+    "receiptSha256": "5f01c058ee19ce74011f3e37027d75b481120bb888b309b109366fe9528b09bf",
+    "receiptDriveFileId": "1B78xa2Y_aeKNKrQuhM0bt46fznaUcNqK",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A247-r1.json",
+    "payloadSha256": "58a66028879f41887d742a24ea5ce240ba735efb00595ff90531f8af5a4458c3",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-13-1041.04-L172c1.json (sha256 58a66028879f41887d742a24ea5ce240ba735efb00595ff90531f8af5a4458c3, certified by CL-LEAN-20261216-A247-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L172 and batch 'L172' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 2 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 2 (2 named in the scope, 0 by the sweep rule): productGaps[0].product ((3) d); approvals[1].product ((3) d). Counts after: covered 0, partial 1, missing 12 (13 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-13-1041.04-L172c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "13-1041.06",
+   "title": "Coroners",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-13-1041.06-L201c2.json",
+    "sha256": "b2aa092bfb34987abe6bf9e7ea612dcded6048053ba0ab4ca3400d09be28e4a1",
+    "bytes": 93182,
+    "driveFileId": "16mwRQe742I8cwOkFP44FqgYru9bB2Mk0",
+    "receiptFile": "LEAN-13-1041.06-L201c2-receipt.json",
+    "receiptSha256": "57f7dd56cfafe2cf9924f249d26417ac038d3eb56d63c27e9fa970758503bc63",
+    "receiptDriveFileId": "15fEQnGxmxWdSy3udrgLKggMTAKIr4LuT"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-1041.06-D03-reviewer-sonnet.json",
+    "sha256": "5fee5e1990e0dcb51467ea1d86d91e56f262f9105b2f8f43e01aaafc87488899",
+    "branchPath": "reviews/LEAN/REVIEW-13-1041.06-D03-reviewer-sonnet.json",
+    "driveFileId": "1yMxobjlTYXAGfxR-jFfbJ9n9luj3mv2c",
+    "receiptSha256": "385ad86171091cda48681d6aaf8982343d4fdd54e65bf6a5fdacef106456817b",
+    "receiptDriveFileId": "1QvBuCKGFwtTuBT7JCX8vPo0UMIj0HU_t",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A247-r1.json",
+    "payloadSha256": "4fe58ceb2f79dacc9569582a415b4f6912f32d08b06b75bc55d5d107aba21a3a",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-13-1041.06-L201c1.json (sha256 4fe58ceb2f79dacc9569582a415b4f6912f32d08b06b75bc55d5d107aba21a3a, certified by CL-LEAN-20261216-A247-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L201 and batch 'L201r2' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 1 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 1 (1 named in the scope, 0 by the sweep rule): productGaps[8].product ((3) d). Counts after: covered 0, partial 0, missing 20 (20 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-13-1041.06-L201c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "13-1074.00",
+   "title": "Farm Labor Contractors",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-13-1074.00-L214c1.json",
+    "sha256": "f24dfb062f7a050305e7b02b52ac1febf29791b2c0d975a23feb7f16782773eb",
+    "bytes": 61334,
+    "driveFileId": "13Ze8oewxtPC4tejKAAFeBAwoPWkqFG4_",
+    "receiptFile": "LEAN-13-1074.00-L214c1-receipt.json",
+    "receiptSha256": "a91c81ebca099c4a5d131bf5d1359ff60387506e8d351d62f9f6cbf7c0962e00",
+    "receiptDriveFileId": "1nvZ8LbaZ18fQJMj8ZYM6448U5DJV05R2"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-1074.00-D03-reviewer-sonnet.json",
+    "sha256": "33c397aed1c15e99ac07f7bad95c9f2f8abde4a4140f5e0199a0deddcf910a2c",
+    "branchPath": "reviews/LEAN/REVIEW-13-1074.00-D03-reviewer-sonnet.json",
+    "driveFileId": "1N5cb-cm1g5-yimtAUQEZA5LuCXQe8r9k",
+    "receiptSha256": "18d76b5463549bc0d4f153d18a5a010d373e81693ec0bb5c58fa060ac7521984",
+    "receiptDriveFileId": "1VCH3ypP_tB9E3HZC0QOrMykoxEffCxj8",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261214-A229-r1.json",
+    "payloadSha256": "ab9b3c2d9aa622586234dce6521507c5c2292a8b21c9f2b79ea8e3878d991a76",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-13-1074.00-L214r2.json (sha256 ab9b3c2d9aa622586234dce6521507c5c2292a8b21c9f2b79ea8e3878d991a76, certified by CL-LEAN-20261214-A229-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L214 and batch 'L214r2' and carries revision r 'c1' with of and ofSha256 naming the certified payload and 1 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 1 (1 named in the scope, 0 by the sweep rule): productGaps[5].product ((3) e). Counts after: covered 0, partial 1, missing 6 (7 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-13-1074.00-L214c1.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  },
+  {
+   "id": "13-1081.00",
+   "title": "Logisticians",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "A",
+   "payload": {
+    "file": "LEAN-13-1081.00-L074c3.json",
+    "sha256": "ca735ba0f9e3f6798793babf75bc3645bd5f741528d017d67a42e968e4e7384d",
+    "bytes": 67586,
+    "driveFileId": "1_KSDY42uHrNdh3j67AFMB6ibcWLdM9Qn",
+    "receiptFile": "LEAN-13-1081.00-L074c3-receipt.json",
+    "receiptSha256": "aaa5dbdb022336ebd77b46cf492bdf701cf8301473f46059ee7f9c4f5a666e89",
+    "receiptDriveFileId": "12u9wOPujidDbqIYibyvUs62J20yGLlW-"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-1081.00-D03-reviewer-sonnet.json",
+    "sha256": "511174fc90dba9eaa2bb904a597c28d62729574485aeada36a772e8caf6aa763",
+    "branchPath": "reviews/LEAN/REVIEW-13-1081.00-D03-reviewer-sonnet.json",
+    "driveFileId": "19BgSZHsBq8k-7e4bN8YDGtOxPRmkt5FG",
+    "receiptSha256": "8737075b96a1d181d7b686cc2efe6107e06eae34efa05d3a44e0f7be7a4ac530",
+    "receiptDriveFileId": "1YQH-RBF21CdKH_zWarTX6Ddwy5boTP9G",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A259-r1.json",
+    "payloadSha256": "705fea84597821601baee6aa3f53b426a6e25bf8209c782ed476ab323ff49773",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-13-1081.00-L074c2.json (sha256 705fea84597821601baee6aa3f53b426a6e25bf8209c782ed476ab323ff49773, certified by CL-LEAN-20261216-A259-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier A, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L074 and batch 'L074r2' and carries revision r 'c3' with of and ofSha256 naming the certified payload and 2 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 2 (1 named in the scope, 1 by the sweep rule): productGaps[5].product ((3) e); scopeStatement ((3) e (sweep)). Counts after: covered 0, partial 11, missing 1 (12 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-13-1081.00-L074c3.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Minor in the PASS review, left as backlog: scopeStatement now reads '... on the Inventory page (nav-config.ts:220) one warehouse on the Free plan and more on a paid plan (warehouses: 1, ...)': a missing comma or 'with' after the cite; wording only."
+    ]
+   }
+  },
+  {
+   "id": "13-1081.01",
+   "title": "Logistics Engineers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-13-1081.01-L217c1.json",
+    "sha256": "28b4d07d56ff6c27a9568dfc0a076ed109eebfe4bd9fdb092459fdebfd2f22c9",
+    "bytes": 149725,
+    "driveFileId": "1YgFJe3gnmgNQXgQpOptjmPKhYFtCks51",
+    "receiptFile": "LEAN-13-1081.01-L217c1-receipt.json",
+    "receiptSha256": "94ce70d3f23abc219b023a0098b95116498b352a4d4966a0db836eecb11ec784",
+    "receiptDriveFileId": "11w7NvlVqyFMlnALjFBn7Vh8ttah7dOvZ"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-1081.01-D03-reviewer-sonnet.json",
+    "sha256": "ed327620568812a3486971a70f00129231fea919d359434773ca78dd7ea95422",
+    "branchPath": "reviews/LEAN/REVIEW-13-1081.01-D03-reviewer-sonnet.json",
+    "driveFileId": "1rLpF3JdqiWImDZxi9Y0OFXwm3ZblO15N",
+    "receiptSha256": "175f7c8157f6857f4d9323b50353ce659c7036734abde421ce4a148dac8644c6",
+    "receiptDriveFileId": "1v8QINTAznohNZWzQZ-yN_g8_jgYlHkUt",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261214-A232-r1.json",
+    "payloadSha256": "6de2b0794164d168673ff76a2c1451cc95ae31deb2441480708a72fec1a923c2",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-13-1081.01-L217r2.json (sha256 6de2b0794164d168673ff76a2c1451cc95ae31deb2441480708a72fec1a923c2, certified by CL-LEAN-20261214-A232-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L217 and batch 'L217r2' and carries revision r 'c1' with of and ofSha256 naming the certified payload and 22 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 22 (6 named in the scope, 16 by the sweep rule): productGaps[0].product ((3) e); productGaps[1].product ((3) e); productGaps[3].product ((3) e); productGaps[20].product ((3) e); productGaps[21].product ((3) e); productGaps[28].product ((3) e); records[0].basis ((3) e (sweep)); productGaps[8].product ((3) e (sweep)); productGaps[12].product ((3) e (sweep)); productGaps[13].product ((3) d (sweep)); productGaps[13].followUp ((3) d (sweep)); approvals[0].product ((3) d (sweep)); productGaps[2].product ((3) d (sweep)); productGaps[5].product ((3) d (sweep)); productGaps[11].product ((3) d (sweep)); productGaps[15].product ((3) d (sweep)); productGaps[18].product ((3) d (sweep)); productGaps[19].product ((3) d (sweep)); productGaps[24].product ((3) d (sweep)); productGaps[25].product ((3) d (sweep)); productGaps[26].product ((3) d (sweep)); productGaps[27].product ((3) d (sweep)). Counts after: covered 0, partial 6, missing 24 (30 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-13-1081.01-L217c1.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Minor in the PASS review, left as backlog: productGaps rows cite documents.service.ts:487-491 (older pin) for 'Approved once pending reviews are cleared' in the same sentences that now cite 493-497, 514-524 at d37089a71f; at d37089a71f the pending-review refusal is 502-507. Not an item-3 fact."
+    ]
+   }
+  },
+  {
+   "id": "13-1081.02",
+   "title": "Logistics Analysts",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03",
+   "authorBatch": "D03",
+   "relevanceTier": "B",
+   "payload": {
+    "file": "LEAN-13-1081.02-L191c2.json",
+    "sha256": "21de82914ca2f1d50ed59a6fce15e019d5cf31e76e4a173d204f957fbb997e11",
+    "bytes": 155246,
+    "driveFileId": "1phFXIxBceSjkTmbf__6IU4dT_APBRbRA",
+    "receiptFile": "LEAN-13-1081.02-L191c2-receipt.json",
+    "receiptSha256": "6a1c20c53659287010fba511263d480a1921174da1c185d4c85ab1397ffd67f9",
+    "receiptDriveFileId": "178YtfnftCNdc8l4VvdPy0TD9F28VWcVv"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-1081.02-D03-reviewer-sonnet.json",
+    "sha256": "4ab41f12594e3b17dd275e32a7432ff4a01bc532829542c5179b8fed1c4e13f8",
+    "branchPath": "reviews/LEAN/REVIEW-13-1081.02-D03-reviewer-sonnet.json",
+    "driveFileId": "1iYfEc87u1iQRBTPsI2uZvQBqfeg5dnbC",
+    "receiptSha256": "06b9552f1fed63c5835cd656efeb05a0add0c153c314819fa2b4c2107fad84d5",
+    "receiptDriveFileId": "1EdU0hRsmQwJfZYqxiXceRNAaNa6z5AeD",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "supersedes": {
+    "file": "CL-LEAN-20261216-A247-r1.json",
+    "payloadSha256": "6f4b0c6b2affa6d2e2abcc9f02944c1b818ef7bd96da47582890b0cc4a27daeb",
+    "reason": "LC-D63 item (3) consistency correction (owner LC-D63, live 2026-12-17); scope /home/user/atlas/scope/CL-CORRECTION-D63-CONSISTENCY-r1.json"
+   },
+   "notes": {
+    "summary": "LC-D63 consistency chunk D03. Superseding correction of the certified LEAN-13-1081.02-L191c1.json (sha256 6f4b0c6b2affa6d2e2abcc9f02944c1b818ef7bd96da47582890b0cc4a27daeb, certified by CL-LEAN-20261216-A247-r1.json), under LC-D63 (decisions/CL-OWNER-DECISION-20261217-D63-r1.json), scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. Relevance tier B, as the payload declares. Corrector session_017o9EBhgSujo8htk3tDp9Gr/corrector-D03 (authorSession of this entry); the payload keeps its original authorSession author-L191r2 and batch 'L191r2' and carries revision r 'c2' with of and ofSha256 naming the certified payload and 11 change entries, recorded as found. Rows changed status: none (item 1 or 2). Sentences corrected under LC-D63 item (3): 11 (7 named in the scope, 4 by the sweep rule): scopeStatement ((3) e); productGaps[0].product ((3) e); productGaps[1].product ((3) e); productGaps[3].product ((3) e); productGaps[8].product ((3) e); productGaps[12].product ((3) e); productGaps[18].product ((3) e); toolsNote ((3) e (sweep)); records[0].name ((3) e (sweep)); records[0].basis ((3) e (sweep)); productGapsNote ((3) e (sweep)). Counts after: covered 0, partial 10, missing 21 (31 rows). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5) passed the final LEAN-13-1081.02-L191c2.json (review payload.sha256 equals the file's current sha256, checked by script); lean_check LEAN_OK, lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+    "minorFindings": [
+     "Reviewer recorded no minor findings."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "file": null,
+  "status": "no follow-up file: an LC-D63 consistency correction drafts no new follow-up",
+  "notes": [
+   "No follow-up row or amendment is written by D03."
+  ]
+ },
+ "batchNotes": [
+  "SUPERSEDING ledger: LC-D63 consistency chunk D03 (20 occupations; 0 rows changed status under LC-D63 items (1)/(2); no item (1) or (2) change in revision.changes; 89 sentences corrected under LC-D63 item (3), 50 named in the scope and 39 by the sweep rule). Each entry supersedes the ledger that currently lean-certifies the occupation as replay sees it (its supersedes names that ledger and the payload sha256 it certified, which equals the chunk file's payloadSha256, /home/user/work/current_payloads2.tsv, the file in /home/user/work/current/ and the final payload's revision.ofSha256; cross-checked against every ledger in state/ATLAS-STATE.json ledgersReplayed order: for each id the latest certifying entry carries that sha256). Superseded ledgers: CL-LEAN-20261212-A034-r1.json, CL-LEAN-20261212-A035-r1.json, CL-LEAN-20261212-A056-r1.json, CL-LEAN-20261214-A229-r1.json, CL-LEAN-20261214-A232-r1.json, CL-LEAN-20261214-A237-r1.json, CL-LEAN-20261215-A243-r1.json, CL-LEAN-20261216-A247-r1.json, CL-LEAN-20261216-A259-r1.json, CL-LEAN-20261216-A261-r1.json, CL-LEAN-20261217-A265-r1.json. The certified lean total stays 526; a superseding entry counts once.",
+  "Inputs: chunk list /home/user/work/d63/chunk_D03.json (sha256 04e891d591b13cd40affee697140438150350513cd5431d2f1ac3389aaa79379); scope scope/CL-CORRECTION-D63-CONSISTENCY-r1.json (sha256 bc7f231ea0f271af512d9b13193ff3829ac23df0b6c1f6315ad07d984fa7b2e3), already committed (commit fdcf957). Every certified original in /home/user/work/current/ was sha256-verified against the chunk list before recording; every final payload's revision.of/ofSha256 names it.",
+  "Finals and in-place rewrites (LC-D63): payloads were sometimes rewritten in place after a HOLD under the same file name, so a payload is certified only if a PASS review's payload.sha256 equals the file's current sha256, checked by script. In D03 each occupation has one final c revision and one review file (REVIEW-<occ>-D03-reviewer-sonnet.json), PASS, naming the file's current sha256; no r2 review and no HOLD review file exists in the folder, so no notes.holdReview is recorded. 2 current review file(s) record a delta recheck after an in-place corrector fix (the earlier HOLD review was overwritten under the same file name and no longer exists; the current file is the one certified against): 11-9199.02, 13-1041.03. No payload skipped.",
+  "Authors and reviewers: the authorSession of each entry is the chunk's corrector; each payload keeps the original author's authorSession and batch, recorded as found. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03 (claude-sonnet-5-5). Recorder: the recorder session of this ledger. No session is two of these. Relevance tiers from each payload: A 10, B 9, C 1.",
+  "Checks run by the recorder: every input sha256 (certified originals vs chunk list and current_payloads2.tsv, finals vs reviews, review files); tools/lean_check.py --onet LEAN_OK and tools/lane_check.py LANE_OK on all 20 finals; Drive upload of every final payload and review file to Claude/ with readback byte-equal (receipts via tools/make_receipt.py, stage LEAN_CERTIFIED), and every receipt uploaded and read back byte-equal."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 20,
+  "leanCertifiedNetNew": 0,
+  "leanSuperseded": 20,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 526,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A295-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 526
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

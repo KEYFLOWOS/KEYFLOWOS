@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.06-L201c2.json",
+  "sha256": "b2aa092bfb34987abe6bf9e7ea612dcded6048053ba0ab4ca3400d09be28e4a1"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1041.06-L201c1.json",
+  "sha256": "4fe58ceb2f79dacc9569582a415b4f6912f32d08b06b75bc55d5d107aba21a3a"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-13-1041.06-L201c1.json sha256 4fe58ceb2f79 equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 1 revision.changes paths (productGaps.8.product), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (none); productGaps statuses identical to the original ({'missing': 20}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item d. Facts re-read with git show at KEYFLOWOS d37089a71f: documents.service.ts:493-497 refuses approval without an identified actor, 514-524 stores approvedBy and approvedAt, 528-537 logs the actor. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-13-1041.06-L201c2.json; LANE_OK."
+}

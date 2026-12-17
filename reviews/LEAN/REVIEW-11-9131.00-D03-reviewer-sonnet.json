@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9131.00-L073c2.json",
+  "sha256": "29dae16cff7ce0c1817c6430ce8a2816f93ae042c1868ce6b6ad1f6ad5a7911f"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9131.00-L073c1.json",
+  "sha256": "108b4007394a1d95751ff44f311a51c4d22b32387450a14b59754e4d7b6ea771"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Fresh review of the rewritten file with my own scripts (review/scripts/rv.py, resid.py, write2.py). Original LEAN-11-9131.00-L073c1.json sha256 108b4007394a equals chunk_D03 and revision.ofSha256; revision.of and prior (original's own revision) correct; batch and authorSession unchanged; leaf-by-leaf walk of every leaf outside revision: the differing leaves equal the 1 revision.changes paths (productGaps.8.product), old/new exact, replay over the certified payload reproduces the file exactly; every chunk row is changed, all unlisted changes are tagged '(sweep)' (none); productGaps statuses identical to the original ({'partial': 10, 'missing': 3}), all covered/partial/missing counts in the payload recompute to match; reason names item (3) and each rule is LC-D63 item (3) with sub-item a. Facts re-read with git show at KEYFLOWOS d37089a71f: FAQ/policy pages: book page.tsx reads storefrontConfig.faq.entries (1501-1504) and policies.pages (1529-1532) while faq-manager.tsx:45 saves faqEntries and policy-editor.tsx:203 saves policies by type. New cites land on those lines; no new unchecked absolute. Sweep search by script over every non-revision, non-timing leaf with the brief's patterns plus 'records the time', 'approvedAt', 'literal user', 'plans.ts:357', 'warehouses 0', 'paid plan only', 'reminder', 'expir', 'guard', 'FAQ', 'polic', '/book', 'stops', 'typing': no residual item-3 false fact found (quotes of other dossiers and timing notes left as history). LEAN_OK /home/user/work/d63/D03/LEAN-11-9131.00-L073c2.json; LANE_OK."
+}
