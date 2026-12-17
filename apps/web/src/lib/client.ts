@@ -439,6 +439,7 @@ export type Invoice = {
   paidAt?: string | null;
   contactId?: string | null;
   contact?: { firstName?: string | null; lastName?: string | null; email?: string | null } | null;
+  business?: { id?: string; name?: string | null; vatNumber?: string | null } | null;
   items?: InvoiceItem[];
   payments?: PaymentRecord[];
   /** Served by the tenant-bound detail route: derived from the SUCCESSFUL payment rows. */
@@ -2757,7 +2758,7 @@ export interface PublicInvoicePayload {
     notes?: string | null;
     items?: Array<{ description: string; quantity: number; unitPrice: number; total: number }>;
     contact?: { firstName?: string | null; lastName?: string | null } | null;
-    business?: { name: string; logoUrl?: string | null; primaryColor?: string | null; email?: string | null; phone?: string | null } | null;
+    business?: { name: string; logoUrl?: string | null; primaryColor?: string | null; email?: string | null; phone?: string | null; vatNumber?: string | null } | null;
   };
   /**
    * V1-48-PUBLIC-TOKEN-VIEW: what has been paid and what is still owed,

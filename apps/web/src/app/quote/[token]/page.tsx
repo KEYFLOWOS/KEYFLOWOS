@@ -66,7 +66,7 @@ function breakdownOf(quote: Quote): QuoteTotals | null {
 }
 
 /** The public payload's business block (CommerceService.getQuoteByToken). */
-type QuoteBusiness = { name?: string | null; logoUrl?: string | null; primaryColor?: string | null };
+type QuoteBusiness = { name?: string | null; logoUrl?: string | null; primaryColor?: string | null; vatNumber?: string | null };
 
 function formatDate(iso: string | null | undefined) {
   if (!iso) return "—";
@@ -256,6 +256,11 @@ export default function PublicQuotePage() {
             <div className="min-w-0">
               <p className="text-xs uppercase tracking-wider text-slate-400">Quote from</p>
               <p className="text-sm font-semibold truncate">{business.name}</p>
+              {business.vatNumber?.trim() && (
+                <p className="text-xs text-slate-400 truncate" data-testid="public-quote-vat">
+                  VAT No. {business.vatNumber.trim()}
+                </p>
+              )}
             </div>
           </div>
         )}
