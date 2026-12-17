@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C017",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1199.06-L021c2.json",
+  "sha256": "abb194a84e3aecd2b29e3fe30bfcd7d87b4a88379092ef7fb5d696d9df3f3084"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1199.06-L021r2.json",
+  "sha256": "77e1adb8e36df01252d17c94844a8e325c8adafb912d3de56156aed975f58513"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "revision.supersedes is an extra key naming c1 (sha256 659a6161... verified equal to the c1 file); harmless."
+ ],
+ "checked": "Delta by script, c2 vs c1 (own leaf walk): the only differing leaf outside revision is records[6].basis; top-level key order identical; revision differs only in r (c2), the added basis entry in changes, and supersedes. Full check of c2 against the certified original L021r2 (sha256 77e1adb8... equals ofSha256): prior equals the original's own revision, batch and authorSession unchanged, replaying the 4 revision.changes over the original gives c2 exactly, every old equals the original leaf, reason names LC-D55c item (l). Status counts partial 18, covered 4 (only row 15708 changed, covered->partial); no count sentence in the payload states otherwise. New basis sentence read at b12c90e06f: policy-editor.tsx:203 calls onConfigChange('policies', {[key]: ...}) (writes policies.<type>) and book/[slug]/page.tsx:1528-1532 reads storefrontConfig.policies.pages; git grep finds no writer of policies.pages, so 'policies edited on the store page do not reach the booking page' is true and now agrees with row 15708; no new absolutes. lean_check LEAN_OK; lane_check LANE_OK. The earlier HOLD review of c1 is kept."
+}

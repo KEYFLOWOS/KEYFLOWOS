@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C016",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9051.00-L025c1.json",
+  "sha256": "1a498f328bfde68f7e68a99cb7783a25237b993ebad18a060c8cefe6f9f94c03"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9051.00-L025r2.json",
+  "sha256": "038bdf7da7923d1f0f917e813169082420758a70882062c4b63210b3eec7974b"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of LEAN-11-9051.00-L025r2.json equals the chunk file's payloadSha256 and revision.ofSha256 (own script review/scripts/rv.py, dump.py, scan2.py, added.py); revision.of, r=c1, prior (equal to the certified payload's own revision, r=2), reason ('LC-D55c item (x)' for j, l), batch and authorSession all right. Leaf-by-leaf walk of both JSONs apart from top-level revision: same keys in order and shape; the 4 differing leaves are exactly the 4 revision.changes paths with exact old and new, replay over the certified payload reproduces the new file exactly, no extra or unused path; no unlisted productGaps status or row changed. Listed rows: row 11 (duty 1087, item j) partial->missing; row 1 (duty 1086, item l) partial->missing. Rating judged against the rule from the duty text and the whole row; I agree each is conferring/consulting/attending/planning/negotiating/estimating/investigating/physical or similar and the records cited only exist around it. Added product text contains no new cite, no new absolute (only/no/none/nothing/cannot/never/every/all) and no law/regulated claim (diff of every changed string); the item (l) rewrites also changed the FAQ/policy sentence: checked at b12c90e06f that the FAQ editor saves faqEntries (faq-manager.tsx:35,45), the policy editor saves policies.<key> (policy-editor.tsx:198-203) and the public booking page reads faq.entries and policies.pages (book/[slug]/page.tsx:1499-1505, 1528-1532), and the storefront save is at site.controller.ts:115-118. Counts: productGaps now {'partial': 24, 'missing': 2} (was {'partial': 26}); every 'N covered, N partial, N missing' / 'N are partial' sentence in the payload reproduces by script; no other sentence restates the old rating. lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C016",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9072.00-L044c1.json",
+  "sha256": "67420ceb828ff4e086ce050701d17bd39e7854be6dce65a001889b20935ab79c"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9072.00-L044.json",
+  "sha256": "899a55a685d06b3564f59a0917e25f0c6f7f513cbf8a1484c3874f5209184ef8"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of LEAN-11-9072.00-L044.json equals the chunk file's payloadSha256 and revision.ofSha256 (own script review/scripts/rv.py, dump.py, scan2.py, added.py); revision.of, r=c1, prior (equal to the certified payload's own revision, null), reason ('LC-D55c item (x)' for h), batch and authorSession all right. Leaf-by-leaf walk of both JSONs apart from top-level revision: same keys in order and shape; the 4 differing leaves are exactly the 4 revision.changes paths with exact old and new, replay over the certified payload reproduces the new file exactly, no extra or unused path; no unlisted productGaps status or row changed. Listed rows: row 8 (duty 21409, item h, arguable) partial->missing. Rating judged against the rule from the duty text and the whole row; I agree each is conferring/consulting/attending/planning/negotiating/estimating/investigating/physical or similar and the records cited only exist around it; arguable rows decided: missing is right. Added product text contains no new cite, no new absolute (only/no/none/nothing/cannot/never/every/all) and no law/regulated claim (diff of every changed string); Counts: productGaps now {'partial': 13, 'missing': 1} (was {'partial': 14}); every 'N covered, N partial, N missing' / 'N are partial' sentence in the payload (productGapsNote, scopeStatement) reproduces by script; no other sentence restates the old rating. lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

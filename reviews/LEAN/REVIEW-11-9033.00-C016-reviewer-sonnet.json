@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C016",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9033.00-L068c3.json",
+  "sha256": "0d9901b0b9a70bfded77a16dfae2a51831251d26625a95465615461d65777319"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9033.00-L068c2.json",
+  "sha256": "b30c5f2c76066a34b43efca0b7205f0b693bb0690b2db3cbd3a7893d5c38cebb"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "timing",
+    "lateCorrectionUtc",
+    "note"
+   ],
+   "text": "Earlier correction note says 'no gap row changed', true of that earlier revision only; left as history.",
+   "fix": "none"
+  }
+ ],
+ "checked": "sha256 of LEAN-11-9033.00-L068c2.json equals the chunk file's payloadSha256 and revision.ofSha256 (own script review/scripts/rv.py, dump.py, scan2.py, added.py); revision.of, r=c3, prior (equal to the certified payload's own revision, r=c2), reason ('LC-D55c item (x)' for h), batch and authorSession all right. Leaf-by-leaf walk of both JSONs apart from top-level revision: same keys in order and shape; the 4 differing leaves are exactly the 4 revision.changes paths with exact old and new, replay over the certified payload reproduces the new file exactly, no extra or unused path; no unlisted productGaps status or row changed. Listed rows: row 10 (duty 18596, item h) partial->missing; row 11 (duty 5238, item h) partial->missing. Rating judged against the rule from the duty text and the whole row; I agree each is conferring/consulting/attending/planning/negotiating/estimating/investigating/physical or similar and the records cited only exist around it. Added product text contains no new cite, no new absolute (only/no/none/nothing/cannot/never/every/all) and no law/regulated claim (diff of every changed string); Counts: productGaps now {'missing': 3, 'partial': 15} (was {'missing': 1, 'partial': 17}); every 'N covered, N partial, N missing' / 'N are partial' sentence in the payload reproduces by script; no other sentence restates the old rating. lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

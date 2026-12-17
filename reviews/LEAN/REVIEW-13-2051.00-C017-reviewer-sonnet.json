@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C017",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2051.00-L082c2.json",
+  "sha256": "88a522bc63a6f334d46b739f793594191d14cb8adf0a6bb44545c28d7c34d23d"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-2051.00-L082c1.json",
+  "sha256": "e970ffe2883fd98d39e7f00fe417ffb739bbca23dce44b5a6441585f2058c9a3"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Sha256 of the certified payload LEAN-13-2051.00-L082c1.json computed by me equals revision.ofSha256 and the chunk file's payloadSha256 (e970ffe2883f); revision.of, prior (equal to the certified payload's own revision: the c-tag revision object), batch and authorSession verified; revision.r c2 matches the file name; reason names LC-D55c item (h). Own script (corr/C017/review/scripts/rv.py): leaf-by-leaf walk outside revision, 3 revision.changes, no unlisted leaf, no listed-but-unchanged leaf, every old equals the certified leaf, replay over the certified payload equals the new file exactly. Listed rows: 21582 (index 6, partial->missing, item h); each status equals proposedStatus, and no other productGaps status changed. Non-row fields changed: productGapsNote. Read each rewritten row against its O*NET duty text and the RATING RULE and agree with the new rating (the duty itself is the act; the contacts, notes, bookings, events, Gmail, quotes and the like named do not do part of it). Recounted productGaps by script: {'partial': 6, 'missing': 2}; every count sentence in scopeStatement/productGapsNote/other fields (regex scan for numbers and number words next to covered/partial/missing, and for the changed duty ids) matches, and no sentence elsewhere restates the old rating. 7 path:line cites in the changed text resolved to a file with enough lines at b12c90e06f or 23851495b2 (git show, no checkout) and the sampled ones I read say what they are cited for; absolutes added by the rewrite (only, no, none, nothing, cannot, never, every, all, regulated, Act, Law) diffed sentence by sentence: none new except true count statements. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK."
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C017",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1199.06-L021c1.json",
+  "sha256": "659a616161ac9500b1a24e158971610e4efd8271a90e0f7b1055415d4d3a5493"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1199.06-L021r2.json",
+  "sha256": "77e1adb8e36df01252d17c94844a8e325c8adafb912d3de56156aed975f58513"
+ },
+ "result": "HOLD",
+ "holds": [
+  {
+   "path": "records[6].basis",
+   "reason": "Still reads 'product policy pages on the booking page (apps/web/src/app/book/[slug]/page.tsx:1528-1532)', which restates the old covered rating's reasoning (policy pages published on the public page) and contradicts the corrected row 15708, which now says (and at b12c90e06f the code shows: faq-manager.tsx:45 writes faqEntries, policy-editor.tsx:203 writes policies.<type>, page.tsx:1499-1505 and 1528-1532 read faq.entries and policies.pages, and nothing on main writes those) that edited FAQ and policies do not reach the public page. A sentence elsewhere in the payload that still restates the old rating's reasoning is a HOLD. Fix: reword the basis to say the policies are edited in the Merchandising tab and the booking page reads a differently shaped field (FU-ATLAS-BOOKING-PAGE-FAQ), and list this path in revision.changes."
+  }
+ ],
+ "minorFindings": [
+  "Row 15708 rating covered->partial is right under item (l): the booking page's contact section and order confirmation show the business's phone, address and name (page.tsx:55-56, 1252-1253, 1513-1523; contact-section.tsx:26-27, 78-88, 108, all read at b12c90e06f), which is merchant information, while the terms and policies half does not reach the public page. Partial, not covered, is correct.",
+  "The corrector's followUp change from null to 'L139 draft FU-ATLAS-BOOKING-PAGE-FAQ ... referenced.' is right and required: lean_check demands a followUp on any partial row; the id is the one L139 drafted (found in L139c1 and other certified dossiers). It is listed in revision.changes.",
+  "The new row text starts with 'Partial:' and its new cites (page.tsx, contact-section.tsx, faq-manager.tsx:45, policy-editor.tsx:203) all resolve at b12c90e06f."
+ ],
+ "checked": "Sha256 of the certified payload LEAN-13-1199.06-L021r2.json computed by me equals revision.ofSha256 and the chunk file's payloadSha256 (77e1adb8e36d); revision.of, prior (equal to the certified payload's own revision: the c-tag revision object), batch and authorSession verified; revision.r c1 matches the file name; reason names LC-D55c item (l). Own script (corr/C017/review/scripts/rv.py): leaf-by-leaf walk outside revision, 3 revision.changes, no unlisted leaf, no listed-but-unchanged leaf, every old equals the certified leaf, replay over the certified payload equals the new file exactly. Listed rows: 15708 (index 19, covered->partial, item l); each status equals proposedStatus, and no other productGaps status changed. Non-row fields changed: productGaps.19.followUp. Read each rewritten row against its O*NET duty text and the RATING RULE and agree with the new rating (the duty itself is the act; the contacts, notes, bookings, events, Gmail, quotes and the like named do not do part of it). Recounted productGaps by script: {'partial': 18, 'covered': 4}; every count sentence in scopeStatement/productGapsNote/other fields (regex scan for numbers and number words next to covered/partial/missing, and for the changed duty ids) matches, and one sentence elsewhere does still restate the old rating's reasoning: records[6].basis (see holds). 7 path:line cites in the changed text resolved to a file with enough lines at b12c90e06f or 23851495b2 (git show, no checkout) and the sampled ones I read say what they are cited for; absolutes added by the rewrite (only, no, none, nothing, cannot, never, every, all, regulated, Act, Law) diffed sentence by sentence: none new except true count statements. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK."
+}
