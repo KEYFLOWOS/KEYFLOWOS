@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E3-CREDENTIALS-COMMISSIONS
 source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
-source_head: 24f259952621b2cf02f512a1c1ac6f556e6db6b2
+source_head: 4a27b0dc7e07970d04fee7a10ba0abb916c1a74c
 implementation_branch: impl/atlas-e3-credentials-commissions
 pr_number: 706
 state: RETURNED
@@ -15,11 +15,12 @@ previous_return_message_ids: []
 never_posted_return_message_ids: []
 summary: >-
   First slice of ATLAS-E3: engine fixes EC1-EC9, staff credentials as rows and the booking
-  credential gate. Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
+  credential gate, on BookingsService and the waitlist offer/convert and calendar write-back. Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
 remainder:
   - resources and AC4 (selectResourceSet not yet called)
   - commissions, AC6 to AC9 and AC18
-  - AC12, AC13, AC16, web pages, the daily expiry check, staff auto-pick
+  - AC12, AC13, AC16, web pages, the daily expiry check
+  - no-staff auto-pick (gated services refuse a booking with no staff member), picker query load per candidate slot, legacy unverified JSON credentials (M2)
   - E6 enabledCapabilities hook-up (PR 704)
   - real-Postgres integration tests
 exact_head_proof:
