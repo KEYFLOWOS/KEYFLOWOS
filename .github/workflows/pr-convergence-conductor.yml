@@ -1,0 +1,77 @@
+name: Multi-Chat PR Convergence Conductor
+
+# Automatically syncs and enqueues `auto-converge` PRs from any chat or tool
+# into GitHub's Merge Queue once all required checks pass, while strictly
+# respecting `hold-for-audit` hard stops and never bypassing branch protection
+# or touching production deploy (D-239/D-240).
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types:
+      - labeled
+      - unlabeled
+      - ready_for_review
+  workflow_run:
+    workflows:
+      - "CI/CD Pipeline"
+      - "Agent Control Gate"
+      - "Branch divergence"
+      - "DAST (Native)"
+      - "Agent Control Worker Proof"
+    types:
+      - completed
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview planned convergence actions without mutating PRs"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Constant single-writer concurrency lock so sweeps never race each other.
+concurrency:
+  group: keyflow-pr-convergence-conductor
+  cancel-in-progress: false
+
+jobs:
+  converge:
+    name: Reconcile & Enqueue Eligible PRs
+    runs-on: ubuntu-latest
+    if: github.repository == 'KEYFLOWOS/KEYFLOWOS'
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Run Multi-Chat PR Convergence Conductor
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          MAX_UPDATES_PER_RUN: "3"
+        run: |
+          if [ ! -f scripts/ci/pr-convergence-conductor.mjs ]; then
+            echo "Conductor script not yet on default branch; skipping until merged."
+            exit 0
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/ci/pr-convergence-conductor.mjs --dry-run
+          else
+            node scripts/ci/pr-convergence-conductor.mjs
+          fi
