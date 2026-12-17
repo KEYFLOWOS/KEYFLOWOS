@@ -1,0 +1,171 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A277-r1",
+  "ledgerSequence": "A277",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L249",
+  "timestampUtc": "2026-12-17T13:27:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L249",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "31-1132.00",
+    "49-9045.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "31-1132.00",
+      "title": "Orderlies",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L249",
+      "authorBatch": "L249",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-31-1132.00-L249.json",
+        "sha256": "846c43080d04a1f3de460702184e19484c8cb8223891e301642572d8758383a3",
+        "bytes": 343919,
+        "driveFileId": "1AXAtSw65IO-rK-rrSgS7otQGgM1ApnPU",
+        "receiptFile": "LEAN-31-1132.00-L249-receipt.json",
+        "receiptSha256": "fd013783cc9b26fb0a3e6110759b6c395ddc8f13779a01798383d191ab0f57fa",
+        "receiptDriveFileId": "1wZasymE0uLmyoDWfHnqHhCeGjp_BRRgo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L249",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-1132.00-L249-reviewer-sonnet-L249.json",
+        "sha256": "0448ce668ff3ca641208f6001d243901716d7232f2e14f65a6e8c10b7101eef9",
+        "branchPath": "reviews/LEAN/REVIEW-31-1132.00-L249-reviewer-sonnet-L249.json",
+        "driveFileId": "1MMJICnGxOLPvcsei1_PwhCLufk5jysel",
+        "receiptSha256": "6ebb603ff74140ca1a4fb0af57bab4bddca8c974f3935875937b836b3c68932d",
+        "receiptDriveFileId": "1pxQbpDulnNXtoyVqbzVK803PY_8Me1-k",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 37.0, research/RP-DOSSIER-PURPOSE/relevance.csv:512), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:84, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check prints LEAN_OK on the r1 payload (rerun by this recorder). Passed at r1 by reviewer-sonnet-L249 (no HOLD, no revision; no earlier review). Rated set: all 22 tasks, 8 Core and 14 Supplemental (task_statements.csv:10095-10116). Gaps (from the r1 dossier, by script): 0 covered; 3 partial (19353, 19363, 19362); 19 missing (19357, 19366, 19356, 19359, 19351, 19350, 19367, 19352, 19354, 19368, 19355, 19370, 19371, 19360, 19369, 19358, 19349, 19365, 19361). Precedents the author names (notes.precedentsUsed): the stock rows 19363 and 19362 follow certified L208r3 row 19338 (19362 the same statement, partial) and L086c1 row 9564 (with L062c1 2290 and L079c1 2053 as the review lists them), the documenting half of row 19353 follows L085c3 row 13298, L101c2 row 4298 and L130c1 row 11834, and the care and moving rows follow the L208r3 rows that rate the same statements missing; related certified dossiers L208r3 31-1131.00, L213r3 31-1121.00, L103c1 31-1122.00, L101c2 31-9093.00, L145c1 31-9099.02, L201c1 29-2055.00 and L086c1 37-2012.00; the departure of 19363 from L208r3 19335 (missing; a patient's room is not a stock location) is justified on the row. Rated for an orderly employed by a small Trinidad and Tobago private nursing home or small private hospital by author judgement (scopeStatement; UNVERIFIED); no clinical datum enters KEYFLOW (stock and a repair note only; D-395 and D-396 (1)); no law, board, licence, standard or regulator is named and licensing stays UNVERIFIED. ownedEvents is empty (no emitter on the orderly's acts). LC-D62a: no row counts a Settings > Compliance engine; the engines workbench and the equipment register are named as context only (productGapsNote). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:51 UTC). The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L249 and batch 'L249', as the brief names. Not a supersession: 31-1132.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors left as backlog in the r1 PASS review, payload not edited: row 19363 is the thinnest partial (the same task family missing in certified L199c1 row 2207 and L232r2 row 11189; the line between a patient room and a utility room or cart rests on the stock location being a record), a consistent judgement, not a wrong status, and 19363 and 19362 move together if the owner narrows the stock-location precedents; the sibling corpus stops at A273, and rerunning the patterns over A274-A275 finds one new differing row, L248 row 13904 (49-9096.00, missing, cleaning only), which a later revision may fold into 19353's count (60 of 141); business-assets.controller.ts:19 carries the hidden-module key 'assets' only as a write-gate marker, the Asset Registry being a different table on the Business profile page, so the dossier's use of it is right (no fix).",
+          "Info: no wrong O*NET fact, status, missed core-duty gap or invented legal claim found. Follow-up verdict: followups.json (r1, no new row, no amendment) verified and correct in this review."
+        ]
+      }
+    },
+    {
+      "id": "49-9045.00",
+      "title": "Refractory Materials Repairers, Except Brickmasons",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L249",
+      "authorBatch": "L249",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-49-9045.00-L249.json",
+        "sha256": "d77462ce91063b3d3e0fd696735753f7838d9639e41e425333e1d2ab6273fae7",
+        "bytes": 238468,
+        "driveFileId": "1YVvOXzl1oj4EW1p7DwrN9JsiKq4BiOTD",
+        "receiptFile": "LEAN-49-9045.00-L249-receipt.json",
+        "receiptSha256": "e17ff1225ea8dbd6378333cce6ab1cdef95f694049355b25a7f213111a6bb58b",
+        "receiptDriveFileId": "12ce00f9IyxXz79S_m8_wdnpVag8FGwQc"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L249",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9045.00-L249-reviewer-sonnet-L249.json",
+        "sha256": "b25643225b0572f5ea4bcbd61d3e9ade0603acf62bcfc5d40601d912390e3d27",
+        "branchPath": "reviews/LEAN/REVIEW-49-9045.00-L249-reviewer-sonnet-L249.json",
+        "driveFileId": "1BGqEjrLXpY1EvyhZKEOVjziqxMovfr8E",
+        "receiptSha256": "68f320985c67a64b9758e98893a7c29efca7c748303781cb0437200653bd2760",
+        "receiptDriveFileId": "1Xqv-NxhYrOgaP74OzYPtHxbrK9nXb01y",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier C (relevance.tier C, score 37.0, research/RP-DOSSIER-PURPOSE/relevance.csv:809), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:85, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check prints LEAN_OK on the r1 payload (rerun by this recorder). Passed at r1 by reviewer-sonnet-L249 (no HOLD, no revision; no earlier review). Rated set: all 10 tasks, 3 Core and 7 Supplemental (task_statements.csv:15484-15493). Gaps (from the r1 dossier, by script): 0 covered; 0 partial; 10 missing (13819, 13820, 13821, 13822, 13824, 13825, 13827, 13829, 13830, 13832). Precedents the author names (notes.precedentsUsed): the masonry and finishing trades L172c1 47-2021.00, L203c1 47-2022.00, L176c1 47-2051.00 and L243r2 47-2053.00 (all missing), L204r2 47-2161.00 and L235c1 47-2044.00 (one partial each), and the maintenance and repair group L130c1 49-9043.00, L211r2 49-9041.00, L059c1 49-9071.00 and L206r3 49-9098.00, whose partials keep records, inventories, estimates or orders that no task of this occupation names, so no row here follows them. Rated for a small Trinidad and Tobago refractory repair contractor by author judgement (scopeStatement; UNVERIFIED); every task is a physical act at the furnace, kiln, ladle or boiler with no record or schedule kept as the duty (rating rule); no industrial, safety, hot-work, trade or licensing law, code, standard, licence or regulator is named and licensing stays UNVERIFIED. ownedEvents ['booking.', 'quote.'] (emitters booking.created, booking.completed, quote.created and quote.accepted on v1 paths, as the review confirms). LC-D62a: no row counts a Settings > Compliance engine; the engines workbench and the equipment register hold no refractory work and are named as context only. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:51 UTC). The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L249 and batch 'L249', as the brief names. Not a supersession: 49-9045.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors left as backlog in the r1 PASS review, payload not edited: row 13822's 'Not held: the furnace's dimensions' cites only L110 FU-ATLAS-ESTIMATE-BUILDUP, where the research draft FU-ATLAS-WORK-ORDER with its L063 amendment (named on row 13819) would hold them (optional fix: name it on 13822), and row 13824's heat-up schedule has no draft and rests on 'physical act' only; the sibling corpus stops at A273, and rerunning the patterns over A274-A275 finds no differing row (no fix).",
+          "Info: no wrong O*NET fact, status, missed core-duty gap or invented legal claim found; all ten rows missing is right under the rating rule. Follow-up verdict: followups.json (r1, no new row, no amendment) verified and correct in this review."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L249",
+        "file": "LEAN-L249-followups.json",
+        "sourceFile": "followups.json (batch folder L249, r1; the only follow-up file of the batch)",
+        "sha256": "aa46d8e7e6381103cb921a8f95f1cccabdf2ff7cd564a14c5935d220ec87fa9b",
+        "driveFileId": "1-sRNMtQOhKYp2iJz9x76l6kZzuam6u1r",
+        "receiptSha256": "cee4faf689e4cac589ca55658d9ae8bca816a7657a6a4fae09162d639de01947",
+        "receiptDriveFileId": "1wE5s1C7JXhcvpj19zouRd0W2Qjx4zzmJ",
+        "review": {
+          "files": [
+            "REVIEW-31-1132.00-L249-reviewer-sonnet-L249.json",
+            "REVIEW-49-9045.00-L249-reviewer-sonnet-L249.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is verified once, for both dossiers, in both r1 dossier reviews, each naming followups.json sha256 aa46d8e7e6381103cb921a8f95f1cccabdf2ff7cd564a14c5935d220ec87fa9b as followupsPayload and finding it correct (no new row, no amendment); no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L249",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "aa46d8e7e6381103cb921a8f95f1cccabdf2ff7cd564a14c5935d220ec87fa9b"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: every gap of both dossiers is restricted by ruling (D-395, D-396 (1)), a physical, clinical or on-site act with no record of its own (rating rule), or is held by an existing draft or planned item named on its row.",
+          "NO amendment: amendsDrafts []. Drafts referenced as they stand, among them: for 49-9045.00 the research draft FU-ATLAS-WORK-ORDER with its L059 and L063 amendments, L001 FU-ATLAS-SERVICE-CONSUMPTION, L061 FU-ATLAS-SITE-DIARY, L004 FU-ATLAS-RECIPE-STOCK, L110 FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment, L097 FU-ATLAS-PERMIT-TO-WORK and L046 FU-ATLAS-PRODUCTION-ORDER; for 31-1132.00 L003 FU-ATLAS-EQUIPMENT-REGISTER with its L017 amendment, L101 FU-ATLAS-INSTRUMENT-SET, L003 FU-ATLAS-ROUTINE-CHECKLIST with its L099 amendment, L059 FU-ATLAS-STOCK-COUNT-SHRINK, L003 FU-ATLAS-INCIDENT, L236 FU-ATLAS-EMERGENCY-PLAN, L004 FU-ATLAS-ITEM-CUSTODY with its L077, L093 and L231 amendments, L194 FU-ATLAS-NON-PHI-GUARD-REACH, L083 FU-ATLAS-WASTE-LOAD-DISPOSAL with its L183 and L213 amendments, L201 FU-ATLAS-DECEASED-DATA-SCOPE, and L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L167 point (d) in the orderlies scopeStatement. The reviews confirm the named planned items MD-INV-BATCH-EXPIRY-SERVER, MD-INV-EQUIPMENT-SERVER and -WEB and MD-INT-CONTRACT-DESIGN are todo at the cited lines.",
+          "Cites pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:51 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L249: NO new row and NO amendment. followups.json (r1) is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L249 (two new occupations), both certified from r1 on an r1 PASS review, in the shape of CL-LEAN-20261217-A275-r1.json (L248, r1 PASS) and of the models CL-LEAN-20261217-A271-r1.json and CL-LEAN-20261216-A264-r1.json, without holdReview, priorReview or fixReview (no earlier review exists); relevanceTier 'C' on each entry.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 31-1132.00 relevance.csv:512 (37.0), 49-9045.00 :809 (37.0), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:84-85, newDossiers.Claude.tierC); these were the first two codes tools/lean_queue.py listed before this ledger. tools/lane_check.py prints LANE_OK, tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads and tools/check_review.py prints REVIEW_CHECK_OK on both reviews (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:51 UTC), the pin of L244, L246, L247 and L248; every product cite is path:line on that pin.",
+    "Certified payloads and reviews: 31-1132.00 r1 and 49-9045.00 r1, each PASS at r1; followups.json r1, verified in both reviews. Both reviews are by reviewer-sonnet-L249, model claude-sonnet-5-5, and go to reviews/LEAN.",
+    "Authors, as each file declares: payloads and followups.json author-L249, batch 'L249', as the brief names. Reviewer reviewer-sonnet-L249; recorder recorder-L249 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 31-1132.00: 22 tasks; 0 covered, 3 partial (19353, 19363, 19362), 19 missing. 49-9045.00: 10 tasks; 0 covered, 0 partial, 10 missing. Both match each productGapsNote and each review.",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine; the engines workbench and the equipment register are named as context only.",
+    "Reviewer minors left as backlog (in the r1 review files, payloads not edited): 31-1132.00 row 19363 the thinnest partial (19363 and 19362 move together if the owner narrows the stock-location precedents), L248 row 13904 not yet folded into 19353's sibling count, the 'assets' write-gate marker note; 49-9045.00 row 13822 could name FU-ATLAS-WORK-ORDER (L063 amendment) for the furnace's dimensions and row 13824's heat-up schedule has no draft; both: the sibling corpus stops at A273 (A274-A275 rerun by the reviewer, no rating changed).",
+    "Follow-ups: NO new draft row and NO amendment in this batch. Nothing is filed on KEYFLOWOS main.",
+    "Inputs verified: every file hashed in full before upload (two payloads, followups.json, two reviews), matching the sha256 each review names. All five files were uploaded to Drive Claude/ (followups.json as LEAN-L249-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L249/receipts/DRIVE-IDS.json.",
+    "Lean total: 497 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A276-r1), 499 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 497,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A276-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 499
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

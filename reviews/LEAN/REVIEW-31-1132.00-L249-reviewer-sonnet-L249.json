@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L249",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-1132.00-L249.json",
+  "sha256": "846c43080d04a1f3de460702184e19484c8cb8223891e301642572d8758383a3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "aa46d8e7e6381103cb921a8f95f1cccabdf2ff7cd564a14c5935d220ec87fa9b"
+ },
+ "result": "PASS",
+ "checked": "31-1132.00 Orderlies. Hash matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 22 tasks (task_statements.csv:10095-10116, 8 Core, 14 Supplemental), every task text, type, IM value and both row numbers, 198 rating rows (87878-88075), 7 software rows (24427-24433, Hot 4, In Demand 0), occupation_data.csv:512, relevance.csv:512 (tier C, 37.0). Every path:line cite (104 unique) opened with git show 86e768fc87 (the short forms resolved by the full path named earlier in the same string); statuses read against the code: Staff and Front desk presets (team/page.tsx:113-114, 123, 126, 153-159, 582-589, 615), the nine approval types and filing levels (approval-request.service.ts:15-25), decide at operations write (approval.controller.ts:134-135), document generator at operations write (documents.controller.ts:21), calendar create at bookings write and Mark done (calendar.controller.ts:448-450, event-drawer.tsx:302-306), Private default and Team visibility, Asset Registry (imports create and delete only; no web caller of updateBusinessAsset; content write; behind Settings), stock set, adjust and transfer at storefront write (marketplace.controller.ts:161-166, 531-553; six reasons; note required for Manual), plan warehouses Free 1 and Flow 3 (plans.ts:360, 408), TRANSFER_OUT and TRANSFER_IN, Low and Out of Stock badges, the V1_HIDDEN_MODULES entries the dossier names (events, projects, procurement, key_inbox, portal; none counted as coverage). Term searches rerun on a git archive of the pin (3,314 files; every stated 0, the porter 1 and hospitals 2 lines) and the industry-template keyword claim (136 keywords, none in 'private nursing home' or 'private hospital'). Reproduced: 22 rows = 0 covered, 3 partial (19353, 19363, 19362), 19 missing; every siblingCheck count (22 entries: matches, same-status, differing, named, not comparable) against the 491 payloads the dossier names, and the 'rated differently (N)' count on every row. Partials tested against the RATING RULE and the LC-D55c items: 19353 rests on documenting the repair needed (a record the duty names), the same shape as certified L085c3 13298 (partial after A269), L101c2 4298 and L017 23138; 19362 is the same statement as certified L208r3 19338 (partial); 19363 follows L086c1 9564, L062c1 2290 and L079c1 2053, and the departure from L208r3 19335 (missing) is justified in the row (a patient's room is not a stock location, a utility room, store room or cart is); none rests on an unruled owner question and no clinical datum enters KEYFLOW (stock and a repair note only; D-395 and D-396 (1) quoted correctly, BUILD-MAP-001.md:1400-1401). Absolute-word sentences sampled and checked against code: more than 20, among them: no emit in the stock set, adjust and transfer methods and in createManualEvent; calendar_event. events not matched by /^calendar\\./ (bridge line 91); no web caller of the healthcare-privacy routes (0 lines); 0 bookings-module files mention the Non-PHI guard; none of the nine approval types names equipment; Staff preset settings, team, ai, connect none; Free plan 1 stock location; 'no out-of-service status held'; 'an entry is not edited from a v1 page'. Every field list says 'including' where incomplete; ownedEvents is empty and the note is true (no emitter on the orderly's acts). No law, board, licence, standard or 'regulated' claim is named (ttNote and licensing UNVERIFIED, nothing stated). roleAccess: the orderly lacks operations write and does not use the document generator (stated); owner holds content write and settings read for the registry. Both payloads carry no new follow-up row and no amendment; followups.json verified once, for both: its checkedAgainst counts reproduce by script (WORK-LEDGER at 86e768fc87: 106 in_flight, 361 follow_ups, 171 owner_queue; 173 lean folders holding 275 followups*.json files plus 71 drive files L172-L242 = 346 files, 925 FU-keyed objects, 923 by id key, 214 distinct ids; each stated term-search count reproduces: refractor 0, furnace/kiln/ladle/cupola 0, orderly 1 (ITEM-VALUATION), stretcher/wheelchair/gurney 2, morgue 1, restrain 2, linen 0, nurse-call 0, nursing home 0), every named draft id exists in the file named, and the named planned items MD-INV-BATCH-EXPIRY-SERVER, MD-INV-EQUIPMENT-SERVER and -WEB, MD-INT-CONTRACT-DESIGN are todo at the cited lines.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified clean: no wrong O*NET fact, no wrong status found, no missed core-duty gap, no invented legal or licensing claim, no truncated string, every count reproduces as labelled. The follow-up file (no new row, no amendment) is correct: each gap is held by D-395/D-396 (1), a physical or clinical act under the rating rule, or a named draft or planned item that exists.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "19363 is the thinnest partial: the same task family is rated missing in certified L199c1 row 2207 ('Stock cupboards and refrigerators ...') and L232r2 row 11189, and the line between a patient room (L208r3 19335, missing) and a utility room or cart (here, partial) rests on the stock location being a record. The row names all of these with reasons and follows L086c1 9564, L062c1 2290 and L079c1 2053, which are certified partial after the A265-A270 corrections, so this is a consistent judgement, not a wrong status.",
+   "fix": "If the owner narrows the stock-location precedents, 19363 and 19362 move together."
+  },
+  {
+   "severity": "minor",
+   "text": "The sibling corpus is the 491 payloads of ledgers up to A273. Ledgers A274 (L244r2) and A275 (L248) have since certified four more occupations (19-3051.00, 31-9099.01, 19-2043.00, 49-9096.00). Rerunning every siblingCheck pattern over those 75 rows finds one new differing row, L248 row 13904 (49-9096.00, missing: 'Clean and dress machine surfaces and component parts'), matched by 19353's pattern on 'clean'; it is a cleaning-only duty with no documenting and changes no rating or reasoning.",
+   "fix": "None needed; a later revision may fold it into the 19353 count (60 of 141)."
+  },
+  {
+   "severity": "minor",
+   "text": "business-assets.controller.ts:19 is gated with the hidden-module key 'assets' (the Assets library, /app/assets, table assets) only as a write-gate marker; the Asset Registry is a different table (business_assets) shown on the Business profile page (profile/page.tsx, business-genome-tab), so the dossier's use of it as a reachable surface is right.",
+   "fix": "None."
+  }
+ ]
+}
