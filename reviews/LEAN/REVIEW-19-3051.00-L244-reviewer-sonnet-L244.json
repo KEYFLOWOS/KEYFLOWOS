@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3051.00-L244.json",
+  "sha256": "c96b3a79294c4f9fdacd949fc7363b1b4cb009f5676aa305f1482aa39b13f9f2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fd70e3dbb99583d3b137dfe939656d73b334bff409242eb884759784987b98f3"
+ },
+ "result": "PASS",
+ "checked": "Urban and Regional Planners 19-3051.00 only. Hashes of both payloads and followups.json verified first; lean_check LEAN_OK and lane_check LANE_OK rerun. O*NET by script against the pinned CSVs: all 25 tasks (19 Core, 6 untyped) with Task IDs, text, Task Type, task_statements.csv:4959-4983 row numbers, the 19 IM values and task_ratings rows, descending order and all 19 'above N' ranks; 77 software rows (17375-17451), 9 tool rows, 24 element counts, 24 Hot and 7 In Demand, description at occupation_data.csv:249; relevance.csv:249 (37.5, tier C). Every path:line cite (132 distinct) read with git show 86e768fc87 and compared with the claim, including the v1-modules.ts gate (Projects, Time tracking, Events, KEY inbox, Client portal deferred and none counted as coverage), the document generator at operations write (documents.controller.ts:21) held by the owner-planner only, the nine approval types, the Staff and Front desk presets, the nine custom-field types, the Gmail DTO (to, subject, htmlBody, no attachment), the calendar dialog payload, quote.created, quote.accepted and booking.* emitters and the flow-bridge patterns (calendar_event. not matched by /^calendar\\./). Term search reproduced on a git archive of the pin (3,314 files): zoning, land use, urban plan, town plan, planning permission, geospatial, parcel 0 lines; GIS 12 lines in 4 files. All 36 sibling counts (matches, same, differ) reproduce by script from the 487 current payloads (8,081 rows); all 94 sibling labels (batch, row, occupation, status, ledger, superseding ledger) match the ledgers. Recounted 25 rows: 0 covered, 6 partial (225, 233, 22226, 22227, 22228, 22230), 19 missing. Hard test of each partial against the rating rule and the current corpus: 233 agrees with L112c2 20480 (partial, A266, kept partial in the LC-D55c pass) and L150c1 4082 (partial, A254), and 143 supervise/direct/coordinate rows in the corpus are split 79 partial to 64 missing with the supervise-only rows missing, as this row says; 225 and 22226 follow L183c1 15843 and L193c1 10870 (partial); 22227 follows L236r2 22923; 22228 follows L183c1 15846; 22230 follows L175c1 8630 and L013 2671 (partial) with the 8 missing siblings named and reasoned; none rests on an unruled owner question. No named law, board, licence, standard or regulated claim; ttNote and licensing UNVERIFIED. Sampled about 25 of the 112 absolute-word sentences found by script (no, only, none, nothing, cannot) against the code and the pin. Follow-up verdict PASS (followups.json, one amendment, no new row): base draft FU-ATLAS-PUBLIC-BODY-SCOPE exists in lean-L033/followups.json (the only follow-up file of L033); the named amendments exist (lean-L167/followups-r2.json, drive/LEAN-L175, L179, L184 follow-up files, lean-L243/followups-r2.json, lean-L073/followups-r2.json for FU-ATLAS-STUDENT-RECORD); the 43 FU-ATLAS-PUBLIC-BODY-SCOPE objects in lean-L001r2..L243 and drive/LEAN-L172-L242 follow-up files reproduce, and each of 'land.?use', 'zoning', 'development control', 'planning authorit', 'planning permission', 'speech', 'therap' matches 0 of them; a raw search of all other follow-up files finds zoning only as a property-listing attribute (L085, held by L008 FU-ATLAS-PROPERTY-LISTING) and no planning authority or speech-language item; WORK-LEDGER.json, BUILD-MAP-001.md and PROGRAMME-PLAN-001.json have 0 lines for zoning, land use, planning permission, town and country, urban plan, speech-language, and 'development control' only at PROGRAMME-PLAN-001.json:13607 (a KEY design item); the quoted O*NET rows (task_statements.csv:4959, 4962, 4964, 10361, 10366; software_skills.csv:17377, 17378) and importances match. No unsourced law, board or licence is named.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Two precedent ledgers are cited wrongly. Row 22228 gives L069c2 row 11212 (37-1012.00, partial) as CL-LEAN-20261217-A265-r1.json; A265 does not certify 37-1012.00, the current payload is certified by CL-LEAN-20261217-A267-r1.json (superseding A257). Row 22230 gives L013 row 2671 (43-4151.00, partial) as CL-LEAN-20261212-A058-r1.json; it is certified by CL-LEAN-20261212-A028-r1.json. Rows, occupations and statuses are right, so no rating changes.",
+   "fix": "Correct the two ledger names (A267 and A028) at the next revision."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 233 cites bookings.service.ts:1371-1383 for 'a second booking overlapping the same staff member's is refused'; lines 1371-1383 are the clash query (the staff filter is at 1380) and the refusal itself is the BadRequestException at 1385-1391.",
+   "fix": "Cite 1366-1391."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 233 says 'the two v1 contact-task forms send no assignee'. A third caller of addContactTask exists, the recommendations page (apps/web/src/app/app/crm/contacts/[contactId]/recommendations/page.tsx:71), and it also sends none; the substance (no v1 contact-task page assigns a member) holds.",
+   "fix": "Say 'the v1 callers of addContactTask send no assignee'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22226 ends 'no v1 page charts outside planning data', which reads as if a v1 page charts planning data. The intended meaning (no v1 page charts land-use statistics; the Reports page charts only the business's own figures) is true.",
+   "fix": "Reword."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 20525 and 22227 say a site or parcel as a record is 'not held' and rows 20525 names 'None proposed', but L008 draft FU-ATLAS-PROPERTY-LISTING (property attributes including zoning, per the L085 follow-up) already holds a property record; it is not referenced on these rows.",
+   "fix": "Reference FU-ATLAS-PROPERTY-LISTING as held."
+  },
+  {
+   "severity": "note",
+   "text": "No absolute claim failed: 'no v1 page draws or keeps a map' (no map library or map page in apps/web; the booking drawer only links Google Maps), 'no attachment' on the Gmail send, 'none of the nine approval types names it', 'no v1 upload is filed against a contact, booking or generated document' (written with 'include ... not a complete list'; the business-card scan creates a contact from an image and is not a filing), the Staff and Front desk preset levels, the 6 inventory adjustment reasons and 6 booking statuses all hold on the pin. No role uses the document generator without operations write (only the owner-planner holds it, settings read for the door). ownedEvents quote. and booking. both have v1 emitters.",
+   "fix": "none"
+  }
+ ]
+}

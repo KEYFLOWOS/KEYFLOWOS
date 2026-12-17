@@ -1,0 +1,210 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A274-r1",
+  "ledgerSequence": "A274",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L244",
+  "timestampUtc": "2026-12-17T12:59:10Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L244",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-3051.00",
+    "31-9099.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-3051.00",
+      "title": "Urban and Regional Planners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L244r2",
+      "authorBatch": "L244",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-3051.00-L244r2.json",
+        "sha256": "6fe535ab0392b7aa8361567e94eb57dd9753411fa8b5b2c7a25f9e0e0f4921f2",
+        "bytes": 147033,
+        "driveFileId": "16uq2lGZsvsjMp8hIy67iRe5ci4CRZH8R",
+        "receiptFile": "LEAN-19-3051.00-L244r2-receipt.json",
+        "receiptSha256": "1741c7532d57515b0d1721017fdd0b64b9ccdd8c50000c41a65b65e26f1d7ed8",
+        "receiptDriveFileId": "1QY5OE1PEna_ot3TSEPM178CvaWCe1w5X"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-3051.00-L244r2-reviewer-sonnet-L244.json",
+        "sha256": "708ad8f780bbc920894c03702d211754100cee7616e680129294830e5998c331",
+        "branchPath": "reviews/LEAN/REVIEW-19-3051.00-L244r2-reviewer-sonnet-L244.json",
+        "driveFileId": "1s_zmHzLhm0179PKeVL77db12Q-hrcqMs",
+        "receiptSha256": "7de777ec1a99de9ac2cd765eab0c6993ba1aff8248a8698eab2288d595f0dec5",
+        "receiptDriveFileId": "1VlLX6ERPIgV0foxsIdX1jnya-2dd9gKz",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 37.5, research/RP-DOSSIER-PURPOSE/relevance.csv:249), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:75, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check prints LEAN_OK on the r2 payload (rerun by this recorder). The r1 payload (LEAN-19-3051.00-L244.json, sha256 c96b3a79294c4f9fdacd949fc7363b1b4cb009f5676aa305f1482aa39b13f9f2, by author-L244, batch 'L244'; uploaded to Drive with a receipt, not certified) was passed by reviewer-sonnet-L244 with minors: two precedent ledgers named wrongly (row 22228 gave L069c2 row 11212 as CL-LEAN-20261217-A265-r1.json, certified by CL-LEAN-20261217-A267-r1.json; row 22230 gave L013 row 2671 as CL-LEAN-20261212-A058-r1.json, certified by CL-LEAN-20261212-A028-r1.json); row 233 cited bookings.service.ts:1371-1383 for the overlap refusal (refusal at 1385-1391); row 233's 'the two v1 contact-task forms send no assignee' misses a third caller (the recommendations page) that also sends none; row 22226's 'no v1 page charts outside planning data' reads ambiguously; rows 20525 and 22227 do not reference L008 FU-ATLAS-PROPERTY-LISTING as holding a property record. The coordinator treated the ledger names and the cite as a revision trigger. The r2 change (revision of L244, r 2), as its revision.changes lists it: row 22228's L069c2 ledger now CL-LEAN-20261217-A267-r1.json, row 22230's L013 ledger now CL-LEAN-20261212-A028-r1.json, row 233's cite now bookings.service.ts:1366-1391. The same reviewer rechecked r2 as a delta (script diff, only the listed changes differ; the ledger chain confirms A267 certifies 37-1012.00 and A028 43-4151.00) and passed it. Precedents the author names for the partials: 225 and 22226 as certified L183c1 row 15843 (reports; charts missing as L175c1 row 8645), 22227 as L236r2 row 22923, 22228 as L183c1 row 15846, 22230 as L175c1 row 8630 (and L013 row 2671), 233 as L112c2 row 20480 (supervising missing as L125c1 row 17101); planning rows missing as L128c1 row 20866, L129c1 row 20750, L225r2 row 17894 and L183c1 row 15860, under the rating rule as applied with LC-D55c. Rated for a small Trinidad and Tobago private planning consultancy by author judgement (scopeStatement; UNVERIFIED); a public planning authority's plans, zoning, development control and consultations are part (1) of this batch's amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE, outside this rating; no planning law, authority, board or licence is named and the ttNote and licensing stay UNVERIFIED. No status changed (the recorder's diff of r1 and r2 finds all 25 statuses identical). Gaps (from the r2 dossier, by script): 0 covered; 6 partial (225, 233, 22226, 22227, 22228, 22230); 19 missing (220, 226, 18476, 230, 222, 227, 19777, 228, 229, 20524, 20523, 232, 19776, 19778, 231, 19775, 20525, 22225, 22229). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:16 UTC). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L244r2 and batch 'L244r2' (the r1 payload declares author-L244 and batch 'L244'; the brief names author-L244), recorded as found. The r1 PASS review is kept as notes.priorReview. Not a supersession: 19-3051.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors on the two precedent ledger names and the row 233 cite were repaired in r2.",
+          "Left as backlog in the r1 PASS review, not acted on in r2: row 233 'the two v1 contact-task forms send no assignee' should say the v1 callers of addContactTask (a third, recommendations/page.tsx:71, also sends none); row 22226's 'no v1 page charts outside planning data' to be reworded; rows 20525 and 22227 to reference L008 FU-ATLAS-PROPERTY-LISTING as held.",
+          "The r2 review has no finding beyond a note (every change listed in revision.changes, each repaired the prior finding). Follow-up verdict: followups.json (r1) reviewed PASS in the r1 review."
+        ],
+        "priorReview": {
+          "file": "REVIEW-19-3051.00-L244-reviewer-sonnet-L244.json",
+          "result": "PASS",
+          "sha256": "df8592016bd176ae84b040263c7e366b30690f23421b159262f70706f1fe3b77",
+          "payloadSha256": "c96b3a79294c4f9fdacd949fc7363b1b4cb009f5676aa305f1482aa39b13f9f2",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+          "branchPath": "reviews/LEAN/REVIEW-19-3051.00-L244-reviewer-sonnet-L244.json",
+          "driveFileId": "1UvFGGa8gZ4utFaSlMwSSTcWfJxqBSLZJ",
+          "receiptSha256": "12392a1136d3613ca92c6efc586c91a15b074b5c75cbc13cc023cd7910d8c447",
+          "receiptDriveFileId": "1onmGPJ31D4B63ucvqLUDgLeminlQGJVy",
+          "note": "r1 PASS with minors; the ledger-name and cite minors treated as a revision trigger and superseded by r2 before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-19-3051.00-L244r2-reviewer-sonnet-L244.json",
+          "result": "PASS",
+          "sha256": "708ad8f780bbc920894c03702d211754100cee7616e680129294830e5998c331",
+          "payloadSha256": "6fe535ab0392b7aa8361567e94eb57dd9753411fa8b5b2c7a25f9e0e0f4921f2",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244"
+        }
+      }
+    },
+    {
+      "id": "31-9099.01",
+      "title": "Speech-Language Pathology Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L244r2",
+      "authorBatch": "L244",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-31-9099.01-L244r2.json",
+        "sha256": "8e07b530e38b60775eaa5b90bd21c089506fe48a4eb11645a565f489c9111d99",
+        "bytes": 132889,
+        "driveFileId": "1GhcXGR5teBNIrueDT7-_wJKcYNqhn0tF",
+        "receiptFile": "LEAN-31-9099.01-L244r2-receipt.json",
+        "receiptSha256": "21bb3ebd60973f374c25745b4276a4e84615a1e918056e822627318bdbe6756f",
+        "receiptDriveFileId": "1LAuiRYpya2egBZp9oFgawzSfcUnxoXmz"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-9099.01-L244r2-reviewer-sonnet-L244.json",
+        "sha256": "d639ef81c171945dc822e8bb9f8d66ab56e90c8274c8d3801c37d0fd2b09e585",
+        "branchPath": "reviews/LEAN/REVIEW-31-9099.01-L244r2-reviewer-sonnet-L244.json",
+        "driveFileId": "13a1SdqPiXW5fm5J89QIrTjLXteYy9-JT",
+        "receiptSha256": "8beb5bc09772d01258a8199301a1ffb60cff8ea802e9d4a2e91e55a050b9a0a2",
+        "receiptDriveFileId": "1YGhTVg1dSrD-arzMA38dFft9X_JjFm4-",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 37.6, research/RP-DOSSIER-PURPOSE/relevance.csv:527), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:74, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check prints LEAN_OK on the r2 payload (rerun by this recorder). The r1 payload (LEAN-31-9099.01-L244.json, sha256 7fc11b472fbe81e008eb40b2cd79458070f662a0994f8fd7ad2a01b2fc8346e9, by author-L244, batch 'L244'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L244. Why HOLD: a false absolute product claim on rows 17535, 17532, 17534 and 17539, that nothing in v1 stops clinical text being typed into a booking note or a contact note; true of the booking note (the bookings module has no guard) but false of a contact note, which the Non-PHI guard checks (crm-timeline.service.ts:573-580 via NonPhiBoundaryService; refused with 422 NON_PHI_BOUNDARY_VIOLATION in a NON_PHI_PRACTICE workspace for listed clinical markers, non-phi-guard.ts:106-135), and the same guard covers contact tags, custom field values and sourceDetail on create and update (crm.service.ts:863-876, 1308-1321); the ratings did not depend on it. Minors: the Asset Registry field lists on row 17536 and records[3] lacked 'including' (the form also sends a URL) and roleAccess omits content write; 'therapy session' and 'consultation' as session names under the open OQ-ALB-01; row 17539 does not say the owner creates the product (revenue write) before the assistant adjusts stock; the overlap refusal cite 1371-1383 (refusal at 1385-1391) and an uncited related contact in records[0]. The r2 change (revision of L244, r 2), as its revision.changes lists it: the sentence on the four rows is replaced (v1 does not stop free clinical text in a booking note; a contact note, tag or custom field is refused only in a NON_PHI_PRACTICE workspace for the listed markers, an LC-D57 engine not counted under LC-D62a; a STANDARD workspace is not stopped; the HEALTHCARE_STRICT sentence kept), and row 17536 and records[3] now say 'including' and add the URL. The same reviewer rechecked r2 as a delta (script diff of r1 and r2, only the listed changes differ; bookings module 0 files matching non-phi; asset-registry-panel.tsx:114 sends the URL) and passed it. Precedents the author names for the ratings: the partial 17539 as certified L112c3 row 4238 and L130c1 row 18527 (support duties: scheduling and stock); clinical acts and the clinical record rows missing by ruling D-395 and D-396 (1) as in certified L130c1, L243r2 and L234r2; equipment testing (17536) missing as L145c1 row 17521 and L127c1 row 4281; the non-clinical progress-note rows L101c2 row 9200 and L114c1 row 267 named in siblingCheck as businesses the ruling is not applied to. No clinical datum enters KEYFLOW: sessions are named neutrally and no diagnosis, test result or progress field is proposed. Rated for a small Trinidad and Tobago private speech-language therapy practice by author judgement (scopeStatement; UNVERIFIED); state school and public health therapy services are part (2) of this batch's amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE, outside this rating; no health law, board or licence is named and the ttNote and licensing stay UNVERIFIED. No status changed (the recorder's diff of r1 and r2 finds all 11 statuses identical). Gaps (from the r2 dossier, by script): 0 covered; 1 partial (17539); 10 missing (17535, 17532, 17534, 17533, 17541, 17531, 17540, 17536, 17538, 17537). Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:16 UTC). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L244r2 and batch 'L244r2' (the r1 payload declares author-L244 and batch 'L244'; the brief names author-L244), recorded as found. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 31-9099.01 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (the false 'nothing stops clinical text in a contact note' sentence on rows 17535, 17532, 17534, 17539) and the Asset Registry 'including' minor were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Left as backlog in the r1 HOLD review, not acted on in r2: content write missing from the owner's roleAccess for Asset Registry writes (business-assets.controller.ts:19); 'therapy session' (17532) and 'consultation' (17531) as example session names while OQ-ALB-01 is open; row 17539 not saying the owner creates the product at revenue write (commerce.controller.ts:359-364); the overlap refusal cite bookings.service.ts:1371-1383 (refusal at 1385-1391) and the uncited related contact in records[0].",
+          "The r2 review has no finding beyond a note (every change listed in revision.changes, each repaired the prior finding). Follow-up verdict: followups.json (r1) reviewed PASS in the r1 review."
+        ],
+        "holdReview": {
+          "file": "REVIEW-31-9099.01-L244-reviewer-sonnet-L244.json",
+          "result": "HOLD",
+          "sha256": "b6767e92dc33e2d09ecadfa64173b9a39f65fb9003ea6fc5552d91dc9b54175b",
+          "payloadSha256": "7fc11b472fbe81e008eb40b2cd79458070f662a0994f8fd7ad2a01b2fc8346e9",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+          "branchPath": "reviews/LEAN/REVIEW-31-9099.01-L244-reviewer-sonnet-L244.json",
+          "driveFileId": "1PZgcisdHM2q1v1fJHjtMCB9e0j4C-1y1",
+          "receiptSha256": "9aeb014576f409151fcf701362c62e9fdc73bb4e3f3b63d2b66407879e23f5d1",
+          "receiptDriveFileId": "1UZqrPJvlNTMf4UKIc6BCgn5EMuFemw-j",
+          "note": "r1 HOLD for the false absolute on the contact-note guard; repaired in r2"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-9099.01-L244r2-reviewer-sonnet-L244.json",
+          "result": "PASS",
+          "sha256": "d639ef81c171945dc822e8bb9f8d66ab56e90c8274c8d3801c37d0fd2b09e585",
+          "payloadSha256": "8e07b530e38b60775eaa5b90bd21c089506fe48a4eb11645a565f489c9111d99",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L244",
+        "file": "LEAN-L244-followups.json",
+        "sourceFile": "followups.json (batch folder L244, r1; the only follow-up file of the batch)",
+        "sha256": "fd70e3dbb99583d3b137dfe939656d73b334bff409242eb884759784987b98f3",
+        "driveFileId": "1fsruLbbrbBtHL4VfteK7tnc4wiLRnD75",
+        "receiptSha256": "35a449500d0274f60221490403ba5acf63437b4823865e75f250f95949faeb37",
+        "receiptDriveFileId": "16QeCd60V6YjNPTedDDSWlFiRColzpjCk",
+        "review": {
+          "files": [
+            "REVIEW-19-3051.00-L244-reviewer-sonnet-L244.json",
+            "REVIEW-31-9099.01-L244-reviewer-sonnet-L244.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up verdict PASS is given in both r1 dossier reviews, each naming followups.json sha256 fd70e3dbb99583d3b137dfe939656d73b334bff409242eb884759784987b98f3 as followupsPayload; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "fd70e3dbb99583d3b137dfe939656d73b334bff409242eb884759784987b98f3"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row. ONE amendment (draft only) of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json, with its amendments, among them L167 point (d), L175, L179, L184 and L243), in two parts: (1) from LEAN-19-3051.00-L244: public planning authorities (land-use and development plans, zoning, planning applications and decisions, statutory consultations, registers; which T&T body grants planning permission UNVERIFIED and none named), and whether a private planning consultancy, or a firm under contract to an authority, is in v1's audience; (2) from LEAN-31-9099.01-L244: speech-language and other therapy services run by state schools and public health services (clinical records outside KEYFLOW by D-395 and D-396 (1); which T&T bodies UNVERIFIED and none named).",
+          "Both r1 reviews checked the amendment against the 43 existing FU-ATLAS-PUBLIC-BODY-SCOPE objects (no earlier amendment names a planning authority or a public therapy service) and passed it. Cites pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:16 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L244: NO new row and ONE amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE in two parts (public planning authorities; therapy services of state schools and public health). followups.json (r1) is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L244 (two new occupations), in the shape of CL-LEAN-20261217-A271-r1.json (L243: an r2 after a HOLD and an r2 after an r1 PASS with minors): per-entry notes.holdReview (31-9099.01) or notes.priorReview (19-3051.00) and notes.fixReview; relevanceTier 'C' on each entry.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 31-9099.01 relevance.csv:527 (37.6), 19-3051.00 :249 (37.5), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:74-75, newDossiers.Claude.tierC); these were the first two codes tools/lean_queue.py listed before this ledger. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 12:16 UTC); every product cite is path:line on that pin.",
+    "Certified payloads and reviews: 31-9099.01 r2, PASS on a delta recheck after an r1 HOLD; 19-3051.00 r2, PASS on a delta recheck after an r1 PASS with minors; followups.json r1, follow-up verdict PASS in both r1 reviews. All four reviews are by reviewer-sonnet-L244, model claude-sonnet-5-5, and go to reviews/LEAN.",
+    "Authors, as each file declares, recorded as found: r1 payloads and followups.json author-L244, batch 'L244'; r2 payloads author-L244r2, batch 'L244r2' (the brief names author-L244 as the author session). Reviewer reviewer-sonnet-L244; recorder recorder-L244 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 19-3051.00: 25 tasks; 0 covered, 6 partial (225, 233, 22226, 22227, 22228, 22230), 19 missing. 31-9099.01: 11 tasks; 0 covered, 1 partial (17539), 10 missing. No status changed at r2 (each delta review says so, and the recorder's diff of r1 against r2 finds every status identical).",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine; the Non-PHI guard named in 31-9099.01 r2 is an engine not counted as coverage.",
+    "Reviewer minors left as backlog (in the r1 review files, payloads not edited): 19-3051.00 the addContactTask callers wording (row 233), the row 22226 chart sentence, FU-ATLAS-PROPERTY-LISTING not referenced on rows 20525 and 22227; 31-9099.01 content write in the owner's roleAccess, 'therapy session' and 'consultation' under OQ-ALB-01, the owner creating the product on row 17539, the overlap refusal cite and the related-contact cite in records[0].",
+    "Inputs verified: every file hashed in full before upload (four payloads, followups.json, four reviews). All nine files were uploaded to Drive Claude/ (followups.json as LEAN-L244-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L244/receipts/DRIVE-IDS.json. The r1 payloads were uploaded with receipts but not certified.",
+    "Earlier-revision sha256: 19-3051.00 r1 c96b3a79294c4f9fdacd949fc7363b1b4cb009f5676aa305f1482aa39b13f9f2; 31-9099.01 r1 7fc11b472fbe81e008eb40b2cd79458070f662a0994f8fd7ad2a01b2fc8346e9.",
+    "Lean total: 491 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A273-r1), 493 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 491,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A273-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 493
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

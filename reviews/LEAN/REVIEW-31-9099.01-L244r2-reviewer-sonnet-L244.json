@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9099.01-L244r2.json",
+  "sha256": "8e07b530e38b60775eaa5b90bd21c089506fe48a4eb11645a565f489c9111d99"
+ },
+ "result": "PASS",
+ "checked": "Delta r1 to r2 by script: only the listed changes differ (rows 17535, 17532, 17534, 17539 guard sentence; row 17536 and records[3] 'including' and URL; batch, authorSession, revision, notes.holdReview, timing.r2Utc), statuses unchanged (1 partial, 10 missing). New wording judged at 86e768fc87: crm-timeline.service.ts:573-580 and crm.service.ts:863-876, 1308-1321 run the Non-PHI guard only in NON_PHI_PRACTICE, STANDARD not stopped; the bookings module has 0 files matching nonphi or non-phi (case-insensitive); non-phi-guard.ts:106-135 are the marker rules; URL is sent by asset-registry-panel.tsx:114. lean_check LEAN_OK and lane_check LANE_OK rerun.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Every change is listed in revision.changes and no other field changed; each repaired the prior finding.",
+   "fix": "none"
+  }
+ ]
+}

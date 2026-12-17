@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3051.00-L244r2.json",
+  "sha256": "6fe535ab0392b7aa8361567e94eb57dd9753411fa8b5b2c7a25f9e0e0f4921f2"
+ },
+ "result": "PASS",
+ "checked": "Delta r1 to r2 by script: only rows 233 (cite 1366-1391), 22228 (L069c2 ledger A267) and 22230 (L013 ledger A028) plus batch, authorSession, revision, notes.priorReview, timing.r2Utc differ; all match revision.changes. Ledgers confirmed against the ledger chain (A267 certifies 37-1012.00, A028 43-4151.00); bookings.service.ts:1366-1391 holds the clash query and the BadRequestException. Statuses unchanged. lean_check LEAN_OK and lane_check LANE_OK rerun.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Every change is listed in revision.changes and no other field changed; each repaired the prior finding.",
+   "fix": "none"
+  }
+ ]
+}

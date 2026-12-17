@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L244",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9099.01-L244.json",
+  "sha256": "7fc11b472fbe81e008eb40b2cd79458070f662a0994f8fd7ad2a01b2fc8346e9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fd70e3dbb99583d3b137dfe939656d73b334bff409242eb884759784987b98f3"
+ },
+ "result": "HOLD",
+ "checked": "Speech-Language Pathology Assistants 31-9099.01 only. Hashes verified first; lean_check LEAN_OK and lane_check LANE_OK rerun. O*NET by script: 11 tasks (8 Core, 3 Supplemental) with Task IDs, text, type, task_statements.csv:10360-10370 rows, 11 IM values and task_ratings rows, order and the Core-only 'above N' ranks; 18 software rows (24666-24683), 7 tool rows including 24681, 24680, 24668, 24671, 24672, element counts, 4 Hot and 0 In Demand, description occupation_data.csv:527; relevance.csv:527 (37.6, tier C). Every path:line cite read with git show 86e768fc87 and compared with its claim, including the review-request path (review-solicitation.service.ts:38-44, 144; Do Not Contact refusal at transactional-email.service.ts:465), the Staff, Front desk presets, plans.ts limits, inventory reasons and badges, Asset Registry (content write, business-assets.controller.ts:19; reachable under Business profile > Business Genome), HEALTHCARE_STRICT route (settings admin, 0 apps/web lines for privacy/tier and privacy/consents), 0 files of the bookings module naming stockMovement or inventoryStock, and D-395, D-396 (1), OQ-A2-02, OQ-A2-03, OQ-A2-07, OQ-ALB-01 (all open) and the four planned items (all todo). Term search reproduced on the pin: speech-language, aphasia, stutter, augmentative, dysphagia 0 lines; patholog 5 lines in 4 files. All 36 sibling counts across both dossiers and 94 sibling labels reproduce from the 487 current payloads. Recounted 11 rows: 0 covered, 1 partial (17539), 10 missing. 17539 tested against L112c3 4238 (partial, A267), L130c1 18527 (partial, A252) and L171c1 13613 (missing, a different act) and the 'perform clerical, administrative or support duties' rows of the corpus (all partial except L171c1 13613); it rests on scheduling and stock the pages do, not on an owner question. No clinical datum is entered: sessions are named neutrally, no diagnosis, test result or progress field is proposed, the clinical rows are missing by D-395 and D-396 (1). No named law, board, licence or 'regulated' health data claim. Follow-up verdict PASS (followups.json, one amendment, no new row): base draft FU-ATLAS-PUBLIC-BODY-SCOPE exists in lean-L033/followups.json (the only follow-up file of L033); the named amendments exist (lean-L167/followups-r2.json, drive/LEAN-L175, L179, L184 follow-up files, lean-L243/followups-r2.json, lean-L073/followups-r2.json for FU-ATLAS-STUDENT-RECORD); the 43 FU-ATLAS-PUBLIC-BODY-SCOPE objects in lean-L001r2..L243 and drive/LEAN-L172-L242 follow-up files reproduce, and each of 'land.?use', 'zoning', 'development control', 'planning authorit', 'planning permission', 'speech', 'therap' matches 0 of them; a raw search of all other follow-up files finds zoning only as a property-listing attribute (L085, held by L008 FU-ATLAS-PROPERTY-LISTING) and no planning authority or speech-language item; WORK-LEDGER.json, BUILD-MAP-001.md and PROGRAMME-PLAN-001.json have 0 lines for zoning, land use, planning permission, town and country, urban plan, speech-language, and 'development control' only at PROGRAMME-PLAN-001.json:13607 (a KEY design item); the quoted O*NET rows (task_statements.csv:4959, 4962, 4964, 10361, 10366; software_skills.csv:17377, 17378) and importances match. No unsourced law, board or licence is named. HOLD is for the false absolute product claim in the first finding only.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in rows 17535, 17532, 17534 and 17539: 'Nothing in v1 stops clinical text being typed into a booking note (...) or a contact note of up to 10,000 characters'. For the booking note it holds (the bookings module has no guard). For a contact note it is false: the contact-note route (crm.controller.ts:1045-1062) calls CrmTimelineService.addNote, which runs NonPhiBoundaryService.assertPayloadAllowed on the body (apps/server/src/modules/crm/crm-timeline.service.ts:573-580) and answers 422 NON_PHI_BOUNDARY_VIOLATION when the workspace is in NON_PHI_PRACTICE mode (archetype 'clinic' and the packs marked NON_PHI_PRACTICE, non-phi-boundary.service.ts:18-24, 38-60, which fails closed) and the text carries a listed marker (ICD-10 code, MRN, SOAP note or Chief Complaint header, prescription or dosage, audiogram terms; packages/shared/src/capabilities/non-phi-guard.ts:106-135). The same guard refuses prohibited keys and those markers in contact tags, custom field values and sourceDetail on create and update (crm.service.ts:863-876, 1308-1321). The author cites this very file for the 'patholog' hits (non-phi-guard.ts:87, 132) and calls it an engine file not counted, so the guard was known. Under LC-D62a it does not count as coverage, but the sentence still says nothing stops it, which a search for NonPhiBoundaryService in apps/server/src/modules/crm disproves. The ratings do not change.",
+   "fix": "Replace the sentence in the four rows with: 'v1 does not stop free clinical text in a booking note (the bookings module has no guard); a contact note, tag or custom field is refused only when the workspace is in NON_PHI_PRACTICE mode and the text matches the listed clinical markers (crm-timeline.service.ts:573-580; crm.service.ts:863-876, 1308-1321; non-phi-guard.ts:106-135), and a STANDARD workspace is not stopped; that is a risk, not coverage', keeping the HEALTHCARE_STRICT sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17536 and records[3] list the Asset Registry entry's fields ('a provider, identifier, free-text Owner and an expiry date'; 'name, type Equipment, provider, identifier and free-text Owner') without 'including'; the form also sends a url (asset-registry-panel.tsx:110-118). Writes also need content write (business-assets.controller.ts:19), which roleAccess does not list for the owner.",
+   "fix": "Say 'including' and add content write to the owner's roleAccess why."
+  },
+  {
+   "severity": "minor",
+   "text": "Session names 'therapy session' (17532) and 'consultation' (17531) are offered as neutral; OQ-ALB-01 is open on whether a service name may show why a client came. L130c1 used 'consultation' for the same practice type; 'therapy session' names the kind of service.",
+   "fix": "Use 'session' or 'appointment' in the examples."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17539 and roleAccess give the assistant storefront write and revenue read for stock, but creating the product a stock record needs is at revenue write (commerce.controller.ts:359-364), which the assistant does not hold; the row's wording ('can be a product ... added with Add Stock Record') does not say the owner creates the product.",
+   "fix": "Say the owner creates the product and the assistant adjusts stock."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17539 cites bookings.service.ts:1371-1383 for the refusal of an overlapping booking; the refusal is the exception at 1385-1391. records[0] says who pays is 'a related contact' with no cite (the ContactRelationship model and related-contact panel exist).",
+   "fix": "Cite 1366-1391 and the related-contact page."
+  },
+  {
+   "severity": "note",
+   "text": "Verified true: 'no v1 page calls privacy/tier or privacy/consents' (0 lines), the HEALTHCARE_STRICT route at settings admin with default STANDARD, 'no booking path writes stock' (0 files), the review-request email scheduled on booking.completed for a contact with an email 3 days later, refused for Do Not Contact, with OQ-A2-03 open; the document generator not used by the assistant (operations read) and the owner holding operations write and settings read; the journey keeps every clinical step outside KEYFLOW. 17539 stays partial.",
+   "fix": "none"
+  }
+ ]
+}
