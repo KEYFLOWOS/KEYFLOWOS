@@ -2304,7 +2304,10 @@ export class StoreOrderService {
           },
         });
         quickSaleSummary = {
-          order: this.serializeOrder(updatedOrder),
+          order: {
+            ...this.serializeOrder(updatedOrder),
+            invoiceId: invoice.id,
+          },
           invoice: {
             id: invoice.id,
             invoiceNumber: invoice.invoiceNumber,

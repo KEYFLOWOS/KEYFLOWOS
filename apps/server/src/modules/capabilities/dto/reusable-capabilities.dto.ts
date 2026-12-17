@@ -298,3 +298,30 @@ export class ValidateCustomOrderDto {
   @IsObject()
   payload!: Record<string, unknown>;
 }
+
+export class ExtractDecisionsDto {
+  @IsString()
+  threadId!: string;
+
+  @IsArray()
+  messages!: Array<{
+    messageId: string;
+    speakerId: string;
+    speakerRole?: string;
+    timestampIso: string;
+    text: string;
+  }>;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(1)
+  startingRuleVersion?: number;
+}
+
+export class EvaluateContractRiskDto {
+  @IsString()
+  contractId!: string;
+
+  @IsArray()
+  clauses!: Array<{ title: string; body: string }>;
+}

@@ -336,6 +336,10 @@ export class QuickSaleService {
     }
     return {
       ...saved,
+      order: {
+        ...saved.order,
+        invoiceId: saved.order.invoiceId ?? saved.invoice.id,
+      },
       replayed: true,
     };
   }
