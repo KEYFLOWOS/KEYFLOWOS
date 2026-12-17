@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L260",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3039.03-L260.json",
+  "sha256": "dcaff8a89b72bece91d82d8e4ab4c033025bbb5fa88c02edb11565ece7e6251d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a623195d67add048dc3989776cd66d2c7fd1083e653aa2af7dbb4df66c698039"
+ },
+ "result": "PASS",
+ "checked": "19-3039.03 Clinical Neuropsychologists only. Hashes of both payloads and followups.json matched the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 18 Core tasks at task_statements.csv:4926-4943, all texts, types, IM values and both row numbers per task equal, ranks 'above N' recomputed (all equal), ratings rows 42887-43048 (162), 22 software rows 17314-17335 with 5 Hot and 0 In Demand (SPSS, Excel, Office, PowerPoint, Word), description row 247. Product: read about 55 path:line cites with git show 86e768fc87 (team preset 113-126 and 582-589, approval types 15-25 and decide at operations write 134-135, non-PHI guard 109-127, crm-timeline 573-580, crm.service 863-876, booking status six values, Complete button 726-733, booking.completed emit 718-733, review request 38-44 and Do Not Contact transactional-email 465, calendar dialog 165-174, Mark done 302-306, compose-modal loop 399-412, Gmail DTO to/subject/htmlBody only, contact-form Age Group and Relationship Type, caregiver route and types, plans.ts, policy-engine 178-183 and 216-221, Autonomy and Authority Grants labels, trinidad-compliance-rules 60-67, compliance workbench six tabs on hard-coded sample data, nav-config, documents.service 233-243); no line out of range (61 files resolved by script). D-381, D-395, D-396, OQ-ALB-01 (WORK-LEDGER 9268) and MD-INT-CONTRACT-DESIGN (plan 18249-18250) read on the pin and say what the dossier says. Status: 18 missing, 0 partial, 0 covered recounted by script; every row is a clinical, conferring, learning or teaching act with no record of its own, consistent with the L234r2 precedents and the LC-D55c rule; no partial rests on an unruled owner question; no clinical datum enters KEYFLOW and sessions are named neutrally. Sibling counts for all 18 rows recomputed from the 511 current payloads by the stated regexes: 16 of 18 equal exactly, 22209 and 22223 are one row higher in my replay only because ledgers A283/A284 landed after the author's state (b1ec797); not a defect. Term searches re-run on a git archive of the pin (3,314 files; neuropsycholog 0, psychometric/test battery 0, cognitive assessment 0, rehabilitation plan 0, caregiver in apps/web 0). 272 CL-/AG-LEAN ledgers and 509 current payloads reproduce. Absolute-word sentences sampled (about 25): booking holds no series (Booking model 3858-3899 has none), Non-PHI guard not run on booking notes (no hit in modules/bookings), approvals form has no item/amount/supplier field (389-415), none of the nine approval types names a clinical decision, Staff preset none levels, connect none for every role, calendar dialog sends no contact/staff/attendee, contact-task forms send no assignee, Gmail send has no attachment, calendar_event.* not matched by /^calendar\\./ (bridge line 91). ownedEvents 'booking.' has real emitters (bookings.service 720, 1945). roleAccess honest: no role uses the document generator, so no operations-write issue; Staff preset described correctly; receptionist and intern grants labelled as grants. Licensing and ttNote are UNVERIFIED and name no law, board, licence or standard; health data is not called regulated. All record field lists carry 'including' or are complete.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "22224 says 'the report itself is not sent through KEYFLOW' because the Gmail DTO has no attachment. A report pasted into the htmlBody would still be sent; the wording is wider than the code (and would be clinical content, which D-395 bars anyway).",
+   "fix": "Say 'KEYFLOW's Gmail send has no attachment field' instead."
+  },
+  {
+   "severity": "minor",
+   "text": "Rating consistency note only: 22209 (consulting) and 22223 are rated missing while the corrected corpus holds partial rows of similar wording (22209 has 6 partial siblings, 22223 has 13); the dossier names them and gives reasons, and the rating follows the LC-D55c rule. No change needed.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "followups.json: followUps is empty (no new row, no amendment). Reproduced by script: WORK-LEDGER.json on 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue; the follow-up index over lean-L001..L171 (+L001r2), lean-L243 and drive LEAN-L172..L242 gives 346 files (275 lean + 71 drive), 925 FU- objects, 214 distinct ids, as labelled. Every draft named on a row exists in the file named (FU-ATLAS-SERVICE-RECORD, ROUTINE-CHECKLIST, EQUIPMENT-REGISTER, SERVICE-CONSUMPTION, REPEAT-BOOKING, PESTICIDE-USE-RECORD, HAZARDOUS-STOCK, PUBLIC-BODY-SCOPE, STAFF-FILE, JOINT-SESSION, SENSITIVE-SERVICE-FOLLOWUPS, SUPPLIER-BILL-DETAIL, BILL-PAY-APPROVAL) and covers the gap it is cited for; FU-ATLAS-WORK-ORDER is in atlas research/RP-DOSSIER-PURPOSE/followups.json. 'janitor' appears in lean-L095 only; 'neuropsycholog' in no follow-up file. Verdict: ACCEPT, nothing new to file.",
+   "fix": "None."
+  }
+ ]
+}

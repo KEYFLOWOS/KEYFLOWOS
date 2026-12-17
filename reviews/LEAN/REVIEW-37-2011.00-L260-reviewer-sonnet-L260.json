@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L260",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-2011.00-L260.json",
+  "sha256": "102fc6e07be7fc9a6d604d6bbbc1fbc0a91ebc60a82f99049537eeac89325b9d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a623195d67add048dc3989776cd66d2c7fd1083e653aa2af7dbb4df66c698039"
+ },
+ "result": "PASS",
+ "checked": "37-2011.00 Janitors and Cleaners only. Hashes matched the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: 21 tasks at task_statements.csv:11276-11296 (12 Core, 9 Supplemental), all texts, types, IM values and row numbers equal; the 'above N' ranks recomputed as stated (Core tasks with a lower IM, correct for every Supplemental row); ratings rows 98507-98695 (189); 6 software rows 25349-25354 with 4 Hot (Excel, Office, Outlook, Word) and 0 In Demand; description row 577. Product: read about 50 path:line cites on 86e768fc87 (Approvals form types incl. Purchase Order and Expense at approvals/page.tsx 403-406 and the four-field form 389-415, approval create levels 15-25 and 105-121, decide at operations write, Approvals nav at operations nav-config:339, Inventory under the Sales hub at revenue 219/223, upsert and adjust inventory at storefront write 161-166 and 531-542, product create at revenue write 359-364, InventoryStock quantity Int/reorderAt/costPerUnit 5856-5859, plans.ts Free 1 and Flow 3 warehouses, bookings notes 170-179, createStaff 539-542, booking form staff required 245, Complete button 726-733, completion invoice 718-733 and 934-1020, expenses write 163-168, Expense.contactId 4968, calendar and compose cites, onboarding cleaning template 190-197 and substring matcher 296, seed cleaning-services template 460-476, equipment register fields 230-262, DocumentInstance model 7019-7057 has no contact or booking link, policy-engine 178-183 and 216-221). V1 gate: Approvals, Inventory and Business profile are not in V1_HIDDEN_MODULES; Procurement (657-674), Events, Fixed assets, Projects and KEY inbox are hidden and the dossier counts none of them. Status: 1 partial (9545), 20 missing, 0 covered recounted by script. 9545 rests on what v1 pages do (a Purchase Order or Expense approval request on the Approvals page, stock and expense records), not on Procurement; requisitioning is partial in 43 of 48 certified rows corpus-wide (5 missing, all named by the dossier with reasons), and the three cited partial precedents (L134c1 580, L186c2 8583, L220r2 22477) exist with that status. The 20 missing rows are physical acts, on-site checks or a notice given by conversation, per the rating rule and certified precedents of 37-3, 47, 49 and 33. Term searches re-run on a git archive of the pin (3,314 files): janitor/custodian 2 lines in 2 files (industry-templates:192 and genome-mobile-morph:279), snow 5 lines in 2 files (Snowflake icon), cleaning checklists/schedules/rounds 0, restrooms 0, mop/squeegee 0, lock-up/closing checks 0, safety data sheets 0, chimney/flue 0, all as labelled. Absolute-word sentences sampled (about 25): no hazard/safety-data/chemical field on Product or InventoryStock (grep of 3470-3524 and 5847-5867), nine approval types name no repair, approvals form has no item/amount/supplier field, document generator needs operations write (owner only; no role uses it), 'no attachment' on Gmail send, calendar_event.* vs /^calendar\\./, Staff preset none and read levels, 'Sales hub' door and storefront-write distinction. ownedEvents 'booking.' real; the Intended-not-emitted items are labelled as depending on unbuilt drafts. roleAccess honest: janitor expenses write is a stated grant above the Staff preset and operations read lets the Approvals page open; Time Off is not claimed. No law, board, licence or standard is named (ttNote and licensing UNVERIFIED, the pesticide row says licence not checked). Janitor roles do not use the generator, so no always-hold item applies.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Cleaning supplies record field 'purchases with supplier, date, amount and receipt' reads as a complete list of an expense's fields, without 'including'. The Expense model has more fields (for example category, description, contact).",
+   "fix": "Write 'purchases including supplier, date, amount and receipt'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says the owner can reach 'the Asset Registry'. The Asset Registry is the Business Genome section at /app/profile (reachable); the hidden 'Assets library' (/app/assets) is a different page. The wording could be read as the hidden library.",
+   "fix": "Say 'the Asset Registry in Business profile > Business Genome'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rating consistency note: 9544 (notify managers of repairs) is rated missing like 27-4011 row 3980 and 49-9012 row 11785, while 31-9093 row 4298 ('Report defective equipment', A267) and 43-9071 row 13298 are partial in the corrected corpus. The dossier names the 11 differing siblings with reasons; no change needed.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "followups.json: followUps is empty (no new row, no amendment). Reproduced by script: WORK-LEDGER.json on 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue; the follow-up index over lean-L001..L171 (+L001r2), lean-L243 and drive LEAN-L172..L242 gives 346 files (275 lean + 71 drive), 925 FU- objects, 214 distinct ids, as labelled. Every draft named on a row exists in the file named (FU-ATLAS-SERVICE-RECORD, ROUTINE-CHECKLIST, EQUIPMENT-REGISTER, SERVICE-CONSUMPTION, REPEAT-BOOKING, PESTICIDE-USE-RECORD, HAZARDOUS-STOCK, PUBLIC-BODY-SCOPE, STAFF-FILE, JOINT-SESSION, SENSITIVE-SERVICE-FOLLOWUPS, SUPPLIER-BILL-DETAIL, BILL-PAY-APPROVAL) and covers the gap it is cited for; FU-ATLAS-WORK-ORDER is in atlas research/RP-DOSSIER-PURPOSE/followups.json. 'janitor' appears in lean-L095 only; 'neuropsycholog' in no follow-up file. Verdict: ACCEPT, nothing new to file.",
+   "fix": "None."
+  }
+ ]
+}
