@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D06",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1024.00-L156c2.json",
+  "sha256": "df93cf12c872522b0b80bd8e8554ec00895025761c292e61b76f7c4de04f3050"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1024.00-L156c1.json",
+  "sha256": "20f503534a5b10d00b5c7a22a0c6c414fc84a74adcd4954670a1167a10dea0a6"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "timing note still quotes the old 'Free plan allows no warehouse (plans.ts:357)' check as history; left per the sweep exception for timing notes."
+ ],
+ "checked": "Own scripts in review/scripts (rv.py, wd.py, cites.py, sweep2.py): certified original LEAN-29-1024.00-L156c1.json sha256 20f50353 equals chunk_D06 and revision.ofSha256; revision.of, prior (equals the original's own revision), r, batch and authorSession right; leaf-by-leaf walk outside revision finds exactly the 5 paths in revision.changes (productGaps.0.product, productGaps.2.product, productGaps.3.product, scopeStatement, roleAccess.3.why), each old equals the original, replay gives the new file exactly, no status changed (productGaps statuses identical to the original, so no unlisted status change), counts reproduce by script ({'missing': 12} of 12, same as the original and as the count sentences). Listed chunk rows (productGaps.0.product, productGaps.2.product, productGaps.3.product) are item 3 b,e text-only rows, all changed; sweep letters e ('(sweep)' rules) each read for truth. Reason names item (3) only, as the rules do. Facts read with git show at d37089a71f in /home/user/KEYFLOWOS: non-PHI guard: resolveBusinessComplianceMode (non-phi-boundary.service.ts:37-102), assertPayloadAllowed in addNote (crm-timeline.service.ts:573-580) and create/update contact over tags, custom, customFieldValues, sourceDetail (crm.service.ts:863-876, 1308-1321), STANDARD returns allowed (non-phi-guard.ts:208), patterns at :59-98 keys and :106-135 text rules (ICD-10, dosage, SOAP/chief complaint headers), no guard call in bookings so booking notes are unguarded; plans.ts at d37089a71f: FREE warehouses 1 (:360), FLOW 3 (:408), KEY Assistant -1 (:456). Searched every string outside revision and timing for: not who, who approved, time, not, remind, expiring, no warehouse, paid plan, plans.ts:357, allows no, Free plan, FAQ, polic, booking page, /book, clinical text, nothing stops, stops, guard, warehouse, 343 and asset/licence/warranty near remind/alert: no item-3 false fact remains. lean_check --onet: LEAN_OK; lane_check: LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only item 3 correction verified; no status, duty id, count or rating changed.",
+   "fix": "none"
+  }
+ ]
+}

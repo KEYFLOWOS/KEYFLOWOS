@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D06",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3031.00-L088c3.json",
+  "sha256": "1bce7f799fbc1d18b1b7081c994553cf9be9406aced88a9f12897c0182ebaa8b"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-3031.00-L088c2.json",
+  "sha256": "548876611d3ae19291fa12ead03f2ee4f7179581e18561c96ea9258e6a9e5da5"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own scripts in review/scripts (rv.py, wd.py, cites.py, sweep2.py): certified original LEAN-27-3031.00-L088c2.json sha256 54887661 equals chunk_D06 and revision.ofSha256; revision.of, prior (equals the original's own revision), r, batch and authorSession right; leaf-by-leaf walk outside revision finds exactly the 4 paths in revision.changes (scopeStatement, productGaps.2.product, roleAccess.5.why, approvals.0.product), each old equals the original, replay gives the new file exactly, no status changed (productGaps statuses identical to the original, so no unlisted status change), counts reproduce by script ({'partial': 13, 'missing': 3} of 16, same as the original and as the count sentences). Listed chunk rows (scopeStatement, productGaps.2.product, roleAccess.5.why) are item 3 a text-only rows, all changed; sweep letters d ('(sweep)' rules) each read for truth. Reason names item (3) only, as the rules do. Facts read with git show at d37089a71f in /home/user/KEYFLOWOS: FAQ/policy pages: /book page reads storefrontConfig.faq.entries and policies.pages (page.tsx:1501-1504, 1529-1532 at d37089a71f), no editor writes them (editors save faqEntries, policies by type; DTO and site.service.ts:106-123); document approval: updateStatus refuses APPROVED without an actor (DOCUMENT_APPROVER_IDENTITY_REQUIRED, documents.service.ts:491-498), controller passes req.user.id (controller.ts:170), stamps approvedBy/approvedAt (:514-524). Searched every string outside revision and timing for: not who, who approved, time, not, remind, expiring, no warehouse, paid plan, plans.ts:357, allows no, Free plan, FAQ, polic, booking page, /book, clinical text, nothing stops, stops, guard, warehouse, 343 and asset/licence/warranty near remind/alert: no item-3 false fact remains. lean_check --onet: LEAN_OK; lane_check: LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only item 3 correction verified; no status, duty id, count or rating changed.",
+   "fix": "none"
+  }
+ ]
+}

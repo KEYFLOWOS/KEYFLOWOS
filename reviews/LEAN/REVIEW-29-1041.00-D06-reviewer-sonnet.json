@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D06",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1041.00-L074c2.json",
+  "sha256": "472e7fd5d34ea5e51227eadb11df42a3bdff5b7f1f630491e6c89d3502821036"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1041.00-L074c1.json",
+  "sha256": "9dbd835d5b310164914f1b82b7c55445dc528c85f38d8fcaf5d975dd92901287"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own scripts in review/scripts (rv.py, wd.py, cites.py, sweep2.py): certified original LEAN-29-1041.00-L074c1.json sha256 9dbd835d equals chunk_D06 and revision.ofSha256; revision.of, prior (equals the original's own revision), r, batch and authorSession right; leaf-by-leaf walk outside revision finds exactly the 2 paths in revision.changes (productGaps.0.product, productGaps.2.product), each old equals the original, replay gives the new file exactly, no status changed (productGaps statuses identical to the original, so no unlisted status change), counts reproduce by script ({'missing': 5, 'partial': 5} of 10, same as the original and as the count sentences). Listed chunk rows (productGaps.0.product) are item 3 b text-only rows, all changed; sweep letters e ('(sweep)' rules) each read for truth. Reason names item (3) only, as the rules do. Facts read with git show at d37089a71f in /home/user/KEYFLOWOS: non-PHI guard: resolveBusinessComplianceMode (non-phi-boundary.service.ts:37-102), assertPayloadAllowed in addNote (crm-timeline.service.ts:573-580) and create/update contact over tags, custom, customFieldValues, sourceDetail (crm.service.ts:863-876, 1308-1321), STANDARD returns allowed (non-phi-guard.ts:208), patterns at :59-98 keys and :106-135 text rules (ICD-10, dosage, SOAP/chief complaint headers), no guard call in bookings so booking notes are unguarded; plans.ts at d37089a71f: FREE warehouses 1 (:360), FLOW 3 (:408), KEY Assistant -1 (:456). Searched every string outside revision and timing for: not who, who approved, time, not, remind, expiring, no warehouse, paid plan, plans.ts:357, allows no, Free plan, FAQ, polic, booking page, /book, clinical text, nothing stops, stops, guard, warehouse, 343 and asset/licence/warranty near remind/alert: no item-3 false fact remains; ; the earlier 343 hold is cleared (now 344). lean_check --onet: LEAN_OK; lane_check: LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Recheck after the corrector's fix: Free limits cite plans.ts:344, 360 at d37089a71f (products: 25 at :344, warehouses: 1 at :360); same change paths, no other delta; remaining 343/357 text is in timing notes (history).",
+   "fix": "none"
+  }
+ ]
+}

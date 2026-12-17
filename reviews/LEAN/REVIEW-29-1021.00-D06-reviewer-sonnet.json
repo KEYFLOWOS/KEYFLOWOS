@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D06",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1021.00-L212c1.json",
+  "sha256": "febcd7d6ff4cece5565a740b34b40c969d9181245270845499a8a3bc92f82e69"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1021.00-L212r2.json",
+  "sha256": "020a3ba1b99eb7ac2312e4509b0478308486331280ed625a6232c0d581919b91"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own scripts in review/scripts (rv.py, wd.py, cites.py, sweep2.py): certified original LEAN-29-1021.00-L212r2.json sha256 020a3ba1 equals chunk_D06 and revision.ofSha256; revision.of, prior (equals the original's own revision), r, batch and authorSession right; leaf-by-leaf walk outside revision finds exactly the 10 paths in revision.changes (productGaps.19.product, productGaps.0.product, productGaps.1.product, productGaps.8.product, productGaps.12.product, productGaps.15.product, productGaps.2.product, productGaps.4.product, scopeStatement, records.3.fields.1), each old equals the original, replay gives the new file exactly, no status changed (productGaps statuses identical to the original, so no unlisted status change), counts reproduce by script ({'missing': 18, 'partial': 2} of 20, same as the original and as the count sentences). Listed chunk rows (productGaps.19.product, productGaps.0.product, productGaps.1.product, productGaps.8.product, productGaps.12.product, productGaps.15.product) are item 3 d,e text-only rows, all changed; sweep letters c,e ('(sweep)' rules) each read for truth. Reason names item (3) only, as the rules do. Facts read with git show at d37089a71f in /home/user/KEYFLOWOS: Asset Registry: service.ts:71-80 emits asset.expiring_soon temporal event with reminderAt 30 days before, only consumer temporal-flow.service.ts (952, 1137), /app/temporal-flow in v1-modules.ts:850-857 (defer-v1plus), panel list at asset-registry-panel.tsx:220-237 fed by summarizeForGenome service.ts:153-166 (expiresAt < now+30d, so expired included); document approval: updateStatus refuses APPROVED without an actor (DOCUMENT_APPROVER_IDENTITY_REQUIRED, documents.service.ts:491-498), controller passes req.user.id (controller.ts:170), stamps approvedBy/approvedAt (:514-524); plans.ts at d37089a71f: FREE warehouses 1 (:360), FLOW 3 (:408), KEY Assistant -1 (:456). Searched every string outside revision and timing for: not who, who approved, time, not, remind, expiring, no warehouse, paid plan, plans.ts:357, allows no, Free plan, FAQ, polic, booking page, /book, clinical text, nothing stops, stops, guard, warehouse, 343 and asset/licence/warranty near remind/alert: no item-3 false fact remains. lean_check --onet: LEAN_OK; lane_check: LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only item 3 correction verified; no status, duty id, count or rating changed.",
+   "fix": "none"
+  }
+ ]
+}

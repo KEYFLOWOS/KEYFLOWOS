@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D06",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3011.00-L181c1.json",
+  "sha256": "60bd933344765d937f902d675c4f8fa7eeda7707e9dac27f155d0f8c0e28e347"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-3011.00-L181r2.json",
+  "sha256": "2b2696b48155dd502ff822e161390330949bbd382123452a8f01af353cc016e6"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own scripts in review/scripts (rv.py, wd.py, cites.py, sweep2.py): certified original LEAN-27-3011.00-L181r2.json sha256 2b2696b4 equals chunk_D06 and revision.ofSha256; revision.of, prior (equals the original's own revision), r, batch and authorSession right; leaf-by-leaf walk outside revision finds exactly the 1 paths in revision.changes (productGaps.19.product), each old equals the original, replay gives the new file exactly, no status changed (productGaps statuses identical to the original, so no unlisted status change), counts reproduce by script ({'missing': 21, 'partial': 3} of 24, same as the original and as the count sentences). Listed chunk rows (productGaps.19.product) are item 3 c text-only rows, all changed; sweep letters none ('(sweep)' rules) each read for truth. Reason names item (3) only, as the rules do. Facts read with git show at d37089a71f in /home/user/KEYFLOWOS: Asset Registry: service.ts:71-80 emits asset.expiring_soon temporal event with reminderAt 30 days before, only consumer temporal-flow.service.ts (952, 1137), /app/temporal-flow in v1-modules.ts:850-857 (defer-v1plus), panel list at asset-registry-panel.tsx:220-237 fed by summarizeForGenome service.ts:153-166 (expiresAt < now+30d, so expired included). Searched every string outside revision and timing for: not who, who approved, time, not, remind, expiring, no warehouse, paid plan, plans.ts:357, allows no, Free plan, FAQ, polic, booking page, /book, clinical text, nothing stops, stops, guard, warehouse, 343 and asset/licence/warranty near remind/alert: no item-3 false fact remains. lean_check --onet: LEAN_OK; lane_check: LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only item 3 correction verified; no status, duty id, count or rating changed.",
+   "fix": "none"
+  }
+ ]
+}
