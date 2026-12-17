@@ -3,7 +3,7 @@
   "ownerDecision": "LC-D40 / LC-D41 (EG-027)",
   "rule": "Every Prisma model in packages/db/prisma/schema.prisma MUST have an explicit canonical semantic owner matching an existing server module or core subsystem (0 unassigned).",
   "totals": {
-    "models": 446,
+    "models": 450,
     "unassigned": 0
   },
   "owners": {
@@ -77,6 +77,9 @@
     "BusinessSnapshot": "analytics",
     "BusinessTemplate": "templates",
     "BusinessTemplateUsage": "templates",
+    "CadenceCompletion": "capabilities",
+    "CadenceEnrollment": "capabilities",
+    "CadenceRule": "capabilities",
     "CalendarEvent": "calendar",
     "CalendarSyncConflict": "bookings",
     "CallLog": "call-tasks",
@@ -400,6 +403,7 @@
     "SeoPage": "seo",
     "SequenceAttribution": "marketing",
     "Service": "catalog",
+    "ServiceEquipment": "capabilities",
     "Session": "risc",
     "Shipment": "marketplace",
     "ShippingZone": "marketplace",
