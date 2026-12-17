@@ -1,6 +1,8 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, Inject, OnModuleInit, Optional, forwardRef } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { DurableOutboxService } from '../../core/deterministic/durable-outbox.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
@@ -179,8 +181,14 @@ function decryptConfig(config: WhatsAppConfig): WhatsAppConfig {
 }
 
 @Injectable()
-export class WhatsAppService {
+export class WhatsAppService implements OnModuleInit {
   private readonly logger = new Logger(WhatsAppService.name);
+  private static readonly OUTBOX_AGGREGATE_TYPE = 'whatsapp_outbound';
+  private static readonly PERMANENT_WHATSAPP_ERRORS = new Set([
+    'WhatsApp not configured',
+    'Invalid phone number',
+    'Unknown provider',
+  ]);
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -188,7 +196,19 @@ export class WhatsAppService {
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
     @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
     @Inject(forwardRef(() => StaffChatBridgeService)) private readonly staffChat: StaffChatBridgeService,
+    @Optional() @Inject(DurableOutboxService) private readonly outbox?: DurableOutboxService,
   ) {}
+
+  onModuleInit(): void {
+    this.outbox?.registerHandler(WhatsAppService.OUTBOX_AGGREGATE_TYPE, async (envelope) => {
+      const payload = envelope.payload as { message?: WhatsAppMessage } | null;
+      if (!payload?.message?.to || !payload?.message?.body) return;
+      const res = await this.sendMessage(envelope.businessId, payload.message);
+      if (!res.success && !WhatsAppService.PERMANENT_WHATSAPP_ERRORS.has(res.error ?? '')) {
+        throw new Error(res.error ?? 'Transient WhatsApp delivery failure');
+      }
+    });
+  }
 
   async receiveInbound(businessId: string, payload: WhatsAppInboundPayload) {
     // Staff members (full account or contact-only) can talk to KEY directly
@@ -1193,6 +1213,41 @@ export class WhatsAppService {
     return cleaned.startsWith('+') ? cleaned : `+${cleaned}`;
   }
 
+  /**
+   * Wave 4C (D06): Persists an outbound WhatsApp message into the PostgreSQL transactional outbox
+   * BEFORE provider dispatch so process crashes or transient Meta/Twilio 5xx errors automatically
+   * replay with exponential backoff instead of losing customer notifications.
+   */
+  async enqueueDurableMessage(
+    businessId: string,
+    message: WhatsAppMessage,
+    opts?: { readonly eventType?: string; readonly aggregateId?: string; readonly maxAttempts?: number },
+  ): Promise<{ success: boolean; queuedViaOutbox: boolean; error?: string; messageId?: string }> {
+    const outboxClient = this.prisma.client as unknown as { idempotencyKey?: unknown };
+    if (this.outbox && outboxClient?.idempotencyKey) {
+      await this.outbox.enqueueSideEffect({
+        id: `wa-${randomUUID()}`,
+        businessId,
+        aggregateType: WhatsAppService.OUTBOX_AGGREGATE_TYPE,
+        aggregateId: opts?.aggregateId ?? message.to,
+        eventType: opts?.eventType ?? 'whatsapp.message',
+        maxAttempts: opts?.maxAttempts ?? 3,
+        payload: { message },
+      });
+      const relay = await this.outbox.relayDue(1);
+      if (relay.delivered >= 1) {
+        return { success: true, queuedViaOutbox: true };
+      }
+      return {
+        success: relay.deadLettered === 0,
+        queuedViaOutbox: true,
+        error: relay.deadLettered > 0 ? 'WhatsApp delivery dead-lettered' : undefined,
+      };
+    }
+    const direct = await this.sendMessage(businessId, message);
+    return { ...direct, queuedViaOutbox: false };
+  }
+
   async sendBookingConfirmation(
     businessId: string,
     contactPhone: string,
@@ -1206,7 +1261,7 @@ export class WhatsAppService {
       ? `Hi ${contactName}, your booking for *${serviceName}* on ${date} at ${time} is confirmed. View details: ${bookingUrl}`
       : `Hi ${contactName}, your booking for *${serviceName}* on ${date} at ${time} is confirmed. We look forward to seeing you!`;
 
-    return this.sendMessage(businessId, { to: contactPhone, body });
+    return this.enqueueDurableMessage(businessId, { to: contactPhone, body }, { eventType: 'booking.confirmed' });
   }
 
   async sendBookingReminder(
@@ -1218,7 +1273,7 @@ export class WhatsAppService {
     time: string,
   ): Promise<{ success: boolean; error?: string }> {
     const body = `Hi ${contactName}, reminder: you have an appointment for *${serviceName}* tomorrow at ${time}. See you then!`;
-    return this.sendMessage(businessId, { to: contactPhone, body });
+    return this.enqueueDurableMessage(businessId, { to: contactPhone, body }, { eventType: 'booking.reminder' });
   }
 
   async sendInvoiceReminder(
@@ -1234,6 +1289,10 @@ export class WhatsAppService {
       ? `Hi ${contactName}, this is a friendly reminder that invoice *${invoiceNumber}* for ${currency} ${amount} is due. Pay here: ${payUrl}`
       : `Hi ${contactName}, this is a friendly reminder that invoice *${invoiceNumber}* for ${currency} ${amount} is due. Please settle at your earliest convenience.`;
 
-    return this.sendMessage(businessId, { to: contactPhone, body });
+    return this.enqueueDurableMessage(
+      businessId,
+      { to: contactPhone, body },
+      { eventType: 'invoice.reminder', aggregateId: invoiceNumber },
+    );
   }
 }

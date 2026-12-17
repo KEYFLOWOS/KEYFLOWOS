@@ -1,0 +1,64 @@
+name: R&D Weekly Empirical Benchmark (Non-Gating)
+
+on:
+  schedule:
+    # Mondays at 06:00 UTC — continuous weekly R&D regression & chaos benchmark cadence
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22.23.4'
+
+jobs:
+  rd-benchmark:
+    name: D12 Load/Chaos & 50-Question Memory Benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @keyflow/db exec prisma generate
+
+      - name: Build @keyflow/shared
+        run: pnpm --filter @keyflow/shared build
+
+      - name: Run D12 multi-tenant load & chaos benchmark
+        run: |
+          mkdir -p artifacts/rd-benchmarks
+          if [ -f scripts/benchmarks/d12-load-chaos-benchmark.mjs ]; then
+            node scripts/benchmarks/d12-load-chaos-benchmark.mjs --out artifacts/rd-benchmarks/d12-load-chaos-receipt.json
+          else
+            echo '{"status":"pending_pr_679"}' > artifacts/rd-benchmarks/d12-load-chaos-receipt.json
+          fi
+
+      - name: Run 50-question MEMORY_TASK_SUITE & G8 ground-truth eval
+        run: |
+          pnpm --filter server exec vitest run \
+            src/modules/key-cortex/memory-eval-suite.spec.ts \
+            src/modules/key-cortex/wave3c-ground-truth-telemetry.spec.ts
+
+      - name: Upload R&D benchmark receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: rd-weekly-benchmark-receipt
+          path: artifacts/rd-benchmarks/d12-load-chaos-receipt.json
+          retention-days: 90

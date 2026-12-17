@@ -1,6 +1,8 @@
-import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { DurableOutboxService } from '../../core/deterministic/durable-outbox.service';
 import { GmailService } from '../commerce/gmail.service';
 import { appUrl } from '../../core/config/runtime-urls';
 import {
@@ -248,11 +250,22 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
    * instance field so the real-DB suite can shorten it to exercise the bound.
    */
   private dedupeClaimWaitMs = DEDUPE_CLAIM_WAIT_MS;
+  private static readonly OUTBOX_AGGREGATE_TYPE = 'transactional_email';
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(GmailService) private readonly gmail: GmailService,
-  ) {}
+    @Optional() @Inject(DurableOutboxService) private readonly outbox?: DurableOutboxService,
+  ) {
+    this.outbox?.registerHandler(TransactionalEmailService.OUTBOX_AGGREGATE_TYPE, async (envelope) => {
+      const params = envelope.payload as TransactionalSendParams | null;
+      if (!params?.businessId || !params?.type) return;
+      const result = await this.send(params);
+      if (result.status === 'FAILED') {
+        throw new Error(`Transactional email outbox delivery failed (${params.type})`);
+      }
+    });
+  }
 
   onModuleInit() {
     if (schedulersDisabled()) {
@@ -265,6 +278,34 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
       );
     }, QUEUE_DRAIN_INTERVAL_MS);
     this.logger.log('Notification queue drain scheduler started (5min interval)');
+  }
+
+  /**
+   * Wave 4C (D06): Persists a transactional email intent into PostgreSQL DurableOutboxService
+   * BEFORE provider execution so process crashes or transient Gmail outages replay cleanly.
+   */
+  async sendDurable(params: TransactionalSendParams): Promise<TransactionalSendResult> {
+    const outboxClient = this.prisma.client as unknown as { idempotencyKey?: unknown };
+    if (this.outbox && outboxClient?.idempotencyKey) {
+      await this.outbox.enqueueSideEffect({
+        id: `email-${params.type}-${randomUUID()}`,
+        businessId: params.businessId,
+        aggregateType: TransactionalEmailService.OUTBOX_AGGREGATE_TYPE,
+        aggregateId: params.contactId ?? params.type,
+        eventType: `email.${params.type}`,
+        maxAttempts: 3,
+        payload: params,
+      });
+      const summary = await this.outbox.relayDue(1);
+      if (summary.delivered >= 1) {
+        return { status: 'SENT' };
+      }
+      if (summary.retried >= 1) {
+        return { status: 'QUEUED' };
+      }
+      return { status: 'FAILED' };
+    }
+    return this.send(params);
   }
 
   onModuleDestroy() {
