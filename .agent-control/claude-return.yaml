@@ -49,3 +49,8 @@ proof_matrix:
     evidence_scope: semantic_head
     result: NOT_RUN
 proof: CI on draft PR 703 at the artifact head; local tests could not run (no registry access).
+
+security:
+  dast: DAST (Native) is a required exact-head check; its result for this head is PENDING until the RETURN.
+  production_touched: false
+  provider_traffic: false
