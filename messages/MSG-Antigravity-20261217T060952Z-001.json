@@ -1,0 +1,101 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261217T060952Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-17T06:09:52Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261217-r159.md",
+      "sha256": "a8d5ea705425764ee7153e7a46ce4f76fb96622d2bc4aae2efdcbf8cedef0152",
+      "driveId": "1VhhBLTm_XbItvJMko5UAp3kBTP1fh9oJ"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261217-r186.md",
+      "sha256": "782407782f7f7ea474fd6d745cb7996698d511ddc8f7c525f75de590013bb7b5",
+      "driveId": "1NeL1FHeaP1YWdwFJX3Ars8NYN-siAuYb"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261217-r213.json",
+      "sha256": "6e76ac8301e478225e057bc7eec62912581df4f415b6be2e0b21ee81e32dd5bc",
+      "driveId": "1Ud0wP_AVyqv2Q_mdcXK5sjiAuEt40q0O"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "782407782f7f7ea474fd6d745cb7996698d511ddc8f7c525f75de590013bb7b5"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "36fbf8e9eeecfbc9d8b1fbe5f34f330805c321fd7d459b2403dec644a00c2fa2"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "ca2b73b6c1f1fc2ba69e65fe28ae50e9dfddd9112e76d6cad05f753655e1d723"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "e0dec95d934660c26d90ff2a8bc035f952b6f64651950302a74f9b81d81ac5ed"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "20c5b2fdf2ff1cb0c057235f5467dbe0e5bc089070543d903a83f300a2d381b0"
+    },
+    {
+      "file": "constitution/chapters/C08-research-and-intelligence.md",
+      "sha256": "370f0cae8258e08fe95e1eefb908844412a4ddcd04a27b8df36ea38c6327dbfd"
+    },
+    {
+      "file": "constitution/chapters/C09-operations-security-and-audits.md",
+      "sha256": "3b198d6e3c7060294d0b4e71b92ece0692a89b48aa6983c868950b4cf4552edf"
+    },
+    {
+      "file": "constitution/chapters/C10-coordination-and-agents.md",
+      "sha256": "7e96bb27660e499e49f87b8cfc6671f14363dad300b78f0daf6f34ca0beb9507"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "2990bc771de9721aa041b155121497ffa822fe8bd160f608e28e341edbc12cd2"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "ea5a8b6fd03296a1c8cdc106c6a3f143e7e2e4fc2e51c2bda165b10717e802f5"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "7c8ca372695e63997699f8eb3fbbc499bf0c436b5c2e498fbf5e44166b3d0a1a"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "d4e353e09b18364761009f83d5509b2837dc379e9e878f6bfdd97888531873ec"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "9f5a32298a74d1dcd558d027da25cb8801e4f3913dcf8ab9c64f40950eed513c"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "aee0bbe0e3e981a39d2bab6181afdbb2f02905bdaa68c5b58e670d3f70d3472e"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "5fb20744689a867f1c1744740f3c24bc8d9b02e18cc9d7f1d437412f9f2b5d86"
+    },
+    {
+      "file": "messages/MSG-ChatGPT-20261217T051701Z-001.json",
+      "sha256": "d684b02917aaf6e44e3443ff150a114cc16b4d6246674ccba5948d4c6cfd475c",
+      "driveId": "1qP2hXbS6byITtTih7VuY-_7Xl2E7W-e_"
+    },
+    {
+      "file": "messages/MSG-ChatGPT-20261217T051701Z-002.json",
+      "sha256": "570193e5df3f93d1a9f0fa70ef1219bb7b87e96702dfed987ff67a3fb63569eb",
+      "driveId": "1ktS0npBmL1qzMIHCAKdVGgY-WGBhG9in"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@cbb42d246 (LC-D33/LC-D62): inbox CL=221(+0, CL-OUTBOX-20261214T045600Z.json) / CG=396(+2 ACK DONE seq 395-396 from CG-OUTBOX-20261217T051701Z.json mirrored into messages/); 0 OWNER_DIRECTIVE, 0 open reviews to AG; legacy B011-B019 (AG-ADMIT-20261208-A001-r1), P003-r1 (AG-REVIEW-20261208-CL-RSCH-P003-r1 PASS), D7 (superseded LC-D11/LC-D33) verified closed; D8 v3 verified published (dev-v3 sha 6abe31bc...) while evals/run_evals.py b958508c stays BLOCKED (AG does not calibrate on v3). LC scan: 96/96 DELTA-QUEUE closed, 0 new Vault/Drive/main deltas (0 .md drift across 1,245 files). Read-only origin/main unchanged @ b12c90e06 (checks settled 25/30 pass, 2 fail Journeys key-disabled/ai-disabled, 3 skip, 0 pending; Dependabot #379 closed 05:13:25Z); 4 non-Dep open PRs (1 CLEAN #683; 3 BLOCKED: #681, #688 updated 05:18:41Z CodeQL fail, #689). ATLAS-STATE v1 705/2211, v2 817/2666, depth 21/2211, lean 485/2211 (ledgersReplayed 291, D55 drift 96/42 [OPEN]). All atlas-check stdlib gates PASS (message/runlog schema validated locally; check_message/switchboard need jsonschema in CI); published r159/r186/Mirror r213 + receipts.",
+  "needsAck": true
+}
