@@ -220,14 +220,15 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
       suggestedAction: 'x', toolName, args: {}, oneClickApprove: false, module,
     });
     const hidden = Array.from({ length: 10 }, (_, i) => card('draft_campaign_bundle', 90 + i, 'marketing'));
+    const briefingTarget = briefing as unknown as Record<string, (...args: unknown[]) => Promise<unknown>>;
     const spies = [
-      vi.spyOn(briefing as never, 'scanCommerce' as never).mockResolvedValue(hidden as never),
-      vi.spyOn(briefing as never, 'scanCRM' as never).mockResolvedValue([card('fetch_business_summary', 5, 'system')] as never),
-      vi.spyOn(briefing as never, 'scanBookings' as never).mockResolvedValue([] as never),
-      vi.spyOn(briefing as never, 'scanProjects' as never).mockResolvedValue([] as never),
-      vi.spyOn(briefing as never, 'scanPendingApprovals' as never).mockResolvedValue([] as never),
-      vi.spyOn(briefing as never, 'scanFailedActions' as never).mockResolvedValue([] as never),
-      vi.spyOn(briefing as never, 'scanWorkload' as never).mockResolvedValue([] as never),
+      vi.spyOn(briefingTarget, 'scanCommerce').mockResolvedValue(hidden),
+      vi.spyOn(briefingTarget, 'scanCRM').mockResolvedValue([card('fetch_business_summary', 5, 'system')]),
+      vi.spyOn(briefingTarget, 'scanBookings').mockResolvedValue([]),
+      vi.spyOn(briefingTarget, 'scanProjects').mockResolvedValue([]),
+      vi.spyOn(briefingTarget, 'scanPendingApprovals').mockResolvedValue([]),
+      vi.spyOn(briefingTarget, 'scanFailedActions').mockResolvedValue([]),
+      vi.spyOn(briefingTarget, 'scanWorkload').mockResolvedValue([]),
     ];
     try {
       await briefing.generateBriefing(ID.bizTop);
