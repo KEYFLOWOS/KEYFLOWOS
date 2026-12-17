@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D13",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2161.00-L204c1.json",
+  "sha256": "b2f738183c331288811bdaed7a45e82b10b0050a78627f14c482071b2b04bfaa"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-2161.00-L204r2.json",
+  "sha256": "c6eff02352aa65ff193039dbd44f8c9633586be78d94b4d1c84504cdc8e673fe"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "No sentence in the payload cites plans.ts products :344 or :398, so those two lines were checked at d37089a71f for the brief (Free products: 25 at :344; Flow products: 100 at :398) but have nothing to compare in this payload."
+ ],
+ "checked": "Payload sha256 b2f73818 and original LEAN-47-2161.00-L204r2.json sha256 c6eff023 (equals the chunk-file payloadSha256 and my own hash of /home/user/work/current/). Own script review/scripts/rv1.py: revision.of, ofSha256, r=c1, reason (names 'LC-D63 item (3)' and the scope file), prior equals the certified payload's own revision, batch/authorSession/key order unchanged; leaf-by-leaf walk outside revision finds only the 12 listed paths, every old equals the certified leaf, replay of revision.changes over the certified payload equals the new file exactly. Rules: {'LC-D63 item (3) e (sweep)': 4, 'LC-D63 item (3) e': 7, 'LC-D63 item (3) c (sweep)': 1}; 5 sweep change(s) judged for truth. All chunk rows for this payload (path list in chunk_D13.json) are changed; no productGaps status, duty id or count changed (statuses identical), so no count to recompute. Facts read at d37089a71f with git show: plans.ts Free warehouses 1 at :358-360 (comment :358-359, value :360), Flow warehouses 3 :408, KEY warehouses -1 :456, Free products 25 :344, Flow products 100 :398; no new cite carries a wrong line (every 'plans.ts' cite tagged d37089a71f is :358-360, :408 or :456 with the right claim); documents.service.ts:491-498 (DOCUMENT_APPROVER_IDENTITY_REQUIRED) and :514-524 (approvedBy, approvedAt); business-assets.service.ts:71-80 (asset.expiring_soon emitted at create, dated 30 days before) and :153-166 (risks within 30 days); asset-registry-panel.tsx:220-237 ('Upcoming expirations'); v1-modules.ts:850-857 (flow_hubs defer-v1plus incl. /app/temporal-flow); git grep shows asset.expiring_soon read only in temporal-flow.service.ts. Whole-payload sweeps by script (review/scripts/sweep2.py, patterns: not who, who approved, approver, remind, expiring, no warehouse, paid plan, plans.ts:357/405/453, Free plan, FAQ, polic, booking page, /book, clinical, stops, guard, custom field, contact note, tag): no remaining false item-3 fact outside timing notes and revision text; no FAQ/policy-reaches-/book claim; no sentence says clinical or health text can be typed into a contact note, tag or custom field (scan of every sentence naming contact note/tag/custom field with health/clinical words found none), so the Non-PHI guard qualifier is not owed; no 'who approved' listed as missing; every 'reminder' left is the booking rebook/email reminder or ContactTask field, not the Asset Registry. lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}
