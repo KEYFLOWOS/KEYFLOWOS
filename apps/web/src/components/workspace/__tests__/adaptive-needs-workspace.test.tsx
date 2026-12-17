@@ -37,7 +37,12 @@ describe("B04 & D01: AdaptiveNeedsWorkspace UI (Self-Adapting End-to-End Surface
     render(<AdaptiveNeedsWorkspace />);
 
     fireEvent.click(screen.getByTestId("pack-chip-salon_studio"));
-    expect(screen.getByTestId("active-step-staff_commissions")).toBeTruthy();
+    // ATLAS-E6 (packet spec.needs, lintPack rule 3): a pack's default needs route only to v1 pages,
+    // so salon_studio opens on recalls and lot inventory, and staff_commissions (v1-hidden
+    // /app/payroll until E3's Commissions page) stays dormant.
+    expect(screen.getByTestId("active-step-appointments_recalls")).toBeTruthy();
+    expect(screen.getByTestId("active-step-fefo_lot_inventory")).toBeTruthy();
+    expect(screen.queryByTestId("active-step-staff_commissions")).toBeNull();
     expect(screen.queryByTestId("active-step-supplier_orders")).toBeNull();
 
     // Open Dormant Capacity tray and turn on Supplier Orders
