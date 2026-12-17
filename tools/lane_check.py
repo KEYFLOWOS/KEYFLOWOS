@@ -96,6 +96,10 @@ def product_image_claims(d):
 
 
 D62_MORE = os.path.join(ROOT, "scope", "CL-CORRECTION-D62-MORE-r1.json")
+# LC-D63 (owner 2026-12-17 live): consistency pass; a correction whose reason names 'LC-D63 item (n)' must be for an
+# occupation listed in this scope file, under an item the scope file defines.
+D63 = os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r1.json")
+D63_RE = re.compile(r"LC-D63 item \(([0-9a-z]+)\)")
 D62_ENGINES = os.path.join(ROOT, "scope", "CL-RECHECK-D62-ENGINES-r1.json")
 # LC-D62c (owner 2026-12-15 live): a deferred module is under More only when its dormant flag is on or the business
 # already used it (use-app-layout.ts:218-226); never write that it is reachable under More unconditionally.
@@ -172,6 +176,21 @@ def check_payload(a, path, certified=None):
             return [f"LC_D61_NOT_IN_SCOPE {occ}"]
         if "LC-D62" in reason and "LC-D61" not in reason and occ not in scope_ids(D62_MORE) | scope_ids(D62_ENGINES):
             return [f"LC_D62_NOT_IN_SCOPE {occ}"]
+        return []
+    if rev and d.get("occupationId") in certified and "LC-D63" in reason:
+        occ = d.get("occupationId")
+        if not os.path.exists(D63):
+            return ["LC_D63_NO_SCOPE: scope/CL-CORRECTION-D63-CONSISTENCY-r1.json is missing"]
+        sc = json.load(open(D63))
+        items = {str(k) for k in sc.get("items", {})}
+        found = D63_RE.findall(reason)
+        if not found:
+            return ["LC_D63_NAMES_NO_ITEM: revision.reason must name 'LC-D63 item (n)'"]
+        bad = [x for x in found if x not in items]
+        if bad:
+            return [f"LC_D63_UNKNOWN_ITEM {bad}"]
+        if occ not in scope_ids(D63):
+            return [f"LC_D63_NOT_IN_SCOPE {occ}"]
         return []
     # A revision of an already-certified dossier is an LC-D55c correction. A review r2/r3 of a dossier that is not
     # certified yet also carries "revision", but it is still a new dossier and falls to the code rule below.

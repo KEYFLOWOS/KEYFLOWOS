@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-17T19:08:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261217-D63-r1",
+ "alias": "LC-D63",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-17 15:06 America/Port_of_Spain (live)",
+   "question": "What next for the Claude lane? (a) O*NET tier C below score 35; (b) implementation of the E1-E6 packets (needs impl/* authorisation); (c) a corpus consistency pass for the backlog and the quote-as-estimate rows once ruled. Recommended: (c) then (b).",
+   "verbatim": "Proceed as recommended"
+  },
+  {
+   "time": "2026-12-17 15:08 America/Port_of_Spain (live)",
+   "question": "To build E1-E6 (step b), the packets need answers to 38 smaller design questions, and each packet has a recommended answer for each. Should I build to those recommended answers?",
+   "verbatim": "Yes, use recommendations"
+  },
+  {
+   "time": "2026-12-17 15:08 America/Port_of_Spain (live)",
+   "question": "30 certified rows rate the 'prepare an estimate' task partial because a customer quote is kept. Recommendation: partial where the duty is to give the customer an estimate, since the quote is that estimate; missing where the estimate is internal costing of materials or labour. Agree?",
+   "verbatim": "Yes, that split"
+  }
+ ],
+ "basis": "runbooks/HANDOFF-Claude-20261217.md sections 3, 4 and 7; scope/CL-CORRECTION-D55C-r1.json items.j.beyondSearch; scope/CL-PACKETS-D58E-r1.json",
+ "decision": {
+  "LC-D63a": "The Claude lane next runs a corpus consistency pass over certified Claude lean dossiers, then implements the E1-E6 capability packets. Tier C below score 35 is not started.",
+  "LC-D63b": "Quote-as-estimate rule: a row whose duty is to give the customer an estimate (of price, cost or fees) is partial where a v1 quote keeps that estimate, because the quote is the estimate the customer receives; a row whose estimate is internal costing of materials, labour or quantities is missing. It applies to the 30 rows flagged in scope/CL-CORRECTION-D55C-r1.json items.j.beyondSearch and to any other certified row the pass finds; L250r2 27-3091.00 row 9338 and other rows rated missing only because this question was unruled are reconsidered under it.",
+  "LC-D63c": "Consistency pass scope: (1) LC-D63b; (2) rows rated differently from the certified corpus for the same act where the RATING RULE gives one answer (handoff section 4 and 7 backlog and a same-task-text detector); (3) sentences that state an old rating or reasoning, or a product fact found false today (Non-PHI guard reach, Asset Registry expiry reminder, document approver, Free-plan stock location, FAQ/policy pages on the booking page). One revision per dossier whose reason names 'LC-D63 item (n)', an independent review, superseding ledgers; scope file scope/CL-CORRECTION-D63-CONSISTENCY-r1.json. D-381-dependent healthcare partials stay until D-381 is ruled.",
+  "LC-D63d": "The owner authorises implementation of the E1-E6 capability packets (scope/CL-PACKETS-D58E-r1.json, final revisions) in KEYFLOWOS, built to each packet's recommended answer for every open owner question (contingent spec items take the recommended branch). Work follows the KEYFLOWOS control-plane rules (CLAUDE.md, issue #273): tests first, packet branches, two independent reviews, CI green at the exact head; never a production deploy, never real provider traffic."
+ },
+ "enforcement": [
+  "scope/CL-CORRECTION-D63-CONSISTENCY-r1.json",
+  "tools/lane_check.py",
+  "tests/test_lc_d63.py"
+ ]
+}

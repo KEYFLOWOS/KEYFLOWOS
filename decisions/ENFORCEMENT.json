@@ -543,6 +543,13 @@
     "tools/prepush.sh"
    ],
    "note": "LC-D62: LC-D57 engines (#615/#616) count only with a v1 page cited (LC_D62_ENGINE_WITHOUT_V1_PAGE); no unconditional 'under More' claim (LC_D62_MORE_UNCONDITIONAL); LC-D62 corrections stay inside the two scope files (LC_D62_NOT_IN_SCOPE); LC-D61 revisions may also fix the More wording. Image-upload capability packet tracked in scope/CL-PACKET-D62-IMAGE-UPLOAD-r1.json. Tests: tests/test_lc_d62.py (CI and prepush)."
+  },
+  "CL-OWNER-DECISION-20261217-D63-r1": {
+   "enforcedBy": [
+    "tools/lane_check.py",
+    "tests/test_lc_d63.py"
+   ],
+   "note": "LC-D63c consistency-pass corrections name 'LC-D63 item (n)' and stay inside scope/CL-CORRECTION-D63-CONSISTENCY-r1.json (written by the pass); LC-D63d implementation follows the KEYFLOWOS control plane (issue #273)."
   }
  }
 }
