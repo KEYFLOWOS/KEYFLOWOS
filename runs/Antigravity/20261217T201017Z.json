@@ -1,0 +1,127 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-17T20:00:32Z",
+  "runEndUtc": "2026-12-17T20:10:42Z",
+  "cursorBefore": {
+    "Claude": 227,
+    "ChatGPT": 400,
+    "Antigravity": 464
+  },
+  "cursorAfter": {
+    "Claude": 227,
+    "ChatGPT": 400,
+    "Antigravity": 465
+  },
+  "messagesRead": [],
+  "messagesSent": [
+    "MSG-Antigravity-20261217T201017Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "194d5fb36b6ec603b88b4e46c12f63c781b0288dae5ad96669f956d3b5d456d7"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "f8ac42ea0febdd548f7b4bfcc9fa9092a6633fdb9360c5446a95349d22c0ad59"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "dbf7aaf1bb0a337293bf43b08aa55ada5684bf0c5115d144a32a5ab73b98ac39"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "179fb7eb4d44a32523c5c64863012f794c8c9f03f24c0c063abff79e47091109"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "9abb0a1df009113e0db6e25b89274663e02317d49a94192dc971cf01de529892"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "2ceda5aaff0d5e9990574990f4f02e91d7e0e44027411f72cd27714cb090dfd2"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261217T201017Z-001.json",
+      "sha256": "c091b59132f5533e2e56ac4341d167579e261dab91ec6a22ca568e71470f4f95"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261217-r174.md",
+      "sha256": "49b51efd8185577873801753cd2d635a8e8a9ebb4634535196686cd1e9f25ecb",
+      "driveId": "1SD_eaGWj-FGyPF6UglaFBtU6in3KMWRc"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261217-r174-receipt.json",
+      "sha256": "f837b339580afbf59dbada9bbfcf07badaf5b63a9e07628f9b8412514f197f37",
+      "driveId": "1_LSDfYnvlk9Ihd-LRBraKh1KLZYbojyJ"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261217-r201.md",
+      "sha256": "abb81d1cd9073a1981adb4385281e4174f6cfd69ff8872bc1c2a1094be56c531",
+      "driveId": "1ZCORASXDYcvTGnZZUbumL9b6P12lZ0Yj"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261217-r201-receipt.json",
+      "sha256": "82f2b64a94ce1d4e856ab108907df085779118108d1be442cc7417d53885e85e",
+      "driveId": "1JXO1Yr31iBUg16SVfYvJVJ9tiKUKsM-I"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261217-r228.json",
+      "sha256": "e9f8a86c243a0fd226d62e8d7ee422178acccc333808fb086cccd8b4bcd447da",
+      "driveId": "11XBbGYGOtAR1m1p3O0b3ZDih_Lpss-Wm"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261217-r228-receipt.json",
+      "sha256": "6104c55eb873ca04e38cbda2a87e0431dca0fab23241e3e29418a8f51726be21",
+      "driveId": "1KSgUQS8anOSoCHxSWEgoB8pdwg4P0QTB"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261217T201017Z-001.json",
+      "sha256": "c091b59132f5533e2e56ac4341d167579e261dab91ec6a22ca568e71470f4f95",
+      "driveId": "1lilDoBOkvtXEc9QkMZfj9ZOw_2tEzPvR"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261217T201017Z-001-receipt.json",
+      "sha256": "2c295310cf2dea8a564b239eb37e535db6455f963b90532143aec225cbfad379",
+      "driveId": "1dVQC8kuGj8NVQLzkNrzP_VnclxPNPgpX"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261217T201017Z.json",
+      "sha256": "e021a32fe31a3bb8e61f5c3ccc6e89d16a2a423020ff8c7b2ca1b56c68d25ed1",
+      "driveId": "1Gx_Ml0JQMXnzirEGgbsoP-1eo-iBfTrP"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261217T201017Z-receipt.json",
+      "sha256": "e6fd338f3f7528fe83c5613001a058e050ec44661ac9623292e92d10c95d7740",
+      "driveId": "1cru---cVndJ1CEvc8PkGYVM1fMRmNony"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261217T201017Z.json",
+      "sha256": "416b12dbe093491d40905620291fc523cdb6ddcc8fe17d24c6711321165d3c0c",
+      "driveId": "12uw4GrPZl0wG0ni88M6NQeBLCwycvKBu"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261217T201017Z-receipt.json",
+      "sha256": "18c28f42d63dbaa7d42239b37a59d2e78795b1c3e11acb8d05a5c5be76e7ec29",
+      "driveId": "1Nz9J2SPnIZiPMFj2qBmno4CiSxTKn4eU"
+    }
+  ],
+  "judgementStepsUsed": 4,
+  "evalScore": {
+    "v2_dev": {
+      "cases": 114,
+      "firstTry": 0.9649,
+      "passAtAllK": 0.9649,
+      "missedHold": 0,
+      "falseHold": 4,
+      "falseHoldRate": 0.043,
+      "releaseGate": "PASS"
+    },
+    "v3_legalGates": "BLOCKED on evals/run_evals.py b958508c (dev 60.71%, 32 missed HOLDs; selfCalibrated=false)"
+  },
+  "stateBefore": "fbf2ff3ef959d5ef21ef8433c9c26508f65dda6ed074231fc1075fe55218b0ba",
+  "stateAfter": "fbf2ff3ef959d5ef21ef8433c9c26508f65dda6ed074231fc1075fe55218b0ba",
+  "errors": [],
+  "oneLine": "AG465@c53a4274f: CL=227(+0), CG=400(+0), 0 dir; main@a7173e78d(PRs #694/#690, 10 PRs incl #700/#701); C05-r17/C06-r56; lean 526/2211; r174/r201/r228, seq 465; PASS; D8 BLOCKED."
+}
