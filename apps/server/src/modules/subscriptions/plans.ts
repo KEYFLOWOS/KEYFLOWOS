@@ -138,6 +138,7 @@ export const AI_CREDIT_COSTS: Record<string, number> = {
   'creativity-extreme-users': 3,
   'creativity-trend-riding': 3,
   'creativity-problem-first': 3,
+  voice_realtime_session: 3,
 };
 
 export const AI_OVERAGE_RATE_TTD = 2.50;
