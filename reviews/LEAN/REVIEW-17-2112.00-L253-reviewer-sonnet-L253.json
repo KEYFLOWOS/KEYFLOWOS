@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L253",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2112.00-L253.json",
+  "sha256": "a302d0059df2ba19e408882380b8a45b49e685055336672587a9b0dbe9c114c9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "109428ca9b8da97e9e87d3f0d8938d5f393486df5cbb0180803eeec809465ef3"
+ },
+ "result": "PASS",
+ "checked": "Industrial Engineers 17-2112.00: lean_check LEAN_OK and lane_check LANE_OK run; hashes verified; all O*NET facts rechecked against the pinned CSVs (task ids, texts, task types, IM values, row numbers, ranks, software row counts, hot/in-demand counts, element counts, software line cites); all 412 path:line cites resolve on 86e768fc87 (origin/main unchanged) and the key ones were read; term-search counts reproduced by script (3,314 files); every siblingCheck count reproduced by script against 497 current payloads (8,249 rows); 50 'Lnnn row n (occ, status, ledger)' mentions checked against current payloads. Counts 20 rows = 0 covered, 2 partial (1403, 1408), 18 missing recounted. 1403/1408 partial on records kept agree with L083c3 row 38 and L174c1 row 20861 (17-2199.03, the one certified 17-2 dossier); 1409/1410 missing as owner-first under D-263 (BUILD-MAP-001.md:1270) and FU-ATLAS-PRODUCTION-ORDER. Document generator: both roles using it hold operations write and settings read (documents.controller.ts:21; nav-config.ts:279). Staff preset (bookings write, settings/team/ai none, read elsewhere; connect none for all) matches team/page.tsx:113-126. ownedEvents booking. and quote. have emitters (bookings.service.ts:720,1945; commerce.service.ts:2467,3439) and the flow bridge patterns; calendar_event. correctly noted as unmatched by /^calendar\\./. No unsourced law, licence or regulated claim (ttNote UNVERIFIED, nothing named). Absolute-word sentences sampled (63 hits scanned, 20+ checked): no 'only/no/cannot' claim found false; 'no v1 upload is filed against a contact, booking or generated document' holds on web pages (ContactMedia is written only by an OCR route no web page calls). Deferred modules (Projects, Procurement, Continental ops, store, KEY inbox) are not counted as coverage. followups.json: one new row FU-ATLAS-CALENDAR-MANUAL-MOVE, VERIFIED and new. Server writes sourceType 'manual' (calendar-query.service.ts:383; sourceId 'manual_'+id at :368) and the web drag rule accepts only booking, contact_task, project_task, social_post, reminder, activity or startsWith('manual_') on sourceType (calendar-utils.ts:202-212), so event-card.tsx:44-45 makes the card non-draggable and master-calendar applyReschedule refuses; the only web callers of patchCalendarEvent are drag (master-calendar.tsx:317), Mark done (master-calendar.tsx:278, event-drawer.tsx:250); the drawer has Close, Mark done, Cancel event and no date field; the Reschedule quick action only opens the drawer (master-calendar.tsx:286-288); PATCH accepts startAt/endAt (calendar.controller.ts:464, calendar-query.service.ts:396-404). Not in WORK-LEDGER (searched manual_, drag, sourceType, calendar-utils: none), nor in 358 followups files (lean-L001..L254, drive L172-L242). Counts reproduced: 106/361/171 ledger rows, 284+71 files, 931 objects, 215 ids. No amendments.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 1403, 1408, 18608, 1402 and the records/journey/approvals text say a generated document 'can be set Draft, In Review or Approved' on its page; the status select also offers Archived (documents/[instanceId]/page.tsx:909-912), so the list is incomplete without 'including'.",
+   "fix": "Write 'including Draft, In Review and Approved'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 18607 and others rate estimating/planning rows missing though some certified siblings (for example L170c1 row 1469) are still partial; the author names each in siblingCheck with a reason. Consistent with the brief's rating rule and the A265-A270 corrections.",
+   "fix": "none"
+  }
+ ]
+}

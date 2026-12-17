@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L253",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1014.00-L253r2.json",
+  "sha256": "e152f8ed724b620c29987342678cd1d94dc29d3fa94a427ac34f604deda6311a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "109428ca9b8da97e9e87d3f0d8938d5f393486df5cbb0180803eeec809465ef3"
+ },
+ "result": "PASS",
+ "checked": "Delta of r1 to r2 computed by script: exactly 5 differing paths, each in revision.changes (6893 ledger now CL-LEAN-20261216-A245-r1.json, which certifies L229r2 13-1199.07, confirmed from the ledger; 6890 status list 'including' with cite 909-912; batch; revision; notes.holdReview), nothing else. lean_check LEAN_OK, lane_check LANE_OK on r2. The r1 hold is resolved.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All listed changes are correct and complete; no unlisted change.",
+   "fix": "none"
+  }
+ ]
+}

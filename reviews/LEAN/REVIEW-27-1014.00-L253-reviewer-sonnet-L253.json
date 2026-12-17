@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L253",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1014.00-L253.json",
+  "sha256": "e9ad5c281552ab0ef5411e56bcc21df7dcb829c7997514bdb0941d1bc9a3e8c9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "109428ca9b8da97e9e87d3f0d8938d5f393486df5cbb0180803eeec809465ef3"
+ },
+ "result": "HOLD",
+ "checked": "Special Effects Artists and Animators 27-1014.00: lean_check LEAN_OK and lane_check LANE_OK run; hashes verified; all O*NET facts rechecked against the pinned CSVs (task ids, texts, task types, IM values, row numbers, ranks, software row counts, hot/in-demand counts, element counts, software line cites); all 412 path:line cites resolve on 86e768fc87 (origin/main unchanged) and the key ones were read; term-search counts reproduced by script (3,314 files); every siblingCheck count reproduced by script against 497 current payloads (8,249 rows); 50 'Lnnn row n (occ, status, ledger)' mentions checked against current payloads. Counts 13 rows = 0 covered, 1 partial (6893), 12 missing recounted. 6893 partial rests on the campaign schedule only (budget half expressly not counted, D55C item j), with calendar events at bookings write (calendar.controller.ts:448-450) marked done in the drawer; the web-calendar move bug is stated from both sides and verified. 6890 and 6895 context claims verified (document generator, Gmail send, rich-text editor email-editor.tsx:146-170, no attachment in SendGmailMessageDto, no upload filed against a contact). roleAccess: no role uses the document generator and none is given operations write except the owner for approvals, which is honest; Animator keeps bookings write per Staff preset. ownedEvents 'quote.' has emitters. No unsourced law, licence, classification or regulated claim (ttNote UNVERIFIED). Absolute-word sentences sampled (52 hits scanned, 15+ checked) with no false product claim. Deferred modules (Projects, Content operations, KEY inbox, Client portal) not counted. followups.json: one new row FU-ATLAS-CALENDAR-MANUAL-MOVE, VERIFIED and new. Server writes sourceType 'manual' (calendar-query.service.ts:383; sourceId 'manual_'+id at :368) and the web drag rule accepts only booking, contact_task, project_task, social_post, reminder, activity or startsWith('manual_') on sourceType (calendar-utils.ts:202-212), so event-card.tsx:44-45 makes the card non-draggable and master-calendar applyReschedule refuses; the only web callers of patchCalendarEvent are drag (master-calendar.tsx:317), Mark done (master-calendar.tsx:278, event-drawer.tsx:250); the drawer has Close, Mark done, Cancel event and no date field; the Reschedule quick action only opens the drawer (master-calendar.tsx:286-288); PATCH accepts startAt/endAt (calendar.controller.ts:464, calendar-query.service.ts:396-404). Not in WORK-LEDGER (searched manual_, drag, sourceType, calendar-utils: none), nor in 358 followups files (lean-L001..L254, drive L172-L242). Counts reproduced: 106/361/171 ledger rows, 284+71 files, 931 objects, 215 ids. No amendments.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 6893 (productGaps[2].product) names the precedent as 'L229r2 row 21483 (13-1199.07, partial, CL-LEAN-20261214-A240-r1.json)'. That ledger is wrong: CL-LEAN-20261214-A240-r1.json certifies 27-2041.00 and 53-1042.01 (L225r2); 13-1199.07 L229r2 is certified by CL-LEAN-20261216-A245-r1.json. The status (partial) and the row are right, the ledger citation is a wrong fact in the partial's own precedent.",
+   "fix": "Change the ledger to CL-LEAN-20261216-A245-r1.json in that sentence (and re-run lean_check, lane_check and update the hash); no other change needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Wherever a generated document's statuses are listed as 'Draft, In Review or Approved', the page also offers Archived (documents/[instanceId]/page.tsx:909-912).",
+   "fix": "Say 'including Draft, In Review and Approved'."
+  }
+ ]
+}

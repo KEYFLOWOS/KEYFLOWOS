@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L253",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2112.00-L253r2.json",
+  "sha256": "2f506391e3530c1236bfa774c61dd2a1f7fa221587851951e45b398db0187561"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "109428ca9b8da97e9e87d3f0d8938d5f393486df5cbb0180803eeec809465ef3"
+ },
+ "result": "PASS",
+ "checked": "Delta of r1 to r2 computed by script: exactly 11 differing paths, each in revision.changes (8 status-list rows now 'including', cite 909-912; batch; revision; notes.priorReview), nothing else. Status list and cite verified: page.tsx:909-912 offers Draft, In Review, Approved, Archived. lean_check LEAN_OK, lane_check LANE_OK on r2. Unchanged parts keep the r1 review's checks.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All listed changes are correct and complete; no unlisted change.",
+   "fix": "none"
+  }
+ ]
+}
