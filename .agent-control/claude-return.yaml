@@ -1,6 +1,6 @@
-packet_id: ATLAS-E6-ARCHETYPE-PACKS
+packet_id: KF-ATLAS-E6-ARCHETYPE-PACKS
 source_main: a7173e78df4bc7f432794a13b848f70a90fb0c4b
-source_head: 109a77329e6da12585197c4142a12c20614b5912
+source_head: 10404e9b898e685c5d1e146c319e429be81a5649
 implementation_branch: pkt/ATLAS-E6-ARCHETYPE-PACKS
 pr_number: 700
 state: RETURNED
@@ -9,4 +9,31 @@ scope_changed: false
 production_touched: false
 provider_traffic: false
 review_status: PENDING_CHATGPT_REVIEW
-proof: CI on draft PR #700 at source_head; local tests could not run (no registry access).
+return_status: AWAITING_POSTCHECK_RETURN
+return_message_id: null
+previous_return_message_ids: []
+never_posted_return_message_ids: []
+summary: >-
+  Server slice of ATLAS-E6 with the PR 700 review fixes at source_head. Exact-head
+  checks run on the PR head that carries this artifact commit and are PENDING.
+exact_head_proof:
+  - gate: CI/CD Pipeline
+    status: PENDING
+  - gate: Agent Control Gate
+    status: PENDING
+  - gate: Branch divergence
+    status: PENDING
+  - gate: DAST (Native)
+    status: PENDING
+  - gate: Agent Control Worker Proof
+    status: PENDING
+  - gate: independent semantic review
+    status: PENDING
+proof_matrix:
+  - obligation: vitest server specs for the capability profile service and store
+    evidence_scope: exact_head
+    result: PENDING
+  - obligation: local vitest, tsc and prisma generate
+    evidence_scope: semantic_head
+    result: NOT_RUN
+proof: CI on draft PR 700 at the artifact head; local tests could not run (no registry access).
