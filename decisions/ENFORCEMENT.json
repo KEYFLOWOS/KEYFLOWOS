@@ -549,7 +549,7 @@
     "tools/lane_check.py",
     "tests/test_lc_d63.py"
    ],
-   "note": "LC-D63c consistency-pass corrections name 'LC-D63 item (n)' and stay inside scope/CL-CORRECTION-D63-CONSISTENCY-r1.json (written by the pass); LC-D63d implementation follows the KEYFLOWOS control plane (issue #273)."
+   "note": "LC-D63c consistency-pass corrections name 'LC-D63 item (n)' and stay inside scope/CL-CORRECTION-D63-CONSISTENCY-r1.json (superseded by -r2.json) (written by the pass); LC-D63d implementation follows the KEYFLOWOS control plane (issue #273)."
   }
  }
 }

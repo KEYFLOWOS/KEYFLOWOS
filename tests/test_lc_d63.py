@@ -49,3 +49,16 @@ class TestLcD63(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_d63_r2_supersedes_r1():
+    import json, os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r1 = json.load(open(os.path.join(root, "scope", "CL-CORRECTION-D63-CONSISTENCY-r1.json")))
+    r2 = json.load(open(os.path.join(root, "scope", "CL-CORRECTION-D63-CONSISTENCY-r2.json")))
+    assert r2["revision"]["r"] == 2
+    ids1 = {o["id"] for o in r1["occupations"]}
+    ids2 = {o["id"] for o in r2["occupations"]}
+    assert ids1 <= ids2 and len(ids2) > len(ids1)
+    import tools.lane_check as lc
+    assert lc.D63.endswith("CONSISTENCY-r2.json")

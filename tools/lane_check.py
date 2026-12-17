@@ -98,7 +98,9 @@ def product_image_claims(d):
 D62_MORE = os.path.join(ROOT, "scope", "CL-CORRECTION-D62-MORE-r1.json")
 # LC-D63 (owner 2026-12-17 live): consistency pass; a correction whose reason names 'LC-D63 item (n)' must be for an
 # occupation listed in this scope file, under an item the scope file defines.
-D63 = os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r1.json")
+D63 = os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r2.json")  # r2 supersedes r1 (adds the out-of-scope detector rows)
+if not os.path.exists(D63):
+    D63 = os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r1.json")
 D63_RE = re.compile(r"LC-D63 item \(([0-9a-z]+)\)")
 D62_ENGINES = os.path.join(ROOT, "scope", "CL-RECHECK-D62-ENGINES-r1.json")
 # LC-D62c (owner 2026-12-15 live): a deferred module is under More only when its dormant flag is on or the business
@@ -180,7 +182,7 @@ def check_payload(a, path, certified=None):
     if rev and d.get("occupationId") in certified and "LC-D63" in reason:
         occ = d.get("occupationId")
         if not os.path.exists(D63):
-            return ["LC_D63_NO_SCOPE: scope/CL-CORRECTION-D63-CONSISTENCY-r1.json is missing"]
+            return ["LC_D63_NO_SCOPE: scope/CL-CORRECTION-D63-CONSISTENCY-r1.json or -r2.json is missing"]
         sc = json.load(open(D63))
         items = {str(k) for k in sc.get("items", {})}
         found = D63_RE.findall(reason)
