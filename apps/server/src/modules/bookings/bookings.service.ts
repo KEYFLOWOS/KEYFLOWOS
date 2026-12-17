@@ -2423,6 +2423,22 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
+  /**
+   * E1 (Q2=A): a customer's booking notes that carry medical details are refused with a
+   * customer-safe message asking them to remove it, before any contact, event, invoice or
+   * booking is written; the refusal is recorded with actor 'public'.
+   */
+  private async assertPublicNotesNonPhi(businessId: string, notes: string | null | undefined): Promise<void> {
+    if (!notes || !notes.trim()) return;
+    await this.nonPhiBoundary.enforce({
+      businessId,
+      surface: 'bookings.public.create',
+      payload: { notes },
+      actor: { kind: 'public' },
+      entity: { type: 'booking' },
+    });
+  }
+
   async publicCreateBooking(input: {
     businessId: string;
     serviceId: string;
@@ -2472,18 +2488,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       input.storefrontSlugAsSent !== undefined ? input.storefrontSlugAsSent : input.storefrontSlug,
     );
 
-    // E1 (Q2=A): a customer's notes that carry medical details are refused with a
-    // customer-safe message asking them to remove it, before any contact, event,
-    // invoice or booking is written; the refusal is recorded with actor 'public'.
-    if (input.notes && input.notes.trim()) {
-      await this.nonPhiBoundary.enforce({
-        businessId: input.businessId,
-        surface: 'bookings.public.create',
-        payload: { notes: input.notes },
-        actor: { kind: 'public' },
-        entity: { type: 'booking' },
-      });
-    }
+    await this.assertPublicNotesNonPhi(input.businessId, input.notes); // E1 (Q2=A): before any write
 
     let service;
     try {
