@@ -144,7 +144,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         await openRowMenu(page, s.part);
         await expect(page.getByRole("button", { name: "Record balance" })).toBeVisible();
         await expect(page.getByRole("button", { name: "Record payment" })).toHaveCount(0);
-        await page.getByRole("button", { name: "Remind" }).click();
+        // D-412 (OQ-S2-PART-PAID-REMINDERS, FU-S2-02): a part-paid row keeps both "Remind" (WhatsApp) and "Send reminder" (email), so select "Remind" with exact: true.
+        await page.getByRole("button", { name: "Remind", exact: true }).click();
         await expect.poll(async () => page.evaluate(() => (window as unknown as { __opened: string[] }).__opened.length)).toBe(1);
         const opened = new URL(await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened[0]!));
         expect(opened.origin + opened.pathname).toBe("https://wa.me/18687550145");
