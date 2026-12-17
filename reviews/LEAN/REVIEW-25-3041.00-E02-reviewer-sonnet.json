@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-3041.00-L237c2.json",
+  "sha256": "e54cce02509daac8018bfb73abb63e8e48346e8294b2ab60b3147975d6778b04"
+ },
+ "originalPayload": {
+  "file": "LEAN-25-3041.00-L237c1.json",
+  "sha256": "0eb9131d0bb0d6d724963b0cdf9ef429b23fc8ab4d3e2753ba9c59bc9cd2cc95"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "productGaps.15: \"neither the tutor nor the owner role here is given operations write\" is true of roleAccess, but roleAccessNote in the same payload says the owner role defaults to admin on each module except connect; a reader could see tension. Not held because roleAccess is the dossier convention for what a role is rated for and the scope fixes missing."
+ ],
+ "checked": "25-3041.00: ofSha256 verified against current3; revision.prior equals the certified payload own revision; batch and authorSession unchanged; leaf-by-leaf walk of every difference outside revision matches revision.changes (1 changes: productGaps/15/product) and replay over the certified payload reproduces the file exactly; rules are LC-D63 item (4) and reason names LC-D63 item (4) and LC-D64; status changes match the chunk rows (see chunk); counts recomputed by script (covered/partial/missing = [0, 3, 16]) and every count sentence and id list in scopeStatement, productGapsNote, gapSummary checked; sentences naming changed rows (followUps, notes, coreDutiesSelectionNote, mechanismNote) read; new cites at d37089a71f spot-read with git show (schema.prisma:3862-3872, booking-form.tsx:245, bookings.controller.ts:204-206, crm.controller.ts:600-606 and 1042-1045, crm-custom-fields.controller.ts:44-47, settings/layout.tsx:28, BUILD-MAP-001.md:1400, documents.controller.ts:21); roleAccess holds bookings or crm write for the roles named; item-3 sweep patterns searched with no remaining false fact; lean_check LEAN_OK, lane_check LANE_OK."
+}

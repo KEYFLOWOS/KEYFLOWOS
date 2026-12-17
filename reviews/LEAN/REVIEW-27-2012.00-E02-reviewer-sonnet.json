@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E02",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2012.00-L177c3.json",
+  "sha256": "05c23a40b9cb86a2a57c2f6588dad2b59e112e97c48e60298777206ab809eb04"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-2012.00-L177c2.json",
+  "sha256": "459176fe8da12fb54e5f5a3d95bd589c3e194163e4181a637b2074d55a93fc12"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "27-2012.00: ofSha256 verified against current3; revision.prior equals the certified payload own revision; batch and authorSession unchanged; leaf-by-leaf walk of every difference outside revision matches revision.changes (8 changes: scopeStatement; productGaps/6/status; productGaps/6/product; productGaps/6/followUp; productGaps/15/status; productGaps/15/product; productGaps/15/followUp; productGapsNote) and replay over the certified payload reproduces the file exactly; rules are LC-D63 item (4) and reason names LC-D63 item (4) and LC-D64; status changes match the chunk rows (see chunk); counts recomputed by script (covered/partial/missing = [0, 7, 23]) and every count sentence and id list in scopeStatement, productGapsNote, gapSummary checked; sentences naming changed rows (followUps, notes, coreDutiesSelectionNote, mechanismNote) read; new cites at d37089a71f spot-read with git show (schema.prisma:3862-3872, booking-form.tsx:245, bookings.controller.ts:204-206, crm.controller.ts:600-606 and 1042-1045, crm-custom-fields.controller.ts:44-47, settings/layout.tsx:28, BUILD-MAP-001.md:1400, documents.controller.ts:21); roleAccess holds bookings or crm write for the roles named; item-3 sweep patterns searched with no remaining false fact; lean_check LEAN_OK, lane_check LANE_OK."
+}
