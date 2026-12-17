@@ -33,12 +33,25 @@ import { cli, defineAgent, JobContext, llm, voice, WorkerOptions } from '@liveki
 import * as openai from '@livekit/agents-plugin-openai';
 import { z } from 'zod';
 import { keyDisabled, KEY_DISABLED_JOB_NOTICE, screenJobRequest, voiceAgentEgressDisabled } from './key-switch';
+import {
+  checkBookings,
+  checkInvoices,
+  draftActionForApproval,
+  getDailyPulse,
+  lookupContact,
+  recallBusinessMemory,
+  transferToHuman,
+  type VoiceToolContext,
+  type VoiceToolDbClient,
+} from './voice-tools';
+import { VoiceTranscriptRecorder, type VoicePersistenceDbClient } from './transcript-recorder';
 
 const AGENT_NAME = 'key-voice-agent';
 
 interface RoomMeta {
   businessId?: string;
   userId?: string | null;
+  sessionId?: string | null;
 }
 
 async function buildInstructions(businessId: string | undefined): Promise<{ instructions: string; businessName: string }> {
@@ -69,13 +82,54 @@ async function buildInstructions(businessId: string | undefined): Promise<{ inst
   const instructions = `You are KEY, the AI co-founder of ${businessName}. You are speaking with the owner or a team member over a live voice call.
 ${context}
 
+Capabilities you can run live right now:
+- Use get_daily_pulse for today's bookings, unpaid/overdue invoices, pending approvals, and WhatsApp activity.
+- Use lookup_contact to inspect a client's details, open invoices, and bookings.
+- Use check_invoices and check_bookings to answer specific money or calendar questions with real workspace figures.
+- Use recall_business_memory to check saved business notes and decisions.
+- Use draft_action_for_approval whenever the caller asks you to send a reminder, draft a quote/invoice, follow up on WhatsApp, or schedule an action — every write queues safely for 1-tap approval in KEY.
+- Use transfer_to_human if the caller asks for a human/manager/owner or you cannot resolve their need.
+
 How to behave on voice:
 - Keep spoken answers under 3 sentences unless the caller asks for detail.
 - Be warm, direct, and competent — a co-founder, not a call-center script.
-- Think out loud briefly when working on something ("Let me check that for you...").
-- If the caller asks for a human, manager, or owner — or you genuinely cannot help — use the transfer_to_human tool, then reassure the caller that a human has been notified.
-- Never read out IDs, URLs, or technical internals. Summarize in plain language.`;
+- Think out loud briefly when checking live records ("Let me pull that up for you...").
+- Never invent figures, invoices, or bookings — always check with your tools first.
+- Never read out raw IDs, URLs, or technical internals. Summarize in plain language.`;
   return { instructions, businessName };
+}
+
+function extractTextFromEvent(ev: unknown): { speaker?: 'USER' | 'KEY'; text: string } {
+  if (!ev || typeof ev !== 'object') return { text: '' };
+  const record = ev as Record<string, unknown>;
+  if (typeof record.transcript === 'string' && record.transcript.trim()) {
+    return { speaker: 'USER', text: record.transcript.trim() };
+  }
+  const item = (record.item ?? record.message ?? record) as Record<string, unknown>;
+  const role = typeof item.role === 'string' ? item.role.toLowerCase() : '';
+  const speaker: 'USER' | 'KEY' | undefined = role === 'user' ? 'USER' : role === 'assistant' ? 'KEY' : undefined;
+  if (typeof item.textContent === 'string' && item.textContent.trim()) {
+    return { speaker, text: item.textContent.trim() };
+  }
+  if (typeof item.content === 'string' && item.content.trim()) {
+    return { speaker, text: item.content.trim() };
+  }
+  if (Array.isArray(item.content)) {
+    const joined = item.content
+      .map((part) => {
+        if (typeof part === 'string') return part;
+        if (part && typeof part === 'object') {
+          const p = part as Record<string, unknown>;
+          return String(p.text ?? p.transcript ?? '');
+        }
+        return '';
+      })
+      .filter(Boolean)
+      .join(' ')
+      .trim();
+    return { speaker, text: joined };
+  }
+  return { speaker, text: '' };
 }
 
 export default defineAgent({
@@ -99,44 +153,141 @@ export default defineAgent({
     let meta: RoomMeta = {};
     try { meta = JSON.parse(ctx.room.metadata || '{}'); } catch { /* no metadata */ }
     const { instructions, businessName } = await buildInstructions(meta.businessId);
+    const realtimeModelName = process.env.KEY_VOICE_REALTIME_MODEL ?? 'gpt-realtime';
 
-    const transferToHuman = llm.tool({
-      description: 'Notify a human team member that this caller needs human help. Use when the caller asks for a human/manager/owner or when you cannot resolve their need.',
-      parameters: z.object({
-        reason: z.string().describe('Why the caller needs a human, in one sentence'),
-      }),
-      execute: async ({ reason }) => {
-        if (meta.businessId) {
-          try {
-            await db.supportTicket.create({
-              data: {
-                businessId: meta.businessId,
-                title: 'Voice call — human handoff requested',
-                description: `KEY voice agent transferred a live voice call. Reason: ${reason}`,
-                status: 'OPEN',
-                priority: 'HIGH',
-                source: 'VOICE',
-              },
-            });
-          } catch (err) {
-            console.error('[voice-agent] transfer ticket failed:', (err as Error).message);
-          }
-        }
-        return 'A human team member has been notified and will follow up. Reassure the caller.';
-      },
+    const toolCtx: VoiceToolContext = {
+      businessId: meta.businessId ?? null,
+      userId: meta.userId ?? null,
+      sessionId: meta.sessionId ?? null,
+    };
+    const typedDb = db as unknown as VoiceToolDbClient & VoicePersistenceDbClient;
+    const recorder = new VoiceTranscriptRecorder({
+      businessId: meta.businessId ?? '',
+      userId: meta.userId ?? null,
+      sessionId: meta.sessionId ?? null,
+      roomName: ctx.room.name ?? null,
+      model: realtimeModelName,
     });
+
+    const persistQuietly = async (finalize: boolean) => {
+      if (!meta.businessId) return;
+      try {
+        await recorder.persist(typedDb, { finalize });
+      } catch (err) {
+        console.warn('[voice-agent] transcript persistence failed:', (err as Error).message);
+      }
+    };
+
+    const runTool = async (
+      name: string,
+      fn: () => Promise<{ ok: boolean; spokenSummary: string; data?: Record<string, unknown> }>,
+    ): Promise<string> => {
+      try {
+        const res = await fn();
+        recorder.recordToolCall(name, res.ok, res.spokenSummary);
+        void persistQuietly(false);
+        return JSON.stringify(res);
+      } catch (err) {
+        const msg = (err as Error).message || 'Tool execution failed';
+        console.error(`[voice-agent] tool ${name} failed:`, msg);
+        recorder.recordToolCall(name, false, msg);
+        return JSON.stringify({ ok: false, spokenSummary: 'I ran into a hiccup checking that just now.' });
+      }
+    };
+
+    const tools = {
+      get_daily_pulse: llm.tool({
+        description: 'Get today’s live business pulse: scheduled bookings today, unpaid/overdue invoices total, pending KEY approvals, and active WhatsApp threads.',
+        parameters: z.object({}),
+        execute: async () => runTool('get_daily_pulse', () => getDailyPulse(typedDb, toolCtx)),
+      }),
+      lookup_contact: llm.tool({
+        description: 'Search a business contact by name, phone, email, or company and return their open invoices and bookings.',
+        parameters: z.object({
+          query: z.string().describe('Contact name, phone number, email, or company name'),
+        }),
+        execute: async ({ query }) => runTool('lookup_contact', () => lookupContact(typedDb, toolCtx, query)),
+      }),
+      check_invoices: llm.tool({
+        description: 'Check unpaid, overdue, or recent invoices with amounts and client names.',
+        parameters: z.object({
+          filter: z.enum(['unpaid', 'overdue', 'recent']).optional().describe('Which invoices to list (defaults to unpaid)'),
+          limit: z.number().int().min(1).max(10).optional().describe('Max invoices to return'),
+        }),
+        execute: async ({ filter, limit }) => runTool('check_invoices', () => checkInvoices(typedDb, toolCtx, { filter, limit })),
+      }),
+      check_bookings: llm.tool({
+        description: 'Check upcoming bookings on the business calendar.',
+        parameters: z.object({
+          daysAhead: z.number().int().min(1).max(30).optional().describe('How many days ahead to check (defaults to 7)'),
+          limit: z.number().int().min(1).max(10).optional().describe('Max bookings to return'),
+        }),
+        execute: async ({ daysAhead, limit }) => runTool('check_bookings', () => checkBookings(typedDb, toolCtx, { daysAhead, limit })),
+      }),
+      recall_business_memory: llm.tool({
+        description: 'Recall saved business notes, preferences, or operational decisions matching a topic.',
+        parameters: z.object({
+          topic: z.string().describe('Topic or keyword to search in business memory'),
+        }),
+        execute: async ({ topic }) => runTool('recall_business_memory', () => recallBusinessMemory(typedDb, toolCtx, topic)),
+      }),
+      draft_action_for_approval: llm.tool({
+        description: 'Queue a drafted business action (invoice reminder, quote draft, WhatsApp follow-up, booking task) into the owner’s 1-tap KEY approvals queue without executing money or outbound writes unapproved.',
+        parameters: z.object({
+          title: z.string().describe('Short clear action title, e.g. "Send payment reminder to Sarah"'),
+          summary: z.string().describe('What KEY will do once approved'),
+          actionType: z.string().describe('Action category such as invoice_reminder, whatsapp_followup, quote_draft, or booking_task'),
+          toolName: z.string().optional().describe('Optional underlying KEY tool name'),
+          riskLevel: z.enum(['LOW', 'MEDIUM', 'HIGH']).optional().describe('Risk level of the queued action'),
+        }),
+        execute: async (args) => runTool('draft_action_for_approval', () => draftActionForApproval(typedDb, toolCtx, args)),
+      }),
+      transfer_to_human: llm.tool({
+        description: 'Notify a human team member that this caller needs human help. Use when the caller asks for a human/manager/owner or when you cannot resolve their need.',
+        parameters: z.object({
+          reason: z.string().describe('Why the caller needs a human, in one sentence'),
+        }),
+        execute: async ({ reason }) => runTool('transfer_to_human', () => transferToHuman(typedDb, toolCtx, reason)),
+      }),
+    };
 
     const session = new voice.AgentSession({
       llm: new openai.realtime.RealtimeModel({
-        model: process.env.KEY_VOICE_REALTIME_MODEL ?? 'gpt-realtime',
+        model: realtimeModelName,
         voice: process.env.KEY_VOICE_NAME ?? 'alloy',
       }),
     });
 
-    session.on('agent_speech_committed' as never, (() => { /* speech committed — hook for future transcript persistence */ }) as never);
+    session.on('user_input_transcribed' as never, ((ev: unknown) => {
+      const { text } = extractTextFromEvent(ev);
+      if (text) {
+        recorder.recordTurn('USER', text);
+        void persistQuietly(false);
+      }
+    }) as never);
+
+    session.on('conversation_item_added' as never, ((ev: unknown) => {
+      const { speaker, text } = extractTextFromEvent(ev);
+      if (speaker && text) {
+        recorder.recordTurn(speaker, text);
+        void persistQuietly(false);
+      }
+    }) as never);
+
+    session.on('agent_speech_committed' as never, ((ev: unknown) => {
+      const { text } = extractTextFromEvent(ev);
+      if (text) {
+        recorder.recordTurn('KEY', text);
+        void persistQuietly(false);
+      }
+    }) as never);
+
+    ctx.addShutdownCallback(async () => {
+      await persistQuietly(true);
+    });
 
     await session.start({
-      agent: new voice.Agent({ instructions, tools: { transfer_to_human: transferToHuman } }),
+      agent: new voice.Agent({ instructions, tools }),
       room: ctx.room,
     });
 

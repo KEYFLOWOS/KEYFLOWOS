@@ -55,6 +55,7 @@ export const MODEL_LIFECYCLE_CATALOG: readonly ModelLifecycleEntry[] = Object.fr
   unverified('openai', 'text-embedding-3-small'),
   unverified('openai', 'text-embedding-3-large'),
   unverified('openai', 'gpt-4o-mini-tts'),
+  unverified('openai', 'gpt-realtime'),
   unverified('openai', 'tts-1'),
   unverified('openai', 'whisper-1'),
 
