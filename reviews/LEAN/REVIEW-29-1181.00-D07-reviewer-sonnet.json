@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D07",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1181.00-L139c2.json",
+  "sha256": "872ef29e79037d26bde5b96949f0f19f729fcc325f6e4a8bf57ff2c0b6614084"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1181.00-L139c1.json",
+  "sha256": "71b949a1adcaf1206ce7460bb981286c10e764c03d95a4d163b289abd98e4cd0"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of LEAN-29-1181.00-L139c1.json equals chunk payloadSha256 and revision.ofSha256 (71b949a1adca); own walk (review/scripts/rv.py, cov.py): leaf-by-leaf diff outside revision gives exactly 4 changed string leaves, the same paths as revision.changes; replay of changes (old checked equal to the certified leaf, then new set) reproduces the new file exactly; revision.prior equals the certified revision; batch/authorSession unchanged; every productGaps status unchanged (text-only chunk, so counts unchanged). Reason names 'LC-D63 item (3)'. Listed rows (3, item 3 letters b,e): all 3 paths changed with the matching letter; sweep changes (1): roleAccess.4.why LC-D63 item (3) e (sweep). Facts read at KEYFLOWOS d37089a71f with git show: plans.ts:358-360 (warehouses: 1 in FREE; Flow 3 :408; KEYFLOW -1 :456), non-phi-boundary.service.ts:38-102, crm-timeline.service.ts:573-580, crm.service.ts:863-876 and 1308-1321, non-phi-guard.ts:208 (STANDARD returns allowed), no assertPayloadAllowed call in bookings, documents.service.ts:491-498 and 514-524 (approvedBy/approvedAt), business-assets.service.ts:71-80 and 153-166, asset-registry-panel.tsx:220-237, v1-modules.ts:850-857 (/app/temporal-flow, defer-v1plus), plans.ts:341-344,360,369 where cited. Own sweep (sweep2.py and ad hoc regex, all payload strings outside revision and timing notes): item-3 a (FAQ/policy/booking page), b (stops/nothing stops/clinical text/contact note/custom field), c (reminder/expiring/asset), d (not who/time, not/who approved/approver), e (no warehouse/allows no/paid plan only/plans.ts:357/stock+Free) read; no residual false fact found; hits left are timing-note history, correct rewritten text, bookings reminder emails, or the true FAQ-does-not-reach-/book statements. Delta recheck after in-place corrector fixes (1125, 1126 plans.ts:366 became :369, where recurringInvoices: false is the Free plan, read at d37089a71f; 1211 pG0 and 1224 pG8 got the NON_PHI_PRACTICE guard qualifier, same cites as the other rows, tagged sweep): diff, replay, coverage and sweeps rerun, nothing new. lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}
