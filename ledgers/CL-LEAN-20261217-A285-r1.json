@@ -1,0 +1,229 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261217-A285-r1",
+ "ledgerSequence": "A285",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L257-L259",
+ "timestampUtc": "2026-12-17T14:41:22Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L257",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "11-9199.10",
+  "51-3022.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "11-9199.10",
+   "title": "Wind Energy Development Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L257",
+   "authorBatch": "L257",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-11-9199.10-L257.json",
+    "sha256": "f5c81011a074e517e92b6ac7cc38d6f47f0f479ae1222739f9c1500d12ae3684",
+    "bytes": 155867,
+    "driveFileId": "1oAANOaiZmlB_RZP0iFKBZSP5_XGibAw6",
+    "receiptFile": "LEAN-11-9199.10-L257-receipt.json",
+    "receiptSha256": "9fa8e8d13753d4df36bdce4280fb06d27fd24666094c52ce2e5f6456032549c6",
+    "receiptDriveFileId": "1tHIzF5CU6E8K4Q0aQrQVCmwwaB6-M5aT"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L257",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9199.10-L257-reviewer-sonnet-L257.json",
+    "sha256": "8fd131791562ab1533f913613565f586ca42cc85c79bd1a34e270ceb38cc36b1",
+    "branchPath": "reviews/LEAN/REVIEW-11-9199.10-L257-reviewer-sonnet-L257.json",
+    "driveFileId": "1KZayShRfcd13rsY0mE8O68Jhs4M7ahL9",
+    "receiptSha256": "3ba9398b06a37d8482464fa894af02e282eb3e9c0e8326eeec9ebeeb5b0089ab",
+    "receiptDriveFileId": "14K8fOlDi58wea3D4KykteoF8s4NrYDXW",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD). Tier C (relevance.tier C, score 36.0, research/RP-DOSSIER-PURPOSE/relevance.csv:59), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:101, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Rated set: all 15 tasks (the 15 tasks of this occupation are task_statements.csv:1177-1191, 15 Core and 0 Supplemental, counted from the CSV by script). Gaps (from the dossier, by script): 0 covered; 7 partial (15834, 15835, 15830, 15828, 15837, 15833, 15825); 8 missing. Reviewed in full by reviewer-sonnet-L257 and passed with two minors and one note (wording only, no status affected). Rated for a wind energy development manager in a small Trinidad and Tobago renewable-energy development firm by author judgement (scopeStatement; UNVERIFIED); no law, board, licence or standard is named. Partials rest on written documents, cost records or schedules a reachable page keeps (Contractor SOW draft of the document generator, the Gmail send, contact tasks, calendar events, expenses by category), following certified L241r4, L183c1, L066c2 and L097c1 rows; negotiating, planning, supervising, evaluating, managing studies, reviewing, coordinating and technical support are missing. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 13:55 UTC). The payload declares authorSession author-L257 and batch 'L257', matching the brief. Not a supersession: 11-9199.10 was never lean-certified before.",
+    "counts": {
+     "rows": 15,
+     "covered": 0,
+     "partial": 7,
+     "missing": 8,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "15834",
+       "15835",
+       "15830",
+       "15828",
+       "15837",
+       "15833",
+       "15825"
+      ],
+      "missing": [
+       "15836",
+       "15827",
+       "15838",
+       "15824",
+       "15829",
+       "15826",
+       "15831",
+       "15832"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Read before rating, by script from the certified payloads, with the status counts of each: 11-9199.09 Wind Energy Operations Managers (L097c1, CL-LEAN-20261216-A247-r1.json): 15 rows, 1 missing, 14 partial, 0 covered; 11-9199.11 Brownfield Redevelopment Specialists and Site Managers (L183c1, CL-LEAN-20261216-A247-r1.json): 23 rows, 18 missing, 5 partial, 0 covered; 11-3051.02 Geothermal Production Managers (L241r4, CL-LEAN-20261216-A264-r1.json): 17 rows, 12 missing, 5 partial, 0 covered; 11-3051.04 Biomass Power Plant Managers (L209r2, CL-LEAN-20261214-A224-r1.json): 19 rows, 14 missing, 5 partial, 0 covered; 11-3051.03 Biofuels Production Managers (L207r2, CL-LEAN-20261214-A221-r1.json): 14 rows, 12 missing, 2 partial, 0 covered; 11-3051.06 Hydroelectric Production Managers (L200c1, CL-LEAN-20261215-A243-r1.json): 18 rows, 14 missing, 4 partial, 0 covered; 11-9021.00 Construction Managers (L061c3, CL-LEAN-20261217-A265-r1.json): 22 rows, 4 missing, 18 partial, 0 covered; 11-9041.00 Architectural and Engineering Managers (L036c1, CL-LEAN-20261217-A265-r1.json): 10 rows, 4 missing, 6 partial, 0 covered; 11-9041.01 Biofuels/Biodiesel Technology and Product Development Managers (L222r2, CL-LEAN-20261214-A237-r1.json): 18 rows, 18 missing, 0 partial, 0 covered; 13-1082.00 Project Management Specialists (L066c2, CL-LEAN-20261217-A266-r1.json): 20 rows, 4 missing, 16 partial, 0 covered; 17-2199.03 Energy Engineers, Except Wind and Solar (L174c1, CL-LEAN-20261216-A248-r1.json): 21 rows, 19 missing, 2 partial, 0 covered. The closest are L241r4 (geothermal production managers), whose rows on budgets, schedules and permit applications are partial on the document or schedule and whose negotiating and supervising rows are missing, and L183c1 (brownfield site managers), whose permit-application and status-report rows are partial and whose coordinating, planning, evaluating and study rows are missing; this dossier follows both. The reverse check against the rest: L097c1 (wind energy operations managers) rates supervising (row 15822) and reviewing, negotiating or approving contracts (row 15814) partial on documents and records kept around the act, and L061c3 (construction managers) rates directing and coordinating rows partial on the schedule and contacts kept around them; this dossier does not follow those, under the rating rule as the brief now states it (supervising, negotiating, coordinating and planning are missing even where a record exists around them), as L241r4, L183c1 and L222r2 do not. The siblingCheck searches give every differing row with its reason.",
+    "keyflowosPin": "KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 13:55 UTC)",
+    "minorFindings": [
+     "Backlog in the r1 PASS review (payload not edited): 15825 (RFP) rests on the Gmail composer alone, the weakest of the seven partials; it matches L183c1 15843 and 11-3061 1033, not a hold (optional: say the partial is the writing and sending only).",
+     "Backlog: 15828 could mention that a milestone kept as a dated contact task is draggable (contact_task in the draggable set, calendar-utils.ts:202-208); the row does not claim otherwise.",
+     "Note: journey steps outside KEYFLOW are missing; a permit granted can be kept as an Asset Registry License entry (context, no change)."
+    ]
+   }
+  },
+  {
+   "id": "51-3022.00",
+   "title": "Meat, Poultry, and Fish Cutters and Trimmers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L257",
+   "authorBatch": "L257",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-51-3022.00-L257.json",
+    "sha256": "07e46e4011ea91d88d5ebd75d1dc3c3b4dedd4af0b8f63852435b29797016806",
+    "bytes": 64782,
+    "driveFileId": "1VijsvMcqTl1rKlizz2J-nYzYApPKB8ya",
+    "receiptFile": "LEAN-51-3022.00-L257-receipt.json",
+    "receiptSha256": "a92e09af0dc1359401eae4878ff3328f02af1c45c12c85fa10fffeef0974809b",
+    "receiptDriveFileId": "1Tclhk_JKvwER3vYW7KSWIRmvMjupIx4Z"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L257",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-51-3022.00-L257-reviewer-sonnet-L257.json",
+    "sha256": "4ed0485819cbf6c81c877a48279d9291f2dff9363d4406a4d9e74b1329551b61",
+    "branchPath": "reviews/LEAN/REVIEW-51-3022.00-L257-reviewer-sonnet-L257.json",
+    "driveFileId": "1L24TdBaPOWgA5MXLqfjWCaf0kHeWLwwB",
+    "receiptSha256": "8e504e97d80a5624f20c3197924fd47f939af8aa2ecc8ca5366250aebc68b170",
+    "receiptDriveFileId": "14Bo1mLjy28_wqTgDbZc3SUtrpD4Y2EHP",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD). Tier C (relevance.tier C, score 36.1, research/RP-DOSSIER-PURPOSE/relevance.csv:841), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:100, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Rated set: all 12 tasks (the 12 tasks of this occupation are task_statements.csv:15982-15993, 5 Core and 7 Supplemental, counted from the CSV by script). Gaps (from the dossier, by script): 0 covered; 0 partial; 12 missing. Reviewed in full by reviewer-sonnet-L257 and passed with two minors and one note (no status affected). All 12 rows missing: each is a hand act (cutting, trimming, weighing and tagging, fetching, inspecting) with only a stock or note record around it and no pricing, ordering or recording duty, so missing under the rating rule; the reviewer tested the reverse error row by row. Rated for a meat cutter or trimmer in a small Trinidad and Tobago butchery, meat shop, poultry depot or fish market by author judgement (scopeStatement; UNVERIFIED); no law, board or licence is named as fact. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 13:55 UTC). The payload declares authorSession author-L257 and batch 'L257', matching the brief. Not a supersession: 51-3022.00 was never lean-certified before.",
+    "counts": {
+     "rows": 12,
+     "covered": 0,
+     "partial": 0,
+     "missing": 12,
+     "dutyIds": {
+      "covered": [],
+      "partial": [],
+      "missing": [
+       "8795",
+       "8804",
+       "8799",
+       "8797",
+       "8803",
+       "8801",
+       "8807",
+       "8796",
+       "8798",
+       "8802",
+       "8800",
+       "8805"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Read before rating, by script from the certified payloads, with the status counts of each: 51-3021.00 Butchers and Meat Cutters (L209r2, CL-LEAN-20261214-A224-r1.json): 11 rows, 8 missing, 3 partial, 0 covered; 35-2021.00 Food Preparation Workers (L199c1, CL-LEAN-20261216-A256-r1.json): 31 rows, 27 missing, 4 partial, 0 covered; 43-5111.00 Weighers, Measurers, Checkers, and Samplers, Recordkeeping (L137c1, CL-LEAN-20261216-A258-r1.json): 13 rows, 9 missing, 4 partial, 0 covered; 35-2014.00 Cooks, Restaurant (L089c1, CL-LEAN-20261216-A256-r1.json): 12 rows, 0 missing, 12 partial, 0 covered; 35-2011.00 Cooks, Fast Food (L076c1, CL-LEAN-20261216-A256-r1.json): 12 rows, 0 missing, 12 partial, 0 covered. No other occupation in the O*NET minor group 51-3xxx is certified. The partial rows among them were read: L209r2 rows 8783 (pricing cuts), 8789 (ordering meat to keep stock up) and 8791 (recording meat received, issued and sold) name pricing, ordering or recording, which no task of this occupation names; the L089c1 and L076c1 cooks' rows are partial on order tickets, batch write-offs and reports kept around cooking, and L076c1 row 5061 is the one this dossier's sibling patterns reach (row 8803, with its reason); L137c1 row 11379 (preparing and attaching weight labels) is missing, the precedent for row 8804. The reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+    "keyflowosPin": "KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 13:55 UTC)",
+    "minorFindings": [
+     "Backlog in the r1 PASS review (payload not edited): ttNote names 'a food handler's permit' as an example while saying no permit is named (flagged unchecked, not a claim).",
+     "Backlog: siblingCheck for 8804 does not list the legacy certified partials 35-3023.01 L027 row 17593 and 35-2014.00 L089r2 row 2172 (pre-LC-D55c ratings; the rule governs, missing stands).",
+     "Note: no row found that a reachable page does in part; no hold."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L257",
+    "file": "LEAN-L257-followups.json",
+    "sourceFile": "followups.json (batch folder L257, r1; the only follow-up file of the batch)",
+    "sha256": "46065ac92bd3e3ad99cf6d05345f8ac8d06a819dc5247c5aa2532cca221d5a3f",
+    "driveFileId": "1jPM5cN9VZ4GsoZsedKqDo9xPDqaT0AsT",
+    "receiptSha256": "6ef3638ead6791dd53526942c76b240715428f45c49bfb282b238f66f15f5826",
+    "receiptDriveFileId": "1SAvFzfAiFTW7VbQm3jBOboJwIOeOAiQS",
+    "review": {
+     "files": [
+      "REVIEW-11-9199.10-L257-reviewer-sonnet-L257.json",
+      "REVIEW-51-3022.00-L257-reviewer-sonnet-L257.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in both PASS dossier reviews, each naming it as followupsPayload with this sha256; no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L257",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "46065ac92bd3e3ad99cf6d05345f8ac8d06a819dc5247c5aa2532cca221d5a3f"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: No new row: every gap of both dossiers is a physical act, an inspection, or a directing, negotiating, planning, evaluating, reviewing or advising act with no record of its own (rating rule), or is held by an existing draft or a planned return named on its row.",
+     "NO amendment: amendsDrafts []. No draft is amended; the drafts named on the rows are referenced as they stand: 51-3022.00: L046 FU-ATLAS-PRODUCTION-ORDER with its L209 amendment (rows 8795, 8799, 8797, 8803, 8801, 8796, 8798, 8802, 8800) and its L089 amendment (row 8807); L005 FU-ATLAS-PRICE-LABELS with its L137 and L209 amendments (row 8804) and its L027 amendment (row 8807); L004 FU-ATLAS-RECIPE-STOCK (row 8804); L003 FU-ATLAS-ROUTINE-CHECKLIST (row 8799). 11-9199.10: L002 FU-ATLAS-ENGAGEMENT-RECORD (row 15836) with its L061 amendment (row 15837); L012 FU-ATLAS-WORK-ASSIGNMENT (row 15836); L178 FU-ATLAS-OPERATING-BUDGET (...",
+     "Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L257: NO new row and NO amendment. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L257 (two new occupations), each certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261217-A284-r1.json; relevanceTier 'C' on each entry.",
+  "Both dossiers are relevance tier C as each file declares (LC-D60), in Claude's lane under LC-D58b (newDossiers.Claude.tierC). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+  "Pin: both dossiers name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at 13:55 UTC); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: both payloads and followups.json author-L257, batch 'L257', matching the brief. Reviewer reviewer-sonnet-L257 (claude-sonnet-5-5); recorder recorder-L257-L259 (this session). No session is two of these.",
+  "Counts (from each file, by script): 11-9199.10: 15 tasks; 0 covered, 7 partial (15834, 15835, 15830, 15828, 15837, 15833, 15825), 8 missing; 51-3022.00: 12 tasks; 0 covered, 0 partial, 12 missing.",
+  "Follow-ups: NO new draft row and NO amendment (followups.json r1). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; payloads not edited): 11-9199.10: Backlog in the r1 PASS review (payload not edited): 15825 (RFP) rests on the Gmail composer alone, the weakest of the seven partials; it matches L183c1 15843 and 11-3061 1033, not a hold (optional: say the partial is the writing and sending only). | Backlog: 15828 could mention that a milestone kept as a dated contact task is draggable (contact_task in the draggable set, calendar-utils.ts:202-208); the row does not claim otherwise. | Note: journey steps outside KEYFLOW are missing; a permit granted can be kept as an Asset Registry License entry (context, no change). || 51-3022.00: Backlog in the r1 PASS review (payload not edited): ttNote names 'a food handler's permit' as an example while saying no permit is named (flagged unchecked, not a claim). | Backlog: siblingCheck for 8804 does not list the legacy certified partials 35-3023.01 L027 row 17593 and 35-2014.00 L089r2 row 2172 (pre-LC-D55c ratings; the rule governs, missing stands). | Note: no row found that a reachable page does in part; no hold.",
+  "Inputs verified: every file was hashed in full before upload (two payloads, followups.json, two reviews), each matching the sha256 the reviews name. All five files were uploaded to Drive Claude/ (followups.json as LEAN-L257-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L257/receipts/DRIVE-IDS.json.",
+  "Lean total: 513 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A284-r1), 515 after: two net-new ids, none lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 513,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A284-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 515
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

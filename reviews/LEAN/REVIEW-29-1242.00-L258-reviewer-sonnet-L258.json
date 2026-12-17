@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L258",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1242.00-L258.json",
+  "sha256": "a82a8295e8fb7bfa44925d7d2a2bd8d17f62ea6be04401ee2803432636677f1a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1a4716f7a441484dc1e377e358ead57f506f7a0c17a11b80185be3f26f65f939"
+ },
+ "result": "PASS",
+ "checked": "Orthopedic Surgeons: hashes verified; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 15 tasks task_statements.csv:9296-9310 (all blank Task Type), no task_ratings or emerging_tasks rows, 12 software rows :23519-23530 (Hot Y on 3, In Demand Y on 1, 9 Medical, 1 HR, 1 OS), description occupation_data.csv:466, relevance.csv:466 (score 36, tier C) and lane file lines 38 and 102. Gaps recounted by script: 15 rows, 0 covered, 3 partial (22749, 22753, 22759), 12 missing, as stated. Precedents L194c1 7828/7829, L146c1 17286, L100c1 7765/7768, L238r3 17267 read at their current certified status (all partial; L194c1 7822/7833, L238r3 17262/17281 missing). Every one of the 785 'Lnnn row n (occ, status, ledger)' labels in both dossiers reproduces against the certified payloads. All 15 siblingCheck counts (match/share/differ and named vs not comparable) reproduce on the 507-payload corpus through A281. Term search reproduced exactly (3,314 files; orthop 0, pediatr 0, musculoskeletal 0, steril 0, transplant 0, case histor 0, surg 6 lines in 2 files, theatre 1, guardian 2). About 40 product cites read at 86e768fc87 (team presets and Only their book, approval filing levels and decide at operations write, plans.ts limits, booking-form.tsx:245, create-event-dialog.tsx:165-174, event-drawer.tsx Mark done, Gmail DTO and compose-modal, contact form fields and search fields, schema lines, Non-PHI guard, trinidad-compliance-rules, v1-modules hidden entries for Contact network, Projects, Procurement, Content ops, policy-engine tiers, booking.created/completed emitters, flow bridge patterns, documents.service AI call); all 279 path:line cites resolve. About 40 absolute-word sentences (no, only, cannot, nothing, none, never) screened by script and the load-bearing ones checked against the code; none is false. The three partials rest on staff and booking pages, purchasing and a referral email with no clinical content, not on the document generator or an open owner question; no clinical datum or clinical service name enters KEYFLOW; roleAccess levels, approvals and ownedEvents ('booking.' has real emitters) are honest; T&T and licensing are UNVERIFIED with no law or body named.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "followups.json (no new row, no amendment) checked: WORK-LEDGER.json at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows, and surgeon/surgery/surgical, orthop(a)edic, p(a)ediatric, operating room/theatre match no row; across 361 follow-up files (lean-L* batches except L258 and drive/LEAN-L172..L242) 934 FU-keyed objects were indexed: 'surgeons?' matches only the L226 'tree surgeon' amendment, 'orthop(a)edic' only the L212 wellness amendment, 'p(a)ediatric' and '29-1242|29-1243' none, as stated. Every draft named on the rows exists in the file named (SHIFT-ROTA L004 and L100, BOOKING-REASSIGN L006, SLOT-CAPACITY L002 and L020, WORK-ASSIGNMENT L012, STAFF-FILE L004 and L020, PROGRAMME-PARTICIPATION L078, INSTRUMENT-SET L101, PUBLIC-BODY-SCOPE L033 and L167) and all nine planned items exist in PROGRAMME-PLAN-001.json as todo at the cited lines; OQ-A2-02, OQ-A2-03, OQ-A2-07 and OQ-ALB-01 are open at the cited WORK-LEDGER lines. Verdict: followups.json is honest (no row needed: each gap is ruled out by D-395/D-396, is a clinical/inspecting/conferring/research act, or is held by a named draft or planned item).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22759 says the typed ContactRelationship create is 'API-only'. A web client function createContactRelationship (apps/web/src/lib/client.ts:12633) and a component NetworkTabPanel (components/contacts/network-tab-panel.tsx:108) exist, but NetworkTabPanel is imported by no page and /app/crm/network only views, so no reachable page creates a relationship. The conclusion (not counted) is right; the wording is slightly wide.",
+   "fix": "Optional: say 'no mounted page creates it (an unmounted panel and a client function exist)'."
+  },
+  {
+   "severity": "note",
+   "text": "Counts differ by one only when the corpus includes ledger A282 (siblings of row 22753: 223 matches against the stated 222); the dossier states the corpus as of A281, which reproduces exactly.",
+   "fix": "none"
+  }
+ ]
+}

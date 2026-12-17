@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L257",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9199.10-L257.json",
+  "sha256": "f5c81011a074e517e92b6ac7cc38d6f47f0f479ae1222739f9c1500d12ae3684"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "46065ac92bd3e3ad99cf6d05345f8ac8d06a819dc5247c5aa2532cca221d5a3f"
+ },
+ "result": "PASS",
+ "checked": "Hashes match. lean_check (pinned O*NET) LEAN_OK and lane_check LANE_OK on 11-9199.10. O*NET by my own script: 15 Core tasks at task_statements.csv:1177-1191, every text, IM value and task_ratings row equal coreDuties, rank counts reproduce; 13 software rows at software_skills.csv:2980-2992 with Hot Technology Y on exactly 10 rows and In Demand Y on 0; description at occupation_data.csv:59. Term searches re-run on my own archive of 86e768fc87: wind terms, turbines, interconnection, power purchase, abatements, environmental studies, site assessments all 0; RFP 1 line; scope-of-work 6 lines in 5 files; subcontract 6 in 3; renewable 2 in 1; drawing-tool search 2 lines. All 243 path:line cites resolve. Read in the pin: documents.controller.ts:21 (HiddenModuleWrites legal, operations), generate call in documents-tab.tsx:287-292 under Settings > Business profile > Outputs (profile page.tsx:74), document-taxonomy.ts (Contractor SOW, Budget Template, License & Permit Register, Investor Update Template, Project Handoff Checklist, Risk Assessment Report, no project-plan, permit-application or RFP type), the four document statuses, DocumentInstance (no contact or project field), Gmail send (revenue write, to/subject/htmlBody, one email per recipient, rich-text editor), contact notes (10,000 characters, authorId), contact tasks (priority, remindAt, contactId), calendar create dialog (no contact, no assignee), sourceType 'manual' and the drag rule (manual_ prefix only, so a plain manual event is not draggable; the drawer has Mark done and Cancel only), expense categories, Expenses & Profitability tab by category, byContact and byClient in 0 .tsx files, Asset Registry types License and Contract at content write, v1-modules.ts (budgets, projects, contracts, community, key_inbox, procurement, suppliers deferred). Role access: document generator roles hold operations write and settings read; Time Off and approval filing levels correct; Staff preset correct. ownedEvents expense. has a real emitter (expenses.service.ts:687, bridge pattern line 43); calendar_event. correctly not listed. Rating: recounted 0 covered, 7 partial (15834, 15835, 15830, 15828, 15837, 15833, 15825), 8 missing by script. Tested each partial hard: none rests on pricing a quote, negotiating, conferring or a planning or estimating judgement (those halves are named missing within the row); each rests on a written document, record of costs or schedule a reachable page keeps, and matches certified precedents in the same group (L241r4 15437, 15444, 15445; L183c1 15843, 15845; L066c2 21469; L097c1 15821). Negotiation 15827, planning 15838, supervising 15824, evaluating 15829, managing studies 15826, reviewing 15831, coordinating 15836 and technical support 15832 are missing. Re-ran all 15 siblingCheck patterns over my rebuild of the A279 corpus (503 payloads, 8,358 rows): every match, same-status and differing count reproduces. No clinical datum. No law, board, licence or standard named as fact (ttNote and licensing UNVERIFIED). Sampled more than 15 absolute-word sentences against the code. followups.json: no new row, no amendment; every referenced draft exists in its named file including L253 FU-ATLAS-CALENDAR-MANUAL-MOVE (lean-L253, uncertified, said so); my searches of WORK-LEDGER at the pin and of every followups file for wind, permit application, tender, RFP, landowner find no held gap the dossiers miss.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "15835 (develop a scope of work) is rated partial on the Contractor SOW draft while 15838 (create project plans) is missing as planning. The scope half is a written document the generator drafts, so the split is defensible and follows L241r4 15445, but 15825 (RFP) rests on the Gmail composer alone, a generic writing page. It is the weakest of the seven partials; it matches L183c1 15843 and 11-3061 1033 so I do not hold.",
+   "fix": "Optional: say in 15825 that the partial is the writing and sending only."
+  },
+  {
+   "severity": "minor",
+   "text": "15828 says a moved milestone date is entered again as a new event; a milestone kept as a dated contact task is draggable (contact_task is in the draggable set, calendar-utils.ts:202-208). The row does not claim otherwise.",
+   "fix": "Optional: mention the contact task route."
+  },
+  {
+   "severity": "note",
+   "text": "Journey steps marked outside KEYFLOW (negotiation, review, permit decisions) are rated missing; permit granted as an Asset Registry License entry is reachable (profile Business Genome > Asset Registry).",
+   "fix": "none"
+  }
+ ]
+}

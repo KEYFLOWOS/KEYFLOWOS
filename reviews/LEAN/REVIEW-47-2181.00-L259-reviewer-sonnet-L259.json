@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L259",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2181.00-L259.json",
+  "sha256": "3173112d246d2fd3d262499106b1f0dd12cadb75955d6a2e5ed9dd54eb9e4f4d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "431c7a2b1de2cbc5672031c3a8afb160e7748184335a23282704c0c0f9207f61"
+ },
+ "result": "PASS",
+ "checked": "Roofers 47-2181.00 only. Hashes match the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 25 tasks (20 Core, 5 Supplemental, task_statements.csv:14162-14186), each task text, type, IM value and both row numbers, 225 rating rows (124202-124426), 21 software rows (28981-29001) with example and category, Hot Technology 4 and In Demand 0, description row 740, and every importance rank. toolsNote groups recounted from the CSV: computer aided design 7 (28981-28985, 28987, 29001), analytical 4 (28988-28990, 28998), database 5 (28986, 28991, 28997, 28999, 29000), plus maintenance record, Excel and three office rows = 21. Product cites read with git show 86e768fc87 (origin/main at review, rev-parse equal); all 104 distinct path:line cites in both dossiers and followups.json resolve (0 missing, 0 out of range). Roofing term search re-run on a fresh archive of the pin: roof 3 lines in 3 files, roofing|roofers 2, shingles 0, scaffold 0, flashing 0, skylights 0, waterproof 0, asphalt|bitumen 0, vapour barriers 0, solar panels 0, all as stated; the three 'roof' lines and the Home Trades template (industry-templates.ts:174, substring match :296, Diagnostic & Call-Out Visit :176) read. Status recount: 25 rows, 0 covered, 0 partial, 25 missing, matches. Rating rule: all roofing acts are physical; inspection row 13574 and estimating row 20793 are missing as the brief requires (LC-D55c item j for 20793); the quote line records the price, not the take-off (QuoteItem fields read, schema.prisma:3592-3602); no booking, note, stock, expense or quote line is counted as coverage. Hidden modules (projects, procurement, key_inbox) deferred and not counted. Product facts checked at the cited lines: Booking.staffId optional but booking-form.tsx:245 requires staff; six BookingStatus values; Complete button for CONFIRMED (booking-detail-drawer.tsx:726-733); booking notes route at bookings write (controller :170-179); quote create/convert at revenue write; quote accepted in app (quotes-panel.tsx:716-735); stock adjust reason codes six with Manual note required (inventory-command-center.tsx:1966-1971; marketplace.controller.ts:531-542); Free plan warehouses 1 (plans.ts:360); Inventory under Sales hub at revenue (nav-config.ts:219-223). ownedEvents booking. and quote. have real emitters (bookings.service.ts:720, 1945; commerce.service.ts:2467, 3439) and bridge patterns (:32, :76); calendar_event.* correctly not claimed (not matched by /^calendar\\./). roleAccess honest: roofer has bookings write by the Staff preset, storefront/revenue/expenses read, and the dossier says the roofer neither prices nor files expense or PO requests; no document generator use. approvals: Quote Discount at revenue write with the over-20% tier, Expense/PO filing at expenses write and decision at operations write, none of nine types names changed work (checked), Time Off needs operations write. Compliance workbench six tabs and equipment register next PM/calibration read. No law, code, standard, licence, regulator or body named; licensing unknown/UNVERIFIED. Sibling check: all certified-row mentions match the payloads and every siblingCheck count reproduces exactly (see the 31-1133 review for method). Follow-ups: ROUTINE-CHECKLIST (L003, L170 and L184 amendments, inspections at construction stages), ESTIMATE-BUILDUP (L110, L138 take-off with roof slope), PERMIT-TO-WORK (L097 r2, work at height) and SERVICE-CONSUMPTION (L001) each exist in the file named; WORK-LEDGER has no row for roofers, roofing or shingles; no earlier followups*.json draft names this occupation.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "productGaps row 13575 cites L097 FU-ATLAS-PERMIT-TO-WORK as lean-L097/followups-r2.json and the amendments note lists rows 13575, 13591 and 13587; the draft exists in both followups.json and followups-r2.json of L097, so the cite is valid.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "No wrong O*NET fact, wrong status, missed core-duty gap, invented legal or licensing claim, ownedEvents prefix without an emitter, or false product claim found.",
+   "fix": "none"
+  }
+ ]
+}

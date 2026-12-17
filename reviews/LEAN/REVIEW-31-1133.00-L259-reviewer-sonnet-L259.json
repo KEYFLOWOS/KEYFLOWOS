@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L259",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-1133.00-L259.json",
+  "sha256": "17c873ba9bf588841f69d816e41ea6dd113e0a216253f6e7dc16cb9f6b26b735"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "431c7a2b1de2cbc5672031c3a8afb160e7748184335a23282704c0c0f9207f61"
+ },
+ "result": "PASS",
+ "checked": "Psychiatric Aides 31-1133.00 only. Hashes of both payloads and followups.json match the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 17 tasks (15 Core, 2 Supplemental, task_statements.csv:10117-10133), every task text, type, IM value and both row numbers, 153 rating rows (88076-88228), 8 software rows (24434-24441) with example and category, Hot Technology 6 and In Demand 0, description row 513, and every 'above N' importance rank. Product cites read with git show 86e768fc87 (origin/main at review, rev-parse equal); all 104 distinct path:line cites in both dossiers and followups.json resolve (0 missing, 0 out of range). Term-search counts re-run on a fresh archive of the pin (3,314 files): psychiatr 1, restrain 0, vital signs 0, eating habits 0, assigned areas 0, progress notes 1, admission 22 lines in 13 files all as stated. Status recount: 17 rows, 0 covered, 1 partial (18698), 16 missing, matches productGapsNote. Rating rule tested on 18698: the duty names answering telephone calls and maintaining facility information, so keeping what a call leaves behind is part of the duty; certified precedents of the same family by script (39-9041.00 row 6986, 31-2021.00 2021, 31-2022.00 4280, 31-9094.00 9427, 31-9095.00 2046 and others) are all partial, so the row is consistent; the clinical half is held out by D-395/D-396 (1), read at BUILD-MAP-001.md:1400-1401. All 16 missing rows are physical, clinical, in-person, organising or attending acts; no contact, note, event or stock record is counted as coverage; no clinical datum enters KEYFLOW and no event, service or record is named after one (OQ-ALB-01 read at WORK-LEDGER.json:9268). Hidden modules (events, projects, portal, key_inbox, key_voice returning V1.4) read in v1-modules.ts and none counted. Absolute-word sentences sampled and checked against code (20+): Staff preset none for settings/team/ai and connect none for every role (team/page.tsx:112-126), approval filing levels per type (approval-request.service.ts:15-25, 105-122), Time Off needs operations write, no item-line field on the approvals form (page.tsx:145-156), v1 calendar dialog sends no contact/staff/assignee (create-event-dialog.tsx:165-174), Non-PHI guard call sites (crm-timeline.service.ts:577, crm.service.ts:867, 1312; none on booking notes), document generator always calls callAi (documents.service.ts:233), T&T checklist line only when regulatedIndustry (trinidad-compliance-rules.ts:60-67), calendar_event.* not matched by /^calendar\\./ (flow bridge :91; connector :244, 260), six Compliance workbench tabs, Only their book scope (team/page.tsx:615), note max 10,000 characters (create-note.dto.ts:6), refund above 500 and discount above 20 tiers (policy-engine.ts:175-221). roleAccess honest (aide crm write only by explicit grant, revenue none, operations read, ai none; no role uses the document generator). approvals and null limits honest. ownedEvents [] is true (no claimed prefix). licensing unknown/UNVERIFIED with no law, board or standard named; no health data called regulated. Sibling check: all 172 'Lnnn row n (occ, status, ledger)' mentions across both dossiers match the certified payloads, and every siblingCheck count line (certified rows matching, same status, differing) reproduces exactly for all 33 entries (both dossiers) against the 507 payloads of state at A281 (8,433 rows). Precedent status counts in notes.precedentsUsed reproduce. Follow-ups: drafts named on rows (L033 PUBLIC-BODY-SCOPE with L167 point (d) and L243 amendment, L009 PHONE-MESSAGE, L194 NON-PHI-GUARD-REACH) each exist in the file named and say what the row says; WORK-LEDGER on 86e768fc87 (106 in_flight, 361 follow_ups, 171 owner_queue) has no row mentioning psychiatric aides, 31-1133 or telephone messages; no existing followups*.json draft names this occupation.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "scopeStatement says whether a private psychiatric facility is in v1's audience is not ruled and 'no row rests on it', while the one partial (18698) is a contact note or task for such a home. The partial rests on the Contact note and task features, which exist for every business and are ruled for healthcare businesses by D-395 (relevant notes allowed); the open OQ-A2-03 concerns only a length cap and the salon rule, so the partial does not depend on an unruled question.",
+   "fix": "Optional: say the partial rests on D-395, which allows relevant notes, and not on the audience question."
+  },
+  {
+   "severity": "note",
+   "text": "Contact tasks and booking notes are outside the Non-PHI guard; the row already states this and references L194 FU-ATLAS-NON-PHI-GUARD-REACH. Nothing to change.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "No wrong O*NET fact, wrong status, missed core-duty gap, invented legal or licensing claim, or false product claim found.",
+   "fix": "none"
+  }
+ ]
+}

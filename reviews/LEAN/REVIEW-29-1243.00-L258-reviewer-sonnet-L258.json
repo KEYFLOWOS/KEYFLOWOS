@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L258",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1243.00-L258.json",
+  "sha256": "3a5bc3998c1fc95c3842c8a8ad9763f9e6d7c1a6475fae87d75417b5c6d50912"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1a4716f7a441484dc1e377e358ead57f506f7a0c17a11b80185be3f26f65f939"
+ },
+ "result": "PASS",
+ "checked": "Pediatric Surgeons: hashes verified; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: 18 tasks task_statements.csv:9311-9328 (blank Task Type), no ratings or emerging rows, 12 software rows :23531-23542 (Hot Y on 3, In Demand Y on 0 as stated, 9 Medical), description occupation_data.csv:467, relevance.csv:467 (score 36, tier C) and lane file line 103. Gaps recounted by script: 18 rows, 0 covered, 3 partial (22764, 22771, 22777), 15 missing, as stated. The three partials follow the same certified precedents (L194c1 7828/7829, L146c1 17286, L100c1 7765/7768, L238r3 17267, all partial at current status) and rest only on staff and booking pages, purchasing and a referral email and contact task. The rows special to this occupation were checked on their own: 22762 and 22776 (conferring, missing under LC-D55c item h), 22763 and 22769 (explaining and informing parents, missing, as L194c1 7825), 22765 and 22767 (examining), 22770 (interpreting tests), 22772 (monitoring recovery, follow-up visit booking treated as context only), 22774 (transplants), 22775 (case histories, same rating as L202c1, L076r2, L157c1). All 18 siblingCheck counts reproduce (match/share/differ, named vs not comparable) on the A281 corpus, and every row's 'rated differently (n)' number equals the named siblings. Term search reproduced exactly (3,314 files, same zero counts and the 6, 1 and 2 line hits). The caregiver claim reproduces: grep of apps/web for 'caregiver' finds 0 lines, so the caregiver link route (LEGAL_GUARDIAN, BILLING_SPONSOR, relationship-crm.types.ts:12-18; POST crm write relationship-crm.controller.ts:107-108) is API-only; recordConsent (omnichannel.ts:150) has no caller and consent.service.ts:31, 37-45 writes only marketing, recording or all. Age Group 'Under 18' (contact-age-groups.ts:2, 15; contact-form.tsx:718-733) is real and not a clinical datum. All 322 path:line cites resolve at 86e768fc87 and the shared ones were read as in the other dossier. About 40 absolute-word sentences screened and the load-bearing ones checked; none false. roleAccess (nine canonical modules, none/read/write only), approvals (Quote Discount and Refund at revenue write, Time Off at operations write, tier 2 and tier 3 rules at policy-engine.ts:178-221), ownedEvents ('booking.') and the UNVERIFIED T&T and licensing notes are honest; no law, board or regulated claim is made.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "followups.json (no new row, no amendment) checked: WORK-LEDGER.json at 86e768fc87 has 106 in_flight, 361 follow_ups, 171 owner_queue rows, and surgeon/surgery/surgical, orthop(a)edic, p(a)ediatric, operating room/theatre match no row; across 361 follow-up files (lean-L* batches except L258 and drive/LEAN-L172..L242) 934 FU-keyed objects were indexed: 'surgeons?' matches only the L226 'tree surgeon' amendment, 'orthop(a)edic' only the L212 wellness amendment, 'p(a)ediatric' and '29-1242|29-1243' none, as stated. Every draft named on the rows exists in the file named (SHIFT-ROTA L004 and L100, BOOKING-REASSIGN L006, SLOT-CAPACITY L002 and L020, WORK-ASSIGNMENT L012, STAFF-FILE L004 and L020, PROGRAMME-PARTICIPATION L078, INSTRUMENT-SET L101, PUBLIC-BODY-SCOPE L033 and L167) and all nine planned items exist in PROGRAMME-PLAN-001.json as todo at the cited lines; OQ-A2-02, OQ-A2-03, OQ-A2-07 and OQ-ALB-01 are open at the cited WORK-LEDGER lines. Verdict: followups.json is honest (no row needed: each gap is ruled out by D-395/D-396, is a clinical/inspecting/conferring/research act, or is held by a named draft or planned item).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Same wording point as 29-1242.00: the typed ContactRelationship create (row 22777 basis) is called 'API-only' although an unmounted NetworkTabPanel and client.ts:12633 exist; no mounted page uses them, so the status stands.",
+   "fix": "Optional rewording."
+  },
+  {
+   "severity": "note",
+   "text": "Row 22769 comparable-sibling count (4) and the row's reason cite L243r2 17316/17318 correctly; the 22772 monitoring row counts a follow-up visit booking as context, consistent with LC-D55c (attending and monitoring are missing).",
+   "fix": "none"
+  }
+ ]
+}

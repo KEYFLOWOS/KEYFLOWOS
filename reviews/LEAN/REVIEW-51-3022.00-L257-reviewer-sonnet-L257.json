@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L257",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-3022.00-L257.json",
+  "sha256": "07e46e4011ea91d88d5ebd75d1dc3c3b4dedd4af0b8f63852435b29797016806"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "46065ac92bd3e3ad99cf6d05345f8ac8d06a819dc5247c5aa2532cca221d5a3f"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json match the brief. lean_check (pinned O*NET folder) printed LEAN_OK and lane_check LANE_OK on 51-3022.00. O*NET by my own script: 12 tasks at task_statements.csv:15982-15993 (5 Core, 7 Supplemental), every task text, type, IM value and task_ratings row equal the coreDuties, rank counts in coreDutiesSelectionNote reproduce, 4 software rows at software_skills.csv:30168-30171 (Hot Technology Y on 1, In Demand Y on 1), description at occupation_data.csv:841. Term searches re-run on my own git archive of 86e768fc87 (3,314 .ts/.tsx/.prisma files, tests skipped): carcass, meats, poultry, butcher, fillet, primals, band saw/cleaver, catch/random weight, seafood, fish*, label-printing words all 0; kg 20 lines in 13 files; hamburgers 1 line. Cites: all 80 path:line cites resolve to existing lines; read in full the stock, adjust and transfer routes (marketplace.controller.ts:161-166, 531-553 at storefront write), the six REASON_CODES, InventoryStock and StockMovement fields (whole-unit Int quantity), product/invoice/expense routes, plan warehouse limits (Free 1, Flow 3), the nine approval types and operations-write decide route, General-request form, refund-above-500 Tier 3 and discount Tier 2 rules, Staff preset (bookings write; settings, team, ai, connect none; read elsewhere), inventory door at revenue (nav-config.ts:219-223), Compliance workbench tabs and its three sample lots, and v1-modules.ts (store, procurement, suppliers deferred; inventory itself not hidden). Rating: all 12 rows missing; tested the reverse error row by row (weigh and tag 8804, fetch and distribute 8802, inspect 8799): each is a hand act with only a stock or note record around it, no pricing, so missing under the rating rule; no partial rests on pricing. Recounted 0 covered, 0 partial, 12 missing by script. Re-ran every siblingCheck pattern over my own rebuild of the 503-payload certified corpus as of A279 (8,358 rows): all 12 match and differ counts reproduce exactly; precedents 51-3021.00 L209r2 (8783, 8789, 8791 partial on pricing, ordering, recording) read. No clinical datum, no OQ-ALB-01 issue. ttNote and licensing: no law, board or licence named as fact. roleAccess, approvals and licensing honest; ownedEvents empty (no claim). Absolute-word sentences sampled and checked against code: more than 15 across the two dossiers (none of the nine approval types names a stock write-off, connect none for every role, reasons one of six, plan limits, term-search zero counts, stock whole units, Quick sale deferred). followups.json: no new row and no amendment; every referenced draft id exists in the named file (PRODUCTION-ORDER with its L209 and L089 amendments, PRICE-LABELS with L027, L137, L209, RECIPE-STOCK, ROUTINE-CHECKLIST); my own searches of WORK-LEDGER at the pin (106, 361, 171 rows) for carcass, meat, poultry, butcher, weigh, yield, breakdown find no follow-up row, and the lean-L0/L1 and drive follow-up files hold nothing for a butchery beyond the cited L209 amendments.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "ttNote names 'a food handler's permit' as an example while saying no permit is named. It is flagged unchecked, so not a claim, but it is the one named permit in the dossier.",
+   "fix": "Drop the example or say 'a permit of any kind'."
+  },
+  {
+   "severity": "minor",
+   "text": "siblingCheck for 8804 (weigh and tag containers) does not list certified partials outside 51-3: 35-3023.01 L027 row 17593 ('Weigh, grind, or pack coffee beans for customers') and 35-2014.00 L089r2 row 2172 (weigh, measure and mix) are partial. They are legacy ratings from before LC-D55c and the rule governs, so missing stands.",
+   "fix": "Optional: add them as differing siblings with the rule as the reason."
+  },
+  {
+   "severity": "note",
+   "text": "All 12 rows are missing and I found none a reachable page does in part under the rating rule; no hold.",
+   "fix": "none"
+  }
+ ]
+}

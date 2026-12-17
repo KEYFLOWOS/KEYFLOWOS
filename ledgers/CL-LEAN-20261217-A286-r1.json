@@ -1,0 +1,236 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261217-A286-r1",
+ "ledgerSequence": "A286",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L257-L259",
+ "timestampUtc": "2026-12-17T14:41:22Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L258",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "29-1242.00",
+  "29-1243.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "29-1242.00",
+   "title": "Orthopedic Surgeons, Except Pediatric",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L258",
+   "authorBatch": "L258",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-29-1242.00-L258.json",
+    "sha256": "a82a8295e8fb7bfa44925d7d2a2bd8d17f62ea6be04401ee2803432636677f1a",
+    "bytes": 486843,
+    "driveFileId": "1Ra64Q5N-JlDDrMPWRGX4NDPfrTgoKIqE",
+    "receiptFile": "LEAN-29-1242.00-L258-receipt.json",
+    "receiptSha256": "818e0a4a5e62cd7c17dbb2525235836deaa53b20a226276b22161e8d866341bf",
+    "receiptDriveFileId": "18xsLeh89zDBEykfRJMA6BP15P0qtF703"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L258",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-29-1242.00-L258-reviewer-sonnet-L258.json",
+    "sha256": "a543243f806218055810a07cfe1f8736b7befc2f7a9c992edb9524d7785f3aee",
+    "branchPath": "reviews/LEAN/REVIEW-29-1242.00-L258-reviewer-sonnet-L258.json",
+    "driveFileId": "1-wR54aH00tRXB671jwLcKjM7NPKDzJG0",
+    "receiptSha256": "8e46b0558992a85045c01aa490532dd519760349c646b2a4b15a7dfcab06dd0b",
+    "receiptDriveFileId": "1103hGyBjO_hhqG1P1WYq6KQnKDHCNaBW",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD). Tier C (relevance.tier C, score 36, research/RP-DOSSIER-PURPOSE/relevance.csv:466), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:102, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Rated set: all 15 tasks (the 15 tasks of this occupation are task_statements.csv:9296-9310, counted from the CSV by script, every one with a blank Task Type (Analyst source, 11/2020)). Gaps (from the dossier, by script): 0 covered; 3 partial (22749, 22753, 22759); 12 missing. Reviewed in full by reviewer-sonnet-L258 and passed with one minor and two notes (no status affected). O*NET records no Task Type and no task_ratings row for this occupation (NO_RATINGS), so all 15 tasks are kept in file order. The three partials rest on staff and booking pages, purchasing and a referral email with no clinical content, following certified L194c1, L146c1, L100c1 and L238r3 rows; clinical, examining, conferring and research acts are missing under the rating rule and by ruling where their record is clinical (D-395, D-396 (1)); no clinical datum enters KEYFLOW (OQ-ALB-01). Rated for an orthopaedic surgeon owning a small Trinidad and Tobago private practice by author judgement (scopeStatement; UNVERIFIED); T&T and licensing UNVERIFIED, no law or body named. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 14:02 UTC). The payload declares authorSession author-L258 and batch 'L258', matching the brief. Not a supersession: 29-1242.00 was never lean-certified before.",
+    "counts": {
+     "rows": 15,
+     "covered": 0,
+     "partial": 3,
+     "missing": 12,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "22749",
+       "22753",
+       "22759"
+      ],
+      "missing": [
+       "22745",
+       "22746",
+       "22747",
+       "22748",
+       "22750",
+       "22751",
+       "22752",
+       "22754",
+       "22755",
+       "22756",
+       "22757",
+       "22758"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Read before rating, by script from the certified payloads, with the status counts of each: 29-1221.00 Pediatricians, General (L194c1, CL-LEAN-20261216-A254-r1.json): 17 rows, 15 missing, 2 partial, 0 covered; 29-1229.03 Urologists (L146c1, CL-LEAN-20261216-A254-r1.json): 14 rows, 12 missing, 2 partial, 0 covered; 29-1217.00 Neurologists (L157c1, CL-LEAN-20261216-A254-r1.json): 22 rows, 19 missing, 3 partial, 0 covered; 29-1229.01 Allergists and Immunologists (L157c1, CL-LEAN-20261216-A254-r1.json): 14 rows, 13 missing, 1 partial, 0 covered; 29-1229.04 Physical Medicine and Rehabilitation Physicians (L171c1, CL-LEAN-20261216-A254-r1.json): 15 rows, 13 missing, 2 partial, 0 covered; 29-1229.06 Sports Medicine Physicians (L238r3, CL-LEAN-20261216-A262-r1.json): 27 rows, 25 missing, 2 partial, 0 covered; 29-1241.00 Ophthalmologists, Except Pediatric (L147c1, CL-LEAN-20261216-A254-r1.json): 16 rows, 14 missing, 2 partial, 0 covered; 29-1211.00 Anesthesiologists (L100c1, CL-LEAN-20261216-A252-r1.json): 12 rows, 4 missing, 8 partial, 0 covered; 29-1022.00 Oral and Maxillofacial Surgeons (L149c1, CL-LEAN-20261216-A251-r1.json): 12 rows, 12 missing, 0 partial, 0 covered; 29-1218.00 Obstetricians and Gynecologists (L118c1, CL-LEAN-20261216-A254-r1.json): 14 rows, 11 missing, 3 partial, 0 covered; 29-1216.00 General Internal Medicine Physicians (L102c1, CL-LEAN-20261216-A254-r1.json): 16 rows, 4 missing, 12 partial, 0 covered; 29-1215.00 Family Medicine Physicians (L075c1, CL-LEAN-20261216-A252-r1.json): 12 rows, 3 missing, 9 partial, 0 covered. Every row here was rated against them and against every certified row its sibling pattern finds (siblingCheck). The physician precedents the brief names were read row by row: L157c1 (29-1217.00 and 29-1229.01) and L171c1 (29-1229.04) rate coordinating care and referring partial and every clinical act missing; L146c1 (29-1229.03) rates directing the practice's staff and referring partial and operating missing; the certified L194c1 (29-1221.00) is the closest frame for the paediatric practice, with directing staff and referring partial and operating, consulting, explaining and monitoring missing; and the certified L100c1 (29-1211.00) rows 7765 and 7768 rate managing a specialist service and scheduling a surgical suite partial, the precedent for the managing rows here, which rest on scheduling and purchasing only, not on the document generator or on pricing a quote. The reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+    "keyflowosPin": "KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 14:02 UTC)",
+    "minorFindings": [
+     "Backlog in the r1 PASS review (payload not edited): row 22759 calls the typed ContactRelationship create 'API-only'; an unmounted NetworkTabPanel and client.ts:12633 exist but no mounted page creates a relationship, so the status stands (optional rewording).",
+     "Note: sibling counts differ by one only when the corpus includes A282 (row 22753: 223 against 222); the dossier states its corpus as of A281, which reproduces exactly.",
+     "Note: followups.json verified honest (no row needed)."
+    ]
+   }
+  },
+  {
+   "id": "29-1243.00",
+   "title": "Pediatric Surgeons",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L258",
+   "authorBatch": "L258",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-29-1243.00-L258.json",
+    "sha256": "3a5bc3998c1fc95c3842c8a8ad9763f9e6d7c1a6475fae87d75417b5c6d50912",
+    "bytes": 535030,
+    "driveFileId": "1zBIbfEy1gMPnTmc71gu77gGybn2GjSZs",
+    "receiptFile": "LEAN-29-1243.00-L258-receipt.json",
+    "receiptSha256": "f91af340103e981329c75050ca568feed001290684ff323f428d683a7fedfcc7",
+    "receiptDriveFileId": "1nWibtLHnpnk0OuFkvMJFWMz-s-Wx2wVD"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L258",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-29-1243.00-L258-reviewer-sonnet-L258.json",
+    "sha256": "3a18b276c56e4825fba0183d8e3398ea926efcf48d92af0cb68e872caeb45d00",
+    "branchPath": "reviews/LEAN/REVIEW-29-1243.00-L258-reviewer-sonnet-L258.json",
+    "driveFileId": "1izYwjVnlLD6CMHmodAmV8ECqVuRCVHSq",
+    "receiptSha256": "505aeecf33573242afaed61f1d5269561dbed04511dafe9f18cf2bd532757a7e",
+    "receiptDriveFileId": "1EC8Edv3Q-jpjwZUnItqzfNH2LZLrIvll",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD). Tier C (relevance.tier C, score 36, research/RP-DOSSIER-PURPOSE/relevance.csv:467), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:103, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Rated set: all 18 tasks (the 18 tasks of this occupation are task_statements.csv:9311-9328, counted from the CSV by script, every one with a blank Task Type (Analyst source, 11/2020)). Gaps (from the dossier, by script): 0 covered; 3 partial (22764, 22771, 22777); 15 missing. Reviewed in full by reviewer-sonnet-L258 and passed with one minor and two notes (no status affected). O*NET records no Task Type and no task_ratings row (NO_RATINGS), so all 18 tasks are kept in file order. The three partials follow the same certified precedents as 29-1242.00 (L194c1 7828/7829, L146c1 17286, L100c1 7765/7768, L238r3 17267) and rest only on staff and booking pages, purchasing and a referral email and contact task; conferring, explaining to parents, examining, interpreting tests, monitoring recovery, transplants and case histories are missing; the caregiver link route is API-only and the Age Group 'Under 18' field is not a clinical datum. Rated for a paediatric surgeon owning a small Trinidad and Tobago private practice by author judgement (scopeStatement; UNVERIFIED); no law, board or regulated claim is made. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 14:02 UTC). The payload declares authorSession author-L258 and batch 'L258', matching the brief. Not a supersession: 29-1243.00 was never lean-certified before.",
+    "counts": {
+     "rows": 18,
+     "covered": 0,
+     "partial": 3,
+     "missing": 15,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "22764",
+       "22771",
+       "22777"
+      ],
+      "missing": [
+       "22760",
+       "22761",
+       "22762",
+       "22763",
+       "22765",
+       "22766",
+       "22767",
+       "22768",
+       "22769",
+       "22770",
+       "22772",
+       "22773",
+       "22774",
+       "22775",
+       "22776"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Read before rating, by script from the certified payloads, with the status counts of each: 29-1221.00 Pediatricians, General (L194c1, CL-LEAN-20261216-A254-r1.json): 17 rows, 15 missing, 2 partial, 0 covered; 29-1229.03 Urologists (L146c1, CL-LEAN-20261216-A254-r1.json): 14 rows, 12 missing, 2 partial, 0 covered; 29-1217.00 Neurologists (L157c1, CL-LEAN-20261216-A254-r1.json): 22 rows, 19 missing, 3 partial, 0 covered; 29-1229.01 Allergists and Immunologists (L157c1, CL-LEAN-20261216-A254-r1.json): 14 rows, 13 missing, 1 partial, 0 covered; 29-1229.04 Physical Medicine and Rehabilitation Physicians (L171c1, CL-LEAN-20261216-A254-r1.json): 15 rows, 13 missing, 2 partial, 0 covered; 29-1229.06 Sports Medicine Physicians (L238r3, CL-LEAN-20261216-A262-r1.json): 27 rows, 25 missing, 2 partial, 0 covered; 29-1241.00 Ophthalmologists, Except Pediatric (L147c1, CL-LEAN-20261216-A254-r1.json): 16 rows, 14 missing, 2 partial, 0 covered; 29-1211.00 Anesthesiologists (L100c1, CL-LEAN-20261216-A252-r1.json): 12 rows, 4 missing, 8 partial, 0 covered; 29-1022.00 Oral and Maxillofacial Surgeons (L149c1, CL-LEAN-20261216-A251-r1.json): 12 rows, 12 missing, 0 partial, 0 covered; 29-1218.00 Obstetricians and Gynecologists (L118c1, CL-LEAN-20261216-A254-r1.json): 14 rows, 11 missing, 3 partial, 0 covered; 29-1216.00 General Internal Medicine Physicians (L102c1, CL-LEAN-20261216-A254-r1.json): 16 rows, 4 missing, 12 partial, 0 covered; 29-1215.00 Family Medicine Physicians (L075c1, CL-LEAN-20261216-A252-r1.json): 12 rows, 3 missing, 9 partial, 0 covered. Every row here was rated against them and against every certified row its sibling pattern finds (siblingCheck). The physician precedents the brief names were read row by row: L157c1 (29-1217.00 and 29-1229.01) and L171c1 (29-1229.04) rate coordinating care and referring partial and every clinical act missing; L146c1 (29-1229.03) rates directing the practice's staff and referring partial and operating missing; the certified L194c1 (29-1221.00) is the closest frame for the paediatric practice, with directing staff and referring partial and operating, consulting, explaining and monitoring missing; and the certified L100c1 (29-1211.00) rows 7765 and 7768 rate managing a specialist service and scheduling a surgical suite partial, the precedent for the managing rows here, which rest on scheduling and purchasing only, not on the document generator or on pricing a quote. The reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+    "keyflowosPin": "KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 14:02 UTC)",
+    "minorFindings": [
+     "Backlog in the r1 PASS review (payload not edited): the same 'API-only' ContactRelationship wording as 29-1242.00 (row 22777 basis); status stands.",
+     "Note: row 22769 comparable-sibling count (4) and its L243r2 17316/17318 cites correct; 22772 counts a follow-up visit booking as context only, consistent with LC-D55c.",
+     "Note: followups.json verified honest (no row needed)."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L258",
+    "file": "LEAN-L258-followups.json",
+    "sourceFile": "followups.json (batch folder L258, r1; the only follow-up file of the batch)",
+    "sha256": "1a4716f7a441484dc1e377e358ead57f506f7a0c17a11b80185be3f26f65f939",
+    "driveFileId": "1HAKJf6UCT3qBCMXQlqwXIKs-Q5aHeCCF",
+    "receiptSha256": "04d7b9457d6fd9c26359698e7b85a86cd6add697d4b34334006c52e8f2c3b5ea",
+    "receiptDriveFileId": "1z1nlv9Ll2H_NXRC2cspfW3vC0dKrFzm9",
+    "review": {
+     "files": [
+      "REVIEW-29-1242.00-L258-reviewer-sonnet-L258.json",
+      "REVIEW-29-1243.00-L258-reviewer-sonnet-L258.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in both PASS dossier reviews, each naming it as followupsPayload with this sha256; no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L258",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "1a4716f7a441484dc1e377e358ead57f506f7a0c17a11b80185be3f26f65f939"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: No new row: every gap of both dossiers is restricted by ruling (D-395, D-396 (1)), a clinical, inspecting, conferring or research act with no record of its own (rating rule), or is held by an existing draft or planned item named on its row.",
+     "NO amendment: amendsDrafts []. No draft is amended; the drafts and planned items named on the rows are referenced as they stand: L004 FU-ATLAS-SHIFT-ROTA with its L100 amendment, L006 FU-ATLAS-BOOKING-REASSIGN, L002 FU-ATLAS-SLOT-CAPACITY with its L020 amendment, L012 FU-ATLAS-WORK-ASSIGNMENT and L004 FU-ATLAS-STAFF-FILE with its L020 credential amendment (rows 22749 and 22764, and for the outside-facility sessions and the second worker rows 22753 and 22771); L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) (rows 22759 and 22777); L101 FU-ATLAS-INSTRUMENT-SET (rows 22750 and 22766); L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L1...",
+     "Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L258: NO new row and NO amendment. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L258 (two new occupations), each certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261217-A284-r1.json; relevanceTier 'C' on each entry.",
+  "Both dossiers are relevance tier C as each file declares (LC-D60), in Claude's lane under LC-D58b (newDossiers.Claude.tierC). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+  "Pin: both dossiers name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 14:02 UTC); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: both payloads and followups.json author-L258, batch 'L258', matching the brief. Reviewer reviewer-sonnet-L258 (claude-sonnet-5-5); recorder recorder-L257-L259 (this session). No session is two of these.",
+  "Counts (from each file, by script): 29-1242.00: 15 tasks; 0 covered, 3 partial (22749, 22753, 22759), 12 missing; 29-1243.00: 18 tasks; 0 covered, 3 partial (22764, 22771, 22777), 15 missing.",
+  "Follow-ups: NO new draft row and NO amendment (followups.json r1). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; payloads not edited): 29-1242.00: Backlog in the r1 PASS review (payload not edited): row 22759 calls the typed ContactRelationship create 'API-only'; an unmounted NetworkTabPanel and client.ts:12633 exist but no mounted page creates a relationship, so the status stands (optional rewording). | Note: sibling counts differ by one only when the corpus includes A282 (row 22753: 223 against 222); the dossier states its corpus as of A281, which reproduces exactly. | Note: followups.json verified honest (no row needed). || 29-1243.00: Backlog in the r1 PASS review (payload not edited): the same 'API-only' ContactRelationship wording as 29-1242.00 (row 22777 basis); status stands. | Note: row 22769 comparable-sibling count (4) and its L243r2 17316/17318 cites correct; 22772 counts a follow-up visit booking as context only, consistent with LC-D55c. | Note: followups.json verified honest (no row needed).",
+  "Inputs verified: every file was hashed in full before upload (two payloads, followups.json, two reviews), each matching the sha256 the reviews name. All five files were uploaded to Drive Claude/ (followups.json as LEAN-L258-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L258/receipts/DRIVE-IDS.json.",
+  "Lean total: 515 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A285-r1), 517 after: two net-new ids, none lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 515,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A285-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 517
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}
