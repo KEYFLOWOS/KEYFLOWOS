@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9021.00-L061c5.json",
+  "sha256": "3a8bfcb0e4418745db2e625f85ba23edc7a7200a950cfdb52fa2dc683faaf228"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9021.00-L061c4.json",
+  "sha256": "908e153892adfe52c054b9c1b52760fcd9047fa56f15a98e298038b36398d9c5"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script (review/scripts/rv.py): original sha256 equals chunk_E01.json and revision.ofSha256; leaf-by-leaf walk outside revision, every difference listed in revision.changes with exact old and new, replay over the certified payload in current3 gives the new file exactly, revision.prior equals the certified payload's own revision, batch/authorSession/schema/occupationId/key order unchanged, reason names LC-D63 item (4) and LC-D64, each rule 'LC-D63 item (4) n' (or item (3) x (sweep)); productGaps status diff equals the chunk rows exactly; count sentences and id lists reproduced by script; sweep regexes (not who, who approved, approver, remind, expir, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, /book, booking page, clinical text, Non-PHI, stock location) run over every string outside revision/timing and every hit read; cross-references to the other rows changed in this chunk searched; cites at d37089a71f read with git show; lean_check LEAN_OK, lane_check LANE_OK. This payload: Row 20340 (Direct and supervise) partial to missing, rating right. scopeStatement recounted to 17 partial and 5 missing (script). Sweep change on row 15 (item 3 c): checked at d37089a71f, business-assets.service.ts:71-80 emits asset.expiring_soon, asset-registry-panel.tsx shows 'Upcoming expirations' (risks), summarizeForGenome lines 153-166, temporal-flow hidden at v1-modules.ts:850-857; 'so no reminder is sent' true."
+}

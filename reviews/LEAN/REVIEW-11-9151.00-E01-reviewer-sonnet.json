@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9151.00-L078c3.json",
+  "sha256": "31e6cb7fd75fc0634442dc1b348529dc91a06c23c0d90b8fedfea6581da709c0"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9151.00-L078c2.json",
+  "sha256": "12527d47903cfcc0d012736e0e185f1f7c9830ad9138d2969aab1ad9458a7911"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script (review/scripts/rv.py): original sha256 equals chunk_E01.json and revision.ofSha256; leaf-by-leaf walk outside revision, every difference listed in revision.changes with exact old and new, replay over the certified payload in current3 gives the new file exactly, revision.prior equals the certified payload's own revision, batch/authorSession/schema/occupationId/key order unchanged, reason names LC-D63 item (4) and LC-D64, each rule 'LC-D63 item (4) n' (or item (3) x (sweep)); productGaps status diff equals the chunk rows exactly; count sentences and id lists reproduced by script; sweep regexes (not who, who approved, approver, remind, expir, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, /book, booking page, clinical text, Non-PHI, stock location) run over every string outside revision/timing and every hit read; cross-references to the other rows changed in this chunk searched; cites at d37089a71f read with git show; lean_check LEAN_OK, lane_check LANE_OK. This payload: Row 1 (1129, Direct activities of professional and technical staff and volunteers) partial to missing: no coordinating, scheduling or assigning named. No count sentence in the payload (searched). Product text keeps what is held around the act."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3051.00-L244c1.json",
+  "sha256": "7789f230160c1b3f1d5116e085780cacfbac25b6c8c4b6af4c37468101f1a78d"
+ },
+ "originalPayload": {
+  "file": "LEAN-19-3051.00-L244r2.json",
+  "sha256": "6fe535ab0392b7aa8361567e94eb57dd9753411fa8b5b2c7a25f9e0e0f4921f2"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script (review/scripts/rv.py): original sha256 equals chunk_E01.json and revision.ofSha256; leaf-by-leaf walk outside revision, every difference listed in revision.changes with exact old and new, replay over the certified payload in current3 gives the new file exactly, revision.prior equals the certified payload's own revision, batch/authorSession/schema/occupationId/key order unchanged, reason names LC-D63 item (4) and LC-D64, each rule 'LC-D63 item (4) n' (or item (3) x (sweep)); productGaps status diff equals the chunk rows exactly; count sentences and id lists reproduced by script; sweep regexes (not who, who approved, approver, remind, expir, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, /book, booking page, clinical text, Non-PHI, stock location) run over every string outside revision/timing and every hit read; cross-references to the other rows changed in this chunk searched; cites at d37089a71f read with git show; lean_check LEAN_OK, lane_check LANE_OK. This payload: Row 13 (233, Supervise or coordinate) correctly stays partial; productGaps.13 and productGapsNote restated on LC-D64(1); plans.ts:343, 397 read and true at d37089a71f. Counts 6 partial, 19 missing (ids matched). Fix: drop or restate 'L112c2 row 20480' in the two 'why' strings. RECHECK of fixed file: rv.py replay/diff clean (no extra diffs, prior equal); the 'L112c2 row 20480' citation no longer appears anywhere outside revision; siblingCheck why strings restated on LC-D64(1) and true; lean_check LEAN_OK, lane_check LANE_OK."
+}

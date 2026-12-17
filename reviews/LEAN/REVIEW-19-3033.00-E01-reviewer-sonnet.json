@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3033.00-L234c1.json",
+  "sha256": "714a7a4bdb67b62e8d693c81d2bee46274f6791685dc62701bb11e9d1c7c8d13"
+ },
+ "originalPayload": {
+  "file": "LEAN-19-3033.00-L234r2.json",
+  "sha256": "85499abf49bec7d462f7902a88536b5a2553d3deb0833494d11d61e43b6b2f2c"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Arguable row applied; the task's listed items are all clinical, so partial rests on the non-clinical part only, which the row says."
+ ],
+ "checked": "Own script (review/scripts/rv.py): original sha256 equals chunk_E01.json and revision.ofSha256; leaf-by-leaf walk outside revision, every difference listed in revision.changes with exact old and new, replay over the certified payload in current3 gives the new file exactly, revision.prior equals the certified payload's own revision, batch/authorSession/schema/occupationId/key order unchanged, reason names LC-D63 item (4) and LC-D64, each rule 'LC-D63 item (4) n' (or item (3) x (sweep)); productGaps status diff equals the chunk rows exactly; count sentences and id lists reproduced by script; sweep regexes (not who, who approved, approver, remind, expir, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, /book, booking page, clinical text, Non-PHI, stock location) run over every string outside revision/timing and every hit read; cross-references to the other rows changed in this chunk searched; cites at d37089a71f read with git show; lean_check LEAN_OK, lane_check LANE_OK. This payload: Row 1 (22165) missing to partial under LC-D64(3): contact at crm write with service-detail notes (crm.controller.ts:600-606, 1042-1045; notes page.tsx:64-70, true), clinical items stay not held. productGapsNote 4 partial incl. 22165, 26 missing (ids matched); siblingCheck 1 recount '56 missing, 24 partial' reproduced by script. Row 17 (22185) stays partial; row 18485 citation replaced by LC-D64(1); plans.ts:342, 394 are the dossier's own pin (2bf4c6af74) lines, read and true there."
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9161.00-L236c2.json",
+  "sha256": "f1979e9c9cf1ca97d8c75fd91c265cc944dff3f9fd49734d937eb46225fb10d7"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9161.00-L236c1.json",
+  "sha256": "937260e4a82f3f370276469d0b961d0512f2c9d6a2d5f4ed68e75bae235527a8"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Rated partial though the task also names presentations (missing); applying LC-D64(2) on the materials half is reasonable."
+ ],
+ "checked": "Own script (review/scripts/rv.py): original sha256 equals chunk_E01.json and revision.ofSha256; leaf-by-leaf walk outside revision, every difference listed in revision.changes with exact old and new, replay over the certified payload in current3 gives the new file exactly, revision.prior equals the certified payload's own revision, batch/authorSession/schema/occupationId/key order unchanged, reason names LC-D63 item (4) and LC-D64, each rule 'LC-D63 item (4) n' (or item (3) x (sweep)); productGaps status diff equals the chunk rows exactly; count sentences and id lists reproduced by script; sweep regexes (not who, who approved, approver, remind, expir, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, /book, booking page, clinical text, Non-PHI, stock location) run over every string outside revision/timing and every hit read; cross-references to the other rows changed in this chunk searched; cites at d37089a71f read with git show; lean_check LEAN_OK, lane_check LANE_OK. This payload: Row 16 (7267) missing to partial: materials half is written text the generator drafts and keeps (FAQ Document taxonomy:221, generate route documents.controller.ts:72-73, operations write, director holds it per roleAccess); presentations half stays missing and is said so. productGapsNote now 6 partial incl. 7267, 17 missing (ids matched). siblingCheck 16 thisStatus, rule and count updated; the recount '453 missing, 205 partial over 523 other payloads' reproduced by my own script (review/scripts/sib.py)."
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1011.00-L194c2.json",
+  "sha256": "fa79ae0d99e93d82df66713d3c578143f7404cb4176f7487e42d749ed0052c55"
+ },
+ "originalPayload": {
+  "file": "LEAN-21-1011.00-L194c1.json",
+  "sha256": "a9e81390cb4d41b2ec14cc2e15571d59d97acefc9a2180eba6711bd19591ea15"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Arguable row 5584 applied; the author's concern is kept as a stated risk. Journey step 5 still says the owner hands sessions to counsellors through bookings, a description not a rating."
+ ],
+ "checked": "Own script (review/scripts/rv.py): original sha256 equals chunk_E01.json and revision.ofSha256; leaf-by-leaf walk outside revision, every difference listed in revision.changes with exact old and new, replay over the certified payload in current3 gives the new file exactly, revision.prior equals the certified payload's own revision, batch/authorSession/schema/occupationId/key order unchanged, reason names LC-D63 item (4) and LC-D64, each rule 'LC-D63 item (4) n' (or item (3) x (sweep)); productGaps status diff equals the chunk rows exactly; count sentences and id lists reproduced by script; sweep regexes (not who, who approved, approver, remind, expir, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, /book, booking page, clinical text, Non-PHI, stock location) run over every string outside revision/timing and every hit read; cross-references to the other rows changed in this chunk searched; cites at d37089a71f read with git show; lean_check LEAN_OK, lane_check LANE_OK. This payload: Row 3 (5584) missing to partial under LC-D64(3): bookings listed on the contact (bookings/page.tsx:40-45) and service-detail notes (crm.controller.ts:1042-1047) read and true; histories and progress stay not held. Row 12 (5603, Supervise or direct) partial to missing under LC-D64(1); row 17 (18623) sentence restated. scopeStatement and productGapsNote 4 partial (5591, 5598, 5589, 5584), 19 missing (ids matched). Guard text carries the NON_PHI_PRACTICE qualifier."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E01",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9051.00-L025c2.json",
+  "sha256": "99e36ab9c6df8b720572e077540744b21332aa332abc40f3484b167c075b9a30"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9051.00-L025c1.json",
+  "sha256": "1a498f328bfde68f7e68a99cb7783a25237b993ebad18a060c8cefe6f9f94c03"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Own script (review/scripts/rv.py): original sha256 equals chunk_E01.json and revision.ofSha256; leaf-by-leaf walk outside revision, every difference listed in revision.changes with exact old and new, replay over the certified payload in current3 gives the new file exactly, revision.prior equals the certified payload's own revision, batch/authorSession/schema/occupationId/key order unchanged, reason names LC-D63 item (4) and LC-D64, each rule 'LC-D63 item (4) n' (or item (3) x (sweep)); productGaps status diff equals the chunk rows exactly; count sentences and id lists reproduced by script; sweep regexes (not who, who approved, approver, remind, expir, no warehouse, paid plan, plans.ts:357, Free plan, FAQ, /book, booking page, clinical text, Non-PHI, stock location) run over every string outside revision/timing and every hit read; cross-references to the other rows changed in this chunk searched; cites at d37089a71f read with git show; lean_check LEAN_OK, lane_check LANE_OK. This payload: Row 8 (1084, coordinate assignments of cooking personnel) stays partial: schedule kept as a booking naming the staff member; food service manager holds bookings write; new cite create-event-dialog.tsx:165-174 (event payload has no staff member) read and true; calendar.controller.ts:448-450 true."
+}
