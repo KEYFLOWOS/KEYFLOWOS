@@ -1,0 +1,527 @@
+{
+ "schema": "peopleworks.atlas.capability-packet-scope.v1",
+ "ownerDecision": "LC-D58e",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261214-D58-r1.json",
+ "worker": "Claude",
+ "timestampUtc": "2026-12-17T12:20:39Z",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-packets-D58E",
+ "enginesSource": [
+  "decisions/AG-OWNER-DECISION-20261214-D57-r1.json",
+  "scope/PILOT-ROLLOUT-AND-CAPABILITIES.json"
+ ],
+ "claims": [
+  {
+   "seq": 222,
+   "messageId": "MSG-Claude-20261217T112500Z-001",
+   "lease": "CLAIM Claude-RSCH-20261217-E1 until 2026-12-17T17:25:00Z"
+  },
+  {
+   "seq": 223,
+   "messageId": "MSG-Claude-20261217T112500Z-002",
+   "lease": "CLAIM Claude-RSCH-20261217-E2 until 2026-12-17T17:25:00Z"
+  },
+  {
+   "seq": 224,
+   "messageId": "MSG-Claude-20261217T112500Z-003",
+   "lease": "CLAIM Claude-RSCH-20261217-E3 until 2026-12-17T17:25:00Z"
+  },
+  {
+   "seq": 225,
+   "messageId": "MSG-Claude-20261217T112500Z-004",
+   "lease": "CLAIM Claude-RSCH-20261217-E4 until 2026-12-17T17:25:00Z"
+  },
+  {
+   "seq": 226,
+   "messageId": "MSG-Claude-20261217T112500Z-005",
+   "lease": "CLAIM Claude-RSCH-20261217-E5 until 2026-12-17T17:25:00Z"
+  },
+  {
+   "seq": 227,
+   "messageId": "MSG-Claude-20261217T112500Z-006",
+   "lease": "CLAIM Claude-RSCH-20261217-E6 until 2026-12-17T17:25:00Z"
+  }
+ ],
+ "process": "Six packets written and reviewed inside the claim lease; recorded at 12:20:39Z, also inside the lease (ends 17:25:00Z). Every revision and review uploaded to Drive Claude/ (1PN8M9XGotmBYFZY3EPdU6QAoKcJ0RbDs), read back byte-exact, receipt (stage PACKET_REVIEWED) uploaded and read back. Earlier revisions and HOLD reviews kept as history. Recorder is neither author nor reviewer.",
+ "rules": [
+  "spec only, no product code (PROTOCOL section 10, LC-D58e)",
+  "reviewed by a worker other than the author",
+  "lives in Drive Claude/ with a receipt and readback, like a dossier batch",
+  "does not change atlas coverage until the product ships it"
+ ],
+ "packets": [
+  {
+   "engine": "E1",
+   "capability": "CAP-NON-PHI-GUARD",
+   "packetId": "Claude-RSCH-20261217-E1",
+   "final": {
+    "file": "Claude-RSCH-20261217-E1-r2.json",
+    "sha256": "9464f21ea4aae2d35ef359062b6bb158b899bcd2a095d2622330d81a48f25c45",
+    "bytes": 70398,
+    "driveFileId": "1lA8OcO5aax9U__KYs2WlDF-oTM7DsrmV",
+    "receiptDriveFileId": "1UY8hruR-pshck4R8tdVg44wego-mUBt-",
+    "pin": "KEYFLOWOS b12c90e06f85fed081c81a8c1101d6f1377e5f9a",
+    "supersedes": "r1 (48017dbf, review HOLD, 3 holds)"
+   },
+   "revisions": [
+    {
+     "file": "Claude-RSCH-20261217-E1-r1.json",
+     "sha256": "48017dbfe11e3ea22a84e4ebba02cb4ccc8dab192712ee4b08216d9369566acd",
+     "bytes": 59122,
+     "driveFileId": "1EA3NzVmM-SrTq1k2HERWTwXtartqNPVM",
+     "receiptDriveFileId": "1vUYLOQLEFpJm9B9WkB1Bqxz7pLTxfUBN",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E1-r1-reviewer-sonnet.json",
+      "sha256": "54c286801564b6eeff309b0c8f7873c68167246e608418f1b354732fca8ff922",
+      "verdict": "HOLD",
+      "holds": 3,
+      "driveFileId": "1Lmzpyt3uvXXdCAtq73uqcg77Tt1yIdbi",
+      "receiptDriveFileId": "15koF2zzWYYLhRjqigwBgsAnG_-iyAneA"
+     },
+     "holdReview": true
+    },
+    {
+     "file": "Claude-RSCH-20261217-E1-r2.json",
+     "sha256": "9464f21ea4aae2d35ef359062b6bb158b899bcd2a095d2622330d81a48f25c45",
+     "bytes": 70398,
+     "driveFileId": "1lA8OcO5aax9U__KYs2WlDF-oTM7DsrmV",
+     "receiptDriveFileId": "1UY8hruR-pshck4R8tdVg44wego-mUBt-",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E1-r2-reviewer-sonnet.json",
+      "sha256": "4e328984c6663b6c3bef9d9f13a3370ea61ee1d929765b477e6631691d0fc121",
+      "verdict": "PASS",
+      "holds": 0,
+      "driveFileId": "1dH9bgSE-c3xIrYob93E48jcC4kEqfF8s",
+      "receiptDriveFileId": "1ddqTyodsy-o2lhjR9f7MFjawyYhHx4mK"
+     }
+    }
+   ],
+   "status": "REVIEWED",
+   "openOwnerQuestions": [
+    {
+     "id": "Q1",
+     "text": "Free-text notes in non-PHI workspaces: the detector cannot catch plain-language diagnoses. How strict should notes be?"
+    },
+    {
+     "id": "Q2",
+     "text": "Messages and public forms from customers that contain clinical details (WhatsApp, email, public booking notes, lead forms): what should happen?"
+    },
+    {
+     "id": "Q3",
+     "text": "Switching the boundary on and off: should leaving non-PHI mode be possible, and should the word 'clinic' in onboarding switch it on?"
+    },
+    {
+     "id": "Q4",
+     "text": "Who may see the refused-saves list (it names staff and when they tried to save something clinical, but no content)?"
+    },
+    {
+     "id": "Q5",
+     "text": "Data already stored before the boundary is switched on: what should the product do?"
+    }
+   ],
+   "implementation": "not authorised: needs the owner's impl/* authorisation (PROTOCOL section 7)"
+  },
+  {
+   "engine": "E2",
+   "capability": "CAP-RECALL-AND-MAINTENANCE-CADENCE",
+   "packetId": "Claude-RSCH-20261217-E2",
+   "final": {
+    "file": "Claude-RSCH-20261217-E2-r2.json",
+    "sha256": "821802ee4d09cf40f9eed535108cfe752be1d2f64c6e52b6ad2286342cdc78da",
+    "bytes": 60038,
+    "driveFileId": "1y9w5PZ84dJuORSlssih-6uwzT2c74nm4",
+    "receiptDriveFileId": "1MSV0Wv4tle-EkkSZ4m0aNsK2FImh0Ptm",
+    "pin": "KEYFLOWOS b12c90e06f85fed081c81a8c1101d6f1377e5f9a",
+    "supersedes": "r1 (b3675be8, review PASS)"
+   },
+   "revisions": [
+    {
+     "file": "Claude-RSCH-20261217-E2-r1.json",
+     "sha256": "b3675be8516fc4514c21e9ef37e4eebca089f26fa046381578a11b733eeacef1",
+     "bytes": 55072,
+     "driveFileId": "1YCk3wR9r0JAMGOV5RHdXuvvkORDqvaje",
+     "receiptDriveFileId": "1PnsTi6mQWd_CaCX37ryKbv2ONt9sxZqW",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E2-r1-reviewer-sonnet.json",
+      "sha256": "4557576853b447b3d2c67fd069dd7fd3c6c7e1ffba1928e5c1559cc72120c31d",
+      "verdict": "PASS",
+      "holds": 0,
+      "driveFileId": "1rzL1KS-YaV9lFJVDStN5lFEt-OQlyDVM",
+      "receiptDriveFileId": "1Y31673oo7F9XhXtCwHyScLUsRBSJvYs3"
+     }
+    },
+    {
+     "file": "Claude-RSCH-20261217-E2-r2.json",
+     "sha256": "821802ee4d09cf40f9eed535108cfe752be1d2f64c6e52b6ad2286342cdc78da",
+     "bytes": 60038,
+     "driveFileId": "1y9w5PZ84dJuORSlssih-6uwzT2c74nm4",
+     "receiptDriveFileId": "1MSV0Wv4tle-EkkSZ4m0aNsK2FImh0Ptm",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E2-r2-reviewer-sonnet.json",
+      "sha256": "70e1b2903152dce2bb75b81283e7712d17fecc2564ea761a92de149cbc12d834",
+      "verdict": "PASS",
+      "holds": 0,
+      "driveFileId": "1EROVfqh35I5ByE3qhJo9eImyYgO1n2wC",
+      "receiptDriveFileId": "1zikkS_NE9EWSypU8AzgthI14MDeZcHfM"
+     }
+    }
+   ],
+   "status": "REVIEWED",
+   "openOwnerQuestions": [
+    {
+     "id": "Q1",
+     "text": "When a business has E2 switched on, what happens to today's automatic 42-day 'Rebook' item raised on every completed booking?"
+    },
+    {
+     "id": "Q2",
+     "text": "Should the first build send recall/maintenance reminders to clients, or only show them to staff?"
+    },
+    {
+     "id": "Q3",
+     "text": "Where should the customer equipment/device register (serial, model, site, warranty) live?"
+    },
+    {
+     "id": "Q4",
+     "text": "Where should the recalls list sit in the v1 menu?"
+    },
+    {
+     "id": "Q5",
+     "text": "Who may change recall rules, and who may do the daily work (mark done, enrol, pause, add equipment)? Today all of it is owner-only."
+    },
+    {
+     "id": "Q6",
+     "text": "When an item passes its due date, should it show as Overdue at once or after a one-day grace?"
+    },
+    {
+     "id": "Q7",
+     "text": "When recalls are first switched on for a business with old records, how should long-overdue items appear on Today?"
+    },
+    {
+     "id": "Q8",
+     "text": "May a hearing or clinic (non-PHI) workspace store a client's device serial number and model?"
+    }
+   ],
+   "implementation": "not authorised: needs the owner's impl/* authorisation (PROTOCOL section 7)"
+  },
+  {
+   "engine": "E3",
+   "capability": "CAP-CREDENTIALS-RESOURCES-COMMISSIONS",
+   "packetId": "Claude-RSCH-20261217-E3",
+   "final": {
+    "file": "Claude-RSCH-20261217-E3-r3.json",
+    "sha256": "26c800d50c00803a8272556ae3b01c84e8b6b61121cff0f86035b685f1fccc60",
+    "bytes": 67334,
+    "driveFileId": "1ZHT-hW1uYW2SnRqr3O-5wGI8oxdUYGji",
+    "receiptDriveFileId": "1btBBCnLIWbFGZrb8FdRoQ2jLPykAbeNE",
+    "pin": "KEYFLOWOS b12c90e06f85fed081c81a8c1101d6f1377e5f9a",
+    "supersedes": "r1 (c86f24df, review PASS), r2 (79c1ce77, review HOLD, 1 holds)"
+   },
+   "revisions": [
+    {
+     "file": "Claude-RSCH-20261217-E3-r1.json",
+     "sha256": "c86f24df3025942e4e9c9a5fbcd61fb2f5451467e4a853cb461867e9cbbee4d2",
+     "bytes": 57922,
+     "driveFileId": "11i18Lda6zlrQ-zDZ1YdTY5FjM5TeeW7y",
+     "receiptDriveFileId": "1GgyFU2DldLvqgBoB6PHajR7_OqhASkTu",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E3-r1-reviewer-sonnet.json",
+      "sha256": "34719d7323896b3fed8008f6f3bce59fc3c1cd93731bfc4df5b2ca9c7341b66d",
+      "verdict": "PASS",
+      "holds": 0,
+      "driveFileId": "1N36lPGyuVAp9sOY_LotqsWu_Ux5RyZ0p",
+      "receiptDriveFileId": "12_kVW1VfXz9sNLCHOxZjLVQD7e2S77CW"
+     }
+    },
+    {
+     "file": "Claude-RSCH-20261217-E3-r2.json",
+     "sha256": "79c1ce77e492201b488866b30267a50b4c1967a817d4b06dac16c39f26af07da",
+     "bytes": 66499,
+     "driveFileId": "1A4rmNiVpVxM2Mcmah9I-deCDq8QLrvGo",
+     "receiptDriveFileId": "1fPvLNg2PFWy8TZbyqgokSS48MWKfJFtK",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E3-r2-reviewer-sonnet.json",
+      "sha256": "6c70d97cc85b1fb79005f710a267426f80f18ca3d2682c5a4c3ffecbbaf9067d",
+      "verdict": "HOLD",
+      "holds": 1,
+      "driveFileId": "1pntskyi7jzNBnjZVUID7jEwVst7IwN6m",
+      "receiptDriveFileId": "1BKG-GEdrzN7uGukcEoM3uWZd56l2--8Q"
+     },
+     "holdReview": true
+    },
+    {
+     "file": "Claude-RSCH-20261217-E3-r3.json",
+     "sha256": "26c800d50c00803a8272556ae3b01c84e8b6b61121cff0f86035b685f1fccc60",
+     "bytes": 67334,
+     "driveFileId": "1ZHT-hW1uYW2SnRqr3O-5wGI8oxdUYGji",
+     "receiptDriveFileId": "1btBBCnLIWbFGZrb8FdRoQ2jLPykAbeNE",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E3-r3-reviewer-sonnet.json",
+      "sha256": "525582f4a2ad448997319ed69cf4808b42c86fbab8cc43cd529c028231079e3d",
+      "verdict": "PASS",
+      "holds": 0,
+      "driveFileId": "1JyTpDzhzAW3xjbEn0Xq_xmSB1cvG8umF",
+      "receiptDriveFileId": "1pJhEuGUG3oRTGbMh17gRJSU6NER7KCKN"
+     }
+    }
+   ],
+   "status": "REVIEWED",
+   "openOwnerQuestions": [
+    {
+     "id": "OQ1",
+     "text": "When a booking needs a credential the chosen staff member lacks, should the system hard-block, or allow an owner override?"
+    },
+    {
+     "id": "OQ2",
+     "text": "Payroll is hidden until V1.2. Where should commissions live in v1?"
+    },
+    {
+     "id": "OQ3",
+     "text": "When does a commission count?"
+    },
+    {
+     "id": "OQ4",
+     "text": "What credential data may be stored about staff?"
+    },
+    {
+     "id": "OQ5",
+     "text": "Who may mark a staff credential as verified?"
+    },
+    {
+     "id": "OQ6",
+     "text": "If an invoice that earned commission is voided or credited, is the commission taken back?"
+    },
+    {
+     "id": "OQ7",
+     "text": "What amount is commission calculated on?"
+    },
+    {
+     "id": "OQ8",
+     "text": "May STAFF members (who can edit bookings by default) change a service's credential requirements and resources?"
+    }
+   ],
+   "implementation": "not authorised: needs the owner's impl/* authorisation (PROTOCOL section 7)"
+  },
+  {
+   "engine": "E4",
+   "capability": "CAP-SPLIT-PAYER-AND-DUES",
+   "packetId": "Claude-RSCH-20261217-E4",
+   "final": {
+    "file": "Claude-RSCH-20261217-E4-r2.json",
+    "sha256": "3ec679872d64e20e23c03a195d05068effe5e812138e9e2820ff5f19ee162224",
+    "bytes": 67712,
+    "driveFileId": "1Q_ZaN4hr-w5OGrdTMYzFljP61rSW-CK3",
+    "receiptDriveFileId": "16ASpxzqBiT8qBQ0YuX2oYXuVSH-G_J_l",
+    "pin": "KEYFLOWOS b12c90e06f85fed081c81a8c1101d6f1377e5f9a",
+    "supersedes": "r1 (90e91d30, review HOLD, 1 holds)"
+   },
+   "revisions": [
+    {
+     "file": "Claude-RSCH-20261217-E4-r1.json",
+     "sha256": "90e91d30da2c1de6701fc67624d1c62a1355367e045cf6b3f8ec41693154c06c",
+     "bytes": 63523,
+     "driveFileId": "1lbBJLNZHxAM3bVcKSyioQGB76KG6UlJ4",
+     "receiptDriveFileId": "11YRSYyh31j8Ipmr3aq2f0EugenvArzwT",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E4-r1-reviewer-sonnet.json",
+      "sha256": "42f54ae07b0564dc46c685e9d62887ca2c34f024f3f2a0d451f126fc55284641",
+      "verdict": "HOLD",
+      "holds": 1,
+      "driveFileId": "1iXA1aBJBILQKM8BAA0_bPKsindBf2kHc",
+      "receiptDriveFileId": "1GbV0wpm9sK_f6ENcLp5N-3t3WrO9vBSL"
+     },
+     "holdReview": true
+    },
+    {
+     "file": "Claude-RSCH-20261217-E4-r2.json",
+     "sha256": "3ec679872d64e20e23c03a195d05068effe5e812138e9e2820ff5f19ee162224",
+     "bytes": 67712,
+     "driveFileId": "1Q_ZaN4hr-w5OGrdTMYzFljP61rSW-CK3",
+     "receiptDriveFileId": "16ASpxzqBiT8qBQ0YuX2oYXuVSH-G_J_l",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E4-r2-reviewer-sonnet.json",
+      "sha256": "39769621a7195abbdef0233218a3078bab9cf3b39a7371f64758491ccc7739e0",
+      "verdict": "PASS",
+      "holds": 0,
+      "driveFileId": "1_R6Jwwdd3kA_u7OYVDUl5CYGgQOCw1iF",
+      "receiptDriveFileId": "1pUDg50B8gQ0A50IXlMedpiwpdvXma8Vx"
+     }
+    }
+   ],
+   "status": "REVIEWED",
+   "openOwnerQuestions": [
+    {
+     "id": "Q1",
+     "text": "When an invoice is split between a payer and the client, what should the client and payer receive?"
+    },
+    {
+     "id": "Q2",
+     "text": "In non-PHI workspaces (hearing, clinics, medical distribution), payer invoices can carry no diagnosis or procedure codes. Is it acceptable that KEYFLOW bills the payer with non-clinical lines and a claim reference number only, and clinical claim content stays in the clinic's own system?"
+    },
+    {
+     "id": "Q3",
+     "text": "For CAOH's CME credits and attendance, should E4 have its own simple activity + attendance list, or should the hidden Events module (planned for V1.3) be brought forward and used?"
+    },
+    {
+     "id": "Q4",
+     "text": "Should the packs switch on only the part each pilot needs (payer split for clinics, HVAC, hardware, schools, accounting, insurance; membership for the association), or both parts for every pack that has E4?"
+    }
+   ],
+   "implementation": "not authorised: needs the owner's impl/* authorisation (PROTOCOL section 7)"
+  },
+  {
+   "engine": "E5",
+   "capability": "CAP-LOT-EXPIRY-UOM",
+   "packetId": "Claude-RSCH-20261217-E5",
+   "final": {
+    "file": "Claude-RSCH-20261217-E5-r2.json",
+    "sha256": "4975df5e8f2ad90a2998d9e18c3841c6d7c0775321199ad35df1c1b521744284",
+    "bytes": 73197,
+    "driveFileId": "1qtqPwPKmwA37azLS23pPwFRANPocjMwh",
+    "receiptDriveFileId": "1mWT0JnZHt__zKPorXKinZGkVDgmSaJv-",
+    "pin": "KEYFLOWOS b12c90e06f85fed081c81a8c1101d6f1377e5f9a",
+    "supersedes": "r1 (5075a15b, review HOLD, 2 holds)"
+   },
+   "revisions": [
+    {
+     "file": "Claude-RSCH-20261217-E5-r1.json",
+     "sha256": "5075a15b2dd0c5fd27b7f449a8b1bba29179700601ec7773b562823bceb527ed",
+     "bytes": 66397,
+     "driveFileId": "1-6T1ic0zJp7cVhoW3awMIMd9Ghwhvoh0",
+     "receiptDriveFileId": "1eEmWfuCCQKLQz05F1eU8Oq3uS6Untk-U",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E5-r1-reviewer-sonnet.json",
+      "sha256": "e72bb5da1ea71d301ad2ad7ae785725d30698b8c0cdde31c7ffb15e18cc5add4",
+      "verdict": "HOLD",
+      "holds": 2,
+      "driveFileId": "1Vsmggf_5vNtWsgGdYKCwSnJePzWe_xvo",
+      "receiptDriveFileId": "1ugOy4UZOSlwIb0lVgMp0TFqx8qM5nSZB"
+     },
+     "holdReview": true
+    },
+    {
+     "file": "Claude-RSCH-20261217-E5-r2.json",
+     "sha256": "4975df5e8f2ad90a2998d9e18c3841c6d7c0775321199ad35df1c1b521744284",
+     "bytes": 73197,
+     "driveFileId": "1qtqPwPKmwA37azLS23pPwFRANPocjMwh",
+     "receiptDriveFileId": "1mWT0JnZHt__zKPorXKinZGkVDgmSaJv-",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E5-r2-reviewer-sonnet.json",
+      "sha256": "a6229d79acd7df9f206505b65124801e828ae19429d50462dbaf58000539c947",
+      "verdict": "PASS",
+      "holds": 0,
+      "driveFileId": "1zYl15N2tiQSU4t6etXBObS7S7n0iwSlS",
+      "receiptDriveFileId": "15yLwbgMqRtIC1gZT7QvRDvcu7A2u_yxq"
+     }
+    }
+   ],
+   "status": "REVIEWED",
+   "openOwnerQuestions": [
+    {
+     "id": "Q1",
+     "text": "Selling part units (2.5 m, 0.75 kg). Today stock is whole numbers and invoices refuse fractions on stock-tracked products. How should part units work?"
+    },
+    {
+     "id": "Q2",
+     "text": "Expired stock: should the system refuse to sell it, or warn and let staff go ahead?"
+    },
+    {
+     "id": "Q3",
+     "text": "In non-PHI workspaces (hearing practice, medical distribution), may KEYFLOW record which client received which lot, so you can contact them on a recall?"
+    },
+    {
+     "id": "Q4",
+     "text": "What does an expiry date mean: usable through that day, or only before it?"
+    },
+    {
+     "id": "Q5",
+     "text": "Invoices do not take stock out today. For parts used on jobs (HVAC) and products used in services (salon), how should stock move?"
+    }
+   ],
+   "implementation": "not authorised: needs the owner's impl/* authorisation (PROTOCOL section 7)"
+  },
+  {
+   "engine": "E6",
+   "capability": "CAP-ARCHETYPE-PACKS",
+   "packetId": "Claude-RSCH-20261217-E6",
+   "final": {
+    "file": "Claude-RSCH-20261217-E6-r2.json",
+    "sha256": "c0197025a78a6ffcc174c4e42d1121324aad986f1d9fae985a3e30d10ae5ef04",
+    "bytes": 80471,
+    "driveFileId": "1bXLgoiQwtqk7r3397SNOmUM02sP9OWJ4",
+    "receiptDriveFileId": "1Xz29b6JRe7AzNL8nooZc5-M6KXnsmg3x",
+    "pin": "KEYFLOWOS b12c90e06f85fed081c81a8c1101d6f1377e5f9a",
+    "supersedes": "r1 (e2130e93, review HOLD, 4 holds)"
+   },
+   "revisions": [
+    {
+     "file": "Claude-RSCH-20261217-E6-r1.json",
+     "sha256": "e2130e93fb14877725ca538fb5546a3a29d8894c12dc297f660a9b36916052e3",
+     "bytes": 65695,
+     "driveFileId": "1DsJbQ8W_IV3nbfLPqI8Hg-8RZXhQbhup",
+     "receiptDriveFileId": "1g6Qz-oh5j014xMdfVfGQageoIjN0Bg_w",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E6-r1-reviewer-sonnet.json",
+      "sha256": "942ea6901bcf8eaa579796fbca8ba88a3a63cfb35cd2e8da5ea459bd8638d587",
+      "verdict": "HOLD",
+      "holds": 4,
+      "driveFileId": "1kErp910srk4fGZdQVNpWV-M-umOpUrdE",
+      "receiptDriveFileId": "1kjkFIPyySqdRJdMAKZruvh9kjy0IAT9Y"
+     },
+     "holdReview": true
+    },
+    {
+     "file": "Claude-RSCH-20261217-E6-r2.json",
+     "sha256": "c0197025a78a6ffcc174c4e42d1121324aad986f1d9fae985a3e30d10ae5ef04",
+     "bytes": 80471,
+     "driveFileId": "1bXLgoiQwtqk7r3397SNOmUM02sP9OWJ4",
+     "receiptDriveFileId": "1Xz29b6JRe7AzNL8nooZc5-M6KXnsmg3x",
+     "review": {
+      "file": "REVIEW-Claude-RSCH-20261217-E6-r2-reviewer-sonnet.json",
+      "sha256": "6691673de499d85418c003bc2cc05aba2b26015a70a3710676af86a369191edb",
+      "verdict": "PASS",
+      "holds": 0,
+      "driveFileId": "1VcolwYRwUuqtxM5UGQ5r8oiw3p-GQNUp",
+      "receiptDriveFileId": "1Sr4TZsH1b8L9LYTbbMUQKDcjR_Ot0IsG"
+     }
+    }
+   ],
+   "status": "REVIEWED",
+   "openOwnerQuestions": [
+    {
+     "id": "OQ1",
+     "text": "Confirm which industry pack each pilot uses: Med Domain -> Medical Equipment & Supply Distribution; Caribbean Hearing Solutions -> Audiology & Hearing Device Practice (Non-PHI); Doctors' Offices/Clinics -> Clinic & Practice Operations (Non-PHI); Continental HVAC -> HVAC & Mechanical Field Service; Hair by Jill -> Hair Salon & Beauty Studio; CAOH -> Professional & Medical Association (Non-PHI); Hardware, Groceries, Schools, Accounting, Insurance -> the pack of the same name."
+    },
+    {
+     "id": "OQ2",
+     "text": "Four packs also switch on 'Serial & Warranty dispatch', which is not one of your six engines. What should happen to it? (Linked: E2 r2 Q8 asks whether hearing/clinic workspaces may store a client's device serial number and model; folding serial tracking into E2 makes that answer apply to it.)"
+    },
+    {
+     "id": "OQ3",
+     "text": "Beyond the pack, may an owner switch single engines or parts on or off (e.g. membership dues for a school)?"
+    },
+    {
+     "id": "OQ4",
+     "text": "When a pack change switches an engine off for a business that already has records in it, what should staff see?"
+    },
+    {
+     "id": "OQ5",
+     "text": "Should onboarding suggest an industry pack?"
+    },
+    {
+     "id": "OQ6",
+     "text": "Packs carry the business's words (Clients, Guests, Members, Policyholders). Where should they appear?"
+    },
+    {
+     "id": "OQ7",
+     "text": "When we improve an industry pack (e.g. add a recall rule or switch on an extra engine), should businesses already using it get the change?"
+    },
+    {
+     "id": "OQ8",
+     "text": "May KEY (the assistant) change a business's industry pack?"
+    }
+   ],
+   "implementation": "not authorised: needs the owner's impl/* authorisation (PROTOCOL section 7)"
+  }
+ ],
+ "status": "REVIEWED",
+ "implementation": "not authorised: needs the owner's impl/* authorisation (PROTOCOL section 7)"
+}
