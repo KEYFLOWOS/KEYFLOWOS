@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9044.00-L251.json",
+  "sha256": "cf43a5ee4ae644f7d2cac644ed6b464cac4e669392942823babc4491d130aada"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d59648fd19f784e67b025e8897995aa8e1a5cb4e25ffdbcc27c5cca1c8968a14"
+ },
+ "result": "HOLD",
+ "checked": "49-9044.00 Millwrights only. Hashes matched the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: all 23 task ids, statements, types (22 Core, 1 Supplemental), importances, task_statements.csv:15461-15483, task_ratings.csv 135731-135937 (207 rows), the 7 software rows 29839-29845 (7 Hot, 0 In Demand) and occupation_data.csv:808; ranks and order of coreDutiesSelectionNote reproduce. Path:line cites read at 86e768fc87 (booking create/notes/status/staff routes, booking-form.tsx:245, Booking and StaffMember schema incl. the single Booking.staffId and no multi-staff table, Quote, Expense.contactId, InventoryStock, recurring-invoice.controller.ts:149-154 and Free recurringInvoices false at plans.ts:369, Staff preset, approval filing map, gmail send at revenue write, gmail-ingestion and the key_inbox hidden entry, the six cadence tabs and PREVENTIVE_MAINTENANCE option at capability-engines-workbench.tsx:126-133 and 621, recall-cadence.ts and the cap_cadence_evaluate tool, equipment register fields at workspace-assets-and-state-panel.tsx:230-262 and its owner-only PUT, industry-templates keywords and matcher). The Recall/PM Cadence tab runs demo records through /cadence/evaluate and saves nothing (no web caller of PUT cadence), so the dossier's 'none keeps maintenance done' holds. Term search rerun over 3,314 files: millwright 0, bedplate 0, centreline 0, alignment-reading 0, lubricat 0, machinery 3, preventive maintenance 6, robots 6, each with the stated paths. All 23 rows are missing, recounted by script. Reverse error tested (maintenance, alignment, troubleshooting, test run, team installation): a booking, note, equipment-register date or recurring invoice around a physical act does not make it partial under the rating rule; precedents L075c2 and L087c1 rate similar rows partial and are disclosed. Corpus rebuilt to A274 (493 payloads, 8,175 rows): all 23 siblingCheck counts reproduce, all 48 precedent labels match status and current ledger, precedentsUsed counts match. 40+ absolute-word sentences checked against code. followups.json counts and drafts as for the sheet metal review, including the L131 signaller point, L064 crew point (booking names one staff member, confirmed in schema), L087 PM amendment and L024 points 1 and 5. No T&T law, licence, board or regulated claim. One false product claim found in approvals[2] (see finding).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in approvals[2] ('Hand an installed or repaired machine over to the client after the test run'): 'such a request carries no machine or test result'. The Approvals page create form (apps/web/src/app/app/approvals/page.tsx:392-414) has a Title, a free-text Description ('What needs approval?') and a Type, and the server input also takes description and a payload object (approval-request.service.ts:27-38). A General or Task Completion request can therefore carry the machine and the test result as typed text. What is true is that no field is structured for a machine or a test result and nothing signs it off per machine.",
+   "fix": "Reword to: 'a request has a title and a free-text description but no machine or test-result field, and no sign-off per machine'."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote attributes the 'work_order.' proposal to 'point (1)' of the L024 amendment. In lean-L024/followups.json point (1) is the unit with its repair history; 'Emit work_order.*' is the closing sentence after point (6). Intended, not emitted is right; booking. and quote. have real v1 emitters.",
+   "fix": "Say 'the closing sentence of the L024 amendment'."
+  },
+  {
+   "severity": "minor",
+   "text": "Several rows say the L114 amendment 'places alignment readings'. L114 r2 says wheel alignment and front-end readings are folded into the L082 point (3) typed readings and get no point of their own (and that the product has no wheel alignment record). That is a vehicle wheel alignment, not a machine alignment; the typed-readings shape applies, but the wording overstates L114.",
+   "fix": "Say 'the typed readings of L082 point (3), which L114 also folds its alignment readings into' or drop the L114 mention."
+  },
+  {
+   "severity": "minor",
+   "text": "Certified precedents are not uniform: L075c2 (A269) and L087c1 (A269) still rate maintenance rows partial on a booking. The dossier discloses them (siblingCheck, 18785 among them) and follows the rating rule; no hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Everything else checked and correct: approvals (discount escalation to tier 2, refund tier 3, expense and General filing, quote locked once accepted), roleAccess, Free and Flow plan numbers, hidden-module handling (KEY inbox deferred; Approvals, Compliance and Inventory are not hidden), ownedEvents prefixes, T&T and licensing UNVERIFIED with nothing named. Follow-up verdict: followups.json holds no new row and no amendment, which is correct; all drafts it references exist and say what is cited. The dossier needs only the one reworded sentence to pass.",
+   "fix": "none"
+  }
+ ]
+}

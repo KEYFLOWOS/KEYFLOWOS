@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2211.00-L251r2.json",
+  "sha256": "8726c2109c9d12991b25ed801e5f574e957605b507c7651731560b34f011b48f"
+ },
+ "result": "PASS",
+ "checked": "Delta r1 to r2 by script: only ownedEventsNote, scopeStatement, records[4].basis, notes.priorReview and revision changed, each matching revision.changes. L024 closing-sentence attribution confirmed in lean-L024/followups.json; cut-list pattern added to the term list and rerun at 86e768fc87 over 3,314 files gives 0; basis wording now matches the search. lean_check LEAN_OK, lane_check LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r2 changes correct; no other r1-to-r2 difference. Prior finding resolved.",
+   "fix": "none"
+  }
+ ]
+}

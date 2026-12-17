@@ -1,0 +1,227 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261217-A279-r1",
+  "ledgerSequence": "A279",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L251",
+  "timestampUtc": "2026-12-17T13:47:28Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L251",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2211.00",
+    "49-9044.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-9044.00",
+      "title": "Millwrights",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L251",
+      "authorBatch": "L251",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-49-9044.00-L251r2.json",
+        "sha256": "8965fcde57726bf4740b1143fd45927822289c6bef1bc0f9c59dc5dfdad5cc04",
+        "bytes": 175588,
+        "driveFileId": "1o5zcsuwOGcY3MaTtb8eEGzFz55Ky7F6p",
+        "receiptFile": "LEAN-49-9044.00-L251r2-receipt.json",
+        "receiptSha256": "ff20d71ab974f224d65ff085fb40de67ac4cd461be2e727a11fd4059593b25e1",
+        "receiptDriveFileId": "1sbeCGf0eNpwPTgrXrzzRDzWGr4FmmIe8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9044.00-L251r2-reviewer-sonnet-L251.json",
+        "sha256": "68b46b44a742d62c4f7d8da04b7ffffc9a5172948b4ae016e13437acd8c20b21",
+        "branchPath": "reviews/LEAN/REVIEW-49-9044.00-L251r2-reviewer-sonnet-L251.json",
+        "driveFileId": "19U7hZ9jb-poI7IR8UeBV0XvQDJzKaeIP",
+        "receiptSha256": "be93542db16dab47fcbbe0c2c64cd58bb2ccecba6ef64472689811ca5ab01372",
+        "receiptDriveFileId": "1mCe4pvypnE9peFBJZjGKB5i56j0OBnbC",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 36.9, research/RP-DOSSIER-PURPOSE/relevance.csv:808), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:88, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (--onet /tmp/claude-0/onet31/db_31_0_csv) prints LEAN_OK on the r2 payload (rerun by this recorder). The r1 payload (LEAN-49-9044.00-L251.json, sha256 cf43a5ee4ae644f7d2cac644ed6b464cac4e669392942823babc4491d130aada, by author-L251, batch 'L251'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L251. Why HOLD: a false absolute product claim in approvals[2] (handing an installed or repaired machine over to the client after the test run) said 'such a request carries no machine or test result', while the Approvals create form has a Title, a free-text Description and a Type (apps/web/src/app/app/approvals/page.tsx:392-414) and the server input also takes a description and a payload (approval-request.service.ts:27-38), so a General or Task Completion request can carry the machine and test result as typed text; what is true is that no field is structured for a machine or test result and nothing signs it off per machine. r1 minors: ownedEventsNote attributed the 'work_order.' proposal to point (1) of the L024 amendment of FU-ATLAS-WORK-ORDER, where it is the closing sentence; rows 21083, 3048 and 3054 said the L114 amendment 'places alignment readings', overstating L114 r2 (a vehicle's wheel alignment folded into the L082 point (3) typed readings); certified precedents not uniform (L075c2 and L087c1, A269, rate maintenance rows partial on a booking), disclosed in siblingCheck. The r2 change (revision of L251, r 2), as its revision.changes lists it: approvals[2] now says the request has a title, a free-text description and a type, the server also takes a description and a payload, so the machine and test result can be typed as text, but it has no machine or test-result field and no sign-off per machine; the L114 wording fixed on rows 21083, 3048 and 3054 (followUp); the L024 attribution fixed in ownedEventsNote; notes.holdReview and the revision field added. The same reviewer rechecked r2 as a delta (only those paths changed, each matching revision.changes) and passed it. No status changed (the recorder's diff of r1 and r2 finds all 23 statuses identical). Rated set: all 23 tasks, 22 Core and 1 Supplemental (task_statements.csv:15461-15483). Gaps (from the r2 dossier, by script): 0 covered; 0 partial; 23 missing (3041, 21083, 3048, 3047, 18785, 3045, 3051, 3049, 3054, 3055, 3053, 3052, 3050, 18786, 3056, 18788, 3057, 3043, 3046, 18787, 3058, 3060, 3059): replacing, aligning, levelling, lubricating, assembling, installing, moving and dismantling machines, testing and troubleshooting at the machine, directing a lift and planning from drawings are physical acts or judgements made at the work with no record or schedule as part of the duty (RATING RULE, productGapsNote; 18785 names preventive maintenance as work done on the machine, not keeping its schedule); bookings, notes, stock records, recurring invoices and the Settings > Compliance equipment register are named only as context. Precedents the author names (notes.precedentsUsed): certified L211r2 49-9041.00, L130c1 49-9043.00, L059c1 49-9071.00, L223r2 49-9012.00, L135c1 49-9095.00, L206r3 49-9098.00, L075c2 49-9021.00, L087c1 49-9062.00, L131c1 47-2221.00 and 47-4021.00, L152c1 49-3041.00 and L126c1 49-3053.00; their partial rows keep records, inventories or schedules or were rated on a record, and no task of this occupation names such a record; the L248 riggers dossier (49-9096.00) was read for wording and not counted. Rated for a small Trinidad and Tobago millwright and machinery installation contractor by author judgement (scopeStatement; UNVERIFIED); a millwright in a plant's own maintenance department is outside the frame; no machinery, workplace-safety, lifting, electrical, welding or licensing law, code, standard, licence or regulator is named and ttNote and licensing stay UNVERIFIED. LC-D62a: no row counts a Settings > Compliance engine. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 13:06 UTC). The r1 and r2 payloads both declare authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L251 and batch 'L251', as the brief names. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 49-9044.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (approvals[2] absolute) and the two attribution minors (L024 closing sentence; L114 wording on rows 21083, 3048 and 3054) were repaired in r2. Left as backlog in the r1 HOLD review: certified precedents L075c2 and L087c1 (A269) rate maintenance rows partial on a booking (18785 among the disclosed siblings); a later corrector pass may align them.",
+          "The r2 review has no finding beyond a note (all r2 changes correct, no other r1-to-r2 difference). Follow-up verdict: followups.json (r1, no new row, no amendment) verified correct in the r1 review."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-9044.00-L251-reviewer-sonnet-L251.json",
+          "result": "HOLD",
+          "sha256": "e7415138312443d532bf4f6bcac93381e1d5bfb2d3cd88c2e80cc7a25d46dbb4",
+          "payloadSha256": "cf43a5ee4ae644f7d2cac644ed6b464cac4e669392942823babc4491d130aada",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+          "branchPath": "reviews/LEAN/REVIEW-49-9044.00-L251-reviewer-sonnet-L251.json",
+          "driveFileId": "1G8B3mGdh3At7oxLcs-7_4yTkPwRCu-71",
+          "receiptSha256": "68d601aa862a9f3ac9321e2a160987e98216b0462afc1f33279fb50e4d2ffe3e",
+          "receiptDriveFileId": "1ZsERl2bUo5y3yc5swA6LjiSwwag-D1RC"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9044.00-L251r2-reviewer-sonnet-L251.json",
+          "result": "PASS",
+          "sha256": "68b46b44a742d62c4f7d8da04b7ffffc9a5172948b4ae016e13437acd8c20b21",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+          "payloadSha256": "8965fcde57726bf4740b1143fd45927822289c6bef1bc0f9c59dc5dfdad5cc04"
+        },
+        "earlierRevision": {
+          "file": "LEAN-49-9044.00-L251.json",
+          "sha256": "cf43a5ee4ae644f7d2cac644ed6b464cac4e669392942823babc4491d130aada",
+          "bytes": 173267,
+          "driveFileId": "1SCOu5lnL58_DDc4tX2zaiYtIiW0cHx8Z",
+          "receiptSha256": "c3d56164ca0b68b55e069d64f075978c5802a04411f43f336ddbb8d11c2cca6b",
+          "receiptDriveFileId": "1NGZOPtqF7f4RyQozZ2uttE4cK8_Veyk0",
+          "certified": false
+        }
+      }
+    },
+    {
+      "id": "47-2211.00",
+      "title": "Sheet Metal Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L251",
+      "authorBatch": "L251",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-2211.00-L251r2.json",
+        "sha256": "8726c2109c9d12991b25ed801e5f574e957605b507c7651731560b34f011b48f",
+        "bytes": 288502,
+        "driveFileId": "1CNiLs8aXfmfClp3CZPmS_TkwaXyWgeuN",
+        "receiptFile": "LEAN-47-2211.00-L251r2-receipt.json",
+        "receiptSha256": "c3b84c1fc424d1c3bfb376c2e1bbd4a7ccc9ed9387ce03bb97539b86271536b2",
+        "receiptDriveFileId": "1APSf4jeoLBJPwQuv5J0P3ilnlHo2Qu7e"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2211.00-L251r2-reviewer-sonnet-L251.json",
+        "sha256": "710af9595071d3968ebd180e9861400fad423e2341b93b37c00d073cd7d6a7d3",
+        "branchPath": "reviews/LEAN/REVIEW-47-2211.00-L251r2-reviewer-sonnet-L251.json",
+        "driveFileId": "1bvo3uNBF9l8SXfDtAdnL-b9C_CJbiBxS",
+        "receiptSha256": "b222377000832b24e1916b9abbb460539214d4e7ae53af774a3dfe5574b06dd4",
+        "receiptDriveFileId": "1pOQffrHyrF96WVsIsBCIwsc6B6jI70hn",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 36.8, research/RP-DOSSIER-PURPOSE/relevance.csv:741), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json:89, newDossiers.Claude.tierC; decisions/CL-OWNER-DECISION-20261214-D58-r1.json); lane_check prints LANE_OK and lean_check (--onet /tmp/claude-0/onet31/db_31_0_csv) prints LEAN_OK on the r2 payload (rerun by this recorder). The r1 payload (LEAN-47-2211.00-L251.json, sha256 5d780761c1e852f601288927cdaa99b7a919b7fb487508e6f4a8bb49a0d95b4c, by author-L251, batch 'L251'; uploaded to Drive with a receipt, not certified) was passed by reviewer-sonnet-L251 with minors: records[4].basis said the term search finds no shop-drawing or cut-list line while the stated term list had no cut-list pattern (a rerun found 0, so the outcome was true); ownedEventsNote attributed the 'work_order.' proposal to point (1) of the L024 amendment of FU-ATLAS-WORK-ORDER, where it is the closing sentence; certified precedents not uniform (L075c2 and L087c1, A269). The r2 change (revision of L251, r 2), as its revision.changes lists it: the L024 attribution fixed in ownedEventsNote; the scopeStatement term list gains 'cut ?lists?|cutting lists?|offcuts?|cutlist' with count 0 on the same 3,314 files; records[4].basis names the search in its stated terms (no shop-drawing, cut-list or offcut line); notes.priorReview and the revision field added. The same reviewer rechecked r2 as a delta (only those paths changed, each matching revision.changes; the cut-list search rerun gives 0) and passed it. No status changed (the recorder's diff of r1 and r2 finds all 19 statuses identical). Rated set: all 19 tasks, 13 Core and 6 Supplemental (task_statements.csv:14187-14205). Gaps (from the r2 dossier, by script): 0 covered; 0 partial; 19 missing (5177, 19858, 5173, 5179, 5170, 18782, 20639, 5174, 20638, 20641, 5171, 5178, 5175, 20642, 5169, 19862, 19860, 20644, 5176): fabricating, fastening, installing, laying out, shaping and finishing sheet metal and maintaining shop equipment are physical acts; inspecting parts, verifying systems and commissioning are inspections; determining requirements and selecting gauges are judgements; converting blueprints into shop drawings is drafting outside KEYFLOW; hiring, training and supervising apprentices (18782) is missing as certified L178c2 row 5198 and L215c1 row 1024 (RATING RULE, productGapsNote); no task names a record, estimate, order or schedule kept as part of the duty. Precedents the author names (notes.precedentsUsed): certified L131c1 47-2221.00, L161c2 47-2152.00, L221r2 47-2031.00, L206r3 47-2111.00, L190c1 47-2231.00, L233r3 47-2081.00, L243r2 47-2053.00, L246 47-2043.00 and 47-2082.00, L075c2 49-9021.00, L095c2 47-4099.03 and L207r2 47-4011.01; their partial rows keep records, inventories, estimates, orders or schedules, or were rated on a booking, note or record, and no task of this occupation names such a record. Rated for a small Trinidad and Tobago sheet metal shop and contractor by author judgement (scopeStatement; UNVERIFIED); no building, roofing, HVAC, welding, green-building or licensing law, code, standard, scheme, licence or regulator is named and ttNote and licensing stay UNVERIFIED; the custom-order validator's HVAC schema has no save or submit and no row is rated on it. LC-D62a: no row counts a Settings > Compliance engine. Pin KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 13:06 UTC). The r1 and r2 payloads both declare authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L251 and batch 'L251', as the brief names. The r1 PASS review is kept as notes.priorReview. Not a supersession: 47-2211.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors on records[4].basis (cut-list search) and the L024 attribution were fixed in r2. Left as backlog in the r1 PASS review (priorReview): certified precedents L075c2 (HVAC mechanics) and L087c1 (medical equipment repairers), A269, still rate maintenance and installation rows partial on a booking or note; a later corrector pass may align them.",
+          "The r2 review has no finding beyond a note (all r2 changes correct, prior finding resolved). Follow-up verdict: followups.json (r1, no new row, no amendment) verified correct in the r1 review."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2211.00-L251-reviewer-sonnet-L251.json",
+          "result": "PASS",
+          "sha256": "98b234ebe5bdd9fff95f176c528a5750e9ed742d602dbf1344905f3798c038c6",
+          "payloadSha256": "5d780761c1e852f601288927cdaa99b7a919b7fb487508e6f4a8bb49a0d95b4c",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+          "branchPath": "reviews/LEAN/REVIEW-47-2211.00-L251-reviewer-sonnet-L251.json",
+          "driveFileId": "1IkhicRrUOCFPWX_c5Hdj0hTfqGwJywtX",
+          "receiptSha256": "6ae462ab3559c900ead7135f82a2c2548369060196dfdba0f57929a53e70d9b5",
+          "receiptDriveFileId": "1GY-XwKT3JT_C4mFu3FuD91MwpKETZPvt",
+          "note": "r1 PASS with minors (records[4].basis named a cut-list search not in the stated term list; the L024 point (1) attribution; precedents L075c2 and L087c1 not uniform); the first two fixed in r2 before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2211.00-L251r2-reviewer-sonnet-L251.json",
+          "result": "PASS",
+          "sha256": "710af9595071d3968ebd180e9861400fad423e2341b93b37c00d073cd7d6a7d3",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+          "payloadSha256": "8726c2109c9d12991b25ed801e5f574e957605b507c7651731560b34f011b48f"
+        },
+        "earlierRevision": {
+          "file": "LEAN-47-2211.00-L251.json",
+          "sha256": "5d780761c1e852f601288927cdaa99b7a919b7fb487508e6f4a8bb49a0d95b4c",
+          "bytes": 286925,
+          "driveFileId": "1uwG_13O25rkcRX6w6PqWFY19Ws-hr-Cx",
+          "receiptSha256": "3c2175e471497bda7d81afa6f6ef0580c73070025b2fd24bb865999fb62f60a1",
+          "receiptDriveFileId": "1x6dIWVRUml8jGloeAPadVDVmzSrolL2c",
+          "certified": false
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L251",
+        "file": "LEAN-L251-followups.json",
+        "sourceFile": "followups.json (batch folder L251, r1; the only follow-up file of the batch)",
+        "sha256": "d59648fd19f784e67b025e8897995aa8e1a5cb4e25ffdbcc27c5cca1c8968a14",
+        "driveFileId": "1OFOPnfHZe_cTZKxmDC2cILZgC-_sJoYT",
+        "receiptSha256": "fcd73b9b8f709afd90c43bf04d8e27d6998d4f4b57a3b2885e2f5504192c816d",
+        "receiptDriveFileId": "1-Za0_zztrGfeeUM9z5tjdGfx5rayl_ic",
+        "review": {
+          "files": [
+            "REVIEW-49-9044.00-L251-reviewer-sonnet-L251.json",
+            "REVIEW-47-2211.00-L251-reviewer-sonnet-L251.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is verified in both r1 dossier reviews, each naming followups.json sha256 d59648fd19f784e67b025e8897995aa8e1a5cb4e25ffdbcc27c5cca1c8968a14 as followupsPayload and finding it correct (no new row, no amendment; every referenced draft exists and says what is cited); the r1 HOLD of 49-9044.00 concerned approvals[2] only, not the follow-up file; the r2 delta reviews do not touch it; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "d59648fd19f784e67b025e8897995aa8e1a5cb4e25ffdbcc27c5cca1c8968a14"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row: rows []. Its rowsNote: every gap of both dossiers is a physical act, a test, inspection, diagnosis or direction made at the work, a judgement, planning or drafting, or hiring, training and supervision, with no record of its own (rating rule), or is held by an existing draft named on its row.",
+          "NO amendment: amendsDrafts []. Drafts referenced as they stand: research draft FU-ATLAS-WORK-ORDER with its L024, L057, L064, L075, L082 and L114 amendments; research draft FU-ATLAS-MAINTENANCE-PLAN with its L087 amendment; the L131 amendment of L097 FU-ATLAS-PERMIT-TO-WORK; L003 FU-ATLAS-EQUIPMENT-REGISTER; L046 FU-ATLAS-PRODUCTION-ORDER; L004 FU-ATLAS-STAFF-FILE with the planned MD-HR-RECRUIT-SERVER (PROGRAMME-PLAN-001.json:17425, todo).",
+          "Its checkedAgainst counts: 926 JSON objects by id, draftId, amends or fuId keys starting with FU- (924 by id alone), 214 distinct ids, over 278 followups*.json files in 176 lean-L* folders and 71 certified Drive follow-up files; one 'shop drawings' hit (the L168 amendment of FU-ATLAS-ENGAGEMENT-RECORD), read and not the same duty. Both r1 reviews reproduced these counts.",
+          "Cites pinned to KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 13:06 UTC). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L251: NO new row and NO amendment. followups.json (r1) is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L251 (two new occupations), in the shape of CL-LEAN-20261217-A271-r1.json (L243: r2 after a HOLD with notes.holdReview, and r2 after an r1 PASS with minors with notes.priorReview, each with notes.fixReview) and CL-LEAN-20261217-A278-r1.json (L250, notes.earlierRevision); relevanceTier 'C' on each entry.",
+    "Both dossiers are relevance tier C, as each file declares (LC-D60: tier taken from the file): 49-9044.00 relevance.csv:808 (36.9), 47-2211.00 :741 (36.8), in Claude's lane under LC-D58b (scope/CL-LANE-ALLOCATION-20261214-r1.json:88-89, newDossiers.Claude.tierC); these were the first two codes tools/lean_queue.py listed before this ledger. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: both dossiers and followups.json name KEYFLOWOS 86e768fc87 (origin/main 86e768fc877f5ca685e293b695ffce8e5dbf8379, commit time 10:33:34 UTC on 2026-12-17, merge of PR #683 'unkillable/uk02-whatsapp-grounded-key-replies', fetched at the batch's survey at about 13:06 UTC), the pin of L244 and L246-L250; every product cite is path:line on that pin.",
+    "Certified payloads and reviews: 49-9044.00 r2, PASS on a delta recheck after an r1 HOLD; 47-2211.00 r2, PASS on a delta recheck after an r1 PASS with minors; followups.json r1, verified in both r1 reviews. All four reviews are by reviewer-sonnet-L251, model claude-sonnet-5-5, and go to reviews/LEAN.",
+    "Authors, as each file declares: all four payloads and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L251, batch 'L251' (the r2 payloads also declare batch 'L251', with revision.of 'L251', r 2), as the brief names. Reviewer reviewer-sonnet-L251; recorder recorder-L251 (this session). No session is two of these.",
+    "Counts (from each final file, by script): 49-9044.00: 23 tasks; 0 covered, 0 partial, 23 missing. 47-2211.00: 19 tasks; 0 covered, 0 partial, 19 missing. No status changed at r2 (each delta review says so, and the recorder's diff of r1 against r2 finds every status identical). Both match each productGapsNote and each review.",
+    "LC-D62a: neither dossier counts a Settings > Compliance engine; the equipment register and the recall/PM cadence tab (demo evaluation, saves nothing) are context only.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): both dossiers note that certified L075c2 (49-9021.00) and L087c1 (49-9062.00), A269, rate maintenance and installation rows partial on a booking or note while this batch rates such rows missing under the rating rule; a later corrector pass may align them. All other r1 minors were fixed in r2.",
+    "Follow-ups: NO new draft row and NO amendment in this batch. Nothing is filed on KEYFLOWOS main.",
+    "Inputs verified: every file hashed in full before upload (four payload revisions, followups.json, four reviews), matching the sha256 each review names. All nine files were uploaded to Drive Claude/ (followups.json as LEAN-L251-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L251/receipts/DRIVE-IDS.json. The r1 payloads were uploaded with receipts but not certified.",
+    "Lean total: 501 before (state/ATLAS-STATE.json after CL-LEAN-20261217-A278-r1), 503 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 501,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261217-A278-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 503
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

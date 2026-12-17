@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9044.00-L251r2.json",
+  "sha256": "8965fcde57726bf4740b1143fd45927822289c6bef1bc0f9c59dc5dfdad5cc04"
+ },
+ "result": "PASS",
+ "checked": "Delta r1 to r2 by script: only approvals[2].product, productGaps 21083/3048/3054 followUp, ownedEventsNote, notes.holdReview and revision changed, each matching revision.changes. New approvals[2] text checked at 86e768fc87: approvals/page.tsx form has title, description, type; approval-request.service.ts:27-38 takes description and payload; no machine or test-result field. L114 r2 wording matches its text (vehicle wheel alignment folded into L082 point 3). L024 attribution fixed. lean_check LEAN_OK, lane_check LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r2 changes correct; no other r1-to-r2 difference. Prior finding resolved.",
+   "fix": "none"
+  }
+ ]
+}

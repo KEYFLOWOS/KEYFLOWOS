@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L251",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2211.00-L251.json",
+  "sha256": "5d780761c1e852f601288927cdaa99b7a919b7fb487508e6f4a8bb49a0d95b4c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d59648fd19f784e67b025e8897995aa8e1a5cb4e25ffdbcc27c5cca1c8968a14"
+ },
+ "result": "PASS",
+ "checked": "47-2211.00 Sheet Metal Workers only. Hashes of both payloads and followups.json matched the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 19 task ids, statements, Core/Supplemental types (13/6), importances, task_statements.csv:14187-14205 and task_ratings.csv rows (171 rows, 124427-124597), the 18 software rows 29002-29019 (5 Hot, 0 In Demand, 9 CAD and 5 CAM rows) and occupation_data.csv:741; the 'above N' ranks and order of coreDutiesSelectionNote reproduce. About 70 path:line cites read with git show 86e768fc87 (origin/main equals the pin): bookings controller notes/create/staff/status, booking-form.tsx:245 (staff required), quotes-panel accept, quote and QuoteItem schema, Expense.contactId and the Client picker, InventoryStock fields, StaffMember, plans.ts Free/Flow limits, team/page.tsx Staff preset, approval-request.service filing map (nine types) and approval.controller operations write, policy-engine thresholds, commerce.service quote-accepted lock, Settings > Compliance equipment register fields, nav-config lines, v1-modules hidden entries (projects, procurement, key_inbox), event emitters and flow-bridge patterns (calendar_event. not matched by /^calendar\\./). Custom-order gate confirmed: governance-screening-panel.tsx:316-377 has a schema select, a textarea and a result, no save or submit; validateCustomOrder is used only by that panel, a server validate endpoint and an unrelated ITE validator; the HVAC schema is custom-order-validator.ts:87-105 with gauges 16-26GA; no row is rated on it. Term search rerun by script over 3,314 .ts/.tsx/.prisma files in apps and packages (spec/test/e2e skipped): every count (0 for flashing|gutter|downspout, shop drawing, apprentice, LEED, commissioning; 1 and 1 for sheet metal and duct; 2 for roofing) reproduces. All 19 rows are missing, recounted by script (0 covered, 0 partial, 19 missing). Reverse error tested row by row (hire/train, drawings, gauge selection, inspection, maintenance): no reachable page does part of any duty itself; invite-a-member and staff records are account setup, not hiring. Rebuilt the certified corpus from the ledgers up to A274 (493 payloads, 8,175 rows): every siblingCheck count ('N certified rows match / same / differ / named / not comparable') reproduces for all 19 rows, all 31 precedent labels (batch, row, occupation, status, current ledger) match, and the precedentsUsed occupation counts match. Sampled and checked 40+ absolute-word sentences (no/only/none/nothing/cannot) against code. followups.json: WORK-LEDGER counts (106/361/171) and the 15 term searches reproduce; 176 folders, 278 files, 926 objects (924 by id), 214 ids and 71 drive files reproduce, with the one shop-drawings hit (L168) as stated; every referenced draft exists in the named file with the cited point (L024 point 1 and 5, L064 points 2 and 4, L075 point 4, L046 points 1-3, L003, L004, PROGRAMME-PLAN :17425). No T&T law, licence, board, standard or regulated claim; ttNote and licensing are UNVERIFIED and name nothing. Document generator: no role uses it; toolsNote correctly says operations write.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records[4].basis ('Shop fabrication job and cut list') says the scopeStatement term search finds no shop-drawing or cut-list line. The scopeStatement lists a 'shop drawings?' pattern but no cut-list pattern. A rerun of 'cut ?lists?|cutting lists?|offcuts?|cutlist' over the same 3,314 files finds 0 lines, so the outcome is true, but the label names a term that was not in the stated search.",
+   "fix": "Add the cut-list pattern to the scopeStatement term list or reword the basis to 'no shop-drawing line'."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says the 'work_order.' prefix is proposed by 'point (1)' of the research draft FU-ATLAS-WORK-ORDER's L024 amendment. In lean-L024/followups.json point (1) is the unit worked on with its repair history; the 'Emit work_order.* (opened, approved, completed, closed)' sentence is the closing sentence, after point (6). The substance (intended, not emitted) is right; booking. and quote. both have real v1 emitters (bookings.service.ts:720 and 1945, commerce.service.ts:2467 and 3439, flow bridge :32 and :76).",
+   "fix": "Say 'the closing sentence of the L024 amendment' instead of 'point (1)'."
+  },
+  {
+   "severity": "minor",
+   "text": "Certified precedents in the corpus are not uniform on near-identical duties: L075c2 (HVAC mechanics, A269) and L087c1 (medical equipment repairers, A269) still rate maintenance and installation rows partial on a booking or note. The dossier discloses every such row in siblingCheck and follows the rating rule, which is what the brief instructs; I found no row that a reachable page does in part, so I do not hold on it.",
+   "fix": "none; a later corrector pass may align L075c2 and L087c1."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: tasks, importances, tools and every count above; approvals (Quote Discount at revenue write, Expense/Purchase Order at expenses write, the nine-type map, General at operations write, quote locked once accepted); roleAccess (Staff preset bookings write, crm read, settings/team/ai/connect none; owner admin except connect); Free plan limits (1 staff, 1 stock location, recurringInvoices false) and Flow (5, 3); no hidden module is counted as coverage; ownedEvents prefixes booking. and quote. both have v1 emitters. Follow-up verdict: followups.json holds no new row and no amendment, and that is correct, since every gap is a physical act, inspection, judgement, drafting or hiring with no record of its own, or is held by an existing draft that exists and says what is cited.",
+   "fix": "none"
+  }
+ ]
+}
