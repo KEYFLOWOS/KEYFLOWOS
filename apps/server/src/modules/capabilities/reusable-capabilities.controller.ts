@@ -15,6 +15,7 @@ import {
 } from '@nestjs/common';
 import {
   allocateLotsFefo,
+  CommissionInputError,
   computeCommissionSplit,
   computeSplitPayerAllocation,
   convertUom,
@@ -79,12 +80,13 @@ function parseDateOrNow(iso?: string): Date {
  * Reusable Horizontal Capability API (LC-D57 / D-388).
  *
  * Exposes all 6 zero-dependency deterministic horizontal engines across all
- * business workspaces without vertical code silos or tenant hardcoding:
+ * business workspaces without vertical code silos or tenant hardcoding
+ * (numbered as LC-D57d numbers them):
  *   - E1: Non-PHI Compliance Boundary
- *   - E2: FEFO Lot Allocation, Expiry Alerts & Multi-Hop UOM Conversion
- *   - E3: Recall, Preventive Maintenance, Calibration, Rebooking & Dues Cadences
- *   - E4: Credential-Gated Constraint Dispatch & Exact Minor-Unit Commission Splits
- *   - E5: Exact Minor-Unit Split-Payer Allocation & Association Dues / CE Standing
+ *   - E2: Recall, Preventive Maintenance, Calibration, Rebooking & Dues Cadences
+ *   - E3: Credential-Gated Constraint Dispatch & Exact Minor-Unit Commission Splits
+ *   - E4: Exact Minor-Unit Split-Payer Allocation & Association Dues / CE Standing
+ *   - E5: FEFO Lot Allocation, Expiry Alerts & Multi-Hop UOM Conversion
  *   - E6: Declarative D-388 Industry Archetype Pack Discovery & Activation
  */
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, RateLimitGuard)
@@ -253,13 +255,19 @@ export class ReusableCapabilitiesController {
   @RequireModuleScope('revenue', 'read')
   @RateLimit(60, 60_000)
   calculateCommission(@Body() dto: CalculateCommissionDto) {
-    return computeCommissionSplit({
-      grossAmountMinor: dto.grossAmountMinor,
-      deductionMinor: dto.deductionMinor,
-      flatRateBps: dto.flatRateBps,
-      tiers: dto.tiers,
-      priorPeriodNetMinor: dto.priorPeriodNetMinor,
-    });
+    try {
+      return computeCommissionSplit({
+        grossAmountMinor: dto.grossAmountMinor,
+        deductionMinor: dto.deductionMinor,
+        flatRateBps: dto.flatRateBps,
+        tiers: dto.tiers,
+        priorPeriodNetMinor: dto.priorPeriodNetMinor,
+      });
+    } catch (err) {
+      // ATLAS-E3 EC5: the engine refuses non-integer amounts and out-of-range rates instead of truncating.
+      if (err instanceof CommissionInputError) throw new BadRequestException(err.message);
+      throw err;
+    }
   }
 
   @Post('billing/split-payer')

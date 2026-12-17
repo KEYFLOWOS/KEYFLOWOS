@@ -20,7 +20,7 @@ import {
 } from '@keyflow/shared';
 import { NonPhiBoundaryService } from './non-phi-boundary.service';
 
-describe('LC-D57 Reusable Horizontal Capability Engines (E1-E6, D-388 Zero-Silo)', () => {
+describe('LC-D57 Reusable Horizontal Capability Engines (E1-E6 in LC-D57d numbering, D-388 Zero-Silo)', () => {
   const AS_OF = new Date('2026-12-14T00:00:00Z');
 
   describe('E1: CAP-NON-PHI-GUARD (Strict Non-PHI Boundary)', () => {
@@ -66,7 +66,7 @@ describe('LC-D57 Reusable Horizontal Capability Engines (E1-E6, D-388 Zero-Silo)
     });
   });
 
-  describe('E2: CAP-LOT-EXPIRY-UOM (FEFO Lot Allocator, Expiry Alerts & UOM Graph)', () => {
+  describe('E5: CAP-LOT-EXPIRY-UOM (FEFO Lot Allocator, Expiry Alerts & UOM Graph)', () => {
     it('allocates strictly FEFO, skips expired lots, and raises sorted expiry alerts', () => {
       const lots = [
         { lotId: 'lot-exp', sku: 'BAT-312', lotNumber: 'L01', quantityAvailable: 50, unit: 'pack', expiresAt: '2026-12-01T00:00:00Z' },
@@ -105,7 +105,7 @@ describe('LC-D57 Reusable Horizontal Capability Engines (E1-E6, D-388 Zero-Silo)
     });
   });
 
-  describe('E3: CAP-RECALL-AND-MAINTENANCE-CADENCE (Multi-Vertical Cadence Engine)', () => {
+  describe('E2: CAP-RECALL-AND-MAINTENANCE-CADENCE (Multi-Vertical Cadence Engine)', () => {
     it('evaluates recall, PM, calibration, warranty, rebooking, and dues renewal sorted by urgency', () => {
       const rules = [
         { ruleId: 'hvac_pm', kind: 'PREVENTIVE_MAINTENANCE' as const, label: 'Quarterly PM', intervalDays: 90, leadNoticeDays: 14 },
@@ -127,7 +127,7 @@ describe('LC-D57 Reusable Horizontal Capability Engines (E1-E6, D-388 Zero-Silo)
     });
   });
 
-  describe('E4: CAP-CREDENTIALS-RESOURCES-COMMISSIONS (License Gate + Constraint Dispatch + Exact Splits)', () => {
+  describe('E3: CAP-CREDENTIALS-RESOURCES-COMMISSIONS (License Gate + Constraint Dispatch + Exact Splits)', () => {
     it('gates expired staff credentials before constraint scheduling and computes exact minor-unit commissions', () => {
       const workers = [
         { id: 'staff-valid', skills: ['hvac'], territories: ['north'], availability: [{ startMinute: 480, endMinute: 960 }], maxJobs: 3 },
@@ -163,7 +163,7 @@ describe('LC-D57 Reusable Horizontal Capability Engines (E1-E6, D-388 Zero-Silo)
     });
   });
 
-  describe('E5: CAP-SPLIT-PAYER-AND-DUES (Split-Payer Billing + Association Dues/CME)', () => {
+  describe('E4: CAP-SPLIT-PAYER-AND-DUES (Split-Payer Billing + Association Dues/CME)', () => {
     it('splits insurer + co-pay with deductible & cap to the exact cent, and evaluates association standing & CE credits', () => {
       const alloc = computeSplitPayerAllocation(100_000, {
         primaryPayerId: 'ins-1',
