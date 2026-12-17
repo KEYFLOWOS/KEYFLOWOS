@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E2-CADENCE
 source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
-source_head: f001b3a01c277cc36b558259f002f3d1135daaf7
+source_head: fd52d0e142ebc500b1762a9dcf3363b2a9a51f72
 implementation_branch: impl/atlas-e2-cadence
 pr_number: 707
 state: RETURNED
@@ -15,12 +15,13 @@ previous_return_message_ids: []
 never_posted_return_message_ids: []
 summary: >-
   First slice of ATLAS-E2: cadence engine, rules, service equipment, enrollments and completions,
-  and the /cadence routes. Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
+  and the /cadence routes; PR 707 review fixes (forget erasure, gate, roll-forward, queue paging). Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
 remainder:
   - findDue on the shared day count, booking hooks, daily sweep with catch-up (AC2, AC6, AC7, AC8)
   - 42-day REBOOK removal, Today discharge completion (AC9, AC10)
   - web pages and nav, legacy JSON migration and 410 on old PUTs, events (AC14, AC15)
-  - E6 gate and E3 credential expiry hook-ups; erasing E2 rows on contact forget
+  - E6 gate and E3 credential expiry hook-ups
+  - seedFromPack inside the activation transaction (activation route is E6's write set)
 exact_head_proof:
   - gate: CI/CD Pipeline
     status: PENDING
