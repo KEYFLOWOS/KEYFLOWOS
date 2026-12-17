@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D09",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2056.00-L098c3.json",
+  "sha256": "586e72710bbff591bcf6a0b45a8c03f2ebcf4baf002d2ecab1bd6418d64deb09"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-2056.00-L098c2.json",
+  "sha256": "a2a6f4a524054edf335ffdb2e7beab2809f57f19fd8976524b6a14d8cb87a1ef"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original LEAN-29-2056.00-L098c2.json sha256 a2a6f4a52405 matches the chunk list and revision.ofSha256; batch and authorSession unchanged; revision.prior equals the certified payload's own revision (null or identical); revision.of/ofSha256/r/reason right (reason names 'LC-D63 item (3)'). Own leaf-by-leaf walk (review/scripts/rv.py) of the certified payload and this file apart from top-level revision: same key order, no extra or unused changed path, every old equals the certified leaf, replaying the 4 listed revision.changes over the certified payload reproduces the file exactly; productGaps statuses identical to the certified payload ({'missing': 5, 'partial': 13}), so no count sentence needed to move and the covered/partial/missing counts reproduce by script. All 5 chunk rows (scopeStatement b, scopeStatement e, productGaps.2.product e, productGaps.9.product e, productGaps.14.product e) are changed, text only, no listed row skipped. Sweep changes (0): none; each read as a word-level diff and judged true at d37089a71f. Facts read with git show at d37089a71f: plans.ts products :344 (25), warehouses :358-360 (comment 358-359, warehouses: 1 at :360), Flow :408 (3), KEYFLOW :456 (-1); marketplace.controller.ts:125-129 (PlanLimitGuard warehouses on createWarehouse); non-PHI guard: crm-timeline.service.ts:573-580 (note body), crm.service.ts:863-876 and 1308-1321 (custom, customFieldValues, sourceDetail, tags on create/update), non-phi-boundary.service.ts:37-102 (mode from complianceData or archetype), non-phi-guard.ts:208 (STANDARD returns allowed), no guard call in apps/server/src/modules/bookings (git grep); every sentence in this file saying clinical text can be typed into a contact note, tag or custom field carries the NON_PHI_PRACTICE/STANDARD qualifier; Sweep of every string outside revision and timing by script for: plans.ts:357/343, no warehouse, warehouses 0, allows no, paid plan, (paid, Free plan, FAQ/polic/Your page/storefrontConfig, remind/expir/asset.expiring, who approved/not who/time, not who made, nothing stops/bars/typed/guard: no item-3 false fact remains (the remaining 'paid plan' hits are qualified by the one Free location or are two-warehouse transfers). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

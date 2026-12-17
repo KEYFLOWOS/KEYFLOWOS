@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D09",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-1131.00-L208c1.json",
+  "sha256": "bbda956ea2cbe4c7c324b0e16ddfbc089cd0a73cb5353eafa98bbab794d2081a"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-1131.00-L208r3.json",
+  "sha256": "58689e300710ca056c77bffc6f909e717c3a8de258397b6e80388cd9270cbca3"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original LEAN-31-1131.00-L208r3.json sha256 58689e300710 matches the chunk list and revision.ofSha256; batch and authorSession unchanged; revision.prior equals the certified payload's own revision (null or identical); revision.of/ofSha256/r/reason right (reason names 'LC-D63 item (3)'). Own leaf-by-leaf walk (review/scripts/rv.py) of the certified payload and this file apart from top-level revision: same key order, no extra or unused changed path, every old equals the certified leaf, replaying the 6 listed revision.changes over the certified payload reproduces the file exactly; productGaps statuses identical to the certified payload ({'missing': 32, 'partial': 1}), so no count sentence needed to move and the covered/partial/missing counts reproduce by script. All 2 chunk rows (records.1.basis e, productGaps.30.product e) are changed, text only, no listed row skipped. Sweep changes (4): journey.3.text (e (sweep)); productGaps.19.product (e (sweep)); records.1.name (e (sweep)); scopeStatement (e (sweep)); each read as a word-level diff and judged true at d37089a71f. Facts read with git show at d37089a71f: plans.ts products :344 (25), warehouses :358-360 (comment 358-359, warehouses: 1 at :360), Flow :408 (3), KEYFLOW :456 (-1); marketplace.controller.ts:125-129 (PlanLimitGuard warehouses on createWarehouse); Sweep of every string outside revision and timing by script for: plans.ts:357/343, no warehouse, warehouses 0, allows no, paid plan, (paid, Free plan, FAQ/polic/Your page/storefrontConfig, remind/expir/asset.expiring, who approved/not who/time, not who made, nothing stops/bars/typed/guard: no item-3 false fact remains (the remaining 'paid plan' hits are qualified by the one Free location or are two-warehouse transfers). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}

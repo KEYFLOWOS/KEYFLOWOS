@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D09",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9094.00-L048c2.json",
+  "sha256": "847e0e82fa375562bd22b210c3397ec9e83fa52eee656575822640b85c5c5426"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-9094.00-L048c1.json",
+  "sha256": "3f492a0e59e2ae7d357b16631425de8109ba8f663f85a0973ea9fde9ac6fdb30"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original LEAN-31-9094.00-L048c1.json sha256 3f492a0e59e2 matches the chunk list and revision.ofSha256; batch and authorSession unchanged; revision.prior equals the certified payload's own revision (null or identical); revision.of/ofSha256/r/reason right (reason names 'LC-D63 item (3)'). Own leaf-by-leaf walk (review/scripts/rv.py) of the certified payload and this file apart from top-level revision: same key order, no extra or unused changed path, every old equals the certified leaf, replaying the 1 listed revision.changes over the certified payload reproduces the file exactly; productGaps statuses identical to the certified payload ({'missing': 6, 'partial': 5}), so no count sentence needed to move and the covered/partial/missing counts reproduce by script. All 1 chunk rows (productGaps.6.product b) are changed, text only, no listed row skipped. Sweep changes (0): none; each read as a word-level diff and judged true at d37089a71f. Facts read with git show at d37089a71f: plans.ts products :344 (25), warehouses :358-360 (comment 358-359, warehouses: 1 at :360), Flow :408 (3), KEYFLOW :456 (-1); marketplace.controller.ts:125-129 (PlanLimitGuard warehouses on createWarehouse); non-PHI guard: crm-timeline.service.ts:573-580 (note body), crm.service.ts:863-876 and 1308-1321 (custom, customFieldValues, sourceDetail, tags on create/update), non-phi-boundary.service.ts:37-102 (mode from complianceData or archetype), non-phi-guard.ts:208 (STANDARD returns allowed), no guard call in apps/server/src/modules/bookings (git grep); every sentence in this file saying clinical text can be typed into a contact note, tag or custom field carries the NON_PHI_PRACTICE/STANDARD qualifier; Sweep of every string outside revision and timing by script for: plans.ts:357/343, no warehouse, warehouses 0, allows no, paid plan, (paid, Free plan, FAQ/polic/Your page/storefrontConfig, remind/expir/asset.expiring, who approved/not who/time, not who made, nothing stops/bars/typed/guard: no item-3 false fact remains (the remaining 'paid plan' hits are qualified by the one Free location or are two-warehouse transfers). lean_check --onet: LEAN_OK; lane_check: LANE_OK."
+}
