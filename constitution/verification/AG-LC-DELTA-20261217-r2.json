@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-17T11:07:30Z",
+ "repoMainCommit": "86e768fc877f5ca685e293b695ffce8e5dbf8379",
+ "notes": "Absorbed 1 updated origin/main file from PR #683 (86e768fc8, merged 2026-12-17T10:33:34Z, UK-02 WhatsApp B02 DNC guard & KEY grounded reply drafter): docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md (DELTA-00097 superseding DELTA-00096) into C06.29 (C06-r46) and synthesized UK-02 implementation into C05.18 (C05-r13). Zero unabsorbed .md drift remains across all 1,245 origin/main .md files.",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00097",
+   "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+   "prNumber": 683,
+   "mergeCommit": "86e768fc877f5ca685e293b695ffce8e5dbf8379",
+   "format": "md",
+   "sha256": "6d1659bbe835e1f0f9799965ed22901256e26af5f2ee1bde2fea8c7bea72959a",
+   "bytes": 332790,
+   "supersedes": "DELTA-00096",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r46",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  }
+ ],
+ "reconciledDiscrepancies": [
+  "PR #683 added WhatsAppController.draftReply (POST /whatsapp/businesses/:businessId/conversations/:conversationId/draft-reply, disposition exempt-guard: WhatsAppOperationsScopeGuard + @RequireModuleScope('operations', 'read')) to REST-SCOPE-CENSUS-2026-11-13.md (DELTA-00097) without altering top-level census summary counters.",
+  "Dependabot PR #379 closed at 2026-12-17T05:13:25Z; 5 non-Dependabot open PRs remain (#681, #688, #689, #690, #691)."
+ ],
+ "confirmed": true
+}
