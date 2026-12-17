@@ -1184,3 +1184,27 @@ test('SRD-08: shared path passes when merge message names only X, throws when it
   }
 });
 
+test('SRD-06: the real repo at HEAD resolves all 7 delivered_by packets as done via recorded:V1-VERIFICATION with 0 g_alias_5_acknowledged', async () => {
+  if (isShallow()) return;
+  const { generate } = await import('../status.mjs');
+  const s = generate(root, 'HEAD', { shallowChecked: true });
+  const expectedRecorded = [
+    'FU-VITEST-DECORATOR-METADATA',
+    'FU-CI-MERGE-QUEUE',
+    'RR-OWNER-RULINGS-RECORD',
+    'TOF-CI-PYTHON-HARVESTER',
+    'FU-NMS-SERVER-METADATA',
+    'RR-INDEX-COVERAGE-REPORT',
+    'FU-PRESENCE-REVENUE-SCOPE',
+  ];
+  for (const id of expectedRecorded) {
+    const row = rowOf(s, id);
+    assert.equal(row.status, 'done', `${id}: ${JSON.stringify(row)}`);
+    assert.equal(row.uncertain, false, `${id}: ${JSON.stringify(row)}`);
+    assert.ok(row.via?.includes('recorded:V1-VERIFICATION'), `${id}: ${JSON.stringify(row)}`);
+  }
+  const v = JSON.parse(fs.readFileSync(path.join(root, lib.VERIFICATION_PATH), 'utf8'));
+  assert.deepEqual(v.g_alias_5_acknowledged, []);
+});
+
+
