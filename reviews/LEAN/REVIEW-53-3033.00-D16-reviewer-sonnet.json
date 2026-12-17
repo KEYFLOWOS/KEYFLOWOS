@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D16",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3033.00-L204c1.json",
+  "sha256": "50afa51fdf627cbe09e5eb02f05a51278f0ff7695024d42bf8b35cb4f96cd87a"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-3033.00-L204r2.json",
+  "sha256": "6c7324e1622ca351eefdea30cfd796341b64cd6f6997f2534f19c347350d8334"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Minor: 'Upcoming expirations' list is entries with expiresAt before now+30 days (business-assets.service.ts:163-165), which also lists already-expired entries; 'expiring within 30 days' is slightly narrow.",
+  "Minor: 'read only on /app/temporal-flow' is the scope's own wording (item 3 c) but temporal-flow.service.analyze (reads asset.expiring_soon at :951-953 and :1137, d37089a71f) is also called by key-cortex/organs/temporal-flow-adapter.service.ts:62, 221 and genome-composites-for-reader.ts:79-91, so 'only' is not strictly proved; 'no reminder is sent' still holds (those paths build an analysis, not a send). Kept as scope-mandated; owner/main session may soften."
+ ],
+ "checked": "Payload sha256 50afa51fdf627cbe09e5eb02f05a51278f0ff7695024d42bf8b35cb4f96cd87a; revision.of/ofSha256 LEAN-53-3033.00-L204r2.json verified against /home/user/work/current (sha 6c7324e1622c). Own script review/scripts/rv.py: leaf-by-leaf walk apart from the top-level revision: every differing string leaf is listed in revision.changes with exact old and new (no unlisted, no extra path), replay of the 9 changes over the certified payload reproduces the new file exactly, revision.prior equals the certified payload's revision, batch and authorSession unchanged, reason names 'LC-D63 item (3)', every change rule starts 'LC-D63 item (3) <letter>' with '(sweep)' where outside the chunk rows. Chunk rows covered: productGaps 2 and 5 (item 3 e) plus sweeps: scopeStatement, toolsNote, records 3 name, roleAccess 8 (e); records 4 fields 1, productGaps 1 and 3 (c); each productGaps status is unchanged (no status row is listed for this payload), so counts are unchanged. Cites read with git show at d37089a71f in /home/user/KEYFLOWOS: plans.ts products :344/:398, warehouses :358-360 (Free 1), :408 (Flow 3), :456 (KEY -1); Asset Registry service.ts:71-80 (asset.expiring_soon emitted at creation), asset-registry-panel.tsx:220-237 (Upcoming expirations), v1-modules.ts:850-857 (/app/temporal-flow deferred), service.ts:153-166; every new 'at KEYFLOWOS d37089a71f' cite has a right line. Broad regex sweep (sweep.py) over every string outside revision for: not who, who approved, remind, expiring, no warehouse, no location, paid plan, plans.ts:357/40x, Free plan, FAQ, polic, booking page, /book, clinical text, Non-PHI, guard, stops: no sentence still says the Free plan has no stock location or stock is paid-plan only (remaining 'paid plan' hits are second location, invoices, recurring invoices or quoted opening words of other dossiers), no Asset Registry sentence claims a reminder is sent (all say no reminder is sent or are ContactTask or rebook reminders), no 'not who approved', no FAQ/policy-to-/book claim, and no sentence says clinical text can be typed into a contact note, tag or custom field (booking-note mentions are true: the guard does not run on booking notes). lean_check --onet: LEAN_OK; lane_check: LANE_OK. "
+}

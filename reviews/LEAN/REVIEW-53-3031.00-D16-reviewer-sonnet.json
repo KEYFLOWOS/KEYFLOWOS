@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D16",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3031.00-L089c2.json",
+  "sha256": "fe5d95960fb8c8d25d961c7c4412fc4482a65e34f1d2e4b9785b9c5bd2f7a684"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-3031.00-L089c1.json",
+  "sha256": "b2ed217e272cc3605ff0c98486169ad3c11464651d3c02980240039e9f2691e0"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Payload sha256 fe5d95960fb8c8d25d961c7c4412fc4482a65e34f1d2e4b9785b9c5bd2f7a684; revision.of/ofSha256 LEAN-53-3031.00-L089c1.json verified against /home/user/work/current (sha b2ed217e272c). Own script review/scripts/rv.py: leaf-by-leaf walk apart from the top-level revision: every differing string leaf is listed in revision.changes with exact old and new (no unlisted, no extra path), replay of the 3 changes over the certified payload reproduces the new file exactly, revision.prior equals the certified payload's revision, batch and authorSession unchanged, reason names 'LC-D63 item (3)', every change rule starts 'LC-D63 item (3) <letter>' with '(sweep)' where outside the chunk rows. Chunk rows covered: productGaps 7 and 9 (item 3 e) plus scopeStatement sweep; each productGaps status is unchanged (no status row is listed for this payload), so counts are unchanged. Cites read with git show at d37089a71f in /home/user/KEYFLOWOS: plans.ts products :344/:398, warehouses :358-360 (Free 1), :408 (Flow 3), :456 (KEY -1); Asset Registry service.ts:71-80 (asset.expiring_soon emitted at creation), asset-registry-panel.tsx:220-237 (Upcoming expirations), v1-modules.ts:850-857 (/app/temporal-flow deferred), service.ts:153-166; every new 'at KEYFLOWOS d37089a71f' cite has a right line. Broad regex sweep (sweep.py) over every string outside revision for: not who, who approved, remind, expiring, no warehouse, no location, paid plan, plans.ts:357/40x, Free plan, FAQ, polic, booking page, /book, clinical text, Non-PHI, guard, stops: no sentence still says the Free plan has no stock location or stock is paid-plan only (remaining 'paid plan' hits are second location, invoices, recurring invoices or quoted opening words of other dossiers), no Asset Registry sentence claims a reminder is sent (all say no reminder is sent or are ContactTask or rebook reminders), no 'not who approved', no FAQ/policy-to-/book claim, and no sentence says clinical text can be typed into a contact note, tag or custom field (booking-note mentions are true: the guard does not run on booking notes). lean_check --onet: LEAN_OK; lane_check: LANE_OK. "
+}
