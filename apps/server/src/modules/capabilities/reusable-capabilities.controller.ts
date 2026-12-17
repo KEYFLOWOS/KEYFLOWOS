@@ -39,6 +39,9 @@ import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
+import { validateIteSupplierOrderForm } from './ite-order-validator';
+import { extractDecisionsAndRuleProposals } from '../ai/decision-rule-extractor.service';
+import { evaluateContractRisk } from '../contracts/contract-risk-evaluator';
 import {
   AllocateLotsFefoDto,
   AssociationStandingDto,
@@ -47,6 +50,8 @@ import {
   ConvertUomDto,
   CredentialGateDispatchDto,
   EvaluateCadenceDto,
+  EvaluateContractRiskDto,
+  ExtractDecisionsDto,
   FilterIntakeFieldsDto,
   NonPhiCheckDto,
   SaveAssociationDto,
@@ -397,6 +402,44 @@ export class ReusableCapabilitiesController {
         `Unknown custom order schema "${dto.schemaId ?? ''}". Provide a registered schemaId or customSchema.`,
       );
     }
+    if (!dto.customSchema && schema.schemaId === 'custom_acoustic_device') {
+      const ite = validateIteSupplierOrderForm(dto.payload ?? {});
+      return {
+        schemaId: schema.schemaId,
+        title: schema.title,
+        complete: ite.complete,
+        readyForSubmission: ite.readyForSupplierSubmission,
+        missingFields: ite.missingFields,
+        missingApprovals: ite.missingApprovals,
+        phiViolations: ite.phiViolations,
+        llmCalls: ite.llmCalls,
+      };
+    }
     return validateCustomOrder(schema, dto.payload ?? {});
+  }
+
+  @Post('governance/extract-decisions')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit(60, 60_000)
+  extractGovernanceDecisions(
+    @Param('businessId') businessId: string,
+    @Body() dto: ExtractDecisionsDto,
+  ) {
+    return extractDecisionsAndRuleProposals({
+      businessId,
+      threadId: dto.threadId,
+      messages: dto.messages,
+      startingRuleVersion: dto.startingRuleVersion,
+    });
+  }
+
+  @Post('governance/evaluate-contract-risk')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit(60, 60_000)
+  evaluateGovernanceContractRisk(@Body() dto: EvaluateContractRiskDto) {
+    return evaluateContractRisk({
+      contractId: dto.contractId,
+      clauses: dto.clauses,
+    });
   }
 }
