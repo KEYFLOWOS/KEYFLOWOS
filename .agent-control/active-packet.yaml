@@ -1,7 +1,7 @@
 # Active packet for draft PR 700 (Atlas capability packet, owner ruling LC-D58/LC-D63 build-out).
 packet_id: KF-ATLAS-E6-ARCHETYPE-PACKS
 source_main: a7173e78df4bc7f432794a13b848f70a90fb0c4b
-implementation_branch: pkt/ATLAS-E6-ARCHETYPE-PACKS
+implementation_branch: impl/atlas-e6-archetype-packs
 pr_number: 700
 state: IMPLEMENTED_AWAITING_REVIEW
 health: GREEN

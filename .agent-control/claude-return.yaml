@@ -1,7 +1,7 @@
 packet_id: KF-ATLAS-E6-ARCHETYPE-PACKS
 source_main: a7173e78df4bc7f432794a13b848f70a90fb0c4b
 source_head: 10404e9b898e685c5d1e146c319e429be81a5649
-implementation_branch: pkt/ATLAS-E6-ARCHETYPE-PACKS
+implementation_branch: impl/atlas-e6-archetype-packs
 pr_number: 700
 state: RETURNED
 health: GREEN
