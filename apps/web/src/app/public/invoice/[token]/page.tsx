@@ -24,6 +24,7 @@ interface PublicReceipt {
   amountDue: number;
   paidAt: string | null;
   issuedAt?: string | null;
+  business?: { name?: string | null; vatNumber?: string | null } | null;
 }
 
 type ReceiptState = { loading: boolean; data: PublicReceipt | null; error: string | null } | null;
@@ -221,6 +222,11 @@ export default function PublicInvoicePage() {
             <div className="min-w-0">
               <p className="text-xs uppercase tracking-wider text-slate-400">Invoice from</p>
               <p className="text-sm font-semibold truncate">{business?.name ?? "Business"}</p>
+              {business?.vatNumber?.trim() && (!servedTotals || Number(servedTotals.taxAmount) > 0) && (
+                <p className="text-xs text-slate-400 truncate" data-testid="public-invoice-vat">
+                  VAT No. {business.vatNumber.trim()}
+                </p>
+              )}
             </div>
           </div>
           <Badge tone={isPaid || isSettledCredit ? "success" : isVoid ? "danger" : "info"}>{statusLabel(invoice.status)}</Badge>
@@ -431,6 +437,14 @@ export default function PublicInvoicePage() {
                       <div className="flex items-center justify-between py-1.5">
                         <dt className="text-slate-400">Paid on</dt>
                         <dd className="font-medium">{formatDate(receipt.data.paidAt)}</dd>
+                      </div>
+                    )}
+                    {receipt.data.business?.vatNumber?.trim() && (
+                      <div className="flex items-center justify-between py-1.5">
+                        <dt className="text-slate-400">VAT No.</dt>
+                        <dd className="font-medium" data-testid="public-receipt-vat">
+                          {receipt.data.business.vatNumber.trim()}
+                        </dd>
                       </div>
                     )}
                   </dl>
