@@ -1,6 +1,6 @@
-packet_id: ATLAS-E1-NON-PHI-GUARD
+packet_id: KF-ATLAS-E1-NON-PHI-GUARD
 source_main: a7173e78df4bc7f432794a13b848f70a90fb0c4b
-source_head: ed04a210e9acb1d4db49713fd762d11e4fb9a255
+source_head: ebd714f5ac1aef6d2dc2848ed52dde68e45dbf0e
 implementation_branch: pkt/ATLAS-E1-NON-PHI-GUARD
 pr_number: 701
 state: RETURNED
@@ -9,4 +9,43 @@ scope_changed: false
 production_touched: false
 provider_traffic: false
 review_status: PENDING_CHATGPT_REVIEW
-proof: CI on draft PR #701 at source_head; local tests could not run (no registry access).
+return_status: AWAITING_POSTCHECK_RETURN
+return_message_id: null
+previous_return_message_ids: []
+never_posted_return_message_ids: []
+summary: >-
+  Server slice of ATLAS-E1 (Non-PHI guard reach) with the PR 701 review fixes at source_head:
+  census row for ReusableCapabilitiesController.nonPhiStatus (exempt-membership), the guard
+  after the CRM authority and booking existence checks, and the HTTP actor on invoice update.
+  Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
+remainder:
+  - forge moves to enforce() so its refusals are recorded
+  - lead form definitions apply the custom-field definition rule
+  - non-phi/check ignores dto.mode for members
+  - per-surface REFUSED-event specs for ai.memory.upsert, ai.semantic.store and capabilities.state.patch
+  - AC8 STANDARD-pack downgrade confirmation and MODE_CHANGED; AC9 keyword fallback removal after M2
+  - AC11 backscan (and its owner-only route); AC12 and AC13 web; AC15 turn-off clears the pack
+  - T5 to T8; the 15 non-CrmService contact writers and messages in the surface registry
+  - SKU-like code allow-fixture for the bare-ICD cue; allow-fixtures for capability state keys
+  - documented non-atomic daily cap; append-only table not enforced by RLS policy
+exact_head_proof:
+  - gate: CI/CD Pipeline
+    status: PENDING
+  - gate: Agent Control Gate
+    status: PENDING
+  - gate: Branch divergence
+    status: PENDING
+  - gate: DAST (Native)
+    status: PENDING
+  - gate: Agent Control Worker Proof
+    status: PENDING
+  - gate: independent semantic review
+    status: PENDING
+proof_matrix:
+  - obligation: vitest server specs for the Non-PHI boundary, its surfaces and the read-scope census
+    evidence_scope: exact_head
+    result: PENDING
+  - obligation: local vitest, tsc and prisma generate
+    evidence_scope: semantic_head
+    result: NOT_RUN
+proof: CI on draft PR 701 at the artifact head; local tests could not run (no registry access).
