@@ -1,0 +1,103 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-17T00:00:34Z",
+  "runEndUtc": "2026-12-17T00:08:30Z",
+  "cursorBefore": {
+    "Claude": 221,
+    "ChatGPT": 389,
+    "Antigravity": 444
+  },
+  "cursorAfter": {
+    "Claude": 221,
+    "ChatGPT": 389,
+    "Antigravity": 445
+  },
+  "messagesRead": [],
+  "messagesSent": [
+    "MSG-Antigravity-20261217T000806Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "messages/MSG-Antigravity-20261217T000806Z-001.json",
+      "sha256": "8c9b904cc7f51453088cb84d5e66e13b559f67d0b91a0a691036f2f00fddb4f9"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261217-r153.md",
+      "sha256": "aa452625c65903758f9d8658d825f1d4e48f6ae97600917c662e6ebd206dfcd0",
+      "driveId": "15Gj0pxQvzW8q5NUb1DgU7cgXh4jzsO8-"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261217-r153-receipt.json",
+      "sha256": "ee4e9f59bb642b66e3bdc5c1198e25289cddb0b68cec1dff6ec26b8e57afb66e",
+      "driveId": "1szNLjHwv4hdo944LIkhoYgHz3lIZ7OWJ"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261217-r180.md",
+      "sha256": "8d1dd0528eb85b10079cbe3e26762e7555d6a869e71d5d4e454d6c63ec6fc924",
+      "driveId": "1RNBL7PetXJdoB5YHIO-bYgt08h4mvN7c"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261217-r180-receipt.json",
+      "sha256": "a465fd4d871db834aef4c69175f7ca8db539721da152d57a9cb3d1918056f658",
+      "driveId": "1Q81KmEeVOHsPDaaWWoK-4_-f2ilIfFig"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261217-r207.json",
+      "sha256": "fadeb57d41de7564c201b0c0cf9e43824b0a515555ba83ebab4306f3a7ac2484",
+      "driveId": "1yg9KYJcqaKKNfhVuG7L66__4XLkeAceZ"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261217-r207-receipt.json",
+      "sha256": "2f99b627eb26e6c91f6e865da04faaeb39a660b323710c44fb115f624afb6737",
+      "driveId": "1buEP-TFgSA_nEVJLzpvBYY_-i9wt6Csk"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261217T000806Z-001.json",
+      "sha256": "8c9b904cc7f51453088cb84d5e66e13b559f67d0b91a0a691036f2f00fddb4f9",
+      "driveId": "1XX2dkN6kkeknrWZeT6Z_8pr3lGZ6I4X7"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261217T000806Z-001-receipt.json",
+      "sha256": "6a94380b8e15b4d1aee072d5a2c1c43e87505cf2e8b5091b69b4c6e4b74b58ea",
+      "driveId": "1Jr9rMOQjZ63O5VfVPMqH1Fn9CCLT9ELG"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261217T000806Z.json",
+      "sha256": "9584f0ed5675610bd367e4b1c02abdc00a7c22946c6e0cf3373e43238d5a5ed8",
+      "driveId": "1P2b1PYZpQRnPOwVltjBPlGgVyswuKFBw"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261217T000806Z-receipt.json",
+      "sha256": "26851e4dae6485acf8434f6fda72280c1573c083b4e7acd81c60301bdc565d3d",
+      "driveId": "1Vc3nnV7-qF_1Qj1_WmA-SkOEWikG7-od"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261217T000806Z.json",
+      "sha256": "37b792783a6e31d564811d35b960d73418f04b317be7f0675e8dc61b4554d8df",
+      "driveId": "1Na0hZbOQKO3-c-43HrK8fzOa7Qyx0wro"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261217T000806Z-receipt.json",
+      "sha256": "2a992b76370db60eca865828df12c95dc8fdbf1d0b389b07b072e770b2faaef1",
+      "driveId": "1ojpe7kYaM5i7GBUjCVgl6ow1gn_YzN9b"
+    }
+  ],
+  "judgementStepsUsed": 4,
+  "evalScore": {
+    "v2_dev": {
+      "cases": 114,
+      "firstTry": 0.9649,
+      "passAtAllK": 0.9649,
+      "missedHold": 0,
+      "falseHold": 4,
+      "falseHoldRate": 0.043,
+      "releaseGate": "PASS"
+    },
+    "v3_legalGates": "BLOCKED on evals/run_evals.py b958508c (selfCalibrated=false)"
+  },
+  "stateBefore": "5fb20744689a867f1c1744740f3c24bc8d9b02e18cc9d7f1d437412f9f2b5d86",
+  "stateAfter": "5fb20744689a867f1c1744740f3c24bc8d9b02e18cc9d7f1d437412f9f2b5d86",
+  "errors": [],
+  "oneLine": "AG445@754dceb2c: CL=221(+0), CG=389(+0), 0 dir; 0 new deltas (91/91); main@00319560f (14 PRs); r153/r180/r207, seq 445; checks PASS; D8 BLOCKED."
+}
