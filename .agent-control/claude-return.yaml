@@ -14,7 +14,7 @@ return_message_id: null
 previous_return_message_ids: []
 never_posted_return_message_ids: []
 summary: >-
-  Server slice of ATLAS-E6 with the PR 704 review fixes at source_head. Exact-head
+  Server slice of ATLAS-E6 with the PR 700 review fixes (now PR 704) at source_head. Exact-head
   checks run on the PR head that carries this artifact commit and are PENDING.
 exact_head_proof:
   - gate: CI/CD Pipeline
