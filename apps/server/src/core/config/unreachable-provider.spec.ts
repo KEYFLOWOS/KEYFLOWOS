@@ -65,18 +65,12 @@ const UNREACHABLE_ACKNOWLEDGED = new Set<string>([
   // four others, so the pattern was known and these were simply left out.
   //
   //   RequestTimeoutInterceptor — no request timeout is enforced anywhere.
-  //   IdempotencyInterceptor    — HTTP-level replay protection is absent. The
-  //                               tool layer has its own idempotency keys, so
-  //                               this is not the only defence, but it is not
-  //                               a defence at all today.
+  //   (IdempotencyInterceptor was wired via @UseInterceptors in PR #721 and removed from this ledger.)
   //
   // Deliberately NOT wired here. Turning on a request timeout starts killing
-  // long requests that currently succeed, and turning on idempotency changes
-  // write semantics for every POST — both are product decisions with live
-  // blast radius, and this session has already spent its time undoing one of
-  // those made carelessly.
+  // long requests that currently succeed — a product decision with live
+  // blast radius.
   'RequestTimeoutInterceptor',
-  'IdempotencyInterceptor',
 ]);
 
 const FRAMEWORK_DRIVEN =
