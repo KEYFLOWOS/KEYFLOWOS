@@ -4,7 +4,7 @@
   "rule": "Shrink-only structural fitness ceilings over non-test apps/server/src/modules/ imports. Counts may only decrease; introducing a new cycle member, bidirectional pair, or forwardRef() fails CI.",
   "maxSccSize": 48,
   "cyclicModuleCount": 48,
-  "bidirectionalPairs": null,
+  "bidirectionalPairs": 37,
   "forwardRefCount": 217,
   "lakosCcd": 5175,
   "circularityIndex": 0.64

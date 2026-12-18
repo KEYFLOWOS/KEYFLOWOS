@@ -2818,7 +2818,7 @@ describe('job role tools — derived from the route decorators (V1-21b)', () => 
       const contact = before(/const contactWhere: Prisma\.ContactWhereInput = \{ \.\.\.contactWhereWithId\(input\.businessId, input\.contactId\) \};/, 'contact where');
       expect(before(/this\.prisma\.client\.contact\.findFirst\(\{ where: contactWhere,/, 'contact lookup')).toBeGreaterThan(contact);
       before(/if \(!contact\) throw new NotFoundException\('Contact not found'\);/, 'contact refusal');
-      expect(read('modules/crm/crm.helpers.ts')).toMatch(
+      expect(read('core/crm/crm.helpers.ts')).toMatch(
         /export function contactWhereWithId\(businessId: string, contactId: string\) \{\s*return \{ id: contactId, businessId, deletedAt: null \} as const;/,
       );
       before(/await this\.assertOwnedRefs\(input\);/, 'assertOwnedRefs');
