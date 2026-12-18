@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E5-LOTS
-source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
-source_head: e4c01645361dcfb59e84ce0449116252d30e610a
+source_main: 7682de23214e15df83f1c80fdc8c5fd1dabbeef5
+source_head: b05f2888ff73e19c5542692f8a69af6d41ca54d0
 implementation_branch: impl/atlas-e5-lots
 pr_number: 708
 state: RETURNED
@@ -15,12 +15,15 @@ previous_return_message_ids: []
 never_posted_return_message_ids: []
 summary: >-
   First slice of ATLAS-E5: integer lot engine, lots and product units with RLS, and the lot and
-  product-unit routes. Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
+  product-unit routes. Review fixes: Product writes through CatalogService, unit checks under the
+  product row lock (re-sizing a used unit refused), partial unique index for non-expiring lots, NO ACTION
+  lot FKs so hard deletes cannot drop the recall trace. Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
 remainder:
   - lots on stock-in/out paths (AC-6 to AC-9), Today obligations (AC-14), domain events, web
   - retiring old routes (AC-16), E2-to-E5 rename
   - E6 isCapabilityEnabled and E1 enforce() hook-ups
   - integration and E2E tests
+  - reserved <= quantity CHECK kept (the packet's InventoryLot field spec requires it)
 exact_head_proof:
   - gate: CI/CD Pipeline
     status: PENDING
