@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L322",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6051.01-L322.json",
+  "sha256": "3f8bbd77ee9fb597533e5f3739f28d7f9ed88f26dbde67a25b4626992f875a70"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "65931e673fdd728de8d3d41028afcba4d9147593611b7f778360ac275e2a45e0"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both files matched before any other step. lean_check (pinned O*NET folder) printed LEAN_OK and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: all 13 task statements, types (10 Core, 3 Supplemental), Task IDs, task_statements.csv:18557-18569 rows, the 13 IM values and task_ratings rows (117 rows 163235-163351), the 'above N' ranks, all 16 software_skills rows 31647-31662 with Hot Technology 12 and In Demand 3, occupation_data.csv:978, reported titles 8019-8028, emerging_tasks.csv:336 and relevance.csv:978 (31.8, tier C). Product: every path:line cite (including the second and later cites of comma lists) opened with git show / git archive of 114b7eeaf0 (origin/main unchanged), and the rows read against bookings.service.ts (booking.completed :720, invoice on completion :959-1013), commerce.service.ts:646-679, documents.controller.ts:21, documents.service.ts:491-524, nav-config.ts Settings door, team/page.tsx Staff preset, approval-request.service.ts filing map (nine types), policy-engine.ts, v1-modules.ts hidden entries (projects, procurement, continental ops, KEY inbox), the Compliance register and workbench, the Asset Registry and the flow-bridge patterns. Term searches reproduced exactly (3,316 files; 0 for aircraft, airworth, aviation, fuselage/landing gear/airframe, flight log, flight test, accident investigation, inspection report, certificates of, corrosion; 61 inspect lines in 39 files; 3 pilot lines in 2 files; I read all 61 lines). Industry-template replay reproduced for all six business-type strings. Ratings: 13 rows recounted (0 covered, 1 partial, 12 missing); all 13 siblingCheck searches rerun on a corpus rebuilt from the ledgers (573 payloads, 9,746 rows) with identical match, same-status and differing counts; all 36 'Lnnn row n (occ, status, ledger)' mentions matched; all 11 precedent status counts matched; the row 10732 partial tested against L170c3 23002, L172c2 12890 and L184c1 870; the missing rows tested against the rating rule, LC-D55c, LC-D63b and LC-D64; no clinical datum or clinically named record. About 25 absolute-word sentences sampled and checked against code (no/none/only/cannot/nothing). Follow-ups: base drafts FU-ATLAS-AIR-CARRIER-SCOPE (lean-L072/followups.json) and FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json) exist in the only/latest file of their batches; every other draft and amendment named (L003, L170-r2, L024, L036, L011-r2, L055, L002, L027-r2, L087, L031-r2, L184, L189, L315) exists in the named latest file; dup search over WORK-LEDGER.json (106 in_flight, 361 follow_ups, 171 owner_queue), every followups*.json of lean-L* and drive/LEAN-L*-followups*.json (430 files), BUILD-MAP-001.md and PROGRAMME-PLAN-001.json reproduced the stated zero counts.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in scopeStatement: 'The onboarding industry templates (apps/server/src/modules/onboarding-concierge/industry-templates.ts:63-279) include none naming aviation, aircraft or inspection'. Line 176 of the same range, in the Home Trades template, is a default service whose description reads 'On-site inspection and written repair estimate'. A search of lines 63-279 for 'inspect' finds exactly that one line, and the same paragraph lists it earlier as an inspect hit. Aviation and aircraft are right (0 lines); the word 'inspection' is not. No gap status depends on it.",
+   "fix": "Reword to: no template's label or keyword names aviation, aircraft or inspection (the only line naming inspection is the Home Trades 'Diagnostic & Call-Out Visit' description at industry-templates.ts:176). Keep the keyword replay as it is: it reproduces."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10734 and productGapsNote say the Settings > Compliance equipment register 'keeps the business's own assets ... not a client's aircraft'. The form (workspace-assets-and-state-panel.tsx:230-262) has a free label, serial, site, warranty date and next PM or calibration date and no client link, so a user could type a client's aircraft into it, and its Cadence Alerts compare the typed date with today. Saving is owner-only. The missing status still holds (examining the client's records is an examination, and LC-D62a does not let this engine count).",
+   "fix": "Say it is meant for the business's own equipment, has no client link, holds no check done and compares a typed date with today, not a records review against an interval."
+  },
+  {
+   "severity": "minor",
+   "text": "Sibling counts were read at atlas state A360. The state now runs to A365; the five newer occupations add one more matching row for 10742 (25-2012.00 row 6520, missing), which agrees with this row's status and changes no rating.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: the 10732 partial against the rating rule and the three same-minor-group precedents; all 12 missing rows (inspecting, examining, physical, judging, investigating and evaluating acts) follow the certified AGL001r2, L282, L290, L276, L170c3, L184c1, L172c2 and L197r2 rows; LC-D63b and LC-D64 correctly not applied; document generator at operations write with the Settings door in the owner's roleAccess and not in the inspector's; ownedEvents 'booking.' has real emitters; calendar_event.* vs /^calendar\\./ correct; uploads written as 'include, not a complete list'; record field lists say 'including'; no law, board, licence or standard is named and T&T is UNVERIFIED; hidden modules are not counted as coverage; the two followups.json amendments are new, point to existing base drafts, and every stated count reproduces.",
+   "fix": "none"
+  }
+ ]
+}

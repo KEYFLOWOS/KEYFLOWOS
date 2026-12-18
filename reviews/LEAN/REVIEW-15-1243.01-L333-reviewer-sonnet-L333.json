@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L333",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1243.01-L333.json",
+  "sha256": "00b7a64c72312c9fe7210293bae45debac5bc727319e9d1749ee76b43bd3f153"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "02bc87109a568773b1c2912f23cd4f0073e58b18219cab7243a9967045692c63"
+ },
+ "result": "PASS",
+ "checked": "15-1243.01 Data Warehousing Specialists (tier C, LC-D65 lane). Hashes of both files matched before work. lean_check (pinned O*NET) printed LEAN_OK on the dossier; lane_check printed LANE_OK. O*NET by script: all 18 Core tasks (text, importance, task_statements.csv:2412-2429, task_ratings.csv rows), the 'above N' ranks, descending order, 159 software rows (8165-8323) with 24/17/13/13/12/10/9/7/5/5/5/4/3 and 32 rows over 29 other elements, Hot Technology 64, In Demand 10, all 11 tool rows, occupation_data.csv:121, reported titles 981-982, no emerging_tasks row. Product: read every path:line cite (about 90) on 114b7eeaf0 with git show (bookings controller 139-140, 170-179, 204-207; Booking schema 3858-3884; booking-form.tsx:245 requires staff, 487-488 Location; drawer Complete 726-733; contact notes 1042-1045 with MaxLength 10000; tasks 1279-1282; documents.service 312, 437-446, 457-489, 491-524; DocumentInstance has no contact field; documents.controller.ts:21; Gmail DTO has no attachment; approval-request.service 15-25 (nine types) and approval.controller 134-135; team page 113-126 and 582-589; v1-modules Helpdesk, Retainers, Time tracking, Projects, API keys, webhooks all defer-v1plus; calendar 448-450 and event-drawer Mark done; flow-router 'document.'; bridge /^calendar\\./; T&T rule 60-67; onboarding matcher 281-312 replayed by script, all seven phrases land on Consulting as stated; H1-BETA-TENANT-EXPORT at :4324, status todo at :4353). Counts reproduced by script: 5,577 files under apps and packages, 3,320 after the stated filters, 0 lines for 'data warehouse', 'data mart', 'etl', 'data dictionary', 'stored procedure' and 1 for 'entity.relationship' (provider-registry.service.ts:1220); gaps 0 covered, 4 partial (16127, 16118, 16129, 16119), 14 missing. All 63 absolute-word sentences (only, no, none, nothing, cannot, never, nor) were extracted by script and read; the roughly 25 product ones were checked against code (no upload filed against a contact or document, with the list marked incomplete and other uploads exist; Gmail send has no attachment; no hand-edit version; v1 pages issue no API key; no prefix claimed). Precedents: all 36 distinct 'Lnnn row N (occ, status, ledger)' citations resolved by script to current4 payloads (L283 from lean-L283) with the same task text, same status and a ledger holding the payload sha256. Rating: every partial tested against the rating rule and LC-D64. Row 16118 (provide or coordinate troubleshooting support) is partial only on the coordinating half under LC-D64(1): a booking assigns a named staff member (Booking.staffId, form requires one) to a client's support job with location and notes, like certified L230r5 14660, L234r2 21666 and L283 1279; the providing half and conferring with the client are not held and the row does not claim them (Helpdesk deferred and not counted). 16127, 16119 and 16129 partial on the generator-drafted written document only (L202c1 1298, L230r5 14649, L283 1269), diagrams missing; no row rests on an unruled owner question. No clinical datum, no regulated or named-law claim (T&T UNVERIFIED, no body named). roleAccess includes operations write for the generator, settings read and per-module grants above the Staff preset; approvals match documents.service 491-498, 514-524 (approver and time recorded); ownedEvents empty with a correct note. Follow-ups: followups.json has no new row and no amendment; every referenced draft exists in the file named (L011, L031, L036, L048, L057 point 3, L146, L182 point 4, L202 points 1-2, L230 point 2, L234) and I reproduced the WORK-LEDGER search (in_flight, follow_ups, owner_queue: 0 hits for the seven patterns).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 16118 consistency: the closest text analogue among certified rows is L198c2 16145 'Conduct or coordinate tests' (missing), while 16118 'Provide or coordinate troubleshooting support' is rated partial like L230r5 14660 'Coordinate user or third-party testing'. The row's distinction (giving a support job to a named member by booking) is the LC-D64(1) assignment case and is defensible, so I accept it.",
+   "fix": "None needed. A later consistency pass may want to state whether 'X or coordinate Y' rows rate on the coordinating half."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16118 lists what is missing (requests worked to resolution, time against a contract, the support itself) but does not name conferring with the client by phone or in person as missing. The row does not claim it, so the status is right.",
+   "fix": "Optional: add 'conferring with the client' to the Missing list of 16118."
+  },
+  {
+   "severity": "note",
+   "text": "Row 16126 says exports are 'each a person's download, not a feed'. The Send accountant export modal also emails a ZIP, but that is finance-only and the list is introduced with 'including', so the claim stands."
+  }
+ ],
+ "followupVerdicts": "followups.json: PASS. No new row and no amendment, so nothing to duplicate. Every gap the dossier calls held is held by a draft or planned item that exists in the file named and says what is cited."
+}

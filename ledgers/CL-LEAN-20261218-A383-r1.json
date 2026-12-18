@@ -1,0 +1,169 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A383-r1",
+  "ledgerSequence": "A383",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L322-L335",
+  "timestampUtc": "2026-12-18T05:20:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L335",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "33-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "33-1011.00",
+      "title": "First-Line Supervisors of Correctional Officers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L335",
+      "authorBatch": "L335",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-1011.00-L335.json",
+        "sha256": "b7370a2d8c3a034a5de135588ce39d993b4da13912a8272f7da16c7717feca58",
+        "bytes": 92645,
+        "driveFileId": "1kZCWgJeXd239-Ghy78KgT4vyeciraoi5",
+        "receiptFile": "LEAN-33-1011.00-L335-receipt.json",
+        "receiptSha256": "231e271eda0b3ac5056321ff0422095fd72d987801b540da618ec0367fde0b4d",
+        "receiptDriveFileId": "17fOLbNroG2GC3NYpXUy8JR-C9ZROYWU9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L335",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-1011.00-L335-reviewer-sonnet-L335.json",
+        "sha256": "9f6954689caa053ede88743a4e386783b3264bbe15913cc0d95899eceeed6427",
+        "branchPath": "reviews/LEAN/REVIEW-33-1011.00-L335-reviewer-sonnet-L335.json",
+        "driveFileId": "1pGbAN2v95-Wj3TQXhbZXsEHbwuRuzhhI",
+        "receiptSha256": "575e14295f7325697b6c6068a755ac875108b5eeffef8a36e451b1ecf4935439",
+        "receiptDriveFileId": "1_AyN3wtv3nIu-KkrKjMftpr1P1uY-IbH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-33-1011.00-L335.json). Tier C (relevance.csv:529, score 30.8, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 23 rows: 0 covered, 3 partial (9436, 9443, 9442), 20 missing (9428, 9429, 9431, 9430, 9432, 9434, 9435, 9433, 9440, 9439, 9438, 9437, 9444, 9448, 9447, 20255, 9449, 9441, 21196, 9446). One revision only, with a PASS review; no HOLD review exists. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence is relied on; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L335, batch 'L335', as found (matches the brief's author-L335). Not a supersession: 33-1011.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "partial": 3,
+          "missing": 20,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "9436",
+              "9443",
+              "9442"
+            ],
+            "missing": [
+              "9428",
+              "9429",
+              "9431",
+              "9430",
+              "9432",
+              "9434",
+              "9435",
+              "9433",
+              "9440",
+              "9439",
+              "9438",
+              "9437",
+              "9444",
+              "9448",
+              "9447",
+              "20255",
+              "9449",
+              "9441",
+              "21196",
+              "9446"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L335; the document-generator, calendar, booking-note, contact-note, upload and events fragments were taken in the words of the L325 fish and game wardens dossier (33-3031.00, lean-L325), authored on the same pin 114b7eeaf0, and each cite was read again on this batch's own archive of the pin (cites.py); the custody frame follows the certified L222c1 correctional officers and jailers dossier (33-3012.00, CL-LEAN-20261217-A301-r1.json), and the private security frame the certified L113c2 (33-1091.00) and L134c2 (33-1012.00) dossiers (CL-LEAN-20261217-A301-r1.json); precedent statuses and ledgers were read by script (certmap.py, stat.py, sib.py); the ratings and term searches are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Row 9431 (policy knowledge) carries the boilerplate 'This duty is an act of custody over detained persons' although scopeStatement lists 9431 among the supervisor-work rows, not the 12 custody rows; the status (missing) is right either way (note).",
+          "Several references name lean-L020/followups.json; the latest file of that batch is followups-r2.json; the STAFF-FILE amendment is present in both, so no reference is broken (note)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L335",
+        "file": "LEAN-L335-followups.json",
+        "sourceFile": "followups.json (batch folder L335; the file of record)",
+        "sha256": "30f3df38076234f0b8bad1ba843df3099e506782c24d5970665aaedc88081f4d",
+        "driveFileId": "1KidkVZKWE0yGEXT7MI7A-t1T8ZgMszjN",
+        "receiptFile": "LEAN-L335-followups-receipt.json",
+        "receiptSha256": "64dd3c250bf50e215f62ce290403104ee4f89d6e1742d25e477addc79f9b43cc",
+        "receiptDriveFileId": "1iL4SZ5sAW4QOyE5y0vT6rpgHlzVuYGuy",
+        "review": {
+          "files": [
+            "REVIEW-33-1011.00-L335-reviewer-sonnet-L335.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload in the PASS review; the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L335",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "30f3df38076234f0b8bad1ba843df3099e506782c24d5970665aaedc88081f4d"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: custody gaps are out of v1's audience pending FU-ATLAS-PUBLIC-BODY-SCOPE with its L105 and L222 amendments (the L222 amendment already names custody inside a prison or jail and in transit, so a further amendment would repeat it); supervising, monitoring, instructing, evaluating, roll-call and conveying gaps have no record of their own or are held by existing drafts named on their rows",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L335."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L335 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A371-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L335, batch 'L335'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L335. Reviewer reviewer-sonnet-L335 (claude-sonnet-5-5); recorder recorder-L322-L335 (this session). No session is two of these.",
+    "Counts (from the file, by script): 33-1011.00: 23 rows: 0 covered, 3 partial (9436, 9443, 9442), 20 missing (9428, 9429, 9431, 9430, 9432, 9434, 9435, 9433, 9440, 9439, 9438, 9437, 9444, 9448, 9447, 20255, 9449, 9441, 21196, 9446).",
+    "Follow-ups: 0 new rows, 0 amendments: custody gaps are out of v1's audience pending FU-ATLAS-PUBLIC-BODY-SCOPE with its L105 and L222 amendments (the L222 amendment already names custody inside a prison or jail and in transit, so a further amendment would repeat it); supervising, monitoring, instructing, evaluating, roll-call and conveying gaps have no record of their own or are held by existing drafts named on their rows",
+    "Reviewer backlog (left in the review files; nothing edited): Row 9431 (policy knowledge) carries the boilerplate 'This duty is an act of custody over detained persons' although scopeStatement lists 9431 among the supervisor-work rows, not the 12 custody rows; the status (missing) is right either way (note). | Several references name lean-L020/followups.json; the latest file of that batch is followups-r2.json; the STAFF-FILE amendment is present in both, so no reference is broken (note).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L335 and uploaded to Drive Claude/ (follow-up file as LEAN-L335-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L335/receipts/.",
+    "Lean total: 595 before, 596 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 595,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A382-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 596
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

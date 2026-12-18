@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L330",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3039.02-L330.json",
+  "sha256": "40bac1e678b9d20789bb4463ae4be0b424ffa24bfebecb9c82a028d759c508c4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "854e01472ccbaa52290f0be43e23387719e882a4b1b3c334d75cb40b11baf32d"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both files matched before any work. lean_check (pinned O*NET 31.0 CSVs) printed LEAN_OK and lane_check printed LANE_OK for LEAN-19-3039.02-L330.json. O*NET by script for 19-3039.02: the 14 tasks at task_statements.csv:4912-4925 (14 Core), every Task ID, statement text, type, IM value and task_ratings row number match; importance order and all 'above N' ranks reproduce; ratings span 42761-42886 (126 rows); software_skills.csv:17291-17313 is 23 rows with every example and category matching, Hot Technology Y on 5 and In Demand Y on 0; occupation_data.csv:246 description matches. Product cites read with git show 114b7eeaf0 (about 60 path:line cites: crm, bookings, commerce, expenses, calendar, approvals, team presets, nav-config, policy-engine, review-solicitation, transactional-email, Non-PHI guard and boundary, trinidad-compliance-rules, industry-templates, module-vocabulary, schema.prisma Booking and Payment, compose-modal, send DTO, BUILD-MAP D-381/D-395/D-396, WORK-LEDGER OQ-ALB-01, PROGRAMME-PLAN MD-INT-CONTRACT-DESIGN); all resolve and say what the dossier says. v1-modules.ts read: Projects and KEY inbox are deferred and counted as nothing; no row calls a hidden module covered or unreachable. Term searches reproduced by git grep on the pin (.ts/.tsx under apps and packages, test paths excluded): neuropsycholog 0, psychometric|test batter(y|ies) 0, cognitive (assessments?|tests?|testing) 0, rehabilitation plans? 0, learning disabilit 0. Onboarding replay of the 9 business types against the 136 keywords of the 12 templates: no match, Consulting fallback (industry-templates.ts:306-308). Ratings: recounted from productGaps, 14 rows, 0 covered, 0 partial, 14 missing, matching the stated counts; each row tested against the rating rule, LC-D63b and LC-D64 and against the certified precedents of minor group 19-3 found by script in the ledgers (19-3033.00 L234c1, 19-3039.03 L260c1 read from /home/user/work/current4 by sha256, 19-3034.00 L280, 19-3051.00 L244c1, 19-3041.00 L271r2, 19-3022.00 L314): the 12 statements shared with L260c1 are word for word and all missing there (12 counted by script), every other cited L234c1 and L260c1 row id exists with the stated text and status (L234c1 22165 and 22170 partial, others missing). No partial rests on an unruled owner question, no clinical datum enters KEYFLOW, sessions and services are named neutrally (OQ-ALB-01). About 90 absolute-word sentences (only, no, none, nothing, cannot, never) scanned by script and read against the code; the substantive ones checked: no repeat or series on Booking (schema.prisma:3858-3899 and git grep of recurr|series|repeat in bookings returns nothing), Gmail send DTO has to, subject, htmlBody only (commerce-actions.dto.ts:117-128), calendar dialog sends no contact or attendee (create-event-dialog.tsx:165-174), Staff preset levels (team/page.tsx:113-126), connect none for every role, nine approval types with their filing modules (approval-request.service.ts:15-25), calendar_event.* not matched by /^calendar\\./ (flow bridge line 91 matches the pattern calendar. only), Dues & CE/CME tab uses fixed sample id mem-active-01 (workbench:414-421), booking notes unguarded and Non-PHI guard refusing only in NON_PHI_PRACTICE (non-phi-guard.ts:204-210). roleAccess, approvals and licensing read for honesty: the document generator is not used by any listed role, ownedEvents lists only booking. which has real emitters (bookings.service.ts:720, 1945; flow bridge line 32), licensing is unknown and UNVERIFIED with no law, board, licence or regulator named, no health data called regulated. followups.json read: 0 new rows and 0 amendments as stated; WORK-LEDGER at 114b7eeaf0 recounted 106 in_flight, 361 follow_ups, 171 owner_queue and the searches (neuropsycholog 0, psychometric or cognitive tests 0, psycholog 0, rehabilitation 0, the five FU ids 0 rows) reproduce; each of the five referenced drafts exists as a row in the named file (FU-ATLAS-PUBLIC-BODY-SCOPE in lean-L033 with the L167 r2 amendment point (d), FU-ATLAS-STAFF-FILE in lean-L004 with the L099 amendment, FU-ATLAS-REPEAT-BOOKING in lean-L050 followups-r2, FU-ATLAS-JOINT-SESSION in lean-L104 followups-r2, FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS in lean-L129 followups-r2); the psycholog and continuing.education draft hits (3 and 1 entries) reproduce.",
+ "followUpVerdicts": {
+  "newRows": "none; correct, each gap is a clinical act held out by D-395 and D-396 (1), or conferring, learning, teaching or research with no record of its own, or is held by a named existing draft",
+  "amendments": "none; correct, nothing new is added beyond the L280 amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING",
+  "result": "PASS"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 22204 and 22196 say completing a booking with a contact sets off a review-request email three days later. The email is scheduled only when the contact has an email address (review-solicitation.service.ts:140 'if (!contact?.email) return false' at the start of scheduleReviewRequest); the wording leaves that condition out. Row status is unaffected.",
+   "fix": "Add 'when the contact has an email address' after 'a review-request email three days later'."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote says the Microsoft Excel row has a counterpart in 'the CSV or Excel exports'. The only export cited and found is the expenses CSV (expenses.controller.ts:121-130); no Excel-format export was found (ExcelJS appears only in the CRM import).",
+   "fix": "Say 'the CSV exports, which include an expenses export, open in Excel'."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json states 365 local plus 71 drive draft files; a rerun now finds 371 local, because batches L329 r2 and L331 to L335 were written after the author's index. Search results (the same 3 psycholog entries, 1 continuing.education entry, 0 others) are unchanged over the larger set.",
+   "fix": "None needed; the counts were correct when stated."
+  }
+ ]
+}

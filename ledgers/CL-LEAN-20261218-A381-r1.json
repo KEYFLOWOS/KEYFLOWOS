@@ -1,0 +1,154 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A381-r1",
+  "ledgerSequence": "A381",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L322-L335",
+  "timestampUtc": "2026-12-18T05:20:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L332",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "51-8031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-8031.00",
+      "title": "Water and Wastewater Treatment Plant and System Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L332",
+      "authorBatch": "L332",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-8031.00-L332.json",
+        "sha256": "2fb7bfcfcfe2f3b8e6832fef0458dbdf33082b7e49a3d8cecca11151bc100a19",
+        "bytes": 89236,
+        "driveFileId": "11NG-OLm3VFXaAfhKM_N3-uhya-OHtADP",
+        "receiptFile": "LEAN-51-8031.00-L332-receipt.json",
+        "receiptSha256": "92af948fc3b8bc0039092778bfa3f0007923d66152186e5709aa278c30ab2e81",
+        "receiptDriveFileId": "154dKITkq79wk1G3qRoxR7dJmIAPjmWzg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L332",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-8031.00-L332-reviewer-sonnet-L332.json",
+        "sha256": "4baf20c5c329791d9df6cad6dbdb0ae71e9f9ca37a777a6eeb4ec8c3c7cc7db5",
+        "branchPath": "reviews/LEAN/REVIEW-51-8031.00-L332-reviewer-sonnet-L332.json",
+        "driveFileId": "1xJt6gyvRrhqQquZjDUYfC68Mxc3_gr3G",
+        "receiptSha256": "c053d6fe2fd6f8cc979673e51441101cfc7747ec905ce948d2ca2f89700c040c",
+        "receiptDriveFileId": "1d5BraIPb9O6FEPID6E5oOMg3QR_39kZ7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-8031.00-L332.json). Tier C (relevance.csv:902, score 31.2, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 8 rows: 0 covered, 2 partial (929, 932), 6 missing (928, 926, 925, 927, 18585, 930). One revision only, with a PASS review; no HOLD review exists. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence is relied on; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L332, batch 'L332', as found (matches the brief's author-L332). Not a supersession: 51-8031.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 8,
+          "covered": 0,
+          "partial": 2,
+          "missing": 6,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "929",
+              "932"
+            ],
+            "missing": [
+              "928",
+              "926",
+              "925",
+              "927",
+              "18585",
+              "930"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L332, one occupation; the assembler, the sibling search and the product fragments (bookings, calendar events, stock, expenses, contact notes, the equipment register, approvals and events) were taken in the words of the L326 builders (scratch folder L326gen), written on the same pin 114b7eeaf0, which reused the L293 builders whose dossier LEAN-51-9195.03-L293 was certified (CL-LEAN-20261218-A340-r1.json), and each cite was resolved again on this batch's own copy of that archive; the attendance and readings wording of row 929 follows the certified L304 row 20155 and L261r2 row 12510; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons are this batch's || precedents as the author lists them (notes.precedentsUsed): Read before rating, by script from the certified payloads, with the status counts of each: 11-3051.06 Hydroelectric Production Managers (L200c2, CL-LEAN-20261217-A292-r1.json): 18 rows, 14 missing, 4 partial, 0 covered; 11-3051.02 Geothermal Production Managers (L241c1, CL-LEAN-20261217-A292-r1.json): 17 rows, 12 missing, 5 partial, 0 covered; 11-3051.03 Biofuels Production Managers (L207c1, CL-LEAN-20261217-A292-r1.json): 14 rows, 12 missing, 2 partial, 0 covered; 11-3051.04 Biomass Power Plant Managers (L209c1, CL-LEAN-20261217-A292-r1.json): 19 rows, 14 missing, 5 partial, 0 covered; 13-1041.01 Environmental Compliance Inspectors (L186c1, CL-LEAN-20261216-A247-r1.json): 26 rows, 23 missing, 3 partial, 0 covered; 17-2081.00 Environmental Engineers (L277, CL-LEAN-20261218-A331-r1.json): 29 rows, 19 missing, 10 partial, 0 covered; 19-2043.00 Hydrologists (L248c2, CL-LEAN-20261217-A310-r1.json): 25 rows, 22 missing, 3 partial, 0 covered; 47-4071.00 Septic Tank Servicers and Sewer Pipe Cleaners (L083c1, CL-LEAN-20261216-A259-r1.json): 9 rows, 1 missing, 8 partial, 0 covered; 47-2151.00 Pipelayers (L269, CL-LEAN-20261218-A316-r1.json): 14 rows, 14 missing, 0 partial, 0 covered; 43-5041.00 Meter Readers, Utilities (L055c1, CL-LEAN-20261217-A303-r1.json): 11 rows, 1 missing, 10 partial, 0 covered; 49-9012.00 Control and Valve Installers and Repairers, Except Mechanical Door (L223c1, CL-LEAN-20261217-A306-r1.json): 32 rows, 30 missing, 2 partial, 0 covered; 51-9124.00 Coating, Painting, and Spraying Machine Setters, Operators, and Tenders (L261r2, CL-LEAN-20261217-A289-r1.json): 23 rows, 22 missing, 1 partial, 0 covered; 51-1011.00 First-Line Supervisors of Production and Operating Workers (L304, CL-LEAN-20261218-A355-r1.json): 20 rows, 15 missing, 5 partial, 0 covered. No certified occupation code starts with 51-8 (plant and system operators), searched by script over the certified map (certmap.json); the closest certified occupations are the utility plant managers (L200c2 hydroelectric, L241c1 geothermal, L207c1 biofuels, L209c1 biomass), which rate monitoring, inspecting, operating controls and maintaining plant missing (among them L200c2 row 15513, L241c1 row 15441, L207c1 row 15458, L209c1 rows 15467 and 15475) and their record rows partial (L200c2 row 15512, L209c1 row 15466, L241c1 row 15436); the environmental compliance inspectors (L186c1) and hydrologists (L248c2) rate collecting water samples missing (rows 10838 and 9106); the meter readers (L055c1) and control and valve installers (L223c1 row 11777) rate recording readings partial; the coating operators (L261r2 row 12510) and production supervisors (L304 rows 20155 and 8451) rate recording operational data, attendance and directing-and-coordinating partial; the pipelayers (L269) rate every row missing; the septic tank servicers (L083c1) rate their service rows partial, among them cleaning and repairing septic tanks (11610), named against row 18585 with its reason (siblingCheck). Rows that differ from rows of this dossier are named on the rows with reasons (siblingCheck). The reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote), including against the equipment-maintenance oversight rows L056c1 row 21278 and L097c3 row 15823.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Row 932 says the Free plan holds 1 staff member and Flow 5, but not that Free also caps bookings at 25 a month (plans.ts:341) and Flow at 100 (plans.ts:395), which bears on a business booking every shift. Not a wrong fact; optional addition to row 932 or the roleAccessNote.",
+          "The equipment register field list in the review's check (label, serial number, site, warranty expiry, next PM or calibration date) is complete; no change needed, 'including' would only be a safeguard."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L332",
+        "file": "LEAN-L332-followups.json",
+        "sourceFile": "followups.json (batch folder L332; the file of record)",
+        "sha256": "7be4bd2c29a19169d139f413415ae981150ab7c2c15046e9318c9c44b8779f13",
+        "driveFileId": "12Ug__VIKhLqR8G81tQhx4IxCTMb8v8Pc",
+        "receiptFile": "LEAN-L332-followups-receipt.json",
+        "receiptSha256": "6568558daf0b48aa9f42b5d6166b2adf290054dedda010846052ad5f73a75c11",
+        "receiptDriveFileId": "1aHaHG6OxynN5XoVya6s13H-h68qIiG4q",
+        "review": {
+          "files": [
+            "REVIEW-51-8031.00-L332-reviewer-sonnet-L332.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload in the PASS review (followupVerdicts: no new row; amendment PASS, base draft exists, not a duplicate of the L207, L216, L241 or L269 amendments); the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L332",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "7be4bd2c29a19169d139f413415ae981150ab7c2c15046e9318c9c44b8779f13"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: AMENDS FU-ATLAS-UTILITY-OPERATOR-SCOPE (base L200, drive/LEAN-L200-followups.json, with the L207, L216, L241 and L269 amendments): add water and wastewater treatment plants to the question whether a treatment-plant operations contractor is in v1's audience",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L332."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L332 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A371-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L332, batch 'L332'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L332. Reviewer reviewer-sonnet-L332 (claude-sonnet-5-5); recorder recorder-L322-L335 (this session). No session is two of these.",
+    "Counts (from the file, by script): 51-8031.00: 8 rows: 0 covered, 2 partial (929, 932), 6 missing (928, 926, 925, 927, 18585, 930).",
+    "Follow-ups: 0 new rows, 1 amendment: AMENDS FU-ATLAS-UTILITY-OPERATOR-SCOPE (base L200, drive/LEAN-L200-followups.json, with the L207, L216, L241 and L269 amendments): add water and wastewater treatment plants to the question whether a treatment-plant operations contractor is in v1's audience",
+    "Reviewer backlog (left in the review files; nothing edited): Row 932 says the Free plan holds 1 staff member and Flow 5, but not that Free also caps bookings at 25 a month (plans.ts:341) and Flow at 100 (plans.ts:395), which bears on a business booking every shift. Not a wrong fact; optional addition to row 932 or the roleAccessNote. | The equipment register field list in the review's check (label, serial number, site, warranty expiry, next PM or calibration date) is complete; no change needed, 'including' would only be a safeguard.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L332 and uploaded to Drive Claude/ (follow-up file as LEAN-L332-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L332/receipts/.",
+    "Lean total: 593 before, 594 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 593,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A380-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 594
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A382-r1",
+  "ledgerSequence": "A382",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L322-L335",
+  "timestampUtc": "2026-12-18T05:20:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L333",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "15-1243.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1243.01",
+      "title": "Data Warehousing Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L333",
+      "authorBatch": "L333",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1243.01-L333.json",
+        "sha256": "00b7a64c72312c9fe7210293bae45debac5bc727319e9d1749ee76b43bd3f153",
+        "bytes": 68653,
+        "driveFileId": "1h0a5hKqlZEvWO7PcYiIdjhd5G936RmD-",
+        "receiptFile": "LEAN-15-1243.01-L333-receipt.json",
+        "receiptSha256": "ae34565d66d0b1650ae6e4d9722687426f268261ea97a8746ec71e27ec22c484",
+        "receiptDriveFileId": "1fhvOlr_-V_ZoKr4JX-pD7RtpjA-SUcRN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L333",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1243.01-L333-reviewer-sonnet-L333.json",
+        "sha256": "0193eb163b7536f1d429cd98ffc68b6528fb34a9df63c0209312dc8207edbcf0",
+        "branchPath": "reviews/LEAN/REVIEW-15-1243.01-L333-reviewer-sonnet-L333.json",
+        "driveFileId": "1ZNS1Wv8W7_AF0df3o2e50_EA3EseyqmG",
+        "receiptSha256": "72c19b5d68c1a9c74480de14959b053167b0a7b7914e706ac03ec90112ebfa7b",
+        "receiptDriveFileId": "1M1F-LkkYUvyLGeQcf4OHCcJ8jtn0wz2p",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-15-1243.01-L333.json). Tier C (relevance.csv:121, score 31.1, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 18 rows: 0 covered, 4 partial (16127, 16118, 16129, 16119), 14 missing (16132, 16121, 16124, 16126, 16128, 16120, 16133, 16123, 16131, 16117, 16130, 16122, 16125, 16116). One revision only, with a PASS review; no HOLD review exists. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence is relied on; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L333, batch 'L333', as found (matches the brief's author-L333). Not a supersession: 15-1243.01 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 18,
+          "covered": 0,
+          "partial": 4,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16127",
+              "16118",
+              "16129",
+              "16119"
+            ],
+            "missing": [
+              "16132",
+              "16121",
+              "16124",
+              "16126",
+              "16128",
+              "16120",
+              "16133",
+              "16123",
+              "16131",
+              "16117",
+              "16130",
+              "16122",
+              "16125",
+              "16116"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier; precedents read from the current certified payloads in /home/user/work/current4 (map /home/user/work/current_payloads4.tsv) and, for 15-1251.00, certified after that set at CL-LEAN-20261218-A333-r1.json, from /home/user/work/lean-L283/LEAN-15-1251.00-L283.json (sha256 matched); the closest certified occupations are 15-1242.00 Database Administrators (L202c1) and 15-2051.01 Business Intelligence Analysts (L198c2), with 15-1251.00 (L283), 15-1211.00 (L182c1), 15-1253.00 (L230r5), 15-1252.00 (L234r2), 15-1299.08 (L205c1), 15-2031.00 (L188r2) and 11-3021.00 (L057c2); 15-1243.00 Database Architects is not in leanCertifiedIds of state/ATLAS-STATE.json as read; every cite re-read on the pin",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Row 16118 (provide or coordinate troubleshooting support) is rated partial like L230r5 14660 while the closest text analogue L198c2 16145 'Conduct or coordinate tests' is missing; the reviewer finds the LC-D64(1) assignment distinction defensible and accepts it (note).",
+          "Row 16118 lists what is missing but does not name conferring with the client by phone or in person as missing; the row does not claim it, so the status is right (minor).",
+          "Row 16126 says exports are 'each a person's download, not a feed'; the Send accountant export modal also emails a ZIP, but that is finance-only and the list is introduced with 'including', so the claim stands (note)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L333",
+        "file": "LEAN-L333-followups.json",
+        "sourceFile": "followups.json (batch folder L333; the file of record)",
+        "sha256": "02bc87109a568773b1c2912f23cd4f0073e58b18219cab7243a9967045692c63",
+        "driveFileId": "15gKwjJfjnW2O-VVPFtvrJZHN6WD0ZCoU",
+        "receiptFile": "LEAN-L333-followups-receipt.json",
+        "receiptSha256": "b4627b04e5f710793a7a822b2cec696e266cc9c140683195ec72198792220e1c",
+        "receiptDriveFileId": "1yfCXVUKeKwzL_8nwv4iVUitDnSgLi9lr",
+        "review": {
+          "files": [
+            "REVIEW-15-1243.01-L333-reviewer-sonnet-L333.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload in the PASS review (followupVerdicts: PASS, no new row and no amendment, every referenced draft exists in the file named); the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L333",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "02bc87109a568773b1c2912f23cd4f0073e58b18219cab7243a9967045692c63"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is held by a draft or planned item named on its row (L202 FU-ATLAS-MAINTENANCE-PLAN points 1 and 2, L057 FU-ATLAS-IT-SUPPORT-REQUEST, L230 FU-ATLAS-SOFTWARE-DEFECT-LOG, L011 FU-ATLAS-RECORD-FILING, L036 FU-ATLAS-DELIVERABLE-REVISION, L146 FU-ATLAS-DATA-EXPORT-GAPS, planned H1-BETA-TENANT-EXPORT, L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING) or is a skilled act with no record of its own",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L333."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L333 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A371-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L333, batch 'L333'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L333. Reviewer reviewer-sonnet-L333 (claude-sonnet-5-5); recorder recorder-L322-L335 (this session). No session is two of these.",
+    "Counts (from the file, by script): 15-1243.01: 18 rows: 0 covered, 4 partial (16127, 16118, 16129, 16119), 14 missing (16132, 16121, 16124, 16126, 16128, 16120, 16133, 16123, 16131, 16117, 16130, 16122, 16125, 16116).",
+    "Follow-ups: 0 new rows, 0 amendments: every gap is held by a draft or planned item named on its row (L202 FU-ATLAS-MAINTENANCE-PLAN points 1 and 2, L057 FU-ATLAS-IT-SUPPORT-REQUEST, L230 FU-ATLAS-SOFTWARE-DEFECT-LOG, L011 FU-ATLAS-RECORD-FILING, L036 FU-ATLAS-DELIVERABLE-REVISION, L146 FU-ATLAS-DATA-EXPORT-GAPS, planned H1-BETA-TENANT-EXPORT, L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING) or is a skilled act with no record of its own",
+    "Reviewer backlog (left in the review files; nothing edited): Row 16118 (provide or coordinate troubleshooting support) is rated partial like L230r5 14660 while the closest text analogue L198c2 16145 'Conduct or coordinate tests' is missing; the reviewer finds the LC-D64(1) assignment distinction defensible and accepts it (note). | Row 16118 lists what is missing but does not name conferring with the client by phone or in person as missing; the row does not claim it, so the status is right (minor). | Row 16126 says exports are 'each a person's download, not a feed'; the Send accountant export modal also emails a ZIP, but that is finance-only and the list is introduced with 'including', so the claim stands (note).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L333 and uploaded to Drive Claude/ (follow-up file as LEAN-L333-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L333/receipts/.",
+    "Lean total: 594 before, 595 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 594,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A381-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 595
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A378-r1",
+  "ledgerSequence": "A378",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L322-L335",
+  "timestampUtc": "2026-12-18T05:20:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L322",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-6051.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-6051.01",
+      "title": "Aviation Inspectors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L322",
+      "authorBatch": "L322",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-6051.01-L322r2.json",
+        "sha256": "65270756e2d6d3976da9806d04f8331e8d0086ec3769b3935e178e69c6de75ff",
+        "bytes": 124131,
+        "driveFileId": "1LYbEZ7yUXA3XdU9CvI3j0HzOtXBMTcuh",
+        "receiptFile": "LEAN-53-6051.01-L322r2-receipt.json",
+        "receiptSha256": "47592760d4f7ec5315a43a7987d26f52023363620b214753f15ed431177f97c2",
+        "receiptDriveFileId": "10PNQ6vKfy70XVEV6PEOXZOYWe3ffAI6A"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L322",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-6051.01-L322r2-reviewer-sonnet-L322.json",
+        "sha256": "79d97a0a5ebf78e2008fd73a28b74b4d808ec051117275afcf4bfd55c0abc753",
+        "branchPath": "reviews/LEAN/REVIEW-53-6051.01-L322r2-reviewer-sonnet-L322.json",
+        "driveFileId": "1695rBgJ5estEJuEWBPIOD7NuVYHKxIyZ",
+        "receiptSha256": "16246c7a37929854b1e9723d577060baf7dce1868a89d3a45bfed92139901194",
+        "receiptDriveFileId": "163SrR5J02pS1zvyfhDN9fNojrPMTvGfn",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-53-6051.01-L322r2.json). Tier C (relevance.csv:978, score 31.8, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 13 rows: 0 covered, 1 partial (10732), 12 missing (10728, 10734, 10733, 10741, 10731, 10735, 10729, 10730, 10736, 10738, 10742, 10740). Certified from the r2 payload (LEAN-53-6051.01-L322r2.json), the highest revision, whose latest review is a delta-recheck PASS. The r1 payload (LEAN-53-6051.01-L322.json, sha256 3f8bbd77ee9fb597533e5f3739f28d7f9ed88f26dbde67a25b4626992f875a70, same author-L322, batch 'L322'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L322. Why HOLD: the r1 scopeStatement said the onboarding industry templates (industry-templates.ts:63-279) include none naming aviation, aircraft or inspection, but line 176 of the Home Trades template is a default service described 'On-site inspection and written repair estimate'; a search of lines 63-279 for 'inspect' finds exactly that line (aviation and aircraft are right at 0 lines). No gap status depended on it. A minor note, not blocking: row 10734 and productGapsNote said the Settings > Compliance equipment register keeps the business's own assets 'not a client's aircraft', but the form (workspace-assets-and-state-panel.tsx:230-262) has a free label, serial, site, warranty date and next PM or calibration date and no client link, so a user could type a client's aircraft into it. What changed in the r2 revision (as its revision.changes lists it): scopeStatement now says the templates have no label or keyword naming aviation, aircraft or inspection and names industry-templates.ts:176 as the one line of 63-279 naming inspection; productGaps 10734 and the productGapsNote reverse check now describe the register as meant for the business's own equipment with a free label, serial, site, warranty and next PM date, no field tying an entry to a client, no check done, comparing a typed date with today (status unchanged, missing); timing.revisionUtc added; nothing else changed and followups.json is unchanged. The same reviewer rechecked r2 as a delta (field-by-field diff: only scopeStatement, productGaps[1], productGapsNote, the revision field and timing.revisionUtc differ; statuses and all other rows identical) and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence is relied on; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L322, batch 'L322', as found (matches the brief's author-L322). Not a supersession: 53-6051.01 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 13,
+          "covered": 0,
+          "partial": 1,
+          "missing": 12,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "10732"
+            ],
+            "missing": [
+              "10728",
+              "10734",
+              "10733",
+              "10741",
+              "10731",
+              "10735",
+              "10729",
+              "10730",
+              "10736",
+              "10738",
+              "10742",
+              "10740"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L322, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, contact notes, the Gmail window, the document generator and its approval, approvals and the equipment register) were carried over from the builder of the L307 air traffic controllers dossier (LEAN-53-2021.00-L307, written on the same pin 114b7eeaf0 and certified by CL-LEAN-20261218-A357-r1.json), and each cite was resolved again on this batch's own archive of the pin; the inspection-report wording follows the certified fire inspectors (LEAN-33-2021.00-L170c3), government property inspectors (LEAN-13-1041.04-L172c2) and construction and building inspectors (LEAN-47-4011.00-L184c1) dossiers, and the private-aviation framing follows the L189 and L307 amendments of L072 draft FU-ATLAS-AIR-CARRIER-SCOPE; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the two follow-up amendments are this batch's || precedents as the author lists them (notes.precedentsUsed): Read before rating, by script from the certified payloads, with the status counts of each: 49-3011.00 Aircraft Mechanics and Service Technicians (AGL001r2, AG-LEAN-20261213-A011-r1.json): 32 rows, 30 missing, 2 partial, 0 covered; 53-6032.00 Aircraft Service Attendants (L290, CL-LEAN-20261218-A339-r1.json): 11 rows, 10 missing, 1 partial, 0 covered; 53-2021.00 Air Traffic Controllers (L307, CL-LEAN-20261218-A357-r1.json): 23 rows, 19 missing, 4 partial, 0 covered; 53-2022.00 Airfield Operations Specialists (L189c2, CL-LEAN-20261217-A309-r1.json): 27 rows, 20 missing, 7 partial, 0 covered; 53-2011.00 Airline Pilots, Copilots, and Flight Engineers (L282, CL-LEAN-20261218-A332-r1.json): 24 rows, 21 missing, 3 partial, 0 covered; 53-2012.00 Commercial Pilots (L276, CL-LEAN-20261218-A326-r1.json): 24 rows, 21 missing, 3 partial, 0 covered; 47-4011.00 Construction and Building Inspectors (L184c1, CL-LEAN-20261217-A304-r1.json): 19 rows, 18 missing, 1 partial, 0 covered; 33-2021.00 Fire Inspectors and Investigators (L170c3, CL-LEAN-20261218-A312-r1.json): 30 rows, 26 missing, 4 partial, 0 covered; 13-1041.04 Government Property Inspectors and Investigators (L172c2, CL-LEAN-20261217-A296-r1.json): 13 rows, 12 missing, 1 partial, 0 covered; 13-1041.01 Environmental Compliance Inspectors (L186c1, CL-LEAN-20261216-A247-r1.json): 26 rows, 23 missing, 3 partial, 0 covered; 53-6041.00 Traffic Technicians (L175c2, CL-LEAN-20261217-A307-r1.json): 22 rows, 15 missing, 7 partial, 0 covered. The aircraft mechanics (AGL001r2) rate inspecting completed work (row 9947), inspecting airframes (row 9951) and examining landing gear and components (row 9950) and checking the fuselage for corrosion (row 9977) missing, which rows 10728, 10733 and 10731 follow, and rate maintaining repair logs (row 9948) partial; the aircraft service attendants (L290 row 23840) and the airline pilots (L282 row 10569) rate inspecting aircraft missing, and the pilots rate in-flight tests (L282 row 10583, L276 row 10605) missing, which row 10740 follows; the fire inspectors (L170c3) rate writing inspection reports (row 23002) and investigation reports (row 22991) partial and recommending rule changes (row 23012) and issuing permits (row 23018) missing; the construction and building inspectors (L184c1) rate maintaining daily logs and inspection records (row 870) partial and issuing permits (row 875) missing; the government property inspectors (L172c2) rate preparing reports of inspections (row 12890) partial and examining records (row 12891) missing, which rows 10732, 10736, 10741 and 10734 follow; the human resources managers (L197r2) rate investigating industrial accidents (row 997) and administering applicant tests (row 1002) missing, which rows 10738 and 10742 follow. The air traffic controllers (L307), airfield operations specialists (L189c2), environmental compliance inspectors (L186c1) and traffic technicians (L175c2) were read for the public-body and private-aviation framing. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor in the r1 HOLD review, repaired in r2: row 10734 equipment register wording (no client link, free label, typed date compared with today).",
+          "Minor in the r1 HOLD review, left as backlog: sibling counts were read at atlas state A360 and the state then ran to A365; the five newer occupations add one matching row for 10742 (25-2012.00 row 6520, missing), which agrees with the row's status and changes no rating."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-6051.01-L322-reviewer-sonnet-L322.json",
+          "result": "HOLD",
+          "sha256": "6cbb0806eb8d8ab6916fa0ecdacd54b8137fd77e5a33e2568fdcd0d39cc425e1",
+          "payloadSha256": "3f8bbd77ee9fb597533e5f3739f28d7f9ed88f26dbde67a25b4626992f875a70",
+          "followupsPayloadSha256": "65931e673fdd728de8d3d41028afcba4d9147593611b7f778360ac275e2a45e0",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L322",
+          "branchPath": "reviews/LEAN/REVIEW-53-6051.01-L322-reviewer-sonnet-L322.json",
+          "driveFileId": "1eThliciB0M9Icg0IYfZFN0ESBHdNuQp0",
+          "receiptSha256": "ca555b43505e81ac98c73cad1058efeabcbdcdc2425fdec1770ff3b49e8fe999",
+          "receiptDriveFileId": "1F3GfTpB9MsYDLygS5lVCQHtg4BSI6elj"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-6051.01-L322r2-reviewer-sonnet-L322.json",
+          "result": "PASS",
+          "sha256": "79d97a0a5ebf78e2008fd73a28b74b4d808ec051117275afcf4bfd55c0abc753",
+          "payloadSha256": "65270756e2d6d3976da9806d04f8331e8d0086ec3769b3935e178e69c6de75ff",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L322"
+        },
+        "r1Payload": {
+          "file": "LEAN-53-6051.01-L322.json",
+          "sha256": "3f8bbd77ee9fb597533e5f3739f28d7f9ed88f26dbde67a25b4626992f875a70",
+          "bytes": 121937,
+          "driveFileId": "10-gKueSdMDZ8J-meb892YmDAddt5NK9U",
+          "receiptFile": "LEAN-53-6051.01-L322-receipt.json",
+          "receiptSha256": "da3752a23f28596cab9e5a08dd4681bb733e3cab5d7249a479eeb5b27f8e6726",
+          "receiptDriveFileId": "1qFsiOxbdZiTJ2iucGqQUcYISLLG1Dcsh",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L322",
+        "file": "LEAN-L322-followups.json",
+        "sourceFile": "followups.json (batch folder L322; the file of record)",
+        "sha256": "65931e673fdd728de8d3d41028afcba4d9147593611b7f778360ac275e2a45e0",
+        "driveFileId": "19M-79Lq_71GeFNo5td7O1qAkrwYVS2pg",
+        "receiptFile": "LEAN-L322-followups-receipt.json",
+        "receiptSha256": "5be20d13ff6f7443eef42420bd868724cac3aa793944cda0f3435af24010be0d",
+        "receiptDriveFileId": "10Pt2dZLYnZ_FN3Kcg9XZ8mF0VhLGCAgO",
+        "review": {
+          "files": [
+            "REVIEW-53-6051.01-L322r2-reviewer-sonnet-L322.json",
+            "REVIEW-53-6051.01-L322-reviewer-sonnet-L322.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 65931e67...) in the r2 PASS review (followups.json hash unchanged from r1) and in the r1 HOLD review, whose hold was on the dossier's scopeStatement and not on the follow-up file; the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L322",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "65931e673fdd728de8d3d41028afcba4d9147593611b7f778360ac275e2a45e0"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 2 amendments: AMENDS FU-ATLAS-AIR-CARRIER-SCOPE (base L072, lean-L072/followups.json): whether a private aircraft inspection business or independent inspector (aircraft, maintenance procedures, navigational aids; O*NET titles Aircraft Inspector and Return to Service Inspector) is in the product's audience",
+          "AMENDS FU-ATLAS-PUBLIC-BODY-SCOPE (base L033, lean-L033/followups.json): add a civil aviation regulator's own work (certifying aircraft, certificates of airworthiness, inspecting operators and maintenance organisations, licensing) and a state air accident investigation body to the public bodies the ruling covers",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L322."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L322 (one new occupation under LC-D65), certified from its r2 payload on a delta PASS review after an r1 HOLD, in the shape of CL-LEAN-20261218-A371-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L322, batch 'L322'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L322. Reviewer reviewer-sonnet-L322 (claude-sonnet-5-5); recorder recorder-L322-L335 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-6051.01: 13 rows: 0 covered, 1 partial (10732), 12 missing (10728, 10734, 10733, 10741, 10731, 10735, 10729, 10730, 10736, 10738, 10742, 10740).",
+    "Follow-ups: 0 new rows, 2 amendments: AMENDS FU-ATLAS-AIR-CARRIER-SCOPE (base L072, lean-L072/followups.json): whether a private aircraft inspection business or independent inspector (aircraft, maintenance procedures, navigational aids; O*NET titles Aircraft Inspector and Return to Service Inspector) is in the product's audience; AMENDS FU-ATLAS-PUBLIC-BODY-SCOPE (base L033, lean-L033/followups.json): add a civil aviation regulator's own work (certifying aircraft, certificates of airworthiness, inspecting operators and maintenance organisations, licensing) and a state air accident investigation body to the public bodies the ruling covers",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, repaired in r2: row 10734 equipment register wording (no client link, free label, typed date compared with today). | Minor in the r1 HOLD review, left as backlog: sibling counts were read at atlas state A360 and the state then ran to A365; the five newer occupations add one matching row for 10742 (25-2012.00 row 6520, missing), which agrees with the row's status and changes no rating.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L322 and uploaded to Drive Claude/ (follow-up file as LEAN-L322-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L322/receipts/. The r1 payload and the r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 590 before, 591 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 590,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A377-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 591
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

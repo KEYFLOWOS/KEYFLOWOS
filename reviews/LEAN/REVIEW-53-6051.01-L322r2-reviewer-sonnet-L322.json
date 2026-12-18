@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L322",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6051.01-L322r2.json",
+  "sha256": "65270756e2d6d3976da9806d04f8331e8d0086ec3769b3935e178e69c6de75ff"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "65931e673fdd728de8d3d41028afcba4d9147593611b7f778360ac275e2a45e0"
+ },
+ "priorReview": {
+  "file": "REVIEW-53-6051.01-L322-reviewer-sonnet-L322.json",
+  "sha256": "6cbb0806eb8d8ab6916fa0ecdacd54b8137fd77e5a33e2568fdcd0d39cc425e1",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Hash of r2 verified; followups.json hash unchanged. lean_check LEAN_OK and lane_check LANE_OK on r2. Field-by-field diff of r1 against r2: only scopeStatement, productGaps[1] (10734) product, productGapsNote, the new revision field and timing.revisionUtc differ; statuses (1 partial, 12 missing) and all other rows are identical, and every change is listed in revision.changes. The template sentence now says no label or keyword names aviation, aircraft or inspection and names industry-templates.ts:176 as the one line naming inspection (true: lines 63-279 hold exactly that one 'inspect' line). The register wording (meant for own equipment, free label, serial, site, warranty, next PM date, no client field, compares a typed date with today) matches workspace-assets-and-state-panel.tsx:230-262.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 hold repaired; the minor register note also fixed. Nothing new introduced.",
+   "fix": "none"
+  }
+ ]
+}

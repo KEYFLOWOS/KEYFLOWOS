@@ -1,0 +1,160 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A379-r1",
+  "ledgerSequence": "A379",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L322-L335",
+  "timestampUtc": "2026-12-18T05:20:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L330",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "19-3039.02"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-3039.02",
+      "title": "Neuropsychologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L330",
+      "authorBatch": "L330",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-3039.02-L330.json",
+        "sha256": "40bac1e678b9d20789bb4463ae4be0b424ffa24bfebecb9c82a028d759c508c4",
+        "bytes": 85317,
+        "driveFileId": "1WmVgBo85CaiIgK42-vNk-dFx6EiI7q7y",
+        "receiptFile": "LEAN-19-3039.02-L330-receipt.json",
+        "receiptSha256": "f090e08988fb26c8a536bbb87360c1486fc7111ff2703cb53476418957a0b9c4",
+        "receiptDriveFileId": "1y1gZDem3cEnhyQ63_HARmEw1PAj434PC"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L330",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-3039.02-L330-reviewer-sonnet-L330.json",
+        "sha256": "b25f0c284a1a60abdc91cd7b9aab8e08b23bbee64612ec0ad13e1cceb0927aeb",
+        "branchPath": "reviews/LEAN/REVIEW-19-3039.02-L330-reviewer-sonnet-L330.json",
+        "driveFileId": "1AD3NSZd5sfGF3jV1RAHV70jyimLbc9J5",
+        "receiptSha256": "945b44ff20a24ccee894c626cf0d0c84bc31ce55dacabd440f79c332778646c1",
+        "receiptDriveFileId": "1OkCCtvxeNUPEZwRL4vinGnfhL4rqizOM",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-3039.02-L330.json). Tier C (relevance.csv:246, score 31.2, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 14 rows: 0 covered, 0 partial, 14 missing (22193, 22206, 22202, 22197, 22201, 22204, 22199, 22205, 22203, 22195, 22200, 22196, 22198, 22194). One revision only, with a PASS review; no HOLD review exists. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence is relied on; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L330, batch 'L330', as found (matches the brief's author-L330). Not a supersession: 19-3039.02 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 0,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "22193",
+              "22206",
+              "22202",
+              "22197",
+              "22201",
+              "22204",
+              "22199",
+              "22205",
+              "22203",
+              "22195",
+              "22200",
+              "22196",
+              "22198",
+              "22194"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L330, one occupation; the clinical fragments (D-395, D-396 (1), D-381, OQ-ALB-01, the Non-PHI guard, the public-body scope) follow the certified L260c1 (19-3039.03, clinical neuropsychologists) and L234c1 (19-3033.00) dossiers, read from /home/user/work/current4/ and matched by sha256 to their certifying ledger CL-LEAN-20261217-A310-r1.json; every cite was read again on this batch's own git archive of the pin 114b7eeaf0; the ratings, searches and texts are this batch's || precedents as the author lists them (notes.precedentMethod): Certified dossiers of the O*NET minor group 19-3 found by script over /home/user/atlas/ledgers/CL-LEAN-*.json (ids 19-3022.00, 19-3033.00, 19-3034.00, 19-3039.03, 19-3041.00 and 19-3051.00); the payloads read were the current certified ones in /home/user/work/current4/ (L234c1, L260c1) and, for codes not in that map, /home/user/work/lean-L280/LEAN-19-3034.00-L280.json, matched by sha256 to CL-LEAN-20261218-A329-r1.json; their row statuses were read by script. 19-3022.00 (survey researchers), 19-3041.00 (sociologists) and 19-3051.00 (urban and regional planners) share no comparable task with this occupation and were not compared row by row.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Rows 22204 and 22196 say completing a booking with a contact sets off a review-request email three days later; the email is scheduled only when the contact has an email address (review-solicitation.service.ts:140). Row status unaffected; suggested fix: add 'when the contact has an email address'.",
+          "toolsNote says the Microsoft Excel row has a counterpart in 'the CSV or Excel exports'; only the expenses CSV export was found (expenses.controller.ts:121-130), no Excel-format export. Suggested fix: 'the CSV exports open in Excel'.",
+          "followups.json states 365 local plus 71 drive draft files; a rerun finds 371 local because batches L329 r2 and L331 to L335 were written after the author's index; the search results are unchanged. No fix needed."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L330",
+        "file": "LEAN-L330-followups.json",
+        "sourceFile": "followups.json (batch folder L330; the file of record)",
+        "sha256": "854e01472ccbaa52290f0be43e23387719e882a4b1b3c334d75cb40b11baf32d",
+        "driveFileId": "1x7yoEzVwsoDvPvQ4VthfT5Wm_j7U2tMv",
+        "receiptFile": "LEAN-L330-followups-receipt.json",
+        "receiptSha256": "1c7d0e7f3380e6cb5a1421f5ef46d1f7bd89433496cf90c26a03434c3a3b31ed",
+        "receiptDriveFileId": "1qxb4JgFKp0AIa-e8KwJ8neSwpV2wT7ye",
+        "review": {
+          "files": [
+            "REVIEW-19-3039.02-L330-reviewer-sonnet-L330.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload in the PASS review (followUpVerdicts PASS: no new row and no amendment, correct); the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L330",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "854e01472ccbaa52290f0be43e23387719e882a4b1b3c334d75cb40b11baf32d"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: each gap is a clinical act held out by D-395 and D-396 (1), or conferring, learning, teaching or research with no record of its own, or is held by a named existing draft (FU-ATLAS-PUBLIC-BODY-SCOPE, FU-ATLAS-STAFF-FILE, FU-ATLAS-REPEAT-BOOKING, FU-ATLAS-JOINT-SESSION, FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS)",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L330."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L330 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A371-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L330, batch 'L330'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L330. Reviewer reviewer-sonnet-L330 (claude-sonnet-5-5); recorder recorder-L322-L335 (this session). No session is two of these.",
+    "Counts (from the file, by script): 19-3039.02: 14 rows: 0 covered, 0 partial, 14 missing (22193, 22206, 22202, 22197, 22201, 22204, 22199, 22205, 22203, 22195, 22200, 22196, 22198, 22194).",
+    "Follow-ups: 0 new rows, 0 amendments: each gap is a clinical act held out by D-395 and D-396 (1), or conferring, learning, teaching or research with no record of its own, or is held by a named existing draft (FU-ATLAS-PUBLIC-BODY-SCOPE, FU-ATLAS-STAFF-FILE, FU-ATLAS-REPEAT-BOOKING, FU-ATLAS-JOINT-SESSION, FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS)",
+    "Reviewer backlog (left in the review files; nothing edited): Rows 22204 and 22196 say completing a booking with a contact sets off a review-request email three days later; the email is scheduled only when the contact has an email address (review-solicitation.service.ts:140). Row status unaffected; suggested fix: add 'when the contact has an email address'. | toolsNote says the Microsoft Excel row has a counterpart in 'the CSV or Excel exports'; only the expenses CSV export was found (expenses.controller.ts:121-130), no Excel-format export. Suggested fix: 'the CSV exports open in Excel'. | followups.json states 365 local plus 71 drive draft files; a rerun finds 371 local because batches L329 r2 and L331 to L335 were written after the author's index; the search results are unchanged. No fix needed.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L330 and uploaded to Drive Claude/ (follow-up file as LEAN-L330-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L330/receipts/.",
+    "Lean total: 591 before, 592 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 591,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A378-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 592
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

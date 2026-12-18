@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L332",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-8031.00-L332.json",
+  "sha256": "2fb7bfcfcfe2f3b8e6832fef0458dbdf33082b7e49a3d8cecca11151bc100a19"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7be4bd2c29a19169d139f413415ae981150ab7c2c15046e9318c9c44b8779f13"
+ },
+ "result": "PASS",
+ "checked": "Hashes of the dossier and followups.json matched. lean_check (pinned O*NET 31.0) printed LEAN_OK and lane_check printed LANE_OK. O*NET: the 8 tasks at task_statements.csv:17148-17155 (all Core), each importance against task_ratings.csv, the 15 software rows (30724-30738) with Hot Technology Y on 5 and In Demand Y on 3, occupation_data.csv:902 and relevance.csv:902 (tier C, 31.2). Status counts recounted from productGaps: 0 covered, 2 partial (929, 932), 6 missing. ROW 932 (the focus): read at 114b7eeaf0 bookings.controller.ts:204-207 (booking create at bookings write), schema.prisma:3866-3870 (Booking.contactId, serviceId, staffId), booking-form.tsx:245 (in-app form requires staff), booking-detail-drawer.tsx:726-733 (Complete), plans.ts:343 and 397 (1 staff member on Free, 5 on Flow), StaffMember at schema.prisma:3769-3792 (no login link; OQ-E3-02 open), bookings.controller.ts:115-116 (list takes no per-member filter). The partial rests on a booking that assigns a named operator to a visit or shift, the schedule v1 keeps, as LC-D64(1) rules; directing is stated as missing within the row; no unruled owner question carries the rating. Matches certified precedents L304 row 8451, L195c3 row 8202 and L060c1 row 7664 (all partial, read in the payloads) and the missing supervise rows L125c2, L123c2, L128c2 and L215c2 row 1032. The sibling count for 932 (13 match, 12 same status, 1 differs) reproduced by script over the current certified payloads replayed from the ledgers; the 929 count (10, 9, 1) also reproduced. Row 929 partial tested against L261r2 row 12510, L223c1 row 11777 and L304 row 20155. Rows 928, 926, 925, 927, 18585, 930 tested against the rating rule and their cited missing precedents (physical, sampling, inspecting acts; context around them is not counted). Every path:line cite of rows 929, 932, 925 and 930, the journey, roleAccess, approvals, ownedEvents and the equipment register, compliance workbench tabs, adjustment reasons (six), nine approval types and filing levels (approval-request.service.ts:15-25, 105-121), approval.controller.ts:134-135, policy-engine tiers, team preset levels (connect none for every role), autonomy and authority-grant fields, OQ-E3-02 and MD-HR-LEAVE-SERVER was opened with git show 114b7eeaf0. Time tracking, payroll, projects, procurement and the KEY inbox are in V1_HIDDEN_MODULES and none is counted as coverage. Term-search counts reproduced by script over the 3,316 .ts/.tsx/.prisma files on the pin (wastewater, sewage|sewer, chlorin|ammonia, turbidity|effluent, scada, potable|water treatment|treatment plants, filter beds, lubricat all 0; water 1 line at chart-of-accounts-seeder.service.ts:114; lime 2 colour-class lines). WORK-LEDGER counts (106 in_flight, 361 follow_ups, 171 owner_queue) and the zero-hit and 2-hit searches reproduced. About 34 absolute-word sentences (no, only, none, nothing, cannot) were sampled by script and checked against the code, among them: no client link on the equipment register, no field for item lines on the approval form, bookings list with no per-member filter, no contact, staff, assignee or attendee in the calendar dialog, compliance workbench holds no sample, reading or dose. ownedEvents booking. and quote. both have v1 emitters (bookings.service.ts:720, 1945; commerce.service.ts:2467, 3439) and the calendar_event vs /^calendar\\./ note is right; the review email is not tied to price. No law, board, licence, standard or regulated claim is stated (UNVERIFIED notes, none named); no clinical datum. Followups: the one amendment of FU-ATLAS-UTILITY-OPERATOR-SCOPE has its base draft in drive/LEAN-L200-followups.json (latest file of L200); no existing amendment or draft names a treatment plant (script over every followups*.json in lean-L*, drive/LEAN-L172..L242 and WORK-LEDGER), so it is new, not a duplicate; no new rows.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 932 says the Free plan holds 1 staff member and Flow 5, but not that Free also caps bookings at 25 a month (plans.ts:341) and Flow at 100 (plans.ts:395), which bears on a business booking every shift. Not a wrong fact.",
+   "fix": "Optionally add the monthly booking cap to row 932 or the roleAccessNote."
+  },
+  {
+   "severity": "minor",
+   "text": "The equipment register field list (label, serial number, site, warranty expiry, next PM or calibration date) is complete: the form at workspace-assets-and-state-panel.tsx:230-264 has exactly those five inputs. No change needed; 'including' would only be a safeguard.",
+   "fix": "None required."
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "none; no-new-row reasoning holds, each gap is a physical, sampling, monitoring or supervising act or is held by a named existing draft",
+  "amendmentFU-ATLAS-UTILITY-OPERATOR-SCOPE": "PASS: base draft exists in drive/LEAN-L200-followups.json, not a duplicate of the L207, L216, L241 or L269 amendments"
+ }
+}

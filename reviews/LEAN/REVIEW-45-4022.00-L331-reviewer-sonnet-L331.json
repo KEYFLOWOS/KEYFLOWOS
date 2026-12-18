@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L331",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-4022.00-L331.json",
+  "sha256": "c4fd746cff8691215ec5e8942d37b6c1a138e845b12601abf5d895908eac88eb"
+ },
+ "companionFile": {
+  "file": "followups.json",
+  "sha256": "59936608ae191c30464d73066ce5bb8304fe6083a5b09177f33dc4795c5c27b1"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both files matched the brief before reading. lean_check.py with the pinned O*NET folder printed LEAN_OK and lane_check.py printed LANE_OK for the 45-4022.00 payload. O*NET: the 9 task rows (task_statements.csv:13609-13617, 7 Core and 2 Supplemental), all 9 IM values and their task_ratings.csv row numbers (119232 to 119304), the importance ranks, the 8 software rows (28599-28606; Hot Technology Y on 5, In Demand Y on 0), the description (occupation_data.csv:708) and relevance.csv:708 (tier C, 31.2) re-read from the pinned CSVs. Product: every path:line cite (63 distinct) resolves on 114b7eeaf0 and the load-bearing ones were read: Booking model (status six values, notes, location, staffId), booking-form.tsx:245 requiring staff, bookings.controller notes/create scopes, updateBookingNotes emitting no event, booking.completed emit and the /^booking\\./ bridge pattern, document generator at operations write (documents.controller.ts:21, generate route), Incident Report and Quality Control Checklist types, DocumentInstance (no contact field), Asset Registry panel (fields, Upcoming expirations, create and delete only; updateBusinessAsset has no caller in apps/web/src), content write on business-assets, invoice new-page quantity step 0.01 for a line with no tracked product, InventoryStock.quantity Int, Free plan warehouses 1, v1-modules.ts hidden entries (Time tracking, Payroll, Fixed assets, Procurement, Suppliers, Assets library), approval filing levels (nine types, 2+2+1+4) and decide at operations write, Staff preset defaults (team/page.tsx:113-126), custom-field types (nine), calendar create dialog payload, Gmail send at revenue write, T&T checklist regulatedIndustry item, onboarding template match and Consulting fallback. Term searches re-run by script over apps and packages .ts/.tsx with the stated exclusions (3,319 files): timber, board feet, cord, tractor, skid, log scale, conversion table, hour meter, shift report all 0; forest 2 (both Forest Green); lumber 1 (adaptive-workspace.ts:270); logging 55. All reproduce as labelled. Ratings: 0 covered, 1 partial (9809), 8 missing recounted by script, and the duty ids match coreDuties. All 24 cited precedent rows (batch, row, occupation, task text, status and certifying ledger sha) matched current4 payloads and the ledgers by script; 9809 partial agrees with the same-pattern partials (47-5012 8301, 47-5013 7083, 53-3032 10637, 47-4011 870, 11-3051 38, 53-1042 8570), and the physical, inspecting, grading and calculating rows follow the missing precedents; no clinical datum is involved. About 48 absolute-word sentences were sampled by script from both files and checked against the code or the CSVs; no false absolute found, and no list written as complete when it is not (lists say including). No unsourced law, board, licence or regulated-data claim: the ttNote and licensing are UNVERIFIED and name nothing. ownedEvents is empty, so no prefix lacks an emitter. roleAccess, approvals and the Staff preset limits (no document generator without operations write, no approval filing) are honest. Follow-ups: rows is empty; the one amendment names base draft FU-ATLAS-FARM-PRODUCTION-RECORD, which exists in lean-L070/followups-r2.json (latest for L070), and the L122, L226 and L264 amendments it cites exist as described; its three points (scale through a log rule, grade list with criteria, output per machine and operator in a shift) are not held by those, by WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue; 0 rows on timber, logging, skid, log scale or conversion table), by any followups*.json in lean-L001 to L329 or by drive/LEAN-L172 to L242 (436 files). The stated counts timber 7, logging 4, cord 2, tractors 3, hour-meter 10 and volume-table 1 reproduce exactly by distinct (file, FU id) pair, and skid and shift report are 0. Every other follow-up the dossier references exists in the file it names.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The approvals row 'Buy parts or have a machine repaired' mentions a Purchase Order approval request; Procurement and purchase orders is a deferred v1 module (v1-modules.ts:658), so only the Expense type is reachable for this decision. The row does not count it as coverage and the type exists in the approval service, so this is a note only.",
+   "fix": "Optionally say 'an Expense approval request (the Purchase Order type belongs to the deferred Procurement module)'."
+  },
+  {
+   "severity": "minor",
+   "text": "The booking's end time comes from the booked service's duration, so a full-day shift needs a Service of that length; row 9809 says 'planned start and end as the booking's times' without this. Not wrong, and 9809 stays partial.",
+   "fix": "Optional: note that the end follows the Service duration."
+  }
+ ],
+ "followUpVerdicts": [
+  {
+   "item": "amendsDrafts FU-ATLAS-FARM-PRODUCTION-RECORD (L331 amendment, three points)",
+   "verdict": "PASS",
+   "reason": "Base draft exists in lean-L070/followups-r2.json; the three points are new against WORK-LEDGER, all earlier followups files and the certified drive files; counts reproduce."
+  },
+  {
+   "item": "new rows",
+   "verdict": "none present",
+   "reason": "rows is empty; the other gaps are held by existing drafts that exist in the files named."
+  }
+ ]
+}
