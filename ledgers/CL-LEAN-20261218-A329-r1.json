@@ -1,0 +1,166 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A329-r1",
+ "ledgerSequence": "A329",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L271-L281",
+ "timestampUtc": "2026-12-18T03:07:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L280",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "19-3034.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "19-3034.00",
+   "title": "School Psychologists",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L280",
+   "authorBatch": "L280",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-19-3034.00-L280.json",
+    "sha256": "f86470ae6bb01b97e2a9a9c1c4a3db4a81b53b6f0de8377cc8e8b5bd1a635bb9",
+    "bytes": 81370,
+    "driveFileId": "1kN_RsOdgs_MtfnvtqSRWwiq4wSMAflAV",
+    "receiptFile": "LEAN-19-3034.00-L280-receipt.json",
+    "receiptSha256": "4c784800b2d01c0199e6d3ebcde6817a1c4ce00f97396604bf08e676e24ba3d5",
+    "receiptDriveFileId": "149kpl6fpvrPLg-AiKi3kOcKX_k62VhsS"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L280",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-19-3034.00-L280-reviewer-sonnet-L280.json",
+    "sha256": "0a959d28e48a760ed45eb8c91037fe4fdea6edf7dda1db002c27eb9eb0662947",
+    "branchPath": "reviews/LEAN/REVIEW-19-3034.00-L280-reviewer-sonnet-L280.json",
+    "driveFileId": "1tAglS9bpsue38L-dn5GOz07cnZFi8mdi",
+    "receiptSha256": "43b0745ac994fd8ca8442b3c255dd8c25fb18c252d7c88b9f888fabe3f06abac",
+    "receiptDriveFileId": "1uQcUK0RzXcDkZcNvYoDlbKZ5tXnupz9K",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.0, research/RP-DOSSIER-PURPOSE/relevance.csv:244 (row of 19-3034.00: score 34.0, tier C, firm prior 5, customer 21.1, product 8, module family crm); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:250, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 19 (task_statements.csv:4893-4911), counted from the CSV by script: 19 Core and 0 Supplemental. Gaps (recomputed by script from productGaps): 19 rows: 0 covered, 2 partial (5455, 5459), 17 missing. Reviewed in full by reviewer-sonnet-L280 and passed with three minors and no blocking finding (19 tasks, all Core, IM values and ranks, 171 rating rows, 27 software rows with 5 Hot Technology and 0 In Demand, two emerging tasks, every one of 83 distinct cites read on 114b7eeaf0, the custom-field types, upload list, Do Not Contact, flow-bridge patterns, approval filing levels, team presets and v1 deferrals). The two partial rows rest on reachable pages: 5455 (maintaining student records) on the non-clinical contact record under LC-D64 and LC-D64(3), and 5459 (referring students and families to community agencies) on sending the referral, as the certified L234c1 row 22178, on its non-clinical half; clinical or assessment content is held out by D-395 and D-396 (1); no partial rests on an unruled owner question. The 17 assessing, counselling, consulting, conferring, teaching and research rows are missing. Rated for a psychologist in a small Trinidad and Tobago independent practice engaged and paid by parents and private schools, with assessments, test results, reports and counselling notes kept outside KEYFLOW, by author judgement (scopeStatement; UNVERIFIED); public schools and ministries stay with L033 FU-ATLAS-PUBLIC-BODY-SCOPE; no registration or licensing law, body or licence is named (ttNote, licensing UNVERIFIED); no clinical datum is proposed. The payload declares authorSession author-L280 and batch 'L280', matching the brief. Not a supersession: 19-3034.00 was never lean-certified before.",
+    "counts": {
+     "rows": 19,
+     "covered": 0,
+     "partial": 2,
+     "missing": 17,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "5455",
+       "5459"
+      ],
+      "missing": [
+       "5447",
+       "18619",
+       "5446",
+       "5452",
+       "5449",
+       "5448",
+       "5461",
+       "5460",
+       "5451",
+       "5454",
+       "5450",
+       "5457",
+       "5453",
+       "5456",
+       "5462",
+       "5458",
+       "5463"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L280; the contact, note, booking, invoice, Gmail, referral, upload and approvals fragments were taken in the words of the certified L234c1 clinical and counseling psychologists dossier (19-3033.00) and the L272 private investigators dossier (written on the same pin) and each cite was resolved again on this batch's own archive of the pin 114b7eeaf0 (several line numbers moved from L234c1's pin, among them the contact create route, now crm.controller.ts:599-606, and the note route, now :1041-1045); precedent statuses and ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, q.py); the ratings, the private-practice frame, the term searches and the follow-up amendment are this batch's | first certified precedent named on each row (row<-precedent, read by script from productGaps): 5447<-L193c2 row 19042; 18619<-L260c1 row 22224; 5455<-L179c2 row 5606; 5452<-L179c2 row 18628; 5449<-L234c1 row 22174; 5448<-L234c1 row 22163; 5461<-L116c4 row 1604; 5451<-L234c1 row 22182; 5454<-L234c1 row 22176; 5450<-L234c1 row 22171; 5457<-L179c2 row 18630; 5453<-L234c1 row 22164; 5456<-L179c2 row 5608; 5459<-L234c1 row 22178; 5462<-L234c1 row 22182; 5458<-L179c2 row 5624; 5463<-L234c1 row 22188",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: row 5447 repeats a clause ('whether a minimal record that a report was made may be kept' twice); meaning clear; delete the duplicated clause in a later revision.",
+     "Minor in the r1 PASS review, optional fix: rows 5455 and 5459 say no v1 upload is filed against a contact, a booking or a generated document; the business-card capture creates a ContactMedia row for a contact (crm-import.service.ts:706); say 'other than a scanned business card'.",
+     "Minor in the r1 PASS review: the amendment text in followups.json does not repeat that v1 onboarding lets the owner pick the template from a list, so it does not state the priority; add the same-priority sentence if filed."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L280",
+    "file": "LEAN-L280-followups.json",
+    "sourceFile": "followups.json (batch folder L280, r1; the only follow-up file of the batch)",
+    "sha256": "03693221935f193709f2fa1a29e11e2f5cdb5eea67de29ae154675760a006d74",
+    "driveFileId": "1T5lQCWQGIhFdN-DUzsZLk3K7EzQY9uFm",
+    "receiptSha256": "13c253d6baf730fe7c85cdf55121d1389321ed78691c0a0dbc4983bfd098205e",
+    "receiptDriveFileId": "1Fb1zox5z9rJlIpuUgIyTXIE9pE6LSEid",
+    "review": {
+     "files": [
+      "REVIEW-19-3034.00-L280-reviewer-sonnet-L280.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows; the one FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment has its base draft in lean-L031/followups-r2.json and its tie finding is not in the L098, L177, L178, L180, L192, L205, L213 or L237 amendments; each referenced draft exists in the file named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L280",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "03693221935f193709f2fa1a29e11e2f5cdb5eea67de29ae154675760a006d74"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: each gap is an assessing, testing, interpreting, counselling, consulting, conferring, attending, planning, teaching or research act with no record of its own (rating rule), clinical or assessment content held out by D-395 and D-396 (1), or held by an existing draft named on its row.",
+     "ONE amendment (draft only) of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (lean-L031/followups-r2.json), for LEAN-19-3034.00-L280: 'educational psychologist', 'educational psychology' and 'psychoeducational assessment' tie at 1.1 between Pet Grooming & Care ('cat' inside 'educational') and Tutoring, Lessons & Childcare, and the tie goes to Pet Grooming & Care by list order (industry-templates.ts:244-311).",
+     "Referenced, not amended: L068 FU-ATLAS-STUDENT-RECORD with its L073 and L179 amendments; L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) with its L101 and L231 amendments; L193 FU-ATLAS-SAFEGUARDING-REPORT-RULE; L011 FU-ATLAS-RECORD-FILING; L033 FU-ATLAS-PUBLIC-BODY-SCOPE. Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L280. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L280 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A323-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L280, batch 'L280', matching the brief. Reviewer reviewer-sonnet-L280 (claude-sonnet-5-5); recorder recorder-L271-L281 (this session). No session is two of these.",
+  "Counts (from the file, by script): 19-3034.00: 19 rows: 0 covered, 2 partial (5455, 5459), 17 missing.",
+  "Follow-ups: NO new draft row; ONE amendment of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (educational psychology business types tie with Pet Grooming & Care through 'cat' inside 'educational' and win it by list order). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review: row 5447 repeats a clause ('whether a minimal record that a report was made may be kept' twice); meaning clear; delete the duplicated clause in a later revision. | Minor in the r1 PASS review, optional fix: rows 5455 and 5459 say no v1 upload is filed against a contact, a booking or a generated document; the business-card capture creates a ContactMedia row for a contact (crm-import.service.ts:706); say 'other than a scanned business card'. | Minor in the r1 PASS review: the amendment text in followups.json does not repeat that v1 onboarding lets the owner pick the template from a list, so it does not state the priority; add the same-priority sentence if filed.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L280-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L280/receipts/DRIVE-IDS.json.",
+  "Lean total: 541 before, 542 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 541,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 542
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

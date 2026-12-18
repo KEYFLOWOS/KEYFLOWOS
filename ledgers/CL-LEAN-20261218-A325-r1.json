@@ -1,0 +1,166 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A325-r1",
+ "ledgerSequence": "A325",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L271-L281",
+ "timestampUtc": "2026-12-18T03:07:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L274",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "49-2094.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "49-2094.00",
+   "title": "Electrical and Electronics Repairers, Commercial and Industrial Equipment",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L274",
+   "authorBatch": "L274",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-49-2094.00-L274.json",
+    "sha256": "4a24dc0990cec7b5abd36792aaf6add598eb2ea55a9452aeec9c7c71bb20dfda",
+    "bytes": 136215,
+    "driveFileId": "1RWPA1kssusik7hDS4wUGCAT_Rn0a8X9U",
+    "receiptFile": "LEAN-49-2094.00-L274-receipt.json",
+    "receiptSha256": "d1bcae1b05fcff4fb738ed643aa936c915f7efb9a51d44d695a66b2509b642d8",
+    "receiptDriveFileId": "1C6sJroszrSpKkBlihiFbuLTxTMfexp_L"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L274",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-49-2094.00-L274-reviewer-sonnet-L274.json",
+    "sha256": "4f3adfad6ce7b0daef6fa2826dce6e05a9e45150115b44d477f0098f7d6123ef",
+    "branchPath": "reviews/LEAN/REVIEW-49-2094.00-L274-reviewer-sonnet-L274.json",
+    "driveFileId": "1T4ry8CLYa72qEHjHHmr9X5tnQCuKFGUV",
+    "receiptSha256": "e3993e54419a918eec752a718c8d1cd042d6c5b176b11d397fead9900cc2b556",
+    "receiptDriveFileId": "1pUMLjezJ9AYMPoRS1E928i0LFju_bICv",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.5, research/RP-DOSSIER-PURPOSE/relevance.csv:783 (row of 49-2094.00: score 34.5, tier C, firm prior 25, customer 9.5, product 0, no module family named); LC-D65 tierCAll (scope/CL-LANE-ALLOCATION-20261218-r2.json:244, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 20 (task_statements.csv:14946-14965), counted from the CSV by script: 19 Core and 1 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 20 rows: 0 covered, 3 partial (892, 894, 893), 17 missing. Reviewed in full by reviewer-sonnet-L274 and passed with two minors and no blocking finding (20 tasks, 19 Core and 1 Supplemental, IM values and ranks, 13 software rows with 5 Hot Technology and 2 In Demand, reported titles, all 78 distinct cites resolved on 114b7eeaf0 and about 50 read, term searches, siblingCheck counts and precedent labels reproduced). The three partial rows rest on reachable pages: 892 (equipment logs) on the job booking with its notes and status, 894 (spare-parts inventory) on products with SKU held per stock location and stock adjustments, 893 (coordinating with other workers) on the booking that assigns a staff member under LC-D64(1), none on an unruled owner question; the 17 repairing, testing, installing, inspecting, conferring and design rows are missing, among them 886 (testing to diagnose) under LC-D55c and the 49-2095 and 49-2092 precedents. Rated for a technician employed by a small Trinidad and Tobago industrial electrical and electronics repair firm by author judgement (scopeStatement; UNVERIFIED); no electrical-safety, wiring, calibration or radio law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L274 and batch 'L274', matching the brief. Not a supersession: 49-2094.00 was never lean-certified before.",
+    "counts": {
+     "rows": 20,
+     "covered": 0,
+     "partial": 3,
+     "missing": 17,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "892",
+       "894",
+       "893"
+      ],
+      "missing": [
+       "886",
+       "884",
+       "890",
+       "897",
+       "885",
+       "899",
+       "882",
+       "888",
+       "887",
+       "895",
+       "891",
+       "883",
+       "901",
+       "898",
+       "889",
+       "896",
+       "900"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L274, the batch's one occupation; the row texts, product fragments and checks were written for this batch on the pin 114b7eeaf0, with the shape of the certified L266 dossier (47-5051.00) and its generator scripts (copied into /home/user/work/scratch/L274gen); the rows follow the certified 49-2 dossiers and the control and valve repairers dossier L223c1 (49-9012.00), read by script from /home/user/work/current4 (each payload matched by its sha256 to the ledger that certifies it); the ratings, the term searches and the sibling patterns and reasons are this batch's | first certified precedent named on each row (row<-precedent, read by script from productGaps): 886<-L126c2 row 11743; 892<-L126c2 row 11747; 884<-L130c2 row 11836; 890<-L241c1 row 11694; 897<-L087c2 row 23981; 885<-L200c2 row 11655; 899<-L162c2 row 11733; 882<-L087c2 row 3065; 888<-L109c3 row 13739; 887<-L223c1 row 11802; 895<-L162c2 row 11740; 894<-L126c2 row 11756; 891<-L211c1 row 11823; 883<-L135c2 row 13884; 893<-L216c1 row 8419; 901<-L134c2 row 8444; 898<-L075c3 row 23558; 889<-L206c1 row 2877; 896<-L109c3 row 13746; 900<-L047c1 row 11346",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, no fix needed here: row 886 is rated missing while certified L080c2 row 11636 (49-2011.00, a near-identical test-to-diagnose duty) is still partial; the author names the conflict in siblingCheck and follows LC-D55c and the 49-2095 and 49-2092 precedents; a later correction of L080c2 row 11636 would remove the split.",
+     "Minor in the r1 PASS review, no fix: the timing fields carry 2026-12-18 UTC timestamps the reviewer cannot reproduce; not product facts and no count depends on them."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L274",
+    "file": "LEAN-L274-followups.json",
+    "sourceFile": "followups.json (batch folder L274, r1; the only follow-up file of the batch)",
+    "sha256": "b75a85818efd11f2a09e7cae7c4db8f7bababdc9d35f56157f9fdd2b646c770c",
+    "driveFileId": "126v-28m6-XoO77WkrdzpjHcmVEWSUB7j",
+    "receiptSha256": "77617dc1d183cf1851726e84f33563e801cdf0c3c9d2322252b0f78f5459b588",
+    "receiptDriveFileId": "1rUpaqAORWoiSGY_87elTglXQQkgQI4W0",
+    "review": {
+     "files": [
+      "REVIEW-49-2094.00-L274-reviewer-sonnet-L274.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (rowsNote and amendsNote hold: 0 new rows and 0 amendments; every draft named as holding a gap exists in its latest file)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L274",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "b75a85818efd11f2a09e7cae7c4db8f7bababdc9d35f56157f9fdd2b646c770c"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is a physical, inspecting, skilled-trade, conferring, planning or design act with no record of its own (rating rule), or is held by an existing draft named on its row.",
+     "NO amendment (amendsDrafts []). Referenced as they stand: research draft FU-ATLAS-WORK-ORDER with its L024, L057, L064, L071, L080 and L223 amendments; research draft FU-ATLAS-MAINTENANCE-PLAN with its L087 amendment; L003 FU-ATLAS-EQUIPMENT-REGISTER with its L087 amendment; L001 FU-ATLAS-SERVICE-CONSUMPTION; L031 FU-ATLAS-PARTS-CATALOG; L005 FU-ATLAS-SPECIAL-ORDER; L011 FU-ATLAS-RECORD-FILING; the L196 amendment of L057 FU-ATLAS-IT-SUPPORT-REQUEST; research draft FU-ATLAS-ESIGN with its L177 amendment; L004 FU-ATLAS-COMPLAINT-LOG with its L018 amendment.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L274. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L274 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A323-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L274, batch 'L274', matching the brief. Reviewer reviewer-sonnet-L274 (claude-sonnet-5-5); recorder recorder-L271-L281 (this session). No session is two of these.",
+  "Counts (from the file, by script): 49-2094.00: 20 rows: 0 covered, 3 partial (892, 894, 893), 17 missing.",
+  "Follow-ups: NO new draft row and NO amendment (WORK-ORDER, MAINTENANCE-PLAN, EQUIPMENT-REGISTER, SERVICE-CONSUMPTION, PARTS-CATALOG, SPECIAL-ORDER, RECORD-FILING, IT-SUPPORT-REQUEST, ESIGN and COMPLAINT-LOG drafts referenced as they stand). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review, no fix needed here: row 886 is rated missing while certified L080c2 row 11636 (49-2011.00, a near-identical test-to-diagnose duty) is still partial; the author names the conflict in siblingCheck and follows LC-D55c and the 49-2095 and 49-2092 precedents; a later correction of L080c2 row 11636 would remove the split. | Minor in the r1 PASS review, no fix: the timing fields carry 2026-12-18 UTC timestamps the reviewer cannot reproduce; not product facts and no count depends on them.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L274-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L274/receipts/DRIVE-IDS.json.",
+  "Lean total: 537 before, 538 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 537,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 538
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

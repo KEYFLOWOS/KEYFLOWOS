@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L278",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1012.00-L278.json",
+  "sha256": "0559593a6639fccbf2d8dbd0dfeb2c71d19166123bc4137b6d60dd880cf782ae"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "78337a196b12ff4087bb790c530d5dc2ad1a28af8b559941290d93b3daa04ef7"
+ },
+ "scope": "Full review of the one dossier of batch L278, Food Scientists and Technologists 19-1012.00 (tier C, Claude lane LC-D65), and its followups.json (0 new rows, 0 amendments).",
+ "checked": "Both hashes matched the brief before reading. lean_check LEAN_OK and lane_check LANE_OK on the payload (lean_check on followups.json is not applicable to a follow-up file). O*NET by script against the pinned CSVs: the 13 tasks at task_statements.csv:4219-4231 (13 Core, 0 Supplemental), every text, type, IM value and both row cites of the 13 coreDuties, descending order and every 'above N' rank, the 117 ratings rows 36524-36640, the 22 software rows 15539-15560 with 13 Hot Technology and 4 In Demand, occupation_data.csv:209, relevance.csv:209 (34.1, tier C, crm and marketing_social) and the tierCAll entry of the lane allocation. Product on 114b7eeaf0 (equals origin/main): every path:line cite read from git show/archive, including the short-form cites (team/page.tsx 113-114, 123, 126, 582-589; nav-config.ts 219, 223, 279, 292, 339; approval-request.service.ts 15-25, 105-121; approval.controller.ts 134-135), the document generator at operations write (documents.controller.ts:21) with settings read as the nav door and the technologist holding both, approval recording approver and time (documents.service.ts:491-498, 514-524), the Free plan's 1 stock location and Flow's 3 (plans.ts:360, 408), six stock-adjustment reasons with a note for Manual Adjustment, the FEFO tab running over three sample lots written into the page, the calendar dialog sending no contact, staff or attendee, DocumentInstance and StockMovement fields, the nine approval types and their filing levels, the v1 gate entries (projects, procurement, evidence, marketing, store) and ownedEvents (quote.created and quote.accepted emitted, /^quote\\./ bridged, calendar_event.* not matched by /^calendar\\./). Counts reproduced by script: 13 rows, 0 covered, 1 partial, 12 missing; the term search (3,316 .ts/.tsx/.prisma files under apps and packages, spec/test/e2e and node_modules skipped) gives exactly the stated counts for all 16 patterns (0 for 11, ingredients 3, nutrition 3, shelf life 1, recipes 12, specifications 10); the industry-template replay (three food phrases match Food & Beverage, 'sauce and condiment maker' scores 0 and falls back to consulting); the WORK-LEDGER counts (106, 361, 171) and nine term searches; the follow-up file search over 383 files and 950 FU-keyed entries (0, 0, 0, 0, formulat 2, HACCP 1, shelf life 4, allergens 12). Sibling method rerun over 533 current certified payloads: all 13 siblingCheck counts reproduce (one, 18612, reads 22/21 now instead of 21/20 only because A317 certified L267 after the author's snapshot; that row is missing, same status); all 28 'Lnnn row n (occ, status, ledger)' mentions match the certified payloads and ledgers and all 30 superseding pairs match the ledgers. Absolute-word sweep: about 60 sentences containing no, only, none, nothing, cannot, never, without or any, of which 22 were checked against code, among them 'no link to a contact', 'a generated document has no product link', 'no field for the buyer', 'keeps no lot of the business's own', 'no contact, staff member, assignee or attendee', 'connect none for every role', 'settings, team and ai none for Staff', 'names no body', 'recording an expense does not require one', 'none a food recipe', and 'no rule, standard or body is named'. Rating: 12 missing rows are inspecting, testing, research, conferring, evaluating, reading or demonstrating acts and follow the rating rule and the cited certified siblings; the one partial (7492, written standards and specifications) rests on the document generator at operations write, as L083c4 row 39 and L230r5 row 14649, with no owner question behind it. No law, board, licence or standard is named, ttNote and licensing are UNVERIFIED, no clinical datum is involved. Follow-ups: every named draft exists in the latest file of the batch it names (L046 r2, L083 r2, L004, L025 r2, L040, L003, L059 r2, L019, L006) and says what the row claims; the planned item MD-KNOW-SOP-REGISTER-SERVER exists at PROGRAMME-PLAN-001.json:17972.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 7493 cites inventory-command-center.tsx:1969 for the Manual Adjustment reason; line 1969 is Theft / Loss and Manual Adjustment is line 1970 (the six-reason list is 1966-1971, which the records basis cites correctly). The claim itself (samples can leave stock as a Manual Adjustment with a note, marketplace.controller.ts:540) is true.",
+   "fix": "cite 1970 (or 1965-1971) in the next revision; no hold."
+  },
+  {
+   "severity": "note",
+   "text": "Row 7492 (partial) differs from the same-verb row L264 7505 ('Develop technical standards and specifications', range managers, missing) and from L205c1 14684, L217c1 15866 and L229r2 21488; the author names each with a reason in siblingCheck and follows L083c4 row 39, L230r5 row 14649 and L025c2 row 1099, whose task output is the same kind of written document the generator drafts (SOP, Quality Control Checklist, Product Safety & Compliance Sheet). I accept the partial under LC-D64 (document drafted by the generator with operations write); a later corpus-wide consistency pass may want to align the two sides.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The hidden SOP register (sop.controller.ts, /app/operations-flow, Operations hubs hidden at v1-modules.ts:549-557) is not named; correct, since nothing counts it, and the planned MD-KNOW-SOP-REGISTER-SERVER item is cited for the versioned-procedure remainder.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Several 'differing sibling' rows (L061c4 11129 and 11133, L076c2 5053, L024c1 15263, L106c3 4487, and the demonstration rows) are still certified partial on a calendar event or generated policy around an inspection or demonstration; the author rates this dossier's rows missing under the rating rule as the brief states it, which is the correct reading and each is named with its reason.",
+   "fix": "none"
+  }
+ ]
+}

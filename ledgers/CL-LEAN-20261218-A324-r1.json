@@ -1,0 +1,190 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A324-r1",
+ "ledgerSequence": "A324",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L271-L281",
+ "timestampUtc": "2026-12-18T03:07:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L271",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "19-3041.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "19-3041.00",
+   "title": "Sociologists",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L271",
+   "authorBatch": "L271",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-19-3041.00-L271r2.json",
+    "sha256": "3821577d3ad0ec7a3026790c662eb636d4a125b981891ebd3606d497fcfc334c",
+    "bytes": 342439,
+    "driveFileId": "147DNniREwYCTaQsUFQ6eTQZO1NhvLPOu",
+    "receiptFile": "LEAN-19-3041.00-L271r2-receipt.json",
+    "receiptSha256": "8fd8413bec8abf81f0e1f471ee856364965ddd9b27c9070fd304a0645cd72633",
+    "receiptDriveFileId": "1B9tftwdNEsq6OjVa89dfzcMhOJcCRUA5"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L271",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-19-3041.00-L271r2-reviewer-sonnet-L271.json",
+    "sha256": "093c3f952c69c066cf1ab25fc58b39320d80040affca835676badf3963538fde",
+    "branchPath": "reviews/LEAN/REVIEW-19-3041.00-L271r2-reviewer-sonnet-L271.json",
+    "driveFileId": "1MgYAt0bAusKIw-5wKOylwRrVku3SEAFt",
+    "receiptSha256": "318eb812771d327235669f4a22e21391bcda92c0ca54a2ede6d02a723156baee",
+    "receiptDriveFileId": "1fLn3QH4KZiBKWYxvSmVeF4z4rb-uavjy",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload. Tier C (relevance 34.5, research/RP-DOSSIER-PURPOSE/relevance.csv:248 (row of 19-3041.00: score 34.5, tier C, firm prior 5, customer 13.5, product 16, module families crm and finance_books, from the Customer relationship management CRM software and Accounting software rows); LC-D65 tierCAll (scope/CL-LANE-ALLOCATION-20261218-r2.json:241, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. The r1 payload (LEAN-19-3041.00-L271.json, sha256 1869eef3a3a3fd2b691bac5c86c9fed3ae8553d94e5df5981ba21be0daca5710, by author-L271, batch 'L271'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L271. Why HOLD: wrong gap status on rows 5468 (develop, implement and evaluate data-collection methods) and 5467 (collect data on attitudes, values and behaviours of groups), both rated missing while the rating rule and the certified corpus make them partial: the questions are business-defined contact custom fields of nine types and each respondent's answers and interview notes (dated, with author) are kept on contacts, as the certified L094c2 row 5443, L019c2 row 2629 and L104c3 row 9188 were rated; two wording minors. The r2 change (revision of L271, r 2), as its revision.changes lists it: 5468 and 5467 missing -> partial (crm.controller.ts:738-744 and the contact notes), their followUps, siblingCheck entries and the reasons on 5466 and 5475 rewritten; 23964 adds the pending-review refusal and Gmail sending; productGapsNote recounted; records 'Interview and survey data (partly held)'; journey steps 2 and 5; approvals[0] and [1]; batch 'L271r2' and timing r2Utc; followups.json unchanged. The same reviewer rechecked r2 as a delta (changed fields exactly those listed; all 15 siblingCheck counts recomputed) and passed it. Status diff by the recorder's script of r1 and r2: only 5468 and 5467 changed (missing -> partial); the other 13 statuses identical. Selection rule: every task of the occupation, all 15 (task_statements.csv:4944-4958), all Core, counted from the CSV by script. Gaps (recomputed by script from productGaps of r2): 15 rows: 0 covered, 4 partial (5464, 5468, 5467, 23964), 11 missing. Reviewed in full by reviewer-sonnet-L271 on r1 (O*NET facts by script, about 85 cites read on 114b7eeaf0, v1-hidden statuses, term searches, all 15 siblingCheck counts over 526 payloads) and re-checked on r2 as a delta. The four partial rows rest on reachable pages: 5464 (the report written for the client) and 23964 (the grant proposal) on the document generator, 5468 and 5467 on business-defined contact custom fields, answers typed on contacts and dated authored contact notes, none on an unruled owner question. Rated for a sociologist in a small private Trinidad and Tobago social research consultancy running commissioned studies by author judgement (scopeStatement; UNVERIFIED); public and university research stays with L033 FU-ATLAS-PUBLIC-BODY-SCOPE (amended here); no registration, licensing or data protection law, body or licence is named (ttNote, licensing UNVERIFIED); no clinical datum. The r1 payload declares authorSession author-L271 and batch 'L271'; the r2 payload declares authorSession author-L271 and batch 'L271r2' (recorded as found; authorBatch here is the batch L271). The r1 HOLD review is kept as notes.holdReview. Not a supersession: 19-3041.00 was never lean-certified before.",
+    "counts": {
+     "rows": 15,
+     "covered": 0,
+     "partial": 4,
+     "missing": 11,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "5464",
+       "5468",
+       "5467",
+       "23964"
+      ],
+      "missing": [
+       "5465",
+       "5469",
+       "5466",
+       "20868",
+       "23963",
+       "5475",
+       "5471",
+       "5470",
+       "5472",
+       "5473",
+       "5474"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L271, one occupation; precedents read by script from /home/user/work/current4, each matched by the sha256 its certifying ledger names (certmap.py): the certified dossiers of the same O*NET minor group 19-3, LEAN-19-3033.00-L234c1 (clinical and counseling psychologists), LEAN-19-3039.03-L260c1 (clinical neuropsychologists) and LEAN-19-3051.00-L244c1 (urban and regional planners), and the closely related LEAN-13-1161.00-L094c2 (market research analysts), LEAN-43-4111.00-L019c2 (interviewers), LEAN-19-2043.00-L248c2 (hydrologists), LEAN-25-1043.00-L239c1 (forestry and conservation science teachers, postsecondary) and LEAN-29-1031.00-L174c3 (dietitians and nutritionists); their rows were read before these were rated, and the reverse error was checked against each (siblingCheck); the ratings, the term searches and the sibling reasons are this batch's | first certified precedent named on each row (row<-precedent, read by script from productGaps): 5465<-L244c1 row 22229; 5464<-L248c2 row 24022; 5468<-L094c2 row 5443; 5467<-L019c2 row 2629; 5469<-L242c1 row 11059; 5466<-L239c1 row 5822; 20868<-L210c1 row 17183; 23963<-L148c2 row 18438; 5471<-L244c1 row 226; 5470<-L125c2 row 17101; 5472<-L221r2 row 22661; 23964<-L239c1 row 5826; 5473<-L244c1 row 230; 5474<-L234c1 row 22163",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 HOLD review, fixed in r2: approvals[1] listed the General request form as 'a title, a free-text Description and the approvers'; the form also has a Type select (approvals/page.tsx:399-411); r2 says it includes a Type field.",
+     "Minor in the r1 HOLD review, fixed in r2: journey step 5 and row 23964 said the proposal is sent to the funder from outside KEYFLOW; the text can be emailed from the v1 Gmail composer (the generator's own email goes only to a member), and Approved is refused while a document review is pending (documents.service.ts:501-505); r2 states both.",
+     "The r2 delta PASS review has no finding beyond a note (hold cleared; changed fields match revision.changes; unchanged fields identical to r1; the three minors fixed). Follow-up verdict held in the r1 review (followups.json passes: 0 new rows, three amendments); the r2 review names the same followups.json sha256."
+    ],
+    "holdReview": {
+     "file": "REVIEW-19-3041.00-L271-reviewer-sonnet-L271.json",
+     "result": "HOLD",
+     "sha256": "5c91a8db449714abe65c7c056a9b20b58d74cd58e7ddd3b97b85ae3d68943664",
+     "payloadSha256": "1869eef3a3a3fd2b691bac5c86c9fed3ae8553d94e5df5981ba21be0daca5710",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L271",
+     "branchPath": "reviews/LEAN/REVIEW-19-3041.00-L271-reviewer-sonnet-L271.json",
+     "driveFileId": "1BAJ_-PGoh-1Hkc4QZJJGvOORjXOqrfPk",
+     "receiptSha256": "0667113cf2bc118f870f5d165cff82a6efbb52cf350631910ac7f0338d5c8100",
+     "receiptDriveFileId": "1IcnDwxI7cA365_c8nf_qetLStDD2oeVl"
+    },
+    "fixReview": {
+     "file": "REVIEW-19-3041.00-L271r2-reviewer-sonnet-L271.json",
+     "result": "PASS",
+     "sha256": "093c3f952c69c066cf1ab25fc58b39320d80040affca835676badf3963538fde",
+     "payloadSha256": "3821577d3ad0ec7a3026790c662eb636d4a125b981891ebd3606d497fcfc334c",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L271"
+    },
+    "r1Payload": {
+     "file": "LEAN-19-3041.00-L271.json",
+     "sha256": "1869eef3a3a3fd2b691bac5c86c9fed3ae8553d94e5df5981ba21be0daca5710",
+     "bytes": 332842,
+     "driveFileId": "1sF_x7X-5ZVJmgkjx3PV1-TQe-0BJ-tjw",
+     "receiptSha256": "51733da4d535277c36b5595bbc7635675ffd2be3fdb48d74ce96958430484484",
+     "receiptDriveFileId": "133Bg0Q1fhe27blQiOXBKYtofencrKWym",
+     "status": "held, not certified"
+    }
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L271",
+    "file": "LEAN-L271-followups.json",
+    "sourceFile": "followups.json (batch folder L271, r1; the only follow-up file of the batch)",
+    "sha256": "9a08f1bdeea7a8c431f50ee00f419e994dd4cef99f82e0154c15ff0595a6df25",
+    "driveFileId": "1YhkweElS0dJP2bpam29tvZ99DgBJQfCU",
+    "receiptSha256": "b41da23434d14c734b4cbcaf17c161a52b948f001f8a4e79d8d2499b5e9452a0",
+    "receiptDriveFileId": "1EeKYGbcftsuQSCecpFsDjNk7F7OSB-QB",
+    "review": {
+     "files": [
+      "REVIEW-19-3041.00-L271-reviewer-sonnet-L271.json",
+      "REVIEW-19-3041.00-L271r2-reviewer-sonnet-L271.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the r1 dossier review (its followups note passes: no new row; FU-ATLAS-QUESTIONNAIRE amendment PASS, base in lean-L019/followups.json; FU-ATLAS-STUDY-ADMIN amendment PASS, base in lean-L068/followups-r2.json; FU-ATLAS-PUBLIC-BODY-SCOPE amendment PASS, base in lean-L033/followups.json, no earlier amendment for a public social research or statistics unit; WORK-LEDGER 106/361/171 rows and term hits reproduce), which held only on the dossier; the r2 delta PASS review names the same followups.json sha256 (unchanged) and says its three amendments still stand; no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L271",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "9a08f1bdeea7a8c431f50ee00f419e994dd4cef99f82e0154c15ff0595a6df25"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is research, teaching, planning, conferring, attending or a judgement with no record of its own (rating rule), or is held by an existing draft named on its row; the three remainders are the amendments.",
+     "THREE amendments (draft only), for LEAN-19-3041.00-L271: (1) L019 FU-ATLAS-QUESTIONNAIRE: respondents apart from the client list, participant agreement and withdrawal, field notes, a retention date and the link to a study; (2) L068 FU-ATLAS-STUDY-ADMIN (lean-L068/followups-r2.json): a non-clinical social study record that need not wait for the clinical-site ruling; (3) L033 FU-ATLAS-PUBLIC-BODY-SCOPE: a public body's social research or statistics unit.",
+     "Referenced, not amended: L051 FU-ATLAS-BUSINESS-CORRESPONDENCE r2, L036 and L048 r2 FU-ATLAS-DELIVERABLE-REVISION, L011 r2 FU-ATLAS-RECORD-FILING, L049 FU-ATLAS-DONATIONS point 4 with the L183 amendment, L091 FU-ATLAS-CONTACT-FIELD-FILTER. Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L271. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L271 (one new occupation under LC-D65), certified from its r2 payload on a delta PASS review after an r1 HOLD, in the shape of CL-LEAN-20261218-A321-r1.json and CL-LEAN-20261217-A271-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: both payloads and followups.json author-L271; batch 'L271' on r1 and followups.json, 'L271r2' on r2 (recorded as found). Reviewer reviewer-sonnet-L271 (claude-sonnet-5-5); recorder recorder-L271-L281 (this session). No session is two of these.",
+  "Counts (from the file, by script): 19-3041.00: 15 rows: 0 covered, 4 partial (5464, 5468, 5467, 23964), 11 missing.",
+  "Follow-ups: NO new draft row; THREE amendments: FU-ATLAS-QUESTIONNAIRE (L019 base: respondents beyond clients, participant agreement and withdrawal, field notes, retention, study link), FU-ATLAS-STUDY-ADMIN (L068 base: a non-clinical social study record) and FU-ATLAS-PUBLIC-BODY-SCOPE (L033 base: a public social research or statistics unit). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, fixed in r2: approvals[1] listed the General request form as 'a title, a free-text Description and the approvers'; the form also has a Type select (approvals/page.tsx:399-411); r2 says it includes a Type field. | Minor in the r1 HOLD review, fixed in r2: journey step 5 and row 23964 said the proposal is sent to the funder from outside KEYFLOW; the text can be emailed from the v1 Gmail composer (the generator's own email goes only to a member), and Approved is refused while a document review is pending (documents.service.ts:501-505); r2 states both. | The r2 delta PASS review has no finding beyond a note (hold cleared; changed fields match revision.changes; unchanged fields identical to r1; the three minors fixed). Follow-up verdict held in the r1 review (followups.json passes: 0 new rows, three amendments); the r2 review names the same followups.json sha256.",
+  "Inputs verified: every file was hashed in full before upload (both payload revisions, followups.json, both reviews), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L271-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L271/receipts/DRIVE-IDS.json.",
+  "Lean total: 536 before, 537 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 536,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 537
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

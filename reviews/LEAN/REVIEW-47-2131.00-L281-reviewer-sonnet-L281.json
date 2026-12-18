@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L281",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2131.00-L281.json",
+  "sha256": "d570cc5889b38a06020591db409e785e6b6d50b493a441d4e804417f3ccc47d0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d8d7eb2eeb6b236a440b1fd01f2809d1e8713198982d4a07f27e6982115cdc19"
+ },
+ "result": "PASS",
+ "checked": "47-2131.00 Insulation Workers, Floor, Ceiling, and Wall (tier C, LC-D65 lane). Hashes of both files matched. lean_check LEAN_OK and lane_check LANE_OK on the dossier. O*NET: the 10 tasks (task_statements.csv:14018-14027, all Core), the 10 IM values and rows (task_ratings.csv:122913-122994 step 9, ranks), the 8 software rows (28862-28869, Hot Technology Y on 4), occupation_data.csv:731 and relevance.csv:731 (tier C, 34.0) all reproduced from the pinned CSVs. Term search rebuilt by script on a git archive of 114b7eeaf0: 3,316 .ts/.tsx/.prisma files under apps and packages, and each of the eight patterns gave the stated count (0,0,0,0,0,0,0 and 3 fibreglass lines at memory-eval-suite.ts:432,433,825). Every path:line cite (about 75) was opened with git show 114b7eeaf0 and read, including: booking model fields (schema.prisma:3862-3884), QuoteItem and Quote.acceptedAt, InventoryStock, Expense.contactId, plans.ts Free warehouses 1 (:360) and Flow 3 (:408), the nine approval types and their filing levels, the decide route at operations write (approval.controller.ts:134-135), documents.controller.ts:21 (operations write), team preset defaults (team/page.tsx:113-126), nav-config doors, policy-engine tiers, SendGmailMessageDto (to, subject, htmlBody only), the six compliance workbench tabs, asset register PM and calibration dates, booking.created/completed and quote.created/accepted emitters and the flow-bridge patterns (/^booking\\./, /^quote\\./, and /^calendar\\./ not matching calendar_event.*), v1-modules.ts hidden entries (projects, procurement, key_inbox), and the industry-template matcher (replayed by script: insulation contractor matches trades, the other five queries fall to consulting). Rating: all 10 rows missing, productGaps recount 0 covered, 0 partial, 10 missing as stated; each row is a physical, measuring, operating or reading-and-judging act with no record or schedule of its own, consistent with the certified 47-2 precedents (drywall 24/24 missing, roofers 25/25, glaziers, painters, plasterers, tile setters; status counts of all ten precedent occupations in notes.precedentsUsed reproduced exactly from current4) and the 25 sibling row statuses named in rows/siblingCheck read by script from the payloads. 13544 vs 11522/2868/8402 and the L095c3 17790 partial reasoning checked. No partial rests on an owner question; no clinical datum. 44 absolute-word sentences (no, only, none, nothing, cannot, never) in the author text were listed by script and checked, 20+ against code. WORK-LEDGER at 114b7eeaf0: 106 in_flight, 361 follow_ups, 171 owner_queue and the 0-row searches reproduced; the follow-up file search hits (WORK-ORDER, EQUIPMENT-REGISTER, INDUSTRY-MATCH-SUBSTRING) reproduced over the L0-L2 batch folders and drive follow-ups; every draft named on a row exists in the file named (L001, L003, L083 r2, L097 r2, L183, L213, L031 r2, L095 r2 with point (4) about the measures installed); followups.json holds 0 rows and 0 amendments, as counted.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 13547, 13546, 13549, 13548 and 13553 contain a garbled clause: 'a purchase for the job can be purchase is an expense' and 'A disposal fee can be purchase is an expense'. The meaning is clear and the cites are right, but the sentence is a pasting error.",
+   "fix": "Reword to 'a purchase for the job can be an expense'."
+  },
+  {
+   "severity": "minor",
+   "text": "The certified L095c3 row 17790 (applying insulation, partial on stock) and the uncorrected 47-2152.04 partial installation rows still conflict with the corrected 47-2 corpus and with this dossier's missing ratings. The author names and reasons the conflict on rows 13547, 13546 and 13549; the missing rating follows the LC-D55c rule and the 47-2 precedents.",
+   "fix": "Consider a correction ledger for L095c3 row 17790 so the corpus agrees."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey final step says the contractor marks the booking Complete and invoices the accepted quote. Completing a booking on a priced Service can also draft its own invoice (see the L095 amendment note citing bookings.service.ts:727, 1012), which would sit beside the quote's invoice. Not a false claim.",
+   "fix": "Optional: note the second invoice risk in the journey."
+  },
+  {
+   "severity": "minor",
+   "text": "The author's state read (310 CL-LEAN ledgers, 533 payloads) is now behind the atlas state (313 lean ledgers, 536 certified). A scan of the lean-L24 to L29 payloads found no newer partial row on insulating, blowers, hoppers, asbestos, mastic or blueprints, so no rating is affected.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": "followups.json: 0 new rows and 0 amendments, correct. Every gap is a physical, measuring, operating or judging act with no record of its own, or is already held by a named draft that exists in the file cited. No duplicate, no missing base draft; the WORK-LEDGER and follow-up file searches reproduce."
+}

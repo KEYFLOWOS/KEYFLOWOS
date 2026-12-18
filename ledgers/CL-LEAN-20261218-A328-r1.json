@@ -1,0 +1,174 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A328-r1",
+ "ledgerSequence": "A328",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L271-L281",
+ "timestampUtc": "2026-12-18T03:07:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L279",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "53-3053.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "53-3053.00",
+   "title": "Shuttle Drivers and Chauffeurs",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L279",
+   "authorBatch": "L279",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-53-3053.00-L279.json",
+    "sha256": "5779a86658bb6d7b6dbcd6a4310a8896af68eeed134ed187e2e63bb26efcd824",
+    "bytes": 159639,
+    "driveFileId": "1owMbaZV6hsUCM5xQYbG4FeNVKv4EnQi0",
+    "receiptFile": "LEAN-53-3053.00-L279-receipt.json",
+    "receiptSha256": "0f61b9148423b96772f3c89408d77a6d0ce17e9902ae48519dd05b238499833a",
+    "receiptDriveFileId": "18fzeT8kABiZdZj2n6eqNsNZXKwbXb1kp"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L279",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-53-3053.00-L279-reviewer-sonnet-L279.json",
+    "sha256": "08845bc2ce2f594c5e176b37504a3574f6a40b81d1259d60c41dd248652e0896",
+    "branchPath": "reviews/LEAN/REVIEW-53-3053.00-L279-reviewer-sonnet-L279.json",
+    "driveFileId": "1nTz5vVEMWnjiwJ_hS1ze1CFDLGzvh74D",
+    "receiptSha256": "bc5af2e2f03466466630968b0a27fe17df8b23b569b4160d42aa34fd03586722",
+    "receiptDriveFileId": "1zfr9JEp_9Y7BpBmhC98_VdzcSpfO49bA",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.1, research/RP-DOSSIER-PURPOSE/relevance.csv:959 (row of 53-3053.00: score 34.1, tier C, firm prior 10, customer 24.1, product 0, no module family); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:249, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 26 (task_statements.csv:18238-18263), counted from the CSV by script: 23 Core and 3 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 26 rows: 0 covered, 6 partial (23748, 23735, 23732, 23736, 23752, 23734), 20 missing. Reviewed in full by reviewer-sonnet-L279 and passed with three minors and two info notes and no blocking finding (26 tasks, 23 Core and 3 Supplemental, IM values and ranks, 18 software rows, 84 distinct cites resolved on 114b7eeaf0 and the load-bearing ones read, term searches over 3,316 files, the industry-template matcher). The six partial rows rest on reachable pages: 23748 (trip, hours, mileage, fuel and fare reports) and 23752 (vehicle routes) on bookings, booking notes, expenses and journal entries as L230r3 row 18797; 23735 (communicating with dispatchers) on the request for service received, as L214c1 10647 and L108c2 13812; 23732 (regular pick-ups) on bookings one at a time; 23736 (accident report) on the generated Incident Report Template as L238c1 12760; 23734 (fares and receipts) on invoice payments and receipts; none on an unruled owner question. The 20 driving, inspecting, loading, learning and advising rows are missing. Rated for a driver employed by a small Trinidad and Tobago chauffeur and shuttle business by author judgement (scopeStatement; UNVERIFIED); no driving permit, hire or passenger licence, law or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L279 and batch 'L279', matching the brief. Not a supersession: 53-3053.00 was never lean-certified before.",
+    "counts": {
+     "rows": 26,
+     "covered": 0,
+     "partial": 6,
+     "missing": 20,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "23748",
+       "23735",
+       "23732",
+       "23736",
+       "23752",
+       "23734"
+      ],
+      "missing": [
+       "23756",
+       "23733",
+       "23737",
+       "23739",
+       "23742",
+       "23754",
+       "23745",
+       "23746",
+       "23738",
+       "23741",
+       "23749",
+       "23747",
+       "23755",
+       "23751",
+       "23740",
+       "23753",
+       "23757",
+       "23750",
+       "23744",
+       "23743"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L279, one occupation; the driving, vehicle and reporting rows follow the certified driver dossiers of the same minor group (L230r3 bus drivers, L256 ambulance drivers, L214c1 heavy truck drivers, L204c1 light truck drivers, L089c2 driver/sales workers) and the written-report row the certified L238c1 and L262 rail operator dossiers; product fragments for bookings, calendar events, contact notes, the document generator and expenses were taken in the words of the L273 builder on the same pin 114b7eeaf0, and the invoice, journal, completion-invoice and Asset Registry fragments were read for this batch on that pin; every cite was resolved again on this batch's own archive; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons are this batch's | notes.precedentsUsed: Certified dossiers of the same minor group (53-3) and of related occupations, statuses counted by script from the certified payloads: 53-3011.00 Ambulance Drivers and Attendants, Except Emergency Medical Technicians (L256, CL-LEAN-20261217-A284-r1.json): 11 rows, 10 missing, 1 partial, 0 covered; 53-3031.00 Driver/Sales Workers (L089c2, CL-LEAN-20261217-A307-r1.json): 10 rows, 0 missing, 10 partial, 0 covered; 53-3032.00 Heavy and Tractor-Trailer Truck Drivers (L214c1, CL-LEAN-20261217-A307-r1.json): 29 rows, 26 missing, 3 partial, 0 covered; 53-3033.00 Light Truck Drivers (L204c1, CL-LEAN-20261217-A307-r1.json): 13 rows, 11 missing, 2 partial, 0 covered; 53-3052.00 Bus Drivers, Transit and Intercity (L230r3, CL-LEAN-20261216-A253-r1.json): 14 rows, 13 missing, 1 partial, 0 covered; 53-4011.00 Locomotive Engineers (L238c1, CL-LEAN-20261217-A307-r1.json): 15 rows, 14 missing, 1 partial, 0 covered; 53-4041.00 Subway and Streetcar Operators (L262, CL-LEAN-20261217-A290-r1.json): 10 rows, 9 missing, 1 partial, 0 covered; 53-6061.00 Passenger Attendants (L197r2, CL-LEAN-20261214-A212-r1.json): 12 rows, 8 missing, 4 partial, 0 covered; 39-4021.00 Funeral Attendants (L049r2, CL-LEAN-20261212-A064-r1.json): 15 rows, 0 missing, 15 partial, 0 covered; 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance (L030c1, CL-LEAN-20261217-A269-r1.json): 12 rows, 1 missing, 11 partial, 0 covered; 53-1043.00 First-Line Supervisors of Material-Moving Machine and Vehicle Operators (L096c3, CL-LEAN-20261217-A307-r1.json): 15 rows, 4 missing, 11 partial, 0 covered; 53-7061.00 Cleaners of Vehicles and Equipment (L237c1, CL-LEAN-20261217-A307-r1.json): 20 rows, 19 missing, 1 partial, 0 covered. No dossier for taxi drivers (53-3054.00) is certified (read from the certified map by script). Every row was rated against them and against every certified row its sibling pattern finds (siblingCheck): the driving, vehicle and passenger-handling rows follow the L230r3, L256, L214c1 and L204c1 rows that rate the same acts missing; the trip-report and route rows follow L230r3 row 18797, L204c1 row 8622 and L214c1 row 10637; the accident-report row follows L238c1 row 12760, L262 row 12772 and L096c3 row 8595, and differs from the telephone-report rows L230r3 row 3148, L204c1 row 8624, L214c1 row 10644 and L256 row 8612 as L238c1 row 12760 drew the line; the request row follows L214c1 row 10647 and L108c2 row 13812; the pick-up schedule row follows L030c1 row 2723; the fare row follows L204c1 row 8618, L214c1 row 10638 and L089c2 row 3154 and differs from L230r3 row 18798 for the reason given there; the partial L089c2 and L049r2 driving and cleaning rows are named with their reasons on the rows they match. The reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote). | first certified precedent named on each row (row<-precedent, read by script from productGaps): 23756<-L214c1 row 10636; 23733<-L214c1 row 10636; 23737<-L204c1 row 8615; 23739<-L214c1 row 10635; 23742<-L197r2 row 20841; 23754<-L204c1 row 8617; 23745<-L214c1 row 10653; 23746<-L230r3 row 18794; 23738<-L230r3 row 18794; 23748<-L230r3 row 18797; 23741<-L204c1 row 8617; 23749<-L230r3 row 18795; 23735<-L214c1 row 10647; 23747<-L230r3 row 18794; 23732<-L030c1 row 2723; 23755<-L204c1 row 8624; 23736<-L238c1 row 12760; 23751<-L204c1 row 8623; 23740<-L256 row 8610; 23753<-L230r3 row 3150; 23752<-L230r3 row 18797; 23757<-L230r3 row 18799; 23750<-L262 row 12773; 23734<-L204c1 row 8618; 23744<-L214c1 row 10662; 23743<-L204c1 row 8626",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, no fix required: row 23735 (partial) differs from certified same-act L163c2 row 7936 (missing) on the request-for-service half, following L214c1 10647 and L108c2 13812; the closest call of the six; keep the stated reason.",
+     "Minor in the r1 PASS review: row 23734 cites bookings.service.ts:968 for 'unless an invoice is already linked'; the check is at 959-961; cite 959-969.",
+     "Minor in the r1 PASS review: scopeStatement calls the matched industry 'Bookkeeping & Admin'; the template label at industry-templates.ts:227 is 'Bookkeeping, Tax & Admin'.",
+     "Info in the r1 PASS review: the notes' atlas-state figures (533 payloads, 310 ledgers, last A320) predate A321-A323, none of which touches a cited precedent; 53-3053.00 still not certified."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L279",
+    "file": "LEAN-L279-followups.json",
+    "sourceFile": "followups.json (batch folder L279, r1; the only follow-up file of the batch)",
+    "sha256": "72992259a181f746060322210c3d499ae9f2bfacab9f768f054c52096bfa6c80",
+    "driveFileId": "12twltVujl8_NYaZ0XmiE9OxPcroMeonI",
+    "receiptSha256": "333180b31bd82bc1590beb94c2d778ecaabd99c39c3539278f8aa49ff780e475",
+    "receiptDriveFileId": "1qJ62XhqJ8LvOzhhTl3iq_XflV4JOmtYj",
+    "review": {
+     "files": [
+      "REVIEW-53-3053.00-L279-reviewer-sonnet-L279.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (followups.json PASS: no new row and no amendment, as stated; WORK-LEDGER 106/361/171 rows and 950 FU objects searched, 0 hits for chauffeur or limousine; every draft named on the rows exists in the latest file of its batch; planned items MD-PARTY-ROLES-SERVER, MD-INV-EQUIPMENT-SERVER, S3-E6-CREDENTIAL-SERVER, H1-E3-DISPATCH-BOARD-WEB and H1-E3-CREW-MOBILE-WEB exist at the cited PROGRAMME-PLAN lines)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L279",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "72992259a181f746060322210c3d499ae9f2bfacab9f768f054c52096bfa6c80"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is a physical, inspecting, learning or advising act or a message with no record of its own (rating rule), or is held by an existing draft or planned item named on its row.",
+     "NO amendment (amendsDrafts []): 'chauffeur service' falling back to Consulting at onboarding is the no-match case, not a substring false match, and 'taxi service' is already in the L230 amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING. Referenced as they stand: L003 FU-ATLAS-EQUIPMENT-REGISTER (L041, L204), L004 FU-ATLAS-SHIFT-ROTA (L214), L006 FU-ATLAS-BOOKING-REASSIGN, L050 FU-ATLAS-REPEAT-BOOKING (L225), L002 FU-ATLAS-SLOT-CAPACITY (L029, L197), L055 FU-ATLAS-METER-READINGS (L190), L003 FU-ATLAS-INCIDENT (L096, L230), L032 FU-ATLAS-ROUTE-SETTLEMENT (L230), L028 FU-ATLAS-GIFT-VOUCHER.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L279. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L279 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A323-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L279, batch 'L279', matching the brief. Reviewer reviewer-sonnet-L279 (claude-sonnet-5-5); recorder recorder-L271-L281 (this session). No session is two of these.",
+  "Counts (from the file, by script): 53-3053.00: 26 rows: 0 covered, 6 partial (23748, 23735, 23732, 23736, 23752, 23734), 20 missing.",
+  "Follow-ups: NO new draft row and NO amendment (EQUIPMENT-REGISTER, SHIFT-ROTA, BOOKING-REASSIGN, REPEAT-BOOKING, SLOT-CAPACITY, METER-READINGS, INCIDENT, ROUTE-SETTLEMENT and GIFT-VOUCHER drafts and the planned dispatch and crew items referenced as they stand). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review, no fix required: row 23735 (partial) differs from certified same-act L163c2 row 7936 (missing) on the request-for-service half, following L214c1 10647 and L108c2 13812; the closest call of the six; keep the stated reason. | Minor in the r1 PASS review: row 23734 cites bookings.service.ts:968 for 'unless an invoice is already linked'; the check is at 959-961; cite 959-969. | Minor in the r1 PASS review: scopeStatement calls the matched industry 'Bookkeeping & Admin'; the template label at industry-templates.ts:227 is 'Bookkeeping, Tax & Admin'. | Info in the r1 PASS review: the notes' atlas-state figures (533 payloads, 310 ledgers, last A320) predate A321-A323, none of which touches a cited precedent; 53-3053.00 still not certified.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L279-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L279/receipts/DRIVE-IDS.json.",
+  "Lean total: 540 before, 541 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 540,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 541
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L276",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-2012.00-L276.json",
+  "sha256": "650c0ec57e973ef5bd4cda4e142dc16ab601becf576057dac0d53b7a815a8fe2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e5bb62664f37f037915d1402cac1500ead0aaed3f842bfb2f5e165d422c888d8"
+ },
+ "result": "PASS",
+ "checked": "53-2012.00 Commercial Pilots only. Hashes verified before reading. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 24 tasks (19 Core, 5 Supplemental), types, IM values, row numbers (18044-18067; ratings 158798-159013), the 'above N' ranks, the importance order, 33 software rows with the Hot Technology count of 2 and In Demand 0, and the description at occupation_data.csv:949; relevance.csv:949 (tier C, 34.4) and tierCAll membership. Every path:line cite (about 100) opened with git show 114b7eeaf0 (none checked out); extra reads of the equipment register panel and its owner-only write route, DocumentInstance (no contact link), the Booking model, approvals types and filing levels, the Staff preset, nav-config and the v1-modules hidden list (Projects, Procurement, KEY inbox hidden; Compliance, Approvals, bookings, calendar and the document generator reachable), invoice-at-completion (one line, balance net of deposit), and the emitters of booking.created/completed and quote.created/accepted. Term-search counts reproduced on a git archive of the pin (3,316 files; all eleven patterns match as labelled), the industry-template replay (13 phrases), the WORK-LEDGER row counts and searches (106/361/171; 0, 0, 0, 0, 2, 18) and the follow-up file searches (0, 6, 3, 2, 2, 1) by script. productGaps recounted: 24 rows, 0 covered, 3 partial (10600, 10608, 10610), 21 missing. All 24 siblingCheck counts reproduced from the 529 certified payloads rebuilt from the ledgers (8,824 rows), and all 43 'row N (occ, status, ledger)' labels checked for status and certifying ledger. Partials tested against the rating rule and certified 53-2, 53-5, 53-4, 43-5032, 35-1011 precedents. Row 10599 decided by LC-D64(1): ground crews and air traffic control are not assigned by a booking and the briefing is spoken, so missing is right and differs from L220c2 row 23823 for the stated reason. About 90 absolute-word sentences (no, none, nothing, only, cannot, never, every) sampled and checked. Follow-up amendment: base draft FU-ATLAS-AIR-CARRIER-SCOPE exists in lean-L072/followups.json (the only L072 file); the referenced L003, L029, L092, L023, L068, L033, L031, L232 and L220 drafts all exist; no existing file holds a pilot's flight record or charter time carried onto an invoice.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No hold. O*NET facts, statuses, counts, cites, roleAccess, approvals, ownedEvents (booking., quote.: real emitters; calendar_event. correctly left out) and licensing (UNVERIFIED, nothing named) are right. The document generator is given only to roles with operations write and settings read; the pilot role is explicitly excluded. No clinical datum or clinically named record is proposed (OQ-ALB-01 is open and quoted correctly).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'no role uses the Asset Registry'. v1 has a separate Asset Registry (Business profile > Business Genome > Asset Registry, asset-registry-panel.tsx), while the dossier's aircraft goes in the Settings > Compliance equipment register. The sentence is true of the Asset Registry but reads as if it denied the equipment register the owner uses. The register's write route is owner-only (assertCapabilitiesOwner), which fits the owner-only roleAccess, and its dates feed a Cadence Queue, which the 10608 text does not mention; neither changes a status.",
+   "fix": "Say 'the Business Genome Asset Registry is not used; the owner keeps the aircraft in the Settings > Compliance equipment register, whose write is owner-only'."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment point (4) and records row 6 say 'what aviation law governs, among them a pilot's licence, ratings, medical certificate, logbook, flight and duty times'. That repeats the certified L072 point (2) wording, names no law and marks T&T UNVERIFIED, so it is not a hold, but it states as fact that aviation law governs those items.",
+   "fix": "Optionally reword to 'what any aviation rule may require of'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts: 0 new rows, 1 amendment of FU-ATLAS-AIR-CARRIER-SCOPE (base draft exists in lean-L072/followups.json; the later L189, L220, L228, L229, L233, L238, L262 amendments are named). Points (2) flight record and (3) charter time billed by the hour are new: no existing draft covers them. Not a duplicate.",
+   "fix": "none"
+  }
+ ]
+}

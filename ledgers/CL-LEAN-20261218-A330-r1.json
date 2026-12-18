@@ -1,0 +1,157 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A330-r1",
+ "ledgerSequence": "A330",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L271-L281",
+ "timestampUtc": "2026-12-18T03:07:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L281",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "47-2131.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "47-2131.00",
+   "title": "Insulation Workers, Floor, Ceiling, and Wall",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L281",
+   "authorBatch": "L281",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-47-2131.00-L281.json",
+    "sha256": "d570cc5889b38a06020591db409e785e6b6d50b493a441d4e804417f3ccc47d0",
+    "bytes": 78614,
+    "driveFileId": "1nHySHg_xeyMQx2wyz8iTPSBpDKnj7BLL",
+    "receiptFile": "LEAN-47-2131.00-L281-receipt.json",
+    "receiptSha256": "b6a7001865e71548f22987eac1b0b1572922c1c4e042f0456e31b474f0e06d7c",
+    "receiptDriveFileId": "1y5qYatd4SrwPiFzU2XiSXCstwlJu81jp"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L281",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-47-2131.00-L281-reviewer-sonnet-L281.json",
+    "sha256": "0f9cccffab49dfbad67032e38f70e70be343b42e114ad63318c5ebb5cdb362a6",
+    "branchPath": "reviews/LEAN/REVIEW-47-2131.00-L281-reviewer-sonnet-L281.json",
+    "driveFileId": "15C7gZUOueAUeAQcbG6tO14ImzhVFiPOt",
+    "receiptSha256": "aebb25eda7a74f4eb4a6d48cec6b89bc755fac1138945dd57f20d93ba236bca8",
+    "receiptDriveFileId": "1GxP3JOjfUWcDpX1-j96-vipC7kA_6O0K",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.0, research/RP-DOSSIER-PURPOSE/relevance.csv:731 (row of 47-2131.00: score 34.0, tier C, firm prior 20, customer 14.0, product 0, no module family); LC-D65 every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:251, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 10 (task_statements.csv:14018-14027), counted from the CSV by script: 10 Core and 0 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 10 rows: 0 covered, 0 partial, 10 missing. Reviewed in full by reviewer-sonnet-L281 and passed with four minors and no blocking finding (10 tasks, all Core, IM values, rows and ranks, 8 software rows with Hot Technology on 4, about 75 cites opened on 114b7eeaf0, the eight term searches rebuilt on a pin archive, plan stock limits, approval types and filing levels, team presets). No row is partial: all 10 rows (measuring, cutting, fitting, blowing, removing and sealing insulation, reading blueprints, covering and moving materials) are physical, measuring, operating or judging acts with no record of their own, rated missing under LC-D55c and the 47-2 precedents, with the conflicting certified L095c3 row 17790 and the uncorrected 47-2152.04 partial rows named with reasons. Rated for an insulation worker employed by a small Trinidad and Tobago insulation contractor by author judgement (scopeStatement; UNVERIFIED); no building, asbestos, hazardous-material or licensing law, code, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L281 and batch 'L281', matching the brief. Not a supersession: 47-2131.00 was never lean-certified before.",
+    "counts": {
+     "rows": 10,
+     "covered": 0,
+     "partial": 0,
+     "missing": 10,
+     "dutyIds": {
+      "covered": [],
+      "partial": [],
+      "missing": [
+       "13545",
+       "13547",
+       "13546",
+       "13549",
+       "13551",
+       "13550",
+       "13548",
+       "13544",
+       "13553",
+       "13552"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L281, one occupation; product fragments (bookings, quotes, stock, expenses, approvals and events) were taken in the words of the L259 roofers builder (LEAN-47-2181.00-L259, certified by CL-LEAN-20261217-A287-r1.json) and the L276 builder (written on this pin), and each cite was resolved again on this batch's own archive of the pin; the work-order, site-remediation, waste-load, permit-to-work, equipment-register and stock-consumption references are to the follow-up drafts named on the rows, each read in the file named there; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons are this batch's | notes.precedentsUsed: Read before rating, by script from the certified payloads, with the status counts of each: 47-2081.00 Drywall and Ceiling Tile Installers (L233c1, CL-LEAN-20261217-A309-r1.json): 24 rows, 24 missing, 0 partial, 0 covered; 47-2181.00 Roofers (L259, CL-LEAN-20261217-A287-r1.json): 25 rows, 25 missing, 0 partial, 0 covered; 47-2121.00 Glaziers (L262c1, CL-LEAN-20261217-A292-r1.json): 27 rows, 26 missing, 1 partial, 0 covered; 47-2141.00 Painters, Construction and Maintenance (L198c3, CL-LEAN-20261217-A304-r1.json): 17 rows, 16 missing, 1 partial, 0 covered; 47-2161.00 Plasterers and Stucco Masons (L204c1, CL-LEAN-20261217-A304-r1.json): 15 rows, 14 missing, 1 partial, 0 covered; 47-2044.00 Tile and Stone Setters (L235c1, CL-LEAN-20261217-A269-r1.json): 25 rows, 24 missing, 1 partial, 0 covered; 47-3012.00 Helpers--Carpenters (L141c2, CL-LEAN-20261217-A304-r1.json): 19 rows, 19 missing, 0 partial, 0 covered; 47-4099.03 Weatherization Installers and Technicians (L095c3, CL-LEAN-20261217-A304-r1.json): 10 rows, 1 missing, 9 partial, 0 covered; 47-4041.00 Hazardous Materials Removal Workers (L213c1, CL-LEAN-20261217-A304-r1.json): 19 rows, 17 missing, 2 partial, 0 covered; 47-4011.01 Energy Auditors (L207c1, CL-LEAN-20261217-A304-r1.json): 21 rows, 19 missing, 2 partial, 0 covered. Every row here was rated against them and against every certified row its sibling pattern finds (siblingCheck). The partial rows among the certified precedents keep a record the task names, or join a judgement with a purchase or order a reachable page records (L198c3 row 11522, L235c1 row 2868, named on row 13544), and the weatherization dossier (L095c3) rates nine rows partial, among them applying insulation on stock held (row 17790, named on rows 13547, 13546 and 13549 with the reason this batch differs) and a blower door test kept as a booked visit (row 21205, listed as not comparable on rows 13549 and 13551); no task of this occupation names a record, an order, an estimate or a schedule; the asbestos rows of the hazardous materials removal workers (L213c1 rows 11591 and 11594) are missing, as row 13553 is; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote). | first certified precedent named on each row (row<-precedent, read by script from productGaps): 13545<-L233c1 row 13507; 13547<-L233c1 row 13522; 13546<-L233c1 row 13522; 13549<-L204c1 row 9881; 13551<-L237c1 row 4999; 13550<-L162c3 row 4809; 13548<-L262c1 row 11489; 13544<-L233c1 row 13504; 13553<-L213c1 row 11591; 13552<-L235c1 row 2858",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: rows 13547, 13546, 13549, 13548 and 13553 contain a garbled clause ('a purchase for the job can be purchase is an expense'); meaning and cites right; reword to 'a purchase for the job can be an expense'.",
+     "Minor in the r1 PASS review: certified L095c3 row 17790 (applying insulation, partial on stock) and the uncorrected 47-2152.04 partial installation rows conflict with the corrected 47-2 corpus and this dossier's missing ratings; consider a correction ledger for L095c3 row 17790.",
+     "Minor in the r1 PASS review, optional: the journey's final step does not note that completing a booking on a priced Service can also draft its own invoice beside the quote's invoice (bookings.service.ts:727, 1012); not a false claim.",
+     "Minor in the r1 PASS review, no fix: the author's state read (310 ledgers, 533 payloads) is behind the atlas state at review (313 lean ledgers, 536 certified); no newer partial row on insulating, blowers, hoppers, asbestos, mastic or blueprints."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L281",
+    "file": "LEAN-L281-followups.json",
+    "sourceFile": "followups.json (batch folder L281, r1; the only follow-up file of the batch)",
+    "sha256": "d8d7eb2eeb6b236a440b1fd01f2809d1e8713198982d4a07f27e6982115cdc19",
+    "driveFileId": "1RK322cheCE1SrS_38VG0sIqHab2sYtS1",
+    "receiptSha256": "ef2b135b711c77c07e1ecab80516bd2c8d19ba627a00081381d5bffd62aa6444",
+    "receiptDriveFileId": "1RXPuccm-c3u-9vGpxAfT02YF8rnH248i",
+    "review": {
+     "files": [
+      "REVIEW-47-2131.00-L281-reviewer-sonnet-L281.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (followupVerdicts: 0 new rows and 0 amendments, correct; no duplicate and no missing base draft; WORK-LEDGER and follow-up file searches reproduce; every draft named on a row exists in the file named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L281",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "d8d7eb2eeb6b236a440b1fd01f2809d1e8713198982d4a07f27e6982115cdc19"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is a physical, measuring, operating or judging act with no record of its own (rating rule), or is held by an existing draft named on its row.",
+     "NO amendment (amendsDrafts []). Referenced as they stand: L001, L003, L083 r2, L097 r2, L183, L213, L031 r2 and L095 r2 drafts (among them FU-ATLAS-WORK-ORDER, FU-ATLAS-EQUIPMENT-REGISTER and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L281. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L281 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A323-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L281, batch 'L281', matching the brief. Reviewer reviewer-sonnet-L281 (claude-sonnet-5-5); recorder recorder-L271-L281 (this session). No session is two of these.",
+  "Counts (from the file, by script): 47-2131.00: 10 rows: 0 covered, 0 partial, 10 missing.",
+  "Follow-ups: NO new draft row and NO amendment (WORK-ORDER, EQUIPMENT-REGISTER, INDUSTRY-MATCH-SUBSTRING and the other named drafts referenced as they stand). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review: rows 13547, 13546, 13549, 13548 and 13553 contain a garbled clause ('a purchase for the job can be purchase is an expense'); meaning and cites right; reword to 'a purchase for the job can be an expense'. | Minor in the r1 PASS review: certified L095c3 row 17790 (applying insulation, partial on stock) and the uncorrected 47-2152.04 partial installation rows conflict with the corrected 47-2 corpus and this dossier's missing ratings; consider a correction ledger for L095c3 row 17790. | Minor in the r1 PASS review, optional: the journey's final step does not note that completing a booking on a priced Service can also draft its own invoice beside the quote's invoice (bookings.service.ts:727, 1012); not a false claim. | Minor in the r1 PASS review, no fix: the author's state read (310 ledgers, 533 payloads) is behind the atlas state at review (313 lean ledgers, 536 certified); no newer partial row on insulating, blowers, hoppers, asbestos, mastic or blueprints.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L281-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L281/receipts/DRIVE-IDS.json.",
+  "Lean total: 542 before, 543 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 542,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 543
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

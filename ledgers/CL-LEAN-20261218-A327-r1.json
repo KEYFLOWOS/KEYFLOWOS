@@ -1,0 +1,161 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A327-r1",
+ "ledgerSequence": "A327",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L271-L281",
+ "timestampUtc": "2026-12-18T03:07:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L278",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "19-1012.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "19-1012.00",
+   "title": "Food Scientists and Technologists",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L278",
+   "authorBatch": "L278",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-19-1012.00-L278.json",
+    "sha256": "0559593a6639fccbf2d8dbd0dfeb2c71d19166123bc4137b6d60dd880cf782ae",
+    "bytes": 106985,
+    "driveFileId": "17Yv-sJyM4cn3TxA9y6-LZYW1eZwZBge4",
+    "receiptFile": "LEAN-19-1012.00-L278-receipt.json",
+    "receiptSha256": "a16597952cf614e786a2617490aa49396e13fbddae33393ceb18dcee1f34a525",
+    "receiptDriveFileId": "1VIKQvKqQgzxq6CqL1Ce_LFcV3FqXvK3k"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L278",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-19-1012.00-L278-reviewer-sonnet-L278.json",
+    "sha256": "fc8cacd6c2f6763699d6595f3e21777c9bd0765ea03cfb348706337adfd5b1a5",
+    "branchPath": "reviews/LEAN/REVIEW-19-1012.00-L278-reviewer-sonnet-L278.json",
+    "driveFileId": "16xsti_YEaZ_vFSK_D2hMgb4FrX_uZ48-",
+    "receiptSha256": "87493a854d806b8f5fa28575d9f8a1941f81623da538e198d8358d258aa086b9",
+    "receiptDriveFileId": "1_JNxWPSuw829x42cB3W54JFt-_Chq6G3",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.1, research/RP-DOSSIER-PURPOSE/relevance.csv:209 (row of 19-1012.00: score 34.1, tier C, firm prior 5, customer 13.1, product 16, module families crm and marketing_social, from the Customer relationship management CRM software and Sales and marketing software rows); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:248, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 13 (task_statements.csv:4219-4231), counted from the CSV by script: 13 Core and 0 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 13 rows: 0 covered, 1 partial (7492), 12 missing. Reviewed in full by reviewer-sonnet-L278 and passed with one minor and three notes and no blocking finding (13 tasks, all Core, IM values and ranks, 117 rating rows, 22 software rows with 13 Hot Technology and 4 In Demand, every cite read on 114b7eeaf0 including short-form cites, the document generator at operations write with approver recorded, plan stock-location limits). The one partial row, 7492 (developing food standards and production specifications), rests on the document generator (SOP, Quality Control Checklist, Product Safety & Compliance Sheet) under LC-D64, following L083c4 row 39, L230r5 row 14649 and L025c2 row 1099, with the differing same-verb rows (L264 7505, L205c1 14684, L217c1 15866, L229r2 21488) named with reasons; on no unruled owner question. The 12 research, testing, inspecting, evaluating, conferring and demonstrating rows are missing. Rated for a food scientist or technologist of a small Trinidad and Tobago food processor by author judgement (scopeStatement; UNVERIFIED); no food, public-health, labelling or licensing law, standard or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L278 and batch 'L278', matching the brief. Not a supersession: 19-1012.00 was never lean-certified before.",
+    "counts": {
+     "rows": 13,
+     "covered": 0,
+     "partial": 1,
+     "missing": 12,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "7492"
+      ],
+      "missing": [
+       "7494",
+       "7486",
+       "7489",
+       "18612",
+       "7490",
+       "7487",
+       "7485",
+       "18611",
+       "7491",
+       "7488",
+       "7493",
+       "7495"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L278, the batch's one occupation; product fragments (contacts, products, quotes and invoices, expenses, stock and stock adjustments, contact notes, calendar events, the document generator and document approval, the plan limits and the approval levels) were taken in the words of the L264 builder, written on this batch's pin 114b7eeaf0, and the L263 and earlier builders it took them from, each cite resolved again on this batch's own archive of the pin; the rows follow the certified L226c1 (foresters, 19-1032.00), L264 (range managers, 19-1031.02), L083c4 (industrial production managers, 11-3051.00), L164c1 (medical and clinical laboratory technicians, 29-2012.00), L174c3 (dietitians and nutritionists, 29-1031.00) and L230r5 (software quality assurance analysts and testers, 15-1253.00) dossiers, read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches and the sibling patterns and reasons are this batch's | notes.precedentsUsed: Certified dossiers in the O*NET minor group 19-1, found by script over the current certified payloads: L226c1 (foresters, 19-1032.00), L264 (range managers, 19-1031.02), L167c2 (zoologists and wildlife biologists, 19-1023.00) and L128c2 (park naturalists, 19-1031.03). Closely related, found by title and by the sibling patterns: L083c4 (industrial production managers, 11-3051.00), L174c3 (dietitians and nutritionists, 29-1031.00), L025c2 (food service managers, 11-9051.00), L164c1 (medical and clinical laboratory technicians, 29-2012.00), L247c1 (medical and clinical laboratory technologists, 29-2011.00), L061c4 (chefs and head cooks, 35-1011.00) and L103c3 (dietetic technicians, 29-2051.00). Their rows were read before rating; the reverse error (a row rated missing that a reachable page does in part) was checked against each: L083c4 row 39 and L025c2 row 1099 rate a written standard partial on the generated document, which row 7492 follows; L083c4 row 41 rates developing new products missing, which row 18611 follows; L061c4 rows 11129 and 11133 and L103c3 row 4166 are rated partial on a calendar event, an Asset Registry entry, a generated policy or a product record around an inspection or a test, and rows 7494 and 7485 do not follow them under the rating rule as stated, each named with its reason in siblingCheck; the 19-1 rows rate study, research and method design missing, which rows 7489, 7490, 7491 and 7495 follow. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 7494<-L174c3 row 318; 7486<-L164c1 row 1917; 7489<-L264 row 7508; 7492<-L083c4 row 39; 18612<-L186c1 row 10840; 7490<-L226c1 row 217; 7487<-L083c4 row 41; 7485<-L164c1 row 1917; 18611<-L083c4 row 41; 7491<-L264 row 7511; 7488<-L247c1 row 15232; 7493<-L117c1 row 10984; 7495<-L264 row 7509",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: row 7493 cites inventory-command-center.tsx:1969 for the Manual Adjustment reason; line 1969 is Theft / Loss and Manual Adjustment is 1970 (list 1966-1971); the claim is true; cite 1970 in a later revision.",
+     "Note in the r1 PASS review: row 7492 (partial) differs from same-verb rows L264 7505, L205c1 14684, L217c1 15866 and L229r2 21488; accepted under LC-D64; a later corpus-wide consistency pass may align the two sides.",
+     "Note in the r1 PASS review: the hidden SOP register (Operations hubs hidden, v1-modules.ts:549-557) is correctly not counted; planned MD-KNOW-SOP-REGISTER-SERVER cited for the versioned-procedure remainder.",
+     "Note in the r1 PASS review: several differing sibling rows still certified partial on a calendar event or generated policy around an inspection or demonstration (L061c4 11129 and 11133, L076c2 5053, L024c1 15263, L106c3 4487); this dossier's missing ratings are the correct reading, each named with its reason."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L278",
+    "file": "LEAN-L278-followups.json",
+    "sourceFile": "followups.json (batch folder L278, r1; the only follow-up file of the batch)",
+    "sha256": "78337a196b12ff4087bb790c530d5dc2ad1a28af8b559941290d93b3daa04ef7",
+    "driveFileId": "1Xb7vC6WXU6xNtAjg3s82X56I_poV5YUy",
+    "receiptSha256": "7a01545cfa7adea6473203a05681e6905decc884c2b6fbd10737b8a0ae36bc93",
+    "receiptDriveFileId": "1hfkRbM2wVMDVcWk1MW2dwtw-ibe5jBWq",
+    "review": {
+     "files": [
+      "REVIEW-19-1012.00-L278-reviewer-sonnet-L278.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 0 amendments, as rowsNote and amendsNote state; every draft named on the rows exists in its latest file)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L278",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "78337a196b12ff4087bb790c530d5dc2ad1a28af8b559941290d93b3daa04ef7"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is an inspecting, testing, research, development, conferring, evaluating or demonstrating act with no record of its own (rating rule), or is held by an existing draft named on its row; the remainder of row 7492, a specification kept per product, is held by the L083 amendment of L046 FU-ATLAS-PRODUCTION-ORDER points (1)-(2), the L025 amendment of L004 FU-ATLAS-RECIPE-STOCK point (1) and planned MD-KNOW-SOP-REGISTER-SERVER.",
+     "NO amendment (amendsDrafts []): checks of ingredients and batches are points (2) and (3) of the L083 amendment and points (1) and (2) of L040 FU-ATLAS-PRODUCE-INTAKE, which fit a food processor without change.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L278. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L278 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A323-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L278, batch 'L278', matching the brief. Reviewer reviewer-sonnet-L278 (claude-sonnet-5-5); recorder recorder-L271-L281 (this session). No session is two of these.",
+  "Counts (from the file, by script): 19-1012.00: 13 rows: 0 covered, 1 partial (7492), 12 missing.",
+  "Follow-ups: NO new draft row and NO amendment (PRODUCTION-ORDER with its L083 amendment, RECIPE-STOCK with its L025 amendment and PRODUCE-INTAKE referenced as they stand). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review: row 7493 cites inventory-command-center.tsx:1969 for the Manual Adjustment reason; line 1969 is Theft / Loss and Manual Adjustment is 1970 (list 1966-1971); the claim is true; cite 1970 in a later revision. | Note in the r1 PASS review: row 7492 (partial) differs from same-verb rows L264 7505, L205c1 14684, L217c1 15866 and L229r2 21488; accepted under LC-D64; a later corpus-wide consistency pass may align the two sides. | Note in the r1 PASS review: the hidden SOP register (Operations hubs hidden, v1-modules.ts:549-557) is correctly not counted; planned MD-KNOW-SOP-REGISTER-SERVER cited for the versioned-procedure remainder. | Note in the r1 PASS review: several differing sibling rows still certified partial on a calendar event or generated policy around an inspection or demonstration (L061c4 11129 and 11133, L076c2 5053, L024c1 15263, L106c3 4487); this dossier's missing ratings are the correct reading, each named with its reason.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L278-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L278/receipts/DRIVE-IDS.json.",
+  "Lean total: 539 before, 540 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 539,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 540
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L280",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3034.00-L280.json",
+  "sha256": "f86470ae6bb01b97e2a9a9c1c4a3db4a81b53b6f0de8377cc8e8b5bd1a635bb9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "03693221935f193709f2fa1a29e11e2f5cdb5eea67de29ae154675760a006d74"
+ },
+ "result": "PASS",
+ "checked": "School Psychologists 19-3034.00 (tier C, LC-D65). Hashes verified before reading. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 19 task rows (4893-4911), text, type, IM values and rating line numbers for all 19, ranks 'above N', 171 rating rows (42590-42760), 27 software rows (17264-17290), 5 Hot Technology and 0 In Demand, occupation description (occupation_data.csv:244), two emerging tasks, relevance.csv:244 and lane file :250. Product: every path:line cite (83 distinct) read with git show 114b7eeaf0 and checked for what it says (crm contact/note/task routes, booking create/notes/staff routes, invoice/payment/Gmail send routes and DTO, custom-field nine types, upload type list, review-solicitation, Do Not Contact at transactional-email:506, flow-bridge patterns incl. calendar_event not matching /^calendar\\./, approval filing levels and decide at operations write, policy-engine 20% and 500 limits, team-page presets, Only their book at :615, contact form Status/Lifecycle/Source/Tags/custom fields, in-app booking staff requirement at booking-form:245, contact search fields, composer loop, v1-modules events V1.3 and key_inbox deferral, D-395/D-396, OQ-A2-03, OQ-ALB-01, MD-INT-CONTRACT-DESIGN and MD-PRIV-NOTES-RULE-SERVER both todo). Recounted by script: 0 covered, 2 partial (5455, 5459), 17 missing, as stated. Term-search counts reproduced with git grep on the pin (psycholog 0, special.?education 0, individualized education 0, IEP 0, child abuse/endanger/neglect/protection 0, safeguard 5 with the five named files) and recordConsent 1 line; WORK-LEDGER counts 106/361/171 and the six term counts of 0. Onboarding replay re-run by script over the 12 templates: the four psychologist spellings fall to Consulting; 'educational psychologist', 'educational psychology' and 'psychoeducational assessment' tie 1.1 between Pet Grooming & Care and Tutoring and Pet Grooming wins by list order. Rating: both partials tested against the rating rule, LC-D64 and LC-D64(3) and the certified precedents (statuses of 40 cited precedent rows in L234c1, L260c1, L179c2, L116c4, L202c2, L193c2, L252, L104c3 re-read from /home/user/work/current4 and each ledger A280/A293/A310/A311 found by payload sha256); 5455 keeps only the non-clinical family, booking, invoice and service-note part and lists special education reports, confidential records and behavioral data as not held; no assessment, test, diagnosis or IEP datum is held and no record, service or session is named after one (OQ-ALB-01). No partial rests on an unruled owner question. About 80 absolute-word sentences scanned and the product ones checked against code (no upload filed against a contact/booking/document with the list given as 'include', the no-caller claim on recordConsent, Gmail DTO fields, no staff-less in-app booking, Front desk/Staff preset levels, 'Only their book'). Roles: no document generator or Asset Registry use, so no operations-write gap; ownedEvents lists only booking., which has real emitters; the review-email wording is not tied to price. Licensing unknown and UNVERIFIED, no law, board, licence or 'regulated' health claim named. No string is truncated. Followups: 0 new rows; the one amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING has its base draft in lean-L031/followups-r2.json (latest L031 file) and its tie finding is not in the L098/L177/L178/L180/L192/L205/L213/L237 amendments (searched every followups file in lean-L0*, lean-L1*, lean-L2* and drive/LEAN-L*-followups.json); each referenced draft (L068 r2, L073 r2 point 6, L179 point 5, L011 r2, L033, L078 part 3, L101 r2, L231, L193) exists in the file named.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 5447 (productGaps product) repeats a phrase: 'whether a minimal record that a report was made may be kept is whether a minimal record that a report was made may be kept: L193 draft ...'. The meaning is clear but the sentence is garbled.",
+   "fix": "Delete the duplicated clause in a later revision."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 5455 and 5459 say 'no v1 upload is filed against a contact, a booking or a generated document'. The business-card capture/OCR import creates a ContactMedia row for a contact (crm-import.service.ts:706, ContactMedia in schema.prisma:3364), so 'no' is a little wide, though no user-facing upload of a referral letter or student document exists; the list is given as not complete and the corpus uses the same wording.",
+   "fix": "Optionally say 'no v1 page files a document against a contact other than a scanned business card'."
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment text in followups.json does not repeat that v1 onboarding lets the owner pick the template from a list (earlier L031 notes do), so it does not state the priority.",
+   "fix": "Add the same-priority sentence if the amendment is filed."
+  }
+ ]
+}

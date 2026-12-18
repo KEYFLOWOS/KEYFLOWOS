@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L279",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3053.00-L279.json",
+  "sha256": "5779a86658bb6d7b6dbcd6a4310a8896af68eeed134ed187e2e63bb26efcd824"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "72992259a181f746060322210c3d499ae9f2bfacab9f768f054c52096bfa6c80"
+ },
+ "result": "PASS",
+ "checked": "53-3053.00 Shuttle Drivers and Chauffeurs only. Hashes of both files match the brief. lean_check prints LEAN_OK and lane_check prints LANE_OK on the dossier. O*NET by script against the pinned CSVs: all 26 task ids, texts, Core/Supplemental types (23/3), IM values and task_statements/task_ratings row numbers, the 18 software rows and their rows, Hot Technology on 4 and In Demand on 0, the 'above N' ranks, and occupation_data.csv:959. Product: 84 distinct path:line cites resolved with git show 114b7eeaf0 (0 missing files, 0 beyond file end) and the load-bearing ones read (bookings.service.ts overlap check 1366-1381 and completion invoice 719-734, 987-1004, booking-form.tsx:245, documents.controller.ts:21 operations write, documents.service.ts:491-524 approver recorded, invoice page payment/receipt lines, team/page.tsx Staff preset and 'Only their book', approval-request.service.ts:15-25, create-event-dialog.tsx:165-174, asset-registry-panel, v1-modules.ts hidden keys, event-emitter-flow-bridge patterns, industry-templates matcher). Term searches reproduced exactly on the pin (3,316 .ts/.tsx/.prisma files under apps and packages, tests skipped): chauffeur, limousine, shuttle, passenger, fare, voucher, wheelchair, hearse, trip-log patterns 0; odometer|mileage 2 lines in 2 files; accident|incident report 1 line (document-taxonomy.ts:282); recurr|rrule|repeat 0 in 45 booking files. Counts: 26 rows = 0 covered, 6 partial (23748, 23735, 23732, 23736, 23752, 23734), 20 missing, recounted by script. All 41 'Lnnn row n (occupation, status, ledger)' precedent mentions matched against the certified payloads by sha256 (status, statement text, ledger holds the payload); the 12 precedent occupation row counts reproduce; the sibling-count phrases agree with siblingCheck. Each of the 6 partials tested against the RATING RULE and LC-D63/LC-D64: records, schedule or report is the duty (trip/hours/fuel/fare reports, accident report via the Incident Report Template at operations write, route record, pick-up schedule as bookings, request intake as booking, fare payment and receipt link), the physical, inspecting, messaging and advising rows are missing, and no partial rests on an unruled owner question or a clinical datum (OQ-ALB-01 respected). 58 absolute-word sentences read against code; true. roleAccess, approvals (nine types, filing levels, Tier 2/3 policy lines) and ownedEvents ['booking.'] (booking.created and booking.completed emitters) are honest; the calendar_event./^calendar\\./ note is right; licensing and T&T are UNVERIFIED with no law or body named. Follow-ups: no new row, no amendment; WORK-LEDGER (106/361/171 rows) and 950 FU objects in 71 drive and the local followups files searched by script, 0 hits for chauffeur or limousine and the named hits for the other terms reproduce; every draft named on the rows exists in the file named, in the latest r-version of its batch; planned items MD-PARTY-ROLES-SERVER, MD-INV-EQUIPMENT-SERVER, S3-E6-CREDENTIAL-SERVER, H1-E3-DISPATCH-BOARD-WEB and H1-E3-CREW-MOBILE-WEB exist at the cited PROGRAMME-PLAN lines.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 23735 (partial) names a certified same-act sibling rated missing (L163c2 row 7936, 'Maintain close communications with dispatching personnel') and rates the row differently on the request-for-service half, following L214c1 row 10647 and L108c2 row 13812 (both partial, reproduced). The rating is defensible on the receive-the-assignment half and the live exchange is stated as not held, but it is the closest call of the six.",
+   "fix": "none required; keep the stated reason."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23734 cites bookings.service.ts:968 for 'unless an invoice is already linked'; line 968 is a comment inside the existing-invoice branch, the check itself is at 959-961.",
+   "fix": "Cite 959-969."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement calls the matched industry 'Bookkeeping & Admin'; the template label at industry-templates.ts:227 is 'Bookkeeping, Tax & Admin' (the 'tax' keyword at :228 is correct).",
+   "fix": "Use the label as written."
+  },
+  {
+   "severity": "info",
+   "text": "The atlas-state figures in notes (533 current payloads, 310 ledgers, last A320) are labelled with their read time; ledgers A321 to A323 have landed since, none touches an occupation cited as a precedent (latest ledger per cited occupation re-read; statuses unchanged). 53-3053.00 is still not certified.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "followups.json: PASS. No new row and no amendment, as stated; every gap the dossier names as held is held by a draft or planned item that exists and says what the row claims.",
+   "fix": "none"
+  }
+ ]
+}

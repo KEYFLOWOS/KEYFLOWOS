@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L271",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3041.00-L271r2.json",
+  "sha256": "3821577d3ad0ec7a3026790c662eb636d4a125b981891ebd3606d497fcfc334c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9a08f1bdeea7a8c431f50ee00f419e994dd4cef99f82e0154c15ff0595a6df25"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 hold cleared. Rows 5468 and 5467 are now partial on questions set up as contact custom fields, answers typed on contacts and dated authored interview notes, citing L094c2 5443, L019c2 2629 and L104c3 9188; the not-held gaps (study record, consent, per-survey source, tally) stay held by FU-ATLAS-QUESTIONNAIRE and this batch's amendment. Counts reproduce by script: 15 rows, 0 covered, 4 partial, 11 missing. All 15 siblingCheck entries recomputed over 526 payloads and match their stated counts and statuses. Changed fields (batch, timing, records, journey, productGaps, productGapsNote, approvals, siblingCheck) match the revision.changes list; unchanged fields are identical to r1. New cites read at 114b7eeaf0: crm.controller.ts:738-744 (PATCH contact at crm write), schema.prisma:2698 (select options), documents.service.ts:501-505 (pending-review refusal). The three minors are fixed. lean_check LEAN_OK and lane_check LANE_OK on r2; followups.json hash unchanged and its three amendments still stand.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Delta recheck of 19-3041.00 L271r2: sha256 of r2 and followups.json; lean_check and lane_check; field-by-field diff against r1 against the revision.changes list; status recount; all 15 siblingCheck counts recomputed by script; the rewritten rows 5468 and 5467 read against the RATING RULE, LC-D64 and the L094c2, L019c2 and L104c3 precedents; the new cites read with git show on 114b7eeaf0."
+}
