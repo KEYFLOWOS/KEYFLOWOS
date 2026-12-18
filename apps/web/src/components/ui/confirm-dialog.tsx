@@ -89,7 +89,8 @@ export function ConfirmDialog({
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={cancel}
-        aria-hidden="true"
+        role="button"
+        aria-label="Close dialog"
       />
       <div className="relative z-10 w-full max-w-md mx-4 rounded-xl border border-border bg-popover text-popover-foreground backdrop-blur-xl p-6 shadow-2xl">
         <h3 className="text-lg font-semibold mb-2 text-popover-foreground" id={titleId}>{title}</h3>
