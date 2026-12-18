@@ -268,7 +268,7 @@ export class KeyCortexContextAssemblyService {
         summary: '30-day analytics overview',
         recordCount: 0,
         urgentItems: [],
-        data: analyticsOverview,
+        data: (analyticsOverview ?? {}) as Record<string, unknown>,
       };
     } catch (e) {
       this.logger.warn(`Analytics context failed: ${(e as Error).message}`);

@@ -1,3 +1,4 @@
+import { REPUTATION_PORT } from '../src/core/ports/domain-ports';
 /**
  * V1-42c-INVOICE-STATUS-EVENTS — a collections reminder still reminds, and a
  * full refund's reopen to SENT emits a status event its listeners act on
@@ -648,6 +649,7 @@ beforeAll(async () => {
       ReferralRewardService,
       CrmNetworkService,
       { provide: ReputationService, useValue: { recalculate: async () => null } },
+      { provide: REPUTATION_PORT, useExisting: ReputationService },
       ProjectRevenueListener,
       { provide: LandedCostEngine, useFactory: (p: any) => new LandedCostEngine(p), inject: [PrismaService] },
       {
