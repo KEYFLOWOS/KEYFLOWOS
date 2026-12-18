@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -578,7 +580,7 @@ export class KeyCortexSalienceService {
       counts = await Promise.all(
         Object.keys(signalWeights).map((signal) => this.countSignal(businessId, signal, recentSince, baselineSince)),
       );
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-salience.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
 

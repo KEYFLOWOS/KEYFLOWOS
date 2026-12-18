@@ -32,6 +32,8 @@
  *     caused by one bad week. Decay is what makes this homeostasis rather than
  *     drift.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -431,7 +433,7 @@ export class KeyCortexEndocrineService {
           },
         ];
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-endocrine.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
   }

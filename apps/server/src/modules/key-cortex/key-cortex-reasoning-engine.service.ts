@@ -17,6 +17,8 @@
  * disagreements, and picks the best reasoning path.
  * ============================================================================
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import {
   Injectable,
@@ -758,7 +760,7 @@ Provide your reasoning as JSON in the exact format specified.`,
           : [],
         timeMs: Date.now() - startTime,
       };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-reasoning-engine.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       // JSON parse failed — fall back to heuristic extraction
       return this.createHeuristicChain(content, mode, startTime);
     }
