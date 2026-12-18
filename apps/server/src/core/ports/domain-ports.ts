@@ -41,13 +41,13 @@ export interface TemporalFlowPort {
 
 export const ANALYTICS_ENGINE_PORT = Symbol.for('KEYFLOWOS.PORT.ANALYTICS_ENGINE');
 export interface AnalyticsEnginePort {
-  getOverview(businessId: string, days?: number): Promise<Record<string, unknown>>;
-  getAvailableMetrics(businessId: string): Promise<string[]>;
-  getTrends(businessId: string, metric: string, days?: number): Promise<Array<Record<string, unknown>>>;
+  getOverview(businessId: string, days?: number): Promise<unknown>;
+  getAvailableMetrics(businessId: string): Promise<Array<{ key: string; label: string; type: string }> | string[]>;
+  getTrends(businessId: string, metric: string, days?: number): Promise<unknown>;
   getSnapshots?(businessId: string, days?: number): Promise<unknown>;
 }
 
 export const BUSINESS_COMMAND_CENTER_PORT = Symbol.for('KEYFLOWOS.PORT.BUSINESS_COMMAND_CENTER');
 export interface BusinessCommandCenterPort {
-  snapshot(businessId: string, reader: unknown): Promise<Record<string, unknown>>;
+  snapshot(businessId: string, reader?: { id?: string; role?: string } | null): Promise<unknown>;
 }
