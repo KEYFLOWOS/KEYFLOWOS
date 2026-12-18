@@ -1,5 +1,5 @@
 import { Injectable, Logger, HttpException, HttpStatus, ServiceUnavailableException, Inject } from '@nestjs/common';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, AiUsagePort } from '../../core/ports/ai-usage.port';
 
 /**
  * R0-34b (COST-LEDGER-001 section 7 item 7): the structured 503 AiUsageService
@@ -26,7 +26,7 @@ export class KeyflowVoiceService {
   private readonly logger = new Logger(KeyflowVoiceService.name);
 
   constructor(
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
   ) {}
 
   /**

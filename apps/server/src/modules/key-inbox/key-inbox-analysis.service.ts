@@ -2,7 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { KeyInboxMessage } from '@prisma/client';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { fenceUntrusted, withUntrustedContentRule } from '../ai/untrusted-content';
+import { fenceUntrusted, withUntrustedContentRule } from '../../core/ai/untrusted-content';
 import { normalizeKeyInboxChannel } from './key-inbox.constants';
 import type { InboxAnalysis, InboxEntities, InboxSuggestedAction } from './key-inbox.types';
 

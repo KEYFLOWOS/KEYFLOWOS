@@ -18,7 +18,7 @@ function computeRevenue(ticketTypes: EventTicketType[]): number {
 function formatCurrency(amount: number, currency: string): string {
   try {
     return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount);
-  } catch {
+  } catch (__nfErr) { console.warn(`[event-stats] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${amount.toFixed(2)} ${currency}`;
   }
 }

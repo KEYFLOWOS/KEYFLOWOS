@@ -1018,3 +1018,193 @@ test('GA5-23: a git error stops the guard instead of reading as "nothing pending
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// ------------------------------------------------------------------------------------------------ STATUS-RECORDED-DELIVERY part 2 (D-412, OQ-ALIAS2-02)
+
+const mergeInfo = (n, { onFirstParent = true, parentCount = 2, subject = 'Merge pull request #1 from org/w', body = '', rangeShas = [] } = {}) => [
+  sha(n),
+  { sha: sha(n), exists: true, onFirstParent, parentCount, subject, body, rangeShas: rangeShas.map((x) => (x.length === 40 ? x : sha(x))) },
+];
+const buildWithDeliveries = (p, { commits = [], verification = null, recordedMerges = null, ledger = null, buildMap = BUILD_MAP, prior = null } = {}) =>
+  buildStatus({ plan: p, prior, commits, branches: null, mainSha: 'f'.repeat(40), mainDate: '2026-12-17T00:00:00Z', baseSha: null, verification, ledger, buildMap, recordedMerges });
+
+test('SRD-01: gate packet delivered by a ci: commit via recorded delivered_by reads done (recorded-delivery+verified)', () => {
+  const p = plan(pk('X-GATE', { lane: 'gate', files: ['.github/workflows/ci.yml'] }));
+  const commit = c(2, 'ci(x): add merge_group (P38)', ['.github/workflows/ci.yml']);
+  const merges = new Map([mergeInfo(1, { subject: 'Merge pull request #241 from KEYFLOWOS/wave/m12', rangeShas: [2] })]);
+  const check = { id: 'X-GATE', verdict: 'VERIFIED', delivered_by: [{ pr: 241, merge: sha(1), commits: [sha(2)] }] };
+  const s = buildWithDeliveries(p, { commits: [commit], verification: ver(check), recordedMerges: merges });
+  const r = rowOf(s, 'X-GATE');
+  assert.equal(r.status, 'done', JSON.stringify(r));
+  assert.equal(r.derived_from, 'recorded-delivery+verified');
+  assert.equal(r.uncertain, false);
+  assert.deepEqual(r.via, ['recorded:V1-VERIFICATION']);
+  assert.deepEqual(r.evidence, [sha(2).slice(0, 8)]);
+  assert.ok(s._generated.how_status_is_derived['recorded-delivery+verified']);
+});
+
+test('SRD-02: FU-VITEST shape (fix commit naming no id in subject, id in body) reads done via delivered_by', () => {
+  const p = plan(pk('FU-VITEST-X', { lane: 'gate', files: ['apps/server/vitest.config.ts'] }));
+  const commit = c(2, 'fix(server): vitest emits decorator metadata', ['apps/server/vitest.config.ts'], 'Delivers FU-VITEST-X.');
+  const merges = new Map([mergeInfo(1, { subject: 'Merge pull request #239 from KEYFLOWOS/wave/m10', rangeShas: [2] })]);
+  const check = { id: 'FU-VITEST-X', verdict: 'VERIFIED', delivered_by: [{ pr: 239, merge: sha(1), commits: [sha(2)] }] };
+  const r = rowOf(buildWithDeliveries(p, { commits: [commit], verification: ver(check), recordedMerges: merges }), 'FU-VITEST-X');
+  assert.equal(r.status, 'done', JSON.stringify(r));
+  assert.equal(r.derived_from, 'recorded-delivery+verified');
+  assert.deepEqual(r.via, ['recorded:V1-VERIFICATION']);
+});
+
+test('SRD-03: docs: commit is allowed for docs-only packet and rejected for non-docs packet; test: allowed for tests-only only', () => {
+  const docsPkt = pk('DOC-X', { lane: 'docs', files: ['docs/x.md'] });
+  const codePkt = pk('CODE-X', { lane: 'server', files: ['apps/server/x.ts', 'docs/x.md'] });
+  const testPkt = pk('TEST-X', { lane: 'gate', files: ['apps/server/src/x.spec.ts'] });
+  const docCommit = c(2, 'docs: record rulings', ['docs/x.md']);
+  const testCommit = c(3, 'test(server): verify compiled metadata', ['apps/server/src/x.spec.ts']);
+  const merges = new Map([mergeInfo(1, { rangeShas: [2, 3] })]);
+
+  const okDoc = rowOf(
+    buildWithDeliveries(plan(docsPkt), { commits: [docCommit], verification: ver({ id: 'DOC-X', verdict: 'VERIFIED', delivered_by: [{ pr: 408, merge: sha(1), commits: [sha(2)] }] }), recordedMerges: merges }),
+    'DOC-X',
+  );
+  assert.equal(okDoc.status, 'done');
+  assert.equal(okDoc.derived_from, 'recorded-delivery+verified');
+
+  assert.throws(
+    () => buildWithDeliveries(plan(codePkt), { commits: [docCommit], verification: ver({ id: 'CODE-X', verdict: 'VERIFIED', delivered_by: [{ pr: 408, merge: sha(1), commits: [sha(2)] }] }), recordedMerges: merges }),
+    /disallowed type "docs"/,
+  );
+
+  const okTest = rowOf(
+    buildWithDeliveries(plan(testPkt), { commits: [testCommit], verification: ver({ id: 'TEST-X', verdict: 'VERIFIED', delivered_by: [{ pr: 298, merge: sha(1), commits: [sha(3)] }] }), recordedMerges: merges }),
+    'TEST-X',
+  );
+  assert.equal(okTest.status, 'done');
+  assert.equal(okTest.derived_from, 'recorded-delivery+verified');
+
+  assert.throws(
+    () => buildWithDeliveries(plan(codePkt), { commits: [testCommit], verification: ver({ id: 'CODE-X', verdict: 'VERIFIED', delivered_by: [{ pr: 298, merge: sha(1), commits: [sha(3)] }] }), recordedMerges: merges }),
+    /disallowed type "test"/,
+  );
+});
+
+test('SRD-04: every invalid delivered_by guard throws (fail closed)', () => {
+  const p = plan(pk('X-ONE', { files: ['apps/server/x.ts'] }), pk('Y-TWO', { files: ['apps/server/y.ts'] }));
+  const goodCommit = c(2, 'fix(server): implement x', ['apps/server/x.ts']);
+  const revCommit = c(9, 'Revert "fix(server): implement x"', ['apps/server/x.ts'], `This reverts commit ${sha(2)}.`);
+  const wrongPath = c(3, 'fix(server): touch elsewhere', ['apps/server/other.ts']);
+  const siblingSubj = c(4, 'fix(server): Y-TWO work', ['apps/server/x.ts']);
+  const choreCommit = c(5, 'chore: tidy x', ['apps/server/x.ts']);
+  const squashCommit = c(6, 'fix(server): squashed x', ['apps/server/x.ts']);
+
+  const merges = new Map([
+    mergeInfo(1, { rangeShas: [2, 3, 4, 5] }),
+    mergeInfo(7, { onFirstParent: false, rangeShas: [2] }),
+    mergeInfo(6, { parentCount: 1, subject: 'fix(server): squashed x', rangeShas: [6] }),
+  ]);
+
+  const cases = [
+    ['commit outside merge^1..merge^2', [goodCommit], ver({ id: 'X-ONE', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(6)] }] }), /outside/],
+    ['merge not on first parent', [goodCommit], ver({ id: 'X-ONE', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(7), commits: [sha(2)] }] }), /first-parent/],
+    ['single-parent merge listing another commit', [goodCommit, squashCommit], ver({ id: 'X-ONE', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(6), commits: [sha(2)] }] }), /single-parent/],
+    ['reverted commit', [revCommit, goodCommit], ver({ id: 'X-ONE', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(2)] }] }), /reverted/],
+    ['commit touching no own path', [wrongPath], ver({ id: 'X-ONE', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(3)] }] }), /no own path/],
+    ['commit naming sibling plan id', [siblingSubj], ver({ id: 'X-ONE', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(4)] }] }), /another plan id/],
+    ['commit of type chore', [choreCommit], ver({ id: 'X-ONE', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(5)] }] }), /disallowed type "chore"/],
+    ['delivered_by on PARTIAL verdict', [goodCommit], ver({ id: 'X-ONE', verdict: 'PARTIAL', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(2)] }] }), /VERIFIED/],
+    ['delivered_by on NOT_FOUND verdict', [goodCommit], ver({ id: 'X-ONE', verdict: 'NOT_FOUND', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(2)] }] }), /VERIFIED/],
+    ['delivered_by on MOOT verdict', [goodCommit], ver({ id: 'X-ONE', verdict: 'MOOT', ruling: 'D-394', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(2)] }] }), /VERIFIED/],
+  ];
+  for (const [why, commits, verification, re] of cases) {
+    assert.throws(() => buildWithDeliveries(p, { commits, verification, recordedMerges: merges }), re, why);
+  }
+  // Single-parent squash commit listing [merge] succeeds.
+  const okSquash = rowOf(
+    buildWithDeliveries(p, { commits: [squashCommit], verification: ver({ id: 'X-ONE', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(6), commits: [sha(6)] }] }), recordedMerges: merges }),
+    'X-ONE',
+  );
+  assert.equal(okSquash.status, 'done');
+  assert.equal(okSquash.derived_from, 'recorded-delivery+verified');
+});
+
+test('SRD-07 (recorded-delivery half): a recorded-delivery packet leaves ready and buildNext; its dependents become ready', () => {
+  const p = plan(pk('X-REC', { files: ['apps/server/x.ts'] }), pk('X-NEXT', { depends_on: ['X-REC'] }));
+  const commit = c(2, 'fix(server): x', ['apps/server/x.ts']);
+  const merges = new Map([mergeInfo(1, { rangeShas: [2] })]);
+  const s = buildWithDeliveries(p, { commits: [commit], verification: ver({ id: 'X-REC', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(2)] }] }), recordedMerges: merges });
+  assert.deepEqual(s.ready.map((r) => r.id), ['X-NEXT']);
+  const ledger = { _about: { lane_to_party: { server: 'claude' }, wip_limits: { claude: 9 } }, in_flight: [], follow_ups: [], owner_queue: [] };
+  const n = buildNext({ ledger, v1Status: s, plan: { packets: [] } });
+  const offered = JSON.stringify(n.pull);
+  assert.ok(!offered.includes('"X-REC"'), offered);
+  assert.ok(offered.includes('"X-NEXT"'), offered);
+});
+
+test('SRD-08: shared path passes when merge message names only X, throws when it names both X and Y, and passes real-repo commits', async () => {
+  const p = plan(pk('X-SH', { files: ['apps/server/shared.ts'] }), pk('Y-SH', { files: ['apps/server/shared.ts'] }));
+  const commit = c(2, 'fix(server): update shared', ['apps/server/shared.ts']);
+  const check = ver({ id: 'X-SH', verdict: 'VERIFIED', delivered_by: [{ pr: 1, merge: sha(1), commits: [sha(2)] }] });
+
+  const onlyX = new Map([mergeInfo(1, { subject: 'Merge pull request #1 from org/w', body: 'X-SH', rangeShas: [2] })]);
+  assert.equal(rowOf(buildWithDeliveries(p, { commits: [commit], verification: check, recordedMerges: onlyX }), 'X-SH').status, 'done');
+
+  const bothXY = new Map([mergeInfo(1, { subject: 'Merge pull request #1 from org/w', body: 'X-SH and Y-SH', rangeShas: [2] })]);
+  assert.throws(() => buildWithDeliveries(p, { commits: [commit], verification: check, recordedMerges: bothXY }), /no own path/);
+
+  // Real-repo half: e3741f5eb (#239), a217a9caf (#241), and 5e1404f2e (#408) pass the sibling & path rules.
+  if (isShallow()) return;
+  const { readDeliveredMerges, commitsByShas } = await import('../git.mjs');
+  const fullPlan = JSON.parse(fs.readFileSync(path.join(root, lib.PLAN_PATH), 'utf8'));
+  const fullLedger = JSON.parse(fs.readFileSync(path.join(root, lib.LEDGER_PATH), 'utf8'));
+  const rev = (s) => execFileSync('git', ['rev-parse', s], { cwd: root, encoding: 'utf8' }).trim();
+  const realChecks = [
+    { id: 'FU-VITEST-DECORATOR-METADATA', verdict: 'VERIFIED', delivered_by: [{ pr: 239, merge: rev('45d302ef6'), commits: [rev('e3741f5eb')] }] },
+    { id: 'FU-CI-MERGE-QUEUE', verdict: 'VERIFIED', delivered_by: [{ pr: 241, merge: rev('8dbcb03cb'), commits: [rev('a217a9caf')] }] },
+    { id: 'RR-OWNER-RULINGS-RECORD', verdict: 'VERIFIED', delivered_by: [{ pr: 408, merge: rev('1be773a82'), commits: [rev('5e1404f2e')] }] },
+  ];
+  const mergeShas = realChecks.flatMap((x) => x.delivered_by.map((d) => d.merge));
+  const commitShas = realChecks.flatMap((x) => x.delivered_by.flatMap((d) => d.commits));
+  const realMerges = readDeliveredMerges(root, 'HEAD', mergeShas);
+  const realCommits = commitsByShas(root, commitShas);
+  const res = buildStatus({
+    plan: fullPlan,
+    prior: null,
+    commits: realCommits,
+    branches: null,
+    mainSha: rev('HEAD'),
+    mainDate: '2026-12-17T00:00:00Z',
+    baseSha: null,
+    verification: { _about: {}, checks: realChecks },
+    ledger: fullLedger,
+    recordedMerges: realMerges,
+  });
+  for (const id of ['FU-VITEST-DECORATOR-METADATA', 'FU-CI-MERGE-QUEUE', 'RR-OWNER-RULINGS-RECORD']) {
+    const row = rowOf(res, id);
+    assert.equal(row.status, 'done', `${id}: ${JSON.stringify(row)}`);
+    assert.ok(row.via?.includes('recorded:V1-VERIFICATION'), `${id}: ${JSON.stringify(row)}`);
+  }
+});
+
+test('SRD-06: the real repo at HEAD resolves all 7 delivered_by packets as done via recorded:V1-VERIFICATION with 0 g_alias_5_acknowledged', async () => {
+  if (isShallow()) return;
+  const { generate } = await import('../status.mjs');
+  const s = generate(root, 'HEAD', { shallowChecked: true });
+  const expectedRecorded = [
+    'FU-VITEST-DECORATOR-METADATA',
+    'FU-CI-MERGE-QUEUE',
+    'RR-OWNER-RULINGS-RECORD',
+    'TOF-CI-PYTHON-HARVESTER',
+    'FU-NMS-SERVER-METADATA',
+    'RR-INDEX-COVERAGE-REPORT',
+    'FU-PRESENCE-REVENUE-SCOPE',
+  ];
+  for (const id of expectedRecorded) {
+    const row = rowOf(s, id);
+    assert.equal(row.status, 'done', `${id}: ${JSON.stringify(row)}`);
+    assert.equal(row.uncertain, false, `${id}: ${JSON.stringify(row)}`);
+    assert.ok(row.via?.includes('recorded:V1-VERIFICATION'), `${id}: ${JSON.stringify(row)}`);
+  }
+  const v = JSON.parse(fs.readFileSync(path.join(root, lib.VERIFICATION_PATH), 'utf8'));
+  assert.deepEqual(v.g_alias_5_acknowledged, []);
+});
+
+

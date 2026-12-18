@@ -68,7 +68,7 @@ function getInitialColors(): ThemeColors {
         return parsed;
       }
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[theme-context] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
   }
   return DEFAULT_COLORS;
 }

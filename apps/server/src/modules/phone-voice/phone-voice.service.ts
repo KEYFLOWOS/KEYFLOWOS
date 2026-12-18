@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
 import { WebSocketServer, WebSocket, RawData } from 'ws';
@@ -114,7 +115,7 @@ export function verifyPhoneStreamToken(
   let claims: unknown;
   try {
     claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-  } catch {
+  } catch (__nfErr) { logNonFatalError('phone-voice.service', __nfErr);
     return null;
   }
   if (!claims || typeof claims !== 'object' || Array.isArray(claims)) return null;
@@ -268,7 +269,7 @@ export class PhoneVoiceService implements OnModuleInit {
       let msg: Record<string, unknown>;
       try {
         msg = JSON.parse(String(raw)) as Record<string, unknown>;
-      } catch {
+      } catch (__nfErr) { logNonFatalError('phone-voice.service', __nfErr);
         return;
       }
 
@@ -322,7 +323,7 @@ export class PhoneVoiceService implements OnModuleInit {
               onFunctionCall: async (name, _callId, argsJson) => {
                 // Unparseable arguments must NOT become an empty object.
                 //
-                // This used to be `try { args = JSON.parse(argsJson) } catch {}`
+                // This used to be `try { args = JSON.parse(argsJson) } catch (__nfErr) { logNonFatalError('phone-voice.service', __nfErr);}`
                 // with args pre-set to `{}`, so a malformed tool call from the
                 // model ran the tool anyway, with nothing in it — ON A LIVE
                 // CUSTOMER CALL. bookings_create_booking with `{}` maps to a
@@ -437,7 +438,7 @@ export class PhoneVoiceService implements OnModuleInit {
       if (typeof identity.name === 'string' && identity.name) businessName = identity.name;
       const bits = [identity.industry, operating.deliveryMode].filter(Boolean);
       if (bits.length) extra = ` They are in ${bits.join(', ')}.`;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('phone-voice.service', __nfErr);
       // context is best-effort
     }
 

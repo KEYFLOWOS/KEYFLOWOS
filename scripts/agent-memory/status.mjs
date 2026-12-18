@@ -28,12 +28,13 @@ import { readFileSync, writeFileSync, existsSync, realpathSync, readdirSync } fr
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { buildStatus, renderStatusMd, statusFilesCurrent, namedButNotCounted, namedButNotCountedReport, namedButNotCountedNotes, PR_MERGE_RE, BUILD_MAP_PATH, PLAN_PATH, PRIOR_STATUS_PATH, STATUS_JSON_PATH, STATUS_MD_PATH, VERIFICATION_PATH, LEDGER_PATH, WAVES_DIR, verificationErrors, missingVerificationWarning, statusInputMismatchError } from './lib.mjs';
-import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog, historyWithParents, waveMergeCount, pendingWaveCommits, pendingBase } from './git.mjs';
+import { repoRoot, revParse, commitDate, show, tryShow, firstCommitAdding, commitsSince, unmergedPacketBranches, treeRefMismatches, isShallowRepository, treeDirFiles, reviewedWaveCommits, findWaveMerge, firstParentLog, historyWithParents, waveMergeCount, pendingWaveCommits, pendingBase, readDeliveredMerges, commitsByShas } from './git.mjs';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
 export function generate(root, ref, { withBranches = false, shallowChecked = false } = {}) {
   // FU-STATUS-SHALLOW-CLONE (review 3, F2): every caller (bundle.mjs too) hears when history is cut.
-  if (!shallowChecked && isShallowRepository(root)) {
+  const shallow = isShallowRepository(root);
+  if (!shallowChecked && shallow) {
     console.error('warning: this clone is shallow, so the status is computed from part of history and is wrong. Fix: git fetch --unshallow origin');
   }
   const mainSha = revParse(root, ref);
@@ -62,7 +63,22 @@ export function generate(root, ref, { withBranches = false, shallowChecked = fal
   const waves = readWaves(root, ref);
   // STATUS-RECORDED-DELIVERY part 1: the build map at the ref, for MOOT checks that cite a ruling (absent: none can).
   const buildMap = tryShow(root, ref, BUILD_MAP_PATH);
-  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification, census, commitsAfterRun, ledger, waves, buildMap });
+  // STATUS-RECORDED-DELIVERY part 2 (D-412, OQ-ALIAS2-02): resolve merges and commits cited by `delivered_by`.
+  // On a shallow clone (--stdout or read-only shallow CI specs only; write/--check/--guard already refuse shallow
+  // clones), historical merges are truncated, so omit delivered_by rather than crashing. Full clones fail closed.
+  const effectiveVerification =
+    shallow && verification
+      ? { ...verification, checks: (verification.checks ?? []).map(({ delivered_by: _omit, ...rest }) => rest) }
+      : verification;
+  const deliveryEntries = (effectiveVerification?.checks ?? []).flatMap((c) => (Array.isArray(c.delivered_by) ? c.delivered_by : []));
+  const recordedMerges = deliveryEntries.length ? readDeliveredMerges(root, ref, deliveryEntries.map((e) => e?.merge)) : null;
+  const knownCommitShas = new Set(commits.map((c) => String(c.sha ?? '').toLowerCase()));
+  const missingDeliveryCommitShas = deliveryEntries
+    .flatMap((e) => (Array.isArray(e?.commits) ? e.commits : []))
+    .map((s) => String(s ?? '').toLowerCase())
+    .filter((s) => !knownCommitShas.has(s));
+  const recordedCommits = missingDeliveryCommitShas.length ? commitsByShas(root, missingDeliveryCommitShas) : [];
+  return buildStatus({ plan, prior, commits, branches, mainSha, mainDate: commitDate(root, ref), baseSha, verification: effectiveVerification, census, commitsAfterRun, ledger, waves, buildMap, recordedMerges, recordedCommits });
 }
 
 /**

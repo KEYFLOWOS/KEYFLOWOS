@@ -82,7 +82,7 @@ export default function TemplatesPage() {
     try {
       const res = await fetchTemplates();
       if (res.data) setTemplates(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, []);
 

@@ -103,7 +103,7 @@ export default function CommandItemDetailPage() {
       if (res.data) setItem(res.data);
       // A refused read is shown as no access below, not as a failed load.
       else if (!refused) toast.error("Failed to load command item");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load command item");
     } finally {
       setLoading(false);
@@ -122,7 +122,7 @@ export default function CommandItemDetailPage() {
         if (res.data) setItem(res.data);
         // A refused read is shown as no access below, not as a failed load.
         else if (!refused) toast.error("Failed to load command item");
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load command item");
       } finally {
         if (!cancelled) setLoading(false);
@@ -148,7 +148,7 @@ export default function CommandItemDetailPage() {
       }
       await load();
       toast.success(`${action.charAt(0).toUpperCase() + action.slice(1)} successful`);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error(`Failed to ${action}`);
     } finally {
       setActionLoading(null);

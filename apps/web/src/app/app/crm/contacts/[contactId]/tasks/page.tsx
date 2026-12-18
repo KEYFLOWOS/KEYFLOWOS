@@ -89,7 +89,7 @@ export default function ContactTasksPage() {
       } else {
         toast.error(res.error ?? "Failed to update task");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update task");
     } finally {
       setTogglingId(null);

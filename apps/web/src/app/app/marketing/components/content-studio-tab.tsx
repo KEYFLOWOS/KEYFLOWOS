@@ -478,7 +478,7 @@ function ConnectNewChannel({ businessId, oauthAvailability, onConnected }: {
         toast.error(res.error || "Failed to start OAuth flow");
         setConnecting(null);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[content-studio-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to connect channel");
       setConnecting(null);
     }
@@ -813,7 +813,7 @@ export function ContentStudioTab({ businessId, sharedHealth }: ContentStudioTabP
     try {
       await health.runHealthCheckForConnection(connectionId);
       toast.success("Health check complete");
-    } catch {
+    } catch (__nfErr) { console.warn(`[content-studio-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Health check failed");
     }
   }, [health]);
@@ -858,7 +858,7 @@ export function ContentStudioTab({ businessId, sharedHealth }: ContentStudioTabP
       } else {
         toast.error(res.error || "Failed to start reconnection");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[content-studio-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to start reconnection flow");
     }
   }, [businessId, health]);

@@ -121,7 +121,7 @@ export default function InvoicesHubPage() {
         setContacts(contactsRes.data?.contacts ?? []);
         setProducts((productsRes.data ?? []).map(p => p as Product));
         setGmailStatus(gmailRes.data ?? null);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Failed to load invoices");
       } finally {
         if (mountedRef.current) setLoading(false);

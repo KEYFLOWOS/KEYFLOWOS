@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../observability/non-fatal-error';
 import { Inject, Injectable, Logger, NestMiddleware } from '@nestjs/common';
 import { NextFunction, Request, Response } from 'express';
 import { SupabaseAuthService } from './supabase-auth.service';
@@ -311,7 +312,7 @@ function sessionMayHaveSignedInWithPassword(token: string): boolean {
   let payload: { amr?: unknown } | null;
   try {
     payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as typeof payload;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('auth.middleware', __nfErr);
     return true;
   }
   const amr = payload?.amr;
@@ -407,7 +408,7 @@ export async function signInCutoffRefusalOfIssuedSession(
   let sub: unknown;
   try {
     sub = (JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as { sub?: unknown } | null)?.sub;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('auth.middleware', __nfErr);
     return null;
   }
   if (typeof sub !== 'string' || sub === '') return null;
@@ -451,7 +452,7 @@ function sessionAuthenticatedAt(token: string): number | null {
   let payload: { iat?: unknown; amr?: unknown; session_id?: unknown } | null;
   try {
     payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as typeof payload;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('auth.middleware', __nfErr);
     return null;
   }
   const iat = payload?.iat;

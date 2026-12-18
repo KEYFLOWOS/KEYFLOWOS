@@ -163,7 +163,7 @@ function repositioned(ordered: KanbanTask[], status: string): KanbanMove[] {
 async function accepted(write: () => BoardWrite): Promise<boolean> {
   try {
     return (await write()) !== false;
-  } catch {
+  } catch (__nfErr) { console.warn(`[task-kanban] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }

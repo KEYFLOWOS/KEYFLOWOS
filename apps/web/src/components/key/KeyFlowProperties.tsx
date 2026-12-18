@@ -296,7 +296,7 @@ function ActionNodeForm({
           onChange={(e) => {
             try {
               updateField("params", JSON.parse(e.target.value));
-            } catch {
+            } catch (__nfErr) { console.warn(`[KeyFlowProperties] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
               /* allow invalid JSON while typing */
             }
           }}
@@ -492,7 +492,7 @@ function TriggerNodeForm({
             onChange={(e) => {
               try {
                 updateField("triggerConfig", JSON.parse(e.target.value));
-              } catch {
+              } catch (__nfErr) { console.warn(`[KeyFlowProperties] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
                 /* allow invalid JSON while typing */
               }
             }}
@@ -710,7 +710,7 @@ function GenericNodeForm({
               Object.keys(parsed).forEach((k) => {
                 updateField(k, parsed[k]);
               });
-            } catch {
+            } catch (__nfErr) { console.warn(`[KeyFlowProperties] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
               /* allow invalid JSON while typing */
             }
           }}

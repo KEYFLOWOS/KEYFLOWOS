@@ -9,6 +9,8 @@
  * record's default for OQ-RND-I-01). The inbound conversation (ConversationalAIService) and the phone receptionist
  * (PhoneVoiceService) build their tool mentions, instructions and replies from these.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { KeyToolSight } from './key-tool-sight';
 import { MEMBERLESS_KEY_TOOL_NAMES } from './memberless-key-tools';
@@ -44,7 +46,7 @@ export async function readBusinessContactRoute(
       select: { phone: true, email: true, website: true },
     });
     return { phone: row?.phone ?? null, email: row?.email ?? null, website: row?.website ?? null };
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[memberless-handoff] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return {};
   }
 }

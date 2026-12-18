@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -660,7 +662,7 @@ ${finActionLines}`;
           outstandingReceivables: outstanding,
           cashPosition: Math.round(cashPosition * 100) / 100,
         };
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[financial-copilot.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         return {
           summary: result.content,
           lastWeekRevenue: rev,

@@ -1,4 +1,5 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Global, Module, forwardRef } from '@nestjs/common';
+import { AI_USAGE_PORT } from '../../core/ports/ai-usage.port';
 import { AiController } from './ai.controller';
 import { AiSettingsController } from './ai-settings.controller';
 import { AiSettingsService } from './ai-settings.service';
@@ -98,6 +99,7 @@ import { KeyAgentConfigService } from './key-agent-config.service';
 import { AiApprovalsController } from './ai-approvals.controller';
 import { AiApprovalsService } from './ai-approvals.service';
 
+@Global()
 @Module({
   imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, forwardRef(() => FinanceModule), CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), forwardRef(() => ExpensesModule), forwardRef(() => ContractsModule), HelpdeskModule, forwardRef(() => KeyInboxModule), forwardRef(() => CommunicationsModule), forwardRef(() => CommerceModule), forwardRef(() => WhatsAppModule), McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
   controllers: [AiController, AiSettingsController, OutputTemplateController, AiFlowController, GraphActionsController, AiUsageAdminController, AiIntelligenceController, BlueprintOnboardingController, AiApprovalsController, AgentController, CodeExecutorController],
@@ -108,6 +110,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     LangfuseService,
     AiAdvisorService,
     AiUsageService,
+    { provide: AI_USAGE_PORT, useExisting: AiUsageService },
     AiUsageAlertSchedulerService,
     OutputTemplateService,
     FlowOrchestratorService,
@@ -173,6 +176,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     LLMCostService,
     AiAdvisorService,
     AiUsageService,
+    AI_USAGE_PORT,
     AiUsageAlertSchedulerService,
     OutputTemplateService,
     FlowOrchestratorService,

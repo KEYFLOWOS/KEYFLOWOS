@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { parse } from 'csv-parse/sync';
 import { Prisma } from '@prisma/client';
@@ -125,7 +127,7 @@ export function parseBankAmount(raw: string): Prisma.Decimal | null {
   try {
     const n = new D(s);
     return sign === -1 ? n.negated() : n;
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[bank-import.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return null;
   }
 }

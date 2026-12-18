@@ -60,7 +60,7 @@ export default function MessagesPage() {
     try {
       const res = await fetchMessageThreads(businessId);
       if (res.data) setThreads(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { PrismaService } from '../../../core/prisma/prisma.service';
@@ -154,7 +156,7 @@ export class ContactAuditService {
       return a.every((v, i) => this.eq(v, b[i]));
     }
     if (typeof a === 'object' && typeof b === 'object' && a && b) {
-      try { return JSON.stringify(a) === JSON.stringify(b); } catch { return false; }
+      try { return JSON.stringify(a) === JSON.stringify(b); } catch (__nfErr) { __kfNfLogger.warn(`[contact-audit.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`); return false; }
     }
     return false;
   }

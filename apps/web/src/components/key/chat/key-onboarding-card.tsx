@@ -921,7 +921,7 @@ function CompletionGateCard({
         }
         setError(null);
         if (data) setState(data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[key-onboarding-card] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (reqSeqRef.current === seq) setError("Could not load onboarding state.");
       }
     })();

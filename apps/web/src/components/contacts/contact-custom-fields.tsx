@@ -215,7 +215,7 @@ function renderReadOnlyValue(def: CustomFieldDefinition, value: unknown): React.
   if (def.type === "DATE" && typeof value === "string") {
     try {
       return new Date(value).toLocaleDateString();
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-custom-fields] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return String(value);
     }
   }

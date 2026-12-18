@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   ChannelAdapter,
   PublishPayload,
@@ -182,7 +184,7 @@ export class WhatsAppAdapter implements ChannelAdapter {
         displayPhoneNumber: p.display_phone_number ?? '',
         verifiedName: p.verified_name ?? '',
       }));
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[whatsapp-adapter] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
   }

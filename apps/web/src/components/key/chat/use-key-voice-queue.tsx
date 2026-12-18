@@ -38,7 +38,7 @@ export function useKeyVoiceQueue(options?: UseKeyVoiceQueueOptions) {
       cacheMap.forEach((url) => {
         try {
           URL.revokeObjectURL(url);
-        } catch {
+        } catch (__nfErr) { console.warn(`[use-key-voice-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           // ignore
         }
       });

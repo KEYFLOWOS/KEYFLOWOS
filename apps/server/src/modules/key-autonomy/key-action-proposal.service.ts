@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import {
   BadRequestException,
   ConflictException,
@@ -245,7 +246,7 @@ async function resolveProposalReaderAccess(
     let platformRole: string | undefined;
     try {
       platformRole = (await prisma.client.user?.findUnique({ where: { id: reader.id }, select: { role: true } }))?.role;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-action-proposal.service', __nfErr);
       platformRole = undefined;
     }
     if (platformRole === 'SUPER_ADMIN') {
@@ -436,7 +437,7 @@ async function executionResultsReferenceFinanceGenome(
         select: { id: true, domain: true, title: true, diagnosis: true },
       })) ?? []) as Array<{ id: string } & GenomeRowFields>;
       recMap = new Map(recs.map((r) => [r.id, r]));
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-action-proposal.service', __nfErr);
       recMap = null;
     }
   }
@@ -458,7 +459,7 @@ async function executionResultsReferenceFinanceGenome(
         },
       })) ?? []) as Array<{ id: string } & GenomeRowFields>;
       sigMap = new Map(sigs.map((s) => [s.id, s]));
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-action-proposal.service', __nfErr);
       sigMap = null;
     }
   }
@@ -579,7 +580,7 @@ export class KeyActionProposalService {
             },
           });
           recFinancial = !rec || isFinanceRecommendation(rec as GenomeRowFields);
-        } catch {
+        } catch (__nfErr) { logNonFatalError('key-action-proposal.service', __nfErr);
           recFinancial = true;
         }
       }

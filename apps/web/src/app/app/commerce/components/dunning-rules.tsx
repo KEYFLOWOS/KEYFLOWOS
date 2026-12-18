@@ -29,7 +29,7 @@ export function DunningRulesPanel({ businessId }: DunningRulesPanelProps) {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem(`kf_dunning_rules_${businessId}`);
       if (saved) {
-        try { return JSON.parse(saved); } catch { /* use defaults */ }
+        try { return JSON.parse(saved); } catch (__nfErr) { console.warn(`[dunning-rules] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* use defaults */ }
       }
     }
     return DEFAULT_RULES;

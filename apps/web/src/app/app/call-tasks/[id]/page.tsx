@@ -105,7 +105,7 @@ export default function CallTaskDetailPage() {
       setDuration("");
       setNotes("");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to log call");
     } finally {
       setActionLoading(null);
@@ -120,7 +120,7 @@ export default function CallTaskDetailPage() {
       await deleteCallTask(businessId, id);
       toast.success("Call task deleted");
       router.push("/app/call-tasks");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete");
       setActionLoading(null);
     }

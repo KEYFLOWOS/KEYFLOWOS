@@ -171,7 +171,7 @@ export function useModuleAi(config: ModuleAiConfig) {
       await configRef.current.executeAction(suggestion.actionKey, contextRef.current);
       dismissSuggestion(suggestion.id);
       notifyGlobalQueue("suggestion-executed", { actionKey: suggestion.actionKey, title: suggestion.title });
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-module-ai] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to execute action");
     }
   }, [dismissSuggestion, notifyGlobalQueue, openGlobalCopilot]);

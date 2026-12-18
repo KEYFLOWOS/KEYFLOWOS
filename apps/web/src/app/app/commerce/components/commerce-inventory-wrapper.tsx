@@ -107,7 +107,7 @@ export function CommerceInventoryWrapper({ businessId }: { businessId: string })
       }
       setModal(null);
       await load();
-    } catch {}
+    } catch (__nfErr) { console.warn(`[commerce-inventory-wrapper] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSaving(false);
   };
 
@@ -118,7 +118,7 @@ export function CommerceInventoryWrapper({ businessId }: { businessId: string })
       const res = await apiDelete(`${basePath}/warehouses/${id}`);
       if (res.error) setDeleteError(res.error);
       else await load();
-    } catch {}
+    } catch (__nfErr) { console.warn(`[commerce-inventory-wrapper] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setConfirmDelete(null);
   };
 

@@ -52,7 +52,7 @@ export function UpsellConfigPanel({ businessId, productId }: Props) {
         upsellIds: selectedIds,
       });
       toast.success("Upsells saved");
-    } catch {
+    } catch (__nfErr) { console.warn(`[upsell-config-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save upsells");
     } finally {
       setSaving(false);

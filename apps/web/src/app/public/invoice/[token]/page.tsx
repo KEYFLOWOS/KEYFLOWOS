@@ -48,7 +48,7 @@ function formatCurrency(amount: number, currency: string) {
     return new Intl.NumberFormat("en-TT", { style: "currency", currency, currencyDisplay: "code" })
       .format(amount)
       .replace(/\u00a0/g, " ");
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${amount.toFixed(2)}`;
   }
 }
@@ -80,7 +80,7 @@ function formatDate(value?: string | null) {
   if (!value) return "—";
   try {
     return new Date(value).toLocaleDateString("en-TT", { dateStyle: "medium" });
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return value;
   }
 }
@@ -112,7 +112,7 @@ export default function PublicInvoicePage() {
         return;
       }
       setReceipt({ loading: false, data: (await res.json()) as PublicReceipt, error: null });
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setReceipt({ loading: false, data: null, error: "We couldn't load the receipt. Please try again." });
     }
   }

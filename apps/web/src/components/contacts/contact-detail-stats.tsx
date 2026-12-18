@@ -80,7 +80,7 @@ export function MomentumPrimaryCTA({
       due.setDate(due.getDate() + 1);
       await onAddTask(`${topRec} — ${contactName}`, { dueDate: due.toISOString(), priority: "HIGH" });
       toast.success("Task created from momentum recommendation");
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-detail-stats] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Could not create task");
     } finally {
       setBusy(false);

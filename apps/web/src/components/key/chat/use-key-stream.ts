@@ -160,7 +160,7 @@ export function useKeyStream() {
                 callbacks.onDone(chunk.sessionId);
                 return;
               }
-            } catch {
+            } catch (__nfErr) { console.warn(`[use-key-stream] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
               // Ignore malformed SSE chunks
             }
           }

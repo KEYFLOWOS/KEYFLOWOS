@@ -34,7 +34,7 @@ export function AudienceHealthDashboard({ businessId, onCreateCampaign }: Audien
     try {
       const res = await getAudienceHealth(businessId);
       if (res.data) setData(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[audience-health-dashboard] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 

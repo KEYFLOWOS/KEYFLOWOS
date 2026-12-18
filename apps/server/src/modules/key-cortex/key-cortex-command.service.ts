@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 // ============================================================================
 // KEY CORTEX COMMAND SERVICE
 // Natural Language → Structured KeyFlowOS Commands
@@ -766,7 +767,7 @@ Expected output: [
     // Strategy 1: Direct parse
     try {
       return JSON.parse(raw) as T;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-command.service', __nfErr);
       /* continue */
     }
 
@@ -778,7 +779,7 @@ Expected output: [
         .replace(/^\s*\[\s*\n?\s*"\s*json\s*"\s*\n?\s*/gi, '[')
         .trim();
       return JSON.parse(cleaned) as T;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-command.service', __nfErr);
       /* continue */
     }
 
@@ -788,7 +789,7 @@ Expected output: [
       if (match) {
         return JSON.parse(match[0]) as T;
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-command.service', __nfErr);
       /* continue */
     }
 
@@ -800,7 +801,7 @@ Expected output: [
         const obj = JSON.parse(match[0]);
         return [obj] as unknown as T;
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-command.service', __nfErr);
       /* continue */
     }
 
@@ -845,7 +846,7 @@ Expected output: [
       if (!cap) return true; // unknown = safe default
       const act = cap.actions.find((a) => a.name === action);
       return act?.requiresApproval ?? true;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-command.service', __nfErr);
       return true; // safe default
     }
   }

@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../observability/non-fatal-error';
 import { BadRequestException, HttpException, ServiceUnavailableException } from '@nestjs/common';
 
 /**
@@ -80,7 +81,7 @@ function googleErrorOf(bodyText: string | null): Record<string, unknown> | null 
   let parsed: unknown;
   try {
     parsed = JSON.parse(bodyText);
-  } catch {
+  } catch (__nfErr) { logNonFatalError('provider-failure', __nfErr);
     return null;
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
@@ -153,7 +154,7 @@ export async function readProviderFailureBody(res: { text?: () => Promise<string
   if (!res || typeof res.text !== 'function') return null;
   try {
     return await res.text();
-  } catch {
+  } catch (__nfErr) { logNonFatalError('provider-failure', __nfErr);
     return null;
   }
 }

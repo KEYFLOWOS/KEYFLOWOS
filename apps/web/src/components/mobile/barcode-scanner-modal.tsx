@@ -94,14 +94,14 @@ export function BarcodeScannerModal({
               onClose();
               return;
             }
-          } catch {
+          } catch (__nfErr) { console.warn(`[barcode-scanner-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
             // Frame not ready yet
           }
           rafId = window.requestAnimationFrame(() => void loop());
         };
 
         rafId = window.requestAnimationFrame(() => void loop());
-      } catch {
+      } catch (__nfErr) { console.warn(`[barcode-scanner-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) {
           setCameraError("Camera permission declined — enter or scan SKU below.");
         }
@@ -132,7 +132,7 @@ export function BarcodeScannerModal({
         advanced: [{ torch: next } as MediaTrackConstraintSet],
       });
       setTorchOn(next);
-    } catch {
+    } catch (__nfErr) { console.warn(`[barcode-scanner-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setTorchSupported(false);
     }
   };

@@ -46,7 +46,7 @@ export function SubscriptionConfigPanel({ businessId, productId }: Props) {
     try {
       await apiPatch(`/conversion/businesses/${businessId}/products/${productId}/subscription-config`, config);
       toast.success("Subscription settings saved");
-    } catch {
+    } catch (__nfErr) { console.warn(`[subscription-config-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save");
     } finally {
       setSaving(false);

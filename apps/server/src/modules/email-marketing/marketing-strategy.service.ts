@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from '../ai/ai-usage.service';
@@ -503,7 +505,7 @@ Respond in valid JSON:
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[marketing-strategy.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return {
         executiveSummary: result.content,
         shortTermPlan: { timeframe: '0-3 months', actions: [] },

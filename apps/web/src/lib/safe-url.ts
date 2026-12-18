@@ -19,7 +19,7 @@ export function safeExternalHref(raw: string | null | undefined): string | null 
     const parsed = new URL(trimmed);
     if (!SAFE_EXTERNAL_PROTOCOLS.has(parsed.protocol)) return null;
     return parsed.toString();
-  } catch {
+  } catch (__nfErr) { console.warn(`[safe-url] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -57,7 +57,7 @@ export function safeRedirectUrl(
       if (!origin || parsed.origin !== origin) return null;
     }
     return parsed.toString();
-  } catch {
+  } catch (__nfErr) { console.warn(`[safe-url] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }

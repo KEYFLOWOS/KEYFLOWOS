@@ -73,7 +73,7 @@ export function NotesTabPanel({ contact, notes, onAddNote, onAddTask, onDeleteNo
       await onUpdateNote(editingNoteId, { body: editNoteBody.trim(), source: editNoteCategory });
       cancelEditNote();
       toast.success("Note updated");
-    } catch {
+    } catch (__nfErr) { console.warn(`[notes-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update note");
     } finally {
       setEditNoteLoading(false);
@@ -88,7 +88,7 @@ export function NotesTabPanel({ contact, notes, onAddNote, onAddTask, onDeleteNo
       setNewNote("");
       setNoteCategory("general");
       setComposerOpen(false);
-    } catch {
+    } catch (__nfErr) { console.warn(`[notes-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save note");
     } finally {
       setNoteLoading(false);
@@ -127,7 +127,7 @@ export function NotesTabPanel({ contact, notes, onAddNote, onAddTask, onDeleteNo
       await onAddTask(`Note: ${title}`, { priority: "NORMAL" });
       setTaskCreatedId(noteId);
       setTimeout(() => setTaskCreatedId(null), 2000);
-    } catch {
+    } catch (__nfErr) { console.warn(`[notes-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create task from note");
     }
   };
@@ -385,7 +385,7 @@ export function NotesTabPanel({ contact, notes, onAddNote, onAddTask, onDeleteNo
                       />
                       <div className="flex-1" />
                       {onDeleteNote && (
-                        <button onClick={async () => { try { await onDeleteNote(note.id); } catch { toast.error("Failed to delete note"); } }} className="p-1.5 rounded-md hover:bg-red-500/20 transition-colors" title="Delete note">
+                        <button onClick={async () => { try { await onDeleteNote(note.id); } catch (__nfErr) { console.warn(`[notes-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to delete note"); } }} className="p-1.5 rounded-md hover:bg-red-500/20 transition-colors" title="Delete note">
                           <Trash2 className="w-3.5 h-3.5 text-red-400" />
                         </button>
                       )}

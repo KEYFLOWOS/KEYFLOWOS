@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
@@ -245,7 +247,7 @@ export class AiExecutionLogService {
         return { _truncated: true, _size: str.length, _preview: str.slice(0, 500) };
       }
       return payload;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[ai-execution-log.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return { _error: 'Could not serialize payload' };
     }
   }

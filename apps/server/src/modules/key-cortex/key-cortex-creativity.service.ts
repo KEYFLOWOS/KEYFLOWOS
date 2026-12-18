@@ -341,7 +341,7 @@ Return JSON:
             sessionId,
           ),
         );
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Fallback: generate ideas using techniques
       ideas = await this.fallbackStrategyGeneration(businessId, goal, businessContext as unknown as Record<string, unknown>);
     }
@@ -510,7 +510,7 @@ Return JSON:
     // Update database
     try {
       // model absent from schema.prisma; call short-circuited to undefined and never ran
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Table may not exist
     }
 
@@ -602,7 +602,7 @@ explanations this signal suggests. Ground every idea in the business's own data.
           if (parsed.description) {
             out.push({ description: parsed.description, confidence: row.confidence });
           }
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           // one malformed row must not lose the rest
         }
       }
@@ -720,7 +720,7 @@ Return JSON:
       return parsed.map((p) =>
         this.enrichIdea({ ...p, technique: 'combination', tags: ['combination', 'creative'] }, businessId),
       );
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return this.fallbackCombinationIdeas(businessId, prompt, businessElements);
     }
   }
@@ -786,7 +786,7 @@ Return JSON:
       }>;
 
       return parsed.map((p) => this.enrichIdea({ ...p, technique: 'inversion', tags: ['inversion', 'opposite'] }, businessId));
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return this.fallbackInversionIdeas(businessId, prompt, currentApproach as string);
     }
   }
@@ -857,7 +857,7 @@ Return JSON:
         }>;
 
         ideas.push(...parsed.map((p) => this.enrichIdea({ ...p, technique: 'analogy', tags: ['analogy', company.name] }, businessId)));
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         ideas.push(
           ...this.fallbackAnalogyIdea(businessId, company.name, company.principles),
         );
@@ -929,7 +929,7 @@ Return JSON:
       }>;
 
       return parsed.map((p) => this.enrichIdea({ ...p, technique: 'constraint_removal', tags: ['unconstrained', 'blue-sky'] }, businessId));
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return this.fallbackConstraintRemovalIdeas(businessId, prompt, count);
     }
   }
@@ -1005,7 +1005,7 @@ Return JSON:
         }>;
 
         ideas.push(...parsed.map((p) => this.enrichIdea({ ...p, technique: 'extreme_users', tags: ['extreme-user', userType.name] }, businessId)));
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         ideas.push(this.fallbackExtremeUserIdea(businessId, userType.name, userType.description));
       }
     }
@@ -1082,7 +1082,7 @@ Return JSON:
         }>;
 
         ideas.push(...parsed.map((p) => this.enrichIdea({ ...p, technique: 'trend_riding', tags: ['trend', trend.name] }, businessId)));
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         ideas.push(this.fallbackTrendIdea(businessId, trend));
       }
     }
@@ -1156,7 +1156,7 @@ Return JSON:
       }>;
 
       return parsed.map((p) => this.enrichIdea({ ...p, technique: 'problem_first', tags: ['problem-first', 'customer-pain'] }, businessId));
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return this.fallbackProblemFirstIdeas(businessId, prompt, count);
     }
   }
@@ -1270,7 +1270,7 @@ Return JSON:
           ),
       };
       return Object.entries(visible).map(([k, v]) => `${k}: ${JSON.stringify(v).slice(0, 200)}`);
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return [];
     }
   }

@@ -126,7 +126,7 @@ export default function ApprovalDetailPage() {
       await approveRequest(businessId, id);
       toast.success("Approval request approved");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to approve");
     } finally {
       setActionLoading(null);
@@ -140,7 +140,7 @@ export default function ApprovalDetailPage() {
       await rejectRequest(businessId, id);
       toast.success("Approval request rejected");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to reject");
     } finally {
       setActionLoading(null);
@@ -155,7 +155,7 @@ export default function ApprovalDetailPage() {
       await cancelApprovalRequest(businessId, id);
       toast.success("Approval request cancelled");
       router.push("/app/approvals");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to cancel");
     } finally {
       setActionLoading(null);
