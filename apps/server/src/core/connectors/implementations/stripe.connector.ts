@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -448,7 +450,7 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
     });
     const text = await res.text();
     let parsed: unknown;
-    try { parsed = text ? JSON.parse(text) : null; } catch { parsed = null; }
+    try { parsed = text ? JSON.parse(text) : null; } catch (__nfErr) { __kfNfLogger.warn(`[stripe.connector] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`); parsed = null; }
     if (!res.ok) {
       const msg = (parsed as { error?: { message?: string } } | null)?.error?.message || text || `HTTP ${res.status}`;
       throw new StripeApiError(`Stripe API error: ${msg}`, res.status);

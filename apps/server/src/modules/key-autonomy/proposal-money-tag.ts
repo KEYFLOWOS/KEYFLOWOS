@@ -27,6 +27,8 @@
  *      monotonic caller hints (`carriesMoney: true` is never downgraded to
  *      `false`).
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { getToolByName, type ToolParamSchema } from '../ai/flow-tool-registry';
 import {
   KEY_ORGAN_TOOLS_UNMAPPED,
@@ -700,7 +702,7 @@ export function structuredPayloadCarriesMoney(value: unknown): boolean {
         let serialized: unknown;
         try {
           serialized = (node as { toJSON: () => unknown }).toJSON();
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[proposal-money-tag] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           return true; // throwing toJSON -> fail closed
         }
         if (serialized !== node) {
@@ -777,7 +779,7 @@ export function structuredPayloadCarriesMoney(value: unknown): boolean {
         if (walk(val, depth + 1)) return true;
       }
       return false;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[proposal-money-tag] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return true; // unreadable -> fail closed
     } finally {
       stack.delete(node);

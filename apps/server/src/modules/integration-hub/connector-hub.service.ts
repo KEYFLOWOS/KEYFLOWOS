@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { isIP } from 'node:net';
 import {
   BadRequestException,
@@ -483,7 +485,7 @@ function parseScopes(raw: unknown): Set<string> {
           }
           return scopes;
         }
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[connector-hub.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         // Fall through to delimiter parsing
       }
     }
@@ -1314,7 +1316,7 @@ export class ConnectorHubService {
         let parsed: URL | null = null;
         try {
           parsed = new URL(input.sourceRef);
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[connector-hub.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           violations.push({
             code: 'INVALID_SOURCE_URL',
             field: 'sourceRef',

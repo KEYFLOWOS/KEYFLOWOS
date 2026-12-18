@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -73,7 +75,7 @@ export class IntakeService {
           urgency: input.urgency || 'normal',
         },
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[intake.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       /* intentionally empty */
     }
 
@@ -129,7 +131,7 @@ export class IntakeService {
           },
         });
       }
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[intake.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       // Public-flow CRM hook is best-effort; intake submission must still succeed.
     }
 
