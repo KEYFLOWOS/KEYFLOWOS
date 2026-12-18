@@ -13,6 +13,11 @@
  */
 
 import { z } from 'zod';
+import {
+  resolveProcessRole,
+  shouldRunSchedulers,
+  validateProcessRoleEnv,
+} from './process-role';
 
 const optionalNonEmpty = z
   .string()
@@ -208,6 +213,7 @@ export function validateServerEnv(env: NodeJS.ProcessEnv = process.env): EnvVali
   warnings.push(...placeholder.warnings);
 
   missingRequired.push(...validateS3Group(env));
+  missingRequired.push(...validateProcessRoleEnv(env));
   warnings.push(...validateOAuthGroups(env));
 
   return {
@@ -255,7 +261,8 @@ export function envFlagOn(value: string | undefined): boolean {
  * at boot (the tenants' AI cron triggers and the temporal-flow-memory
  * compaction: not registered, and not run by this process; V1-24b review
  * SEC-V124b-1, CR-V124b-1). True when DISABLE_SCHEDULERS or
- * KF_DISABLE_SCHEDULERS is on, or NODE_ENV is 'test' (the repo convention since
+ * KF_DISABLE_SCHEDULERS is on, or KEYFLOW_PROCESS_ROLE=api (DM-02 Twelve-Factor
+ * bulkhead), or NODE_ENV is 'test' (the repo convention since
  * invoice-overdue.scheduler.ts, now in one place) unless the test opted in with
  * ENABLE_SCHEDULERS_IN_TEST. KF_DISABLE_SCHEDULERS is the older spelling
  * calendar-sync and crm-data-quality read; it is honoured here so either name
@@ -271,6 +278,7 @@ export function schedulersDisabled(): boolean {
   return (
     envFlagOn(process.env.DISABLE_SCHEDULERS) ||
     envFlagOn(process.env.KF_DISABLE_SCHEDULERS) ||
+    !shouldRunSchedulers(resolveProcessRole(process.env)) ||
     (process.env.NODE_ENV === 'test' && !schedulersOptedInForTest())
   );
 }

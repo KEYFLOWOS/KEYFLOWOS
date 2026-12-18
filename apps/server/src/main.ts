@@ -6,10 +6,24 @@ config({ path: resolve(process.cwd(), '../../.env') });
 import { NestFactory } from '@nestjs/core';
 import { configureNestApp } from './app-bootstrap';
 import { ensureValidServerEnv, assertNoDevAuthBypass } from './core/config/env';
+import { resolveProcessRole, shouldRunHttpServer } from './core/config/process-role';
 import { listenWithIpv4Fallback } from './listen-host';
 import { getReleaseVersion } from '@keyflow/shared/release-version';
 import { setTenantContextProvider } from '@keyflow/db';
 import { getCurrentBusinessId } from './core/tenant/tenant-context';
+
+function registerFatalProcessHandlers(): void {
+  // Global uncaught-exception safety net: log and exit cleanly so the
+  // process manager (Docker, systemd, PM2) can restart us.
+  process.on('uncaughtException', (err) => {
+    console.error('[FATAL] Uncaught exception:', err);
+    process.exit(1);
+  });
+  process.on('unhandledRejection', (reason) => {
+    console.error('[FATAL] Unhandled rejection:', reason);
+    process.exit(1);
+  });
+}
 
 async function bootstrap() {
   // Fail fast on missing/malformed env. Prints a single, readable list and
@@ -21,6 +35,9 @@ async function bootstrap() {
   // boot in EVERY environment so they don't silently expect dev auto-login
   // and end up with a half-authenticated session instead.
   assertNoDevAuthBypass(process.env);
+
+  // Twelve-Factor process bulkhead (DM-02): all | api | worker.
+  const processRole = resolveProcessRole(process.env);
 
   // When email verification is required, signup absolutely cannot work without
   // both the Supabase service-role key (admin createUser / generateLink) and
@@ -67,6 +84,20 @@ async function bootstrap() {
   // single afternoon, and this is the layer that would have caught all three.
   setTenantContextProvider({ getCurrentBusinessId });
 
+  const version = await getReleaseVersion();
+
+  if (!shouldRunHttpServer(processRole)) {
+    // Dedicated worker replica (KEYFLOW_PROCESS_ROLE=worker): headless Nest
+    // context without binding the public HTTP listener (Wiggins 2011; Nygard 2018).
+    const workerApp = await NestFactory.createApplicationContext(AppModule);
+    workerApp.enableShutdownHooks();
+    console.log(
+      `[boot] Worker ready (role=${processRole}, commit=${version.short}, env=${process.env.NODE_ENV || 'development'}) — HTTP listener disabled`,
+    );
+    registerFatalProcessHandlers();
+    return;
+  }
+
   const app = await NestFactory.create(AppModule, { rawBody: true });
   configureNestApp(app);
 
@@ -80,22 +111,12 @@ async function bootstrap() {
   // pins one. The selection lives in listen-host.ts so it can be unit-tested
   // without importing this module (whose scope loads .env and Nest).
   const host = await listenWithIpv4Fallback(app, port);
-  const version = await getReleaseVersion();
 
   console.log(
-    `[boot] API ready on http://localhost:${port} (host=${host}, commit=${version.short}, env=${process.env.NODE_ENV || 'development'})`,
+    `[boot] API ready on http://localhost:${port} (role=${processRole}, host=${host}, commit=${version.short}, env=${process.env.NODE_ENV || 'development'})`,
   );
   console.log(`[boot] Health: GET /healthz  Readiness: GET /readyz`);
 
-  // Global uncaught-exception safety net: log and exit cleanly so the
-  // process manager (Docker, systemd, PM2) can restart us.
-  process.on('uncaughtException', (err) => {
-    console.error('[FATAL] Uncaught exception:', err);
-    process.exit(1);
-  });
-  process.on('unhandledRejection', (reason) => {
-    console.error('[FATAL] Unhandled rejection:', reason);
-    process.exit(1);
-  });
+  registerFatalProcessHandlers();
 }
 bootstrap();
