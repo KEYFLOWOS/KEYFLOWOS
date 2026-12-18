@@ -1,0 +1,162 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A385-r1",
+  "ledgerSequence": "A385",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L329-L339",
+  "timestampUtc": "2026-12-18T05:40:13Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L337",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "11-9121.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9121.00",
+      "title": "Natural Sciences Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L337",
+      "authorBatch": "L337",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-11-9121.00-L337.json",
+        "sha256": "ecf9038ae6c22064aa7790b33c8852ccd4db7f9a794164cc13d8e25d06f05aa4",
+        "bytes": 112508,
+        "driveFileId": "1Qq6xPPSSDc9RTFU_8Q2ztNEAY55ybR5T",
+        "receiptFile": "LEAN-11-9121.00-L337-receipt.json",
+        "receiptSha256": "3638f5e5f5ade2ff3960c2d65a7645c11843abf0a52fd128d05519fbf970b8cf",
+        "receiptDriveFileId": "1V5Yxd9kq2uquahbOm2hV-06RSTC3K08F"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L337",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9121.00-L337-reviewer-sonnet-L337.json",
+        "sha256": "4469cf4b5ca7bc90fc24bb32607cf9b415cbbd4a2155ed7ab4b24cb4dc27ea32",
+        "branchPath": "reviews/LEAN/REVIEW-11-9121.00-L337-reviewer-sonnet-L337.json",
+        "driveFileId": "1yEji6V4ajVBhj8-Rc6mdOIEDWvx958Hx",
+        "receiptSha256": "8e894bde29870821272595606a3df47473ccb873a8af92854d40d17ce3408cd5",
+        "receiptDriveFileId": "1hqt9WR9sG_7TdsC38lwUnoKwattOPBK8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-11-9121.00-L337.json). Tier C (relevance.csv:43, score 30.7, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 16 rows: 0 covered, 7 partial (7209, 7208, 7204, 7206, 7211, 7215, 7217), 9 missing. PASS review on the first revision; no HOLD. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L337, batch 'L337', as found (matches the brief's author-L337). Not a supersession: 11-9121.00 was never lean-certified before (not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 16,
+          "covered": 0,
+          "partial": 7,
+          "missing": 9,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "7209",
+              "7208",
+              "7204",
+              "7206",
+              "7211",
+              "7215",
+              "7217"
+            ],
+            "missing": [
+              "7207",
+              "7205",
+              "7203",
+              "7210",
+              "7214",
+              "7212",
+              "7218",
+              "7213",
+              "7216"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier; the shared product fragments follow the certified L298 (11-9121.02), L300 (19-2041.03) and L314 (19-3022.00) dossiers, authored on the same pin 114b7eeaf0; precedentsUsed: same minor group 11-9: L298 (11-9121.02), L068c2 (11-9121.01), L036c1 (11-9041.00), L222c1 (11-9041.01), and rows of L073c5 (11-9032.00), L068c4 (11-9033.00), L073c2 (11-9131.00), L178c3 (11-9031.00) and L097c3 (11-9199.09); related: L066c2 (13-1082.00), L048c3 (13-1111.00), L224r2 (15-1221.00), L253c1 (17-2112.00); the ratings, frame, term searches and sibling patterns are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor: rows 7209 and 7215 (hire) are the nearest rows to the line; the nine certified missing siblings (e.g. L309 row 290, A359) show the corpus is not uniform on hire rows, and the dossier's reason that the invite counts as a step of hiring is thinner than its record argument (the invite is an access grant). Reviewer suggests the owner rule once on hire rows; no change required.",
+          "Minor: notes.batchStatus says 397 ledgers replayed, last A370; state replays further now. Not an error at writing time."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L337",
+        "file": "LEAN-L337-followups.json",
+        "sourceFile": "followups.json (batch folder L337; the file of record)",
+        "sha256": "b36a53315482bf75a462542939f9cb1f9dd02cffa4de54e62cf22995cf25bf83",
+        "driveFileId": "1VhMNUoG3zt0iI4DE6oo0VvtLli9IjFIe",
+        "receiptFile": "LEAN-L337-followups-receipt.json",
+        "receiptSha256": "d9800da51f57a56271bd7e220f04263f7df7dc464cf53ef5356ab1d938092131",
+        "receiptDriveFileId": "1WK3rp9PTKLroHY8dhtdJnPEJLdeKaSFA",
+        "review": {
+          "files": [
+            "REVIEW-11-9121.00-L337-reviewer-sonnet-L337.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload in the PASS review; the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L337",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "b36a53315482bf75a462542939f9cb1f9dd02cffa4de54e62cf22995cf25bf83"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: each gap is held by an existing draft or planned item named on its row (ENGAGEMENT-RECORD L002 with its L222 amendment, STAFF-FILE L004, OPERATING-BUDGET L178, BUSINESS-CORRESPONDENCE L051, DELIVERABLE-REVISION L036, RECORD-FILING L011, SOLUTION-QUOTE L026, MEETING-SCHEDULE L013, PUBLIC-BODY-SCOPE L033, STUDY-ADMIN L271 and four planned PROGRAMME-PLAN items)",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L337."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L337 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A383-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L337, batch 'L337'. Reviewer reviewer-sonnet-L337 (claude-sonnet-5-5); recorder recorder-L329-L339 (this session). No session is two of these.",
+    "Counts (from the file, by script): 11-9121.00: 16 rows: 0 covered, 7 partial (7209, 7208, 7204, 7206, 7211, 7215, 7217), 9 missing; missing ids: 7207, 7205, 7203, 7210, 7214, 7212, 7218, 7213, 7216.",
+    "Follow-ups: 0 new rows, 0 amendments: 0 new rows, 0 amendments: each gap is held by an existing draft or planned item named on its row (ENGAGEMENT-RECORD L002 with its L222 amendment, STAFF-FILE L004, OPERATING-BUDGET L178, BUSINESS-CORRESPONDENCE L051, DELIVERABLE-REVISION L036, RECORD-FILING L011, SOLUTION-QUOTE L026, MEETING-SCHEDULE L013, PUBLIC-BODY-SCOPE L033, STUDY-ADMIN L271 and four planned PROGRAMME-PLAN items)",
+    "Reviewer backlog (left in the review files; nothing edited): Minor: rows 7209 and 7215 (hire) are the nearest rows to the line; the nine certified missing siblings (e.g. L309 row 290, A359) show the corpus is not uniform on hire rows, and the dossier's reason that the invite counts as a step of hiring is thinner than its record argument (the invite is an access grant). Reviewer suggests the owner rule once on hire rows; no change required. | Minor: notes.batchStatus says 397 ledgers replayed, last A370; state replays further now. Not an error at writing time.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names. All were copied byte-exact to /home/claude/up/L337 and uploaded to Drive Claude/ (follow-up files as LEAN-L337-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L337/receipts/.",
+    "Lean total: 597 before, 598 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 597,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A384-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 598
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

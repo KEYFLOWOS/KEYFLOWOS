@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L329",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9199.01-L329.json",
+  "sha256": "21a2f4a54c9252888a07f9cdf9f440fb93bb43807fb199acf1662214fa07b011"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5deb4ad24942ddd332bd2dc9b8e387940c6772b44fc14e5cf836e39d1d5d38de"
+ },
+ "result": "HOLD",
+ "checked": "11-9199.01 Regulatory Affairs Managers only. Hashes of both files matched. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json is not applicable, it is not a dossier). O*NET by script against the pinned CSVs: 27 tasks at task_statements.csv:1078-1104 (26 Core, 1 Supplemental, Occupational Expert, 08/2024), every coreDuties id, text, type, importance and both row numbers, the 243 rating rows 9128-9370, 67 software rows 2791-2857 (33 Document management, 9 Compliance, 14 Hot, 4 In Demand), all 9 tool rows, occupation_data:55, titles 434-443, emerging_tasks:20 (revision of 18026): all correct. productGaps recounted by script: 26 rows, 0 covered, 13 partial, 13 missing, both id lists in the note equal the script sets. 59 unique certified-precedent citations (row, occupation, status, ledger) checked against /home/user/work/current4 and the ledgers: all match. Every partial tested against the rating rule and against same-group certified rows (11-9199.02, .08, .09, .10, .11, 11-9121.01, 13-1041.x, 13-2061.00, 33-1012.00); each partial rests on a written record, message or schedule a v1 page keeps, none on an unruled owner question. Product cites read on 114b7eeaf0 with git show/grep: documents.controller.ts:21 (operations write), document-taxonomy rows, status select, approver recorded, business-assets controller and service, asset registry panel, crm note and task routes, create-note 10,000 limit, Gmail send DTO, calendar create dialog and Mark done, contact task callers, schema models (Product, BusinessAsset, ContactTask, StaffMember, DocumentInstance), v1-modules.ts hidden entries (helpdesk 189, budgets 279-282, projects 512, evidence 585, goals 624, key_inbox 806-811, flow_hubs 851-853), approval-request.service.ts:15-25, approval.controller.ts:133-134, Staff preset, Trinidad checklist rules, upload allow-list, workbench lot search (two lines, as stated), WORK-LEDGER and PROGRAMME-PLAN ids. 99 sentences with only/no/none/nothing/cannot/never/not held were listed by script and about 40 were checked against code. No law, board, licence or standard is named (grep for Act, Law, Board, Bureau, Ministry, FDA, GMP, ISO, HIPAA, GDPR: none outside code identifiers); no clinical datum is proposed; ownedEvents is empty with a note, no unreal prefix; roleAccess uses operations write for the generator and settings read for the door.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "followups.json, row FU-ATLAS-PRODUCT-REGULATORY-FILE, field 'source': the list 'rows naming it: 18026 (4.74), 18037 (4.61), 18022 (4.48), 18035 (4.43), 18036 (4.36), 21087 (3.96), 18038 (3.95) and 18043 (3.78)' is incomplete. By script, nine dossier rows name the draft in productGaps followUp: those eight plus 18029 (Core, importance 4.47, 'this batch's new draft ... part (2)'). A list labelled as the rows that name it must reproduce exactly.",
+   "fix": "Add '18029 (4.47)' after 18022 in the source field (nine rows), or write 'including' before the list. The dossier itself needs no change for this."
+  },
+  {
+   "severity": "note",
+   "text": "Dossier and followups are otherwise sound. Dossier content: no wrong O*NET fact, no wrong status, no false product claim found, so the dossier would PASS; the result is HOLD only because of the follow-up list above (one repair, same reviewer re-checks).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. New row FU-ATLAS-PRODUCT-REGULATORY-FILE is new: no row of WORK-LEDGER.json on 114b7eeaf0 (in_flight, follow_ups, owner_queue; only OQ-MD-08 matches 'recall') and no row in any of the 436 followups*.json files under lean-L*/ and drive/LEAN-L*-followups.json holds product registrations, agency submissions or label review (nearest: L084 FU-ATLAS-COMPLIANCE-OBLIGATIONS part (1), a business-level obligations register with reminders, which the row's note correctly separates; PROOF-APPROVAL L027 is client artwork proof, not regulatory review). It names no law, authority or standard; the three proposed event names have no line in apps or packages .ts files (searched, 0 hits). Amendment of FU-ATLAS-COMPLAINT-LOG: base draft exists in lean-L004/followups.json (the only L004 followups file, latest); L018, L055 and L104 amendments exist as listed; the amendment is additive and names no law. Referenced drafts all exist in the named files: FU-ATLAS-RECORD-FILING (L011 r2), FU-ATLAS-COMPLIANCE-OBLIGATIONS (L084 r2), FU-ATLAS-OPERATING-BUDGET (drive L178), FU-ATLAS-STAFF-FILE (L004), FU-ATLAS-SUSTAINABILITY-INDICATORS (drive L185), FU-ATLAS-LEGAL-PRACTICE-SCOPE (L037 r2), FU-ATLAS-INCIDENT (L003); planned MD-INV-BATCH-EXPIRY-SERVER, MD-INV-RECALL-SERVER, MD-INV-BATCH-WEB, MD-COMP-REGISTER-TYPES and S3-E6-INCIDENT-CAPA-SERVER exist in PROGRAMME-PLAN-001.json at the cited lines.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 18038, records[3], approvals[1], scopeStatement and follow-up part (3) say material made outside KEYFLOW has no record to review or approve. The document page has 'Open from Drive' (documents/[instanceId]/page.tsx:1075-1084, import-from-drive at :751, enabled when Drive is connected), which loads a Drive file's text into a document that can then be set In Review and Approved. Whether Drive is connectable in v1 is unclear (v1-modules.ts:505 says Key Connect shows Gmail only), and a label or leaflet is rarely a Google Doc, so the status and the missing rating stand.",
+   "fix": "Optional: say 'except a Google Drive file opened into a document where Drive is connected'."
+  },
+  {
+   "severity": "note",
+   "text": "Cite slip: the Gmail send DTO is cited as commerce-actions.dto.ts:116-124, but htmlBody is at lines 126-127 (class at 117-128). The claim (to, subject, body, no attachment) is true.",
+   "fix": "Cite 117-128."
+  },
+  {
+   "severity": "note",
+   "text": "Weakest partials, kept because certified precedents rate the same wording partial: 18027 (budget half only; allocation and priorities are missing, as 11-9199.09 row 15818 was rated), 18040 (generated plan documents), 19529 (relationship record), 18031 (audit preparation and the audit date as a calendar event; recall not held). No change required.",
+   "fix": "none"
+  }
+ ]
+}

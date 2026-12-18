@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L329",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9199.01-L329r2.json",
+  "sha256": "e43df5dc93ddb2639a506aafd6cbf9dc2a9121ffea834de976de9d55d9d25926"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b54d18f9e081d6396a7056f8472e107ea81ca786212318679a6c0f87f688aef7"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9199.01-L329-reviewer-sonnet-L329.json",
+  "sha256": "9154bb58abb634083d976c94d0f6579ecdd1c04176659cf43bac9acb1e5654fa",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 against r1 for 11-9199.01. Both hashes matched; lean_check LEAN_OK and lane_check LANE_OK on the r2 dossier. Full field diff by script: dossier changes are only the DTO cite 116-124 -> 117-128 (rows 18022, 18029, 18035, 18024, 18025, 19529; verified at commerce-actions.dto.ts:117-128 on 114b7eeaf0), the Open from Drive exception in row 18038, records[3], approvals[1] and a scopeStatement pointer (page.tsx:751, 1075-1084 re-read, accurate and hedged), follow-up file names, batch and revision block; no status, count or O*NET field changed (13 partial, 13 missing unchanged). followups-r2.json: source now lists nine rows incl. 18029 (4.47), matching the script set; title cite and Drive exception added; amendment points to the r2 dossier; base draft unchanged and existing. Every revision.changes line matches an actual diff.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (incomplete 'rows naming it' list) is repaired; the cite slip and Drive exception are fixed. No new issue.",
+   "fix": "none"
+  }
+ ]
+}

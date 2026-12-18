@@ -1,0 +1,166 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A387-r1",
+  "ledgerSequence": "A387",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L329-L339",
+  "timestampUtc": "2026-12-18T05:40:13Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L339",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-7121.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-7121.00",
+      "title": "Tank Car, Truck, and Ship Loaders",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L339",
+      "authorBatch": "L339",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-7121.00-L339.json",
+        "sha256": "b71c513781fabfc2427d75b9d740d7401ccfd44472c0c9164d89f50c527d1a8c",
+        "bytes": 111327,
+        "driveFileId": "13Fr13_XHDJXZTfe4WhsxuGOI4fHpamcH",
+        "receiptFile": "LEAN-53-7121.00-L339-receipt.json",
+        "receiptSha256": "9d8c2e877e0f15317409bcf9d0bee7476976d39e89cf490a0d92ed8a21e4f229",
+        "receiptDriveFileId": "1anL3iB10ylN1Bdj8UnK1bfMXN8vziH92"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L339",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-7121.00-L339-reviewer-sonnet-L339.json",
+        "sha256": "7bbd44298a3cb62f30edbf3973b66d2761ad26abacace36cdd136b3e5236e4df",
+        "branchPath": "reviews/LEAN/REVIEW-53-7121.00-L339-reviewer-sonnet-L339.json",
+        "driveFileId": "1qJQPsq2EIolXIL6UNHoKvid7Xf2170nJ",
+        "receiptSha256": "c25d4fec3a212cd810583f58939ad1a41d00391a3b46dc77bce3c2c7095c00d4",
+        "receiptDriveFileId": "1lLxqg6qVJNwMI5gy9DWbE2AyqsYUcbao",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-53-7121.00-L339.json). Tier C (relevance.csv:997, score 30.6, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 19 rows: 0 covered, 2 partial (12796, 12810), 17 missing. PASS review on the first revision; no HOLD. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L339, batch 'L339', as found (matches the brief's author-L339). Not a supersession: 53-7121.00 was never lean-certified before (not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 19,
+          "covered": 0,
+          "partial": 2,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "12796",
+              "12810"
+            ],
+            "missing": [
+              "12800",
+              "12792",
+              "12809",
+              "12797",
+              "12793",
+              "12795",
+              "12794",
+              "12798",
+              "12799",
+              "12808",
+              "12802",
+              "12801",
+              "12806",
+              "12807",
+              "12804",
+              "12803",
+              "12805"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier; generator scripts and shared product fragments carried over from the builder of the L328 dossier (47-2171.00, read as a builder and not cited as a precedent); frame and ratings follow certified 53-7021.00 (L218c1), 53-7061.00 (L237c1), 53-5031.00 (L233c1), 43-5111.00 (L137c2), 53-1043.00 (L096c3), 53-1042.00 (L186c3), 53-3032.00 (L214c1), 53-6031.00 (L060c1), 53-6032.00 (L290), 43-5041.00 (L055c1); precedent statuses read by script from the 590 certified payloads matched by sha256; the ratings, term searches, sibling patterns and follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor, optional: the loader and vehicle fields (points (1) and (5)) of the FU-ATLAS-ORDER-DELIVERY amendment sit close to L096's, and the readings (point (2)) close to L055's; the text names both and says it is additive.",
+          "Minor, optional: row 12796's long product sentence is ungrammatical (second 'can' for 'which can'); facts correct.",
+          "Info: 12808 (copy and attach load specifications) is rated missing as a physical labelling act in line with L195c3 row 8206; a reviewer could argue partial on the copying, but the certified precedent rates it missing."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L339",
+        "file": "LEAN-L339-followups.json",
+        "sourceFile": "followups.json (batch folder L339; the file of record)",
+        "sha256": "d3b4e06e4b5960231331ca019029b769e06e1e26bf4728df30bf0703d3b3c349",
+        "driveFileId": "1KQZZNuXf5OGGe6PlYgdhwav6Qq8ARfG8",
+        "receiptFile": "LEAN-L339-followups-receipt.json",
+        "receiptSha256": "2ba139c62a507d692cb363d2fff6277fc725aeb2346b9cf513706745aaeee3e1",
+        "receiptDriveFileId": "133qJfIK64vzfxmvBKB8Og_uGdtaTJ8Sw",
+        "review": {
+          "files": [
+            "REVIEW-53-7121.00-L339-reviewer-sonnet-L339.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload in the PASS review; the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L339",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "d3b4e06e4b5960231331ca019029b769e06e1e26bf4728df30bf0703d3b3c349"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: AMENDS FU-ATLAS-ORDER-DELIVERY (base L006, lean-L006/followups.json, with its L096 and L214 amendments): a loading ticket per load for bulk liquid or solid loaded into a customer's vehicle (vehicle and compartment check, source tank, readings before and after, corrected quantity, sample result, seal per outlet, times, loader, specification printed); field list marked trade practice (UNVERIFIED); nine other drafts are referenced, not redrafted",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L339."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L339 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A383-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L339, batch 'L339'. Reviewer reviewer-sonnet-L339 (claude-sonnet-5-5); recorder recorder-L329-L339 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-7121.00: 19 rows: 0 covered, 2 partial (12796, 12810), 17 missing; missing ids: 12800, 12792, 12809, 12797, 12793, 12795, 12794, 12798, 12799, 12808, 12802, 12801, 12806, 12807, 12804, 12803, 12805.",
+    "Follow-ups: 0 new rows, 1 amendment (FU-ATLAS-ORDER-DELIVERY): 0 new rows, 1 amendment: AMENDS FU-ATLAS-ORDER-DELIVERY (base L006, lean-L006/followups.json, with its L096 and L214 amendments): a loading ticket per load for bulk liquid or solid loaded into a customer's vehicle (vehicle and compartment check, source tank, readings before and after, corrected quantity, sample result, seal per outlet, times, loader, specification printed); field list marked trade practice (UNVERIFIED); nine other drafts are referenced, not redrafted",
+    "Reviewer backlog (left in the review files; nothing edited): Minor, optional: the loader and vehicle fields (points (1) and (5)) of the FU-ATLAS-ORDER-DELIVERY amendment sit close to L096's, and the readings (point (2)) close to L055's; the text names both and says it is additive. | Minor, optional: row 12796's long product sentence is ungrammatical (second 'can' for 'which can'); facts correct. | Info: 12808 (copy and attach load specifications) is rated missing as a physical labelling act in line with L195c3 row 8206; a reviewer could argue partial on the copying, but the certified precedent rates it missing.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names. All were copied byte-exact to /home/claude/up/L339 and uploaded to Drive Claude/ (follow-up files as LEAN-L339-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L339/receipts/.",
+    "Lean total: 599 before, 600 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 599,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A386-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 600
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

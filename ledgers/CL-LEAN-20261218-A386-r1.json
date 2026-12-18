@@ -1,0 +1,168 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A386-r1",
+  "ledgerSequence": "A386",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L329-L339",
+  "timestampUtc": "2026-12-18T05:40:13Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L338",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "13-1199.04"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1199.04",
+      "title": "Business Continuity Planners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L338",
+      "authorBatch": "L338",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-13-1199.04-L338.json",
+        "sha256": "ec5b5c8061b340ad25b7514e2aa844b3a30c6a8cc9702791bcced8be45eed033",
+        "bytes": 91656,
+        "driveFileId": "1CrOI5TQADhmz4RqX6JmDvsgUaPhZ_VlM",
+        "receiptFile": "LEAN-13-1199.04-L338-receipt.json",
+        "receiptSha256": "dd435f1759a90474c7d2fd07f3c8055c4ad2de7226af34e44cb9f164a6811998",
+        "receiptDriveFileId": "12FMUFyO5vkyD3khV7Qqrd9k49z4swD2N"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L338",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1199.04-L338-reviewer-sonnet-L338.json",
+        "sha256": "3b62ea5c240370695c203446337fb80a6dce84a280ecfacdb068ccc47174d2c1",
+        "branchPath": "reviews/LEAN/REVIEW-13-1199.04-L338-reviewer-sonnet-L338.json",
+        "driveFileId": "1ePZ1O9_FLUwES14AYKxas8nw6nd1LIJ-",
+        "receiptSha256": "447069a51bd3d470b5e609eb6f1d104fc3b35779229690f19121c9335624f3ce",
+        "receiptDriveFileId": "1jNk35LVvjWtObySetcXXF5Rik4ICL-vx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-13-1199.04-L338.json). Tier C (relevance.csv:90, score 30.6, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 21 rows: 0 covered, 6 partial (15951, 15948, 15947, 15954, 15953, 15959), 15 missing. PASS review on the first revision; no HOLD. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L338, batch 'L338', as found (matches the brief's author-L338). Not a supersession: 13-1199.04 was never lean-certified before (not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 21,
+          "covered": 0,
+          "partial": 6,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "15951",
+              "15948",
+              "15947",
+              "15954",
+              "15953",
+              "15959"
+            ],
+            "missing": [
+              "15965",
+              "15956",
+              "15962",
+              "15961",
+              "15957",
+              "15960",
+              "15952",
+              "15958",
+              "15964",
+              "15963",
+              "15949",
+              "15967",
+              "15955",
+              "15966",
+              "15950"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier; the document-generator, calendar, contact-note, Gmail, upload and Asset Registry fragments were taken in the words of the certified L236c2 dossier (11-9161.00, CL-LEAN-20261217-A310-r1.json) and the L335 dossier; same minor group 13-1xxx certified (29 ids); closely related: 11-9161.00 (L236c2), 13-2054.00 (L183c2), 11-3013.01 (L087c2), 11-3021.00 (L057c2), L229r2 and 15-1212.00; precedent statuses and ledgers read by script (certmap.py, stat.py, sib.py, row.py); the ratings, term searches and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor, left as backlog: row 15953 (continuity budgets) does not say how LC-D63b was applied; it is rated on the budget document and actuals pages, equal to certified L087c2 21291 and L058c3 16166. If the owner later reads budgets as internal costing, 15953 becomes missing (5 partial, 16 missing).",
+          "Minor, left as backlog: row 15948 is the weakest partial (the Asset Registry holds an item list, not a blueprint or dependencies, and only the business's own entries), rated partial only for the in-house frame as certified L057c2 973 was.",
+          "Minor, left as backlog: rows 15962, 15951 and 15948 say the Upcoming expirations list shows entries expiring within 30 days; the filter is expiresAt < now + 30 days (business-assets.service.ts:163-165), so it also lists entries already past expiry."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L338",
+        "file": "LEAN-L338-followups.json",
+        "sourceFile": "followups.json (batch folder L338; the file of record)",
+        "sha256": "048c31e9a5ceaa55cb09d88c253e755315c566bd9c59d2b15f29b6a1ba410c08",
+        "driveFileId": "199eMBiipC3xyAZpJQsTCWOF0az7QbEWf",
+        "receiptFile": "LEAN-L338-followups-receipt.json",
+        "receiptSha256": "408eb175eed18b2a192714bfb443e686ca1851c4c2995919e1704794cadab44b",
+        "receiptDriveFileId": "1CfhXIT1kOCBTaA6mlV17Gw3qhMXtc-hX",
+        "review": {
+          "files": [
+            "REVIEW-13-1199.04-L338-reviewer-sonnet-L338.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload in the PASS review; the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L338",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "048c31e9a5ceaa55cb09d88c253e755315c566bd9c59d2b15f29b6a1ba410c08"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: AMENDS FU-ATLAS-EMERGENCY-PLAN (base L236, drive/LEAN-L236-followups.json): a business impact analysis kept as data per critical function and the call tree, points (5) to (7), additive to the L236 points (1) to (4); named on dossier rows 15965, 15962, 15951, 15960, 15948 and 15959",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L338."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L338 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A383-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L338, batch 'L338'. Reviewer reviewer-sonnet-L338 (claude-sonnet-5-5); recorder recorder-L329-L339 (this session). No session is two of these.",
+    "Counts (from the file, by script): 13-1199.04: 21 rows: 0 covered, 6 partial (15951, 15948, 15947, 15954, 15953, 15959), 15 missing; missing ids: 15965, 15956, 15962, 15961, 15957, 15960, 15952, 15958, 15964, 15963, 15949, 15967, 15955, 15966, 15950.",
+    "Follow-ups: 0 new rows, 1 amendment (FU-ATLAS-EMERGENCY-PLAN): 0 new rows, 1 amendment: AMENDS FU-ATLAS-EMERGENCY-PLAN (base L236, drive/LEAN-L236-followups.json): a business impact analysis kept as data per critical function and the call tree, points (5) to (7), additive to the L236 points (1) to (4); named on dossier rows 15965, 15962, 15951, 15960, 15948 and 15959",
+    "Reviewer backlog (left in the review files; nothing edited): Minor, left as backlog: row 15953 (continuity budgets) does not say how LC-D63b was applied; it is rated on the budget document and actuals pages, equal to certified L087c2 21291 and L058c3 16166. If the owner later reads budgets as internal costing, 15953 becomes missing (5 partial, 16 missing). | Minor, left as backlog: row 15948 is the weakest partial (the Asset Registry holds an item list, not a blueprint or dependencies, and only the business's own entries), rated partial only for the in-house frame as certified L057c2 973 was. | Minor, left as backlog: rows 15962, 15951 and 15948 say the Upcoming expirations list shows entries expiring within 30 days; the filter is expiresAt < now + 30 days (business-assets.service.ts:163-165), so it also lists entries already past expiry.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names. All were copied byte-exact to /home/claude/up/L338 and uploaded to Drive Claude/ (follow-up files as LEAN-L338-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L338/receipts/.",
+    "Lean total: 598 before, 599 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 598,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A385-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 599
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

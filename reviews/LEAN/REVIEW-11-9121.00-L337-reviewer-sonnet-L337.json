@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L337",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9121.00-L337.json",
+  "sha256": "ecf9038ae6c22064aa7790b33c8852ccd4db7f9a794164cc13d8e25d06f05aa4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b36a53315482bf75a462542939f9cb1f9dd02cffa4de54e62cf22995cf25bf83"
+ },
+ "result": "PASS",
+ "checked": "Natural Sciences Managers 11-9121.00 (tier C, LC-D65 lane), on pin 114b7eeaf0. Hashes of both files matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET: 16 tasks (task_statements.csv:862-877, 14 Core, 2 Supplemental), every statement, type, importance and row pair matched by script; 144 rating rows, 28 software rows (19 hot, 3 in demand, by-element counts) and the description line matched; ranks recomputed. Term search rerun on a git archive of the pin (3,319 files; laborator 0, scientists 0, LIMS 0, grant proposals 0, research project/report/grant/budget 1, patents 3 with the three named lines). About 95 distinct cites read with git show, including identity.controller 1303-1306, bookings.controller 204-207/540-542, documents.controller:21 (operations write), team page 113-126 and 582-589 (Staff preset), nav-config 250 (every-of revenue and analytics), 339, approval-request.service 15-25/105-121, policy-engine 178-183/216-221, plans.ts 343/397 (Free 1, Flow 5), schema models StaffMember/ContactNote/Quote/QuoteItem/Booking/Expense/DocumentInstance, review-solicitation 38-44, transactional-email 506, expense budgets and Projects and KEY inbox gates in v1-modules.ts. Over 70 absolute-word sentences scanned and the ones that matter read against code (no upload filed on a contact, booking or document; calendar dialog sends no contact or staff; StaffMember has no evaluation field; none of nine approval types names a report; no attachment on the Gmail send; connect none for each role): all true. Counts: 16 rows = 0 covered, 7 partial, 9 missing, matching productGapsNote and its lists. siblingCheck patterns rerun over the 589 current certified payloads (ledgers replayed to A377): 7209 32/23/9, 7215 20/17/3, 7208 7/5/2, 7204 3/2/1, 7206 9/9/0, 7211 37/26/11, 7217 8/7/1 and the missing rows reproduce; 7213 and 7214 differ by +4 and +1 only because ledgers A373 and A374 came after the author's A370 survey. All 65 'certified Lnnn row N (occ, status, ledger)' references matched status and ledger. ownedEvents booking. and quote. have emitters (bookings.service 720/1945, commerce.service 2467/3439) and the flow bridge patterns; calendar_event. note correct. Review-request wording does not tie the email to price. No law, board, licence or regulated claim; ttNote and licensing are UNVERIFIED with nothing named. Followups: no new row and no amendment; every referenced draft exists in the file named (ENGAGEMENT-RECORD L002 + L222 amendment points 1-4, STAFF-FILE L004, OPERATING-BUDGET L178, BUSINESS-CORRESPONDENCE L051 r2, DELIVERABLE-REVISION L036 + L048 r2, RECORD-FILING L011 r2, SOLUTION-QUOTE L026, MEETING-SCHEDULE L013, PUBLIC-BODY-SCOPE L033 + L167 r2, STUDY-ADMIN L271) and the four planned items exist at the cited PROGRAMME-PLAN lines; WORK-LEDGER search terms reproduce as 0 rows each.",
+ "ratingJudgement": {
+  "7209_7215": "PASS, borderline. Hire is a judgement act, and the invite adds a member (an access grant, as the L309 row 290 text says), so the invite alone would not make it partial. The partial stands on what the pages keep of taking a person on: the StaffMember record (name, weekly hours, hourly rate, skills) and, for 7215, the generated Job Description Template and Offer Letter (written recruiting text, operations write). Supervising, evaluating and training are rated missing and not counted (LC-D64(1)), and vacancies, applicants and the decision are named as not held. This follows the larger current group: by script over the 589 certified payloads, 62 of 92 rows naming hire, hiring or recruit are partial and 30 missing (a looser pattern than the author's), and the partials include corrected or later rows L012c1 9662 (A313), L289 20096 (A338), L073c5 5224 (A310), L073c2 5263 (A296), L057c2 977 (A292), L314 7558 (A364). The nine missing siblings are named with reasons; the author's counts are right. The corpus is split, so it is a standing owner-question for hire rows, not a defect of this dossier.",
+  "7204": "PASS. Not a conferring row: it is 'develop client relationships and communicate with clients', and the row keeps the in-person explaining, presenting and discussing as missing. Partial rests on the contact record with status, tags, dated notes, the quote and the emailed message, as certified L036c1 1070 (A265, present and explain proposals, reports, findings to clients) and L082c2 21588 (A266, develop and maintain client relationships) were rated. Conferring 7203 is missing and the confer/consult rows of the corpus are missing, so the split is consistent."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "7209 and 7215 are the nearest rows to the line: the nine certified missing siblings (e.g. L309 row 290, A359) show the corpus is not uniform on hire rows. The dossier's reason that the invite counts as a step of hiring is thinner than its record argument; the invite is an access grant.",
+   "fix": "none required; if revised, lead the rationale with the StaffMember record and the generated job description text and say the invite is access only. Suggest the owner rule once on hire rows."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.batchStatus says 397 ledgers replayed, last A370; state now replays through A377. Not an error at writing time.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "No wrong or fabricated fact, no false product claim, no hidden module counted as coverage (Projects and tasks, Expense budgets and KEY inbox named as deferred and counted on no row), the document generator is tied to operations write on every role that uses it, and no clinical datum or clinical naming enters any record.",
+   "fix": "none"
+  }
+ ]
+}

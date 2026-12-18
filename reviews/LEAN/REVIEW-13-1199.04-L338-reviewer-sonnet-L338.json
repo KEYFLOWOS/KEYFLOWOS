@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L338",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1199.04-L338.json",
+  "sha256": "ec5b5c8061b340ad25b7514e2aa844b3a30c6a8cc9702791bcced8be45eed033"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "048c31e9a5ceaa55cb09d88c253e755315c566bd9c59d2b15f29b6a1ba410c08"
+ },
+ "result": "PASS",
+ "checked": "13-1199.04 Business Continuity Planners, tier C (relevance.csv:90, score 30.6; LC-D65 tierCAll). Both sha256 matched before work. lean_check printed LEAN_OK on the dossier (followups.json is not a dossier, so the dossier checker does not apply to it); lane_check printed LANE_OK. O*NET by script against the pinned CSVs: 21 tasks (task_statements.csv:1784-1804), 19 Core and 2 Supplemental, every task text, type and IM value equal, importance ranks recomputed and equal, 38 software rows (4654-4691) in 20 elements with the stated multi-row element counts, Hot Technology Y on 17 and In Demand Y on 6, the 10 listed tool rows and categories equal, 189 rating rows (15428-15616), no emerging_tasks row. Gap counts recounted: 21 rows, 0 covered, 6 partial (15951, 15948, 15947, 15954, 15953, 15959), 15 missing, and the id lists in productGapsNote equal. All 82 distinct full-path cites resolved on 114b7eeaf0 and the load-bearing ones read (generator at operations write, documents.controller.ts:21; approval records approver and time, documents.service.ts:491-498, 514-524; Asset Registry panel imports create and delete only, and updateBusinessAsset has one line in the repo, the definition; asset.expiring_soon read only on the deferred temporal-flow hub; budgets and risk register hubs deferred in v1-modules.ts; create-event-dialog payload has no contact, staff, assignee or attendee; booking form requires staffId, booking-form.tsx:245; Staff preset, Only their book scope, nine approval types and their filing levels; calendar_event.* not matched by /^calendar\\./; booking.created and booking.completed emitters and the flow-bridge booking pattern; upload allow-list and 10 MB cap; Expenses page over-budget count and No budgets set; one budget amount per category and month). Term-search counts reproduced by script on the same 3,319 .ts/.tsx files (continuity 13, disaster 1, call trees 0, business impact 7, recovery time or point 3, tabletop or mock disaster 1) and the WORK-LEDGER (106, 361, 171 rows, 0 hits), PROGRAMME-PLAN and BUILD-MAP counts and line numbers. 38 precedent citations (row, status, ledger) re-read by script against /home/user/work/current4 and the ledgers: all equal. RATING RULE: each of the 6 partials tested against the rule, LC-D63b and LC-D64 and against certified precedents; the 15 missing rows (planning, testing, analysing, reviewing, designing, directing, attending, intelligence) are consistent with L236c2 and L183c2 rows. 15953 (budget) tested against LC-D63b: the task names a budget, not an estimate, the row rests on the generated Budget Template text and the actuals pages, not on a quote, and the certified L087c2 21291, L058c3 16166 and L229r2 21483 rate the same kind of budget partial, so partial stands (see finding). 15 of the 90 absolute-word sentences read in full against the code (no link to a contact; no contact, staff member, assignee or attendee; no attachment; no web caller; no position; no reminder is sent; a file is not filed against a contact, booking or document; no row is covered; and others). Role access: both roles that use the generator hold operations write and settings read; ownedEvents lists only booking., which has emitters; money limits null with Autonomy and Authority Grants described correctly; no law, board, standard or licence named, no clinical datum. Follow-ups: no new row; the one amendment names FU-ATLAS-EMERGENCY-PLAN, which exists in the latest and only L236 file (drive/LEAN-L236-followups.json); points (5) to (7) are not in points (1) to (4); the 0-hit follow-up index searches and the 4 emergency contacts hits reproduced over 277 files; each referenced draft id exists in the file named; no other file amends it.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 15953 (continuity budgets) does not say how LC-D63b was applied. The task names a budget, not an estimate, and the continuity budget has no customer price. The D63 consistency pass's operational test lists budgets with no customer price as internal costing, though it only scanned tasks naming an estimate, quote or bid. The partial rests on the Budget Template text and actuals pages, and equals certified L087c2 21291 and L058c3 16166, so it is not held. The row's distinction from L041c2 21352 ('manage spend') is weak, since L058c3 16166 also says manage and is partial.",
+   "fix": "Optional: add one sentence to row 15953 saying it is rated on the budget document and not on an estimate (LC-D63b). If the owner later reads budgets as internal costing, 15953 becomes missing and the counts in productGapsNote and scopeStatement change to 5 partial and 16 missing."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 15948 is the weakest partial: the Asset Registry holds an item list (type, provider, identifier, owner, expiry), not the blueprint or dependencies the task names, an entry cannot be edited, and it holds only the business's own entries. The row says all of this and rates partial only for the in-house frame, as certified L057c2 973 did. Acceptable, but the occupation's main frame is a consultancy where the registry holds no client systems.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 15962, 15951 and 15948 say the Upcoming expirations list shows entries expiring within 30 days. The filter is expiresAt < now + 30 days (business-assets.service.ts:163-165), so it also lists entries already past expiry.",
+   "fix": "Say 'expiring within 30 days or already expired'."
+  }
+ ]
+}

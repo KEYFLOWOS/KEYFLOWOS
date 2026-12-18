@@ -411,7 +411,11 @@
   "CL-LEAN-20261218-A380-r1.json",
   "CL-LEAN-20261218-A381-r1.json",
   "CL-LEAN-20261218-A382-r1.json",
-  "CL-LEAN-20261218-A383-r1.json"
+  "CL-LEAN-20261218-A383-r1.json",
+  "CL-LEAN-20261218-A384-r1.json",
+  "CL-LEAN-20261218-A385-r1.json",
+  "CL-LEAN-20261218-A386-r1.json",
+  "CL-LEAN-20261218-A387-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -597,9 +601,9 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 596,
+  "covered": 600,
   "denominator": 2211,
-  "percent": 26.9561
+  "percent": 27.137
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -3889,6 +3893,38 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A384-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A385-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A386-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A387-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
   }
  ],
  "admittedIds": [
@@ -4642,6 +4678,7 @@
   "11-9071.00",
   "11-9072.00",
   "11-9081.00",
+  "11-9121.00",
   "11-9121.01",
   "11-9121.02",
   "11-9131.00",
@@ -4651,6 +4688,7 @@
   "11-9171.00",
   "11-9179.01",
   "11-9179.02",
+  "11-9199.01",
   "11-9199.02",
   "11-9199.08",
   "11-9199.09",
@@ -4682,6 +4720,7 @@
   "13-1151.00",
   "13-1161.00",
   "13-1161.01",
+  "13-1199.04",
   "13-1199.05",
   "13-1199.06",
   "13-1199.07",
@@ -5208,7 +5247,8 @@
   "53-6051.01",
   "53-6061.00",
   "53-7021.00",
-  "53-7061.00"
+  "53-7061.00",
+  "53-7121.00"
  ],
  "limits": [
   "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",

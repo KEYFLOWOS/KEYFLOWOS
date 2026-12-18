@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L339",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7121.00-L339.json",
+  "sha256": "b71c513781fabfc2427d75b9d740d7401ccfd44472c0c9164d89f50c527d1a8c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d3b4e06e4b5960231331ca019029b769e06e1e26bf4728df30bf0703d3b3c349"
+ },
+ "result": "PASS",
+ "checked": "53-7121.00 Tank Car, Truck, and Ship Loaders (tier C, LC-D65 tierCAll, scope file line 309; relevance.csv:997; not in leanCertifiedIds or depthCertifiedIds). Both hashes match the brief. lean_check printed LEAN_OK and lane_check printed LANE_OK on the payload. O*NET by script against the pinned CSVs: all 19 tasks (task_statements.csv:18821-18839, 9 Core and 10 Supplemental), each text, type, IM value and both row numbers, the 'above N' ranks and the Core-then-Supplemental order, the 7 software rows 31816-31822 with Hot Technology Y on 4 and In Demand Y on 1, the 10 reported titles 8181-8190, and the description at occupation_data.csv:997. Product: every path:line cite opened with git show 114b7eeaf0 (origin/main in the clone is still 114b7eeaf0), including the Staff preset (team/page.tsx:113-126), plans.ts:360 and 408 (Free 1 stock location, Flow 3), documents.controller.ts:21 (operations write; the loader lacks operations write and settings, and the dossier says so), booking-detail-drawer 524-532 and 726-733, bookings.service 719-736 and 959-1010 (invoice only for a priced service with a balance left), review-solicitation 38-44 (no price tie), the nine approval types, event-drawer 302-306, the equipment register form (five inputs), the Booking, Product, InventoryStock, StockMovement, InvoiceItem and DocumentInstance models (no weight field, no contact link), the six stock reason codes, and the v1-modules.ts ranges 342-354, 357-372, 511-530, 657-674 and 805-814. Reproduced by script: the term search over 3,316 .ts/.tsx/.prisma files (all 16 patterns, including barges 1, pump 6 lines in 1 file, gauges 25 lines in 11 files with 9 icon files, load-ticket 2) and the template replay (no depot phrase matches a keyword; Consulting fallback), the WORK-LEDGER counts (106, 361, 171 and 0 hits for each term), the research followups.json 0 hits, and the follow-up index counts (448 followups files, 0 for barges, spouts and loading tickets; lading 2, specific gravity 1, tank car 7, compartments 4, seal numbers 2). Gap counts: 19 rows, 0 covered, 2 partial (12796, 12810), 17 missing, recounted. siblingCheck: replayed the 590 certified payloads from the atlas ledgers by sha256 (10,061 productGaps rows) and recomputed all 19 rows' pattern counts (match, same, differ), which all agree; the 17 'certified Lxxx row N (occ, status)' labels were each verified against the certified payloads. Partials tested against the rating rule and the precedents of 53-5031, 49-9012, 51-9124, 11-1021, 35-2012 and 31-2021; the 17 missing rows are physical, checking, testing, measuring or in-the-moment coordinating acts. About 54 absolute-word sentences (no, only, none, nothing, never, cannot) were extracted by script and the product ones checked against the code. No law, board, licence, standard or regulated data is named; ttNote and licensing are UNVERIFIED with nothing stated; no clinical datum or session is involved. ownedEvents 'booking.' has real emitters (bookings.service.ts:720, 1945) and is forwarded by /^booking\\./; the inventory. and calendar_event. prefixes are correctly not claimed. Follow-ups: see findings.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "followups.json verdict: PASS. It holds no new row (rows is empty, with rowsNote). Its one amendment, of FU-ATLAS-ORDER-DELIVERY, names a base draft that exists in lean-L006/followups.json (the only L006 followups file); the L096 (lean-L096/followups-r2.json) and L214 (drive/LEAN-L214-followups.json) amendments it builds on exist in the files named. The nine referenced drafts (L060 FUEL-FORECOURT r2, L055 METER-READINGS, L059 STOCK-COUNT-SHRINK r2, L207 HAZARDOUS-STOCK, L137 PRODUCE-INTAKE r2, L011 RECORD-FILING r2, L003 EQUIPMENT-REGISTER, L200 UTILITY-OPERATOR-SCOPE, L033 PUBLIC-BODY-SCOPE, L031 INDUSTRY-MATCH-SUBSTRING r2) all exist in the latest files named. A loading ticket per load for bulk product (vehicle and compartment check, source tank, readings before and after, corrected quantity, sample result, seal per outlet, times, loader, specification printed) is not in the L006, L096 or L214 text, in any other followups*.json (0 hits for barges, spouts and loading tickets), in WORK-LEDGER.json, or in the research drafts, so it is not a duplicate. Its field list is marked trade practice (UNVERIFIED) and it names no law or body.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Point (1) and (5) of the amendment (vehicle, loader) sit close to L096's 'vehicle and driver it is loaded on' and 'loaded and checked by', and point (2) readings sit close to L055's reading record. The text says it is additive and names both, so this is not a duplicate.",
+   "fix": "optional: say in the amendment that the loader and vehicle fields are the L096 ones, extended with a compartment and a pre-load check"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12796's long product sentence is ungrammatical ('The quantity sold to the customer can be an invoice line at revenue write (...) can carry a quantity with up to 2 decimal places'). The facts are correct.",
+   "fix": "optional: replace the second 'can' with 'which can'"
+  },
+  {
+   "severity": "info",
+   "text": "Rating check: 12796 partial (recording operating data is the record duty, with the same status as the 8 certified siblings by its pattern) and 12810 partial on the stock count only (as L052c1 row 944, L077c3 row 9496 and L053c2 row 2021) are sound; opening, order filling and weighing stay missing inside it. 12808 (copy and attach load specifications) is rated missing as a physical labelling act, in line with L195c3 row 8206; a reviewer could argue partial on the copying, but the certified precedent rates it missing. The generator route is truthful about needing operations write and the Settings door. Free plan allows 1 stock location, correctly stated. No partial rests on an unruled owner question.",
+   "fix": "none"
+  }
+ ]
+}

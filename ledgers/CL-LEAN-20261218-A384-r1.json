@@ -1,0 +1,234 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A384-r1",
+  "ledgerSequence": "A384",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L329-L339",
+  "timestampUtc": "2026-12-18T05:40:13Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L329",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "11-9199.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9199.01",
+      "title": "Regulatory Affairs Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L329",
+      "authorBatch": "L329r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-11-9199.01-L329r2.json",
+        "sha256": "e43df5dc93ddb2639a506aafd6cbf9dc2a9121ffea834de976de9d55d9d25926",
+        "bytes": 101161,
+        "driveFileId": "1bfIYIuAzJSt4loKehPHgEw6cQl2-yga3",
+        "receiptFile": "LEAN-11-9199.01-L329r2-receipt.json",
+        "receiptSha256": "5ef9f6c5e0add87ab54a069f629ebf5d4dd7903fcac33a348a88e61bac65813c",
+        "receiptDriveFileId": "1ssCz6iGitZBvjSuAv2bRhXlhkI7A8aSo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L329",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9199.01-L329r2-reviewer-sonnet-L329.json",
+        "sha256": "de36c6d94e693f99bc27e6602958c7a90a85a80be2c5c41b98968ea1f58164f4",
+        "branchPath": "reviews/LEAN/REVIEW-11-9199.01-L329r2-reviewer-sonnet-L329.json",
+        "driveFileId": "1cbTY05Gs5yMBc_r7vprUEIn16bbVsqdu",
+        "receiptSha256": "70e2af90aec0966096c6d069a525a685e94a67fda5986f263a95b157c57cdc08",
+        "receiptDriveFileId": "1k-qlO1KPJG-5DXShBr3GZgYjmIF-hloX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-11-9199.01-L329r2.json). Tier C (relevance.csv:55, score 31.2, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 26 rows: 0 covered, 13 partial (18022, 18029, 18035, 18031, 18025, 18023, 21087, 18028, 18043, 18027, 18042, 18040, 19529), 13 missing. The r1 payload (LEAN-11-9199.01-L329.json, sha256 21a2f4a54c9252888a07f9cdf9f440fb93bb43807fb199acf1662214fa07b011, same author-L329, batch 'L329'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L329. Why HOLD: one hold, in the follow-up file only (the reviewer states the dossier itself would PASS): followups.json, row FU-ATLAS-PRODUCT-REGULATORY-FILE, field source, listed eight dossier rows as 'rows naming it' (18026, 18037, 18022, 18035, 18036, 21087, 18038, 18043) but nine rows name the draft; 18029 (Core, importance 4.47) was missing. Notes in the same review: Gmail send DTO cited at commerce-actions.dto.ts:116-124, correct 117-128 (claim true); row 18038 and its records, approvals and scope statement said material made outside KEYFLOW has no record, without naming the 'Open from Drive' exception (documents/[instanceId]/page.tsx:751, 1075-1084). What changed: the r2 revision, as its revision.changes lists it: every Gmail send DTO cite now 117-128 (rows 18022, 18029, 18035, 18024, 18025, 19529); row 18038, records[3].basis and approvals[1].product name the Open from Drive exception with status unchanged (missing); scopeStatement points to row 18038 for it; follow-up cites name followups-r2.json; followups-r2.json lists all nine rows (adds 18029 (4.47)), cites the DTO at 117-128, names the Drive exception, and its amendment points to the r2 dossier. The same reviewer rechecked r2 as a delta (no status, count or O*NET field changed: 13 partial, 13 missing in both) and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L329, batch 'L329r2', as found (matches the brief's author-L329). Not a supersession: 11-9199.01 was never lean-certified before (not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 26,
+          "covered": 0,
+          "partial": 13,
+          "missing": 13,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "18022",
+              "18029",
+              "18035",
+              "18031",
+              "18025",
+              "18023",
+              "21087",
+              "18028",
+              "18043",
+              "18027",
+              "18042",
+              "18040",
+              "19529"
+            ],
+            "missing": [
+              "18026",
+              "18037",
+              "18036",
+              "18024",
+              "18030",
+              "18038",
+              "18034",
+              "18039",
+              "19531",
+              "18041",
+              "18032",
+              "19532",
+              "19530"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier; precedents read from the current certified payloads: the closest certified occupation is 11-9199.02 Compliance Managers (L084c3), with 11-9199.08 (L059c3), 11-9199.09 (L097c3), 11-9199.10 (L257), 11-9199.11 (L183c2), 11-9121.01 (L068c2) and the 13-1041 inspectors (L186c1, L172c2, L193c2) of the same and neighbouring groups; every cite re-read on the pin; each payload's certifying ledger found by script from state/ATLAS-STATE.json by sha256 (certmap.py)",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Note in the r1 HOLD review, repaired in r2: followups.json source list of FU-ATLAS-PRODUCT-REGULATORY-FILE omitted row 18029 (r2 lists nine rows).",
+          "Note in the r1 HOLD review, repaired in r2: Gmail send DTO cited as commerce-actions.dto.ts:116-124, correct 117-128; and the Open from Drive exception for row 18038 (documents/[instanceId]/page.tsx:751, 1075-1084) now named.",
+          "Note in the r1 HOLD review, left as backlog: weakest partials kept because certified precedents rate the same wording partial: 18027 (budget half only), 18040 (generated plan documents), 19529 (relationship record), 18031 (audit preparation and audit date as a calendar event; recall not held)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9199.01-L329-reviewer-sonnet-L329.json",
+          "result": "HOLD",
+          "sha256": "9154bb58abb634083d976c94d0f6579ecdd1c04176659cf43bac9acb1e5654fa",
+          "payloadSha256": "21a2f4a54c9252888a07f9cdf9f440fb93bb43807fb199acf1662214fa07b011",
+          "followupsPayloadSha256": "5deb4ad24942ddd332bd2dc9b8e387940c6772b44fc14e5cf836e39d1d5d38de",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L329",
+          "branchPath": "reviews/LEAN/REVIEW-11-9199.01-L329-reviewer-sonnet-L329.json",
+          "driveFileId": "1AFiuAS6wZoCGIowie7aViTceB0KJK6An",
+          "receiptFile": "REVIEW-11-9199.01-L329-reviewer-sonnet-L329-receipt.json",
+          "receiptSha256": "0f4f3b4d572e8e9720cdf8c53e5e5915d574520811f613342ff8e8af5327f7a7",
+          "receiptDriveFileId": "1JruoDUhWRTJFbIUr79oEPD5G3SIK-PRt"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9199.01-L329r2-reviewer-sonnet-L329.json",
+          "result": "PASS",
+          "sha256": "de36c6d94e693f99bc27e6602958c7a90a85a80be2c5c41b98968ea1f58164f4",
+          "payloadSha256": "e43df5dc93ddb2639a506aafd6cbf9dc2a9121ffea834de976de9d55d9d25926",
+          "followupsPayloadSha256": "b54d18f9e081d6396a7056f8472e107ea81ca786212318679a6c0f87f688aef7",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L329",
+          "priorReview": {
+            "file": "REVIEW-11-9199.01-L329-reviewer-sonnet-L329.json",
+            "sha256": "9154bb58abb634083d976c94d0f6579ecdd1c04176659cf43bac9acb1e5654fa",
+            "result": "HOLD"
+          }
+        },
+        "r1Payload": {
+          "file": "LEAN-11-9199.01-L329.json",
+          "sha256": "21a2f4a54c9252888a07f9cdf9f440fb93bb43807fb199acf1662214fa07b011",
+          "bytes": 99515,
+          "driveFileId": "1pdbgv6pCzB7Y4rda9DzNwYbKqSYz1bUj",
+          "receiptFile": "LEAN-11-9199.01-L329-receipt.json",
+          "receiptSha256": "c9143c002465b48aa5aa73a3096d4c53ebd7fdb8a7d893ae5ea7ff9c94ac6aaa",
+          "receiptDriveFileId": "1jo2iLLEeAT4-ZXlBysVV3_8C7TKz6n8W",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L329",
+        "file": "LEAN-L329-followups.json",
+        "sourceFile": "followups.json (batch folder L329; r1, superseded by followups-r2.json)",
+        "sha256": "5deb4ad24942ddd332bd2dc9b8e387940c6772b44fc14e5cf836e39d1d5d38de",
+        "driveFileId": "1l5zHeSTc9_WifZxPseyamc7v2PkLUTuj",
+        "receiptFile": "LEAN-L329-followups-receipt.json",
+        "receiptSha256": "2f00baa8e45221d51321a82259efc75f382c4f531cc6d99ae7c44d99dba28682",
+        "receiptDriveFileId": "1PgxIkO77nQ3zZL6W0nw2jtEsVs2VWbTR",
+        "review": {
+          "files": [
+            "REVIEW-11-9199.01-L329-reviewer-sonnet-L329.json"
+          ],
+          "result": "HOLD",
+          "note": "named as followupsPayload in the r1 HOLD review (the hold was this file's source list); superseded by followups-r2.json, which the r2 PASS review names",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L329",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "5deb4ad24942ddd332bd2dc9b8e387940c6772b44fc14e5cf836e39d1d5d38de"
+        },
+        "status": "superseded draft, not certified; not filed on main",
+        "notes": [
+          "r1 file of the batch; same new row FU-ATLAS-PRODUCT-REGULATORY-FILE and amendment of FU-ATLAS-COMPLAINT-LOG as followups-r2.json, with the source list of eight rows (18029 missing), the DTO cite 116-124 and no Open from Drive exception",
+          "Nothing is filed on KEYFLOWOS main."
+        ]
+      },
+      {
+        "batch": "L329",
+        "file": "LEAN-L329-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L329; the file of record)",
+        "sha256": "b54d18f9e081d6396a7056f8472e107ea81ca786212318679a6c0f87f688aef7",
+        "driveFileId": "190QzYsSDb0Wchcxf-I8uorqvDlwrmWGG",
+        "receiptFile": "LEAN-L329-followups-r2-receipt.json",
+        "receiptSha256": "ac73d49e846fb89a058b0edd47adb9df39cff72fb4140d9ef66b64659f3a756e",
+        "receiptDriveFileId": "1EH_JZhayNI6IEbZ6NtYFmVoS4C21fIQj",
+        "review": {
+          "files": [
+            "REVIEW-11-9199.01-L329r2-reviewer-sonnet-L329.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the r2 PASS review; no separate review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L329",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "b54d18f9e081d6396a7056f8472e107ea81ca786212318679a6c0f87f688aef7"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 new row, 1 amendment. NEW ROW FU-ATLAS-PRODUCT-REGULATORY-FILE: a product's regulatory file kept by an owner or regulatory affairs manager of a small business (registration per product with authority, number, dates, renewal owner and reminder and status; each submission with agency questions and response deadlines; label, leaflet, manual and promotional piece review by version; product complaints and recalls tied to the file); r2 source list names all nine dossier rows that name it (adds 18029), cites the Gmail send DTO at commerce-actions.dto.ts:117-128 and names the Open from Drive exception. AMENDS FU-ATLAS-COMPLAINT-LOG (base L004, lean-L004/followups.json; earlier L018, L055 and L104 amendments): a product complaint names the Product, a reportable flag set by a named member with the report recorded as a submission on the product's file; the amendment points to the r2 dossier",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L329. followups-r2.json is the file of record; the superseded r1 file was uploaded with a receipt"
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L329 (one new occupation under LC-D65), certified from its r2 payload on a delta PASS review after an r1 HOLD, in the shape of CL-LEAN-20261218-A372-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L329, batch 'L329r2'; r1 payload and followups.json author-L329, batch 'L329'. Reviewer reviewer-sonnet-L329 (claude-sonnet-5-5); recorder recorder-L329-L339 (this session). No session is two of these.",
+    "Counts (from the file, by script): 11-9199.01: 26 rows: 0 covered, 13 partial (18022, 18029, 18035, 18031, 18025, 18023, 21087, 18028, 18043, 18027, 18042, 18040, 19529), 13 missing; missing ids: 18026, 18037, 18036, 18024, 18030, 18038, 18034, 18039, 19531, 18041, 18032, 19532, 19530.",
+    "Follow-ups: 1 new row (FU-ATLAS-PRODUCT-REGULATORY-FILE) and 1 amendment (FU-ATLAS-COMPLAINT-LOG): 1 new row, 1 amendment. NEW ROW FU-ATLAS-PRODUCT-REGULATORY-FILE: a product's regulatory file kept by an owner or regulatory affairs manager of a small business (registration per product with authority, number, dates, renewal owner and reminder and status; each submission with agency questions and response deadlines; label, leaflet, manual and promotional piece review by version; product complaints and recalls tied to the file); r2 source list names all nine dossier rows that name it (adds 18029), cites the Gmail send DTO at commerce-actions.dto.ts:117-128 and names the Open from Drive exception. AMENDS FU-ATLAS-COMPLAINT-LOG (base L004, lean-L004/followups.json; earlier L018, L055 and L104 amendments): a product complaint names the Product, a reportable flag set by a named member with the report recorded as a submission on the product's file; the amendment points to the r2 dossier",
+    "Reviewer backlog (left in the review files; nothing edited): Note in the r1 HOLD review, repaired in r2: followups.json source list of FU-ATLAS-PRODUCT-REGULATORY-FILE omitted row 18029 (r2 lists nine rows). | Note in the r1 HOLD review, repaired in r2: Gmail send DTO cited as commerce-actions.dto.ts:116-124, correct 117-128; and the Open from Drive exception for row 18038 (documents/[instanceId]/page.tsx:751, 1075-1084) now named. | Note in the r1 HOLD review, left as backlog: weakest partials kept because certified precedents rate the same wording partial: 18027 (budget half only), 18040 (generated plan documents), 19529 (relationship record), 18031 (audit preparation and audit date as a calendar event; recall not held).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names. All were copied byte-exact to /home/claude/up/L329 and uploaded to Drive Claude/ (follow-up files as LEAN-L329-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L329/receipts/. The r1 payload, the r1 follow-up file and the r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 596 before, 597 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 596,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A383-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 597
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
