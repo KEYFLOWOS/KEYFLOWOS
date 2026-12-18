@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { Trash2, RotateCcw, AlertTriangle, X } from "lucide-react";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
 import { fetchTrashItems, restoreTrashItem, permanentDeleteTrashItem } from "@/lib/client";
-import { useConfirmDialog } from "@/components/ui/use-confirm-dialog";
 
 const MODEL_LABELS: Record<string, string> = {
   contact: "Contacts",
@@ -52,7 +51,6 @@ function formatDeletedItem(item: Record<string, unknown>, filteredModel = "") {
 }
 
 export default function TrashPage() {
-  const { confirm: confirmAction, confirmDialog } = useConfirmDialog();
   const [businessId, setBusinessId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -135,13 +133,7 @@ export default function TrashPage() {
 
   const handleDelete = async (model: string, id: string) => {
     if (!businessId) return;
-    const ok = await confirmAction({
-      title: "Permanently delete item?",
-      message: "This item will be permanently deleted and cannot be undone.",
-      confirmLabel: "Delete permanently",
-      variant: "danger",
-    });
-    if (!ok) return;
+    if (!confirm("Permanently delete this item? This cannot be undone.")) return;
     setDeleting(id);
     try {
       // W6-TRASH-MODULE-SCOPE (D-95): a refused delete keeps its row and shows why.
@@ -278,7 +270,6 @@ export default function TrashPage() {
           </button>
         </div>
       )}
-      {confirmDialog}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
@@ -74,7 +74,6 @@ export function SideSheet({
     };
   }, [open]);
 
-  const titleId = useId();
   // Off screen: below the bottom edge on a phone, past the right edge from 640px up. The panel always animates to
   // x: 0 and y: 0, so a slide begun for one layout can never leave the other offset.
   const offscreen = phone ? { x: 0, y: "100%" } : { x: "100%", y: 0 };
@@ -88,7 +87,7 @@ export function SideSheet({
           className="fixed inset-0 z-[var(--kf-z-drawer)] flex items-end sm:items-stretch sm:justify-end outline-none"
           role="dialog"
           aria-modal="true"
-          aria-labelledby={titleId}
+          aria-labelledby="side-sheet-title"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -125,7 +124,7 @@ export function SideSheet({
               style={{ borderColor: "hsl(var(--kf-border))" }}
             >
               <div className="min-w-0">
-                <h2 id={titleId} className="kf-text-emphasis font-semibold truncate">{title}</h2>
+                <h2 id="side-sheet-title" className="kf-text-emphasis font-semibold truncate">{title}</h2>
                 {subtitle && (
                   <p className="text-xs mt-0.5" style={{ color: "hsl(var(--kf-muted-foreground))" }}>
                     {subtitle}

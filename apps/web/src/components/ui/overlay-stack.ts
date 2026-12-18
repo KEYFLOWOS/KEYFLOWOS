@@ -151,11 +151,6 @@ function trapTabInModal(e: KeyboardEvent): void {
 
 function onKeyDown(e: KeyboardEvent) {
   if (handledEvents.has(e)) return;
-  if (e.key === "Tab" && !e.defaultPrevented) {
-    handledEvents.add(e);
-    trapTabInModal(e);
-    return;
-  }
   if (e.key !== "Escape" || isComposingKey(e) || e.defaultPrevented) return;
   for (const [el, layer] of layers) {
     if (!isTopmostLayer(el)) continue;
@@ -165,6 +160,18 @@ function onKeyDown(e: KeyboardEvent) {
     layer.close();
     return;
   }
+}
+
+/**
+ * Global Tab focus trap fallback registered on `window` (bubble phase) so any
+ * dialog with its own element- or document-level focus trap (e.g. Commerce
+ * SideSheet's P307 trap) runs first and sets `e.defaultPrevented`, while all
+ * other `useOverlayLayer` modals automatically receive Tab / Shift+Tab wrap.
+ */
+function onWindowTabKeyDown(e: KeyboardEvent) {
+  if (e.key !== "Tab" || e.defaultPrevented || handledEvents.has(e)) return;
+  handledEvents.add(e);
+  trapTabInModal(e);
 }
 
 /**
@@ -210,6 +217,7 @@ export function useOverlayLayer(
     if (layers.size === 1) {
       document.addEventListener("keydown", onKeyDown);
       window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keydown", onWindowTabKeyDown);
     }
     return () => {
       const current = registered.current;
@@ -218,6 +226,7 @@ export function useOverlayLayer(
       if (layers.size === 0) {
         document.removeEventListener("keydown", onKeyDown);
         window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keydown", onWindowTabKeyDown);
       }
     };
   }, [open, ref]);
