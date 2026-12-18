@@ -340,7 +340,8 @@
   "CL-LEAN-20261217-A309-r1.json",
   "CL-LEAN-20261217-A310-r1.json",
   "CL-LEAN-20261217-A311-r1.json",
-  "CL-LEAN-20261218-A312-r1.json"
+  "CL-LEAN-20261218-A312-r1.json",
+  "CL-LEAN-20261218-A313-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -3245,6 +3246,14 @@
   },
   {
    "file": "CL-LEAN-20261218-A312-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A313-r1.json",
    "before": 705,
    "after": 705,
    "admitted": 0,

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E04",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-9041.00-L042c2.json",
+  "sha256": "e874c15c783423a6cfdd3bf9ffdc8b8ac4feeb8be5c6aac3e49fba8a0b010e1c"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-9041.00-L042c1.json",
+  "sha256": "c39560b34bb15555e7bf37b36d33f0374c82628818b54ec47a9d3e4a9bea5a42"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Payload sha256 and revision.of/ofSha256 match the certified file in current3 (sha256 verified); own script review/scripts/rv.py,rv2.py: leaf-by-leaf walk outside revision, every difference listed in revision.changes, replaying changes over the certified payload gives the new file exactly, revision.prior equals the certified payload's own revision, batch and authorSession unchanged, reason names LC-D63 item (4) and LC-D64, every change rule 'LC-D63 item (4) 1', no unlisted productGaps status change. Item-3 sweep: searched the payload (outside revision) for not who, who approved, remind, expiring, no warehouse, paid plan, plans.ts:357, FAQ, polic, /book/, clinical text, Free plan, stops and read every hit; none states an item-3 false fact (Free plan one stock location with plans.ts:358-360 true at d37089a71f; FAQ/policy not reaching the booking page stated correctly; Asset Registry no reminder). Counts recounted by script from productGaps. lean_check LEAN_OK; lane_check LANE_OK. Row checked: row 20138 (2) partial->missing: supervise, train, evaluate residence staff; scopeStatement and productGapsNote counts 0/17/5 match (22 rows)."
+}
