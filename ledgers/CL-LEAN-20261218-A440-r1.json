@@ -1,0 +1,174 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A440-r1",
+  "ledgerSequence": "A440",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L390-L394",
+  "timestampUtc": "2026-12-18T08:09:48Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L394",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-1051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1051.00",
+      "title": "Atmospheric, Earth, Marine, and Space Sciences Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L394",
+      "authorBatch": "L394",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1051.00-L394.json",
+        "sha256": "b22d3f9b3b76fdd0aa7f354c8907eb222a562dc7fe9ebe27718bd3899ad47019",
+        "bytes": 82755,
+        "driveFileId": "1V5JBrWVVT4F02VnL8CPIltCsUaTHy336",
+        "receiptFile": "LEAN-25-1051.00-L394-receipt.json",
+        "receiptSha256": "b799c8d1faec7b9ab09e53062d8c23cd927337070c7dca3feb35ff442a27a5a7",
+        "receiptDriveFileId": "1i_NrLcQ0sIsEHWLf0P90huDikJXWIcmJ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L394",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1051.00-L394-reviewer-sonnet-L394.json",
+        "sha256": "35ba8c2e1081ba3e3fbd77c50f2b73b6e3b5a49e8f8159ea104bf5d2e8f49447",
+        "branchPath": "reviews/LEAN/REVIEW-25-1051.00-L394-reviewer-sonnet-L394.json",
+        "driveFileId": "1IEmhTJodaAP37zRWjqZY3Qunhabi86LT",
+        "receiptSha256": "a136b1cf2caa26e35a88cfc5d876a2bdee016c5f0b36f1800a5b85d842cdb41b",
+        "receiptDriveFileId": "1SeNOZzO5lCDQbj14KnietuJx_0W_u1B1",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-1051.00-L394.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.csv, checked against the payload's relevance field: tier C, score 27.1; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-1051.00: 26 rows: 0 covered, 8 partial (5859, 5854, 5852, 5857, 5862, 5846, 20068, 5864), 18 missing (5849, 5851, 5850, 5855, 5856, 5847, 5858, 5853, 5863, 5845, 5848, 5861, 5860, 5866, 5867, 20070, 20069, 5865). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L394, batch 'L394', as found. Not a supersession: 25-1051.00 was never lean-certified before.",
+        "counts": {
+          "rows": 26,
+          "covered": 0,
+          "partial": 8,
+          "missing": 18,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "5859",
+              "5854",
+              "5852",
+              "5857",
+              "5862",
+              "5846",
+              "20068",
+              "5864"
+            ],
+            "missing": [
+              "5849",
+              "5851",
+              "5850",
+              "5855",
+              "5856",
+              "5847",
+              "5858",
+              "5853",
+              "5863",
+              "5845",
+              "5848",
+              "5861",
+              "5860",
+              "5866",
+              "5867",
+              "20070",
+              "20069",
+              "5865"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L394, one occupation; as the author names them (derivedFrom): new dossier, batch L394; row texts adapted from the L387 generator (25-1042.00, reviewed PASS, not yet certified when read), whose cited files are unchanged between its pin 7b1fd04dfe and this pin except packages/db/prisma/schema.prisma, whose changed hunks (git diff -U0) keep their line counts and touch no cited line; rows rated against the 12 certified dossiers of minor group 25-1, listed by certmap.py from the ledgers in state/ATLAS-STATE.json ledgersReplayed order on the atlas checkout at d22a49d (last ledger CL-LEAN-20261218-A422-r1.json), each payload matched by sha256: L296 (25-1011.00), L267 (25-1022.00), L299 (25-1031.00), L239c1 (25-1043.00), L377 (25-1066.00), L364r2 (25-1071.00), L291 (25-1072.00), L324 (25-1111.00), L366 (25-1113.00), L289 (25-1123.00), L357 (25-1193.00) and L348 (25-1194.00), read by script (prec.py), and against LEAN-25-9042.00-L220c1.json, LEAN-25-3041.00-L237c2.json, LEAN-11-3021.00-L057c2.json, LEAN-47-2211.00-L251r2.json, LEAN-11-3013.00-L056c1.json, LEAN-11-9199.09-L097c3.json, LEAN-19-2043.00-L248c2.json, LEAN-33-3031.00-L325.json, LEAN-27-3041.00-L132c1.json, LEAN-11-9179.01-L187c2.json and LEAN-29-1229.05-L129c2.json for the rows that name them; each full-path product cite (starting apps/ or packages/) was range-checked on this batch's own pin by cites.py, which opens the file in the pin archive and checks each cited line number lies inside it",
+        "keyflowosPin": "KEYFLOWOS 632f620b51 (origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25, commit time 07:11:11 UTC on 2026-12-18, merge of PR #697 'fix/audit-dec2026-rls-decimal-xss-reports-sandbox', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[note] derivedFrom says L387 was 'reviewed PASS, not yet certified when read'; L387 (25-1042.00) is now certified (CL-LEAN-20261218-A432-r1, payload sha f22a2564...e2f, same as lean-L387 on disk). No claim of this dossier depends on L387 being uncertified: every cited row text was re-read from the product at 632f620b51 and the statuses of the 8 partials agree with L387 where the statement is the same (5859, 5854, 5857, 5862, 5846, 5864 partial; 5852 and 20068 have no L387 row of the same text). Three more 25-1 dossiers certified after A422 (25-1081 L368r2, 25-1054 L378, 25-1192 L382r2) were compared by script on every shared statement text and differ nowhere.",
+          "[note] Row 20068 followUp (and followups.json checkedAgainst) call the L087 amendment of FU-ATLAS-EQUIPMENT-REGISTER one 'naming laboratory equipment'. That amendment is about calibration records of the business's own test and measuring instruments (laboratory there is the calibrating laboratory). The gap (service log, next service due for the business's own equipment) is held by the L003 base draft, so the hold stands.",
+          "[note] FU-ATLAS-MAINTENANCE-PLAN (L018 amendment, base in the unfiled research draft) is about recurring preventive visits to customer equipment; a cadence for the college's own equipment is better held by the L003 register's next-service-due field. Gap is still held.",
+          "[note] records[] field lists for the contact ('name, phone and email') and the Asset Registry entry ('instrument name, identifier, Owner and expiry date', which omits provider and link) are not worded 'including'. They describe what the work keeps, not a claim of the complete product list; the productGaps rows say 'fields including ...' correctly."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L394",
+        "file": "LEAN-L394-followups.json",
+        "sourceFile": "followups.json (batch folder L394; the file of record, accepted by the PASS review)",
+        "sha256": "54cfc5564d88ce7435894aeac0f75db03deea4385521fc8bd1e8bd7082df3c6f",
+        "driveFileId": "1Lw4dipDIGGhrT7F_BaWO_fRyHIe8Mc3m",
+        "receiptFile": "LEAN-L394-followups-receipt.json",
+        "receiptSha256": "2e4de566fcaa352cfafe0752b94033315ed8c40c38ac9f60c59760a70778a66c",
+        "receiptDriveFileId": "11-uKeti40B81iLjmwlRNONYHIroHs2U3",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L394",
+        "review": {
+          "files": [
+            "REVIEW-25-1051.00-L394-reviewer-sonnet-L394.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 54cfc556...) in REVIEW-25-1051.00-L394-reviewer-sonnet-L394.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L394",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "54cfc5564d88ce7435894aeac0f75db03deea4385521fc8bd1e8bd7082df3c6f"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments. Every gap is held by the drafts named in the follow-up file or is an act with no record of its own (rating rule; author judgement).",
+          "Cites pinned to KEYFLOWOS 632f620b51. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L394: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L394 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A436-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 632f620b51 (origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25, commit time 07:11:11 UTC on 2026-12-18, merge of PR #697 'fix/audit-dec2026-rls-decimal-xss-reports-sandbox', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L394, batch 'L394'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L394. Reviewer reviewer-sonnet-L394 (claude-sonnet-5-5); recorder recorder-L390-L394 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-1051.00: 26 rows: 0 covered, 8 partial (5859, 5854, 5852, 5857, 5862, 5846, 20068, 5864), 18 missing (5849, 5851, 5850, 5855, 5856, 5847, 5858, 5853, 5863, 5845, 5848, 5861, 5860, 5866, 5867, 20070, 20069, 5865)",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review file; nothing edited): [note] derivedFrom says L387 was 'reviewed PASS, not yet certified when read'; L387 (25-1042.00) is now certified (CL-LEAN-20261218-A432-r1, payload sha f22a2564...e2f, same as lean-L387 on disk). No claim of this dossier depends on L387 being uncertified: every cited row text was re-read from the product at 632f620b51 and the statuses of the 8 partials agree with L387 where the statement is the same (5859, 5854, 5857, 5862, 5846, 5864 partial; 5852 and 20068 have no L387 row of the same text). Three more 25-1 dossiers certified after A422 (25-1081 L368r2, 25-1054 L378, 25-1192 L382r2) were compared by script on every shared statement text and differ nowhere. || [note] Row 20068 followUp (and followups.json checkedAgainst) call the L087 amendment of FU-ATLAS-EQUIPMENT-REGISTER one 'naming laboratory equipment'. That amendment is about calibration records of the business's own test and measuring instruments (laboratory there is the calibrating laboratory). The gap (service log, next service due for the business's own equipment) is held by the L003 base draft, so the hold stands. || [note] FU-ATLAS-MAINTENANCE-PLAN (L018 amendment, base in the unfiled research draft) is about recurring preventive visits to customer equipment; a cadence for the college's own equipment is better held by the L003 register's next-service-due field. Gap is still held. || [note] records[] field lists for the contact ('name, phone and email') and the Asset Registry entry ('instrument name, identifier, Owner and expiry date', which omits provider and link) are not worded 'including'. They describe what the work keeps, not a claim of the complete product list; the productGaps rows say 'fields including ...' correctly.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file). All were copied byte-exact to /home/claude/up/L394 and uploaded to Drive Claude/ (follow-up file as LEAN-L394-followups.json, the payload, the review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L394/receipts/.",
+    "Lean total: 652 before, 653 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 652,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261218-A439-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 653
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

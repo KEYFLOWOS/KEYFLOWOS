@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L391",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-9092.00-L391.json",
+  "sha256": "61ea44a4e8ca199b7484995676b27d4c7cd9e5645046088038d85114cf3c6201"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "911105a8365ef3308b5e3b7b08031b164cc65fa95dcfc716a40747f0ac638b44"
+ },
+ "result": "PASS",
+ "checked": "33-9092.00 (lifeguards, ski patrol; tier C, LC-D65 tierCAll) only. Hashes of both files matched before reading. lean_check LEAN_OK and lane_check LANE_OK on the dossier (followups.json is not a dossier, so lean_check does not apply to it). O*NET by script against the pinned CSVs: all 15 task statements, Core/Supplemental types, IM values and both row numbers per task, 10 Core + 5 Supplemental, 135 rating rows 94421-94555, the 6 software rows 25118-25123 with Hot Y on 4 and In Demand Y on 0, occupation_data.csv:552, no emerging_tasks row, relevance.csv:552 (27.4, C) and the ranks 'above N' for all 15 tasks. Product: all 74 distinct path:line cites resolve on 632f620b51 and I read the lines for the load-bearing ones (bookings controller/service/form/drawer, Booking, StaffMember, ContactNote and DocumentInstance models, document generator door and operations-write gate, Asset Registry panel, calendar dialog and Mark done, approvals table, Staff and owner presets, crm-access, plans.ts, v1-modules hidden entries for legal, assets, operations, events, inbox, payroll, performance, time tracking, call tasks). Onboarding replay: I re-ported matchIndustryTemplate over the 12 templates at the pin; 'lifeguard', 'lifeguards', 'lifeguard services', 'lifeguard company', 'aquatic safety', 'water safety', 'beach patrol', 'ski patrol' fall back to Consulting; 'pool safety', 'swimming pool lifeguards', 'pool lifeguard services' (and 'swimming pool') reach cleaning through 'pool' (industry-templates.ts:192); 'swim school' reaches childcare through 'swim' (:264); the call is at onboarding-concierge.service.ts:622. Term search re-run over apps and packages (.ts/.tsx, skipped folders and spec/test files as labelled): all 21 stated counts reproduce exactly (lifeguard 0, swim 3, drown 2, rescue 2, beach 1, first.?aid 1, incident.?report 1, emergency.?contact 1, weather 0, chlorin 0, team chat 0 and the rest). Statuses recounted by script: 0 covered, 1 partial (5045), 14 missing, ids match the stated lists. All 35 precedent rows cited (L003, L017c1, L038c1, L042c2, L044c1, L113c2, L123c2, L125c2, L128c2, L150c2, L186c1, L187c2, L220c2, L232r2, L236c1, L252, L256, L288, L292, L302, L306, L312, L331) were looked up by script in the certified payloads (matched by sha256 from the ledgers): every status agrees and all 37 cited ledger names equal the latest ledger of that occupation. Rating rule, LC-D55c/LC-D63/LC-D64: every physical, clinical, inspecting, communicating, teaching and performing row is missing; 5047 is missing under the LC-D64 supervise/train split; 5045 is partial only on the company's own booking notes, calendar event, contact note and generated Incident Report Template, and its treatments part is excluded, so no partial rests on the unruled L292 point (2). No clinical datum, no record or session named after one (OQ-ALB-01). No law, board, licence, standard or regulated-data claim; ttNote and licensing are UNVERIFIED with nothing named. roleAccess, approvals and licensing: operations write plus settings read for every role that uses the generator (owner, lead lifeguard); Staff preset (bookings write, operations read, settings/team/ai/connect none) cannot use it or file approvals; nine approval types and their filing modules complete; approval records the approver and time (documents.service.ts:491-498, 514-524); money limits as the known facts; ownedEvents is empty with a note whose booking.completed emit (bookings.service.ts:720), /^booking\\./ bridge (:32) and no emit in updateBookingNotes all check. Free plan: 1 staff (plans.ts:343) and 1 stock location (:360). Asset Registry sends no reminder. About 18 absolute-word sentences (only, no, none, nothing, cannot) sampled by script and checked against the code, including the calendar dialog's missing fields, DocumentInstance's missing link fields, the Asset Registry form, 'saves notes emits no event', 'Staff files no approval request', 'connect none for every role', the term-search 'none' claims and the follow-up 'none names' claims. Follow-ups: rows is empty; the three amendments (FU-ATLAS-PUBLIC-BODY-SCOPE base L033 followups.json, FU-ATLAS-SITE-DIARY base L061 followups-r3.json, FU-ATLAS-INDUSTRY-MATCH-SUBSTRING base L031 followups-r2.json) each name a base draft that exists in the latest file of that batch; all 16 other referenced drafts exist in the files named; WORK-LEDGER at the pin has 106/361/171 rows and the stated searches (lifeguard, swim, beach, rescue, weather, ski 0; pool 8, all unrelated; the three FU ids 0) reproduce; the draft-file searches over 506 files (lean-L*/**/followups*.json at the author's cutoff plus 71 drive files) reproduce for all 18 patterns (lifeguard, beach, bather, warning flag, surf, ski 0; sea state 1, chlorin 2, swim 3, rescue 3, pool 10). No existing draft or amendment mentions a lifeguard, beach, bather or warning flag, so none of the three duplicates one; the L035 'swimming pool falls back to Consulting' finding is correctly stated as no longer true at this pin.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 5047 describes a StaffMember as 'holding name, weekly hours, rate and skills' (schema.prisma:3769-3792) without 'including'; the model also relates services and availabilities.",
+   "fix": "Say 'holding fields including name, weekly hours, rate and skills'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5043 (instruct participants and give safety information) is rated missing on the L312/L288 teaching precedents. An LC-D64 reading could rate the 'provide safety precaution information' half partial through generator-drafted written safety material. The dossier names that material as context and says it is not the instruction, which is defensible, and the physical teaching is the core of the task.",
+   "fix": "None required; if the owner wants written-material halves split, 5043 and 5050 would be the rows to revisit."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5042 ends 'no place to type it is offered'. Read as a product claim it is wrong, because booking and contact notes accept free text; read as the dossier's own position (it proposes no field) it is right.",
+   "fix": "Say 'and the dossier proposes no place to type it'."
+  },
+  {
+   "severity": "minor",
+   "text": "The toolsNote maps the presentation and desktop-publishing rows to the document generator 'in part'. This is author judgement and makes no row covered, but the generator makes documents, not slides or layouts.",
+   "fix": "Optional: say 'in part, for written documents only'."
+  },
+  {
+   "severity": "note",
+   "text": "The follow-up index count '435 files' reproduces as lean-L*/**/followups*.json, recursive, at the author's cutoff (439 recursive now, 438 non-recursive, because L390, L392, L395 and this batch were added later). It does not reproduce non-recursively (434 at the cutoff). The labelled path pattern leaves the recursion unstated.",
+   "fix": "None for this batch."
+  }
+ ]
+}

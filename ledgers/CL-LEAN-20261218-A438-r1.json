@@ -1,0 +1,164 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A438-r1",
+  "ledgerSequence": "A438",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L390-L394",
+  "timestampUtc": "2026-12-18T08:09:48Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L391",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "33-9092.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "33-9092.00",
+      "title": "Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L391",
+      "authorBatch": "L391",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-9092.00-L391.json",
+        "sha256": "61ea44a4e8ca199b7484995676b27d4c7cd9e5645046088038d85114cf3c6201",
+        "bytes": 65715,
+        "driveFileId": "1zHBpce5tkd1raiDFCNlT8z1sWIbu4noN",
+        "receiptFile": "LEAN-33-9092.00-L391-receipt.json",
+        "receiptSha256": "a430270501e5adffdb347a0b92c1b15745c099372ccad24be7ceacffd18caf3f",
+        "receiptDriveFileId": "1Ahz-qpGHel0pDflDhBjff2CN8xv7Curp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L391",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-9092.00-L391-reviewer-sonnet-L391.json",
+        "sha256": "19e81efa334b49afd7759c9ed591026ad3997131b259d5c62e602d93c8f39069",
+        "branchPath": "reviews/LEAN/REVIEW-33-9092.00-L391-reviewer-sonnet-L391.json",
+        "driveFileId": "1zg4CIe0BUpyd2PWpmEZpML6arjODXG2h",
+        "receiptSha256": "b11ce7777e5f1f355f79bcb92993a55d580784fd102cbc140e5be03a4292dab7",
+        "receiptDriveFileId": "1EOIFFKc9T5xcfw465PEuVKyBcDD8-uuy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-33-9092.00-L391.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.csv, checked against the payload's relevance field: tier C, score 27.4; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 33-9092.00: 15 rows: 0 covered, 1 partial (5045), 14 missing (5041, 5039, 5040, 5042, 5044, 20129, 5043, 5046, 5048, 5049, 5051, 5047, 5050, 5052). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L391, batch 'L391', as found. Not a supersession: 33-9092.00 was never lean-certified before.",
+        "counts": {
+          "rows": 15,
+          "covered": 0,
+          "partial": 1,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "5045"
+            ],
+            "missing": [
+              "5041",
+              "5039",
+              "5040",
+              "5042",
+              "5044",
+              "20129",
+              "5043",
+              "5046",
+              "5048",
+              "5049",
+              "5051",
+              "5047",
+              "5050",
+              "5052"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L391, one occupation; as the author names them (derivedFrom): new dossier, batch L391; the post booking, free-text log, document generator, Asset Registry, approval and role fragments follow the words of the certified L302 (33-9032.00) security guards dossier, each cite read again on this batch's own git archive of the pin; precedent statuses and ledgers read by script (certmap.py, pstat.py) and asserted when the rows were built (build391.py); the ratings, term searches and onboarding replay are this batch's",
+        "keyflowosPin": "KEYFLOWOS 632f620b51 (origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25, commit time 07:11:11 UTC on 2026-12-18, merge of PR #697 'fix/audit-dec2026-rls-decimal-xss-reports-sandbox', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] Row 5047 describes a StaffMember as 'holding name, weekly hours, rate and skills' (schema.prisma:3769-3792) without 'including'; the model also relates services and availabilities.",
+          "[minor] Row 5043 (instruct participants and give safety information) is rated missing on the L312/L288 teaching precedents. An LC-D64 reading could rate the 'provide safety precaution information' half partial through generator-drafted written safety material. The dossier names that material as context and says it is not the instruction, which is defensible, and the physical teaching is the core of the task.",
+          "[minor] Row 5042 ends 'no place to type it is offered'. Read as a product claim it is wrong, because booking and contact notes accept free text; read as the dossier's own position (it proposes no field) it is right.",
+          "[minor] The toolsNote maps the presentation and desktop-publishing rows to the document generator 'in part'. This is author judgement and makes no row covered, but the generator makes documents, not slides or layouts.",
+          "[note] The follow-up index count '435 files' reproduces as lean-L*/**/followups*.json, recursive, at the author's cutoff (439 recursive now, 438 non-recursive, because L390, L392, L395 and this batch were added later). It does not reproduce non-recursively (434 at the cutoff). The labelled path pattern leaves the recursion unstated."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L391",
+        "file": "LEAN-L391-followups.json",
+        "sourceFile": "followups.json (batch folder L391; the file of record, accepted by the PASS review)",
+        "sha256": "911105a8365ef3308b5e3b7b08031b164cc65fa95dcfc716a40747f0ac638b44",
+        "driveFileId": "1sZ-NLdB89ciCL-1W3iCktJr5Obotg0_B",
+        "receiptFile": "LEAN-L391-followups-receipt.json",
+        "receiptSha256": "23f43bb5e1d6c3eea51406e004060dd819b1d4009bfa2fcc6881c089d5ee4f38",
+        "receiptDriveFileId": "14p2ZFcj9Pvxpt6Y-syIZbE1-PnSamOvj",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L391",
+        "review": {
+          "files": [
+            "REVIEW-33-9092.00-L391-reviewer-sonnet-L391.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 911105a8...) in REVIEW-33-9092.00-L391-reviewer-sonnet-L391.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L391",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "911105a8365ef3308b5e3b7b08031b164cc65fa95dcfc716a40747f0ac638b44"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 3 amendments. Amendments: FU-ATLAS-PUBLIC-BODY-SCOPE (amendment on L033): add public lifeguard services (public beaches, pools, recreation areas) and ask whether a private lifeguard company is in v1's audience. || FU-ATLAS-SITE-DIARY (amendment on L061 r3): typed sea and beach conditions per post, warning flag or area status, and incident entries for a lifeguard post (duty 5045). || FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (amendment on L031 r2): lifeguard and ski patrol phrases fall back to Consulting at onboarding; pool phrases reach the cleaning template through 'pool'; the L035 'swimming pool falls back' finding no longer holds at this pin.",
+          "Cites pinned to KEYFLOWOS 632f620b51. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L391: 0 new rows, 3 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L391 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A436-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 632f620b51 (origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25, commit time 07:11:11 UTC on 2026-12-18, merge of PR #697 'fix/audit-dec2026-rls-decimal-xss-reports-sandbox', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L391, batch 'L391'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L391. Reviewer reviewer-sonnet-L391 (claude-sonnet-5-5); recorder recorder-L390-L394 (this session). No session is two of these.",
+    "Counts (from the file, by script): 33-9092.00: 15 rows: 0 covered, 1 partial (5045), 14 missing (5041, 5039, 5040, 5042, 5044, 20129, 5043, 5046, 5048, 5049, 5051, 5047, 5050, 5052)",
+    "Follow-ups: 0 new rows, 3 amendments: FU-ATLAS-PUBLIC-BODY-SCOPE (amendment on L033): add public lifeguard services (public beaches, pools, recreation areas) and ask whether a private lifeguard company is in v1's audience. || FU-ATLAS-SITE-DIARY (amendment on L061 r3): typed sea and beach conditions per post, warning flag or area status, and incident entries for a lifeguard post (duty 5045). || FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (amendment on L031 r2): lifeguard and ski patrol phrases fall back to Consulting at onboarding; pool phrases reach the cleaning template through 'pool'; the L035 'swimming pool falls back' finding no longer holds at this pin.",
+    "Reviewer backlog (left in the review file; nothing edited): [minor] Row 5047 describes a StaffMember as 'holding name, weekly hours, rate and skills' (schema.prisma:3769-3792) without 'including'; the model also relates services and availabilities. || [minor] Row 5043 (instruct participants and give safety information) is rated missing on the L312/L288 teaching precedents. An LC-D64 reading could rate the 'provide safety precaution information' half partial through generator-drafted written safety material. The dossier names that material as context and says it is not the instruction, which is defensible, and the physical teaching is the core of the task. || [minor] Row 5042 ends 'no place to type it is offered'. Read as a product claim it is wrong, because booking and contact notes accept free text; read as the dossier's own position (it proposes no field) it is right. || [minor] The toolsNote maps the presentation and desktop-publishing rows to the document generator 'in part'. This is author judgement and makes no row covered, but the generator makes documents, not slides or layouts. || [note] The follow-up index count '435 files' reproduces as lean-L*/**/followups*.json, recursive, at the author's cutoff (439 recursive now, 438 non-recursive, because L390, L392, L395 and this batch were added later). It does not reproduce non-recursively (434 at the cutoff). The labelled path pattern leaves the recursion unstated.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file). All were copied byte-exact to /home/claude/up/L391 and uploaded to Drive Claude/ (follow-up file as LEAN-L391-followups.json, the payload, the review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L391/receipts/.",
+    "Lean total: 650 before, 651 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 650,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261218-A437-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 651
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

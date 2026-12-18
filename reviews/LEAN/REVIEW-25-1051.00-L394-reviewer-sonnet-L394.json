@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L394",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1051.00-L394.json",
+  "sha256": "b22d3f9b3b76fdd0aa7f354c8907eb222a562dc7fe9ebe27718bd3899ad47019"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "54cfc5564d88ce7435894aeac0f75db03deea4385521fc8bd1e8bd7082df3c6f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "derivedFrom says L387 was 'reviewed PASS, not yet certified when read'; L387 (25-1042.00) is now certified (CL-LEAN-20261218-A432-r1, payload sha f22a2564...e2f, same as lean-L387 on disk). No claim of this dossier depends on L387 being uncertified: every cited row text was re-read from the product at 632f620b51 and the statuses of the 8 partials agree with L387 where the statement is the same (5859, 5854, 5857, 5862, 5846, 5864 partial; 5852 and 20068 have no L387 row of the same text). Three more 25-1 dossiers certified after A422 (25-1081 L368r2, 25-1054 L378, 25-1192 L382r2) were compared by script on every shared statement text and differ nowhere.",
+   "fix": "None required; the wording is a dated historical statement."
+  },
+  {
+   "severity": "note",
+   "text": "Row 20068 followUp (and followups.json checkedAgainst) call the L087 amendment of FU-ATLAS-EQUIPMENT-REGISTER one 'naming laboratory equipment'. That amendment is about calibration records of the business's own test and measuring instruments (laboratory there is the calibrating laboratory). The gap (service log, next service due for the business's own equipment) is held by the L003 base draft, so the hold stands.",
+   "fix": "Reword to 'the L003 base draft (service log with next service due)'."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-MAINTENANCE-PLAN (L018 amendment, base in the unfiled research draft) is about recurring preventive visits to customer equipment; a cadence for the college's own equipment is better held by the L003 register's next-service-due field. Gap is still held.",
+   "fix": "Cite L003 FU-ATLAS-EQUIPMENT-REGISTER for own-equipment cadence."
+  },
+  {
+   "severity": "note",
+   "text": "records[] field lists for the contact ('name, phone and email') and the Asset Registry entry ('instrument name, identifier, Owner and expiry date', which omits provider and link) are not worded 'including'. They describe what the work keeps, not a claim of the complete product list; the productGaps rows say 'fields including ...' correctly.",
+   "fix": "Add 'including' to those two lists."
+  }
+ ],
+ "checked": "Hashes of the payload and followups.json verified. lean_check printed LEAN_OK with the pinned O*NET folder and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: all 26 task statements, types, IM importance values and cited row numbers (task_statements.csv:6060-6085, 14 Core and 12 Supplemental; task_ratings.csv 52796-53029, 234 rows), the core-then-supplemental importance order, every 'above N' rank, all 49 software rows (software_skills.csv:19119-19167 with hot and in-demand flags), occupation_data.csv:308, the emerging_tasks.csv:133 revision row, relevance.csv:308 (tier C, 27.1) and the lane allocation entry. Product: every one of the 78 path:line cites read with git show/archive at 632f620b51 (documents generate route and operations write at documents.controller.ts:21; approval who and when at documents.service.ts:491-498, 514-524; email recipient fallback 779-834; status options page.tsx:909-912; Complete and No-show drawers; calendar create dialog fields; availability and public booking staffId; overlap check 1366-1380; reminder window 23-25 h with Gmail and setting above 0; plans.ts staff 1/5 and stock locations 1/3; nine custom-field types; contact note 10,000 characters and authorId; Staff preset levels at team/page.tsx:113-126; approval types and filing levels; refund Tier 3 and discount Tier 2; Asset Registry fields, asset.expiring_soon emitter and Upcoming expirations; V1 gate entries for Learn, Procurement, Suppliers, Events, temporal-flow). No 'hidden' capability is called usable or counted as coverage; the document generator needs operations write and the Lecturer role holds operations write plus settings read; no Time Off, no clinical datum, no session named after one, no law, board or licence named (ttNote and licensing UNVERIFIED). Counts by script: 26 rows, 0 covered, 8 partial (5859, 5854, 5852, 5857, 5862, 5846, 20068, 5864), 18 missing; term search over 3,320 files reproduces (0 lines for syllab, lecturer, laborator, field trip, meteorolog, geolog, oceanograph, atmospher, earth science, seismo; 1 for astronom at recurring-expense.service.ts:35 and 1 for office hours at document-blueprints.ts:117); document-taxonomy.ts grep of syllab, handout, laborator, course, bibliograph, reading list, worksheet, exam finds 0; emitter grep for course/student/lecture/class/grade/syllabus/exam/lab/research/grant/media prefixes finds 0 lines; WORK-LEDGER at the pin has 106 in_flight, 361 follow_ups, 171 owner_queue and the term counts reproduce (media finds the four OQ-A1 rows); the follow-up draft index reproduces as 503 files and 1,068 FU- entries at the stated time. Partials tested against the rating rule and certified precedents: each of the 8 matches the certified L239c1 row of the same text (25-1043.00) and the other certified 25-1 dossiers, and the only disagreements (L291, L364r2 health teaching) are the dossier's own named D-381 differences; the 40 named certified rows were all read by script and every cited status matches. 20068 has no same-text precedent; rated on the purchase like L239c1 5837 and L057c2 981, maintenance missing within the row, acceptable. The 18 missing rows contradict no certified partial of the same text. Absolute-word sentences (52 hits) were scanned and about 20 checked against code (no contact or attendee in the calendar dialog; DocumentInstance has no contact field; Staff preset none levels and connect none; asset registry sends no reminder; custom field keeps one current value; Procurement and Suppliers deferred; no staff-less in-app booking claim). Follow-ups: no new row and no amendment; every referenced draft (STUDENT-RECORD parts 1-4 in L068 r2 and the L239 amendment points 1-2, SLOT-CAPACITY, ENGAGEMENT-RECORD, DONATIONS point 4 with L183, EQUIPMENT-REGISTER, MAINTENANCE-PLAN, SERVICE-CONSUMPTION, SUPPLIER-BILL-DETAIL, MEETING-SCHEDULE, STAFF-FILE, INCIDENT, MEDIA-RELATIONS, INTERACTION-LOG, PUBLIC-BODY-SCOPE) exists in the named latest file and holds the gap cited."
+}

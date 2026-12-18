@@ -1,0 +1,162 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A437-r1",
+  "ledgerSequence": "A437",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L390-L394",
+  "timestampUtc": "2026-12-18T08:09:48Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L390",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "29-2011.04"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2011.04",
+      "title": "Histotechnologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L390",
+      "authorBatch": "L390",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-2011.04-L390.json",
+        "sha256": "44fb9ee509d8217f23c0b9e5bfe150cab4efa32df0438160ca12e516b39ad089",
+        "bytes": 84403,
+        "driveFileId": "1d-xGI1L-0EwcHcDKs-G-jK5S0v2XOaVI",
+        "receiptFile": "LEAN-29-2011.04-L390-receipt.json",
+        "receiptSha256": "ae277b9003e8437df4e7fd858370560fbde8e892c2878ad74b2108484070ca4e",
+        "receiptDriveFileId": "1YEDmsAMfitdWH8bvzf1da16dhVTgaL1T"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L390",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2011.04-L390-reviewer-sonnet-L390.json",
+        "sha256": "465d3be4b022724df3d56e9598b262af9f09c8ade46b76b176119c1b4dc50e9e",
+        "branchPath": "reviews/LEAN/REVIEW-29-2011.04-L390-reviewer-sonnet-L390.json",
+        "driveFileId": "10WWkc47phG9ljBFdfUjcFPobfp-tQR4E",
+        "receiptSha256": "db46ea6c5715178fe011be578b044da764e26facc80b0c98d5cc30b88b35654a",
+        "receiptDriveFileId": "11YBeHOexEsIHTfFvjdfcdxhbqqwvYC6A",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-29-2011.04-L390.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.csv, checked against the payload's relevance field: tier C, score 27.4; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 29-2011.04: 16 rows: 0 covered, 1 partial (22778), 15 missing (22781, 22780, 22791, 22779, 22787, 22784, 22789, 22790, 22782, 22788, 22786, 22783, 22792, 22793, 22785). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L390, batch 'L390', as found. Not a supersession: 29-2011.04 was never lean-certified before.",
+        "counts": {
+          "rows": 16,
+          "covered": 0,
+          "partial": 1,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "22778"
+            ],
+            "missing": [
+              "22781",
+              "22780",
+              "22791",
+              "22779",
+              "22787",
+              "22784",
+              "22789",
+              "22790",
+              "22782",
+              "22788",
+              "22786",
+              "22783",
+              "22792",
+              "22793",
+              "22785"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L390, one occupation; as the author names them (derivedFrom): new dossier, batch L390, one occupation; the healthcare frame (D-395, D-396 (1), D-381 and the open owner questions) and the laboratory setting follow the certified LEAN-29-2011.02-L369.json (cytotechnologists, CL-LEAN-20261218-A413-r1.json, sha256 8d190fa4f27d48082bac9036bd81b630f08fb96c5bc3bd24889270262feb4627) and LEAN-29-2011.00-L247c1.json (medical and clinical laboratory technologists, sha256 aa77ba68f7bd1ee457eca75a2633559e042dee884d28779175f45b3ac88e42aa), whose cited files were compared by script between their pins and this dossier's pin and reread where they moved; the record-keeping basis of row 22778 follows the certified L274 row 892; the ratings, term searches and reasons are this batch's",
+        "keyflowosPin": "KEYFLOWOS 632f620b51 (origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25, commit time 07:11:11 UTC on 2026-12-18, merge of PR #697 'fix/audit-dec2026-rls-decimal-xss-reports-sandbox', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] Journey step 5 is labelled duty 22778 but mostly describes invoicing the clinic; the 22778 content is the owner reading Cadence Alerts. Cosmetic.",
+          "[minor] The equipment-register amendment item (1) overlaps the L087 calibration-history draft in part (history of checks per instrument); the draft names L087 and L027 but could say which parts are new (PM checks, interval roll-forward, edit/remove)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L390",
+        "file": "LEAN-L390-followups.json",
+        "sourceFile": "followups.json (batch folder L390; the file of record, accepted by the PASS review)",
+        "sha256": "06e664388c661166b6c076121e3501cee1099976d59fc6c94ecb31212d7085e5",
+        "driveFileId": "12IyjsSiKKECCUzVymKokBhkbSQdWl99g",
+        "receiptFile": "LEAN-L390-followups-receipt.json",
+        "receiptSha256": "006dac5a60fdabc32e1e0ec1421359d728b747b24f33d54e870fee70ff74f740",
+        "receiptDriveFileId": "1hFK-_xglWsi1ZttiXHdDspkJACvg83j3",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L390",
+        "review": {
+          "files": [
+            "REVIEW-29-2011.04-L390-reviewer-sonnet-L390.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 06e66438...) in REVIEW-29-2011.04-L390-reviewer-sonnet-L390.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L390",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "06e664388c661166b6c076121e3501cee1099976d59fc6c94ecb31212d7085e5"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendments. Amendments: FU-ATLAS-EQUIPMENT-REGISTER (amendment on the L003 base draft): the Settings > Compliance equipment register keeps one next date per entry and cannot record the check that date asks for, move the date, or edit/remove an entry (duty 22778).",
+          "Cites pinned to KEYFLOWOS 632f620b51. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L390: 0 new rows, 1 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L390 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A436-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 632f620b51 (origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25, commit time 07:11:11 UTC on 2026-12-18, merge of PR #697 'fix/audit-dec2026-rls-decimal-xss-reports-sandbox', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 632f620b51fa20779e2fde027d6a0d5d6da4ff25 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L390, batch 'L390'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L390. Reviewer reviewer-sonnet-L390 (claude-sonnet-5-5); recorder recorder-L390-L394 (this session). No session is two of these.",
+    "Counts (from the file, by script): 29-2011.04: 16 rows: 0 covered, 1 partial (22778), 15 missing (22781, 22780, 22791, 22779, 22787, 22784, 22789, 22790, 22782, 22788, 22786, 22783, 22792, 22793, 22785)",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-EQUIPMENT-REGISTER (amendment on the L003 base draft): the Settings > Compliance equipment register keeps one next date per entry and cannot record the check that date asks for, move the date, or edit/remove an entry (duty 22778).",
+    "Reviewer backlog (left in the review file; nothing edited): [minor] Journey step 5 is labelled duty 22778 but mostly describes invoicing the clinic; the 22778 content is the owner reading Cadence Alerts. Cosmetic. || [minor] The equipment-register amendment item (1) overlaps the L087 calibration-history draft in part (history of checks per instrument); the draft names L087 and L027 but could say which parts are new (PM checks, interval roll-forward, edit/remove).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file). All were copied byte-exact to /home/claude/up/L390 and uploaded to Drive Claude/ (follow-up file as LEAN-L390-followups.json, the payload, the review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L390/receipts/.",
+    "Lean total: 649 before, 650 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 649,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261218-A436-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 650
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

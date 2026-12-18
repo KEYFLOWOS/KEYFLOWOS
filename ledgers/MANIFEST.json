@@ -2498,6 +2498,26 @@
    "file": "CL-LEAN-20261218-A436-r1.json",
    "sha256": "1b1b97e87be0b09abd7680dc79720530a8bda6502fce194852fff20389e86cbb",
    "driveId": "1v1q3zCPRInpxgigPNd1uaSZ0xLARCKAZ"
+  },
+  {
+   "file": "CL-LEAN-20261218-A437-r1.json",
+   "sha256": "883587ea1ee143ddca961401d1c38110b934b23df334c744b7d0a0b28234f3a7",
+   "driveId": "1UtMmt9d5-WdAS7Wg6Cd8zSOZV3UidHgN"
+  },
+  {
+   "file": "CL-LEAN-20261218-A438-r1.json",
+   "sha256": "22bf163681ce90e7a81031b13f512369d2e39fac63ae2d94548061810f4f558f",
+   "driveId": "1Xf2rjea02czqoFysx2toDMxUrur-A6HD"
+  },
+  {
+   "file": "CL-LEAN-20261218-A439-r1.json",
+   "sha256": "9c7b721111d1900c5a9153a41f38abcb110d4331a2e8940654ab7481842f525f",
+   "driveId": "198byamuKvtDM3jALMv0VebbvIY8ACwQP"
+  },
+  {
+   "file": "CL-LEAN-20261218-A440-r1.json",
+   "sha256": "259b7522f61b580e6ce92c48f168f9a13055d93d7441c3e4cbe044942f2fe2e0",
+   "driveId": "1ZxLEFH8CDYM8VopQSML7VO-BFyByFnot"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

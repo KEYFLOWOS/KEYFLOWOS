@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L390",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2011.04-L390.json",
+  "sha256": "44fb9ee509d8217f23c0b9e5bfe150cab4efa32df0438160ca12e516b39ad089"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "06e664388c661166b6c076121e3501cee1099976d59fc6c94ecb31212d7085e5"
+ },
+ "result": "PASS",
+ "checked": "Histotechnologists 29-2011.04, pin 632f620b51 (equals origin/main). Hashes matched; lean_check LEAN_OK (followups.json is not a dossier, so lean_check prints LEAN_PROBLEMS on it, expected) and lane_check LANE_OK. O*NET by script with csv: all 16 task rows and IM ratings (task_statements 9457-9472, 15 Core 1 Supplemental; task_ratings 144 rows 82388-82531; IM values distinct, ranks reproduce), 10 software rows 23685-23694 (3 Medical, 2 Label making, 1 each of five others; 6 Hot Technology, 0 In Demand), emerging_tasks 190-191, relevance.csv:477 tier C, lane file lists the id. Recounted productGaps: 16 rows, 0 covered, 1 partial (22778), 15 missing; matches. Re-ran the term search on a git archive of the pin (3,320 .ts/.tsx/.prisma files under apps and packages, test paths skipped): all 13 patterns reproduce exactly (zeros; tissue 1 line; preventive maintenance 6 lines in the six files named). Read the cited lines at the pin for the equipment register panel, owner-only save (reusable-capabilities.controller.ts:103-110, 423-431), cadence rules (store.service 362-377, 395-417; recall-cadence 60-140: OVERDUE has no upper cutoff), calendar create (bookings write) and Mark done (event-drawer.tsx:302-306), Asset Registry (form fields, Equipment type, 30-day asset.expiring_soon, Upcoming expirations list), stock adjustment (six reasons, storefront write), Free plan warehouses 1 (plans.ts:358-360), Staff and Front desk presets, Only their book, nav-config Settings section, approval filing and decision levels, refund tier-3 rule, Client portal and Team performance deferred, document generator model call (documents.service.ts:233), calendar_event.* vs /^calendar\\./ bridge, booking.* emitters. Clinical check: no clinical datum is placed in any KEYFLOW field or record; every clinical record is named as held outside KEYFLOW by D-395/D-396(1)/D-381 and cited to BUILD-MAP-001.md lines 1386, 1400-1401; services are named neutrally ('laboratory service'); no session or record named after a test or specimen; no law, board, licence or standard named, no data called regulated (ttNote and licensing UNVERIFIED, honest). Rating rule: bench, examining, staining, testing, repair, supervising and teaching rows missing, consistent with certified L247c1, L369, L164c1, L143c2 rows (statuses re-read from the certified payloads); the one partial, 22778, is a record duty and follows certified L274 892, L084c2 13845, L190c2 17763 (partial); no partial rests on an unruled owner question. roleAccess, approvals (money limits null, honest), ownedEvents empty with note (no unbacked prefix), no role uses the document generator. Sampled about 40 absolute-word sentences (only/no/none/nothing/cannot/never) and checked them against the code; none false. followups.json: see followups verdict.",
+ "followups": {
+  "newRows": "none (rows is empty, stated and justified)",
+  "amendment": "FU-ATLAS-EQUIPMENT-REGISTER: base draft exists in lean-L003/followups.json (id found). Claims verified at the pin: the panel only appends a new entry (handleAddAsset, workspace-assets-and-state-panel.tsx:118-128) and lists slice(-4) (:276-278); 'siteAssets' appears in that panel only (plus its test) and 'nextPmAt' in lines 16 and 125 only, so no page edits, removes or records a check done; the server PUT replaces the list at operations write for the business owner only; nextPmAt becomes a PREVENTIVE_MAINTENANCE rule with lead 21 and grace 1 and intervalDays 0; a fixed date wins over last-completed so a passed date stays OVERDUE until changed; the form's 'Next PM or calibration date' is stored as nextPmAt and nextCalibrationAt is declared at :15 and never sent (web search finds that one line only). Not a duplicate: ten drafts cite the panel (counted by script, matches the stated 10) and none asks for a check recorded against an entry, an interval, roll-forward or edit/remove; L087's amendment asks for a per-instrument calibration record (certificate, as-found result) and overlaps only in part, which the draft states by naming L087 and the L027 readings shape. WORK-LEDGER counts (106/361/171 rows; 'equipment' 1 row OQ-MD-08; other terms 0) and draft-file counts (Cadence 2, others 0) reproduce.",
+  "other": "all drafts and plan ids named on rows exist (FU-ATLAS-ROUTINE-CHECKLIST L003 and L027 r2, FU-ATLAS-SHIFT-ROTA, FU-ATLAS-STAFF-FILE, FU-ATLAS-DOCUMENT-WITHOUT-AI, FU-ATLAS-PUBLIC-BODY-SCOPE; plan ids MD-INV-BATCH-EXPIRY-SERVER, MD-INV-EQUIPMENT-SERVER, MD-INV-EQUIPMENT-WEB, MD-INT-CONTRACT-DESIGN at the cited lines)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Journey step 5 is labelled duty 22778 but mostly describes invoicing the clinic; the 22778 content is the owner reading Cadence Alerts. Cosmetic.",
+   "fix": "Optional: split the step or label it by both purposes."
+  },
+  {
+   "severity": "minor",
+   "text": "The equipment-register amendment item (1) overlaps the L087 calibration-history draft in part (history of checks per instrument); the draft names L087 and L027 but could say which parts are new (PM checks, interval roll-forward, edit/remove).",
+   "fix": "Optional wording."
+  }
+ ]
+}
