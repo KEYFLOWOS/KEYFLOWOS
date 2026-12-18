@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter, useParams, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import { visibleVatNumber } from "@/lib/finance/vat-display";
 import {
   ArrowLeft,
   Send,
@@ -844,6 +845,12 @@ export default function InvoiceDetailPage() {
             <div className="border-t border-border px-5 py-4 space-y-2 bg-muted/20">
               <div className="flex justify-between text-sm text-muted-foreground"><span>Subtotal</span><span>{formatAmount(Number(invoice.subtotal ?? invoice.items?.reduce((s, i) => s + (i.total || i.quantity * i.unitPrice), 0) ?? 0), invoice.currency)}</span></div>
               {(invoice.taxRate || 0) > 0 && <div className="flex justify-between text-sm text-muted-foreground"><span>Tax ({invoice.taxRate}%)</span><span>{formatAmount(invoice.taxAmount ?? 0, invoice.currency)}</span></div>}
+              {visibleVatNumber(invoice.business?.vatNumber, invoice.taxAmount) && (
+                <div className="flex justify-between text-xs text-muted-foreground" data-testid="invoice-vat-number">
+                  <span>VAT No.</span>
+                  <span>{visibleVatNumber(invoice.business?.vatNumber, invoice.taxAmount)}</span>
+                </div>
+              )}
               {(invoice.discountAmount || 0) > 0 && <div className="flex justify-between text-sm text-emerald-600"><span>Discount</span><span>-{formatAmount(invoice.discountAmount ?? 0, invoice.currency)}</span></div>}
               <div className="flex justify-between items-center pt-2 border-t border-border">
                 <span className="text-sm font-bold">Total</span>
@@ -1021,6 +1028,7 @@ interface InvoiceDocument {
   status: string;
   issueDate: string;
   dueDate: string;
+  vatNumber: string | null;
   billTo: { name: string; email: string | null } | null;
   lines: Array<{ description: string; quantity: number; unitPrice: number; total: number }>;
   subtotal: number;
@@ -1047,6 +1055,7 @@ function invoiceDocumentOf(invoice: Invoice, paidAmount: number, remaining: numb
     status: STATUS_META[invoice.status]?.label ?? invoice.status,
     issueDate: invoice.issueDate ? new Date(invoice.issueDate).toLocaleDateString() : "—",
     dueDate: invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString() : "—",
+    vatNumber: visibleVatNumber(invoice.business?.vatNumber, invoice.taxAmount),
     billTo: invoice.contact ? { name: name || "Unnamed", email: invoice.contact.email ?? null } : null,
     lines,
     subtotal: Number(invoice.subtotal ?? lines.reduce((sum, l) => sum + l.total, 0)),
@@ -1085,6 +1094,7 @@ function InvoicePrintSheet({ doc }: { doc: InvoiceDocument }) {
           <div><dt>Status</dt><dd>{doc.status}</dd></div>
           <div><dt>Issue date</dt><dd>{doc.issueDate}</dd></div>
           <div><dt>Due date</dt><dd>{doc.dueDate}</dd></div>
+          {doc.vatNumber && <div><dt>VAT No.</dt><dd>{doc.vatNumber}</dd></div>}
         </dl>
       </div>
       <div className="kf-invoice-print__billto">
@@ -1167,6 +1177,7 @@ async function invoicePdfBlob(doc: InvoiceDocument): Promise<Blob> {
   pdf.setFont("helvetica", "normal");
   pdf.setFontSize(10);
   const meta: Array<[string, string]> = [["Status", doc.status], ["Issue date", doc.issueDate], ["Due date", doc.dueDate]];
+  if (doc.vatNumber) meta.push(["VAT No.", doc.vatNumber]);
   meta.forEach(([label, value], i) => {
     pdf.setTextColor(110);
     pdf.text(text(label), right - 60, 22 + i * 6);
