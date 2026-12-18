@@ -66,7 +66,7 @@ async function generateCrmSuggestions(context: ModuleContext): Promise<AiSuggest
     }
 
     return suggestions;
-  } catch {
+  } catch (__nfErr) { console.warn(`[use-crm-ai-hub] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [{
       id: `error-${Date.now()}`,
       type: "risk",

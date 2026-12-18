@@ -113,7 +113,7 @@ export function PipelineViewsPicker({
     if (!activeView) return false;
     try {
       return JSON.stringify(activeView.filterState) !== JSON.stringify(currentFilterState);
-    } catch {
+    } catch (__nfErr) { console.warn(`[pipeline-views-picker] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return false;
     }
   }, [activeView, currentFilterState]);

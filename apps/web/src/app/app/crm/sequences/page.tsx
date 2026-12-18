@@ -42,7 +42,7 @@ function formatCurrencyShort(value: number, currency: string | null) {
       maximumFractionDigits: 0,
       notation: value > 9999 ? "compact" : "standard",
     }).format(value);
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `$${value.toFixed(0)}`;
   }
 }

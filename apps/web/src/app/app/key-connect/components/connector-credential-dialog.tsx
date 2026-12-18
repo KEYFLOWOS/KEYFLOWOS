@@ -106,7 +106,7 @@ export function ConnectorCredentialDialog({ businessId, type, open, onClose, onS
       await navigator.clipboard.writeText(value);
       setCopied(label);
       setTimeout(() => setCopied(null), 1500);
-    } catch {
+    } catch (__nfErr) { console.warn(`[connector-credential-dialog] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Could not copy to clipboard");
     }
   };

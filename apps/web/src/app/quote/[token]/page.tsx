@@ -32,7 +32,7 @@ function formatMoney(amount: number, currency: string) {
     return new Intl.NumberFormat("en-TT", { style: "currency", currency, currencyDisplay: "code" })
       .format(amount)
       .replace(/\u00a0/g, " ");
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${Number(amount).toFixed(2)}`;
   }
 }

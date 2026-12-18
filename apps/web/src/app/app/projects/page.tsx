@@ -119,7 +119,7 @@ export default function ProjectsPage() {
     try {
       const res = await fetchProjects(businessId);
       if (res.data) setProjects(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 

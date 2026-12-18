@@ -52,7 +52,7 @@ function sectionLabel(genome: GenomeIntegrityResult, key: DnaSectionKey): string
 function formatTime(iso: string): string {
   try {
     return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  } catch {
+  } catch (__nfErr) { console.warn(`[genome-chat-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "";
   }
 }

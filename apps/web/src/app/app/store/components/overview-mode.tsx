@@ -475,7 +475,7 @@ function CrmActionBar({ businessId, businessName, onCopilotAction }: { businessI
       } else {
         setActionState(prev => ({ ...prev, [key]: "idle" }));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[overview-mode] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setActionState(prev => ({ ...prev, [key]: "idle" }));
     }
   }, [businessId, onCopilotAction]);

@@ -201,7 +201,7 @@ function TestimonialCard({
   const formatDate = (d: string) => {
     try {
       return new Date(d).toLocaleDateString("en-TT", { month: "short", year: "numeric" });
-    } catch { return ""; }
+    } catch (__nfErr) { console.warn(`[testimonials-section] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return ""; }
   };
 
   return (

@@ -34,7 +34,7 @@ function ShareIntakeContent() {
       await navigator.clipboard.writeText(parsed.reference);
       setCopiedRef(true);
       setTimeout(() => setCopiedRef(false), 1800);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // Clipboard unavailable in restricted context
     }
   };
