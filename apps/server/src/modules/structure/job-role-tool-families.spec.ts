@@ -1392,7 +1392,7 @@ const UNMAPPED: Record<string, string> = {
   // projects: granted since SWEEP-P0-SCOPES (every ProjectsController route requires projects)
   queue: 'EmailMarketingService.queueCampaign backs no route',
   // reconcile: granted since PR195-BOOKS-DOORS (reconcile_run_auto_match, reconcile_match_line, revenue write)
-  retainers: 'retainer.controller declares no module scope',
+  // retainers: granted since FU-L-069 batch 2 gated RetainerController GET routes (revenue read)
   // save: granted since SWP-CENSUS-V1-B (P90) gated OnboardingConciergeController.saveOnboardingStep (settings write)
   segment: 'reads Prisma directly; no service call',
   send: 'send_message_with_approval: crm:write (CrmService.addNote) beside AiMessageSenderService.sendMessage, which backs no route',
@@ -1475,6 +1475,11 @@ const UNGRANTED: Record<string, string> = {
   // SWEEP-P0-SCOPES: the projects family grants tools now; these two read Prisma directly
   projects_list: 'reads Prisma directly; no service call',
   projects_list_tasks: 'reads Prisma directly; no service call',
+  // FU-L-069 batch 2: retainers GET routes require revenue:read; write routes use @HiddenModuleWrites without static method decorators
+  retainers_create: 'RetainerService.create is reached by retainer.controller, which is unscoped statically (@HiddenModuleWrites)',
+  retainers_log_period: 'RetainerService.createPeriod is reached by retainer.controller, which is unscoped statically (@HiddenModuleWrites)',
+  retainers_update: 'RetainerService.update is reached by retainer.controller, which is unscoped statically (@HiddenModuleWrites)',
+  retainers_update_period: 'RetainerService.updatePeriod is reached by retainer.controller, which is unscoped statically (@HiddenModuleWrites)',
   // SWP-CENSUS-GENOME (P84): update family now grants update_business_blueprint (settings write); update_status_with_confirmation stays split across crm and revenue
   update_status_with_confirmation: 'update_status_with_confirmation needs crm AND revenue (split across two modules), so neither alone grants it',
 };
@@ -1673,6 +1678,10 @@ describe('job role tools — derived from the route decorators (V1-21b)', () => 
         reconcile_match_line: 'write',
         reconcile_run_auto_match: 'write',
         reports_generate: 'read',
+        // FU-L-069 batch 2: RetainerController GET routes require revenue read
+        retainers_get: 'read',
+        retainers_list: 'read',
+        retainers_summary: 'read',
       },
       bookings: {
         // SWP-CENSUS-V1-A (P87): BookingsController write routes require bookings write
