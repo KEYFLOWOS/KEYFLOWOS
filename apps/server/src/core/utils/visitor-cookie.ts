@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { Request } from 'express';
 
 export const VISITOR_COOKIE = 'kf_vid';
@@ -21,7 +23,7 @@ export function readVisitorIdFromRequest(req: Request | undefined | null): strin
       if (!raw) return null;
       try {
         return decodeURIComponent(raw).slice(0, 100);
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[visitor-cookie] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         return raw.slice(0, 100);
       }
     }

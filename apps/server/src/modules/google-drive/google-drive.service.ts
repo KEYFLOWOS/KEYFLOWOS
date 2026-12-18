@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, BadRequestException, Logger, Inject, Optional } from '@nestjs/common';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -198,7 +200,7 @@ export class GoogleDriveService {
       this.acceptedStateNonces.set(state.nonce, state.exp);
 
       return state as OAuthState;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[google-drive.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       this.logger.warn('Failed to verify Drive OAuth state');
       return null;
     }

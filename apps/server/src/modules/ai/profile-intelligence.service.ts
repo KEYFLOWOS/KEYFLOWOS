@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiMemoryService, MemoryCategory, withoutDocumentExtractions } from './ai-memory.service';
@@ -125,7 +127,7 @@ export class ProfileIntelligenceService {
       const snapshot = await this.businessGraph.getSnapshot(businessId, false, { viewerId: userId });
       const revenueLine = snapshot.revenue ? ` Monthly revenue: $${snapshot.revenue.monthlyRevenue.toLocaleString()}.` : '';
       businessContext = `Business name: ${snapshot.business.name || 'Unknown'}. Currency: ${snapshot.business.currency || 'TTD'}. Clients: ${snapshot.contacts.total}. Products: ${snapshot.storefront.activeProductCount}.${revenueLine}`;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[profile-intelligence.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       businessContext = 'Business context unavailable.';
     }
 

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, NotFoundException, OnModuleDestroy, OnModuleInit, BadRequestException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
@@ -23,7 +25,7 @@ function resolveTimeZone(raw?: string | null): string {
     try {
       new Intl.DateTimeFormat('en-CA', { timeZone: candidate });
       return candidate;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[recurring-expense.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       // Unknown IANA zone: fall back to the business schema default.
     }
   }

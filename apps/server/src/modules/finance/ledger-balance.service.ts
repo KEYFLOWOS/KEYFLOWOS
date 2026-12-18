@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -89,7 +91,7 @@ function knownTimeZone(timeZone: string | null | undefined): string {
     try {
       new Intl.DateTimeFormat('en-US', { timeZone });
       return timeZone;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[ledger-balance.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       /* not a zone */
     }
   }
