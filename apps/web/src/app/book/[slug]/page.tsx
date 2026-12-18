@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState, useCallback, useMemo } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { apiGet, apiPost, API_BASE } from "@/lib/api";
+import { safeRedirectUrl } from "@/lib/safe-url";
 import { Loader2, Globe, Shield, Flame, Sparkles, X } from "lucide-react";
 import { ItemDetailModal } from "./components/item-detail-modal";
 import { trackStoreEvent, StorefrontConfig, type StorefrontSectionKey } from "@/lib/client";
@@ -831,7 +832,11 @@ function PublicBookingPageInner() {
           }));
         } catch {}
       }
-      window.location.href = storeOrder.payment.redirectUrl;
+      const safePayRedirect = safeRedirectUrl(storeOrder.payment.redirectUrl);
+      if (!safePayRedirect) {
+        return false;
+      }
+      window.location.href = safePayRedirect;
       return true;
     }
 

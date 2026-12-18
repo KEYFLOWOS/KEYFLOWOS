@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { safeExternalHref } from "@/lib/safe-url";
 import {
   Mail,
   Phone,
@@ -341,9 +342,12 @@ export function ContactDetailInfo({
   }
 
   const socialLinks: Array<React.ReactNode> = [];
-  if (linkedinUrl) socialLinks.push(<a key="li" href={linkedinUrl} target="_blank" rel="noopener noreferrer" title="LinkedIn" className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors"><Linkedin className="w-3.5 h-3.5" /></a>);
-  if (instagramUrl) socialLinks.push(<a key="ig" href={instagramUrl} target="_blank" rel="noopener noreferrer" title="Instagram" className="p-1.5 rounded-lg bg-pink-500/10 text-pink-400 hover:bg-pink-500/20 transition-colors"><Instagram className="w-3.5 h-3.5" /></a>);
-  if (twitterUrl) socialLinks.push(<a key="tw" href={twitterUrl} target="_blank" rel="noopener noreferrer" title="Twitter / X" className="p-1.5 rounded-lg bg-sky-500/10 text-sky-400 hover:bg-sky-500/20 transition-colors"><Twitter className="w-3.5 h-3.5" /></a>);
+  const safeLinkedin = safeExternalHref(linkedinUrl);
+  const safeInstagram = safeExternalHref(instagramUrl);
+  const safeTwitter = safeExternalHref(twitterUrl);
+  if (safeLinkedin) socialLinks.push(<a key="li" href={safeLinkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors"><Linkedin className="w-3.5 h-3.5" /></a>);
+  if (safeInstagram) socialLinks.push(<a key="ig" href={safeInstagram} target="_blank" rel="noopener noreferrer" title="Instagram" className="p-1.5 rounded-lg bg-pink-500/10 text-pink-400 hover:bg-pink-500/20 transition-colors"><Instagram className="w-3.5 h-3.5" /></a>);
+  if (safeTwitter) socialLinks.push(<a key="tw" href={safeTwitter} target="_blank" rel="noopener noreferrer" title="Twitter / X" className="p-1.5 rounded-lg bg-sky-500/10 text-sky-400 hover:bg-sky-500/20 transition-colors"><Twitter className="w-3.5 h-3.5" /></a>);
 
   const typedValuesRecord: Record<string, unknown> = {};
   if (customFieldValues) {

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { Type, Hash, Calendar, List, CheckSquare, Link, Mail, Text, Loader2 } from "lucide-react";
+import { safeExternalHref } from "@/lib/safe-url";
 import {
   fetchCustomFieldDefinitions,
   type CustomFieldDefinition,
@@ -194,8 +195,12 @@ function renderReadOnlyValue(def: CustomFieldDefinition, value: unknown): React.
     return value ? "Yes" : "No";
   }
   if (def.type === "URL" && typeof value === "string") {
+    const safeHref = safeExternalHref(value);
+    if (!safeHref) {
+      return <span className="break-all">{value}</span>;
+    }
     return (
-      <a href={value} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">
+      <a href={safeHref} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">
         {value}
       </a>
     );

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, ChevronLeft, Footprints } from "lucide-react";
 import { useGuide } from "@/contexts/guide-context";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
+import { safeRedirectUrl } from "@/lib/safe-url";
 
 function Spotlight({ rect }: { rect: DOMRect | null }) {
   if (!rect) return null;
@@ -185,7 +186,10 @@ export function GuideOverlay() {
     } else if (action === "scroll") {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
     } else if (action === "navigate" && actionValue) {
-      window.location.href = actionValue;
+      const safeTarget = safeRedirectUrl(actionValue, { sameOriginOnly: true });
+      if (safeTarget) {
+        window.location.href = safeTarget;
+      }
     }
     // "highlight" is handled by spotlight rect
   }, [isActive, currentStep]);
