@@ -109,7 +109,6 @@ export class LivekitService {
     if (!userId) throw new UnauthorizedException('A signed-in member is required to start a voice session');
     const roomName = `key-voice-${randomUUID()}`;
     const identity = `user-${userId}`;
-    const metadata = JSON.stringify({ businessId, userId });
 
     verifyAuthorizationGrant(grant, {
       operationId: 'livekit_voice_agent_dispatch',
@@ -118,12 +117,37 @@ export class LivekitService {
       modality: 'realtime_voice',
     });
 
-    await this.roomClient().createRoom({
-      name: roomName,
-      metadata,
-      emptyTimeout: 300,
-      maxParticipants: 10,
+    // Create the VoiceSession row BEFORE creating/dispatching the room so the
+    // worker always receives the exact `sessionId` in dispatch metadata and can
+    // never race onto or overwrite an earlier session's transcript.
+    const session = await this.prisma.client.voiceSession.create({
+      data: {
+        businessId,
+        userId,
+        mode: 'livekit_full_duplex',
+        status: 'ACTIVE',
+        commandItems: [{ roomName, identity, event: 'created', at: new Date().toISOString() }],
+      },
     });
+
+    const metadata = JSON.stringify({ businessId, userId, sessionId: session.id });
+
+    try {
+      await this.roomClient().createRoom({
+        name: roomName,
+        metadata,
+        emptyTimeout: 300,
+        maxParticipants: 10,
+      });
+    } catch (err) {
+      await this.prisma.client.voiceSession
+        .updateMany?.({
+          where: { id: session.id, businessId },
+          data: { status: 'ENDED', endedAt: new Date() },
+        })
+        ?.catch(() => {});
+      throw err;
+    }
 
     // Dispatch the KEY voice agent. Best-effort: if no worker is running the
     // room still works for human-to-human voice; the user is told the agent
@@ -143,16 +167,6 @@ export class LivekitService {
     });
     at.addGrant({ room: roomName, roomJoin: true, canPublish: true, canSubscribe: true });
     const token = await at.toJwt();
-
-    const session = await this.prisma.client.voiceSession.create({
-      data: {
-        businessId,
-        userId,
-        mode: 'livekit_full_duplex',
-        status: 'ACTIVE',
-        commandItems: [{ roomName, identity, event: 'created', at: new Date().toISOString() }],
-      },
-    });
 
     this.logger.log(`Voice session ${session.id} → room ${roomName} (business ${businessId})`);
     return { token, wsUrl: this.wsUrl, roomName, sessionId: session.id };
