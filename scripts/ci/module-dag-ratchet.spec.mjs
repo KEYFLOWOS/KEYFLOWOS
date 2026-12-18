@@ -40,9 +40,21 @@ describe('ARCH-DAG-02: NestJS module circular SCC & forwardRef shrink-only ratch
       live.forwardRefCount <= baseline.forwardRefCount,
       `forwardRef() count grew: live=${live.forwardRefCount} > baseline=${baseline.forwardRefCount}.`,
     );
+    if (typeof baseline.lakosCcd === 'number') {
+      assert.ok(
+        live.lakosCcd <= baseline.lakosCcd,
+        `Lakos Cumulative Component Dependency (CCD) grew: live=${live.lakosCcd} > baseline=${baseline.lakosCcd}.`,
+      );
+    }
+    if (typeof baseline.circularityIndex === 'number') {
+      assert.ok(
+        live.circularityIndex <= baseline.circularityIndex,
+        `CDFD cycle-edge circularityIndex grew: live=${live.circularityIndex} > baseline=${baseline.circularityIndex}.`,
+      );
+    }
   });
 
-  it('negative control: Tarjan SCC and bidirectional detector fail closed on synthetic cycles', () => {
+  it('negative control: Tarjan SCC, Lakos CCD/NCCD, and CDFD circularity fail closed on synthetic cycles', () => {
     const dag = summarizeModuleAdjacency({
       core: [],
       crm: ['core'],
@@ -51,6 +63,10 @@ describe('ARCH-DAG-02: NestJS module circular SCC & forwardRef shrink-only ratch
     assert.equal(dag.maxSccSize, 0);
     assert.equal(dag.cyclicModuleCount, 0);
     assert.equal(dag.bidirectionalPairCount, 0);
+    assert.equal(dag.cyclicEdgeCount, 0);
+    assert.equal(dag.circularityIndex, 0);
+    assert.equal(dag.lakosCcd, 6);
+    assert.equal(dag.lakosNccd, 1.2);
 
     const cyclic = summarizeModuleAdjacency({
       alpha: ['beta'],
@@ -61,6 +77,10 @@ describe('ARCH-DAG-02: NestJS module circular SCC & forwardRef shrink-only ratch
     assert.equal(cyclic.maxSccSize, 3);
     assert.equal(cyclic.cyclicModuleCount, 3);
     assert.equal(cyclic.bidirectionalPairCount, 1);
+    assert.equal(cyclic.cyclicEdgeCount, 4);
+    assert.equal(cyclic.circularityIndex, 0.8);
+    assert.equal(cyclic.lakosCcd, 13);
+    assert.ok(cyclic.lakosNccd > dag.lakosNccd);
     assert.deepEqual(cyclic.bidirectionalPairs, [['alpha', 'beta']]);
     assert.deepEqual(computeTarjanSccs(cyclic.adjacency)[0], ['alpha', 'beta', 'gamma']);
   });

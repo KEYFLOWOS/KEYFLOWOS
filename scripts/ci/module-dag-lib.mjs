@@ -201,6 +201,55 @@ export function summarizeModuleAdjacency(adjacency, extra = {}) {
     reverseAdjacency[m].sort();
   }
 
+  // Lakos Cumulative Component Dependency (CCD) & Normalized CCD (NCCD)
+  // Reference: John Lakos, Large-Scale C++ Software Design.
+  const ccdTreeCache = new Map([[0, 0], [1, 1]]);
+  function balancedBinaryTreeCcd(n) {
+    if (ccdTreeCache.has(n)) return ccdTreeCache.get(n);
+    const left = Math.floor((n - 1) / 2);
+    const right = n - 1 - left;
+    const val = n + balancedBinaryTreeCcd(left) + balancedBinaryTreeCcd(right);
+    ccdTreeCache.set(n, val);
+    return val;
+  }
+
+  let lakosCcd = 0;
+  for (const start of modules) {
+    const visited = new Set([start]);
+    const queue = [start];
+    while (queue.length > 0) {
+      const cur = queue.shift();
+      for (const next of normalized[cur] ?? []) {
+        if (!visited.has(next)) {
+          visited.add(next);
+          queue.push(next);
+        }
+      }
+    }
+    lakosCcd += visited.size;
+  }
+  const treeCcd = balancedBinaryTreeCcd(modules.length);
+  const lakosNccd = treeCcd > 0 ? Number((lakosCcd / treeCcd).toFixed(4)) : 0;
+
+  // Cycle-Edge Circularity Index (CDFD / Tarjan cycle-edge fraction,
+  // Royal Society Open Science Apr 2026): fraction of inter-module edges whose
+  // endpoints lie in the same SCC (0.0 iff acyclic DAG, 1.0 iff all edges cyclic).
+  const sccIdByModule = new Map();
+  sccs.forEach((comp, idx) => {
+    for (const m of comp) sccIdByModule.set(m, idx);
+  });
+  let cyclicEdgeCount = 0;
+  for (const src of modules) {
+    const srcScc = sccIdByModule.get(src);
+    for (const dst of normalized[src]) {
+      if (sccIdByModule.get(dst) === srcScc) {
+        cyclicEdgeCount++;
+      }
+    }
+  }
+  const circularityIndex =
+    totalModuleEdges > 0 ? Number((cyclicEdgeCount / totalModuleEdges).toFixed(4)) : 0;
+
   return {
     moduleCount: modules.length,
     totalModuleEdges,
@@ -210,6 +259,10 @@ export function summarizeModuleAdjacency(adjacency, extra = {}) {
     cyclicSccs,
     bidirectionalPairCount: bidirectionalPairs.length,
     bidirectionalPairs,
+    lakosCcd,
+    lakosNccd,
+    cyclicEdgeCount,
+    circularityIndex,
     adjacency: normalized,
     reverseAdjacency,
     ...extra,

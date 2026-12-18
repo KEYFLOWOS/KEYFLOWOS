@@ -4,7 +4,7 @@ import {
   resolveCrmAccess,
   visibilityClause,
   type CrmAccess,
-} from '../crm/crm-permissions.helper';
+} from '../../core/crm/crm-permissions.helper';
 
 /**
  * CalendarPermissionService
