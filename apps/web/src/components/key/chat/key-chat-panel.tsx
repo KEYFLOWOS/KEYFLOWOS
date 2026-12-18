@@ -38,7 +38,6 @@ export function KeyChatPanel({ className }: KeyChatPanelProps) {
           <motion.div
             ref={panelRef}
             role="dialog"
-            aria-modal="true"
             aria-label="KEY Assistant"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
