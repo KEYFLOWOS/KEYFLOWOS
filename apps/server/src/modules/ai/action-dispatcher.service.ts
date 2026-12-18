@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable, Logger, Optional, forwardRef, Inject } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { FeedbackLoopService } from './feedback-loop.service';
@@ -136,11 +136,11 @@ export class ActionDispatcherService {
     // making dispatch hard-depend on the analysis layer would mean a module
     // that omits it could no longer execute a tool at all.
     @Optional()
-    @Inject(forwardRef(() => FeedbackLoopService))
+    @Inject(FeedbackLoopService)
     private readonly feedbackLoop?: FeedbackLoopService,
     // RR-DISPATCH-ATOMIC-CLAIM (V1-72): appended so positional test constructors stay valid,
     // while NestJS DI requires KeyIdempotencyService (exported by KeyCortexModule).
-    @Inject(forwardRef(() => KeyIdempotencyService))
+    @Inject(KeyIdempotencyService)
     private readonly keyIdempotency?: KeyIdempotencyService,
   ) {}
 
