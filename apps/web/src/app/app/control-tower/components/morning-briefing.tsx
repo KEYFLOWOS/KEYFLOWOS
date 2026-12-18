@@ -175,7 +175,7 @@ export function MorningBriefing({ businessId }: MorningBriefingProps) {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-lg font-bold">{s.value}</span>
-                  <ArrowRight className="w-3 h-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowRight className="w-3 h-3 text-muted-foreground opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity" />
                 </div>
               </button>
             ))}

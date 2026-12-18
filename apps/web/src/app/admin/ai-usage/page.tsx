@@ -97,7 +97,7 @@ function MetricCard({
   accent: string;
 }) {
   return (
-    <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-4 shadow-soft-elevated">
+    <div className="rounded-2xl border border-border/70 bg-background/70 p-4 shadow-soft-elevated">
       <div className="flex items-center gap-2">
         <div className={cn("h-8 w-8 rounded-xl flex items-center justify-center", accent)}>
           <Icon className="w-4 h-4 text-white" />
@@ -181,7 +181,7 @@ export default function AdminAiUsagePage() {
         <button
           onClick={refresh}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl border border-border/70 bg-slate-950/70 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-border/70 bg-background/70 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
         >
           <Loader2 className={cn("w-4 h-4", loading && "animate-spin")} />
           Refresh
@@ -198,18 +198,18 @@ export default function AdminAiUsagePage() {
         <div className="space-y-6 animate-pulse">
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
             {[...Array(4)].map((_, i) => (
-              <div key={i} className="rounded-2xl border border-border/70 bg-slate-950/70 p-4 h-24">
+              <div key={i} className="rounded-2xl border border-border/70 bg-background/70 p-4 h-24">
                 <div className="h-8 w-8 rounded-xl bg-slate-800 mb-2" />
                 <div className="h-4 w-24 bg-slate-800 rounded" />
               </div>
             ))}
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5 h-80">
+            <div className="rounded-2xl border border-border/70 bg-background/70 p-5 h-80">
               <div className="h-4 w-32 bg-slate-800 rounded mb-4" />
               <div className="h-64 bg-slate-800/50 rounded" />
             </div>
-            <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5 h-80">
+            <div className="rounded-2xl border border-border/70 bg-background/70 p-5 h-80">
               <div className="h-4 w-32 bg-slate-800 rounded mb-4" />
               <div className="h-64 bg-slate-800/50 rounded" />
             </div>
@@ -269,7 +269,7 @@ export default function AdminAiUsagePage() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             {/* Feature breakdown chart */}
-            <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5">
+            <div className="rounded-2xl border border-border/70 bg-background/70 p-5">
               <h3 className="text-sm font-semibold flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-muted-foreground" />
                 Top Features by Credits
@@ -294,7 +294,7 @@ export default function AdminAiUsagePage() {
             </div>
 
             {/* Provider breakdown chart */}
-            <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5">
+            <div className="rounded-2xl border border-border/70 bg-background/70 p-5">
               <h3 className="text-sm font-semibold flex items-center gap-2">
                 <Brain className="w-4 h-4 text-muted-foreground" />
                 Provider Distribution
@@ -326,7 +326,7 @@ export default function AdminAiUsagePage() {
           </div>
 
           {/* Top businesses table */}
-          <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5">
+          <div className="rounded-2xl border border-border/70 bg-background/70 p-5">
             <h3 className="text-sm font-semibold mb-4">Top Businesses by AI Usage</h3>
             <DataTable
               data={summary.topBusinesses.map((b) => ({
@@ -348,7 +348,7 @@ export default function AdminAiUsagePage() {
       )}
 
       {/* Alerts table */}
-      <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5">
+      <div className="rounded-2xl border border-border/70 bg-background/70 p-5">
         <h3 className="text-sm font-semibold mb-4">Recent Alerts</h3>
         {alerts.length === 0 ? (
           <div className="text-sm text-muted-foreground py-8 text-center">No recent alerts.</div>
