@@ -140,6 +140,20 @@ function engine<T>(fn: () => T): T {
   }
 }
 
+/** Expiry severity with the product's windows; stored windows that do not hold fall back to the defaults. */
+function lotExpiryOrDefault(
+  expiresOn: string | null,
+  asOfDate: string,
+  warningDays: number | null,
+  criticalDays: number | null,
+): { daysLeft: number; severity: string } | null {
+  try {
+    return stockLotExpirySeverity(expiresOn, asOfDate, { warningDays, criticalDays });
+  } catch {
+    return stockLotExpirySeverity(expiresOn, asOfDate);
+  }
+}
+
 function asStatus(value: string): StockLotStatus {
   return (STOCK_LOT_STATUSES as readonly string[]).includes(value) ? (value as StockLotStatus) : 'QUARANTINED';
 }
@@ -487,15 +501,7 @@ export class InventoryLotsService {
 
     const items = rows.map((row) => {
       const expiresOn = toIsoDay(row.expiresOn);
-      let expiry: { daysLeft: number; severity: string } | null = null;
-      try {
-        expiry = stockLotExpirySeverity(expiresOn, asOfDate, {
-          warningDays: row.product.expiryWarningDays,
-          criticalDays: row.product.expiryCriticalDays,
-        });
-      } catch {
-        expiry = stockLotExpirySeverity(expiresOn, asOfDate);
-      }
+      const expiry = lotExpiryOrDefault(expiresOn, asOfDate, row.product.expiryWarningDays, row.product.expiryCriticalDays);
       return {
         id: row.id,
         productId: row.productId,
