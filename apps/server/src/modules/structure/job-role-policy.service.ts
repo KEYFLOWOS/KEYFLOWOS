@@ -197,6 +197,9 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
     // inventory_advance_purchase_order: POST marketplace purchase-orders/:poId/advance requires expenses write,
     // since a purchase order's receipt posts the purchase (PR195-BOOKS-DOORS, review finding SEC-P195JS-1)
     inventory_advance_purchase_order: 'write',
+    // FU-L-042 (FU-PURCHASE-ORDER-SCOPE, D-146): GET/POST marketplace purchase-orders require expenses read/write
+    inventory_list_purchase_orders: 'read',
+    inventory_create_purchase_order: 'write',
   },
   automations: {},
   // inventory_adjust_stock / inventory_transfer_stock: POST marketplace inventory/adjust and
