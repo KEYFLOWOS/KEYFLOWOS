@@ -23,7 +23,7 @@ const SCHEMA_PATH = path.join(ROOT, 'packages', 'db', 'prisma', 'schema.prisma')
 const BASELINE_PATH = path.join(ROOT, 'scripts', 'ci', 'float-money-columns-baseline.json');
 
 export const MONEY_FIELD_RE =
-  /^(?:total$|.*(?:amount|price|cost|subtotal|tax(?!Id|Code|Type|Rate)|fee|balance|credit(?!Score)|debit|discount(?!Code|Percent|Type|Rate)|revenue(?!QualityScore)|payout|refund|deposit|salary|wage|tip|commission(?!Rate|Percent)|budget|spent|paid(?!At|By|Date)|due(?!At|Date)|owed|profit|contractValue|lifetimeValue))/i;
+  /^(?:total$|.*(?:amount|price|cost|subtotal|tax(?!Id|Code|Type|Rate)|fee|balance|credit(?!Score)|debit|discount(?!Code|Percent|Type|Rate)|revenue(?!QualityScore)|payout|refund|deposit|salary|wage|tip|commission(?!Rate|Percent)|budget|spent|paid(?!At|By|Date)|due(?!At|Date)|owed|profit|contractValue|lifetimeValue|monthlyExpenses|cashOnHand|accountsReceivable|accountsPayable|averageTicket|targetCac|blendedCac|averageOrderValue|startupCapital|currentCashReserve|monthlyBurnRate|debtTotal|fundingRaised|minOrderValue|shippingEstimate|dutiesEstimate|maxDailySpendTtd|estimatedValue))/i;
 
 export const NON_MONEY_SUFFIX_RE =
   /(?:Percent|Rate|Score|Count|Ratio|Index|Weight|Factor|Threshold|Multiplier|Points|Customers|Orders|Contacts|Users|Items|Views|Clicks|Impressions|Sessions|Events|Messages|Posts|Leads|Deals|Tickets|Hours|Minutes|Seconds|Days)$/i;
@@ -84,7 +84,7 @@ test('EG-018 (M09): zero new Float money columns in packages/db/prisma/schema.pr
   assert.ok(Array.isArray(baseline.floatMoneyColumns), 'baseline.floatMoneyColumns must be an array');
 
   const { floatMoney, decimalMoney } = scanFloatMoneyColumns(schemaSrc);
-  assert.ok(decimalMoney.length >= 20, `expected >= 20 Decimal money columns, got ${decimalMoney.length}`);
+  assert.ok(decimalMoney.length >= 38, `expected >= 38 Decimal money columns, got ${decimalMoney.length}`);
 
   const baselineSet = new Set(baseline.floatMoneyColumns);
   const actualSet = new Set(floatMoney);
@@ -102,4 +102,32 @@ test('EG-018 (M09): zero new Float money columns in packages/db/prisma/schema.pr
     [],
     `Migrated/removed Float money column(s) still listed in baseline — shrink float-money-columns-baseline.json: ${staleMigrated.join(', ')}`,
   );
+});
+
+test('Wave 3B: high-traffic foreign keys carry tenant-scoped composite indexes', () => {
+  const schemaSrc = fs.readFileSync(SCHEMA_PATH, 'utf8');
+  const requiredIndexes = [
+    ['Booking', '@@index([businessId, serviceId])'],
+    ['Invoice', '@@index([businessId, taxRateId])'],
+    ['Invoice', '@@index([businessId, campaignId])'],
+    ['PaymentLink', '@@index([businessId, invoiceId])'],
+    ['TimeEntry', '@@index([businessId, taskId])'],
+    ['TimeEntry', '@@index([businessId, invoiceId])'],
+    ['SupportTicket', '@@index([businessId, assignedToId])'],
+    ['RecurringInvoice', '@@index([businessId, contactId])'],
+    ['PayrollItem', '@@index([businessId, assignmentId])'],
+    ['MessageIntake', '@@index([businessId, threadId])'],
+    ['Expense', '@@index([businessId, taxRateId])'],
+    ['MarketplaceListing', '@@index([businessId, productId])'],
+    ['FulfillmentRoute', '@@index([businessId, listingId])'],
+    ['FulfillmentRoute', '@@index([businessId, warehouseId])'],
+  ];
+  for (const [modelName, indexDirective] of requiredIndexes) {
+    const m = schemaSrc.match(new RegExp(`^model\\s+${modelName}\\s*\\{([\\s\\S]*?)^\\}`, 'm'));
+    assert.ok(m, `Model ${modelName} not found in schema.prisma`);
+    assert.ok(
+      m[1].includes(indexDirective),
+      `Model ${modelName} is missing required composite index: ${indexDirective}`,
+    );
+  }
 });

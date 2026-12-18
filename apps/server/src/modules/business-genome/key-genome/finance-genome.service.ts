@@ -537,15 +537,15 @@ export class FinanceGenomeService {
     revenue: number | { toNumber(): number } | null;
     grossProfit: number | { toNumber(): number } | null;
     netProfit: number | { toNumber(): number } | null;
-    monthlyExpenses: number | null;
-    cashOnHand: number | null;
-    accountsReceivable: number | null;
-    accountsPayable: number | null;
+    monthlyExpenses: number | { toNumber(): number } | null;
+    cashOnHand: number | { toNumber(): number } | null;
+    accountsReceivable: number | { toNumber(): number } | null;
+    accountsPayable: number | { toNumber(): number } | null;
     taxReserve: number | { toNumber(): number } | null;
     grossMarginPercent: number | null;
     netMarginPercent: number | null;
     runwayMonths: number | null;
-    averageTicket: number | null;
+    averageTicket: number | { toNumber(): number } | null;
     healthScore: number;
     cashFlowRisk: string;
     marginRisk: string;
@@ -565,15 +565,15 @@ export class FinanceGenomeService {
       revenue: row.revenue != null ? Number(row.revenue) : null,
       grossProfit: row.grossProfit != null ? Number(row.grossProfit) : null,
       netProfit: row.netProfit != null ? Number(row.netProfit) : null,
-      monthlyExpenses: row.monthlyExpenses ?? null,
-      cashOnHand: row.cashOnHand ?? null,
-      accountsReceivable: row.accountsReceivable ?? null,
-      accountsPayable: row.accountsPayable ?? null,
+      monthlyExpenses: row.monthlyExpenses != null ? Number(row.monthlyExpenses) : null,
+      cashOnHand: row.cashOnHand != null ? Number(row.cashOnHand) : null,
+      accountsReceivable: row.accountsReceivable != null ? Number(row.accountsReceivable) : null,
+      accountsPayable: row.accountsPayable != null ? Number(row.accountsPayable) : null,
       taxReserve: row.taxReserve != null ? Number(row.taxReserve) : null,
       grossMarginPercent: row.grossMarginPercent ?? null,
       netMarginPercent: row.netMarginPercent ?? null,
       runwayMonths: row.runwayMonths ?? null,
-      averageTicket: row.averageTicket ?? null,
+      averageTicket: row.averageTicket != null ? Number(row.averageTicket) : null,
       healthScore: row.healthScore,
       cashFlowRisk: row.cashFlowRisk as GenomeFinanceSnapshotData['cashFlowRisk'],
       marginRisk: row.marginRisk as GenomeFinanceSnapshotData['marginRisk'],
