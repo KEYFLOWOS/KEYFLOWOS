@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L365",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2199.11-L365.json",
+  "sha256": "d741f56cfaf643d5c7db66870a88df8a88517e383e9bf927b5424f76a08b39e2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6e7091a9d20b7d4d2f6cd78f5c9d33cf76c1651ce289db888a975db616e707cb"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both files matched the brief before any check. lean_check printed LEAN_OK on the dossier and lane_check printed LANE_OK (followups.json is not a dossier, so lean_check does not apply to it). O*NET 31.0, by script against the pinned CSVs: the 13 tasks (task_statements.csv:3812-3824, 11 Core, 2 Supplemental), all 13 IM values and rows (task_ratings.csv), the 117 occupation rows, the 'above N' ranks, the 8 tools by row and category, the 57 software rows with the 20 category counts, Hot Technology 24 and In Demand 11 with the 11 names, the empty emerging_tasks, occupation_data.csv:188 and relevance.csv:188 (C, 29.1). The pin 4aa0967638 was read with git show (never checked out): all 73 distinct path:line cites resolve, and I read about 60 of them, covering contacts, notes, booking fields and form, Gmail send and editor, quotes, document generator and its status/approval code, document taxonomy lines, the Staff and Owner presets, approval filing and deciding, policy-engine tiers, Autonomy and Authority Grants labels, the flow-bridge patterns, the emitters of booking.created, booking.completed, quote.created and quote.accepted, the 42-day rebook constant, the review-request trigger, the Do Not Contact check, the T&T checklist rule, V1_HIDDEN_MODULES entries for Projects and KEY inbox, and the onboarding matcher. Counts reproduced by script: 13 rows, 0 covered, 2 partial (16566, 16573), 11 missing; the 8 term searches over 3,322 .ts/.tsx files (0,0,0,0,0,0,0 and 8 lines in 4 files for energy, each a voice, theme or placeholder line); the onboarding replay scores (1.1 Consulting for 'solar engineering consultancy', 'solar design', 'pv design'; 0 for the others); WORK-LEDGER at the pin (106, 361, 171 rows; 0 hits for solar, photovoltaic, inverter, single.line, commissioning, site survey); the follow-up draft index (solar 14, photovoltaic 0, inverter 1, site survey 4; the single.line|panel schedules? hit is a 'withdrawn' note of lean-L034/followups-r2.json about single-line imports, as the author says). Precedents: all 42 cited 'row N (task; occupation, status, ledger)' statements were checked against the certified payloads (current4 or the batch payload, and the certifying ledger by payload sha256): every status and ledger matches, and the task texts match for those in current4. Rating rule: the two partial rows (written procedures and checklists drafted by the generator at operations write, with deciding the standard and inspecting missing within them) follow L329r2 18042, L041c2 21347, L191c2 15891, L277 20197, L230r5 14648 and L182c1 3477; none rests on an unruled owner question; the missing rows (site audit, planning, design, CAD drafting, simulation, review, direction, analysis, testing) follow the named missing precedents; no clinical datum enters KEYFLOW. About 42 sentences with no, only, cannot, nothing, none or never were extracted by script and each checked against the code (staff-less booking in-app, uploads against a contact/booking/generated document, no attachment on the Gmail send, no new version on a hand edit, document link to a contact or project, Staff preset levels, connect none for every role, the calendar_event pattern miss, no T&T source named). The upload list says 'include' and 'not a complete list'. Roles: the generator rows hold operations write and settings read or above for both the Owner and the Staff solar engineer. ownedEvents booking. and quote. both have real emitters on v1 paths. Follow-ups: rows [] and amendsDrafts []; every draft the dossier names exists in the latest file of the batch it names (L064 r2, L011 r2, L114 r2, L170 r2, L072, L055, L026, L036, L003, L004, L012, L033, drive L206, research followups) and each cited point (L064 points 1-3, L072 points 1-4, L206 point 1, L170 points 2-3, L012 point 2, L114 point 1) says what the dossier says; none is a duplicate because none is new.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Cite drift, not a fact error: the Settings door cites nav-config.ts:279, 281; line 279 is the Settings entry with module 'settings' (correct), line 281 is the 'items: [' line and Business profile is line 282.",
+   "fix": "Cite apps/web/src/lib/nav-config.ts:279, 282 in a later revision, if one is made."
+  },
+  {
+   "severity": "note",
+   "text": "Row 16570 is rated missing (develop design specifications) while L284 row 1429 (write performance requirements for product development or engineering projects, 17-2141.00) is partial, the nearest same-group precedent. The dossier states the writing-versus-developing rule and names precedents on both sides (L217c1 15866, L229r2 21488 missing; L284 1429, L205c1 14668, L094c3 23637 partial), so the rating is justified and conservative; no hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Referenced draft L012 point (2) of FU-ATLAS-STAFF-FILE says 'documents writes are hidden in v1', which is false (the generator is reachable in Settings > Business profile > Outputs). The dossier does not repeat the claim and cites that draft for its received-or-read point only.",
+   "fix": "none for this batch; correct the L012 text when that draft is filed."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: ownedEventsNote, approvals (Quote Discount at revenue write, Expense and Purchase Order at expenses write, decided at operations write, tier 2 over 20% and tier 3 over 500 for non-owners), money-limit wording (Autonomy enforced on KEY, Authority Grants Max Amount stored, not enforced), the journey and journeyNote (Do Not Contact stops the review-request email, not the rebook reminder), ttNote and licensing (UNVERIFIED, no law, code or body named), and the hidden-module treatment (Projects and KEY inbox deferred, not counted as coverage).",
+   "fix": "none"
+  }
+ ]
+}

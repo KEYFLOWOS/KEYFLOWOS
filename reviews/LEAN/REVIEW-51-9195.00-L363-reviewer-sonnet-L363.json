@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L363",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9195.00-L363.json",
+  "sha256": "61bf3066607842a3f22a14ede33ff8b41a1e114c5a1cdbb5c33fac0bc97039f7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c830054cc1e887c8a3d973b7cd90089d71c7bef31bad03b6186f515581b5010a"
+ },
+ "result": "PASS",
+ "checked": "51-9195.00 Molders, Shapers, and Casters, Except Metal and Plastic, tier C, LC-D65 lane. Both hashes matched the brief first. lean_check (pinned O*NET folder) printed LEAN_OK and lane_check printed LANE_OK. O*NET by script: all 24 task ids, texts, task types (2 Core, 20 Supplemental, 2 blank), IM importances, task_statements rows 17778-17801, task_ratings rows (198 rows, 156449-156646), ordering rule, every 'above N' rank in coreDutiesSelectionNote, 8 software rows 31146-31153 with Hot Technology marks (5 Y, 0 In Demand), occupation_data row 934, 8 reported titles 7672-7679 and relevance.csv row 934 all match. Product: all 54 cited files resolve at 4aa0967638 with no missing path or out-of-range line (script), and the load-bearing lines were read with git show: Staff preset (team/page.tsx:113-114, 126), nav doors (nav-config.ts:219, 223, 279, 292, 339), approval types and filing levels (approval-request.service.ts:15-25, 105-121; nine types confirmed against the form select), calendar create at bookings write and the dialog payload, Mark done, stock adjust and transfer at storefront write, six adjustment reasons, whole-unit Int stock, plans.ts warehouses 1 and 3 and products 25 and 100, equipment register form fields, six workbench tabs, Custom-Order Gate (only two createApprovalRequest calls), quote events and the flow bridge patterns, T&T checklist lines, time-log widget routes, Gmail compose and DTO, v1-modules deferrals (time_tracking, projects, procurement, inbox). Industry-template keyword replay by script reproduces all nine phrases (4 to Retail, 5 to Consulting). Term-search counts reproduced by script over the 3,319 .ts/.tsx/.prisma files of apps and packages (0 for mould, plaster, figurine, candle, curing, parting agent, calipers, band saw, precast, cement; casting 2 lines in 1 file; concrete 32 in 25; fibreglass 3 in 1; work order 6 in 4; formula 48 in 19; tile 42 in 17) and every hit line read. Ratings: 24 rows, 0 covered, 0 partial, 24 missing recounted by script; every physical, reading, measuring act is missing under the rating rule, LC-D63b and LC-D64 do not apply (no estimate, staff scheduling, course material or patient information task); a similarity scan of all certified non-missing rows (609 current payloads) finds no partial or covered precedent for any of the 24 tasks; the 33 precedent mentions (batch, row, text, occupation, status, ledger) all verify against the certified payloads by sha256; all 24 siblingCheck counts reproduce exactly by re-running the stated regular expressions. Sampled 40 absolute-word sentences (no, only, none, nothing, cannot) across the dossier and followups.json against the code; all true. roleAccess, approvals (null limits), licensing (unknown, UNVERIFIED, no law or body named) and ownedEvents [] (no emitter claimed) are honest; no clinical datum, no document-generator role, no upload list. Follow-ups: base draft FU-ATLAS-PRODUCTION-ORDER exists in lean-L046/followups-r2.json (latest of L046) with points (1) to (3) as cited; the L083, L089, L207, L317, L011 and L031 amendments named exist in the latest files of their batches; WORK-LEDGER at the pin (106 in_flight, 361 follow_ups, 171 owner_queue) has no mould, casting, plaster, precast, curing, production-order or equipment-register hit; my own search of all followups*.json in lean-L* and drive/LEAN-L*-followups.json finds no mould, tooling-per-product or cure-period draft.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "productGaps/approvals[0].product says 'the request form has a title, a free-text Description and the approvers, and no field for item lines'. The form (approvals/page.tsx:392-414) also has a Type menu with the nine types. The list is true but is written as if complete.",
+   "fix": "Say 'including a title, a free-text Description, a Type menu and the approver ids'."
+  },
+  {
+   "severity": "minor",
+   "text": "The equipment register entries (rows 23671, 23676, 23677, 23680, 23682, 23688, 23691, records, owner settings write line) are saved by PUT reusable-capabilities/assets, which needs operations write and the business owner membership (reusable-capabilities.controller.ts:423-436, assertCapabilitiesOwner at 103-111), not settings write; settings read only opens the page. The owner here has both, so no status changes, and the molder line (settings none, so no reach) stays true.",
+   "fix": "Note that saving an entry needs operations write and the owner; a non-owner admin cannot save one."
+  },
+  {
+   "severity": "minor",
+   "text": "The calendar-event uses (owner and molder bookings rows, rows 23673, 23676, 23687, record 'Cast batch') do not say that nav-config.ts:467-468 drops the Schedule hub for a business that sells products only, so a products-only workshop does not see the calendar in the menu. Nothing is called usable from a hidden module, and the rows use the calendar as context only, so no rating depends on it.",
+   "fix": "Add 'for a business that sells services or both' beside the calendar use in the owner and molder rows."
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up amendment point (1) (mould with repairs and retirement) overlaps the existing FU-ATLAS-EQUIPMENT-REGISTER family: L003 base (service log and next service due, lean-L003/followups.json), L017 fault log with repair done (lean-L017/followups.json), L056 disposal of surplus equipment (lean-L056/followups.json). The checkedAgainst search did not look for that draft. The parts that are new are the mould tied to the product it casts, the cast count incremented by production-order completion, and the cure period with a release date (point 2).",
+   "fix": "Reference FU-ATLAS-EQUIPMENT-REGISTER (L003, L017, L056) for repairs and retirement, and keep the product link, cast count and cure period as the new content."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 402 followups*.json files in 292 batch folders. Today the script counts 403 in 292 folders: lean-L358/followups-r2.json was written at 06:29:39Z, after the author's final check at 06:26:34Z. The count was true when written. That new file has no mould, tooling or cure content (searched).",
+   "fix": "None needed; a later recorder pass can restate the count."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdicts: no new rows (correct, every other gap is a physical, reading, inspecting or measuring act rated missing). The one amendment of FU-ATLAS-PRODUCTION-ORDER is accepted as not a duplicate (the L083 hold is a non-conformance hold, the L089 shelf life counts to a use-by date, the L148 cure is an adhesive cure on a service job; none is a cure period per cast product or a mould tied to a product), base draft exists in the latest file of L046, all cited drafts and points exist, and counts reproduce by script (106/361/171 ledger rows, 71 drive files, 292 folders).",
+   "fix": "none"
+  }
+ ]
+}

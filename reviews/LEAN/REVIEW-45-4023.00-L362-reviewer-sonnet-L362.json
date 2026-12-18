@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L362",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-4023.00-L362.json",
+  "sha256": "3f0b6546cac06dada7069979d63baae05b9a527f4fb7ce38ba00c9bed6db3f28"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "03af45b85575c45706d5954e5da1bf1f05f9f4867607b90317033ff8c23dd5c1"
+ },
+ "result": "PASS",
+ "checked": "45-4023.00 Log Graders and Scalers only. Hashes of both files matched. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script on the pinned CSVs: 12 tasks at task_statements.csv:13618-13629 (6 Core, 6 Supplemental), text, type, IM value and task_ratings rows all equal, 'above N' ranks recomputed, 10 software rows at software_skills.csv:28607-28616 (Hot Technology Y 8, In Demand Y 0), description at occupation_data.csv:709, relevance.csv:709 (C, 29.5). Every distinct path:line cite (about 100) opened with git show 4aa0967638 and read; plans.ts (Free warehouses 1, :358-360; Flow 3, :408; products 25, :344), the six stock reasons, the nine approval types and filing levels, the nine custom-field types, relationship types, the Staff preset (settings, team, ai none; bookings write; read elsewhere), documents.controller.ts:21 and the Settings door, v1-modules.ts gates (Time tracking, Payroll, Fixed assets, Continental ops, Procurement, Suppliers, Assets). Term-search counts re-run on a git archive of the pin (apps and packages, .ts/.tsx, listed skips): all 13 patterns reproduce exactly (lumber 1, tally 8, the rest 0, with the same file:lines). Onboarding replay re-run on the 12 templates: six queries fall back to Consulting, 'log scaling contractor' matches Trades. Rating: recounted 0 covered, 2 partial (9812, 9820), 10 missing; all 32 'certified rowN (occ, status, ledger)' precedent mentions verified against the payload matched by sha256 from the named ledger; partials 9812 and 9820 tested against L137c2 11380/11383, L331 9809, L022c1 5078 and the reverse L094c3 23640 and L137c2 11388, and rest on no unruled owner question; 9810/9806 in L331 support the missing 9814/9811. Absolute-word sentences: 52 sentence hits scanned by script, 20+ read against code, none false. No clinical datum, no named statute, licence, board or 'regulated' claim; ttNote and licensing are UNVERIFIED and name nothing; the document generator is tied to operations write plus settings read and the Staff preset is shown unable to use it; ownedEvents empty with a note, expense./bill. emitters real (expenses.service.ts:687, 692). Follow-ups: WORK-LEDGER at the pin has 106 in_flight, 361 follow_ups, 171 owner_queue and 0 hits on all 12 stated patterns; the draft-file counts (log.?scal 0, supplier.?ident 0, returned to shipper 0, sawmills? 1, regrad 2, recut 5, scale.?tickets? 8) reproduce; FU-ATLAS-PRODUCE-INTAKE exists in lean-L040/followups.json (the only L040 file) and in the L137 r2 and L225 amendments; the other referenced drafts (FARM-PRODUCTION-RECORD L070 r2/L122 r2/L331, RECIPE-STOCK, ORDER-DELIVERY L006/L214, SUPPLIER-BILL-DETAIL L023 r2, AGENCY-SALE L226, PUBLIC-BODY-SCOPE L033, INDUSTRY-MATCH-SUBSTRING L031 r2) exist; no other draft file (all lean-L*, drive/LEAN-L*) names tally lines, a paint mark, a defect deduction or per-log outcome.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 21015 (arrange hauling) is rated missing following L122c2 23357, L195c1 15930 and L195c3 8188, while certified L040c3 12881 (arrange for transportation or storage of purchased products), L109c2 17683 and L046c1 11372 are partial. The row names the departure and the reason, and a haul by an outside haulier is not a staff booking (LC-D64), so the rating is defensible; the corpus is still split on 'arrange transport' rows.",
+   "fix": "None required. A later corpus-wide ruling on arranged-transport rows may move this row."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json fails lean_check, which is expected: it is a follow-up draft file, not a dossier. Its amendment (three points, owner ruling first) is new and its base draft exists.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Partial 9812 leans on the same free-text workaround that L094c3 23640 rated missing. The row states why it differs (a whole-unit stock count of logs per product, a Supplier contact, and the Notes of the load's expense), and it matches the certified L137c2 rows.",
+   "fix": "None required."
+  }
+ ]
+}

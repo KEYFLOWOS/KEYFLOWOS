@@ -1,0 +1,162 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A408-r1",
+  "ledgerSequence": "A408",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L362-L365",
+  "timestampUtc": "2026-12-18T06:52:13Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L365",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "17-2199.11"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-2199.11",
+      "title": "Solar Energy Systems Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L365",
+      "authorBatch": "L365",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2199.11-L365.json",
+        "sha256": "d741f56cfaf643d5c7db66870a88df8a88517e383e9bf927b5424f76a08b39e2",
+        "bytes": 72923,
+        "driveFileId": "1q8f9UynScSXPN1Pc_DcByxPQcIxjbhEF",
+        "receiptFile": "LEAN-17-2199.11-L365-receipt.json",
+        "receiptSha256": "00034e5e80a95b5c6d2f37fb290976574c40a52d9d56811de92dfde13606a520",
+        "receiptDriveFileId": "1MXX55H8mNAhGXhiBb9I_5p0Xx7bEv6ru"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L365",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2199.11-L365-reviewer-sonnet-L365.json",
+        "sha256": "87d2bf62804c92d50b308de1c9278e91a0a075329422ba5864febedc96a9b1f6",
+        "branchPath": "reviews/LEAN/REVIEW-17-2199.11-L365-reviewer-sonnet-L365.json",
+        "driveFileId": "1qUqaUDidqqNoSOdR4pTvXYB1cdISnwEj",
+        "receiptSha256": "718f3765a5ce31672e8b941c2aaefa26806e0eed25003834a2f8e3baba3bfda8",
+        "receiptDriveFileId": "1-uP0hxKiNwYRSNjKwsiccV_ykBQlOrJP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-2199.11-L365.json), the only revision, with a PASS review on it (no HOLD, no earlier review). Tier C (relevance score 29.1; research/RP-DOSSIER-PURPOSE/relevance.csv:188, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier and score match), LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 13 rows: 0 covered, 2 partial (16566, 16573), 11 missing. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L365, batch 'L365', as found (matches the brief). Not a supersession: 17-2199.11 was never lean-certified before.",
+        "counts": {
+          "rows": 13,
+          "covered": 0,
+          "partial": 2,
+          "missing": 11,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16566",
+              "16573"
+            ],
+            "missing": [
+              "16575",
+              "16571",
+              "16574",
+              "16568",
+              "16572",
+              "16569",
+              "16564",
+              "16570",
+              "16565",
+              "16563",
+              "16567"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L365, one occupation; as the author names them (derivedFrom): new dossier, batch L365; the contact, note, booking, calendar, Gmail, upload, quote, document generator, approval, role and event fragments were taken in the words of the certified L334r2 civil engineers dossier (17-2051.00, pin 114b7eeaf0, CL-LEAN-20261218-A388-r1.json), and each cite was resolved again on this batch's own archive of the pin 4aa0967638, where the one changed cited file moved the Gmail window's line in contact-detail-info.tsx from 118 to 119; the solar frame follows the certified L174c2 energy engineers (17-2199.03), L190c2 solar photovoltaic installers (47-2231.00), L072c4 solar energy installation managers (47-1011.03) and L284 mechanical engineers (17-2141.00) dossiers; precedent statuses and ledgers were read by script from the current certified payloads (certmap.py, sibs.py, q.py); the ratings, the term searches and the onboarding replay are this batch's || Precedents used, read from the current certified payloads named by the latest ledger entries in state/ATLAS-STATE.json ledgersReplayed order (certmap.py): 11-3051.06, 11-3061.00, 11-3071.00, 11-9121.00, 11-9161.00, 11-9199.01, 11-9199.10, 13-1081.01, 13-1081.02, 13-1199.07, 15-1211.00, 15-1253.00, 15-1299.08, 17-1011.00, 17-2051.00, 17-2081.00, 17-2112.00, 17-2141.00, 17-2199.03, 17-3022.00, 19-2041.02, 19-3051.00, 41-9031.00, 47-1011.03, 47-2231.00, 49-2094.00, 51-9071.00.",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Cite drift, not a fact error: the Settings door cites nav-config.ts:279, 281; line 279 is the Settings entry with module 'settings' (correct), line 281 is the 'items: [' line and Business profile is line 282.",
+          "Row 16570 is rated missing (develop design specifications) while L284 row 1429 (write performance requirements for product development or engineering projects, 17-2141.00) is partial, the nearest same-group precedent. The dossier states the writing-versus-developing rule and names precedents on both sides (L217c1 15866, L229r2 21488 missing; L284 1429, L205c1 14668, L094c3 23637 partial), so the rating is justified and conservative; no hold.",
+          "Referenced draft L012 point (2) of FU-ATLAS-STAFF-FILE says 'documents writes are hidden in v1', which is false (the generator is reachable in Settings > Business profile > Outputs). The dossier does not repeat the claim and cites that draft for its received-or-read point only.",
+          "Checked and correct: ownedEventsNote, approvals (Quote Discount at revenue write, Expense and Purchase Order at expenses write, decided at operations write, tier 2 over 20% and tier 3 over 500 for non-owners), money-limit wording (Autonomy enforced on KEY, Authority Grants Max Amount stored, not enforced), the journey and journeyNote (Do Not Contact stops the review-request email, not the rebook reminder), ttNote and licensing (UNVERIFIED, no law, code or body named), and the hidden-module treatment (Projects and KEY inbox deferred, not counted as coverage)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L365",
+        "file": "LEAN-L365-followups.json",
+        "sourceFile": "followups.json (batch folder L365; the file of record, accepted by the PASS review)",
+        "sha256": "6e7091a9d20b7d4d2f6cd78f5c9d33cf76c1651ce289db888a975db616e707cb",
+        "driveFileId": "18unQSiN_cBWjU_A9Tkb6rmFQfiJ5U_a6",
+        "receiptFile": "LEAN-L365-followups-receipt.json",
+        "receiptSha256": "b78320439cd7fdb5dff1603a85834fc8c93a3bc24071ec1926381d5e5345c603",
+        "receiptDriveFileId": "1R9U7m4IIxZxOqyO5TBohUytq92QA5kau",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L365",
+        "review": {
+          "files": [
+            "REVIEW-17-2199.11-L365-reviewer-sonnet-L365.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 6e7091a9...) in REVIEW-17-2199.11-L365-reviewer-sonnet-L365.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L365",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "6e7091a9d20b7d4d2f6cd78f5c9d33cf76c1651ce289db888a975db616e707cb"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is a physical, reading, teaching, inspecting, designing or judging act with no record of its own, or is held by an existing draft named on its row (rating rule); nothing is drafted here.",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L365."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L365 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L365, batch 'L365'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L365. Reviewer reviewer-sonnet-L365 (claude-sonnet-5-5); recorder recorder-L362-L365 (this session). No session is two of these.",
+    "Counts (from the file, by script): 17-2199.11: 13 rows: 0 covered, 2 partial (16566, 16573), 11 missing (16575, 16571, 16574, 16568, 16572, 16569, 16564, 16570, 16565, 16563, 16567).",
+    "Follow-ups: 0 new rows, 0 amendments: every gap is a physical, reading, teaching, inspecting, designing or judging act with no record of its own, or is held by an existing draft named on its row (rating rule); nothing is drafted here.",
+    "Reviewer backlog (left in the review file; nothing edited): Cite drift, not a fact error: the Settings door cites nav-config.ts:279, 281; line 279 is the Settings entry with module 'settings' (correct), line 281 is the 'items: [' line and Business profile is line 282. | Row 16570 is rated missing (develop design specifications) while L284 row 1429 (write performance requirements for product development or engineering projects, 17-2141.00) is partial, the nearest same-group precedent. The dossier states the writing-versus-developing rule and names precedents on both sides (L217c1 15866, L229r2 21488 missing; L284 1429, L205c1 14668, L094c3 23637 partial), so the rating is justified and conservative; no hold. | Referenced draft L012 point (2) of FU-ATLAS-STAFF-FILE says 'documents writes are hidden in v1', which is false (the generator is reachable in Settings > Business profile > Outputs). The dossier does not repeat the claim and cites that draft for its received-or-read point only. | Checked and correct: ownedEventsNote, approvals (Quote Discount at revenue write, Expense and Purchase Order at expenses write, decided at operations write, tier 2 over 20% and tier 3 over 500 for non-owners), money-limit wording (Autonomy enforced on KEY, Authority Grants Max Amount stored, not enforced), the journey and journeyNote (Do Not Contact stops the review-request email, not the rebook reminder), ttNote and licensing (UNVERIFIED, no law, code or body named), and the hidden-module treatment (Projects and KEY inbox deferred, not counted as coverage).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L365 and uploaded to Drive Claude/ (follow-up file as LEAN-L365-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L365/receipts/.",
+    "Lean total: 620 before, 621 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 620,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A407-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 621
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
