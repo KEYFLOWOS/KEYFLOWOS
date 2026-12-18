@@ -3,7 +3,7 @@ import type {
   BlueprintData,
   BlueprintExecutionRoadmap,
   ComplianceItem,
-} from '../blueprint/blueprint.types';
+} from '../../core/blueprint/blueprint.types';
 import type { GenesisActionPlan, GenesisReadinessScore } from './business-genesis.types';
 
 type DomainKey = 'legal' | 'finance' | 'market' | 'operations' | 'compliance';

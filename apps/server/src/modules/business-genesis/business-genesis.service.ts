@@ -8,10 +8,10 @@ import type {
   BlueprintPatch,
   BlueprintRecommendedEntityType,
   BlueprintRiskItem,
-} from '../blueprint/blueprint.types';
+} from '../../core/blueprint/blueprint.types';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { coerceToContractState } from '../ai/ai-output-contracts';
-import type { GenesisIdeaExtractionContract } from '../ai/ai-output-contracts';
+import { coerceToContractState } from '../../core/ai/ai-output-contracts';
+import type { GenesisIdeaExtractionContract } from '../../core/ai/ai-output-contracts';
 import {
   GenesisActionPlan,
   GenesisIdeaAnalysis,
@@ -28,7 +28,7 @@ import { GenesisRiskRegisterService } from './genesis-risk-register.service';
 import { inferCompliance } from './trinidad-compliance-rules';
 import { GenomeFactService } from '../business-genome/key-genome/genome-fact.service';
 import { GenomeEvidenceService } from '../business-genome/key-genome/genome-evidence.service';
-import type { BlueprintSectionKey } from '../blueprint/blueprint.types';
+import type { BlueprintSectionKey } from '../../core/blueprint/blueprint.types';
 import { normalizeRecommendedEntityType } from '../blueprint/entity-type.helpers';
 
 /**
