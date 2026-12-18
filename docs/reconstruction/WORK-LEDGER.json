@@ -9102,14 +9102,15 @@
    "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): the app's own origins and named providers only (FU-BPM-PAYLINK-HOSTS)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ALIAS2-01",
    "question": "S0-DEPENDABOT-FREEZE: is it superseded by D-332 (2) (triage and close, done under P305)?",
    "default": "yes: recorded as a D row naming S0-DEPENDABOT-FREEZE, cited by a MOOT check; until answered the packet stays todo",
    "blocking": [
     "S0-DEPENDABOT-FREEZE"
    ],
-   "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04"
+   "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04",
+   "answer": "D-413: yes — S0-DEPENDABOT-FREEZE is superseded by D-332 (2) (triage and close, done under P305) and is moot"
   },
   {
    "status": "answered",

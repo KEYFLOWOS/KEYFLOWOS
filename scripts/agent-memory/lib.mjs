@@ -513,7 +513,12 @@ export function isTestFilePath(filePath) {
 export function isDocOnlyPath(filePath) {
   const p = strictNormalizeRelPath(filePath);
   if (!p) return false;
-  return /^docs\//.test(p) || /\.md$/i.test(p) || /^\.agent-control\//.test(p);
+  return (
+    /^docs\//.test(p) ||
+    /\.md$/i.test(p) ||
+    /^\.agent-control\//.test(p) ||
+    /^architecture\/(?:dependencies|inventory)\.json$/.test(p)
+  );
 }
 
 function rawWritablePlanEntries(packet) {
