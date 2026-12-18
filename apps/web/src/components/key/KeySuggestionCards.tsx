@@ -250,7 +250,7 @@ export function KeySuggestionCards({
             } else if (typeof payload?.message === "string" && payload.message.trim()) {
               detail = payload.message;
             }
-          } catch {
+          } catch (__nfErr) { console.warn(`[KeySuggestionCards] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
             // Keep HTTP status fallback when response body is not JSON.
           }
           throw new Error(detail);

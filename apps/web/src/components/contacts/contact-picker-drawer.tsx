@@ -59,7 +59,7 @@ export function ContactPickerDrawer({ isOpen, onClose }: ContactPickerDrawerProp
           return Array.from(merged).sort();
         });
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[contact-picker-drawer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId, statusFilter, search, selectedTags]);
 

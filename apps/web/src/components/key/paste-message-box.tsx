@@ -683,7 +683,7 @@ export function DraftReminder({ businessId, invoiceId, plainText, keyDisabled }:
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-    } catch {
+    } catch (__nfErr) { console.warn(`[paste-message-box] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setCopied(false);
     }
   };

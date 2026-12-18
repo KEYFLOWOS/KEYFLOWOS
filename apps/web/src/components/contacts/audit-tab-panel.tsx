@@ -72,7 +72,7 @@ const ACTION_OPTIONS = [
 ];
 
 function formatTs(ts: string): string {
-  try { return new Date(ts).toLocaleString(); } catch { return ts; }
+  try { return new Date(ts).toLocaleString(); } catch (__nfErr) { console.warn(`[audit-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return ts; }
 }
 
 function actionTone(action: string): string {

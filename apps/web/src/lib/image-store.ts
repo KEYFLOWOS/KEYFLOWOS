@@ -29,7 +29,7 @@ export async function hadBrowserOnlyPhotos(): Promise<boolean> {
     if (typeof indexedDB === "undefined" || typeof indexedDB.databases !== "function") return false;
     const dbs = await indexedDB.databases();
     return dbs.some((d) => d.name === LEGACY_PHOTO_DB);
-  } catch {
+  } catch (__nfErr) { console.warn(`[image-store] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }

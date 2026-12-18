@@ -20,7 +20,7 @@ interface KeyMessageBubbleProps {
 function formatTime(timestamp: number) {
   try {
     return new Date(timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  } catch {
+  } catch (__nfErr) { console.warn(`[key-message-bubble] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "";
   }
 }

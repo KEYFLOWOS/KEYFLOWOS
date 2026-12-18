@@ -167,7 +167,7 @@ export function AiSearchBar({ onSelectContact, onApplyFilters, onExecuteCommand 
       } else {
         toast.error(searchResult.error ?? "Search failed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-search-bar] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("AI processing failed");
     } finally {
       setLoading(false);
