@@ -10,6 +10,8 @@
  *   - `otpauth://totp/...` provisioning URI builder
  *   - Single-use SHA-256 hashed recovery code generation & constant-time verification
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
@@ -172,7 +174,7 @@ export function verifyTotpCode(
     if (secretBytes.length < 10) {
       return { valid: false, acceptedStep: null, delta: null, reason: 'INVALID_SECRET' };
     }
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[totp-mfa.util] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return { valid: false, acceptedStep: null, delta: null, reason: 'INVALID_SECRET' };
   }
 

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
@@ -53,7 +55,7 @@ export class KeyCortexCircadianService {
       }).format(now);
       const parsed = Number.parseInt(hour, 10);
       return Number.isFinite(parsed) ? parsed % 24 : now.getUTCHours();
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-circadian.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       // An invalid tz string must not stop a rhythm for every other business.
       // Falling back to UTC keeps the old behaviour rather than skipping.
       return now.getUTCHours();
@@ -69,7 +71,7 @@ export class KeyCortexCircadianService {
       }).format(now);
       const index = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(day);
       return index >= 0 ? index : now.getUTCDay();
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-circadian.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return now.getUTCDay();
     }
   }

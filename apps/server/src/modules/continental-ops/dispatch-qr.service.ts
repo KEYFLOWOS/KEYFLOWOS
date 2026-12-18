@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   BadRequestException,
   ConflictException,
@@ -210,7 +212,7 @@ function validateIanaTimezone(raw: unknown): string {
   const tz = sanitizeRequiredText(raw, 'timezone', 64, false);
   try {
     Intl.DateTimeFormat(undefined, { timeZone: tz });
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[dispatch-qr.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     throw new BadRequestException(`timezone "${tz}" is not a valid IANA timezone`);
   }
   return tz;
@@ -314,7 +316,7 @@ function validateProofPhotoUrl(raw: unknown): string {
   let parsed: URL;
   try {
     parsed = new URL(cleaned);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[dispatch-qr.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     throw new BadRequestException('proofPhoto.url must be a valid HTTPS URL');
   }
   if (parsed.protocol !== 'https:') {

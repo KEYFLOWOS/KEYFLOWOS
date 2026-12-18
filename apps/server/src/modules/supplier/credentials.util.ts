@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from 'crypto';
 import { Logger } from '@nestjs/common';
 
@@ -43,7 +45,7 @@ function parseKeyRing(): ParsedKeyRing | null {
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawRing);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[credentials.util] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a JSON object mapping key IDs to secrets');
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -170,7 +172,7 @@ export function decryptCredentials(encrypted: string): Record<string, unknown> {
     logger.warn('Credentials are not encrypted or in unexpected format');
     try {
       return JSON.parse(encrypted);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[credentials.util] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return {};
     }
   }

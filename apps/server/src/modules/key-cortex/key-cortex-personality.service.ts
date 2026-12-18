@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 // ============================================================
 // KEY Cortex — Personality Engine
 // Manages personas, voices, tones, dynamic system prompts,
@@ -497,7 +499,7 @@ Signature phrases you may occasionally use: ${config.signaturePhrases.join(', ')
 
       if (parts.length === 0) return '';
       return `=== BLUEPRINT VALUES ===\n${parts.join('\n')}\n========================`;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-personality.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return '';
     }
   }
@@ -521,7 +523,7 @@ Signature phrases you may occasionally use: ${config.signaturePhrases.join(', ')
       }
 
       return { conflict: terms.length > 0, terms };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-personality.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return { conflict: false, terms: [] };
     }
   }
