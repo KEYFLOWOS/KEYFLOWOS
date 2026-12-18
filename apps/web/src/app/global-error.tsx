@@ -33,12 +33,13 @@ export default function GlobalError({
             >
               Try Again
             </button>
-            <a
-              href="/"
+            <button
+              type="button"
+              onClick={() => window.location.assign('/')}
               className="rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 text-sm font-medium px-4 py-2.5 min-h-[44px] inline-flex items-center transition-colors"
             >
               Return Home
-            </a>
+            </button>
           </div>
         </div>
       </body>
