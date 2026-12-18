@@ -2,7 +2,7 @@ import { ForbiddenException, Inject, Injectable, Logger, NotFoundException } fro
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CustomerJourneyService } from './customer-journey.service';
 import { AttributionService } from './attribution.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, AiUsagePort } from '../../core/ports/ai-usage.port';
 
 function toNumber(val: unknown): number {
   if (typeof val === 'number') return val;
@@ -24,7 +24,7 @@ export class GrowthIntelligenceService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(CustomerJourneyService) private readonly journeys: CustomerJourneyService,
     @Inject(AttributionService) private readonly attribution: AttributionService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
   ) {}
 
   private get db() {
