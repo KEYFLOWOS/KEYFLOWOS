@@ -16,10 +16,26 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
+const DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Date-only query params (`YYYY-MM-DD`) used as inclusive upper bounds (`to`,
+ * `endDate`, `asOf`) must include the full calendar day through `23:59:59.999Z`.
+ * Otherwise `new Date('YYYY-MM-DD')` resolves to `00:00:00.000Z`, silently
+ * dropping same-day transactions (e.g. evening AST payments posted after
+ * midnight UTC, observed as a 500-unit profit gap in journey H1).
+ */
+export function parseInclusiveEndDate(value: string): Date {
+  const trimmed = value.trim();
+  return DATE_ONLY_RE.test(trimmed)
+    ? new Date(`${trimmed}T23:59:59.999Z`)
+    : new Date(trimmed);
+}
+
 function parseRange(start?: string, end?: string): { from: Date; to: Date } {
   const now = new Date();
   const from = start ? new Date(start) : new Date(now.getFullYear(), now.getMonth(), 1);
-  const to = end ? new Date(end) : now;
+  const to = end ? parseInclusiveEndDate(end) : now;
   if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) {
     throw new BadRequestException('Invalid startDate/endDate');
   }
@@ -118,7 +134,7 @@ export class ReportsController {
     @Res({ passthrough: true }) res?: Response,
   ) {
     const dateStr = pickAsOf(asOf, toQ);
-    const date = dateStr ? new Date(dateStr) : new Date();
+    const date = dateStr ? parseInclusiveEndDate(dateStr) : new Date();
     if (Number.isNaN(date.getTime())) throw new BadRequestException('Invalid asOf');
     const r = await this.ledger.getBalanceSheet(businessId, date);
     if (format === 'csv') return sendCsv(res!, `balance-sheet-${date.toISOString().slice(0, 10)}`, balanceSheetToCsv(r));
@@ -154,7 +170,8 @@ export class ReportsController {
     @Res({ passthrough: true }) res?: Response,
   ) {
     const dateStr = pickAsOf(asOf, toQ);
-    const date = dateStr ? new Date(dateStr) : new Date();
+    const date = dateStr ? parseInclusiveEndDate(dateStr) : new Date();
+    if (Number.isNaN(date.getTime())) throw new BadRequestException('Invalid asOf');
     const r = await this.ledger.getArAging(businessId, date);
     if (format === 'csv') return sendCsv(res!, `ar-aging-${date.toISOString().slice(0, 10)}`, arAgingToCsv(r));
     if (format === 'pdf') return sendPdf(res!, `ar-aging-${date.toISOString().slice(0, 10)}`, await arAgingToPdf(r));
@@ -170,7 +187,8 @@ export class ReportsController {
     @Res({ passthrough: true }) res?: Response,
   ) {
     const dateStr = pickAsOf(asOf, toQ);
-    const date = dateStr ? new Date(dateStr) : new Date();
+    const date = dateStr ? parseInclusiveEndDate(dateStr) : new Date();
+    if (Number.isNaN(date.getTime())) throw new BadRequestException('Invalid asOf');
     const r = await this.ledger.getApAging(businessId, date);
     if (format === 'csv') return sendCsv(res!, `ap-aging-${date.toISOString().slice(0, 10)}`, apAgingToCsv(r));
     if (format === 'pdf') return sendPdf(res!, `ap-aging-${date.toISOString().slice(0, 10)}`, await apAgingToPdf(r));
