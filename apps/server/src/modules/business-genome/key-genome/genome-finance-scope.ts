@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../../core/observability/non-fatal-error';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../../core/authority/module-vocabulary';
 import type { PrismaService } from '../../../core/prisma/prisma.service';
 import {
@@ -322,7 +323,7 @@ function structuredText(v: unknown): string | null {
       return typeof val === 'string' ? val.replace(/\p{Cc}+/gu, ' ') : val;
     });
     return typeof json === 'string' ? json : null;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('genome-finance-scope', __nfErr);
     return null;
   }
 }
@@ -626,7 +627,7 @@ export async function financialProposalsWithProvenance(
       select: { id: true, domain: true, title: true, diagnosis: true },
     })) ?? []) as Array<{ id: string } & GenomeRowFields>;
     recs = new Map(found.map((r) => [r.id, r]));
-  } catch {
+  } catch (__nfErr) { logNonFatalError('genome-finance-scope', __nfErr);
     recs = null;
   }
   return own.map((financial, i) => {
@@ -668,7 +669,7 @@ export async function financialProposalWithProvenance(
       select: { domain: true, title: true, diagnosis: true },
     });
     return !rec || isFinanceRecommendation(rec);
-  } catch {
+  } catch (__nfErr) { logNonFatalError('genome-finance-scope', __nfErr);
     return true;
   }
 }
@@ -701,7 +702,7 @@ export async function readableMemoryEvents<T extends GenomeRowFields & { sourceE
     list.forEach((row, i) => {
       if (!financial[i]) readable.add(row.id);
     });
-  } catch {
+  } catch (__nfErr) { logNonFatalError('genome-finance-scope', __nfErr);
     return kept.filter((e) => e.sourceType !== 'KEY_ACTION_PROPOSAL');
   }
   return kept.filter((e) => e.sourceType !== 'KEY_ACTION_PROPOSAL' || (typeof e.sourceEntityId === 'string' && readable.has(e.sourceEntityId)));
@@ -769,7 +770,7 @@ export async function genomeReaderRevenueLevel(prisma: PrismaService, businessId
         select: { role: true, deletedAt: true, bannedAt: true },
       });
       platformRole = user && !user.deletedAt && !user.bannedAt ? user.role : undefined;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('genome-finance-scope', __nfErr);
       platformRole = undefined;
     }
     if (platformRole === 'SUPER_ADMIN') return 'admin';

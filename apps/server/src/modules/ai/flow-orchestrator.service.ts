@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, forwardRef, NotFoundException, BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, ServiceUnavailableException, type OnModuleInit } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { createHash, randomUUID } from 'crypto';
@@ -277,7 +278,7 @@ export function parseToolArguments(raw: string | null | undefined): { ok: true; 
     if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
       return { ok: true, args: parsed as Record<string, unknown> };
     }
-  } catch {
+  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
     // fall through: refused
   }
   return { ok: false };
@@ -310,7 +311,7 @@ function formatToolCallError(err: unknown): string {
   }
   try {
     return String(err);
-  } catch {
+  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
     return 'unknown error';
   }
 }
@@ -582,7 +583,7 @@ async function turnMemorySight(
       try {
         const policy = self.getJobRolePolicy();
         return policy.isIssued(server.jobRoleEnvelope) ? policy.perceptionOf(server.jobRoleEnvelope) : null;
-      } catch {
+      } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
         return null;
       }
     })();
@@ -753,7 +754,7 @@ function readFlowBoundConfirmation(value: unknown): { bound: FlowBoundConfirmati
   let args: unknown;
   try {
     args = JSON.parse(v.argsJson);
-  } catch {
+  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
     return null;
   }
   if (!args || typeof args !== 'object' || Array.isArray(args)) return null;
@@ -1175,7 +1176,7 @@ export class FlowOrchestratorService implements OnModuleInit {
           this.executeToolAction(businessId, toolName, args, action),
         );
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       // Minimal unit test modules that instantiate FlowOrchestratorService without KeyActionBoundaryService.
     }
   }
@@ -1206,7 +1207,7 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getTriage(): CognitiveTriageService | null {
     try {
       return this.moduleRef.get(CognitiveTriageService, { strict: false });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       return null;
     }
   }
@@ -1595,7 +1596,7 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getUnifiedMemory(): UnifiedMemoryRetrievalService | null {
     try {
       return this.moduleRef.get(UnifiedMemoryRetrievalService, { strict: false });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       return null;
     }
   }
@@ -1800,7 +1801,7 @@ export class FlowOrchestratorService implements OnModuleInit {
         id: userId,
         role: user?.role ?? undefined,
       });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       return false;
     }
   }
@@ -2099,7 +2100,7 @@ export class FlowOrchestratorService implements OnModuleInit {
         });
         return '\n' + lines.join('\n') + '\n\nBusiness Genome facts (working knowledge):\n' + factLines.join('\n');
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       // facts are additive; the blueprint summary above is the baseline
     }
     return '\n' + lines.join('\n');
@@ -6265,7 +6266,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { subject: parsed.subject ?? '', body: parsed.body ?? '', channel, contactName: name };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { subject: `Follow up with ${name}`, body: result.content, channel, contactName: name };
         }
       }
@@ -6295,7 +6296,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { subject: parsed.subject ?? objective, body: parsed.body ?? '', cta: parsed.callToAction ?? '', audience };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { subject: objective, body: result.content, cta: '', audience };
         }
       }
@@ -6332,7 +6333,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { subject: parsed.subject ?? `Payment Reminder - #${invoice.invoiceNumber}`, body: parsed.body ?? '', invoiceNumber: invoice.invoiceNumber, amountDue: Number(invoice.total) };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { subject: `Payment Reminder - #${invoice.invoiceNumber}`, body: result.content, invoiceNumber: invoice.invoiceNumber, amountDue: Number(invoice.total) };
         }
       }
@@ -6360,7 +6361,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { productName: product.name, description: parsed.description ?? '', tagline: parsed.headline ?? product.name };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { productName: product.name, description: result.content, tagline: product.name };
         }
       }
@@ -6401,7 +6402,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { subject: parsed.subject ?? `Update: ${project.name}`, body: parsed.body ?? '', projectName: project.name, progress };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { subject: `Update: ${project.name}`, body: result.content, projectName: project.name, progress };
         }
       }
@@ -7012,7 +7013,7 @@ ${triage.standingContext}`;
                 metaTitle = parsed.metaTitle ?? undefined;
                 metaDescription = parsed.metaDescription ?? undefined;
                 h1 = parsed.h1 ?? undefined;
-              } catch { /* fall through with no meta changes */ }
+              } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr); /* fall through with no meta changes */ }
             }
             const data: Record<string, string> = {};
             if (metaTitle) { data.metaTitle = metaTitle; applied.metaTitle = metaTitle; }
@@ -9143,8 +9144,8 @@ ${triage.standingContext}`;
     let registry: KeyCortexToolRegistryService;
     try {
       registry = this.moduleRef.get(KeyCortexToolRegistryService, { strict: false });
-    } catch {
-      throw new Error(`${toolName} is unavailable: the cortex registry is not loaded`);
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
+      throw new Error(`${toolName} is unavailable: the cortex registry is not loaded`, { cause: __nfErr });
     }
 
     if (!registry.hasTool(cortexName)) {
@@ -9668,7 +9669,7 @@ ${triage.standingContext}`;
     let legacyModules: LegacyModulesService | null;
     try {
       legacyModules = this.moduleRef?.get(LegacyModulesService, { strict: false }) ?? null;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       legacyModules = null;
     }
     return {
