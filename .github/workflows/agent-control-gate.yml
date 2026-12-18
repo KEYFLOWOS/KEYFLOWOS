@@ -5,6 +5,12 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
   merge_group: {}
 
+# Cancel superseded pull_request runs to free runner capacity while never
+# cancelling merge_group runs or colliding across event types.
+concurrency:
+  group: agent-control-gate-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
+
 permissions:
   contents: read
   pull-requests: read
