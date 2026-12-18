@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, NotFoundException, Optional, BadRequestException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -135,7 +137,7 @@ export class SocialService {
         try {
           const recent = await this.publishingService.listRecentPosts(c.platform, c);
           return recent;
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[social.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           return [];
         }
       }),

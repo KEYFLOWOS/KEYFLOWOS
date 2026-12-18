@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AutopilotService } from '../autopilot/autopilot.service';
@@ -754,7 +756,7 @@ export class ClientMomentumService {
     let settings: Awaited<ReturnType<typeof this.autopilotService.getSettings>>;
     try {
       settings = await this.autopilotService.getSettings(businessId);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[client-momentum.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return 0;
     }
 
