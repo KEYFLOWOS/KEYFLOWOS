@@ -22,10 +22,11 @@ function walkProductionTsFiles(dir: string, acc: string[] = []): string[] {
 }
 
 /**
- * Permanent shrink-only UI Accessibility, Light Mode & Mobile Hygiene CI Ratchet (UI-Wave 6).
- * Ceilings may ONLY decrease over time as remaining UI waves merge — never raise them.
+ * UI Accessibility, Light Mode & Mobile Hygiene Regression Budget (UI-Wave 6).
+ * Enforces strict upper limits on known mobile/Light-Mode/a11y regressions
+ * across apps/web/src until every legacy category reaches zero.
  */
-const SHRINK_ONLY_CEILINGS = {
+const UI_HYGIENE_LIMITS = {
   /** Hardcoded dark slate/zinc backgrounds that break Light Mode contrast. */
   darkHardcodes: 201,
   /** Blocking native window.confirm/alert/prompt calls instead of themed ConfirmDialog/toast. */
@@ -56,8 +57,8 @@ const REQUIRED_HUB_BOUNDARIES = [
   "temporal-flow",
 ] as const;
 
-describe("UI Accessibility, Light Mode & Mobile Hygiene Shrink-Only Ratchet (UI-Wave 6)", () => {
-  it("never regresses above shrink-only ceilings for dark hardcodes, native dialogs, touch-hidden actions, 100vh, or transition-all", () => {
+describe("UI Accessibility, Light Mode & Mobile Hygiene Guard (UI-Wave 6)", () => {
+  it("keeps dark hardcodes, native dialogs, touch-hidden actions, 100vh, and transition-all within budget", () => {
     const files = walkProductionTsFiles(WEB_SRC);
     expect(files.length).toBeGreaterThan(500);
 
@@ -78,11 +79,11 @@ describe("UI Accessibility, Light Mode & Mobile Hygiene Shrink-Only Ratchet (UI-
       measured.transitionAll += (src.match(/\btransition-all\b/g) ?? []).length;
     }
 
-    expect(measured.darkHardcodes).toBeLessThanOrEqual(SHRINK_ONLY_CEILINGS.darkHardcodes);
-    expect(measured.nativeDialogs).toBeLessThanOrEqual(SHRINK_ONLY_CEILINGS.nativeDialogs);
-    expect(measured.hoverOnlyTouchHidden).toBeLessThanOrEqual(SHRINK_ONLY_CEILINGS.hoverOnlyTouchHidden);
-    expect(measured.legacy100vh).toBeLessThanOrEqual(SHRINK_ONLY_CEILINGS.legacy100vh);
-    expect(measured.transitionAll).toBeLessThanOrEqual(SHRINK_ONLY_CEILINGS.transitionAll);
+    expect(measured.darkHardcodes).toBeLessThanOrEqual(UI_HYGIENE_LIMITS.darkHardcodes);
+    expect(measured.nativeDialogs).toBeLessThanOrEqual(UI_HYGIENE_LIMITS.nativeDialogs);
+    expect(measured.hoverOnlyTouchHidden).toBeLessThanOrEqual(UI_HYGIENE_LIMITS.hoverOnlyTouchHidden);
+    expect(measured.legacy100vh).toBeLessThanOrEqual(UI_HYGIENE_LIMITS.legacy100vh);
+    expect(measured.transitionAll).toBeLessThanOrEqual(UI_HYGIENE_LIMITS.transitionAll);
   });
 
   it("enforces route-level loading.tsx and error.tsx boundaries on all core /app/* business hubs", () => {
