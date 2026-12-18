@@ -972,7 +972,7 @@ export class KeyCortexReflectionService {
       try {
         const ranked = await this.aiRankDecisions(businessId, decisionEvents);
         return ranked.slice(0, 20); // Top 20 most significant
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         return decisionEvents.slice(0, 20);
       }
     }
@@ -1002,7 +1002,7 @@ ${decisions.map((d, i) => `[${i}] ${JSON.stringify(d).slice(0, 200)}`).join('\n'
     try {
       const indices = JSON.parse(response.content ?? '[]') as number[];
       return indices.map((i) => decisions[i]).filter(Boolean);
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return decisions;
     }
   }
@@ -1047,7 +1047,7 @@ Return JSON: { "actualOutcome": "string", "delta": number } where delta is -1 to
       const result = JSON.parse(response.content ?? '[]') as { actualOutcome: string; delta: number };
       actualOutcome = result.actualOutcome;
       delta = Math.max(-1, Math.min(1, result.delta));
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Fallback: simple heuristic
       delta = this.heuristicOutcomeDelta(decision, subsequentEvents);
       actualOutcome = delta > 0.2 ? 'positive' : delta < -0.2 ? 'negative' : 'neutral';
@@ -1191,7 +1191,7 @@ Return JSON: { "actualOutcome": "string", "delta": number } where delta is -1 to
     try {
       const dataPromises = pairs.map((pair) => this.fetchSourcePairData(businessId, pair.sourceA, pair.sourceB));
       await Promise.all(dataPromises);
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Proceed without correlations
     }
 
@@ -1240,7 +1240,7 @@ Return JSON: { "actualOutcome": "string", "delta": number } where delta is -1 to
         default:
           return [];
       }
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return [];
     }
   }
@@ -1296,7 +1296,7 @@ Return a JSON array of observations. Each observation must be surprising and cre
 
       const parsed = JSON.parse(response.content ?? '[]') as Array<{ sources: string[]; observation: string; strength: number }>;
       connections.push(...parsed.filter((c) => c.strength > 0.3));
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Fallback: generate heuristic connections
       connections.push(...this.generateHeuristicConnections(sourcePairs));
     }
@@ -1367,7 +1367,7 @@ Return JSON array:
           createdAt: new Date(),
         });
       }
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Fallback hypotheses based on connections
       for (const connection of connections.slice(0, 5)) {
         hypotheses.push({
@@ -1487,7 +1487,7 @@ Return JSON array:
           businessId,
           metadata: parsed.metadata,
         });
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         this.logger.debug(`[Synthesis] Skipping unparseable session ${row.key}`);
       }
     }
@@ -1556,7 +1556,7 @@ ${report.topInsights.slice(0, 5).map((i) => `- ${i.description}`).join('\n')}`;
         temperature: 0.5, maxTokens: 800
         },
       );
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Proceed without AI summary
     }
 

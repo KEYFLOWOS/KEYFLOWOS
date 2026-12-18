@@ -174,7 +174,7 @@ export function useContactActions({
           toast.success("Contact created");
         }
       }
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       toast.error("Failed to save contact");
     }
   }, [businessId, loadContacts, loadDetail, loadFlowData, setContacts, setContactDetail]);
@@ -191,7 +191,7 @@ export function useContactActions({
     try {
       await addContactNote(cid, body, businessId, source);
       void loadDetail(cid);
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       const cdNow = contactDetailRef.current;
       if (cdNow) {
         setContactDetail({ ...cdNow, notes: (cdNow.notes ?? []).filter((n) => n.id !== tempId) });
@@ -220,7 +220,7 @@ export function useContactActions({
         remindAt: options?.remindAt,
       }, businessId);
       void loadDetail(cid);
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       const cdNow = contactDetailRef.current;
       if (cdNow) {
         setContactDetail({ ...cdNow, tasks: (cdNow.tasks ?? []).filter((t) => t.id !== tempId) });
@@ -236,7 +236,7 @@ export function useContactActions({
       else await completeContactTask(taskId, businessId);
       const cid = selectedContactIdRef.current;
       if (cid) void loadDetail(cid);
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       toast.error("Failed to update task status");
     }
   }, [businessId, loadDetail]);
@@ -253,7 +253,7 @@ export function useContactActions({
       const cid = selectedContactIdRef.current;
       if (cid) void loadDetail(cid);
       toast.success("Note deleted");
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       const cdNow = contactDetailRef.current;
       if (cdNow && backup) setContactDetail({ ...cdNow, notes: backup });
       toast.error("Failed to delete note");
@@ -272,7 +272,7 @@ export function useContactActions({
       const cid = selectedContactIdRef.current;
       if (cid) void loadDetail(cid);
       toast.success("Task deleted");
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       const cdNow = contactDetailRef.current;
       if (cdNow && backup) setContactDetail({ ...cdNow, tasks: backup });
       toast.error("Failed to delete task");
@@ -295,7 +295,7 @@ export function useContactActions({
       }
       void loadFlowData();
       toast.success("Status updated");
-    } catch { toast.error("Failed to update status"); }
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err)); toast.error("Failed to update status"); }
   }, [businessId, setContacts, setContactDetail, loadFlowData]);
 
   const handleLogEvent = useCallback(async (type: string, description?: string) => {
@@ -367,7 +367,7 @@ export function useContactActions({
         try {
           await deleteContact(id, businessId);
           void loadFlowData();
-        } catch {
+        } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
           // Not deleted: the row is back, so a later Undo has nothing to do (and nothing is in Trash).
           state = "failed";
           restore();
@@ -442,7 +442,7 @@ export function useContactActions({
           status: "LEAD",
         });
         created++;
-      } catch {
+      } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
         // continue with remaining contacts
       }
     }
@@ -463,7 +463,7 @@ export function useContactActions({
       const cid = selectedContactIdRef.current;
       if (cid) void loadDetail(cid);
       toast.success("Note updated");
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       toast.error("Failed to update note");
     }
   }, [businessId, loadDetail]);
@@ -475,7 +475,7 @@ export function useContactActions({
       const cid = selectedContactIdRef.current;
       if (cid) void loadDetail(cid);
       toast.success("Task updated");
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       toast.error("Failed to update task");
     }
   }, [businessId, loadDetail]);
@@ -521,7 +521,7 @@ export function useContactActions({
       setSelectedIds(new Set());
       setSelectMode(false);
       toast.success(`Updated ${ids.size} contact${ids.size !== 1 ? "s" : ""}`);
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       toast.error("Failed to update contacts");
     } finally {
       setBulkLoading(false);
@@ -540,7 +540,7 @@ export function useContactActions({
         return tags.includes(tag.trim()) ? c : { ...c, tags: [...tags, tag.trim()] };
       }));
       toast.success(`Tagged ${ids.size} contact${ids.size !== 1 ? "s" : ""}`);
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       toast.error("Failed to tag contacts");
     } finally {
       setBulkLoading(false);
@@ -576,7 +576,7 @@ export function useContactActions({
           setSelectedIds(new Set());
           setSelectMode(false);
           void loadFlowData();
-        } catch {
+        } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
           toast.error("Failed to delete contacts");
         } finally {
           setBulkLoading(false);
@@ -592,7 +592,7 @@ export function useContactActions({
     try {
       await addContactsToList(businessId, listId, Array.from(ids));
       toast.success(`Added ${ids.size} contact${ids.size !== 1 ? "s" : ""} to list`);
-    } catch {
+    } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
       toast.error("Failed to add contacts to list");
     } finally {
       setBulkLoading(false);
