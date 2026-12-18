@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-18T02:01:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261218-D65-r1",
+ "alias": "LC-D65",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-17 22:01 America/Port_of_Spain (live)",
+   "question": "(unprompted direction)",
+   "verbatim": "Can you please keep completing dossiers? We have 2,000 dossiers to complete. Don't stop. Nobody authorized you to stop. Continue executing all dossiers until we have 100% dossiers made."
+  }
+ ],
+ "basis": "runbooks/HANDOFF-Claude-20261213.md section 5 Q6 (after tier B: all of tier C or only the top) and Q1 (GLOBAL labels); scope/CL-LANE-ALLOCATION-20261214-r1.json",
+ "decision": {
+  "LC-D65a": "The Claude lane continues new lean dossiers without pausing until every occupation in the atlas universe has one. This answers 2026-12-13 Q6: all of O*NET tier C, not only score >= 35.",
+  "LC-D65b": "Order: every uncertified O*NET tier C code below score 35, highest score first (scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll); the pipeline, briefs, review and recording rules are unchanged (LC-D52a lean format, one independent review, superseding ledgers).",
+  "LC-D65c": "GLOBAL labels (473, handoff 2026-12-13 Q1: aliases of certified O*NET dossiers or full dossiers) follow once the O*NET list is done; the owner's '100% dossiers made' reads as full coverage, and the form (alias or dossier) is asked again before that work starts, without pausing the O*NET work."
+ },
+ "enforcement": [
+  "scope/CL-LANE-ALLOCATION-20261218-r2.json",
+  "tools/lane_check.py",
+  "tools/lean_queue.py"
+ ]
+}

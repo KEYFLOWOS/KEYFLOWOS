@@ -18,7 +18,9 @@ Prints LANE_OK or LANE_PROBLEMS with one line per problem; exit 0 / 1."""
 import csv, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ALLOC = os.path.join(ROOT, "scope", "CL-LANE-ALLOCATION-20261214-r1.json")
+ALLOC_REVS = sorted(glob.glob(os.path.join(ROOT, "scope", "CL-LANE-ALLOCATION-*-r*.json")),
+                    key=lambda f: int(re.search(r"-r(\d+)\.json$", f).group(1)))
+ALLOC = ALLOC_REVS[-1]  # newest revision (LC-D65: r2 adds tierCAll)
 ITEMS = set("abcdefghijklmno") | {"A185"}
 ITEM_RE = re.compile(r"LC-D55c item \(([a-o]|A185)\)")
 
@@ -39,7 +41,7 @@ def check_alloc(a):
             if r["universe"] == "ONET"}
     excl = json.load(open(os.path.join(ROOT, "scope/V1-SCOPE-EXCLUSIONS.json")))["excludedOccupations"]
     nd = a["newDossiers"]["Claude"]
-    for c in nd["heldTierA"] + nd.get("tierB", []) + nd["tierC"]:
+    for c in nd["heldTierA"] + nd.get("tierB", []) + nd["tierC"] + nd.get("tierCAll", []):
         if c not in rows:
             p.append(f"NOT_ONET_RELEVANCE {c}")
         if c in excl:
@@ -56,6 +58,15 @@ def check_alloc(a):
             p.append(f"TIER_C_BELOW_MIN {c} tier={r['tier']} score={r['score']}")
     if len(set(nd["tierC"])) != len(nd["tierC"]):
         p.append("TIER_C_DUPLICATE")
+    tca = nd.get("tierCAll", [])  # LC-D65
+    if len(set(tca)) != len(tca):
+        p.append("TIER_C_ALL_DUPLICATE")
+    if set(tca) & (set(nd["heldTierA"]) | set(nd.get("tierB", [])) | set(nd["tierC"])):
+        p.append("TIER_C_ALL_OVERLAP")
+    for c in tca:
+        r = rows.get(c)
+        if r and r["tier"] != "C":
+            p.append(f"TIER_C_ALL_WRONG_TIER {c} tier={r['tier']}")
     return p
 
 
@@ -204,7 +215,7 @@ def check_payload(a, path, certified=None):
             return [f"ITEM_NOT_CLAUDE_LANE ({m.group(1)})"]
         return []
     nd = a["newDossiers"]["Claude"]
-    if d.get("occupationId") not in set(nd["heldTierA"]) | set(nd.get("tierB", [])) | set(nd["tierC"]):
+    if d.get("occupationId") not in set(nd["heldTierA"]) | set(nd.get("tierB", [])) | set(nd["tierC"]) | set(nd.get("tierCAll", [])):
         return [f"CODE_NOT_CLAUDE_LANE {d.get('occupationId')}"]
     return []
 

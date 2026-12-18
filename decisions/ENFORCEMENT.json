@@ -557,6 +557,14 @@
     "tests/test_lc_d63.py"
    ],
    "note": "LC-D64 (split rule for staff coordination, course materials, patient information) is applied as item 4 of the newest LC-D63 scope revision (scope/CL-CORRECTION-D63-CONSISTENCY-r<n>.json); lane_check reads the newest revision and refuses an LC-D63 correction outside it or naming an item it lacks."
+  },
+  "CL-OWNER-DECISION-20261218-D65-r1": {
+   "enforcedBy": [
+    "tools/lane_check.py",
+    "tools/lean_queue.py",
+    "tests/test_lc_d65.py"
+   ],
+   "note": "LC-D65: the newest lane allocation (scope/CL-LANE-ALLOCATION-20261218-r2.json) adds every remaining O*NET tier C code as tierCAll; lane_check refuses a new dossier whose code is in no Claude list (CODE_NOT_CLAUDE_LANE) and checks tierCAll for duplicates, overlap and tier; lean_queue serves tierCAll after tierC."
   }
  }
 }

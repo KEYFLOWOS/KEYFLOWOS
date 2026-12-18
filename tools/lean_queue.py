@@ -9,7 +9,7 @@ The old batch queue (handoff bundle templates/queue.py) skipped every code named
 cited only as precedents in notes, so 110 tier B codes were wrongly treated as done. This queue counts a code as done
 only when it is in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json. Order: heldTierA, tierB (score
 order), tierC (score order), per scope/CL-LANE-ALLOCATION-20261214-r1.json."""
-import csv, json, os, sys
+import csv, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -17,7 +17,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load():
     s = json.load(open(os.path.join(ROOT, "state", "ATLAS-STATE.json")))
     done = set(s.get("leanCertifiedIds") or []) | set(s.get("depthCertifiedIds") or [])
-    a = json.load(open(os.path.join(ROOT, "scope", "CL-LANE-ALLOCATION-20261214-r1.json")))
+    revs = sorted(glob.glob(os.path.join(ROOT, "scope", "CL-LANE-ALLOCATION-*-r*.json")),
+                  key=lambda f: int(re.search(r"-r(\d+)\.json$", f).group(1)))
+    a = json.load(open(revs[-1]))  # newest allocation revision (LC-D65)
     excl = json.load(open(os.path.join(ROOT, "scope", "V1-SCOPE-EXCLUSIONS.json")))["excludedOccupations"]
     rows = [r for r in csv.DictReader(open(os.path.join(ROOT, "research/RP-DOSSIER-PURPOSE/relevance.csv")))
             if r["universe"] == "ONET"]
@@ -34,7 +36,7 @@ def queue(done, a, exclude=()):
 
 def check(done, a, excl, rows):
     nd = a["newDossiers"]["Claude"]
-    lane = set(nd["heldTierA"]) | set(nd.get("tierB", [])) | set(nd["tierC"])
+    lane = set(nd["heldTierA"]) | set(nd.get("tierB", [])) | set(nd["tierC"]) | set(nd.get("tierCAll", []))
     orphans = [r["code"] for r in rows if r["tier"] in ("A", "B") and r["code"] not in done
                and r["code"] not in lane and r["code"] not in excl]
     return [f"UNASSIGNED_UNCERTIFIED {c}" for c in orphans]
