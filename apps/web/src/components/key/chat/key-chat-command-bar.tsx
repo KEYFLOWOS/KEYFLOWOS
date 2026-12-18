@@ -260,9 +260,10 @@ export function KeyChatCommandBar({ onSend, onStop, disabled, showModeBadge = tr
             onKeyDown={handleKeyDown}
             onPaste={handlePaste}
             placeholder="Message KEY... type / for commands"
+            aria-label="Message KEY"
             rows={1}
             disabled={disabled || isUploading}
-            className="max-h-[200px] min-h-[44px] w-full resize-none rounded-xl bg-surface-muted px-3 py-2.5 text-sm leading-relaxed placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-ring/30 disabled:opacity-60"
+            className="max-h-[200px] min-h-[44px] w-full resize-none rounded-xl bg-surface-muted px-3 py-2.5 text-base sm:text-sm leading-relaxed placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:opacity-60"
           />
 
           <div className="flex items-center justify-between px-1 pb-1">
@@ -283,7 +284,7 @@ export function KeyChatCommandBar({ onSend, onStop, disabled, showModeBadge = tr
                 disabled={isLoading || isUploading}
                 onClick={() => fileInputRef.current?.click()}
                 aria-label="Attach file"
-                className="h-8 w-8"
+                className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-9 sm:w-9"
               >
                 {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4" />}
               </Button>
@@ -295,7 +296,7 @@ export function KeyChatCommandBar({ onSend, onStop, disabled, showModeBadge = tr
                 onClick={() => toggleVoice()}
                 aria-label={isRecording ? "Stop recording" : "Voice input"}
                 className={cn(
-                  "h-8 w-8",
+                  "min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-9 sm:w-9",
                   isRecording
                     ? "bg-rose text-white hover:bg-rose animate-pulse"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -311,7 +312,7 @@ export function KeyChatCommandBar({ onSend, onStop, disabled, showModeBadge = tr
                 variant="primary"
                 onClick={onStop}
                 aria-label="Stop"
-                className="h-8 w-9 min-h-8 rounded-full p-0"
+                className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-9 sm:w-10 rounded-full p-0"
               >
                 <Square className="h-3.5 w-3.5" />
               </Button>
@@ -322,7 +323,7 @@ export function KeyChatCommandBar({ onSend, onStop, disabled, showModeBadge = tr
                 disabled={!canSend}
                 onClick={() => onSend()}
                 aria-label="Send"
-                className="h-8 w-9 min-h-8 rounded-full p-0"
+                className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-9 sm:w-10 rounded-full p-0"
               >
                 <ArrowUp className="h-4 w-4" />
               </Button>
@@ -330,8 +331,10 @@ export function KeyChatCommandBar({ onSend, onStop, disabled, showModeBadge = tr
           </div>
         </Surface>
       </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground/60">
-        Hold Space to talk, or tap the mic — KEY answers back. KEY can make mistakes; confirm important actions.
+      <p className="mt-2 text-center text-xs text-muted-foreground">
+        <span className="hidden md:inline">Hold Space to talk, or tap the mic — </span>
+        <span className="md:hidden">Tap the mic to talk — </span>
+        KEY can make mistakes; confirm important actions.
       </p>
     </div>
   );
