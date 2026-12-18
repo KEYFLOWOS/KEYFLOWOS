@@ -16,7 +16,7 @@ class TestLcD60(unittest.TestCase):
 
     def test_tier_b_before_c(self):
         nd = self.a["newDossiers"]["Claude"]
-        self.assertEqual(nd["order"], ["heldTierA", "tierB", "tierC"])
+        self.assertEqual(nd["order"][:3], ["heldTierA", "tierB", "tierC"])  # LC-D65 appends tierCAll after tierC
         q = Q.queue(set(), self.a)
         self.assertLess(q.index(nd["tierB"][0]), q.index(nd["tierC"][0]))
 
