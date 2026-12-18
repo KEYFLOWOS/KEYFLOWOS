@@ -1257,7 +1257,7 @@ function ConnectorFormsTab({
             fields will appear automatically.
           </p>
         ) : (
-          <div className="rounded-2xl border border-border/40 bg-card/40 overflow-hidden">
+          <div className="rounded-2xl border border-border/40 bg-card/40 overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="text-[10px] uppercase tracking-wider text-muted-foreground bg-muted/10">
                 <tr>
