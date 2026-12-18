@@ -102,7 +102,8 @@ export const bookingsRouter: AnyRouter = router({
       // (apps/server/src/modules/bookings/booking-credential-gate.ts). This package cannot import
       // that gate (@keyflow/shared is not one of its dependencies), so it refuses rather than book
       // ungated. A service with no required codes books here as before.
-      if ((service.requiredQualificationCodes ?? []).some((c) => c.trim().length > 0)) {
+      const requiredCodes: readonly string[] = service.requiredQualificationCodes ?? [];
+      if (requiredCodes.some((c: string) => c.trim().length > 0)) {
         throw new TRPCError({
           code: 'CONFLICT',
           message: 'CREDENTIAL_REQUIRED: this service requires staff credentials; book it in the app.',
