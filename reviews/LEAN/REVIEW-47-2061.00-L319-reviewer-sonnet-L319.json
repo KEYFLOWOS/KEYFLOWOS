@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L319",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2061.00-L319.json",
+  "sha256": "0dafec95c129f2d53f4f70c05561939f3651b6e69d3351554035cd48375e019c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e9d296b5194c05f013124e46099f86618148e35421b5f8cfbc056ae013cccf0d"
+ },
+ "result": "PASS",
+ "checked": "47-2061.00 Construction Laborers, tier C (LC-D65), one dossier. Hashes of both files matched before reading. lean_check printed LEAN_OK on the dossier (followups.json is not a dossier and was checked by hand); lane_check printed LANE_OK. O*NET by script against the pinned CSVs: all 27 tasks (task_statements.csv:13852-13878; 8 Core, 19 Supplemental), every statement, task type, IM importance and row cite, the order, every 'above N' rank, 243 rating rows (121412-121654), the 7 software rows (28778-28784, all Hot Technology Y, In Demand N), occupation_data.csv:723 and the title rows 5828-5837. Product: all 90 distinct path:line cites resolved with git show 114b7eeaf0 and the load-bearing ones read (booking create/notes/status routes and drawer, in-app form staff requirement booking-form.tsx:245, completion invoice rule bookings.service.ts:719-734 and 985-1003, review-solicitation 38-44, quote accept and quote.accepted emit, flow-bridge patterns at 32, 76 and 91, calendar_event.* emit, create-event-dialog 165-174, Gmail DTO and compose modal, uploads controller type list, crm contact import and card scan uploads, DocumentInstance model with no contact link, document generator at operations write documents.controller.ts:21 and Outputs tab, Incident Report Template taxonomy:282, Staff preset team/page.tsx:113-126 and 'Only their book' :615, nine approval types, plans.ts Free warehouses 1 and Flow 3, stock transfer movements, equipment register fields 230-262 and the six workbench tabs, V1_HIDDEN_MODULES entries for projects, procurement, fixed_assets). Counts reproduced by script: 3,316 files and every term-search count (0 for 12 patterns; construction 19 lines in 16 files; concrete 32 in 25; compactors|tampers 6 in 5; salvag 20 in 4) on my own git archive of the pin; 573 current payloads and 9,746 productGaps rows rebuilt from the ledgers by sha256; all 27 siblingCheck counts (matched, same status, differing, not comparable) reproduced exactly with the stated regular expressions; 29 'Lnnn row n (occ, status, ledger, superseding ledger)' labels checked against the certified payloads and the ledger chain, 0 wrong; the 11 precedentsUsed row counts exact; 27 rows = 0 covered, 1 partial (11461), 26 missing. Rating: the one partial (11461) rests on keeping the recorded openings and distances as free text, consistent with certified L151c2 row 2845 and L091c3 row 12190 (measure and record rated partial) while measuring, marking and every other physical, signalling, reading, traffic, digging, concrete, scaffold and assisting row follows the missing precedents of 47-2, 47-3, 47-4 and 47-5 (L141c2, L161c2, L171c2, L176c2, L162c3, L165c2, L111c3, L184c1, L269, L273); no row rests on an unruled owner question; LC-D63b and LC-D64 correctly judged not to apply; no clinical datum and no clinical-sounding name (OQ-ALB-01). About 20 absolute-word sentences sampled by script and checked against the code (no upload filed against a contact, booking or generated document; none of the nine approval types names confined-space entry; calendar dialog sends no contact, staff, assignee or attendee; Gmail send has no attachment; Staff preset none levels and connect none for every role; completion invoice only for a priced service with a contact and no existing invoice; T&T checklist item added only when regulatedIndustry; equipment register holds no readings; no contact link on DocumentInstance; deferred modules Projects, Procurement, Fixed assets not counted as coverage; calendar_event.* not matched by /^calendar\\./; 'Only their book' scope exists; stock transfer needs a second location and so a paid plan; industry-template keyword replay of 8 phrases; WORK-LEDGER search counts 106/361/171 and 0 hits for six patterns), all true at the pin. ownedEvents booking. and quote. both have real emitters. roleAccess: the document generator is assigned to the owner and foreman with operations write and settings above read, the labourer holds bookings write, crm, storefront and revenue read per the Staff preset. Approvals, licensing (unknown, UNVERIFIED) and ttNote name no law, board, licence or standard. Follow-ups: see followupsVerdict.",
+ "followupsVerdict": "PASS. No new row. One amendment, of L097 draft FU-ATLAS-PERMIT-TO-WORK (air test before and during confined-space entry): the base draft exists as a row in lean-L097/followups-r2.json, the latest file of L097; the amendments it cites (L111, L126, L131 r2, L158 r2, L166 r2, L218, L139 r2 of FU-ATLAS-METER-READINGS, L087 of FU-ATLAS-EQUIPMENT-REGISTER) all exist in the latest file of their batch. It is new: across every followups*.json in lean-L*/ (including later local batches) and drive/LEAN-L*-followups.json, 'air test/monitor/quality/sample' and 'labourer' find 0 FU objects, gas/oxygen/atmospheric finds the same 2 the author names (L099, L290), 'confined space' finds exactly the 9 FU-ATLAS-PERMIT-TO-WORK objects the author counts (none with an air test); WORK-LEDGER on the pin (106 in_flight, 361 follow_ups, 171 owner_queue) finds 0 rows for confined spaces, atmospheric, gas tests, labourers, scaffold and trench/excavat. The reading shape quoted from the L139 amendment (points 2 and 3) and the L087 and L111 amendments are quoted accurately. No law or standard is named; gases and fields are marked trade practice, UNVERIFIED. The referenced drafts (L061 SITE-DIARY r3, L003 INCIDENT and EQUIPMENT-REGISTER, L110/L138 ESTIMATE-BUILDUP, L011 RECORD-FILING, L064 WORK-ORDER amendment, L214 LABOUR-SUPPLY, L033/L165/L170 PUBLIC-BODY-SCOPE, L031 INDUSTRY-MATCH-SUBSTRING) exist in the files named.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess (owner and foreman, operations write) says the generator drafts 'an incident write-up or a method statement'. The taxonomy has an Incident Report Template (document-taxonomy.ts:282), a Standard Operating Procedure (:224), a Risk Assessment Report (:281) and a Health & Safety Policy (:310), but no 'method statement' type, and the dossier itself says the generator drafts from a fixed list of types.",
+   "fix": "Say 'an incident report or a standard operating procedure' (or name the type), not a method statement."
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] (Quote) lists lines 'of description, quantity and unit price', free-text notes and acceptance without 'including'. QuoteItem also holds a line total and a product link, and Quote holds tax, discount, currency and expiry (schema.prisma:3544-3597). The list is not claimed complete but does not say 'including'.",
+   "fix": "Write 'including lines of description, quantity and unit price'."
+  },
+  {
+   "severity": "minor",
+   "text": "The partial on 11461 rests on the recording half of a task whose main acts (measuring, marking out) are physical and missing. It is consistent with the certified L151c2 row 2845 and L091c3 row 12190 and the row says so, so no hold. Note the booking notes are one free-text field per booking, so the figures are not typed values.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The ttNote says the T&T checklist adds the licensing item 'only when' regulatedIndustry is set. That is true of that item (trinidad-compliance-rules.ts:60-67), but the same file has an always-considered generic item 'Review and obtain any industry-specific licences or permits' (:101-102).",
+   "fix": "Optionally mention the generic item."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'delivery.', 'document.' and 'loan.' 'are taken' without saying by whom; 'delivery.' and 'document.' are forwarded by the flow bridge (event-emitter-flow-bridge.service.ts:81, 85) but ownership is not shown. Not a fact about this dossier's prefixes.",
+   "fix": "Reword to 'not claimed here'."
+  },
+  {
+   "severity": "note",
+   "text": "A Free plan allows one staff member (plans.ts, staffMembers: 1 in the Free limits), so the crew of four to six labourers plus a foreman and tradesmen, each booked as a staff member, needs a paid plan. The dossier does not claim otherwise.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L318",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5081.00-L318.json",
+  "sha256": "b7a3aba07e4154bfe392b2a3928d05c4cda28ecdad963ee0826db8198685d007"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f4fc35f5fcf9acc6f591f398bfc6d0065028563a180d488afbc5c33417cb83da"
+ },
+ "result": "PASS",
+ "followupsResult": "PASS",
+ "checked": "O*NET 31.0 pinned CSVs by script for 47-5081.00: all 14 tasks (statement, Core/Supplemental type, IM importance, task_statements.csv:14756-14769 and task_ratings.csv rows 129494-129619, 126 rows) matched for every coreDuties entry; the 9 Core and 5 Supplemental split; the importance ranks ('above N of 14') recomputed; software_skills.csv:29359-29363 (5 rows, all Hot Technology Y, In Demand N); occupation_data.csv:774 description; sample_of_reported_titles.csv:6241-6247 (7 titles); relevance.csv:774 (score 32.0, tier C, prior 20, customer 12.0, product 0); lane allocation line 288. lean_check printed LEAN_OK and lane_check printed LANE_OK. Product: all 73 distinct path:line cites resolved with git show 114b7eeaf0 (origin/main still 114b7eeaf0, nothing checked out) and the substantive ones read: bookings.controller 170-179 and 204-207, booking-form 245/257-259, booking drawer 582-590/726-733 and field-dispatch-bar, schema Booking 3860-3886, InventoryStock 5856-5859, Expense 4966-4968, plans.ts 358-360 (Free warehouses 1) and 408 (Flow 3), the six adjustment reasons at inventory-command-center 1966-1971 and the Manual-note rule at marketplace.controller 531-542, commerce.controller 359-364/914-921/1588-1590, expenses 163-168, crm 600-606/1042-1045, calendar.controller 448-450 and create-event-dialog 165-174, the Staff preset and owner defaults at team/page.tsx 113-126 (bookings write, settings/team/ai/connect none, read elsewhere; 'Only their book' at 615), nav-config 219-223/279/292/339, the nine approval types and filing/decision levels (approval-request.service 15-25, 105-121; approval.controller 134-135), policy-engine tier rules, Autonomy and Authority Grants labels, the equipment register panel 230-262 (no service-done field) and compliance page 133-134 with the six workbench tabs, completion invoice conditions bookings.service 719/734/959-990, booking.created/completed emitters, flow-bridge /^booking\\./ and /^calendar\\./ (calendar_event.* not matched), review-solicitation 38-44 (not tied to price), the T&T checklist 60-67, industry-templates keyword replay (drilling/mining contractor match 'contractor'; mining company, quarry, salt mine, well drilling, drilling services match none). v1-modules.ts: Projects, Procurement and KEY inbox are hidden and none is counted as coverage. The Inventory page is /app/inventory and uses InventoryCommandCenter. Counts reproduced by script: the term search over 3,316 .ts/.tsx/.prisma files of apps and packages (specs/tests/e2e skipped): excavat, trench, geolog, derrick, rig, borehole/well hole, quarr, explosive and debris 0 each; mine/mining/miner 57 lines in 15 files; drill 25 lines in 7 files; the sampled lines of both read. productGaps 14 rows, 0 covered, 0 partial, 14 missing. siblingCheck rebuilt from all 573 current certified payloads (found by sha256 from the 350 replayed CL-LEAN ledgers, 9,746 productGaps rows): for each of the 14 row patterns the match, same-status and differ counts equal the labels, and the differing and not-comparable sibling sets equal the named ones (17 comparable, 5 not comparable). Rating rule tested on all 14 rows (physical, monitoring, testing, driving, loading, digging, signalling acts) against 47-5, 47-3, 47-1 and 49 precedents: no row has a page doing part of the duty itself; 13703 is not scheduling or assigning (LC-D64 (1)); no estimate (LC-D63b), course material or patient information task. No clinical datum, no law, standard, licence, body or 'regulated' claim is named (ttNote and licensing are UNVERIFIED/unknown). roleAccess, approvals (none a money limit), and ownedEvents=[] with a note naming only real emitters were checked; no role uses the document generator. About 59 absolute-word sentences (no, only, none, nothing, cannot, never) in the author text were scanned and each of the ones making a product claim was checked against the pinned code (at least 20 read in full). followups.json (not a dossier schema, so lean_check's LEAN_PROBLEMS on it is expected): WORK-LEDGER at 114b7eeaf0 has 106 in_flight, 361 follow_ups and 171 owner_queue rows and the seven stated patterns find 0 rows; the follow-up index reproduces exactly when limited to lean-L001..L317 (424 files incl. drive LEAN-L172..L242): trench 5 objects, excavat 14, mining|miners 2, extraction workers 1, driller helper/assistant 0, debris 4, with the named draft ids; every draft the dossier and followups.json name was found by id in the named latest file of its batch (L003, L158-r2, L059-r2, L097-r2, L111, L061-r3, L011-r2, L033, L031-r2, research followups.json) and the points cited (explosives issued/returned, hole as loaded, ground met per hole, excavation permit and locate, workers on site per day) are in them. 0 new rows and 0 amendments, so nothing to duplicate.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "followups.json's follow-up-file counts (trench 5, excavat 14) reproduce only over lean-L001..L317 plus drive L172..L242 as labelled. The folders lean-L319 onward, written after the author's index, add one more 'trench'/'excavat' hit (an FU-ATLAS-PERMIT-TO-WORK object in lean-L319/followups.json). The label names its range, so this is not a hold, and the amendment-free conclusion is unaffected.",
+   "fix": "None required; a recorder rerunning the index over later batches should expect one more PERMIT-TO-WORK hit."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13698 names three differing partial siblings, but the current corpus also holds repair-act rows rated partial that the row's pattern does not catch (47-4071.00 row 11612 'Service, adjust, and make minor repairs ...' and 49-9071.00 row 20672 'Repair machines, equipment, or structures, using tools ...'). The row's missing rating follows the rating rule and the other 47-5 precedents, so the status is right.",
+   "fix": "Optionally add those two to the 13698 sibling list with the same reason."
+  },
+  {
+   "severity": "minor",
+   "text": "approvals[0] names a Purchase Order approval request as available. The approval type exists (approval-request.service.ts:15-25), but Procurement and purchase orders are hidden in v1 (v1-modules.ts:657-674). The row does not count it as coverage and the helper files neither, so it is not a false capability claim.",
+   "fix": "Say 'an Expense approval request (a Purchase Order type also exists, but purchase orders are hidden in v1)'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13698 and records[3] refer to L003 draft FU-ATLAS-EQUIPMENT-REGISTER for the service log. That draft's text says the equipment register is FixedAsset only (hidden) and does not mention the Settings > Compliance register the dossier cites (label, serial, site, warranty, next PM). The dossier says 'referenced, not amended', so no wrong fact is stated.",
+   "fix": "A later amendment of that draft could name the Compliance register as the existing base."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says the 'delivery.', 'document.' and 'loan.' prefixes are 'taken'. 'delivery.' is supported by the message-delivery events recorded in ledger CL-LEAN-20261212-A028 and 'document.' by the L077 dossiers' ownedEvents, but no source is cited for 'loan.'.",
+   "fix": "Cite where each is taken, or drop the sentence."
+  }
+ ]
+}

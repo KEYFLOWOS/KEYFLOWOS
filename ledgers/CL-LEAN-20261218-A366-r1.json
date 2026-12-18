@@ -1,0 +1,159 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A366-r1",
+ "ledgerSequence": "A366",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L318-L323",
+ "timestampUtc": "2026-12-18T04:53:31Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L318",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "47-5081.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "47-5081.00",
+   "title": "Helpers--Extraction Workers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L318",
+   "authorBatch": "L318",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-47-5081.00-L318.json",
+    "sha256": "b7a3aba07e4154bfe392b2a3928d05c4cda28ecdad963ee0826db8198685d007",
+    "bytes": 97144,
+    "driveFileId": "15k4FTyMj7L4P3dGGDmmhGf_ee0dvT_ix",
+    "receiptFile": "LEAN-47-5081.00-L318-receipt.json",
+    "receiptSha256": "2cc23c409616b3f180ac9493d3dff30aa00a49589d933770a2f4185ad781cfc8",
+    "receiptDriveFileId": "1L-Fl8AtIynlBJ6ccB5e1OK1fxImOAedF"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L318",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-47-5081.00-L318-reviewer-sonnet-L318.json",
+    "sha256": "6940672bc239ed72d0e5db39d762308aef4009b26d4b8aa67b38774467426281",
+    "branchPath": "reviews/LEAN/REVIEW-47-5081.00-L318-reviewer-sonnet-L318.json",
+    "driveFileId": "106RdHPdJe_nr4x22dGyf9WGuaAvIr-P6",
+    "receiptSha256": "46ab0ebe5e0f3474c1c9c305f3106ad983e51c23d5a171cb3aa05fd622a09632",
+    "receiptDriveFileId": "1E0z3nS5SJh5TM9JtT62esdoimWA6AWqH",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, no earlier review). Tier C (relevance.tier C, score 32.0, research/RP-DOSSIER-PURPOSE/relevance.csv:774), taken from the file under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json), in Claude's lane under LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json:288, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Rated set: all 14 tasks (9 Core and 5 Supplemental, task_statements.csv:14756-14769, counted from the payload by script). Gaps (from the dossier, by script): 0 covered; 0 partial; 14 missing; every gap is a physical, monitoring, testing, driving, loading, digging or signalling act with no record of its own (rating rule); the equipment service log, the hole as loaded, explosives issued and returned, the ground met per hole and an excavation permit are held by existing drafts named on the rows. Reviewed in full by reviewer-sonnet-L318 and passed (73 distinct path:line cites resolved on the pin, term searches and the siblingCheck rebuilt from 573 current payloads reproduced, rating rule tested on all 14 rows). Rated for a helper employed by a small private Trinidad and Tobago earth-drilling, blasting or quarrying contractor by author judgement (scopeStatement; UNVERIFIED); no law, code, standard, licence or regulator is asserted. Pin KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412'; the author's survey and final check both found origin/main still 114b7eeaf0). The payload declares authorSession author-L318 and batch 'L318', matching the brief. Not a supersession: 47-5081.00 was never lean-certified before.",
+    "counts": {
+     "rows": 14,
+     "covered": 0,
+     "partial": 0,
+     "missing": 14,
+     "dutyIds": {
+      "covered": [],
+      "partial": [],
+      "missing": [
+       "13699",
+       "13700",
+       "13705",
+       "13709",
+       "13702",
+       "13698",
+       "13701",
+       "13708",
+       "13706",
+       "13703",
+       "13710",
+       "13707",
+       "13704",
+       "13711"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author (derivedFrom and the rows, read by script from the certified payload): derivedFrom names L318, L308, L266; same-status precedents named on the rows, by batch (occupation, rows): L158c2 (47-5032.00, 5), L166c2 (47-5071.00, 4), L308 (47-5023.00, 3), L224c1 (47-5012.00, 2), L262c1 (47-2121.00, 2), L165c2 (47-4051.00, 1), L213c1 (47-4041.00, 1), L304 (51-1011.00, 1).",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412'; the author's survey and final check both found origin/main still 114b7eeaf0)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, left as backlog (payload not edited): followups.json's follow-up-file counts (trench 5, excavat 14) reproduce only over lean-L001..L317 plus drive L172..L242 as labelled; later batch folders add one more hit (an FU-ATLAS-PERMIT-TO-WORK object in lean-L319/followups.json). The label names its range; no fix required.",
+     "Minor in the r1 PASS review, left as backlog: row 13698 names three differing partial siblings but the corpus also holds repair-act rows rated partial that its pattern does not catch (47-4071.00 row 11612, 49-9071.00 row 20672); the missing rating stays right. Optional fix: add the two to the sibling list.",
+     "Minor in the r1 PASS review, left as backlog: approvals[0] names a Purchase Order approval request as available while Procurement and purchase orders are hidden in v1 (v1-modules.ts:657-674); not counted as coverage. Suggested fix: 'an Expense approval request (a Purchase Order type also exists, but purchase orders are hidden in v1)'.",
+     "Minor in the r1 PASS review, left as backlog: row 13698 and records[3] refer to L003 draft FU-ATLAS-EQUIPMENT-REGISTER, whose text names FixedAsset only (hidden) and not the Settings > Compliance register the dossier cites; 'referenced, not amended', so no wrong fact. A later amendment could name the Compliance register as the base.",
+     "Minor in the r1 PASS review, left as backlog: ownedEventsNote says the 'delivery.', 'document.' and 'loan.' prefixes are taken without a source for 'loan.'. Suggested fix: cite where each is taken or drop the sentence."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L318",
+    "file": "LEAN-L318-followups.json",
+    "sourceFile": "followups.json (batch folder L318, r1; the only follow-up file of the batch)",
+    "sha256": "f4fc35f5fcf9acc6f591f398bfc6d0065028563a180d488afbc5c33417cb83da",
+    "driveFileId": "19wimY75_blMxI04maVqOJyLsQjHBSKyS",
+    "receiptSha256": "a09b2dda61fc1a06eb1ba973f758ef859b662b6a13a75026d6f7937c6ca6baac",
+    "receiptDriveFileId": "1hytfZ6GPAa18diRZcqyEjd6HeZraqMD8",
+    "review": {
+     "file": "REVIEW-47-5081.00-L318-reviewer-sonnet-L318.json",
+     "result": "PASS",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L318",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "f4fc35f5fcf9acc6f591f398bfc6d0065028563a180d488afbc5c33417cb83da",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row and NO amendment: rows [], amendsDrafts []. Its rowsNote: No new row: every gap of the dossier is a physical, monitoring or testing act with no record of its own (rating rule), and the records around them are held by existing drafts named on the rows.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L318: NO new row and NO amendment (followups.json r1 is the only follow-up file and the file of record)."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L318 (one new occupation, LC-D65: batches L264 onward each hold one occupation), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261217-A290-r1.json; relevanceTier 'C' on the entry.",
+  "The dossier is relevance tier C as the file declares (LC-D60): 47-5081.00 relevance.csv:774 (32.0), in Claude's lane under LC-D65 (scope/CL-LANE-ALLOCATION-20261218-r2.json:288, newDossiers.Claude.tierCAll). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: the dossier and followups.json name KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412'; the author's survey and final check both found origin/main still 114b7eeaf0); every product cite is path:line on that pin.",
+  "Authors, as the file declares, recorded as found: payload and followups.json author-L318, batch 'L318', matching the brief. Reviewer reviewer-sonnet-L318 (claude-sonnet-5-5); recorder recorder-L318-L323 (this session). No session is two of these.",
+  "Counts (from the payload, by script): 47-5081.00: 14 tasks; 0 covered, 0 partial (none), 14 missing.",
+  "Follow-ups: NO new row and NO amendment. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; payload not edited; full text in notes.minorFindings): followups.json's follow-up-file counts (trench 5, excavat 14) reproduce only over lean-L001..L317 plus drive L172..L242 as labelled; later batch folde... | row 13698 names three differing partial siblings but the corpus also holds repair-act rows rated partial that its pattern does not catch (47-4071.00 r... | approvals[0] names a Purchase Order approval request as available while Procurement and purchase orders are hidden in v1 (v1-modules.ts:657-674); not... | row 13698 and records[3] refer to L003 draft FU-ATLAS-EQUIPMENT-REGISTER, whose text names FixedAsset only (hidden) and not the Settings > Compliance... | ownedEventsNote says the 'delivery.', 'document.' and 'loan.' prefixes are taken without a source for 'loan.'. Suggested fix: cite where each is taken...",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 the review names. All three files were uploaded to Drive Claude/ (followups.json as LEAN-L318-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact.",
+  "Lean total: 583 before, 584 after: one net-new id, not lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 583,
+   "source": "state/ATLAS-STATE.json at the recorder's pull"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 584
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

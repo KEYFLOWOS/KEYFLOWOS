@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L320",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-1012.00-L320.json",
+  "sha256": "15a19a284d3a491aa27aba9108203a34f680334e52ffc496d16e20a09b44e60b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fdd9765a614e0a22406bcd9838f552ea0c2badd5ffdf5c7ab4cd9e75a88bf82a"
+ },
+ "result": "PASS",
+ "checked": "17-1012.00 Landscape Architects, pin 114b7eeaf0 (git show only). Hashes of both files matched. lean_check LEAN_OK and lane_check LANE_OK on the dossier (followups.json is not a dossier, so lean_check does not apply to it). O*NET: all 19 tasks (ids, text, Core, task_statements.csv:2998-3016), all 19 IM values and rating lines, descending order, the 'above N' ranks, 27 software rows (12330-12356), the 16 tools, 18 Hot and 16 In Demand, category split 8/5/3 + 11, description, titles, 20 related occupations, 3 emerging tasks, relevance.csv:150 (31.8, tier C). Counts: 0 covered / 4 partial / 15 missing recomputed from productGaps and the partial and missing id lists match. Precedents: all 46 distinct 'certified Lxxx row N (occ, status, CL-...)' citations checked by script against /home/user/work/current4 payloads (status equal, row exists) and against the certifying ledger by payload sha (0 mismatches). Cites: all 83 distinct path:line cites resolve at the pin and I read about 60 (schema models, crm, bookings, calendar, commerce, documents, approvals, expenses, uploads, nav-config, team presets, v1-modules gates at 123-140, 374-402, 511-530, 558-569, 657-674, 724-739, use-app-layout, flow bridge, flow router, review-solicitation, transactional-email, final invoice). Term search reproduced over the 3,320 .ts/.tsx/.prisma files under apps and packages (node_modules and test paths skipped): 'landscap' 10 lines in 8 files with the 7/1/2 split exactly as labelled, and planting, irrigat, site plan, rainwater|grey water, tender all 0. Onboarding keyword replay on the 12 templates reproduced (fallback to Consulting; design -> Consulting; landscaping -> Cleaning). WORK-LEDGER at the pin: 106/361/171 rows and 0 hits for landscap, tender, contract administration, planting, establishment period. Absolute-word scan (only/no/none/nothing/cannot/never/neither) over both files: 80 distinct sentences read, about 30 tested against code, including 'no v1 upload is filed against a contact or a document' (no contact, booking or document attachment model; contact scan is not stored), 'no attachment' on the Gmail DTO, calendar dialog sends no contact/staff/attendee, no approval check in markBillPaid, in-app booking requires staff, DocumentInstance has no contact or project field, Quote has no review step; none false, and the upload list says 'not a complete list'. Hidden modules (Projects, Contracts, Procurement, Website pages, Campaigns, Deals) are treated as not counted, none called unreachable or counted as coverage. Document generator: operations write (documents.controller.ts:21) held only by the principal; staff row says it does not use the generator; settings door given. ownedEvents 'quote.' has v1 emitters (commerce.service.ts:3439, 1452, 2467) and is bridged (bridge :76); calendar_event note correct (bridge :91). Review email tied to contact email, not price; Do Not Contact wording matches transactional-email.service.ts:506. No T&T law, licence, board or standard is asserted (ttNote and licensing UNVERIFIED). No clinical data. Followups: base draft FU-ATLAS-CONTRACT-ADMINISTRATION exists in lean-L112/followups.json (the only L112 follow-up file) with points (1)-(4) as quoted; no other follow-up file amends it; patterns 'establishment period', 'plant loss/replacement', 'maintenance period' find 0 files across all followups*.json and drive files; all 12 referenced sibling draft ids exist in the files named, which are the latest of their batches.",
+ "followUpVerdicts": {
+  "rows": "none proposed; the 'no new row' statement is right (every gap is held by an existing draft, the rating rule, or the stated reason for the portfolio).",
+  "amendsDrafts": "FU-ATLAS-CONTRACT-ADMINISTRATION (base L112, lean-L112/followups.json): ACCEPT. Base exists, it is the latest L112 file, no earlier amendment exists, and point (5) (plant establishment period and replacements) is new: no draft, WORK-LEDGER row or other follow-up mentions it. Task ids, importances and csv rows in the note reproduce."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 20376 (Manage the work of subcontractors to ensure quality control) is rated partial on engaging, instructing and paying subcontractors, which the task does not name, while the dossier itself rates the quality judging missing. Same-wording certified rows are missing (L257 11-9199.10 row 15824, 'Supervise the work of subcontractors or consultants to ensure quality', CL-LEAN-20261218-A331; L097c3 11-9199.09 row 15822). The only same-minor-group precedent, L112c4 row 20485 (monitor the work of specialists), is partial, so the author is consistent with the group and the partial is defended; I do not hold on it, but LC-D64 'supervising/evaluating missing' could make it missing (3 partial, 16 missing).",
+   "fix": "Orchestrator may rule 20376 alongside L112c4 20485; if it flips, update the counts in scopeStatement and productGapsNote."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 'fucheck.py; 427 files'. Files are being written concurrently by other batches, and a glob now gives 358 under lean-L*/ (L320 excluded) plus 71 in drive = 429, 428 at the end of the author's window; 427 is not reproducible as an unstamped count.",
+   "fix": "State the count as of the scan time, or give the globs."
+  },
+  {
+   "severity": "minor",
+   "text": "The Settings door is cited as nav-config.ts:279 (the alsoActiveOn line); the settings entry with module 'settings' starts at :278. Same object, so the fact is right.",
+   "fix": "Cite :278-279."
+  },
+  {
+   "severity": "minor",
+   "text": "journeyNote says Do Not Contact stops the review-request and booking-completed emails 'not the tasks or the reminder'. 'The reminder' means the rebook reminder; the flag also stops appointment confirmations and reminder emails.",
+   "fix": "Say 'the rebook reminder' and add that it also stops confirmations and appointment reminders."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no hold: all O*NET facts; counts 0/4/15; every certified-precedent status and ledger; all search counts; roleAccess, approvals and licensing (nothing invented; money limits null with the real Autonomy and Authority Grants limits described correctly); ownedEvents; the single follow-up amendment.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L323",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2041.02-L323.json",
+  "sha256": "af6dec3ce941bf1ffbb4103812380f06295ee9e320ae5b94a44c0238e0047c4f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7c17ca5757d30f9d28c0e4919e6548d3c14ffd88de633ce5598ba709c0e0f721"
+ },
+ "result": "PASS",
+ "checked": "19-2041.02 Environmental Restoration Planners (batch L323, tier C, one dossier). Hashes of the dossier and followups.json matched the brief; lean_check printed LEAN_OK (also with --require-mechanisms) and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: all 23 task statements (task_statements.csv:4646-4668, 23 Core, 0 Supplemental), every Task ID, text, type and IM value and row cite, descending order and all 'above N' ranks; ratings rows 40367-40573 (207); 26 software rows 16539-16564 with 16 Hot Technology and 3 In Demand; occupation_data.csv:233 description; relevance.csv:233 (31.6, tier C). Product: extracted the pin 114b7eeaf0 (origin/main unchanged at review) and read the cites for the three partial rows and the journey: Asset Registry panel (License type, create fields, no status sent, 'Upcoming expirations', content write), BusinessAsset schema and status default, asset.expiring_soon emit and its temporal-flow reader, document generator (Outputs tab, taxonomy entries, operations write at documents.controller.ts:20-21, status select, approver stamp at documents.service.ts:491-526, text download), Gmail send (revenue write, DTO has to/subject/htmlBody only, compose loops one email per recipient, rich-text editor), contact note (10,000 chars, authorId) and task (remindAt), contact form Status/Lifecycle/Source/Tags, quote create/accept/convert and Quote/QuoteItem schema lines, booking schema lines and booking-form staff requirement, calendar dialog fields, v1-modules lines 279-287, 511-530, 850-859, nav-config and use-app-layout cites, team preset defaults (Owner admin, Staff read with bookings write and settings/team/ai/connect none), approval filing/deciding scopes, policy-engine discount and refund rules, Autonomy and Authority Grant labels, uploads allowed types, expense/payment upload fields, ownedEvents (booking.created :1945, booking.completed :720, quote.created, quote.accepted, bridge patterns /^booking\\./ and /^quote\\./, calendar_event.* not matched by /^calendar\\./), rebook 42 days, review-solicitation on booking.completed, Do Not Contact refusal at transactional-email.service.ts:506, trinidad-compliance-rules regulatedIndustry item. Counts reproduced by script: 23 rows = 0 covered, 3 partial (16859, 16855, 23907), 20 missing; term searches over apps and packages (.ts/.tsx, test dirs and spec/test files skipped) 0,0,0,0,0 and 13 for remediat (12 SEO remediation plus 1 document-blueprints.ts:322); 446 model names, none containing restor/habitat/permit/survey/ecolog/environment, grant only AuthorityGrant (:7846), Site at :4635; WORK-LEDGER on origin/main 106/361/171 rows with 0 habitat/remediat/environmental rows, 3 restor, 2 grants, 2 permits rows as stated; follow-up index over 430 files (988 FU objects) finds restoration/revegetation/success criteria 0 and habitat 2 outside this batch, SITE-REMEDIATION-FILE in 10 other objects as stated; 71 certified drive files L172-L242; ATLAS-STATE 387 ledgers ending A360 and 19-2041.02 not yet certified. All 51 'certified Lnnn row N (...; occupation, status, ledger)' mentions were matched by script to the certified payload rows (status equal in every case) and every named ledger exists and holds the occupation. The 12 referenced drafts each exist in the file named, the L183 base of the amendment is in drive/LEAN-L183-followups.json (the only L183 follow-up file) and its L186 and L277 (r2) amendments are the latest files. Rating rule: tested each partial against the rule and precedents (11-9199.11 rows 15845 and 23901, 11-9021.00 row 20337, 11-1011.03 row 15371, 19-1023.00 row 18616, 11-9199.02 row 15645 all partial; 19-2041.03 sibling rows missing for planning, analysis and advice); each partial rests on a reachable page that keeps part of the record (permit as License entry plus contact note and task; notice as Gmail plus note; grant draft as generated Proposal or Budget Template with approval stamp), none on an unruled owner question; the 20 missing rows are planning, assessment, inspection, analysis, advice, supervision, modelling and drawing acts. No clinical datum. Absolute-word scan: 84 distinct hits of no/only/cannot/nothing/none/never across both files outside the O*NET and timing strings were read; those on Gmail attachment, calendar dialog fields, generator contact link, uploads, no reminder, registry status, staff-less booking, Staff and Owner presets, and the schema and term searches were each checked against the code and hold. No unsourced law, board, licence or 'regulated' claim; ttNote and licensing are UNVERIFIED and name no body. Document generator rows name operations write and give it only to the owner; the ecologist is read-only and has no settings entry; ownedEvents booking. and quote. both have emitters.",
+ "followupVerdicts": [
+  {
+   "item": "rows",
+   "verdict": "none new; acceptable (each gap is a no-record act under the rating rule or held by an existing draft that exists in the file named)"
+  },
+  {
+   "item": "amendment of FU-ATLAS-SITE-REMEDIATION-FILE (L183)",
+   "verdict": "ACCEPT: base draft exists in drive/LEAN-L183-followups.json, its L186 and L277 amendments are the latest files, and the habitat site, restoration-plan actions, success criteria, deviations and funding points are not held by any existing draft or WORK-LEDGER row (searched by script)"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 16859 says the Asset Registry panel lists entries 'expiring within 30 days' under 'Upcoming expirations'. summarizeForGenome (business-assets.service.ts:161-163) filters expiresAt < now + 30 days with no lower bound, so entries already past expiry are listed as well.",
+   "fix": "Say 'expiring within 30 days or already past'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16857 is rated missing while the certified L300 row 16883 (technical materials handed to managers) is partial; the dossier names and explains the difference (advice as the work itself versus written material handed over), so it is a defensible reading of the rating rule, not an error.",
+   "fix": "None required."
+  }
+ ]
+}
