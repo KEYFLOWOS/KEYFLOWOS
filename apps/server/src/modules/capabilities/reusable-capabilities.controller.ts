@@ -28,6 +28,7 @@ import {
   listIndustryArchetypePacks,
   scanLotExpiryAlerts,
   solveDispatchSchedule,
+  SplitPayerDuesInputError,
   summarizeContinuingEducation,
   validateCustomOrder,
 } from '@keyflow/shared';
@@ -65,6 +66,19 @@ import {
   SplitPayerDto,
   ValidateCustomOrderDto,
 } from './dto/reusable-capabilities.dto';
+
+/**
+ * ATLAS-E4 (AC-2): the split-payer / dues engine refuses bad input with a typed error; the
+ * calculator routes answer 400 with its message (which never echoes the input) instead of 500.
+ */
+function mapSplitPayerDuesInputError<T>(run: () => T): T {
+  try {
+    return run();
+  } catch (err) {
+    if (err instanceof SplitPayerDuesInputError) throw new BadRequestException(err.message);
+    throw err;
+  }
+}
 
 function parseDateOrNow(iso?: string): Date {
   if (!iso) return new Date();
@@ -266,7 +280,7 @@ export class ReusableCapabilitiesController {
   @RequireModuleScope('revenue', 'read')
   @RateLimit(60, 60_000)
   splitPayer(@Body() dto: SplitPayerDto) {
-    return computeSplitPayerAllocation(dto.totalMinor, dto.rule);
+    return mapSplitPayerDuesInputError(() => computeSplitPayerAllocation(dto.totalMinor, dto.rule));
   }
 
   @Post('association/standing')
@@ -274,18 +288,20 @@ export class ReusableCapabilitiesController {
   @RateLimit(60, 60_000)
   associationStanding(@Body() dto: AssociationStandingDto) {
     const asOf = parseDateOrNow(dto.asOfIso);
-    const standing = evaluateMembershipStanding(dto.member, asOf, dto.graceDays ?? 30);
-    let continuingEducation = null;
-    if (dto.includeContinuingEd && dto.continuingEdRecords && dto.cycleStartIso && dto.cycleEndIso) {
-      continuingEducation = summarizeContinuingEducation(
-        dto.member.memberId,
-        dto.continuingEdRecords,
-        parseDateOrNow(dto.cycleStartIso),
-        parseDateOrNow(dto.cycleEndIso),
-        dto.requiredCredits ?? 0,
-      );
-    }
-    return { asOf: asOf.toISOString(), standing, continuingEducation };
+    return mapSplitPayerDuesInputError(() => {
+      const standing = evaluateMembershipStanding(dto.member, asOf, dto.graceDays ?? 30);
+      let continuingEducation = null;
+      if (dto.includeContinuingEd && dto.continuingEdRecords && dto.cycleStartIso && dto.cycleEndIso) {
+        continuingEducation = summarizeContinuingEducation(
+          dto.member.memberId,
+          dto.continuingEdRecords,
+          parseDateOrNow(dto.cycleStartIso),
+          parseDateOrNow(dto.cycleEndIso),
+          dto.requiredCredits ?? 0,
+        );
+      }
+      return { asOf: asOf.toISOString(), standing, continuingEducation };
+    });
   }
 
   @Get('state')
