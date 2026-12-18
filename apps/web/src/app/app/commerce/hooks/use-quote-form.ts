@@ -10,14 +10,15 @@ export interface QuotePrefill {
   expiryDate?: string;
 }
 
-export function useQuoteForm() {
+export function useQuoteForm(defaultTaxRate?: number | null) {
+  const initialTaxRate = defaultTaxRate != null && Number.isFinite(defaultTaxRate) ? String(defaultTaxRate) : "";
   const [showQuoteBuilder, setShowQuoteBuilder] = useState(false);
   const [editingQuoteId, setEditingQuoteId] = useState<string | null>(null);
   const [quoteForm, setQuoteForm] = useState<QuoteFormState>({
     contactId: "",
     expiryDate: "",
     items: [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }],
-    taxRate: "12.5",
+    taxRate: initialTaxRate,
     discountType: "PERCENT",
     discountValue: "",
     notes: "",
@@ -28,13 +29,13 @@ export function useQuoteForm() {
       contactId: "",
       expiryDate: "",
       items: [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }],
-      taxRate: "12.5",
+      taxRate: initialTaxRate,
       discountType: "PERCENT",
       discountValue: "",
       notes: "",
     });
     setEditingQuoteId(null);
-  }, []);
+  }, [initialTaxRate]);
 
   const handleNewQuote = useCallback(() => {
     setEditingQuoteId(null);
@@ -50,13 +51,13 @@ export function useQuoteForm() {
       items: data.items?.length
         ? data.items
         : [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }],
-      taxRate: "12.5",
+      taxRate: initialTaxRate,
       discountType: "PERCENT",
       discountValue: "",
       notes: data.notes ?? "",
     });
     setShowQuoteBuilder(true);
-  }, []);
+  }, [initialTaxRate]);
 
   return {
     showQuoteBuilder,

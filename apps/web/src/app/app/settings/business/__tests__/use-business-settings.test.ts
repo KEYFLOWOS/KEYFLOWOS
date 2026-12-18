@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBusinessPatchPayload, type FormState } from "../use-business-settings";
+import { buildBusinessPatchPayload, businessToForm, type FormState } from "../use-business-settings";
 
 function makeForm(overrides: Partial<FormState> = {}): FormState {
   return {
@@ -21,7 +21,7 @@ function makeForm(overrides: Partial<FormState> = {}): FormState {
     whatsapp: "",
     primaryColor: "#F97316",
     secondaryColor: "#14B8A6",
-    defaultTaxRate: "12.5",
+    defaultTaxRate: "",
     vatNumber: "VAT-2026-01",
     invoiceTemplate: "classic",
     quoteTemplate: "classic",
@@ -32,6 +32,26 @@ function makeForm(overrides: Partial<FormState> = {}): FormState {
     ...overrides,
   };
 }
+
+describe("businessToForm (TAX-DEFAULT-OFF-WEB)", () => {
+  it("leaves defaultTaxRate blank when the business has defaultTaxRate null instead of defaulting to 12.5", () => {
+    const form = businessToForm({
+      id: "biz_1",
+      name: "Acme Trading",
+      slug: "acme",
+      timezone: "America/Port_of_Spain",
+      currency: "TTD",
+      defaultTaxRate: null,
+    });
+    expect(form.defaultTaxRate).toBe("");
+  });
+
+  it("preserves explicit defaultTaxRate values including 0 and 15", () => {
+    expect(businessToForm({ id: "biz_1", name: "Zero Tax", defaultTaxRate: 0 }).defaultTaxRate).toBe("0");
+    expect(businessToForm({ id: "biz_1", name: "Custom Tax", defaultTaxRate: 15 }).defaultTaxRate).toBe("15");
+    expect(businessToForm({ id: "biz_1", name: "TT VAT", defaultTaxRate: 12.5 }).defaultTaxRate).toBe("12.5");
+  });
+});
 
 describe("buildBusinessPatchPayload", () => {
   it("scopes Tax & VAT save to vatNumber and defaultTaxRate even when business email and social URLs are unset", () => {
