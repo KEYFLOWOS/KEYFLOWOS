@@ -2,7 +2,7 @@ import { Body, Controller, Delete, forwardRef, Get, Inject, NotFoundException, O
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { Prisma } from '@prisma/client';
-import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 import { AiAdvisorService } from './ai-advisor.service';
 import { AiUsageService } from './ai-usage.service';
 import { AiExecutionLogService } from './ai-execution-log.service';

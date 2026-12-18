@@ -728,7 +728,8 @@ export class KeyCortexIntuitionService {
         select: { id: true, updatedAt: true },
       });
       return new Map(rows.map((row: { id: string; updatedAt: Date }) => [row.id, row.updatedAt]));
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       return new Map();
     }
   }
@@ -756,7 +757,8 @@ export class KeyCortexIntuitionService {
         limit: 1,
       });
       return raised.length > 0;
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       return false;
     }
   }
@@ -979,7 +981,8 @@ export class KeyCortexIntuitionService {
     try {
       const aiSignals = await this.aiSemanticAnalysis(businessId, textCorpus);
       signals.push(...aiSignals);
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Proceed without AI enhancement
     }
 
@@ -1393,7 +1396,8 @@ Return JSON array of emerging themes:
           strength,
         });
       }
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -1460,7 +1464,8 @@ Return JSON array of emerging themes:
           businessId,
         };
       }
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -1547,7 +1552,8 @@ Return JSON array of emerging themes:
           businessId,
         };
       }
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -1592,7 +1598,8 @@ Return JSON array of emerging themes:
           businessId,
         };
       }
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -1652,7 +1659,8 @@ Return JSON array of emerging themes:
           businessId,
         };
       }
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -1793,7 +1801,8 @@ Return JSON array of emerging themes:
           businessId,
         };
       }
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -1906,7 +1915,8 @@ Return JSON array of emerging themes:
           if (pattern) pattern.historicalFrequency = Math.min(pattern.historicalFrequency + 0.05, 1);
         }
       }
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Use default patterns
     }
 
@@ -2064,7 +2074,8 @@ Return JSON array of emerging themes:
         mrr: avgMonthly,
         arr: avgMonthly * 12,
       };
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       return {};
     }
   }
@@ -2089,7 +2100,8 @@ Return JSON array of emerging themes:
         mrr: totalRevenue,
         arr: totalRevenue * 12,
       };
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       return {};
     }
   }
@@ -2149,7 +2161,8 @@ Return JSON: {"explanations": [{"metric": "...", "explanation": "..."}]}`;
         const exp = result.explanations.find((e) => e.metric === a.metric);
         return exp ? { ...a, explanation: exp.explanation } : a;
       });
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       return anomalies;
     }
   }
@@ -2192,7 +2205,8 @@ Return JSON: {"explanations": [{"metric": "...", "explanation": "..."}]}`;
         recommendation: status === 'healthy' ? 'Backlog is healthy' : `Task backlog critical: ${pendingTasks} pending tasks, ~${daysToClear.toFixed(0)} days to clear at current velocity. Consider prioritization or additional resources.`,
         detectedAt: new Date(),
       });
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -2224,7 +2238,8 @@ Return JSON: {"explanations": [{"metric": "...", "explanation": "..."}]}`;
         recommendation: totalOverdue > 0 ? `${overdueTasks} overdue tasks, ${overdueInvoices} overdue invoices. Immediate triage recommended.` : 'No overdue items',
         detectedAt: new Date(),
       });
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -2273,7 +2288,8 @@ Return JSON: {"explanations": [{"metric": "...", "explanation": "..."}]}`;
         recommendation: velocityChange < -15 ? `Team velocity dropped ${Math.abs(velocityChange).toFixed(0)}% (${previous7d} → ${recent7d} tasks). Check for blockers, scope creep, or capacity issues.` : 'Velocity is stable',
         detectedAt: new Date(),
       });
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal
     }
 
@@ -2306,7 +2322,8 @@ Return JSON: {"explanations": [{"metric": "...", "explanation": "..."}]}`;
         recommendation: errorChange > 20 ? `Error rate increased ${errorChange.toFixed(0)}% (${previousErrors} → ${recentErrors}). Review recent deployments or integrations.` : 'Error rate is stable',
         detectedAt: new Date(),
       });
-    } catch {
+    } catch (err) {
+      this.logger.debug(`Intuition background fallback (${err instanceof Error ? err.message : String(err)})`);
       // Non-fatal — error log table may not exist
     }
 

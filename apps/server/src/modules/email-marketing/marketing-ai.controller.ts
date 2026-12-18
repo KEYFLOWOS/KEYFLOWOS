@@ -3,7 +3,7 @@ import { MarketingAiService } from './marketing-ai.service';
 import { MarketingStrategyService } from './marketing-strategy.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
-import { CrmRateLimitGuard, CrmRateLimit } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimitGuard, CrmRateLimit } from '../../core/guards/crm-rate-limit.guard';
 import { FeatureFlagGuard, RequireFeature } from '../crm/guards/feature-flag.guard';
 import { checkAiRateLimit } from '../crm/ai-rate-limit.util';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
