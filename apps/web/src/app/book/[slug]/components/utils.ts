@@ -41,7 +41,7 @@ export async function fetchAvailableSlotTimes(params: SlotQuery): Promise<SlotTi
   let format: Intl.DateTimeFormat;
   try {
     format = new Intl.DateTimeFormat("en-US", { timeZone: timeZone || undefined, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  } catch {
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
   try {
@@ -63,7 +63,7 @@ export async function fetchAvailableSlotTimes(params: SlotQuery): Promise<SlotTi
       if (!shown.some((t) => t.time === text)) shown.push({ time: text, startIso: at.toISOString() });
     }
     return shown.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
-  } catch {
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -84,7 +84,7 @@ export function loadCart(slug: string): CartItem[] {
       const obj = item as Record<string, unknown>;
       return obj && typeof obj.id === "string" && typeof obj.name === "string";
     });
-  } catch {
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [];
   }
 }
@@ -93,7 +93,7 @@ export function saveCart(slug: string, cart: CartItem[]) {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(`kf_cart_${slug}`, JSON.stringify(cart));
-  } catch {}
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 export function loadPromoCode(slug: string): PromoCode | null {
@@ -102,7 +102,7 @@ export function loadPromoCode(slug: string): PromoCode | null {
     const raw = localStorage.getItem(`kf_promo_${slug}`);
     if (!raw) return null;
     return JSON.parse(raw);
-  } catch {
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -115,7 +115,7 @@ export function savePromoCode(slug: string, promo: PromoCode | null) {
     } else {
       localStorage.removeItem(`kf_promo_${slug}`);
     }
-  } catch {}
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 export function loadCheckoutDetails(): { firstName: string; lastName: string; email: string; phone: string } {
@@ -123,7 +123,7 @@ export function loadCheckoutDetails(): { firstName: string; lastName: string; em
   try {
     const s = localStorage.getItem("kf_checkout_details");
     return s ? JSON.parse(s) : { firstName: "", lastName: "", email: "", phone: "" };
-  } catch {
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return { firstName: "", lastName: "", email: "", phone: "" };
   }
 }
@@ -132,7 +132,7 @@ export function saveCheckoutDetails(details: { firstName: string; lastName: stri
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem("kf_checkout_details", JSON.stringify(details));
-  } catch {}
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 export function calculateDiscount(subtotal: number, promo: PromoCode | null): number {
@@ -200,7 +200,7 @@ export function heldSlotsOf(reuseKey: string | null | undefined): HeldSlot[] {
       if (!text.every((v) => typeof v === "string") || !startIso || Number.isNaN(new Date(startIso as string).getTime())) return [];
       return [{ customer, serviceId, date, time, staffId, location, startIso } as HeldSlot];
     });
-  } catch {
+  } catch (__nfErr) { console.warn(`[utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [];
   }
 }

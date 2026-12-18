@@ -90,7 +90,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
       if (historyRes.data) {
         setHandledItems(historyRes.data.filter(i => i.status !== "pending"));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load action queue");
     } finally {
       setLoading(false);
@@ -118,7 +118,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
         if (historyRes.data) {
           setHandledItems(historyRes.data.filter(i => i.status !== "pending"));
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load action queue");
       } finally {
         if (!cancelled) setLoading(false);
@@ -174,7 +174,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
       } else {
         toast.error(res.error || "Failed to resolve");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to resolve action");
     } finally {
       setResolving(null);
@@ -200,7 +200,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
       } else {
         toast.error(res.error || "Batch resolve failed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Batch resolve failed");
     } finally {
       setBatchResolving(false);
@@ -226,7 +226,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
       } else {
         toast.error(res.error || "Batch approve failed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Batch approve failed");
     } finally {
       setBatchResolving(false);

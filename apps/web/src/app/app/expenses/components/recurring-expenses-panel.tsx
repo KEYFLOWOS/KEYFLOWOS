@@ -97,7 +97,7 @@ export default function RecurringExpensesPanel({ businessId, categories, trigger
       const st = readState(res, { what: "recurring expenses" });
       setListRead(st);
       setRecurring(st.kind === "ok" ? res.data ?? [] : []);
-    } catch {
+    } catch (__nfErr) { console.warn(`[recurring-expenses-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // R22-1: a read that fails for a business no longer shown leaves the one shown loading: its own read is out.
       if (!isCurrentBusiness(businessId)) return;
       setListRead({ kind: "failed", message: "Couldn't load recurring expenses." });
@@ -171,7 +171,7 @@ export default function RecurringExpensesPanel({ businessId, categories, trigger
       setBuilderOpen(null);
       setEditing(null);
       void load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[recurring-expenses-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (live()) toast.error("Failed to save");
     } finally {
       savingRef.current = false;
@@ -193,7 +193,7 @@ export default function RecurringExpensesPanel({ businessId, categories, trigger
       if (failure) { toast.error(failure); return; }
       toast.success("Cancelled");
       void load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[recurring-expenses-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (live()) toast.error("Failed to cancel");
     }
   };
@@ -208,7 +208,7 @@ export default function RecurringExpensesPanel({ businessId, categories, trigger
       if (failure) { toast.error(failure); return; }
       toast.success("Expense generated");
       void load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[recurring-expenses-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (live()) toast.error("Failed to run");
     }
   };

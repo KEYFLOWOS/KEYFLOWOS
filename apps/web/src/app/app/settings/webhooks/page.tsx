@@ -131,7 +131,7 @@ export default function WebhooksSettingsPage() {
       const res = await fetchWebhooks(businessId);
       if (res.data) setWebhooks(res.data);
       setLoadError(res.data ? null : res.error ?? null);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -160,7 +160,7 @@ export default function WebhooksSettingsPage() {
         // SWEEP-P0-SCOPES (BUG-001): the server's reason (a refusal, a URL that is not public).
         toast.error(res.error || "Failed to create webhook");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create webhook");
     }
     setWebhookForm({ name: "", url: "", events: "" });
@@ -180,7 +180,7 @@ export default function WebhooksSettingsPage() {
       }
       setWebhooks((prev) => prev.filter((w) => w.id !== webhookId));
       toast.success("Webhook deleted");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete webhook");
     }
   };
@@ -199,7 +199,7 @@ export default function WebhooksSettingsPage() {
           setDeliveryLogs((prev) => ({ ...prev, [webhookId]: logsRes.data! }));
         }
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setTestingId(null);
   };
 
@@ -229,7 +229,7 @@ export default function WebhooksSettingsPage() {
         if (res.data) {
           setDeliveryLogs((prev) => ({ ...prev, [webhookId]: res.data! }));
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       setLoadingLogs(null);
     }
   };

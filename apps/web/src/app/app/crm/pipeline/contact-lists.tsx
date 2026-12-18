@@ -145,13 +145,13 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
             try {
               const res = await fetchContactListContacts(businessId, sl.id);
               counts[sl.id] = res.data?.total ?? 0;
-            } catch { counts[sl.id] = 0; }
+            } catch (__nfErr) { console.warn(`[contact-lists] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); counts[sl.id] = 0; }
           }));
         }
         setSmartListCounts(counts);
         notifyParent(typed, counts);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-lists] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load contact lists");
     }
     setLoading(false);
@@ -180,7 +180,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
           description: `Smart segments cap at ${res.data.limit} for performance — refine the rules to narrow the result.`,
         });
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-lists] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load list members");
     }
     setLoadingMembers(null);
@@ -209,7 +209,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
       }));
       toast.success("Contact removed from list");
       await loadLists();
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-lists] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to remove contact");
     }
     setRemovingMemberId(null);
@@ -287,7 +287,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
       setEditList(null);
       resetForm();
       await loadLists();
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-lists] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save list");
     }
     setSaving(false);
@@ -305,7 +305,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
         return next;
       });
       await loadLists();
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-lists] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete list");
     }
   }, [businessId, activeListId, expandedListId, onSelectList, loadLists]);
@@ -319,7 +319,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
         loadMembers(listId);
       }
       await loadLists();
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-lists] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to add contact");
     }
   }, [businessId, loadLists, memberMap, loadMembers]);
@@ -339,7 +339,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
             description: `Smart segments cap at ${res.data.limit} for performance — refine the rules to narrow the result.`,
           });
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[contact-lists] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         onSelectList(list.id, []);
       }
     } else {
