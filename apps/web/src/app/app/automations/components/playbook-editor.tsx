@@ -31,7 +31,7 @@ function parseConditionFromPlaybook(condition: string | null | undefined): Condi
     if (parsed && typeof parsed === "object" && Array.isArray(parsed.conditions)) {
       return { operator: parsed.operator || "AND", conditions: parsed.conditions.length ? parsed.conditions : [""] };
     }
-  } catch {}
+  } catch (__nfErr) { console.warn(`[playbook-editor] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   return { operator: "AND", conditions: [condition] };
 }
 

@@ -45,7 +45,7 @@ export const IMAGE_LINK_RULE = "An image link must be a full https:// address, f
 export function isHttpsImageLink(value: string): boolean {
   try {
     return new URL(value.trim()).protocol === "https:";
-  } catch {
+  } catch (__nfErr) { console.warn(`[use-products] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }

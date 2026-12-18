@@ -40,7 +40,7 @@ export function ChurnRiskPanel({ businessId }: ChurnRiskPanelProps) {
     try {
       const res = await commerceAiChurnRisk(businessId);
       if (res.data) setData(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[churn-risk-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to analyze churn risk. Please try again.");
     }
     setLoading(false);

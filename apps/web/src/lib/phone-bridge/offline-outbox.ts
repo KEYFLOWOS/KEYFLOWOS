@@ -53,7 +53,7 @@ export class OfflineOutbox {
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? (parsed as OutboxMutation[]) : [];
-    } catch {
+    } catch (__nfErr) { console.warn(`[offline-outbox] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return [];
     }
   }
@@ -63,7 +63,7 @@ export class OfflineOutbox {
     if (!this.persist || typeof window === "undefined") return;
     try {
       window.localStorage.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(items));
-    } catch {
+    } catch (__nfErr) { console.warn(`[offline-outbox] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // Storage full or disabled; keep in-memory copy
     }
   }

@@ -140,7 +140,7 @@ function actingMember(): string {
   let token: string | null = null;
   try {
     token = window.localStorage.getItem("kf_admin_token") ?? window.localStorage.getItem("kf_token");
-  } catch {
+  } catch (__nfErr) { console.warn(`[business-settings] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "none";
   }
   if (!token) return "none";
@@ -148,7 +148,7 @@ function actingMember(): string {
     const payload = token.split(".")[1] ?? "";
     const claims: unknown = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
     if (isPlainObject(claims) && typeof claims.sub === "string" && claims.sub) return `sub:${claims.sub}`;
-  } catch {
+  } catch (__nfErr) { console.warn(`[business-settings] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Not a token with claims: it stands for itself below.
   }
   return `token:${token}`;

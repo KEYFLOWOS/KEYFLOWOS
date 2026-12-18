@@ -57,7 +57,7 @@ export default function BudgetingOverviewPage() {
         if (budRes.data) setBudgets(budRes.data);
         if (sumRes.data) setSummary(sumRes.data);
         if (venRes.data) setVendors(venRes.data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Failed to load budgeting data");
       }
       setLoading(false);

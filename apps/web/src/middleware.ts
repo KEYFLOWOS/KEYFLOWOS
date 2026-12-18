@@ -35,7 +35,7 @@ function isTokenExpiredOrInvalid(token: string): boolean {
     if (typeof payload.exp !== "number" || !Number.isFinite(payload.exp)) return true;
     const now = Math.floor(Date.now() / 1000);
     return payload.exp < now - 60; // 60 second clock-skew leeway
-  } catch {
+  } catch (__nfErr) { console.warn(`[middleware] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return true;
   }
 }
@@ -137,7 +137,7 @@ export function middleware(req: NextRequest) {
   let decoded: string | null;
   try {
     decoded = decodeURIComponent(pathname);
-  } catch {
+  } catch (__nfErr) { console.warn(`[middleware] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     decoded = null;
   }
   const underAdmin = (p: string) => p === "/admin" || p.startsWith("/admin/");

@@ -163,7 +163,7 @@ export default function CapturePage() {
       }
       toast.success(`Processed ${processed} capture${processed === 1 ? "" : "s"}`);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Process all failed");
     } finally {
       setProcessingAll(false);

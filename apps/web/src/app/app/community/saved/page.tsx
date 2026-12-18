@@ -56,7 +56,7 @@ export default function SavedBusinessesPage() {
     try {
       await unsaveBusinessFromShortlist(businessId, savedBusinessId);
       setSaved((prev) => prev.filter((s) => s.savedBusinessId !== savedBusinessId));
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, [businessId]);
 
   return (
