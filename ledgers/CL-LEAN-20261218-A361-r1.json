@@ -1,0 +1,158 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A361-r1",
+  "ledgerSequence": "A361",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L311-L316",
+  "timestampUtc": "2026-12-18T04:36:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L311",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "33-3051.04"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "33-3051.04",
+      "title": "Customs and Border Protection Officers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L311",
+      "authorBatch": "L311",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-3051.04-L311.json",
+        "sha256": "ce5241e46bd61f1a8faab614ce5f1968ef0b7cf9d259bebcded5a1ee9faa0a1a",
+        "bytes": 77075,
+        "driveFileId": "1jOEQ2gyXgI85qPjYxIA0vdCu7FITyq4B",
+        "receiptFile": "LEAN-33-3051.04-L311-receipt.json",
+        "receiptSha256": "7836943978c57f5fb1606629baedf47bc3950d0e063bc28ac3afe47fa0dcd5b8",
+        "receiptDriveFileId": "1DMpF_GseSQg5KhHv3e3ssYdtNo4gyWMH"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L311",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-3051.04-L311-reviewer-sonnet-L311.json",
+        "sha256": "0deff0205f29e09da9cd9884a2545e57cce27ded6524cb0415563542bb4a15e1",
+        "branchPath": "reviews/LEAN/REVIEW-33-3051.04-L311-reviewer-sonnet-L311.json",
+        "driveFileId": "1O4lXQ0VCcoYC52_h0j6kNm62Z8cYl1JL",
+        "receiptSha256": "6563798868721acdf139095569bb98f20663e1d2ad5949797e630caaf7e83746",
+        "receiptDriveFileId": "1e3OTAgv-G6tXgDglfid9lhuYGVGIkgiN",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-33-3051.04-L311.json, the only revision; its review is PASS, no HOLD). Tier C (relevance.csv score 32.5; research/RP-DOSSIER-PURPOSE/relevance.csv:545 (row of 33-3051.04: score 32.5, tier C, firm prior 5, customer 27.5, product 0, no module family); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:281, newDossiers.Claude.tierCAll)), checked by this recorder in the payload; lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Gaps (recomputed by script from productGaps): 11 rows, 0 covered, 1 partial, 10 missing. Reviewed in full by reviewer-sonnet-L311 (claude-sonnet-5-5) and passed. The payload declares authorSession author-L311 and batch 'L311', matching the brief. Not a supersession: 33-3051.04 was never lean-certified before.",
+        "counts": {
+          "rows": 11,
+          "covered": 0,
+          "partial": 1,
+          "missing": 10,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "9455"
+            ],
+            "missing": [
+              "9450",
+              "9451",
+              "9454",
+              "9452",
+              "9453",
+              "9456",
+              "9457",
+              "9458",
+              "9459",
+              "9460"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom, as the author states it: new dossier, batch L311; the document-generator, calendar, booking, contact-note, upload, approvals and events fragments were taken in the words of the certified L292 police and sheriff's patrol officers dossier (33-3051.00, CL-LEAN-20261218-A344-r1.json), authored on the same pin 114b7eeaf0, and each cite was read again on this batch's own archive of the pin; the customs-declaration and duty fragments follow the certified L195c1 customs brokers dossier (13-1041.08, CL-LEAN-20261216-A247-r1.json), re-read and re-cited at this pin (CustomsDeclaration at schema.prisma:5994-6026 here); the public-body frame follows L292 and the certified L252 (33-9093.00) and L222c1 (33-3012.00) dossiers; precedent statuses and ledgers were read by script (certmap.py, stat.py, corp.py); the ratings, the term searches and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "followups.json says 349 followups files were searched; 350 now (lean-L314 followups written after the author's search); no overlap found (reviewer: optionally restate the count with its time)",
+          "rows 9450, 9451, 9452 say the L115 amendment point (2) is about 'criminal records'; it names information on suspects, stolen property and vehicles",
+          "ownedEventsNote says 'delivery.', 'document.' and 'loan.' are taken by other occupations; not verified by the reviewer, affects no listed prefix",
+          "note on row 9453 (missing against four older partial siblings): judged correct by the reviewer, no change"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L311",
+        "file": "LEAN-L311-followups.json",
+        "sourceFile": "followups.json (batch folder L311; r1, the file of record)",
+        "sha256": "f5486df53f50e6c1baa5ab739738331d7b01fe52ca722dbfe17231d824780b1a",
+        "driveFileId": "10eUMG8IRDEVpVw5jG0RVhMW-CxXxvxaI",
+        "receiptSha256": "929177c558acc30843d4fea2b5111eece5763455f6e4693b03c0d7d01cbb3825",
+        "receiptDriveFileId": "1kl9rnrFCHbMh_pfb78HHXCcqUoQdPX9E",
+        "review": {
+          "files": [
+            "REVIEW-33-3051.04-L311-reviewer-sonnet-L311.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload with this sha256 in the PASS review",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L311",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "f5486df53f50e6c1baa5ab739738331d7b01fe52ca722dbfe17231d824780b1a"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "AMENDS FU-ATLAS-PUBLIC-BODY-SCOPE (base L033, lean-L033/followups.json): adds a customs authority and an immigration authority (examining travellers' documents, detaining, inspecting cargo, seizing, assessing duty, prosecuting) to the public bodies the ruling covers, beside L252 and L189, and asks whether a customs brokerage or cargo survey firm is in v1's audience",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L311; 0 new rows; 1 amendments, counted by script."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L311 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A360-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin",
+    "Authors, as each file declares, recorded as found: payload and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L311, batch 'L311'. Reviewer reviewer-sonnet-L311 (claude-sonnet-5-5); recorder recorder-L311-L316.",
+    "Counts (from the file, by script): 33-3051.04: 11 rows: 0 covered, 1 partial (9455), 10 missing (9450, 9451, 9454, 9452, 9453, 9456, 9457, 9458, 9459, 9460).",
+    "Follow-ups: AMENDS FU-ATLAS-PUBLIC-BODY-SCOPE (base L033, lean-L033/followups.json): adds a customs authority and an immigration authority (examining travellers' documents, detaining, inspecting cargo, seizing, assessing duty, prosecuting) to the public bodies the ruling covers, beside L252 and L189, and asks whether a customs brokerage or cargo survey firm is in v1's audience",
+    "Reviewer backlog (left in the review file; nothing edited): followups.json says 349 followups files were searched; 350 now (lean-L314 followups written after the author's search); no overlap found (reviewer: optionally restate the count with its time) | rows 9450, 9451, 9452 say the L115 amendment point (2) is about 'criminal records'; it names information on suspects, stolen property and vehicles | ownedEventsNote says 'delivery.', 'document.' and 'loan.' are taken by other occupations; not verified by the reviewer, affects no listed prefix | note on row 9453 (missing against four older partial siblings): judged correct by the reviewer, no change",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; copied byte-exact to /home/claude/up/L311 and uploaded to Drive Claude/ with receipts, each read back and matched.",
+    "Lean total: 573 before, 574 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 573,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A360-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 574
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

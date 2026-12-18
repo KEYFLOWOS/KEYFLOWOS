@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L314",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3022.00-L314.json",
+  "sha256": "92bff942241ccde08dd4e2a4a67f52c4f086fb06ae03ba4066db725655de6a62"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fc44b9d3c82dfd048ddaa2eec3f49eda263eec924768656bbba384d3827b643d"
+ },
+ "result": "PASS",
+ "checked": "Survey Researchers 19-3022.00 only. lean_check LEAN_OK and lane_check LANE_OK on the payload (followups.json is not a dossier, so lean_check does not apply to it). O*NET: 16 core tasks and importance, 98 software rows at software_skills.csv:17080-17177, the 11 example rows and their element names, 22 Hot Technology and 10 In Demand rows re-read from the pinned CSVs. Product: all 82 full path:line cites resolve on 114b7eeaf0; I read about 70 of them (booking-form.tsx:245, plans.ts Free 1 / Flow 5 staff, documents.controller.ts:21 operations write, documents.service.ts:491-524 approver recorded, create-note.dto 10000, custom-field-definition.dto nine types, contacts-export.ts column list with no custom field, contact-filters.helper keys, contact-lists smart rules, team/page.tsx Staff preset and 'Only their book', approval-request.service 9 types and levels, trinidad-compliance-rules, review-solicitation and DNC guard, v1-modules hidden keys). Term searches re-run on a fresh git archive of the pin (3,316 .ts/.tsx/.prisma files, tests skipped): questionnaires 0, codebooks 0, respondents 13/3 files, surveys 11/5, quotas 26/12, response rates 6/4, weighting 2/2, dispositions 97/24, custom-field references under reports 0 files; all reproduce exactly. Status counts 0 covered / 9 partial / 7 missing reproduce. Each of the 9 partials tested against the rating rule and LC-D63b/LC-D64: 7550, 7545, 7555, 7554, 21107, 7548 keep a record the task names (responses, summary, specification, methods document, proposal as quote, coded data); 7556 is staff assigned to interviews via bookings (LC-D64 point 1); 7559 is a manual from the generator with operations write held by the owner (LC-D64 point 2); 7558 rests on the hire only (training missing), as 25-1123 row 20096 and 41-1012 row 9662 and most hire rows in current4 (40 partial, 15 missing). 108 cited sibling rows (occupation, row, status) all match certified payloads by script; 5467, 5468, 5470, 5464, 23964 of 19-3041 L271r2 confirmed. 7552 and 7546, 7551, 7549, 7553, 7557, 7547 missing is right under LC-D55c/LC-D64. No partial rests on an unruled owner question; no clinical datum or clinically named record (OQ-ALB-01 line 9268 is the open question). ownedEvents contact. and booking. have real emitters (crm.service.ts:1005,1535; bookings.service.ts:720,1945). roleAccess: generator rows hold operations write and settings read, the supervisor has operations read and does not use the generator. ~50 sentences with no/only/none/nothing/cannot sampled and checked. T&T and licensing are UNVERIFIED with no law or body named. Follow-ups: rows is empty; the single amendment of FU-ATLAS-QUESTIONNAIRE has its base draft in lean-L019/followups.json (latest file of L019, with the L271 amendment); the 9 referenced drafts exist in the latest files named; 0 hits in WORK-LEDGER on the pin for questionnaire/codebook/respondent/response rate/sampling design/disposition; '414 files' reproduces for files present at 03:57-04:03 UTC (420 now as later batches wrote).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "roleAccess bookings read for the interviewer says it 'sees the interviews booked to them'. A bookings read grant shows the business's bookings; I found no per-staff filter in the bookings code. The role is marked author judgement, so this is wording, not a hold.",
+   "fix": "Say 'can read the bookings, including their interviews'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 7556 says a booking's completion schedules a review-request email to its contact unless Do Not Contact. It is scheduled only when the contact has an email address (review-solicitation.service.ts), and the booking.completed event needs a contact on the booking.",
+   "fix": "Add 'when the contact has an email address'."
+  },
+  {
+   "severity": "note",
+   "text": "The amendment says FU-ATLAS-QUESTIONNAIRE (L019) names no final disposition code. The L019 title already holds a response status of complete, partial, refused or not reached with reason, so point (2) overlaps that status; it adds a per-sampled-case final code, rates and a codebook, which L019 does not hold.",
+   "fix": "Say the amendment adds a final disposition per sampled case beside L019's response status."
+  }
+ ]
+}

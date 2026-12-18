@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L312",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2012.00-L312.json",
+  "sha256": "fbf7687af3ac9d9e54d9e365d398f1f8ec4640034cbfcb7a01bcfa792ca10fa0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "811a2f68c4d7b115b82111c5e49008467dd58dc97ea8d02fecc2c89a0638bf7d"
+ },
+ "result": "PASS",
+ "checked": "25-2012.00 Kindergarten Teachers, tier C, one dossier. Hashes of both files matched. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json lists schema problems only because it is not a dossier). O*NET by script against the pinned CSVs: the 37 tasks at task_statements.csv:6760-6796 (36 Core, 1 Supplemental), each text, type, IM value and both row cites; ratings rows 59096-59428 (333); order and every 'above N' rank; 9 software rows 19975-19983 (5 Hot Technology Y, 0 In Demand Y), all fields; occupation_data.csv:338; emerging_tasks has no line. Counts by script: 37 productGaps rows, one per task; 0 covered, 3 partial (6517, 6524, 6533), 34 missing, as stated. All 69 distinct path:line cites resolve on 114b7eeaf0 and the load-bearing ones were read (documents.controller.ts:21, approval.controller.ts:134-135, approval-request.service.ts:15-25 and 105-121, team page presets 113-126 and 582-616, calendar controller and create-event dialog and Mark done, crm note/contact/custom-field routes, nine custom-field types, ContactNote, Booking, InventoryStock, plans.ts 343/344/360/397/398/408, nav-config doors, Gmail send and compose and editor toolbar, booking-form.tsx:245, review-solicitation.service.ts:38-44, policy-engine thresholds, v1-modules.ts procurement/suppliers/community deferrals, D-395, OQ-ALB-01). Every statement of a precedent row status (63 distinct row/occupation/status/ledger cites) was re-read by script against the certified payloads and ledgers: 0 mismatches. Rating: tested every row against the RATING RULE, LC-D63b/LC-D64 and the same-minor-group precedents; compared all 37 rows to L288 (25-2021.00) by word overlap: 36 rated alike, the only difference is 6523 (see findings). Judgement call 1 (6499, 6512, 6520, 6526 missing because the teacher has operations read only): the Staff preset is operations read (team page :126), the document generator needs operations write (documents.controller.ts:21), L288 rates the same rows missing with the same teacher role and L286r2 rates them partial only because its teacher holds operations write, so the rating follows the role honestly; roleAccess gives the teacher operations read and the head operations write, so no role uses the generator without that write. Judgement call 2 (6523 missing): accepted, see findings. Partials 6517, 6524, 6533 hold under LC-D64 and L288; no partial rests on an unruled owner question; no clinical datum enters KEYFLOW and no session or record is named after one (6515 kept missing, health, developmental and special-needs content held to the L073 point (6) and L045 owner ruling). roleAccess, approvals (nine approval types counted from approvals/page.tsx:401-409; filing and deciding levels), licensing (UNVERIFIED, nothing named; scan found no named act, board, licence or 'regulated' claim) read honestly. ownedEvents is empty and my own emit search of apps/server/src (non-test .ts, the listed prefixes) found 0 lines. Onboarding replay of matchIndustryTemplate over the 12 templates reproduces: 'kindergarten', 'private kindergarten', 'kindergarten school', 'infant school', 'reception class' go to consulting; 'early childhood education' to pet_care (tie at 1.1, 'cat' in 'education'); 'preschool and kindergarten' to childcare. 99 unique absolute-word sentences (no, only, cannot, nothing, none, never) listed by script across both files and the 20+ that make product claims were checked against code (calendar dialog sends no contact, staff or attendee; Gmail send has to, subject, htmlBody only; connect none for every role; one value per contact and field; no holder field on InventoryStock; Only their book; Free plan one stock location); none is false. WORK-LEDGER at origin/main (still 114b7eeaf0): in_flight, follow_ups and owner_queue (638 rows) searched case-insensitively for the 11 stated terms: 0 rows each, as stated. Follow-up index over 419 followups*.json files (lean-L*, minus L312, and drive/LEAN-L*-followups.json; 976 FU- objects): 'kindergarten' 3 (L073 r1 and r2 FU-ATLAS-STUDENT-RECORD, L178 amendment), 'developmental' 1 and 'sign-out' 1 (L045 FU-ATLAS-CHILDCARE-DAY), 'lesson plan' 1 (L252 FU-ATLAS-PUBLIC-BODY-SCOPE), 'outerwear', 'hygiene', 'field trip|excursion', 'classroom' 0, all as stated. Followups.json has zero rows and zero amendments, so there is no base-draft check or duplicate to find; the drafts named as holding each gap (L068r2, L073r2 points (0) to (7), L220, L237, L239, L252 amendments, L045, L002, L003, L004, L012, L013, L106, L193, L033, L178, L280, L031r2) exist in the files named and say what the rows say, with the two slips noted below.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 6523 is the one row rated differently from the certified L288 sibling (25-2021.00 row 6554, partial, same task words). The corpus is split: L286r2 row 6634, L010 row 23160 and L179r2 row 18628 are missing, L288 row 6554 and L128 row 3690 are partial. Missing is defensible under the rating rule (conferring and planning are missing, the calendar dialog sends no class, teacher or attendee, so no lesson timetable is kept) and follows the later same-minor-group certification; the row states the split openly. The inconsistency now sits in the certified L288 row, not in this dossier.",
+   "fix": "None needed here. The recorder or owner may want to reconcile L288 row 6554 with L286r2 row 6634."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6524 says completing a support-session booking 'also schedules a review-request email to the contact'. The email is scheduled only when the contact has an email address (review-solicitation.service.ts:138).",
+   "fix": "Say 'to the contact when the contact has an email address'."
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up wording slips: row 6501 attributes 'a class's register and seats' to point (3) of the L073 amendment (point (3) is the daily register per class; seats are L002 FU-ATLAS-SLOT-CAPACITY), and row 6523 attributes 'classes with seats and a timetable' to lean-L002/followups.json (the weekly timetable is the L003 amendment of FU-ATLAS-SLOT-CAPACITY, lean-L003/followups.json, per L068r2 part (3)). The gaps are held either way.",
+   "fix": "Name the L003 amendment for the timetable and L002 for seats."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote lists the rows found by the reverse-error scan (6499, 6503, 6511, 6512, 6515, 6520, 6523, 6526; 6500, 6506, 6513 further down) but does not state its stop-word list, so I could not reproduce that list exactly. Each named row does cite its partial sibling and the reason it differs, and I checked those siblings' statuses by script. No count in it is mislabelled.",
+   "fix": "State the stop-word list or drop the exact row list."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote says CSV or Excel exports of 'contacts, invoices and payments'. Contacts has both CSV and Excel (contacts-export.ts:72, 91); invoices and payments export CSV (invoices-panel.tsx:331, payments-tab.tsx:348). Uncited but true in substance.",
+   "fix": "Add the invoices and payments cites or say CSV for those two."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "file": "followups.json",
+   "verdict": "PASS",
+   "text": "No new rows and no amendments; the empty rows list is justified: every gap is held by the drafts named (existence and content checked) or is an act with no record under the rating rule. The WORK-LEDGER and follow-up index search counts reproduce as labelled. No amendment, so no base-draft check applies."
+  }
+ ]
+}

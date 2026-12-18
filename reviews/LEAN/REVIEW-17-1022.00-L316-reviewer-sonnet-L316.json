@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L316",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-1022.00-L316.json",
+  "sha256": "7b243078c56f85419856553086ad12c163dbf912d1040be1b2aa9fb60eaf307c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6716ca86a65988abba9c4d922cf25dc03d29b60f1d41a160496fd772c7b6a624"
+ },
+ "result": "PASS",
+ "checked": "Surveyors 17-1022.00, one dossier, tier C in Claude's lane. Both hashes matched the brief before any reading. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier. O*NET by script against the pinned CSVs: all 24 task ids, texts, types, IM values and task_statements and task_ratings row numbers (3031-3054; 25985-26200, 216 rows), the 21 Core and 3 Supplemental split, the ordering, every 'above N' rank, all 47 software rows (12427-12473) with their categories, the Hot Technology (7) and In Demand (5) lists, the occupation_data row (152), and the relevance.csv row (152, tier C, 32.1) and the lane file (tierCAll). Product: every path:line cite (49 files, 90 ranges) opened with git show 114b7eeaf0 and read; origin/main still 114b7eeaf0; term searches over apps and packages .ts and .tsx (3319 files, test folders and spec and test files skipped) reproduce 0 for surveyor, land.?survey, geodetic|topograph|theodolite|photogrammetr, legal description and parcel; the 446 schema model names contain none of parcel, survey, deed, plot or boundar (land only in LandingPage, property only in IntellectualPropertyProfile); the onboarding replay of the nine phrases scores 0 on all 12 templates. v1-modules.ts hidden entries (Time tracking, Projects, Contracts, KEY inbox) read and none counted as coverage. Ratings: recounted 24 rows, 0 covered, 5 partial (3528, 3534, 3531, 3533, 3542), 19 missing; all 50 distinct precedent mentions (batch, row, status, occupation, ledger) matched by script to the current certified payloads in current4 and the ledgers; the five partials tested against the rating rule, LC-D63b, LC-D64 and same-group precedents (19-3051 row 225 and 22227, 17-3022 row 1465, 13-2022 row 21538, 37-2021 row 7974); the missing rows tested for a reachable page doing part of the duty. Absolute-word sweep: 61 sentences with only, no, none, nothing, cannot, never or every extracted by script and about 20 checked against code (Gmail DTO has no attachment; booking form requires staff, booking-form.tsx:245; no shift model, weekly Availability only; no upload filed against a contact, booking or generated document in any web page, ContactMedia is created only by an API route no page calls; quote lines replaced on edit, commerce.service.ts:3592-3593; calendar dialog payload, create-event-dialog.tsx:165-174; connect none for every role, team/page.tsx:113; survey.completed and plan.issued emitted nowhere; calendar_event.* not matched by /^calendar\\./; T&T checklist item only under regulatedIndustry, trinidad-compliance-rules.ts:60-67; Asset Registry emits asset.expiring_soon only). No law, board, licence, standard or 'regulated' data claim is made; ttNote and licensing are UNVERIFIED with no body named; no clinical datum. Document generator needs operations write (documents.controller.ts:21) and only the Owner row, which holds operations write and settings write, relies on it, as context only. ownedEvents booking. and quote. both have real emitters (bookings.service.ts:720, 1945; commerce.service.ts:2467, 3439) and bridge patterns (bridge lines 32, 76). Approvals, approval filing and deciding levels (approval-request.service.ts:15-25, 105-121; approval.controller.ts:134-135), policy-engine limits, Autonomy and Authority Grants known facts, Staff preset (team/page.tsx:113-126) checked. Follow-ups: WORK-LEDGER at the pin recounted (106 in_flight, 361 follow_ups, 171 owner_queue; 'survey' 3 rows, 'surveyor', 'parcel', 'calibrat' 0). Draft index rebuilt over every followups*.json in lean-L* (L316 excluded) and drive/LEAN-L172 to L242: parcel 12 entries of 6 ids, legal description 5 of 3 ids, monument|benchmark 0, land surveyor|geodetic|topograph 0, survey record|boundary mark|fixed point 1 (NATURE-SURVEY) reproduce; 'survey(or|ing)?' gives 36 now and 34 without the L311 and L314 files written after the author's survey, same 12 ids. The one amendment (FU-ATLAS-PROPERTY-LISTING): base draft exists in lean-L008/followups.json, the L085 amendment it extends is in lean-L085/followups-r2.json (latest) and numbers points (1) to (3), no other draft or amendment holds a survey record or boundary mark, so point (4) is new; every referenced draft (L036, L048, L011, L026, L003, L087, L012, L005, L002, L033, L167, L128, L179 point 2) exists in the file named.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "toolsNote cites apps/web/src/lib/nav-config.ts:339 as the Time tracking nav entry with a dormant flag. Line 339 is the Approvals entry (module operations, no dormant flag); the Time tracking entry with dormantFlag agencyPack and hiddenModule time_tracking is line 341. The claim itself (deferred, under More only with the flag or prior use, use-app-layout.ts:218-226) is true and not counted as coverage. The Approvals cite at 339 elsewhere in the dossier is correct.",
+   "fix": "Cite nav-config.ts:341 for Time tracking."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3544 is rated missing while the document generator's Standard Operating Procedure type (document-taxonomy.ts:224, operations write) can draft a written service procedure. The row says so and treats it as context, as the certified L248c2 row 9111 and L253c1 row 1402 did; the corpus also holds L036c1 row 20176 partial for engineering procedures. The stricter rating is defensible for technical survey-method criteria and is not a wrong status.",
+   "fix": "none; the owner or a later revision may rate it partial if the corpus settles on SOP drafting."
+  },
+  {
+   "severity": "minor",
+   "text": "'no v1 upload is filed against a contact' holds for every web page. The schema does have ContactMedia (schema.prisma:3364) written by CrmImportService.createContactFromOcr (crm-import.service.ts:706) through POST import/image/ocr, but no apps/web page calls it (only the unused client.ts:2027 wrapper); the business-card scan button (scanContactImage) stores no media. Wording stays true; naming it would make the upload claim complete.",
+   "fix": "Optionally add: the OCR import route stores a contact media row but no v1 page calls it."
+  },
+  {
+   "severity": "info",
+   "text": "The follow-up index count 'survey(or|ing)?' 34 entries reproduces as of the author's survey time; two later batch files (lean-L311, lean-L314) add one hit each, so a fresh run now gives 36 with the same 12 ids. Not a defect.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "No hold reasons found: no wrong O*NET fact, no wrong gap status, no hidden capability called usable, no unlisted ownedEvents prefix, no document-generator role without operations write, no upload list written as complete, no named law, licence, board or regulated-data claim. Precedent statuses and ledgers cited on every comparison row match the current certified payloads.",
+   "fix": "none"
+  }
+ ]
+}

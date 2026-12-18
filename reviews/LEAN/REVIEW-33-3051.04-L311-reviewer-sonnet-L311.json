@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L311",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3051.04-L311.json",
+  "sha256": "ce5241e46bd61f1a8faab614ce5f1968ef0b7cf9d259bebcded5a1ee9faa0a1a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f5486df53f50e6c1baa5ab739738331d7b01fe52ca722dbfe17231d824780b1a"
+ },
+ "result": "PASS",
+ "checked": "33-3051.04 Customs and Border Protection Officers, tier C (relevance.csv:545 score 32.5), against pin 114b7eeaf0 (= origin/main). Both hashes matched; lean_check LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json is not applicable: it is not a dossier). O*NET by script: all 11 task rows, ids, texts, types (10 Core, 1 Supplemental), 11 IM values and rating rows (93638-93736, 99 rows), the 12 software rows, hot-technology 6 and in-demand 0, the 8 elements, ranks, occupation_data:545. All 90 distinct path:line cites resolved on the pin and the ones that carry a claim were read (document generator operations write documents.controller.ts:21, status options incl. Archived page.tsx:909-912, approver recorded documents.service.ts:489-524, calendar dialog fields and Mark done, booking notes, booking form staffId required, review-solicitation :38-44, doNotContact :506, CustomsDeclaration model fields and no contact/shipment link, CustomsTab dormant and imported by no file, marketplace in V1_HIDDEN_MODULES, KEY inbox deferred, Staff preset and Only their book, crm default viewAll, nine approval types and filing levels, policy-engine tiers 2 and 3, event bridge patterns, booking/quote emitters, calendar_event.* not matched by /^calendar\\./). Counts reproduced by script: 0 covered, 1 partial (9455), 10 missing; term search over 3,319 .ts/.tsx files with the stated skips (customs 14, immigra 0, passport 1, visa 2, border-control 0, contraband 0, tariff 0, deport 0, drawback 0, remission 0, confiscat 0, seiz 1, excise 0); 0 lines for the eight terms in BUILD-MAP, WORK-LEDGER and PLAN; WORK-LEDGER 106/361/171 and 0 rows for the eight terms; onboarding replay on the 12 templates (ten queries fall back to Consulting, immigration consultant reaches it by 'consult'). All 36 certified precedent rows named in the dossier were re-read in current4, lean-L* and corr payloads and their statuses match. Row 9453 judged hard (see finding). 9455 partial tested against the rating rule and L292 23053, L172c2 12890, L254 13912, L075c3 23563 (all partial) and rests on no person data and on no unruled owner question. No clinical datum or session named after one. Sampled and checked 60 absolute-word hits (more than 15), among them 'imported by no file under apps/web/src', 'no v1 upload is filed against a contact, a booking or a generated document' (the only multipart uploads on crm/commerce controllers are imports, product image, receipts), 'no field linking it to a contact, a booking or a consignment', 'no contact, staff member, assignee or attendee' on the calendar dialog, 'no client contact or shipment'. Document generator rows state operations write and the Settings read door; roleAccess for both roles carries operations write and settings. ownedEvents booking. and quote. both have v1 emitters. Do Not Contact wording is correct and the review email is not tied to price. No law, board, licence or 'regulated' claim is asserted; ttNote and licensing are UNVERIFIED. Follow-ups: base draft FU-ATLAS-PUBLIC-BODY-SCOPE exists in lean-L033/followups.json (its only file); every referenced draft id exists in the named file; no existing draft or WORK-LEDGER row names customs, immigration, border, passport, nationality or citizenship (searched all followups files in lean-L*, drive L172-L242 and the newer L312-L317, which hold no overlap); drafted counts 0 rows and 1 amendment reproduce.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 9453 (missing, following L195c1 15944, against four certified partials L025c1 20364, L109c2 17689, L096c3 8593, L044c1 21404): judged correct as missing. Explaining the law to travellers, shippers and manufacturers is a spoken, conferring and interpreting act, which the rating rule lists as missing; no reachable page does the explaining. The nearest same-occupation sibling, L195c1 15944 (advise customers on customs and tariff matters), is certified missing in current4 and its own text calls the L109 17689 partial a reverse error. The four partials were rated under the older rule and several rest on facts now known false (L025c1: document writes hidden, FAQ reaching /book; L044c1: policy page reaching /book) or on generated policy text for staff (L096c3). The document generator's Export/Import Compliance Policy (document-taxonomy.ts:319) is the business's own policy, not an explanation to a client, as the row says. The row's departure from the four partials is stated with reasons. No change needed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json says 349 followups files in lean-L001 to lean-L316 were searched; today the same range holds 350, because lean-L314/followups.json was written at 04:10:40 UTC, after the author's final search (04:09:07). I read it and the other L312-L317 files: none mentions customs, immigration, border or passport, and only L313 amends the same draft (transit police, no overlap).",
+   "fix": "none needed; optionally restate the count with its time."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps rows 9450, 9451 and 9452 say the L115 amendment point (2) is about 'criminal records'; L115's point (2) names information on suspects, stolen property and vehicles (L105 does name criminal records). Substance holds.",
+   "fix": "say 'information on suspects' for L115."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'delivery.', 'document.' and 'loan.' are 'taken' by other occupations; I did not verify that claim and it affects no prefix this dossier lists.",
+   "fix": "none"
+  }
+ ]
+}

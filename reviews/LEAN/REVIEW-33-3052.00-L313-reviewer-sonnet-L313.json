@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L313",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3052.00-L313.json",
+  "sha256": "0362aef6157da0b4221bc2d94e5d5a9d6fa0b90496fbb5fcc27a8f6fb1620de5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "55d786b31eea4e6d6b9e396bb2af21c2001f4dd780d097392cdfc99f97a55fb2"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both files matched before reading. lean_check (pinned O*NET) printed LEAN_OK and lane_check printed LANE_OK. O*NET for 33-3052.00 re-read from the pinned CSVs by script: all 12 tasks (10 Core, 2 Supplemental) with ids, text, task_statements rows 10746-10757, importances and task_ratings rows, the 'above N' ranks, the description row 546, all 14 software rows 25049-25062 (10 elements, Hot Technology Y on 6, In Demand Y on 0); relevance.csv:546 (tier C, 32.3) and the tierCAll listing at line 283 of the lane allocation. productGaps recounted by script: 12 rows, 0 covered, 2 partial (9478, 9481), 10 missing, as stated. All 65 distinct path:line cites resolve on 114b7eeaf0 and I read the load-bearing ones with git show (document generator and status/approval code, DocumentInstance fields, Booking.staffId, booking form staff requirement, booking notes, calendar create dialog and Mark done, contact notes, quote/invoice/Gmail routes, expense and approval-request rules, Staff preset defaults, Only their book, plans.ts staff limits 1/5/unlimited with the name KEY Assistant, policy-engine thresholds, Autonomy and Authority Grants labels, review-solicitation and Do Not Contact, flow-bridge patterns, calendar_event emitters, v1-modules entries for Helpdesk, Evidence and KEY inbox, the T&T regulatedIndustry checklist line). ownedEvents booking. and quote. both have real emitters; the calendar_event/ calendar. note is right. Approver is recorded on approval. Term-search counts reproduced by my own script over 3,319 .ts/.tsx files (police 0, derail 0, trespass 0, fare evasion 0, law enforcement 0, rail 2, transit 12, freight 8, incident report 1, evacuat/derailment/flood 2); grep -ic of BUILD-MAP, WORK-LEDGER and PROGRAMME-PLAN for the six terms is 0 in each; onboarding matcher replay of 11 phrases falls back to Consulting; WORK-LEDGER counts 106/361/171 and 0 hits reproduce. About 60 absolute-word sentences (no, none, only, nothing, never, not held) swept by script and the code-bearing ones checked; none is contradicted (no v1 upload is filed against a contact, shift or generated document held up: no such model or file input exists; the calendar dialog payload has no contact, staff or attendee; uploads list says 'not a complete list'). Rating rule applied to every row; 9478 and 9481 are the only partials and rest on the firm's own report and on a booking assigning a staff member, with no person data; 22 certified precedent rows with their ledger names and statuses were read by script from the payloads (L292, L295, L113c2, L134c2, L252, L163c2, L170c3, L236c2, L229r2, L222c1, L239r3, L128c2, L014r2) and statuses match; newer certified L302 (33-9032.00, security guards) agrees (report partial, patrol, monitor, apprehend, call police missing). The six departing rows (21002, 9479, 9476, 21003, 9484, 9482; nine sibling partials) each give a reason that holds and moves toward missing, in line with the rating rule and LC-D55c. No law, board, licence or regulated-data claim is made; T&T is UNVERIFIED throughout. Follow-ups: base draft FU-ATLAS-PUBLIC-BODY-SCOPE exists in lean-L033/followups.json (its only file); every amendment and referenced draft named on the rows exists in the latest file of the batch it names; searches of all 423 followups files in lean-L*/ (including L311-L323) and drive/ for transit or railway police, trespass and fare evasion find nothing outside L313; the one amendment is new and not a duplicate of L134 (in-house security), L166 (public railway body) or L292 (patrol); counts 0 new rows, 1 amendment reproduce.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Brief says the author departs from partial siblings on seven rows; the dossier departs on six rows (21002, 9479, 9476, 21003, 9484, 9482) against nine sibling rows. I found no seventh. Each of the six reasons was checked and holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "journeyNote says the owner 'may book shifts without the client contact'. A booking needs a contact (createBooking input contactId: string, bookings.service.ts:1841; Booking.contactId is required, schema.prisma:3865), so the owner would have to book against some other contact, not none.",
+   "fix": "Say 'against a contact other than the client'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9478 and the approvals row say the generated document is downloaded or printed from its page (page.tsx:1117-1135); the same toolbar also has an Email button (:1115). The substance holds.",
+   "fix": "Add 'emailed' to the list."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9478 says no v1 upload is filed against a generated document. DocumentInstance has driveFileId/driveFileName fields (schema.prisma:7019-7050) for Drive sync of the document itself, which is an export, not an upload, so the claim stands.",
+   "fix": "Optional: add 'beyond the document's Drive sync'."
+  },
+  {
+   "severity": "note",
+   "text": "Snapshot facts in notes.batchStatus (375 ledgers, last A348) were true at the author's survey (ledgersReplayed index 374 is A348); state now holds 387 ledgers to A360 and 33-3052.00 is still uncertified.",
+   "fix": "none"
+  }
+ ]
+}

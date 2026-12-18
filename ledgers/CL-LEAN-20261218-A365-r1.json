@@ -1,0 +1,171 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A365-r1",
+  "ledgerSequence": "A365",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L311-L316",
+  "timestampUtc": "2026-12-18T04:36:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L316",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "17-1022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-1022.00",
+      "title": "Surveyors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L316",
+      "authorBatch": "L316",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-1022.00-L316.json",
+        "sha256": "7b243078c56f85419856553086ad12c163dbf912d1040be1b2aa9fb60eaf307c",
+        "bytes": 88649,
+        "driveFileId": "1_0bE77s-_2kTYtoX_OckpRhH3qekITXb",
+        "receiptFile": "LEAN-17-1022.00-L316-receipt.json",
+        "receiptSha256": "0109a91e14ebd5415b855378e8bf0719120660dd3f1bfa644c67f41d44d24bc2",
+        "receiptDriveFileId": "1PlbnmJVebKBwTZucqzV5RYX8nQ0n1nq9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L316",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-1022.00-L316-reviewer-sonnet-L316.json",
+        "sha256": "ea871fcab3c95d837e995a725fdfb1505b5b0f40d9551c12df91fdacc7adf874",
+        "branchPath": "reviews/LEAN/REVIEW-17-1022.00-L316-reviewer-sonnet-L316.json",
+        "driveFileId": "1I_jBqeSbyPtrQ2m-1e3ck-BGl_CqF1NQ",
+        "receiptSha256": "f1550e8c7f3884137834d85270b64cd6ce96940f6ae4bf39c06ed7602b625e1c",
+        "receiptDriveFileId": "1K34Yr5s-mGAM2rLh74dXiPQru98WxmOa",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-1022.00-L316.json, the only revision; its review is PASS, no HOLD). Tier C (relevance.csv score 32.1; research/RP-DOSSIER-PURPOSE/relevance.csv:152 (row of 17-1022.00: score 32.1, tier C, firm prior 5, customer 19.1, product 8, module family team_scheduling, from the software row Time accounting software); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:286, newDossiers.Claude.tierCAll)), checked by this recorder in the payload; lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Gaps (recomputed by script from productGaps): 24 rows, 0 covered, 5 partial, 19 missing. Reviewed in full by reviewer-sonnet-L316 (claude-sonnet-5-5) and passed. The payload declares authorSession author-L316 and batch 'L316', matching the brief. Not a supersession: 17-1022.00 was never lean-certified before.",
+        "counts": {
+          "rows": 24,
+          "covered": 0,
+          "partial": 5,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3528",
+              "3534",
+              "3531",
+              "3533",
+              "3542"
+            ],
+            "missing": [
+              "3530",
+              "3529",
+              "3536",
+              "3543",
+              "3532",
+              "3535",
+              "3539",
+              "3540",
+              "3541",
+              "3537",
+              "20954",
+              "3538",
+              "3544",
+              "3548",
+              "3549",
+              "3546",
+              "3547",
+              "3550",
+              "3545"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom, as the author states it: new dossier, batch L316; the contact, note, Gmail, booking, quote, upload, approval, role and event fragments were taken in the words of the L284 mechanical engineers dossier (17-2141.00, written on the same pin 114b7eeaf0 and reviewed PASS) and the certified L244c1 urban and regional planners dossier (19-3051.00), and each cite was resolved again on this batch's own archive of the pin; the land-record frame follows the certified L085c2 (13-2023.00), L179c2 (23-2093.00) and L170c2 (17-3022.00) dossiers; precedent statuses and ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, sib.py, corp.py); the ratings, the term searches, the onboarding replay and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "toolsNote cites nav-config.ts:339 for Time tracking; the entry with dormantFlag is line 341 (339 is Approvals)",
+          "row 3544 (missing) while the document generator's SOP type (document-taxonomy.ts:224) can draft a written procedure; stricter rating defensible, as L248c2 row 9111 and L253c1 row 1402; L036c1 row 20176 is partial",
+          "'no v1 upload is filed against a contact': the OCR import route stores a ContactMedia row (crm-import.service.ts:706) but no v1 page calls it",
+          "info: follow-up index count 'survey(or|ing)?' 34 reproduces at survey time, 36 now (lean-L311, lean-L314)"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L316",
+        "file": "LEAN-L316-followups.json",
+        "sourceFile": "followups.json (batch folder L316; r1, the file of record)",
+        "sha256": "6716ca86a65988abba9c4d922cf25dc03d29b60f1d41a160496fd772c7b6a624",
+        "driveFileId": "1a0Yp7JNoS5NS3SNnRupyBPONHozFS-sK",
+        "receiptSha256": "21533120bf97255fd3a70f0d880a84888384d042e4a5e7d972f75d70304894d3",
+        "receiptDriveFileId": "1MO5X5fostegcfPF9pgsYqjQB5BWGvauB",
+        "review": {
+          "files": [
+            "REVIEW-17-1022.00-L316-reviewer-sonnet-L316.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload with this sha256 in the PASS review",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L316",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "6716ca86a65988abba9c4d922cf25dc03d29b60f1d41a160496fd772c7b6a624"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "AMENDS FU-ATLAS-PROPERTY-LISTING (base L008, with its L085 amendment): point (4), a survey record per property for a land surveying practice (survey dates, surveyor in charge, instructing client, purpose, marks found or set, computed area, closure check, boundary description, signed plan by revision)",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L316; 0 new rows; 1 amendments, counted by script."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L316 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A360-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin",
+    "Authors, as each file declares, recorded as found: payload and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L316, batch 'L316'. Reviewer reviewer-sonnet-L316 (claude-sonnet-5-5); recorder recorder-L311-L316.",
+    "Counts (from the file, by script): 17-1022.00: 24 rows: 0 covered, 5 partial (3528, 3534, 3531, 3533, 3542), 19 missing (3530, 3529, 3536, 3543, 3532, 3535, 3539, 3540, 3541, 3537, 20954, 3538, 3544, 3548, 3549, 3546, 3547, 3550, 3545).",
+    "Follow-ups: AMENDS FU-ATLAS-PROPERTY-LISTING (base L008, with its L085 amendment): point (4), a survey record per property for a land surveying practice (survey dates, surveyor in charge, instructing client, purpose, marks found or set, computed area, closure check, boundary description, signed plan by revision)",
+    "Reviewer backlog (left in the review file; nothing edited): toolsNote cites nav-config.ts:339 for Time tracking; the entry with dormantFlag is line 341 (339 is Approvals) | row 3544 (missing) while the document generator's SOP type (document-taxonomy.ts:224) can draft a written procedure; stricter rating defensible, as L248c2 row 9111 and L253c1 row 1402; L036c1 row 20176 is partial | 'no v1 upload is filed against a contact': the OCR import route stores a ContactMedia row (crm-import.service.ts:706) but no v1 page calls it | info: follow-up index count 'survey(or|ing)?' 34 reproduces at survey time, 36 now (lean-L311, lean-L314)",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; copied byte-exact to /home/claude/up/L316 and uploaded to Drive Claude/ with receipts, each read back and matched.",
+    "Lean total: 577 before, 578 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 577,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A364-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 578
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

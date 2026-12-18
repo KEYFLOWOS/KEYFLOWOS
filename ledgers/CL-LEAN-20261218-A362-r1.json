@@ -1,0 +1,185 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A362-r1",
+  "ledgerSequence": "A362",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L311-L316",
+  "timestampUtc": "2026-12-18T04:36:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L312",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-2012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-2012.00",
+      "title": "Kindergarten Teachers, Except Special Education",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L312",
+      "authorBatch": "L312",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-2012.00-L312.json",
+        "sha256": "fbf7687af3ac9d9e54d9e365d398f1f8ec4640034cbfcb7a01bcfa792ca10fa0",
+        "bytes": 108195,
+        "driveFileId": "1Bf1kq_6a7rHTLfSyL20zgsdW7VR_fmH9",
+        "receiptFile": "LEAN-25-2012.00-L312-receipt.json",
+        "receiptSha256": "6647539ea1ec22d4c8fce93e73ff09964009c3d1989264bac7f775f4ed8a9205",
+        "receiptDriveFileId": "1iQ2g_I-8arw68D7EGG3NEHXhFOBpPHeL"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L312",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-2012.00-L312-reviewer-sonnet-L312.json",
+        "sha256": "36b8f85cce170e88bdc7ea33ef109effd617da1f8fef75cb5210b689cb117756",
+        "branchPath": "reviews/LEAN/REVIEW-25-2012.00-L312-reviewer-sonnet-L312.json",
+        "driveFileId": "1G7qwC91vSSoMX15n4kMuEWllqnd4Eh7b",
+        "receiptSha256": "0758276d0845b27eeeeeb3c9ffdeb12c850bc6fd1872be0ac3cec60f673ecf2f",
+        "receiptDriveFileId": "1hFRHF955GiN0eLEI3FxN3NIwenKfq1gf",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-2012.00-L312.json, the only revision; its review is PASS, no HOLD). Tier C (relevance.csv score 32.3; research/RP-DOSSIER-PURPOSE/relevance.csv:338 (row of 25-2012.00: score 32.3, tier C); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:282, newDossiers.Claude.tierCAll)), checked by this recorder in the payload; lane_check prints LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder. Gaps (recomputed by script from productGaps): 37 rows, 0 covered, 3 partial, 34 missing. Reviewed in full by reviewer-sonnet-L312 (claude-sonnet-5-5) and passed. The payload declares authorSession author-L312 and batch 'L312', matching the brief. Not a supersession: 25-2012.00 was never lean-certified before.",
+        "counts": {
+          "rows": 37,
+          "covered": 0,
+          "partial": 3,
+          "missing": 34,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6517",
+              "6524",
+              "6533"
+            ],
+            "missing": [
+              "6499",
+              "6507",
+              "6501",
+              "6498",
+              "6503",
+              "6502",
+              "6513",
+              "6500",
+              "6504",
+              "6509",
+              "6515",
+              "6508",
+              "6505",
+              "6506",
+              "6511",
+              "6510",
+              "6527",
+              "6521",
+              "6514",
+              "6512",
+              "6516",
+              "6519",
+              "6518",
+              "6520",
+              "6523",
+              "6522",
+              "6526",
+              "6528",
+              "6529",
+              "6525",
+              "6530",
+              "6532",
+              "6531",
+              "6534"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom, as the author states it: Batch L312, one occupation. Product fragments (contacts, notes, custom fields, calendar events, bookings, Gmail, stock, approvals and expenses) were adapted from the certified L288 dossier (25-2021.00, CL-LEAN-20261218-A337-r1.json), written on the same pinned commit, and re-read line by line on a git archive of 114b7eeaf0 in the batch's scratch folder /home/user/work/scratch/L312gen (show.py, cites.py); precedent statuses were read by script from the current certified payloads: the files of /home/user/work/current4/ (map /home/user/work/current_payloads4.tsv) and, for ids certified after that map (among them L288 in A337 and L286r2 in A342), the local payload whose sha256 matches the latest ledger entry in state/ATLAS-STATE.json ledgersReplayed order (certmap.py, sib.py, near.py); the ratings, the kindergarten rows (6498, 6503, 6515, 6516, 6518, 6522), the term searches and the sibling reasons are this batch's.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "row 6523 (missing) differs from certified L288 row 6554 (partial); the corpus is split (L286r2 6634, L010 23160, L179r2 18628 missing; L288 6554, L128 3690 partial); reviewer suggests the recorder or owner reconcile L288 row 6554 with L286r2 row 6634",
+          "row 6524: the review-request email is scheduled only when the contact has an email address (review-solicitation.service.ts:138)",
+          "follow-up wording slips: row 6501 should name L002 FU-ATLAS-SLOT-CAPACITY for seats; row 6523 should name the L003 amendment for the timetable",
+          "productGapsNote does not state the stop-word list of the reverse-error scan, so the exact row list is not reproducible",
+          "toolsNote: invoices and payments export CSV only (invoices-panel.tsx:331, payments-tab.tsx:348), contacts CSV and Excel"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L312",
+        "file": "LEAN-L312-followups.json",
+        "sourceFile": "followups.json (batch folder L312; r1, the file of record)",
+        "sha256": "811a2f68c4d7b115b82111c5e49008467dd58dc97ea8d02fecc2c89a0638bf7d",
+        "driveFileId": "10ePw65bF5y8dUON9bCDWpt3V4tw4VWmP",
+        "receiptSha256": "3c5841b73b18144d0dc8dbb81a1472999ae3d0b4915fe4cd444430745215bf6d",
+        "receiptDriveFileId": "1S_7ORqlWMQKFKddlQiQQMmFJ5PGm8O36",
+        "review": {
+          "files": [
+            "REVIEW-25-2012.00-L312-reviewer-sonnet-L312.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload with this sha256 in the PASS review",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L312",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "811a2f68c4d7b115b82111c5e49008467dd58dc97ea8d02fecc2c89a0638bf7d"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "no new row and no amendment (followups.json has zero rows and zero amendments)",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L312; 0 new rows; 0 amendments, counted by script."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L312 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A360-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin",
+    "Authors, as each file declares, recorded as found: payload and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L312, batch 'L312'. Reviewer reviewer-sonnet-L312 (claude-sonnet-5-5); recorder recorder-L311-L316.",
+    "Counts (from the file, by script): 25-2012.00: 37 rows: 0 covered, 3 partial (6517, 6524, 6533), 34 missing (6499, 6507, 6501, 6498, 6503, 6502, 6513, 6500, 6504, 6509, 6515, 6508, 6505, 6506, 6511, 6510, 6527, 6521, 6514, 6512, 6516, 6519, 6518, 6520, 6523, 6522, 6526, 6528, 6529, 6525, 6530, 6532, 6531, 6534).",
+    "Follow-ups: no new row and no amendment (followups.json has zero rows and zero amendments)",
+    "Reviewer backlog (left in the review file; nothing edited): row 6523 (missing) differs from certified L288 row 6554 (partial); the corpus is split (L286r2 6634, L010 23160, L179r2 18628 missing; L288 6554, L128 3690 partial); reviewer suggests the recorder or owner reconcile L288 row 6554 with L286r2 row 6634 | row 6524: the review-request email is scheduled only when the contact has an email address (review-solicitation.service.ts:138) | follow-up wording slips: row 6501 should name L002 FU-ATLAS-SLOT-CAPACITY for seats; row 6523 should name the L003 amendment for the timetable | productGapsNote does not state the stop-word list of the reverse-error scan, so the exact row list is not reproducible | toolsNote: invoices and payments export CSV only (invoices-panel.tsx:331, payments-tab.tsx:348), contacts CSV and Excel",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; copied byte-exact to /home/claude/up/L312 and uploaded to Drive Claude/ with receipts, each read back and matched.",
+    "Lean total: 574 before, 575 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 574,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A361-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 575
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
