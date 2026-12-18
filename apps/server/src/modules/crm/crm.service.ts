@@ -2390,21 +2390,21 @@ export class CrmService {
         (ids) => tx.journeyTouchpoint.updateMany({ where: { id: { in: ids } }, data: { contactId: input.primaryId } }));
       // ATLAS-E4 (PR 709 review): an association membership moves with the person. A contact is a
       // member once per business (unique), so merging two members is refused: end one first.
-      const dupMembers = await tx.associationMember.findMany({
+      const dupAssocMembers = await tx.associationMember.findMany({
         where: { businessId: input.businessId, contactId: input.duplicateId },
         select: { id: true },
       });
-      if (dupMembers.length > 0) {
-        const primaryMember = await tx.associationMember.findFirst({
+      if (dupAssocMembers.length > 0) {
+        const primaryAssocMember = await tx.associationMember.findFirst({
           where: { businessId: input.businessId, contactId: input.primaryId },
           select: { id: true },
         });
-        if (primaryMember) {
+        if (primaryAssocMember) {
           throw new ConflictException('Both contacts are association members; remove one membership before merging');
         }
       }
       await repointByIds('associationMembers',
-        async () => dupMembers,
+        async () => dupAssocMembers,
         (ids) => tx.associationMember.updateMany({ where: { id: { in: ids } }, data: { contactId: input.primaryId } }));
 
       // Custom field values: unique on (contactId, definitionId). Repoint only when
