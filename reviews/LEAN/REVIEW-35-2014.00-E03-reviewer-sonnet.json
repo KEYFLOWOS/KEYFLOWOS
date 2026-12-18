@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2014.00-L089c3.json",
+  "sha256": "4f061fe826214a461f6cb67cc6604ea3c11e64dbba6608b8015758503d0fe106"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2014.00-L089c2.json",
+  "sha256": "c4ed9d56afdd4b56738a300e82c361b3551eb4c38b83922c915dd16f5eabbe5a"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "siblingCheck lists and 'rated differently' lists in this and other dossiers that name rows now changed by LC-D64 (for example L173c1 18014, L130c1 18530, L146c1 17286 as partial) keep the status certified at the time with its ledger; the scope's consequentialCitations note says these stay true as history, so I treat them as a minor finding, not a hold.",
+  "The role that coordinates kitchen staff is the head cook, whose roleAccess has no bookings write; the text says the cook holds it (true through the Staff preset)."
+ ],
+ "checked": "Manifest/sha256 of the file 4f061fe82621 and of the original in /home/user/work/current3/ (LEAN-35-2014.00-L089c2.json, c4ed9d56afdd) match revision.ofSha256; own script (review/scripts/rev.py) walked both JSONs leaf by leaf outside revision: every differing leaf is covered by a revision.changes path, each change's old equals the certified leaf, replaying the changes over the certified payload gives the new file exactly, revision.prior equals the certified payload's own revision, batch and authorSession unchanged, every rule is 'LC-D63 item (4) n', reason names LC-D63 item (4) and LC-D64. Rows checked against chunk_E03.json and LC-D64 and the RATING RULE: text-only row 2180: booking naming one cook recorded as what a v1 page keeps; Not-held clause narrowed. Task names coordinating: partial stands. The coordinator in the dossier is the head cook, whose roleAccess lists no bookings write; the text says the cook holds it (Staff preset gives bookings write), which is acceptable but loose (minor). Counts: every 'N covered/partial/missing' sentence recomputed by script from productGaps (review/scripts/counts.py): they match. Stale-sentence search for the changed row ids and for the words partial, half, directing, rated in the payload (review/scripts/ctx.py): none left that restates the old rating. New cites read with git show d37089a71f (review/scripts/cites.py plus reading crm.controller.ts, crm-custom-fields.controller.ts, notes/page.tsx, booking-form.tsx:245, bookings.controller.ts:204-206, schema.prisma:3864-3870): all exist and say what they are cited for; no new unchecked absolute (scanned new sentences). Item-3 sweep (review/scripts/sweep.py, sweep2.py; patterns FAQ, polic, /book, booking page, remind, expiring, not who, who approved, no warehouse, paid plan, plans.ts:357, Free plan, clinical text, stops, approver): no item-3 false fact remains; Free plan allows one stock location (plans.ts:358-360 and 360, 408 verified), guard qualified to NON_PHI_PRACTICE where it is mentioned, approver recorded (documents.service.ts:491-498), Asset Registry sends no reminder. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK."
+}

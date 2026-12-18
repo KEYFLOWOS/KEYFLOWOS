@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-E03",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1243.00-L258c1.json",
+  "sha256": "4317c844d1ce14c76c698def0c4836b6d42e7b3bbacdb8a9cb98bc031dfbb8db"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1243.00-L258.json",
+  "sha256": "3a5bc3998c1fc95c3842c8a8ad9763f9e6d7c1a6475fae87d75417b5c6d50912"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "siblingCheck lists and 'rated differently' lists in this and other dossiers that name rows now changed by LC-D64 (for example L173c1 18014, L130c1 18530, L146c1 17286 as partial) keep the status certified at the time with its ledger; the scope's consequentialCitations note says these stay true as history, so I treat them as a minor finding, not a hold."
+ ],
+ "checked": "Manifest/sha256 of the file 4317c844d1ce and of the original in /home/user/work/current3/ (LEAN-29-1243.00-L258.json, 3a5bc3998c1f) match revision.ofSha256; own script (review/scripts/rev.py) walked both JSONs leaf by leaf outside revision: every differing leaf is covered by a revision.changes path, each change's old equals the certified leaf, replaying the changes over the certified payload gives the new file exactly, revision.prior equals the certified payload's own revision, batch and authorSession unchanged, every rule is 'LC-D63 item (4) n', reason names LC-D63 item (4) and LC-D64. Rows checked against chunk_E03.json and LC-D64 and the RATING RULE: text-only row 22760 (L194c1 7822 citation restated) and productGapsNote (L146c1 row 17286 now missing); the productGapsNote edit is beyond the listed row, is listed in revision.changes, and is true. Status of 22760 stays missing. Counts: every 'N covered/partial/missing' sentence recomputed by script from productGaps (review/scripts/counts.py): they match. Stale-sentence search for the changed row ids and for the words partial, half, directing, rated in the payload (review/scripts/ctx.py): none left that restates the old rating. New cites read with git show d37089a71f (review/scripts/cites.py plus reading crm.controller.ts, crm-custom-fields.controller.ts, notes/page.tsx, booking-form.tsx:245, bookings.controller.ts:204-206, schema.prisma:3864-3870): all exist and say what they are cited for; no new unchecked absolute (scanned new sentences). Item-3 sweep (review/scripts/sweep.py, sweep2.py; patterns FAQ, polic, /book, booking page, remind, expiring, not who, who approved, no warehouse, paid plan, plans.ts:357, Free plan, clinical text, stops, approver): no item-3 false fact remains; Free plan allows one stock location (plans.ts:358-360 and 360, 408 verified), guard qualified to NON_PHI_PRACTICE where it is mentioned, approver recorded (documents.service.ts:491-498), Asset Registry sends no reminder. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK."
+}
