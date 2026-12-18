@@ -124,3 +124,19 @@ as of A264 can be re-downloaded by Drive id from the ledgers (`current_payloads.
   - Migration timestamps: E3 20261217120000, E1 20261217200000, E2 20261218010000, E5 20261218020000 or later.
   - Merge still waits for the owner or a session that can run the suites. The control gate's non-draft path also needs a ChatGPT READY_TO_MERGE review and grant.
 - **Working files:** `/home/user/work/d64/` holds the LC-D64 briefs, chunks, reviews, receipts and recorder scripts. `/home/user/work/current3/` holds the post-LC-D63 payload map. Product worktrees are in `/home/user/build/E1..E6`.
+
+## 9. Update 2026-12-18 ~01:40Z — all six E-packets have a first-slice PR
+
+| PR | Packet | Branch | CI at head | Reviews |
+|---|---|---|---|---|
+| #703 | E1 Non-PHI guard | impl/atlas-e1-non-phi-guard | all green (4be839cb7) | ACCEPT_WITH_NITS x2 |
+| #704 | E6 archetype packs | impl/atlas-e6-archetype-packs | all green (4dd3db35b) | ACCEPT_WITH_NITS x2 |
+| #706 | E3 credentials, booking gate | impl/atlas-e3-credentials-commissions | all green (33ef6cd07) | ACCEPT_WITH_NITS x2 (opus r2) |
+| #707 | E2 cadence | impl/atlas-e2-cadence | all green (654830b31) | ACCEPT_WITH_NITS x2 (opus r2) |
+| #708 | E5 lots, units | impl/atlas-e5-lots | queued at ad776eb88 (no failures so far) | ACCEPT_WITH_NITS x2 (opus r2) |
+| #709 | E4 split payer, dues, membership | impl/atlas-e4-split-payer | 33 green, 2 pending at 8bd452d09 | ACCEPT_WITH_NITS x2 (opus r2) |
+
+- **Review history:** every PR's review files are in `/home/user/work/build/reviews/`, and each PR body lists its remainder.
+- **Merging:** nothing is merged. Merge order is E1, E6, E3, E2, E5, E4, rebasing each next PR. Expect text conflicts in `schema.prisma`, `packages/db/src/client.ts`, `architecture/semantic-data-ownership.json` totals, `capabilities.module.ts` and the reusable controller/DTO.
+- **After every main merge:** refresh source_head and source_main in `.agent-control/claude-return.yaml`, then make a control-only commit.
+- **CI traps found tonight** (all fixed; recorded in `/home/user/work/build/BRIEF_E4.txt`): read-scope census rows, memory-path registry, business_events writers census, gate vacuity, tenant-after-spread, CodeQL ReDoS, catalog boundary, status-patch census, Lint any/no-useless-assignment, packages/api tsc, the booking-overlap 4000-char window, and NC-RETURN-ARTIFACT-PASS-PROSE needing the `security.dast` PENDING sentence.
