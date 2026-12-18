@@ -6,7 +6,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { fenceUntrusted, withUntrustedContentRule } from '../ai/untrusted-content';
+import { fenceUntrusted, withUntrustedContentRule } from '../../core/ai/untrusted-content';
 import type { MessageReceivedPayload } from '../../core/event-bus/events.types';
 import {
   EXCLUDE_WHATSAPP_INBOUND_CONTACT_EVENTS,

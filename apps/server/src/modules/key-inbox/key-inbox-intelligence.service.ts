@@ -2,7 +2,7 @@ import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common'
 import type { KeyInboxInsight, KeyInboxMessage } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { fenceUntrusted, withUntrustedContentRule } from '../ai/untrusted-content';
+import { fenceUntrusted, withUntrustedContentRule } from '../../core/ai/untrusted-content';
 import type { GenerateKeyInboxIntelligenceDto } from './dto/generate-intelligence.dto';
 import { KeyInboxTemporalEmitterService } from './key-inbox-temporal-emitter.service';
 import type {

@@ -32,7 +32,7 @@ import {
   UpdateQuoteRequestResponseDto,
   UpdateReferralStatusDto,
 } from './dto/community-actions.dto';
-import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 import { ReputationService } from './reputation.service';
 import { OpportunityService } from './opportunity.service';
 import { PartnerProgramService } from './partner-program.service';
