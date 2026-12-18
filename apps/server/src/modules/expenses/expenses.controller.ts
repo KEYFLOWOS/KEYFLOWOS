@@ -5,12 +5,14 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { BusinessMemberGuard } from '../../core/auth/business-member.guard';
 import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-audit.interceptor';
+import { IdempotencyInterceptor } from '../../core/interceptors/idempotency.interceptor';
 import { Response } from 'express';
 import { DocumentIntelligenceService } from '../ai/document-intelligence.service';
 import { CreateExpenseCategoryDto, CreateExpenseDto, ScanExpenseReceiptDto, UpdateExpenseDto, UpsertExpenseBudgetDto } from './dto/expenses.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 @Controller('expenses')
+@UseInterceptors(IdempotencyInterceptor)
 export class ExpensesController {
   constructor(
     @Inject(ExpensesService) private readonly expenses: ExpensesService,

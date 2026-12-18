@@ -9,6 +9,7 @@ import { CrmService } from '../crm/crm.service';
 import { CommerceService } from '../commerce/commerce.service';
 import { DocumentParsingService } from '../ingestion/document-parsing.service';
 import { ObjectNotFoundError, ObjectStorageService } from '../../core/object-storage/objectStorage';
+import { parseOcrBankTransferSlip, parseReceiptDocument } from '@keyflow/shared';
 
 export interface DocumentExtractionRequest {
   businessId: string;
@@ -329,6 +330,46 @@ Respond ONLY with valid JSON in this exact shape:
         }
       }
 
+      // LC-D40a / CCA-012 (Engine E08) Deterministic-First Fast Path:
+      // Whenever structured text is available (plain text / markdown / CSV or Docling markdown),
+      // evaluate O(n) linear-time receipt & bank-transfer slip parsers BEFORE invoking any LLM.
+      // Legal contracts, credit notes, and ambiguous/low-confidence inputs escalate cleanly.
+      const candidateText =
+        parsed?.markdown ??
+        (req.base64Content && (req.mimeType.startsWith('text/') || req.mimeType === 'application/json')
+          ? Buffer.from(req.base64Content, 'base64').toString('utf8')
+          : null);
+
+      if (candidateText) {
+        const deterministicResult = this.tryDeterministicE08Extraction(req, candidateText);
+        if (deterministicResult) {
+          const durationMs = Date.now() - startTime;
+          await this.executionLog.log({
+            businessId: req.businessId,
+            action: 'document:extract:deterministic_e08',
+            mode: 'autonomous',
+            actor: 'deterministic_e08',
+            success: true,
+            durationMs,
+            inputSummary: { filename: req.filename, mimeType: req.mimeType },
+            outputSummary: {
+              documentType: deterministicResult.documentType,
+              confidence: deterministicResult.confidence,
+              engine: 'E08',
+              llmBypassed: true,
+            },
+          }).catch(() => {});
+
+          this.events.emit('document.extracted', {
+            businessId: req.businessId,
+            source: req.source,
+            filename: req.filename,
+            result: deterministicResult,
+          });
+          return deterministicResult;
+        }
+      }
+
       if (parsed) {
         const tableSection = parsed.tablesAsText.length
           ? `\n\nTABLES (as parsed):\n${parsed.tablesAsText.join('\n---\n')}`
@@ -593,5 +634,116 @@ Respond ONLY with valid JSON in this exact shape:
     }
 
     return outcomes;
+  }
+
+  /**
+   * Engine E08 (CCA-012 / LC-D40a) deterministic-first extraction for receipts
+   * and bank-transfer slips. Returns null (escalating cleanly to the governed
+   * LLM path) for legal contracts, credit notes, or any low-confidence input.
+   */
+  private tryDeterministicE08Extraction(
+    req: DocumentExtractionRequest,
+    rawText: string,
+  ): DocumentExtractionResult | null {
+    const trimmed = rawText.trim();
+    if (!trimmed) return null;
+
+    const lower = trimmed.toLowerCase();
+    // Never shortcut legal contracts, credit notes, or multi-clause agreements
+    if (
+      /\b(agreement|whereas|hereinafter|non-disclosure|indemnif|governing law|liability cap|termination clause|credit note|written off)\b/.test(
+        lower,
+      )
+    ) {
+      return null;
+    }
+
+    const bankSlip = parseOcrBankTransferSlip(trimmed);
+    const receipt = parseReceiptDocument(trimmed);
+
+    const bankOk = !bankSlip.needsEscalation && bankSlip.amountCents !== null;
+    const receiptOk = !receipt.needsEscalation && receipt.totalCents !== null;
+
+    if (!bankOk && !receiptOk) {
+      return null;
+    }
+
+    if (bankOk && (!receiptOk || bankSlip.confidence >= receipt.confidence)) {
+      const total = Number(((bankSlip.amountCents as number) / 100).toFixed(2));
+      const currency = bankSlip.currency ?? 'TTD';
+      return {
+        documentType: 'receipt',
+        confidence: bankSlip.confidence,
+        invoiceData: {
+          lineItems: [],
+          subtotal: total,
+          total,
+          currency,
+          issueDate: bankSlip.dateIso ?? undefined,
+          invoiceNumber: bankSlip.referenceNumber ?? undefined,
+          notes: `Deterministic E08 bank-transfer slip extraction (ref=${bankSlip.referenceNumber ?? 'none'})`,
+          confidence: bankSlip.confidence,
+        },
+        rawText: trimmed.slice(0, 2000),
+        suggestedActions: [
+          {
+            action: 'record_payment_evidence',
+            toolName: 'commerce_record_payment',
+            description: `Record verified bank transfer (${currency} ${total.toFixed(2)}, ref ${bankSlip.referenceNumber ?? 'N/A'})`,
+            payload: {
+              amount: total,
+              currency,
+              referenceNumber: bankSlip.referenceNumber,
+              date: bankSlip.dateIso,
+              engine: 'E08',
+            },
+          },
+        ],
+        sourceId: req.sourceId,
+        filename: req.filename,
+      };
+    }
+
+    const totalCents = receipt.totalCents as number;
+    const taxCents = receipt.taxCents ?? 0;
+    const subtotalCents = Math.max(0, totalCents - taxCents);
+    const total = Number((totalCents / 100).toFixed(2));
+    const taxAmount = receipt.taxCents !== null ? Number((taxCents / 100).toFixed(2)) : undefined;
+    const subtotal = Number((subtotalCents / 100).toFixed(2));
+    const currency = receipt.currency ?? 'TTD';
+
+    return {
+      documentType: 'receipt',
+      confidence: receipt.confidence,
+      invoiceData: {
+        lineItems: [],
+        subtotal,
+        taxAmount,
+        total,
+        currency,
+        issueDate: receipt.dateIso ?? undefined,
+        invoiceNumber: receipt.receiptNumber ?? undefined,
+        notes: 'Deterministic E08 receipt extraction (zero LLM calls)',
+        confidence: receipt.confidence,
+      },
+      rawText: trimmed.slice(0, 2000),
+      suggestedActions: [
+        {
+          action: 'create_expense',
+          toolName: 'expenses_create',
+          description: `Record extracted receipt (${currency} ${total.toFixed(2)})`,
+          payload: {
+            total,
+            taxAmount,
+            currency,
+            receiptNumber: receipt.receiptNumber,
+            date: receipt.dateIso,
+            engine: 'E08',
+          },
+        },
+      ],
+      sourceId: req.sourceId,
+      filename: req.filename,
+    };
   }
 }

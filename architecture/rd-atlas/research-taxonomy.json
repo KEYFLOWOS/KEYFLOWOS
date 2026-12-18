@@ -6,7 +6,15 @@
     "proposedUse": "Policy normalization; finite Boolean rules",
     "engineBinding": "E03/E10",
     "acceptance": "Prove deny precedence; exhaustive small domains.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/policy-engine.ts",
+      "architecture/formal/crown-jewel-invariants.smt2"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+    ]
   },
   {
     "id": "R-02",
@@ -15,7 +23,8 @@
     "proposedUse": "Deduplication, identity and role coverage",
     "engineBinding": "E07",
     "acceptance": "Set conservation; canonical IDs; collisions.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-03",
@@ -24,7 +33,8 @@
     "proposedUse": "Bounded DSL and termination budgets",
     "engineBinding": "E10",
     "acceptance": "Reject unbounded loops; timeout counterexamples.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-04",
@@ -33,7 +43,8 @@
     "proposedUse": "Telemetry compression; information-aware retrieval",
     "engineBinding": "E07/E09",
     "acceptance": "Lossless round trip; cost and retained fields.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-05",
@@ -42,7 +53,8 @@
     "proposedUse": "Select feasible exact versus heuristic algorithms",
     "engineBinding": "E04/E10",
     "acceptance": "Scaling curves, worst-case inputs, time bounds.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-06",
@@ -51,7 +63,16 @@
     "proposedUse": "Financial/simulation numerical kernels",
     "engineBinding": "E03/E06",
     "acceptance": "Exact money; error bounds; NaN handling.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T6",
+    "codePaths": [
+      "packages/shared/src/invoice-balance.ts",
+      "packages/shared/src/deterministic/stats-engine.ts"
+    ],
+    "proofPaths": [
+      "scripts/ci/float-money-columns.spec.mjs",
+      "scripts/ci/wave6-ledger-parity.spec.mjs"
+    ]
   },
   {
     "id": "R-07",
@@ -60,7 +81,8 @@
     "proposedUse": "Regression and structured ranking",
     "engineBinding": "E05/E07",
     "acceptance": "Compare residuals against trusted library.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-08",
@@ -69,7 +91,15 @@
     "proposedUse": "Uncertainty and risk estimates",
     "engineBinding": "E05/E06",
     "acceptance": "Calibration, interval coverage, drift.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/stats-engine.ts",
+      "packages/shared/src/deterministic/monte-carlo.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+    ]
   },
   {
     "id": "R-09",
@@ -78,7 +108,16 @@
     "proposedUse": "Dependency, impact and routing graph",
     "engineBinding": "E07/E04",
     "acceptance": "Cycle, unreachable, multi-tenant tests.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/impact-graph.ts",
+      "apps/server/src/modules/ai/business-graph.service.ts",
+      "scripts/ci/module-dag-lib.mjs"
+    ],
+    "proofPaths": [
+      "scripts/ci/module-dag-ratchet.spec.mjs"
+    ]
   },
   {
     "id": "R-10",
@@ -87,7 +126,18 @@
     "proposedUse": "Stateful business and parsing contracts",
     "engineBinding": "E01/E08",
     "acceptance": "Forbidden transitions, malformed tokens.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/state-machine.ts",
+      "packages/shared/src/deterministic/spatial-ocr.ts",
+      "apps/server/src/modules/ai/document-intelligence.service.ts",
+      "apps/server/src/modules/device/visual-classifier.service.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/modules/ai/document-intelligence-e08.spec.ts",
+      "apps/server/src/modules/device/visual-classifier-e08.spec.ts"
+    ]
   },
   {
     "id": "R-11",
@@ -96,7 +146,8 @@
     "proposedUse": "Indexed tasks, caching and dispatch",
     "engineBinding": "E07/E09",
     "acceptance": "Order, collision and memory benchmarks.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-12",
@@ -105,7 +156,8 @@
     "proposedUse": "Allocation and bounded planning",
     "engineBinding": "E04",
     "acceptance": "Brute-force oracle on small instances.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-13",
@@ -114,7 +166,8 @@
     "proposedUse": "Assignment and bundle construction",
     "engineBinding": "E04",
     "acceptance": "Feasibility; gap and runtime reported.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-14",
@@ -123,7 +176,8 @@
     "proposedUse": "Capacity and procurement planning",
     "engineBinding": "E04",
     "acceptance": "Constraint residuals, objective, infeasible cases.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-15",
@@ -132,7 +186,16 @@
     "proposedUse": "Rosters, calendars, policy consistency",
     "engineBinding": "E04/E10",
     "acceptance": "Unsat cases; independent solution checker.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/constraint-scheduler.ts",
+      "apps/compute-engine/solvers/roster_vrp.py",
+      "apps/server/src/modules/bookings/booking-optimizer.service.ts"
+    ],
+    "proofPaths": [
+      "apps/compute-engine/tests/test_compute_engine.py"
+    ]
   },
   {
     "id": "R-16",
@@ -141,7 +204,8 @@
     "proposedUse": "Route and workflow planning",
     "engineBinding": "E04/E07",
     "acceptance": "Admissibility assumptions; exact comparator.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-17",
@@ -150,7 +214,8 @@
     "proposedUse": "Scenario and decision support",
     "engineBinding": "E04/E06",
     "acceptance": "Sensitivity; explicit preferences; no forced decision.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-18",
@@ -159,7 +224,8 @@
     "proposedUse": "Clinic and service capacity",
     "engineBinding": "E06/E09",
     "acceptance": "Compare observed queues; stability assumptions.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-19",
@@ -168,7 +234,15 @@
     "proposedUse": "Worker shifts and background jobs",
     "engineBinding": "E04/E09",
     "acceptance": "Deadlines, starvation and conflicts.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/constraint-scheduler.ts",
+      "apps/server/src/modules/bookings/booking-optimizer.service.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/deterministic-engines.spec.ts"
+    ]
   },
   {
     "id": "R-20",
@@ -177,7 +251,8 @@
     "proposedUse": "Field dispatch, logistics and cost",
     "engineBinding": "E04/E08",
     "acceptance": "Capacity, windows, actual road data.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-21",
@@ -186,7 +261,15 @@
     "proposedUse": "Measure\u2013decide\u2013act control",
     "engineBinding": "E09",
     "acceptance": "Step disturbances; bounded response.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/circuit-breaker.ts",
+      "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/phase-b-engines.spec.ts"
+    ]
   },
   {
     "id": "R-22",
@@ -195,7 +278,8 @@
     "proposedUse": "Backpressure and workload control",
     "engineBinding": "E09",
     "acceptance": "Oscillation, saturation, recovery.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-23",
@@ -204,7 +288,16 @@
     "proposedUse": "Structured business advice",
     "engineBinding": "E03/E07",
     "acceptance": "Conflict resolution; rule provenance.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/policy-engine.ts",
+      "apps/server/src/core/ai/llm-mechanism-registry.ts",
+      "apps/server/src/modules/commerce/commerce-policy-authority.ts"
+    ],
+    "proofPaths": [
+      "scripts/ci/u05-r1-model-auth-ast.spec.mjs"
+    ]
   },
   {
     "id": "R-24",
@@ -213,7 +306,8 @@
     "proposedUse": "Explainable plans and constraints",
     "engineBinding": "E03/E04",
     "acceptance": "Soundness on bounded domain; unknowns.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-25",
@@ -222,7 +316,8 @@
     "proposedUse": "Risk and demand uncertainty",
     "engineBinding": "E05",
     "acceptance": "Calibration; distribution shift.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-26",
@@ -231,7 +326,15 @@
     "proposedUse": "Forecast and customer segmentation",
     "engineBinding": "E05",
     "acceptance": "Held-out validation; fairness where relevant.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/stats-engine.ts",
+      "apps/server/src/modules/bookings/booking-optimizer.service.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+    ]
   },
   {
     "id": "R-27",
@@ -240,7 +343,15 @@
     "proposedUse": "Offline experiment allocation",
     "engineBinding": "E06/E10",
     "acceptance": "Off-policy evaluation; safe fixed constraints.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/growth-marketing.ts",
+      "apps/server/src/modules/marketing/growth-bandit.service.ts"
+    ],
+    "proofPaths": [
+      "scripts/ci/cca-enforcement.spec.mjs"
+    ]
   },
   {
     "id": "R-28",
@@ -249,7 +360,8 @@
     "proposedUse": "Algorithm and configuration discovery",
     "engineBinding": "E10",
     "acceptance": "Frozen evaluator; equal budgets; holdout.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-29",
@@ -258,7 +370,8 @@
     "proposedUse": "Candidate routing/parameter heuristics",
     "engineBinding": "E04/E10",
     "acceptance": "Compare exact and simple baselines.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-30",
@@ -267,7 +380,15 @@
     "proposedUse": "Self-monitoring and bounded recovery",
     "engineBinding": "E09",
     "acceptance": "Failure injection; no uncontrolled changes.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "apps/server/src/core/deterministic/genesis-mission-orchestrator.service.ts",
+      "apps/server/src/core/deterministic/genesis-cognitive-router.service.ts"
+    ],
+    "proofPaths": [
+      "architecture/formal/verify_genesis_invariants.py"
+    ]
   },
   {
     "id": "R-31",
@@ -276,7 +397,8 @@
     "proposedUse": "Multi-agent handoffs and event ordering",
     "engineBinding": "E02/E07",
     "acceptance": "Partitions; duplicates; no false acceptance.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-32",
@@ -285,7 +407,16 @@
     "proposedUse": "Stock reservations and job throughput",
     "engineBinding": "E02/E09",
     "acceptance": "Race, deadlock and starvation tests.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "apps/server/src/modules/commerce/invoice-workflow.service.ts",
+      "apps/server/src/core/interceptors/idempotency.interceptor.ts",
+      "apps/server/src/modules/key-cortex/key-idempotency.service.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/interceptors/idempotency.interceptor.spec.ts"
+    ]
   },
   {
     "id": "R-33",
@@ -294,7 +425,16 @@
     "proposedUse": "Tenant data and evidence store",
     "engineBinding": "E03/E07",
     "acceptance": "Direct SQL, isolation, cross-tenant rejection.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T6",
+    "codePaths": [
+      "packages/db/prisma/schema.prisma",
+      "apps/server/src/core/prisma/prisma.service.ts"
+    ],
+    "proofPaths": [
+      "scripts/ci/rls-tenant-coverage.spec.mjs",
+      "scripts/ci/off-http-tenant-context.spec.mjs"
+    ]
   },
   {
     "id": "R-34",
@@ -303,7 +443,8 @@
     "proposedUse": "Worker sandbox and compute budgets",
     "engineBinding": "E09/E10",
     "acceptance": "CPU/RAM limits; malicious candidate isolation.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-35",
@@ -312,7 +453,15 @@
     "proposedUse": "Source census and typed commands",
     "engineBinding": "E10",
     "acceptance": "Dynamic calls and unresolved edges tracked.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
+      "scripts/ci/module-dag-lib.mjs"
+    ],
+    "proofPaths": [
+      "scripts/ci/u05-r1-model-auth-ast.spec.mjs"
+    ]
   },
   {
     "id": "R-36",
@@ -321,7 +470,14 @@
     "proposedUse": "Spec-to-module generation",
     "engineBinding": "E10",
     "acceptance": "Generated code reproducible; no hand-edited drift.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T4",
+    "codePaths": [
+      "scripts/module-factory/generate-module.mjs"
+    ],
+    "proofPaths": [
+      "scripts/module-factory/factory.spec.mjs"
+    ]
   },
   {
     "id": "R-37",
@@ -330,7 +486,16 @@
     "proposedUse": "Durable notifications and integrations",
     "engineBinding": "E02",
     "acceptance": "Commit/crash/duplicate/ordering cases.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/saga-outbox.ts",
+      "apps/server/src/core/deterministic/durable-outbox.service.ts",
+      "apps/server/src/modules/notifications/transactional-email.service.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/phase-b-engines.spec.ts"
+    ]
   },
   {
     "id": "R-38",
@@ -339,7 +504,15 @@
     "proposedUse": "Business lifecycle composition",
     "engineBinding": "E01/E02",
     "acceptance": "Deadlocks, compensation, terminal states.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/state-machine.ts",
+      "apps/server/src/modules/bookings/booking-lifecycle-machine.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+    ]
   },
   {
     "id": "R-39",
@@ -348,7 +521,16 @@
     "proposedUse": "Capacity and finance scenarios",
     "engineBinding": "E06",
     "acceptance": "Conservation; seeds; out-of-sample calibration.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/monte-carlo.ts",
+      "apps/compute-engine/solvers/discrete_event_sim.py",
+      "apps/server/src/modules/commerce/commerce-ai.service.ts"
+    ],
+    "proofPaths": [
+      "apps/compute-engine/tests/test_compute_engine.py"
+    ]
   },
   {
     "id": "R-40",
@@ -357,7 +539,16 @@
     "proposedUse": "Tenant, approval and side-effect authority",
     "engineBinding": "E03",
     "acceptance": "Direct bypass, stale role, fail-closed tests.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T6",
+    "codePaths": [
+      "apps/server/src/core/auth/default-deny-auth.guard.ts",
+      "apps/server/src/core/auth/module-scope.guard.ts",
+      "apps/server/src/core/capabilities/non-phi-boundary.service.ts"
+    ],
+    "proofPaths": [
+      "scripts/ci/wave7-default-deny-guard.spec.mjs"
+    ]
   },
   {
     "id": "R-41",
@@ -366,7 +557,16 @@
     "proposedUse": "Safety invariant proof obligations",
     "engineBinding": "E10",
     "acceptance": "Model refinement; mutation counterexamples.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "architecture/formal/crown-jewel-invariants.smt2",
+      "architecture/formal/genesis-cognition-invariants.smt2"
+    ],
+    "proofPaths": [
+      "architecture/formal/verify_invariants.py",
+      "architecture/formal/verify_genesis_invariants.py"
+    ]
   },
   {
     "id": "R-42",
@@ -375,7 +575,14 @@
     "proposedUse": "Independent evidence and regression",
     "engineBinding": "E10",
     "acceptance": "Fault injection detects removed guard.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/src/deterministic/property-runner.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+    ]
   },
   {
     "id": "R-43",
@@ -384,7 +591,8 @@
     "proposedUse": "Generate constrained pure functions",
     "engineBinding": "E10",
     "acceptance": "Counterexample loop; bounded search.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-44",
@@ -393,7 +601,8 @@
     "proposedUse": "Repair narrow reproducible defects",
     "engineBinding": "E10",
     "acceptance": "Holdout tests; no test/evaluator edits.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-45",
@@ -402,7 +611,8 @@
     "proposedUse": "Algorithm portfolio and hard-case search",
     "engineBinding": "E10",
     "acceptance": "Coverage versus generalization separated.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-46",
@@ -411,7 +621,15 @@
     "proposedUse": "Research-to-workforce traceability",
     "engineBinding": "E07",
     "acceptance": "Provenance and contradictory claims.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "packages/shared/constitution/ONTOLOGY.json",
+      "apps/server/src/modules/ai/business-graph.service.ts"
+    ],
+    "proofPaths": [
+      "scripts/ci/constitution-ratchets.spec.mjs"
+    ]
   },
   {
     "id": "R-47",
@@ -420,7 +638,15 @@
     "proposedUse": "Search across approved documents",
     "engineBinding": "E07",
     "acceptance": "Recall@k, nDCG, tenant isolation.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T6",
+    "codePaths": [
+      "packages/shared/src/deterministic/hybrid-search.ts",
+      "apps/server/src/modules/key-cortex/unified-memory-retrieval.service.ts"
+    ],
+    "proofPaths": [
+      "apps/server/src/core/deterministic/phase-c-engines.spec.ts"
+    ]
   },
   {
     "id": "R-48",
@@ -429,7 +655,15 @@
     "proposedUse": "Independent authors/reviewers",
     "engineBinding": "E02/E07/E09",
     "acceptance": "Lease fencing; replay; independent admission.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "apps/server/src/core/deterministic/genesis-mission-orchestrator.service.ts",
+      "scripts/genesis/sync-coordination-state.mjs"
+    ],
+    "proofPaths": [
+      "scripts/agent-memory/tests/genesis-coordination-sync.spec.mjs"
+    ]
   },
   {
     "id": "R-49",
@@ -438,7 +672,8 @@
     "proposedUse": "Novel algorithms in research sandbox",
     "engineBinding": "E10/KEY",
     "acceptance": "Compare no-LLM search; budget and holdout.",
-    "status": "RESEARCH_QUEUE"
+    "status": "RESEARCH_QUEUE",
+    "evidenceTier": "T1"
   },
   {
     "id": "R-50",
@@ -447,6 +682,15 @@
     "proposedUse": "Language interface to deterministic services",
     "engineBinding": "KEY/E03/E04",
     "acceptance": "Malformed input, ambiguity, no direct mutation.",
-    "status": "RESEARCH_QUEUE"
+    "status": "WIRED_IN_CODE",
+    "evidenceTier": "T5",
+    "codePaths": [
+      "apps/server/src/core/ai/llm-mechanism-registry.ts",
+      "apps/server/src/modules/ai/document-intelligence.service.ts"
+    ],
+    "proofPaths": [
+      "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
+      "apps/server/src/modules/ai/document-intelligence-e08.spec.ts"
+    ]
   }
 ]

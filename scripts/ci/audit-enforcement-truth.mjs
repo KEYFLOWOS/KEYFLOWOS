@@ -149,6 +149,58 @@ export function classifyConstitutionEntries(entries, prodSources, rootDir = ROOT
   return result;
 }
 
+export function auditDeterministicKernels(prodSources, rootDir = ROOT) {
+  const detDir = path.join(rootDir, 'packages/shared/src/deterministic');
+  if (!fs.existsSync(detDir)) return [];
+  const exportRe =
+    /^\s*export\s+(?:default\s+)?(?:abstract\s+)?(?:async\s+)?(?:class|function|const|enum)\s+([A-Za-z0-9_]+)/gm;
+  const tokenRe = /\b[A-Za-z_][A-Za-z0-9_]{4,}\b/g;
+
+  const appTokens = new Map();
+  for (const [rel, txt] of prodSources.entries()) {
+    if (!rel.startsWith('apps/')) continue;
+    appTokens.set(rel, new Set(txt.match(tokenRe) || []));
+  }
+
+  const results = [];
+  for (const fname of fs.readdirSync(detDir).sort()) {
+    if (!fname.endsWith('.ts') || fname === 'index.ts' || TEST_PATH_RE.test(fname)) continue;
+    const rel = `packages/shared/src/deterministic/${fname}`;
+    const text = fs.readFileSync(path.join(detDir, fname), 'utf8');
+    const symbols = [];
+    for (const m of text.matchAll(exportRe)) {
+      if (m[1] && m[1].length >= 5) symbols.push(m[1]);
+    }
+    const domainCallers = [];
+    const advisoryCallers = [];
+    for (const [appRel, toks] of appTokens.entries()) {
+      if (symbols.some((s) => toks.has(s))) {
+        if (appRel.includes('deterministic.controller') || appRel.includes('phase-b-runtime')) {
+          advisoryCallers.push(appRel);
+        } else {
+          domainCallers.push(appRel);
+        }
+      }
+    }
+    const isCiOnly = fname === 'property-runner.ts';
+    results.push({
+      path: rel,
+      exportedSymbols: symbols.length,
+      domainCallers: domainCallers.length,
+      advisoryCallers: advisoryCallers.length,
+      sampleDomainCallers: domainCallers.slice(0, 5),
+      tier: isCiOnly
+        ? 'T4_CI_TEST_KERNEL'
+        : domainCallers.length > 0
+          ? 'T4_DOMAIN_WIRED'
+          : advisoryCallers.length > 0
+            ? 'T3_ADVISORY_ONLY'
+            : 'T3_CODED_UNWIRED',
+    });
+  }
+  return results;
+}
+
 export function runEnforcementTruthAudit(rootDir = ROOT) {
   const prodSources = loadNonTestRuntimeSources(rootDir);
 
@@ -158,6 +210,7 @@ export function runEnforcementTruthAudit(rootDir = ROOT) {
   );
   const constitution = JSON.parse(fs.readFileSync(constitutionPath, 'utf8'));
   const constitutionAudit = classifyConstitutionEntries(constitution.entries, prodSources, rootDir);
+  const deterministicKernels = auditDeterministicKernels(prodSources, rootDir);
 
   const trackedCapabilities = [
     'apps/server/src/modules/ai/evening-sweep.service.ts',
@@ -169,6 +222,7 @@ export function runEnforcementTruthAudit(rootDir = ROOT) {
     'apps/server/src/modules/marketing/google-business-profile-ops.ts',
     'apps/server/src/modules/marketing/research-surveillance-mission.ts',
     'apps/server/src/modules/marketing/short-video-render-bridge.ts',
+    'apps/server/src/core/interceptors/idempotency.interceptor.ts',
   ].map((rel) => {
     const exists = fs.existsSync(path.join(rootDir, rel));
     const liveCallers = exists ? countRuntimeCallers(rel, prodSources) : 0;
@@ -184,6 +238,12 @@ export function runEnforcementTruthAudit(rootDir = ROOT) {
     const full = path.join(rootDir, rel);
     return fs.existsSync(full) ? JSON.parse(fs.readFileSync(full, 'utf8')) : null;
   };
+
+  const policyPack = readJsonIfExists('packages/shared/constitution/POLICY-PACK.json');
+  const policyPackAligned =
+    Boolean(policyPack?.rulesLedgerSummary) &&
+    policyPack.rulesLedgerSummary.totalExtractedClauses === constitution.totalClauses &&
+    policyPack.rulesLedgerSummary.byStatus?.ENFORCED_IN_CODE === constitution.summary?.ENFORCED_IN_CODE;
 
   const actionBoundary = readJsonIfExists('scripts/ci/action-boundary-baseline.json');
   const floatMoney = readJsonIfExists('scripts/ci/float-money-columns-baseline.json');
@@ -223,10 +283,13 @@ export function runEnforcementTruthAudit(rootDir = ROOT) {
     scannedRuntimeFiles: prodSources.size,
     constitutionSummary: constitution.summary,
     constitutionAudit,
+    policyPackAligned,
+    deterministicKernels,
     trackedCapabilities,
     ratchetDebt,
     rdAtlas: {
       taxonomyDivisions: taxonomy.length,
+      taxonomyWiredInCode: taxonomy.filter((t) => t.status === 'WIRED_IN_CODE').length,
       taxonomyResearchQueue: taxonomy.filter((t) => t.status === 'RESEARCH_QUEUE').length,
       multiLensItems: multiLens?.items?.length ?? 0,
       multiLensByTier: tierCounts,
@@ -243,9 +306,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log('=== KEYFLOWOS Enforcement Truth & Live-Caller Audit ===');
     console.log(`Scanned runtime non-test source files: ${report.scannedRuntimeFiles}`);
     console.log(
-      `Living Constitution (529): ${ca.wiredRuntimeAppOrPkg} wired runtime | ${ca.ciOrScriptEnforced} CI-gated | ${ca.unwiredRuntimeFiles.length} registry-only (0 callers) | ${ca.testOrFixtureOnlyProductionFiles.length} test/fixture-only`,
+      `Living Constitution (529): ${ca.wiredRuntimeAppOrPkg} wired runtime | ${ca.ciOrScriptEnforced} CI-gated | ${ca.unwiredRuntimeFiles.length} registry-only (0 callers) | ${ca.testOrFixtureOnlyProductionFiles.length} test/fixture-only | POLICY-PACK aligned: ${report.policyPackAligned}`,
     );
     console.log('Ratchet Debt:', JSON.stringify(report.ratchetDebt));
+    console.log(
+      `Deterministic Kernels (E01-E10): ${report.deterministicKernels.filter((k) => k.tier === 'T4_DOMAIN_WIRED').length} domain-wired | ${report.deterministicKernels.filter((k) => k.tier === 'T3_ADVISORY_ONLY' || k.tier === 'T3_CODED_UNWIRED').length} unwired/advisory-only`,
+    );
     console.log(
       `Tracked Stage 2/R&D modules: ${report.trackedCapabilities.filter((c) => c.tier === 'T4_WIRED').length} wired | ${report.trackedCapabilities.filter((c) => c.tier === 'T3_CODED_UNWIRED').length} coded-but-0-live-callers`,
     );
@@ -253,7 +319,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`  [${cap.tier}] ${cap.path} (callers=${cap.liveCallers})`);
     }
     console.log(
-      `R&D Atlas: ${report.rdAtlas.taxonomyDivisions} taxonomy divisions (${report.rdAtlas.taxonomyResearchQueue} in RESEARCH_QUEUE) | ${report.rdAtlas.multiLensItems} Multi-Lens corpus items`,
+      `R&D Atlas: ${report.rdAtlas.taxonomyDivisions} taxonomy divisions (${report.rdAtlas.taxonomyWiredInCode} WIRED_IN_CODE, ${report.rdAtlas.taxonomyResearchQueue} RESEARCH_QUEUE) | ${report.rdAtlas.multiLensItems} Multi-Lens corpus items`,
     );
   }
 }

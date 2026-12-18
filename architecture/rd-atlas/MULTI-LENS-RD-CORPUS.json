@@ -1,8 +1,8 @@
 {
   "schema": "keyflowos.rd-atlas.multi-lens-corpus.v1",
-  "version": "1.0.0",
-  "auditAnchor": "origin/main@bb3e476bd",
-  "updatedUtc": "2026-12-16T14:05:00Z",
+  "version": "1.1.0",
+  "auditAnchor": "origin/main@114b7ee",
+  "updatedUtc": "2026-12-18T02:42:00Z",
   "purpose": "Canonical repository record of the Multi-Lens R&D Corpus (Biology/Medicine, Physics & 20-SWE Architectural Genome, ICM arXiv:2603.16021 & Cognitive Psychology, Economics/Governance) previously stranded in chat-local artifacts. Every item is graded honestly on the 9-tier evidence ladder (T0-T8) with no fake-green promotion.",
   "evidenceLadder": {
     "T0": "Concept / theoretically possible (doc or chat idea only)",
@@ -46,22 +46,25 @@
       "evidenceTier": "T5",
       "codePaths": [
         "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
+        "packages/shared/constitution/POLICY-PACK.json",
         "scripts/ci/constitution-371-enforcement.spec.mjs"
       ],
-      "remainingGap": "Reconcile 3 registry-only and 7 test/fixture-only productionFiles entries in CONSTITUTION-EVIDENCE-REGISTRY.json."
+      "remainingGap": "Merge PR #698 (zeroing 10 paper-green 529-clause citations) and bridge 34 post-cutoff rules from atlas-coordination (529 -> 563, LC-D56..LC-D65)."
     },
     {
       "id": "ML-02",
       "lens": "LENS-1",
       "title": "Spinal Reflex Arcs (Deterministic-First Zero-LLM Fast Path)",
-      "principle": "Deterministic math, state machines, inventory FEFO, Holt/EOQ replenishment, and routing bypass LLMs completely; LLMs are invoked only with verifiable escalation evidence.",
-      "evidenceTier": "T5",
+      "principle": "Deterministic math, state machines, inventory FEFO, Holt/EOQ replenishment, E08 receipt/bank-slip parsing, and routing bypass LLMs completely; LLMs are invoked only with verifiable escalation evidence.",
+      "evidenceTier": "T6",
       "codePaths": [
-        "apps/server/src/modules/ai/llm-mechanism-registry.ts",
+        "apps/server/src/core/ai/llm-mechanism-registry.ts",
         "apps/server/src/modules/ai/model-gateway.service.ts",
+        "apps/server/src/modules/ai/document-intelligence.service.ts",
+        "apps/server/src/modules/device/visual-classifier.service.ts",
         "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
       ],
-      "remainingGap": "Merge PR #655 (U05-R1, independently audited CODE_REMEDIATIONS_VERIFIED_GREEN) and complete live-backend 18-journey Playwright run (LIM-02) to eliminate remaining 6 direct ModelGateway callers."
+      "remainingGap": "PR #655 (U05-R1) merged & E08 spatial-ocr now wired into DocumentIntelligenceService and VisualClassifierService; complete live-backend 18-journey Playwright run (LIM-02) and convert remaining deterministic-eligible ops among 162 LLM-permitted ops."
     },
     {
       "id": "ML-03",
@@ -70,22 +73,24 @@
       "principle": "Rolling-window circuit breakers and monotonic CI ratchets prevent silent degradation and automatically throttle failing external dependencies.",
       "evidenceTier": "T5",
       "codePaths": [
+        "packages/shared/src/deterministic/circuit-breaker.ts",
         "scripts/ci/gate-ledger-monotonic.mjs",
         "scripts/ci/constitution-ratchets.spec.mjs"
       ],
-      "remainingGap": "Land E09 rolling-window circuit breaker fix inside PR #655."
+      "remainingGap": "E09 rolling-window circuit breaker merged in PR #655; track live production breaker telemetry post-deploy."
     },
     {
       "id": "ML-04",
       "lens": "LENS-1",
       "title": "Multi-Replica Memory Consolidation & Temporal Deduplication (E07)",
       "principle": "Semantic memory deduplicates temporal observations safely across replicas without leaking cross-tenant vectors or non-PHI boundaries.",
-      "evidenceTier": "T5",
+      "evidenceTier": "T6",
       "codePaths": [
         "apps/server/src/modules/ai/semantic-memory.service.ts",
-        "apps/server/src/modules/ai/ai-memory.service.ts"
+        "apps/server/src/modules/ai/ai-memory.service.ts",
+        "apps/server/src/modules/key-cortex/ground-truth-telemetry.service.ts"
       ],
-      "remainingGap": "Merge PR #661 (non-tautological memory tenant barrier & fail-closed saga claim) and wire decision-rule extractor via PR #674."
+      "remainingGap": "PR #661, #672, #674 merged on main; calibrate 50-question memory precision benchmark on live tenant queries."
     },
     {
       "id": "ML-05",
@@ -94,10 +99,11 @@
       "principle": "Every database query, background worker, and clinical/health field enforces strict tenant isolation and fail-closed non-PHI blocking.",
       "evidenceTier": "T6",
       "codePaths": [
+        "apps/server/src/core/capabilities/non-phi-boundary.service.ts",
         "scripts/ci/off-http-tenant-context.spec.mjs",
         "scripts/ci/rls-tenant-coverage.spec.mjs"
       ],
-      "remainingGap": "Maintain 0 unscoped off-HTTP Prisma files and 100% businessId index coverage (landed via PR #667)."
+      "remainingGap": "Merge PR #697 (strict FORCE RLS) and PR #703 (ATLAS-E1 Non-PHI auditable write refusals)."
     },
     {
       "id": "ML-06",
@@ -109,20 +115,22 @@
         "scripts/ci/module-dag-baseline.json",
         "scripts/ci/module-dag-ratchet.spec.mjs"
       ],
-      "remainingGap": "High structural debt frozen by ratchet: maxSccSize=58, bidirectionalPairs=48, forwardRefCount=219. Requires multi-wave module decomposition (PR #676 starts trimming god services)."
+      "remainingGap": "High structural debt frozen by ratchet: maxSccSize=58, bidirectionalPairs=48, forwardRefCount=219. PR #717 (Wave 5B) begins decomposition; multi-wave SCC breakup still required."
     },
     {
       "id": "ML-07",
       "lens": "LENS-2",
       "title": "Photonic Zero-Hop Indexing & Compiled System Graph",
       "principle": "O(1) machine-readable routing maps and compiled dependency graphs allow agents and services to locate capabilities without scanning entire codebases.",
-      "evidenceTier": "T4",
+      "evidenceTier": "T5",
       "codePaths": [
         "scripts/ci/compile-system-graph.mjs",
+        "scripts/ci/build-relationship-map.mjs",
+        "architecture/RELATIONSHIP-MAP.json",
         "architecture/capability-registry.yaml",
         "architecture/module-registry.yaml"
       ],
-      "remainingGap": "Automate post-merge refresh of docs/system-map/data/*.csv so PRs do not collide on manual snapshots."
+      "remainingGap": "Full compiled RELATIONSHIP-MAP.json now tracked in repo; wire automated post-merge refresh of docs/system-map/data/*.csv."
     },
     {
       "id": "ML-08",
@@ -133,9 +141,10 @@
       "codePaths": [
         "scripts/ci/constitution-architectural-bounds.spec.mjs",
         "scripts/ci/honest-capability-registry.spec.mjs",
-        "scripts/ci/action-boundary-adoption.spec.mjs"
+        "scripts/ci/action-boundary-adoption.spec.mjs",
+        "scripts/agent-memory/tests/forensic-enforcement-invariants.spec.mjs"
       ],
-      "remainingGap": "Replace hardcoded line-number citations in apps/server/src/modules/ai/flow-tool-registry.ts with AST/symbol anchors; decompose top god services (PR #676)."
+      "remainingGap": "Symbol anchors landed in PR #688 and IdempotencyInterceptor mounted on FinanceController & ExpensesController; complete PR #711-#720 Dissector Waves 1A-5B."
     },
     {
       "id": "ML-09",
@@ -144,34 +153,39 @@
       "principle": "Zero IEEE-754 float money columns, server-authoritative refund/discount computation, and atomic transactional FEFO lot deduction.",
       "evidenceTier": "T6",
       "codePaths": [
+        "packages/shared/src/invoice-balance.ts",
+        "apps/server/src/core/interceptors/idempotency.interceptor.ts",
         "scripts/ci/float-money-columns.spec.mjs",
         "scripts/ci/wave6-ledger-parity.spec.mjs"
       ],
-      "remainingGap": "Live bank feed integration & 30-day real production reconciliation for Benchmark-001 L7."
+      "remainingGap": "Merge PR #715 (Wave 3A BigInt math) & PR #719 (Wave 3B closing 19 remaining Float money columns such as Deal.value, PromoCode.value, StaffMember.hourlyRate) + 30-day live bank reconciliation."
     },
     {
       "id": "ML-10",
       "lens": "LENS-2",
-      "title": "Formal Invariant Verification (SMT2 Crown-Jewel Proofs)",
-      "principle": "Mathematically verify critical multi-tenant and financial state invariants via SMT solver scripts.",
-      "evidenceTier": "T4",
+      "title": "Formal Invariant Verification (SMT2 Crown-Jewel & Genesis Proofs)",
+      "principle": "Mathematically verify critical multi-tenant, financial, and cognition privilege invariants via bounded SMT solver proofs with mutation negative controls.",
+      "evidenceTier": "T5",
       "codePaths": [
         "architecture/formal/crown-jewel-invariants.smt2",
-        "architecture/formal/verify_invariants.py"
+        "architecture/formal/verify_invariants.py",
+        "architecture/formal/genesis-cognition-invariants.smt2",
+        "architecture/formal/verify_genesis_invariants.py"
       ],
-      "remainingGap": "Expand formal proofs to cover durable outbox delivery (PR #670) and bitemporal state transitions (PR #657)."
+      "remainingGap": "9/9 invariants (6 Crown-Jewel + 3 Genesis) + 9/9 mutation negative controls proven; extend formal specs to durable outbox & E04 VRP feasibility."
     },
     {
       "id": "ML-11",
       "lens": "LENS-2",
       "title": "Controlled Offline Evolutionary R&D (4-Arm MAP-Elites / AlphaEvolve Class)",
       "principle": "Discover better deterministic algorithms offline against frozen evaluators without granting experimental agents unilateral authority over evaluators or production gates.",
-      "evidenceTier": "T2",
+      "evidenceTier": "T4",
       "codePaths": [
         "architecture/rd-atlas/MASTER-SPECIFICATION-v2.0.md",
-        "architecture/rd-atlas/research-taxonomy.json"
+        "architecture/rd-atlas/research-taxonomy.json",
+        "architecture/genesis/MISSION-STATE.json"
       ],
-      "remainingGap": "PR #658 (KG-06 isolated worktree evolution sandbox) and PR #664 (KG-08 milestone proof) are open and awaiting merge + independent verification."
+      "remainingGap": "PR #658 (KG-06 worktree sandbox) & #664 (KG-08 milestone proof) merged on main; execute bounded offline E04/E05 evolutionary benchmark runs in isolated CI."
     },
     {
       "id": "ML-12",
