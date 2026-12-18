@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L310",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3042.00-L310.json",
+  "sha256": "e467a5fb632c35f829ec3edc21895fa5faae772aa3cd40dadea507163085ce2a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f6a894480f751b6ead487efe0664ea03e14451cd52bbfd02fc59c367f6964189"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both files verified first. lean_check LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json prints schema problems as expected, it is not a dossier). O*NET 31.0: all 15 tasks (task_statements.csv:8066-8080, Core/Supplemental), all 15 importance values and the 135 rating rows (70652-70786), all 17 listed tools and the 71 software rows (21840-21910), 33 elements and the 7 elements with 4 or more rows, 33 Hot Technology, 10 In Demand, Core ranks, description row 399, titles 3207-3215, related 7342-7361 and the empty emerging_tasks, reproduced by script. All 93 cited product files and 134 line ranges resolve at 114b7eeaf0; I read the load-bearing cites (documents.controller.ts:21, 216-235, documents.service.ts 107/350/437-446/457-487/491-524/648-672/779-834, document page edit/tweak/status/print/download/version/audit lines, uploads allow-list, Gmail send and DTO, compose-modal, approvals types/levels/nav, Staff preset, calendar dialog, quote accept/create, policy-engine tiers, ContactNote/Task/Quote/Expense/Document schema lines, T&T checklist, v1-modules ranges, quote. emitters). Reproduced by script: the 3,320-file term searches (technical writ*, style guide, house style, online help, manuals, glossar*, knowledge base, help center, OrgStandard 7 lines/3 files, standards route 11 lines/6 files), the doc./design./bug./qa. search (12 lines in 2 files), the onboarding keyword replay on 11 phrases, 0 covered/5 partial/10 missing, and all 15 siblingCheck same/different counts against current4 (524 payloads). Compared the partial rows with certified L240c1 21713, L112c4 140, L191c2 15891, L048c3 7283, L252 22447, L118c1 11276, L127c1 5163, L221r2 22664/22671, L250c1 9329/9333 and the missing rows against L221r2, L192c1, L257, L132c1, L140c1. Read about 80 absolute-word sentences from both files and checked about 30 against code. roleAccess (owner and Staff both hold operations write and settings read), nine approval types and filing levels, ownedEvents quote. (emitters at commerce.service.ts:3439, 1452, 2467) checked. No named law, board, licence or regulated claim; licensing unknown/UNVERIFIED. No clinical datum. Follow-ups: WORK-LEDGER at the pin (106/361/171 rows) searched for house style, OrgStandard, style sheet, terminology, glossary, tone of voice, output template, controlled copy, distribution list; every followups*.json under lean-L*/, drive/LEAN-L*-followups.json and the research draft searched for the same; the amendment base FU-ATLAS-DELIVERABLE-REVISION found in lean-L036/followups.json (its latest file) and the other thirteen referenced drafts found in the files named.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Missed v1 capability that makes the new row's 'Today' and the 'not held' wording on rows 3966 and 3968 wrong in part. Settings > AI Output (apps/web/src/app/app/settings/output-templates/page.tsx, linked from settings/layout.tsx:32, not in V1_HIDDEN_MODULES, and the WORK-LEDGER row JOURNEY-SETTINGS-CRM-HYGIENE says these pages are reachable in v1) keeps, per category including Documents, a default template with tone, formality, target length, required sections and free-text custom instructions (OutputTemplate, packages/db/prisma/schema.prisma:7188-7218; create/update at settings write, apps/server/src/modules/ai/output-template.controller.ts). The generator and the AI tweak both call callAi with outputCategory 'documents' (apps/server/src/modules/documents/documents.service.ts:233-243, 393-402), and callAi resolves that default template and injects its directives, custom instructions included, into the system prompt (apps/server/src/modules/ai/ai-usage.service.ts:421-423, 349-371; output-template.service.ts:175-196; ai-quality.ts:113-116). So a business can already keep free-text house style and terminology instructions that the generator and the tweak apply to every document. The dossier and followups.json never mention it (searched: no 'AI Output', 'output template' or 'custom instructions'), and FU-ATLAS-HOUSE-STYLE-RULES point (3), 'the generator and the AI tweak given the rules of the business', is presented as absent. The OrgStandard facts themselves all hold at the pin (7 lines, 11 lines, routes, schema, purge list, router, no web caller, neither generate nor tweak reads OrgStandard); the gap is that the row omits the page that already does the business-wide, free-text half.",
+   "fix": "In rows 3966 and 3968 say that Settings > AI Output (settings write) keeps free-text custom instructions, tone, formality, length and required sections for Documents, applied by the generator and the tweak to every document of the business (one default per category), so the 'not held' part is a structured rule list, a per-client list and a rule check, not business-wide instructions. Add the same to the 'Today' of FU-ATLAS-HOUSE-STYLE-RULES, rewrite point (3) as reading the structured rules, the per-client list and a check that reports sections breaking a rule, and note in 'note' that AI Output custom instructions are the existing business-wide free text and that the per-client list cannot use them. Row statuses stay partial. No other change is needed for a PASS on re-check."
+  },
+  {
+   "severity": "note",
+   "text": "Row 20243 lists what the document page offers (plain-text download, print, email to a member) without 'including'. The page also shows Save to Drive, Open from Google Drive, Save to linked Drive and Pull changes (documents/[instanceId]/page.tsx:1099-1105, 1372-1395, 568-590), which depend on the Drive connection that v1 defers ('connectors', packages/shared/src/v1-modules.ts:487-509), so they are hidden for rating and correctly not counted. Say 'including' and name them as deferred.",
+   "fix": "Add 'including' to the list and a clause that the Drive buttons rest on the deferred Drive connector."
+  },
+  {
+   "severity": "note",
+   "text": "The generate form also sends a tone setting (documents-tab.tsx:291-295, toneSettings.style), which the rows' 'from a title and free context text' omits.",
+   "fix": "Add 'and a tone' in rows 3966 and 20243."
+  },
+  {
+   "severity": "note",
+   "text": "Amendment point (1), the brief kept on the job, is close to point (1) of the L152 amendment of the same base draft (lean-L152/followups-r2.json, the design brief kept on the job). The L310 field list (audience, scope, format, equipment or software and version, link to the quote) is document-specific and the amendment says it does not restate L036/L048/L155, so it is not held as a duplicate, but name the L152 point as a sibling.",
+   "fix": "Add a reference to the L152 amendment point (1) in the amendment note."
+  },
+  {
+   "severity": "note",
+   "text": "The L127 amendment (point 3) says the business's own house style 'stays a generated Tone of Voice Guide or Brand Guidelines document' and records approval 'without a member'; the second is the false fact corrected by LC-D63 (documents.service.ts:491-498). L310 states it correctly; the L127 draft wording is out of scope here but worth fixing at the docs wave.",
+   "fix": "None for L310."
+  },
+  {
+   "severity": "note",
+   "text": "A hand edit of a RESTRICTED section opens a review task that blocks approval (documents.service.ts:464-475, 501-506); rows say approval is refused while a review task is pending but not that a hand edit can start one. Not a false claim.",
+   "fix": "Optional clause."
+  }
+ ],
+ "followupVerdicts": {
+  "FU-ATLAS-HOUSE-STYLE-RULES": "New against WORK-LEDGER (no row matches house style, style sheet, terminology, glossary, OrgStandard, tone of voice, controlled copy or distribution list; only JOURNEY-SETTINGS-CRM-HYGIENE names output templates, as a journey packet) and against all draft and certified follow-up files (only the L127 and L221 style-sheet mentions, which the row builds on). All its OrgStandard claims hold at 114b7eeaf0. Verdict: new, not a duplicate, but held with the dossier until its Today and point (3) acknowledge Settings > AI Output.",
+  "FU-ATLAS-DELIVERABLE-REVISION amendment": "Base draft exists in lean-L036/followups.json (the latest and only L036 file) and no draft holds a distribution list per revision, recall of superseded copies or copy holders (searched). Not a duplicate. Accept with the L152 sibling note."
+ }
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A356-r1",
+  "ledgerSequence": "A356",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L303-L310",
+  "timestampUtc": "2026-12-18T04:11:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L306",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "33-9011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "33-9011.00",
+      "title": "Animal Control Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L306",
+      "authorBatch": "L306",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-9011.00-L306.json",
+        "sha256": "6fb52531978f0903435d35713db9616af546246c2c1b9c7e30ac7fc580d21bb0",
+        "bytes": 78711,
+        "driveFileId": "1hroKxk_rQooal-J4WKRmeyd9zXR9Io7i",
+        "receiptFile": "LEAN-33-9011.00-L306-receipt.json",
+        "receiptSha256": "f0bffed2a74ff3ab669b2ded175a1cebae1cd77ee4ee44f8a0d37341e7efc32d",
+        "receiptDriveFileId": "1w0qhXDlQiqBY0L7SBQPik2X7Woo9WgQT"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L306",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-9011.00-L306-reviewer-sonnet-L306.json",
+        "sha256": "959362fc9a7b33dd09e4138746263342de2201abe3a38b88fbd3b4a7ef2d06a7",
+        "branchPath": "reviews/LEAN/REVIEW-33-9011.00-L306-reviewer-sonnet-L306.json",
+        "driveFileId": "1FCXcMOA5v7RJJpaaeOeGOhceTZTYgyC3",
+        "receiptSha256": "a8e607222fcd56ca1a001ab22cc33f7ef7216da80d12d98322a24e2d43d02dbc",
+        "receiptDriveFileId": "1Ld_l1YTKXex-lx0oh91GcxKsJcfWyTo2",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-33-9011.00-L306.json). Tier C (relevance.csv, score 32.8, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 16 rows: 0 covered, 4 partial (7968, 7967, 7970, 7972), 12 missing. First revision; the reviewer passed it with no hold. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L306, batch 'L306', as found (matches the brief's author-L306). Not a supersession: 33-9011.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 16,
+          "covered": 0,
+          "partial": 4,
+          "missing": 12,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "7968",
+              "7967",
+              "7970",
+              "7972"
+            ],
+            "missing": [
+              "7958",
+              "7960",
+              "7966",
+              "7961",
+              "7959",
+              "7965",
+              "7963",
+              "7969",
+              "7962",
+              "7964",
+              "7971",
+              "7973"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L306; the contact-note, calendar, booking, document-generator, Gmail, approvals, role-access and events fragments were taken in the words of the L295 detectives dossier (33-3021.00, written and reviewed PASS at the same pin 114b7eeaf0, not yet certified when read) and the certified L252 dossier (33-9093.00, CL-LEAN-20261217-A280-r1.json); key cites were opened again on this batch's own archive of the pin and each path:line cite checked by script to exist on that archive (cites.py; the short form team/page.tsx follows its full path in the same string); precedent statuses and ledgers were read by script (certmap.py, corp.py, stat.py); the ratings, the private frame, the term searches and the two amendments are this batch's | notes.precedentMethod: Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv; each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py); row statuses read by script (stat.py, corp.py). L272 is not in current4: its payload in /home/user/work/lean-L272 has the sha256 that CL-LEAN-20261218-A322-r1.json certifies (c3ada16c829abafff8aff9487f85ffa3a0c97d0c90565e4d4cef9c9715870d4b). Same minor group 33-9 certified: 33-9091.00 (L150c2), 33-9093.00 (L252) and 33-9021.00 (L272); 33-9032.00 (L302) is in flight and not relied on. Closely related: 39-2021.00 (L022c1), 31-9096.00 (L065c2), 39-2011.00 (L106c2), 29-1131.00 (L177c2), 29-2056.00 (L098c4), 33-3041.00 (L163c2). The in-flight L295 (33-3021.00) is used for wording only, not as a precedent.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "none: the review's findings are notes, kept in the review file"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L306",
+        "file": "LEAN-L306-followups.json",
+        "sourceFile": "followups.json (batch folder L306; the file of record)",
+        "sha256": "f9a7963b4bc6900d806cf3d2cacf3bed2fcd8604d4f4469ad1ed4a9200ee70de",
+        "driveFileId": "1nP9G7FbYYkUB-2uS7Y8j47WWlgPh8efs",
+        "receiptSha256": "a854f3cf91ef85d162317cbbef108b783bf946180dc9c76dfd4eb99e0be28bbb",
+        "receiptDriveFileId": "1FDtZLmZYgTQ4KDPaIRDF90NDfc30LXJt",
+        "review": {
+          "files": [
+            "REVIEW-33-9011.00-L306-reviewer-sonnet-L306.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L306",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "f9a7963b4bc6900d806cf3d2cacf3bed2fcd8604d4f4469ad1ed4a9200ee70de"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 2 amendments: AMENDS FU-ATLAS-ANIMAL-RECORD (base L022, lean-L022/followups.json): the impoundment and disposition of an animal (no clinical entry)",
+          "AMENDS FU-ATLAS-PUBLIC-BODY-SCOPE (base L033, lean-L033/followups.json): public animal control (warnings, citations, police contact)",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L306. followups.json is the only follow-up file and the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L306 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A353-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L306, batch 'L306'. Reviewer reviewer-sonnet-L306 (claude-sonnet-5-5); recorder recorder-L303-L310 (this session). No session is two of these.",
+    "Counts (from the file, by script): 33-9011.00: 16 rows: 0 covered, 4 partial (7968, 7967, 7970, 7972), 12 missing (7958, 7960, 7966, 7961, 7959, 7965, 7963, 7969, 7962, 7964, 7971, 7973).",
+    "Follow-ups: 0 new row, 2 amendments: AMENDS FU-ATLAS-ANIMAL-RECORD (base L022, lean-L022/followups.json): the impoundment and disposition of an animal (no clinical entry) | AMENDS FU-ATLAS-PUBLIC-BODY-SCOPE (base L033, lean-L033/followups.json): public animal control (warnings, citations, police contact)",
+    "Reviewer backlog (left in the review files; nothing edited): no minor finding; the review's notes stay in the review file.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, followups.json, review). All were copied byte-exact to /home/claude/up/L306 and uploaded to Drive Claude/ (follow-up files as LEAN-L306-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L306/receipts/.",
+    "Lean total: 568 before, 569 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 568,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A355-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 569
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

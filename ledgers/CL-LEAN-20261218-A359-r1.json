@@ -1,0 +1,160 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A359-r1",
+  "ledgerSequence": "A359",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L303-L310",
+  "timestampUtc": "2026-12-18T04:12:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L309",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "27-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-1011.00",
+      "title": "Art Directors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L309",
+      "authorBatch": "L309",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-27-1011.00-L309.json",
+        "sha256": "50a3e9aff51b5cf42e53e6dac7050299b5178fadd276ee0ad0271d6b790292d8",
+        "bytes": 90300,
+        "driveFileId": "1sPQPIDJaLmvL17re8hxyZtJl31lN2v9G",
+        "receiptFile": "LEAN-27-1011.00-L309-receipt.json",
+        "receiptSha256": "b6604131880fcb7e461cec8c8ef8106a3352c04f809dde1128a7e4a316e701cf",
+        "receiptDriveFileId": "17vd9J9HEp7hwTf9OCESjA1naso349uZY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L309",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1011.00-L309-reviewer-sonnet-L309.json",
+        "sha256": "47c72ed1aa8e35210e610aaad663e6684e02bb295a9f65acfba73e65dc015189",
+        "branchPath": "reviews/LEAN/REVIEW-27-1011.00-L309-reviewer-sonnet-L309.json",
+        "driveFileId": "1SZESsVHDf6Z5T_BNxvnYterjy4N6M79k",
+        "receiptSha256": "cf1ec1792a172bd2ca36423f8879bf9304490026c796b7fbf3d356b1d6fd5c3b",
+        "receiptDriveFileId": "1DYuA8Qo9aTVf7mdZfFajPYFSZ-e-Vc8N",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-27-1011.00-L309.json). Tier C (relevance.csv, score 32.6, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 16 rows: 0 covered, 2 partial (286, 295), 14 missing. First revision; the reviewer passed it with no hold. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L309, batch 'L309', as found (matches the brief's author-L309). Not a supersession: 27-1011.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 16,
+          "covered": 0,
+          "partial": 2,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "286",
+              "295"
+            ],
+            "missing": [
+              "291",
+              "288",
+              "287",
+              "289",
+              "284",
+              "285",
+              "294",
+              "293",
+              "292",
+              "290",
+              "20242",
+              "297",
+              "298",
+              "296"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L309; the contact, note, custom field, calendar event, contact task, quote, invoice, expense, upload and Gmail fragments were taken in the words of the certified L086c2 graphic designers (27-1024.00), L152c3 commercial and industrial designers (27-1021.00) and L177c3 producers and directors (27-2012.00) dossiers and of the L297 dossier written on the same pin, and each cite was read again on this batch's own archive of the pin 114b7eeaf0; precedent statuses and ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, sib.py, q.py); the ratings, the private-studio frame and the term searches are this batch's | notes.precedentMethod: Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv (LC-D63/LC-D64 corrections included, 524 payloads); each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py, 524 of 524 matched); row statuses read by script (sib.py, q.py). The closest certified dossiers are named in productGapsNote.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "none: the review's findings are notes, kept in the review file"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L309",
+        "file": "LEAN-L309-followups.json",
+        "sourceFile": "followups.json (batch folder L309; the file of record)",
+        "sha256": "08808afcdf20d3076bbddf498776e5f098e959aacb6820ad875e733ed7cf5b8f",
+        "driveFileId": "18jXFNu7HJcHmmtrXfAwfZKPPI687YFdE",
+        "receiptSha256": "1f54a1051825c238458f36b016fde2e7066b9efd55f3354c5834178512824f34",
+        "receiptDriveFileId": "1GcTnwY_Nini-oUBRKJOQ4vF-xYJW2Reu",
+        "review": {
+          "files": [
+            "REVIEW-27-1011.00-L309-reviewer-sonnet-L309.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L309",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "08808afcdf20d3076bbddf498776e5f098e959aacb6820ad875e733ed7cf5b8f"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row and 0 amendment: every gap not held as an act with no record of its own is already held by an existing draft named on its row (L027 FU-ATLAS-PROOF-APPROVAL and amendments, L036 FU-ATLAS-DELIVERABLE-REVISION with the L152 amendment, L026 FU-ATLAS-SOLUTION-QUOTE, and others); the reviewer's followups verdict is PASS",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L309. followups.json is the only follow-up file and the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L309 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A353-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L309, batch 'L309'. Reviewer reviewer-sonnet-L309 (claude-sonnet-5-5); recorder recorder-L303-L310 (this session). No session is two of these.",
+    "Counts (from the file, by script): 27-1011.00: 16 rows: 0 covered, 2 partial (286, 295), 14 missing (291, 288, 287, 289, 284, 285, 294, 293, 292, 290, 20242, 297, 298, 296).",
+    "Follow-ups: 0 new row and 0 amendment: every gap not held as an act with no record of its own is already held by an existing draft named on its row (L027 FU-ATLAS-PROOF-APPROVAL and amendments, L036 FU-ATLAS-DELIVERABLE-REVISION with the L152 amendment, L026 FU-ATLAS-SOLUTION-QUOTE, and others); the reviewer's followups verdict is PASS",
+    "Reviewer backlog (left in the review files; nothing edited): no minor finding; the review's notes stay in the review file.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, followups.json, review). All were copied byte-exact to /home/claude/up/L309 and uploaded to Drive Claude/ (follow-up files as LEAN-L309-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L309/receipts/.",
+    "Lean total: 571 before, 572 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 571,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A358-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 572
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

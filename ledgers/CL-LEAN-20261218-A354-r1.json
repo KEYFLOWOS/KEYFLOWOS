@@ -1,0 +1,206 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A354-r1",
+  "ledgerSequence": "A354",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L303-L310",
+  "timestampUtc": "2026-12-18T04:11:55Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L303",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "49-9081.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-9081.00",
+      "title": "Wind Turbine Service Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L303",
+      "authorBatch": "L303r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-49-9081.00-L303r2.json",
+        "sha256": "5a42fed50240622bfe1c29397075108c25b0fe04fe59b20cd5acf8e49248f9ae",
+        "bytes": 81647,
+        "driveFileId": "18aNJXGgpbtqGG2XgDTuc8TJwadN0w37T",
+        "receiptFile": "LEAN-49-9081.00-L303r2-receipt.json",
+        "receiptSha256": "e4f2b8dedbd6bae094edae682f58eb2cf5f53cda0ffffd8643cf5c5625082ab3",
+        "receiptDriveFileId": "1oaobbMECQq5Z0z71TOQ1Z-o7iGNPeqMq"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L303",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9081.00-L303r2-reviewer-sonnet-L303.json",
+        "sha256": "af59cbc979375a02c02e1ec6f9897365d83c16d50e0d0fc133f1191149defe34",
+        "branchPath": "reviews/LEAN/REVIEW-49-9081.00-L303r2-reviewer-sonnet-L303.json",
+        "driveFileId": "1kZbFUrbZ3EH4pp3w2PWmToArKBaMsLQy",
+        "receiptSha256": "c84ca2f53380ef04f39f5c64376fdaf7f950e9768aabb6374d84dd1b9a275309",
+        "receiptDriveFileId": "1SeBnsbhQp-S4uC6vWondSI4K049Og-M1",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-49-9081.00-L303r2.json). Tier C (relevance.csv, score 33.0, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 12 rows: 0 covered, 1 partial (17815), 11 missing. The r1 payload (LEAN-49-9081.00-L303.json, sha256 d3cc8b413dcc93f3c304179bd1625344794f4935984f50b0b1a0105f6776b540, same author-L303, batch 'L303'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L303. Why HOLD: the L303 amendment of FU-ATLAS-STUDENT-RECORD claimed as new that a trainee is a contact working for the client company that pays (one invoice covering several trainees), and said the follow-up search found no training record of a client's people; the L189 amendment of the same draft (part (2) a cohort for a client company whose staff are the participants, part (4) assessment results, attendance and completion) and the L087 amendment of FU-ATLAS-WORK-ORDER (point (5), in-service training with the trainer, client staff by name and a competency sign-off) already hold it, so the amendment was partly a duplicate and its novelty claim wrong (the author's regular expressions did not match either wording); the 17817 rating (missing) was unaffected. What changed: the r2 revision, as its revision.changes lists it: productGaps row 17817 followUp now references L189 parts (2) and (4) and L087 point (5) and describes the amendment as a refresher only; records[6] basis the same; notes.followUps reworded to match; batch L303r2; timing.r2 added; followups-r2.json trims the amendment of FU-ATLAS-STUDENT-RECORD to a refresher validity and a refresher-due list. The same reviewer rechecked r2 as a delta (changed dossier fields exactly those the revision lists; ratings, rows, cites and counts untouched; followups-r2 differs from followups.json in batch, revision, writtenUtc_r2, amendsDraftsNote, draftBatch and proposedNoteAddition only) and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L303, batch 'L303r2', as found (matches the brief's author-L303). Not a supersession: 49-9081.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 12,
+          "covered": 0,
+          "partial": 1,
+          "missing": 11,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "17815"
+            ],
+            "missing": [
+              "17806",
+              "17809",
+              "17808",
+              "17811",
+              "17810",
+              "17807",
+              "17812",
+              "17817",
+              "17814",
+              "17805",
+              "17813"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L303, the batch's one occupation; the physical-act ratings follow the certified L211c1 (49-9041.00), L216c1 (49-9051.00) and L190c2 (47-2231.00) rows, the stock row follows the certified L241c1 row 11691 and L126c2 row 11756, and the wind-farm follow-ups are those L097 drafted for wind energy operations managers (11-9199.09); precedent statuses and ledgers were read by script (prec.py, certmap.py and sib.py in /home/user/work/scratch/L303gen/py) from the payloads in /home/user/work/current4, each matched by sha256 to the ledger that certifies it among state/ATLAS-STATE.json ledgersReplayed (atlas commit bcd19c0cccb1, 368 ledgers replayed, the last CL-LEAN-20261218-A341-r1.json; 524 of 524 payloads of /home/user/work/current_payloads4.tsv matched); every product cite was read on the pin 114b7eeaf0",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "Minor in the r1 HOLD review, left as backlog: Cite drift is small and every cite resolves: for example approval-request.service.ts:15-25 covers the map at lines 16-25 and the lines are right. 'under More' for Purchasing (nav-config.ts:245) is loosely worded, because Purchasing is an item of the Money hub that the dormant flag hides, and nav-config.ts:83 says hidden screens stay reachable under More until NAV-B-HIDE. This does not change any rating, since procurement is counted nowhere.",
+          "Minor in the r1 HOLD review, left as backlog: Count labels that cannot be reproduced exactly later: 'ledgersReplayed 368' (the state file now lists 375) and '335 follow-up files at 03:35 UTC'. Both reproduce at their stated time (atlas commit bcd19c0cccb1 gives 368; 335 files are not newer than 23:36 local), so no action."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-9081.00-L303-reviewer-sonnet-L303.json",
+          "result": "HOLD",
+          "sha256": "0d6386fb658e4e33b3d249d389f72b54f8bad994459685d493bf1833c0e644ca",
+          "payloadSha256": "d3cc8b413dcc93f3c304179bd1625344794f4935984f50b0b1a0105f6776b540",
+          "followupsPayloadSha256": "eec22a190ecb99a2203c03c42a8dcecdca2eadcd78fb1f36147abe79c2261973",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L303",
+          "branchPath": "reviews/LEAN/REVIEW-49-9081.00-L303-reviewer-sonnet-L303.json",
+          "driveFileId": "15mRPkzYmv5GMbBCvcIPTiZpv0ZNSS5Ki",
+          "receiptSha256": "911dd7ce6758ca30a083ea4e3e217a6d315958ecae643738ff51678ba151db97",
+          "receiptDriveFileId": "1dJLohZk3D-0yzQVvnSW3VfOebYtJiiep"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9081.00-L303r2-reviewer-sonnet-L303.json",
+          "result": "PASS",
+          "sha256": "af59cbc979375a02c02e1ec6f9897365d83c16d50e0d0fc133f1191149defe34",
+          "payloadSha256": "5a42fed50240622bfe1c29397075108c25b0fe04fe59b20cd5acf8e49248f9ae",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L303"
+        },
+        "r1Payload": {
+          "file": "LEAN-49-9081.00-L303.json",
+          "sha256": "d3cc8b413dcc93f3c304179bd1625344794f4935984f50b0b1a0105f6776b540",
+          "bytes": 80033,
+          "driveFileId": "1uMlA4oU5lNJtDEN1rTMRYKOuAPjv9aqB",
+          "receiptSha256": "f6f59ed9060f072ffc21a711dfdd546c7a616608096558182750cb269261a3f4",
+          "receiptDriveFileId": "152N8cehlOhPfzrPsvXlMHzQqacXCAkbx",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L303",
+        "file": "LEAN-L303-followups.json",
+        "sourceFile": "followups.json (batch folder L303; r1, superseded by followups-r2.json)",
+        "sha256": "eec22a190ecb99a2203c03c42a8dcecdca2eadcd78fb1f36147abe79c2261973",
+        "driveFileId": "10Jz87Ly4fDpO813YQg6xdSxKZNFpeazl",
+        "receiptSha256": "50581d19223cdeaacc0735deead5ea5aa6ddf6a0ec1243008391e235127584e4",
+        "receiptDriveFileId": "1YXPu45jvTihiR1ijTFrsNAWaPdrBnSv5",
+        "review": {
+          "files": [
+            "REVIEW-49-9081.00-L303-reviewer-sonnet-L303.json"
+          ],
+          "result": "HOLD",
+          "note": "named as followupsPayload in the r1 HOLD review; superseded by followups-r2.json, which the r2 PASS review names",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L303",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "eec22a190ecb99a2203c03c42a8dcecdca2eadcd78fb1f36147abe79c2261973"
+        },
+        "status": "superseded draft, not certified; not filed on main"
+      },
+      {
+        "batch": "L303",
+        "file": "LEAN-L303-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L303; the file of record)",
+        "sha256": "492b1cd68fce37d577fee95b3efd2b24d19d687540bbd688574bd3221fd9326c",
+        "driveFileId": "1ZC3UWD4GR9citktnB1whbYWGuqI3XyCR",
+        "receiptSha256": "401ca2cf7ec4697e8e4bcaf8a2c506769d42afd6c4aefe702ea25c56ec537969",
+        "receiptDriveFileId": "1mKOhpKsEotCCOmu4rxU_UDfWrHA0sYEA",
+        "review": {
+          "files": [
+            "REVIEW-49-9081.00-L303r2-reviewer-sonnet-L303.json",
+            "REVIEW-49-9081.00-L303-reviewer-sonnet-L303.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review; no separate follow-up review file (the r1 followups.json was named in the r1 HOLD review, whose hold was on the dossier and the amendment)",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L303",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "492b1cd68fce37d577fee95b3efd2b24d19d687540bbd688574bd3221fd9326c"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-STUDENT-RECORD (base L068, lean-L068/followups-r2.json), r2 trimmed to a validity after which a refresher falls due and a list of refreshers due in a period; client company, cohort, trainer and sign-off are referenced to L189 parts (2) and (4) and L087 point (5)",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L303. r2 followups-r2.json is the file of record; followups.json (r1) is superseded by it and was uploaded with a receipt"
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L303 (one new occupation under LC-D65), certified from its r2 payload on a delta PASS review after an r1 HOLD, in the shape of CL-LEAN-20261218-A351-r1.json and CL-LEAN-20261218-A342-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L303, batch 'L303r2'; r1 payload and followups.json author-L303, batch 'L303'. Reviewer reviewer-sonnet-L303 (claude-sonnet-5-5); recorder recorder-L303-L310 (this session). No session is two of these.",
+    "Counts (from the file, by script): 49-9081.00: 12 rows: 0 covered, 1 partial (17815), 11 missing (17806, 17809, 17808, 17811, 17810, 17807, 17812, 17817, 17814, 17805, 17813).",
+    "Follow-ups: 0 new row, 1 amendment: AMENDS FU-ATLAS-STUDENT-RECORD (base L068, lean-L068/followups-r2.json), r2 trimmed to a validity after which a refresher falls due and a list of refreshers due in a period; client company, cohort, trainer and sign-off are referenced to L189 parts (2) and (4) and L087 point (5)",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, left as backlog: Cite drift is small and every cite resolves: for example approval-request.service.ts:15-25 covers the map at lines 16-25 and the lines are right. 'under More' for Purchasing (nav-config.ts:245) is loosely worded, because Purchasing is an item of the Money hub that the dormant flag hides, and nav-config.ts:83 says hidden screens stay reachable under More until NAV-B-HIDE. This does not change any rating, since procurement is counted nowhere. | Minor in the r1 HOLD review, left as backlog: Count labels that cannot be reproduced exactly later: 'ledgersReplayed 368' (the state file now lists 375) and '335 follow-up files at 03:35 UTC'. Both reproduce at their stated time (atlas commit bcd19c0cccb1 gives 368; 335 files are not newer than 23:36 local), so no action.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (both payload revisions, both follow-up files, both reviews). All were copied byte-exact to /home/claude/up/L303 and uploaded to Drive Claude/ (follow-up files as LEAN-L303-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L303/receipts/. The r1 payload, r1 followups.json and the r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 566 before, 567 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 566,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A353-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 567
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

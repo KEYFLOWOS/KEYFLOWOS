@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L303",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9081.00-L303r2.json",
+  "sha256": "5a42fed50240622bfe1c29397075108c25b0fe04fe59b20cd5acf8e49248f9ae"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "492b1cd68fce37d577fee95b3efd2b24d19d687540bbd688574bd3221fd9326c"
+ },
+ "result": "PASS",
+ "checked": "r2 of 49-9081.00 only. Both hashes verified; lean_check LEAN_OK and lane_check LANE_OK on r2. Field-by-field diff against r1: the only dossier changes are batch, notes.followUps, productGaps[8].followUp, records[6].basis, revision and timing.r2, and every change is listed in revision.changes; ratings, rows, cites and counts are untouched (0 covered, 1 partial, 11 missing). followups-r2 diff: batch, revision, writtenUtc_r2, amendsDraftsNote, draftBatch and proposedNoteAddition only. Rechecked that the L189 amendment of FU-ATLAS-STUDENT-RECORD (parts 2 and 4) and the L087 amendment of FU-ATLAS-WORK-ORDER (point 5, in-service training) exist and say what r2 cites, and that the amendment now claims only refresher validity and a refresher-due list, which the refresher search still finds in no draft except the unrelated L108 entry.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (duplicate amendment with a false novelty claim) is repaired; the amendment now references L189 (2),(4) and L087 (5) and adds only what is new. The 17817 rating (missing) is unchanged and right.",
+   "fix": "None."
+  }
+ ]
+}

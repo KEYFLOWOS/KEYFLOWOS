@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A358-r1",
+  "ledgerSequence": "A358",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L303-L310",
+  "timestampUtc": "2026-12-18T04:11:59Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L308",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "47-5023.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-5023.00",
+      "title": "Earth Drillers, Except Oil and Gas",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L308",
+      "authorBatch": "L308",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-5023.00-L308.json",
+        "sha256": "e1df626621c51266f5936d40f91eddbb548f9ee5ba3f919efce0b7e7d1211556",
+        "bytes": 167059,
+        "driveFileId": "1JkI_mqaGyvL-QB2EXe_JZC9OrMvMIvCN",
+        "receiptFile": "LEAN-47-5023.00-L308-receipt.json",
+        "receiptSha256": "7bb9b9f78c3eeb55dc133ca663878b8fbccc866410239a70f5fd5e837c6e03f8",
+        "receiptDriveFileId": "19IZ6ZjTw56v93qmzjkCEg2KVWgMUt4pd"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L308",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-5023.00-L308-reviewer-sonnet-L308.json",
+        "sha256": "af0ed515bc616bcc82362ea0bd848a00aa87d8587596094364664be57565438f",
+        "branchPath": "reviews/LEAN/REVIEW-47-5023.00-L308-reviewer-sonnet-L308.json",
+        "driveFileId": "1oUzVTbydB8gw1Kb-gL2CY3LQjfY0fYYn",
+        "receiptSha256": "8fb3b4376e772b5bf06f3cd8aab49dec38fd855cc67212aa19ec488905b6360f",
+        "receiptDriveFileId": "13ez5b5IeTSB24jeZ0Nqc8I2jVeq3aYgY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-47-5023.00-L308.json). Tier C (relevance.csv, score 32.7, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 29 rows: 0 covered, 3 partial (13686, 13680, 13692), 26 missing. First revision; the reviewer passed it with no hold. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L308, batch 'L308', as found (matches the brief's author-L308). Not a supersession: 47-5023.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 29,
+          "covered": 0,
+          "partial": 3,
+          "missing": 26,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "13686",
+              "13680",
+              "13692"
+            ],
+            "missing": [
+              "13673",
+              "13671",
+              "13668",
+              "13674",
+              "13677",
+              "13676",
+              "13669",
+              "13678",
+              "13672",
+              "13679",
+              "13682",
+              "13681",
+              "13696",
+              "13683",
+              "21016",
+              "13689",
+              "13684",
+              "13675",
+              "13685",
+              "13691",
+              "13690",
+              "13694",
+              "13687",
+              "13695",
+              "13688",
+              "23489"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L308, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, contact notes, contact custom fields, quotes, invoices, expenses, stock, the document generator, approvals and the equipment register) were carried over from the builder of the L290 aircraft service attendants dossier (LEAN-53-6032.00-L290, written on the same pin 114b7eeaf0 and reviewed PASS, read as a draft and not cited as a precedent), and each cite was resolved again on this batch's own archive of the pin; the frame and the ratings follow the certified drilling dossiers of the same minor group, the rotary drill operators (LEAN-47-5012.00-L224c1), the service unit operators (LEAN-47-5013.00-L132c2) and the blasters (LEAN-47-5032.00-L158c2, whose five Analyst tasks include four statements of this occupation word for word); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's | notes.precedentsUsed: Read before rating, by script from the certified payloads, with the status counts of each: 47-5012.00 Rotary Drill Operators, Oil and Gas (L224c1, CL-LEAN-20261217-A304-r1.json): 21 rows, 20 missing, 1 partial, 0 covered; 47-5013.00 Service Unit Operators, Oil and Gas (L132c2, CL-LEAN-20261217-A304-r1.json): 13 rows, 12 missing, 1 partial, 0 covered; 47-5032.00 Explosives Workers, Ordnance Handling Experts, and Blasters (L158c2, CL-LEAN-20261217-A305-r1.json): 27 rows, 24 missing, 3 partial, 0 covered; 47-5044.00 Loading and Moving Machine Operators, Underground Mining (L169c2, CL-LEAN-20261217-A305-r1.json): 25 rows, 23 missing, 2 partial, 0 covered; 47-5051.00 Rock Splitters, Quarry (L266, CL-LEAN-20261218-A315-r1.json): 9 rows, 9 missing, 0 partial, 0 covered; 47-5071.00 Roustabouts, Oil and Gas (L166c2, CL-LEAN-20261217-A309-r1.json): 13 rows, 13 missing, 0 partial, 0 covered; 47-4071.00 Septic Tank Servicers and Sewer Pipe Cleaners (L083c1, CL-LEAN-20261216-A259-r1.json): 9 rows, 1 missing, 8 partial, 0 covered; 49-9099.01 Geothermal Technicians (L287, CL-LEAN-20261218-A336-r1.json): 24 rows, 22 missing, 2 partial, 0 covered; 47-2121.00 Glaziers (L262c1, CL-LEAN-20261217-A292-r1.json): 27 rows, 26 missing, 1 partial, 0 covered; 47-2031.00 Carpenters (L221c1, CL-LEAN-20261217-A303-r1.json): 29 rows, 24 missing, 5 partial, 0 covered; 49-9041.00 Industrial Machinery Mechanics (L211c1, CL-LEAN-20261217-A306-r1.json): 16 rows, 13 missing, 3 partial, 0 covered. The 47-5 group holds the rotary drill operators (L224c1), the service unit operators (L132c2), the blasters (L158c2), the underground loading machine operators (L169c2), the quarry rock splitters (L266) and the roustabouts (L166c2); the septic tank servicers (L083c1) and the geothermal technicians (L287) share the field work at a client's ground, the glaziers (L262c1) and carpenters (L221c1) the estimate given to a customer, and the industrial machinery mechanics (L211c1) the machine maintenance. The blasters rate documenting geological formations (row 23491, the same statement as row 13686) partial and flushing cuttings (row 23492), designing drill and blast patterns (row 23490) and signalling crane operators (row 23494), the same statements as rows 13676, 21016 and 13694, missing, which this dossier follows; the rotary drill operators rate maintaining the well's records (row 8301) partial and operating the rig, changing bits, recovering lost tools and removing cores missing, which rows 13680, 13668, 13674, 13681 and 13687 follow; the service unit operators rate the service report (row 7083) partial and driving truck-mounted units (row 7075) missing; the geothermal technicians rate testing water sources for flow (row 17956) missing, which row 13685 follows; the glaziers rate providing customers with cost estimates (row 11505) partial under LC-D63b, which row 13692 follows. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "Minor in the PASS review, left as backlog: The amendment sits close to point (4) of the L132 amendment (casing and tubing sizes and depths of a well) and point (4) of the L287 amendment (water source tests before design for an open loop). It says it extends L132 point (4) and does not restate it, and the pumping-test, pump-setting and disinfection content is new, so it is not a duplicate.",
+          "Minor in the PASS review, left as backlog: notes.batchStatus and notes.siblingMethod both say 'as read at ;' and 'as read at )' with the time left blank. The counts around the blanks (338 ledgers, last A348, 561 payloads, 9,512 rows) reproduce today.",
+          "Minor in the PASS review, left as backlog: roleAccessNote says 'Only the owner uses the document generator', while the 'Owner and office' roleAccess rows give operations write and settings to the office role too, and the Admin preset also holds operations and settings admin. The sentence is the dossier's own role split (author judgement, as the note says), and the driller, who is the role that matters, correctly lacks the generator, so this is not a hold.",
+          "Minor in the PASS review, left as backlog: Row 13696 has a grammar slip: 'Pipe and steel bought for the casing are a purchase is an expense'.",
+          "Minor in the PASS review, left as backlog: The approvals row for buying casing, a pump or parts names a Purchase Order request type. Procurement and purchase orders are deferred by the v1 gate, which the scopeStatement says and does not count as coverage; the type is only one of the nine approval types filed at expenses write, so no module is called usable.",
+          "Minor in the PASS review, left as backlog: The corpus rates some comparable physical rows partial (L083c1 row 11601 driving, L083c1 row 11620 disinfecting, L059c2 row 20671 and L092c2 row 3005 routine maintenance) while this dossier rates the same acts missing. Each difference is named with its basis and reason in siblingCheck, and the rating rule supports missing here; the certified partials are candidates for a later correction wave, not a defect of L308.",
+          "Minor in the PASS review, left as backlog: firstCertified dates in siblingCheck use the ledger's timestampUtc date, which is one day after the date in the ledger file name for some ledgers (for example A239 is named 20261214 and stamped 2026-12-15T22:46Z). The label is consistent across the dossier."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L308",
+        "file": "LEAN-L308-followups.json",
+        "sourceFile": "followups.json (batch folder L308; the file of record)",
+        "sha256": "4a206d5a60ecf85e9164dda4cbd176602e1fc7f12cf8a439a219ec0f7c878b59",
+        "driveFileId": "1STIZqyG3RkzaXpY35dSSF8cX08ZZwrjU",
+        "receiptSha256": "8d5a1ca031f4f84357ef08c4b9f5415dae692b9426aec8f019753984ab6c3126",
+        "receiptDriveFileId": "1MjIHxdVcr_tcv4B15ABUZG4Y842WjRyp",
+        "review": {
+          "files": [
+            "REVIEW-47-5023.00-L308-reviewer-sonnet-L308.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L308",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "4a206d5a60ecf85e9164dda4cbd176602e1fc7f12cf8a439a219ec0f7c878b59"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-WORK-ORDER (base research draft, with L224 drilling log): a water well's completion record kept with the client (the well as built, the pumping test as typed figures, the disinfection done); extends L132 point (4) and does not restate it",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L308. followups.json is the only follow-up file and the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L308 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A353-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L308, batch 'L308'. Reviewer reviewer-sonnet-L308 (claude-sonnet-5-5); recorder recorder-L303-L310 (this session). No session is two of these.",
+    "Counts (from the file, by script): 47-5023.00: 29 rows: 0 covered, 3 partial (13686, 13680, 13692), 26 missing (13673, 13671, 13668, 13674, 13677, 13676, 13669, 13678, 13672, 13679, 13682, 13681, 13696, 13683, 21016, 13689, 13684, 13675, 13685, 13691, 13690, 13694, 13687, 13695, 13688, 23489).",
+    "Follow-ups: 0 new row, 1 amendment: AMENDS FU-ATLAS-WORK-ORDER (base research draft, with L224 drilling log): a water well's completion record kept with the client (the well as built, the pumping test as typed figures, the disinfection done); extends L132 point (4) and does not restate it",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the PASS review, left as backlog: The amendment sits close to point (4) of the L132 amendment (casing and tubing sizes and depths of a well) and point (4) of the L287 amendment (water source tests before design for an open loop). It says it extends L132 point (4) and does not restate it, and the pumping-test, pump-setting and disinfection content is new, so it is not a duplicate. | Minor in the PASS review, left as backlog: notes.batchStatus and notes.siblingMethod both say 'as read at ;' and 'as read at )' with the time left blank. The counts around the blanks (338 ledgers, last A348, 561 payloads, 9,512 rows) reproduce today. | Minor in the PASS review, left as backlog: roleAccessNote says 'Only the owner uses the document generator', while the 'Owner and office' roleAccess rows give operations write and settings to the office role too, and the Admin preset also holds operations and settings admin. The sentence is the dossier's own role split (author judgement, as the note says), and the driller, who is the role that matters, correctly lacks the generator, so this is not a hold. | Minor in the PASS review, left as backlog: Row 13696 has a grammar slip: 'Pipe and steel bought for the casing are a purchase is an expense'. | Minor in the PASS review, left as backlog: The approvals row for buying casing, a pump or parts names a Purchase Order request type. Procurement and purchase orders are deferred by the v1 gate, which the scopeStatement says and does not count as coverage; the type is only one of the nine approval types filed at expenses write, so no module is called usable. | Minor in the PASS review, left as backlog: The corpus rates some comparable physical rows partial (L083c1 row 11601 driving, L083c1 row 11620 disinfecting, L059c2 row 20671 and L092c2 row 3005 routine maintenance) while this dossier rates the same acts missing. Each difference is named with its basis and reason in siblingCheck, and the rating rule supports missing here; the certified partials are candidates for a later correction wave, not a defect of L308. | Minor in the PASS review, left as backlog: firstCertified dates in siblingCheck use the ledger's timestampUtc date, which is one day after the date in the ledger file name for some ledgers (for example A239 is named 20261214 and stamped 2026-12-15T22:46Z). The label is consistent across the dossier.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, followups.json, review). All were copied byte-exact to /home/claude/up/L308 and uploaded to Drive Claude/ (follow-up files as LEAN-L308-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L308/receipts/.",
+    "Lean total: 570 before, 571 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 570,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A357-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 571
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

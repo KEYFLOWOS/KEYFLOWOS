@@ -1,0 +1,164 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A355-r1",
+  "ledgerSequence": "A355",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L303-L310",
+  "timestampUtc": "2026-12-18T04:11:56Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L304",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "51-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-1011.00",
+      "title": "First-Line Supervisors of Production and Operating Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L304",
+      "authorBatch": "L304",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-1011.00-L304.json",
+        "sha256": "d8268f4dd0c1addca664c690eb7460f5d70be41d4838ee8ad30e168ea4af7342",
+        "bytes": 188859,
+        "driveFileId": "1NPEu4Ey6UMdABKDY8YO5DUH1HmOf1XXt",
+        "receiptFile": "LEAN-51-1011.00-L304-receipt.json",
+        "receiptSha256": "3cc3380aaf250515fc2d9dfb4d23cf696ad28ff98773a43bd2962ea3acc3a2b8",
+        "receiptDriveFileId": "18arcO0SJplBVhg-cEvZ6Ijexitv7KpkX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L304",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-1011.00-L304-reviewer-sonnet-L304.json",
+        "sha256": "7c6977faeb3ecdef2997a9e51fa87f86bfa40ac02b7b33236557d08e8434dbea",
+        "branchPath": "reviews/LEAN/REVIEW-51-1011.00-L304-reviewer-sonnet-L304.json",
+        "driveFileId": "1DncdES9Zv9Z7LPPDhegAs5QR5b3sv39z",
+        "receiptSha256": "606b4326ff98eb8ee433923c13b36dddb7197e7724d9c4d37e23773b619cdd1d",
+        "receiptDriveFileId": "1Li_5kwAda-1Bnif43X8nGbrrQMpeUavR",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-1011.00-L304.json). Tier C (relevance.csv, score 33.0, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 20 rows: 0 covered, 5 partial (20155, 8454, 8451, 8460, 8463), 15 missing. First revision; the reviewer passed it with no hold. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L304, batch 'L304', as found (matches the brief's author-L304). Not a supersession: 51-1011.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 20,
+          "covered": 0,
+          "partial": 5,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "20155",
+              "8454",
+              "8451",
+              "8460",
+              "8463"
+            ],
+            "missing": [
+              "8450",
+              "8455",
+              "8452",
+              "8453",
+              "8459",
+              "8457",
+              "20154",
+              "21207",
+              "8458",
+              "8462",
+              "8466",
+              "8461",
+              "8465",
+              "20156",
+              "8467"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L304 (one occupation); the row structure and the shared product fragments (bookings, calendar events, stock, approvals, expenses, the document generator and the v1 gate) follow the certified LEAN-53-1042.00-L186c3 and the L298 batch's scratch scripts, each cite read again on this batch's own git archive of the pin 114b7eeaf0; the precedents read are listed in notes.precedentsUsed; the frame, the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's | notes.precedentsUsed: Read before rating, each from its certified payload (matched by sha256 through certmap.py): LEAN-53-1042.00-L186c3 (first-line supervisors of helpers, laborers and material movers, hand; the closest structure: its rating of scheduling, training, evaluating, recommending and conferring rows is followed); LEAN-53-1043.00-L096c3 (first-line supervisors of material-moving machine and vehicle operators); LEAN-47-1011.00-L111c3 (first-line supervisors of construction trades and extraction workers); LEAN-49-1011.00-L024c1 (first-line supervisors of mechanics, installers and repairers); LEAN-41-1011.00-L007c2 (first-line supervisors of retail sales workers); LEAN-43-1011.00-L012c1 (first-line supervisors of office and administrative support workers); LEAN-11-3051.00-L083c4 (industrial production managers); LEAN-53-1044.00-L029c2 (first-line supervisors of passenger attendants); LEAN-37-1011.00-L095c2 (first-line supervisors of housekeeping and janitorial workers). The O*NET minor group 51-1 has 0 current certified dossiers (by script over certmap.json, ids starting '51-1'), so the first-line supervisor dossiers of other major groups above stand in as the closest occupations; others were checked through the per-row sibling searches below.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "none: the review's findings are notes, kept in the review file"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L304",
+        "file": "LEAN-L304-followups.json",
+        "sourceFile": "followups.json (batch folder L304; the file of record)",
+        "sha256": "46dbf721de4a2831ebc873ee55b1bf17448fdb0409cbd527bb010d548e6300c5",
+        "driveFileId": "1XnPhwi5T-ZoQC9zybLsEcoLgWjrmdQ1q",
+        "receiptSha256": "8261c47eca68c6d0db5f4c55386f7400952dda5eb780182526397dd92edc6e65",
+        "receiptDriveFileId": "17mYUrktsFN0D1K9AQ5C7-yAbKiXjLkm4",
+        "review": {
+          "files": [
+            "REVIEW-51-1011.00-L304-reviewer-sonnet-L304.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L304",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "46dbf721de4a2831ebc873ee55b1bf17448fdb0409cbd527bb010d548e6300c5"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-PRODUCTION-ORDER (base L046, lean-L046/followups-r2.json): a supervisor's shift entry per production order and operator (made, scrapped or reworked, hours booked, reconciled with the L004 FU-ATLAS-SHIFT-ROTA hours) and a standard rate per product and step set against it",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L304. followups.json is the only follow-up file and the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L304 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A353-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L304, batch 'L304'. Reviewer reviewer-sonnet-L304 (claude-sonnet-5-5); recorder recorder-L303-L310 (this session). No session is two of these.",
+    "Counts (from the file, by script): 51-1011.00: 20 rows: 0 covered, 5 partial (20155, 8454, 8451, 8460, 8463), 15 missing (8450, 8455, 8452, 8453, 8459, 8457, 20154, 21207, 8458, 8462, 8466, 8461, 8465, 20156, 8467).",
+    "Follow-ups: 0 new row, 1 amendment: AMENDS FU-ATLAS-PRODUCTION-ORDER (base L046, lean-L046/followups-r2.json): a supervisor's shift entry per production order and operator (made, scrapped or reworked, hours booked, reconciled with the L004 FU-ATLAS-SHIFT-ROTA hours) and a standard rate per product and step set against it",
+    "Reviewer backlog (left in the review files; nothing edited): no minor finding; the review's notes stay in the review file.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, followups.json, review). All were copied byte-exact to /home/claude/up/L304 and uploaded to Drive Claude/ (follow-up files as LEAN-L304-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L304/receipts/.",
+    "Lean total: 567 before, 568 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 567,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A354-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 568
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

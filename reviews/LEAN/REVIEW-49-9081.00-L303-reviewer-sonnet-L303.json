@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L303",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9081.00-L303.json",
+  "sha256": "d3cc8b413dcc93f3c304179bd1625344794f4935984f50b0b1a0105f6776b540"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "eec22a190ecb99a2203c03c42a8dcecdca2eadcd78fb1f36147abe79c2261973"
+ },
+ "result": "HOLD",
+ "checked": "Wind Turbine Service Technicians 49-9081.00 only. Both sha256 verified before reading. lean_check LEAN_OK and lane_check LANE_OK. O*NET against the pinned CSVs: the 12 tasks (task_statements.csv:15638-15649, 10 Core and 2 Supplemental), the 12 IM rows and every importance, the 'above N' ranks, 108 task_ratings rows, 17 software rows with 9 Hot Technology and 4 In Demand, the 4+2+2+9 category counts, 10 reported titles, description, 0 emerging_tasks rows, related occupations, relevance.csv:818. Product: every path:line (about 90) read with git archive of 114b7eeaf0 (booking, notes, stock, adjustment reasons, plans.ts limits, nav-config, team presets, approval map and form, policy-engine, autonomy and KEY AI limits, Asset Registry, flow bridge patterns, review-solicitation, Do Not Contact, final-invoice conditions, invoice composer, calendar dialog, custom field types, industry-template matcher replayed on 8 phrases, T&T rule); V1_HIDDEN_MODULES (projects, procurement, suppliers, assets) not counted as coverage; 12 rows recounted by script (0 covered, 1 partial, 11 missing). Search counts reproduced by script over 3,320 .ts/.tsx/.prisma files (turbines? 0, wind farms 0, nacelle 0, scada 0, work at height 0, fall arrest 0, fiberglass 3 lines in 1 file, climb 3 lines in 3 files). Rating rule: each missing row tested against certified precedents of 49-9xxx and related groups; all 55 named precedent row/ledger pairs and the 12 siblingCheck same/different counts reproduced from /home/user/work/current4 and the ledgers; 17815 partial is a stock record as L241c1 11691 and L126c2 11756. No unruled owner question under the partial; no clinical datum. About 41 absolute-word sentences sampled and checked. Follow-ups: WORK-LEDGER (106/361/171, 0 hits for each term and for all 15 draft ids), 335 lean-L* follow-up files and 71 drive files, the latest file of each named batch holds each referenced draft id, L068 base draft in followups-r2.json, and the 'turbine' and 'refresher' search counts reproduced.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "followups.json, the L303 amendment of FU-ATLAS-STUDENT-RECORD, says 'New here only: (1) the trainee is a contact who works for the client company that pays, so one invoice to the client covers several trainees', and amendsDraftsNote says the follow-up search found no training record of a client's people. That is not true of the drafts. The L189 amendment of the same draft (drive/LEAN-L189-followups.json, part (2)) already asks for a cohort for a client where the payer is a company and the participants are its staff, each a contact of the client's company, and part (4) asks for assessment results, attendance and completion. The L087 amendment (lean-L087/followups.json, point (5)) already asks for in-service training with the trainer, the client staff who attended by name and a competency sign-off per person. The author's regular expressions did not match either wording. The amendment is therefore partly a duplicate and its novelty claim is wrong. Only the optional validity with a refresher-due list, and the generic 'procedure' (not tied to a device), are new. The dossier points to this amendment as the holder of the 17817 gap (productGaps row 17817 followUp, records 'Training given to a client's people', notes.followUps).",
+   "fix": "Rewrite the amendment to reference L189 part (2) and (4) and L087 point (5) as already holding the client company, cohort, trainer and result, and keep only what is new (a validity after which a refresher falls due, and a list of refreshers due in a period). Correct 'New here only' and amendsDraftsNote to say so, and reword the dossier's 17817 followUp, records basis and notes.followUps to match. The 17817 rating (missing) is unaffected."
+  },
+  {
+   "severity": "minor",
+   "text": "Cite drift is small and every cite resolves: for example approval-request.service.ts:15-25 covers the map at lines 16-25 and the lines are right. 'under More' for Purchasing (nav-config.ts:245) is loosely worded, because Purchasing is an item of the Money hub that the dormant flag hides, and nav-config.ts:83 says hidden screens stay reachable under More until NAV-B-HIDE. This does not change any rating, since procurement is counted nowhere.",
+   "fix": "Optional: say 'in the Money hub, hidden by its dormant flag'."
+  },
+  {
+   "severity": "minor",
+   "text": "Count labels that cannot be reproduced exactly later: 'ledgersReplayed 368' (the state file now lists 375) and '335 follow-up files at 03:35 UTC'. Both reproduce at their stated time (atlas commit bcd19c0cccb1 gives 368; 335 files are not newer than 23:36 local), so no action.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; the 12 statuses (0 covered, 1 partial, 11 missing) match the rating rule and the certified precedents (L211c1, L216c1, L190c2, L241c1, L126c2, L229c1, L224c1, L174c2, L207c1); 17817 and 17814 are rightly missing under LC-D55c/LC-D64 with the 15 and 10 differing partials explained in siblingCheck; the Free plan's one stock location (plans.ts:360), staff and booking limits, the Staff preset (bookings write, settings/team/ai/connect none, operations and revenue read), the operations-write approval filing and deciding cites, the Do Not Contact and review-request statements (review email needs a contact email, not a price), the invoice raised on completion, the Asset Registry without any reminder, ownedEvents 'booking.' and 'quote.' (both with real emitters and bridge patterns), the calendar_event.* remark, and the UNVERIFIED T&T and licensing notes (no law, board, licence or standard is named). No hidden module is counted as coverage and the document generator is not used by any role. Every other follow-up reference (14 draft ids) is in the file it names, the L068 base draft is in the latest r2, and no row is proposed."
+  }
+ ]
+}

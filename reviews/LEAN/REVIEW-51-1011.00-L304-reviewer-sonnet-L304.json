@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L304",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-1011.00-L304.json",
+  "sha256": "d8268f4dd0c1addca664c690eb7460f5d70be41d4838ee8ad30e168ea4af7342"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "46dbf721de4a2831ebc873ee55b1bf17448fdb0409cbd527bb010d548e6300c5"
+ },
+ "result": "PASS",
+ "checked": "51-1011.00 (first-line supervisors of production and operating workers), tier C, LC-D65 lane. Hashes of both files matched. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script on the pinned CSVs: 20 Core tasks at task_statements.csv:15786-15805 with exact text, types, IM values and task_ratings rows (180 rows 138656-138835), descending order and every 'above N' rank, the four amendment task lines (15801, 15798, 15799, 15787) and importances, 51 software rows 30032-30082 matched row by row, category counts (ERP 18 and the rest), Hot Technology 14 and In Demand 5, occupation_data.csv:828, no emerging task. Product: all 121 distinct path:line cites in both files opened on 114b7eeaf0 and in range, and the load-bearing ones read (booking create/notes/staff/Booking and StaffMember fields, booking-form.tsx:245, plans.ts Free 1 stock location and 1 staff, Flow 3 and 5, calendar create dialog and Mark done, approval types and filing modules, approve at operations write, documents.controller.ts:21 and generator path, nav doors, Staff preset, v1-modules gate for time tracking, payroll, projects, procurement, suppliers, evidence, budgets, performance, stock reasons, StockMovement, reports tabs, review-solicitation, Do Not Contact, bookings.service no-price invoice, rebook 42 days, flow-bridge patterns, PROGRAMME-PLAN lines, D-263 text). Counts by script: 20 rows = 0 covered, 5 partial (20155, 8454, 8451, 8460, 8463), 15 missing; term searches over 3,316 .ts/.tsx/.prisma files reproduce exactly (0, 0, 2/2, 6/4, 1/1, 5/5, 11/7, 1/1, 4/4; schema model search 1 line, TimeEntry 4442); sibling counts per row are internally consistent and the 8451, 20156 and 8450 counts reproduce against the certified corpus in current4 (20154 reproduces at 60/24 once L277 is added, as the author's later corpus). WORK-LEDGER counts (106, 361, 171) and the zero-hit term searches reproduce. Ratings tested against LC-D64(1), LC-D63b and the same-family precedents: 8451 partial on the coordinating half matches the post-D64 rows 7229, 13013, 23700, 11426, 8202; 8454, 8460, 8463 and 20155 match L186c3 and L111c3 partials; 20154 and 20156 missing follow L186c3 8575/8576, L229c1 20933, L236c1 22928 and L012c1 9709. Absolute-word sentences (67 found, about 40 distinct read) checked against the code. Role access, approvals (nine approval types, Time Off and General need operations write, supervisor holds operations read only), ownedEvents ['booking.'] (booking.created and booking.completed emitters) and licensing (UNVERIFIED, no law or body named) checked. Follow-ups: rows is empty; the one amendment of FU-ATLAS-PRODUCTION-ORDER has its base in lean-L046/followups-r2.json, is not held by L046, L076-L209 amendments or any other follow-up file (searched standard rate/time, per operator, output per, scrap, time card), and the 340-file/969-object/967-id/219-distinct-id index reproduces as of L308. Every draft named on a row exists in the file named, with its amendments.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 20154 (conduct or assign training) is rated missing. The certified corpus is split on this task family: L186c3 8576 and L229c1 20933 (A306) and L125/L123/L128 are missing, while L111c3 11434, L096c3 8594 and L077c3 9495 are partial on a generated SOP or policy. The author's missing follows LC-D64(1) (training missing; LC-D64(2) needs the task to name written material, which this one does not). Defensible and conservative; no hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 8451 is partial on the coordinating half only. The corpus also holds older missing rows for 'direct and coordinate' (L215c2 1032, L252 6881, L023c2 1122), all pre-LC-D64 or on other grounds; the author names each with a reason. Partial matches the post-D64 rows and is allowed by LC-D64(1).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "journeyNote says completing a booking 'schedules a review-request email to that contact'; the email needs a contact email (review-solicitation.service.ts:38-44). Not tied to price, so no hold.",
+   "fix": "optionally add 'with an email address'"
+  },
+  {
+   "severity": "note",
+   "text": "The follow-up file and object counts depend on which later batch folders exist (L309 onward add files now); they reproduce as of L308, which is what 'present at the final check' says.",
+   "fix": "none"
+  }
+ ]
+}

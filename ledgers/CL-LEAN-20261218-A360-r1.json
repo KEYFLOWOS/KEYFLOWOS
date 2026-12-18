@@ -1,0 +1,209 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A360-r1",
+  "ledgerSequence": "A360",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L303-L310",
+  "timestampUtc": "2026-12-18T04:12:01Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L310",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "27-3042.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-3042.00",
+      "title": "Technical Writers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L310",
+      "authorBatch": "L310",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-27-3042.00-L310r2.json",
+        "sha256": "351db6fa0c97e7d59bf7e5ef969264e7e3d4ef7e68caf77bcf1083dfeff3f8a4",
+        "bytes": 92877,
+        "driveFileId": "1zDBlXyVLa6Y7J0X0aRwU3hddha9L2xsR",
+        "receiptFile": "LEAN-27-3042.00-L310r2-receipt.json",
+        "receiptSha256": "ccd1b20f9d61365aeb7796f3e8fa7b9a7682cf0e221c86faab5ad4b3268ee582",
+        "receiptDriveFileId": "15A-QnCeaUquKra1hOlCvURCDAIK89Pch"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L310",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-3042.00-L310r2-reviewer-sonnet-L310.json",
+        "sha256": "87744d6d8a8e6d1155c80b62e8d182470daa8cd619578171abe048e241548515",
+        "branchPath": "reviews/LEAN/REVIEW-27-3042.00-L310r2-reviewer-sonnet-L310.json",
+        "driveFileId": "1p9sjSNZwqy_QXNRHOSI0lzIMMhKAiJV6",
+        "receiptSha256": "abde853a96bfdcb0136f3b89c2e5f08327e3f80fcee61ae7aa368a92d28c16ce",
+        "receiptDriveFileId": "1h20TNiC7SW-QLG9zQurxEqOWuaabuaVW",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-27-3042.00-L310r2.json). Tier C (relevance.csv, score 32.6, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 15 rows: 0 covered, 5 partial (3966, 3967, 3968, 3975, 20243), 10 missing. The r1 payload (LEAN-27-3042.00-L310.json, sha256 e467a5fb632c35f829ec3edc21895fa5faae772aa3cd40dadea507163085ce2a, same author-L310, batch 'L310'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L310. Why HOLD: Settings > AI Output was missed: it keeps, per category including Documents, a default template with tone, formality, target length, required sections and free-text custom instructions (OutputTemplate, packages/db/prisma/schema.prisma:7188-7218; apps/web/src/app/app/settings/output-templates/page.tsx; not in V1_HIDDEN_MODULES), and both the document generator and the AI tweak apply it (documents.service.ts:233-243, 393-402; ai-usage.service.ts:421-423), so a business can already keep free-text house style and terminology instructions; the dossier and followups.json never mentioned it, which made the 'Today' and the 'not held' wording of rows 3966 and 3968 and of FU-ATLAS-HOUSE-STYLE-RULES point (3) wrong in part. What changed: the r2 revision, as its revision.changes lists it: rows 3966 and 3968 now name Settings > AI Output as the business-wide standards held in part, with 'not held' narrowed to a structured rule list, a per-client list and a rule check (status unchanged, partial); records[2] basis and records[3] name and basis updated; row 20243 lists the document page's outputs with 'including' and names its Google Drive buttons as resting on the deferred Drive connection and not counted (partial unchanged); the generate form's tone setting added to rows 3966 and 20243; followUp text of rows 3966, 3968, 3967, 3977, 3969, 3975 and 20243 cites the batch's draft and amendment in followups-r2.json; timing.revisionUtc added; notes.followUps points to followups-r2.json. The same reviewer rechecked r2 and passed it: the r1 hold is repaired and no new false claim was found in the changed text. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L310, batch 'L310', as found (matches the brief's author-L310). Not a supersession: 27-3042.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 15,
+          "covered": 0,
+          "partial": 5,
+          "missing": 10,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3966",
+              "3967",
+              "3968",
+              "3975",
+              "20243"
+            ],
+            "missing": [
+              "3977",
+              "3970",
+              "3971",
+              "3969",
+              "3976",
+              "3972",
+              "3978",
+              "3973",
+              "3974",
+              "3979"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L310, the batch's one occupation; the writing, editing and manual rows follow the certified L240c1 (15-1255.00), L112c4 (17-1011.00), L191c2 (13-1081.02), L048c3 (13-1111.00) and L252 (25-9031.00) rows, the record and routing rows the certified L118c1 (43-4021.00) and L127c1 (43-9081.00) rows, and the reading, research and layout rows the certified L221r2 (27-3043.00), L242c1 (27-3043.05), L132c1 (27-3041.00) and L192c1 (27-3023.00) rows; precedent statuses and ledgers were read by script (certmap.py, sib.py, sib2.py and rows.py in /home/user/work/scratch/L310gen/py) from the payloads in /home/user/work/current4, each matched by sha256 to the ledger that certifies it among state/ATLAS-STATE.json ledgersReplayed (368 ledgers replayed, the last CL-LEAN-20261218-A341-r1.json; 524 of 524 payloads of /home/user/work/current_payloads4.tsv matched); every product cite was read on the pin 114b7eeaf0",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "none: the review's findings are notes, kept in the review file"
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-3042.00-L310-reviewer-sonnet-L310.json",
+          "result": "HOLD",
+          "sha256": "47047d31c12787d2fdb838aa4f7b7f38a9a49cbd65aad1d2470be8a1e170f3cc",
+          "payloadSha256": "e467a5fb632c35f829ec3edc21895fa5faae772aa3cd40dadea507163085ce2a",
+          "followupsPayloadSha256": "f6a894480f751b6ead487efe0664ea03e14451cd52bbfd02fc59c367f6964189",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L310",
+          "branchPath": "reviews/LEAN/REVIEW-27-3042.00-L310-reviewer-sonnet-L310.json",
+          "driveFileId": "1hTOlniZPt2rVWcbrCWnvyRH1mDNmvrpe",
+          "receiptSha256": "bd77bd98db41323d21ec159968604acdfd5120a81a131882ba33e588d8ec6c07",
+          "receiptDriveFileId": "15bC5VYNDCpz38Ha2p-gGvs7osvQG4EmV"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-3042.00-L310r2-reviewer-sonnet-L310.json",
+          "result": "PASS",
+          "sha256": "87744d6d8a8e6d1155c80b62e8d182470daa8cd619578171abe048e241548515",
+          "payloadSha256": "351db6fa0c97e7d59bf7e5ef969264e7e3d4ef7e68caf77bcf1083dfeff3f8a4",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L310"
+        },
+        "r1Payload": {
+          "file": "LEAN-27-3042.00-L310.json",
+          "sha256": "e467a5fb632c35f829ec3edc21895fa5faae772aa3cd40dadea507163085ce2a",
+          "bytes": 87697,
+          "driveFileId": "1KMZhs-mn1FGz78Ma9II5FKKGpHbSRimu",
+          "receiptSha256": "4f01a1ff9e62a35f9cb9a7789062bde38178d3dd4f0c52e166bd76bb5a34f902",
+          "receiptDriveFileId": "1s--1SRR1lldxfP03PdolhcWPha6dAm1D",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L310",
+        "file": "LEAN-L310-followups.json",
+        "sourceFile": "followups.json (batch folder L310; r1, superseded by followups-r2.json)",
+        "sha256": "f6a894480f751b6ead487efe0664ea03e14451cd52bbfd02fc59c367f6964189",
+        "driveFileId": "1sSK5ak96nxLgmDjMIYr0AAg32-U6GAwz",
+        "receiptSha256": "bf8d306b60a6785dbdecd5addd3d240fe70de30d3b353b6da5595b9e0c6d48b3",
+        "receiptDriveFileId": "1lptbZgLZslKfpYhPNPXzWWxayH0IHnf2",
+        "review": {
+          "files": [
+            "REVIEW-27-3042.00-L310-reviewer-sonnet-L310.json"
+          ],
+          "result": "HOLD",
+          "note": "named as followupsPayload in the r1 HOLD review; superseded by followups-r2.json, which the r2 PASS review names",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L310",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "f6a894480f751b6ead487efe0664ea03e14451cd52bbfd02fc59c367f6964189"
+        },
+        "status": "superseded draft, not certified; not filed on main"
+      },
+      {
+        "batch": "L310",
+        "file": "LEAN-L310-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L310; the file of record)",
+        "sha256": "eb9e39bd84fe5813da9227bdd3c8e55562e124aa0cb30dfa87a74d766f797599",
+        "driveFileId": "18-0itDcAZ5OkJd6Ha3n8FvNNc9bi8L25",
+        "receiptSha256": "4d6c66e94c9b097ca181ccf4f8297ca9972c309961aa6bc3c11de5c1e918e8e0",
+        "receiptDriveFileId": "1iQ__MSGKFV2QvShSXu11ryysWjl27gJj",
+        "review": {
+          "files": [
+            "REVIEW-27-3042.00-L310r2-reviewer-sonnet-L310.json",
+            "REVIEW-27-3042.00-L310-reviewer-sonnet-L310.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review; no separate follow-up review file (the r1 followups.json was named in the r1 HOLD review, whose hold was on the dossier and the amendment)",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L310",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "eb9e39bd84fe5813da9227bdd3c8e55562e124aa0cb30dfa87a74d766f797599"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 new row, 1 amendment: NEW FU-ATLAS-HOUSE-STYLE-RULES: structured house style and terminology rules a business keeps (per business and per client) that its document tools apply, beyond the free-text Settings > AI Output instructions it has today",
+          "AMENDS FU-ATLAS-DELIVERABLE-REVISION (base L036, lean-L036/followups.json): a client's document set: the brief agreed with the client, revision triggers and a distribution list per revision; names the L152 point (1) as a sibling",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L310. r2 followups-r2.json is the file of record (it cites Settings > AI Output); followups.json (r1) is superseded by it and was uploaded with a receipt"
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L310 (one new occupation under LC-D65), certified from its r2 payload on a delta PASS review after an r1 HOLD, in the shape of CL-LEAN-20261218-A351-r1.json and CL-LEAN-20261218-A342-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L310, batch 'L310'; r1 payload and followups.json author-L310, batch 'L310'. Reviewer reviewer-sonnet-L310 (claude-sonnet-5-5); recorder recorder-L303-L310 (this session). No session is two of these.",
+    "Counts (from the file, by script): 27-3042.00: 15 rows: 0 covered, 5 partial (3966, 3967, 3968, 3975, 20243), 10 missing (3977, 3970, 3971, 3969, 3976, 3972, 3978, 3973, 3974, 3979).",
+    "Follow-ups: 1 new row, 1 amendment: NEW FU-ATLAS-HOUSE-STYLE-RULES: structured house style and terminology rules a business keeps (per business and per client) that its document tools apply, beyond the free-text Settings > AI Output instructions it has today | AMENDS FU-ATLAS-DELIVERABLE-REVISION (base L036, lean-L036/followups.json): a client's document set: the brief agreed with the client, revision triggers and a distribution list per revision; names the L152 point (1) as a sibling",
+    "Reviewer backlog (left in the review files; nothing edited): no minor finding; the review's notes stay in the review file.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (both payload revisions, both follow-up files, both reviews). All were copied byte-exact to /home/claude/up/L310 and uploaded to Drive Claude/ (follow-up files as LEAN-L310-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L310/receipts/. The r1 payload, r1 followups.json and the r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 572 before, 573 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 572,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A359-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 573
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

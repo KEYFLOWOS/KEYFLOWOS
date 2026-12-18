@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L307",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-2021.00-L307.json",
+  "sha256": "1b0b144051a337dadb85e8cba315908ddb3bfd0ecc5f311680d523e8863ae9f7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "47a6debe6ad517c9b17c5647d47706b238474dceb8be154739118f63fbc6013f"
+ },
+ "result": "PASS",
+ "checked": "53-2021.00 Air Traffic Controllers, batch L307 (one dossier, tier C, LC-D65 lane). Hashes of both payloads matched the brief before any check. lean_check with --onet printed LEAN_OK and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: all 23 tasks (21 Core, 2 Supplemental) with Task ID, statement, type, IM value and both row numbers; the 'above N' ranks of all 23; 19 software rows with names, element names, row numbers, Hot Technology 8 and In Demand 4; occupation_data.csv:950; reported titles; relevance.csv:950 (32.8, tier C, 10, 22.8, 0). Product: every path:line cite (104 spans, long and short forms) opened with git show 114b7eeaf0 and resolved; read the load-bearing ones (documents.controller.ts:21 and the Approved record at documents.service.ts:491-524; Staff preset team/page.tsx:113-126; booking-form.tsx:245; Booking schema lines; booking completion invoice path; Gmail send at revenue write, DTO with no attachment; calendar dialog fields and Mark done; approval types and filing levels; flow bridge patterns and the calendar_event.* mismatch; equipment register fields; v1-modules.ts blocks for projects, procurement and key_inbox). Confirmed received email has no v1 page. Replayed on the pin by script: the 14 term searches (3,316 files, all counts and file counts), the template keyword replay (including 'craft'), and the 6/4, 33/11 and 3/2 line and file counts. Rating: rebuilt the 561-payload corpus from ledgersReplayed by sha256 (9,512 rows), recounted 0 covered / 4 partial / 19 missing, reproduced all 23 siblingCheck counts, all 11 precedentsUsed counts and all 92 cited precedent labels (status, occupation, ledger, superseding), and read the 53-2011, 53-2012 and 53-2022 payloads row by row against the four partials (12743, 12742, 12749, 12748) and the 19 missing rows under the rating rule, LC-D55c, LC-D63b and LC-D64. Sampled and checked 30 absolute-word sentences (none, no, only, cannot) against the code. Clinical data (none), named laws or regulated claims (none), roleAccess, approvals, licensing and ownedEvents ('booking.' has real emitters). Follow-ups: no new rows; the one amendment of L072 draft FU-ATLAS-AIR-CARRIER-SCOPE exists in lean-L072/followups.json (the only L072 file); every referenced draft was found in the latest file of the batch it names (L003, L005, L033, L031 r2, L061 r3, L087, L115 r2, drive L189); the searches over 413 other follow-up files and WORK-LEDGER.json (106 / 361 / 171 rows) reproduce exactly as labelled.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "notes.batchStatus and notes.siblingMethod both read '(atlas commit 52da4d4, as read at ; ...' and '... as read at ), ...': the time of the state read is blank (the L290 dossier gave 'about 03:12 UTC on 2026-12-18'). The counts around it (338 ledgers, 561 payloads, 9,512 rows, last ledger A348) all reproduce, so no fact is wrong.",
+   "fix": "Fill in the time of the state read, or drop 'as read at'."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment part (a) (a timed message entry per control position, tied to its movement) sits close to the L115 control-room amendment's append-only timeline of messages relayed (lean-L115/followups-r2.json, point 4) and the L087 occurrence book. The amendment names both and says what is new (call sign or registration, per position, tied to the movement), and no draft holds 'position log', 'aerodrome' or 'messages from aircraft' (0 objects by script), so it is not a duplicate; the recorder should keep the cross-references.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 12742, 12743, 12749 and 12748 are partial on the written part only and follow the certified 53-2022.00 rows 10619, 10624 and 10625 and 43-5031.00 rows 2706 and 2710; the siblings rated missing for relaying (L242c1 11102, L292 23061, L186c3 8571) are spoken or meeting acts and are named with reasons. All four rest on pages a user reaches (booking notes, calendar event, contact note, document generator at operations write, Gmail at revenue write), not on an owner question; the private-aerodrome frame is stated as author judgement, with the scope question left to the L072 and L189 drafts. Row 12742's partial is the closest call and is consistent with the same-minor-group precedent.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified with no defect: O*NET facts; every cite resolves and says what the row says; no absolute claim found false (none of the nine approval types names a clearance; the calendar dialog sends no contact, staff or attendee; the Staff preset gives bookings write and operations, crm and revenue read; connect is none for every role; the register holds no check-done field; received email is on no v1 page). Document generator rows give operations write and settings read to the owner only, and the controller's operations read is said to exclude it. The Approved record names who approved (documents.service.ts:491-498, 514-524). KEY inbox, Projects and Procurement are not counted as coverage. followups.json is a pure amendment: no new row, and its base draft exists.",
+   "fix": "none"
+  }
+ ]
+}

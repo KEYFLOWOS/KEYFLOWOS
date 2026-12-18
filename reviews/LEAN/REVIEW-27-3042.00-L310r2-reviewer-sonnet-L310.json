@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L310",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3042.00-L310r2.json",
+  "sha256": "351db6fa0c97e7d59bf7e5ef969264e7e3d4ef7e68caf77bcf1083dfeff3f8a4"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "eb9e39bd84fe5813da9227bdd3c8e55562e124aa0cb30dfa87a74d766f797599"
+ },
+ "result": "PASS",
+ "checked": "Hashes of r2 files verified. lean_check LEAN_OK and lane_check LANE_OK on LEAN-27-3042.00-L310r2.json. Field-by-field diff against r1 (rows 3966, 3968, 20243, followUp cites, records[2] and [3], notes, timing, revision block; every other field identical, statuses still 5 partial/10 missing). Cite resolver over r2 and followups-r2: 105 files, 152 ranges, none missing. Re-read the new AI Output cites at 114b7eeaf0: settings layout.tsx:32, output-templates page.tsx:31 and 116, controller settings-write guards (create, update, set-default), customInstructions 2,000-character cap (service:70-71), documents.service callAi with outputCategory 'documents' at 233-243 and 393-402, ai-usage resolveTemplate and injection at 421-423 and 354-371, ai-quality.ts:113-116, Drive connectors gate v1-modules.ts:487-509. followups-r2: row title, Today, point (3) and note now state the AI Output free text and narrow the gap to structured rules, per-client list and rule check; the per-client reasoning is correct (one default per category); amendment cites the L152 point (1) sibling; the base draft and no-duplicate findings from r1 stand.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired; no new false claim found in the changed text.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "FU-ATLAS-HOUSE-STYLE-RULES": "New against WORK-LEDGER (no row matches house style, style sheet, terminology, glossary, OrgStandard, tone of voice, controlled copy or distribution list; only JOURNEY-SETTINGS-CRM-HYGIENE names output templates, as a journey packet) and against all draft and certified follow-up files (only the L127 and L221 style-sheet mentions, which the row builds on). All its OrgStandard claims hold at 114b7eeaf0. Verdict: new, not a duplicate, but held with the dossier until its Today and point (3) acknowledge Settings > AI Output.",
+  "FU-ATLAS-DELIVERABLE-REVISION amendment": "Base draft exists in lean-L036/followups.json (the latest and only L036 file) and no draft holds a distribution list per revision, recall of superseded copies or copy holders (searched). Not a duplicate. Accept with the L152 sibling note."
+ }
+}

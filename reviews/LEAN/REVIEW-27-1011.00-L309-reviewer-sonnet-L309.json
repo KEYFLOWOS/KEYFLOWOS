@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L309",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1011.00-L309.json",
+  "sha256": "50a3e9aff51b5cf42e53e6dac7050299b5178fadd276ee0ad0271d6b790292d8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "08808afcdf20d3076bbddf498776e5f098e959aacb6820ad875e733ed7cf5b8f",
+  "verdict": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Art Directors 27-1011.00 only. Both hashes verified before reading. lean_check printed LEAN_OK on the dossier and lane_check printed LANE_OK (followups.json is not a dossier, so lean_check does not apply to it). O*NET by script against the pinned CSVs: all 16 tasks (12 Core, 4 Supplemental; task_statements.csv:7501-7516) match on code, Task ID, text and type; all 16 IM values match task_ratings.csv; the 'above N' ranks reproduce; all 52 software rows (20764-20815) match on example, element, hot technology and in demand (23 hot, 8 in demand, 22 elements, 14 with one row each); occupation_data.csv:368 matches; emerging_tasks has 0 rows; relevance.csv:368 is tier C 32.6. Product: every path:line (50 files) resolved with git show 114b7eeaf0 (origin/main) and the key lines read: crm contact, note and task routes, custom-field types (nine), calendar event route and dialog fields, Mark done, quote create, accept, send-email, Gmail send DTO (to, subject, htmlBody, no attachment), invoice and payment routes, expenses and bills routes, schema models (ContactNote.authorId, Quote.notes and acceptedAt, QuoteItem, Payment.recordedBy optional, Expense.vendor and contactId, DocumentInstance without a contact or job field), documents status select and approver recording, documents.controller.ts:21 operations write, upload allow-list, approval filing levels (nine types), approver at operations write, Approvals form fields, policy-engine limits, team presets, module vocabulary, Autonomy and Authority Grants labels, v1-modules gates for projects, budgets, procurement, portal and content, ownedEvents emitters for quote. and the flow-bridge patterns, trinidad-compliance-rules.ts:60-67. Counts reproduced by script: 16 rows, 0 covered, 2 partial (286, 295), 14 missing; term searches (git grep on the pin: art direct 0, storyboard 0, artwork 0, creative brief 1, mood board 2); WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue; four patterns 0); follow-up index searches over 342 lean-L* and 71 drive files (storyboard 1, illustrat 5, image/usage licence 3, others 0); a port of matchIndustryTemplate for the eight business-type strings; the byClient and byContact grep (two type fields only). All 36 'Lnnn row N' precedent mentions checked against the current4 payloads for occupation, status and certifying ledger by sha256 (all match). Both partials tested against the rating rule and the L177c3 22532, L253c1 6893, L086c2 310 and L127c1 5163 precedents; the missing departures (285, 288, 290) are conservative and give reasons. 17 absolute-word sentences sampled and checked against the code. No law, board, licence or regulated-data claim is made; ttNote and licensing are UNVERIFIED and name none. roleAccess, approvals, money limits and ownedEvents ('quote.' only, with real emitters) are honest; no role uses the document generator without operations write. No clinical datum is involved. Follow-ups: no new rows and no amendments; every named draft was found in the file named, and each file is the latest of its batch.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "records[1] (job deadlines) and records[2] (quote and invoice) list fields without the word 'including' although they are not complete (calendar events also carry a timezone; a quote line also has an optional product and a total). The productGaps rows do say 'fields including'.",
+   "fix": "optional: add 'including' to those two field lists"
+  },
+  {
+   "severity": "note",
+   "text": "The cite contact-detail-info.tsx:118 is the useCompose hook declaration; the composer is opened by openComposer at other lines (for example :313). The L086c2 precedent uses the same cite.",
+   "fix": "optional: cite the openComposer call line"
+  },
+  {
+   "severity": "note",
+   "text": "notes.batchStatus says 368 ledgers replayed, last A341; state now replays 375, last A348. 27-1011.00 is still not in leanCertifiedIds or depthCertifiedIds, so the statement is true as of the survey.",
+   "fix": "none"
+  }
+ ]
+}

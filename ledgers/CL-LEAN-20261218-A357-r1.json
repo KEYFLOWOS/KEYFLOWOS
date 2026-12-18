@@ -1,0 +1,169 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A357-r1",
+  "ledgerSequence": "A357",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L303-L310",
+  "timestampUtc": "2026-12-18T04:11:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L307",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-2021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-2021.00",
+      "title": "Air Traffic Controllers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L307",
+      "authorBatch": "L307",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-2021.00-L307.json",
+        "sha256": "1b0b144051a337dadb85e8cba315908ddb3bfd0ecc5f311680d523e8863ae9f7",
+        "bytes": 134122,
+        "driveFileId": "1bfBMYwc-BJMl3-RFfD5L7THsm1cpmsN8",
+        "receiptFile": "LEAN-53-2021.00-L307-receipt.json",
+        "receiptSha256": "59b5eae53efd7ba0bd1d30e8695388ac4c83bc906edfb668e75f9016c22e5752",
+        "receiptDriveFileId": "14ZfqfTjMZnV8-0IjiWSUTIZJShnvk-qt"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L307",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-2021.00-L307-reviewer-sonnet-L307.json",
+        "sha256": "eda08bd793a33e03324703ba73f4debf8435e3b551ef10d97c734b772f209544",
+        "branchPath": "reviews/LEAN/REVIEW-53-2021.00-L307-reviewer-sonnet-L307.json",
+        "driveFileId": "1W2xtn1AOCLVkAN99MTTIPXbdVzBNnb72",
+        "receiptSha256": "b7aac6c789b461d80449285ed6c4f56d9afa2dda3786709d19d4c1c5bd7a8aa8",
+        "receiptDriveFileId": "1_cLb6UK5u1byvXCsp9Kh_NeRERLwuYpJ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-53-2021.00-L307.json). Tier C (relevance.csv, score 32.8, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 23 rows: 0 covered, 4 partial (12743, 12742, 12749, 12748), 19 missing. First revision; the reviewer passed it with no hold. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L307, batch 'L307', as found (matches the brief's author-L307). Not a supersession: 53-2021.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "partial": 4,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "12743",
+              "12742",
+              "12749",
+              "12748"
+            ],
+            "missing": [
+              "12731",
+              "12730",
+              "24061",
+              "12733",
+              "12738",
+              "12735",
+              "12732",
+              "12734",
+              "12739",
+              "12737",
+              "12728",
+              "12741",
+              "12740",
+              "20691",
+              "12747",
+              "12745",
+              "12744",
+              "12746",
+              "12736"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L307, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, contact notes, the Gmail window, the document generator, approvals and the equipment register) were carried over from the builder of the L290 aircraft service attendants dossier (LEAN-53-6032.00-L290, written on the same pin 114b7eeaf0 and certified by CL-LEAN-20261218-A339-r1.json), and each cite was resolved again on this batch's own archive of the pin; the public-body and private-airfield framing follows the certified airfield operations specialists dossier (LEAN-53-2022.00-L189c2), whose L189 amendments added an air traffic control unit to L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE and a privately run airfield to L072 draft FU-ATLAS-AIR-CARRIER-SCOPE (both in drive/LEAN-L189-followups.json); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's | notes.precedentsUsed: Read before rating, by script from the certified payloads, with the status counts of each: 53-2022.00 Airfield Operations Specialists (L189c2, CL-LEAN-20261217-A309-r1.json): 27 rows, 20 missing, 7 partial, 0 covered; 53-2011.00 Airline Pilots, Copilots, and Flight Engineers (L282, CL-LEAN-20261218-A332-r1.json): 24 rows, 21 missing, 3 partial, 0 covered; 53-2012.00 Commercial Pilots (L276, CL-LEAN-20261218-A326-r1.json): 24 rows, 21 missing, 3 partial, 0 covered; 53-2031.00 Flight Attendants (L072c3, CL-LEAN-20261217-A307-r1.json): 11 rows, 1 missing, 10 partial, 0 covered; 53-6032.00 Aircraft Service Attendants (L290, CL-LEAN-20261218-A339-r1.json): 11 rows, 10 missing, 1 partial, 0 covered; 53-1041.00 Aircraft Cargo Handling Supervisors (L229c1, CL-LEAN-20261217-A306-r1.json): 6 rows, 6 missing, 0 partial, 0 covered; 43-5031.00 Public Safety Telecommunicators (L115c2, CL-LEAN-20261217-A309-r1.json): 18 rows, 12 missing, 6 partial, 0 covered; 33-2022.00 Forest Fire Inspectors and Prevention Specialists (L242c1, CL-LEAN-20261217-A301-r1.json): 16 rows, 12 missing, 4 partial, 0 covered; 53-5021.00 Captains, Mates, and Pilots of Water Vessels (L220c2, CL-LEAN-20261218-A313-r1.json): 30 rows, 24 missing, 6 partial, 0 covered; 53-6041.00 Traffic Technicians (L175c2, CL-LEAN-20261217-A307-r1.json): 22 rows, 15 missing, 7 partial, 0 covered; 33-9091.00 Crossing Guards and Flaggers (L150c2, CL-LEAN-20261217-A301-r1.json): 12 rows, 10 missing, 2 partial, 0 covered. The 53-2 group holds the airfield operations specialists (L189c2), the airline pilots (L282), the commercial pilots (L276) and the flight attendants (L072c3); the aircraft service attendants (L290, certified by CL-LEAN-20261218-A339-r1.json) and the cargo handling supervisors (L229c1) work on the same ramp, and the public safety telecommunicators (L115c2), forest fire inspectors (L242c1), captains of water vessels (L220c2), traffic technicians (L175c2) and crossing guards (L150c2) share the radio, watching, directing and logging work. The airfield operations specialists rate radio contact with aircraft commanders (row 10617), briefings (row 10631), coordinating changes with air traffic control (row 10628) and monitoring aircraft movements (row 10616) missing, which rows 12738, 12739, 12745, 12735 and 12730 follow, and rate relaying status information to upline controlling agencies (row 10619), receiving and posting flight plan data (row 10624) and maintaining flight and event logs (row 10625) partial, which rows 12742, 12743 and 12749 follow; the pilots rate contacting control towers by radio (L276 row 10588, L282 row 10565), filing flight plans (L276 row 10604, L282 row 10580) and choosing routes and altitudes (L276 row 10598, L282 row 10575) missing, which rows 12728, 12747, 12746 and 12741 follow, and writing flight records (L276 row 10600) partial; the telecommunicators rate recording details of calls and messages (L115c2 row 2706) and relaying information (L115c2 row 2710) partial, which rows 12749 and 12742 follow; the crossing guards rate directing traffic with signals (L150c2 row 11122) missing, which row 12736 follows. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "Minor in the PASS review, left as backlog: notes.batchStatus and notes.siblingMethod both read '(atlas commit 52da4d4, as read at ; ...' and '... as read at ), ...': the time of the state read is blank (the L290 dossier gave 'about 03:12 UTC on 2026-12-18'). The counts around it (338 ledgers, 561 payloads, 9,512 rows, last ledger A348) all reproduce, so no fact is wrong.",
+          "Minor in the PASS review, left as backlog: Amendment part (a) (a timed message entry per control position, tied to its movement) sits close to the L115 control-room amendment's append-only timeline of messages relayed (lean-L115/followups-r2.json, point 4) and the L087 occurrence book. The amendment names both and says what is new (call sign or registration, per position, tied to the movement), and no draft holds 'position log', 'aerodrome' or 'messages from aircraft' (0 objects by script), so it is not a duplicate; the recorder should keep the cross-references.",
+          "Minor in the PASS review, left as backlog: Rows 12742, 12743, 12749 and 12748 are partial on the written part only and follow the certified 53-2022.00 rows 10619, 10624 and 10625 and 43-5031.00 rows 2706 and 2710; the siblings rated missing for relaying (L242c1 11102, L292 23061, L186c3 8571) are spoken or meeting acts and are named with reasons. All four rest on pages a user reaches (booking notes, calendar event, contact note, document generator at operations write, Gmail at revenue write), not on an owner question; the private-aerodrome frame is stated as author judgement, with the scope question left to the L072 and L189 drafts. Row 12742's partial is the closest call and is consistent with the same-minor-group precedent."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L307",
+        "file": "LEAN-L307-followups.json",
+        "sourceFile": "followups.json (batch folder L307; the file of record)",
+        "sha256": "47a6debe6ad517c9b17c5647d47706b238474dceb8be154739118f63fbc6013f",
+        "driveFileId": "1Xo-9FhQsNBZTm9OtwL8bdEbYPVeFX9Ew",
+        "receiptSha256": "657e47ee70578d1409d41ce3480692e10ceb8308f3b9948fb709e8b5daf560a3",
+        "receiptDriveFileId": "1Nroj6tLZxJ7o7aWfE9SDOESmI90Pu1JS",
+        "review": {
+          "files": [
+            "REVIEW-53-2021.00-L307-reviewer-sonnet-L307.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L307",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "47a6debe6ad517c9b17c5647d47706b238474dceb8be154739118f63fbc6013f"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-AIR-CARRIER-SCOPE (base L072; L189 amendment on a private airfield): whether a privately run aerodrome giving its own control or radio service is in v1's audience, and a timed message entry per control position tied to its movement; cross-referenced to the L115 control-room amendment and the L087 occurrence book",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L307. followups.json is the only follow-up file and the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L307 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A353-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L307, batch 'L307'. Reviewer reviewer-sonnet-L307 (claude-sonnet-5-5); recorder recorder-L303-L310 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-2021.00: 23 rows: 0 covered, 4 partial (12743, 12742, 12749, 12748), 19 missing (12731, 12730, 24061, 12733, 12738, 12735, 12732, 12734, 12739, 12737, 12728, 12741, 12740, 20691, 12747, 12745, 12744, 12746, 12736).",
+    "Follow-ups: 0 new row, 1 amendment: AMENDS FU-ATLAS-AIR-CARRIER-SCOPE (base L072; L189 amendment on a private airfield): whether a privately run aerodrome giving its own control or radio service is in v1's audience, and a timed message entry per control position tied to its movement; cross-referenced to the L115 control-room amendment and the L087 occurrence book",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the PASS review, left as backlog: notes.batchStatus and notes.siblingMethod both read '(atlas commit 52da4d4, as read at ; ...' and '... as read at ), ...': the time of the state read is blank (the L290 dossier gave 'about 03:12 UTC on 2026-12-18'). The counts around it (338 ledgers, 561 payloads, 9,512 rows, last ledger A348) all reproduce, so no fact is wrong. | Minor in the PASS review, left as backlog: Amendment part (a) (a timed message entry per control position, tied to its movement) sits close to the L115 control-room amendment's append-only timeline of messages relayed (lean-L115/followups-r2.json, point 4) and the L087 occurrence book. The amendment names both and says what is new (call sign or registration, per position, tied to the movement), and no draft holds 'position log', 'aerodrome' or 'messages from aircraft' (0 objects by script), so it is not a duplicate; the recorder should keep the cross-references. | Minor in the PASS review, left as backlog: Rows 12742, 12743, 12749 and 12748 are partial on the written part only and follow the certified 53-2022.00 rows 10619, 10624 and 10625 and 43-5031.00 rows 2706 and 2710; the siblings rated missing for relaying (L242c1 11102, L292 23061, L186c3 8571) are spoken or meeting acts and are named with reasons. All four rest on pages a user reaches (booking notes, calendar event, contact note, document generator at operations write, Gmail at revenue write), not on an owner question; the private-aerodrome frame is stated as author judgement, with the scope question left to the L072 and L189 drafts. Row 12742's partial is the closest call and is consistent with the same-minor-group precedent.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, followups.json, review). All were copied byte-exact to /home/claude/up/L307 and uploaded to Drive Claude/ (follow-up files as LEAN-L307-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L307/receipts/.",
+    "Lean total: 569 before, 570 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 569,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A356-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 570
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

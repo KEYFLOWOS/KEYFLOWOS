@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L306",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-9011.00-L306.json",
+  "sha256": "6fb52531978f0903435d35713db9616af546246c2c1b9c7e30ac7fc580d21bb0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f9a7963b4bc6900d806cf3d2cacf3bed2fcd8604d4f4469ad1ed4a9200ee70de"
+ },
+ "result": "PASS",
+ "checked": "Animal Control Workers 33-9011.00 only. Both sha256 verified before work. lean_check (pinned onet31 CSVs) LEAN_OK and lane_check LANE_OK. O*NET by script: all 16 task texts, types, IM values and row numbers (task_statements.csv:10758-10773; task_ratings.csv IM rows), order, the 'above N' ranks, 21 software rows with Hot Technology 10 and In Demand 2, description occupation_data.csv:547, relevance.csv:547 tier C 32.8. Product: all 76 distinct path:line cites opened at 114b7eeaf0 (git show; origin/main still that commit) and each exists; read the load-bearing ones (crm notes and contact create, booking create/notes/drawer Email, WhatsApp and Complete, Gmail send and DTO with no attachment field, compose-modal one email per recipient, quotes accept, calendar create/dialog fields/Mark done, document generate route, Incident Report Template, DocumentInstance, status select, approver recorded, operations-write scope via HiddenModuleWrites, approvals types map and decide scope, policy-engine thresholds, Staff preset, Only their book, crm-access defaults, plans Free staff/bookings/warehouses 1, booking-form staff requirement, assertWithinSchedule, review-solicitation, Do Not Contact refusal, event emitters and flow-bridge patterns, v1-modules call_tasks and key_inbox). Rating: recounted 0 covered, 4 partial (7968, 7967, 7970, 7972), 12 missing; each partial tested against the rating rule, LC-D63b/LC-D64 and certified precedents by script in current4 and lean-L272 (L065c2, L106c2, L177c2, L098c4, L015c1, L024, L163c2, L022c1, L252, L272 row statuses and task texts reproduce as stated; written replies to inquiries and contacting customers are mostly partial in the corpus, training and educating the public mostly missing). No partial rests on the unruled L272 question; no clinical datum or clinically named record is proposed. Term searches re-run by script over the pin (3,320 files; every stated count reproduces: shelter 0, impound 0, euthan 0, animal 2, dog 2, kennel 2, pet 10, stray 3, adoption 7, citation 20 as 18+1+1) and the onboarding replay of matchIndustryTemplate (11 phrases, same matches). 76 absolute-word sentences scanned and 20+ checked against the code (no animal model, Gmail no attachment, connect none, nine approval types, WhatsApp keeps no record, booking over nights once hours are set, Only their book, regulatedIndustry checklist line, and others). roleAccess: generator rows hold operations write, officer without it does not use the generator, Staff preset levels correct. ownedEvents booking. and quote. have real emitters; calendar_event.* note correct. Licensing and T&T UNVERIFIED with no law, body or licence named. Follow-ups: WORK-LEDGER at the pin (106/361/171, term searches reproduce), all followups*.json in lean-L* and drive/LEAN-L*-followups*.json (413 files, 913 entries; the four stated searches reproduce); both amendment base drafts and every referenced draft exist in the latest file of the batch named; the two amendments are additive and not held by an existing draft; 0 new rows and 2 amendments.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Author-flagged short cite 'team/page.tsx:113-114, 126' (roleAccessNote) follows the full path apps/web/src/app/app/settings/team/page.tsx in the same string; it resolves unambiguously to that file and lines 113, 114 and 126 exist at the pin and say what the note says (connect none for every role; Staff denied settings, team, ai; Staff bookings write, read elsewhere). It does not matter for the result.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Rows 7964, 7963, 7962 and 7960 are rated missing where certified L098c4 4194/4196, L065c2 4311 and L022c1 5072/5075/5077/20132 are partial on a booking or calendar event around the physical act. The dossier names each departure and applies the rating rule and LC-D55c as the brief states it, so the rating is right; the older siblings are the ones the corrections should reach.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 7970 is partial while the same-minor-group L252 row 15356 is missing; the row gives the distinction (written reply to a contact about the firm's own work versus in-person directions) and most certified inquiry-answering rows are partial. Row 7972 is partial on the L022c1 5086 precedent (adopter contact, fee invoice, hand-over booking); a stricter reading could call organizing the adoption a planning act, but the precedent supports partial.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The proposed disposition values in the FU-ATLAS-ANIMAL-RECORD amendment include 'died or put down'; that is an outcome of an animal, with no drug, dose or finding, and the amendment says so, so no clinical datum enters KEYFLOW. Worth keeping the words 'no clinical entry' in the draft when it is filed.",
+   "fix": "none"
+  }
+ ]
+}

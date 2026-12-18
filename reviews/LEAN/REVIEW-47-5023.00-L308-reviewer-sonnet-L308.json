@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L308",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5023.00-L308.json",
+  "sha256": "e1df626621c51266f5936d40f91eddbb548f9ee5ba3f919efce0b7e7d1211556"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4a206d5a60ecf85e9164dda4cbd176602e1fc7f12cf8a439a219ec0f7c878b59"
+ },
+ "result": "PASS",
+ "checked": "47-5023.00 Earth Drillers, Except Oil and Gas, L308 (tier C, relevance.csv:766 score 32.7, firm prior 20, customer 12.7, product 0, read). Both hashes matched before review (e1df6266..., 4a206d5a...). lean_check with the pinned O*NET folder printed LEAN_OK and lane_check printed LANE_OK. O*NET by script: all 29 tasks (statement text, Core/Supplemental/blank type, task_statements.csv:14624-14652, IM rows and values, order, the 252 rating rows 128360-128611, 23489 has no rating row), every 'above N' rank in coreDutiesSelectionNote (28 reproduce), 4 software rows 29296-29299 with 3 Hot Technology and 0 In Demand, description occupation_data.csv:766, reported titles 6181-6190. productGaps recounted by script: 29 rows, 0 covered, 3 partial (13686, 13680, 13692), 26 missing, as stated. Term searches re-run on my own git archive of 114b7eeaf0 (3,316 .ts/.tsx/.prisma files, test paths skipped): 0 for boreholes, water wells, strata/geolog, rigs, core samples, augers, derricks, pumping tests, disinfect, footage; drill 25 lines in 7 files, casings 6 in 6, blast 19 in 6, each read; template replay of the 8 onboarding queries reproduces (drilling contractor and water well contractor go to trades; the six others fall back to consulting). All 92 distinct path:line cites resolve with git show 114b7eeaf0; I read the load-bearing ones: bookings.controller 139-140, 170-179, 204-207; schema Booking 3860-3890 and BookingStatus (six values), booking-form.tsx:245, 257-259; booking drawer notes 524-532, directions bar 582-590 and Complete 726-733; calendar controller 448-450, create-event-dialog 165-174, event-drawer Mark done 302-306; crm.controller 600-606, 1042-1045, CreateNoteDto 10,000 chars, ContactNote.authorId; custom-field types (nine); quotes 1291-1298, convert 1359-1363, quotes-panel 716-735, Quote.acceptedAt/notes, QuoteItem, InvoiceItem; invoices 914-921; expenses 163-168, Expense.contactId, Client picker; Settings > Business profile > Outputs generator (profile/page.tsx:74, documents-tab.tsx:287-292), documents.controller.ts:21 operations write, documents.service 233-243 AI call and 491-498/514-524 approver recorded; DocumentInstance has no contact link; Staff preset (team/page.tsx:113-114, 126), Only their book 615; Free plan warehouses 1 and Flow 3 (plans.ts:360, 408); inventory adjust 531-542; equipment register fields (five inputs, no service-done action) and Compliance workbench six tabs; nav-config 219, 223, 279, 292, 339; v1-modules.ts: projects, procurement and key_inbox are hidden and none counts as coverage; approval types (nine), filing levels, approval.controller 134-135, policy-engine tiers, autonomy and authority-grant limits as stated; ownedEvents booking. and quote. both have emitters (bookings.service 720, 1945; commerce.service 2467, 3439) forwarded by the flow bridge (32, 76), and calendar_event.* is not matched by /^calendar\\./ (91); completion invoice only for a priced service with a balance (bookings.service 719, 734, 959-1004); review-request email on every booking.completed with a contact (review-solicitation 38-44), not tied to price. No law, board, licence or standard is named; ttNote and licensing are UNVERIFIED and say nothing is stated. Absolute-word sentences: 115 hits of no/only/cannot/nothing/none/never by script, 40 distinct sentences read against the code; no document-generator use without operations write (the driller on the Staff preset has operations read and settings none and is not given the generator). Sibling method rebuilt from state/ATLAS-STATE.json ledgersReplayed (338 ledgers, last A348, 561 current payloads, all found by sha256, 9,512 rows): every row's count line (matched, same status, differ, named, not comparable) reproduces for all 29 rows; all 59 'Lnnn row N (occ, status, ledger, superseding ledger)' labels match the payloads, ledgers and supersession chain; all 52 named differing and not-comparable siblings match in duty text and status; the 11 precedentsUsed occupation row/status counts reproduce; the one unplaceable mention (L178r2 row 3403) is inside a quoted sibling basis as stated. Ratings tested against the RATING RULE, LC-D55c, LC-D63b and LC-D64: the 26 missing rows are physical, measuring, testing, inspecting, judgement, planning or design acts and follow certified 47-5 precedents (L224c1, L132c2, L158c2, L169c2, L166c2); the partials 13680 and 13686 are keeping the record itself (precedents L224c1 row 8301, L158c2 row 23491, L132c2 row 7083) and rest on free text in booking notes, events, contact notes and Text custom fields, not on an unruled owner question; 13692 is partial only on the quote as the client's estimate under LC-D63b (precedents L262c1 row 11505, L221c1 row 23454), its feasibility review missing within the row. No clinical datum or clinical session name enters KEYFLOW. followups.json: WORK-LEDGER.json at 114b7eeaf0 has 106 in_flight, 361 follow_ups, 171 owner_queue rows and 0 rows for each of the nine stated patterns; over 414 local follow-up files and 986 FU objects the stated pattern counts reproduce exactly (water wells 0, well completion/record/log 0, geotechnical 0, core samples 1, boreholes 3, pump tests/pumping 2, static level 1, disinfect 5, screens/gravel pack/grout 1); origin/main is still 114b7eeaf0.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: PASS. No new row, one amendment of FU-ATLAS-WORK-ORDER. Its base draft exists in the file named (atlas research/RP-DOSSIER-PURPOSE/followups.json, one object), and the earlier amendments it builds on are in the latest file of each batch it names (L132 and L158 followups-r2.json, drive/LEAN-L224-followups.json, L287 followups.json). The new content (the water well as built with casing, screen, seal and pump setting; the pumping test as typed figures; the disinfection date and agent; one record handed to the client) is held by no existing draft: no existing FU object mentions a water well, pumping test, static level, drawdown or well disinfection. The remaining references (L003 FU-ATLAS-EQUIPMENT-REGISTER, L011 r2 FU-ATLAS-RECORD-FILING, L110 r2 FU-ATLAS-ESTIMATE-BUILDUP, L248 and L033 FU-ATLAS-PUBLIC-BODY-SCOPE, L031 r2 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING) exist in the files named, and every gap the dossier names as held is held by the draft or ruling it cites.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment sits close to point (4) of the L132 amendment (casing and tubing sizes and depths of a well) and point (4) of the L287 amendment (water source tests before design for an open loop). It says it extends L132 point (4) and does not restate it, and the pumping-test, pump-setting and disinfection content is new, so it is not a duplicate.",
+   "fix": "Optional: name the L287 point (4) overlap in one clause when the amendment is filed."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.batchStatus and notes.siblingMethod both say 'as read at ;' and 'as read at )' with the time left blank. The counts around the blanks (338 ledgers, last A348, 561 payloads, 9,512 rows) reproduce today.",
+   "fix": "Fill in the read time when next revised."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'Only the owner uses the document generator', while the 'Owner and office' roleAccess rows give operations write and settings to the office role too, and the Admin preset also holds operations and settings admin. The sentence is the dossier's own role split (author judgement, as the note says), and the driller, who is the role that matters, correctly lacks the generator, so this is not a hold.",
+   "fix": "Say 'Only the owner and office roles use the document generator'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13696 has a grammar slip: 'Pipe and steel bought for the casing are a purchase is an expense'.",
+   "fix": "Reword to 'are an expense'."
+  },
+  {
+   "severity": "minor",
+   "text": "The approvals row for buying casing, a pump or parts names a Purchase Order request type. Procurement and purchase orders are deferred by the v1 gate, which the scopeStatement says and does not count as coverage; the type is only one of the nine approval types filed at expenses write, so no module is called usable.",
+   "fix": "Optional: say 'Expense request (the Purchase Order type belongs to the hidden Procurement module)'."
+  },
+  {
+   "severity": "minor",
+   "text": "The corpus rates some comparable physical rows partial (L083c1 row 11601 driving, L083c1 row 11620 disinfecting, L059c2 row 20671 and L092c2 row 3005 routine maintenance) while this dossier rates the same acts missing. Each difference is named with its basis and reason in siblingCheck, and the rating rule supports missing here; the certified partials are candidates for a later correction wave, not a defect of L308.",
+   "fix": "None for L308."
+  },
+  {
+   "severity": "minor",
+   "text": "firstCertified dates in siblingCheck use the ledger's timestampUtc date, which is one day after the date in the ledger file name for some ledgers (for example A239 is named 20261214 and stamped 2026-12-15T22:46Z). The label is consistent across the dossier.",
+   "fix": "None."
+  }
+ ]
+}
