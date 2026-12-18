@@ -25,7 +25,7 @@ import { join } from 'node:path';
 import { MODULE_SCOPE_KEY } from '../../core/auth/module-scope.guard';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { computeNextDue, getIndustryArchetypePack } from '@keyflow/shared';
-import { CadenceService, toEngineRule } from './cadence.service';
+import { CadenceService, slugifyRuleKey, toEngineRule } from './cadence.service';
 import { CadenceController } from './cadence.controller';
 
 // ── In-memory store ─────────────────────────────────────────────────────────
@@ -690,5 +690,25 @@ describe('ATLAS-E2 non-PHI boundary (AC11)', () => {
       f !== 'CadenceEnrollment.pausedReason',
     );
     expect(freeText).toEqual([]);
+  });
+});
+
+// ── Rule keys (PR 707 CodeQL: no polynomial regex on caller text) ───────────
+
+describe('ATLAS-E2 slugifyRuleKey', () => {
+  it('joins word runs with single underscores, trims them, caps at 48 characters', () => {
+    expect(slugifyRuleKey('  6-Month Device Cleaning & Fit Check!! ')).toBe('6_month_device_cleaning_fit_check');
+    expect(slugifyRuleKey('___')).toBe('rule');
+    expect(slugifyRuleKey('')).toBe('rule');
+    expect(slugifyRuleKey('a'.repeat(100)).length).toBe(48);
+    expect(slugifyRuleKey('ab '.repeat(40)).endsWith('_')).toBe(false);
+  });
+
+  it('is linear on a long run of underscores', () => {
+    const hostile = `${'_'.repeat(200_000)}x${'_'.repeat(200_000)}`;
+    const started = Date.now();
+    expect(slugifyRuleKey(hostile)).toBe('x');
+    expect(slugifyRuleKey('_'.repeat(200_000) + '!')).toBe('rule');
+    expect(Date.now() - started).toBeLessThan(1_000);
   });
 });

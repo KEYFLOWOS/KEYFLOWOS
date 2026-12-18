@@ -71,13 +71,29 @@ function subjectTypeForKind(kind: CadenceKind): CadenceSubjectType {
   }
 }
 
-function slugify(label: string): string {
-  const base = label
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '')
-    .slice(0, 48);
-  return base.length > 0 ? base : 'rule';
+/**
+ * A rule key from a label: lower-case runs of [a-z0-9] joined by '_', at most
+ * 48 characters. Built in one linear pass (no regex over the caller's text:
+ * an anchored /^_+|_+$/ backtracks polynomially on long '_' runs).
+ */
+export function slugifyRuleKey(label: string): string {
+  let out = '';
+  let pendingSeparator = false;
+  for (const ch of label.toLowerCase()) {
+    const isWord = (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9');
+    if (!isWord) {
+      pendingSeparator = out.length > 0;
+      continue;
+    }
+    if (pendingSeparator) {
+      if (out.length + 1 >= 48) break;
+      out += '_';
+      pendingSeparator = false;
+    }
+    out += ch;
+    if (out.length >= 48) break;
+  }
+  return out.length > 0 ? out : 'rule';
 }
 
 function isUniqueViolation(err: unknown): boolean {
@@ -327,7 +343,7 @@ export class CadenceService {
     await this.guardLabels(businessId, { label: dto.label }, 'cadence.rule');
     const anchor: CadenceAnchorValue = dto.anchor ?? (dto.intervalCount > 0 ? 'LAST_COMPLETED' : 'EXPLICIT_DATE');
     const triggerServiceIds = dto.triggerServiceIds ?? [];
-    const key = dto.key ?? `${slugify(dto.label)}_${Date.now().toString(36)}`;
+    const key = dto.key ?? `${slugifyRuleKey(dto.label)}_${Date.now().toString(36)}`;
     try {
       return await this.prisma.client.cadenceRule.create({
         data: {
@@ -450,7 +466,7 @@ export class CadenceService {
       if (!existing) {
         try {
           await this.prisma.client.cadenceRule.create({
-            data: { businessId, key: r.ruleId, ...fields, source: 'PACK', userEdited: false, active: true },
+            data: { key: r.ruleId, ...fields, source: 'PACK', userEdited: false, active: true, businessId },
           });
           created++;
         } catch (err) {
@@ -701,7 +717,7 @@ export class CadenceService {
     }
     try {
       const created = await this.prisma.client.cadenceEnrollment.create({
-        data: { businessId, ruleId: rule.id, subjectKey, ...data },
+        data: { ruleId: rule.id, subjectKey, ...data, businessId },
       });
       return { ...created, alreadyEnrolled: false };
     } catch (err) {
