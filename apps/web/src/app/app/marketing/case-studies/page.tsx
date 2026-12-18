@@ -65,7 +65,7 @@ function formatCurrency(amount: number | null | undefined, currency: string) {
       currency,
       maximumFractionDigits: 0,
     }).format(amount);
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${amount.toFixed(0)}`;
   }
 }
@@ -78,7 +78,7 @@ function formatDate(iso: string | null) {
       month: "short",
       day: "numeric",
     });
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return iso;
   }
 }

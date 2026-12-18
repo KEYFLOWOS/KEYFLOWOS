@@ -95,7 +95,7 @@ export default function ContactHeader() {
         // The header shows what the server now holds, not what it read on arrival.
         void refresh();
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-header] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update status");
     } finally {
       setUpdatingStatus(false);
@@ -131,7 +131,7 @@ export default function ContactHeader() {
       }
       setContactEdit(null);
       return true;
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-header] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save contact");
       return false;
     } finally {
