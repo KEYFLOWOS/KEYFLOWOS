@@ -38,6 +38,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@keyflow/ui";
 import { apiGet, apiPost, API_BASE } from "@/lib/api";
+import { safeRedirectUrl } from "@/lib/safe-url";
 import { pickBusinessId } from "@/app/_lib/presence-sdk";
 import { PresenceTracker } from "@/app/_lib/PresenceTracker";
 import { formatPrice } from "@/lib/format";
@@ -468,14 +469,15 @@ function TokenPaymentPageInner() {
     if (!res) return;
     const redirectUrl = res.data?.type === "redirect" ? res.data.redirectUrl : null;
 
-    if (res.error || !redirectUrl) {
+    const safeUrl = safeRedirectUrl(redirectUrl);
+    if (res.error || !safeUrl) {
       setError(res.error || "Failed to initiate payment");
       setPaying(false);
       setStep("review");
       return;
     }
 
-    window.location.href = redirectUrl;
+    window.location.href = safeUrl;
   }, [invoice, startCheckout]);
 
   const handlePaypalPay = useCallback(async () => {
@@ -517,14 +519,15 @@ function TokenPaymentPageInner() {
     if (!res) return;
     const redirectUrl = res.data?.type === "redirect" ? res.data.redirectUrl : null;
 
-    if (res.error || !redirectUrl) {
+    const safeStripeUrl = safeRedirectUrl(redirectUrl);
+    if (res.error || !safeStripeUrl) {
       setError(res.error || "Failed to initiate Stripe payment");
       setPaying(false);
       setStep("review");
       return;
     }
 
-    window.location.href = redirectUrl;
+    window.location.href = safeStripeUrl;
   }, [invoice, startCheckout]);
 
   const handleOfflinePayment = useCallback(async (method: "bank_transfer" | "cash") => {

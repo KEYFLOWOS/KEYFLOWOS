@@ -32,7 +32,7 @@ function isTokenExpiredOrInvalid(token: string): boolean {
     const parts = token.split(".");
     if (parts.length !== 3) return true;
     const payload = JSON.parse(base64UrlDecode(parts[1])) as Record<string, unknown>;
-    if (typeof payload.exp !== "number") return false; // no expiry = assume valid
+    if (typeof payload.exp !== "number" || !Number.isFinite(payload.exp)) return true;
     const now = Math.floor(Date.now() / 1000);
     return payload.exp < now - 60; // 60 second clock-skew leeway
   } catch {
