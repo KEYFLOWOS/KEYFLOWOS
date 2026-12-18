@@ -393,7 +393,12 @@
   "CL-LEAN-20261218-A362-r1.json",
   "CL-LEAN-20261218-A363-r1.json",
   "CL-LEAN-20261218-A364-r1.json",
-  "CL-LEAN-20261218-A365-r1.json"
+  "CL-LEAN-20261218-A365-r1.json",
+  "CL-LEAN-20261218-A366-r1.json",
+  "CL-LEAN-20261218-A367-r1.json",
+  "CL-LEAN-20261218-A368-r1.json",
+  "CL-LEAN-20261218-A369-r1.json",
+  "CL-LEAN-20261218-A370-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -579,9 +584,9 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 578,
+  "covered": 583,
   "denominator": 2211,
-  "percent": 26.142
+  "percent": 26.3682
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -3727,6 +3732,46 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A366-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A367-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A368-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A369-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A370-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
   }
  ],
  "admittedIds": [
@@ -4555,6 +4600,7 @@
   "15-2031.00",
   "15-2051.01",
   "17-1011.00",
+  "17-1012.00",
   "17-1022.00",
   "17-2081.00",
   "17-2112.00",
@@ -4566,6 +4612,7 @@
   "19-1031.02",
   "19-1031.03",
   "19-1032.00",
+  "19-2041.02",
   "19-2041.03",
   "19-2043.00",
   "19-3022.00",
@@ -4898,6 +4945,7 @@
   "47-2044.00",
   "47-2051.00",
   "47-2053.00",
+  "47-2061.00",
   "47-2071.00",
   "47-2073.00",
   "47-2081.00",
@@ -4931,6 +4979,7 @@
   "47-4071.00",
   "47-4091.00",
   "47-4099.03",
+  "47-5011.00",
   "47-5012.00",
   "47-5013.00",
   "47-5023.00",
@@ -4938,6 +4987,7 @@
   "47-5044.00",
   "47-5051.00",
   "47-5071.00",
+  "47-5081.00",
   "49-1011.00",
   "49-2011.00",
   "49-2021.00",
