@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L284",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2141.00-L284.json",
+  "sha256": "b1ceb550883c038470e86a7fb27a90b0dc5799b4d9f7ff146633ca8393a8ebb6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40dce3a1d13b728934493f93288d793d315ce664f39c1c40e5ed6ac6fb838c6c"
+ },
+ "result": "PASS",
+ "checked": "Mechanical Engineers 17-2141.00 (tier C, LC-D65 lane). Both hashes matched before review. lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: 28 tasks (16 Core, 12 Supplemental) at task_statements.csv:3506-3533, every id, text, type, IM value and both row numbers match, the importance ranks ('above N') and the Core-then-Supplemental order reproduce, 252 rating rows at 30242-30493, 92 software rows at 13850-13941 with 32 Hot and 9 In Demand, all 92 tool rows match, description at occupation_data.csv:174, relevance.csv:174 (33.9, tier C). Product: origin/main still 114b7eeaf0; all 55 cited paths and line ranges resolve on the pin and I read the load-bearing ones (document generator operations write via the class gate and approver record, hand edit with no new version, DocumentInstance with no contact or project, quote create/accept/convert/follow-up and line replacement, booking staff requirement, six booking statuses, rebook 42 days, contact note 10,000 characters, contact task fields without assignee, Gmail send DTO with no attachment and rich-text editor, contact form Status values and Lifecycle Stage, Staff preset levels, approval filing and deciding levels, policy-engine tiers, autonomy and authority-grant labels, v1-modules ranges, taxonomy types, archetype pack cadence rules, compliance register panel, T&T checklist regulatedIndustry gate). Counts by script: 28 rows = 0 covered, 5 partial (20741, 1429, 20738, 1427, 20740), 23 missing; the four term searches (0, 0, 0, 24 HVAC lines over 3,319 .ts/.tsx files of apps and packages) reproduce exactly; WORK-LEDGER search counts (638 rows; mechanical 3, HVAC 0, engineer 0, maintenance 0, template 0) reproduce; the follow-up index counts (895 entries over 388 files; mechanical engineer 0, performance requirement 0, HVAC 9, commissioning 12, mechanic 23 entries) reproduce. Every precedent citation (57 distinct rows) (row, occupation, status, ledger) match the current certified payloads in current4 and exist in the named ledgers. Each of the 5 partials tested against the rating rule and LC-D63b/LC-D64 and against same-group precedents (17-2112 L253c1, 17-2199.03 L174c2, 17-3022 L170c2 partials 1465/1472/20861/1403/1408): 20738 partial on the quote only, internal costing missing; 1429 partial on the generator-drafted document; 1427 partial on bookings naming the engineer plus the written procedure (LC-D64(1)), no unruled owner question; 20740 and 20741 match certified partials; row 1423 correctly rests no partial on FU-ATLAS-PRODUCTION-ORDER. 23 missing rows are design, analysis, inspection, conferring, supervising, research or estimating acts. No clinical datum, no named law, board, licence or regulated claim (ttNote and licensing UNVERIFIED and unnamed). Read all 56 absolute-word sentences (no, only, none, cannot, nothing, not held) against the code. ownedEvents booking. and quote. have real emitters (booking.created/completed, quote.created/accepted via the bridge) and calendar_event.* is correctly excluded. Do Not Contact and review-request wording checked; roleAccess (Owner and Staff, operations write for the generator, settings read for the door) and approvals honest. Follow-ups: 0 new rows; the single amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING has its base row in lean-L031/followups-r2.json (latest of L031), no existing amendment mentions mechanic or mechanical, WORK-LEDGER has no matching row, and I replayed matchIndustryTemplate over the 12 templates: mechanical engineer(ing) scores trades 1.1 alone, mechanical engineering consultancy ties consulting and trades 1.1 (consulting wins by order), engineering consultancy scores consulting only. Every referenced draft (L036, L048, L152, L026, L004 with the L005 and L006 amendments, L005, L006, L011, L046, research MAINTENANCE-PLAN and WORK-ORDER with the L018/L071/L087/L092/L024/L075 amendments) exists in the file named.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "journeyNote: 'a rebook reminder a fixed 42 days later ... and the review-request email ..., which the per-contact Do Not Contact flag stops (transactional-email.service.ts:506)'. The relative clause can be read as covering the rebook reminder too. Do Not Contact stops the review-request email (and other contact emails), not the rebook reminder or CRM tasks. The cite is to the email path, so the substance is right.",
+   "fix": "Reword to 'the review-request email ..., which the Do Not Contact flag stops; the rebook reminder it does not stop'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1419 says the Asset Registry 'does not hold the client's machines'. The registry (Business Genome) has an Equipment type with free Name, Identifier and Owner fields (asset-registry-panel.tsx:38, 297-312), so a user can type a client's machine in. It is a register of the business's own assets, not a client-machine record. The missing rating stands on oversight and inspection under LC-D64(1).",
+   "fix": "Say 'is the business's own asset register, with no field naming a client'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1427 and the Designs/maintenance-plans record say 'not held' for each machine and its interval. Settings > Compliance (a v1 page, nav-config.ts:292) has a register entry with label, serial, site, warranty date and next PM date (workspace-assets-and-state-panel.tsx:228-263) and an archetype pack with 90 and 180 day PM rules. The row names the pack and register as an LC-D57 engine not rated on and says it was not traced, which is honest, and the 'not held' text is true as qualified (no client link, no service history, no booking from the plan), and certified L075c3 row 23568 words it the same way. The partial is not affected.",
+   "fix": "Optional: say the register holds a machine's serial, site and next PM date but not its history or a client link."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20739 'a staff rota is not kept (LC-D64 (1))': per-staff weekly Availability hours are kept in Bookings setup (catalog-capacity-tab.tsx:298-337); there is no dated shift rota. Same wording as certified precedents.",
+   "fix": "Optional: 'no dated shift rota (weekly availability hours are kept per staff member)'."
+  },
+  {
+   "severity": "info",
+   "text": "The upload sentence ('no v1 upload is filed against a contact, a booking or a generated document', list given as not complete) holds: the createContactFromOcr client call that would file a contact image is defined (client.ts:2027) but no page calls it. Timing dates read 2026-12-18 against a system date of 2026-12-17; not a content fact.",
+   "fix": "none"
+  }
+ ]
+}

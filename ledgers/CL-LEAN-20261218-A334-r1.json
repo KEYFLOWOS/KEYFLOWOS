@@ -1,0 +1,177 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A334-r1",
+ "ledgerSequence": "A334",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L277-L285",
+ "timestampUtc": "2026-12-18T03:22:03Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L284",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "17-2141.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "17-2141.00",
+   "title": "Mechanical Engineers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L284",
+   "authorBatch": "L284",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-17-2141.00-L284.json",
+    "sha256": "b1ceb550883c038470e86a7fb27a90b0dc5799b4d9f7ff146633ca8393a8ebb6",
+    "bytes": 99313,
+    "driveFileId": "1um6rymSZAsUYBiXrmGUjvIUHa5OY9e6w",
+    "receiptFile": "LEAN-17-2141.00-L284-receipt.json",
+    "receiptSha256": "94d4d5091fe48d0a2f5094c0817bac4d5a801a00bf26ad33d895d2d1320ac85f",
+    "receiptDriveFileId": "1v1rTkm9Y162O0TfqnHIcdkEtQXHoNa0j"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L284",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-17-2141.00-L284-reviewer-sonnet-L284.json",
+    "sha256": "9de77a198b008959fcc9393a133f2704921428fa5d346bf3e17af371dcd3bf8b",
+    "branchPath": "reviews/LEAN/REVIEW-17-2141.00-L284-reviewer-sonnet-L284.json",
+    "driveFileId": "1YO3ULemKy8cSLNFeUCN2M3b31x5kjHuO",
+    "receiptSha256": "134faa0a2bc70d3fb93051cdeb5ee5c4e2026bc712b6898e103bf232191367e2",
+    "receiptDriveFileId": "1oHOtl6BguT9BiZJcDACfzo-P3fnL-WCR",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.9, research/RP-DOSSIER-PURPOSE/relevance.csv:174 (row of 17-2141.00: score 33.9, tier C, firm prior 5, customer 12.9, product 16, module families crm and marketing_social, from the software row Customer relationship management CRM software); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:254, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 28 (task_statements.csv:3506-3533), counted from the CSV by script: 16 Core and 12 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 28 rows: 0 covered, 5 partial (20741, 1429, 20738, 1427, 20740), 23 missing. Reviewed in full by reviewer-sonnet-L284 and passed with four minors, one info item and no blocking finding (28 tasks, types, IM values and ranks, 252 rating rows, 92 software rows with 32 Hot Technology and 9 In Demand, all 55 cited paths resolved on 114b7eeaf0 and the load-bearing ones read, the onboarding replay). The five partial rows rest on a record a reachable v1 page keeps: the answer to a customer and its record (20741; the technical judgement is missing), written performance requirements (1429), the bid submitted (20738; the internal cost estimate is missing under LC-D63b), the service schedule (1427; planning procedures is missing) and prospective clients tracked (20740, as L006c1 row 8115), following the certified dossiers named on each row; design, analysis, inspection, direction, research, testing and estimating rows are missing. Rated for a small Trinidad and Tobago mechanical engineering consultancy by author judgement (scopeStatement; UNVERIFIED); no engineering registration, practice, building services or safety law, body or licence is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L284 and batch 'L284', matching the brief. Not a supersession: 17-2141.00 was never lean-certified before.",
+    "counts": {
+     "rows": 28,
+     "covered": 0,
+     "partial": 5,
+     "missing": 23,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "20741",
+       "1429",
+       "20738",
+       "1427",
+       "20740"
+      ],
+      "missing": [
+       "1411",
+       "20733",
+       "20736",
+       "1412",
+       "20734",
+       "1421",
+       "1413",
+       "1419",
+       "20737",
+       "1420",
+       "20735",
+       "1418",
+       "1423",
+       "19628",
+       "19627",
+       "19631",
+       "20739",
+       "1430",
+       "19629",
+       "19632",
+       "19630",
+       "20742",
+       "1431"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L284; the contact, note, task, booking, Gmail and upload fragments were taken in the words of the L280 school psychologists dossier (written on the same pin 114b7eeaf0 shortly before), the quote, document generator, approvals, role and event fragments in the words of the certified L253c1 industrial engineers dossier (17-2112.00), and each cite was resolved again on this batch's own archive of the pin (several line numbers moved from L253c1's pin 86e768fc87, among them the contact create route, now crm.controller.ts:599-606, the note route, now :1041-1045, and the rebook constant, now bookings.service.ts:92); the consultancy frame follows L253c1 and the certified L174c2 energy engineers (17-2199.03) and L170c2 civil engineering technologists (17-3022.00) dossiers; precedent statuses and ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, lab.py); the ratings, the term searches, the onboarding replay and the follow-up amendment are this batch's | first certified precedent named on each row (row<-precedent, read by script from productGaps): 1411<-L170c2 row 1464; 20733<-L170c2 row 1462; 20736<-L217c1 row 15866; 1412<-L253c1 row 18609; 20734<-L211c1 row 11821; 1421<-L253c1 row 1393; 1413<-L174c2 row 20860; 20741<-L007c2 row 657; 1419<-L170c2 row 1467; 20737<-L253c1 row 1398; 1420<-L174c2 row 20863; 20735<-L174c2 row 18148; 1418<-L010c1 row 23158; 1429<-L240c1 row 21713; 20738<-L036c1 row 20172; 1423<-L253c1 row 1394; 19628<-L174c2 row 20856; 19627<-L174c2 row 20859; 19631<-L174c2 row 20864; 20739<-L075c3 row 23576; 19629<-L174c2 row 20862; 19632<-L161c3 row 23484; 19630<-L174c2 row 20860; 20742<-L253c1 row 1404; 1431<-L253c1 row 1402; 1427<-L004c1 row 2166; 20740<-L006c1 row 8115",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: journeyNote: 'a rebook reminder a fixed 42 days later ... and the review-request email ..., which the per-contact Do Not Contact flag stops (transactional-email.service.ts:506)'. The relative clause can be read as covering the rebook reminder too. Do Not Contact stops the review-request email (and other contact emails), not the rebook reminder or CRM tasks. The cite is to the email path, so the substance is right. Fix: Reword to 'the review-request email ..., which the Do Not Contact flag stops; the rebook reminder it does not stop'.",
+     "Minor in the r1 PASS review: Row 1419 says the Asset Registry 'does not hold the client's machines'. The registry (Business Genome) has an Equipment type with free Name, Identifier and Owner fields (asset-registry-panel.tsx:38, 297-312), so a user can type a client's machine in. It is a register of the business's own assets, not a client-machine record. The missing rating stands on oversight and inspection under LC-D64(1). Fix: Say 'is the business's own asset register, with no field naming a client'.",
+     "Minor in the r1 PASS review: Row 1427 and the Designs/maintenance-plans record say 'not held' for each machine and its interval. Settings > Compliance (a v1 page, nav-config.ts:292) has a register entry with label, serial, site, warranty date and next PM date (workspace-assets-and-state-panel.tsx:228-263) and an archetype pack with 90 and 180 day PM rules. The row names the pack and register as an LC-D57 engine not rated on and says it was not traced, which is honest, and the 'not held' text is true as qualified (no client link, no service history, no booking from the plan), and certified L075c3 row 23568 words it the same way. The partial is not affected. Fix: Optional: say the register holds a machine's serial, site and next PM date but not its history or a client link.",
+     "Minor in the r1 PASS review: Row 20739 'a staff rota is not kept (LC-D64 (1))': per-staff weekly Availability hours are kept in Bookings setup (catalog-capacity-tab.tsx:298-337); there is no dated shift rota. Same wording as certified precedents. Fix: Optional: 'no dated shift rota (weekly availability hours are kept per staff member)'.",
+     "Info in the r1 PASS review: The upload sentence ('no v1 upload is filed against a contact, a booking or a generated document', list given as not complete) holds: the createContactFromOcr client call that would file a contact image is defined (client.ts:2027) but no page calls it. Timing dates read 2026-12-18 against a system date of 2026-12-17; not a content fact."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L284",
+    "file": "LEAN-L284-followups.json",
+    "sourceFile": "followups.json (batch folder L284, r1; the only follow-up file of the batch)",
+    "sha256": "40dce3a1d13b728934493f93288d793d315ce664f39c1c40e5ed6ac6fb838c6c",
+    "driveFileId": "1Ft069yekEfrygn-WnWUksBoW-Dhi0wSw",
+    "receiptSha256": "2cb6b67d808f88f42b6fa1ea3fadaec3993b4b8f822b8734abf5aab37920f7ba",
+    "receiptDriveFileId": "1z2x_fg4lKaE9EJyo5UM1lLIedQHKHi08",
+    "review": {
+     "files": [
+      "REVIEW-17-2141.00-L284-reviewer-sonnet-L284.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 1 amendment; the base draft exists in the file named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L284",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "40dce3a1d13b728934493f93288d793d315ce664f39c1c40e5ed6ac6fb838c6c"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: each gap is a design, analysis, inspection, conversation, direction, research, testing or estimating act with no record of its own (rating rule), or is held by an existing draft named on its row.",
+     "ONE amendment (draft only) of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (lean-L031/followups-r2.json, with its amendments, among them L199 and L280), from LEAN-17-2141.00-L284: the business types 'mechanical engineer' and 'mechanical engineering' reach the Home Trades & Field Service template through the keyword 'mechanic' found by substring inside 'mechanical' (industry-templates.ts:174, 296), and 'mechanical engineering consultancy' ties with Consulting, which wins by list order; replayed by script on 114b7eeaf0.",
+     "Referenced, not amended: L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 and L152 amendments; L026 FU-ATLAS-SOLUTION-QUOTE with its L036 amendment; L004 FU-ATLAS-COMPLAINT-LOG; L005 FU-ATLAS-INTERACTION-LOG; L006 FU-ATLAS-CALL-CYCLE; L011 FU-ATLAS-RECORD-FILING; FU-ATLAS-MAINTENANCE-PLAN and FU-ATLAS-WORK-ORDER; L046 FU-ATLAS-PRODUCTION-ORDER. Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L284. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L284 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A330-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L284, batch 'L284', matching the brief. Reviewer reviewer-sonnet-L284 (claude-sonnet-5-5); recorder recorder-L277-L285 (this session). No session is two of these.",
+  "Counts (from the file, by script): 17-2141.00: 28 rows: 0 covered, 5 partial (20741, 1429, 20738, 1427, 20740), 23 missing.",
+  "Follow-ups: NO new draft row; ONE amendment: FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031 base: 'mechanical' business types reaching the Trades template through the keyword 'mechanic'). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 PASS review: journeyNote: 'a rebook reminder a fixed 42 days later ... and the review-request email ..., which the per-contact Do Not Contact flag stops (transactional-email.service.ts:506)'. The relative clause can be read as covering the rebook reminder too. Do Not Contact stops the review-request email (and other contact emails), not the rebook reminder or CRM tasks. The cite is to the email path, so the substance is right. Fix: Reword to 'the review-request email ..., which the Do Not Contact flag stops; the rebook reminder it does not stop'. | Minor in the r1 PASS review: Row 1419 says the Asset Registry 'does not hold the client's machines'. The registry (Business Genome) has an Equipment type with free Name, Identifier and Owner fields (asset-registry-panel.tsx:38, 297-312), so a user can type a client's machine in. It is a register of the business's own assets, not a client-machine record. The missing rating stands on oversight and inspection under LC-D64(1). Fix: Say 'is the business's own asset register, with no field naming a client'. | Minor in the r1 PASS review: Row 1427 and the Designs/maintenance-plans record say 'not held' for each machine and its interval. Settings > Compliance (a v1 page, nav-config.ts:292) has a register entry with label, serial, site, warranty date and next PM date (workspace-assets-and-state-panel.tsx:228-263) and an archetype pack with 90 and 180 day PM rules. The row names the pack and register as an LC-D57 engine not rated on and says it was not traced, which is honest, and the 'not held' text is true as qualified (no client link, no service history, no booking from the plan), and certified L075c3 row 23568 words it the same way. The partial is not affected. Fix: Optional: say the register holds a machine's serial, site and next PM date but not its history or a client link. | Minor in the r1 PASS review: Row 20739 'a staff rota is not kept (LC-D64 (1))': per-staff weekly Availability hours are kept in Bookings setup (catalog-capacity-tab.tsx:298-337); there is no dated shift rota. Same wording as certified precedents. Fix: Optional: 'no dated shift rota (weekly availability hours are kept per staff member)'. | Info in the r1 PASS review: The upload sentence ('no v1 upload is filed against a contact, a booking or a generated document', list given as not complete) holds: the createContactFromOcr client call that would file a contact image is defined (client.ts:2027) but no page calls it. Timing dates read 2026-12-18 against a system date of 2026-12-17; not a content fact.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L284-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L284/receipts/DRIVE-IDS.json.",
+  "Lean total: 546 before, 547 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 546,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 547
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L277",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2081.00-L277.json",
+  "sha256": "3da93a89f9ed1221e0ef9cf3a58b152449ba3ea34becaa9be6296b691d40d880"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "52d666b64f5f102683715c5d967ff0a7fd8b9e6188336027f914bf93704b35a2"
+ },
+ "result": "HOLD",
+ "checked": "17-2081.00 Environmental Engineers (tier C, LC-D65 tierCAll) only. Hashes of both files matched before reading. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json lists dossier-schema problems, expected for a non-dossier file). O*NET by script against the pinned CSVs: all 29 task statements, types (28 Core, 1 Supplemental), IM values and task_ratings row numbers, 261 rating rows and 54 software rows with their ranges, the 14 Hot Technology and 5 In Demand rows, the 16 element counts, every tool row, the 'above N' ranks, occupation_data.csv:165, relevance.csv:165 and the tierCAll entry. Product: all 112 distinct path:line cites resolved on 114b7eeaf0 and the load-bearing ones read (crm note and contact routes, create-note.dto 10000, Gmail send route and SendGmailMessageDto, compose-modal per-recipient loop and EmailEditor toolbar, document generator controller/service/page status options and approver record, DocumentInstance fields, Booking fields and BookingStatus six values, booking-form staff requirement, Complete button, calendar create dialog fields and Mark done, quotes accept, expense Client picker, Asset Registry types, create form, Upcoming expirations, business-assets event emitter and its only consumer temporal-flow.service.ts:952,1137, Settings > Compliance panels, nav-config doors, v1-modules entries for budgets, presence_pages, projects, procurement, suppliers, marketing, key_inbox, flow_hubs, approval filing levels and decide scope, team presets, policy-engine tiers, ownedEvents emitters and the flow-bridge patterns). Term searches reproduced on a git archive of the pin (3,316 files; 0/0/0/0/0, remediat 13 lines in 8 files, contaminat 1, pollut 4, spill/contingency 1, environmental 16 lines in 12 files with the 11 PESTLE lines in 8 files), the industry-template replay (five phrases), the 29 siblingCheck counts (all reproduce over 8,824 rows of 529 current payloads), the 44 certified precedent statuses cited in the rows (all match current4), productGaps recount (0 covered, 10 partial, 19 missing, eighteen listed context rows plus 1383), ~70 absolute-word sentences sampled and the 15+ checked against code. No law, board, licence or standard is named; ttNote and licensing are UNVERIFIED. Follow-ups: both base drafts exist in the files named (L183 drive file, L186 amendment, L083 r2, L213), all referenced draft ids exist in the latest file of their batch, WORK-LEDGER.json at the pin has 106/361/171 rows and all its stated search counts reproduce, MD-PROC-SUPPLIER-QUOTES-SERVER is at PROGRAMME-PLAN-001.json:17728, and the follow-up corpus counts reproduce except one.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "One stated count does not reproduce as labelled. followups.json checkedAgainst says the follow-up corpus search (every followups*.json in the lean-L* batch folders other than lean-L277, among them lean-L244 to lean-L276, plus drive LEAN-L172 to L242, objects whose id/draftId/amends/fuId starts FU-) finds 'manifests?' in 7 (file, object) matches. Running the author's own fuidx.py method now gives 8: the eighth is lean-L276/followups.json FU-ATLAS-AIR-CARRIER-SCOPE (a passenger-and-fuel manifest in a pilot row). That file was created at 02:46:16Z, inside the author's own search window, so the scan evidently missed it. It is irrelevant to waste papers, so the follow-up verdict is unaffected, but the stated count and the stated range are wrong. All other follow-up counts reproduce (health and safety plan 0, objectives and targets 0, land disposal 0, contingency 3, quality assurance 3, consignment 1; WORK-LEDGER 106/361/171 and its 0/11/0 hits).",
+   "fix": "Change '7' to 8, add the L276 AIR-CARRIER-SCOPE row to the list of passenger manifests (or end the stated range at lean-L275), and rerun the scan over the folders as they stand at the time of the recheck."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment (1) of FU-ATLAS-SITE-REMEDIATION-FILE (site plans and procedures as documents with version, date, approver, linked to the client) overlaps two things it does not cite: the L048 amendment of L036 FU-ATLAS-DELIVERABLE-REVISION (lean-L048/followups-r2.json: a generated document linked to its client, each issued version kept) and the planned item MD-KNOW-SOP-REGISTER-SERVER (PROGRAMME-PLAN-001.json, versioned SOPs with owner and review date), which the certified L236 draft FU-ATLAS-EMERGENCY-PLAN treats as holding versioned procedures. What is new is the link to a site and the site-specific plan types, and point (2) objectives and targets, which no draft holds. The author's search terms (health and safety plan, objectives and targets, contingency, quality assurance) did not look for 'SOP' or 'version'.",
+   "fix": "Name both as built-on and narrow point (1) to the site link and the site plan kinds; point (2) stands as written."
+  },
+  {
+   "severity": "minor",
+   "text": "Partial ratings tested against the RATING RULE and against current certified rows: 1366, 20197, 1373, 1378, 1380, 1368, 1389 and 19626 follow certified precedents of the same act (all statuses match current4) and rest on a page that keeps the written document, expense record, booking assignment or registry entry itself; engineering judgement, design, assessment, advice, inspection, monitoring, planning, directing, training and attending rows are missing. The weakest are 1372 (the certified L185c2 row 15973 'administrative support' is missing; L257 row 15833 'project documentation' is partial), 19625 (a public briefing is presented; the partial rests on a written email to recipients added, as L183c2 row 15843) and 1368 (the registry holds the business's own licences, the client's permits are named only in a free-text Owner). Each is defensible by a cited precedent and counted honestly as partial on the written or record part only.",
+   "fix": "None required; the owner may prefer missing for 1372."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1389 says each bid received is kept as a contact note 'on the client's contact'; the bidder's contact is the natural place (L257 row 15825 says 'each bidder's contact'). Either works in the product.",
+   "fix": "Say 'on the bidder's or the client's contact'."
+  },
+  {
+   "severity": "minor",
+   "text": "The Asset Registry 'Upcoming expirations' list filters on expiry before now plus 30 days with no lower bound (business-assets.service.ts:163-165), so it also lists entries already expired; the rows say 'expiring within 30 days'. 'No reminder is sent' is correct (the expiry event is read only by temporal-flow.service.ts:952, 1137, behind the deferred flow hubs).",
+   "fix": "Say 'expired or expiring within 30 days'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts, ranks and counts; every status truthful against the cited code; hidden modules (Expense budgets, Website pages builder, Projects, Procurement, Suppliers, Campaigns, KEY inbox, flow hubs) counted as context only, none as coverage; the document generator is used only by roles with operations write and settings read; ownedEvents booking. and quote. have real emitters and the flow bridge patterns, and the calendar_event. note is right; approval filing levels (nine types) and decide level are right; approver is recorded (documents.service.ts:491-498, 514-524); the Staff preset and connect none statements are right; upload wording says 'include' and 'not a complete list'; no clinical datum or session naming; no law, board or licence is named; the follow-up amendment bases exist in the latest file of the batches named and every 'Lnnn row n' certified precedent cited matches its status.",
+   "fix": "none"
+  }
+ ]
+}

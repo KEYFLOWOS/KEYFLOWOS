@@ -1,0 +1,163 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A333-r1",
+ "ledgerSequence": "A333",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L277-L285",
+ "timestampUtc": "2026-12-18T03:22:03Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L283",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "15-1251.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "15-1251.00",
+   "title": "Computer Programmers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L283",
+   "authorBatch": "L283",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-15-1251.00-L283.json",
+    "sha256": "58ee12a25154fb0a9efbf3d8b233342ca96ff2b90ede0e5267b1aa5c408d1402",
+    "bytes": 108184,
+    "driveFileId": "1l7mZqRbRn7rOP4oHI6D-agFKF7vJ7dMQ",
+    "receiptFile": "LEAN-15-1251.00-L283-receipt.json",
+    "receiptSha256": "42fa060710970a537e9099538e2565beaa7420f9d320faa0c77e8033e9fa1b63",
+    "receiptDriveFileId": "12YEKKYU31W2ckLTk2mvhit1Y5ON3ggDI"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L283",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-15-1251.00-L283-reviewer-sonnet-L283.json",
+    "sha256": "07bf3bcf8e2ac849d869fd4827c591612f95780256ffa0145fd9b15d6e084620",
+    "branchPath": "reviews/LEAN/REVIEW-15-1251.00-L283-reviewer-sonnet-L283.json",
+    "driveFileId": "1JMa0kzOGRENvZqpTB6vuR67Vhy_fTiXD",
+    "receiptSha256": "c99119944818ad5a43aa2ad8d3fd3890b54e1fd4fb17a544de96d4a644e6f0e1",
+    "receiptDriveFileId": "1t3p1ZPlkpJynIgE3PFp5P_F-9li71xCp",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.9, research/RP-DOSSIER-PURPOSE/relevance.csv:123 (row of 15-1251.00: score 33.9, tier C, firm prior 10, customer 7.9, product 16, module families finance_books and team_scheduling); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:253, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 17 (task_statements.csv:2450-2466), counted from the CSV by script: 13 Core and 4 Supplemental. Gaps (recomputed by script from productGaps): 17 rows: 0 covered, 3 partial (1269, 1274, 1279), 14 missing. Reviewed in full by reviewer-sonnet-L283 and passed with two notes and no minor or blocking finding (17 tasks, types, IM values and ranks, 293 software rows in 53 categories with 103 Hot Technology and 19 In Demand, 63 distinct cites resolved on 114b7eeaf0 and the load-bearing ones read). The three partial rows rest on a record a reachable v1 page keeps: the written documentation of program development (1269; inserting comments in code is missing), user instructions and manuals (1274, as L240c1 row 21713) and who does which job and when (1279; reviewing the work is missing), following the certified dossiers named on each row; programming, testing, designing, investigating, conferring, teaching and research rows are missing. Rated for a programmer in a small Trinidad and Tobago software shop or working freelance, writing programs for client businesses outside KEYFLOW, by author judgement (scopeStatement; UNVERIFIED); no registration, licence, contract, intellectual property or data protection law or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L283 and batch 'L283', matching the brief. Not a supersession: 15-1251.00 was never lean-certified before.",
+    "counts": {
+     "rows": 17,
+     "covered": 0,
+     "partial": 3,
+     "missing": 14,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "1269",
+       "1274",
+       "1279"
+      ],
+      "missing": [
+       "1273",
+       "1267",
+       "1272",
+       "1270",
+       "1271",
+       "1268",
+       "1276",
+       "1278",
+       "1277",
+       "1275",
+       "1281",
+       "21049",
+       "21050",
+       "1280"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L283; the contact, note, task, quote, invoice, calendar, Gmail, document-generator, booking and approvals fragments were taken in the words of the certified L234r2 (15-1252.00), L240c1 (15-1255.00) and L261r2 (15-1254.00) dossiers and the L280 dossier (written on the same pin), and each cite was resolved again on this batch's own archive of the pin 114b7eeaf0 (several line numbers moved from the older pins, among them the contact create route, now crm.controller.ts:599-606, the note route, now :1041-1045, and the Free and Flow staff caps, now apps/server/src/modules/subscriptions/plans.ts:343 and :397); precedent statuses and ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, q.py, stat.py); the ratings, the software-shop frame and the term searches are this batch's | notes.precedentMethod: Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv (LC-D63/LC-D64 corrections included); each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py); row statuses read by script (q.py, stat.py). Same minor group 15-1xxx certified: 15-1211.00 (L182c1), 15-1211.01 (L228r2), 15-1212.00 (L211c1), 15-1221.00 (L224r2), 15-1232.00 (L196c2), 15-1242.00 (L202c1), 15-1244.00 (L216c1), 15-1252.00 (L234r2), 15-1253.00 (L230r5), 15-1254.00 (L261r2), 15-1255.00 (L240c1), 15-1299.08 (L205c1) and 15-1299.09 (L058c3); closely related: 11-3021.00 (L057c2). A script match of this occupation's 17 task statements against the statement of each row of the 524 current certified payloads (case-insensitive, whole text) finds no identical statement, so each row follows the nearest certified statements named on it. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 1273<-L261r2 row 14707; 1267<-L230r5 row 21680; 1272<-L234r2 row 21670; 1270<-L205c1 row 14692; 1271<-L234r2 row 21664; 1268<-L261r2 row 14710; 1276<-L182c1 row 3476; 1269<-L234r2 row 21669; 1278<-L182c1 row 3464; 1277<-L182c1 row 3474; 1274<-L240c1 row 21713; 1275<-L205c1 row 14675; 1279<-L057c2 row 969; 1281<-L125c2 row 17101; 21049<-L261r2 row 14694; 21050<-L234r2 row 21679; 1280<-L205c1 row 14670",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Note in the r1 PASS review: The L048 amendment of DELIVERABLE-REVISION still says Approved should name the approving member; at the pin the approver and time are recorded (documents.service.ts:491-498, 514-524). The dossier states the code truthfully and only references the draft, so this is not a defect here.",
+     "Note in the r1 PASS review: The generate and send-email routes carry only AuthGuard and BusinessGuard; the operations write check comes from the class-level @HiddenModuleWrites('legal','operations') at documents.controller.ts:21, which the dossier names correctly."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L283",
+    "file": "LEAN-L283-followups.json",
+    "sourceFile": "followups.json (batch folder L283, r1; the only follow-up file of the batch)",
+    "sha256": "84cec985bd966899c6be69c65e90199ad5f9efc470de6bbc00944010d04de119",
+    "driveFileId": "11T25rsrVEd_FAYF1wq3YIXRIiwmgzQ1t",
+    "receiptSha256": "ffc47fd9a0931fe751f18146016f618fe66c110757ae12430a394f72b8b1e4ed",
+    "receiptDriveFileId": "14OSdyuiXRz_BxhjBWUhoVt-PPeIzlRzJ",
+    "review": {
+     "files": [
+      "REVIEW-15-1251.00-L283-reviewer-sonnet-L283.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 0 amendments; the drafts named on rows exist in the files named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L283",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "84cec985bd966899c6be69c65e90199ad5f9efc470de6bbc00944010d04de119"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: each gap is a programming, testing, designing, investigating, conferring, teaching or research act with no record of its own (rating rule), or is held by an existing draft named on its row.",
+     "NO amendment (amendsDrafts []): the onboarding replay sends programmer business types to Consulting, already recorded by the L261 replay. Referenced as they stand: L230 FU-ATLAS-SOFTWARE-DEFECT-LOG with its L234 amendment; L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment; the L202 amendment of FU-ATLAS-MAINTENANCE-PLAN; L012 FU-ATLAS-WORK-ASSIGNMENT; L013 FU-ATLAS-MEETING-SCHEDULE; L057 FU-ATLAS-IT-SUPPORT-REQUEST; L004 FU-ATLAS-STAFF-FILE.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L283. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L283 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A330-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L283, batch 'L283', matching the brief. Reviewer reviewer-sonnet-L283 (claude-sonnet-5-5); recorder recorder-L277-L285 (this session). No session is two of these.",
+  "Counts (from the file, by script): 15-1251.00: 17 rows: 0 covered, 3 partial (1269, 1274, 1279), 14 missing.",
+  "Follow-ups: NO new draft row and NO amendment (SOFTWARE-DEFECT-LOG, DELIVERABLE-REVISION, MAINTENANCE-PLAN and the other named drafts referenced as they stand). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Note in the r1 PASS review: The L048 amendment of DELIVERABLE-REVISION still says Approved should name the approving member; at the pin the approver and time are recorded (documents.service.ts:491-498, 514-524). The dossier states the code truthfully and only references the draft, so this is not a defect here. | Note in the r1 PASS review: The generate and send-email routes carry only AuthGuard and BusinessGuard; the operations write check comes from the class-level @HiddenModuleWrites('legal','operations') at documents.controller.ts:21, which the dossier names correctly.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L283-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L283/receipts/DRIVE-IDS.json.",
+  "Lean total: 545 before, 546 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 545,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 546
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

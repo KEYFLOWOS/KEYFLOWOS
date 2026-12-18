@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L282",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-2011.00-L282.json",
+  "sha256": "efe156368500641a4504e7a8189c466b8b63b2c9dc62c7803fba0e177e7ce1d0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0f65a0d8aa7af30c125aff0a6a5a4d11f803ade9f7098f8c2b0888e1935386b8"
+ },
+ "result": "PASS",
+ "checked": "Airline Pilots, Copilots, and Flight Engineers (53-2011.00, tier C, LC-D65 lane). Hashes of both files match the brief; lean_check prints LEAN_OK and lane_check prints LANE_OK. O*NET by script against the pinned CSVs: all 24 tasks (18 Core, 6 Supplemental) text, type, IM value and task_statements/task_ratings row numbers; every 'above N' rank; 25 software rows (31280-31304), Hot Technology 7, In Demand 1; occupation_data row 948 and relevance row 948; lane allocation row 252. Product: every distinct path:line cite (101) resolves on 114b7eeaf0 (origin/main unchanged), and I read the load-bearing ones (booking-form.tsx:245, bookings.controller 139-140/170-179/204-207, bookings.service 1366-1381, create-event-dialog 165-174, event-drawer 302-306, calendar.controller 448-450, crm.controller 1042-1045 and the 10,000-char note limit, documents.controller/documents-tab/profile page, documents.service 233-243 and 491-524, document page status options, DocumentInstance schema, approval-request.service 15-25 and 105-122, approval.controller 134-135, approvals page form fields and type options, workspace-assets panel fields, policy-engine 178-183 and 216-221, Staff preset team/page.tsx 113-126, nav-config 279/292/339, v1-modules 511-530/657-674/805-814 and the unrelated hidden 'assets' library, event emitters and bridge patterns incl. the /^calendar\\./ gap, chart-of-accounts-seeder 111/117, trinidad-compliance-rules 60-67, industry-templates keyword replay for the 11 stated phrases). Statuses: recounted 24 rows = 0 covered, 3 partial (10578, 10581, 10586), 21 missing. Each partial tested against the rating rule and certified precedents (L189c2 10625/10627, L220c2 23819/23824, L214c1 10637, L238c1 12760, L061c4 11145, L111c3 11436, L025c2 1096) read from /home/user/work/current4 and lean-L267 by script; all 20 labelled precedent statuses match; the differing siblings of the three partial rows (L222c1 15255, L013c1 20283, L195c3 20275, L186c3 8568, L017c1 23146, L153c2 22413, L227r2 3361, L230r5 14645, L267 21111) are each reasoned in siblingCheck. No partial rests on an unruled owner question, on a hidden module, or on the open airline scope (scopeStatement says so and the ratings do not change if charter framing is dropped). Missing rows (flying, inspecting, spoken, conferring, judging, planning, directing, instructing, evaluating) follow LC-D55c/LC-D64. Counts reproduced by script: term searches over 3,316 .ts/.tsx/.prisma files (0, 0, 0, 0, 0, 1, 3 in 2 files, 441 in 122, 7 in 6, 8 in 2, 6 in 4, 7 in 7, 184 in 94) and the 'weather' and 'dispatch release' searches (0 each); WORK-LEDGER 106/361/171 rows and the five 0-row searches; sibling counts per row (22 of 24 rows reproduce on the author's corpus; 4 differ by one only on a corpus that includes the later A321/A322 ledgers and reproduce exactly without them); state 310 ledgers at e41ba0f. 115 absolute-word sentences sampled by script across the dossier, the 25 most load-bearing checked against code (e.g. Staff preset levels, in-app form requires a staff member, 'never both' resource in the clash check, document generator at operations write with settings read door, approval records who and when, approval form has no item/amount/supplier field, connect none for every role, no template keyword match, no calendar_event bridge match, Compliance register not the hidden Assets library). roleAccess: the generator users (owner, chief pilot) hold operations write and settings read; pilot on Staff preset (operations read) is not given the generator or Time Off filing; approvals null limits honest; ownedEvents booking. and quote. both have real emitters. No named law, board, licence or 'regulated' health claim; ttNote and licensing UNVERIFIED with no regulator named; no clinical datum proposed (OQ-ALB-01 at WORK-LEDGER:9269). Follow-ups: file holds 0 rows and 0 amendments, which matches the counts stated; every draft named as holding a gap exists in the file named (L072 FU-ATLAS-AIR-CARRIER-SCOPE point 1 and 2; L276 amendment points 2 and 3; L220 trip record; L229 weight and balance; L092 engine-hours amendment; L023 supplier bill; L003 incident and routine checklist; L031 substring; L033, L068, L004, L029 drafts).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 10586's partial on the flight evaluation report uses the document generator, whose fixed list (document-taxonomy.ts) has no flight-test or evaluation report type; the report would use a general type (for example SOP or Risk Assessment) with a free title and context. The rating still follows L238c1 row 12760 and is acceptable.",
+   "fix": "Optionally say the generator has no flight-test report type."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 10578, 10586 and the followUp texts refer to points (2) and (3) of the L276 commercial pilots amendment, which is a draft not yet certified (lean-L276/followups.json). The points exist there and the dossier says so, but the reference dangles if L276 is held.",
+   "fix": "Re-read the reference if the L276 follow-up file changes."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10581 lists the approval form as 'a title, a free-text Description and the approvers'; the form also has a Type select and the approvers box takes user ids (approvals/page.tsx:385-430). The conclusion (no item, amount or supplier field) is true.",
+   "fix": "Add 'a type' to the field list or say 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 10578 and 10581 say 'what aviation law governs' stays outside KEYFLOW without naming a law; this is the L072 draft's wording and the dossier marks which records Trinidad and Tobago requires UNVERIFIED, so no unsourced legal claim is made.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "none (0 rows, count correct)",
+  "amendments": "none (0, count correct)",
+  "baseDrafts": "all referenced base drafts exist in the files named",
+  "duplicates": "no row to duplicate; the airline scope question and flight record are already held by L072 point 1 and L276 points 2-3"
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A331-r1",
+ "ledgerSequence": "A331",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L277-L285",
+ "timestampUtc": "2026-12-18T03:22:03Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L277",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "17-2081.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "17-2081.00",
+   "title": "Environmental Engineers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L277",
+   "authorBatch": "L277",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-17-2081.00-L277.json",
+    "sha256": "3da93a89f9ed1221e0ef9cf3a58b152449ba3ea34becaa9be6296b691d40d880",
+    "bytes": 157708,
+    "driveFileId": "1WVyA6p8urj9IeBpEL5w8CYub2CwhCrXo",
+    "receiptFile": "LEAN-17-2081.00-L277-receipt.json",
+    "receiptSha256": "9071d38c4095eeb1b3c1ffc0e5737bf5189b5ff1393977ed95ac93e93b18c021",
+    "receiptDriveFileId": "1AxKnp94YI7wG5mcOPXKQMwwcUVUjh8ui"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L277",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-17-2081.00-L277r2-reviewer-sonnet-L277.json",
+    "sha256": "3a1d230128d4d592d80c04b23fb54ed8436928403d30fe9e4e4d6e6c033f4662",
+    "branchPath": "reviews/LEAN/REVIEW-17-2081.00-L277r2-reviewer-sonnet-L277.json",
+    "driveFileId": "1sujAzV9RHAX05UB9HaR4YzzO7jyGBO0L",
+    "receiptSha256": "267f67d5cf35a9b40bfde37c98804472d5cd0ad656e6dac58f67e4b55e37d47f",
+    "receiptDriveFileId": "10b6qEF1K7pJOKamRJh8Gt8V_SAZ1Gvmk",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only dossier revision; unchanged, sha256 3da93a89f9ed1221e0ef9cf3a58b152449ba3ea34becaa9be6296b691d40d880) on the r2 delta PASS review, which names this same dossier sha256 with followups-r2.json. Tier C (relevance 34.3, research/RP-DOSSIER-PURPOSE/relevance.csv:165 (row of 17-2081.00: score 34.3, tier C, firm prior 5, customer 21.3, product 8, module family inventory_procurement, from the work activity 4.A.4.c.3.e.3); LC-D65 tier C (scope/CL-LANE-ALLOCATION-20261218-r2.json:247, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. The r1 review (reviewer-sonnet-L277) held the batch. Why HOLD: not the dossier but a stated count in followups.json: its checkedAgainst said the follow-up corpus search for 'manifests?' finds 7 (file, object) matches; the author's own fuidx.py method gives 8, the eighth the L276 amendment of FU-ATLAS-AIR-CARRIER-SCOPE (lean-L276/followups.json, written inside the author's search window); irrelevant to waste papers, so the follow-up verdict was unaffected, but the stated count and range were wrong; the review found every O*NET fact, status, cite and the other counts right. What changed: followups-r2.json (revision of L277, r 2) restates the count as 8 naming the L276 row and the searched range (lean-L278 to lean-L285 as present at the rerun), narrows amendment (1) of FU-ATLAS-SITE-REMEDIATION-FILE by naming the L048 amendment of L036 FU-ATLAS-DELIVERABLE-REVISION and the plan item MD-KNOW-SOP-REGISTER-SERVER (an r1 minor), and adds both to notes.referencedNotRepeated; the dossier is unchanged. The same reviewer rechecked followups-r2.json as a delta (only checkedAgainst, amendsDrafts, notes and revision changed; dossier sha unchanged; the 'manifests?' rerun gives the same 8) and passed it. Selection rule: every task of the occupation, all 29 (task_statements.csv:3294-3322), counted from the CSV by script: 28 Core and 1 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 29 rows: 0 covered, 10 partial (1373, 1366, 20197, 19625, 1378, 1380, 1368, 1389, 1372, 19626), 19 missing. The ten partial rows rest on a written document, expense record, booking assignment or registry entry a reachable v1 page keeps (reports, quality assurance documents, briefings and articles written, spending records, assigning work by booking under LC-D64 (1), plans, permits or procedures kept, bids requested in writing), each following a named certified precedent; the r1 review calls 1372, 19625 and 1368 the weakest, each defensible, and leaves 'missing for 1372' to the owner. Rated for a small private Trinidad and Tobago environmental engineering consultancy by author judgement (scopeStatement; UNVERIFIED); O*NET's United States agencies, manifests and land disposal notifications are not taken as Trinidad and Tobago facts; no law, permit, board or licence is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload and both follow-up files declare authorSession author-L277 and batch 'L277', matching the brief. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 17-2081.00 was never lean-certified before.",
+    "counts": {
+     "rows": 29,
+     "covered": 0,
+     "partial": 10,
+     "missing": 19,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "1373",
+       "1366",
+       "20197",
+       "19625",
+       "1378",
+       "1380",
+       "1368",
+       "1389",
+       "1372",
+       "19626"
+      ],
+      "missing": [
+       "15210",
+       "1377",
+       "20195",
+       "1374",
+       "1370",
+       "1379",
+       "1369",
+       "1375",
+       "19624",
+       "1371",
+       "1376",
+       "1381",
+       "1390",
+       "1385",
+       "20196",
+       "1387",
+       "1383",
+       "23987",
+       "1388"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L277, the batch's one occupation; product fragments (contacts, quotes, invoices and payments, bookings, contact notes, calendar events, the Gmail composer, the document generator, expenses and the approval levels) were taken in the words of the L264 builder, written on this same pin 114b7eeaf0, and of the L263 and earlier builders, written on d37089a71f, each cite resolved again on this batch's own archive of the pin; the Asset Registry, document-type, budget, website and campaign fragments were read for this batch; the rows follow the certified L183c2 (brownfield redevelopment specialists and site managers, 11-9199.11), L186c1 (environmental compliance inspectors, 13-1041.01), L185c2 (sustainability specialists, 13-1199.05) and L174c2 (energy engineers, 17-2199.03) dossiers, read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendments are this batch's | notes.precedentsUsed: Certified dossiers in the O*NET minor group 17-2 (engineers), found by script over the current certified payloads: L253c1 (industrial engineers, 17-2112.00) and L174c2 (energy engineers, 17-2199.03); in the wider 17- group L112c4 (architects, 17-1011.00) and L170c2 (civil engineering technologists and technicians, 17-3022.00). Closely related: L183c2 (brownfield redevelopment specialists and site managers, 11-9199.11), L186c1 (environmental compliance inspectors, 13-1041.01), L185c2 (sustainability specialists, 13-1199.05), L248c2 (hydrologists, 19-2043.00), L213c1 (hazardous materials removal workers, 47-4041.00) and L264 (range managers, 19-1031.02). Their rows were read before rating, and the reverse error (a row rated missing that a reachable page does in part) was checked against each: L183c2 rates partial its reports and presentations on status or progress, its records of decisions and its permit applications, which rows 1366, 19625 and 1368 follow, and rates its design, assessment, coordination of site work, waste disposal and training rows missing, which rows 15210, 1377, 19624, 1383 and 1385 follow; L186c1 rates its inspection records and written reports partial and its informing, inspecting and analysing rows missing, which rows 1366, 1376, 1371 and 1390 follow; L185c2 rates its plans, reports and outreach media partial and its indicator monitoring and technical support missing, which rows 1370 and 1369 follow; L174c2 rates partial its project reports and its management of conservation projects (rows 20861 and 18151), and L253c1 its production-problem records and its production reports and lists (rows 1403 and 1408); L248c2 rates partial its water studies, its reports and its staff coordination, as row 1380 rates assigning work by booking under LC-D64 (1). | first certified precedent named on each row (row<-precedent, read by script from productGaps): 15210<-L183c2 row 15852; 1377<-L184c1 row 19865; 20195<-L205c1 row 14670; 1374<-L206c1 row 2877; 1373<-L057c2 row 980; 1370<-L185c2 row 15980; 1366<-L183c2 row 15843; 20197<-L191c2 row 15891; 1379<-L183c2 row 21612; 1369<-L257 row 15832; 19625<-L183c2 row 15843; 1378<-L033c1 row 23279; 1380<-L057c2 row 969; 1375<-L227r2 row 3353; 1368<-L241c1 row 15438; 19624<-L213c1 row 11594; 1371<-L186c1 row 10836; 1389<-L112c4 row 139; 1376<-L186c1 row 10837; 1381<-L227r2 row 3371; 1372<-L257 row 15833; 1390<-L186c1 row 10844; 1385<-L189c1 row 19558; 20196<-L253c1 row 1402; 1387<-L264 row 7504; 1383<-L109c2 row 17687; 23987<-L129c2 row 12987; 19626<-L132c1 row 24025; 1388<-L213c1 row 19873",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 HOLD review, fixed in followups-r2.json: Amendment (1) of FU-ATLAS-SITE-REMEDIATION-FILE (site plans and procedures as documents with version, date, approver, linked to the client) overlaps two things it does not cite: the L048 amendment of L036 FU-ATLAS-DELIVERABLE-REVISION (lean-L048/followups-r2.json: a generated document linked to its client, each issued version kept) and the planned item MD-KNOW-SOP-REGISTER-SERVER (PROGRAMME-PLAN-001.json, versioned SOPs with owner and review date), which the certified L236 draft FU-ATLAS-EMERGENCY-PLAN treats as holding versioned procedures. What is new is the link to a site and the site-specific plan types, and point (2) objectives and targets, which no draft holds. The author's search terms (health and safety plan, objectives and targets, contingency, quality assurance) did not look for 'SOP' or 'version'. Fix: Name both as built-on and narrow point (1) to the site link and the site plan kinds; point (2) stands as written.",
+     "Minor in the r1 HOLD review, left as backlog (the dossier is unchanged): Partial ratings tested against the RATING RULE and against current certified rows: 1366, 20197, 1373, 1378, 1380, 1368, 1389 and 19626 follow certified precedents of the same act (all statuses match current4) and rest on a page that keeps the written document, expense record, booking assignment or registry entry itself; engineering judgement, design, assessment, advice, inspection, monitoring, planning, directing, training and attending rows are missing. The weakest are 1372 (the certified L185c2 row 15973 'administrative support' is missing; L257 row 15833 'project documentation' is partial), 19625 (a public briefing is presented; the partial rests on a written email to recipients added, as L183c2 row 15843) and 1368 (the registry holds the business's own licences, the client's permits are named only in a free-text Owner). Each is defensible by a cited precedent and counted honestly as partial on the written or record part only. Fix: None required; the owner may prefer missing for 1372.",
+     "Minor in the r1 HOLD review, left as backlog (the dossier is unchanged): Row 1389 says each bid received is kept as a contact note 'on the client's contact'; the bidder's contact is the natural place (L257 row 15825 says 'each bidder's contact'). Either works in the product. Fix: Say 'on the bidder's or the client's contact'.",
+     "Minor in the r1 HOLD review, left as backlog (the dossier is unchanged): The Asset Registry 'Upcoming expirations' list filters on expiry before now plus 30 days with no lower bound (business-assets.service.ts:163-165), so it also lists entries already expired; the rows say 'expiring within 30 days'. 'No reminder is sent' is correct (the expiry event is read only by temporal-flow.service.ts:952, 1137, behind the deferred flow hubs). Fix: Say 'expired or expiring within 30 days'.",
+     "The r2 delta PASS review has no finding beyond a note: The r1 hold is repaired and the cited minor on amendment (1) is addressed. Remaining r1 minors (rows 1389, Upcoming expirations wording, weakest partials) are unchanged and not holds."
+    ],
+    "holdReview": {
+     "file": "REVIEW-17-2081.00-L277-reviewer-sonnet-L277.json",
+     "result": "HOLD",
+     "sha256": "f55bcc2dc0389829958be9492494d86b81cde0baba8aa7d77ff6ae20cad3129e",
+     "payloadSha256": "3da93a89f9ed1221e0ef9cf3a58b152449ba3ea34becaa9be6296b691d40d880",
+     "followupsPayloadSha256": "52d666b64f5f102683715c5d967ff0a7fd8b9e6188336027f914bf93704b35a2",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L277",
+     "branchPath": "reviews/LEAN/REVIEW-17-2081.00-L277-reviewer-sonnet-L277.json",
+     "driveFileId": "1fczLR3_DZZD86AQiHbenKcmQUfpCcsKS",
+     "receiptSha256": "afb5af19c3cd176f7231f28cea4ad10438e502a07bfd3dc036aed0cda6f9f93d",
+     "receiptDriveFileId": "1Fq1WDbdSGjYjya9ignBmqDmeSSAb5VA2"
+    },
+    "fixReview": {
+     "file": "REVIEW-17-2081.00-L277r2-reviewer-sonnet-L277.json",
+     "result": "PASS",
+     "sha256": "3a1d230128d4d592d80c04b23fb54ed8436928403d30fe9e4e4d6e6c033f4662",
+     "payloadSha256": "3da93a89f9ed1221e0ef9cf3a58b152449ba3ea34becaa9be6296b691d40d880",
+     "followupsPayloadSha256": "5db6f2a59ef6189d9489b82fd3aa52e6e0abb5472a961ce4d37504818eeac2dd",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L277"
+    }
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L277",
+    "file": "LEAN-L277-followups-r2.json",
+    "sourceFile": "followups-r2.json (batch folder L277; the r2 revision of followups.json, which was uploaded as LEAN-L277-followups.json with its receipt (Drive 1ZLytVWShC3qz0OoYm8RUg-eTCnzWsiZo, receipt 1-bMrVF4Bk5GxaOPve1WsrFPZcpseyY_i, receipt sha256 4975fb91a8422db1bae3830b63f125b9b2cb34ca860ba3cd562b119d8d5dd472), sha256 52d666b64f5f102683715c5d967ff0a7fd8b9e6188336027f914bf93704b35a2, and held in the r1 review for its 'manifests?' count; followups-r2.json supersedes it and is the file of record)",
+    "sha256": "5db6f2a59ef6189d9489b82fd3aa52e6e0abb5472a961ce4d37504818eeac2dd",
+    "driveFileId": "1kXLkq0r4rEaoJ_CUm4GNlDMArR-BpZnc",
+    "receiptSha256": "ae93c0373f2e43a26a43f47f51fa3fd922578cb732e2b1aa8269671e090f936a",
+    "receiptDriveFileId": "1T2TMY7lm_kOeCWQuVABjAZhATrUjhoLx",
+    "review": {
+     "files": [
+      "REVIEW-17-2081.00-L277-reviewer-sonnet-L277.json",
+      "REVIEW-17-2081.00-L277r2-reviewer-sonnet-L277.json"
+     ],
+     "result": "PASS",
+     "note": "the r1 dossier review checked followups.json and held only on its 'manifests?' count (7 stated, 8 found) with a minor on amendment (1); the r2 delta PASS review names followups-r2.json with this sha256 as followupsPayload and passes it: count now 8 naming the L276 AIR-CARRIER-SCOPE row, the SITE-REMEDIATION-FILE amendment now cites MD-KNOW-SOP-REGISTER-SERVER and the L048 amendment of L036 FU-ATLAS-DELIVERABLE-REVISION, the waste-load amendment unchanged; 0 new rows, 2 amendments",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L277",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "5db6f2a59ef6189d9489b82fd3aa52e6e0abb5472a961ce4d37504818eeac2dd"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is design, assessment, advisory, monitoring, planning, supervisory, teaching, attending or physical work with no record of its own (rating rule), or is held by a draft or plan item named on its row.",
+     "TWO amendments (draft only), for LEAN-17-2081.00-L277: (1) L183 FU-ATLAS-SITE-REMEDIATION-FILE (drive/LEAN-L183-followups.json, with its L186 amendment): per site, the site's plans and procedures (site health and safety plan, spill contingency plan, waste loading or transport methods, quality assurance and sampling procedures) as versioned documents of the site with date and approver, built on the L048 amendment of L036 FU-ATLAS-DELIVERABLE-REVISION and MD-KNOW-SOP-REGISTER-SERVER, and (2) objectives and targets per site or project with progress per period; (2) L083 FU-ATLAS-WASTE-LOAD-DISPOSAL (lean-L083/followups-r2.json, with its L183 and L213 amendments): the consignment paper, handovers and notice prepared by the business per client waste load; which paper T&T requires is UNVERIFIED.",
+     "followups-r2.json (authorSession author-L277, batch 'L277', revision {of L277, r 2}) changes only checkedAgainst ('manifests?' 7 -> 8, naming the L276 amendment of FU-ATLAS-AIR-CARRIER-SCOPE; searched range restated), amendsDrafts[0] point (1) (names the L048 amendment and MD-KNOW-SOP-REGISTER-SERVER, PROGRAMME-PLAN-001.json:17972) and notes.referencedNotRepeated; the dossier is unchanged. Referenced, not amended: L006 FU-ATLAS-ORDER-DELIVERY with its L214 amendment, L185 FU-ATLAS-SUSTAINABILITY-INDICATORS, L112 FU-ATLAS-CONTRACT-ADMINISTRATION point (1), L011 FU-ATLAS-RECORD-FILING, L033 FU-ATLAS-PUBLIC-BODY-SCOPE, L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING with its L213 amendment, MD-PROC-SUPPLIER-QUOTES-SERVER. Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L277: NO new row and TWO amendments (L183 FU-ATLAS-SITE-REMEDIATION-FILE; L083 FU-ATLAS-WASTE-LOAD-DISPOSAL). Both followups.json (r1) and followups-r2.json were uploaded with receipts; followups-r2.json is the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L277 (one new occupation under LC-D65), certified from its r1 dossier (unchanged) on the r2 delta PASS review after an r1 HOLD on the follow-up file, in the shape of CL-LEAN-20261217-A271-r1.json (followups-r2 superseding on its PASS delta review) and CL-LEAN-20261218-A324-r1.json (the r1 HOLD review kept as notes.holdReview); relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload, followups.json and followups-r2.json author-L277, batch 'L277' on all three (recorded as found). Reviewer reviewer-sonnet-L277 (claude-sonnet-5-5); recorder recorder-L277-L285 (this session). No session is two of these.",
+  "Counts (from the file, by script): 17-2081.00: 29 rows: 0 covered, 10 partial (1373, 1366, 20197, 19625, 1378, 1380, 1368, 1389, 1372, 19626), 19 missing.",
+  "Follow-ups: NO new draft row; TWO amendments: FU-ATLAS-SITE-REMEDIATION-FILE (L183 base: the site's plans and procedures as versioned site documents, and objectives and targets with progress) and FU-ATLAS-WASTE-LOAD-DISPOSAL (L083 base: the consignment paper, handovers and notice per client waste load). followups-r2.json supersedes followups.json (count 7 -> 8 and the narrowed point (1)). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, fixed in followups-r2.json: Amendment (1) of FU-ATLAS-SITE-REMEDIATION-FILE (site plans and procedures as documents with version, date, approver, linked to the client) overlaps two things it does not cite: the L048 amendment of L036 FU-ATLAS-DELIVERABLE-REVISION (lean-L048/followups-r2.json: a generated document linked to its client, each issued version kept) and the planned item MD-KNOW-SOP-REGISTER-SERVER (PROGRAMME-PLAN-001.json, versioned SOPs with owner and review date), which the certified L236 draft FU-ATLAS-EMERGENCY-PLAN treats as holding versioned procedures. What is new is the link to a site and the site-specific plan types, and point (2) objectives and targets, which no draft holds. The author's search terms (health and safety plan, objectives and targets, contingency, quality assurance) did not look for 'SOP' or 'version'. Fix: Name both as built-on and narrow point (1) to the site link and the site plan kinds; point (2) stands as written. | Minor in the r1 HOLD review, left as backlog (the dossier is unchanged): Partial ratings tested against the RATING RULE and against current certified rows: 1366, 20197, 1373, 1378, 1380, 1368, 1389 and 19626 follow certified precedents of the same act (all statuses match current4) and rest on a page that keeps the written document, expense record, booking assignment or registry entry itself; engineering judgement, design, assessment, advice, inspection, monitoring, planning, directing, training and attending rows are missing. The weakest are 1372 (the certified L185c2 row 15973 'administrative support' is missing; L257 row 15833 'project documentation' is partial), 19625 (a public briefing is presented; the partial rests on a written email to recipients added, as L183c2 row 15843) and 1368 (the registry holds the business's own licences, the client's permits are named only in a free-text Owner). Each is defensible by a cited precedent and counted honestly as partial on the written or record part only. Fix: None required; the owner may prefer missing for 1372. | Minor in the r1 HOLD review, left as backlog (the dossier is unchanged): Row 1389 says each bid received is kept as a contact note 'on the client's contact'; the bidder's contact is the natural place (L257 row 15825 says 'each bidder's contact'). Either works in the product. Fix: Say 'on the bidder's or the client's contact'. | Minor in the r1 HOLD review, left as backlog (the dossier is unchanged): The Asset Registry 'Upcoming expirations' list filters on expiry before now plus 30 days with no lower bound (business-assets.service.ts:163-165), so it also lists entries already expired; the rows say 'expiring within 30 days'. 'No reminder is sent' is correct (the expiry event is read only by temporal-flow.service.ts:952, 1137, behind the deferred flow hubs). Fix: Say 'expired or expiring within 30 days'. | The r2 delta PASS review has no finding beyond a note: The r1 hold is repaired and the cited minor on amendment (1) is addressed. Remaining r1 minors (rows 1389, Upcoming expirations wording, weakest partials) are unchanged and not holds.",
+  "Inputs verified: every file was hashed in full before upload (the payload, followups.json, followups-r2.json and both reviews), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L277-followups.json and followups-r2.json as LEAN-L277-followups-r2.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L277/receipts/DRIVE-IDS.json.",
+  "Lean total: 543 before, 544 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 543,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 544
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

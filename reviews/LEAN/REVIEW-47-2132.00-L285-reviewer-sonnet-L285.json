@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L285",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2132.00-L285.json",
+  "sha256": "198f6310d90b2c361fcc0f134d29b0cb9a3f5ef583b31b8c3ae2671835ad9905"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ec8af8cf6c0528b04f35c1217839e409c40bb43f6dcc217714acf87899537cdd"
+ },
+ "result": "PASS",
+ "checked": "Both hashes verified before reading. lean_check (pinned O*NET 31 CSVs) printed LEAN_OK and lane_check printed LANE_OK on 47-2132.00 Insulation Workers, Mechanical. O*NET: all 9 task statements (task_statements.csv:14028-14036), types (9 Core), IM values, ratings rows (122996-123076, 81 rows), the 'above N' ranks, software rows 28870-28874 (all Hot Technology N, In Demand N) and the description (occupation_data.csv:732) reproduced by script; relevance.csv:732 tier C 33.9 and the tierCAll listing confirmed. Product at 114b7eeaf0 (git archive of apps and packages, no checkout): read every cited path:line for the booking, quote, stock, expense, approval, nav, team-preset, plan, policy-engine, autonomy, KEY AI, governance panel, compliance workbench, emitter and flow-bridge cites; term search re-run by script over 3,316 .ts/.tsx/.prisma files excluding spec/test/e2e: insulat 0, lagging 0, jacket 0, mastic/sealant/caulk 0, heat exchanger 0, duct 1 (custom-order-validator.ts:89), sheet metal 1 (:96), fiberglass/fibreglass/styrofoam/cork 3 lines in 1 file (memory-eval-suite.ts:432-433, 825): all as labelled. Industry-template replay re-run (mechanical insulation contractor -> trades; the other four phrases -> consulting). Ratings: 9 missing, 0 partial, 0 covered recounted from productGaps; every row is a physical, reading, selecting or internal-quantity act, consistent with the 47-2 certified precedents (glaziers, roofers, sheet metal, plumbers, drywall, plasterers, painters, carpenters' helpers all missing for the same acts; counts per payload reproduced from current4) and LC-D63b for 13556; the one contrary precedent (L095c3 row 17790 partial, weatherization) is named with a reason that follows the rating rule, and I agree the L285 row should be missing. Checked all v1-modules.ts deferrals cited (projects 511-530, procurement 657-674, key_inbox 805-814). Absolute-word scan over both files: sampled and checked 22 sentences ('no v1 upload is filed against a contact, a booking or a generated document' (uploaders: KEY chat, avatar, expense receipt, payment evidence, logo, social composers, capture records filed to the business only), 'no field for a take-off' (QuoteItem 3592-3602), 'connect none for every role', 'Staff preset gives settings, team, ai none', 'the quote has no field...', 'the form requires a staff member', 'a Service with no staff member' not claimed, 'Free plan allows 1 stock location', 'approving Time Off changes no hours or bookings', 'the worker files no Expense approval request', 'No role uses the document generator or Asset Registry' (true: no role row uses either), the custom-order gate 'no record kept', and the term-search zero counts, etc.). Lists say 'including' where not complete (records fields, uploads 'not a complete list'); six booking statuses and six adjustment reasons confirmed (schema.prisma BookingStatus; inventory-command-center.tsx:1966-1971); approval types nine and filing levels confirmed (approval-request.service.ts:15-25, 105-121; decided at operations write approval.controller.ts:134-135). ownedEvents booking. and quote. have emitters (bookings.service.ts:1945, 720; commerce.service.ts:3439, 2467) and bridge patterns (:32, :76); calendar_event.* correctly noted as not matched by /^calendar\\./. No law, board, licence, standard or 'regulated' claim is asserted; ttNote and licensing are UNVERIFIED and name nothing. No clinical datum or session naming. WORK-LEDGER.json at 114b7eeaf0 (106 in_flight, 361 follow_ups, 171 owner_queue) searched: insulat, mastic/sealants, jacket/lagging, ductwork/heat exchangers, fiberglass/styrofoam/cork all 0 rows. Follow-up files: indexed all FU-objects in 387 followups files (lean-L*/followups*.json except L281 and L285, and drive/LEAN-L172..L242): insulat 6 (L206, L216, L087, L095 x2, L111), lagging 0, mastic/sealant 0, heat exchanger 0, fiberglass etc. 0, jacket 1 (L010), duct 3 (L095 x2, L111): all as stated. Named drafts exist where named: FU-ATLAS-WORK-ORDER (L024, L095 r2, L110 r2), FU-ATLAS-ESTIMATE-BUILDUP (lean-L110/followups-r2.json, amendment lean-L138/followups-r2.json), FU-ATLAS-SERVICE-CONSUMPTION (lean-L001/followups.json), FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (lean-L031/followups-r2.json).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Sibling match counts for rows 13559, 13556 and 13560 (19, 15 and 52) are within 1-2 of what I get from the current4 corpus plus uncertified later payloads (17-20, 15-16, 52-54); the author's certified map holds 533 payloads against 524 in current4 (the L273 payload is one of the nine), and the other rows (13554, 13558, 13555, 13557, 13561, 13562) reproduce exactly. The differences are in the corpus used, not in any status.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13558 and row 13554 name L001 FU-ATLAS-SERVICE-CONSUMPTION in lean-L001/followups.json; a lean-L001r2 batch also carries a followups.json mentioning it. The base draft exists in the file named, and the rows only reference it.",
+   "fix": "Optionally name lean-L001r2/followups.json as the latest L001 file."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13560 says the drawing 'is not kept on the job'. True for contacts, bookings and generated documents (the capture sheet files a capture record to the business, not to a job), but a capture or chat attachment can hold a drawing at business level.",
+   "fix": "Optionally add 'except as a business-level capture or KEY chat attachment'."
+  }
+ ],
+ "followUpVerdicts": {
+  "newRows": "none; rows is empty and the dossier says so; no gap is missed for a core duty under the rating rule and LC-D63b/LC-D64, and what a record would add is held by existing drafts",
+  "amendments": "none; amendsDrafts is empty",
+  "referencedDrafts": "all four exist in the files named (FU-ATLAS-WORK-ORDER with L024 and L095 amendments, FU-ATLAS-ESTIMATE-BUILDUP with L138 amendment, FU-ATLAS-SERVICE-CONSUMPTION, FU-ATLAS-INDUSTRY-MATCH-SUBSTRING); search counts against WORK-LEDGER and the 387 follow-up files reproduce exactly",
+  "verdict": "PASS"
+ }
+}

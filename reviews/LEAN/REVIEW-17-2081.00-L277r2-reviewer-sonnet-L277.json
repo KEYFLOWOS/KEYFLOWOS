@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L277",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2081.00-L277.json",
+  "sha256": "3da93a89f9ed1221e0ef9cf3a58b152449ba3ea34becaa9be6296b691d40d880"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "5db6f2a59ef6189d9489b82fd3aa52e6e0abb5472a961ce4d37504818eeac2dd"
+ },
+ "priorReview": {
+  "file": "REVIEW-17-2081.00-L277-reviewer-sonnet-L277.json",
+  "sha256": "f55bcc2dc0389829958be9492494d86b81cde0baba8aa7d77ff6ae20cad3129e",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of followups-r2.json against followups.json: only checkedAgainst, amendsDrafts, notes and revision changed; dossier sha unchanged. The 'manifests?' count is now 8 and names the L276 AIR-CARRIER-SCOPE row; rerunning the fuidx method gives the same 8 matches. The SITE-REMEDIATION-FILE amendment now cites MD-KNOW-SOP-REGISTER-SERVER and the L048 amendment of L036 FU-ATLAS-DELIVERABLE-REVISION; the waste-load amendment is unchanged. 0 new rows, 2 amendments.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired and the cited minor on amendment (1) is addressed. Remaining r1 minors (rows 1389, Upcoming expirations wording, weakest partials) are unchanged and not holds.",
+   "fix": "none"
+  }
+ ]
+}
