@@ -225,7 +225,7 @@ export class RevenueBriefingService {
       const cleaned = result.content.trim().replace(/^```json\s*|\s*```$/g, '');
       parsed = JSON.parse(cleaned);
     } catch (__nfErr) { __kfNfLogger.warn(`[revenue-briefing.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
-      throw new Error('Failed to parse AI JSON');
+      throw new Error('Failed to parse AI JSON', { cause: __nfErr });
     }
 
     return this.normalize(parsed, ctx, 'ai');
