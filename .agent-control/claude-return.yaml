@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E4-SPLIT-PAYER
-source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
-source_head: ce2a6f2f0af62b22fa8e27ea443ec79891eb4178
+source_main: 7682de23214e15df83f1c80fdc8c5fd1dabbeef5
+source_head: d71278e8ae1fb317804452cd0d275a52898d2983
 implementation_branch: impl/atlas-e4-split-payer
 pr_number: 709
 state: RETURNED
@@ -15,12 +15,14 @@ previous_return_message_ids: []
 never_posted_return_message_ids: []
 summary: >-
   First slice of ATLAS-E4: hardened split-payer and dues engine, calculator input refusals and the
-  association membership register. Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
+  association membership register, with the PR 709 review fixes (forget, export and merge of memberships,
+  revenue:write for dues fields, paged member list, business time zone). Exact-head checks run on the PR head that carries this artifact commit and are PENDING.
 remainder:
   - E6 per-part capability gate (AC-5, AC-14) and Settings > Compliance hook-up
   - Part A payers, agreements, coverage, invoice splits, short pay, aging (AC-4 to AC-7, AC-17)
   - dues billing and paid listener (AC-9), CE activities, awards, certificate PDFs, standing job, events
   - web (AC-16), E1 enforce(), JSON copy and PUT retirement, integration and E2E tests
+  - E5 to E4 describe-title rename in reusable-engines.spec.ts (already in PR 706, E3)
 exact_head_proof:
   - gate: CI/CD Pipeline
     status: PENDING
