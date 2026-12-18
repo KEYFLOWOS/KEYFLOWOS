@@ -112,6 +112,8 @@ describe('architecture/rd-atlas integrity & anti-fake-green controls', () => {
     const liveReport = runEnforcementTruthAudit(ROOT);
     assert.equal(liveReport.constitutionAudit.totalClauses, 529);
     assert.equal(liveReport.constitutionAudit.missingProductionFiles.length, 0, 'Zero ENFORCED_IN_CODE clauses may cite missing files');
+    assert.equal(liveReport.constitutionAudit.unwiredRuntimeFiles.length, 0, 'Zero ENFORCED_IN_CODE clauses may cite 0-caller unwired runtime files');
+    assert.equal(liveReport.constitutionAudit.testOrFixtureOnlyProductionFiles.length, 0, 'Zero ENFORCED_IN_CODE clauses may cite test/fixture-only productionFiles');
     assert.ok(liveReport.rdAtlas.multiLensItems >= 20, 'Live audit must read >= 20 Multi-Lens corpus items');
 
     // Negative controls: auditor must catch both unwired runtime files and test-only productionFiles

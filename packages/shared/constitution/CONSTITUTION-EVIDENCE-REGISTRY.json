@@ -2901,6 +2901,7 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
+        "apps/server/src/modules/key-cortex/key-idempotency.service.ts",
         "apps/server/src/core/config/approval-model-registry.ts"
       ],
       "proofSpecFiles": [
@@ -4184,7 +4185,7 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/web/src/app/__tests__/homepage-approved-copy.ts"
+        "apps/web/src/app/page.tsx"
       ],
       "proofSpecFiles": [
         "apps/web/e2e/sweep-public-site.spec.ts",
@@ -4535,6 +4536,7 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
+        "apps/server/src/modules/key-cortex/key-cortex-consciousness.service.ts",
         "apps/server/src/modules/key-cortex/cognitive-runtime-registry.ts"
       ],
       "proofSpecFiles": [
@@ -4623,7 +4625,8 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/web/src/hooks/__tests__/use-app-layout-logout-toasts.test.tsx"
+        "apps/web/src/components/providers.tsx",
+        "apps/web/src/app/globals.css"
       ],
       "proofSpecFiles": [
         "apps/web/src/hooks/__tests__/use-app-layout-logout-toasts.test.tsx",
@@ -4890,7 +4893,8 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/web/e2e/journeys/i-today.spec.ts"
+        "apps/web/src/app/app/command-center/today/today-blocks.tsx",
+        "apps/web/src/app/app/commerce/invoices/[id]/page.tsx"
       ],
       "proofSpecFiles": [
         "apps/web/e2e/journeys/i-today.spec.ts",
@@ -6048,7 +6052,8 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/web/src/app/app/crm/contacts/[contactId]/__tests__/contact-header-plain-status.test.tsx"
+        "apps/web/src/lib/status-labels.ts",
+        "apps/web/src/app/app/crm/contacts/[contactId]/layout.tsx"
       ],
       "proofSpecFiles": [
         "apps/web/src/app/app/crm/contacts/[contactId]/__tests__/contact-header-plain-status.test.tsx",
@@ -6213,7 +6218,8 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/web/e2e/journeys/b-catalog.spec.ts"
+        "apps/web/src/app/app/commerce/products/product-form-modal.tsx",
+        "apps/web/src/app/app/commerce/products/products-panel.tsx"
       ],
       "proofSpecFiles": [
         "apps/web/e2e/journeys/b-catalog.spec.ts",
@@ -7500,7 +7506,7 @@
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/server/src/core/config/rest-scope-census.spec.ts"
+        "apps/server/src/modules/payments/payments-ops.controller.ts"
       ],
       "proofSpecFiles": [
         "apps/server/test/stripe-ops-tenancy.integration.test.ts",
@@ -8201,7 +8207,7 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/server/src/modules/key-cortex/memory-path-registry.ts"
+        "scripts/ci/constitution-architectural-bounds.spec.mjs"
       ],
       "proofSpecFiles": [
         "scripts/ci/constitution-architectural-bounds.spec.mjs"
@@ -9084,7 +9090,7 @@
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/server/test/helpers/fixture-prefixes.json"
+        "scripts/ci/tenant-hardcode-census.spec.mjs"
       ],
       "proofSpecFiles": [
         "scripts/ci/tenant-hardcode-census.spec.mjs"
