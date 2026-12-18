@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L360",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7064.00-L360r2.json",
+  "sha256": "a93e181ec135e6e10e281be63a8ada2bc4139f33d1ed134a377ff6f6dee8a396"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a7ccbec1bd832aaa4232115e6e1dc3441428774badd6b771c3836fe7427a08ae"
+ },
+ "result": "PASS",
+ "checked": "Hashes of the r2 dossier and followups-r2.json match the coordinator's. lean_check LEAN_OK and lane_check LANE_OK on the r2 dossier. Diffed r2 against r1 by script: only ownedEventsNote, productGaps 3214 and 3218, productGapsNote, records[3], revision and timing changed in the dossier, and every one is listed in revision.changes; in followups only amendsDrafts, checkedAgainst, revision and rowsNote changed. Read the new amendment: point (2) is now only the packaging type per package, the stock draw is referenced to L021 point (3) and L046 point (3), and the false 'none names the packaging used' lines are corrected to name L021. Row 3218 followUp now cites L021 (3) and this amendment's (2), which match the points in followups-r2.json. 'loan.' is gone from ownedEventsNote. Statuses (0 covered, 1 partial, 11 missing), O*NET facts, cites and counts are unchanged from r1, which I verified in full.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Both r1 holds are repaired. Remaining r1 minors (late A396 sibling recount, M12 wording) need no change.",
+   "fix": "none"
+  }
+ ]
+}

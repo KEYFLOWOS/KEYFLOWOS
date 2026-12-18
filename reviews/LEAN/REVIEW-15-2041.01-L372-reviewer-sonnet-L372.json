@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L372",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2041.01-L372.json",
+  "sha256": "855e5d21f3d7ccfbded06fd25417561c8dc117b7b0f6f9dd72a6665323276816"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8da5c4e56cd8cb8f76d6edee32aaf32d7508f051b2598526c96801a07ad0499d"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both files matched before review. lean_check printed LEAN_OK and lane_check LANE_OK on the 15-2041.01 dossier. O*NET against the pinned CSVs by script: all 25 task statements, types, task_statements.csv rows 2875-2899, IM rows and values, the descending order with ties in file order, all 25 'above N' ranks, the 9 listed tools (rows, example, element), 45 software rows at 11822-11866 with 16 elements, 29 Hot and 11 In Demand and the 13/7/6 largest elements, 225 rating rows 24581-24805, description, five reported titles, no emerging_tasks row. Product at 7b1fd04dfe (git show only): about 90 path:line cites read, including the document generator and status/approval code (documents.controller.ts:21 HiddenModuleWrites operations, documents.service.ts:491-524, 779-834), Settings > Business profile > Outputs, DocumentInstance (no contact field), Gmail send DTO and composer, contact notes and tasks (no v1 call sends assigneeId), calendar dialog fields and Mark done, bookings: Booking.staffId and contactId, booking-form.tsx:245 requiring staff, StaffMember create and availability, plans.ts Free 1 and Flow 5 staff, Performance view panels, time-log widget, Non-PHI guard sites, v1-modules.ts Projects and Legal entries, D-395/D-396/D-178/D-263 lines, OQ-ALB-01 at WORK-LEDGER.json:9269, trinidad-compliance-rules.ts:60-67, approval types and filing levels, policy-engine tiers, team presets, event emitters and flow-bridge patterns (contact., booking. are emitted), custom-field types (nine). Row 16248 rests on bookings assigning a staff member: confirmed true to code (LC-D64 part 1). Counts reproduced by script: 0 covered, 3 partial (16250, 16241, 16248), 22 missing; term search over 3,323 .ts/.tsx/.prisma files in apps and packages gives 0,0,0,0,0,0 and 2 as labelled; onboarding replay on 12 templates reproduced. All 41 certified-precedent labels (batch, row, occupation, status) were matched against the payload files by script: every status agrees, and none is superseded by ledgers A406-A408. Absolute-word sentences (about 60 hits scanned, 20 checked against code) hold. Clinical data: no clinical datum enters KEYFLOW (D-395), no service or record is named after a study or result (OQ-ALB-01 open and stated), study data, tables and findings are kept out, the Non-PHI guard is described correctly including that STANDARD is unguarded. No named law, board, licence or regulated claim; T&T is UNVERIFIED and licensing unknown. followups.json: no new row and no amendment; every referenced draft exists in the named file (L049, L183, L036, L048 r2, L051 r2, L068 r2, L271, L012, L019, L314, L146 r2, L033, L167 r2, L239, L004) and holds the gap named; WORK-LEDGER has 361 rows and none holds these gaps.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 16247 (determine statistical project plans and timelines) is rated missing as planning, while L066c2 21466 and L058c3 16170 (develop or update project plans, partial) are partial. The author separates them (those rows are the plan document for a client engagement; this one decides the statistical plan, and the written plan is rated on 16250), and the LC-D55c rule makes planning missing, so the status is defensible.",
+   "fix": "none required; a later rater may reconsider if the owner rules project-plan writing as a document duty."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess for the assistant omits revenue read, although minutes are logged on a booking by a revenue writer (leverage.controller.ts:105-106); the row's why text already says a revenue writer logs the minutes.",
+   "fix": "optional: add a revenue entry for whoever logs time."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all three partial rows against the rating rule and certified precedents (16250 and 16241 on the generator at operations write; 16248 on a booking naming a staff member, in-app form requires staff, Free plan holds 1 staff member); the 22 missing rows; approvals, roleAccess and ownedEvents.",
+   "fix": "none"
+  }
+ ]
+}

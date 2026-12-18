@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L360",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7064.00-L360.json",
+  "sha256": "a4639b7496529578e60d020d2a7fefa9f8bf24c5fce07831bf9f78eacc5955e7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6ca09bb42c22dd844f827c8035f0eba057cd11a467fb20ec8805cda9e0e1b677"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of the dossier and followups.json matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK on LEAN-53-7064.00-L360.json. O*NET by script against the pinned CSVs: all 12 task ids, texts, types, IM values and both row numbers per duty, the 108 task_ratings rows (164738-164845), 6 software rows (31756-31761, Hot Technology 5, In Demand 0), 10 reported titles (8123-8132), the occupation_data and relevance.csv:991 rows, no emerging tasks, and the 'above N' ranks. All 76 distinct path:line cites resolve on 4aa0967638 and the load-bearing ones were read (v1-modules.ts gate keys, nav-config door, Inventory page and command center, marketplace controller and service stock routes, plans.ts warehouses 1 and 3, schema models, calendar, booking notes, team presets, approvals, expenses, equipment register panel, compliance workbench tabs, flow-router, industry templates replayed). The term-search counts (3,319 files; 0 for every zero pattern; packers 2 lines in 1 file; barcodes 14 lines in 6 files) reproduced exactly with my own script. Status counts 0 covered, 1 partial, 11 missing reproduced. Sibling counts for all 12 rows reproduced by script from the current certified payloads (609 ids rebuilt from the ledgers, every payload matched by sha256), and all 16 named 'Lnnn row n (occ, status, ledger)' labels match the current payloads and ledgers; row 3214 partial matches L046c1, L061c4, L261r2 and L339 row 12796, and the 11 missing rows match the L195c3, L231c1, L218c1, L137c2, L257, L141c2 precedents. About 50 absolute-word sentences were sampled and checked, including: the stock routes emit nothing, the invoice moves no stock, no weight field on Product (Shipment.weight exists and is disclosed), the Staff preset levels, nine approval types, storefront write for movements, 100 newest movements, six reason codes, Free plan 1 location, no upload against a contact or booking, the T&T checklist line, and the compliance workbench (demo calculators, no lot entry form). No clinical datum, no named law or licence, document generator not used by any role, ownedEvents empty and honest. Follow-ups: the base draft FU-ATLAS-ORDER-DELIVERY exists in lean-L006/followups.json (the only L006 file); I searched all 403 lean-L* and 71 drive followups files by script for duplicates and for each referenced draft and point.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "followups.json amendment of FU-ATLAS-ORDER-DELIVERY: point (2) (the packaging used per package, taken off stock per order as a movement naming the order rather than by a hand adjustment) is already held. The L021 amendment of the same base draft (lean-L021/followups-r2.json and followups.json, amendsDrafts, point (3)) reads 'packing supplies used per shipment taken from stock, so the supply count stays true without a manual adjustment', and the L046 draft FU-ATLAS-PRODUCTION-ORDER (lean-L046/followups-r2.json) point (3) already issues materials from stock as movements that name the order. The author's term list never searched 'packing supplies' or 'supplies', so the absolute statements are false: checkedAgainst says 'None of the hits names the packages of one order with their contents, the packaging used per order, a packing slip, or the packer per package', and amendsDrafts.draftBatch says the existing amendments 'none names ... the packaging used, searched by script'. The amendment also does not mention L021, so a reader is told the point is new.",
+   "fix": "Drop the stock-draw half of point (2), or restate it as 'additive to L021 point (3) and L046 point (3), not restated' and keep only what is new (the packaging type recorded per package). Correct the two 'none names ... the packaging used' statements in checkedAgainst and amendsDrafts (add 'packing supplies|supplies' to the search and name L021), and mirror the wording in productGapsNote and the dossier's followUp text."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 3218 followUp in the dossier says 'Packaging drawn off stock per order: point (4) of this batch's amendment'. In followups.json the amendment's points are (1) packages and contents, (2) packaging used and its stock draw, (3) weight per package, (4) packer and time, (5) packing slip. Packaging drawn off stock is point (2); point (4) is the packer and time. The cross-reference is wrong.",
+   "fix": "Cite point (2) (or whatever point survives the repair above) in the 3218 followUp, and re-check every other 'point (n)' mention of this batch's amendment."
+  },
+  {
+   "severity": "minor",
+   "text": "checkedAgainst says the follow-up index covers 400 files in 290 batch folders (lean-L001 to lean-L365). At review time the same glob (followups*.json under lean-L*, L360 excluded) finds 403 files in 292 folders; by file time the extra files (lean-L358/followups-r2.json, lean-L363/followups.json and one more) were written after the author's index. My own search of all 403 and the 71 drive files found no further duplicate beyond the L021 and L046 overlap in the first hold.",
+   "fix": "Re-state the counts when the amendment is repaired, or say the corpus was still being written."
+  },
+  {
+   "severity": "minor",
+   "text": "siblingCheck for row 3211 counts 3 differing siblings, correct as of ledger A389. CL-LEAN-20261218-A396 (53-7081.00 row 7180, 'Tag garbage or recycling containers ...', partial) was certified after the author read the state and now matches the pattern, so a recount today gives 11 matches, 7 same, 4 differ (row 3219 likewise 8, 7, 1 against the stated 7, 6, 1 because of a late certification). Not a defect of the author; the partial rests on a customer-facing note, a different act from labelling packs, so the missing rating stands.",
+   "fix": "none required; the recorder may note it."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says the prefixes 'delivery.', 'document.' or 'loan.' are 'taken'. 'delivery.' is emitted by communications/delivery-queue.service.ts and 'document.' is a flow-router prefix, but 'loan.' appears nowhere in apps or packages at the pin and in no certified ownedEvents list I could find. ownedEvents is [] so nothing rests on it.",
+   "fix": "Drop 'loan.' or cite where it is taken."
+  },
+  {
+   "severity": "minor",
+   "text": "Mechanism M12 on task 3214 ('Record product, packaging, and order information') is justified as 'M12 names who does it, not a record kept'. This is author judgement under LC-D53c and consistent with the batch's wording, but the rated record is kept by pages; no change needed for certification.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Everything else checked and found true: dossier statuses are truthful and follow the rating rule (3214 partial on stock records, movements, invoice lines and free text; the 11 physical, inspecting and measuring acts missing); no row counts a hidden module (Continental operations, Store/Quick sale, Procurement, Time tracking, Payroll are named as deferred and not counted); the barcode scanner is correctly left uncounted; role access (Staff preset bookings write, storefront and revenue read, operations read, no document generator) and approvals are honest; ownedEvents [] has no prefix without an emitter; the T&T note and licensing are UNVERIFIED and name no law, board or standard; no clinical datum; LC-D63b and LC-D64 correctly make no row partial; every list says 'including' or is complete (six reason codes, nine approval types).",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L361",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.01-L361r2.json",
+  "sha256": "332cd89e3972e03a5266822635f1f4cb1a98ba2b0b0a4c6b45e5ea6487495a46"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "448fb9734427b57f2c3702d1847e9893335b864cc41d4f2171e54aa36e6de665"
+ },
+ "result": "PASS",
+ "checked": "Re-check of the held L361 after repair. Both r2 hashes matched the coordinator's. lean_check LEAN_OK and lane_check LANE_OK on LEAN-11-3051.01-L361r2.json. Diffed r2 against r1 by script: only productGaps (rows 15424 partial to missing and 15430 text), productGapsNote, scopeStatement and timing differ; all other fields are identical. Row 15424 is now missing under LC-D64 rule (1), with the write-off, Movements tab, plan limit and free-text text moved to 'Around it, as context only' and the L230r5/L191c2 partials distinguished as tracking, not directing; the cites in that text are the ones already verified on 4aa0967638. Recounted by script: covered 0, partial 5, missing 22 (27 rows), matching the stated count. productGapsNote no longer lists the defect tally among partial rows; scopeStatement drops it; row 15430 now says the write-offs count units removed, not quality data. The 5 remaining partials (15415, 15425, 15423, 15416, 15406) were tested in the first review and are unchanged. followups-r2.json differs from followups.json only in batch, writtenUtc and checkedAgainst (now naming MD-COMP-AUDIT-PROGRAMME-SERVER :17942 and S3-E6-HSSE-IPC-SERVER :6725, both present in the plan); the one row FU-ATLAS-SUPPLIER-QUALITY is unchanged and still new, with no amendments.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The r2 dossier has no top-level revision field; it is a repair of a held batch, not a correction of a certified one, so none is required. The first review's minor notes (15416 document type, 15406 typed approver ids) remain optional.",
+   "fix": "None required."
+  }
+ ],
+ "followupVerdicts": {
+  "FU-ATLAS-SUPPLIER-QUALITY": "Unchanged, new, not a duplicate (see first review); the planned audit programme and HSSE inspection items are now named in checkedAgainst."
+ }
+}

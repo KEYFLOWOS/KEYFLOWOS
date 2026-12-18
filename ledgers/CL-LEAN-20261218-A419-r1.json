@@ -1,0 +1,171 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A419-r1",
+  "ledgerSequence": "A419",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L360-L377",
+  "timestampUtc": "2026-12-18T07:28:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L372",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "15-2041.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-2041.01",
+      "title": "Biostatisticians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L372",
+      "authorBatch": "L372",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-2041.01-L372.json",
+        "sha256": "855e5d21f3d7ccfbded06fd25417561c8dc117b7b0f6f9dd72a6665323276816",
+        "bytes": 79748,
+        "driveFileId": "1mcSfElX31zkQFdB2msMhrg5-zvi5VfAT",
+        "receiptFile": "LEAN-15-2041.01-L372-receipt.json",
+        "receiptSha256": "f61b1405fc7488edf3b121e09a18f5c66160bbc74ff7341e931313379d790e1d",
+        "receiptDriveFileId": "1HwsaVL6WVdREEMQlHsR712Q2maKHC1ke"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L372",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-2041.01-L372-reviewer-sonnet-L372.json",
+        "sha256": "e630bc2bef71134f0f11331f43718920050e961e60941b06a7a055f780dc1338",
+        "branchPath": "reviews/LEAN/REVIEW-15-2041.01-L372-reviewer-sonnet-L372.json",
+        "driveFileId": "1NgsNV-7utg_60M1LBeAx9BeQMPdcXiGA",
+        "receiptSha256": "9a3e72cb62472ee808f817b221450a7ad89c189e4efbf28e8d2d382b8d700b58",
+        "receiptDriveFileId": "1JGSQve1KIdXUwvysXs1njzWhcRXNXqwU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-15-2041.01-L372.json), the only revision, whose review is a PASS. Tier C (relevance.csv:143, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 28.9 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 15-2041.01: 25 rows: 0 covered, 3 partial (16250, 16241, 16248), 22 missing (16254, 16265, 16246, 16243, 16258, 16252, 16249, 16263, 16262, 16257, 16247, 16244, 16251, 16245, 16253, 16259, 16260, 16264, 16255, 16261, 16256, 16242). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L372, batch 'L372', as found (matches the brief's author-L372). Not a supersession: 15-2041.01 was never lean-certified before.",
+        "counts": {
+          "rows": 25,
+          "covered": 0,
+          "partial": 3,
+          "missing": 22,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16250",
+              "16241",
+              "16248"
+            ],
+            "missing": [
+              "16254",
+              "16265",
+              "16246",
+              "16243",
+              "16258",
+              "16252",
+              "16249",
+              "16263",
+              "16262",
+              "16257",
+              "16247",
+              "16244",
+              "16251",
+              "16245",
+              "16253",
+              "16259",
+              "16260",
+              "16264",
+              "16255",
+              "16261",
+              "16256",
+              "16242"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L372, one occupation; as the author names them (derivedFrom): new dossier, batch L372, one occupation; precedents read by script (certmap.py, sib.py, sq.py in the batch's scratch folder) from the payloads the ledgers replayed in /home/user/atlas/state/ATLAS-STATE.json certify, each matched by its sha256: the certified dossiers of the same O*NET minor group 15-2, LEAN-15-2031.00-L188r2 (operations research analysts) and LEAN-15-2051.01-L198c2 (business intelligence analysts), and the closely related research occupations LEAN-19-3022.00-L314 (survey researchers, the closest in shape), LEAN-19-3041.00-L271r2 (sociologists), LEAN-11-9121.01-L068c2 (clinical research coordinators) and LEAN-29-9021.00-L122c2 (health information technologists); their rows were read before these were rated and the reverse error was checked against each (siblingCheck); the ratings, the term searches and the onboarding replay are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "review: [minor] Row 16247 (determine statistical project plans and timelines) is rated missing as planning, while L066c2 21466 and L058c3 16170 (develop or update project plans, partial) are partial. The author separates them (those rows are the plan document for a client eng... | [minor] roleAccess for the assistant omits revenue read, although minutes are logged on a booking by a revenue writer (leverage.controller.ts:105-106); the row's why text already says a revenue writer logs the minutes. | [note] Checked and correct: all three partial rows against the rating rule and certified precedents (16250 and 16241 on the generator at operations write; 16248 on a booking naming a staff member, in-app form requires staff, Free plan holds 1 staff member); the 22 mi..."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L372",
+        "file": "LEAN-L372-followups.json",
+        "sourceFile": "followups.json (batch folder L372; the file of record, accepted by the PASS review)",
+        "sha256": "8da5c4e56cd8cb8f76d6edee32aaf32d7508f051b2598526c96801a07ad0499d",
+        "driveFileId": "136sjvb6VeU4M7gpcl-ctvH99Hd-ad9Jl",
+        "receiptFile": "LEAN-L372-followups-receipt.json",
+        "receiptSha256": "965b84a77b33e6131e2f3210b229b39cdf8905c590a91e10766917443f717889",
+        "receiptDriveFileId": "1KvkVyo8zGLCDeeEkutFb9gHWAixKtbEk",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L372",
+        "review": {
+          "files": [
+            "REVIEW-15-2041.01-L372-reviewer-sonnet-L372.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 8da5c4e5...) in REVIEW-15-2041.01-L372-reviewer-sonnet-L372.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L372",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "8da5c4e56cd8cb8f76d6edee32aaf32d7508f051b2598526c96801a07ad0499d"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every referenced draft exists in the file named and holds the gap; WORK-LEDGER (361 follow_ups rows) holds none of these gaps.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L372: 0 new rows and 0 amendments. "
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L372 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A409-r1.json / A410.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L372, batch 'L372'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L372 (claude-sonnet-5-5); recorder recorder-L360-L377 (this session). No session is two of these.",
+    "Counts (from the file, by script): 15-2041.01: 25 rows: 0 covered, 3 partial (16250, 16241, 16248), 22 missing (16254, 16265, 16246, 16243, 16258, 16252, 16249, 16263, 16262, 16257, 16247, 16244, 16251, 16245, 16253, 16259, 16260, 16264, 16255, 16261, 16256, 16242).",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review files; nothing edited): review: [minor] Row 16247 (determine statistical project plans and timelines) is rated missing as planning, while L066c2 21466 and L058c3 16170 (develop or update project plans, partial) are partial. The author separates them (those rows are the plan document for a client eng... | [minor] roleAccess for the assistant omits revenue read, although minutes are logged on a booking by a revenue writer (leverage.controller.ts:105-106); the row's why text already says a revenue writer logs the minutes. | [note] Checked and correct: all three partial rows against the rating rule and certified precedents (16250 and 16241 on the generator at operations write; 16248 on a booking naming a staff member, in-app form requires staff, Free plan holds 1 staff member); the 22 mi...",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L372 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L372-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L372/receipts/.",
+    "Lean total: 631 before, 632 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 631,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A418-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 632
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

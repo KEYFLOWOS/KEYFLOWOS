@@ -1,0 +1,198 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A416-r1",
+  "ledgerSequence": "A416",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L360-L377",
+  "timestampUtc": "2026-12-18T07:28:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L360",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-7064.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-7064.00",
+      "title": "Packers and Packagers, Hand",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L360",
+      "authorBatch": "L360",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-7064.00-L360r2.json",
+        "sha256": "a93e181ec135e6e10e281be63a8ada2bc4139f33d1ed134a377ff6f6dee8a396",
+        "bytes": 95712,
+        "driveFileId": "1T1P66mx_t3r4o9Mdb8iNtYWBZB3Fbp3K",
+        "receiptFile": "LEAN-53-7064.00-L360r2-receipt.json",
+        "receiptSha256": "73eb72d2eeaf83274d0ec466f870fe0512d89015037207bd1357b44bf372f156",
+        "receiptDriveFileId": "1_NnrSElibjiFzLDjqwl65z56JpoQKp2I"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L360",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-7064.00-L360r2-reviewer-sonnet-L360.json",
+        "sha256": "983c3388c985c1360c1f1f1decbab46cb5da9a8bc35cb20e863694d4b3844ed5",
+        "branchPath": "reviews/LEAN/REVIEW-53-7064.00-L360r2-reviewer-sonnet-L360.json",
+        "driveFileId": "1taWqcBflwlpNUXzUG-cKwMbz-ytf5qKH",
+        "receiptSha256": "e2947224f90ce1785c3700e290f70c5d400dddf5dec6158fe02d5713cb944cf8",
+        "receiptDriveFileId": "1YD55d-mNVLhqXetV2U_DBTM4R9brAmoq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-53-7064.00-L360r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:991, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 29.7 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 53-7064.00: 12 rows: 0 covered, 1 partial (3214), 11 missing (21216, 3212, 3216, 3218, 3222, 3211, 3219, 3215, 3221, 3217, 3220). Why HOLD (r1, reviewer-sonnet-L360): two holds. (1) Point (2) of the followups.json amendment of FU-ATLAS-ORDER-DELIVERY (packaging used per package, taken off stock per order) restated what the L021 amendment point (3) (packing supplies taken from stock per shipment) and the L046 draft FU-ATLAS-PRODUCTION-ORDER point (3) already hold; the 'none names the packaging used' statements in checkedAgainst and amendsDrafts were false because the term list never searched 'packing supplies'. (2) Row 3218's followUp cited 'point (4)' for packaging drawn off stock, which is point (2) of the amendment. What changed in r2 (as its revision.changes lists it): row 3218 followUp now cites L021 point (3) for the stock draw and point (2) of this batch's amendment for the packaging type per package; row 3214 followUp, records[3].basis and productGapsNote cite followups-r2.json and describe point (2) as the packaging type per package with the stock draw referenced to L021 point (3); 'loan.' dropped from the prefixes named as taken in ownedEventsNote; timing r2 span added; followups-r2.json restates the amendment (only amendsDrafts, checkedAgainst, revision and rowsNote changed). Statuses unchanged. The same reviewer rechecked r2 as a delta against r1 and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L360, batch 'L360', as found (matches the brief's author-L360). Not a supersession: 53-7064.00 was never lean-certified before.",
+        "counts": {
+          "rows": 12,
+          "covered": 0,
+          "partial": 1,
+          "missing": 11,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3214"
+            ],
+            "missing": [
+              "21216",
+              "3212",
+              "3216",
+              "3218",
+              "3222",
+              "3211",
+              "3219",
+              "3215",
+              "3221",
+              "3217",
+              "3220"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L360, one occupation; as the author names them (derivedFrom): new dossier, batch L360, one occupation; the generator scripts and the shared product fragments (stock and its movements, bookings, calendar events, expenses, approvals and the equipment register) were copied from the builder of the hand laborers and freight, stock and material movers dossier (LEAN-53-7062.00-L356, written on this batch's pin 4aa0967638 and not yet reviewed when read, read as a builder and not cited as a precedent) into /home/user/work/scratch/L360gen, and every product cite here was resolved again on this batch's own archive of the pin; the invoice, product description and weight cites new to this batch were read there; the frame and the ratings follow the certified dossiers of the material moving and handling occupations, among them the cargo and freight agents (LEAN-43-5011.00-L195c3), the couriers and messengers (LEAN-43-5021.00-L231c1), the crane and tower operators (LEAN-53-7021.00-L218c1), the tank car, truck and ship loaders (LEAN-53-7121.00-L339) and the weighers, measurers, checkers and samplers (LEAN-43-5111.00-L137c2); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "r1 HOLD review: [hold] (repaired in r2) followups.json amendment of FU-ATLAS-ORDER-DELIVERY: point (2) (the packaging used per package, taken off stock per order as a movement naming the order rather than by a hand adjustment) is already he... | [hold] (repaired in r2) Row 3218 followUp in the dossier says 'Packaging drawn off stock per order: point (4) of this batch's amendment'. In followups.json the amendment's points are (1) packages and contents, (2) packaging... | [minor] checkedAgainst says the follow-up index covers 400 files in 290 batch folders (lean-L001 to lean-L365). At review time the same glob (followups*.json under lean-L*, L360 excluded) finds 403 files in 292 folders; by file time the extra files (lean-L358/followup... | [minor] siblingCheck for row 3211 counts 3 differing siblings, correct as of ledger A389. CL-LEAN-20261218-A396 (53-7081.00 row 7180, 'Tag garbage or recycling containers ...', partial) was certified after the author read the state and now matches the pattern, so a re... | [minor] ownedEventsNote says the prefixes 'delivery.', 'document.' or 'loan.' are 'taken'. 'delivery.' is emitted by communications/delivery-queue.service.ts and 'document.' is a flow-router prefix, but 'loan.' appears nowhere in apps or packages at the pin and in no... | [minor] Mechanism M12 on task 3214 ('Record product, packaging, and order information') is justified as 'M12 names who does it, not a record kept'. This is author judgement under LC-D53c and consistent with the batch's wording, but the rated record is kept by pages; n... | [info] Everything else checked and found true: dossier statuses are truthful and follow the rating rule (3214 partial on stock records, movements, invoice lines and free text; the 11 physical, inspecting and measuring acts missing); no row counts a hidden module (Con...",
+          "r2 review: [info] Both r1 holds are repaired. Remaining r1 minors (late A396 sibling recount, M12 wording) need no change."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-7064.00-L360-reviewer-sonnet-L360.json",
+          "result": "HOLD",
+          "sha256": "87d74bff8d9f989d57058081b34ecf15dae457df956cf47ece32b07b65f79a69",
+          "payloadSha256": "a4639b7496529578e60d020d2a7fefa9f8bf24c5fce07831bf9f78eacc5955e7",
+          "followupsPayloadSha256": "6ca09bb42c22dd844f827c8035f0eba057cd11a467fb20ec8805cda9e0e1b677",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L360",
+          "branchPath": "reviews/LEAN/REVIEW-53-7064.00-L360-reviewer-sonnet-L360.json",
+          "driveFileId": "1UTszX-PhCbt9zosR02319s0M6qPSlO0I",
+          "receiptSha256": "5b45267b7768addb1b8262ab72ccba0575b917173e3141c8b2cdde2ee6dc4c00",
+          "receiptDriveFileId": "18nPdG2cP9Gm5ttWdq6a6E8krhj-gHbkD"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-7064.00-L360r2-reviewer-sonnet-L360.json",
+          "result": "PASS",
+          "sha256": "983c3388c985c1360c1f1f1decbab46cb5da9a8bc35cb20e863694d4b3844ed5",
+          "payloadSha256": "a93e181ec135e6e10e281be63a8ada2bc4139f33d1ed134a377ff6f6dee8a396",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L360"
+        },
+        "r1Payload": {
+          "file": "LEAN-53-7064.00-L360.json",
+          "sha256": "a4639b7496529578e60d020d2a7fefa9f8bf24c5fce07831bf9f78eacc5955e7",
+          "bytes": 93849,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L360",
+          "driveFileId": "1BxHBmNngfax-GWVND2PpOrq0jrY9AdlL",
+          "receiptFile": "LEAN-53-7064.00-L360-receipt.json",
+          "receiptSha256": "cd9ad166e610af39ce541a26292fb57f01dfe4850f71898a5ddaea7716adf4bb",
+          "receiptDriveFileId": "1tTqxjedJYMJokEPHx1dQHMlQjUJHTI0N",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L360",
+        "file": "LEAN-L360-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L360; the file of record, accepted by the PASS review; supersedes followups.json (r1, sha256 6ca09bb42c22dd844f827c8035f0eba057cd11a467fb20ec8805cda9e0e1b677, uploaded as LEAN-L360-followups.json, Drive 1nTlZpQOEDGeSu6zi4nCoIW21YubC9WlG, receipt 1AlHxUO6q4Wql0oq_hWmYuVJQ4VYC4xcz), accepted by the r1 HOLD review for its other content and not certified)",
+        "sha256": "a7ccbec1bd832aaa4232115e6e1dc3441428774badd6b771c3836fe7427a08ae",
+        "driveFileId": "1trinPm4DbEywgqn8-L8xPucAcv6BIQIQ",
+        "receiptFile": "LEAN-L360-followups-r2-receipt.json",
+        "receiptSha256": "a4392d18018e792e40e5c59f4fb7e32b2b4a224d28a61fa3b79feab9b43d783c",
+        "receiptDriveFileId": "1ntdEp5QZGwnkZBv43eTepboJOtmoO5IF",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L360",
+        "review": {
+          "files": [
+            "REVIEW-53-7064.00-L360r2-reviewer-sonnet-L360.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 a7ccbec1...) in REVIEW-53-7064.00-L360r2-reviewer-sonnet-L360.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L360",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "a7ccbec1bd832aaa4232115e6e1dc3441428774badd6b771c3836fe7427a08ae"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-ORDER-DELIVERY (L006 draft): a packing record per order: (1) the order's numbered packages with contents drawn from the order lines and a full-or-shortfall check, (2) the packaging type used per package (the stock draw is L021 point (3) and L046 point (3), referenced, not restated), (3) weight per package, (4) packer and time per package, (5) a packing slip per package.",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ],
+        "r1File": {
+          "file": "LEAN-L360-followups.json",
+          "sha256": "6ca09bb42c22dd844f827c8035f0eba057cd11a467fb20ec8805cda9e0e1b677",
+          "driveFileId": "1nTlZpQOEDGeSu6zi4nCoIW21YubC9WlG",
+          "receiptFile": "LEAN-L360-followups-receipt.json",
+          "receiptSha256": "b6ed01e9b0d3a97dd76510e49c6ec3b136fb7ef141a1ae165d541c9e267a337b",
+          "receiptDriveFileId": "1AlHxUO6q4Wql0oq_hWmYuVJQ4VYC4xcz",
+          "status": "superseded, not certified"
+        }
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L360: 0 new rows and 1 amendments (FU-ATLAS-ORDER-DELIVERY). followups-r2.json is the file of record; followups.json (r1) was uploaded with a receipt but not certified."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L360 (one new occupation under LC-D65), certified from its r2; r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A409-r1.json / A410.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L360, batch 'L360'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L360 (claude-sonnet-5-5); recorder recorder-L360-L377 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-7064.00: 12 rows: 0 covered, 1 partial (3214), 11 missing (21216, 3212, 3216, 3218, 3222, 3211, 3219, 3215, 3221, 3217, 3220).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-ORDER-DELIVERY: packing record per order: packages and contents, packaging type per package, weight per package, packer and time, packing slip (stock draw already L021 point 3 and L046 point 3)",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: [hold] (repaired in r2) followups.json amendment of FU-ATLAS-ORDER-DELIVERY: point (2) (the packaging used per package, taken off stock per order as a movement naming the order rather than by a hand adjustment) is already he... | [hold] (repaired in r2) Row 3218 followUp in the dossier says 'Packaging drawn off stock per order: point (4) of this batch's amendment'. In followups.json the amendment's points are (1) packages and contents, (2) packaging... | [minor] checkedAgainst says the follow-up index covers 400 files in 290 batch folders (lean-L001 to lean-L365). At review time the same glob (followups*.json under lean-L*, L360 excluded) finds 403 files in 292 folders; by file time the extra files (lean-L358/followup... | [minor] siblingCheck for row 3211 counts 3 differing siblings, correct as of ledger A389. CL-LEAN-20261218-A396 (53-7081.00 row 7180, 'Tag garbage or recycling containers ...', partial) was certified after the author read the state and now matches the pattern, so a re... | [minor] ownedEventsNote says the prefixes 'delivery.', 'document.' or 'loan.' are 'taken'. 'delivery.' is emitted by communications/delivery-queue.service.ts and 'document.' is a flow-router prefix, but 'loan.' appears nowhere in apps or packages at the pin and in no... | [minor] Mechanism M12 on task 3214 ('Record product, packaging, and order information') is justified as 'M12 names who does it, not a record kept'. This is author judgement under LC-D53c and consistent with the batch's wording, but the rated record is kept by pages; n... | [info] Everything else checked and found true: dossier statuses are truthful and follow the rating rule (3214 partial on stock records, movements, invoice lines and free text; the 11 physical, inspecting and measuring acts missing); no row counts a hidden module (Con... || r2 review: [info] Both r1 holds are repaired. Remaining r1 minors (late A396 sibling recount, M12 wording) need no change.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L360 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L360-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L360/receipts/. The r1 payload, r1 HOLD review and superseded r1 follow-up file were uploaded with receipts but not certified.",
+    "Lean total: 628 before, 629 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 628,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A415-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 629
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

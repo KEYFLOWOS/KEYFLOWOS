@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L376",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-4021.00-L376.json",
+  "sha256": "3ad6ba8429cc6b7ab7d2f5958e7e9e0eea9b082f1f28931bdb47e8fe9c88963a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "78d3fbdb3e785c7c54a265db5adfe980cd2942b84f222e7297a0f7c62eba2fd2"
+ },
+ "result": "PASS",
+ "checked": "45-4021.00 Fallers, tier C, one dossier. Hashes of both files matched. lean_check LEAN_OK and lane_check LANE_OK on the payload (followups.json is not a dossier and fails lean_check as expected). O*NET by script against the pinned CSVs: all 17 tasks (task_statements.csv:13592-13608, 13 Core and 4 Supplemental), every task id, text, type, importance and task_ratings row, the 'above N' ranks, the 153 rating rows (119072-119224), 13 software rows (28586-28598) with Hot Technology Y on 5 and In Demand Y on 0, description at occupation_data.csv:707, relevance.csv:707 (28.4, tier C) and the tierCAll listing. Product: opened 48 distinct path:line cites with git show / git archive of 7b1fd04dfe (no file missing, none beyond end of file) and read the surrounding code for the booking (staff required in-app, six statuses, Booking.notes, location fields), contact note, calendar dialog fields, Asset Registry (Equipment type, create form incl. owner and expiresAt, Upcoming expirations, no reminder; HiddenModuleWrites assets->content is a write gate, not a hide), approval types (nine) and who files and decides, Staff preset levels, Free-plan warehouses 1, whole-unit InventoryStock.quantity, inventory export-excel reachable in Settings > Key connect, document generator at operations write, v1-modules rows for Time tracking, Payroll, Fixed assets, Procurement, Suppliers, Assets library (all hidden, none counted as coverage). Recounted by script: 17 rows, 0 covered, 0 partial, 17 missing; productGaps ids equal coreDuties ids; term searches on the pin (timber 0, chain.?saws? 0, delimb 0, skidd 0, bucking 0, escape.?routes? 0, tree.?(felling|removal|work|service) 0, forest 2, ribbons? 9, fell 18 each read as 'fell through' etc.) reproduce exactly; onboarding replay (12 templates; logging and felling contractor -> trades, logging/tree felling/forestry/timber harvesting/chainsaw -> consulting) reproduced by a port. Rating: each of the 17 tested against the rating rule, LC-D55c, LC-D63b and LC-D64; none partial, all physical, inspecting, appraising, planning, marking or crew-participation acts with no record named by the task; 28 cited precedent rows (L226c1, L331, L122c2, L137c2, L223c1, L196c1, L084c2, L019c1) found by script in the current payloads, statuses and task texts match, and each certifying ledger (A292, A296, A303, A306, A308, A309, A380) matches by payload sha256; reverse-check partials 20835, 13838, 23354 are fairly distinguished. 43 absolute-word sentences (only, no, none, nothing, cannot, never) sampled by script and checked against code; no false absolute found. roleAccess, approvals, licensing (UNVERIFIED, no law or body named), ownedEvents (empty with a note; booking. bridge cite and no event on note save confirmed) honest. No clinical datum. Follow-ups: rows empty and amendsDrafts empty; WORK-LEDGER counts (106, 361, 171) and every zero-hit search over WORK-LEDGER and over 489 draft files (1062 FU objects) reproduced, including the one-hit and two-hit matches; every referenced draft id exists in the file named and that file is the latest of its batch; the L362 amendment (lean-L362/followups.json, FU-PRODUCE-INTAKE) has points (1) log number per tally line and (2) paint colour or mark per grade, so the row 13499 reference resolves; L362 is certified in CL-LEAN-20261218-A406-r1.json (sha256 3f0b6546... of the payload).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 13499 follow-up and followups.json checkedAgainst call the L362 amendment 'reviewed, not yet certified'. L362 (45-4023.00) is now certified in CL-LEAN-20261218-A406-r1.json (timestamp 06:52:13Z). The reference itself resolves (points (1) and (2) are in lean-L362/followups.json and match the wording), so no hold; the status words are stale.",
+   "fix": "None needed to certify; the recorder may note that the L362 draft is now certified (A406). Payload not edited."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote lists the inventory export only by its server route (marketplace.controller.ts:555). The page that calls it in v1 is Settings > Key connect > Sheets (sheets-manage-drawer.tsx:249); the other caller sits on /app/marketplace, which V1_HIDDEN_MODULES hides (v1-modules.ts:766-777). The toolsNote counterpart is only 'in part' and no row rests on it, so no hold.",
+   "fix": "Optional: name the Key connect drawer as the v1 door."
+  },
+  {
+   "severity": "note",
+   "text": "Row 13500's precedent 7191 is a casino staffing task; it is a loose analogue, but the row rests equally on the L226c1 13113 and L331 9804 precedents and on LC-D64, so the rating (missing) stands.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A417-r1",
+  "ledgerSequence": "A417",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L360-L377",
+  "timestampUtc": "2026-12-18T07:28:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L361",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "11-3051.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-3051.01",
+      "title": "Quality Control Systems Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L361",
+      "authorBatch": "L361",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-11-3051.01-L361r2.json",
+        "sha256": "332cd89e3972e03a5266822635f1f4cb1a98ba2b0b0a4c6b45e5ea6487495a46",
+        "bytes": 77689,
+        "driveFileId": "1_T-iehIpsbdGC1rW0gaamcDZRlMErCRp",
+        "receiptFile": "LEAN-11-3051.01-L361r2-receipt.json",
+        "receiptSha256": "7602aafb2db7c8f5e2f537e65181289365f802319338dd29d92710e33f3bd231",
+        "receiptDriveFileId": "1LNsKBu9HQM0Ub0mwT6Ji1V0Zgm2kIdnu"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L361",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3051.01-L361r2-reviewer-sonnet-L361.json",
+        "sha256": "c303d9d5ea5ec3a60491df2cb8f5de4380f8c5bc999e6d7bd494e0b1d4f06ea3",
+        "branchPath": "reviews/LEAN/REVIEW-11-3051.01-L361r2-reviewer-sonnet-L361.json",
+        "driveFileId": "1_0sT0ikRBgV-rKJWO1vNRKr48pIC7m2D",
+        "receiptSha256": "884d2ba2adeb6a223d0ca2fedcfde54c241b040ad45404d2d98680ecd71cd5c9",
+        "receiptDriveFileId": "1LNS6cEuq2Zh1TWL7df08WzMvU21KdCSK",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-11-3051.01-L361r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:19, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 29.6 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 11-3051.01: 27 rows: 0 covered, 5 partial (15415, 15416, 15425, 15423, 15406), 22 missing (15405, 15430, 15414, 15428, 15413, 15429, 15431, 15421, 15424, 15417, 15420, 15411, 15427, 15418, 15422, 15407, 15410, 15408, 15419, 15426, 15409, 15412). Why HOLD (r1, reviewer-sonnet-L361): one hold. Row 15424 ('Direct the tracking of defects, test results, or other regularly reported quality control data') was rated partial on a stock write-off record (a count of units removed, not a defect, test result or quality datum) and on free-text calendar, note and custom-field alternatives, but directing is missing under LC-D64 rule (1) and the dossier's own productGapsNote ('a booking, note, event or stock item that merely exists around the act does not make it partial'); the certified L178c1 row 3395 and L083c4 row 40 are missing, and the cited partial precedents (L230r5 14643, L191c2 15890) are tracking verbs, not directing. What changed in r2 (diff by the reviewer, as the payload carries no revision field): row 15424 re-rated partial to missing, the write-off, Movements tab, plan limit and free-text text moved to 'Around it, as context only' with L230r5 and L191c2 distinguished as tracking, not directing; row 15430 now says write-offs count units removed, not quality data; productGapsNote and scopeStatement no longer list the defect tally among partial rows; counts now 0 covered, 5 partial, 22 missing; followups-r2.json differs from followups.json only in batch, writtenUtc and checkedAgainst (now naming MD-COMP-AUDIT-PROGRAMME-SERVER :17942 and S3-E6-HSSE-IPC-SERVER :6725). The same reviewer rechecked r2 as a delta against r1 and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L361, batch 'L361', as found (matches the brief's author-L361). Not a supersession: 11-3051.01 was never lean-certified before.",
+        "counts": {
+          "rows": 27,
+          "covered": 0,
+          "partial": 5,
+          "missing": 22,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "15415",
+              "15416",
+              "15425",
+              "15423",
+              "15406"
+            ],
+            "missing": [
+              "15405",
+              "15430",
+              "15414",
+              "15428",
+              "15413",
+              "15429",
+              "15431",
+              "15421",
+              "15424",
+              "15417",
+              "15420",
+              "15411",
+              "15427",
+              "15418",
+              "15422",
+              "15407",
+              "15410",
+              "15408",
+              "15419",
+              "15426",
+              "15409",
+              "15412"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L361, one occupation; as the author names them (derivedFrom): new dossier, batch L361, one occupation; precedents read by script from /home/user/work/current4 (map /home/user/work/current_payloads4.tsv, payloads matched by sha256 to their certifying ledgers in /home/user/atlas/ledgers): the 11-3051 siblings L083c4 (11-3051.00), L241c1 (.02), L207c1 (.03), L209c1 (.04) and L200c2 (.06), and the closely related L253c1 (17-2112.00 Industrial Engineers), L230r5 (15-1253.00 Software Quality Assurance Analysts and Testers), L084c3 (11-9199.02 Compliance Managers), L191c2 (13-1081.02), L041c2 (11-3071.00), L215c2 (11-3061.00) and L132c1 (27-3041.00); the certified status of each sibling row named in productGaps was read by script",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "r1 HOLD review: [hold] (repaired in r2) Wrong gap status on row 15424 ('Direct the tracking of defects, test results, or other regularly reported quality control data'), rated partial. Under LC-D64 rule (1) and the dossier's own productGaps... | [minor] Partials 15415, 15425, 15423, 15416 and 15406 survive the rating rule: each is rated on the written or recorded half (procedure, criteria, report, approval decision) with the judging, implementing or analysing named as missing, and each is backed by a certifie...",
+          "r2 review: [minor] The r2 dossier has no top-level revision field; it is a repair of a held batch, not a correction of a certified one, so none is required. The first review's minor notes (15416 document type, 15406 typed approver ids) remain optional."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-3051.01-L361-reviewer-sonnet-L361.json",
+          "result": "HOLD",
+          "sha256": "dde1360178ae2f9e63be1ff0df1c0e3f592de6834ed9d5c6fc61093aaab3887a",
+          "payloadSha256": "aac24d12cca1f5a6a0cac85c4afc261ef729a7dab5ef2055c802374bb9465bf8",
+          "followupsPayloadSha256": "b7d722adc8c1e023ed8576792aabb14bfbf67ae4beef2cb233779e5387591694",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L361",
+          "branchPath": "reviews/LEAN/REVIEW-11-3051.01-L361-reviewer-sonnet-L361.json",
+          "driveFileId": "1BpDKXtqOqwzzGLbVHUypLl2fTZOtaEtL",
+          "receiptSha256": "4784cff2e35a251ad014935d94fab75366a843debea25b092f479e283afbdd54",
+          "receiptDriveFileId": "1H-rr70-xnOXnyID9Xp8UxPNdqvWEwBNo"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3051.01-L361r2-reviewer-sonnet-L361.json",
+          "result": "PASS",
+          "sha256": "c303d9d5ea5ec3a60491df2cb8f5de4380f8c5bc999e6d7bd494e0b1d4f06ea3",
+          "payloadSha256": "332cd89e3972e03a5266822635f1f4cb1a98ba2b0b0a4c6b45e5ea6487495a46",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L361"
+        },
+        "r1Payload": {
+          "file": "LEAN-11-3051.01-L361.json",
+          "sha256": "aac24d12cca1f5a6a0cac85c4afc261ef729a7dab5ef2055c802374bb9465bf8",
+          "bytes": 77203,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L361",
+          "driveFileId": "1Zbg4u5z18_pjgLkLDFmSEUHMH6KLrhm-",
+          "receiptFile": "LEAN-11-3051.01-L361-receipt.json",
+          "receiptSha256": "14f53acb82d4e25347673c4addbfe3d3d35c61f73ea2e34994e4e1c5cdf0f170",
+          "receiptDriveFileId": "1c6638Rzz1-laabgE4SmkexmojgG2Fwb0",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L361",
+        "file": "LEAN-L361-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L361; the file of record, accepted by the PASS review; supersedes followups.json (r1, sha256 b7d722adc8c1e023ed8576792aabb14bfbf67ae4beef2cb233779e5387591694, uploaded as LEAN-L361-followups.json, Drive 19lSkdvBgSUgGEUczwgm5enC5XnVLFU-Q, receipt 1o9oglepAmUPIHxbIlJ-vxkawsIYO2H7k), accepted by the r1 HOLD review for its other content and not certified)",
+        "sha256": "448fb9734427b57f2c3702d1847e9893335b864cc41d4f2171e54aa36e6de665",
+        "driveFileId": "1ZsRjntyb2djYpb_FwrsLMbgNirwpEMdk",
+        "receiptFile": "LEAN-L361-followups-r2-receipt.json",
+        "receiptSha256": "76e5b4fb8f540f6183c4e587fca072d856c005774d307e8b3b87f3c26364ab4c",
+        "receiptDriveFileId": "1bH6vtHqheASv-ewmgilxuhrdOHSVZfqZ",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L361",
+        "review": {
+          "files": [
+            "REVIEW-11-3051.01-L361r2-reviewer-sonnet-L361.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 448fb973...) in REVIEW-11-3051.01-L361r2-reviewer-sonnet-L361.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L361",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "448fb9734427b57f2c3702d1847e9893335b864cc41d4f2171e54aa36e6de665"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 new row, 0 amendments: FU-ATLAS-SUPPLIER-QUALITY (new): supplier and contractor quality on the contact: (1) a quality status per supplier or contractor with what it is approved to supply, date, decider and re-evaluation date, (2) the supplier's quality plan or agreement received by revision with the review decision and file, (3) an audit or visit of the supplier's site (incl. an outside laboratory) with findings and corrective actions sharing the planned S3-E6-INCIDENT-CAPA-SERVER register, (4) the supplier's quality record over a period (lots received and rejected, open corrective actions), read with status (1).",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ],
+        "r1File": {
+          "file": "LEAN-L361-followups.json",
+          "sha256": "b7d722adc8c1e023ed8576792aabb14bfbf67ae4beef2cb233779e5387591694",
+          "driveFileId": "19lSkdvBgSUgGEUczwgm5enC5XnVLFU-Q",
+          "receiptFile": "LEAN-L361-followups-receipt.json",
+          "receiptSha256": "e7d7ae0efcc47593afe44fa54b4212dfb753a0ab54fa4c00cab4d68312c9df38",
+          "receiptDriveFileId": "1o9oglepAmUPIHxbIlJ-vxkawsIYO2H7k",
+          "status": "superseded, not certified"
+        }
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L361: 1 new rows and 0 amendments (FU-ATLAS-SUPPLIER-QUALITY). followups-r2.json is the file of record (its one row is unchanged from followups.json); followups.json (r1) was uploaded with a receipt but not certified."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L361 (one new occupation under LC-D65), certified from its r2; r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A409-r1.json / A410.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L361, batch 'L361'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L361 (claude-sonnet-5-5); recorder recorder-L360-L377 (this session). No session is two of these.",
+    "Counts (from the file, by script): 11-3051.01: 27 rows: 0 covered, 5 partial (15415, 15416, 15425, 15423, 15406), 22 missing (15405, 15430, 15414, 15428, 15413, 15429, 15431, 15421, 15424, 15417, 15420, 15411, 15427, 15418, 15422, 15407, 15410, 15408, 15419, 15426, 15409, 15412).",
+    "Follow-ups: 1 new rows, 0 amendments: FU-ATLAS-SUPPLIER-QUALITY: new row: supplier and contractor quality status, quality plan or agreement review, supplier audit or visit with corrective actions, supplier quality record over a period",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: [hold] (repaired in r2) Wrong gap status on row 15424 ('Direct the tracking of defects, test results, or other regularly reported quality control data'), rated partial. Under LC-D64 rule (1) and the dossier's own productGaps... | [minor] Partials 15415, 15425, 15423, 15416 and 15406 survive the rating rule: each is rated on the written or recorded half (procedure, criteria, report, approval decision) with the judging, implementing or analysing named as missing, and each is backed by a certifie... || r2 review: [minor] The r2 dossier has no top-level revision field; it is a repair of a held batch, not a correction of a certified one, so none is required. The first review's minor notes (15416 document type, 15406 typed approver ids) remain optional.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L361 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L361-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L361/receipts/. The r1 payload, r1 HOLD review and superseded r1 follow-up file were uploaded with receipts but not certified.",
+    "Lean total: 629 before, 630 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 629,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A416-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 630
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

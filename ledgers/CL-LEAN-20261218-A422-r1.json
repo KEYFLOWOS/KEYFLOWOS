@@ -1,0 +1,175 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A422-r1",
+  "ledgerSequence": "A422",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L360-L377",
+  "timestampUtc": "2026-12-18T07:28:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L377",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-1066.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1066.00",
+      "title": "Psychology Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L377",
+      "authorBatch": "L377",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1066.00-L377.json",
+        "sha256": "09b90f2bc3e65989b9b0c22da63ff17c82ff17ab07a81a621d7734a1a6836b52",
+        "bytes": 480119,
+        "driveFileId": "1CPd0cD1Wqbku87SA9ljRrDdEA0tUn2oJ",
+        "receiptFile": "LEAN-25-1066.00-L377-receipt.json",
+        "receiptSha256": "163a05e2ff33d69e2155fe69a7f86e1eca5dcbc717bdc49e546ee7ecfc81ddc5",
+        "receiptDriveFileId": "1VITt1VAkMKpx3eMwIszG3HmuxBHZprjY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L377",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1066.00-L377-reviewer-sonnet-L377.json",
+        "sha256": "a741142dea519877aa8f39bf27322539a80b295fccbf8a2f74b0ee02fd11715b",
+        "branchPath": "reviews/LEAN/REVIEW-25-1066.00-L377-reviewer-sonnet-L377.json",
+        "driveFileId": "1Y0PmUXnbAaOFNrWgzEh2bRdV0wjHrbcf",
+        "receiptSha256": "6c1d5b5a6c13c2df542c41d1ef0ddc377928329aef679ceaac9ecc3ed0001c87",
+        "receiptDriveFileId": "1nJK_3Oi5ZI0G3HiauirSZVbbNNSh5NAe",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-1066.00-L377.json), the only revision, whose review is a PASS. Tier C (relevance.csv:317, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 28.3 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-1066.00: 29 rows: 0 covered, 9 partial (6056, 6058, 21119, 6062, 6073, 6060, 21120, 6065, 6068), 20 missing (6053, 6055, 6054, 6057, 6061, 6059, 6063, 20080, 6071, 6066, 6064, 6067, 6069, 6070, 20082, 20081, 20083, 6072, 6074, 6075). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L377, batch 'L377', as found (matches the brief's author-L377). Not a supersession: 25-1066.00 was never lean-certified before.",
+        "counts": {
+          "rows": 29,
+          "covered": 0,
+          "partial": 9,
+          "missing": 20,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6056",
+              "6058",
+              "21119",
+              "6062",
+              "6073",
+              "6060",
+              "21120",
+              "6065",
+              "6068"
+            ],
+            "missing": [
+              "6053",
+              "6055",
+              "6054",
+              "6057",
+              "6061",
+              "6059",
+              "6063",
+              "20080",
+              "6071",
+              "6066",
+              "6064",
+              "6067",
+              "6069",
+              "6070",
+              "20082",
+              "20081",
+              "20083",
+              "6072",
+              "6074",
+              "6075"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L377, one occupation; as the author names them (derivedFrom): new dossier, batch L377, the batch's one occupation; no certified row carries one of its Task IDs (checked by script over the certified rows); 21 of its 29 tasks have certified rows with the same task text after case and commas are set aside, all in the postsecondary teacher dossiers of the 25-1 group, and 8 do not (6053, 6054, 21119, 20080, 6070, 20082, 20081, 20083; nearest texts listed by near.py in the batch's scratch folder: 6053 is a lecture task of the same kind as those dossiers' lecture tasks with other topics, 6054 adds 'laboratory work' to their grading task, 6070 and 20082 are close to the certified supervision rows L239c1 row 5833 and L291 row 6126, 21119 is close to the certified hiring rows, 20083 to L289 row 21130, and 20080 and 20081 have no close certified text). Rows were written in this batch from the certified rows of L357 (25-1193.00; CL-LEAN-20261218-A404-r1.json) for the 22 rows whose tasks it shares, L324 row 21124 (25-1111.00; CL-LEAN-20261218-A373-r1.json) for row 21120, L289 rows 20096 and 21130 (25-1123.00; CL-LEAN-20261218-A338-r1.json) for rows 21119 and 20083, and L291 row 6126 (25-1072.00; CL-LEAN-20261218-A343-r1.json) for rows 6070 and 20082, whose patterns and sibling reasons are carried to the mapped rows (pats.py, sibinit.py, sibwhy.py), with the product fragments of the L357 author scratch (frag.py, written on 4aa0967638); every cite is resolved on this batch's pin (cites.py) and its cited lines compared with 4aa0967638 by script (citediff.py); the ratings, the reasons for siblings not in the source rows' corpus, the rows 20080 and 20081, the term searches and the follow-up searches are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "review: [minor] Row 21119 (recruit and hire new faculty) is rated partial on the hire (invite as a member at team write, or a StaffMember at bookings write, plus the Job Description Template and Employment Offer Letter). The certified corpus is split on hiring text: partial i... | [minor] followups.json checkedAgainst says the 484-file set (413 local, 71 drive) was read 'at about 07:10 UTC', but the file was written at 07:00:11 UTC (its own writtenUtc end) and the index it describes was built at 06:56:47 UTC. The counts are right for the 06:56:... | [minor] Row 6065 and roleAccess say the Inventory door is the Sales hub at revenue read (nav-config.ts:219, 223) while Add Stock Record posts at storefront write (marketplace.controller.ts:161-166); the Lecturer role is not given storefront write and no journey step u... | [note] Row 6056 is partial on the examination paper only; grading and administering a sitting are assessing and missing within the row, as the row states. This matches the seven certified teacher rows of identical text (L357, L324, L289, L296, L267, L299, L239 all pa..."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L377",
+        "file": "LEAN-L377-followups.json",
+        "sourceFile": "followups.json (batch folder L377; the file of record, accepted by the PASS review)",
+        "sha256": "0216f760eabf4d81f8d1a03752bd74431b699875dffee01b7d0f4ad8d430c5ab",
+        "driveFileId": "12YfDSyDuNbXHJAzyzaAKeUhSPhIR-oXk",
+        "receiptFile": "LEAN-L377-followups-receipt.json",
+        "receiptSha256": "16eaa23c9ee982b645f506e93d29e5e89d196ecdcdc2a74a18162e5e914b7f52",
+        "receiptDriveFileId": "1pUn2kfty99BetsffbQ3QzTPDUHHxREH7",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L377",
+        "review": {
+          "files": [
+            "REVIEW-25-1066.00-L377-reviewer-sonnet-L377.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 0216f760...) in REVIEW-25-1066.00-L377-reviewer-sonnet-L377.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L377",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "0216f760eabf4d81f8d1a03752bd74431b699875dffee01b7d0f4ad8d430c5ab"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is held by an existing draft named on its row, or is a teaching, assessing, supervising, planning, advising, research, reviewing, conferring, attending, directing or clinical act with no record of its own (rating rule).",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L377: 0 new rows and 0 amendments. "
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L377 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A409-r1.json / A410.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L377, batch 'L377'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L377 (claude-sonnet-5-5); recorder recorder-L360-L377 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-1066.00: 29 rows: 0 covered, 9 partial (6056, 6058, 21119, 6062, 6073, 6060, 21120, 6065, 6068), 20 missing (6053, 6055, 6054, 6057, 6061, 6059, 6063, 20080, 6071, 6066, 6064, 6067, 6069, 6070, 20082, 20081, 20083, 6072, 6074, 6075).",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review files; nothing edited): review: [minor] Row 21119 (recruit and hire new faculty) is rated partial on the hire (invite as a member at team write, or a StaffMember at bookings write, plus the Job Description Template and Employment Offer Letter). The certified corpus is split on hiring text: partial i... | [minor] followups.json checkedAgainst says the 484-file set (413 local, 71 drive) was read 'at about 07:10 UTC', but the file was written at 07:00:11 UTC (its own writtenUtc end) and the index it describes was built at 06:56:47 UTC. The counts are right for the 06:56:... | [minor] Row 6065 and roleAccess say the Inventory door is the Sales hub at revenue read (nav-config.ts:219, 223) while Add Stock Record posts at storefront write (marketplace.controller.ts:161-166); the Lecturer role is not given storefront write and no journey step u... | [note] Row 6056 is partial on the examination paper only; grading and administering a sitting are assessing and missing within the row, as the row states. This matches the seven certified teacher rows of identical text (L357, L324, L289, L296, L267, L299, L239 all pa...",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L377 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L377-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L377/receipts/.",
+    "Lean total: 634 before, 635 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 634,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A421-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 635
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

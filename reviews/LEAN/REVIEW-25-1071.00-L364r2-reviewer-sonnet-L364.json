@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L364",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1071.00-L364r2.json",
+  "sha256": "0bd4d5398d3280b3716e94c04b963b3cf7683f84eadb91d4cc60f629a4389908"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "aa998a6d66c5b890b6784ca959f00bc1d75d6264be7b665bec17b18df7e08f94"
+ },
+ "result": "PASS",
+ "checked": "Hash of r2 and unchanged followups.json match. lean_check LEAN_OK and lane_check LANE_OK on r2. Diffed r2 against r1 by script: changed top-level fields are approvals, approvalsNote, derivedFrom, journey, notes, ownedEventsNote, productGaps, productGapsNote, records, revision, roleAccess, roleAccessNote, scopeStatement, siblingCheck, timing, toolsNote, and each is listed in revision.changes. Row diff: 6103, 6101, 6114, 6119 partial to missing; 6105 and 6107 text only. Recounted 0 covered, 3 partial (6110, 6111, 6116), 19 missing, matching productGapsNote. The four rows now carry L291's D-381 reason with the owner-ruling caveat and name no unruled question as a basis. O*NET fields unchanged from r1 (verified there). Rebuilt the 602-payload set at atlas acc7adf (379 ledgers, last A389, 10,253 rows) and reproduced all 22 siblingCheck counts (match, share, differ, named) exactly, including the four re-patterned rows. Corpus stamp now one snapshot. Remaining generator mentions (scope, toolsNote, records, journey, productGapsNote, roleAccessNote, approvalsNote) all say it is not relied on under D-381; Lecturer operations write and settings read and Head of department settings read removed, HOD operations write kept for approvals (approval.controller.ts:134-135); syllabus approval entry removed and explained. No remaining document-generator coverage claim, no hidden module counted, no law or regulated claim added. LC-D64(3) unchanged and respected. Follow-ups unchanged: no new row or amendment, still correct.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "The r1 hold (four partials resting on the unruled D-381 frame) and the minor corpus-stamp finding are both repaired; every change is listed in revision.changes and nothing unlisted changed.",
+   "fix": "none"
+  }
+ ]
+}

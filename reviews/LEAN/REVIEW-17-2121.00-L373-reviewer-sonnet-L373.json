@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L373",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2121.00-L373.json",
+  "sha256": "0058ea703bf811d8dc52df5612293cf05033eaec5d2d8383254fe6f35c89996d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cf90b61b1f1689a1162e36aa57c792b43ed9d97cf17ccf3a1049c44e068ae379"
+ },
+ "result": "PASS",
+ "checked": "Marine Engineers and Naval Architects 17-2121.00, tier C, pinned 7b1fd04dfe. Hashes of both files matched. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 30 tasks (23 Core, 7 Supplemental) at task_statements.csv:3455-3484, every task text, type, IM value and row number, all 23 'above N' ranks, the Core-then-Supplemental ordering, 40 software rows (13776-13815) with example and element, the 14-element tally, 13 Hot and 5 In Demand, description row 172 and the emerging task row 65. productGaps recounted: 0 covered, 8 partial (21907, 21905, 21899, 21893, 21902, 21908, 21906, 21914), 22 missing, matching the note. All 62 certified-precedent citations (row, occupation, status, ledger) matched the current payloads by script (current4, lean-L284, L320, L329r2, L334r2). The 8 partials tested against the rating rule, LC-D63b and LC-D64: 21908 rests on a booking naming the staff member (hands-on repair stated missing); 21902 rests on actual expense and booking records, not an estimate or internal costing (21893's estimating and planning are stated missing within the row, the cost build-up of a vessel is called internal costing); 21893, 21905, 21899 rest on the generator-drafted written document, as the L112c4, L320, L170c2, L284 and L207c1 precedents; 21914 on a booking with staff; 21906 and 21907 on the purchase and contact records, as the 53-5021/53-5031 and 11-9121.01 precedents; none rests on an unruled owner question. Opened all 82 path:line cites on the pin and read the key ones (booking-form.tsx:245, bookings.service.ts:92/533/720/1945, documents.controller.ts:21 operations write, documents.service.ts:457-487 hand edit makes no version and 491-524 records approver, create-event-dialog.tsx:165-174, SendGmailMessageDto, uploads allowed types, flow-bridge :32/:43/:91, schema models and lines, v1-modules hidden entries, nav-config, team presets, approvals page). Repeated the term searches over apps and packages (.ts, .tsx, .prisma, test paths skipped): marine 6, naval 0, vessel 1, hull 3, boat 1, shipyard 0, dry-dock 0, sea-trial 0, propuls 0, all as labelled. Repeated the WORK-LEDGER search (106/361/171 rows, all patterns 0) and the follow-up index search (488 files, 1062 FU objects: marine 3, naval 1, vessel 14, hull 2, others 0). Sampled 32 absolute-word sentences by script and checked each against code; no false claim found. Roles: the document generator needs operations write and settings read and both roles carry them; Staff grants labelled as above preset. ownedEvents booking. has real emitters; expense., quote., invoice. correctly not listed; calendar_event. not matched by /^calendar\\./. No law, board, licence or regulated claim; ttNote and licensing UNVERIFIED with nothing named. Upload and field lists say including. Followups.json: no new row and no amendment; all 19 referenced draft ids exist in the files named (latest r2 where one exists), none duplicated.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 21902's text does not say outright that its expense records are actual costs kept (not internal costing under LC-D63b); the rating is correct, only the explicit sentence is missing.",
+   "fix": "Add one clause: the expenses are the actual costs paid, not a cost estimate."
+  },
+  {
+   "severity": "note",
+   "text": "Row 21908 also cites emailing an outside workshop beside the booking; the partial rests on the booking naming the staff member (LC-D64 (1)), which is stated, so the rating stands.",
+   "fix": "Optional: say the workshop email is context only."
+  },
+  {
+   "severity": "note",
+   "text": "Row 21907 says a reply is not read on a v1 page because KEY inbox is deferred; the contact Timeline has an Email channel filter fed by other event sources. Gmail ingestion itself writes only to KEY inbox threads, so the claim holds for the Gmail reply.",
+   "fix": "Optional: say 'a Gmail reply'."
+  }
+ ]
+}

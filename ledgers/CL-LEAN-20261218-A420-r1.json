@@ -1,0 +1,176 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A420-r1",
+  "ledgerSequence": "A420",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L360-L377",
+  "timestampUtc": "2026-12-18T07:28:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L373",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "17-2121.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-2121.00",
+      "title": "Marine Engineers and Naval Architects",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L373",
+      "authorBatch": "L373",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2121.00-L373.json",
+        "sha256": "0058ea703bf811d8dc52df5612293cf05033eaec5d2d8383254fe6f35c89996d",
+        "bytes": 104610,
+        "driveFileId": "10_M_9wddQcS2OB69rj36Y4PdiKk7fehg",
+        "receiptFile": "LEAN-17-2121.00-L373-receipt.json",
+        "receiptSha256": "9525624a0bce7042339f6ee46b4a863366af931c0e6ef240db714441b9bd1bb6",
+        "receiptDriveFileId": "1DJQ0Qs4FDZmKpUoYBFc3ajIqGz3w_zn-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L373",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2121.00-L373-reviewer-sonnet-L373.json",
+        "sha256": "80aae8178de80f65cde88fc710410d8b8a29956a045b56c543c4279757a62716",
+        "branchPath": "reviews/LEAN/REVIEW-17-2121.00-L373-reviewer-sonnet-L373.json",
+        "driveFileId": "1gRnd7WFzTADitzP6uavhkqpCS8hzUHvt",
+        "receiptSha256": "6b9112215d3b73f16cfb469bcc77e9c690342e7e49eb2abe4db5ee8aeb7075a8",
+        "receiptDriveFileId": "15F8cTsR6zqagPHESXz3D--K-Cz1qV3bI",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-2121.00-L373.json), the only revision, whose review is a PASS. Tier C (relevance.csv:172, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 28.9 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 17-2121.00: 30 rows: 0 covered, 8 partial (21907, 21905, 21899, 21893, 21902, 21908, 21906, 21914), 22 missing (21890, 21887, 21915, 21889, 21903, 21894, 21895, 21900, 21892, 21896, 21910, 21916, 21901, 21904, 21898, 21913, 21911, 21909, 21912, 21888, 21897, 21891). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L373, batch 'L373', as found (matches the brief's author-L373). Not a supersession: 17-2121.00 was never lean-certified before.",
+        "counts": {
+          "rows": 30,
+          "covered": 0,
+          "partial": 8,
+          "missing": 22,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "21907",
+              "21905",
+              "21899",
+              "21893",
+              "21902",
+              "21908",
+              "21906",
+              "21914"
+            ],
+            "missing": [
+              "21890",
+              "21887",
+              "21915",
+              "21889",
+              "21903",
+              "21894",
+              "21895",
+              "21900",
+              "21892",
+              "21896",
+              "21910",
+              "21916",
+              "21901",
+              "21904",
+              "21898",
+              "21913",
+              "21911",
+              "21909",
+              "21912",
+              "21888",
+              "21897",
+              "21891"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L373, one occupation; as the author names them (derivedFrom): new dossier, batch L373; the consultancy frame and the design, analysis, testing and report rows follow the certified L284 mechanical engineers dossier (17-2121.00's related occupation 17-2141.00, current payload lean-L284/LEAN-17-2141.00-L284.json) and the certified L253c1 industrial engineers dossier (17-2112.00); the vessel, machinery, repair and procurement rows follow the certified L233c1 ship engineers (53-5031.00) and L220c2 captains, mates and pilots (53-5021.00) dossiers; the specification and report rows follow the certified L112c4 architects (17-1011.00), L320 landscape architects (17-1012.00), L334r2 civil engineers (17-2051.00) and L170c2 civil engineering technologists (17-3022.00) dossiers. The current certified payload of each id was found by script (prec.py and corpus.py in the scratch folder /home/user/work/scratch/L373gen) from the latest ledger entry in state/ATLAS-STATE.json ledgersReplayed order, matched by sha256 in /home/user/work/current4/ and the lean batch folders; precedent statuses were read by script from those payloads (prow.py). Each product cite was resolved on this batch's own archive of the pin.",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "review: [note] Row 21902's text does not say outright that its expense records are actual costs kept (not internal costing under LC-D63b); the rating is correct, only the explicit sentence is missing. | [note] Row 21908 also cites emailing an outside workshop beside the booking; the partial rests on the booking naming the staff member (LC-D64 (1)), which is stated, so the rating stands. | [note] Row 21907 says a reply is not read on a v1 page because KEY inbox is deferred; the contact Timeline has an Email channel filter fed by other event sources. Gmail ingestion itself writes only to KEY inbox threads, so the claim holds for the Gmail reply."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L373",
+        "file": "LEAN-L373-followups.json",
+        "sourceFile": "followups.json (batch folder L373; the file of record, accepted by the PASS review)",
+        "sha256": "cf90b61b1f1689a1162e36aa57c792b43ed9d97cf17ccf3a1049c44e068ae379",
+        "driveFileId": "1tGhR9HrzRLhjENENzZ7O5s2_5eZyQspx",
+        "receiptFile": "LEAN-L373-followups-receipt.json",
+        "receiptSha256": "148a6d7148d88d341fd54400ec785724afa33d6e98402fdf436a365b8aa0c9c0",
+        "receiptDriveFileId": "1y5TvG_SnAdDlqFgHGakh10WF17gXHhCf",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L373",
+        "review": {
+          "files": [
+            "REVIEW-17-2121.00-L373-reviewer-sonnet-L373.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 cf90b61b...) in REVIEW-17-2121.00-L373-reviewer-sonnet-L373.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L373",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "cf90b61b1f1689a1162e36aa57c792b43ed9d97cf17ccf3a1049c44e068ae379"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is an act the rating rule leaves missing with no record of its own, or is held by an existing draft named on its row (19 referenced draft ids all exist, latest r2 where one exists, none duplicated).",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L373: 0 new rows and 0 amendments. "
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L373 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A409-r1.json / A410.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L373, batch 'L373'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L373 (claude-sonnet-5-5); recorder recorder-L360-L377 (this session). No session is two of these.",
+    "Counts (from the file, by script): 17-2121.00: 30 rows: 0 covered, 8 partial (21907, 21905, 21899, 21893, 21902, 21908, 21906, 21914), 22 missing (21890, 21887, 21915, 21889, 21903, 21894, 21895, 21900, 21892, 21896, 21910, 21916, 21901, 21904, 21898, 21913, 21911, 21909, 21912, 21888, 21897, 21891).",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review files; nothing edited): review: [note] Row 21902's text does not say outright that its expense records are actual costs kept (not internal costing under LC-D63b); the rating is correct, only the explicit sentence is missing. | [note] Row 21908 also cites emailing an outside workshop beside the booking; the partial rests on the booking naming the staff member (LC-D64 (1)), which is stated, so the rating stands. | [note] Row 21907 says a reply is not read on a v1 page because KEY inbox is deferred; the contact Timeline has an Email channel filter fed by other event sources. Gmail ingestion itself writes only to KEY inbox threads, so the claim holds for the Gmail reply.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L373 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L373-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L373/receipts/.",
+    "Lean total: 632 before, 633 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 632,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A419-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 633
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

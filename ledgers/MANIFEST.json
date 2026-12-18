@@ -2393,6 +2393,41 @@
    "file": "CL-LEAN-20261218-A415-r1.json",
    "sha256": "be7402a1a3c2fc1e789a187b0a14c0bf02f4b06d49a5e83d070b8d1d023432b8",
    "driveId": "14dkgSuCTIhzLZqudzeSOIzOGyS7h__xZ"
+  },
+  {
+   "file": "CL-LEAN-20261218-A416-r1.json",
+   "sha256": "3ea58b20fac60d566716289a889c1fb623df9886efe46055ab22da1d3c68c96f",
+   "driveId": "1NyvTdeiijNKNYkNvaAbJew8SnaJ54EOi"
+  },
+  {
+   "file": "CL-LEAN-20261218-A417-r1.json",
+   "sha256": "b80eec2113bf2e9dbb824f8925dafeee41ac474e4bf5b003200b8fe288b9d5a1",
+   "driveId": "1CCmMu-f8_cZXIIioRbXIu9LGVx_fMfyJ"
+  },
+  {
+   "file": "CL-LEAN-20261218-A418-r1.json",
+   "sha256": "e76ed8639a5c4453ac9d31ed448013c8d9332dabecdc0b7e731e8947c3285ee3",
+   "driveId": "13kesR2nRIav0WRWENCruQlnpX0Sa0lB8"
+  },
+  {
+   "file": "CL-LEAN-20261218-A419-r1.json",
+   "sha256": "a829d3bec069396bb44bf3c92e333633933cd2275f682f61d6f34a7659800195",
+   "driveId": "1nAFSe38b4TlWSeH_o6hN1heZJ92zHqLs"
+  },
+  {
+   "file": "CL-LEAN-20261218-A420-r1.json",
+   "sha256": "fcd543a1c3e94e319c845d1daa00c12e6a541b3094a5c451b5d7d31f1adbfb06",
+   "driveId": "1-9FnDH3HWL7rkgUwla16i5sY6hAdxTkw"
+  },
+  {
+   "file": "CL-LEAN-20261218-A421-r1.json",
+   "sha256": "ad4111e54134b17b7ec15be0a01016d9bf5f1c70f6a37da88fd18442836e17a8",
+   "driveId": "1zituPLd2hlXYQogk-ogPoCcImVRiFOSd"
+  },
+  {
+   "file": "CL-LEAN-20261218-A422-r1.json",
+   "sha256": "11c8a2bd02a74168815d3b0ad80d4e1801907e33fb310ed8c7367d49f274f2d1",
+   "driveId": "1WJModiWBAectVARbUquQ7hUNpZIQTqFm"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
