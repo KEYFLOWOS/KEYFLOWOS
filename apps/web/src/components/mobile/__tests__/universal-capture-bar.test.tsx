@@ -38,7 +38,7 @@ describe("UniversalCaptureBar", () => {
 
     fireEvent.click(screen.getByTestId("capture-bar-quick-toggle"));
     expect(screen.getByRole("button", { name: /New Booking/i })).toHaveAttribute("data-href", "/app/bookings");
-    expect(screen.getByRole("button", { name: /Quick Contact/i })).toHaveAttribute("data-href", "/app/crm/contacts?new=1");
+    expect(screen.getByRole("button", { name: /Quick Contact/i })).toHaveAttribute("data-href", "/app/crm/contacts?action=new");
     expect(screen.getByRole("button", { name: /Invoice/i })).toHaveAttribute("data-href", "/app/commerce/invoices");
   });
 
