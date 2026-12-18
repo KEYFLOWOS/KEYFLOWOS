@@ -3,7 +3,7 @@
   "ownerDecision": "LC-D40 / LC-D41 (EG-027)",
   "rule": "Every Prisma model in packages/db/prisma/schema.prisma MUST have an explicit canonical semantic owner matching an existing server module or core subsystem (0 unassigned).",
   "totals": {
-    "models": 446,
+    "models": 448,
     "unassigned": 0
   },
   "owners": {
@@ -258,6 +258,7 @@
     "IntegrationSyncRun": "integration-hub",
     "IntellectualPropertyProfile": "business-genome",
     "InteractionIntent": "communications",
+    "InventoryLot": "marketplace",
     "InventoryStock": "marketplace",
     "Invoice": "commerce",
     "InvoiceItem": "commerce",
@@ -348,6 +349,7 @@
     "ProductRoadmapInsight": "admin-analytics",
     "ProductSourceLink": "supplier",
     "ProductTierPrice": "commerce",
+    "ProductUnit": "marketplace",
     "ProductVariant": "supplier",
     "ProfileView": "community",
     "ProgressSnapshot": "blueprint",

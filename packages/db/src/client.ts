@@ -429,6 +429,11 @@ const BUSINESS_ID_MODELS = new Set([
   'IngestionItem', 'IntegrationConnection', 'InventoryStock', 'KeyCallSession',
   'Membership', 'MessageIntake', 'SitePageDraft', 'SyncJob', 'WhatsAppMessage',
 
+  // ── ATLAS-E5 (CAP-LOT-EXPIRY-UOM), 2026-12-18 ─────────────────────────────
+  // Added with the models: InventoryLotsService reads and writes them by id or
+  // by (businessId, ...) filters only, never findUnique on a global key.
+  'InventoryLot', 'ProductUnit',
+
   // ── MIGRATION-SET-A (D-167), 2026-11-24 ───────────────────────────────────
   // Added in the same commit as the ProductTierPrice model so the tenant
   // interceptor scopes every read and write by default from day one.

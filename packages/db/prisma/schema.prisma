@@ -312,6 +312,8 @@ model Business {
   warehouses                   Warehouse[]
   inventoryStocks              InventoryStock[]
   stockMovements               StockMovement[]
+  inventoryLots                InventoryLot[] // ATLAS-E5 (CAP-LOT-EXPIRY-UOM)
+  productUnits                 ProductUnit[] // ATLAS-E5 (CAP-LOT-EXPIRY-UOM)
   shipments                    Shipment[]
   customsDeclarations          CustomsDeclaration[]
   preOrders                    PreOrder[]
@@ -3489,6 +3491,14 @@ model Product {
   outOfStockBehavior String?  @default("hide") @map("out_of_stock_behavior") // hide, show_oos, allow_backorder
   compareAtPrice     Decimal? @db.Decimal(18, 4) @map("compare_at_price")
 
+  // ATLAS-E5 (CAP-LOT-EXPIRY-UOM, packet Claude-RSCH-20261217-E5-r2; Q1 = A): stock is kept in whole
+  // numbers of the base unit; every other unit (ProductUnit) is an exact integer multiple of it.
+  baseUnitCode       String  @default("each") @map("base_unit_code")
+  lotTracked         Boolean @default(false) @map("lot_tracked")
+  expiryTracked      Boolean @default(false) @map("expiry_tracked") // implies lotTracked
+  expiryWarningDays  Int?    @map("expiry_warning_days") // null -> pack default
+  expiryCriticalDays Int?    @map("expiry_critical_days") // null -> pack default; <= warning
+
   // Resource Marketplace (Community Phase 5)
   resourceType String? @map("resource_type") // TEMPLATE, PROMPT_LIBRARY, PROCESS_DOC, EDU_CONTENT, CANVA_KIT, OTHER
   downloadUrl  String? @map("download_url")
@@ -3506,6 +3516,8 @@ model Product {
   projectTemplate     ProjectTemplate? // Link to a project template
   marketplaceListings MarketplaceListing[]
   inventoryStocks     InventoryStock[]
+  inventoryLots       InventoryLot[]
+  units               ProductUnit[]
   preOrders           PreOrder[]
   orderItems          MarketplaceOrderItem[]
   variants            ProductVariant[]
@@ -3601,6 +3613,10 @@ model QuoteItem {
   productId String?  @map("product_id")
   product   Product? @relation(fields: [productId], references: [id], onDelete: NoAction) // DATA INTEGRITY: Keep item history
 
+  // ATLAS-E5 (Q1 = A): the unit the line was entered in and its quantity in the product's base unit.
+  unitCode     String? @map("unit_code")
+  baseQuantity Int?    @map("base_quantity")
+
   @@index([quoteId])
   @@index([productId])
   @@map("quote_items")
@@ -3680,6 +3696,10 @@ model InvoiceItem {
   invoice   Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade) // Safe to cascade
   productId String?  @map("product_id")
   product   Product? @relation(fields: [productId], references: [id], onDelete: NoAction) // DATA INTEGRITY
+
+  // ATLAS-E5 (Q1 = A): the unit the line was entered in and its quantity in the product's base unit.
+  unitCode     String? @map("unit_code")
+  baseQuantity Int?    @map("base_quantity")
 
   @@index([invoiceId])
   @@index([productId])
@@ -5835,6 +5855,7 @@ model Warehouse {
   isActive Boolean @default(true) @map("is_active")
 
   inventoryStocks   InventoryStock[]
+  inventoryLots     InventoryLot[]
   fulfillmentRoutes FulfillmentRoute[]
 
   createdAt DateTime @default(now()) @map("created_at")
@@ -5859,6 +5880,9 @@ model InventoryStock {
   costPerUnit Decimal? @db.Decimal(24, 12) @map("cost_per_unit")
   currency    String @default("TTD")
 
+  // ATLAS-E5: for a lot-tracked product the lots split this row; quantity stays the authoritative total.
+  lots InventoryLot[]
+
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@unique([productId, warehouseId])
@@ -5880,12 +5904,81 @@ model StockMovement {
   referenceId    String? @map("reference_id")
   createdBy      String? @map("created_by")
 
+  // ATLAS-E5: one movement per lot touched; quantityChange stays in base units.
+  lotId             String?       @map("lot_id")
+  lot               InventoryLot? @relation(fields: [lotId], references: [id], onDelete: NoAction)
+  unitCode          String?       @map("unit_code") // the unit the member entered
+  quantityInUnit    Int?          @map("quantity_in_unit") // quantity in unitCode, for display
+  lotOverrideReason String?       @map("lot_override_reason") // CUSTOMER_REQUEST | DAMAGED_PACK | PICKED_WRONG | OTHER
+
   createdAt DateTime @default(now()) @map("created_at")
 
   @@index([businessId])
   @@index([warehouseId])
   @@index([productId])
+  @@index([lotId])
   @@map("stock_movements")
+}
+
+/// ATLAS-E5 (CAP-LOT-EXPIRY-UOM, packet Claude-RSCH-20261217-E5-r2; Q1 = A): one unit of a product.
+/// baseMultiple base units make one of this unit; exactly one row per product has baseMultiple 1
+/// and code = Product.baseUnitCode. A product with no rows reads as its base unit alone.
+model ProductUnit {
+  id             String   @id @default(cuid())
+  businessId     String   @map("business_id")
+  business       Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  productId      String   @map("product_id")
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  code           String // ^[a-z0-9_]{1,16}$
+  label          String // 1-32 chars, display only
+  baseMultiple   Int      @map("base_multiple") // >= 1; 1 only for the base unit
+  isPurchaseUnit Boolean  @default(true) @map("is_purchase_unit")
+  isSaleUnit     Boolean  @default(true) @map("is_sale_unit")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([productId, code])
+  @@index([businessId, productId])
+  @@map("product_units")
+}
+
+/// ATLAS-E5 (CAP-LOT-EXPIRY-UOM): a lot of stock under one InventoryStock row (product x warehouse).
+/// Invariant for a lot-tracked product: sum(quantity where status != WRITTEN_OFF) = InventoryStock.quantity
+/// and sum(reserved) = InventoryStock.reserved, checked in the transaction of every write.
+/// EXPIRED is derived from expiresOn and the business date, never stored.
+model InventoryLot {
+  id               String         @id @default(cuid())
+  businessId       String         @map("business_id")
+  business         Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  productId        String         @map("product_id")
+  product          Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  warehouseId      String         @map("warehouse_id")
+  warehouse        Warehouse      @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  inventoryStockId String         @map("inventory_stock_id")
+  inventoryStock   InventoryStock @relation(fields: [inventoryStockId], references: [id], onDelete: NoAction)
+
+  lotNumber    String    @map("lot_number") // as entered, validated (^[A-Za-z0-9./_-]{1,40}$)
+  lotNumberKey String    @map("lot_number_key") // upper-cased, trimmed
+  expiresOn    DateTime? @map("expires_on") @db.Date // null: does not expire
+  receivedAt   DateTime  @default(now()) @map("received_at")
+  quantity     Int       @default(0) // base units, >= 0
+  reserved     Int       @default(0) // >= 0, <= quantity
+  status       String    @default("AVAILABLE") // AVAILABLE | QUARANTINED | RECALLED | WRITTEN_OFF | DEPLETED
+  sourceType   String    @map("source_type") // PO_RECEIPT | SET_STOCK | IMPORT | ADJUSTMENT | TRANSFER_IN | OPENING | MIGRATED
+  sourceId     String?   @map("source_id")
+  createdBy    String?   @map("created_by")
+
+  movements StockMovement[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([inventoryStockId, lotNumberKey, expiresOn])
+  @@index([businessId, expiresOn])
+  @@index([businessId, productId])
+  @@index([inventoryStockId])
+  @@map("inventory_lots")
 }
 
 model MarketplaceOrder {
@@ -5948,6 +6041,10 @@ model MarketplaceOrderItem {
   unitPrice Decimal @db.Decimal(18, 4) @map("unit_price")
   total     Decimal @db.Decimal(18, 4)
   currency  String  @default("TTD")
+
+  // ATLAS-E5 (Q1 = A): the unit the line was entered in and its quantity in the product's base unit.
+  unitCode     String? @map("unit_code")
+  baseQuantity Int?    @map("base_quantity")
 
   @@index([orderId])
   @@map("marketplace_order_items")
