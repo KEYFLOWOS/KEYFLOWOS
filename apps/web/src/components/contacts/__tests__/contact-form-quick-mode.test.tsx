@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { settle } from "@/test/settle";
 import type { ContactFormData } from "../contact-form";
 
 const envState = vi.hoisted(() => ({ mobile: true }));
@@ -67,11 +68,12 @@ describe("ContactForm Phone-First Quick-Add mode", () => {
     });
   });
 
-  it("expands to full form via 'More details' without losing already typed fields", () => {
+  it("expands to full form via 'More details' without losing already typed fields", async () => {
     envState.mobile = true;
     stubCustomFieldDefinitions();
 
     render(<ContactForm businessId="biz_1" onCancel={() => {}} onSubmit={async () => true} />);
+    await settle();
 
     fireEvent.change(screen.getByLabelText(/Name \*/i), { target: { value: "Keisha" } });
     fireEvent.click(screen.getByTestId("contact-form-more-details"));
@@ -85,7 +87,7 @@ describe("ContactForm Phone-First Quick-Add mode", () => {
     expect(screen.getByTestId("contact-form-quick-mode")).toBeInTheDocument();
   });
 
-  it("never collapses an Edit Contact form into quick mode even on phones", () => {
+  it("never collapses an Edit Contact form into quick mode even on phones", async () => {
     envState.mobile = true;
     stubCustomFieldDefinitions();
 
@@ -97,6 +99,7 @@ describe("ContactForm Phone-First Quick-Add mode", () => {
         onSubmit={async () => true}
       />,
     );
+    await settle();
 
     expect(screen.getByText("Edit Contact")).toBeInTheDocument();
     expect(screen.queryByTestId("contact-form-quick-mode")).toBeNull();

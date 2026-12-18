@@ -178,6 +178,7 @@ describe('Commerce public quote e2e', () => {
     prisma.quotes = [];
     crm.logContactEvent.mockClear();
     emitSpy = vi.spyOn(events, 'emit');
+    emitSpy.mockClear();
   });
 
   function seedQuote(overrides: Partial<QuoteRow> = {}): QuoteRow {
