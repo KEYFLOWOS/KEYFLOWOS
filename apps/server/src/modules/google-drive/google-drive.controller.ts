@@ -1,8 +1,8 @@
-import { Controller, Get, Post, Delete, Patch, Param, Query, Body, Req, Res, UseGuards, Inject, Optional } from '@nestjs/common';
+import { Controller, Get, Post, Delete, Patch, Param, Query, Body, Req, Res, UseGuards, Inject } from '@nestjs/common';
 import { Response } from 'express';
 import { GoogleDriveService } from './google-drive.service';
 import { GENERATED_DOCUMENT_MODULES, GeneratedDocumentService, generatedDocumentModule } from './generated-document.service';
-import { TRANSACTIONAL_EMAIL_PORT, TransactionalEmailPort } from '../../core/ports/platform-ports';
+import { TransactionalEmailService } from '../notifications/transactional-email.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -32,7 +32,7 @@ export class GoogleDriveController {
   constructor(
     @Inject(GoogleDriveService) private readonly driveService: GoogleDriveService,
     @Inject(GeneratedDocumentService) private readonly generatedDocService: GeneratedDocumentService,
-    @Optional() @Inject(TRANSACTIONAL_EMAIL_PORT) private readonly emailService: TransactionalEmailPort | undefined,
+    @Inject(TransactionalEmailService) private readonly emailService: TransactionalEmailService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
   ) {}
 
@@ -430,7 +430,6 @@ export class GoogleDriveController {
     }
 
     if (!user?.email) return { sent: false, reason: 'No recipient email found' };
-    if (!this.emailService) return { sent: false, reason: 'Email service unavailable.' };
 
     try {
       const result = await this.emailService.send({
