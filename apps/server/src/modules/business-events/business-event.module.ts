@@ -1,4 +1,5 @@
 import { Module, Global } from '@nestjs/common';
+import { BUSINESS_EVENT_PORT } from '../../core/ports/platform-ports';
 import { BusinessEventService } from './business-event.service';
 import { BusinessEventInterceptor } from './business-event.interceptor';
 import { BusinessEventQueueService } from './business-event.queue';
@@ -9,6 +10,7 @@ import { BusinessEventAnomalyService } from './business-event-anomaly.service';
 @Module({
   providers: [
     BusinessEventService,
+    { provide: BUSINESS_EVENT_PORT, useExisting: BusinessEventService },
     BusinessEventInterceptor,
     BusinessEventQueueService,
     ResilientEmitterService,
@@ -16,6 +18,7 @@ import { BusinessEventAnomalyService } from './business-event-anomaly.service';
   ],
   exports: [
     BusinessEventService,
+    BUSINESS_EVENT_PORT,
     BusinessEventInterceptor,
     BusinessEventQueueService,
     ResilientEmitterService,
