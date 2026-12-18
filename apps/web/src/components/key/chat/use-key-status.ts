@@ -58,7 +58,7 @@ export function useKeyStatus() {
 
         // Back off while quiet (5s → up to 30s), snap back fast when busy.
         delay = next === "idle" ? Math.min(Math.round(delay * 1.5), 30000) : 5000;
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-key-status] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // silently fail — also back off so an error loop can't hammer either
         delay = Math.min(Math.round(delay * 1.5), 30000);
       }

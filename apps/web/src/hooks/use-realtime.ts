@@ -35,7 +35,7 @@ export function useRealtime(businessId: string | null, onEvent: (event: Realtime
         try {
           const data = JSON.parse(msg.data) as RealtimeEvent;
           onEventRef.current(data);
-        } catch {
+        } catch (__nfErr) { console.warn(`[use-realtime] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           // ignore malformed
         }
       };

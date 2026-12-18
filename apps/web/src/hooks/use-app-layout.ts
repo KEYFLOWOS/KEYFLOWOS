@@ -285,7 +285,7 @@ export function useAppLayout(): AppLayoutState {
           filtered.unshift({ label, href: pathname, timestamp: Date.now() });
           localStorage.setItem(key, JSON.stringify(filtered.slice(0, 5)));
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[use-app-layout] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
   }, [pathname]);
 

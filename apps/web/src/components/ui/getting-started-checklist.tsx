@@ -78,7 +78,7 @@ export function GettingStartedChecklist({
         setHasContacts(!!s?.contacts);
         setHasBusinessHours(!!s?.businessHours);
         setStoreEnabled(!!s?.storefront);
-      } catch {
+      } catch (__nfErr) { console.warn(`[getting-started-checklist] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // Silently fail — checklist defaults to unchecked
       } finally {
         if (!cancelled) setLoading(false);

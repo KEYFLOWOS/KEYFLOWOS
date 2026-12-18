@@ -22,7 +22,7 @@ export function safeFromParam(
 
     // Strip query and hash to prevent injection through those channels.
     return url.pathname;
-  } catch {
+  } catch (__nfErr) { console.warn(`[safe-redirect] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Fall back to basic path validation for malformed URLs.
     if (!raw.startsWith("/") || raw.startsWith("//") || !raw.startsWith("/app")) {
       return DEFAULT_APP_REDIRECT;

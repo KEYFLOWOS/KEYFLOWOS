@@ -183,7 +183,7 @@ function displayDetail(item: ActivityItem): string | null {
     try {
       const parsed: unknown = JSON.parse(detail);
       if (parsed !== null && typeof parsed === "object") return null;
-    } catch {
+    } catch (__nfErr) { console.warn(`[business-timeline] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // Not JSON: an ordinary sentence that starts with a bracket.
     }
   }

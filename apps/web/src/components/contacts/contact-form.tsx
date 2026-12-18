@@ -141,7 +141,7 @@ const LINK_REFUSAL = "Enter the full link, starting with https://";
 function isFullLink(value: string): boolean {
   try {
     return Boolean(new URL(value));
-  } catch {
+  } catch (__nfErr) { console.warn(`[contact-form] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }
