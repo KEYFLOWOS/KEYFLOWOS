@@ -72,9 +72,9 @@ export class PromoCodeService {
       throw new BadRequestException('This promo code has reached its usage limit');
     }
 
-    if (promo.minOrderValue !== null && orderSubtotal < promo.minOrderValue) {
+    if (promo.minOrderValue !== null && orderSubtotal < Number(promo.minOrderValue)) {
       throw new BadRequestException(
-        `Minimum order value of ${promo.minOrderValue} required for this promo code`,
+        `Minimum order value of ${Number(promo.minOrderValue)} required for this promo code`,
       );
     }
 
