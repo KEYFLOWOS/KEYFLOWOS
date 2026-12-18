@@ -47,7 +47,7 @@ function parseKeyRing(): ParsedKeyRing | null {
   try {
     parsed = JSON.parse(rawRing);
   } catch (__nfErr) { logNonFatalError('token-crypto', __nfErr);
-    throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a JSON object mapping key IDs to secrets');
+    throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a JSON object mapping key IDs to secrets', { cause: __nfErr });
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a non-empty JSON object');

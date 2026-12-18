@@ -9145,7 +9145,7 @@ ${triage.standingContext}`;
     try {
       registry = this.moduleRef.get(KeyCortexToolRegistryService, { strict: false });
     } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
-      throw new Error(`${toolName} is unavailable: the cortex registry is not loaded`);
+      throw new Error(`${toolName} is unavailable: the cortex registry is not loaded`, { cause: __nfErr });
     }
 
     if (!registry.hasTool(cortexName)) {
