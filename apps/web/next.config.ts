@@ -305,6 +305,34 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const configuredApiOrigin = (() => {
+      try {
+        const raw = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+        if (!raw || raw.startsWith("/")) return "";
+        return new URL(raw).origin;
+      } catch {
+        return "";
+      }
+    })();
+    const allowLoopbackHttp =
+      !isProd ||
+      configuredApiOrigin.startsWith("http://localhost") ||
+      configuredApiOrigin.startsWith("http://127.0.0.1") ||
+      configuredApiOrigin.endsWith(".test.local");
+    const extraConnectSources = [
+      configuredApiOrigin,
+      ...(allowLoopbackHttp
+        ? ["http://localhost:*", "http://127.0.0.1:*", "ws://localhost:*", "ws://127.0.0.1:*"]
+        : []),
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const extraImgSources = [
+      configuredApiOrigin,
+      ...(allowLoopbackHttp ? ["http://localhost:*", "http://127.0.0.1:*"] : []),
+    ]
+      .filter(Boolean)
+      .join(" ");
     const baseCspDirectives = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -314,11 +342,11 @@ const nextConfig: NextConfig = {
         ? "script-src 'self' 'unsafe-inline'"
         : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https:",
+      extraImgSources ? `img-src 'self' data: blob: https: ${extraImgSources}` : "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",
-      isProd
-        ? "connect-src 'self' https: wss:"
-        : "connect-src 'self' https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*",
+      extraConnectSources
+        ? `connect-src 'self' https: wss: ${extraConnectSources}`
+        : "connect-src 'self' https: wss:",
       "frame-src 'self' https:",
     ];
     const buildCsp = (frameAncestors: string) =>
