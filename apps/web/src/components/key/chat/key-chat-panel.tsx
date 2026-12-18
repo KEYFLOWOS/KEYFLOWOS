@@ -32,56 +32,68 @@ export function KeyChatPanel({ className }: KeyChatPanelProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
+            aria-hidden="true"
             className="fixed inset-0 z-[var(--kf-z-key-panel)] bg-black/30 backdrop-blur-sm"
           />
           <motion.div
             ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="KEY Assistant"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
             className={cn(
-              "fixed inset-y-0 right-0 z-[var(--kf-z-key-panel)] flex w-full flex-col bg-background shadow-2xl",
+              "fixed inset-y-0 right-0 z-[var(--kf-z-key-panel)] flex h-dvh w-full flex-col bg-background shadow-2xl pt-safe pb-safe",
               "sm:w-[520px] md:w-[600px] lg:w-[720px]",
-              className
+              className,
             )}
           >
             <div className="flex h-full flex-col">
-              <header className="flex items-center justify-between border-b border-border/50 px-4 py-3">
+              <header className="flex items-center justify-between border-b border-border/50 px-3 py-2.5 sm:px-4 sm:py-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setShowHistory((s) => !s)}
+                    aria-expanded={showHistory}
                     className={cn(
-                      "flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
+                      "flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-8 sm:w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       showHistory
                         ? "bg-muted text-foreground"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                     aria-label="Toggle history"
                   >
-                    <PanelLeft className="h-4 w-4" />
+                    <PanelLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <div>
                     <h2 className="text-sm font-semibold">KEY</h2>
-                    <p className="text-[10px] text-muted-foreground">Your AI business assistant</p>
+                    <p className="text-xs text-muted-foreground">Your AI business assistant</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label="Close chat"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </header>
 
-              <div className="flex min-h-0 flex-1">
+              <div className="relative flex min-h-0 flex-1">
                 {showHistory && (
-                  <div className="hidden w-56 shrink-0 sm:block">
-                    <KeyChatHistory />
-                  </div>
+                  <>
+                    <div
+                      className="absolute inset-0 z-10 bg-black/30 sm:hidden"
+                      onClick={() => setShowHistory(false)}
+                      aria-hidden="true"
+                    />
+                    <div className="absolute inset-y-0 left-0 z-20 w-64 shrink-0 border-r border-border/50 bg-background shadow-xl sm:static sm:z-auto sm:w-56 sm:shadow-none">
+                      <KeyChatHistory />
+                    </div>
+                  </>
                 )}
                 <div className="flex min-w-0 flex-1 flex-col">
                   <KeyChatMessages onConfirmAction={confirmAction} />

@@ -178,12 +178,12 @@ export function KeyFullChatShellV2() {
   });
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] w-full overflow-hidden bg-background">
+    <div className="relative flex h-[calc(100dvh-7.5rem)] md:h-[calc(100dvh-4rem)] w-full overflow-hidden bg-background">
       {/* Left Sidebar */}
       <Surface
         variant="glass"
         className={cn(
-          "shrink-0 border-r border-border/50 flex flex-col transition-all duration-base absolute lg:relative z-20 h-full",
+          "shrink-0 border-r border-border/50 flex flex-col transition-transform duration-base absolute lg:relative z-20 h-full",
           showHistory ? "w-64" : "w-0 overflow-hidden border-r-0",
         )}
       >
