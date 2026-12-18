@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L342",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-4031.00-L342r2.json",
+  "sha256": "9ec8086135374b86d7d0b2c081b6b95047d18294cb34f61db34b9c17120b3db8"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "4acb4387b970dcbc0934215399201347251818fb920ffc246b7c4aa46de0c707"
+ },
+ "result": "PASS",
+ "checked": "Hashes of r2 and followups-r2 matched. lean_check LEAN_OK and lane_check LANE_OK on r2. Diffed r2 against r1 field by field: only revision, batch, timing, productGaps (10697, 10700, 10692, 10690, 10691, 10699), productGapsNote and siblingCheck changed, and every change is listed in revision.changes. 10697 and 10700 are now missing, as the r1 review required. Recounted by script: 0 covered, 5 partial (10693, 10708, 10705, 10703, 10707), 15 missing; no stale 7/13 counts or partial references to 10697/10700 remain in either file. followups-r2 changes are the counts and notes only; no new row, the one amendment of FU-ATLAS-AIR-CARRIER-SCOPE and its base draft are unchanged and not duplicates.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 holds on rows 10697 and 10700 are repaired; no new issue found in the delta.",
+   "fix": "None."
+  }
+ ]
+}

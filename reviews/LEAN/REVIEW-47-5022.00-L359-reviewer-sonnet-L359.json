@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L359",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5022.00-L359.json",
+  "sha256": "0ad0c821dbf7618ae3d3ad0db399e1de3ae06a11460f14813a295ddc33debadc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "841d96c83a4b1446c4ad052136aa929a8cd0533e6adfbb768c28eeabfbf4af9d"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both files matched the brief before reading. lean_check on the dossier printed LEAN_OK; lane_check printed LANE_OK; followups.json is not a dossier, so lean_check rejects it (expected). O*NET 31.0 CSVs by script for 47-5022.00: all 16 task statements, Task IDs, Core/Supplemental types (10/6), task_statements rows 14608-14623, IM values and task_ratings rows, the 'above N' ranks, the 10 software_skills rows 29286-29295 (6 Hot Technology, 0 In Demand, by-element counts), the description at occupation_data.csv:765 and the 9 reported titles at sample_of_reported_titles.csv:6172-6180. Product: pin 4aa0967638 equals origin/main; I read every path:line cite (about 50 distinct) with git show on that commit in a fresh archive and checked each against its claim: Staff preset and owner defaults (team/page.tsx:113-126, 615), booking-form.tsx:245 (staff required), bookings.controller.ts:170-179 and 204-207, bookings.service.ts 719-734 and 959-1004 (completion invoice only for a priced service, a contact, no existing invoice and a balance left), review-solicitation.service.ts:38-44, transactional-email.service.ts:506 (Do Not Contact), the equipment register panel (workspace-assets-and-state-panel.tsx:230-262) and its page, nav and settings door, the nine approval types and levels (approval-request.service.ts:15-25, 105-121; approval.controller.ts:134-135), policy-engine tiers, autonomy and authority-grant limits, flow bridge patterns (booking. at :32, calendar. at :91 not matching calendar_event.), the booking drawer, directions links and Complete button, uploads allow-list, industry templates (twelve; I replayed the keyword matcher on all nine quoted business phrases: two match Trades on 'contractor', seven fall back to Consulting), and v1-modules.ts (projects, procurement, key_inbox, assets deferred; nothing hidden counted as coverage). Term search: I re-ran all 19 patterns over the 3,319 .ts/.tsx/.prisma files (same skip rules) and got the stated counts (0 for 17, ramps 2 lines in 1 file, mines/mining/miners 57 lines in 15 files). WORK-LEDGER at the pin: 106 in_flight, 361 follow_ups, 171 owner_queue, and 0 hits for each of the 8 patterns. Follow-up files: 391 files in 281 folders (lean-L001 to L351) and 71 drive files reproduce; the object counts (excavat 15, quarr 9, outrigg 1, mining 7, 0 for dragline, overburden, dig plan, dig face, grade stake) and draft names reproduce. Atlas replay at commit b50ad47: 377 CL/AG-LEAN ledgers, 600 current payloads, 10,228 productGaps rows, the status counts of all ten precedent occupations, all 29 'Lnnn row id (occupation, status, ledger)' mentions and every 'superseding' ledger, and the 16 siblingCheck counts (match, same, differ) all reproduce. 47-5022.00 is tier C at relevance.csv:765 and in tierCAll; it is in neither leanCertifiedIds nor depthCertifiedIds. Rating: recounted 16 rows, 0 covered, 0 partial, 16 missing; tested each against the rating rule, LC-D63b and LC-D64, and against every non-missing row in 47-5, 47-2073, 47-2071, 47-4 and 53-7021 (none is comparable: the only partials there are record-keeping tasks, which this occupation has none of). Absolute-word scan: 98 sentences with no/only/none/nothing/cannot/never in author text; I checked about 30 against code (zero-count searches, off-ramp comments, twelve templates, matcher substring, invoice-only conditions, no staff-less booking in-app, connect none for every role, none of the nine approval types, regulatedIndustry flag only at trinidad-compliance-rules.ts:60-67, no document generator or Asset Registry role, uploads not complete and none filed on a booking, booking.* and calendar_event.* events). No law, board, licence, standard or regulated data is named; ttNote and licensing are UNVERIFIED. No clinical datum or clinical session name. ownedEvents is empty with a note, so no prefix lacks an emitter. Follow-ups: rows empty, amendsDrafts empty; each of the 15 named drafts exists in the named file, each is the latest file of its batch (L011, L031, L061, L092, L096, L097, L137, L169 r2/r3; L003, L033, L040, L041, L111 single; L218 drive file; research draft), and the described content (pre-use check against unit and shift, defect out of service, engine hours, load tally per shift/machine/customer, planned quantity, scale ticket gross/tare/net, excavation permit and locate, outrigger blocking, file against a record) is in them. No new row, no duplicate.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The equipment register is described as keeping per entry 'a label, serial number, site, warranty expiry and next PM or calibration date'. That is the complete web form (workspace-assets-and-state-panel.tsx:230-262), but the stored record also allows a model, a client link and a separate calibration date (workspace-capability-store.service.ts:25-34), and a PM date feeds the Recall / PM Cadence tab (:395-415). No row rests on it; the register still holds no hours, inspection or service.",
+   "fix": "optional: say 'including' in the three row texts and the records basis"
+  },
+  {
+   "severity": "note",
+   "text": "ownedEventsNote says the 'delivery.', 'document.' and 'loan.' prefixes 'are taken' without a cite. 'document.' is named in FU-ATLAS-RECORD-FILING; the claim is harmless since this dossier claims no prefix.",
+   "fix": "optional: cite where each prefix is taken or drop the clause"
+  },
+  {
+   "severity": "note",
+   "text": "The atlas has moved on since b50ad47 (state now lists 416 ledgers, last A389) and batches L352-L365 exist. The dossier's counts are labelled as of b50ad47 and reproduce there; the ten follow-up object counts still reproduce when the newer folders are included.",
+   "fix": "none"
+  }
+ ]
+}

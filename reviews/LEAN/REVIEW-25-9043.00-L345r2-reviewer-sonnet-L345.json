@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L345",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-9043.00-L345r2.json",
+  "sha256": "f9704d367a8b4da7d70468f41e5827d0b78e479f8450ac1de0cf0aaf1e32b04a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e2eb6b85d5b9dcdd86605d6400246aa476df8158de9fcd14649344e8126814a3"
+ },
+ "priorReview": {
+  "file": "REVIEW-25-9043.00-L345-reviewer-sonnet-L345.json",
+  "sha256": "20bab258cde8ecd3214a369e31ef00d513aee9624ab615ba038375349d2fca6b",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 25-9043.00 r2 against r1 by flattened-field diff: hash verified, lean_check LEAN_OK, lane_check LANE_OK, followups.json hash unchanged. Only batch, derivedFrom, notes.precedentsUsed, productGapsNote, records[2], productGaps 22508 followUp and 22510 product, revision and timing.r2RepairUtc differ; every change is listed in revision.changes. The 21 L220c1 same-text count was recomputed by script earlier and now reads 21 in all three places, with 22511 named as citing the different task 22480. New cites bookings.service.ts:720, review-solicitation.service.ts:38-44 and v1-modules.ts:658-662 re-read on 114b7eeaf0 and correct.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All four r1 findings repaired (count 21, records[2] including and source, 22508 requisition pointed at deferred Procurement with no draft claimed, 22510 review-request side effect stated). No new issue.",
+   "fix": "none"
+  }
+ ]
+}

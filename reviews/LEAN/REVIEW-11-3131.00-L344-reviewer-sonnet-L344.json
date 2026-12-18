@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L344",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3131.00-L344.json",
+  "sha256": "20223eb70273f7e23c78abba2bf20988a667482fc32968e31061ad4a7f6a9408"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f9b91c85813da3e8ae12470910f97673f83504607674c620da6f14d077dc1809"
+ },
+ "result": "HOLD",
+ "checked": "11-3131.00 Training and Development Managers (tier C). Both hashes matched before reading. lean_check printed LEAN_OK on the dossier and lane_check printed LANE_OK. O*NET by script: 12 tasks at task_statements.csv:576-587, 12 IM rows and every importance and 'above N' rank, 96 software rows at 1690-1785 (element counts 61/7/5/3/2/2/2/2 plus 12 singles, Hot 15, In Demand 5), the nine tool rows, occupation_data:29, titles 223-232, emerging_tasks 14-16 and relevance.csv:29. Product at 114b7eeaf0 by git show: all 85 distinct path:line cites resolved inside their files and read (generator at operations write, Settings door, Staff preset, approvals page fields, calendar dialog fields, Gmail DTO, upload allow-list, document model, custom-field types, course enrolment unique, V1_HIDDEN_MODULES entries, T&T rule). Term and event searches re-run with git grep: apprentic/trainee/learning-management 0, training-record pattern 1, instructor 2, quoted training./course. 6 lines, all routing; ownedEvents [] is right. Counts recomputed: 3 partial (1012, 1013, 1019), 9 missing, 0 covered. 38 named certified precedent statuses matched against current4 by script. About 30 absolute-word sentences read against the code. Follow-ups checked against WORK-LEDGER, PROGRAMME-PLAN, 456 followup files and the L004/L011/L013/L019/L099/L178/L189 base drafts.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 1012 (partial) rests on keeping the employer's own supervisors as CRM contacts with their answers in contact custom fields. The dossier itself says a member is not a contact (scopeStatement, journey step 5, rows 1010, 1011), and step 5 refuses a per-member record for that reason, yet step 1 and records[2] ('respondent, kept as a contact') use the same staff as contacts. The certified own-staff precedents rate this missing: L223c1 row 18899 ('a survey or questionnaire for workers and a place to collect their answers' missing) and L227r2 row 3370 (survey employees, missing). L189c1 row 103, L187c2 row 15548 and L236c2 row 7270 are partial because their respondents are customers or participants who are contacts. No v1 page keeps an employee's survey answer for the employer. Wrong gap status.",
+   "fix": "Rate 1012 missing, keep the contact-field and note workaround as context only, and distinguish L189c1 row 103 (respondents are a client's people). Then update productGapsNote, records[2] ('held in part'), journey step 1, the followUp wording and the sentence that lists the partial rows."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 1019 (partial) prepares a department training budget with no customer price. LC-D63b rates internal costing missing, and the scope/CL-CORRECTION-D63-CONSISTENCY-r3.json item 1 test sends 'budgets, operations or project costs with no customer price' to internal; it moved 17-3022.00 row 20965 and 27-1013.00 row 11002 to missing and notes budget rows read as internal budgeting would be missing. The row's own sentence that LC-D63b covers only 'materials, labour or quantities' is narrower than that test, and a training budget is the cost of instructors, venues and course time. It also omits the certified same-group rows L041c2 row 21352 (11-3071.00, prepare and manage departmental budgets: missing, a Budget Template holds no figures tracked against spend) and L215c2 row 1023 (11-3061.00, missing). Row 1019 cites only L197r2 row 1001 and L191r2 row 3287, which the D63 pass did not re-examine. Wrong gap status under LC-D63b.",
+   "fix": "Rate 1019 missing: the Budget Template and expense entries are context only (spend recorded as expenses is held by FU-ATLAS-OPERATING-BUDGET, which the row already cites). Name L041c2 row 21352 as the precedent and say L197r2 row 1001 and L191r2 row 3287 are unreconsidered by the pass. Update counts: with both holds fixed, 1 partial (1013) and 11 missing; productGapsNote, scopeStatement and the 'rows that share a workaround' sentence follow, and the journey step 2 and approvals wording can stay."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1013 says slides and videos are not held and that no v1 upload is filed against a document. True of uploads, but the document page can also link a document to a Google Drive file (documents/[instanceId]/page.tsx:802, PATCH instances/:id/drive-link; DocumentInstance.driveFileId), so a deck can sit beside a manual as a link.",
+   "fix": "Add one clause: a generated document can be linked to a Google Drive file, which is a link, not a stored slide or video."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json: the point (1) renewal cycle and overdue list overlaps in part with L099's continuing-education running total and warning, and the planned S3-E6-CREDENTIAL-SERVER item is titled 'licences, indemnity and training with expiry' (PROGRAMME-PLAN-001.json:6587). The amendment cites that plan item for credentials but not for training with expiry.",
+   "fix": "Say in point (1) that required training with a renewal date is built with S3-E6-CREDENTIAL-SERVER and the L099 running total, not beside them."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 12 tasks, importances, ranks and row numbers; software and title counts; every cited path:line read at the pin; the training./course. event search (6 lines, routing only) so ownedEvents [] and the note are right; roleAccess matches the generator (operations write, documents.controller.ts:21), Settings door (nav-config.ts:279, 282), Staff preset (team/page.tsx:114, 126), Reports door and Gmail revenue write; approvals say the page sends no amount or threshold (true, approvals/page.tsx:147-156); approval records the approver (documents.service.ts:491-498, 514-524); the Free-plan, Non-PHI, Asset Registry and FAQ facts are not misstated; T&T and licensing are UNVERIFIED with no named law or body; no clinical datum; no deferred module counted as coverage (Learn, Team performance, Expense budgets, Time tracking correctly deferred). The 38 precedent statuses named on rows reproduce. followups.json: rows [] is correct, the FU-ATLAS-STAFF-FILE base draft exists in lean-L004/followups.json, the L006/L012/L020/L046/L087/L090/L099/L193 amendments exist, and no existing draft holds required training per role, a run roster, evaluation per run or an apprenticeship entry (FU-ATLAS-TRAINING-PROGRAMME is athletic conditioning, unrelated). The amendment is new. The referenced FU-ATLAS-QUESTIONNAIRE, -MEETING-SCHEDULE, -OPERATING-BUDGET, -RECORD-FILING and planned items all exist; plan lines 6587, 17485, 17972 are right.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": {
+  "rows": "none drafted; correct",
+  "amendment FU-ATLAS-STAFF-FILE": "PASS: base draft exists in lean-L004/followups.json, new, counts reproduce; minor note on overlap with L099 and S3-E6-CREDENTIAL-SERVER",
+  "consequence of holds": "none; rating changes alone do not alter the amendment"
+ }
+}

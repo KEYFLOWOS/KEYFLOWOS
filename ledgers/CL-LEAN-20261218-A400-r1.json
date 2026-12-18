@@ -1,0 +1,202 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A400-r1",
+  "ledgerSequence": "A400",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L342-L359",
+  "timestampUtc": "2026-12-18T06:38:41Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L346",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "15-1299.03"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1299.03",
+      "title": "Document Management Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L346",
+      "authorBatch": "L346",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1299.03-L346r2.json",
+        "sha256": "ba598df4e9f02d0490c8f4955ae2f1b39c6bd7eb2e291e44d5f49ce9a87d6181",
+        "bytes": 113576,
+        "driveFileId": "1zHrT32WhsDV6SNPST6W63pfKVP6w6K9q",
+        "receiptFile": "LEAN-15-1299.03-L346r2-receipt.json",
+        "receiptSha256": "e69b1d218b1bf57d2495b366a6b8dda159f0e4909f12b4156e05a7578daf1769",
+        "receiptDriveFileId": "1w22j10NBzbS7yhDjm7UsJl4KCFKL9uVO"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L346",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1299.03-L346r2-reviewer-sonnet-L346.json",
+        "sha256": "332192f493ba686fa0f7ede67996889bedfec3bb7b7d6a05c1bcd38a34028916",
+        "branchPath": "reviews/LEAN/REVIEW-15-1299.03-L346r2-reviewer-sonnet-L346.json",
+        "driveFileId": "1x_lUtUMWBALcNC2MCBgnl0absanfRYd-",
+        "receiptSha256": "8801c59c0e763271f6d4c2b42e2f3eab67ddb4b4d38ab0b472c035e27492e488",
+        "receiptDriveFileId": "17WQPfXob72GmEzcIz4Xw1E4UDi13EdVK",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-15-1299.03-L346r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:132, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 23 rows: 0 covered, 6 partial (16234, 16229, 20368, 16220, 16228, 16224), 17 missing. Why HOLD (r1, reviewer-sonnet-L346): row 16235 (analyze, interpret or disseminate system performance data) was rated partial on a Gmail send, but the client's data is not held in KEYFLOW and the send keeps no record; the dossier's own rule and the certified same-group rows L205c1 14687 and 14688 and L228r2 rate communicating and disseminating missing, so it is missing. What changed in r2 (as its revision.changes lists it): row 16235 partial to missing with the Gmail send as context only (L216 amendment reference kept), counts restated 0 covered, 6 partial, 17 missing in scopeStatement and productGapsNote, reverse-check list drops 16235, row 16221 now says 'including' and names projects, row 16220 tied to the written test plan only; the same reviewer rechecked r2 as a delta against r1 and passed it (REVIEW-15-1299.03-L346r2-reviewer-sonnet-L346.json). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L346, batch 'L346', as found (matches the brief's author-L346). Not a supersession: 15-1299.03 was never lean-certified before.",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "partial": 6,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16234",
+              "16229",
+              "20368",
+              "16220",
+              "16228",
+              "16224"
+            ],
+            "missing": [
+              "16232",
+              "16238",
+              "16239",
+              "16233",
+              "16237",
+              "16219",
+              "16222",
+              "20367",
+              "16231",
+              "16240",
+              "16226",
+              "16230",
+              "16223",
+              "16236",
+              "16221",
+              "16227",
+              "16235"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L346, one occupation; as the author names them (derivedFrom): new dossier, batch L346, one occupation; 15-1299.03 is not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json as read at the survey; precedents read from the payloads the atlas ledgers currently certify (certall.py in /home/user/work/scratch/L346gen: for each id the payload sha256 of its latest leanCertified entry in state/ATLAS-STATE.json ledgersReplayed order, matched by sha256 among /home/user/work/current4, the lean-L* batch folders, the correction folders and /home/user/work/payloads; 590 of 590 found), their rows indexed by script (allrows.py) and searched by case-insensitive regular expressions on the task text (q.py); each precedent's label, status and ledger on the rows is written by the P() helper of common.py from that index and asserted by build.py, so a stated status is the certified one. Closest certified occupations: 43-4071.00 File Clerks (L077c1), 25-4011.00 Archivists (L301r2), 13-1111.00 Management Analysts (L048c3), 43-9022.00 Word Processors and Typists (L051c1), 29-9021.00 Health Information Technologists (L122c2), 27-3042.00 Technical Writers (L310r2), and in the 15-1xxx minor group 15-1212.00 (L211c1), 15-1242.00 (L202c1), 15-1244.00 (L216c1), 15-1299.08 (L205c1), 15-1232.00 (L196c2), 15-1211.00 (L182c1), 15-1221.00 (L224r2), 15-1253.00 (L230r5), 15-1254.00 (L261r2), 15-1255.00 (L240c1) and 15-2051.01 (L198c2); the uncertified L340 dossier (15-1241.00, same pin) was read for wording only and is not cited as a precedent. Each product cite was read on this batch's own archive of the pin.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Note in the r1 HOLD review, no change: row 16223 (propose recommendations) is rated missing as advising while the same writing is partial on 16228; defensible under the LC-D55c advising rule.",
+          "Note, repaired in r2: rows 16220 and 16221 wording."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1299.03-L346-reviewer-sonnet-L346.json",
+          "result": "HOLD",
+          "sha256": "3f13373da503ced8e8363a51ff33ce27dc0c2d45db1295826f6cf21a37d59108",
+          "payloadSha256": "936e0111f24f1604c7c2be00599915c8ff1dfbbf8bf0bbcf58ccb8c2b66b13c5",
+          "followupsPayloadSha256": "ecdf2c54df0d02e09f8ddea5a4c2adae00414a3543df818c02987590ccd259bb",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L346",
+          "branchPath": "reviews/LEAN/REVIEW-15-1299.03-L346-reviewer-sonnet-L346.json",
+          "driveFileId": "1FIqHC4lUwfDPFL_KFI2i4-dJ-kZqn6i4",
+          "receiptSha256": "9965b39ba8196b36fc35dc9fc2f9d6748e47f32b80d09145ff57984157753347",
+          "receiptDriveFileId": "1ub0DgXpEyIMmX3oRSindf_jQVVbEqTNN"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1299.03-L346r2-reviewer-sonnet-L346.json",
+          "result": "PASS",
+          "sha256": "332192f493ba686fa0f7ede67996889bedfec3bb7b7d6a05c1bcd38a34028916",
+          "payloadSha256": "ba598df4e9f02d0490c8f4955ae2f1b39c6bd7eb2e291e44d5f49ce9a87d6181",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L346"
+        },
+        "r1Payload": {
+          "file": "LEAN-15-1299.03-L346.json",
+          "sha256": "936e0111f24f1604c7c2be00599915c8ff1dfbbf8bf0bbcf58ccb8c2b66b13c5",
+          "bytes": 111707,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L346",
+          "driveFileId": "1SQmWgC1wGX5lY3IIhDTzIEAKmvvu4ywT",
+          "receiptFile": "LEAN-15-1299.03-L346-receipt.json",
+          "receiptSha256": "393b04f3a19edf320f66e500b5f333ec643ad37218add46dd76505b59eb8014e",
+          "receiptDriveFileId": "1hjvE1u_QkQFVKZUNHFkPrSJNfceY3DqM",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L346",
+        "file": "LEAN-L346-followups.json",
+        "sourceFile": "followups.json (batch folder L346; the file of record, accepted by the PASS review; unchanged between r1 and r2)",
+        "sha256": "ecdf2c54df0d02e09f8ddea5a4c2adae00414a3543df818c02987590ccd259bb",
+        "driveFileId": "16ubxWYwu6JRz0l8Sn36TvDESzANcix56",
+        "receiptFile": "LEAN-L346-followups-receipt.json",
+        "receiptSha256": "9483ba5a00b8dbad3f7fbd3ff1e924da658a491d1e9ceb04fd091cb9cc390e32",
+        "receiptDriveFileId": "1kNZR27lvIUsanvT9WMQggT38b-bSGySW",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L346",
+        "review": {
+          "files": [
+            "REVIEW-15-1299.03-L346-reviewer-sonnet-L346.json",
+            "REVIEW-15-1299.03-L346r2-reviewer-sonnet-L346.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 ecdf2c54...) in REVIEW-15-1299.03-L346-reviewer-sonnet-L346.json, REVIEW-15-1299.03-L346r2-reviewer-sonnet-L346.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L346",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "ecdf2c54df0d02e09f8ddea5a4c2adae00414a3543df818c02987590ccd259bb"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 new rows, 1 amendments: FU-ATLAS-OUTPUTS-DRIVE-V1-SCOPE (new row): owner question first, is Google Drive in v1 where Settings > Business profile > Outputs and the document page reach it, given the gate defers Google Drive tiles | FU-ATLAS-MAINTENANCE-PLAN (amendment, additive to the L202 points 1 to 3): a document management support contract's classification scheme, metadata and security levels on the client's repository.",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L346."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L346 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L346, batch 'L346'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L346. Reviewer reviewer-sonnet-L346 (claude-sonnet-5-5); recorder recorder-L342-L359 (this session). No session is two of these.",
+    "Counts (from the file, by script): 15-1299.03: 23 rows: 0 covered, 6 partial (16234, 16229, 20368, 16220, 16228, 16224), 17 missing (16232, 16238, 16239, 16233, 16237, 16219, 16222, 20367, 16231, 16240, 16226, 16230, 16223, 16236, 16221, 16227, 16235).",
+    "Follow-ups: 1 new rows, 1 amendments: FU-ATLAS-OUTPUTS-DRIVE-V1-SCOPE (new row): owner question first, is Google Drive in v1 where Settings > Business profile > Outputs and the document page reach it, given the gate defers Google Drive tiles | FU-ATLAS-MAINTENANCE-PLAN (amendment, additive to the L202 points 1 to 3): a document management support contract's classification scheme, metadata and security levels on the client's repository.",
+    "New follow-up rows and amendments (ids): FU-ATLAS-OUTPUTS-DRIVE-V1-SCOPE (new row): owner question first, is Google Drive in v1 where Settings > Business profile > Outputs and the document page reach it, given the gate defers Google Drive tiles | FU-ATLAS-MAINTENANCE-PLAN (amendment, additive to the L202 points 1 to 3): a document management support contract's classification scheme, metadata and security levels on the client's repository",
+    "Reviewer backlog (left in the review files; nothing edited): Note in the r1 HOLD review, no change: row 16223 (propose recommendations) is rated missing as advising while the same writing is partial on 16228; defensible under the LC-D55c advising rule. | Note, repaired in r2: rows 16220 and 16221 wording.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L346 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L346-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L346/receipts/. The r1 payload, r1 follow-up file and r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 612 before, 613 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 612,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A399-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 613
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

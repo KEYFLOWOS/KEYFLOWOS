@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L347",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3025.00-L347.json",
+  "sha256": "eaef217474bf8f74fd0d591f06b5485bc13c513c9a4d4300d9f6ac489e538d97"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "46e628a43026f3db6fe01293345421fb1d3da6df02308aba823c5dc40b1b7d06"
+ },
+ "result": "HOLD",
+ "checked": "17-3025.00 (Environmental Engineering Technologists and Technicians), batch L347, tier C in Claude's lane. Hashes of both files verified before reading. lean_check (also --require-mechanisms) printed LEAN_OK and lane_check printed LANE_OK. O*NET against the pinned CSVs by script: all 23 task texts, types, importances and task_statements/task_ratings row numbers (4000-4022; 34589-34795, 207 rows), the rank 'above N' of every task, 69 software rows with categories and row numbers (15120-15188), the 14 Hot Technology rows and 0 In Demand, occupation_data.csv:198 and relevance.csv:198 (score 30.2, tier C). All 125 path:line cites in 60 files resolve on 114b7eeaf0 and I read about 70 of them (bookings/crm/commerce controllers, documents controller and service, approval-request service and controller, schema.prisma models Booking, Quote, ContactTask, BusinessAsset, DocumentInstance, Expense, InventoryStock, Availability, plans.ts warehouses and products, nav-config, v1-modules, settings/team preset, document status select, asset registry panel and service, calendar dialog and drawer, email editor and compose modal, Gmail DTO, uploads allow-list, industry-templates and its caller, bridge patterns, emitters for booking. and quote.). Counts by script: 23 rows = 0 covered, 6 partial (3641, 20513, 20033, 3646, 3654, 3647), 17 missing; the 12 term searches reproduce exactly (0 for eleven, 1 for spills at business-hours.util.ts:198, 2 for chain of custody); the logbook search of certified rows finds 10 rows (9 partial including the 'catalog books' row, 1 missing); onboarding replay of 9 phrases against the 12 templates reproduces; WORK-LEDGER 106/361/171 rows and 0 hits on all 8 terms (also 0 on origin/main now); follow-up file searches reproduce (sample custody 4, log books 5, field data 1, asbestos 2, others 0). All 51 'certified Lnnn row N (text; occupation, status, ledger)' mentions re-read against the certified payloads and ledgers by script: row, status and ledger all match, 50 texts exact, 1 shortened (minor). Each partial tested against the rating rule and certified precedents (L274 894, L317r2 11929, L248c2 9100/9102, L184c1 870, L120c2 13765, L131c2 11573, L242c1 11108, L300 19978, L170c2 1465, L241c1 15437, L183c2 15845, L323 16859, L158c2 9920, L069c3 11202, L122c2 23354): consistent; no partial rests on an unruled owner question (the L183 audience question is named and not relied on). Absolute-word sentences: 76 sentences with no/only/none/nothing/cannot read, about 30 checked against the code (document generator needs operations write and technician cannot set status; no upload filed against a contact/booking/document; calendar dialog sends no contact/staff/attendee; Gmail send has no attachment and needs revenue write; Approvals form sends no items or amount; Asset Registry form sends no status and sends no reminder; Free plan one stock location; booking form requires staff; Staff preset levels; connect none for every role; DNC on review email and not on rebook reminder; T&T checklist flag; no law, board, licence or standard named). ownedEvents booking. and quote. have emitters and bridge patterns; calendar_event. note is right. roleAccess, approvals and licensing are honest (UNVERIFIED, no legal claim). Hidden modules (Projects, Procurement, Suppliers, Continental ops, Evidence, flow hubs) are never counted as coverage. Follow-ups: rows [] and amendsDrafts []; every draft the dossier names exists in the latest file of the batch it names (L002, L003, L011, L012, L023, L025, L031, L033, L036, L048, L061 r3, L069 r2, L083 r2, L087, L110 r2, L183, L186, L213, L277 r2) and the point numbers cited (L183 points 4, 5, 7; L186 amendment points 1 to 5) match their text; no new row is warranted. L323 side check: the certified L323 payload sha256 af6dec3c... equals ledger A370, its review file matches the ledger, and the overwritten scratch/L323gen/tasks.json holds the same 23 tasks, texts and importances as the CSV for 19-2041.02, so L323 is unaffected. One count in notes does not reproduce (finding 1).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Stated counts in notes contradict each other and do not reproduce as labelled. notes.batchStatus says the state was read 'at the survey (410 ledgers replayed, the last CL-LEAN-20261218-A383-r1.json)', and notes.precedentMethod says the certified-payload map found '590 ids, 588 with a local file'. Replaying state/ATLAS-STATE.json ledgersReplayed with the stated method gives 590 ids and 588 local files only at 404 ledgers (last A377); at 410 ledgers (last A383) it gives 596 ids and 594 local files. The ledgers A378 to A383 were recorded at 2026-12-18T05:20:34Z, after the survey ended (05:19:51Z), and the author's certmap.json was written at 05:16:19Z, so the survey saw 404 ledgers, not 410. One of the two counts is wrong as labelled.",
+   "fix": "Make the two statements agree: either say 404 ledgers replayed, the last CL-LEAN-20261218-A377-r1.json, and keep 590 ids and 588 with a local file; or re-run the map at A383 and state 596 ids and 594 with a local file, with 410 ledgers, and say that the state was re-read after the survey. No other change is needed; lean_check and lane_check must be re-run on the changed file."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3653 says 'Not held: an incident record of the spill with its substance, quantity, area and the actions taken' and lists only booking notes and an invoice as context. The document generator has an Incident Report Template type ('documenting workplace incidents, injuries, or property damage', apps/server/src/modules/documents/document-taxonomy.ts:282) that the owner can draft at operations write (documents.controller.ts:21) as free text, the business's own document with no link to a contact. The status (missing) is right and the claim holds for a structured record, but the reader could take it as 'no incident report template'.",
+   "fix": "Add the Incident Report Template to the context sentence of row 3653 and say 'a structured record of the spill with its substance, quantity and area as typed fields'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3641 names the certified L238c1 row 12761 with a shortened task text: the dossier ends the parenthesis at \"in the driver's cab\"; the certified duty continues \"and available for staff use\". The other 50 sibling mentions match the certified text exactly. Rows, status and ledger of this one are right.",
+   "fix": "Quote the full task text, or mark it as shortened."
+  },
+  {
+   "severity": "minor",
+   "text": "records[3] third bullet lists 'the purchase's date, amount, free-text vendor and receipt' as the purchase fields without 'including'; the Expense model has more (currency, tax, category, notes, payment method, tags, contactId, status, due date; schema.prisma:4935-4970).",
+   "fix": "Begin the bullet with 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20033 says the Asset Registry panel 'lists entries expiring within 30 days under Upcoming expirations'. The filter is expiresAt earlier than now plus 30 days (business-assets.service.ts:163-166), so entries already expired are listed as well.",
+   "fix": "Say 'expired or expiring within 30 days'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: O*NET facts, ranks, tool rows and Hot Technology list; all path:line cites exist and the ones read say what the rows say; statuses (0 covered, 6 partial, 17 missing) and each partial against the rating rule and same-field precedents; no clinical datum; no named law, board, licence or standard; ownedEvents emitted; roleAccess and approvals honest (technician at operations read cannot use the document generator; Staff preset levels right); journeyNote on Do Not Contact, the 42-day rebook reminder and the review email is right; the followups.json 'no new row, no amendment' verdict is right because every gap is a physical, inspecting, judging, planning or engineering act or is held by a draft that exists (L183 FU-ATLAS-SITE-REMEDIATION-FILE with its L186 amendment, L003 FU-ATLAS-EQUIPMENT-REGISTER, L011 FU-ATLAS-RECORD-FILING, L061 FU-ATLAS-SITE-DIARY, L083 FU-ATLAS-WASTE-LOAD-DISPOSAL, L110 FU-ATLAS-ESTIMATE-BUILDUP, L012 FU-ATLAS-WORK-ASSIGNMENT, L023 FU-ATLAS-SUPPLIER-BILL-DETAIL, and the planned H1-E3-PROOF-PHOTO-SERVER at PROGRAMME-PLAN-001.json:1960). L323 certified payload unaffected by the scratch overwrite.",
+   "fix": "none"
+  }
+ ]
+}

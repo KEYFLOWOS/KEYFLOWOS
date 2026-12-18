@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L357",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1193.00-L357.json",
+  "sha256": "05fe67df15709f50f7aaf2f9bbad102ffaec517244b1e325dca0dd13051bc036"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "aac76f11d421810bec7405032f52ffd271883f507522d3d513ee67b06208b0db"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Rating rule applied to each of the 7 partials, all upheld. 6425 (syllabi, handouts), 6426 (examination paper half), 6437 (bibliographies), 6443 (grant proposals): written text drafted with the document generator in a role holding operations write (documents.controller.ts:21; roleAccess gives the Lecturer operations write plus settings read) is partial under LC-D64(2); the teaching, grading or leading joined to it is stated as missing within the row. 6423 (attendance, grades): the record is the duty; contact, custom field, note and calendar-event description cites resolve. 6427 (office hours): the schedule is the duty, StaffMember plus Availability; advising is stated missing within the row. 6434 (obtaining textbooks): the purchase is recorded as an expense or bill; selecting is stated missing. By script over the certified payloads, every cited precedent row (L324, L239c1, L267, L289, L296, L299, L291, all 25-1 group) exists with the stated status; every row of the same task text is partial except L291 rows 6125, 6140, 6143, which are missing under D-381 for a healthcare business, a reason the dossier states and which does not apply to a college. No partial rests on the unruled L068 owner question (scopeStatement says so and the rows cite only generic pages). The 16 missing rows (lecturing, practical classes, discussions, supervising, advising, research, committees, recruiting, directing, consulting) are physical, teaching, judging, conferring or directing acts and are correctly missing.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Counts reproduced: 23 rows, 0 covered, 7 partial, 16 missing; 23 tasks equal the O*NET task rows with exact text and importance; 23 tools match software_skills.csv rows. Term search over the pin (3,319 .ts/.tsx/.prisma files, spec/test/e2e paths skipped) reproduced every count: 21 patterns at 0 and curricul 1, physiolog 1, coach 12 lines in 9 files; document-taxonomy.ts has 0 lines for syllab, course, handout, lesson, exam, quiz, bibliograph, reading list. WORK-LEDGER.json on the pin has 106 in_flight, 361 follow_ups, 171 owner_queue rows and no hit for recreation, lecturer, syllab, student, curricul, coach, internship, fitness stud, postsecondary.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json says 462 follow-up files were searched (391 local, 71 drive); a re-run now finds 468 (397 local, 71 drive) because batches were written since. All the hit counts reproduced exactly (recreation 6, coach 18, syllab 4, bibliograph or reading list 4, grant proposals or applications 2, office hours 1, internships 1, lecturers 1, others 0). Row 6437 states one differing sibling (L291 6140); L220c1 row 22473 (teaching aids such as bibliographies, 25-9042, missing) is a planning task of a different sense, not a differing sibling of this row.",
+   "fix": "optional: date-stamp the file count as already done."
+  }
+ ],
+ "checked": "25-1193.00 only. lean_check LEAN_OK and lane_check LANE_OK run; followups.json is not a dossier (lean_check prints dossier problems for it, expected). Verified O*NET title, 23 task texts and importances, 23 software rows against the pinned CSVs. Read at pin 4aa0967638 about 60 cited path:line ranges on the 7 partial rows and roleAccess: documents controller and service (generate, status, approval who and when, send-email recipient logic), document page status options and .txt download, nav-config doors (Sales, Inventory, Settings, Approvals), crm controller/DTO/custom-field types (nine) and note limit 10000, calendar create dialog fields and Mark done, bookings status values, drawer Complete, staff and availability controllers, booking overlap rule 1366-1381 and staff windows 1241-1256, booking-form staff requirement 245, public booking page staffId at 971, expenses and bills controllers, approval types and operations-write decision, plans.ts staff and stock location limits, Settings > Team Staff preset and Only their book, policy-engine refund tier, flow-router prefixes, booking.completed and calendar_event emitters; v1-modules.ts hidden keys (operations hub, legal, procurement, suppliers, community/learn, events) are not counted as coverage and the generator is the reachable Outputs tab. Sampled 87 absolute-word sentences by script (no, only, cannot, nothing, none, never) outside siblingCheck and checked them against code, CSVs and follow-up files; none false. Checked no clinical datum or test-named record enters KEYFLOW (OQ-ALB-01), no law, board, licence or regulated claim (ttNote and licensing UNVERIFIED, none named), ownedEvents empty with a note. Recounted productGaps statuses by script. Checked follow-ups: no new row; no amendment; all 14 drafts named (L068, L239, L252, L291, L002, L050, L013, L004, L049, L183, L031, L187, L033, L167) exist in the files named; WORK-LEDGER search reproduced."
+}

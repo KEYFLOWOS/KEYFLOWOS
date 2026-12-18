@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L346",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.03-L346.json",
+  "sha256": "936e0111f24f1604c7c2be00599915c8ff1dfbbf8bf0bbcf58ccb8c2b66b13c5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ecdf2c54df0d02e09f8ddea5a4c2adae00414a3543df818c02987590ccd259bb"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong gap status on row 16235 ('Analyze, interpret, or disseminate system performance data'), rated partial on the Gmail send of a written notice. The object of the duty (the client's system performance data) is not held in KEYFLOW, and the sending is a free-text message with no record kept. The dossier's own productGapsNote says a Gmail send around a skilled act is context on each missing row and counts on none, and it rates 16222 (retrieve assets for distribution to users) and 16230 (consult end users) missing with the same Gmail send as context. Certified precedents in the same O*NET group (15-1x) rate communicating or disseminating missing: L205c1 row 14687 (15-1299.08, communicate project information through presentations, technical reports, or white papers, missing), L228r2 (15-1211.01, disseminate information about nursing informatics, missing), L205c1 14688 (analyze system performance, missing); the cited partials (L198c2 16143, L084c3 15652) are in other groups and are not the closest. Under the rating rule (conferring, communicating without a kept record is missing) the row is missing.",
+   "fix": "Rate 16235 missing with the Gmail send as context only, keep the L216 amendment reference. Then restate the counts everywhere: 0 covered, 6 partial, 17 missing (scopeStatement last sentence, productGapsNote, and the reverse-check list of partial ids, which drops 16235). Rerun lean_check and lane_check."
+  },
+  {
+   "severity": "note",
+   "text": "Row 16220 ('write, review, or execute plans for testing') is partial on the written test plan, which fits L261r2 row 14726 (document test plans, partial); executing tests is not counted. Acceptable, but L230r5 14638 (design test plans) is missing, so keep the row text tied to the written plan only.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "Row 16221 says the command palette searches the firm's own 'contacts, invoices, bookings and products'; the search route also returns projects (apps/server/src/modules/flow/flow.controller.ts:103-110, a hidden module). Not a gap-status issue, but the list is written as complete.",
+   "fix": "Say 'including'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 16223 (propose recommendations) is rated missing as advising while a Proposal Template can be drafted with the generator; the same writing is rated partial on 16228. Defensible under the LC-D55c advising rule, left as authored.",
+   "fix": "None required."
+  }
+ ],
+ "checked": "Hashes of both payloads matched the brief. lean_check printed LEAN_OK and lane_check printed LANE_OK on LEAN-15-1299.03-L346.json. O*NET by script against the pinned CSVs: 23 tasks at task_statements.csv:2661-2683 (22 Core, 1 Supplemental), every duty text, task type, importance and row pair exact, the 207 rating rows 22655-22861, 106 software rows 10525-10630 with 30 Hot Technology, 6 In Demand, Document management software 42 and 29 other elements, the 14 tool rows, the 'above N' rank list for the 22 Core tasks, description at occupation_data.csv:132, reported titles at 1064-1073, emerging_tasks none. Product at pin 114b7eeaf0 via git show only: all 127 path:line spans in both files exist (script); v1-modules.ts:487-509 reads as claimed (connectors, routes [], Drive among the tiles, note at 505-508); the Outputs Google Drive view (documents-tab.tsx:411-421, 600-601; google-drive-browser.tsx loadFiles with q and mimeType, preview iframe, owner-only connect), the document page Open from Drive and Save to Drive and the sync (page.tsx:433-502, 1083, 1105), the controller class gate at :29, the route scope at :288 and the read routes at :92-93, 109-110, 128-129 with no module scope; documents.controller.ts:21 operations write; versions and Audit Log; hand edit creates no version; approval records approver and time (documents.service.ts:491-498, 514-524); Gmail send DTO has no attachment; approval types and filing levels (nine); decide at operations write; Staff preset levels and owner preset; ownedEvents empty with the document., doc., document.extracted and calendar bridge claims verified; search counts reproduced by script (3,320 files; document management, records management, document control, legal hold 0; content management 1; retention schedule 3 lines in 2 files; security level 3; digiti 2); onboarding replay by my own port of the matcher gave the stated fallbacks and the 'tent' case; the 100 absolute-word sentences listed by script and about 25 checked against code; no named statute, board or regulated-data claim (ttNote and licensing UNVERIFIED). Rating: recounted 0 covered, 7 partial, 16 missing from productGaps; every partial tested against certified precedents of 15-1xxx and the LC-D55c/LC-D63b/LC-D64 rules: 16234, 16229, 16228, 16224, 20368 and 16220 hold, 16235 does not (see finding). Precedent statuses re-read from the certified payloads (current4, lean-L301/L310/L314/L272) match those stated. Follow-ups: see the follow-up verdicts in followupsReview.",
+ "followupsReview": {
+  "FU-ATLAS-OUTPUTS-DRIVE-V1-SCOPE": "ACCEPT. Claim verified at the pin: the gate entry for connectors defers Google Drive as tiles inside /app/key-connect (v1-modules.ts:487-509, routes empty) while Settings > Business profile > Outputs has a Google Drive view (connect owner only, list, search by name and type, preview) and the document page has Open from Drive and Save to Drive, so the Drive views are reachable at the pin. The profile and documents routes are not in V1_HIDDEN_MODULES (the legal entry at :580 says the documents list stays). Not a duplicate: WORK-LEDGER at 114b7eeaf0 and at current origin/main 4aa09676 have no row for Google Drive scope (only FU-ATTACHED-ASSETS-DRIVE-REVIEW, unrelated); of 457 draft follow-up files, the only Drive mentions are O*NET tool remarks (L078, L086, L219), an unrelated stock note (L002), a print layout cite (L051), and the L329 'Open from Drive' remark, none a gate-scope question. WORK-LEDGER counts (106, 361, 171) and zero-hit searches reproduced.",
+  "amendsDrafts FU-ATLAS-MAINTENANCE-PLAN": "ACCEPT. Base draft exists in atlas research/RP-DOSSIER-PURPOSE/followups.json; the named earlier amendments exist in their latest files (L018, L087, L131 r2, L202, L211, L216). The classification scheme, access profile, retention-per-class and scanning-batch points are not held by any draft (pattern search matches only the L134/L292 public-body amendments); references to L011, L036 with L048 and L310, L247, L057 with L182, L026, L004 with L077, L002, L033 and L031 with L192 all found in the files named, and the L077 point (1) and L057 point (3) cross-references read as stated.",
+  "referencedDrafts": "All referenced draft ids found by script in the files named."
+ }
+}

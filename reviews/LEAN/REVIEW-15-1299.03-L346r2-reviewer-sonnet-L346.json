@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L346",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.03-L346r2.json",
+  "sha256": "ba598df4e9f02d0490c8f4955ae2f1b39c6bd7eb2e291e44d5f49ce9a87d6181"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ecdf2c54df0d02e09f8ddea5a4c2adae00414a3543df818c02987590ccd259bb"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Prior HOLD (row 16235) repaired: now missing, Gmail send as context only, following L205c1 rows 14688 and 14687 (missing, ledger A293 which certifies L205c1). Counts 0/6/17 recounted by script and restated consistently in scopeStatement and productGapsNote; reverse-check list drops 16235. 16221 now says 'including' and names projects; 16220 rated on the written test plan only.",
+   "fix": "None required."
+  }
+ ],
+ "checked": "Hash of r2 and unchanged followups.json verified. Full-field diff against r1 by script: only scopeStatement count, productGapsNote, rows 16220, 16221, 16235, timing.revisionUtc and the revision field changed; every revision.changes line matches an actual change. lean_check LEAN_OK and lane_check LANE_OK on r2. Recounted 6 partial / 17 missing from productGaps. All path:line cites in r2 and followups.json exist at pin 114b7eeaf0 (script); the new 16221 cite flow.controller.ts:103-110 reads as stated (search returns projects). Unchanged O*NET facts and product rows carry over from the r1 review. followups.json unchanged and still valid; no count in it depends on the status change."
+}

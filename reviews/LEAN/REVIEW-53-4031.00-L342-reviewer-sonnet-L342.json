@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L342",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-4031.00-L342.json",
+  "sha256": "cfda630cb0dce073a5f50cfec98078c1b230ebd672e8a6d3be7a817249ea84bb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2bd67b5227e471932ce52f62efd8af059398bbb347ccd8adbf9f753736026224"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both files matched. lean_check printed LEAN_OK and lane_check LANE_OK for the 53-4031.00 payload. O*NET: 20 tasks (12 Core, 8 Supplemental), importance values and software rows read against the pinned CSVs through the checker. Status count recounted from productGaps: 0 covered, 7 partial, 13 missing, as stated. All 7 partials tested against the rating rule, LC-D63/LC-D64 and the certified rail and transport precedents in current4 (53-4022, 53-4041, 53-3032, 53-5021, 43-5011). Cites read on 114b7eeaf0: Booking model (no car/route/actual-time field), reschedule takes start time only, booking-form.tsx:245 staff required, event-drawer Mark done, Incident Report Template at document-taxonomy.ts:282, documents controller gated to operations write, equipment register DTO, Staff preset defaults, approver identity on document approval. The 0-hit term searches reproduced by script (the 'track switches|derails?' count is 0 only with the stated no-letter-before rule; 'hideRail' otherwise matches). followups.json: no new row; the amendment's base draft FU-ATLAS-AIR-CARRIER-SCOPE exists in lean-L072/followups.json, with the L228 and L238 amendments in drive/; not a duplicate of any held draft.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 10697 (Receive instructions from dispatchers regarding trains' routes, timetables, and cargoes) is rated partial but is receiving instructions, which is not keeping a record. The row itself says spoken instructions by radio or telephone stay outside KEYFLOW. Under the rating rule as LC-D55c applies it (and the L341 HOLD on rows 10671/10678), receiving or relaying spoken instructions is missing unless keeping the record is the duty. The booking notes are only a place to retype what was received. The L228r2 row 23784 precedent also names track assignments and cars to be switched for a yard conductor and predates the LC-D55c corrections; do not rely on it.",
+   "fix": "Rate 10697 missing; keep the booking and calendar-event context as context only and reword the followUp as referenced. Update the counts everywhere they appear (productGapsNote, notes, followups.json rowsNote, scopeStatement mentions): 0 covered, 5 or 6 partial and 14 or 15 missing as finally rated."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 10700 (Arrange for the removal of defective cars from trains at stations or stops) is rated partial on a booking that assigns a crew member. The task is an in-run operational instruction to set a car out at a stop, the same act the dossier rates missing on 10696 (directing engineers to move cars) and 10694. A switching-job booking is a record made around that act, not scheduling that does the duty; no page holds the car, the stop or the removal. The L030c1 row 2724 precedent concerns scheduling repairs to restore service, which differs. LC-D64 makes assigning staff partial where the booking is the schedule the task produces; here the task produces a car removal, not a schedule.",
+   "fix": "Rate 10700 missing (the author flagged it; judged missing here) and fix the counts. If the author keeps it partial, the row must show that the booking is the schedule the duty produces and reconcile it with 10696."
+  },
+  {
+   "severity": "note",
+   "text": "Row 10706 (Supervise workers in the inspection and maintenance of mechanical equipment) is correctly missing under LC-D64(1); the difference from L056c1 and L097c3 (maintenance schedule kept on register entries) is correctly stated.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Partials 10693, 10708, 10705, 10703 and 10707 are accepted: keeping the car record, recording car and seal numbers, coordinating a crew through a booking, documenting an accident (Incident Report Template at operations write) and recording times and revenue are record-keeping or scheduling duties with a reachable page, and each names what is not held. 10708 is the closest call, since its lead act is a physical seal inspection; it holds as partial only on the recording clause, which the row says.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json is clean: no new row, one amendment of FU-ATLAS-AIR-CARRIER-SCOPE whose base exists and whose two points (the list of cars and the seal check per car) are not held by the searched drafts. Its rowsNote repeats '7 partial' and '13 missing', which must change with the repair.",
+   "fix": "Update the rowsNote counts after re-rating."
+  }
+ ]
+}

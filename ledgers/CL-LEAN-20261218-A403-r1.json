@@ -1,0 +1,164 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A403-r1",
+  "ledgerSequence": "A403",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L342-L359",
+  "timestampUtc": "2026-12-18T06:38:41Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L356",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-7062.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-7062.00",
+      "title": "Laborers and Freight, Stock, and Material Movers, Hand",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L356",
+      "authorBatch": "L356",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-7062.00-L356.json",
+        "sha256": "1503fa80a86b425d8bb927ac424e7adf29f15c0e169c86078ba0760be68c7663",
+        "bytes": 98698,
+        "driveFileId": "1ASPQkN5tYQUzYQm3qs0y8spldm527_ZE",
+        "receiptFile": "LEAN-53-7062.00-L356-receipt.json",
+        "receiptSha256": "8995378cbf1d1d2901cdb5a752ecdb67b727621966edafe34b43e8b8137996ad",
+        "receiptDriveFileId": "1HMYSWrIW4KVuC-5eYg9q3GN5SJKthzNU"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L356",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-7062.00-L356-reviewer-sonnet-L356.json",
+        "sha256": "7f0c25f8868ce5eade35a4c62293f5bcff6d7ef2b7257aecf2920a0434eb16de",
+        "branchPath": "reviews/LEAN/REVIEW-53-7062.00-L356-reviewer-sonnet-L356.json",
+        "driveFileId": "17ggGgI0bQGfmNaDVhICkY2tjDu5Xbu6R",
+        "receiptSha256": "e4de804fd23f7aab0a2d61d454818c25328163cf8d96541af847f4fc72479cc1",
+        "receiptDriveFileId": "1HBclyuR1iY40fYcqyFEMI1nePN0VS4il",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-53-7062.00-L356.json), the only revision, with a PASS review. Tier C (relevance.csv:988, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 13 rows: 0 covered, 1 partial (10780), 12 missing. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L356, batch 'L356', as found (matches the brief's author-L356). Not a supersession: 53-7062.00 was never lean-certified before.",
+        "counts": {
+          "rows": 13,
+          "covered": 0,
+          "partial": 1,
+          "missing": 12,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "10780"
+            ],
+            "missing": [
+              "10789",
+              "10779",
+              "10781",
+              "10788",
+              "10782",
+              "10778",
+              "10790",
+              "10787",
+              "10786",
+              "10783",
+              "10792",
+              "10796"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L356, one occupation; as the author names them (derivedFrom): new dossier, batch L356, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, stock, expenses, approvals and the equipment register) were carried over from the builder of the L351 refuse and recyclable material collectors dossier (LEAN-53-7081.00-L351, written on this batch's pin 4aa0967638, not yet reviewed when read, read as a builder and not cited as a precedent), whose fragments came from the L339 tank car, truck and ship loaders builder (LEAN-53-7121.00-L339, reviewed PASS and certified by CL-LEAN-20261218-A387-r1.json); every product cite here was resolved again on this batch's own archive of the pin, and the stock, movement and permission cites new to this batch were read there; the frame and the ratings follow the certified dossiers of the material moving and handling occupations, among them the cargo and freight agents (LEAN-43-5011.00-L195c3), the couriers and messengers (LEAN-43-5021.00-L231c1), the crane and tower operators (LEAN-53-7021.00-L218c1), the tank car, truck and ship loaders (LEAN-53-7121.00-L339), the heavy and light truck drivers (LEAN-53-3032.00-L214c1, LEAN-53-3033.00-L204c1) and the weighers, measurers, checkers and samplers (LEAN-43-5111.00-L137c2); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up draft are this batch's || Precedents used (notes): Read before rating, by script from the certified payloads, with the status counts of each: 43-5011.00 Cargo and Freight Agents (L195c3, CL-LEAN-20261218-A313-r1.json): 24 rows, 16 missing, 8 partial, 0 covered; 43-5021.00 Couriers and Messengers (L231c1, CL-LEAN-20261217-A303-r1.json): 16 rows, 13 missing, 3 partial, 0 covered; 53-7021.00 Crane and Tower Operators (L218c1, CL-LEAN-20261217-A307-r1.json): 11 rows, 11 missing, 0 partial, 0 covered; 53-7121.00 Tank Car, Truck, and Ship Loaders (L339, CL-LEAN-20261218-A387-r1.json): 19 rows, 17 missing, 2 partial, 0 covered; 53-3032.00 Heavy and Tractor-Trailer Truck Drivers (L214c1, CL-LEAN-20261217-A307-r1.json): 29 rows, 26 missing, 3 partial, 0 covered; 53-3033.00 Light Truck Drivers (L204c1, CL-LEAN-20261217-A307-r1.json): 13 rows, 11 missing, 2 partial, 0 covered; 43-5111.00 Weighers, Measurers, Checkers, and Samplers, Recordkeeping (L137c2, CL-LEAN-20261217-A303-r1.json): 13 rows, 9 missing, 4 partial, 0 covered; 53-1042.00 First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand (L186c3, CL-LEAN-20261217-A306-r1.json): 24 rows, 18 missing, 6 partial, 0 covered; 53-1043.00 First-Line Supervisors of Material-Moving Machine and Vehicle Operators (L096c3, CL-LEAN-20261217-A307-r1.json): 15 rows, 4 missing, 11 partial, 0 covered. The cargo and freight agents (L195c3) rate installing straps, braces and padding (row 8200), attaching address labels (row 8206), routing goods to storage areas with forklifts or hand trucks (row 8208) and assembling crates (row 8210) missing; the couriers (L231c1) rate unloading goods from large trucks onto smaller vehicles (row 7025) and sorting items (rows 7012, 7016) missing; the crane and tower operators (L218c1) rate loading or unloading bundles and moving containers to storage bins (row 10773) and reviewing the day's work or delivery schedule (row 10775) missing; the tank car, truck and ship loaders (L339) rate recording operating data (row 12796) and general warehouse activities with the inventory count (row 12810) partial and their physical rows missing; the heavy truck drivers (L214c1) rate securing cargo (row 10642) and wrapping and securing goods (row 20697) missing; the butchers (L209c1 row 8791), the hazardous materials removal workers (L213c1 row 11585) and the railroad brake, signal and switch operators (L228r2 row 23798) rate recording numbers or quantities partial; the first-line supervisors of helpers, laborers and material movers (L186c3) rate transmitting and explaining work orders to laborers (row 8564) missing and preparing and maintaining work records (row 8570) partial. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor 1: 'each movement stores the member who made it' (row 10780, records, follow-up) is too wide; Excel-import movements store no member (marketplace.service.ts:643-655; FU-L-056) and store-order and PO-receipt movements carry none or a deferred-path actor.",
+          "Minor 2: the Stock movement type list and the 'A job for a customer' Booking field list are not marked 'including' although incomplete.",
+          "Minor 3: toolsNote cites the scopeStatement term search for bins and put-away, which has no such pattern (the claim itself is true, 0 lines).",
+          "Minor 4: the follow-up note names four neighbours; it omits L304 (1), L331 (3) and L341 FU-ATLAS-SHIFT-ROTA, so 'six' neighbours and the shape reuse should be said.",
+          "Minor 5: the free-text workaround (count typed into a calendar event or booking notes) is in the menu only for a business that sells services or both (nav-config.ts:467-468); no status rests on it."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L356",
+        "file": "LEAN-L356-followups.json",
+        "sourceFile": "followups.json (batch folder L356; the file of record, accepted by the PASS review)",
+        "sha256": "b54855b5beeec85799f851b84965663f846e7f76a617365afa882365f9590862",
+        "driveFileId": "12qUZgE_c74Ga-dejkMhtxZlAYioII2OB",
+        "receiptFile": "LEAN-L356-followups-receipt.json",
+        "receiptSha256": "f2d1aab916f99c4b05e46a315b5615d363bedc971f097860fd9d429215b017dc",
+        "receiptDriveFileId": "1ytIsCU7sCEmHueqhyiftOw6lWqp0cpf6",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L356",
+        "review": {
+          "files": [
+            "REVIEW-53-7062.00-L356-reviewer-sonnet-L356.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 b54855b5...) in REVIEW-53-7062.00-L356-reviewer-sonnet-L356.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L356",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "b54855b5beeec85799f851b84965663f846e7f76a617365afa882365f9590862"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 new rows, 0 amendments: FU-ATLAS-HANDLING-TICKET (new row, lane both, size M, P3, status todo): a hand worker's day as one record with units handled by kind of work (unloaded, put away, moved, picked, packed, loaded), the worker's stock movements drawn onto it, and totals per worker, day and week; not a duplicate of L304 FU-ATLAS-PRODUCTION-ORDER point (1) or L331 FU-ATLAS-FARM-PRODUCTION-RECORD (3), which count goods made against an order.",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L356."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L356 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L356, batch 'L356'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L356. Reviewer reviewer-sonnet-L356 (claude-sonnet-5-5); recorder recorder-L342-L359 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-7062.00: 13 rows: 0 covered, 1 partial (10780), 12 missing (10789, 10779, 10781, 10788, 10782, 10778, 10790, 10787, 10786, 10783, 10792, 10796).",
+    "Follow-ups: 1 new rows, 0 amendments: FU-ATLAS-HANDLING-TICKET (new row, lane both, size M, P3, status todo): a hand worker's day as one record with units handled by kind of work (unloaded, put away, moved, picked, packed, loaded), the worker's stock movements drawn onto it, and totals per worker, day and week; not a duplicate of L304 FU-ATLAS-PRODUCTION-ORDER point (1) or L331 FU-ATLAS-FARM-PRODUCTION-RECORD (3), which count goods made against an order.",
+    "New follow-up rows and amendments (ids): FU-ATLAS-HANDLING-TICKET (new row, lane both, size M, P3, status todo): a hand worker's day as one record with units handled by kind of work (unloaded, put away, moved, picked, packed, loaded), the worker's stock movements drawn onto it, and totals per worker, day and week; not a duplicate of L304 FU-ATLAS-PRODUCTION-ORDER point (1) or L331 FU-ATLAS-FARM-PRODUCTION-RECORD (3), which count goods made against an order",
+    "Reviewer backlog (left in the review files; nothing edited): Minor 1: 'each movement stores the member who made it' (row 10780, records, follow-up) is too wide; Excel-import movements store no member (marketplace.service.ts:643-655; FU-L-056) and store-order and PO-receipt movements carry none or a deferred-path actor. | Minor 2: the Stock movement type list and the 'A job for a customer' Booking field list are not marked 'including' although incomplete. | Minor 3: toolsNote cites the scopeStatement term search for bins and put-away, which has no such pattern (the claim itself is true, 0 lines). | Minor 4: the follow-up note names four neighbours; it omits L304 (1), L331 (3) and L341 FU-ATLAS-SHIFT-ROTA, so 'six' neighbours and the shape reuse should be said. | Minor 5: the free-text workaround (count typed into a calendar event or booking notes) is in the menu only for a business that sells services or both (nav-config.ts:467-468); no status rests on it.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L356 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L356-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L356/receipts/.",
+    "Lean total: 615 before, 616 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 615,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A402-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 616
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A399-r1",
+  "ledgerSequence": "A399",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L342-L359",
+  "timestampUtc": "2026-12-18T06:38:41Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L345",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-9043.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-9043.00",
+      "title": "Teaching Assistants, Special Education",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L345",
+      "authorBatch": "L345r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-9043.00-L345r2.json",
+        "sha256": "f9704d367a8b4da7d70468f41e5827d0b78e479f8450ac1de0cf0aaf1e32b04a",
+        "bytes": 197421,
+        "driveFileId": "11tBO4vFp67_SkBHe0u58wdeIuWxSnoce",
+        "receiptFile": "LEAN-25-9043.00-L345r2-receipt.json",
+        "receiptSha256": "1e8b83aff4b6684463e4c1778072da6c89c0162ad8a26ae943f342d2078939ff",
+        "receiptDriveFileId": "1v64rOv5vv0D5d7clHZLxKI0fRoBV1y-t"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L345",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-9043.00-L345r2-reviewer-sonnet-L345.json",
+        "sha256": "530d93e2c02529478f47e7807ed694cec15b1e5c30339590c055635fff8a98df",
+        "branchPath": "reviews/LEAN/REVIEW-25-9043.00-L345r2-reviewer-sonnet-L345.json",
+        "driveFileId": "10RH_rZ6g-A_dZhmrjxMc5gVLhzKlMpoa",
+        "receiptSha256": "5f4772acb2fd6bc0f13c45ff83b18144eee3167f9776f2cbffdc4268ffd0ac71",
+        "receiptDriveFileId": "153_gx9a5QCaxiS6w5no2TsUIODXHgMMV",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-25-9043.00-L345r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:364, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 30 rows: 0 covered, 4 partial (22498, 22493, 22510, 22508), 26 missing. Why HOLD (r1, reviewer-sonnet-L345): a stated count did not reproduce: derivedFrom, productGapsNote and notes.precedentsUsed said 22 of the 30 tasks match L220c1 (25-9042.00) word for word, but exactly 21 do (row 22511 cites a different L220c1 task); statuses unaffected. Three minors were also raised: records[2] lists ContactNote fields without 'including' and omits the source, row 22508 pointed its classroom requisition at L023 FU-ATLAS-SUPPLIER-BILL-DETAIL which does not hold one, and row 22510 offered 'Complete' as a silent attendance mark although it triggers the booking-completed follow-ups including a review-request email. What changed in r2 (as its revision.changes lists it): count 22 changed to 21 in all three places (22511 named as citing the different task 22480), records[2] now says including and names the source, row 22508 requisition pointed at the deferred Procurement module (v1-modules.ts:658-662) with no draft claimed, row 22510 states the review-request side effect of Complete; the same reviewer rechecked r2 as a delta against r1 and passed it (REVIEW-25-9043.00-L345r2-reviewer-sonnet-L345.json). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L345, batch 'L345r2', as found (matches the brief's author-L345). Not a supersession: 25-9043.00 was never lean-certified before.",
+        "counts": {
+          "rows": 30,
+          "covered": 0,
+          "partial": 4,
+          "missing": 26,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "22498",
+              "22493",
+              "22510",
+              "22508"
+            ],
+            "missing": [
+              "22506",
+              "22511",
+              "22509",
+              "22507",
+              "22487",
+              "22512",
+              "22491",
+              "22492",
+              "22494",
+              "22505",
+              "22489",
+              "22495",
+              "22502",
+              "22490",
+              "22500",
+              "22513",
+              "22488",
+              "22499",
+              "22503",
+              "22484",
+              "22497",
+              "22504",
+              "22501",
+              "22485",
+              "22486",
+              "22496"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L345, one occupation; as the author names them (derivedFrom): new dossier, batch L345, the batch's one occupation; no certified dossier of 25-9043.00 exists (leanCertifiedIds of state/ATLAS-STATE.json, by script). The rows were rated against the closest certified dossiers, read by script from the payloads the atlas ledgers certify and matched by sha256 (notes.siblingMethod): L220c1 (25-9042.00, teaching assistants except special education), whose tasks include 21 of this occupation's 30 word for word (checked by script, rows named on each productGaps row; a 22nd row, 22511, cites the related but different L220c1 task 22480), the same occupation's work outside special education; L312 (25-2012.00), L288 (25-2021.00) and L286r2 (25-2023.00), the teachers this assistant works beside, and L179c2 (21-1012.00), which share the assistive-device task word for word; and the care and therapy-aide dossiers L045c1 (39-9011.00), L213r3 (31-1121.00), L259c1 (31-1133.00), L255r2 (29-2053.00), L080c1 (31-2011.00) and L105c2 (31-2012.00) for the special-needs, therapeutic and living-skills rows. Each product fragment was read on this batch's own git archive of the pin 114b7eeaf0; the ratings, the term searches, the onboarding replay and every sibling reason are this batch's || Precedents used (notes): L220c1 (25-9042.00) for 21 rows with the same task text and for row 22511 (its related row 22480); L312 (25-2012.00), L288 (25-2021.00) and L286r2 (25-2023.00) for rows 22507, 22492, 22494, 22513, 22486, 22491, 22495, 22502, 22485, 22504, 22493 and 22498; L179c2 (21-1012.00) for rows 22507 and 22492; L237c2 (25-3041.00) for rows 22511, 22512 and 22504; L252 (25-9031.00) for row 22504; L045c1 (39-9011.00), L213r3 (31-1121.00) and L259c1 (31-1133.00) for row 22506; L255r2 (29-2053.00), L234c1 (19-3033.00) and L053c2 (31-2021.00) for row 22487; L080c1 (31-2011.00), L105c2 (31-2012.00), L101c3 (21-1015.00) and L103c2 (31-1122.00) for rows 22507, 22495 and 22498; L145c2 (25-4031.00) for row 22485; L029c2 (53-1044.00) and L006 (39-1022.00) for row 22508; each status read from the certified payload by script (chk_named.py).",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor in the r1 HOLD review, repaired in r2: records[2] 'including' and source; row 22508 followUp; row 22510 side effect."
+        ],
+        "holdReview": {
+          "file": "REVIEW-25-9043.00-L345-reviewer-sonnet-L345.json",
+          "result": "HOLD",
+          "sha256": "20bab258cde8ecd3214a369e31ef00d513aee9624ab615ba038375349d2fca6b",
+          "payloadSha256": "949236f35c50f5460a6a6e38fe0c137fa11bef378a4be21c41d1ad8c38ab46cd",
+          "followupsPayloadSha256": "e2eb6b85d5b9dcdd86605d6400246aa476df8158de9fcd14649344e8126814a3",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L345",
+          "branchPath": "reviews/LEAN/REVIEW-25-9043.00-L345-reviewer-sonnet-L345.json",
+          "driveFileId": "1xWf_FTIIHOhgmA8cnb46ljhi4vUcRgZH",
+          "receiptSha256": "1be686c0c29c659a4faa31d5e64578f97608b7e2dcb2e18e7ff2dda48cbede2a",
+          "receiptDriveFileId": "1Kx-oQFv1CiHhGWvuHE6TQaF95JyHniSt"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-9043.00-L345r2-reviewer-sonnet-L345.json",
+          "result": "PASS",
+          "sha256": "530d93e2c02529478f47e7807ed694cec15b1e5c30339590c055635fff8a98df",
+          "payloadSha256": "f9704d367a8b4da7d70468f41e5827d0b78e479f8450ac1de0cf0aaf1e32b04a",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L345"
+        },
+        "r1Payload": {
+          "file": "LEAN-25-9043.00-L345.json",
+          "sha256": "949236f35c50f5460a6a6e38fe0c137fa11bef378a4be21c41d1ad8c38ab46cd",
+          "bytes": 195034,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L345",
+          "driveFileId": "1d6fATD8bxHOKYrxjq8M-9CqfYRQlRoz9",
+          "receiptFile": "LEAN-25-9043.00-L345-receipt.json",
+          "receiptSha256": "4686875f4a0d0526a0b426a497010ec77d2c6532fdecd3fc51940acad89c2e7c",
+          "receiptDriveFileId": "1_y2JAnzaxiI5H5YpI6VqWMuuqNnI6KRl",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L345",
+        "file": "LEAN-L345-followups.json",
+        "sourceFile": "followups.json (batch folder L345; the file of record, accepted by the PASS review; unchanged between r1 and r2)",
+        "sha256": "e2eb6b85d5b9dcdd86605d6400246aa476df8158de9fcd14649344e8126814a3",
+        "driveFileId": "17CNF_yKQeY2znmir5pfRzvCr4uRfj3Bq",
+        "receiptFile": "LEAN-L345-followups-receipt.json",
+        "receiptSha256": "86be6a0fa893bf77ca4ae2c5a8e7fd234cd9a4d4bc72353338572da1d2cbf5f5",
+        "receiptDriveFileId": "1eb4a6iV-Fsf2tqGigMpW0h0P87EwLtKh",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L345",
+        "review": {
+          "files": [
+            "REVIEW-25-9043.00-L345-reviewer-sonnet-L345.json",
+            "REVIEW-25-9043.00-L345r2-reviewer-sonnet-L345.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 e2eb6b85...) in REVIEW-25-9043.00-L345-reviewer-sonnet-L345.json, REVIEW-25-9043.00-L345r2-reviewer-sonnet-L345.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L345",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "e2eb6b85d5b9dcdd86605d6400246aa476df8158de9fcd14649344e8126814a3"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is a physical, reading, teaching, inspecting or judging act with no record of its own, or is held by a draft or planned item named on its row (rating rule); nothing is drafted here.",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L345."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L345 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L345, batch 'L345r2'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L345. Reviewer reviewer-sonnet-L345 (claude-sonnet-5-5); recorder recorder-L342-L359 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-9043.00: 30 rows: 0 covered, 4 partial (22498, 22493, 22510, 22508), 26 missing (22506, 22511, 22509, 22507, 22487, 22512, 22491, 22492, 22494, 22505, 22489, 22495, 22502, 22490, 22500, 22513, 22488, 22499, 22503, 22484, 22497, 22504, 22501, 22485, 22486, 22496).",
+    "Follow-ups: 0 new rows, 0 amendments: every gap is a physical, reading, teaching, inspecting or judging act with no record of its own, or is held by a draft or planned item named on its row (rating rule); nothing is drafted here.",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, repaired in r2: records[2] 'including' and source; row 22508 followUp; row 22510 side effect.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L345 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L345-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L345/receipts/. The r1 payload, r1 follow-up file and r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 611 before, 612 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 611,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A398-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 612
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

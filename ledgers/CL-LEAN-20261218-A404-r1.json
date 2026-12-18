@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A404-r1",
+  "ledgerSequence": "A404",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L342-L359",
+  "timestampUtc": "2026-12-18T06:38:41Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L357",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-1193.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1193.00",
+      "title": "Recreation and Fitness Studies Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L357",
+      "authorBatch": "L357",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1193.00-L357.json",
+        "sha256": "05fe67df15709f50f7aaf2f9bbad102ffaec517244b1e325dca0dd13051bc036",
+        "bytes": 409294,
+        "driveFileId": "11MEdaukAhUmK9ZXUJbiiqBPXKc1E-zZg",
+        "receiptFile": "LEAN-25-1193.00-L357-receipt.json",
+        "receiptSha256": "9f085c00fbaab83f0dafbb1a656d3598aa86be963f7a938af168b33cc7adf93a",
+        "receiptDriveFileId": "12eEXGCJvZb-QQ069nN_Ckte8dzJRLIOb"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L357",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1193.00-L357-reviewer-sonnet-L357.json",
+        "sha256": "d582367ea1ea4d5ae57ff18cac5643ff7ea3b2d9520d59483065c60b3eee67dc",
+        "branchPath": "reviews/LEAN/REVIEW-25-1193.00-L357-reviewer-sonnet-L357.json",
+        "driveFileId": "1kL_c-Ss6oAnl2O9BFM-rfvE_ilbiw3pv",
+        "receiptSha256": "c2555fd1b1d33dc1d74e04a14aaecf3bda636b2d3d275cf6eb319e1a7d22b608",
+        "receiptDriveFileId": "1xlFdt6pmgSahQzdF42omY1Qm_fkIgz67",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-1193.00-L357.json), the only revision, with a PASS review. Tier C (relevance.csv:334, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 23 rows: 0 covered, 7 partial (6425, 6423, 6426, 6427, 6434, 6443, 6437), 16 missing. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L357, batch 'L357', as found (matches the brief's author-L357). Not a supersession: 25-1193.00 was never lean-certified before.",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "partial": 7,
+          "missing": 16,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6425",
+              "6423",
+              "6426",
+              "6427",
+              "6434",
+              "6443",
+              "6437"
+            ],
+            "missing": [
+              "6429",
+              "6422",
+              "6424",
+              "6428",
+              "6430",
+              "6431",
+              "6438",
+              "6441",
+              "6436",
+              "6432",
+              "6433",
+              "6435",
+              "6439",
+              "6440",
+              "6442",
+              "6444"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L357, one occupation; as the author names them (derivedFrom): new dossier, batch L357, the batch's one occupation; no certified row carries one of its Task IDs (checked by script over the certified rows); 20 of its 23 tasks have certified rows with the same task text after case and commas are set aside, all in the postsecondary teacher dossiers of the 25-1 group, and 3 do not (6424, 6439, 6440: 6424 is a lecture task of the same kind as those dossiers' lecture tasks with other topics, 6439 differs from their wording by one letter, 'department heads' for 'department head', and 6440 has no close certified text; nearest texts listed by near.py in the batch's scratch folder). Each row was written in this batch from the certified L324 rows (criminal justice and law enforcement teachers, postsecondary, 25-1111.00, CL-LEAN-20261218-A373-r1.json, written on KEYFLOWOS 114b7eeaf0), whose sibling patterns and reasons are carried to the mapped rows (pats.py, sibwhy.py), with the product fragments of the L348 author scratch (written on this batch's pin) for calendar events, bookings, contacts, notes and custom fields, the document generator, expenses, stock and the gated modules; every cite is resolved on this batch's pin (cites.py) and its cited lines compared with 114b7eeaf0 by script (citediff.py); the ratings, the reasons for siblings not in L324's corpus, the row for 6440, the term searches and the follow-up searches are this batch's || Precedents used (notes): L324 (25-1111.00; CL-LEAN-20261218-A373-r1.json) for every row but 6440, its texts, patterns and sibling reasons; L239c1 (25-1043.00), L267 (25-1022.00), L289 (25-1123.00), L291 (25-1072.00), L296 (25-1011.00) and L299 (25-1031.00) for the rows with the same task text, each status read from the certified payload by script; L220c1 (25-9042.00), L068c4 (11-9033.00), L128c2 (19-1031.03) and L125c2 (29-1229.02) as rows 6422, 6432, 6428 and 6439 name them; the opening of each differing sibling's certified text that L324 did not list was read before its reason was written.",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor: followups.json says 462 follow-up files were searched (391 local, 71 drive); a re-run at review time finds 468 (397 local, 71 drive) with every hit count unchanged; optional date-stamp.",
+          "Note: the payload text names KEYFLOWOS 114b7eeaf0 only inside a sibling precedent description (a certified dossier of criminal justice and law enforcement teachers, 25-1111.00, CL-LEAN-20261218-A373-r1.json, written on that pin); the dossier's own pin is 4aa0967638 throughout."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L357",
+        "file": "LEAN-L357-followups.json",
+        "sourceFile": "followups.json (batch folder L357; the file of record, accepted by the PASS review)",
+        "sha256": "aac76f11d421810bec7405032f52ffd271883f507522d3d513ee67b06208b0db",
+        "driveFileId": "1vYQohEhER_rc3oGIhfJT41O1YnudANIR",
+        "receiptFile": "LEAN-L357-followups-receipt.json",
+        "receiptSha256": "acaba793d5288a28c0d86b61a6754668bd0adcc69a7e7096f41ff3c2c13f6c9d",
+        "receiptDriveFileId": "13Oeqp0g_c-APi-Aemk4HXaDLGgId0GRg",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L357",
+        "review": {
+          "files": [
+            "REVIEW-25-1193.00-L357-reviewer-sonnet-L357.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 aac76f11...) in REVIEW-25-1193.00-L357-reviewer-sonnet-L357.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L357",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "aac76f11d421810bec7405032f52ffd271883f507522d3d513ee67b06208b0db"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is a physical, reading, teaching, inspecting or judging act with no record of its own, or is held by a draft or planned item named on its row (rating rule); nothing is drafted here.",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L357."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L357 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L357, batch 'L357'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L357. Reviewer reviewer-sonnet-L357 (claude-sonnet-5-5); recorder recorder-L342-L359 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-1193.00: 23 rows: 0 covered, 7 partial (6425, 6423, 6426, 6427, 6434, 6443, 6437), 16 missing (6429, 6422, 6424, 6428, 6430, 6431, 6438, 6441, 6436, 6432, 6433, 6435, 6439, 6440, 6442, 6444).",
+    "Follow-ups: 0 new rows, 0 amendments: every gap is a physical, reading, teaching, inspecting or judging act with no record of its own, or is held by a draft or planned item named on its row (rating rule); nothing is drafted here.",
+    "Reviewer backlog (left in the review files; nothing edited): Minor: followups.json says 462 follow-up files were searched (391 local, 71 drive); a re-run at review time finds 468 (397 local, 71 drive) with every hit count unchanged; optional date-stamp. | Note: the payload text names KEYFLOWOS 114b7eeaf0 only inside a sibling precedent description (a certified dossier of criminal justice and law enforcement teachers, 25-1111.00, CL-LEAN-20261218-A373-r1.json, written on that pin); the dossier's own pin is 4aa0967638 throughout.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L357 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L357-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L357/receipts/.",
+    "Lean total: 616 before, 617 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 616,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A403-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 617
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

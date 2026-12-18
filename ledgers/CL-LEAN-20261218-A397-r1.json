@@ -1,0 +1,223 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A397-r1",
+  "ledgerSequence": "A397",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L342-L359",
+  "timestampUtc": "2026-12-18T06:38:41Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L342",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-4031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-4031.00",
+      "title": "Railroad Conductors and Yardmasters",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L342",
+      "authorBatch": "L342r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-4031.00-L342r2.json",
+        "sha256": "9ec8086135374b86d7d0b2c081b6b95047d18294cb34f61db34b9c17120b3db8",
+        "bytes": 120034,
+        "driveFileId": "1eHhn39qkd1Ze2TacpcmElrOlv48s8kNS",
+        "receiptFile": "LEAN-53-4031.00-L342r2-receipt.json",
+        "receiptSha256": "2483eb6cee763ad853674dfd4be67a3ecf85ee1b034cd1987a1704e061dfa3eb",
+        "receiptDriveFileId": "1Q43Sk1WgCzKFzY0krDFPajNNiddX8NEY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L342",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-4031.00-L342r2-reviewer-sonnet-L342.json",
+        "sha256": "8bc4dae757ca41a55b31177f04ce34762ed71a7aaece178c3f50c2b124423b98",
+        "branchPath": "reviews/LEAN/REVIEW-53-4031.00-L342r2-reviewer-sonnet-L342.json",
+        "driveFileId": "1JgJ9iySlgCDGga9ouqmBCX-b2FCAccGU",
+        "receiptSha256": "db0a45bbae84a022f98c7e2e068c523a3e637a78c61dbd19487015582e7b3cbb",
+        "receiptDriveFileId": "1scwWBS-L68CXrRSD5Xrlw-zLRdxtPdTv",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-53-4031.00-L342r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:965, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 20 rows: 0 covered, 5 partial (10693, 10708, 10705, 10703, 10707), 15 missing. Why HOLD (r1, reviewer-sonnet-L342): row 10697 (receive instructions from dispatchers on routes, timetables and cargoes) was rated partial but is receiving spoken instructions, not keeping a record, so it is missing under the rating rule as LC-D55c applies it; row 10700 (arrange removal of defective cars) was rated partial on a crew booking but is an in-run set-out instruction, the same act the dossier rates missing on 10696 and 10694, so it is missing. What changed in r2 (as its revision.changes lists it): rows 10697 and 10700 partial to missing (booking and calendar context kept as context only), related rows 10692, 10690, 10691 and 10699 and the shared follow-up no longer cite them as partial, productGapsNote counts 0/5/15, siblingCheck 10697 and 10700 rerun; the same reviewer rechecked r2 as a delta against r1 and passed it (REVIEW-53-4031.00-L342r2-reviewer-sonnet-L342.json). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L342, batch 'L342r2', as found (matches the brief's author-L342). Not a supersession: 53-4031.00 was never lean-certified before.",
+        "counts": {
+          "rows": 20,
+          "covered": 0,
+          "partial": 5,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "10693",
+              "10708",
+              "10705",
+              "10703",
+              "10707"
+            ],
+            "missing": [
+              "10702",
+              "10697",
+              "10692",
+              "10690",
+              "10696",
+              "10704",
+              "10700",
+              "10698",
+              "10691",
+              "10694",
+              "10699",
+              "10706",
+              "10701",
+              "10695",
+              "10710"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L342, one occupation; as the author names them (derivedFrom): new dossier, batch L342, one occupation; the booking, calendar-event, contact-note, equipment-register and generated-document fragments were taken in the words the certified rail dossiers used (L228r2, 53-4022.00, CL-LEAN-20261216-A244-r1.json; L238c1, 53-4011.00, CL-LEAN-20261217-A307-r1.json; L262, 53-4041.00, CL-LEAN-20261217-A290-r1.json) and the L341 dossier (lean-L341, 53-4013.00, authored on the same pin, not yet certified), and every cite was read again on this batch's own archive of the pin 114b7eeaf0; the private-siding frame follows the certified L228r2 and L238c1 dossiers and their amendments of L072 draft FU-ATLAS-AIR-CARRIER-SCOPE; precedent statuses and ledgers were read by script from the payloads the atlas ledgers certify, each payload matched by its sha256 (certmap.py, stat.py, pats.py, sib.py); the ratings, the term searches, the sibling patterns and reasons are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor in the r1 HOLD review, repaired in r2: followups rowsNote repeated the old 7 partial and 13 missing counts (now 5 and 15 in followups-r2.json).",
+          "Minor, accepted as partial with no change: row 10708 (record car and seal numbers) is the closest call because its lead act is a physical seal inspection; it holds as partial on the recording clause only, which the row says."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-4031.00-L342-reviewer-sonnet-L342.json",
+          "result": "HOLD",
+          "sha256": "fe8894558071f89cd05910ff55b33bdf676fff0d0189da02a50b591ffbfa0a4c",
+          "payloadSha256": "cfda630cb0dce073a5f50cfec98078c1b230ebd672e8a6d3be7a817249ea84bb",
+          "followupsPayloadSha256": "2bd67b5227e471932ce52f62efd8af059398bbb347ccd8adbf9f753736026224",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L342",
+          "branchPath": "reviews/LEAN/REVIEW-53-4031.00-L342-reviewer-sonnet-L342.json",
+          "driveFileId": "15nNAr6tfBG3JdXR_TD7AQTKegDZJuCqo",
+          "receiptSha256": "449fa46f24019e6126b1390b9c39d1f02a3c690c7c9086b6a3dcf0fe66073ec7",
+          "receiptDriveFileId": "1Kn4oWYXtz7Hgd3rzoqJOkB8eJJbKoPGA"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-4031.00-L342r2-reviewer-sonnet-L342.json",
+          "result": "PASS",
+          "sha256": "8bc4dae757ca41a55b31177f04ce34762ed71a7aaece178c3f50c2b124423b98",
+          "payloadSha256": "9ec8086135374b86d7d0b2c081b6b95047d18294cb34f61db34b9c17120b3db8",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L342"
+        },
+        "r1Payload": {
+          "file": "LEAN-53-4031.00-L342.json",
+          "sha256": "cfda630cb0dce073a5f50cfec98078c1b230ebd672e8a6d3be7a817249ea84bb",
+          "bytes": 123780,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L342",
+          "driveFileId": "1vkMn9JqcmFPo94THjy0xZQMITu3MRSiQ",
+          "receiptFile": "LEAN-53-4031.00-L342-receipt.json",
+          "receiptSha256": "f980257e39b26d44e65347889932e9fec5afeb7fbe6e2a6fd4df4dfa73de118f",
+          "receiptDriveFileId": "1lnkrZBZdm5xLLF1PMnV1wlG9RPx-eWnZ",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L342",
+        "file": "LEAN-L342-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L342; the file of record, accepted by the r2 PASS review)",
+        "sha256": "4acb4387b970dcbc0934215399201347251818fb920ffc246b7c4aa46de0c707",
+        "driveFileId": "1zB3GvJbCdhwQpbZp5YneQH9klerWTkPP",
+        "receiptFile": "LEAN-L342-followups-r2-receipt.json",
+        "receiptSha256": "f4d471d2d093dce05d5982f5153fb54d14b043cc12333e12f748018f27ad9fbc",
+        "receiptDriveFileId": "1V7s7_PU1V7OkYEKNkXHHN9SkzgqJ3P9F",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L342",
+        "review": {
+          "files": [
+            "REVIEW-53-4031.00-L342r2-reviewer-sonnet-L342.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 4acb4387...) in REVIEW-53-4031.00-L342r2-reviewer-sonnet-L342.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L342",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "4acb4387b970dcbc0934215399201347251818fb920ffc246b7c4aa46de0c707"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendments: FU-ATLAS-AIR-CARRIER-SCOPE (amendment, points 1 and 2): a train's list of cars with each car's papers and set-out point, and the seal record per car; no earlier draft or amendment holds either.",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      },
+      {
+        "batch": "L342",
+        "file": "LEAN-L342-followups.json",
+        "sourceFile": "followups.json (batch folder L342; the r1 file named by the r1 HOLD review, superseded by followups-r2.json; kept as a record, not the file of record)",
+        "sha256": "2bd67b5227e471932ce52f62efd8af059398bbb347ccd8adbf9f753736026224",
+        "driveFileId": "183VAv1bveNc1wdqL46pT6D47uq0sH_PZ",
+        "receiptFile": "LEAN-L342-followups-receipt.json",
+        "receiptSha256": "cd4a06a25800fa7cd985e828e700cff737d4f976db13f49e2b72cab034251e4f",
+        "receiptDriveFileId": "1W8l_-XovjLliKoC0BfNfVpaAzOCHMh85",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L342",
+        "review": {
+          "files": [
+            "REVIEW-53-4031.00-L342-reviewer-sonnet-L342.json"
+          ],
+          "result": "HOLD (r1 review; r1 dossier not certified)",
+          "note": "named as followupsPayload (sha256 2bd67b52...) in REVIEW-53-4031.00-L342-reviewer-sonnet-L342.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L342",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "2bd67b5227e471932ce52f62efd8af059398bbb347ccd8adbf9f753736026224"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "r1 follow-up file; its content is superseded by followups-r2.json (differs in the counts and wording the r1 holds changed, not in the new row or amendment set)."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L342. The file of record is followups-r2.json (accepted by the r2 PASS review)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L342 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L342, batch 'L342r2'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L342. Reviewer reviewer-sonnet-L342 (claude-sonnet-5-5); recorder recorder-L342-L359 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-4031.00: 20 rows: 0 covered, 5 partial (10693, 10708, 10705, 10703, 10707), 15 missing (10702, 10697, 10692, 10690, 10696, 10704, 10700, 10698, 10691, 10694, 10699, 10706, 10701, 10695, 10710).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-AIR-CARRIER-SCOPE (amendment, points 1 and 2): a train's list of cars with each car's papers and set-out point, and the seal record per car; no earlier draft or amendment holds either.",
+    "New follow-up rows and amendments (ids): FU-ATLAS-AIR-CARRIER-SCOPE (amendment, points 1 and 2): a train's list of cars with each car's papers and set-out point, and the seal record per car; no earlier draft or amendment holds either",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, repaired in r2: followups rowsNote repeated the old 7 partial and 13 missing counts (now 5 and 15 in followups-r2.json). | Minor, accepted as partial with no change: row 10708 (record car and seal numbers) is the closest call because its lead act is a physical seal inspection; it holds as partial on the recording clause only, which the row says.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L342 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L342-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L342/receipts/. The r1 payload, r1 follow-up file and r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 609 before, 610 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 609,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A396-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 610
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

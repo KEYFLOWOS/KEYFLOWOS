@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L344",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3131.00-L344r2.json",
+  "sha256": "094f0c0a71d0c88439ed2905a0ae8ba393a5e69fd02e18ec0a9460c3d2d3e755"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c3e40c7c9cb483f69ab6fb9eca148c45e32b9f269a710663a621e21a949fd292"
+ },
+ "result": "PASS",
+ "checked": "Revision r2 of 11-3131.00 (L344) against r1 by field diff: changed fields are batch, journey, productGaps (1012, 1013, 1019 only), productGapsNote, records[2], revision, roleAccess (rows 2 and 4), siblingCheck, timing; every change is listed in revision.changes. lean_check LEAN_OK and lane_check LANE_OK on the r2 dossier. Recounted by script: 12 rows, 0 covered, 1 partial (1013), 11 missing, matching productGapsNote. Delta cites read at 114b7eeaf0: import-from-drive in documents/[instanceId]/page.tsx:750-756, DocumentInstance.driveFileId at schema.prisma:7039, connectors deferral at v1-modules.ts:487-509. Precedent statuses re-read from current4: L041c2 21352 missing, L215c2 1023 missing, L223c1 18899 partial with the quoted missing clause, L227r2 3370 missing; ledger files A292, A308, A310 exist and hold them. followups-r2.json differs from followups.json only in the amendsDrafts point (1) sentence naming S3-E6-CREDENTIAL-SERVER (PROGRAMME-PLAN-001.json:6587) and the L099 running total; rows stay empty, the base draft is still in lean-L004/followups.json, the amendment is still new.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 findings are fixed: 1012 and 1019 are rated missing with the right precedents and a siblingCheck that names L197r2 row 1001 and L191r2 row 3287 as not re-examined; the Drive link clause on 1013 is accurate; the follow-up amendment now names S3-E6-CREDENTIAL-SERVER and L099. No new false claim found in the changed text.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": {
+  "rows": "none drafted; correct",
+  "amendment FU-ATLAS-STAFF-FILE": "PASS"
+ }
+}

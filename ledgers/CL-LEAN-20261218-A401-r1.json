@@ -1,0 +1,200 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A401-r1",
+  "ledgerSequence": "A401",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L342-L359",
+  "timestampUtc": "2026-12-18T06:38:41Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L347",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "17-3025.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-3025.00",
+      "title": "Environmental Engineering Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L347",
+      "authorBatch": "L347r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-3025.00-L347r2.json",
+        "sha256": "fc5f9cab24e824fe5ff786fb747ee1ef69b4a2dac988b55b9eaec5d48f31ed0f",
+        "bytes": 114894,
+        "driveFileId": "1rkP_og_EW_egJERiaXcIAsYAswcvTDk7",
+        "receiptFile": "LEAN-17-3025.00-L347r2-receipt.json",
+        "receiptSha256": "41b8fd3887b6b3294e0c9ec4bda04df1e229d22b863370f0e4fa60d71bf220d8",
+        "receiptDriveFileId": "1V8wFHjWpN7OEbL2SJZDGT9GdZd82sBYF"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L347",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-3025.00-L347r2-reviewer-sonnet-L347.json",
+        "sha256": "d5f03cc00fff8df7073a6b1aaf911081919f5ff0e4dd0fa55878fc22af6e3fde",
+        "branchPath": "reviews/LEAN/REVIEW-17-3025.00-L347r2-reviewer-sonnet-L347.json",
+        "driveFileId": "1DkUlWYWlTJeutttzXqT2G9yen2LFkaBa",
+        "receiptSha256": "27f12031409f5464425b95cfcbb10d7379b5a316be47a1223e52f8db0943d4bf",
+        "receiptDriveFileId": "1V6LSaiQxjaMTdjYU8vjJJxyGXh_qmpRi",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-17-3025.00-L347r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:198, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 23 rows: 0 covered, 6 partial (3641, 20513, 20033, 3646, 3654, 3647), 17 missing. Why HOLD (r1, reviewer-sonnet-L347): stated counts in notes contradicted each other: notes.batchStatus said 410 ledgers replayed (last A383) while notes.precedentMethod said 590 ids and 588 local files, which reproduces only at 404 ledgers (last A377); the survey saw 404 ledgers. Four minors were also raised: row 3653 omitted the Incident Report Template from its context, row 3641 shortened the L238c1 row 12761 quote, records[3] listed purchase fields without 'including', and row 20033 said 'expiring within 30 days' where expired entries are listed too. What changed in r2 (as its revision.changes lists it): notes.batchStatus now names 404 ledgers and A377, consistent with 590/588; row 3653 adds the Incident Report Template (document-taxonomy.ts:282) and says structured record; row 3641 quotes L238c1 row 12761 in full; row 20033 says expired or expiring within 30 days; records[3] third bullet begins with including; the same reviewer rechecked r2 as a delta against r1 and passed it (REVIEW-17-3025.00-L347r2-reviewer-sonnet-L347.json). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L347, batch 'L347r2', as found (matches the brief's author-L347). Not a supersession: 17-3025.00 was never lean-certified before.",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "partial": 6,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3641",
+              "20513",
+              "20033",
+              "3646",
+              "3654",
+              "3647"
+            ],
+            "missing": [
+              "19691",
+              "3653",
+              "3643",
+              "3640",
+              "3649",
+              "19688",
+              "20514",
+              "3644",
+              "3652",
+              "3648",
+              "19686",
+              "3658",
+              "3651",
+              "19689",
+              "3655",
+              "3656",
+              "3650"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L347, one occupation; as the author names them (derivedFrom): new dossier, batch L347, the batch's one occupation; the contact, note, Gmail, booking, calendar, quote, document-generator, Asset Registry, upload, Projects, approval, role and event fragments were taken in the words of the certified L323 (19-2041.02) dossier, written on the same pin, the stock fragment in those of the certified L274 (49-2094.00) row 894 and the purchase fragment in those of the certified L317r2 (51-3011.00) row 11929, both on the same pin, and each cite was read again on this batch's own archive of the pin; precedent statuses and ledgers were read by script (certmap.py, sib.py, sibinfo.py, show.py, chk_sib.py); the ratings, the term searches and the onboarding replay are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minors in the r1 HOLD review, all repaired in r2: rows 3653, 3641, 20033 and records[3] wording."
+        ],
+        "holdReview": {
+          "file": "REVIEW-17-3025.00-L347-reviewer-sonnet-L347.json",
+          "result": "HOLD",
+          "sha256": "27adbdd51c498b76ab908365dc940b1862d31520cbb830fc69f91070d7b50027",
+          "payloadSha256": "eaef217474bf8f74fd0d591f06b5485bc13c513c9a4d4300d9f6ac489e538d97",
+          "followupsPayloadSha256": "46e628a43026f3db6fe01293345421fb1d3da6df02308aba823c5dc40b1b7d06",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L347",
+          "branchPath": "reviews/LEAN/REVIEW-17-3025.00-L347-reviewer-sonnet-L347.json",
+          "driveFileId": "1Swd1u_Hh4UAxVs2bSWCy_VpqDrOWiPel",
+          "receiptSha256": "a2c8ad2bdc1e01790b282448d577c06bc8e5bf046d420c4ef062bd5c739e27f3",
+          "receiptDriveFileId": "1nFCFsZSyJ-KoNHqgFIOtCrxwwePhKxfI"
+        },
+        "fixReview": {
+          "file": "REVIEW-17-3025.00-L347r2-reviewer-sonnet-L347.json",
+          "result": "PASS",
+          "sha256": "d5f03cc00fff8df7073a6b1aaf911081919f5ff0e4dd0fa55878fc22af6e3fde",
+          "payloadSha256": "fc5f9cab24e824fe5ff786fb747ee1ef69b4a2dac988b55b9eaec5d48f31ed0f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L347"
+        },
+        "r1Payload": {
+          "file": "LEAN-17-3025.00-L347.json",
+          "sha256": "eaef217474bf8f74fd0d591f06b5485bc13c513c9a4d4300d9f6ac489e538d97",
+          "bytes": 112994,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L347",
+          "driveFileId": "181cuxEUBs7LJ7eE_miQPDwevRTEYXeda",
+          "receiptFile": "LEAN-17-3025.00-L347-receipt.json",
+          "receiptSha256": "ebd1f8ee1bd831ae9bf0d443c0f22484385becfb7fcaf64651baee096073779f",
+          "receiptDriveFileId": "1LZcXi6YC8foH5kaGgF5SEjymKmWej3Cy",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L347",
+        "file": "LEAN-L347-followups.json",
+        "sourceFile": "followups.json (batch folder L347; the file of record, accepted by the PASS review; unchanged between r1 and r2)",
+        "sha256": "46e628a43026f3db6fe01293345421fb1d3da6df02308aba823c5dc40b1b7d06",
+        "driveFileId": "1NtI7q408zal8xMPa_e6KIrsK122GLMCj",
+        "receiptFile": "LEAN-L347-followups-receipt.json",
+        "receiptSha256": "97e6be58a746b72f935cf32840b909582c4da26f46c93c33f6086a75f3cb44da",
+        "receiptDriveFileId": "1ay40gORLIyXhpYBsOws-XXknquxukTG3",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L347",
+        "review": {
+          "files": [
+            "REVIEW-17-3025.00-L347-reviewer-sonnet-L347.json",
+            "REVIEW-17-3025.00-L347r2-reviewer-sonnet-L347.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 46e628a4...) in REVIEW-17-3025.00-L347-reviewer-sonnet-L347.json, REVIEW-17-3025.00-L347r2-reviewer-sonnet-L347.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L347",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "46e628a43026f3db6fe01293345421fb1d3da6df02308aba823c5dc40b1b7d06"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is a physical, reading, teaching, inspecting or judging act with no record of its own, or is held by a draft or planned item named on its row (rating rule); nothing is drafted here.",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L347."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L347 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L347, batch 'L347r2'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L347. Reviewer reviewer-sonnet-L347 (claude-sonnet-5-5); recorder recorder-L342-L359 (this session). No session is two of these.",
+    "Counts (from the file, by script): 17-3025.00: 23 rows: 0 covered, 6 partial (3641, 20513, 20033, 3646, 3654, 3647), 17 missing (19691, 3653, 3643, 3640, 3649, 19688, 20514, 3644, 3652, 3648, 19686, 3658, 3651, 19689, 3655, 3656, 3650).",
+    "Follow-ups: 0 new rows, 0 amendments: every gap is a physical, reading, teaching, inspecting or judging act with no record of its own, or is held by a draft or planned item named on its row (rating rule); nothing is drafted here.",
+    "Reviewer backlog (left in the review files; nothing edited): Minors in the r1 HOLD review, all repaired in r2: rows 3653, 3641, 20033 and records[3] wording.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L347 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L347-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L347/receipts/. The r1 payload, r1 follow-up file and r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 613 before, 614 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 613,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A400-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 614
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

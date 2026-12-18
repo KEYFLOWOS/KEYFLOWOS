@@ -1,0 +1,53 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L356",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7062.00-L356.json",
+  "sha256": "1503fa80a86b425d8bb927ac424e7adf29f15c0e169c86078ba0760be68c7663"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b54855b5beeec85799f851b84965663f846e7f76a617365afa882365f9590862"
+ },
+ "result": "PASS",
+ "checked": "53-7062.00 Laborers and Freight, Stock, and Material Movers, Hand only. Both hashes matched; lean_check LEAN_OK on the dossier (followups.json is not a dossier, so the checker's dossier schema does not apply to it); lane_check LANE_OK. O*NET 31.0 by script: all 13 tasks (3 Core, 10 Supplemental) with ids, exact text, types, IM values and task_statements rows 18684-18696 and task_ratings rows (117 rows, 164378-164494); the 'above N' ranks; occupation_data:988; 9 reported titles 8097-8105; all 20 software rows 31727-31746 (11 Hot Technology, 1 In Demand, 14 elements); relevance.csv:988 and the allocation line. origin/main 4aa0967638 (confirmed still origin/main): read about 70 cites with git show (v1-modules.ts gates, Staff preset and owner defaults team/page.tsx:113-126, marketplace.controller.ts stock/adjust/transfer/import routes and storefront write, marketplace.service.ts transfer/adjust/set and getInventoryMovements, StockMovement/InventoryStock/Booking/BookingStatus schema, Inventory page and Movements tab (member not shown, six reasons, 100 newest), plans.ts Free 1 / Flow 3, bookings and calendar controllers, create-event dialog, Mark done, booking drawer notes, booking-form staff required, completion invoice path, approval types and levels, policy engine, Autonomy and Authority Grant labels, compliance equipment register fields, workbench tabs, uploads allow-list, onboarding templates replayed (12, none match the ten terms), T&T regulatedIndustry line, emitters for inventory.low/out, calendar_event, booking, 'stock.' hint). Term searches re-run on my own archive of the pin (3,319 files; all 14 patterns reproduce, including 14 barcode lines in 6 files and 1 line each for docks and stockrooms); I also searched bins and put-away (no storage-bin or put-away line). Recounted by script: 13 gaps = 0 covered, 1 partial, 12 missing. Rebuilt the certified corpus from state/ATLAS-STATE.json ledgersReplayed (602 current payloads, all found by sha256, 10,253 productGaps rows): every siblingCheck count (12/6/6, 17/14/3, 32/26/6, 9/9/0, 4/3/1, 6/5/1, 9/9/0, 5/5/0, 1, 2, 1, 4, 2) reproduced; all 40 'Lxxx row N (occ, status, ledger, superseding ...)' labels resolve to the certified payload with the stated status and ledger and the 21 quoted statement openings match; the nine precedent status counts in notes.precedentsUsed reproduce. Rating tested against the rule: 10780 partial is consistent with the 8 partials and 1 missing certified for 'record numbers/quantities' in 43-/45-/51-/53- (L209c1, L213c1, L228r2, L339 row 12796); the 12 missing rows are physical, reading or listening acts as certified in L195c3, L231c1, L218c1, L214c1, L204c1; no LC-D63b or LC-D64 case applies; no clinical datum. About 17 absolute-word sentences (no/none/only/nothing/cannot) checked against code (list below in findings where anything was off). Follow-ups: WORK-LEDGER on origin/main (106 in_flight, 361 follow_ups, 171 owner_queue reproduce; 0 hits for work tickets, units handled, productivity, tally, stock movements, createdBy; the single 'warehouse' hit is FU-CATALOG-GAPS-MINORS); followups*.json of lean-L001..L359 (396 files, 286 folders) and drive L172-L242 (71 files) reproduce, and the author's pattern counts (0,0,0,0,0,0,1,7) reproduce; every referenced base draft exists in the file named (19 references); amendsDrafts is empty and no amendment is made.",
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-HANDLING-TICKET",
+   "verdict": "OK, new: no existing draft or WORK-LEDGER row holds a worker's day as units handled by kind of work (unloaded, put away, moved, picked, packed, loaded) with the worker's stock movements drawn onto it. Not a duplicate of L304's amendment of FU-ATLAS-PRODUCTION-ORDER point (1) (a shift entry per production order and operator: quantity made, scrapped, hours, entered by a production supervisor; lean-L304/followups.json) or of L331 FU-ATLAS-FARM-PRODUCTION-RECORD (3), which reuses that shape: those count goods made against a production order, this counts handling of stock with no order. It does overlap in shape, so see finding 4. Row shape matches WORK-LEDGER follow_ups (lane both, size M, P3, status todo, rnd needed). The 19 referenced drafts exist and are rightly 'referenced, not amended'. Cites read and true (inventory page, StockMovement.createdBy, controller lines 541 and 552, log lines 1131-1133, Staff preset, bookings.controller.ts:170-179, create-event-dialog.tsx:165-174, v1-modules.ts:234-242, flow-router.service.ts:66). Counts in checkedAgainst reproduce."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Finding 1: 'each movement stores the member who made it' (row 10780 and the follow-up's Today clause; records 'Stock movement': 'the member who made it, stored') is too wide. A movement made by the Excel import stores no member (marketplace.service.ts:643-655: createdBy is set only when reasonCode is SET; the WORK-LEDGER follow-up FU-L-056 asks for the uploader to be named), and store-order sale and PO-receipt movements (fulfillment-routing.service.ts:1499-1509, 1829-1840; store-order.service.ts:2216-2225) carry none or an actor from a deferred path. True for Add Stock Record, adjustment and transfer, which are what the cites (controller 165, 541, 552) show.",
+   "fix": "Say 'each movement made by Add Stock Record, an adjustment or a transfer stores the member; an Excel-import movement names none (FU-L-056)', in row 10780, the records entry and the follow-up."
+  },
+  {
+   "severity": "minor",
+   "text": "Finding 2: two field/type lists are not marked 'including' although incomplete. Records 'Stock movement' type '(an adjustment, a set from Add Stock Record, or a transfer out and in)' omits SALE, RECEIPT and the Excel-import reason EXCEL_IMPORT (store-order, PO and import paths); records 'A job for a customer' lists Booking fields without 'including' (the model also holds invoice, deposit invoice, payment status, org unit and more). The reasons list, the log columns and the equipment-register fields are complete as written.",
+   "fix": "Write 'including' before both lists."
+  },
+  {
+   "severity": "minor",
+   "text": "Finding 3: toolsNote says a WMS's 'bins, pick lists and put-away tasks have none (scopeStatement term search)', but the scopeStatement term search has no bins or put-away pattern. The claim is true (my search finds no storage-bin line and 0 lines for put-?away, and 0 for the pick-list pattern).",
+   "fix": "Add 'bins?' and 'put-?away' to the term list with their counts (0), or drop the parenthesis."
+  },
+  {
+   "severity": "minor",
+   "text": "Finding 4: the follow-up's note names four neighbours and says one shape should serve all four, but leaves out L304's amendment of FU-ATLAS-PRODUCTION-ORDER point (1) (output per operator and shift, entered at the end of the shift, with hours reconciled to L004 FU-ATLAS-SHIFT-ROTA) and L331's FU-ATLAS-FARM-PRODUCTION-RECORD (3), which says it reuses 'the output-per-operator-and-shift shape of the L304 amendment rather than a new shape'; L341 FU-ATLAS-SHIFT-ROTA (time on duty per worker and day) is also adjacent. checkedAgainst did not search 'per worker', 'operator' or 'shift'. Not a duplicate, but the owner should see them together.",
+   "fix": "Add L304 (1), L331 (3) and L341 to the neighbours list and say 'six' for 'four', with the shape reuse the later drafts already chose."
+  },
+  {
+   "severity": "minor",
+   "text": "Finding 5: the free-text workaround (count typed into a calendar event or a booking's notes, and a customer's load-out booked) is not in the menu of a business that sells products only: the Schedule hub is dropped for it (nav-config.ts:467-468, hubsForSells; menuSectionsFor at 533). The frame business sells goods, so the owner must have set 'both' or 'services' or reach the pages by address. No status rests on it: 10780 is partial on the stock movements alone, and 10779 is missing.",
+   "fix": "One clause in journeyNote or row 10780: 'in the menu only for a business that sells services or both'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified without change: the Free plan allows 1 stock location and Flow 3 (plans.ts:360, 408); document generator and Asset Registry are used by no role; ownedEvents is empty and inventory.low/out are emitted only from store-order paths, with nothing emitting 'stock.'; no T&T law, board, licence or 'regulated' health or safety claim is made (ttNote and licensing are UNVERIFIED and name nothing); no clinical datum; uploads are written as 'include ... not a complete list'; v1 gate rows (time tracking, payroll, continental operations, store/quick sale, projects, procurement) are cited at the right lines and none counts as coverage; the Staff preset lacks storefront write and a Time Off filing needs operations write, neither of which the dossier gets wrong.",
+   "fix": "none"
+  }
+ ]
+}

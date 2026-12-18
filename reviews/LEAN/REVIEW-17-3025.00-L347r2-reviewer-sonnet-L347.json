@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L347",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3025.00-L347r2.json",
+  "sha256": "fc5f9cab24e824fe5ff786fb747ee1ef69b4a2dac988b55b9eaec5d48f31ed0f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "46e628a43026f3db6fe01293345421fb1d3da6df02308aba823c5dc40b1b7d06"
+ },
+ "result": "PASS",
+ "checked": "Revision r2 of 17-3025.00 (L347r2). Hash verified (fc5f9cab...); followups.json unchanged (46e628a4...). lean_check --require-mechanisms LEAN_OK, lane_check LANE_OK. Diffed r2 against r1 by script: exactly 8 differing paths (batch, revision, timing.revisionR2Utc, notes.batchStatus, records[3].fields[2], productGaps 3653, 3641, 20033), and every change is listed in revision.changes with nothing unlisted. Rechecked each: batchStatus now 404 ledgers/A377, consistent with 590/588 which I reproduced at that state; 3653 adds the Incident Report Template (document-taxonomy.ts:282, operations write, documents.controller.ts:21, DocumentInstance no contact link) and says structured record; 3641 quotes L238c1 row 12761 in full; 20033 says expired or expiring within 30 days (business-assets.service.ts:163-166); records[3] third bullet begins with including. Earlier full review of r1 (O*NET, cites, counts, rating, precedents, follow-ups, L323 side-check) stands for all unchanged content.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The HOLD of the first review (count mismatch) and its four minor findings are fixed as listed in revision.changes; no new issue found in the delta.",
+   "fix": "none"
+  }
+ ],
+ "priorReview": {
+  "file": "REVIEW-17-3025.00-L347-reviewer-sonnet-L347.json",
+  "sha256": "27adbdd51c498b76ab908365dc940b1862d31520cbb830fc69f91070d7b50027"
+ }
+}
