@@ -16,7 +16,41 @@ const VERDICTS = new Set(['VERIFIED', 'PARTIAL', 'NOT_FOUND', 'MOOT']);
  * VERIFIED and MOOT keep it done and drop "uncertain"; PARTIAL and NOT_FOUND move it back to in-progress,
  * because the work its definition of done names is not all on main. Any other derivation is left alone.
  */
-/** Errors in a V1-VERIFICATION file: duplicate ids, ids not in the plan, unknown verdicts. */
+const SHA40_RE = /^[0-9a-f]{40}$/;
+
+/** Static shape errors on a check's `delivered_by` field (STATUS-RECORDED-DELIVERY part 2, D-412). */
+export function deliveredByShapeErrors(c) {
+  if (c.delivered_by === undefined) return [];
+  const errors = [];
+  if (c.verdict !== 'VERIFIED') {
+    errors.push(`delivered_by is allowed only with verdict VERIFIED, not ${c.verdict} (${c.id})`);
+  }
+  if (!Array.isArray(c.delivered_by) || c.delivered_by.length === 0) {
+    errors.push(`delivered_by for ${c.id} must be a non-empty array`);
+    return errors;
+  }
+  c.delivered_by.forEach((entry, idx) => {
+    const label = `delivered_by[${idx}] for ${c.id}`;
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push(`${label} must be an object`);
+      return;
+    }
+    if (entry.pr !== undefined && (!Number.isInteger(entry.pr) || entry.pr <= 0)) {
+      errors.push(`${label} has invalid pr (${JSON.stringify(entry.pr)})`);
+    }
+    if (typeof entry.merge !== 'string' || !SHA40_RE.test(entry.merge)) {
+      errors.push(`${label} has invalid 40-hex merge sha (${JSON.stringify(entry.merge)})`);
+    }
+    if (!Array.isArray(entry.commits) || entry.commits.length === 0) {
+      errors.push(`${label} must list a non-empty commits array`);
+    } else if (!entry.commits.every((s) => typeof s === 'string' && SHA40_RE.test(s))) {
+      errors.push(`${label} contains a non-40-hex commit sha`);
+    }
+  });
+  return errors;
+}
+
+/** Errors in a V1-VERIFICATION file: duplicate ids, ids not in the plan, unknown verdicts, bad delivered_by shapes. */
 export function verificationErrors(verification, planIds) {
   const errors = [];
   const seen = new Set();
@@ -25,6 +59,7 @@ export function verificationErrors(verification, planIds) {
     seen.add(c.id);
     if (!planIds.has(c.id)) errors.push(`check for ${c.id}, which is not a plan packet`);
     if (!VERDICTS.has(c.verdict)) errors.push(`unknown verdict "${c.verdict}" for ${c.id}`);
+    errors.push(...deliveredByShapeErrors(c));
   }
   return errors;
 }
@@ -237,7 +272,7 @@ export function applyVerification(derived, check, { rulings = null } = {}) {
   if (derived.status === 'todo' && check.verdict === 'PARTIAL') {
     return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+partial`, uncertain: false };
   }
-  if (!['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
+  if (!['code-commit-subject', 'code-commit-one-side', 'recorded-delivery'].includes(derived.derived_from)) return derived;
   if (!VERDICTS.has(check.verdict)) throw new Error(`V1-VERIFICATION: unknown verdict "${check.verdict}" for ${check.id}`);
   const tag = `${derived.derived_from}+${check.verdict.toLowerCase()}`;
   if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') {
@@ -347,17 +382,18 @@ export function planAliases(ledger, planIds) {
 
 /**
  * True when `commit` touches a path of `packet`'s path-form write set that no sibling packet's write set holds:
- * a product file (or, for a tests-only packet, a test file). A prose-only write set holds no path, so it is never
- * touched this way.
+ * a product file (or, for a tests-only packet, a test file; or, when `allowDocs` is true for a docs-only packet, a
+ * doc file). A prose-only write set holds no path, so it is never touched this way.
  */
-export function touchesOwnWritePath(commit, packet, siblings = []) {
+export function touchesOwnWritePath(commit, packet, siblings = [], { allowDocs = false } = {}) {
   const concrete = (p) => rawWritablePlanEntries(p).map(normalizePlanPath).filter((d) => d && !isProsePlanPath(d));
   const own = concrete(packet);
   if (!own.length) return false;
   const theirs = siblings.flatMap(concrete);
   const testsOnly = isTestsOnlyPacket(packet);
+  const docsOnly = allowDocs && isDocsOnlyPacket(packet);
   return normalizedCommitFiles(commit)
-    .filter((f) => (testsOnly ? isTestFilePath(f) : !isTestFilePath(f) && !isDocOnlyPath(f)))
+    .filter((f) => (testsOnly ? isTestFilePath(f) : docsOnly ? isDocOnlyPath(f) : !isTestFilePath(f) && !isDocOnlyPath(f)))
     .some((f) => own.some((d) => planPathMatchesFile(d, f)) && !theirs.some((d) => planPathMatchesFile(d, f)));
 }
 
@@ -497,6 +533,20 @@ export function isTestsOnlyPacket(packet) {
   return rawWritable.every((entry) => {
     const p = normalizePlanPath(entry);
     return Boolean(p) && !isProsePlanPath(p) && isTestFilePath(p);
+  });
+}
+
+/**
+ * True ONLY when every writable entry in a non-empty `packet.files` is a valid concrete doc path
+ * (e.g. RR-OWNER-RULINGS-RECORD). Fails closed (`false`) when `packet.files` is empty, missing, or contains
+ * invalid/prose/product/test entries.
+ */
+export function isDocsOnlyPacket(packet) {
+  const rawWritable = rawWritablePlanEntries(packet);
+  if (rawWritable.length === 0) return false;
+  return rawWritable.every((entry) => {
+    const p = normalizePlanPath(entry);
+    return Boolean(p) && !isProsePlanPath(p) && isDocOnlyPath(p);
   });
 }
 
@@ -692,11 +742,109 @@ export function computeRevertedCommits(commits) {
   return revertedBy;
 }
 
+const RECORDED_CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf', 'ci', 'build']);
+
+/**
+ * STATUS-RECORDED-DELIVERY part 2 (D-412, OQ-ALIAS2-02; RND-STATUS-ID-ALIAS P2.5):
+ * Validate every `delivered_by` check in `verification` fail-closed and return Map<packetId, Commit[]>.
+ * Every mechanical failure throws:
+ *  - `delivered_by` on a non-VERIFIED verdict or malformed shape;
+ *  - `merge` not on the ref's first-parent history, or not 1 or 2 parents;
+ *  - for a 2-parent merge, any commit outside `merge^1..merge^2`;
+ *  - for a 1-parent (squash/compacted) merge, `commits` anything other than `[merge]`;
+ *  - any listed commit missing or reverted;
+ *  - disallowed commit type (`fix|feat|refactor|perf|ci|build`; `docs` only for docs-only packets; `test` only for tests-only packets);
+ *  - commit subject naming any other plan id (resolved via `planIdsNamedBy`, not `foreignIds`);
+ *  - commit touching no path of the packet's path-form write set unheld by any sibling named in the merge message.
+ */
+export function resolveRecordedDeliveries({ verification, commits, recordedMerges = null, recordedCommits = [], packetById, plansNamedBy, revertedBy }) {
+  const out = new Map();
+  const checks = verification?.checks ?? [];
+  const hasAny = checks.some((c) => c.delivered_by !== undefined);
+  if (!hasAny) return out;
+  const commitMap = new Map();
+  for (const c of [...(commits ?? []), ...(recordedCommits ?? [])]) {
+    const key = String(c?.sha ?? '').toLowerCase();
+    if (key && !commitMap.has(key)) commitMap.set(key, c);
+  }
+  const getMerge = (sha) => {
+    if (!recordedMerges) return null;
+    if (recordedMerges instanceof Map) return recordedMerges.get(sha) ?? null;
+    return recordedMerges[sha] ?? null;
+  };
+  for (const check of checks) {
+    if (check.delivered_by === undefined) continue;
+    const shapeErrs = deliveredByShapeErrors(check);
+    if (shapeErrs.length) throw new Error(`V1-VERIFICATION: ${shapeErrs.join('; ')}`);
+    const packet = packetById.get(check.id);
+    if (!packet) throw new Error(`V1-VERIFICATION: ${check.id}: not a plan packet`);
+    const docsOnly = isDocsOnlyPacket(packet);
+    const testsOnly = isTestsOnlyPacket(packet);
+    const collected = [];
+    const seenSha = new Set();
+    for (const entry of check.delivered_by) {
+      const mergeSha = entry.merge.toLowerCase();
+      const mergeInfo = getMerge(mergeSha);
+      if (!mergeInfo || mergeInfo.exists === false) {
+        throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by merge ${mergeSha} was not found at ref`);
+      }
+      if (!mergeInfo.onFirstParent) {
+        throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by merge ${mergeSha} is not on the ref's first-parent history`);
+      }
+      const listedCommits = entry.commits.map((s) => s.toLowerCase());
+      if (mergeInfo.parentCount === 1) {
+        if (listedCommits.length !== 1 || listedCommits[0] !== mergeSha) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: single-parent delivered_by merge ${mergeSha} must list commits: [${mergeSha}]`);
+        }
+      } else if (mergeInfo.parentCount === 2) {
+        const rangeSet = new Set((mergeInfo.rangeShas ?? []).map((s) => String(s).toLowerCase()));
+        for (const cSha of listedCommits) {
+          if (!rangeSet.has(cSha)) {
+            throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} is outside ${mergeSha}^1..${mergeSha}^2`);
+          }
+        }
+      } else {
+        throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by merge ${mergeSha} has ${mergeInfo.parentCount} parents (expected 1 or 2)`);
+      }
+      const mergeMsg = `${mergeInfo.subject ?? ''}\n${mergeInfo.body ?? ''}`;
+      const siblingIds = [...plansNamedBy(mergeMsg)].filter((x) => x !== packet.id).sort();
+      const siblingPackets = siblingIds.map((s) => packetById.get(s)).filter(Boolean);
+      for (const cSha of listedCommits) {
+        const commit = commitMap.get(cSha);
+        if (!commit) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} was not found in history`);
+        }
+        if (isRevertCommit(commit) || revertedBy.has(cSha)) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} is reverted`);
+        }
+        const type = subjectType(commit.subject);
+        const typeOk = RECORDED_CODE_TYPES.has(type) || (type === 'docs' && docsOnly) || (type === 'test' && testsOnly);
+        if (!typeOk) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} has disallowed type "${type}"`);
+        }
+        const otherPlanIds = [...plansNamedBy(commit.subject)].filter((x) => x !== packet.id);
+        if (otherPlanIds.length) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} subject names another plan id (${otherPlanIds.join(', ')})`);
+        }
+        if (!touchesOwnWritePath(commit, packet, siblingPackets, { allowDocs: docsOnly })) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} touches no own path-form write-set path (siblings: ${siblingIds.join(', ') || 'none'})`);
+        }
+        if (!seenSha.has(cSha)) {
+          seenSha.add(cSha);
+          collected.push(commit);
+        }
+      }
+    }
+    if (collected.length) out.set(packet.id, collected);
+  }
+  return out;
+}
+
 /**
  * Evidence for one packet in the commits that reached main after the prior status file.
  * commits: [{ sha, subject, body?, files }] (newest-first, git log order).
  */
-export function commitEvidence(id, commits, packet = null, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null) {
+export function commitEvidence(id, commits, packet = null, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null, recordedDeliveryCommits = []) {
   const revertedBy = precomputedReverted ?? computeRevertedCommits(commits);
   const named = commits.filter((c) => !isRevertCommit(c) && subjectNamesPacket(c.subject, id));
   const isReverted = (c) => revertedBy.has(String(c.sha ?? '').toLowerCase());
@@ -739,9 +887,21 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   const activeCompacted = allCompacted.filter(
     (c) => !isReverted(c) && (!packet || commitMatchesPacketTree(c, packet, { requireDeclaredOverlap: false })),
   );
-  const activeCode = allCode.filter(
+  const nonRecordedActiveCode = allCode.filter(
     (c) => !isReverted(c) && (!packet || commitMatchesPacketTree(c, packet, { requireDeclaredOverlap: true })),
   );
+  const activeCode = [...nonRecordedActiveCode];
+  const activeShas = new Set(activeCode.map((c) => String(c.sha ?? '').toLowerCase()));
+  for (const rc of recordedDeliveryCommits ?? []) {
+    const key = String(rc.sha ?? '').toLowerCase();
+    const existingVia = viaBySha.get(rc.sha) ?? [];
+    viaBySha.set(rc.sha, [...new Set([...existingVia, 'recorded:V1-VERIFICATION'])]);
+    if (!activeShas.has(key)) {
+      activeShas.add(key);
+      activeCode.push(rc);
+    }
+  }
+  const recordedOnly = activeCode.length > 0 && nonRecordedActiveCode.length === 0;
   const activeTestsOnly = allTestsOnly.filter((c) => {
     if (isReverted(c)) return false;
     if (!packet) return true;
@@ -760,7 +920,7 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   }
 
   const via = [...new Set(activeCode.flatMap((c) => viaBySha.get(c.sha) ?? []))].sort();
-  return { compacted: activeCompacted, code: activeCode, other, testsOnly: activeTestsOnly, reverted, via };
+  return { compacted: activeCompacted, code: activeCode, recordedOnly, other, testsOnly: activeTestsOnly, reverted, via };
 }
 
 /** The app sides ('web', 'server') a packet's declared files name but none of these commits touched. */
@@ -787,8 +947,8 @@ export function wave2bMerged(commits) {
  * Derive one packet's status.
  * Returns { status: 'done'|'in-progress'|'todo', derived_from, uncertain, evidence }.
  */
-export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null }) {
-  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted, aliases, waveRoutes, packetById, plansNamedBy);
+export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null, recordedDeliveryCommits = [] }) {
+  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted, aliases, waveRoutes, packetById, plansNamedBy, recordedDeliveryCommits);
   const shas = (list) => list.map((c) => c.sha.slice(0, 8));
   if (ev.compacted.length) {
     return { status: 'done', derived_from: 'compacted-commit', uncertain: false, evidence: shas(ev.compacted) };
@@ -809,6 +969,9 @@ export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches
     const viaField = ev.via.length ? { via: ev.via } : {};
     if (missing.length) {
       return { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: shas(ev.code), missing_sides: missing, ...viaField };
+    }
+    if (ev.recordedOnly) {
+      return { status: 'done', derived_from: 'recorded-delivery', uncertain: true, evidence: shas(ev.code), ...viaField };
     }
     // A tree-backed code commit on main names the packet, but not in the "(compacted)" form: likely done, not certain.
     return { status: 'done', derived_from: 'code-commit-subject', uncertain: true, evidence: shas(ev.code), ...viaField };
@@ -1017,7 +1180,7 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null, buildMap = null }) {
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null, buildMap = null, recordedMerges = null, recordedCommits = [] }) {
   // STATUS-RECORDED-DELIVERY part 1: the ruled rows of the build map's section (g), for MOOT checks that cite one.
   const rulings = sectionGRulings(buildMap);
   // STATUS-ID-ALIAS: no ledger, no aliases; no wave records, no wave route. The status is then what it was before.
@@ -1029,11 +1192,22 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
   const revertedBy = computeRevertedCommits(commits);
+  // STATUS-RECORDED-DELIVERY part 2 (D-412, OQ-ALIAS2-02): mechanically verified `delivered_by` commits.
+  const recordedDeliveryById = resolveRecordedDeliveries({
+    verification,
+    commits,
+    recordedMerges,
+    recordedCommits,
+    packetById,
+    plansNamedBy,
+    revertedBy,
+  });
   const evidenceDateById = {};
   // JOURNEY-STEP-CENSUS (G1): steps the committed census records red, by owning packet.
   const journeyRedById = redStepsByPacket(census);
   const journeyUnprovenById = unprovenStepsByPacket(census);
   const rows = plan.packets.map((p) => {
+    const recordedForPacket = recordedDeliveryById.get(p.id) ?? [];
     const verified = applyVerification(
       deriveStatus(p, {
         priorRow: priorById.get(p.id),
@@ -1045,6 +1219,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         waveRoutes: waveRoutesById.get(p.id) ?? [],
         packetById,
         plansNamedBy,
+        recordedDeliveryCommits: recordedForPacket,
       }),
       checkById.get(p.id),
       { rulings },
@@ -1054,10 +1229,10 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       staleRun: census ? evidenceAfterRun(verified.evidence, commitsAfterRun) : false,
     });
     if (d.status === 'done') {
-      const ev = commitEvidence(p.id, commits, p, revertedBy, aliasesById.get(p.id) ?? [], waveRoutesById.get(p.id) ?? [], packetById, plansNamedBy);
+      const ev = commitEvidence(p.id, commits, p, revertedBy, aliasesById.get(p.id) ?? [], waveRoutesById.get(p.id) ?? [], packetById, plansNamedBy, recordedForPacket);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
       else if (d.derived_from === 'compacted-tests-only') evidenceDateById[p.id] = newestCommitDate(ev.testsOnly);
-      else if (d.derived_from.startsWith('code-commit-')) evidenceDateById[p.id] = newestCommitDate(ev.code);
+      else if (d.derived_from.startsWith('code-commit-') || d.derived_from.startsWith('recorded-delivery')) evidenceDateById[p.id] = newestCommitDate(ev.code);
       else evidenceDateById[p.id] = null;
     }
     return {
@@ -1138,6 +1313,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'prior-status-file+partial': 'in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
         'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
+        'recorded-delivery+verified': 'done: a VERIFIED check in V1-VERIFICATION.json carries delivered_by (D-412, OQ-ALIAS2-02) naming first-parent merges and un-reverted commits whose type, sibling exclusion and path-form write-set overlap were mechanically verified on main (via: ["recorded:V1-VERIFICATION"]). Certain.',
         'no-evidence+moot': 'done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
         'prior-status-file+moot': 'done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
         'reverted+moot': 'done: the packet\'s commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
@@ -1155,7 +1331,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       limits: [
         'Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.',
         'The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin "+refs/heads/pkt/*:refs/remotes/origin/pkt/*" && node scripts/agent-memory/status.mjs --with-branches --stdout',
-        'via (STATUS-ID-ALIAS): "ledger:<row>" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). "wave:<record>" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects only.',
+        'via (STATUS-ID-ALIAS): "ledger:<row>" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). "wave:<record>" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. "recorded:V1-VERIFICATION" (D-412, OQ-ALIAS2-02) when a VERIFIED check carries mechanically verified `delivered_by` merges and commits on main. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects or recorded deliveries.',
         'Reverts are detected from standard `Revert "..."` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.',
         'The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later.',
       ],
