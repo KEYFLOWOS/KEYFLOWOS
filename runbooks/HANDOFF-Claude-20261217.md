@@ -104,3 +104,23 @@ as of A264 can be re-downloaded by Drive id from the ledgers (`current_payloads.
 - Staff-coordination and course-material rows are split across the corpus (e.g. L239r2 5829 partial vs L237r2 17031 missing).
 - New draft follow-ups filed today, for the owner: FU-ATLAS-DOCUMENT-WITHOUT-AI (L247), FU-ATLAS-CALENDAR-MANUAL-MOVE (L253, a confirmed product defect: dialog-made calendar events cannot be dragged). Amendments today: FU-ATLAS-PUBLIC-BODY-SCOPE (L243, L244, L247, L248, L252, L256: renumber when filing), FU-ATLAS-STUDENT-RECORD (L252), FU-ATLAS-POLICY-BOOK (L254), FU-ATLAS-AIR-CARRIER-SCOPE (L262), FU-ATLAS-PRODUCTION-ORDER (L263).
 - Product facts found today that older dossiers may contradict: the Non-PHI guard covers contact notes, tags and custom fields but not booking notes; the Asset Registry expiry reminder is only a temporal event read on the hidden /app/temporal-flow; document approval records the approver; Free plan allows 1 stock location.
+
+## 8. Update 2026-12-18 ~00:30Z
+
+- **LC-D64 (owner, live 2026-12-17 18:54 local, verbatim "Procred as recommemded"):** the three LC-D63 split questions are ruled on the suggested rule. A row is partial only where a v1 page keeps the actual record or schedule the task produces. `decisions/CL-OWNER-DECISION-20261217-D64-r1.json` has sub-rules (1) staff coordination, (2) course materials and (3) patient information.
+  - Applied as item 4 of scope `scope/CL-CORRECTION-D63-CONSISTENCY-r3.json`, which `tools/lane_check.py` now picks as the newest LC-D63 revision.
+  - Recorded as chunks E01-E04 in ledgers A310-A313: 70 payloads, 52 status changes (35 partial->missing, 17 missing->partial).
+  - 25-4022.00 row 22413 was held by review: a staff rota is not kept, so it stays missing. Section 3 item 6 is closed.
+- **Product PRs (all drafts, all `impl/*`, KF- packet ids, two reviews each, nothing merged):**
+
+  | PR | Packet | CI | Reviews |
+  |---|---|---|---|
+  | #703 | E1 Non-PHI guard | green, all 42 checks | ACCEPT_WITH_NITS x2 |
+  | #704 | E6 archetype packs | nearly green | ACCEPT_WITH_NITS x2 |
+  | #706 | E3 credentials and booking credential gate | running | sonnet ACCEPT_WITH_NITS; opus ACCEPT_WITH_NITS after its r2 re-review |
+  | #707 | E2 cadence engine | real failures being fixed: tenant-before-spread and a CodeQL ReDoS | ACCEPT_WITH_NITS x2 |
+
+  - E5 (FEFO lots / units of measure) is being built in `/home/user/build/E5` on `impl/atlas-e5-lots`; E4 is not started.
+  - Migration timestamps: E3 20261217120000, E1 20261217200000, E2 20261218010000, E5 20261218020000 or later.
+  - Merge still waits for the owner or a session that can run the suites. The control gate's non-draft path also needs a ChatGPT READY_TO_MERGE review and grant.
+- **Working files:** `/home/user/work/d64/` holds the LC-D64 briefs, chunks, reviews, receipts and recorder scripts. `/home/user/work/current3/` holds the post-LC-D63 payload map. Product worktrees are in `/home/user/build/E1..E6`.
