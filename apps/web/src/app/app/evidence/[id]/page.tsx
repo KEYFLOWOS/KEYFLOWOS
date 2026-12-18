@@ -78,7 +78,7 @@ export default function EvidenceDetailPage() {
       await verifyEvidence(item.id, { verifierId: user.id });
       toast.success("Evidence verified");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Verification failed");
     } finally {
       setVerifying(false);

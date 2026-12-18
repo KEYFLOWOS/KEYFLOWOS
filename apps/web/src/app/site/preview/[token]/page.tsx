@@ -11,7 +11,7 @@ async function fetchPreview(token: string) {
     const res = await fetch(`${API_BASE}/site/presence/preview/${encodeURIComponent(token)}`, { cache: "no-store" });
     if (!res.ok) return null;
     return await res.json();
-  } catch { return null; }
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return null; }
 }
 
 export default async function PresencePreviewPage({ params }: Props) {

@@ -30,7 +30,7 @@ export default function ProcurementSuppliersPage() {
       try {
         const res = await fetchProcurementSuppliers(biz);
         if (!cancelled && res.data) setSuppliers(res.data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load suppliers");
       } finally {
         if (!cancelled) setLoading(false);

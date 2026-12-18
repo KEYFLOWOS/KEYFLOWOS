@@ -641,7 +641,7 @@ export default function ContentPage() {
     try {
       await marketingAi.executeTool(toolId);
       toast.success(`${toolName} complete`);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error(`${toolName} failed. Try again.`);
     }
   }, [marketingAi]);
