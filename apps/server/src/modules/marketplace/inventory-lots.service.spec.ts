@@ -227,10 +227,23 @@ function lotRow(id: string, expiresOn: string | null, quantity: number): Row {
   };
 }
 
+/** CatalogService.updateProduct as the lot service uses it: on the caller's transaction, defined fields only. */
+function fakeCatalog(calls: Array<{ input: Row; tx: unknown }>) {
+  return {
+    updateProduct: async (input: Row, tx: { product: { update: (a: { where: Row; data: Row }) => Promise<Row> } }) => {
+      calls.push({ input, tx });
+      const { businessId, productId, ...rest } = input;
+      const data = Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined));
+      return tx.product.update({ where: { id: productId, businessId }, data });
+    },
+  };
+}
+
 function harness(tables: Tables = seed()) {
   const { prisma, rawCalls } = makePrisma(tables);
-  const svc = new InventoryLotsService(prisma as never, new NonPhiBoundaryService());
-  return { svc, tables, rawCalls };
+  const catalogCalls: Array<{ input: Row; tx: unknown }> = [];
+  const svc = new InventoryLotsService(prisma as never, new NonPhiBoundaryService(), fakeCatalog(catalogCalls) as never);
+  return { svc, tables, rawCalls, catalogCalls, prisma };
 }
 
 /** Awaits `p`, expects an HttpException with `status` and `code`, and that its body carries none of `needles`. */
@@ -276,7 +289,7 @@ describe('ATLAS-E5 product units (Q1 = A)', () => {
   });
 
   it('stores a unit list and reads it back in base-multiple order', async () => {
-    const { svc, tables } = harness();
+    const { svc, tables, rawCalls, catalogCalls, prisma } = harness();
     const view = await svc.setProductUnits(BIZ_A, 'prod_plain', { baseUnitCode: 'each', units: UNITS });
     expect(view.units.map((u) => [u.code, u.baseMultiple])).toEqual([
       ['each', 1],
@@ -284,6 +297,12 @@ describe('ATLAS-E5 product units (Q1 = A)', () => {
       ['case', 288],
     ]);
     expect(tables.productUnit.every((u) => u.businessId === BIZ_A && u.productId === 'prod_plain')).toBe(true);
+    // the product row is locked first, and the Product write goes through CatalogService on the same transaction
+    expect(rawCalls[0]).toContain('FROM products');
+    expect(rawCalls[0]).toContain('FOR UPDATE');
+    expect(catalogCalls).toHaveLength(1);
+    expect(catalogCalls[0].tx).toBe(prisma.client);
+    expect(catalogCalls[0].input).toMatchObject({ businessId: BIZ_A, productId: 'prod_plain', baseUnitCode: 'each', lotTracked: false });
   });
 
   it('AC-5: a new base unit is 409 BASE_UNIT_LOCKED once the product has stock', async () => {
@@ -320,6 +339,21 @@ describe('ATLAS-E5 product units (Q1 = A)', () => {
     );
     const more = await svc.setProductUnits(BIZ_A, 'prod_plain', { baseUnitCode: 'each', units: [...UNITS, { code: 'pack', label: 'Pack', baseMultiple: 6 }] });
     expect(more.units.map((u) => u.code)).toEqual(['each', 'pack', 'box', 'case']);
+  });
+
+  it('AC-5: re-sizing a unit used on a movement is 409 UNIT_IN_USE and writes nothing; an unused one may be re-sized', async () => {
+    const tables = seed();
+    const { svc } = harness(tables);
+    await svc.setProductUnits(BIZ_A, 'prod_plain', { baseUnitCode: 'each', units: UNITS });
+    tables.stockMovement.push({ id: 'mv_2', businessId: BIZ_A, productId: 'prod_plain', unitCode: 'box', quantityChange: -24 });
+    await expectRefusal(
+      svc.setProductUnits(BIZ_A, 'prod_plain', { baseUnitCode: 'each', units: [UNITS[0], { ...UNITS[1], baseMultiple: 12 }, UNITS[2]] }),
+      409,
+      'UNIT_IN_USE',
+    );
+    expect(tables.productUnit.find((u) => u.code === 'box')!.baseMultiple).toBe(24);
+    const view = await svc.setProductUnits(BIZ_A, 'prod_plain', { baseUnitCode: 'each', units: [UNITS[0], UNITS[1], { ...UNITS[2], baseMultiple: 240 }] });
+    expect(view.units.find((u) => u.code === 'case')!.baseMultiple).toBe(240);
   });
 
   it('AC-13 (PRE-E6): switching lot or expiry tracking on is 409 CAPABILITY_OFF and writes nothing', async () => {

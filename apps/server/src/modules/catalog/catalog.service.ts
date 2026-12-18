@@ -159,6 +159,13 @@ export interface CatalogProductPatch {
   inventoryMode?: string | null;
   outOfStockBehavior?: string | null;
   compareAtPrice?: number | null;
+  // ATLAS-E5 (CAP-LOT-EXPIRY-UOM): base unit, tracking switches and expiry windows, written by
+  // InventoryLotsService.setProductUnits through this method (the catalog boundary).
+  baseUnitCode?: string;
+  lotTracked?: boolean;
+  expiryTracked?: boolean;
+  expiryWarningDays?: number | null;
+  expiryCriticalDays?: number | null;
 }
 
 export interface CatalogServiceInput {
@@ -480,6 +487,7 @@ export class CatalogService {
       'name', 'price', 'currency', 'description', 'category', 'duration',
       'imageUrl', 'sku', 'isActive', 'executionModel', 'executionMeta',
       'fulfillmentModel', 'inventoryMode', 'outOfStockBehavior', 'compareAtPrice',
+      'baseUnitCode', 'lotTracked', 'expiryTracked', 'expiryWarningDays', 'expiryCriticalDays',
     ];
     for (const k of fields) {
       if (input[k] !== undefined) data[k as string] = input[k];

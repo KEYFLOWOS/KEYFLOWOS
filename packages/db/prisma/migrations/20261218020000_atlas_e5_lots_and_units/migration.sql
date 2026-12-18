@@ -3,8 +3,13 @@
 -- integer multiples of a whole-number base unit (Q1 = A).
 --   1. products: base_unit_code (default 'each'), lot_tracked, expiry_tracked, expiry warning/critical days.
 --   2. product_units (new) + backfill of one base-unit row per product ('each', multiple 1).
---   3. inventory_lots (new): FK to inventory_stocks NO ACTION (a stock row with lots cannot be deleted
---      on its own; a business, product or warehouse delete still cascades through both).
+--   3. inventory_lots (new). Its product, warehouse and stock-row FKs are NO ACTION, as is
+--      stock_movements.lot_id: a product, warehouse or stock row that has lots cannot be hard-deleted
+--      on its own, so no lot or lot movement (the recall trace) is lost or left dangling. The app
+--      soft-deletes products and warehouses; deleting a business still cascades through all of them
+--      in one statement (NO ACTION is checked at the end of the statement). A non-expiring lot number
+--      is unique per stock row through a partial unique index (NULL expiry dates are distinct in the
+--      plain unique index).
 --   4. stock_movements: lot_id, unit_code, quantity_in_unit, lot_override_reason.
 --   5. quote_items, invoice_items, marketplace_order_items: unit_code, base_quantity.
 --   6. Row-level security on the two new tables (EG-011 tenant_isolation_policy).
@@ -68,6 +73,9 @@ CREATE TABLE IF NOT EXISTS "inventory_lots" (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS "inventory_lots_inventory_stock_id_lot_number_key_expires_on_key" ON "inventory_lots"("inventory_stock_id", "lot_number_key", "expires_on");
+-- Postgres treats NULLs as distinct in the unique index above, so two non-expiring lots with one lot
+-- number under one stock row need this partial index (not expressible in schema.prisma).
+CREATE UNIQUE INDEX IF NOT EXISTS "inventory_lots_stock_lot_no_expiry_key" ON "inventory_lots"("inventory_stock_id", "lot_number_key") WHERE "expires_on" IS NULL;
 CREATE INDEX IF NOT EXISTS "inventory_lots_business_id_expires_on_idx" ON "inventory_lots"("business_id", "expires_on");
 CREATE INDEX IF NOT EXISTS "inventory_lots_business_id_product_id_idx" ON "inventory_lots"("business_id", "product_id");
 CREATE INDEX IF NOT EXISTS "inventory_lots_inventory_stock_id_idx" ON "inventory_lots"("inventory_stock_id");
@@ -104,11 +112,11 @@ BEGIN
     END IF;
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'inventory_lots_product_id_fkey') THEN
         ALTER TABLE "inventory_lots" ADD CONSTRAINT "inventory_lots_product_id_fkey"
-            FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+            FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE NO ACTION ON UPDATE CASCADE;
     END IF;
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'inventory_lots_warehouse_id_fkey') THEN
         ALTER TABLE "inventory_lots" ADD CONSTRAINT "inventory_lots_warehouse_id_fkey"
-            FOREIGN KEY ("warehouse_id") REFERENCES "warehouses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+            FOREIGN KEY ("warehouse_id") REFERENCES "warehouses"("id") ON DELETE NO ACTION ON UPDATE CASCADE;
     END IF;
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'inventory_lots_inventory_stock_id_fkey') THEN
         ALTER TABLE "inventory_lots" ADD CONSTRAINT "inventory_lots_inventory_stock_id_fkey"

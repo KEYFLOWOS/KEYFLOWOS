@@ -27,6 +27,7 @@ import {
   lockStockRowPairsInOrder,
   STOCK_LOCK_TX_OPTIONS,
 } from '../../core/inventory/stock-lock-order';
+import { CatalogService } from '../catalog/catalog.service';
 import { InventoryLotError, rethrowLotEngineError } from './inventory-lot-errors';
 
 /**
@@ -171,6 +172,7 @@ export class InventoryLotsService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(NonPhiBoundaryService) private readonly nonPhi: NonPhiBoundaryService,
+    @Inject(CatalogService) private readonly catalog: CatalogService,
   ) {}
 
   /* ------------------------------ shared helpers ------------------------------ */
@@ -268,10 +270,11 @@ export class InventoryLotsService {
   /**
    * Replaces a product's unit list and tracking settings (PUT .../products/:productId/units).
    * Refuses, in this order: malformed codes/labels/multiples (400), clinical labels in a Non-PHI
-   * workspace (422), an unknown product (404), switching lot or expiry tracking on (409
-   * CAPABILITY_OFF, PRE-E6), switching lot tracking off with lots holding stock (409
-   * LOT_TRACKING_LOCKED), a new base unit once the product has stock or lines (409
-   * BASE_UNIT_LOCKED), and removing a unit used on a movement or line (409 UNIT_IN_USE).
+   * workspace (422); then, in the write transaction with the product row locked: an unknown
+   * product (404), switching lot or expiry tracking on (409 CAPABILITY_OFF, PRE-E6), switching lot
+   * tracking off with lots holding stock (409 LOT_TRACKING_LOCKED), a new base unit once the
+   * product has stock or lines (409 BASE_UNIT_LOCKED), and removing or re-sizing a unit used on a
+   * movement or line (409 UNIT_IN_USE). The Product row is written through CatalogService.
    */
   async setProductUnits(
     businessId: string,
@@ -316,58 +319,75 @@ export class InventoryLotsService {
 
     await this.assertNonPhiText(businessId, { units: units.map((u) => ({ label: u.label })) });
 
-    const product = await this.findProduct(businessId, productId);
-    const lotTracked = lotTrackedIn ?? product.lotTracked;
-    const expiryTracked = expiryTrackedIn ?? product.expiryTracked;
-    if (expiryTracked && !lotTracked) throw new InventoryLotError('TRACKING_INVALID', 'expiryTracked');
-    const warning = warningIn === undefined ? product.expiryWarningDays : warningIn;
-    const critical = criticalIn === undefined ? product.expiryCriticalDays : criticalIn;
-    if ((critical ?? DEFAULT_EXPIRY_CRITICAL_DAYS) > (warning ?? DEFAULT_EXPIRY_WARNING_DAYS)) {
-      throw new InventoryLotError('EXPIRY_WINDOWS_INVALID', 'expiryCriticalDays');
-    }
+    if (!isId(productId)) throw new InventoryLotError('PRODUCT_NOT_FOUND');
 
-    // PRE-E6: the write that would start lot behaviour on a product (AC-13).
-    if ((lotTracked && !product.lotTracked) || (expiryTracked && !product.expiryTracked)) {
-      throw new InventoryLotError('CAPABILITY_OFF', lotTracked && !product.lotTracked ? 'lotTracked' : 'expiryTracked');
-    }
-    if (!lotTracked && product.lotTracked) {
-      const held = await this.prisma.client.inventoryLot.count({
-        where: { businessId, productId: product.id, quantity: { gt: 0 }, status: { notIn: ['WRITTEN_OFF', 'DEPLETED'] } },
-      });
-      if (held > 0) throw new InventoryLotError('LOT_TRACKING_LOCKED', 'lotTracked');
-    }
-
-    if (baseUnitCode !== product.baseUnitCode) {
-      const [stock, invoiceLines, quoteLines, orderLines] = await Promise.all([
-        this.prisma.client.inventoryStock.count({
-          where: { businessId, productId: product.id, OR: [{ quantity: { not: 0 } }, { reserved: { not: 0 } }] },
-        }),
-        this.prisma.client.invoiceItem.count({ where: { productId: product.id } }),
-        this.prisma.client.quoteItem.count({ where: { productId: product.id } }),
-        this.prisma.client.marketplaceOrderItem.count({ where: { productId: product.id } }),
-      ]);
-      if (stock + invoiceLines + quoteLines + orderLines > 0) {
-        throw new InventoryLotError('BASE_UNIT_LOCKED', 'baseUnitCode');
-      }
-    }
-
-    const existing = await this.prisma.client.productUnit.findMany({
-      where: { businessId, productId: product.id },
-      select: { code: true },
-    });
-    const keep = new Set(units.map((u) => u.code));
-    const removed = existing.map((u) => u.code).filter((code) => !keep.has(code));
-    if (removed.length > 0) {
-      const [moves, invoiceLines, quoteLines, orderLines] = await Promise.all([
-        this.prisma.client.stockMovement.count({ where: { businessId, productId: product.id, unitCode: { in: removed } } }),
-        this.prisma.client.invoiceItem.count({ where: { productId: product.id, unitCode: { in: removed } } }),
-        this.prisma.client.quoteItem.count({ where: { productId: product.id, unitCode: { in: removed } } }),
-        this.prisma.client.marketplaceOrderItem.count({ where: { productId: product.id, unitCode: { in: removed } } }),
-      ]);
-      if (moves + invoiceLines + quoteLines + orderLines > 0) throw new InventoryLotError('UNIT_IN_USE', 'units');
-    }
-
+    // Every check that depends on stored state runs in the write transaction, after the product row
+    // is locked, so two concurrent saves cannot both pass a check the other would fail.
     await this.prisma.client.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM products WHERE id = ${productId} AND business_id = ${businessId} FOR UPDATE`;
+      const product = await tx.product.findFirst({
+        where: { id: productId, businessId, deletedAt: null },
+        select: {
+          id: true,
+          baseUnitCode: true,
+          lotTracked: true,
+          expiryTracked: true,
+          expiryWarningDays: true,
+          expiryCriticalDays: true,
+        },
+      });
+      if (!product) throw new InventoryLotError('PRODUCT_NOT_FOUND');
+
+      const lotTracked = lotTrackedIn ?? product.lotTracked;
+      const expiryTracked = expiryTrackedIn ?? product.expiryTracked;
+      if (expiryTracked && !lotTracked) throw new InventoryLotError('TRACKING_INVALID', 'expiryTracked');
+      const warning = warningIn === undefined ? product.expiryWarningDays : warningIn;
+      const critical = criticalIn === undefined ? product.expiryCriticalDays : criticalIn;
+      if ((critical ?? DEFAULT_EXPIRY_CRITICAL_DAYS) > (warning ?? DEFAULT_EXPIRY_WARNING_DAYS)) {
+        throw new InventoryLotError('EXPIRY_WINDOWS_INVALID', 'expiryCriticalDays');
+      }
+
+      // PRE-E6: the write that would start lot behaviour on a product (AC-13).
+      if ((lotTracked && !product.lotTracked) || (expiryTracked && !product.expiryTracked)) {
+        throw new InventoryLotError('CAPABILITY_OFF', lotTracked && !product.lotTracked ? 'lotTracked' : 'expiryTracked');
+      }
+      if (!lotTracked && product.lotTracked) {
+        const held = await tx.inventoryLot.count({
+          where: { businessId, productId: product.id, quantity: { gt: 0 }, status: { notIn: ['WRITTEN_OFF', 'DEPLETED'] } },
+        });
+        if (held > 0) throw new InventoryLotError('LOT_TRACKING_LOCKED', 'lotTracked');
+      }
+
+      if (baseUnitCode !== product.baseUnitCode) {
+        const stock = await tx.inventoryStock.count({
+          where: { businessId, productId: product.id, OR: [{ quantity: { not: 0 } }, { reserved: { not: 0 } }] },
+        });
+        const invoiceLines = await tx.invoiceItem.count({ where: { productId: product.id } });
+        const quoteLines = await tx.quoteItem.count({ where: { productId: product.id } });
+        const orderLines = await tx.marketplaceOrderItem.count({ where: { productId: product.id } });
+        if (stock + invoiceLines + quoteLines + orderLines > 0) {
+          throw new InventoryLotError('BASE_UNIT_LOCKED', 'baseUnitCode');
+        }
+      }
+
+      // A unit used on a movement or a line can be neither removed nor re-sized: the stored
+      // quantities in that unit would change meaning.
+      const existing = await tx.productUnit.findMany({
+        where: { businessId, productId: product.id },
+        select: { code: true, baseMultiple: true },
+      });
+      const next = new Map(units.map((u) => [u.code, u.baseMultiple] as [string, number]));
+      const removed = existing.map((u) => u.code).filter((code) => !next.has(code));
+      const resized = existing.filter((u) => next.has(u.code) && next.get(u.code) !== u.baseMultiple).map((u) => u.code);
+      const touched = [...removed, ...resized];
+      if (touched.length > 0) {
+        const moves = await tx.stockMovement.count({ where: { businessId, productId: product.id, unitCode: { in: touched } } });
+        const invoiceLines = await tx.invoiceItem.count({ where: { productId: product.id, unitCode: { in: touched } } });
+        const quoteLines = await tx.quoteItem.count({ where: { productId: product.id, unitCode: { in: touched } } });
+        const orderLines = await tx.marketplaceOrderItem.count({ where: { productId: product.id, unitCode: { in: touched } } });
+        if (moves + invoiceLines + quoteLines + orderLines > 0) throw new InventoryLotError('UNIT_IN_USE', 'units');
+      }
+
       if (removed.length > 0) {
         await tx.productUnit.deleteMany({ where: { businessId, productId: product.id, code: { in: removed } } });
       }
@@ -391,19 +411,22 @@ export class InventoryLotsService {
           },
         });
       }
-      await tx.product.update({
-        where: { id: product.id },
-        data: {
+      // Product writes go through the Catalog module (catalog.boundary.spec.ts).
+      await this.catalog.updateProduct(
+        {
+          businessId,
+          productId: product.id,
           baseUnitCode,
           lotTracked,
           expiryTracked,
           expiryWarningDays: warning,
           expiryCriticalDays: critical,
         },
-      });
-    });
+        tx,
+      );
+    }, STOCK_LOCK_TX_OPTIONS);
 
-    return this.getProductUnits(businessId, product.id);
+    return this.getProductUnits(businessId, productId);
   }
 
   /* ---------------------------------- lots ----------------------------------- */
