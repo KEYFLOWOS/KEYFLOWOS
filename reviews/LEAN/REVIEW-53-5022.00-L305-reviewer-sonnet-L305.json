@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L305",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-5022.00-L305.json",
+  "sha256": "d42c1d33ddc1a68bde84289536138290f63593faafc0bfddd1f038c30719baeb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7dc1a2af5b07db7e62d1eb7f7f45aff0a0ef484e761205a8980997d1c4b889fb"
+ },
+ "result": "PASS",
+ "checked": "53-5022.00 Motorboat Operators only. Hashes of both files matched the brief. lean_check printed LEAN_OK on the dossier and lane_check printed LANE_OK (followups.json is not a dossier, so lean_check does not apply to it). O*NET by script against the pinned CSVs: all 16 tasks (13 Core, 3 Supplemental) text, type, IM value, task_statements rows 18427-18442 and task_ratings rows; the 144 rating rows 162092-162235; the 8 software rows 31546-31553 with no Hot or In Demand mark; occupation_data row 970; relevance.csv row 970 (score 32.9, tier C); every 'above N' rank in coreDutiesSelectionNote recomputed. Product: all 81 distinct path:line cites resolve on 114b7eeaf0 and the key ones were read (Booking.staffId/contactId/notes/location schema 3860-3890; booking-form.tsx:245 requires a staff member; bookings write on createBooking, status, notes and createStaff; Complete button for CONFIRMED; Staff preset bookings write and crm/revenue/operations read; document generator at documents.controller.ts:21 with the Outputs tab; Incident Report Template taxonomy :282; Asset Registry panel fields and asset.expiring_soon at business-assets.service.ts:71-80; Settings > Compliance equipment register fields; Gmail send at revenue write, DTO to/subject/htmlBody, one email per recipient; approval filing map and operations write to decide; policy-engine refund 500 and discount 20 limits; plans.ts Free warehouses 1 and Flow 3; v1-modules deferred entries for projects, procurement, suppliers, key_inbox, flow_hubs). Row 14545 (LC-D64(1)): a booking does assign the member (Booking.staffId, the in-app form requires one, bookings write which the Staff preset holds), so partial for the organising part is true and matches certified L220c2 row 23823; directing the crew on board is stated missing. Statuses recounted: 16 rows, 0 covered, 3 partial (14545, 14542, 14544), 13 missing, matching the stated counts. Every named sibling (28 'Lnnn row n (occupation, status, ledger)' mentions) was checked against the certified payloads: status matches in every case (L276 and L282 read from their batch folders); the per-row sibling counts were recomputed by script from a ledger replay and match for 15 of 16 rows (row 14535 shows 6 rather than 5 on a replay that includes later ledger A346, newer than the author's A335 snapshot; same status, not a defect). Term-search counts reproduced exactly on a fresh extract of apps and packages (3,316 files; ferry 0, compass 0, life jacket or extinguisher 0, passenger 0, boat/vessel 2 lines in 1 file, mooring/dock 1, hull 3, sounding 2 in 2 files, barge 1, hazard 3 in 3 files) and the cited lines read (memory-eval-suite test data, natural-sounding, code comments). Onboarding template replay reproduced: 'water taxi' matches Bookkeeping on 'tax', the other seven phrases fall back to Consulting. About 60 absolute-word sentences (no, only, none, nothing, cannot, never, not held) were sampled by script and checked, among them: no v1 form field for a boat defect, out-of-service state or weather decision (grep of apps/web finds none; asset status ACTIVE, PENDING, EXPIRED, ARCHIVED); the operator on the Staff preset writes no contact note, sends no Gmail, files no Time Off or General request and does not use the document generator (all need crm, revenue or operations write, the preset has read); an expense has no vessel field; the approval form has title, description and approvers only; Upcoming expirations sends no reminder; the 53-5 group holds only L220c2 and L233c1. No law, board, licence or regulator is named; ttNote and licensing are UNVERIFIED with required unknown and no body. ownedEvents 'booking.' has real emitters (booking.created, booking.completed) and the bridge pattern matches; calendar_event.* is correctly said not to match /^calendar\\./. roleAccess, approvals and money limits (null, with the product's own limits stated correctly) are honest. No hidden module is counted as coverage. followups.json: no new rows and no amendments; every referenced draft or amendment was looked up by script in the file named on its row and exists there (FU-ATLAS-AIR-CARRIER-SCOPE in lean-L072 and drive/LEAN-L220; SHIFT-ROTA and SLOT-CAPACITY amendments in lean-L029; INCIDENT in lean-L003, L035 r2 and L084 r2; EQUIPMENT-REGISTER in L003 and L041; WORK-ORDER in the research file and L120 r2; SUPPLIER-BILL-DETAIL in L023 r2; BILL-PAY-APPROVAL in L001r2; ROUTINE-CHECKLIST in L003; INDUSTRY-MATCH-SUBSTRING in L031 r2; PUBLIC-BODY-SCOPE in L033), each in the latest file of its batch, and the L220 and L120 amendment texts match what the rows cite.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 14545 says 'a staff rota' is not held, while a staff member has availability hours set in the Staff panel (bookings staff-panel.tsx:70-71 'have their own schedules'). A rota of shifts per trip is what is missing, and L004 FU-ATLAS-SHIFT-ROTA holds it, so the claim is defensible.",
+   "fix": "Optional: say 'a shift rota' instead of 'a staff rota'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 14545 says the deckhand is 'booked on a booking of their own'. A booking needs a contact and a Service, so that is a second booking for the same customer, a clumsy workaround; consistent with certified L220c2 row 23823, which says the rest of the crew are free text.",
+   "fix": "Optional: say the deckhand is typed into the notes."
+  },
+  {
+   "severity": "info",
+   "text": "Sibling count for row 14535 reproduces as 5 on the author's snapshot and as 6 once ledger A346 is replayed; nothing needs changing for that reason.",
+   "fix": "none"
+  }
+ ]
+}

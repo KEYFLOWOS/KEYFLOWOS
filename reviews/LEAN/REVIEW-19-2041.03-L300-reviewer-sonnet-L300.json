@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L300",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2041.03-L300.json",
+  "sha256": "47dfe4995581451f33088a2b43552decd150fcf95c27a7db0bc6e23d27d1f2cd"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "267e5e27e79b2b2bbc5047ae44f462d73da8d9c249892163f4b442e5c5fc1a19"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked for 19-2041.03 Industrial Ecologists (L300): both hashes matched before review; lean_check LEAN_OK (also with --require-mechanisms) and lane_check LANE_OK. O*NET: all 38 tasks (task_statements.csv:4669-4706, 30 Core, 8 Supplemental), every Task ID, statement, type, IM importance and row number re-read against the pinned CSVs; occupation_data.csv:234; all 45 software rows (software_skills.csv:16565-16609), 28 Hot Technology, 1 In Demand (Microsoft Excel), the per-element counts and every named tool row number. Rating recount by script from productGaps: 0 covered, 2 partial (19978, 16883), 36 missing, matching productGapsNote; every duty id matches a core duty. Both partials are consistent with certified same-minor-group and related precedents (L248c2 24022 report partial; L064c1 17664 and L236c2 7267 materials partial); all 70 'certified Lnnn row N (task; occupation, status, ledger)' mentions (55 distinct) re-read by script against /home/user/work/current4 payloads and the ledgers by sha256, 0 mismatches. No partial rests on an unruled owner question; no clinical datum or clinical naming; the document generator is explicitly not counted and no role relies on it."
+  },
+  {
+   "severity": "note",
+   "text": "Code: all 236 path:line cites (42 files) exist on 114b7eeaf0 and I read the load-bearing ones with git show: Gmail send DTO is to/subject/htmlBody with no attachment (commerce-actions.dto.ts:117-127) at revenue write (commerce.controller.ts:1588-1590); contact note at crm write, 10,000 characters, authorId (crm.controller.ts:1041-1045, create-note.dto.ts:6, schema.prisma:3283); booking notes and location (bookings.controller.ts:170-179, 204-207; schema.prisma:3883-3884); DocumentInstance has no contact field and documents.controller.ts:21 is operations write; Staff preset (settings, team, ai, connect none; bookings write; read elsewhere) and owner admin except connect (team/page.tsx:113-126); approval filing levels and decide at operations write (approval-request.service.ts:15-25, approval.controller.ts:134-135); policy-engine discount over 20 percent Tier 2 and refund over 500 Tier 3; Autonomy Max daily spend and Authority Grants Max Amount cites; custom field types are nine (custom-field-definition.dto.ts:3-13); Projects deferred in v1-modules.ts:512-517 and counted for no row; ownedEvents booking. and quote. both have real emitters (bookings.service.ts:1945, 720; commerce.service.ts:3439, 2467) and calendar_event.* is correctly said not to match /^calendar\\./. Journey note on completed bookings (review request needs contact email, only the invoice draft needs a priced service, Do Not Contact refusal at transactional-email.service.ts:506, Post-Booking Feedback Request task at cross-module-agent.service.ts:70) is true. Licensing and ttNote are UNVERIFIED and name no law, body, standard or licence. Gmail composer is called rich text (correct)."
+  },
+  {
+   "severity": "note",
+   "text": "Absolute-word scan by script over both files (95 sentences containing no/only/none/nothing/never/neither, excluding O*NET statements and timing notes); I checked more than 15 against code and ledgers, among them: 'No step books a staff-less resource in-app' (true, booking form needs staff); 'connect is none for every role' (team/page.tsx:113,123); Expense has no quantity or unit field (schema.prisma:4932-4990, grep 0); DocumentInstance no contact link; Gmail 'no attachment'; the calendar dialog posts no contact, staff, assignee or attendee (create-event-dialog.tsx:165-174); 'Projects and tasks count for no row'; 'No task is assigned M11'; 'ContactCustomFieldValue one value per contact and field' (@@unique([contactId, definitionId])); T&T checklist line only for regulatedIndustry (trinidad-compliance-rules.ts:60-67). None is contradicted. Search counts reproduce exactly as labelled: term searches over apps and packages .ts/.tsx on the archive of the pin with the stated skips (ecolog 0, life.?cycle assess 0, material flow 0, carbon 0, environmental impact 0, pollut 4, emissions? 25, footprint 6, sustainab 15) and the schema.prisma word search (0 for each word, material 1 at line 2026); WORK-LEDGER counts 106 in_flight, 361 follow_ups, 171 owner_queue and the pattern counts (life.?cycle 4, all others 0); PROGRAMME-PLAN 0 lines."
+  },
+  {
+   "severity": "minor",
+   "text": "Do Not Contact is described as stopping 'the review-request email, not the tasks or the reminder'. True, but incomplete: the flag also stops the booking-completed email, confirmations and reminders (transactional-email.service.ts:506). Not a false statement, so no hold.",
+   "fix": "Optionally write 'stops the review-request and booking-completed emails, confirmations and reminders, not the CRM tasks, the rebook reminder or the rebooking notification'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16894 (build and maintain databases) is rated missing while L244c1 row 22227 (maps and databases, 19-3051.00) is partial. The author's distinction (reference store of technical subjects, not a client record) is stated on the row and is defensible under the LC-D64 split rule; missing is the conservative direction.",
+   "fix": "none required"
+  }
+ ]
+}

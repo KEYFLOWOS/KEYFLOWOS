@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L301",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-4011.00-L301r2.json",
+  "sha256": "ba93d03310100f1d3e5f24381b06a39acfd22fa98d467fbd210a633275d872f3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1e42e048cc5bef6fe8957c796aa5e2d22ca1ea6841dbd0ff4051324b600b4f1c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "My r1 hold is fixed: row 7638 is now missing, with L169r2 row 18641 as precedent and rows 1648 and 9285 distinguished; the purchase request, bill and contact are context only. Recount by script: 0 covered, 6 partial (7631, 7635, 7630, 7637, 7639, 7641), 7 missing; scopeStatement and productGapsNote state exactly this. The reverse-check sentence now lists 7638 as missing. notes.siblingCheck is true: 7632 and 7640 name no purchase and are missing, and no partial row rests on the purchase request. Changed top-level fields are exactly those the revision lists (batch, authorSession, timing, scopeStatement, productGaps, productGapsNote, notes, revision); the other fields are unchanged from r1. lean_check LEAN_OK, lane_check LANE_OK. followups.json is unchanged (same sha256) and still PASS; its 7638 mention is context.",
+   "fix": "None."
+  }
+ ],
+ "checked": "Delta recheck of L301r2 against r1 by script (changed-field list vs the revision's changes), recount of productGaps statuses, the 7638 row text and its precedents, the siblingCheck claims against rows 7632 and 7640 and the partial rows, leftover 7638 mentions, and the lean_check and lane_check runs. The r1 checks of O*NET facts, cites and searches are unaffected by the delta."
+}

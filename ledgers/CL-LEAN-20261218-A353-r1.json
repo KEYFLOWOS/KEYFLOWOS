@@ -1,0 +1,161 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A353-r1",
+  "ledgerSequence": "A353",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L299-L305",
+  "timestampUtc": "2026-12-18T04:02:22Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L305",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-5022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-5022.00",
+      "title": "Motorboat Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L305",
+      "authorBatch": "L305",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-5022.00-L305.json",
+        "sha256": "d42c1d33ddc1a68bde84289536138290f63593faafc0bfddd1f038c30719baeb",
+        "bytes": 109926,
+        "driveFileId": "1Zcr5dXHu6EZ9rOYGVJCpOc2qnmgUfFUX",
+        "receiptFile": "LEAN-53-5022.00-L305-receipt.json",
+        "receiptSha256": "ecb2b6fa25f93c59a3f3dd6e642ea17b1755280ee7d860d9b2b1852687590a1c",
+        "receiptDriveFileId": "1GaB1KeQgqxUFJBGAQSDqtT9zBZQtDB9i"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L305",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-5022.00-L305-reviewer-sonnet-L305.json",
+        "sha256": "9502ef8543c3241a328a6feb26f88ba57cd4e23e4811c01717adbbe856114b1f",
+        "branchPath": "reviews/LEAN/REVIEW-53-5022.00-L305-reviewer-sonnet-L305.json",
+        "driveFileId": "1A7699jBNH8gjQdKtMKQThhbCwHNKVu8Z",
+        "receiptSha256": "15d694f782df02aedde263dfe217681d7a852c10b3fa8aa109aa01b54486d0b6",
+        "receiptDriveFileId": "1nSGR4-yja8M_uElzadBnMDooDNJVNLMg",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-53-5022.00-L305.json). Tier C (relevance.csv:970, score 32.9, tier C, checked by this recorder; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:275, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Gaps (recomputed by script from productGaps): 16 rows: 0 covered, 3 partial (14545, 14542, 14544), 13 missing. Reviewed in full by reviewer-sonnet-L305 and passed with no hold (no HOLD, no later revision, so no holdReview or priorReview). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L305 and batch 'L305', matching the brief, recorded as found. Not a supersession: 53-5022.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json). The reviewer's sibling count for row 14535 reproduces as 5 on the author's snapshot and as 6 once ledger A346 is replayed; nothing changes for that.",
+        "counts": {
+          "rows": 16,
+          "covered": 0,
+          "partial": 3,
+          "missing": 13,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "14545",
+              "14542",
+              "14544"
+            ],
+            "missing": [
+              "14537",
+              "14538",
+              "14540",
+              "14535",
+              "14536",
+              "14541",
+              "14548",
+              "14543",
+              "14539",
+              "14547",
+              "14546",
+              "14549",
+              "14550"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "Named by the author: derivedFrom: new dossier, batch L305, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, contact notes, the Gmail window, expenses, stock, approvals and the document generator) were carried over from the builder of the L290 aircraft service attendants dossier (LEAN-53-6032.00-L290, written on the same pin 114b7eeaf0 and not yet certified, so it is read as a draft and never cited as a precedent), and each cite was resolved again on this batch's own archive of the pin; the small-boat framing, the trip-as-booking workaround and the ratings of the shared duties follow the certified captains, mates and pilots dossier (LEAN-53-5021.00-L220c2, CL-LEAN-20261218-A313-r1.json) and its L220 amendment of L072 draft FU-ATLAS-AIR-CARRIER-SCOPE (drive/LEAN-L220-followups.json), read in the files named on the rows; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons are this batch's | notes.precedentsUsed: Read before rating, by script from the certified payloads, with the status counts of each: 53-5021.00 Captains, Mates, and Pilots of Water Vessels (L220c2, CL-LEAN-20261218-A313-r1.json): 30 rows, 24 missing, 6 partial, 0 covered; 53-5031.00 Ship Engineers (L233c1, CL-LEAN-20261217-A307-r1.json): 17 rows, 14 missing, 3 partial, 0 covered; 53-6031.00 Automotive and Watercraft Service Attendants (L060c1, CL-LEAN-20261217-A307-r1.json): 8 rows, 0 missing, 8 partial, 0 covered; 53-6061.00 Passenger Attendants (L197r2, CL-LEAN-20261214-A212-r1.json): 12 rows, 8 missing, 4 partial, 0 covered; 53-2031.00 Flight Attendants (L072c3, CL-LEAN-20261217-A307-r1.json): 11 rows, 1 missing, 10 partial, 0 covered; 53-1044.00 First-Line Supervisors of Passenger Attendants (L029c2, CL-LEAN-20261217-A295-r1.json): 18 rows, 8 missing, 10 partial, 0 covered; 53-7061.00 Cleaners of Vehicles and Equipment (L237c1, CL-LEAN-20261217-A307-r1.json): 20 rows, 19 missing, 1 partial, 0 covered; 49-3051.00 Motorboat Mechanics and Service Technicians (L120c2, CL-LEAN-20261217-A305-r1.json): 13 rows, 12 missing, 1 partial, 0 covered; 39-7011.00 Tour Guides and Escorts (L010, CL-LEAN-20261212-A025-r1.json): 12 rows, 4 missing, 8 partial, 0 covered. The 53-5 group holds the captains, mates and pilots of water vessels (L220c2) and the ship engineers (L233c1), the only certified dossiers of the minor group; the automotive and watercraft service attendants (L060c1), the passenger attendants (L197r2), the flight attendants (L072c3) and the first-line supervisors of passenger attendants (L029c2) share the passenger trip; the cleaners of vehicles (L237c1) and the motorboat mechanics (L120c2) share the hands-on work, and the tour guides (L010) the tour. The captains' dossier rates steering, docking, navigating, soundings, towing, rescue, maintaining equipment and supervising cleaning missing (rows 23806, 23808, 23802, 23815, 23827, 23813, 23816 and 23825), which rows 14537, 14540, 14535, 14549, 14546, 14538, 14541 and 14547 follow, and directing or coordinating the crew (23823), reporting violations to the authorities (23812) and arranging fuel, supplies or repairs (23824) partial, which rows 14545, 14542 and 14544 follow; the motorboat mechanics rate changing oil and filters (row 20801) missing, which row 14543 follows. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote). | notes.siblingMethod: every certified payload named by the CL-LEAN and AG-LEAN ledgers in state/ATLAS-STATE.json ledgersReplayed (atlas commit 23da999, as read at 2026-12-18T03:35Z), read in that order with a payload a later ledger names for the same occupation replacing the earlier one, each payload found in /home/user/work/payloads, a lean-L* batch folder, /home/user/work/drive, /home/user/work/corr/C0* or /home/user/work/current4 and matched by its sha256 (certmap.py in the batch's scratch folder): 548 current payloads, all found and read, 9,190 productGaps rows (corpus.py). Each productGaps row was read with its O*NET statement and status, by script (sib.py, the row builder; the patterns per row in the pattern file, given in each siblingCheck entry), and every row whose statement matches the row's pattern, or that carries the row's own Task ID, and whose status differs from this row's was kept. Rows of this occupation are left out. The rows kept are named as comparable siblings with batch, row, occupation, status and ledger, sorted with the same occupational family (53-5, 53-6, 53-2, the rest of 53 and 49-3) first, each with the opening words of its certified text as 'basis', the date of the first ledger that certified the occupation as 'firstCertified', and a reason; rows the pattern matched on an unrelated sense of a word are listed as not comparable, each with its reason. A reason names the sibling's own task words where it quotes them ('its task names ...'), and otherwise states only that the sibling's certified text rates it partial or covered on what a reachable page does, and that this row follows the rating rule as the brief now states it. The same-status precedents named on each row are one to three certified rows of this row's status found by the same pattern (checked by script to be among them), chosen by the author as the closest in duty, the occupational family 53-5, then 53-6, 53-2, the rest of 53 and 49-3 looked at first (author judgement). A label reads '<batch> row <O*NET Task ID> (<occupation>, <status>, <ledger>[, superseding <ledger>])'; the batch is the label in the certified payload's file name.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "Minor in the PASS review: Row 14545 says 'a staff rota' is not held, while a staff member has availability hours set in the Staff panel (bookings staff-panel.tsx:70-71 'have their own schedules'). A rota of shifts per trip is what is missing, and L004 FU-ATLAS-SHIFT-ROTA holds it, so the claim is defensible. Fix: Optional: say 'a shift rota' instead of 'a staff rota'.",
+          "Minor in the PASS review: Row 14545 says the deckhand is 'booked on a booking of their own'. A booking needs a contact and a Service, so that is a second booking for the same customer, a clumsy workaround; consistent with certified L220c2 row 23823, which says the rest of the crew are free text. Fix: Optional: say the deckhand is typed into the notes."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L305",
+        "file": "LEAN-L305-followups.json",
+        "sourceFile": "followups.json (batch folder L305, r1; the only follow-up file of the batch)",
+        "sha256": "7dc1a2af5b07db7e62d1eb7f7f45aff0a0ef484e761205a8980997d1c4b889fb",
+        "driveFileId": "1mdhStHsvnE_w7akF3kpWxC9-js-mCG5G",
+        "receiptSha256": "66e751ecd496ef08050034c9d4282d9217fd9f86a162321c15785a17f8e1c322",
+        "receiptDriveFileId": "184AFbo1E2iTFKSzVR2t0ibPR05L4M3lh",
+        "review": {
+          "files": [
+            "REVIEW-53-5022.00-L305-reviewer-sonnet-L305.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L305",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "7dc1a2af5b07db7e62d1eb7f7f45aff0a0ef484e761205a8980997d1c4b889fb"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row and NO amendment: rows [] and amendsDrafts []. Its rowsNote: No new row and no amendment. Every gap of LEAN-53-5022.00-L305 that is not a physical, navigating or directing act with no record of its own is already held by a draft: whether a small boat business is in v1's audience, with a trip record per vessel holding its timed log entries and the persons on board, is the L220 amendment (drive/LEAN-L220-followups.json) of L072 draft FU-ATLAS-AIR-CARRIER-SCOPE (lean-L072/followups.json), which the owner has not ruled; the crew of a trip with their duties is the L029 amendment (lean-L029/followups.json) of L004 FU-ATLAS-SHIFT-ROTA; the persons on board against a capacity per vessel is the L029 amendment of L002 FU-ATLAS-SLOT-CAPACITY; a hazard report is the L035 amendment (lean-L035/followups-r2.json) of L003 FU-ATLAS-INCIDENT with point (2) of its L084 amendment (lean-L084/followups-r2.json) for the authority told; the boat's gear is L003 FU-ATLAS-EQUIPMENT-REGISTER with its L041 amendment; the engines' hours and service due are the L120 amendment (lean-L120/followups-r2.json) of the research draft FU-ATLAS-WORK-ORDER; a supplier's bill with its lines is L023 FU-ATLAS-SUPPLIER-BILL-DETAIL (lean-L023/followups-r2.json); a pre-departure checklist is L003 FU-ATLAS-ROUTINE-CHECKLIST; and the onboarding match of 'water taxi' to the bookkeeping template is L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (lean-L031/followups-r2.json). All are referenced, none amended.",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L305. followups.json is the only follow-up file and the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L305 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A348-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: payload author-L305, batch 'L305'; followups.json author-L305. Reviewer reviewer-sonnet-L305 (claude-sonnet-5-5); recorder recorder-L299-L305 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-5022.00: 16 rows: 0 covered, 3 partial (14545, 14542, 14544), 13 missing.",
+    "Follow-ups: NO new row and NO amendment. Nothing is filed on KEYFLOWOS main.",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the PASS review: Row 14545 says 'a staff rota' is not held, while a staff member has availability hours set in the Staff panel (bookings staff-panel.tsx:70-71 'have their own schedules'). A rota of shifts per trip is what is missing, and L004 FU-ATLAS-SHIFT-ROTA holds it, so the claim is defensible. Fix: Optional: say 'a shift rota' instead of 'a staff rota'. | Minor in the PASS review: Row 14545 says the deckhand is 'booked on a booking of their own'. A booking needs a contact and a Service, so that is a second booking for the same customer, a clumsy workaround; consistent with certified L220c2 row 23823, which says the rest of the crew are free text. Fix: Optional: say the deckhand is typed into the notes. | Recorder note: The reviewer's sibling count for row 14535 reproduces as 5 on the author's snapshot and as 6 once ledger A346 is replayed; nothing changes for that.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, followups.json, review). All were uploaded to Drive Claude/ (followups.json as LEAN-L305-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L305/receipts/DRIVE-IDS.json.",
+    "Lean total: 565 before, 566 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 565,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A352-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 566
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

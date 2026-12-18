@@ -1,0 +1,56 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L302",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-9032.00-L302.json",
+  "sha256": "4d095dc745d566e80610439aa825031e3dca24c4ecfd721512c2421fd36e79b7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "910f9a0adca435f03d29674a8cff2764db04f0bd4a49952b9b9fd087af86c57a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'Only the owner uses the Asset Registry, holding settings write.' The officer role the dossier itself grants (settings read, content read at the Staff preset) can open Settings > Business profile > Business Genome and read the panel; what only the owner holds is the write (content write, business-assets.controller.ts:19).",
+   "fix": "Say 'only the owner writes to the Asset Registry'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2133 describes a booked customer's arrival as 'a booking status'. Booking statuses are PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW and UNCONFIRMED (schema.prisma:3862); none is an arrival or check-in. The sentence paraphrases the L014 and L010 rows; the missing rating of 2133 is unaffected.",
+   "fix": "Say 'whether a booked customer came, as COMPLETED or NO_SHOW'."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 5 and the approvals row say a released report is 'printed or downloaded ... and handed over outside KEYFLOW'. The document page also has an Email button, but it sends the document to the signed-in member only (title 'Email document to yourself', page.tsx:1108-1115), so the claim holds.",
+   "fix": "Optional: mention the email-to-self button."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote and notes say the L292 dossier is 'not certified as read at the survey'. This is accurate now (no CL-LEAN ledger names 33-3051.00 or L292 yet); the L292 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE with point (2) on victims and witnesses, including an injured member of the public given first aid, exists in lean-L292/followups.json as cited. Once L292 is recorded the wording is stale but not false.",
+   "fix": "None needed; the recorder may leave it as a dated statement."
+  },
+  {
+   "severity": "note",
+   "text": "All O*NET facts reproduce. 14 tasks at task_statements.csv:10796-10809 (13 Core, 1 Supplemental), the IM rows and all 14 importances, the ranks, the 126 rating rows 94187-94312, 11 software rows 25104-25114 (8 elements; Hot Y 5; In Demand Y 0), and the description at occupation_data.csv:550 match the pinned CSVs. lean_check prints LEAN_OK and lane_check prints LANE_OK for the dossier. productGaps recount by script: 0 covered, 2 partial (2134, 2137), 12 missing, as stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Statuses, roleAccess, approvals and ownedEvents are honest. Documents controller class gate operations write (documents.controller.ts:21), and both roles that use the generator hold operations write and settings read. Approval records the approver and time (documents.service.ts:489-498, 514-524). booking. and quote. have real emitters (bookings.service.ts:1945, 720; commerce.service.ts:3439, 2467) and are forwarded by the flow bridge; calendar_event.* is correctly not matched by /^calendar\\./; visitor. has no emitter (grep). Staff preset, 'Only their book', crm-access defaults, the nine approval types and filing levels, the 20% and 500 escalation rules, Free 1 / Flow 5 / unlimited staff, the Do Not Contact scope (review-request email only) and the booking-form staff requirement all check. Hidden modules (Call tasks, Helpdesk, Evidence, KEY inbox, KEY voice) are used only as 'deferred', never as coverage. No law, board, licence or 'regulated' health or data claim is made; the ttNote and licensing are UNVERIFIED with nothing named.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "All 39 precedent citations of the form 'certified Lxxx row N (...; status, CL-...)' in the productGaps were re-read by script against /home/user/work/current4 by occupation (the batch labels L044c1, L087c2, L134c2 and L222c1 each belong to two occupations; the cited occupation's row exists with the stated status and a matching task text). Partials 2134 and 2137 follow certified L113c2 22960, L134c2 569, L222c1 2109, L042c2 6994, L014 18573, L011r2 827 and L042c2 6986, and none rests on a person's details or an unruled question. Physical, investigating, screening, escorting, care and calling rows are missing, as in L113c2, L222c1, L239r3, L252, L196c1, L150c2 and L174c2. No clinical datum enters KEYFLOW and no record is named after one.",
+   "fix": "none"
+  }
+ ],
+ "checked": "33-9032.00 Security Guards only. Both hashes verified before reading. lean_check (LEAN_OK) and lane_check (LANE_OK) on the dossier; lean_check on followups.json gives dossier-schema problems only, as expected for a follow-up file. O*NET: every task, importance, rank, rating-row range, tool row, element and Hot/In Demand count, and the description, against the pinned CSVs by script. Product: about 90 path:line cites read with git show on 114b7eeaf0 and a git archive of it, with no checkout (documents controller, service and taxonomy, document page, nav-config, team page presets and 'Only their book', crm-access, approvals, calendar dialog, drawer and schema, bookings controller, drawer and form, Asset Registry panel, schema models, plans, review solicitation, Do Not Contact, policy engine, autonomy and AI pages, T&T rules, flow router and bridge, event emitters, uploads, v1-modules). Term-search counts (3,319 files; 11 patterns), the grep -ic counts on BUILD-MAP, WORK-LEDGER and PROGRAMME-PLAN (0 each), the onboarding replay on 12 templates (10 phrases fall back to Consulting; 'event security' and 'loss prevention' match Events) and the WORK-LEDGER search counts (106 in_flight, 361 follow_ups, 171 owner_queue; 'alarm' 1 row, FU-L-067) reproduce exactly. 80 absolute-word sentences were extracted by script and read; more than 15 were checked against code (the no-upload-against-contact claim, no repeat field, no visitor record kind or emitter, no assignee on the contact task form, no field for test or fault in the Asset Registry form, Free-plan limits, and others). No truncated string. The 39 certified-precedent citations were resolved by occupation. Held-batch traps checked and clear: generator without operations write, hidden-module coverage, timed report email, booking staff requirement, calendar status, upload list 'including', owner-book scope, price-tied review email.",
+ "followupsVerdict": {
+  "result": "PASS",
+  "text": "followups.json has no new row (rows is empty) and one amendment of FU-ATLAS-PHONE-MESSAGE. The base draft exists: the L009 row in lean-L009/followups.json, the latest and only file of that batch. It is not a duplicate: across all 405 other followups files in lean-L* and drive/LEAN-L*-followups*.json (the other L302 files excluded), only L009 holds a row or amendment with that id, and 'after hours', 'out of hours' and 'non-business hours' find 0 entries. The amendment's three points (a contact as the recipient with a client site, a per-site handover marked delivered, taken-by without a crm write grant) are not in the L009 draft, whose message is for a member. The WORK-LEDGER holds 0 matching rows (638 rows: 106 in_flight, 361 follow_ups, 171 owner_queue; ten terms reproduce, 'alarm' finds only FU-L-067). Every referenced draft and amendment exists in the file named (FU-ATLAS-INCIDENT with L017, L059 and L087; SITE-DIARY with L087; ROUTINE-CHECKLIST with L042; EQUIPMENT-REGISTER with L017, L056 and L059; VISITOR-LOG with L010, L014 and L020, the L010 one under amendsL009Drafts; METER-READINGS with L056; SHIFT-ROTA with L087; RECORD-FILING; INDUSTRY-MATCH-SUBSTRING; PUBLIC-BODY-SCOPE with L105, L115 and L292). Stated counts (0 new rows, 1 amendment) reproduce. The code facts in the amendment (contact task fields title, due date, priority and reminder with no assignee; Staff crm read; crm-access views all by default; Call tasks deferred at v1-modules.ts:179-187) check."
+ }
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A350-r1",
+  "ledgerSequence": "A350",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L299-L305",
+  "timestampUtc": "2026-12-18T04:02:22Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L300",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "19-2041.03"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-2041.03",
+      "title": "Industrial Ecologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L300",
+      "authorBatch": "L300",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-2041.03-L300.json",
+        "sha256": "47dfe4995581451f33088a2b43552decd150fcf95c27a7db0bc6e23d27d1f2cd",
+        "bytes": 123066,
+        "driveFileId": "1UUvna_A03FukjMQbdIeA4a1AOQoFNNfk",
+        "receiptFile": "LEAN-19-2041.03-L300-receipt.json",
+        "receiptSha256": "6911a3e2ae67dda1ebc0bb86e9824c0cd8ac13a29889727bc84c0057a1fd3e9c",
+        "receiptDriveFileId": "1IlVIeyoD0YEwsfJMGetojwtMM2zfJb_N"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L300",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-2041.03-L300-reviewer-sonnet-L300.json",
+        "sha256": "02b6cca6b438151b5ee305bb7a1754023a7e1aa412f7f133a345ce51dac0699b",
+        "branchPath": "reviews/LEAN/REVIEW-19-2041.03-L300-reviewer-sonnet-L300.json",
+        "driveFileId": "19xHqBKl8-CfHlpsLMKDb3eCPnE9aob0J",
+        "receiptSha256": "20132b15753a79901818e3c47b4f4b045221f7ecc81d9656c8c2b4e112685181",
+        "receiptDriveFileId": "1cMglYK5fmNJZ6eZ8D_C9baP0sjG_KB5G",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-2041.03-L300.json). Tier C (relevance.csv:234, score 33.0, tier C, checked by this recorder; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:270, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Gaps (recomputed by script from productGaps): 38 rows: 0 covered, 2 partial (19978, 16883), 36 missing. Reviewed in full by reviewer-sonnet-L300 and passed with no hold (no HOLD, no later revision, so no holdReview or priorReview). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L300 and batch 'L300', matching the brief, recorded as found. Not a supersession: 19-2041.03 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 38,
+          "covered": 0,
+          "partial": 2,
+          "missing": 36,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "19978",
+              "16883"
+            ],
+            "missing": [
+              "19972",
+              "16888",
+              "19965",
+              "19968",
+              "19974",
+              "19982",
+              "19980",
+              "19970",
+              "16886",
+              "16894",
+              "19975",
+              "19963",
+              "19983",
+              "19964",
+              "16893",
+              "19971",
+              "16885",
+              "16891",
+              "19969",
+              "16895",
+              "16881",
+              "19966",
+              "19977",
+              "19973",
+              "16884",
+              "16882",
+              "19976",
+              "19979",
+              "16889",
+              "16890",
+              "19981",
+              "16896",
+              "16892",
+              "16879",
+              "19967",
+              "16880"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "Named by the author: derivedFrom: new dossier, batch L300, the batch's one occupation; the contact, note, quote, booking, calendar event, Gmail, expense, custom field, document generator, approval and team-preset fragments were taken in the words of the L294 and L264 dossiers written on the same pin and of the certified L248c2 hydrologists dossier (19-2043.00), and each cite was read again on this batch's own git archive of the pin 114b7eeaf0; precedent statuses and certifying ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, sib.py, q.py), and every certified row named in productGaps is generated from that read (build300.py's cert helper), not typed; the ratings, the private-practice frame, the term searches and the new follow-up are this batch's | notes.precedentMethod: Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv (LC-D63/LC-D64 corrections included, 524 payloads); each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py, 524 of 524 matched); row statuses read by script (sib.py, q.py). Related occupations certified later (A314 onward) are not in that map and none of them is cited.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "Minor in the PASS review: Do Not Contact is described as stopping 'the review-request email, not the tasks or the reminder'. True, but incomplete: the flag also stops the booking-completed email, confirmations and reminders (transactional-email.service.ts:506). Not a false statement, so no hold. Fix: Optionally write 'stops the review-request and booking-completed emails, confirmations and reminders, not the CRM tasks, the rebook reminder or the rebooking notification'.",
+          "Minor in the PASS review: Row 16894 (build and maintain databases) is rated missing while L244c1 row 22227 (maps and databases, 19-3051.00) is partial. The author's distinction (reference store of technical subjects, not a client record) is stated on the row and is defensible under the LC-D64 split rule; missing is the conservative direction. Fix: none required"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L300",
+        "file": "LEAN-L300-followups.json",
+        "sourceFile": "followups.json (batch folder L300, r1; the only follow-up file of the batch)",
+        "sha256": "267e5e27e79b2b2bbc5047ae44f462d73da8d9c249892163f4b442e5c5fc1a19",
+        "driveFileId": "1iXIt3fRCsceE7WX0-SdQCpaAF7soopUJ",
+        "receiptSha256": "c45ed285cd7d183c0ca512b5fc59c9118ece50f3ea6debaf6c86d956c0f86e7b",
+        "receiptDriveFileId": "1OiI-I2z7QkodKpQMIZpUZEbvnF8Z-7_E",
+        "review": {
+          "files": [
+            "REVIEW-19-2041.03-L300-reviewer-sonnet-L300.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L300",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "267e5e27e79b2b2bbc5047ae44f462d73da8d9c249892163f4b442e5c5fc1a19"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 new row and 0 amendment, counted by script. rowsNote: One new row, FU-ATLAS-CLIENT-FLOW-INVENTORY: no draft found by the searches above holds a client's processes and their material and energy flows as data; the nearest, L185 FU-ATLAS-SUSTAINABILITY-INDICATORS with its L217 amendment and the L174 amendment of L055 FU-ATLAS-METER-READINGS, hold the business's own indicators and a client's energy bills and logger data, and the new row reuses them rather than repeating them. The other gaps of the dossier are each an act with no record of its own (rating rule) or name an existing draft on their rows: L117 FU-ATLAS-ADVICE-OUTCOME with its L174 amendment; L183 FU-ATLAS-SITE-REMEDIATION-FILE with its L186 and L277 amendments; L128 FU-ATLAS-NATURE-SURVEY with its L167 amendment; L051 FU-ATLAS-BUSINESS-CORRESPONDENCE; L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment; L011 FU-ATLAS-RECORD-FILING with its L013 amendment; L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L167 amendment. Left undrafted with the reason on the row: 16894's reference database (a research tool outside KEYFLOW) and 19978's charts and slides (drawing outside KEYFLOW). The onboarding replay found no matching fault, so L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING is not amended.",
+          "NEW draft row FU-ATLAS-CLIENT-FLOW-INVENTORY: a client's process material and energy flow inventory kept for a study, as data (study per client, processes, flows with quantity and unit and source, totals per process and period, CSV and Excel export and import; P3, size M); amends nothing and reuses L185 FU-ATLAS-SUSTAINABILITY-INDICATORS with its L217 amendment and the L174 amendment of L055 FU-ATLAS-METER-READINGS.",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L300. followups.json is the only follow-up file and the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L300 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A348-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: payload author-L300, batch 'L300'; followups.json author-L300. Reviewer reviewer-sonnet-L300 (claude-sonnet-5-5); recorder recorder-L299-L305 (this session). No session is two of these.",
+    "Counts (from the file, by script): 19-2041.03: 38 rows: 0 covered, 2 partial (19978, 16883), 36 missing.",
+    "Follow-ups: NEW draft row FU-ATLAS-CLIENT-FLOW-INVENTORY. FU-ATLAS-CLIENT-FLOW-INVENTORY: a client's process material and energy flow inventory kept for a study, as data (study per client, processes, flows with quantity and unit and source, totals per process and period, CSV and Excel export and import; P3, size M); amends nothing and reuses L185 FU-ATLAS-SUSTAINABILITY-INDICATORS with its L217 amendment and the L174 amendment of L055 FU-ATLAS-METER-READINGS Nothing is filed on KEYFLOWOS main.",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the PASS review: Do Not Contact is described as stopping 'the review-request email, not the tasks or the reminder'. True, but incomplete: the flag also stops the booking-completed email, confirmations and reminders (transactional-email.service.ts:506). Not a false statement, so no hold. Fix: Optionally write 'stops the review-request and booking-completed emails, confirmations and reminders, not the CRM tasks, the rebook reminder or the rebooking notification'. | Minor in the PASS review: Row 16894 (build and maintain databases) is rated missing while L244c1 row 22227 (maps and databases, 19-3051.00) is partial. The author's distinction (reference store of technical subjects, not a client record) is stated on the row and is defensible under the LC-D64 split rule; missing is the conservative direction. Fix: none required",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, followups.json, review). All were uploaded to Drive Claude/ (followups.json as LEAN-L300-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L300/receipts/DRIVE-IDS.json.",
+    "Lean total: 562 before, 563 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 562,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A349-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 563
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

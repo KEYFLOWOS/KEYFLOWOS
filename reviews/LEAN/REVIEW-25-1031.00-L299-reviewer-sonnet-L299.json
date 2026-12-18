@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L299",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1031.00-L299.json",
+  "sha256": "1374924a3eb1bc193e037919584da5c223ce7728366ced1df6bf5092f5bab96b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ea0b0b104f53567397260ea453116fd2874b7188957cab166a6b4278396348cf"
+ },
+ "result": "PASS",
+ "checked": "Architecture Teachers, Postsecondary (25-1031.00), one dossier. Both sha256 matched before any check. lean_check printed LEAN_OK and lane_check printed LANE_OK on the payload. O*NET against the pinned CSVs by script: 22 tasks at task_statements.csv:5939-5960 (19 Core, 3 Supplemental) with exact text, type, IM value and both row cites; Core-then-Supplemental importance order and all 22 'above N' ranks reproduce; 198 task_ratings rows (51707-51904); 35 software rows (18962-18996), 17 element kinds, 14 Hot, 3 In Demand, and the CAD, graphics, CBT, email and word rows named in toolsNote; occupation_data.csv:303; no emerging_tasks row; relevance.csv:303 (tier C, 33.1) and the tierCAll entry at line 269 of the lane allocation. Product: all 55 cited paths (146 line ranges) resolve at 114b7eeaf0 (origin/main, unchanged) and I read the load-bearing ones: documents.controller.ts:21, profile page and documents-tab generate call, nav-config 219/223/279/339, document status select, approver and approval time recording (documents.service.ts:491-526), send-email to the asker or first member, text download, calendar create route and dialog payload, Mark done, bookings staff and availability routes, windows at bookings.service.ts:1241-1256 and the overlap check at 1366-1381, book/[slug]/page.tsx:966, booking-form.tsx:245, six BookingStatus values, notes and custom-field routes, nine custom-field types, 10,000-character note limit, 'Only their book' scope, Staff preset (settings, team, ai, connect none; bookings write; read elsewhere), plans.ts staff 1/5, invoices 5 a month and warehouses 1/3, the nine approval types and their filing modules, refund over 500 Tier 3 and discount over 20% Tier 2, Max daily spend and Authority Grants Max Amount labels, flow-router course. and training. hints, calendar_event.actions_suggested and the /^calendar\\./ bridge pattern, booking.completed emitter, v1-modules.ts deferred keys (procurement, suppliers, community/learn) and the 'legal' note that keeps document_instances reachable. Counts by script: term search over 3,316 .ts/.tsx/.prisma files (0, 0, 0, 0, 0, 0, 0, 1, 31 lines in 22 files, 2 in 1, 16 in 12, 6 in 6, 15 in 12 all reproduce exactly); three document-taxonomy greps return 0; 22 rows = 0 covered, 7 partial (5733, 5737, 5739, 5748, 5738, 5747, 5744), 15 missing. Rating rule: each partial tested (record, schedule, purchase or generator-drafted written text at operations write per LC-D64(2)); each missing is teaching, grading, advising, supervising, conferring, attending, directing, research, recruiting or consulting; statuses match the certified L267 (21 of 22) and L239c1 (22 of 22) rows by script, and no certified 25-1xxx precedent rates any of the 22 differently. I replayed the certified corpus (548 payloads, 9,190 rows) and re-ran all 22 sibling patterns: every 'N certified rows match / share status / differ / named / not comparable' count and every 'counted by script' figure in the rows reproduces; 78 sibling labels checked, each status and occupation matches its certified payload. Row 5749 follows L289 row 6333 (PASS review, sha 86ec5233 matches) and says so; the rating also rests on the certified L239c1 row 5840, so it does not rest on an uncertified file alone. roleAccess: the generator is used only by roles holding operations write and settings read; no Asset Registry use; approvals honest (author judgement flagged; product limits cited); ownedEvents empty with a truthful note. About 70 absolute-word sentences scanned (no, only, none, nothing, cannot, never, nor); the 25 that carry product claims were each checked against code. No named statute, board, licence, standard or 'regulated' data; ttNote and licensing UNVERIFIED with no body named; no clinical datum. followups.json: no new row and no amendment; WORK-LEDGER at origin/main (106 in_flight, 361 follow_ups, 171 owner_queue) searched with every pattern and every count reproduces (architect finds the 4 named rows, all others 0); the follow-up index search of all lean-L* and drive LEAN-L*-followups files reproduces 7, 2, 13, 3, 1, 1, 1; each referenced draft exists in the named file (L068 r2 parts 1-4, L239 amendment points 1-2, L002, L050 r2, L011 r2, L004, L049 point 4 with the L183 amendment, L033 with the L167 (b), L239 and L179 amendments).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 5749 and notes.precedentsUsed say the L289 row 6333 file is not yet in a certified ledger. That was true when the dossier was written (atlas 23da999), but CL-LEAN-20261218-A338-r1.json has since certified 25-1123.00 (L289, same sha 86ec5233). The statement is accurate for the dossier's own pin; the recorder may refresh it.",
+   "fix": "optional: the recorder may note A338 in the ledger entry; no payload change needed"
+  },
+  {
+   "severity": "note",
+   "text": "Row 5749 names atlas commit 61ff574 where notes.batchStatus names 23da999 for the same state. 61ff574 is an earlier real commit and the statement holds at both.",
+   "fix": "optional: use 23da999 in both places"
+  },
+  {
+   "severity": "note",
+   "text": "siblingCheck 'basis' strings are opening-words excerpts by design (the siblingMethod says so), so some end mid-parenthesis. The product rows and the rest of the dossier carry no truncated string.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 5733 and 5739 and 5744 say the generated document goes by email only to a member. True for the send-email route; the document can also be linked to or pulled from a Drive file (documents.controller.ts drive-link, pull-from-drive), which is not handing it to students in the app. The 'Not held' wording stays true. The invoice-line field list on rows 5746 and 5749 omits the optional product link that InvoiceItem carries (schema.prisma:3681-3682); the quote line says 'with an optional product'.",
+   "fix": "optional: add 'including' or the optional product to the invoice-line list"
+  },
+  {
+   "severity": "note",
+   "text": "The follow-up search label '401 files: 330 local, 71 in drive, at 03:27 UTC' is dated; local follow-up files from batches L298 and L300-L302 appeared after it. The new files hold nothing this dossier cites.",
+   "fix": "none"
+  }
+ ]
+}

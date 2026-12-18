@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L301",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-4011.00-L301.json",
+  "sha256": "66649633b40129b7f4af4983d179d156edb6358c0c17f7737e2778c555c1b3f3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1e42e048cc5bef6fe8957c796aa5e2d22ca1ea6841dbd0ff4051324b600b4f1c"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 7638 (locate new materials and direct their acquisition and display) is rated partial on the strength of a Purchase Order approval request and a bill. The task is locating and directing, and the dossier's own text says searching and display are missing. The certified L169r2 row 18641 (plan and organize the acquisition, storage and exhibition of collections; 25-4012.00) is missing, and it is the nearest precedent; rows 1648 (negotiate and authorize a purchase) and 9285 (acquire specimens) are about the purchase itself, which is not this task. Under the rating rule and LC-D64 (directing is missing; partial only where a v1 page keeps the record the task produces), a purchase record around the directing does not make it partial. The 7-of-13 partial count rests on it.",
+   "fix": "Rate 7638 missing, citing 18641, and keep the purchase request and bill as context ('Around it'). Recount to 6 partial (7631, 7635, 7630, 7637, 7639, 7641) and 7 missing, and update every stated count and list: scopeStatement ('0 rows are covered, 7 partial and 6 missing'), productGapsNote (counts, partial list, and the reverse-check sentence that names 7638 as a record duty), and notes. In followups.json, the amendment's point (5) and its task list may keep 7638 as a reference, but the dossier row must say the follow-up is context, not a partial."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7639 (research and record origins and historical significance) is partial only on the recording half, with the typed description as the record. It is consistent with the certified L240r2 row 21541 and 15-1254 rows, but is the weakest of the remaining partials, since 7635 already holds the description. Accepted, not held.",
+   "fix": "Optional: say plainly that the partial is the description text and nothing about the research."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7641 (coordinate outreach programmes) is partial on scheduling; it follows L042 row 20137 and L169r2 row 1653, while L169r2 row 18642 (design, organize or conduct tours and workshops) is missing. The row says so. Accepted.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The Do Not Contact sentence in journeyNote names the review-request email only; the flag also stops the booking-completed email, confirmations and reminders. It is not wrong, since the CRM tasks and the rebook reminder are correctly named as not stopped.",
+   "fix": "Optionally add 'among them the booking-completed email, confirmations and reminders'."
+  },
+  {
+   "severity": "info",
+   "text": "Checked and accepted: O*NET facts (13 Core tasks task_statements.csv:7265-7277, IM values and task_ratings rows 63648-63756, ranks, 117 rating rows 63641-63757, 30 software rows 20378-20407, 13 Hot Technology Y, 4 In Demand Y, the 15 element counts, emerging_tasks.csv:149, occupation_data.csv:356) all reproduce by script; lean_check printed LEAN_OK and lane_check printed LANE_OK. Every path:line cite (about 140 on 114b7eeaf0, including shorthand ones) opened and read: all exist and match the claim (product schema, plans.ts 25/100/unlimited products and 1/3/unlimited warehouses, upload allow-list and 10 MB cap, Gmail DTO with to, subject, htmlBody and no attachment, calendar dialog fields, document approval recording approvedBy and approvedAt, nine approval types and their filing levels, refund Tier 3 above 500, booking clash by serviceId when no staff, booking-form staff requirement, public page staffId || undefined, Mark done, review-solicitation 38-44, DoNotContact line 506, custom field types nine). The ten term searches reproduce exactly (0 each, 2 for digiti[sz]). WORK-LEDGER counts (106, 361, 171) and the term hits (provenance 1; archiv 6 rows) reproduce on origin/main 114b7eeaf0. No clinical datum, no named law, licence or regulated claim; roleAccess is honest (document generator held by the owner with operations write, assistant does not use it); ownedEvents 'booking.' has real emitters and the calendar_event note is right; money-limit text matches the known facts.",
+   "fix": "None."
+  }
+ ],
+ "checked": "Archivists 25-4011.00 L301 only: every O*NET row and count against the pinned CSVs by script; lean_check and lane_check; all path:line cites read with git show 114b7eeaf0:<path>; term-search counts reproduced with git grep and filtered as the scope statement states; absolute-word sentences (about 40 hits across scopeStatement, productGaps, roleAccessNote, ttNote, licensing, notes; 15+ checked against code); all 13 ratings against the rating rule, LC-D64 and the certified 25-40 minor-group payloads in current4 (L169c2, L153c2, L145c2) and the named precedents; productGaps counts recounted (7 partial, 6 missing as written); hidden-module status of inventory, warehouses, documents, approvals, events and operations in v1-modules.ts; roleAccess, approvals, ownedEvents and licensing. Follow-up verdicts are in followupsVerdict.",
+ "followupsVerdict": "followups.json PASS: no new rows; one amendment of FU-ATLAS-COLLECTION-REGISTER whose base draft exists in lean-L169/followups-r2.json (the latest file of L169, the only one containing it); the five points (archival hierarchy, access conditions and finding aid, request log, digital copy with unit, papers held for a client) are not held by any draft in lean-L*/ or drive L172-L242 (the other amendments of that draft, in L172, L176, L201, L240, L262, do not cover them), and WORK-LEDGER has no hit on finding aid, fonds, reading room, digitis/z, microfilm, accession or collection register. Counts reproduce: 106/361/171 ledger rows, provenance 1 and archiv 17 over 963 index objects across all lean-L* followups (excluding L301) and drive L172-L242. If 7638 is re-rated missing, its mention in the amendment header stays valid as context."
+}

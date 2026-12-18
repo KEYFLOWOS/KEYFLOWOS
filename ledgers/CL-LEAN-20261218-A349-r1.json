@@ -1,0 +1,168 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A349-r1",
+  "ledgerSequence": "A349",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L299-L305",
+  "timestampUtc": "2026-12-18T04:02:22Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L299",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-1031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1031.00",
+      "title": "Architecture Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L299",
+      "authorBatch": "L299",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1031.00-L299.json",
+        "sha256": "1374924a3eb1bc193e037919584da5c223ce7728366ced1df6bf5092f5bab96b",
+        "bytes": 378249,
+        "driveFileId": "1YlIekdaw1JnVxAMTw0Ecp6hljpChpOy_",
+        "receiptFile": "LEAN-25-1031.00-L299-receipt.json",
+        "receiptSha256": "57e73d76b8a007884a0b03383289b315503a3e760cbfea241ab0393241566885",
+        "receiptDriveFileId": "1x5ceX8dElquzkQiNfOlv6l4Co2TfMjgg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L299",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1031.00-L299-reviewer-sonnet-L299.json",
+        "sha256": "4ca29dab4f8b812d0cc1be6d600641c4a5699270a299152f6c9554c91fc033f3",
+        "branchPath": "reviews/LEAN/REVIEW-25-1031.00-L299-reviewer-sonnet-L299.json",
+        "driveFileId": "15pR4Q1eOMKkVG_Qw6HWMPUcX78zwNOz4",
+        "receiptSha256": "48a6087384a16e4a5ccf41ce9a94109283fefd7922fd770c6a258b20fecaf604",
+        "receiptDriveFileId": "11NvYH74ODppulqcVvou2Y6AiDW0SGCSS",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-1031.00-L299.json). Tier C (relevance.csv:303, score 33.1, tier C, checked by this recorder; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:269, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Gaps (recomputed by script from productGaps): 22 rows: 0 covered, 7 partial (5733, 5737, 5739, 5748, 5738, 5747, 5744), 15 missing. Reviewed in full by reviewer-sonnet-L299 and passed with no hold (no HOLD, no later revision, so no holdReview or priorReview). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. The payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L299 and batch 'L299', matching the brief, recorded as found. Not a supersession: 25-1031.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json). The reviewer notes that row 5749 and notes.precedentsUsed say the L289 row 6333 file is not yet in a certified ledger: true at the dossier's own pin and atlas commit, and CL-LEAN-20261218-A338-r1.json has since certified 25-1123.00 (L289, same sha256 86ec5233); this recorder notes it here and leaves the payload as reviewed.",
+        "counts": {
+          "rows": 22,
+          "covered": 0,
+          "partial": 7,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "5733",
+              "5737",
+              "5739",
+              "5748",
+              "5738",
+              "5747",
+              "5744"
+            ],
+            "missing": [
+              "5735",
+              "5732",
+              "5731",
+              "5734",
+              "5736",
+              "5742",
+              "5740",
+              "5741",
+              "5743",
+              "5746",
+              "5745",
+              "5751",
+              "5750",
+              "5749",
+              "5752"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "Named by the author: derivedFrom: new dossier, batch L299, the batch's one occupation; 21 of its 22 rows follow the certified L267 dossier (mathematical science teachers, postsecondary, 25-1022.00, certified by CL-LEAN-20261218-A317-r1.json and written on this batch's pin 114b7eeaf0), the closest certified occupation, whose tasks match 21 of this occupation's 22 word for word or nearly so (mapped by Task ID in mapping.py in the batch's scratch folder; 16 of the 21 statements identical after case and commas are set aside, checked by script), read from the payload the atlas ledgers certify (/home/user/work/lean-L267/LEAN-25-1022.00-L267.json, matched by its sha256 f5196566cb1c1fcc5e181bf843793a08586eaa9a6332ae3528db3f3927eb3bf6); L267's rows in turn follow the certified L239c1 dossier (25-1043.00), whose tasks match all 22 of this occupation's (19 identical after case and commas are set aside, checked by script); the one task L267 lacks, 5749 (consulting services to government or industry), follows the L289 row 6333 (English language and literature teachers, postsecondary, 25-1123.00; /home/user/work/lean-L289/LEAN-25-1123.00-L289.json, sha256 86ec5233b60241219fa3dffb5d85cff2fabd499d0b6e332c41411427f7bf0026, reviewed PASS in lean-L289/review and not yet named by a ledger in atlas state at commit 23da999) and the certified L239c1 row 5840; the architecture-specific wording (design studios, design briefs, drawings, models and CAD files, laboratory equipment) is this batch's, as are the term searches, the sibling search on the current certified set and every reason given for a sibling the earlier batches did not meet | notes.precedentsUsed: L267 (25-1022.00, mathematical science teachers, postsecondary; CL-LEAN-20261218-A317-r1.json) for 21 of the 22 rows, and through it L239c1 (25-1043.00, forestry and conservation science teachers, postsecondary; CL-LEAN-20261217-A294-r1.json) for all 22; L289 (25-1123.00, English language and literature teachers, postsecondary; reviewed PASS, lean-L289/review/REVIEW-25-1123.00-L289-reviewer-sonnet-L289.json, not yet in a certified ledger) for row 5749; L252 (25-9031.00, instructional coordinators) for rows 5739, 5733 and 5748; L220c1 (25-9042.00, teaching assistants) for rows 5731, 5732, 5733, 5737, 5747 and 5744; L237c2 (25-3041.00, tutors) for rows 5732, 5733 and 5737; L068c4 (11-9033.00) and L073c5 (11-9032.00) for rows 5742, 5746 and 5750; L189c1 (13-1151.00) for rows 5733 and 5746; each status read from the certified payload by script. | notes.siblingMethod: every certified payload named by the CL-LEAN and AG-LEAN ledgers in state/ATLAS-STATE.json ledgersReplayed (atlas commit 23da999), read in that order with a payload a later ledger names for the same occupation replacing the earlier one, each payload found by its sha256 in /home/user/work/current4 (the 524 Claude payloads of /home/user/work/current_payloads4.tsv, all matching), the lean-L* batch folders, /home/user/work/corr/C0* or, for the two AG-LEAN payloads, /home/user/work/payloads (certmap.py in the batch's scratch folder): 548 current payloads, all found and read, 9,190 productGaps rows (corpus.py). Each productGaps row was read with its O*NET statement and status, by script (sibgen.py; the pattern per row in pats.json, given in each siblingCheck entry, 21 taken from the certified L267 dossier's siblingCheck for the matching task and one, 5749, from the L289 dossier's), and every row whose statement matches the row's pattern, or that carries the row's own Task ID, and whose status differs from this row's was kept. Rows of this occupation are left out (none is certified). The rows kept are named as comparable siblings with batch, row, occupation, status and ledger, sorted with the 25, 11-903 and 13-1151 families first, each with the opening words of its certified text as 'basis', the date of the first ledger that certified the occupation as 'firstCertified', and a reason; rows the pattern matched on an unrelated sense of a word are listed as not comparable, each with its reason. A reason names the kind of act the sibling's task names and what its certified text rates it on, and states why this row differs. A label reads '<batch> row <O*NET Task ID> (<occupation>, <status>, <ledger>[, superseding <ledger>])'; the batch is the label in the certified payload's file name.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+        "minorFindings": [
+          "Note in the PASS review: Row 5749 and notes.precedentsUsed say the L289 row 6333 file is not yet in a certified ledger. That was true when the dossier was written (atlas 23da999), but CL-LEAN-20261218-A338-r1.json has since certified 25-1123.00 (L289, same sha 86ec5233). The statement is accurate for the dossier's own pin; the recorder may refresh it. Fix: optional: the recorder may note A338 in the ledger entry; no payload change needed",
+          "Note in the PASS review: Row 5749 names atlas commit 61ff574 where notes.batchStatus names 23da999 for the same state. 61ff574 is an earlier real commit and the statement holds at both. Fix: optional: use 23da999 in both places",
+          "Note in the PASS review: Row 5733 and 5739 and 5744 say the generated document goes by email only to a member. True for the send-email route; the document can also be linked to or pulled from a Drive file (documents.controller.ts drive-link, pull-from-drive), which is not handing it to students in the app. The 'Not held' wording stays true. The invoice-line field list on rows 5746 and 5749 omits the optional product link that InvoiceItem carries (schema.prisma:3681-3682); the quote line says 'with an optional product'. Fix: optional: add 'including' or the optional product to the invoice-line list"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L299",
+        "file": "LEAN-L299-followups.json",
+        "sourceFile": "followups.json (batch folder L299, r1; the only follow-up file of the batch)",
+        "sha256": "ea0b0b104f53567397260ea453116fd2874b7188957cab166a6b4278396348cf",
+        "driveFileId": "1X8YTiHD12i8rK2lGd2yTRCItoSUU8MRe",
+        "receiptSha256": "376fb6bead8960031c4e71d99f7eb48b82da36e20b3578ba13c08be5ccce609b",
+        "receiptDriveFileId": "1pfRzghl27wsFSmTvqZ4_r8gzXWLD2RF7",
+        "review": {
+          "files": [
+            "REVIEW-25-1031.00-L299-reviewer-sonnet-L299.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L299",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "ea0b0b104f53567397260ea453116fd2874b7188957cab166a6b4278396348cf"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row and NO amendment: rows [] and amendsDrafts []. Its rowsNote: No new row. Every gap of the dossier is held by an existing draft named on its row, or is a teaching, judging, conferring, attending, directing or consulting act with no record of its own (rating rule). The one architecture-specific need met in this batch, students' drawings, model photographs and CAD files kept against the student, is a file filed against a contact, which L011 FU-ATLAS-RECORD-FILING (lean-L011/followups-r2.json) already holds; the course needs (a course offering's syllabus, examinations with due dates, assessment components with weights, a reading list per course) are points (1) and (2) of the L239 amendment of L068 FU-ATLAS-STUDENT-RECORD (drive/LEAN-L239-followups.json).",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L299. followups.json is the only follow-up file and the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L299 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A348-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+    "Authors, as each file declares, recorded as found: payload author-L299, batch 'L299'; followups.json author-L299. Reviewer reviewer-sonnet-L299 (claude-sonnet-5-5); recorder recorder-L299-L305 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-1031.00: 22 rows: 0 covered, 7 partial (5733, 5737, 5739, 5748, 5738, 5747, 5744), 15 missing.",
+    "Follow-ups: NO new row and NO amendment. Nothing is filed on KEYFLOWOS main.",
+    "Reviewer backlog (left in the review files; nothing edited): Note in the PASS review: Row 5749 and notes.precedentsUsed say the L289 row 6333 file is not yet in a certified ledger. That was true when the dossier was written (atlas 23da999), but CL-LEAN-20261218-A338-r1.json has since certified 25-1123.00 (L289, same sha 86ec5233). The statement is accurate for the dossier's own pin; the recorder may refresh it. Fix: optional: the recorder may note A338 in the ledger entry; no payload change needed | Note in the PASS review: Row 5749 names atlas commit 61ff574 where notes.batchStatus names 23da999 for the same state. 61ff574 is an earlier real commit and the statement holds at both. Fix: optional: use 23da999 in both places | Note in the PASS review: Row 5733 and 5739 and 5744 say the generated document goes by email only to a member. True for the send-email route; the document can also be linked to or pulled from a Drive file (documents.controller.ts drive-link, pull-from-drive), which is not handing it to students in the app. The 'Not held' wording stays true. The invoice-line field list on rows 5746 and 5749 omits the optional product link that InvoiceItem carries (schema.prisma:3681-3682); the quote line says 'with an optional product'. Fix: optional: add 'including' or the optional product to the invoice-line list | Recorder note: The reviewer notes that row 5749 and notes.precedentsUsed say the L289 row 6333 file is not yet in a certified ledger: true at the dossier's own pin and atlas commit, and CL-LEAN-20261218-A338-r1.json has since certified 25-1123.00 (L289, same sha256 86ec5233); this recorder notes it here and leaves the payload as reviewed.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, followups.json, review). All were uploaded to Drive Claude/ (followups.json as LEAN-L299-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L299/receipts/DRIVE-IDS.json.",
+    "Lean total: 561 before, 562 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 561,
+      "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 562
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
