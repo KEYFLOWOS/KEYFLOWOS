@@ -2,21 +2,30 @@
 # KEYFLOWOS — production stack (single VPS).
 #
 # Usage:
-#   cp .env.production.example .env.production   # fill it in
+#   cp infrastructure/production.env.template .env.production   # fill it in
 #   docker compose --env-file .env.production -f docker-compose.production.yml up -d --build
 #
 # Layout:
-#   caddy  — edge proxy + automatic HTTPS for web, api, livekit
-#   web    — Next.js production server (internal :5000)
-#   api    — NestJS compiled server (internal :3001)
-#   voice-agent — KEY LiveKit voice worker
-#   db / redis / minio / docling / livekit(optional) / chatwoot(optional)
+#   caddy          — edge proxy + automatic HTTPS for web, api, livekit
+#   web            — Next.js production server (internal :5000, least-privilege env)
+#   api            — NestJS compiled server (internal :3001)
+#   voice-agent    — KEY LiveKit voice worker (internal /healthz :8081, least-privilege env)
+#   compute-engine — FastAPI OR-Tools / SimPy deterministic sidecar (internal :8090)
+#   db / redis / minio / docling / livekit / chatwoot(optional)
 ###############################################################################
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
 
 services:
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 256m
     depends_on:
       - web
       - api
@@ -31,6 +40,8 @@ services:
       DOMAIN: ${DOMAIN}
       API_DOMAIN: ${API_DOMAIN}
       LIVEKIT_DOMAIN: ${LIVEKIT_DOMAIN:-}
+    networks:
+      - edge
 
   web:
     build:
@@ -48,16 +59,23 @@ services:
       - 1.1.1.1
       - 8.8.8.8
     restart: unless-stopped
-    env_file: .env.production
+    logging: *default-logging
+    mem_limit: 1g
+    # Least-privilege: do NOT mount wholesale .env.production into the web
+    # frontend container (no DB passwords, JWT signing secrets, BYOK keys, or
+    # service-role credentials reach Next.js).
     environment:
       NODE_ENV: production
       PORT: "5000"
+      APP_URL: ${APP_URL}
+      KEYFLOW_API_INTERNAL_URL: http://api:3001
       NEXT_PUBLIC_API_BASE_URL: ${PUBLIC_API_URL}
       NEXT_PUBLIC_APP_URL: ${APP_URL}
       NEXT_PUBLIC_SITE_URL: ${APP_URL}
       NEXT_PUBLIC_LIVEKIT_URL: ${PUBLIC_LIVEKIT_WS_URL}
       NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
     # Node's global fetch — the images ship no curl/wget. Catches a HUNG
     # process, which `restart: unless-stopped` alone cannot (it only sees
     # exits).
@@ -69,6 +87,9 @@ services:
       start_period: 40s
     depends_on:
       - api
+    networks:
+      - edge
+      - app
 
   api:
     build:
@@ -88,6 +109,8 @@ services:
       - 1.1.1.1
       - 8.8.8.8
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 2g
     env_file: .env.production
     environment:
       NODE_ENV: production
@@ -98,6 +121,7 @@ services:
       PUBLIC_API_URL: ${PUBLIC_API_URL}
       DOCLING_URL: http://docling:5001
       COMPUTE_ENGINE_URL: http://compute-engine:8090
+      COMPUTE_ENGINE_SECRET: ${COMPUTE_ENGINE_SECRET:-}
       LIVEKIT_URL: http://livekit:7880
       LIVEKIT_WS_URL: ${PUBLIC_LIVEKIT_WS_URL}
       CHATWOOT_URL: http://chatwoot:3000
@@ -117,6 +141,10 @@ services:
         condition: service_started
       compute-engine:
         condition: service_started
+    networks:
+      - edge
+      - app
+      - data
 
   voice-agent:
     build:
@@ -134,24 +162,43 @@ services:
       - 1.1.1.1
       - 8.8.8.8
     restart: unless-stopped
-    env_file: .env.production
+    logging: *default-logging
+    mem_limit: 512m
+    # Least-privilege: explicit allowlisted env vars only (no ADMIN_JWT_SECRET,
+    # BYOK_ENCRYPTION_SECRET, SUPABASE_SERVICE_ROLE_KEY, or payment keys).
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://keyflow:${POSTGRES_PASSWORD}@db:5432/keyflow?schema=public
       LIVEKIT_URL: ${PUBLIC_LIVEKIT_WS_URL}
       LIVEKIT_WS_URL: ${PUBLIC_LIVEKIT_WS_URL}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+      AI_INTEGRATIONS_OPENAI_API_KEY: ${AI_INTEGRATIONS_OPENAI_API_KEY}
       OPENAI_API_KEY: ${AI_INTEGRATIONS_OPENAI_API_KEY}
-    # No healthcheck: the worker exposes no HTTP surface, so a hung (not
-    # crashed) worker is undetectable from here. Crashes already restart via
-    # tini + `restart: unless-stopped`. Hang detection needs a health port in
-    # apps/voice-agent first — do not fake one with a bare `node -e` that
-    # would prove only that node can start.
+      KEY_VOICE_REALTIME_MODEL: ${KEY_VOICE_REALTIME_MODEL:-gpt-realtime}
+      KEY_VOICE_NAME: ${KEY_VOICE_NAME:-alloy}
+      VOICE_AGENT_HEALTH_PORT: "8081"
+      VOICE_MAX_CALL_DURATION_MS: ${VOICE_MAX_CALL_DURATION_MS:-1800000}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     depends_on:
-      - livekit
+      db:
+        condition: service_healthy
+      livekit:
+        condition: service_started
+    networks:
+      - app
+      - data
 
   db:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 2g
     environment:
       POSTGRES_USER: keyflow
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -163,10 +210,14 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    networks:
+      - data
 
   redis:
     image: redis:7-alpine
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 512m
     volumes:
       - prod_redis:/data
     healthcheck:
@@ -174,12 +225,16 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
+    networks:
+      - data
 
   minio:
     # Note: public minio/minio registry tags currently return HTTP 401; in
     # production prefer managed S3 (R2/AWS S3) or a privately mirrored tag.
     image: minio/minio:latest
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 512m
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -191,10 +246,14 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - data
 
   docling:
     image: quay.io/docling-project/docling-serve:v1.43.0
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 2g
     environment:
       DOCLING_SERVE_ENABLE_UI: "false"
       DOCLING_SERVE_MAX_SYNC_WAIT: "120"
@@ -204,21 +263,32 @@ services:
       timeout: 5s
       retries: 20
       start_period: 60s
+    networks:
+      - app
 
   compute-engine:
     build:
       context: ./apps/compute-engine
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 1g
+    environment:
+      NODE_ENV: production
+      COMPUTE_ENGINE_SECRET: ${COMPUTE_ENGINE_SECRET:-}
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 20s
+    networks:
+      - app
 
   livekit:
     image: livekit/livekit-server:v1.9.12
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 512m
     command: --config /etc/livekit.yaml
     environment:
       # The keys live HERE, not in the mounted yaml. Compose interpolates its own
@@ -241,10 +311,16 @@ services:
       timeout: 5s
       retries: 12
       start_period: 20s
+    networks:
+      - edge
+      - app
+      - data
 
   chatwoot: &chatwoot
     image: chatwoot/chatwoot:v4.21.0
     restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 1g
     profiles: ["chatwoot"]
     command: sh -c "rm -f /app/tmp/pids/server.pid && bundle exec rails s -p 3000 -b 0.0.0.0"
     environment:
@@ -269,6 +345,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    networks:
+      - app
+      - data
 
   chatwoot-worker:
     <<: *chatwoot
@@ -276,6 +355,14 @@ services:
     depends_on:
       chatwoot:
         condition: service_started
+
+networks:
+  edge:
+    driver: bridge
+  app:
+    driver: bridge
+  data:
+    driver: bridge
 
 volumes:
   prod_db:
