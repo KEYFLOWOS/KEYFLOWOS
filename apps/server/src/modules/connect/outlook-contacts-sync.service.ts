@@ -277,7 +277,19 @@ export class OutlookContactsSyncService {
     let nextDeltaLink: string | undefined;
 
     do {
-      const res = await fetch(nextUrl, { headers: { Authorization: `Bearer ${token}` } });
+      let parsedNext: URL;
+      try {
+        parsedNext = new URL(nextUrl);
+      } catch {
+        throw new Error('Invalid Microsoft Graph pagination URL');
+      }
+      if (parsedNext.origin !== 'https://graph.microsoft.com') {
+        throw new Error('Refusing Microsoft Graph sync request to untrusted origin');
+      }
+      const res = await fetch(parsedNext.toString(), {
+        redirect: 'error',
+        headers: { Authorization: `Bearer ${token}` },
+      });
       // W11-PROVIDER-OUTAGE-CONNECT (R-5 part 3; D-73): Graph not answering
       // (5xx, 408, 429) is 503 provider_unavailable (outlook_contacts); every
       // other 4xx keeps its 400 (Graph has no Google reason to read).
