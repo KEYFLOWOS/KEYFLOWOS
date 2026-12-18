@@ -1,0 +1,179 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A338-r1",
+ "ledgerSequence": "A338",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L287-L294",
+ "timestampUtc": "2026-12-18T03:32:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L289",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "25-1123.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "25-1123.00",
+   "title": "English Language and Literature Teachers, Postsecondary",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L289",
+   "authorBatch": "L289",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-25-1123.00-L289.json",
+    "sha256": "86ec5233b60241219fa3dffb5d85cff2fabd499d0b6e332c41411427f7bf0026",
+    "bytes": 680800,
+    "driveFileId": "1mnUD7CYPZxz9vnR9j8dbhAsQyPtOev9M",
+    "receiptFile": "LEAN-25-1123.00-L289-receipt.json",
+    "receiptSha256": "9cecef60b20f644841aa16bf444175999a58a62e2e5e4292fca512fc2bae1e14",
+    "receiptDriveFileId": "14cvXUIxSJC1NqY9iPpM-SNtVr9MpPueq"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L289",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-25-1123.00-L289-reviewer-sonnet-L289.json",
+    "sha256": "0ebcf38106bd3844049681e054009b99e853cfb77a2f27f658cab59309a07f8f",
+    "branchPath": "reviews/LEAN/REVIEW-25-1123.00-L289-reviewer-sonnet-L289.json",
+    "driveFileId": "1gVTT8ndgDhXkvaaLl9mKlatQEiP_rgJJ",
+    "receiptSha256": "ac7d0955ff4ef3af460c09609e8368efe374711531fe1cacac8f430585f4ae0d",
+    "receiptDriveFileId": "1c8eb6qWbwGSYY_HfBAY13BVBblzsTCYj",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.6, research/RP-DOSSIER-PURPOSE/relevance.csv:329 (row of 25-1123.00: score 33.6, tier C, firm prior 10, customer 15.6, product 8, module family team_scheduling); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:259, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 33 (task_statements.csv:6556-6588), counted from the CSV by script: 23 Core and 10 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 33 rows: 0 covered, 10 partial, 23 missing. Reviewed in full by reviewer-sonnet-L289 and passed with two minors and no blocking finding (33 tasks, 23 Core and 10 Supplemental, IM values, ranks and the one tie, 297 rating rows, 29 software rows, the document-generator, Gmail and taxonomy cites read at 114b7eeaf0, the 0/10/23 recount reproduced). The ten partial rows name a record, schedule, written text, letter, hire or purchase kept as the duty that a reachable page does in part: 6314 (attendance records and grades), 6317 (scheduled office hours), 21128 (scheduling courses, assigning lecturers, LC-D64 (1)), 6319 (obtaining textbooks), 20096 (recruiting half only; training and supervising missing within the row, LC-D64 (1)), 21129 (letters of recommendation sent from the business's Gmail, as the certified L179c2 row 5631), and, as written text the document generator drafts in a role holding operations write (LC-D64 (2)), 6312 (syllabi, assignments, handouts), 6316 (examination-paper half), 6332 (grant proposals) and 6326 (bibliographies); the 23 missing rows are lecturing, teaching, helping, grading, supervising, evaluating, planning, advising, research, creative writing, manuscript review, consulting, conferring, committee and event acts. Rated for a lecturer at a small private, fee-charging postsecondary college or training institute in Trinidad and Tobago that runs on KEYFLOW, and for the head of department who schedules courses and takes on lecturers, by author judgement (scopeStatement; UNVERIFIED); the L068 audience question is named as unruled and not relied on; no education, accreditation or licensing law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L289 and batch 'L289', matching the brief. Not a supersession: 25-1123.00 was never lean-certified before.",
+    "counts": {
+     "rows": 33,
+     "covered": 0,
+     "partial": 10,
+     "missing": 23,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "6312",
+       "6314",
+       "6316",
+       "6317",
+       "21128",
+       "21129",
+       "6319",
+       "6326",
+       "20096",
+       "6332"
+      ],
+      "missing": [
+       "21127",
+       "6311",
+       "6310",
+       "6315",
+       "6313",
+       "20093",
+       "6318",
+       "6321",
+       "6320",
+       "20098",
+       "6322",
+       "6323",
+       "6324",
+       "6325",
+       "20094",
+       "6327",
+       "6329",
+       "6328",
+       "20097",
+       "20095",
+       "6331",
+       "21130",
+       "6333"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L289, the batch's one occupation; 23 of its 33 rows follow the certified L267 dossier (mathematical science teachers, postsecondary, 25-1022.00, certified by CL-LEAN-20261218-A317-r1.json and written on this batch's pin 114b7eeaf0), the closest certified occupation, whose 23 tasks match 23 of this occupation's word for word or nearly so (mapped by Task ID in rows.py in the batch's scratch folder), read by script from the payload the atlas ledgers certify (/home/user/work/lean-L267/LEAN-25-1022.00-L267.json, matched by its sha256 f5196566cb1c1fcc5e181bf843793a08586eaa9a6332ae3528db3f3927eb3bf6); L267's rows in turn follow the certified L239c1 dossier (25-1043.00); each product fragment was resolved again on this batch's own archive of the pin, and the sibling patterns were reused where the tasks match; the ten tasks L267 lacks (21127 writing or communication classes, 20093 extra help outside class, 20098 online classes, 21129 letters of recommendation, 20094 cultural and literary activities, 20096 recruiting, training and supervising department personnel, 6328 writing centres, 20095 original literary pieces, 21130 manuscript review, 6333 consulting) were rated against the certified L239c1, L242c1, L221r2, L132c1, L179c2, L220c1, L237c2, L057c2, L070c3 and L035c2 rows and LC-D64(1), with patterns written for this batch or taken from L239c1; the ratings, the term searches and every sibling reason are this batch's | notes.precedentsUsed: L267 (25-1022.00, mathematical science teachers, postsecondary; CL-LEAN-20261218-A317-r1.json) for 23 of the 33 rows, and through it L239c1 (25-1043.00, forestry and conservation science teachers, postsecondary; CL-LEAN-20261217-A294-r1.json), also used directly for rows 21130 and 6333; L252 (25-9031.00, instructional coordinators) for rows 6316, 6312, 6332, 20097 and 20098; L220c1 (25-9042.00, teaching assistants) for rows 6311, 6313, 6312, 6314, 6319, 6326, 21127, 20093 and 6328; L237c2 (25-3041.00, tutors) for rows 6313, 6312, 6314, 20093 and 6328; L068c4 (11-9033.00) and L073c5 (11-9032.00) for rows 21128, 6320, 6325 and 6329; L189c1 (13-1151.00) for rows 6312, 21128 and 6325; L242c1 (27-3043.05) for rows 21127, 20094 and 20095; L221r2 (27-3043.00) and L127c1 (43-9081.00) for row 20095; L132c1 (27-3041.00) for rows 20095 and 21130; L179c2 (21-1012.00) for rows 21129 and 6320; L057c2 (11-3021.00), L070c3 (11-9013.00), L035c2 (35-9031.00), L178c3 (11-9031.00), L215c2 (11-3061.00) and L251r2 (47-2211.00) for row 20096; each status read from the certified payload by script. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 21127<-L242c1 row 11059; 6311<-L220c1 row 22464; 6312<-L239c1 row 5829; 6310<-L058c3 row 16156; 6314<-L239c1 row 5834; 6315<-L128c2 row 20866; 6313<-L239c1 row 5824; 20093<-L220c1 row 22481; 6318<-L239c1 row 5823; 6316<-L239c1 row 5830; 6317<-L239c1 row 5836; 6321<-L239c1 row 5822; 6320<-L239c1 row 5831; 20098<-L252 row 22442; 21128<-L068c4 row 5245; 6322<-L239c1 row 5835; 21129<-L179c2 row 5631; 6319<-L239c1 row 5837; 6323<-L239c1 row 5839; 6324<-L239c1 row 5844; 6325<-L239c1 row 5838; 6326<-L239c1 row 5842; 20094<-L242c1 row 11056; 6327<-L239c1 row 5827; 6329<-L239c1 row 5841; 20096<-L057c2 row 977; 6328<-L220c1 row 22481; 20097<-L252 row 6871; 20095<-L132c1 row 24025; 6331<-L239c1 row 5843; 6332<-L239c1 row 5826; 21130<-L239c1 row 20066; 6333<-L239c1 row 5840",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: Row 20096 (recruit, train and supervise department personnel) is partial on the hire only. LC-D64(1) rates training and supervising missing, but the row says so, and the hire is a kept record (member invite at team write, or a StaffMember). The certified corpus is mixed for hire-plus-train rows (22 partial, 9 missing in my set); the closest same-wording certified rows, L068c4 row 5235 and L073c5 row 5224, are partial, and the row names the mix. Accepted.",
+     "Minor in the r1 PASS review: Count labels: the follow-up search says 389 files (318 local, 71 drive); that matches the set through L285. Newer batch folders now exist (326 local, 397 total) and give identical hits for every pattern. Not a hold."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L289",
+    "file": "LEAN-L289-followups.json",
+    "sourceFile": "followups.json (batch folder L289, r1; the only follow-up file of the batch)",
+    "sha256": "d97f4956e4dc67b5bd413e3db66d9d6c98f88a00270793b5c327c580237cdf13",
+    "driveFileId": "1x_qxcDesyvC-ADNGHP1owZkjmGxLFj0t",
+    "receiptSha256": "aed9f33c8dd746bf42123dbc9e5e13871bf17fe2f453c0e1db2548c3461f00f9",
+    "receiptDriveFileId": "1eskKtFvGwXHwaXeBLYHyjz4c5JUEWt9c",
+    "review": {
+     "files": [
+      "REVIEW-25-1123.00-L289-reviewer-sonnet-L289.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 0 amendments; the drafts named on rows exist in the files named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L289",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "d97f4956e4dc67b5bd413e3db66d9d6c98f88a00270793b5c327c580237cdf13"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is held by an existing draft named on its row (letters of recommendation by point (4) of the L179 amendment of L068 FU-ATLAS-STUDENT-RECORD; applicants and training of department personnel by L004 FU-ATLAS-STAFF-FILE), or is a teaching, judging, creating, conferring, attending or directing act with no record of its own.",
+     "NO amendment (amendsDrafts []).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L289. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L289 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A335-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L289, batch 'L289', matching the brief. Reviewer reviewer-sonnet-L289 (claude-sonnet-5-5); recorder recorder-L287-L294 (this session). No session is two of these.",
+  "Counts (from the file, by script): 25-1123.00: 33 rows: 0 covered, 10 partial, 23 missing.",
+  "Follow-ups: NO new draft row and NO amendment. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 PASS review: Row 20096 (recruit, train and supervise department personnel) is partial on the hire only. LC-D64(1) rates training and supervising missing, but the row says so, and the hire is a kept record (member invite at team write, or a StaffMember). The certified corpus is mixed for hire-plus-train rows (22 partial, 9 missing in my set); the closest same-wording certified rows, L068c4 row 5235 and L073c5 row 5224, are partial, and the row names the mix. Accepted. | Minor in the r1 PASS review: Count labels: the follow-up search says 389 files (318 local, 71 drive); that matches the set through L285. Newer batch folders now exist (326 local, 397 total) and give identical hits for every pattern. Not a hold.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L289-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L289/receipts/DRIVE-IDS.json.",
+  "Lean total: 550 before, 551 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 550,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 551
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

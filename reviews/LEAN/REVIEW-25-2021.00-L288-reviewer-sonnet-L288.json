@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L288",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2021.00-L288.json",
+  "sha256": "d4c5b9c7ab1ce9f15c46e022e8119bb80c912315135982dc5182de38b3ce3c03"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8a38c3f11e45bc6851643a80c8f814ecc6bad7ecaaef2082b089a159b17161f5"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both files matched the brief before any check. lean_check printed LEAN_OK on the dossier (on followups.json it prints dossier-schema problems, as expected for a follow-up file) and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: all 38 tasks of 25-2021.00 (task_statements.csv:6797-6834; 36 Core, 2 Supplemental) with exact text, type, importance and both row cites; the 38 'above N' ranks and the Core-then-Supplemental order; the 30 software rows (19984-20013) with category, example, Hot Technology (7 Y) and In Demand (0 Y); the named tool rows 19984, 19986, 19987, 19991, 19996, 20000, 20002, 20004, 20012; occupation_data.csv:339; emerging_tasks.csv has no line; relevance.csv:339 is tier C 33.7 and the code is in tierCAll. Recount of productGaps: 38 rows, 0 covered, 5 partial (6547, 6554, 6559, 6567, 6570), 33 missing, one row per task in the same order. Every cited path:line (67 distinct paths) resolves on 114b7eeaf0 and I read the cites for calendar, contacts and notes, custom fields (nine types, dto:3-13), commerce (invoice, Gmail send), bookings, marketplace stock and adjustments, approvals (nine types, filing levels, decide at operations write, page payload), policy-engine refund and discount ceilings and the tier check, plans.ts (Free: 1 staff, 25 products, 1 location; Flow 5, 100, 3), nav-config doors, v1-modules (procurement, suppliers, community/Learn deferred), documents.controller.ts:21, the Staff and owner presets, the 'Only their book' scope and crm-access defaults, schema.prisma (Contact.ownerId, ContactNote, ContactCustomFieldValue unique, InventoryStock, Booking, Expense), Gmail composer (rich-text toolbar, one email per recipient, DTO with to, subject, htmlBody only), the Autonomy and Authority Grants fields, the onboarding template and matcher (replayed by script: 'primary school', 'private primary school', 'elementary school', 'private school', 'school' fall back to consulting; 'primary education' goes to pet_care at 1.1 through 'cat' in 'education'), D-263 and D-395 in BUILD-MAP-001.md, and the 'course.' flow bridge and role hint. Absolute-word sentences: 92 distinct sentences with only, no, none, nothing, cannot or never extracted by script and 20 checked against the code or by search, including the Gmail send having no attachment, the calendar dialog sending no contact, staff member, assignee or attendee, connect none for every role, no holder field on InventoryStock, the approval request naming no items or amount, one owner per contact, a custom-field value keeping the latest value only, no tools file in the O*NET folder, the 0-line emit search (I reproduced it: 0 lines for emit calls with the nine prefixes in apps/server/src), the 0-row WORK-LEDGER searches (reproduced on origin/main 114b7eeaf0: 638 in_flight, follow_ups and owner_queue rows, 0 hits for each of the nine terms), no certified dossier in minor group 25-2 (none in current4, none in ATLAS-STATE), and no ruling on schools (D-395 is healthcare only). roleAccess, approvals, licensing: the class teacher has no operations write and the dossier says so, so no row has a role using the document generator without operations write; the head holds operations write and settings read for it; ownedEvents is empty with a note and no prefix is claimed; no law, board, licence, standard or 'regulated' claim is made (ttNote and licensing are UNVERIFIED and name none); no clinical datum or session named after one enters KEYFLOW. Ratings: each of the 5 partials was tested against the rule and against certified precedents read by script from /home/user/work/current4 (statuses and quoted task text of 31 precedent mentions match the payloads, and each payload's sha256 is in the ledger the dossier names): 6547 against L220 22468 and L237 17029 (partial), 6559 against L179 5623 (partial), 6570 against L220 22477 (partial), 6567 against L234 21677 and LC-D64 (1) (partial), 6554 see finding 1; the 33 missing rows against L220, L179, L237, L239, L252 siblings. Follow-ups: followups.json has no rows and no amendsDrafts; every id the dossier and checkedAgainst reference exists in the file named and that file is the batch's latest (L068 r2, L073 r2, L031 r2, L220/L237/L239 in drive, L252, L106, L280, L033, L001, L002, L003, L004, L012, L013); the follow-up index counts reproduce exactly as labelled over rows and every amends* list of lean-L*/*followups*.json (excluding L288) and drive/*followups*.json: 'field trip|excursion' 0, 'classroom' 0, 'lesson plan' 1 (L252), 'report card' 4, 'timetable' 6; the five points of the L073 amendment, the L220 points (1) and (2), the L239 points (1) and (2), the L252 points (1) and (2) and the L237 amendment are quoted accurately. No truncated string in either file.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 6554 (partial) is the thinnest rating. Its precedent, L128r2 row 3690, is partial because the programmes are Services bookable at set times with Availability, not because of a calendar event; the closest school and staff-planning rows in the certified corpus, L179r2 18628 (collaborate on programmes and master schedules, 'the school's timetable is the school's record'), L153 22428 (confer with teachers) and L010 23160 (collaborate to plan schedules of activities), are missing. Here the schedule is a calendar event with no staff member, class or attendee, and the same calendar-event basis is rejected on rows 6539, 6541 and 6558. It stands because the task text names scheduling lessons and LC-D64 counts a schedule the page keeps, and the row says what is not held.",
+   "fix": "Keep as rated, or let the owner reclassify 6554 as missing with the other conferring rows; if kept, name L179r2 18628 and L010 23160 as the differing missing siblings, as rows 6536 and 6542 do."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote's reverse-error sentence says the rows rated missing whose nearest certified sibling is partial are 6536 and 6542. Other such rows exist: 6544 (L239 5830, compile, administer and grade examinations, partial on the paper drafted with the generator), 6551 and 6557 (L252 22444 and L239 5829, partial where the role has operations write; the dossier explains these through roleAccessNote), and 6535 and 6553 against L179r2 18632 (partial), where L220 22463, the same words as 6553, is missing.",
+   "fix": "Say 'including' in that sentence or list 6544, 6551 and 6557 with their siblings."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote opens 'neither O*NET nor the product sets a figure for these decisions' and moneyLimit is null on the Refund and Discount rows, then the next sentence correctly gives the product's refund ceiling (above 500, Tier 3) and discount ceiling (above 20%, Tier 2) for non-owners (policy-engine.ts:178-183, 216-221). The two sentences disagree; certified L220r2 puts 500 on its refund row. The same opening sentence is in about 260 certified dossiers.",
+   "fix": "Reword to 'the business sets the limits except two the product enforces on non-owners', and optionally set the Refund row's moneyLimit to 500."
+  },
+  {
+   "severity": "minor",
+   "text": "The approval request payload on approvals/page.tsx:148-157 also carries a type and an approver list; the approvals row says it 'carries a title and description'. The statement that it names no items or amount is true.",
+   "fix": "Say 'carries a type, title, description and approvers'."
+  },
+  {
+   "severity": "minor",
+   "text": "The follow-up on row 6554 cites L002 FU-ATLAS-SLOT-CAPACITY for 'a timetable'; the word is in the L003 and L010 amendments of that draft and in L068, not in the L002 row, and point (3) of the L073 amendment is the attendance register. The reference still reaches the right drafts.",
+   "fix": "Cite the L003 amendment of L002 FU-ATLAS-SLOT-CAPACITY for the timetable."
+  },
+  {
+   "severity": "note",
+   "text": "The scopeStatement says the childcare template's products include none 'named as' a school class; the template has 'Small-Group Class (Weekly)'. It is not a school class, so the substance holds. Also, a pupil sits in one member's book (Contact.ownerId) as stated; no v1 path creates a ContactShare."
+  },
+  {
+   "severity": "note",
+   "text": "Verified as true, so no hold: the rating rule is applied per LC-D55c and LC-D64 (rows 6567 and 6570 partial on the booking and stock records, 6551 and 6557 missing for a role without operations write, as L237 17031); the Free plan allows one stock location (plans.ts:360); document generation is not called unreachable; no Do Not Contact, review-request or health-law claim is made beyond the booking.completed review email, which is stated without a price tie."
+  }
+ ]
+}

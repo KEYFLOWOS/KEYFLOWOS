@@ -1,0 +1,167 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A341-r1",
+ "ledgerSequence": "A341",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L287-L294",
+ "timestampUtc": "2026-12-18T03:32:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L294",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "19-4071.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "19-4071.00",
+   "title": "Forest and Conservation Technicians",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L294",
+   "authorBatch": "L294",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-19-4071.00-L294.json",
+    "sha256": "e884931ef38b69336f248987d8c9e7e8f14b8dfed34074544d4c28395e62f1d5",
+    "bytes": 101754,
+    "driveFileId": "1yFpPr-v00GW4483eipsLXkJH2gNxMx0z",
+    "receiptFile": "LEAN-19-4071.00-L294-receipt.json",
+    "receiptSha256": "2e64501aa5545f9b2b01a27fb2d2b2e33da26170b878ff89fc886356e114d215",
+    "receiptDriveFileId": "1RBE4YaRetzz6zMsNqORurJhYJxyjJ1vH"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L294",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-19-4071.00-L294-reviewer-sonnet-L294.json",
+    "sha256": "974489b4cfb4fa5c5fab9765a6b3bf86675370f0b9839734da54553e628fd03f",
+    "branchPath": "reviews/LEAN/REVIEW-19-4071.00-L294-reviewer-sonnet-L294.json",
+    "driveFileId": "1n_2ns0Fr2RowhZFBpsYp1vcA7qZBUPsz",
+    "receiptSha256": "2e3a6a794f87fcbb4763454386b134aa0976f73882183dee0194411ea92f6063",
+    "receiptDriveFileId": "1G1LW71M095_JuqAY-VmeViGNHMqZsAO2",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.4, research/RP-DOSSIER-PURPOSE/relevance.csv:267 (row of 19-4071.00: score 33.4, tier C, firm prior 5, customer 20.4, product 8, module family inventory_procurement; evidence: inventory_procurement:SW:Inventory management software, as the file lists it); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:264, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 20 (task_statements.csv:5307-5326), counted from the CSV by script: 5 Core and 15 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 20 rows: 0 covered, 3 partial, 17 missing. Reviewed in full by reviewer-sonnet-L294 and passed with three minors and no blocking finding (20 tasks, 5 Core and 15 Supplemental, IM values and ranks, 38 software rows, emerging_tasks.csv:114-117, every path:line cite in 46 files read at 114b7eeaf0, 43 certified-precedent claims matched against the certified payloads, the 0/3/17 recount reproduced). The three partial rows are record duties a v1 page keeps in part: keeping records of logs taken to mills (5571, on stock, invoice lines and notes), developing and maintaining computer databases (5574, partial on maintaining the business's contact records, designing a database missing) and measuring and recording data for survey crews (5575, the record as free text); the 17 missing rows are thinning, planting, patrolling, inspecting, sampling, measuring, marking, surveying, mapping (21061, a GIS map drawn outside KEYFLOW, as L226c1 row 208), enforcing, supervising, training, leading, planning, advising, teaching and research acts, missing under the rating rule, LC-D55c and the LC-D64 split rule. Rated for a small private forestry services contractor (a technician-owner and a few field workers) engaged by private landowners and estates, which may buy and sell logs on its own account, by author judgement (scopeStatement; whether such businesses use KEYFLOW is UNVERIFIED); a public body's permits, patrols and enforcement are left to L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L128 amendment; no forestry, wildlife, fire or licensing law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L294 and batch 'L294', matching the brief. Not a supersession: 19-4071.00 was never lean-certified before.",
+    "counts": {
+     "rows": 20,
+     "covered": 0,
+     "partial": 3,
+     "missing": 17,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "5571",
+       "5574",
+       "5575"
+      ],
+      "missing": [
+       "5566",
+       "5563",
+       "5570",
+       "5569",
+       "21061",
+       "5567",
+       "5564",
+       "5578",
+       "5576",
+       "5565",
+       "5572",
+       "5581",
+       "5573",
+       "5568",
+       "5577",
+       "5580",
+       "5579"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L294; the contact, note, booking, calendar event, stock, invoice, expense and Gmail fragments were taken in the words of the certified L226c1 foresters dossier (19-1032.00), the L122c2 farming, fishing and forestry supervisors dossier (45-1011.00) and the L242c1 forest fire inspectors dossier (33-2022.00) and of the L280 dossier written on the same pin, and each cite was read again on this batch's own archive of the pin 114b7eeaf0 (several line numbers moved from the certified pins, among them InventoryStock, now packages/db/prisma/schema.prisma:5847-5861, and the Free plan's warehouses, now apps/server/src/modules/subscriptions/plans.ts:360); precedent statuses and ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, sib.py, q.py); the ratings, the private-practice frame and the term searches are this batch's | notes.precedentMethod: Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv (LC-D63/LC-D64 corrections included, 524 payloads); each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py, 524 of 524 matched); row statuses read by script (sib.py, q.py). The map holds no occupation whose code starts '19-4'; the closest certified dossiers are named in productGapsNote. | productGapsNote: Precedents used (current certified payloads, statuses and ledgers read by script): same minor group 19-4xxx: no certified dossier, read by script from /home/user/work/current_payloads4.tsv (occupation codes starting '19-4': 0 rows); same major group and closely related: L226c1 (19-1032.00 foresters, A308), L128c2 (19-1031.03 park naturalists, A293), L244c1 (19-3051.00, A310), L242c1 (33-2022.00 forest fire inspectors and prevention specialists, A301), L122c2 (45-1011.00 first-line supervisors of farming, fishing and forestry workers, A303), L226c1 (37-3013.00 tree trimmers and pruners, A292), L069c3 (37-1012.00, A312); and, for single rows, L091c3 (51-6052.00), L175c2 (53-6041.00), L191c2 (13-1081.02), L044c1 (11-9072.00), L073c2 (11-9131.00), L033c1 (43-4031.00), L170c3 (33-2021.00) and L184c1 (47-4011.00), each named on its row with its status and ledger. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 5566<-L226c1 row 199; 5563<-L122c2 row 23348; 5570<-L242c1 row 11105; 5569<-L242c1 row 11112; 21061<-L226c1 row 208; 5571<-L122c2 row 23341; 5567<-L226c1 row 201; 5564<-L226c1 row 195; 5578<-L226c1 row 198; 5576<-L226c1 row 214; 5565<-L226c1 row 202; 5572<-L226c1 row 197; 5574<-L244c1 row 22227; 5581<-L226c1 row 13122; 5575<-L091c3 row 12190; 5573<-L170c3 row 23018; 5568<-L128c2 row 3700; 5577<-L226c1 row 216; 5580<-L226c1 row 217; 5579<-L226c1 row 217",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: Row 5574 (partial) rests on contact records and custom fields, while the task's database is forest data that the row itself says is not held. It matches the certified precedents L244c1 row 22227 and L191c2 row 15898 (both partial), so it is kept. Fix: Optional: state in the row that the partial is on the maintaining half only for the business's own contact records.",
+     "Minor in the r1 PASS review: Three precedent descriptions (rows 23348, 11205, 12190) paraphrase the task text rather than quote it; ids, statuses and ledgers are right. Fix: Cosmetic.",
+     "Minor in the r1 PASS review: journeyNote says Do Not Contact stops the review-request email, which is true but incomplete (it also stops completion emails, confirmations and reminders); it correctly says the CRM tasks and rebook reminder are not stopped. The invoice.paid path also requests a review (review-solicitation.service.ts:54) and is not mentioned. Fix: Optional wording."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L294",
+    "file": "LEAN-L294-followups.json",
+    "sourceFile": "followups.json (batch folder L294, r1; the only follow-up file of the batch)",
+    "sha256": "9a10f5273beccfa00cfa1c7c2be4bac734622273f1c764b7a2508485e269ac19",
+    "driveFileId": "1ZLDCNrZD-17PfRB65FaNcRldBMp00NqG",
+    "receiptSha256": "a8d33c90deaa451f7824968d716f09e85a8df9bd1429d882e8060296be3be590",
+    "receiptDriveFileId": "1X4SSZG7vKz32bVl58aKQ9xFH1qpq1kiT",
+    "review": {
+     "files": [
+      "REVIEW-19-4071.00-L294-reviewer-sonnet-L294.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 0 amendments; the drafts named on rows exist in the files named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L294",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "9a10f5273beccfa00cfa1c7c2be4bac734622273f1c764b7a2508485e269ac19"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: each gap is a physical, inspecting, patrolling, enforcing, supervising, training, planning, mapping, advising or research act with no record of its own, or is held by an existing draft named on its row (L070 FU-ATLAS-FARM-PRODUCTION-RECORD with its L122 and L226 amendments, L018 FU-ATLAS-AGENCY-SALE, L033 with L128, L061 FU-ATLAS-SITE-DIARY with L087 and L242, L045, L004, L011, L146, L091, L001, L002); survey measurements as typed stations (row 5575) are left undrafted with their reason on the row.",
+     "NO amendment (amendsDrafts []).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L294. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L294 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A335-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L294, batch 'L294', matching the brief. Reviewer reviewer-sonnet-L294 (claude-sonnet-5-5); recorder recorder-L287-L294 (this session). No session is two of these.",
+  "Counts (from the file, by script): 19-4071.00: 20 rows: 0 covered, 3 partial, 17 missing.",
+  "Follow-ups: NO new draft row and NO amendment. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 PASS review: Row 5574 (partial) rests on contact records and custom fields, while the task's database is forest data that the row itself says is not held. It matches the certified precedents L244c1 row 22227 and L191c2 row 15898 (both partial), so it is kept. Fix: Optional: state in the row that the partial is on the maintaining half only for the business's own contact records. | Minor in the r1 PASS review: Three precedent descriptions (rows 23348, 11205, 12190) paraphrase the task text rather than quote it; ids, statuses and ledgers are right. Fix: Cosmetic. | Minor in the r1 PASS review: journeyNote says Do Not Contact stops the review-request email, which is true but incomplete (it also stops completion emails, confirmations and reminders); it correctly says the CRM tasks and rebook reminder are not stopped. The invoice.paid path also requests a review (review-solicitation.service.ts:54) and is not mentioned. Fix: Optional wording.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L294-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L294/receipts/DRIVE-IDS.json.",
+  "Lean total: 553 before, 554 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 553,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 554
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

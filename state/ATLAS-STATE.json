@@ -363,7 +363,13 @@
   "CL-LEAN-20261218-A332-r1.json",
   "CL-LEAN-20261218-A333-r1.json",
   "CL-LEAN-20261218-A334-r1.json",
-  "CL-LEAN-20261218-A335-r1.json"
+  "CL-LEAN-20261218-A335-r1.json",
+  "CL-LEAN-20261218-A336-r1.json",
+  "CL-LEAN-20261218-A337-r1.json",
+  "CL-LEAN-20261218-A338-r1.json",
+  "CL-LEAN-20261218-A339-r1.json",
+  "CL-LEAN-20261218-A340-r1.json",
+  "CL-LEAN-20261218-A341-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -549,9 +555,9 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 548,
+  "covered": 554,
   "denominator": 2211,
-  "percent": 24.7852
+  "percent": 25.0565
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -3457,6 +3463,54 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A336-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A337-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A338-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A339-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A340-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A341-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
   }
  ],
  "admittedIds": [
@@ -4300,6 +4354,7 @@
   "19-3039.03",
   "19-3041.00",
   "19-3051.00",
+  "19-4071.00",
   "21-1011.00",
   "21-1012.00",
   "21-1013.00",
@@ -4323,6 +4378,8 @@
   "23-2093.00",
   "25-1022.00",
   "25-1043.00",
+  "25-1123.00",
+  "25-2021.00",
   "25-3041.00",
   "25-4012.00",
   "25-4022.00",
@@ -4692,6 +4749,7 @@
   "49-9096.00",
   "49-9097.00",
   "49-9098.00",
+  "49-9099.01",
   "51-3021.00",
   "51-3022.00",
   "51-3023.00",
@@ -4701,6 +4759,7 @@
   "51-9071.00",
   "51-9071.06",
   "51-9124.00",
+  "51-9195.03",
   "51-9195.04",
   "51-9195.05",
   "53-1041.00",
@@ -4725,6 +4784,7 @@
   "53-5031.00",
   "53-6021.00",
   "53-6031.00",
+  "53-6032.00",
   "53-6041.00",
   "53-6061.00",
   "53-7021.00",

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L287",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9099.01-L287.json",
+  "sha256": "57b28078bced2f7b77ce074a997ad3b40bd2be11e1ba7e4f9a3bd0e21cb59c18"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6bdddc15789277c29791c072871ef52ebd35166d64d809e1dbda41acc1c7f19e"
+ },
+ "result": "PASS",
+ "checked": "49-9099.01 Geothermal Technicians only. Both sha256 hashes matched before any check. lean_check (pinned O*NET folder) LEAN_OK and lane_check LANE_OK on the dossier. O*NET by script against the pinned CSVs: 24 tasks at task_statements.csv:15762-15785 (7 Core, 17 Supplemental), every Task ID, text, type, IM value and both row cites, the 24 importance ranks, the Core-then-importance order, 216 rating rows (138440-138655), 13 software rows 30019-30031 (6 Hot Technology Y, 0 In Demand Y, each example and category), description occupation_data.csv:827, 10 reported titles 6712-6721, no emerging_tasks row, relevance.csv:827 tier C 33.8 and its lane entry. Product on 114b7eeaf0 (equal to origin/main, read from git archive, no checkout): all 89 distinct path:line cites resolve; I read the load-bearing ones (booking status/notes/create routes and the booking-form staff requirement, booking drawer Complete and customer sign-off, calendar create and Mark done, contact create/notes/10,000 limit, nine custom-field types, ContactCustomFieldValue unique per contact and field, quote/invoice/payment routes and recordedBy, Gmail send DTO, stock upsert/adjust with reason, plans.ts 343/360/397/408/456, approval types and filing levels, approve at operations write, policy-engine 20% and 500 limits, Autonomy and Authority Grants labels, Staff preset and Owner defaults, compliance equipment register fields and owner check, workbench sample accounts, HVAC archetype pack, trinidad-compliance-rules regulatedIndustry text, uploads allow-list and upload callers) and v1-modules.ts (no row rests on a hidden module; Time tracking, Projects, Procurement and Suppliers keys confirmed at the cited lines). Reproduced by script: all 18 term-search counts over 3,316 files (17 zero; weld 3 lines in 3 files, compressors 3 lines in 2 files, each location named), the onboarding replay of 7 business types, WORK-LEDGER counts 106/361/171 and 0 hits for every follow-up term. Ratings: recounted 24 rows = 0 covered, 2 partial, 22 missing; applied the RATING RULE, LC-D63b and LC-D64 to each row; checked all 52 cited certified labels (status in the current payload, certifying ledger and superseded ledger) and re-ran every one of the 24 siblingCheck regular expressions over the 8,956 rows of 536 current payloads: all match counts, same-status counts and differing counts equal the stated ones, and the per-row 'rated differently (n)' text agrees with siblingCheck. Sampled 40 absolute-word sentences (only, no, none, nothing, cannot, never) against the code. Follow-ups: both amendment base drafts exist in the cited latest files (research followups.json FU-ATLAS-WORK-ORDER; lean-L031/followups-r2.json FU-ATLAS-INDUSTRY-MATCH-SUBSTRING), every referenced draft id exists in the file named, searches of all 394 other follow-up files and WORK-LEDGER find no ground loop, heat pump, HDPE, fusion, antifreeze, water-source or heat-loss entry, and the counts '0 new rows and 2 amendments' reproduce.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Ratings follow the rule. The two partial rows (17955 logs and documentation of work performed; 17950 collecting and recording operating data) are record duties kept in part as booking notes, contact notes and calendar event descriptions, and match certified L241c1 15436, L075c3 23572, L126c2 11747, L223c1 11777 and L209c1 15466 (all partial). None rests on the open L200 owner question (row 17950 says so). The 22 missing rows are physical, skilled-trade, inspecting, design, planning, calculating or equipment-choosing acts with no record of their own; the heat pump install, pressure-test and loop-type rows (17933, 17946, 17939) are rated missing against the certified L064c2 partial rows 17767, 17776, 17782, 17769 and 17771, which the dossier names with reasons in siblingCheck and which I judge correct under the rule as the brief states it (L075c3 23580 and L161c3 23461 are certified missing for the same acts). No clinical datum is involved.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Product claims hold. The v1 upload list says 'not a complete list' and the claim that no upload is filed against a contact or booking is true (upload callers are expense, payment, logo, avatar, KEY chat, social composer and capture; none links to a contact or booking). The equipment register, Recall / PM Cadence tab and HVAC archetype pack are described accurately and none makes a row partial. No role uses the document generator or the Asset Registry. Staff preset (bookings write; settings, team, ai, connect none; read elsewhere, operations included), Owner defaults, plan limits (Free 1 staff and 1 stock location, Flow 5 and 3, KEY Assistant unlimited), the Autonomy and Authority Grants limits and the in-app staff requirement are all stated correctly. ownedEvents is empty with a note and claims no prefix. T&T and licensing are UNVERIFIED, name no law, body, licence or standard, and say so.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "records[2] (stock) and records[3] (quote, invoice and payment) list fields without the word 'including', though neither list is complete (Product also has category, duration and a cost profile; InventoryStock has reserved and currency; quotes and invoices have totals, dates and status).",
+   "fix": "Start each fields list with 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment point (2) of FU-ATLAS-WORK-ORDER (typed loop pressure and flow results with pass or fail and re-test) overlaps the L064 commissioning step ('leak and pressure test, flow ... pass or fail and re-test'). The amendment names the L064 step and adds what is new (per circuit, before and after backfilling, a hold point), so it is not a duplicate, but the overlap could be stated more plainly. The approvals[1] General request description omits the request-type selector on the form (approvals/page.tsx:147-149).",
+   "fix": "Optional wording."
+  }
+ ],
+ "followUpVerdicts": {
+  "newRows": "0 new rows; none needed, every gap is held by a named existing draft, an owner-question draft, or is a physical, design or calculation act with no record of its own.",
+  "amendment FU-ATLAS-WORK-ORDER": "ACCEPT: base draft exists in the research followups.json; the ground loop (type, bores, test results, joint log, open-loop water tests, flush and purge) is new against every followups file, WORK-LEDGER and L024/L064/L075/L083/L223; L111 excavation permit correctly kept separate.",
+  "amendment FU-ATLAS-INDUSTRY-MATCH-SUBSTRING": "ACCEPT: base draft exists in lean-L031/followups-r2.json (latest); the four heat-pump fallback cases reproduce by script (Consulting) and no earlier amendment names a heat pump."
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A336-r1",
+ "ledgerSequence": "A336",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L287-L294",
+ "timestampUtc": "2026-12-18T03:32:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L287",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "49-9099.01"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "49-9099.01",
+   "title": "Geothermal Technicians",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L287",
+   "authorBatch": "L287",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-49-9099.01-L287.json",
+    "sha256": "57b28078bced2f7b77ce074a997ad3b40bd2be11e1ba7e4f9a3bd0e21cb59c18",
+    "bytes": 138017,
+    "driveFileId": "1M8TBkCoyXjs7WwWBuw7GUpJPTFY6SrLs",
+    "receiptFile": "LEAN-49-9099.01-L287-receipt.json",
+    "receiptSha256": "85157d5d53b8cb35c29cf291a2ccd9a312e4bed66fd5028cd207f4a57b058e39",
+    "receiptDriveFileId": "1HlNFv2D2-EdTxPIzQH0jAkl1BEynPu7q"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L287",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-49-9099.01-L287-reviewer-sonnet-L287.json",
+    "sha256": "3347de14ffcb0edb9c23c34fbbe68740ddc2a622620d14ade2381bee72dd9958",
+    "branchPath": "reviews/LEAN/REVIEW-49-9099.01-L287-reviewer-sonnet-L287.json",
+    "driveFileId": "1elihflsgXIWCKOq9A5OozC7_TRE_gBo1",
+    "receiptSha256": "3015286793a58d25b5a55d1c8a6f46c3f4c1dcad02e22dbf6695026d9a8998f2",
+    "receiptDriveFileId": "1NOalbfeu-0pCs1JY3GiXAFhCjO6c3Xg_",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.8, research/RP-DOSSIER-PURPOSE/relevance.csv:827 (row of 49-9099.01: score 33.8, tier C, firm prior 25, customer 8.8, product 0, no module family named); LC-D65 tierCAll (scope/CL-LANE-ALLOCATION-20261218-r2.json:257, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 24 (task_statements.csv:15762-15785), counted from the CSV by script: 7 Core and 17 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 24 rows: 0 covered, 2 partial, 22 missing. Reviewed in full by reviewer-sonnet-L287 and passed with two minors and no blocking finding (24 tasks, 7 Core and 17 Supplemental, IM values, ranks, 216 rating rows, 13 software rows, all 89 distinct path:line cites resolved on 114b7eeaf0, both amendments accepted). The two partial rows (17955, preparing and keeping logs and reports of the work performed; 17950, recording the data of plant or well-field operation) are record duties a v1 page keeps in part as free text (booking notes, contact notes, calendar event descriptions); the 22 missing rows are operating, adjusting, troubleshooting, maintaining, calibrating, installing, testing, flushing, welding, digging and backfilling acts and the judgement, design and internal-calculation rows (equipment choice, heat loss and gain, system design, loop type; none an estimate given to a customer, LC-D63b), rated missing under the rating rule, LC-D55c and LC-D64; the certified L064c2 solar thermal rows (17767, 17776, 17782, 17769, 17771; partial on the booked visit) are named in siblingCheck as differing siblings of the heat pump rows 17933, 17946 and 17939 with their reasons, which the reviewer judged correct. Rated for a technician of a small private Trinidad and Tobago firm that designs, installs and services ground-source heat pump systems, and for the plant tasks a technician of a small private producer or O&M contractor (the open owner question of L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE with its L241 amendment, referenced and not relied on) by author judgement (scopeStatement; UNVERIFIED); no electrical, refrigerant, drilling, groundwater, environmental or licensing law, code, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L287 and batch 'L287', matching the brief. Not a supersession: 49-9099.01 was never lean-certified before.",
+    "counts": {
+     "rows": 24,
+     "covered": 0,
+     "partial": 2,
+     "missing": 22,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "17955",
+       "17950"
+      ],
+      "missing": [
+       "17934",
+       "17932",
+       "17951",
+       "17946",
+       "17942",
+       "17935",
+       "17944",
+       "17937",
+       "17945",
+       "17952",
+       "17938",
+       "17943",
+       "17941",
+       "17957",
+       "17956",
+       "17933",
+       "17953",
+       "17939",
+       "17940",
+       "17949",
+       "17936",
+       "17954"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L287, the batch's one occupation; the row texts, product fragments and checks were written for this batch on the pin 114b7eeaf0, with the shape of the L274 dossier (49-2094.00, as written on the same pin) and its generator scripts (copied into /home/user/work/scratch/L287gen); the rows follow the certified geothermal production managers dossier L241c1 (11-3051.02) and the closely related certified dossiers named in productGapsNote, read by script from the certified payloads (each matched by its sha256 to the ledger that certifies it); the ratings, the term searches and the sibling patterns and reasons are this batch's | productGapsNote: Where a certified sibling found by a script search of the certified payloads was rated differently, the row counts and names it, and siblingCheck gives each one with its certified basis and the reason this row differs; the closely related certified L064c2 dossier (solar thermal installers and technicians, 47-2152.04) rates installing, testing, maintaining and siting a solar thermal system partial on the booked visit and its notes, and this dossier rates the matching heat pump rows (17933, 17946, 17939) missing under the rule as now stated, naming each L064c2 row in siblingCheck. Precedents used: the certified geothermal production managers dossier L241c1 (11-3051.02), the closely related L064c2 (47-2152.04), L075c3 (49-9021.00), L223c1 (49-9012.00), L126c2 (49-2095.00), L216c1 (49-9051.00) and L209c1 (11-3051.04), the 49-9 dossiers among the certified payloads, and the pipe and earthwork dossiers L161c3 (47-2152.00), L269 (47-2151.00) and L140c2 (47-2073.00), read by script from the certified payloads (notes.siblingMethod); each row names its same-status precedents and the reverse error was checked against each (siblingCheck). | first certified precedent named on each row (row<-precedent, read by script from productGaps): 17934<-L241c1 row 15441; 17955<-L241c1 row 15436; 17932<-L241c1 row 15435; 17950<-L223c1 row 11777; 17951<-L075c3 row 23558; 17946<-L161c3 row 23461; 17942<-L075c3 row 23558; 17935<-L209c1 row 15475; 17944<-L126c2 row 11746; 17937<-L235c1 row 2859; 17945<-L223c1 row 21024; 17952<-L216c1 row 8416; 17938<-L064c2 row 17766; 17943<-L161c3 row 23468; 17957<-L131c2 row 11552; 17956<-L248c2 row 9106; 17933<-L075c3 row 23580; 17953<-L161c3 row 23467; 17939<-L064c2 row 17766; 17940<-L216c1 row 8433; 17949<-L241c1 row 15433; 17936<-L140c2 row 9859; 17954<-L255r2 row 23977",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: records[2] (stock) and records[3] (quote, invoice and payment) list fields without the word 'including', though neither list is complete (Product also has category, duration and a cost profile; InventoryStock has reserved and currency; quotes and invoices have totals, dates and status). Fix: Start each fields list with 'including'.",
+     "Minor in the r1 PASS review: Amendment point (2) of FU-ATLAS-WORK-ORDER (typed loop pressure and flow results with pass or fail and re-test) overlaps the L064 commissioning step ('leak and pressure test, flow ... pass or fail and re-test'). The amendment names the L064 step and adds what is new (per circuit, before and after backfilling, a hold point), so it is not a duplicate, but the overlap could be stated more plainly. The approvals[1] General request description omits the request-type selector on the form (approvals/page.tsx:147-149). Fix: Optional wording."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L287",
+    "file": "LEAN-L287-followups.json",
+    "sourceFile": "followups.json (batch folder L287, r1; the only follow-up file of the batch)",
+    "sha256": "6bdddc15789277c29791c072871ef52ebd35166d64d809e1dbda41acc1c7f19e",
+    "driveFileId": "1ZhDeb0-yF4ljq7njHvyeBulp3LDPn3_x",
+    "receiptSha256": "51c6307fc4d0d08a5bc3f53bba4e8f6cb924123cada73fbc3573b1eef8d6e406",
+    "receiptDriveFileId": "1HDsvmpWGaY2MttA8FEgyUboewHvJXYbr",
+    "review": {
+     "files": [
+      "REVIEW-49-9099.01-L287-reviewer-sonnet-L287.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 2 amendments; each amendment accepted in the review)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L287",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "6bdddc15789277c29791c072871ef52ebd35166d64d809e1dbda41acc1c7f19e"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: the gaps are physical, skilled-trade, design or calculation acts with no record of their own, or are held by an existing draft named on its row.",
+     "AMENDS research FU-ATLAS-WORK-ORDER (base in research/RP-DOSSIER-PURPOSE/followups.json, with its L024, L064, L075 and L083 amendments): the ground loop as part of the system (loop type, bores or trenches, pipe, fluid and antifreeze, as-built layout), its pressure and flow tests per circuit before backfill and at commissioning, a fusion-joint log, open-loop water source tests and the flush and purge; accepted by the reviewer as new against every follow-up file.",
+     "AMENDS L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (lean-L031/followups-r2.json): 'heat pump installer', 'geothermal heating and cooling' and similar fall back to Consulting; add 'heat pump' and 'geothermal' to the Home Trades & Field Service keywords; accepted by the reviewer (the fallback cases reproduce by script).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L287. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L287 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A335-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L287, batch 'L287', matching the brief. Reviewer reviewer-sonnet-L287 (claude-sonnet-5-5); recorder recorder-L287-L294 (this session). No session is two of these.",
+  "Counts (from the file, by script): 49-9099.01: 24 rows: 0 covered, 2 partial, 22 missing.",
+  "Follow-ups: AMENDS research FU-ATLAS-WORK-ORDER (base in research/RP-DOSSIER-PURPOSE/followups.json, with its L024, L064, L075 and L083 amendments): the ground loop as part of the system (loop type, bores or trenches, pipe, fluid and antifreeze, as-built layout), its pressure and flow tests per circuit before backfill and at commissioning, a fusion-joint log, open-loop water source tests and the flush and purge; accepted by the reviewer as new against every follow-up file. AMENDS L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (lean-L031/followups-r2.json): 'heat pump installer', 'geothermal heating and cooling' and similar fall back to Consulting; add 'heat pump' and 'geothermal' to the Home Trades & Field Service keywords; accepted by the reviewer (the fallback cases reproduce by script). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 PASS review: records[2] (stock) and records[3] (quote, invoice and payment) list fields without the word 'including', though neither list is complete (Product also has category, duration and a cost profile; InventoryStock has reserved and currency; quotes and invoices have totals, dates and status). Fix: Start each fields list with 'including'. | Minor in the r1 PASS review: Amendment point (2) of FU-ATLAS-WORK-ORDER (typed loop pressure and flow results with pass or fail and re-test) overlaps the L064 commissioning step ('leak and pressure test, flow ... pass or fail and re-test'). The amendment names the L064 step and adds what is new (per circuit, before and after backfilling, a hold point), so it is not a duplicate, but the overlap could be stated more plainly. The approvals[1] General request description omits the request-type selector on the form (approvals/page.tsx:147-149). Fix: Optional wording.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L287-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L287/receipts/DRIVE-IDS.json.",
+  "Lean total: 548 before, 549 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 548,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 549
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

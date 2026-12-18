@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L293",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9195.03-L293.json",
+  "sha256": "88b9e31a26b2e48cd46f2e6bce622b5bcfa0dd78fa7eed3271334b3346404f51"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "053bf3ea4950c4b98b5458a90d6c1a02956d2acfa61d62065a0e057acf443f6c"
+ },
+ "result": "PASS",
+ "checked": "Stone Cutters and Carvers, Manufacturing (51-9195.03), tier C, LC-D65 lane. Hashes of both files matched. lean_check printed LEAN_OK with the pinned O*NET folder and lane_check printed LANE_OK. O*NET: all 14 tasks (task_statements.csv:17802-17815; 9 Core, 5 Supplemental), their IM ratings and row numbers, every 'above N' rank, the 5 software rows (31154-31158, Hot Technology on Excel and Word only) and occupation_data.csv:935 reproduced by script. relevance.csv:935 (tier C, 33.5) and the tierCAll listing (allocation line 263) checked. All 77 distinct path:line cites read with git show 114b7eeaf0 (origin/main is still that commit); all resolve. Term-search counts reproduced on an archive of the pin (3,316 files; zero counts, stones 3/1, carv 2/2, monument pattern 9/4). WORK-LEDGER counts (106/361/171) and the zero-hit searches reproduced. productGaps recounted: 14 rows, 0 covered, 0 partial, 14 missing, matching the note. Each missing row tested against the rating rule: every task is a physical, inspecting, judging or planning act and none names a record, schedule, purchase or customer estimate, so no partial and LC-D63b/LC-D64 do not apply. The cited precedents were read in current4 and in lean-L266/L270/L275 (matching the A315/A319/A323 ledger hashes): the stonemason, quarry, gem, craft, glass, pottery and glazier rows are missing as stated; the partial siblings (L045c3 20760, L059c2 3028, L198c3 11522, L088c2 8402, L275 12631, L270 15119 and 15126) are partial as stated. The sibling-check counts for 12621, 12625, 12622, 12615, 12617 and 12620 reproduced exactly; 12616 gave 10 against the stated 11 on my 527-payload corpus (9 payloads fewer than the author's 536), so not a hold. Absolute-word sentences: all 48 sentences with no/only/none/nothing/cannot/never in the author text were listed and about 25 checked against the pin, among them: no stone/carving/monument term in code; the Product model has no dimension, area or weight field (schema.prisma:3470-3524); no v1 upload is filed against a contact, booking or generated document (the upload list says it is not complete); the calendar dialog sends no contact, staff, assignee or attendee (create-event-dialog.tsx:165-174); the industry templates name no stone keyword (replayed: the first two phrases land on Retail, the rest on Consulting); connect is none for every role and the Staff preset gives bookings write (team/page.tsx:113-126); a Time Off request needs operations write (approval-request.service.ts:15-25, 105-121); decide at operations write (approval.controller.ts:134-135); the approvals form has no item-line field; no T&T law, licence, standard or body is named and none is called regulated. The visibility gate was read (v1-modules.ts): projects, procurement, key_inbox and time_tracking are deferred and counted for no row; the Sales hub, Inventory, Quotes, Bookings, Calendar, Compliance and Approvals are reachable. ownedEvents booking. and quote. have real emitters (bookings.service.ts:720, 1945; commerce.service.ts:2467, 3439; flow bridge lines 32, 76); the calendar_event. note is right. No role uses the document generator. roleAccess matches the Staff preset (bookings write, others read, settings/team/ai none) and Time Off/Expense filing levels. Plan limits (Free 25 products and 1 stock location; Flow 100 and 3) checked at plans.ts:344, 360, 398, 408. No clinical datum is entered or named. Follow-ups: see followupsVerdict.",
+ "followupsVerdict": "PASS. followups.json holds 0 new rows and 0 amendments (counted by script). Every gap the dossier calls held names a draft that exists in the latest file of its batch: L046 FU-ATLAS-PRODUCTION-ORDER (followups-r2.json, point 3 issue of materials naming the order), its L083 quality amendment (followups-r2.json: inspection with each value measured, pass or fail, inspector), L209 (drive/LEAN-L209-followups.json) and L266 (lean-L266/followups.json: block and slab sizes, offcuts); L128 FU-ATLAS-STYLE-SPEC (followups.json, point 2, sketches filed and revisions kept); L011 FU-ATLAS-RECORD-FILING (followups-r2.json); L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (followups-r2.json). Re-running the searches over the 397 followup files (958 FU objects) and the WORK-LEDGER reproduced the stated counts: 0 for carv, monument, chisel, granite and engrav patterns; 2 for sandblast/nozzle (L060 fuel pump nozzles); 8 for stones (gem drafts and the L266 amendment); 0 WORK-LEDGER rows. No gap is missed for a core duty and none is a duplicate.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "approvals[1].product says the request form 'has a title, a free-text Description and the approvers' without 'including'; the form also has a Type select (approvals/page.tsx:400-409). The claim of 'no field for item lines' is true.",
+   "fix": "Write 'including' before the field list."
+  },
+  {
+   "severity": "note",
+   "text": "records[3] lists stock movement fields 'quantity, reason, note and the member' without 'including'; StockMovement also holds type, reference and warehouse (schema.prisma:5869-5881).",
+   "fix": "Add 'including'."
+  },
+  {
+   "severity": "note",
+   "text": "L094c3 row 23623 ('Make repairs ...', 51-9071.00) is certified partial on a repair booking, which sits oddly beside this dossier's rating of the physical rows as missing. The dossier follows the rating rule and its sibling search did not surface that row, so this is a corpus-consistency note, not a defect here.",
+   "fix": "None for this dossier."
+  },
+  {
+   "severity": "note",
+   "text": "The sibling-check count for row 12616 (11) gave 10 on my corpus of 527 payloads; the author used 536. Not reproducible by me exactly, but the difference is within the payloads I lack.",
+   "fix": "None."
+  }
+ ]
+}

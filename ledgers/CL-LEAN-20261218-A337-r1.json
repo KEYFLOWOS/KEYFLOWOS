@@ -1,0 +1,187 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A337-r1",
+ "ledgerSequence": "A337",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L287-L294",
+ "timestampUtc": "2026-12-18T03:32:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L288",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "25-2021.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "25-2021.00",
+   "title": "Elementary School Teachers, Except Special Education",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L288",
+   "authorBatch": "L288",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-25-2021.00-L288.json",
+    "sha256": "d4c5b9c7ab1ce9f15c46e022e8119bb80c912315135982dc5182de38b3ce3c03",
+    "bytes": 101260,
+    "driveFileId": "1_N8HeYAT8il6SnkkW21LbrY9L5pBqPSn",
+    "receiptFile": "LEAN-25-2021.00-L288-receipt.json",
+    "receiptSha256": "ec8179dd9a81a2900478ed3107ba0660c046aa1711cdf04456480318967eca3f",
+    "receiptDriveFileId": "1NrEVXQNN-TjzJiwjWINxKu-vvLmidaXv"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L288",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-25-2021.00-L288-reviewer-sonnet-L288.json",
+    "sha256": "965f3f9905060ddf33bdec9714286dca43d40bf9738df459c9fbb7bbe3c0a823",
+    "branchPath": "reviews/LEAN/REVIEW-25-2021.00-L288-reviewer-sonnet-L288.json",
+    "driveFileId": "1yoywEpx6Ot312QAxMFxBXYKEmETKxw-l",
+    "receiptSha256": "015c150533fd67267bc34bca339107bc3787c6ce3397b332db9d3f06e500a1ed",
+    "receiptDriveFileId": "1A9dEaTbchXwoEBd10O708xCUBJj40dCu",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.7, research/RP-DOSSIER-PURPOSE/relevance.csv:339 (row of 25-2021.00: score 33.7, tier C); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:258, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 38 (task_statements.csv:6797-6834), counted from the CSV by script: 36 Core and 2 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 38 rows: 0 covered, 5 partial, 33 missing. Reviewed in full by reviewer-sonnet-L288 and passed with five minors and no blocking finding (38 tasks, 36 Core and 2 Supplemental, IM values and ranks, 342 rating rows, 30 software rows, every cited path:line on 114b7eeaf0 resolved, the 0/5/33 recount reproduced); the reviewer names row 6554 as the thinnest partial rating and leaves it to the owner (kept as rated). The five partial rows are the record and schedule duties a v1 page keeps in part under the LC-D64 split rule: pupil records (6547), the lesson schedule agreed with colleagues (6554), reports on pupils and activities (6559), assistants' assignments where a booking names the assistant (6567, LC-D64 (1)) and stock and orders of supplies (6570); the 33 missing rows are teaching, class management, counselling, observing, assessing and grading, planning, conferring, attending, supervising, caring and arranging acts, and the two course-text rows (6551, 6557) are missing because the teacher's role holds no operations write for the document generator (roleAccessNote, LC-D64 (2)), as the certified L237 row 17031 was rated. Rated for a class teacher in a small private, fee-charging primary school in Trinidad and Tobago that runs its business side on KEYFLOW, the frame the certified L073c5 dossier (11-9032.00) uses for its head, by author judgement; whether such schools are in v1's audience is the owner question of L068 FU-ATLAS-STUDENT-RECORD (and L033 FU-ATLAS-PUBLIC-BODY-SCOPE for state schools), on which no row is rated; no school-registration, curriculum, child-protection or licensing law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L288 and batch 'L288', matching the brief. Not a supersession: 25-2021.00 was never lean-certified before.",
+    "counts": {
+     "rows": 38,
+     "covered": 0,
+     "partial": 5,
+     "missing": 33,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "6547",
+       "6554",
+       "6559",
+       "6567",
+       "6570"
+      ],
+      "missing": [
+       "6540",
+       "6535",
+       "6549",
+       "6538",
+       "6539",
+       "6537",
+       "6543",
+       "6536",
+       "6545",
+       "6546",
+       "6556",
+       "6555",
+       "6541",
+       "6550",
+       "6542",
+       "6544",
+       "6548",
+       "6553",
+       "6561",
+       "6552",
+       "6551",
+       "6557",
+       "6560",
+       "6558",
+       "6562",
+       "6566",
+       "6563",
+       "6564",
+       "6569",
+       "6565",
+       "6568",
+       "6571",
+       "6572"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: Batch L288, one occupation. Product fragments (contacts, notes, custom fields, calendar events, bookings, Gmail, stock, approvals and expenses) were adapted from the certified L220r2, L237 and L179r2 rows and re-read line by line on the pinned archive of 114b7eeaf0 (show.py in the batch's scratch folder /home/user/work/scratch/L288gen), where line numbers that had moved were corrected; precedent statuses were read by script from the current certified payloads in /home/user/work/current4/ (map /home/user/work/current_payloads4.tsv, each payload matched by sha256 to the latest ledger in state/ATLAS-STATE.json ledgersReplayed order; certmap.py, sib.py); the ratings, the term searches and the sibling reasons are this batch's. | productGapsNote: Precedents used, each status read by script from the current certified payloads: L220r2 (25-9042.00, teaching assistants; the closest, rated the same way row for row where the duties match), L179r2 (21-1012.00), L237 (25-3041.00), L239 (25-1043.00), L252 (25-9031.00), L073 (11-9032.00, the head of the same kind of school), and, for the two partial rows with no school precedent, L128r2 row 3690 and L234r2 row 21677; no certified dossier is in minor group 25-2 (certmap.py over current_payloads4.tsv). | first certified precedent named on each row (row<-precedent, read by script from productGaps): 6540<-L220r2 row 22476; 6535<-L220r2 row 22463; 6549<-L179r2 row 18624; 6538<-L252 row 22437; 6537<-L220r2 row 22474; 6536<-L179r2 row 18629; 6545<-L179r2 row 18624; 6546<-L220r2 row 22472; 6556<-L220r2 row 22483; 6555<-L179r2 row 18624; 6542<-L239 row 5825; 6544<-L237 row 17035; 6548<-L179r2 row 5611; 6547<-L220r2 row 22468; 6553<-L220r2 row 22463; 6561<-L220r2 row 22471; 6551<-L237 row 17031; 6560<-L220r2 row 22465; 6554<-L128r2 row 3690; 6558<-L179r2 row 18628; 6566<-L237 row 17035; 6559<-L179r2 row 5623; 6567<-L234r2 row 21677; 6564<-L220r2 row 22470; 6569<-L220r2 row 22454; 6565<-L220r2 row 22456; 6570<-L220r2 row 22477",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: Row 6554 (partial) is the thinnest rating. Its precedent, L128r2 row 3690, is partial because the programmes are Services bookable at set times with Availability, not because of a calendar event; the closest school and staff-planning rows in the certified corpus, L179r2 18628 (collaborate on programmes and master schedules, 'the school's timetable is the school's record'), L153 22428 (confer with teachers) and L010 23160 (collaborate to plan schedules of activities), are missing. Here the schedule is a calendar event with no staff member, class or attendee, and the same calendar-event basis is rejected on rows 6539, 6541 and 6558. It stands because the task text names scheduling lessons and LC-D64 counts a schedule the page keeps, and the row says what is not held. Fix: Keep as rated, or let the owner reclassify 6554 as missing with the other conferring rows; if kept, name L179r2 18628 and L010 23160 as the differing missing siblings, as rows 6536 and 6542 do.",
+     "Minor in the r1 PASS review: productGapsNote's reverse-error sentence says the rows rated missing whose nearest certified sibling is partial are 6536 and 6542. Other such rows exist: 6544 (L239 5830, compile, administer and grade examinations, partial on the paper drafted with the generator), 6551 and 6557 (L252 22444 and L239 5829, partial where the role has operations write; the dossier explains these through roleAccessNote), and 6535 and 6553 against L179r2 18632 (partial), where L220 22463, the same words as 6553, is missing. Fix: Say 'including' in that sentence or list 6544, 6551 and 6557 with their siblings.",
+     "Minor in the r1 PASS review: approvalsNote opens 'neither O*NET nor the product sets a figure for these decisions' and moneyLimit is null on the Refund and Discount rows, then the next sentence correctly gives the product's refund ceiling (above 500, Tier 3) and discount ceiling (above 20%, Tier 2) for non-owners (policy-engine.ts:178-183, 216-221). The two sentences disagree; certified L220r2 puts 500 on its refund row. The same opening sentence is in about 260 certified dossiers. Fix: Reword to 'the business sets the limits except two the product enforces on non-owners', and optionally set the Refund row's moneyLimit to 500.",
+     "Minor in the r1 PASS review: The approval request payload on approvals/page.tsx:148-157 also carries a type and an approver list; the approvals row says it 'carries a title and description'. The statement that it names no items or amount is true. Fix: Say 'carries a type, title, description and approvers'.",
+     "Minor in the r1 PASS review: The follow-up on row 6554 cites L002 FU-ATLAS-SLOT-CAPACITY for 'a timetable'; the word is in the L003 and L010 amendments of that draft and in L068, not in the L002 row, and point (3) of the L073 amendment is the attendance register. The reference still reaches the right drafts. Fix: Cite the L003 amendment of L002 FU-ATLAS-SLOT-CAPACITY for the timetable."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L288",
+    "file": "LEAN-L288-followups.json",
+    "sourceFile": "followups.json (batch folder L288, r1; the only follow-up file of the batch)",
+    "sha256": "8a38c3f11e45bc6851643a80c8f814ecc6bad7ecaaef2082b089a159b17161f5",
+    "driveFileId": "1PyYrQwIjtulzyJXUhUBNJFck0gICE2bM",
+    "receiptSha256": "0a5dc24c33c10493bef1e4b1087a95e97a43a8b565c28bd90ad76509d5fcc43d",
+    "receiptDriveFileId": "1hGlHAnK7DZ7ED9bX_MrnyTlK24Thk0jf",
+    "review": {
+     "files": [
+      "REVIEW-25-2021.00-L288-reviewer-sonnet-L288.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 0 amendments; the drafts named on rows exist in the files named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L288",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "8a38c3f11e45bc6851643a80c8f814ecc6bad7ecaaef2082b089a159b17161f5"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is already held by the drafts named in checkedAgainst, or is an act with no record of its own; a field trip's money per pupil is point (2) of the L220 amendment of FU-ATLAS-STUDENT-RECORD.",
+     "NO amendment (amendsDrafts []).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L288. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L288 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A335-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L288, batch 'L288', matching the brief. Reviewer reviewer-sonnet-L288 (claude-sonnet-5-5); recorder recorder-L287-L294 (this session). No session is two of these.",
+  "Counts (from the file, by script): 25-2021.00: 38 rows: 0 covered, 5 partial, 33 missing.",
+  "Follow-ups: NO new draft row and NO amendment. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 PASS review: Row 6554 (partial) is the thinnest rating. Its precedent, L128r2 row 3690, is partial because the programmes are Services bookable at set times with Availability, not because of a calendar event; the closest school and staff-planning rows in the certified corpus, L179r2 18628 (collaborate on programmes and master schedules, 'the school's timetable is the school's record'), L153 22428 (confer with teachers) and L010 23160 (collaborate to plan schedules of activities), are missing. Here the schedule is a calendar event with no staff member, class or attendee, and the same calendar-event basis is rejected on rows 6539, 6541 and 6558. It stands because the task text names scheduling lessons and LC-D64 counts a schedule the page keeps, and the row says what is not held. Fix: Keep as rated, or let the owner reclassify 6554 as missing with the other conferring rows; if kept, name L179r2 18628 and L010 23160 as the differing missing siblings, as rows 6536 and 6542 do. | Minor in the r1 PASS review: productGapsNote's reverse-error sentence says the rows rated missing whose nearest certified sibling is partial are 6536 and 6542. Other such rows exist: 6544 (L239 5830, compile, administer and grade examinations, partial on the paper drafted with the generator), 6551 and 6557 (L252 22444 and L239 5829, partial where the role has operations write; the dossier explains these through roleAccessNote), and 6535 and 6553 against L179r2 18632 (partial), where L220 22463, the same words as 6553, is missing. Fix: Say 'including' in that sentence or list 6544, 6551 and 6557 with their siblings. | Minor in the r1 PASS review: approvalsNote opens 'neither O*NET nor the product sets a figure for these decisions' and moneyLimit is null on the Refund and Discount rows, then the next sentence correctly gives the product's refund ceiling (above 500, Tier 3) and discount ceiling (above 20%, Tier 2) for non-owners (policy-engine.ts:178-183, 216-221). The two sentences disagree; certified L220r2 puts 500 on its refund row. The same opening sentence is in about 260 certified dossiers. Fix: Reword to 'the business sets the limits except two the product enforces on non-owners', and optionally set the Refund row's moneyLimit to 500. | Minor in the r1 PASS review: The approval request payload on approvals/page.tsx:148-157 also carries a type and an approver list; the approvals row says it 'carries a title and description'. The statement that it names no items or amount is true. Fix: Say 'carries a type, title, description and approvers'. | Minor in the r1 PASS review: The follow-up on row 6554 cites L002 FU-ATLAS-SLOT-CAPACITY for 'a timetable'; the word is in the L003 and L010 amendments of that draft and in L068, not in the L002 row, and point (3) of the L073 amendment is the attendance register. The reference still reaches the right drafts. Fix: Cite the L003 amendment of L002 FU-ATLAS-SLOT-CAPACITY for the timetable.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L288-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L288/receipts/DRIVE-IDS.json.",
+  "Lean total: 549 before, 550 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 549,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 550
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

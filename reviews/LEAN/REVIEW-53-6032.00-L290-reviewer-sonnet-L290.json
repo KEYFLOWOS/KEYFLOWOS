@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L290",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6032.00-L290.json",
+  "sha256": "b4ca995954e1b93ed9b4a9c8dff35c84a172c87c04a598d00549d654562aee8a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "bd968f96a7cde4ba34dcf84172f5b4f2e7c3fec54ce4e9e38766409cc10b5bfe"
+ },
+ "result": "PASS",
+ "checked": "53-6032.00 Aircraft Service Attendants, L290. Both hashes matched before review. lean_check (pinned O*NET) printed LEAN_OK and lane_check printed LANE_OK. O*NET by script: all 11 tasks (statement, Core/Supplemental type, task_statements.csv:18507-18517, IM rows and values, order), 12 software rows 31599-31610 with 4 Hot Technology and 0 In Demand, 99 rating rows 162812-162910, description occupation_data.csv:975, relevance.csv:975 (C, 33.6). productGaps recounted: 11 rows, 0 covered, 1 partial (23836), 10 missing, as stated. Term searches re-run on a fresh git archive of 114b7eeaf0 (3,316 .ts/.tsx/.prisma files, tests skipped): the ten zero-count patterns are 0, 'fuel\\w*' 7 lines in 7 files, 'ladders?' 6 lines in 5 files. Read at the pin: bookings.controller.ts:139-140, 170-179, 204-207, 539-542; booking-form.tsx:245; booking-detail-drawer.tsx:726-733; team/page.tsx:111-128 (Staff preset); calendar.controller.ts:448-450, create-event-dialog.tsx:165-174, event-drawer.tsx:302-306; crm.controller.ts:600-606, 1042-1045, create-note.dto.ts:6, schema 3283/3862-3886/7019-7050 (DocumentInstance has no contact); documents.controller.ts:21, profile page.tsx:74, documents-tab.tsx:287-292, documents/[instanceId]/page.tsx:909-912, documents.service.ts:233-243, 491-498, 514-524; commerce.controller.ts:914-921, 1588-1590, 2026-2028; document-line-item.dto.ts:14; commerce.service.ts:872, 946; bookings.service.ts:720, 959-1013, 1945; commerce.service.ts:646, 679 (DRAFT, quantity 1); plans.ts:360 (Free 1 location), 408 (Flow 3); compliance equipment register fields and the six workbench tabs; approval-request.service.ts:15-25, 105-121; approval.controller.ts:134-135; policy-engine.ts:178-183, 216-221; autonomy/ai pages; nav-config.ts:219-223, 279, 292, 339; event-emitter-flow-bridge.service.ts:32, 91 and calendar_event.* emitter; trinidad-compliance-rules.ts:60-67; industry-templates.ts keyword scores replayed for the ten phrases; v1-modules.ts V1_HIDDEN_MODULES (projects, procurement, key_inbox deferred and none counted as coverage). About 49 absolute-word sentences (no, only, none, cannot, nothing, never) listed by script and each checked against the code; none false. No unsourced law, board, licence or regulated claim (ttNote and licensing UNVERIFIED, none named); no clinical datum. Rating rule: 23836 partial matches certified L088c2 8391, L108c2 13795, L262 12772; the ten physical, inspecting and spoken rows are missing as the certified 53-6, 53-2, 49-3, 53-7 precedents; all 55 cited precedent rows (batch, row, occupation, status) found and matching in the certified payloads by script; siblingCheck counts for all 11 rows reproduced exactly by script over 543 current payloads (9,083 productGaps rows). 23846 refuelling missing against L060c1 10713 (partial on fuel sold at the pump): decided by the rating rule as a physical act, billing after the act counts on no row, the reason is given on the row. Role access, approvals (Time Off needs operations write, Staff has operations read; generator needs operations write, held by the owner only) and ownedEvents (booking. only, real emitters) are honest. followups.json: rows empty; one amendment of FU-ATLAS-AIR-CARRIER-SCOPE whose base exists in lean-L072/followups.json (the only L072 file); WORK-LEDGER at 114b7eeaf0 has 106 in_flight, 361 follow_ups, 171 owner_queue and 0 rows for the aircraft, de-icing, lavatory, fuel and ground-handling patterns; follow-up index over 228 lean-L* folders and 73 drive files finds 0 for de-icing, lavatory, refuel and aircraft service, 5 ground-handling, 1 uplift, 7 meter readings, as stated; all referenced drafts (L055, L056, L060 r2, L003, L064 r2, L033, L031 r2, research ESIGN) exist in the named files.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 23846 is rated missing while certified L060c1 row 10713 ('Activate fuel pumps and fill fuel tanks of vehicles ...') is partial on fuel sold by invoice line. The dossier names and reasons the difference, and the rating rule (a physical act is missing unless keeping the record is the duty) supports missing here. The two certified ratings are inconsistent with each other; L060c1 10713 is a candidate for the next correction wave, not a defect of this dossier.",
+   "fix": "None for L290. Optionally raise L060c1 10713 with the owner."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment point (a) in followups.json (each service of a visit as its own line with quantity, unit and member) sits close to point (1) of the L189 amendment (movement log with the services given and fees per movement). The text says it builds on L189 and claims only the per-service line, quantity and doer as new, so it is not a duplicate; the L064 'point (3)' it cites is a handover acknowledgement, described here as a customer sign-off.",
+   "fix": "Optional: when the amendment is filed, state the L189 overlap in one clause."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.siblingMethod and batchStatus counts (543 payloads, 9,083 rows, 320 ledgers) reproduce today (320 CL-LEAN and AG-LEAN ledgers, last A330) and are dated in the text.",
+   "fix": "None."
+  }
+ ]
+}

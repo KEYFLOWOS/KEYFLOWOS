@@ -1,0 +1,161 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A340-r1",
+ "ledgerSequence": "A340",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L287-L294",
+ "timestampUtc": "2026-12-18T03:32:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L293",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "51-9195.03"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "51-9195.03",
+   "title": "Stone Cutters and Carvers, Manufacturing",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L293",
+   "authorBatch": "L293",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-51-9195.03-L293.json",
+    "sha256": "88b9e31a26b2e48cd46f2e6bce622b5bcfa0dd78fa7eed3271334b3346404f51",
+    "bytes": 85054,
+    "driveFileId": "1CiHyww6EJACBLo8vru5QI_TegEnOCW4r",
+    "receiptFile": "LEAN-51-9195.03-L293-receipt.json",
+    "receiptSha256": "92e37a5dc20b93ba5d57d0f718f754704f59d98c5026e6ad64459fe4652f1e5e",
+    "receiptDriveFileId": "1utPutuFoTcAGzupe7GdxMfwFv4WQFryP"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L293",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-51-9195.03-L293-reviewer-sonnet-L293.json",
+    "sha256": "f4564bc3ab92bf8f75063e2ddd010e78093bf874c6fd1331da64dde5495624a4",
+    "branchPath": "reviews/LEAN/REVIEW-51-9195.03-L293-reviewer-sonnet-L293.json",
+    "driveFileId": "13Mpf5Mt6EbzAcEaLZnUy7y5h_Rh2fl4a",
+    "receiptSha256": "95bbbcf5c0dd9b0ad098575b2792bbcac531312044bba4211debf3aaf2b5aff3",
+    "receiptDriveFileId": "1xa4YQia7FTsXDFNKZmL2E4R9YbGl3-T8",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.5, research/RP-DOSSIER-PURPOSE/relevance.csv:935 (row of 51-9195.03: score 33.5, tier C, firm prior 5, customer 12.5, product 16, module families inventory_procurement and team_scheduling, from the inventory management software and time accounting software rows); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:263, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 14 (task_statements.csv:17802-17815), counted from the CSV by script: 9 Core and 5 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 14 rows: 0 covered, 0 partial, 14 missing. Reviewed in full by reviewer-sonnet-L293 and passed with four notes and no blocking finding (14 tasks, 9 Core and 5 Supplemental, IM ratings and ranks, 5 software rows, all 77 distinct path:line cites read at 114b7eeaf0, the term-search counts reproduced on a 3,316-file archive of the pin, the 0/0/14 recount reproduced). No row is partial: all 14 rows (shaping, trimming, touching up, laying out, drilling, cutting, carving, chipping, blasting, loading equipment and smoothing stone; verifying cut depths and dimensions, 12615, and feeling surfaces, 12621, as checking acts; selecting tools, 12620, a judgement; studying models and drawings, 12617, reading and planning) are physical, checking, judging or planning acts with no record of their own, rated missing under the rating rule and LC-D55c; no task names a record, order, purchase, schedule or customer estimate, so LC-D63b and LC-D64 do not apply, as the stonemasons (L203c2) and quarry rock splitters (L266) rate every row missing. Rated for a stone cutter or carver employed by a small Trinidad and Tobago stone workshop that cuts building and ornamental stone and carves and letters memorials, plaques, mouldings and figures for local customers and builders, by author judgement (scopeStatement; whether such workshops use KEYFLOW is UNVERIFIED); no quarrying, dust, occupational-safety or licensing law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L293 and batch 'L293', matching the brief. Not a supersession: 51-9195.03 was never lean-certified before (it is breadth-admitted in admittedIds; lean certification counts separately).",
+    "counts": {
+     "rows": 14,
+     "covered": 0,
+     "partial": 0,
+     "missing": 14,
+     "dutyIds": {
+      "covered": [],
+      "partial": [],
+      "missing": [
+       "12619",
+       "12615",
+       "12621",
+       "12616",
+       "12618",
+       "12626",
+       "12623",
+       "12614",
+       "12620",
+       "12628",
+       "12622",
+       "12624",
+       "12617",
+       "12625"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L293, one occupation; the row builder and product fragments (stock, calendar events, quotes, bookings, uploads, approvals and events) were taken in the words of the L275 builders (scratch folder L275gen), whose dossier LEAN-51-9195.04-L275 was written on the same pin 114b7eeaf0 and certified (CL-LEAN-20261218-A323-r1.json), and each cite was resolved again on this batch's own copy of that archive; the stone-block reference is to the L266 amendment named on row 12624, read in the file named there; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons are this batch's | notes.precedentsUsed: Read before rating, by script from the certified payloads, with the status counts of each: 51-9195.04 Glass Blowers, Molders, Benders, and Finishers (L275, CL-LEAN-20261218-A323-r1.json): 19 rows, 18 missing, 1 partial, 0 covered; 51-9195.05 Potters, Manufacturing (L270, CL-LEAN-20261218-A319-r1.json): 23 rows, 21 missing, 2 partial, 0 covered; 47-2022.00 Stonemasons (L203c2, CL-LEAN-20261217-A303-r1.json): 16 rows, 16 missing, 0 partial, 0 covered; 47-5051.00 Rock Splitters, Quarry (L266, CL-LEAN-20261218-A315-r1.json): 9 rows, 9 missing, 0 partial, 0 covered; 51-9071.06 Gem and Diamond Workers (L217c1, CL-LEAN-20261217-A306-r1.json): 22 rows, 21 missing, 1 partial, 0 covered; 51-9071.00 Jewelers and Precious Stone and Metal Workers (L094c3, CL-LEAN-20261217-A306-r1.json): 11 rows, 7 missing, 4 partial, 0 covered; 27-1012.00 Craft Artists (L180c1, CL-LEAN-20261217-A294-r1.json): 16 rows, 15 missing, 1 partial, 0 covered; 27-1013.00 Fine Artists, Including Painters, Sculptors, and Illustrators (L093c3, CL-LEAN-20261217-A295-r1.json): 8 rows, 3 missing, 5 partial, 0 covered; 47-2044.00 Tile and Stone Setters (L235c1, CL-LEAN-20261217-A269-r1.json): 25 rows, 24 missing, 1 partial, 0 covered; 51-9124.00 Coating, Painting, and Spraying Machine Setters, Operators, and Tenders (L261r2, CL-LEAN-20261217-A289-r1.json): 23 rows, 22 missing, 1 partial, 0 covered; 47-2141.00 Painters, Construction and Maintenance (L198c3, CL-LEAN-20261217-A304-r1.json): 17 rows, 16 missing, 1 partial, 0 covered. The glass blowers (L275) and potters (L270) are the closest certified occupations in the minor group and rate their shaping, cutting, finishing, measuring and design rows missing, their partial rows being a production record (L275 row 12631), putting work up for sale (L270 row 15119) and keeping and ordering supplies (L270 row 15126), none of which a task here names; the stonemasons (L203c2) rate every row missing, among them shaping, trimming, facing and cutting stone (8767) and drilling holes in ornamental stone (8776); the quarry rock splitters (L266) rate every row missing, among them marking outlines on stone (14969) and cutting grooves with chisels (14974); the gem workers (L217c1) rate measuring cuts against specifications (15106) and selecting shaping wheels and abrasives (15107) missing; the craft artists (L180c1) rate making objects by hand (9247) missing; the fine artists (L093c3) rate their exhibiting, submitting, marketing and portfolio rows partial, their dossier holding no carving or making row, and no task here names exhibiting, submitting or marketing work; the glaziers (L262c1) rate creating patterns on glass by sandblasting (11510) missing, as rows 12626 and 12623 here. Rows that differ from rows of this dossier are named on the rows with reasons (siblingCheck), among them the painters' L198c3 row 11522 (selecting and purchasing tools or finishes, partial), against row 12620. The reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote), including against the equipment-maintenance oversight rows L056c1 row 21278 and L097c3 row 15823. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 12619<-L203c2 row 8767; 12615<-L217c1 row 15106; 12621<-L246 row 14869; 12616<-L233c1 row 13503; 12618<-L203c2 row 8776; 12626<-L262c1 row 11510; 12623<-L262c1 row 11510; 12614<-L180c1 row 9247; 12620<-L217c1 row 15107; 12628<-L237c1 row 4999; 12622<-L176c2 row 7062; 12624<-L203c2 row 8767; 12617<-L221c1 row 23431; 12625<-L259 row 13593",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Note in the r1 PASS review: approvals[1].product says the request form 'has a title, a free-text Description and the approvers' without 'including'; the form also has a Type select (approvals/page.tsx:400-409). The claim of 'no field for item lines' is true. Fix: Write 'including' before the field list.",
+     "Note in the r1 PASS review: records[3] lists stock movement fields 'quantity, reason, note and the member' without 'including'; StockMovement also holds type, reference and warehouse (schema.prisma:5869-5881). Fix: Add 'including'.",
+     "Note in the r1 PASS review: L094c3 row 23623 ('Make repairs ...', 51-9071.00) is certified partial on a repair booking, which sits oddly beside this dossier's rating of the physical rows as missing. The dossier follows the rating rule and its sibling search did not surface that row, so this is a corpus-consistency note, not a defect here.",
+     "Note in the r1 PASS review: The sibling-check count for row 12616 (11) gave 10 on my corpus of 527 payloads; the author used 536. Not reproducible by me exactly, but the difference is within the payloads I lack."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L293",
+    "file": "LEAN-L293-followups.json",
+    "sourceFile": "followups.json (batch folder L293, r1; the only follow-up file of the batch)",
+    "sha256": "053bf3ea4950c4b98b5458a90d6c1a02956d2acfa61d62065a0e057acf443f6c",
+    "driveFileId": "1nLM0YYvsgdqEpimq2TtdsYrI_0hKSwJr",
+    "receiptSha256": "153dfa03375d34f76f1e13c36d236ebe751ac9a2b4866238cedef18131885c73",
+    "receiptDriveFileId": "1QF87ASbG1EE8tc1P1VIEx-Z9J6i3mzhg",
+    "review": {
+     "files": [
+      "REVIEW-51-9195.03-L293-reviewer-sonnet-L293.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 0 amendments; the drafts named on rows exist in the files named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L293",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "053bf3ea4950c4b98b5458a90d6c1a02956d2acfa61d62065a0e057acf443f6c"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is a physical, checking, judging, reading or planning act with no record of its own, or is held by an existing draft named on its row (L046 FU-ATLAS-PRODUCTION-ORDER with its L083, L209 and L266 amendments; L128 FU-ATLAS-STYLE-SPEC; L011 FU-ATLAS-RECORD-FILING).",
+     "NO amendment (amendsDrafts []).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L293. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L293 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A335-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L293, batch 'L293', matching the brief. Reviewer reviewer-sonnet-L293 (claude-sonnet-5-5); recorder recorder-L287-L294 (this session). No session is two of these.",
+  "Counts (from the file, by script): 51-9195.03: 14 rows: 0 covered, 0 partial, 14 missing.",
+  "Follow-ups: NO new draft row and NO amendment. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Note in the r1 PASS review: approvals[1].product says the request form 'has a title, a free-text Description and the approvers' without 'including'; the form also has a Type select (approvals/page.tsx:400-409). The claim of 'no field for item lines' is true. Fix: Write 'including' before the field list. | Note in the r1 PASS review: records[3] lists stock movement fields 'quantity, reason, note and the member' without 'including'; StockMovement also holds type, reference and warehouse (schema.prisma:5869-5881). Fix: Add 'including'. | Note in the r1 PASS review: L094c3 row 23623 ('Make repairs ...', 51-9071.00) is certified partial on a repair booking, which sits oddly beside this dossier's rating of the physical rows as missing. The dossier follows the rating rule and its sibling search did not surface that row, so this is a corpus-consistency note, not a defect here. | Note in the r1 PASS review: The sibling-check count for row 12616 (11) gave 10 on my corpus of 527 payloads; the author used 536. Not reproducible by me exactly, but the difference is within the payloads I lack.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L293-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L293/receipts/DRIVE-IDS.json.",
+  "Lean total: 552 before, 553 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 552,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 553
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

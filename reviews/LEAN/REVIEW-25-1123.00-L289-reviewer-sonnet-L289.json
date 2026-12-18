@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L289",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1123.00-L289.json",
+  "sha256": "86ec5233b60241219fa3dffb5d85cff2fabd499d0b6e332c41411427f7bf0026"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d97f4956e4dc67b5bd413e3db66d9d6c98f88a00270793b5c327c580237cdf13"
+ },
+ "scope": "full review of the batch's one dossier (25-1123.00, English Language and Literature Teachers, Postsecondary, tier C) and its followups.json against origin/main pin 114b7eeaf0 (origin/main unchanged at review time)",
+ "result": "PASS",
+ "checked": "Hashes of both files match. lean_check printed LEAN_OK and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: all 33 tasks (task_statements.csv:6556-6588; 23 Core, 10 Supplemental) match on id, text, type, importance and both row cites; Core-then-Supplemental order and descending IM within each hold; every rank 'above N' and the one tie (6313 and 20093 at 4.20) reproduce; 297 rating rows (57260-57556); 29 software rows (19785-19813) match example and kind, 15 kinds, 9 Hot Technology, 1 In Demand (LMS, :19803); occupation_data.csv:329; emerging_tasks has no row. productGaps recount by script: 0 covered, 10 partial (6312, 6314, 6316, 6317, 21128, 21129, 6319, 6326, 20096, 6332), 23 missing, as stated. Code read at 114b7eeaf0 with git show: documents.controller.ts:21 (class-level HiddenModuleWrites operations), the Outputs tab generate call, status select and Approved recording approver and time (documents.service.ts:491-524), the .txt download (page.tsx:725), email to the asker or first member (779-834), taxonomy lines 206, 238-243 and zero-line searches for syllab/course/handout/lesson, exam/quiz, recommend/reference letter, bibliograph/reading list; Gmail send revenue write and DTO (to, subject, htmlBody, no attachment); email-editor toolbar; compose-modal one email per recipient; calendar create (bookings write) and dialog fields; Mark done (event-drawer:302-306); booking routes, staff and availability routes, overlap check (staff, else service, bookings.service.ts:1366-1381), slot windows (1241-1256), public page staffId||undefined (:966), in-app form staff required (:245); plans.ts staff 1/5, stock location 1/3, invoices 5 per month; custom-field types (nine), 10,000-char note, contact status list, Only their book (team/page.tsx:615), Staff preset and invite presets; approval filing levels, decision at operations write, nav entry; refund over 500 Tier 3 and discount over 20 percent Tier 2; v1-modules.ts keys performance 532, procurement 658, suppliers 676, community 765; quote and invoice routes; flow-router course./training. hints; booking.completed emit; calendar_event.* and the /^calendar\\./ bridge pattern. Term searches re-run on my own git archive of apps and packages at the pin (3,316 .ts/.tsx/.prisma files, spec/test/e2e skipped): every stated count reproduces (syllab, lecturer, gradebook, universit, faculty, semester, timetabl, essay, plagiari, writing cent, poetry all 0; novel 16 lines in 5 files; literary 1; office hours 1; zoom 42 lines in 7 files; meet-link set 3 in 3; video call set 1; online class set 1; web grep 0). WORK-LEDGER at the pin: 106 in_flight, 361 follow_ups, 171 owner_queue; all 17 patterns find no row. Sibling counts: re-ran each of the 33 siblingCheck regexes over the 524 current payloads; differing-row counts match on 31 of 33 and the two that differ by one (20093, 6328) are explained by L267, certified after my set was taken. Status parity with L267 verified by script for all 23 mapped rows. Absolute-word sentences (about 106 distinct hits for no, only, none, nothing, cannot, never, without, every, all, scanned and well over 15 sampled and checked against the code). Partial rows tested against the rating rule, LC-D64(1), LC-D64(2) and certified precedents of the same minor groups (L239c1, L267, L220c1, L237c2, L252, L068c4, L073c5, L179c2, L057c2, L070c3, L035c2). followups.json: no new row and no amendment; every cited base draft exists in the named file (L068 r2 parts 1, 3, 4; L239 and L179 amendments of FU-ATLAS-STUDENT-RECORD with the cited points; L002, L003, L020, L056, L004 SHIFT-ROTA and STAFF-FILE, L050, L049, L183, L132, L033, L167, L239 PUBLIC-BODY-SCOPE); the follow-up searches reproduce (timetabl 6 with the same six entries; lecturer 1; faculty 1; recommendation letters 1; literary 1; manuscripts 4; appraisal set 3; course schedul, writing cent, essays, english, online teaching terms 0; 389 files through L285, 397 now).",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "No wrong O*NET fact, no wrong status, no false product claim found. Every status is truthful. The ten partial rows are each justified by a kept record, schedule, written text or purchase and match certified precedents: 6312, 6316, 6326 and 6332 are written text from the document generator in a role holding operations write (LC-D64(2)); the Lecturer and Head roles do hold operations write and settings read; 6314, 6317, 6319 follow L239c1/L220c1/L267; 21128 is staff scheduling through bookings (LC-D64(1)); 21129 follows L179c2 row 5631. None rests on an unruled owner question (the L068 audience question is named as unruled and not relied on). No clinical datum, no named law, board, licence or regulated data; T&T note and licensing are UNVERIFIED and name nothing. ownedEvents is empty and the note is accurate. The 23 missing rows are skilled, attending, conferring, supervising or creative acts with no record of their own, as the rule requires.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20096 (recruit, train and supervise department personnel) is partial on the hire only. LC-D64(1) rates training and supervising missing, but the row says so, and the hire is a kept record (member invite at team write, or a StaffMember). The certified corpus is mixed for hire-plus-train rows (22 partial, 9 missing in my set); the closest same-wording certified rows, L068c4 row 5235 and L073c5 row 5224, are partial, and the row names the mix. Accepted.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Count labels: the follow-up search says 389 files (318 local, 71 drive); that matches the set through L285. Newer batch folders now exist (326 local, 397 total) and give identical hits for every pattern. Not a hold.",
+   "fix": "none"
+  }
+ ]
+}

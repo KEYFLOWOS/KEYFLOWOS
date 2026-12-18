@@ -1,0 +1,158 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A339-r1",
+ "ledgerSequence": "A339",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L287-L294",
+ "timestampUtc": "2026-12-18T03:32:08Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L290",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "53-6032.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "53-6032.00",
+   "title": "Aircraft Service Attendants",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L290",
+   "authorBatch": "L290",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-53-6032.00-L290.json",
+    "sha256": "b4ca995954e1b93ed9b4a9c8dff35c84a172c87c04a598d00549d654562aee8a",
+    "bytes": 101798,
+    "driveFileId": "1pA-e-GIf-W4DpfImtslHc7AsrxaYbGVf",
+    "receiptFile": "LEAN-53-6032.00-L290-receipt.json",
+    "receiptSha256": "86c6d9aeebfac665d6cdb58469642c0fc87c7f30012b72d12f4ea0c90a49e01d",
+    "receiptDriveFileId": "1D38Bmh1f4rAiU3tlKRD-x1lvLkP2aXeh"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L290",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-53-6032.00-L290-reviewer-sonnet-L290.json",
+    "sha256": "0167b65c179d2b2f3b51652caaf019b8c491b82a6af5e568f1a97889f1f38d67",
+    "branchPath": "reviews/LEAN/REVIEW-53-6032.00-L290-reviewer-sonnet-L290.json",
+    "driveFileId": "1U6AHlI4jNPBaUmdckshyEyvyA3n4zQ1I",
+    "receiptSha256": "015ec683c31e027734823553349590f5b3a09988efc14a8c4f89890fd3265d5f",
+    "receiptDriveFileId": "1DeM-BTTQAXE0B9xPQ4E-79vWI75Q9ce1",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.6, research/RP-DOSSIER-PURPOSE/relevance.csv:975 (row of 53-6032.00: score 33.6, tier C, firm prior 10, customer 15.6, product 8, module family inventory_procurement, evidence 'inventory_procurement:SW:Inventory management software'); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:260, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 11 (task_statements.csv:18507-18517), counted from the CSV by script: 3 Core and 8 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 11 rows: 0 covered, 1 partial, 10 missing. Reviewed in full by reviewer-sonnet-L290 and passed with three minors and no blocking finding (11 tasks, 3 Core and 8 Supplemental, 99 rating rows, 12 software rows, the term searches re-run on a fresh archive of 114b7eeaf0, the cites read at the pin, the 0/1/10 recount reproduced). The one partial row is completing forms describing the tasks completed (23836), a record duty kept in part on the booking notes, calendar events, contact notes and generated documents; the 10 missing rows are guiding aircraft with hand signals, de-icing, towing, refuelling, emptying and refilling lavatory systems, loading baggage or cargo, cleaning from ladders and refilling potable water (physical acts), inspecting components (an inspecting act) and discussing aircraft by radio with dispatchers (spoken, conferring), missing under the rating rule and LC-D55c; LC-D63b and LC-D64 do not apply; the certified L060c1 row 10713 (fuel pumped and sold on an invoice line, partial) is named as a differing sibling of row 23846 with its reason. Rated only for an attendant employed by a small private ground-service contractor that fuels, waters, services the lavatories of, de-ices, tows and cleans the aircraft of charter and air-tour operators under contract, by author judgement; no airline's or airport's own systems are rated and no row rests on the open owner question of L072 FU-ATLAS-AIR-CARRIER-SCOPE; no aviation, fuelling, waste or airside law, rule, licence or regulator is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L290 and batch 'L290', matching the brief. Not a supersession: 53-6032.00 was never lean-certified before (it is breadth-admitted in admittedIds; lean certification counts separately).",
+    "counts": {
+     "rows": 11,
+     "covered": 0,
+     "partial": 1,
+     "missing": 10,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "23836"
+      ],
+      "missing": [
+       "23839",
+       "23844",
+       "23832",
+       "23848",
+       "23846",
+       "23838",
+       "23841",
+       "23840",
+       "23835",
+       "23845"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L290, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, contact notes, the document generator, approvals, expenses and the equipment register) were carried over from the builder of the L282 airline pilots dossier (LEAN-53-2011.00-L282, written on the same pin 114b7eeaf0 and not yet certified, so it is read as a draft and never cited as a precedent), itself built on the words of the L262 to L276 builders, and each cite was resolved again on this batch's own archive of the pin; the charter and air-tour framing follows the certified flight attendants dossier (LEAN-53-2031.00-L072c3) and the open owner question of L072 draft FU-ATLAS-AIR-CARRIER-SCOPE (lean-L072/followups.json) with its amendments, among them L189 (general-aviation ground handling, drive/LEAN-L189-followups.json) and L229 (air cargo handling agents, drive/LEAN-L229-followups.json), each read in the file named on the rows; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's | notes.precedentsUsed: Read before rating, by script from the certified payloads, with the status counts of each: 53-6031.00 Automotive and Watercraft Service Attendants (L060c1, CL-LEAN-20261217-A307-r1.json): 8 rows, 0 missing, 8 partial, 0 covered; 53-6021.00 Parking Attendants (L196c1, CL-LEAN-20261217-A309-r1.json): 15 rows, 12 missing, 3 partial, 0 covered; 53-6061.00 Passenger Attendants (L197r2, CL-LEAN-20261214-A212-r1.json): 12 rows, 8 missing, 4 partial, 0 covered; 53-6041.00 Traffic Technicians (L175c2, CL-LEAN-20261217-A307-r1.json): 22 rows, 15 missing, 7 partial, 0 covered; 53-1041.00 Aircraft Cargo Handling Supervisors (L229c1, CL-LEAN-20261217-A306-r1.json): 6 rows, 6 missing, 0 partial, 0 covered; 53-2022.00 Airfield Operations Specialists (L189c2, CL-LEAN-20261217-A309-r1.json): 27 rows, 20 missing, 7 partial, 0 covered; 53-2031.00 Flight Attendants (L072c3, CL-LEAN-20261217-A307-r1.json): 11 rows, 1 missing, 10 partial, 0 covered; 53-7061.00 Cleaners of Vehicles and Equipment (L237c1, CL-LEAN-20261217-A307-r1.json): 20 rows, 19 missing, 1 partial, 0 covered; 49-3011.00 Aircraft Mechanics and Service Technicians (AGL001r2, AG-LEAN-20261213-A011-r1.json): 32 rows, 30 missing, 2 partial, 0 covered; 53-1042.00 First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand (L186c3, CL-LEAN-20261217-A306-r1.json): 24 rows, 18 missing, 6 partial, 0 covered; 53-4041.00 Subway and Streetcar Operators (L262, CL-LEAN-20261217-A290-r1.json): 10 rows, 9 missing, 1 partial, 0 covered. The 53-6 group holds the parking attendants (L196c1), the automotive and watercraft service attendants (L060c1), the traffic technicians (L175c2) and the passenger attendants (L197r2); the airfield operations specialists (L189c2), the flight attendants (L072c3) and the aircraft cargo handling supervisors (L229c1) are the closest air-transport occupations, and the cleaners of vehicles and equipment (L237c1) and the aircraft mechanics (AGL001r2) share the hands-on work. The airfield operations specialists rate monitoring the arrival, parking, refuelling, loading and departure of aircraft (row 10616) and radio contact with aircraft commanders (row 10617) missing, which rows 23839, 23846 and 23844 follow, and maintaining flight and event logs (row 10625) partial; the aircraft mechanics rate cleaning and refuelling line service aircraft (row 9971) and inspecting aircraft components for cracks (row 9950) missing, which rows 23846 and 23840 follow; the cleaners of vehicles rate scrubbing, spraying, polishing and hose work missing and keeping supplies as stock partial, which rows 23832, 23838 and 23835 follow on the hands-on side; the cargo handling supervisors rate every row missing, which row 23841 follows; the parking attendants rate directing motorists with hand signals (row 3189) missing, which row 23839 follows; the automotive and watercraft service attendants rate filling vehicles' fuel tanks (row 10713) partial on fuel sold at the pump, which row 23846 does not follow, with the reason given there; the subway and streetcar operators (L262) rate completing reports partial (row 12772), which row 23836 follows with L088c2 row 8391 and L108c2 row 13795. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote). | first certified precedent named on each row (row<-precedent, read by script from productGaps): 23839<-L196c1 row 3189; 23844<-L189c2 row 10617; 23836<-L088c2 row 8391; 23832<-L237c1 row 4993; 23848<-L237c1 row 4998; 23838<-L237c1 row 5007; 23841<-L230r3 row 3151; 23835<-L228r2 row 23783; 23845<-L190c2 row 11227",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: Row 23846 is rated missing while certified L060c1 row 10713 ('Activate fuel pumps and fill fuel tanks of vehicles ...') is partial on fuel sold by invoice line. The dossier names and reasons the difference, and the rating rule (a physical act is missing unless keeping the record is the duty) supports missing here. The two certified ratings are inconsistent with each other; L060c1 10713 is a candidate for the next correction wave, not a defect of this dossier. Fix: None for L290. Optionally raise L060c1 10713 with the owner.",
+     "Minor in the r1 PASS review: Amendment point (a) in followups.json (each service of a visit as its own line with quantity, unit and member) sits close to point (1) of the L189 amendment (movement log with the services given and fees per movement). The text says it builds on L189 and claims only the per-service line, quantity and doer as new, so it is not a duplicate; the L064 'point (3)' it cites is a handover acknowledgement, described here as a customer sign-off. Fix: Optional: when the amendment is filed, state the L189 overlap in one clause.",
+     "Minor in the r1 PASS review: notes.siblingMethod and batchStatus counts (543 payloads, 9,083 rows, 320 ledgers) reproduce today (320 CL-LEAN and AG-LEAN ledgers, last A330) and are dated in the text."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L290",
+    "file": "LEAN-L290-followups.json",
+    "sourceFile": "followups.json (batch folder L290, r1; the only follow-up file of the batch)",
+    "sha256": "bd968f96a7cde4ba34dcf84172f5b4f2e7c3fec54ce4e9e38766409cc10b5bfe",
+    "driveFileId": "1xs508nJJ-9wjMwjImFjsZzh3k6odH2ht",
+    "receiptSha256": "b502354affd219f71c0d62c8ad7761447abc3d397ae657ca08c9c6ff16e4a04f",
+    "receiptDriveFileId": "1jkQvmJ96KxM9VnZFSsNw5IfZuIUnTwA1",
+    "review": {
+     "files": [
+      "REVIEW-53-6032.00-L290-reviewer-sonnet-L290.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 1 amendments; each amendment accepted in the review)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L290",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "bd968f96a7cde4ba34dcf84172f5b4f2e7c3fec54ce4e9e38766409cc10b5bfe"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: the employer's scope is point (1) of L072 FU-ATLAS-AIR-CARRIER-SCOPE with its L189 ground-handling point; meter readings, fuel, walk-round checks and sign-off are held by L055, L060, L003 and the L064 amendment of FU-ATLAS-WORK-ORDER; every other gap is a physical, inspecting or spoken act with no record of its own.",
+     "AMENDS L072 FU-ATLAS-AIR-CARRIER-SCOPE (lean-L072/followups.json, with its L189, L220, L228, L229, L233, L238, L262 and L276 amendments): an aircraft service visit by a ground-service contractor for a charter or air-tour operator, each service of the visit as its own line with quantity, unit and the member who did it, billed per visit, with service-visit events under a prefix of their own; accepted by the reviewer as building on point (1) of the L189 amendment, not duplicating it.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L290. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L290 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A335-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L290, batch 'L290', matching the brief. Reviewer reviewer-sonnet-L290 (claude-sonnet-5-5); recorder recorder-L287-L294 (this session). No session is two of these.",
+  "Counts (from the file, by script): 53-6032.00: 11 rows: 0 covered, 1 partial, 10 missing.",
+  "Follow-ups: AMENDS L072 FU-ATLAS-AIR-CARRIER-SCOPE (lean-L072/followups.json, with its L189, L220, L228, L229, L233, L238, L262 and L276 amendments): an aircraft service visit by a ground-service contractor for a charter or air-tour operator, each service of the visit as its own line with quantity, unit and the member who did it, billed per visit, with service-visit events under a prefix of their own; accepted by the reviewer as building on point (1) of the L189 amendment, not duplicating it. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 PASS review: Row 23846 is rated missing while certified L060c1 row 10713 ('Activate fuel pumps and fill fuel tanks of vehicles ...') is partial on fuel sold by invoice line. The dossier names and reasons the difference, and the rating rule (a physical act is missing unless keeping the record is the duty) supports missing here. The two certified ratings are inconsistent with each other; L060c1 10713 is a candidate for the next correction wave, not a defect of this dossier. Fix: None for L290. Optionally raise L060c1 10713 with the owner. | Minor in the r1 PASS review: Amendment point (a) in followups.json (each service of a visit as its own line with quantity, unit and member) sits close to point (1) of the L189 amendment (movement log with the services given and fees per movement). The text says it builds on L189 and claims only the per-service line, quantity and doer as new, so it is not a duplicate; the L064 'point (3)' it cites is a handover acknowledgement, described here as a customer sign-off. Fix: Optional: when the amendment is filed, state the L189 overlap in one clause. | Minor in the r1 PASS review: notes.siblingMethod and batchStatus counts (543 payloads, 9,083 rows, 320 ledgers) reproduce today (320 CL-LEAN and AG-LEAN ledgers, last A330) and are dated in the text.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L290-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L290/receipts/DRIVE-IDS.json.",
+  "Lean total: 551 before, 552 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 551,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 552
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

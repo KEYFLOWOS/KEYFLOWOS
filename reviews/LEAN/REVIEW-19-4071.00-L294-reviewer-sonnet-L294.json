@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L294",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4071.00-L294.json",
+  "sha256": "e884931ef38b69336f248987d8c9e7e8f14b8dfed34074544d4c28395e62f1d5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9a10f5273beccfa00cfa1c7c2be4bac734622273f1c764b7a2508485e269ac19"
+ },
+ "result": "PASS",
+ "checked": "19-4071.00 Forest and Conservation Technicians, batch L294 (one dossier). Hashes matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script: all 20 tasks (task_statements.csv:5307-5326; 5 Core, 15 Supplemental), every importance value and both row numbers, Core-first descending order, every 'above N' rank, 38 software rows (17943-17980) with hot-technology (9) and in-demand (4) counts and per-category counts, occupation_data.csv:267 and emerging_tasks.csv:114-117. Every path:line cite (46 files) was opened with git show 114b7eeaf0 and read against the claim (booking/stock/invoice/contact/note/calendar/Gmail/approval/policy/plan/nav/team-preset cites, the issueFinalInvoice conditions, the booking.completed emitter, the review-request listener and Do Not Contact line, v1-modules hidden list). Recounted by script: 20 rows = 0 covered, 3 partial (5571, 5574, 5575), 17 missing; 43 certified-precedent claims (row id, status, certifying ledger) matched against current4 payloads; term-search counts (forest 2, timber/sawmill/reforest/silvicult/seedling/arcgis/fire-burn permit 0, commerce stock-write search 0, bookings stock-write search 0, contacts-export 'custom' 0) reproduced on my own extract of the pin; WORK-LEDGER counts (106/361/171 and the term counts) and the draft-index counts (946 objects over 392 files; forest 16, timber 7, mill 3, nurser/seedling 3, logging 5, reforest 0, fire permit 0) reproduced. 72 absolute-word sentences listed and the product-claim ones checked against code. All 17 follow-up files and FU ids named exist and hold the named draft. No law, board or licence is named; ttNote and licensing are UNVERIFIED with no body.",
+ "followupVerdicts": "followups.json has rows [] and amendsDrafts []: no new row and no amendment, so nothing to duplicate or to base on a missing draft. Every held gap names an existing draft in the named file (L070 FARM-PRODUCTION-RECORD with L122 and L226 amendments, L018 AGENCY-SALE, L033 PUBLIC-BODY-SCOPE with L128, L061 SITE-DIARY with L087 and L242, L045, L004, L011, L146, L091, L001, L002). 5575 typed survey stations is stated as not drafted, not as held. Accepted.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All checks passed; no wrong O*NET fact, no wrong gap status, no false product claim, no invented legal claim. roleAccess does not use the document generator without operations write; ownedEvents lists only booking., which has emitters (bookings.service.ts:720, 1945) and a bridge pattern (event-emitter-flow-bridge.service.ts:32); calendar_event. is correctly left out.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5574 (partial) rests on contact records and custom fields, while the task's database is forest data that the row itself says is not held. It matches the certified precedents L244c1 row 22227 and L191c2 row 15898 (both partial), so it is kept.",
+   "fix": "Optional: state in the row that the partial is on the maintaining half only for the business's own contact records."
+  },
+  {
+   "severity": "minor",
+   "text": "Three precedent descriptions (rows 23348, 11205, 12190) paraphrase the task text rather than quote it; ids, statuses and ledgers are right.",
+   "fix": "Cosmetic."
+  },
+  {
+   "severity": "minor",
+   "text": "journeyNote says Do Not Contact stops the review-request email, which is true but incomplete (it also stops completion emails, confirmations and reminders); it correctly says the CRM tasks and rebook reminder are not stopped. The invoice.paid path also requests a review (review-solicitation.service.ts:54) and is not mentioned.",
+   "fix": "Optional wording."
+  }
+ ]
+}
