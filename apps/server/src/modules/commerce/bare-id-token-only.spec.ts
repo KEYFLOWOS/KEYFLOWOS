@@ -107,6 +107,21 @@ describe('AR-04 (D-379, clarifies D-374): the invoice id alone opens nothing for
       }
     }
   });
+
+  it('FU-L-020 (FU-BARE-ID-INVOICE-LIVE): a soft-deleted invoice is closed on bare-id reads and generic checkout for owner and SUPER_ADMIN alike', async () => {
+    const deletedInvoice = { businessId: BIZ, status: 'SENT', campaignId: 'camp_1', deletedAt: new Date('2026-12-01T00:00:00.000Z') };
+    for (const viewer of [OPERATOR, { id: 'user_root', role: 'SUPER_ADMIN' }]) {
+      const commerce = commerceWith(LIVE, deletedInvoice as InvoiceRow);
+      expect(await commerce.svc.getInvoiceForViewer(INVOICE, viewer)).toBeNull();
+      expect(commerce.operatorView).not.toHaveBeenCalled();
+
+      const { svc: paySvc, provider } = paymentsWith(commerce);
+      await expect(
+        paySvc.createGenericCheckout({ payableType: 'invoice', payableId: INVOICE, ...STRIPE }, viewer),
+      ).rejects.toThrow(new NotFoundException('Invoice not found'));
+      expect(provider).not.toHaveBeenCalled();
+    }
+  });
 });
 
 describe('AR-04 (D-379): the generic checkout does not pay an invoice by its id for an anonymous or non-member caller', () => {
