@@ -117,7 +117,7 @@ export class PortalService {
     });
     if (!access) throw new NotFoundException('Portal access not found');
     return this.prisma.client.portalAccess.update({
-      where: { id },
+      where: { id, businessId },
       data: { enabled: false },
     });
   }
@@ -128,7 +128,7 @@ export class PortalService {
     });
     if (!access) throw new NotFoundException('Portal access not found');
     return this.prisma.client.portalAccess.update({
-      where: { id },
+      where: { id, businessId },
       data: { settings },
     });
   }
