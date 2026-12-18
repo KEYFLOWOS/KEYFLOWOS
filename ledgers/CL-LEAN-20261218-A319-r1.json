@@ -1,0 +1,171 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A319-r1",
+ "ledgerSequence": "A319",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L267-L273",
+ "timestampUtc": "2026-12-18T02:42:55Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L270",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "51-9195.05"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "51-9195.05",
+   "title": "Potters, Manufacturing",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L270",
+   "authorBatch": "L270",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-51-9195.05-L270.json",
+    "sha256": "45bc2850edd5cdab228ac4f123446ddd3544d04cf8cf0f010748d1e479ddbd3c",
+    "bytes": 148237,
+    "driveFileId": "1FQKDjS7AJpuMk5VoLjeVpg4OwznZ4Yho",
+    "receiptFile": "LEAN-51-9195.05-L270-receipt.json",
+    "receiptSha256": "e4d3448474a3c088ac2ebcb8d00f3c4aaaab300d8f5704686e768c70e01e6abd",
+    "receiptDriveFileId": "1Q_8gm5gG7eXiwBGRzAdQhAB6aq4eTuOX"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L270",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-51-9195.05-L270-reviewer-sonnet-L270.json",
+    "sha256": "9be03e41b9e897d7d992a2e316e254d797af8b0437633f269c8d91bdd3d6ec80",
+    "branchPath": "reviews/LEAN/REVIEW-51-9195.05-L270-reviewer-sonnet-L270.json",
+    "driveFileId": "1qNu378G973hf1TCrfCdKUoz-CmTLd4X3",
+    "receiptSha256": "7e9d5a8123a2b7f3bfbf5ad4e8781a9adf755c4424bfd757ab82f89c9c9da926",
+    "receiptDriveFileId": "1l4vJGMB2k-9vBaCb-bbm3N_BKS3pWlcg",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.6, research/RP-DOSSIER-PURPOSE/relevance.csv:937 (row of 51-9195.05: score 34.6, tier C, firm prior 5, customer 21.6, product 8, module family inventory_procurement, from the inventory management software row); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:240, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 23 (task_statements.csv:17835-17857), counted from the CSV by script: 18 Core and 5 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 23 rows: 0 covered, 2 partial (15119, 15126), 21 missing. Reviewed in full by reviewer-sonnet-L270 and passed with four minors and no blocking finding (23 tasks, 18 Core and 5 Supplemental, IM values and ranks, 3 software rows, 93 cites opened on 114b7eeaf0, term searches and industry-template fallback replayed, 110 certified sibling rows matched; 15124 and 15126 sibling counts differ by 2 and 1 only because the reviewer's corpus held 524 payloads against the author's 526). The two partial rows, 15119 (preparing work for sale and maintaining relationships) and 15126, follow certified precedents (L093c3 20992/20994, L195c1 15938, 51-5112 19437) under the rating rule, LC-D63b and LC-D64, none on an unruled owner question; the 21 missing rows are making, firing, glazing, inspecting, testing, design and teaching acts. Rated for a potter employed by a small Trinidad and Tobago pottery workshop, by author judgement (scopeStatement; UNVERIFIED); ttNote and licensing UNVERIFIED; no law, licence, body or 'regulated' claim; no clinical datum. The payload declares authorSession author-L270 and batch 'L270', matching the brief. Not a supersession: 51-9195.05 was never lean-certified before.",
+    "counts": {
+     "rows": 23,
+     "covered": 0,
+     "partial": 2,
+     "missing": 21,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "15119",
+       "15126"
+      ],
+      "missing": [
+       "21210",
+       "21211",
+       "15118",
+       "15115",
+       "15117",
+       "15122",
+       "21212",
+       "15114",
+       "21213",
+       "15120",
+       "15123",
+       "21214",
+       "15127",
+       "15124",
+       "15131",
+       "15125",
+       "15129",
+       "15128",
+       "15130",
+       "15121",
+       "15133"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L270, one occupation; the row builder and product fragments (stock, expenses, contacts, notes, tasks, email, calendar events, approvals and events) were taken from the L269 builder (scratch folder L269gen, written on the same pin 114b7eeaf0), and each cite was resolved again on this batch's own archive of the pin; the product, booking-page, consignment and delivery wording follows the certified craft artists (L180c1, 27-1012.00) and fine artists (L093c3, 27-1013.00) dossiers and the coating machine operators dossier L261r2 (51-9124.00); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons are this batch's | notes.precedentsUsed: Read before rating, by script from the certified payloads, with the status counts of each: 27-1012.00 Craft Artists (L180c1, CL-LEAN-20261217-A294-r1.json): 16 rows, 15 missing, 1 partial, 0 covered; 27-1013.00 Fine Artists, Including Painters, Sculptors, and Illustrators (L093c3, CL-LEAN-20261217-A295-r1.json): 8 rows, 3 missing, 5 partial, 0 covered; 51-9124.00 Coating, Painting, and Spraying Machine Setters, Operators, and Tenders (L261r2, CL-LEAN-20261217-A289-r1.json): 23 rows, 22 missing, 1 partial, 0 covered; 51-9071.00 Jewelers and Precious Stone and Metal Workers (L094c3, CL-LEAN-20261217-A306-r1.json): 11 rows, 7 missing, 4 partial, 0 covered; 51-9071.06 Gem and Diamond Workers (L217c1, CL-LEAN-20261217-A306-r1.json): 22 rows, 21 missing, 1 partial, 0 covered; 51-6041.00 Shoe and Leather Workers and Repairers (L212c1, CL-LEAN-20261217-A306-r1.json): 26 rows, 25 missing, 1 partial, 0 covered; 51-5112.00 Printing Press Operators (L256, CL-LEAN-20261217-A284-r1.json): 23 rows, 20 missing, 3 partial, 0 covered; 49-9045.00 Refractory Materials Repairers, Except Brickmasons (L249, CL-LEAN-20261217-A277-r1.json): 10 rows, 10 missing, 0 partial, 0 covered; 27-1026.00 Merchandise Displayers and Window Trimmers (L092c3, CL-LEAN-20261217-A295-r1.json): 9 rows, 3 missing, 6 partial, 0 covered. The craft artists (L180c1) are the closest occupation and rate their making, finishing, packing and craft-show rows missing and their advertising row partial on the booking page's product list; the fine artists (L093c3) rate setting up exhibitions and submitting work to galleries partial on the products, stock locations and gallery contacts, which row 15119 follows, and teaching techniques missing, which row 15133 follows; the coating machine operators (L261r2), jewelers (L094c3), gem and diamond workers (L217c1), shoe and leather workers (L212c1), printing press operators (L256) and refractory repairers (L249) rate their machine-tending, glazing, shaping, inspecting and finishing rows missing, which the making rows here follow. The merchandise displayers (L092c3) rate planning and changing displays partial; row 21214 rates designing a display space missing under the rating rule and names those rows as differing siblings with their reasons (siblingCheck). Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote). | first certified precedent named on each row (row<-precedent, read by script from productGaps): 21210<-L249 row 13832; 21211<-L261r2 row 12522; 15118<-L180c1 row 9256; 15115<-L261r2 row 12508; 15117<-L190c2 row 11231; 15122<-L237c1 row 4997; 15119<-L093c3 row 20992; 21212<-L212c1 row 14080; 21213<-L180c1 row 24006; 15120<-L198c3 row 11523; 21214<-L180c1 row 9259; 15127<-L251r2 row 20642; 15124<-L212c1 row 14079; 15126<-L001r2 row 20899; 15131<-L162c3 row 4810; 15129<-L261r2 row 12509; 15128<-L261r2 row 12516; 15130<-L256 row 19424; 15121<-L168c3 row 1740; 15133<-L093c3 row 20995",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, no fix required: row 15119 (partial) joins preparing work for sale (partial in L093c3 20992/20994) and maintaining relationships (partial in L195c1 15938, missing in L110c2 8864, L142c2 9218, L192c1 22633); all are named in siblingCheck and the missing part is stated.",
+     "Minor in the r1 PASS review: records and row 15119 say a listed product is 'marked not for sale'; the page carries a notForSale flag that hides the add-to-cart button (catalog-grid.tsx:409), no such label text. Fix if revised: 'listed without an add-to-cart button'.",
+     "Minor in the r1 PASS review, no fix required: row 15121's 'no v1 upload is filed against a contact, a booking or a generated document' holds for reachable pages; the deferred Capture module links a card image to a contact but is hidden (v1-modules.ts:706-712).",
+     "Minor in the r1 PASS review, no fix required: the dossier's atlas state read (303 ledgers, last A313) is older than the state at review (last A316); no cited certified row changed."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L270",
+    "file": "LEAN-L270-followups.json",
+    "sourceFile": "followups.json (batch folder L270, r1; the only follow-up file of the batch)",
+    "sha256": "90a7e284090d9e7370e9715dfde031d5749337259de0ec1228190f11140f9561",
+    "driveFileId": "1c4twXjk_FZY9PnFgoNDtdOh9ls_MK-io",
+    "receiptSha256": "4dcce6a608427091be9a1b4316a2c435b6e06f8f9fc4578d23f2a3ce70fbd28d",
+    "receiptDriveFileId": "1ZeIArdLcPkHqu5qXqQQdH2IL7Tdy7QwH",
+    "review": {
+     "files": [
+      "REVIEW-51-9195.05-L270-reviewer-sonnet-L270.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 rows and 0 amendments; WORK-LEDGER 106/361/171 rows and 375 follow-up files (943 FU entries) searched, counts reproduced; every named held draft exists in the file named: CONSIGNMENT-OUT L093 and L169, ORDER-DELIVERY L006, PRODUCT-MEDIA L021, SUPPLIER-BILL-DETAIL L023 and L025, RECIPE-STOCK L004, PRODUCTION-ORDER L046 and L083, SLOT-CAPACITY L002 and L003, INDUSTRY-MATCH-SUBSTRING L180)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L270",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "90a7e284090d9e7370e9715dfde031d5749337259de0ec1228190f11140f9561"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is a physical, inspecting, testing, design or teaching act with no record of its own (rating rule), or is held by an existing draft named on its row; a kiln firing log or glaze test record is not drafted, since no task names keeping one.",
+     "NO amendment (amendsDrafts []): a potter's consignment needs are points (2) to (4) of L093 FU-ATLAS-CONSIGNMENT-OUT, and pottery and ceramics among the onboarding craft names are the L180 amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L270: NO new row and NO amendment. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L270 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A316-r1.json and CL-LEAN-20261217-A291-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L270, batch 'L270', matching the brief. Reviewer reviewer-sonnet-L270 (claude-sonnet-5-5); recorder recorder-L267-L273 (this session). No session is two of these.",
+  "Counts (from the file, by script): 51-9195.05: 23 rows: 0 covered, 2 partial (15119, 15126), 21 missing.",
+  "Follow-ups: NO new draft row and NO amendment (L093 FU-ATLAS-CONSIGNMENT-OUT and the L180 amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING referenced as they stand). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review, no fix required: row 15119 (partial) joins preparing work for sale (partial in L093c3 20992/20994) and maintaining relationships (partial in L195c1 15938, missing in L110c2 8864, L142c2 9218, L192c1 22633); all are named in siblingCheck and the missing part is stated. | Minor in the r1 PASS review: records and row 15119 say a listed product is 'marked not for sale'; the page carries a notForSale flag that hides the add-to-cart button (catalog-grid.tsx:409), no such label text. Fix if revised: 'listed without an add-to-cart button'. | Minor in the r1 PASS review, no fix required: row 15121's 'no v1 upload is filed against a contact, a booking or a generated document' holds for reachable pages; the deferred Capture module links a card image to a contact but is hidden (v1-modules.ts:706-712). | Minor in the r1 PASS review, no fix required: the dossier's atlas state read (303 ledgers, last A313) is older than the state at review (last A316); no cited certified row changed.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 the review names. All three were uploaded to Drive Claude/ (followups.json as LEAN-L270-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L270/receipts/DRIVE-IDS.json.",
+  "Lean total: 531 before, 532 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 531,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 532
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L267",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1022.00-L267.json",
+  "sha256": "f5196566cb1c1fcc5e181bf843793a08586eaa9a6332ae3528db3f3927eb3bf6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fbd0c98e6ca761974b13dca7fb50099bf1730240594537954019f2a4279fccbb"
+ },
+ "result": "PASS",
+ "checked": "25-1022.00 Mathematical Science Teachers, Postsecondary (tier C). Hashes of payload and followups.json verified. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 23 task texts, Core/Supplemental types (13/10), IM values, task_statements 5916-5938 and task_ratings line numbers (207 rows, 51500-51706), the order and every 'above N' rank, the 26 software_skills rows 18936-18961 with 11 Hot and 1 In Demand, occupation_data.csv:302 and emerging_tasks.csv:130. Product: all 105 path:line cites resolve on 114b7eeaf0 (origin/main equals the pin); I read the load-bearing ones with git show: documents.controller.ts:21 (operations write), documents.service.ts approval and email, calendar create/drawer, bookings overlap check 1366-1381 and availability 1241-1256, booking-form.tsx:245, plans.ts Free/Flow limits (1 and 5 staff, 1 and 3 stock locations, 5 invoices a month), crm note/field/status cites, the nine custom-field types, team preset defaults (Staff: bookings write, settings/team/ai/connect none, read elsewhere), nav-config settings and approvals doors, approvals filing and deciding levels, policy-engine tiers, and the four hidden modules in v1-modules.ts (Team performance, Procurement, Suppliers, Community/Learn/Marketplace/Keystore) none counted as coverage. roleAccess is honest: the lecturer and head of department hold operations write and settings read for the document generator. ownedEvents is empty and the note's calendar_event.* and booking.completed cites are real. Recount by script: 23 rows, 0 covered, 8 partial (5710, 5713, 5712, 5714, 5717, 21110, 5728, 5729), 15 missing, as the productGapsNote states. Each partial tested against the rating rule and the certified precedents; the 21 statuses that match L239c1 (25-1043.00, the only certified 25-1 sibling) carry its statuses, checked by script against current4, and the new 21110 (partial, staff scheduling via bookings, LC-D64(1); L068c4 5245, L073c5 5234, L189c1 95) and 21111 (missing, evaluating staff, LC-D64(1); L252 6871) follow certified rows. No partial rests on an unruled owner question (the scope statement says so). All 336 siblingCheck labels resolve in the certified corpus with the stated occupation and status; every stated sibling count in the row texts equals the siblingCheck entries; the corpus of 526 payloads and 8,783 productGaps rows reproduces (8,742 in current4 + 9 + 32 AG-LEAN); 303 CL-LEAN and AG-LEAN ledgers. Term searches reproduced by script on a fresh git archive (3,316 .ts/.tsx/.prisma files, test paths skipped): syllab 0, lecturer 0, gradebook 0, universit 0, faculty 0, semester 0, actuar 0, timetabl 0, office hours 1, mathemat 2, calculus|algebra|geometry 1; document-taxonomy.ts has 0 lines for exam, quiz, course, syllab, handout, lesson, bibliograph, reading list. Absolute-word sentences: 67 distinct no/only/cannot/nothing/none/never sentences extracted by script outside siblingCheck and each read against the code; none false (zero-count searches, Staff preset 'none' levels, document emailed to a member only, connect none for every role, 'Only their book' limits whole contacts). No named law, board, licence or 'regulated' data claim (ttNote and licensing say UNVERIFIED and name none); no clinical datum. Follow-ups: followups.json has no rows and no amendments; WORK-LEDGER at the pin has 106 in_flight, 361 follow_ups, 171 owner_queue and my search of the twelve patterns finds no row; the search of all 373 followups files finds no 'course schedul', 'adjunct', 'mathemat', 'actuar' entry and the faculty, lecturer, appraisal, timetabl and syllab hits are the drafts the author names; every draft cited as holding a gap exists in the latest file named (L068 FU-ATLAS-STUDENT-RECORD r2 parts 1-4, L239 amendment points 1-2, L002 FU-ATLAS-SLOT-CAPACITY with the L003 amendment under amendsL002Drafts and the L020 amendment, L056, L004 SHIFT-ROTA and STAFF-FILE, L050 r2, L049 point 4 with L183, L033 with L167/L239/L179).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 5712 says a generated document 'goes by email only to a member'. It also downloads as a text file (stated elsewhere in the row) and the instance has Drive-link routes; the substance (no hand-out to students through the app) holds.",
+   "fix": "Optional: say 'is emailed to a member or downloaded' in the 'Not held' clause."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.batchStatus names atlas commit 0f2c5c2 while the atlas checkout is now at 737abec; the counts it gives (303 ledgers, 526 payloads, A313 last) reproduce.",
+   "fix": "None needed."
+  }
+ ]
+}

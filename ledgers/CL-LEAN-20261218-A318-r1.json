@@ -1,0 +1,159 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A318-r1",
+ "ledgerSequence": "A318",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L267-L273",
+ "timestampUtc": "2026-12-18T02:42:55Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L268",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "41-9012.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "41-9012.00",
+   "title": "Models",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L268",
+   "authorBatch": "L268",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-41-9012.00-L268.json",
+    "sha256": "88ed4ceffbf36f286a1d88ba0e3d1eff8cfe988218f751e12a1e1d4f36b1d7d7",
+    "bytes": 133361,
+    "driveFileId": "1TFR-3dxGSuDXOgdM5P0ItCn5gkylbdvw",
+    "receiptFile": "LEAN-41-9012.00-L268-receipt.json",
+    "receiptSha256": "3cda155bb3b551b8eaa29dddc03dcce3e6aa0455e74286166309506a5cc7dd3b",
+    "receiptDriveFileId": "1VdjXouoihpmzUKChW8MJSMUBIb-zL42B"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L268",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-41-9012.00-L268-reviewer-sonnet-L268.json",
+    "sha256": "1518e869ba18a404bf6c951d47d0b1fad1419d8c26252bfc502153654fc217e2",
+    "branchPath": "reviews/LEAN/REVIEW-41-9012.00-L268-reviewer-sonnet-L268.json",
+    "driveFileId": "11tiFkUUzxqzVQbEeh7fdrK9VJXOuQtJK",
+    "receiptSha256": "3a9c11fbb59d606cb15aa6ca6046d47708a56a2084992b8cbac345132e35c2e9",
+    "receiptDriveFileId": "1PML_J9WloyN5Np2roce4iOm9hh6jb8-V",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.7, research/RP-DOSSIER-PURPOSE/relevance.csv:635 (row of 41-9012.00: score 34.7, tier C, firm prior 25, customer 9.7, product 0, no module family named); LC-D65 tier C below 35 (scope/CL-LANE-ALLOCATION-20261218-r2.json:238, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 10 (task_statements.csv:12319-12328), counted from the CSV by script: 1 Core and 9 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 10 rows: 0 covered, 3 partial (13217, 13215, 13218), 7 missing. Reviewed in full by reviewer-sonnet-L268 and passed with four minors and one note and no blocking finding (10 tasks, 1 Core and 9 Supplemental, IM values, 13 software rows, about 90 cites read on 114b7eeaf0, 86 'rated as' labels and every siblingCheck count reproduced, term searches and industry-template replay reproduced). The three partial rows (13217 job rates and durations, 13215 job details from agents, 13218 reporting job completions) rest on a v1 page that keeps the booking, its notes and status, the invoice lines and payments, none on an unruled owner question; the seven missing rows are posing, dressing, makeup, routine, working on set and portfolio/composite card/go-sees (no reachable v1 page keeps a model's photographs; presence Gallery and Assets are hidden by the v1 gate). Rated for a model working as a one-person business in Trinidad and Tobago, booked directly or through an agency that bills the client and pays net of commission, by author judgement (scopeStatement; UNVERIFIED); ttNote and licensing UNVERIFIED; no statute, board or licence named; no clinical datum (body stats in amendment point (5) are put to the owner first). The payload declares authorSession author-L268 and batch 'L268', matching the brief. Not a supersession: 41-9012.00 was never lean-certified before.",
+    "counts": {
+     "rows": 10,
+     "covered": 0,
+     "partial": 3,
+     "missing": 7,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "13217",
+       "13215",
+       "13218"
+      ],
+      "missing": [
+       "23931",
+       "13219",
+       "13225",
+       "13216",
+       "13221",
+       "13220",
+       "13226"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L268, the batch's one occupation; product fragments (bookings, the completion invoice, quotes, invoices, the Gmail window, calendar events, contacts and uploads) were read on this batch's pin 114b7eeaf0, several in the words the certified L219 (actors, 27-2011.00) and L245 (dancers, 27-2031.00) dossiers used, each cite reread on this pin; precedent statuses were read by script from the current certified payloads in /home/user/work/current4 (the map /home/user/work/current_payloads4.tsv, each payload matched to its ledger by sha256), among them the certified dossiers of the same minor group 41-9 and the closely related occupations named in notes.precedentsUsed; the ratings, the term searches, the sibling patterns and the reasons are this batch's | notes.precedentsUsed: read by script from the certified payloads before rating, with the status counts of each, counted by script: the 41-9 minor group (Demonstrators and Product Promoters L015 (41-9011.00: 5 partial, 2 missing); Real Estate Brokers L039r2 (41-9021.00: 10 partial, 4 missing); Real Estate Sales Agents L008c1 (41-9022.00: 1 covered, 7 partial, 5 missing); Sales Engineers L026c1 (41-9031.00: 1 covered, 16 partial, 2 missing); Telemarketers L070c1 (41-9041.00: 12 partial); Door-to-Door Sales Workers, News and Street Vendors, and Related Workers L032c1 (41-9091.00: 2 covered, 9 partial, 1 missing)), the closely related occupations O*NET lists for this one and certified (Actors L219 (27-2011.00: 18 missing); Dancers L245 (27-2031.00: 14 missing); Makeup Artists, Theatrical and Performance L050c2 (39-5091.00: 11 partial, 1 missing); Photographers L078c3 (27-4021.00: 4 partial, 5 missing); Costume Attendants L097c2 (39-3092.00: 9 partial, 1 missing); Fashion Designers L128c3 (27-1022.00: 6 partial, 10 missing); Fine Artists, Including Painters, Sculptors, and Illustrators L093c3 (27-1013.00: 5 partial, 3 missing)), and for the performer's engagement, the agent's side and billing by time (Musicians and Singers L079c3 (27-2042.00: 7 missing); Disc Jockeys, Except Radio L029 (27-2091.00: 2 covered, 7 partial); Agents and Business Managers of Artists, Performers, and Athletes L063c3 (13-1011.00: 9 partial, 2 missing); Service Unit Operators, Oil and Gas L132c2 (47-5013.00: 1 partial, 12 missing)); where a precedent's certified rating differs from this dossier's, siblingCheck names it with the reason | first certified precedent named on each row (row<-precedent, read by script from productGaps): 23931<-L219 row 7649; 13217<-L132c2 row 7083; 13215<-L029 row 22609; 13218<-L066c2 row 21478; 13219<-L219 row 7648; 13225<-L219 row 7649; 13216<-L245 row 7685; 13221<-L219 row 7659; 13220<-L219 row 7650; 13226<-L219 row 7659",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: the booking drawer's 'Capture Client Sign-Off' (booking-detail-drawer.tsx:593-644) appends 'Client signed off on <date>' to the booking notes without keeping the image or signer; the dossier never mentions it (approvals[1], row 13217, amendment point (1) 'Today'); the voucher and its sign-off are still not held and no rating changes. Suggested fix: name the stamp and tie the signature to FU-ATLAS-ESIGN.",
+     "Minor in the r1 PASS review: records[0] (Job) and records[2] (Clients and agencies) list fields without 'including'.",
+     "Minor in the r1 PASS review: amendment point (5) (composite card stats) does not name L091/L094 FU-ATLAS-CLIENT-MEASUREMENTS or L091 FU-ATLAS-CASTING-BREAKDOWN as related, not repeated; not a duplicate.",
+     "Minor in the r1 PASS review: completing a booking with the agency or client as contact also schedules the review-request email, rebook reminder and CRM log entry (review-solicitation.service.ts:38-44, bookings.service.ts:720-733), not said in the journey or row 13218; no claim is false.",
+     "Note in the r1 PASS review: no sampled absolute claim contradicted; partial and missing ratings correct under the rating rule, LC-D55c and LC-D64; the amendment is new and its base draft exists."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L268",
+    "file": "LEAN-L268-followups.json",
+    "sourceFile": "followups.json (batch folder L268, r1; the only follow-up file of the batch)",
+    "sha256": "de75e0248800c121432f2d52bd4c7a91b542d846023e1644c603ffafd320c660",
+    "driveFileId": "1FJdXf5K97u2ZeFj-OpbeITiYybsAcbDj",
+    "receiptSha256": "1a53411aeafaed00a404634369c6afdc01a09c2397655cd57f8fe326ee6c5b4b",
+    "receiptDriveFileId": "1cJ6VPIPiSfUPsgCYCi1t4gA21Y4Aigzo",
+    "review": {
+     "files": [
+      "REVIEW-41-9012.00-L268-reviewer-sonnet-L268.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (base draft FU-ATLAS-REPRESENTED-CLIENT found in lean-L063/followups-r2.json, its points (1), (2), (4) cited correctly; AGENCY-SALE L063 point (4), L011 RECORD-FILING r2, L091 CASTING-BREAKDOWN point (6) with the L177 amendment and FU-ATLAS-ESIGN exist; WORK-LEDGER 106/361/171 rows with 0 hits for the stated terms; 373 follow-up files searched; 0 new rows and 1 amendment as stated)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L268",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "de75e0248800c121432f2d52bd4c7a91b542d846023e1644c603ffafd320c660"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: each gap is a physical, performing or conferring act with no record of its own (rating rule), or is held by an existing draft named on its row; the remainder, the represented model's own side of the agency relationship, is the amendment.",
+     "ONE amendment (draft only) of L063 FU-ATLAS-REPRESENTED-CLIENT (lean-L063/followups-r2.json), for LEAN-41-9012.00-L268: the represented model's job voucher per job on its booking, the model's side of the agency's settlement statement net of commission, the agency named beside the client on the model's booking, an agency's hold on a future date, and the model's portfolio and composite card; owner ruling first on whether v1 serves agencies and the people they represent.",
+     "Referenced, not repeated: L018 FU-ATLAS-AGENCY-SALE with its L063 amendment; L011 FU-ATLAS-RECORD-FILING; research draft FU-ATLAS-ESIGN; L091 FU-ATLAS-CASTING-BREAKDOWN with its L177 amendment. Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L268: NO new row and 1 amendment (FU-ATLAS-REPRESENTED-CLIENT). followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L268 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A316-r1.json and CL-LEAN-20261217-A291-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L268, batch 'L268', matching the brief. Reviewer reviewer-sonnet-L268 (claude-sonnet-5-5); recorder recorder-L267-L273 (this session). No session is two of these.",
+  "Counts (from the file, by script): 41-9012.00: 10 rows: 0 covered, 3 partial (13217, 13215, 13218), 7 missing.",
+  "Follow-ups: NO new draft row; amendments: FU-ATLAS-REPRESENTED-CLIENT (L063 base): the represented model's job voucher, the agency's settlement net of commission, the agency beside the client on the booking, an agency's hold on a future date, and the model's portfolio and composite card. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review: the booking drawer's 'Capture Client Sign-Off' (booking-detail-drawer.tsx:593-644) appends 'Client signed off on <date>' to the booking notes without keeping the image or signer; the dossier never mentions it (approvals[1], row 13217, amendment point (1) 'Today'); the voucher and its sign-off are still not held and no rating changes. Suggested fix: name the stamp and tie the signature to FU-ATLAS-ESIGN. | Minor in the r1 PASS review: records[0] (Job) and records[2] (Clients and agencies) list fields without 'including'. | Minor in the r1 PASS review: amendment point (5) (composite card stats) does not name L091/L094 FU-ATLAS-CLIENT-MEASUREMENTS or L091 FU-ATLAS-CASTING-BREAKDOWN as related, not repeated; not a duplicate. | Minor in the r1 PASS review: completing a booking with the agency or client as contact also schedules the review-request email, rebook reminder and CRM log entry (review-solicitation.service.ts:38-44, bookings.service.ts:720-733), not said in the journey or row 13218; no claim is false. | Note in the r1 PASS review: no sampled absolute claim contradicted; partial and missing ratings correct under the rating rule, LC-D55c and LC-D64; the amendment is new and its base draft exists.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 the review names. All three were uploaded to Drive Claude/ (followups.json as LEAN-L268-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L268/receipts/DRIVE-IDS.json.",
+  "Lean total: 530 before, 531 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 530,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 531
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

@@ -344,7 +344,11 @@
   "CL-LEAN-20261218-A313-r1.json",
   "CL-LEAN-20261218-A314-r1.json",
   "CL-LEAN-20261218-A315-r1.json",
-  "CL-LEAN-20261218-A316-r1.json"
+  "CL-LEAN-20261218-A316-r1.json",
+  "CL-LEAN-20261218-A317-r1.json",
+  "CL-LEAN-20261218-A318-r1.json",
+  "CL-LEAN-20261218-A319-r1.json",
+  "CL-LEAN-20261218-A320-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -530,9 +534,9 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 529,
+  "covered": 533,
   "denominator": 2211,
-  "percent": 23.9258
+  "percent": 24.1067
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -3286,6 +3290,38 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A317-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A318-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A319-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A320-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
   }
  ],
  "admittedIds": [
@@ -4144,6 +4180,7 @@
   "23-1023.00",
   "23-2011.00",
   "23-2093.00",
+  "25-1022.00",
   "25-1043.00",
   "25-3041.00",
   "25-4012.00",
@@ -4360,6 +4397,7 @@
   "41-4011.07",
   "41-4012.00",
   "41-9011.00",
+  "41-9012.00",
   "41-9021.00",
   "41-9022.00",
   "41-9031.00",
@@ -4445,6 +4483,7 @@
   "47-3012.00",
   "47-3013.00",
   "47-3014.00",
+  "47-3015.00",
   "47-4011.00",
   "47-4011.01",
   "47-4021.00",
@@ -4516,6 +4555,7 @@
   "51-9071.00",
   "51-9071.06",
   "51-9124.00",
+  "51-9195.05",
   "53-1041.00",
   "53-1042.00",
   "53-1042.01",

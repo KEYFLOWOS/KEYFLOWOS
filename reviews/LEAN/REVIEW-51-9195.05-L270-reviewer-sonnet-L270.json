@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L270",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9195.05-L270.json",
+  "sha256": "45bc2850edd5cdab228ac4f123446ddd3544d04cf8cf0f010748d1e479ddbd3c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "90a7e284090d9e7370e9715dfde031d5749337259de0ec1228190f11140f9561"
+ },
+ "result": "PASS",
+ "checked": "51-9195.05 Potters, Manufacturing (tier C, LC-D65, one dossier). Hashes of both files matched. lean_check.py with the pinned O*NET folder printed LEAN_OK and lane_check.py printed LANE_OK on the dossier (and no lane problem on followups.json). O*NET by script: all 23 task statements, types (18 Core, 5 Supplemental), IM values, task_statements and task_ratings row numbers (17835-17857; ratings 156944-157150, 207 rows), the 3 software rows (31163-31165, Hot Y on 2, In Demand Y on 0), description occupation_data.csv:937, and each 'above N' rank. All 93 distinct path:line cites opened with git show 114b7eeaf0 and exist; the key ones were read (role guards, inventory adjust reasons and Manual note, six reason codes, plans.ts Free 1 / Flow 3 warehouses and 25 / 100 products, Staff preset, approval types and filing modules, approval decide at operations write, policy-engine tiers, flow-bridge patterns, booking and invoice emitters, no emit in marketplace.service.ts:3037-3202, calendar dialog fields, uploads allow-list, product image-link refusal, D-263 store note, deferred modules in v1-modules.ts). Term search reproduced: 3,316 files; kiln, glaze, potter, clay, pug mill, stoneware, calipers, consign 0; ceramic 1; exhibit 2; gallery 23 lines in 16 files (each read). Industry-template fallback replayed by script (pottery workshop and handmade pottery to Retail; pottery, potter, ceramics studio, ceramic ware manufacturer to Consulting). Status counts by script: 23 rows, 0 covered, 2 partial (15119, 15126), 21 missing. All 110 certified sibling rows named in productGaps and siblingCheck (batch, row, occupation, status) match the current certified corpus; each row's sibling match counts reproduced (21 of 23 exactly; 15124 and 15126 differ by 2 and 1 only because my corpus holds 524 payloads against the author's 526). Partials tested against the RATING RULE, LC-D63b and LC-D64 and the precedents (L093c3 20992/20994, L195c1 15938, 51-5112 19437); no partial rests on an unruled owner question; no clinical datum. About 57 sentences with no/only/none/cannot/nothing/every were listed and about 25 checked against code. No named law, licence, body or 'regulated' claim; ttNote and licensing are UNVERIFIED. roleAccess, approvals and ownedEvents (invoice., booking.: both have emitters) are honest; no role uses the document generator. followups.json: 0 rows and 0 amendments; WORK-LEDGER at the pin (106 / 361 / 171 rows) and 375 follow-up files (943 FU entries) searched by script: the zero and nonzero search counts reproduce exactly (consign 16, gallery 12, firing 4, pottery 1, ceramic 1); every named held draft exists in the file named (CONSIGNMENT-OUT L093 and L169, ORDER-DELIVERY L006, PRODUCT-MEDIA L021, SUPPLIER-BILL-DETAIL L023 and L025, RECIPE-STOCK L004, PRODUCTION-ORDER L046 and L083, SLOT-CAPACITY L002 and L003, INDUSTRY-MATCH-SUBSTRING L180).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 15119 (partial) joins two acts that certified siblings rate differently: preparing work for sale (partial in L093c3 20992/20994) and maintaining relationships (partial in L195c1 15938, missing in L110c2 8864, L142c2 9218 and L192c1 22633). The row names all of these in siblingCheck and states the missing part, so the rating is defensible.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Records and row 15119 say a listed product is 'marked not for sale'. The page carries a notForSale flag that hides the add-to-cart button (catalog-grid.tsx:409); no 'not for sale' label text was found.",
+   "fix": "Say 'listed without an add-to-cart button' if the dossier is revised."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 15121 says no v1 upload is filed against a contact, a booking or a generated document. True for the v1-reachable pages (contact scan stores no image, crm-import.service.ts); the deferred Capture module does link a card image to a contact (device.service.ts:215-217) but is hidden (v1-modules.ts:706-712).",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "The dossier's atlas state read (303 ledgers, last A313) is older than the current state (306 CL-LEAN ledgers, last A316). No certified row cited here was checked as changed.",
+   "fix": "None required."
+  }
+ ]
+}

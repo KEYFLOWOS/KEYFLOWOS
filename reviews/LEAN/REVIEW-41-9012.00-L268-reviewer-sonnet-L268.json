@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L268",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9012.00-L268.json",
+  "sha256": "88ed4ceffbf36f286a1d88ba0e3d1eff8cfe988218f751e12a1e1d4f36b1d7d7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "de75e0248800c121432f2d52bd4c7a91b542d846023e1644c603ffafd320c660"
+ },
+ "result": "PASS",
+ "checked": "Models, 41-9012.00, batch L268 (tier C, Claude lane under LC-D65). Hashes of both files matched before reading. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier (followups.json is not a dossier, so lean_check lists its dossier fields and lane_check reports CODE_NOT_CLAUDE_LANE, as expected). O*NET by script against the pinned CSVs: all 10 task statements, Task IDs, Core/Supplemental types and IM values (task_statements.csv:12319-12328, task_ratings.csv rows 107739-107820, 90 rows for the code), 13 software rows 26407-26419 and the 7 Hot Technology Y rows, description line 635, reported titles 5076-5085, no emerging_tasks row, relevance.csv:635 (score 34.7, tier C) and the tierCAll listing. Status recount by script: 10 rows, 0 covered, 3 partial (13217, 13215, 13218), 7 missing, as stated. Product: about 90 path:line cites read with git show 114b7eeaf0 (bookings controller/service, completion invoice, booking drawer Complete and Notes, booking-form.tsx:245, plans.ts:343 Free staffMembers 1, schema Booking/InvoiceItem/Quote, BookingStatus six values, commerce controller routes, SendGmailMessageDto, compose-modal, calendar create dialog and Mark done, contact form, custom-field types (nine), uploads controller types and the use-upload callers, presence Gallery section, v1-modules.ts gates for time_tracking, presence_pages, projects, social, key_inbox, store, assets, approval types and levels, team presets, event emitters and flow-bridge patterns). Term searches reproduced exactly over the 3,316 .ts/.tsx/.prisma files at the pin (vouchers 0, go-sees 0, composite/comp cards 0, headshots 0, fashion/art/figure models and life drawing 0, modell?ing 4 lines in 3 files, portfolios 16 in 12, gallery 23 in 16, photo shoots 1, fashion 2); industry-template matcher replica reproduced for the 8 queries. All 86 'rated as' labels (batch, row, occupation, status, ledger file) match the certified payloads in /home/user/work/current4, and every siblingCheck count (matches, same, differ) reproduces by script for all 10 rows. Partial rows tested against the rating rule, LC-D64 and the certified precedents (L132c2 7083, L126c2 13777, L029 22609, L062c1 23322, L064c1 17661, L066c2 21478): each of the three rests on a v1 page that keeps the record or schedule the task produces (a booking's date, times, length, status, notes; the invoice lines and payments; new bookings), none on an unruled owner question. The seven missing rows are posing, dressing, makeup, routine, working on set, portfolio/composite card/go-sees (no reachable v1 page keeps photographs of a model; presence Gallery and Assets library are hidden by the v1 gate), all physical, performing, conferring or attending acts; the 13221 difference from the makeup-artist precedents is reasoned. No clinical datum enters KEYFLOW (the routine row proposes none; point (5) body stats are put to the owner first). About 54 absolute-word sentences (no, only, none, nothing, cannot, never, every, all) in both files were listed by script and the product ones checked against code (including the T&T regulatedIndustry-only checklist item, the no-attachment Gmail DTO, 'none of the nine approval types', Staff preset none levels, connect none for every role, upload types written with 'including', free-text Tags and Lifecycle Stage). roleAccess (Staff preset bookings write, crm and revenue read; revenue write for Gmail), approvals (nine types and filing levels, decided at operations write, Autonomy and Authority Grant limits stated as the brief says), ownedEvents (booking., quote., invoice. all emitted and bridged; calendar_event. correctly not matched by /^calendar\\./) and licensing/T&T (UNVERIFIED, no statute, board or licence named, no data called regulated) are honest. No document generator or Asset Registry role is claimed. Follow-ups: base draft FU-ATLAS-REPRESENTED-CLIENT exists in lean-L063/followups-r2.json (the latest L063 follow-up file); its points (1), (2), (4) are cited correctly; the AGENCY-SALE L063 amendment point (4) statement, L011 RECORD-FILING (r2), L091 CASTING-BREAKDOWN point (6) with the L177 amendment point (2) call sheet, and research ESIGN all exist; WORK-LEDGER on origin/main (106/361/171 rows) has 0 hits for voucher, portfolio, go-see, composite card, headshot, commission, talent, represent, option hold; the 373 follow-up files (942 FU objects) reproduce vouchers 6, portfolio 12, headshots 1, modelling/fashion/art models 1, represented 9, go-sees 0, composite cards 0, option hold 0 as labelled. 0 new rows and 1 amendment, as stated.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The booking drawer offers 'Capture Client Sign-Off' on a CONFIRMED or COMPLETED booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:593-644): a signature pad whose image stays in the drawer's state and which appends 'Client signed off on <date>' to the booking's notes (:613-616). The dossier never mentions it. approvals[1] ('Sign off the hours and rate on a job voucher', product 'not held'), the Job voucher record and the 'Today' paragraph of amendment point (1) read as if no v1 page records a client's job sign-off at all. The voucher and its hours/rate sign-off are still not held, and the row ratings are unaffected, but certified L177, L178c3, L208r3 and L231c1 all name this button.",
+   "fix": "In approvals[1], row 13217 and amendment point (1) 'Today', say the drawer stamps 'Client signed off on <date>' on the booking notes without keeping the image, the signer or what was signed, and that the signature itself is FU-ATLAS-ESIGN (L177 amendment point (1) already asks for a signature stored against the booking); keep the voucher fields but say point (1)'s sign-off element rides on that draft."
+  },
+  {
+   "severity": "minor",
+   "text": "records[0] (Job) and records[2] (Clients and agencies) list fields without 'including'. A booking also holds payment status, deposit and invoice links; a contact also holds company, address, job title, source and age group.",
+   "fix": "Write 'fields including ...' on those two lists."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment point (5) (composite card stats such as height and sizes) does not name L091/L094 FU-ATLAS-CLIENT-MEASUREMENTS (dated measurement sets per contact, which already names a casting agency keeping performers' sizes) or L091 FU-ATLAS-CASTING-BREAKDOWN (performer headshot on the casting side). They hold the other side of the same data, so a build would need to share the shape. Not a duplicate: point (5) is the model's own shareable portfolio.",
+   "fix": "Add both as 'related, not repeated' in the point-(5) text or in notes.referencedNotRepeated."
+  },
+  {
+   "severity": "minor",
+   "text": "The journey and row 13218 do not say that completing the booking, with the agency or client as its contact, also schedules the review-request email (review-solicitation.service.ts:38-44, sent when the contact has an email), the rebook reminder and the CRM log entry (bookings.service.ts:720-733). An agency contact would receive a review request for the model's job. No claim in the dossier is false because of this.",
+   "fix": "Add one clause to the completion step or to row 13218."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: no absolute claim I sampled is contradicted by a v1 page; the three partial rows are partial only because a reachable page keeps the record or schedule the task produces; the seven missing rows are correctly missing under the rating rule, LC-D55c and LC-D64; follow-ups are new (one amendment, no new row) and its base draft exists in the latest L063 follow-up file.",
+   "fix": "None."
+  }
+ ]
+}

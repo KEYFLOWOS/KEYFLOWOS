@@ -1,0 +1,169 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A317-r1",
+ "ledgerSequence": "A317",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L267-L273",
+ "timestampUtc": "2026-12-18T02:42:55Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L267",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "25-1022.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "25-1022.00",
+   "title": "Mathematical Science Teachers, Postsecondary",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L267",
+   "authorBatch": "L267",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-25-1022.00-L267.json",
+    "sha256": "f5196566cb1c1fcc5e181bf843793a08586eaa9a6332ae3528db3f3927eb3bf6",
+    "bytes": 385945,
+    "driveFileId": "11MnYMIR6FJs8TaKt-9wGV_ZhGGXW3sdv",
+    "receiptFile": "LEAN-25-1022.00-L267-receipt.json",
+    "receiptSha256": "bd786a34b958002bb453c24db8a7a6b368ad13ce9801e4cf06c3bf9ded1a0ab7",
+    "receiptDriveFileId": "1ePHo5ta2h1HqPudMlhFDXI-ncy5EJMCM"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L267",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-25-1022.00-L267-reviewer-sonnet-L267.json",
+    "sha256": "6a571909d6108f701f3275c3186fdb959c19f0092d534ebd1bd0d674282faee8",
+    "branchPath": "reviews/LEAN/REVIEW-25-1022.00-L267-reviewer-sonnet-L267.json",
+    "driveFileId": "1hXeUNkCfUlXlhPw-lhN2cHbb3AMiqoMj",
+    "receiptSha256": "ef655aac7d5f2d26807ca07711077cb24671186290157ff1b4cf5627ed2228c8",
+    "receiptDriveFileId": "1dy_Wfm5oy0nQnnJPkeHvQ830rHlE24au",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.7, research/RP-DOSSIER-PURPOSE/relevance.csv:302 (row of 25-1022.00: score 34.7, tier C, firm prior 10, customer 16.7, product 8, module family team_scheduling); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:237, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 23 (task_statements.csv:5916-5938), counted from the CSV by script: 13 Core and 10 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 23 rows: 0 covered, 8 partial (5710, 5713, 5712, 5714, 5717, 21110, 5728, 5729), 15 missing. Reviewed in full by reviewer-sonnet-L267 and passed with two minors and no blocking finding (23 tasks, 13 Core and 10 Supplemental, IM values and ranks, 26 software rows, 105 cites resolved on 114b7eeaf0, 21 statuses following the only certified 25-1 sibling L239c1 (25-1043.00), the new rows 21110 (partial, staff scheduling via bookings, LC-D64(1)) and 21111 (missing, evaluating staff), 336 siblingCheck labels, term searches and 67 absolute-word sentences reproduced). The 8 partial rows rest on what a reachable page keeps for any business (documents, calendar, bookings, notes), none on an unruled owner question. Rated for a lecturer and head of department at a small private fee-charging postsecondary college in Trinidad and Tobago, by author judgement (scopeStatement; UNVERIFIED); whether such colleges are in v1's audience stays with the unruled owner question of L068 FU-ATLAS-STUDENT-RECORD; ttNote and licensing UNVERIFIED; no law, board or licence named; no clinical datum. The payload declares authorSession author-L267 and batch 'L267', matching the brief. Not a supersession: 25-1022.00 was never lean-certified before.",
+    "counts": {
+     "rows": 23,
+     "covered": 0,
+     "partial": 8,
+     "missing": 15,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "5710",
+       "5713",
+       "5712",
+       "5714",
+       "5717",
+       "21110",
+       "5728",
+       "5729"
+      ],
+      "missing": [
+       "5709",
+       "5711",
+       "5715",
+       "5716",
+       "20060",
+       "5720",
+       "5719",
+       "5721",
+       "5724",
+       "5723",
+       "21111",
+       "5725",
+       "5726",
+       "5722",
+       "5727"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L267, the batch's one occupation; the rows follow the certified L239c1 dossier (forestry and conservation science teachers, postsecondary, 25-1043.00), the closest certified occupation, whose 25 tasks match 21 of this occupation's 23 word for word or nearly so, read by script from the payload the atlas ledgers certify (/home/user/work/current4/LEAN-25-1043.00-L239c1.json, matched by its sha256 48cbcb1e948c07bef0b34f06511987eced7b984694fcb3453902cd23c70b067d); its product fragments were each read again on this batch's own archive of the pin 114b7eeaf0 and its patterns reused for the sibling search where the tasks match; the two tasks it lacks (21110 department and course schedules, 21111 faculty performance evaluations) were rated against the certified L068c4, L073c5, L189c1 and L252 rows and LC-D64(1); with one departure from L239c1, which rated class attendance and a class meeting as one booking per student, which the overlap check refuses for a second student of the same lecturer at the same time (apps/server/src/modules/bookings/bookings.service.ts:1366-1381): this dossier keeps a class register in the class meeting's calendar event and a contact note instead (rows 5713 and 5711), as the certified L220c1 row 22479 does; the ratings, the term searches, the sibling patterns for the two new tasks and every sibling reason are this batch's | notes.precedentsUsed: L239c1 (25-1043.00, forestry and conservation science teachers, postsecondary; CL-LEAN-20261217-A294-r1.json) for 21 of the 23 rows; L252 (25-9031.00, instructional coordinators) for rows 5710, 5712, 5728 and 21111; L220c1 (25-9042.00, teaching assistants) for rows 5709, 5711, 5712, 5713, 5717 and 5729; L237c2 (25-3041.00, tutors) for rows 5711, 5712 and 5713; L068c4 (11-9033.00) and L073c5 (11-9032.00) for rows 21110, 5719, 5722 and 5723; L189c1 (13-1151.00) for rows 5712, 21110 and 5722; each status read from the certified payload by script. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 5710<-L239c1 row 5830; 5709<-L220c1 row 22464; 5711<-L239c1 row 5824; 5713<-L239c1 row 5834; 5712<-L239c1 row 5829; 5715<-L128c2 row 20866; 5714<-L239c1 row 5836; 5716<-L058c3 row 16156; 20060<-L239c1 row 5823; 5717<-L239c1 row 5837; 5720<-L239c1 row 5835; 5719<-L239c1 row 5831; 5721<-L239c1 row 5839; 5724<-L239c1 row 5822; 21110<-L068c4 row 5245; 5723<-L239c1 row 5841; 21111<-L252 row 6871; 5725<-L239c1 row 5827; 5726<-L239c1 row 5843; 5722<-L239c1 row 5838; 5728<-L239c1 row 5826; 5727<-L239c1 row 5844; 5729<-L239c1 row 5842",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: row 5712 says a generated document 'goes by email only to a member'; it also downloads as a text file and the instance has Drive-link routes; the substance (no hand-out to students through the app) holds. Optional fix: 'is emailed to a member or downloaded'.",
+     "Minor in the r1 PASS review, no fix needed: notes.batchStatus names atlas commit 0f2c5c2 (303 ledgers, 526 payloads, A313 last), older than the checkout the reviewer read; the counts it gives reproduce."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L267",
+    "file": "LEAN-L267-followups.json",
+    "sourceFile": "followups.json (batch folder L267, r1; the only follow-up file of the batch)",
+    "sha256": "fbd0c98e6ca761974b13dca7fb50099bf1730240594537954019f2a4279fccbb",
+    "driveFileId": "1QjdJlPr5F0iZGniFMGAcHKMEriPOmXwi",
+    "receiptSha256": "78c7d737953df2dbca1c0966a439abca6b9aaf2f476447e4a1bf516c0f1bcc41",
+    "receiptDriveFileId": "1ir8xGSGcPATQhQPfURmOx9dgS5qPnKYy",
+    "review": {
+     "files": [
+      "REVIEW-25-1022.00-L267-reviewer-sonnet-L267.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (rowsNote and amendsDraftsNote hold; WORK-LEDGER 106/361/171 rows and 373 follow-up files searched with no matching row; every draft cited as holding a gap exists in the latest file named)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L267",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "fbd0c98e6ca761974b13dca7fb50099bf1730240594537954019f2a4279fccbb"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap of the dossier is held by an existing draft named on its row, or is a teaching, judging, conferring, attending or directing act with no record of its own (rating rule).",
+     "NO amendment (amendsDrafts []): the mathematics-specific needs (syllabus, examinations with due dates, weighted assessment components, reading list per course) are already points (1) and (2) of the L239 amendment of L068 FU-ATLAS-STUDENT-RECORD, and public universities' teaching is point (b) of the L239 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L267: NO new row and NO amendment. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L267 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A316-r1.json and CL-LEAN-20261217-A291-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L267, batch 'L267', matching the brief. Reviewer reviewer-sonnet-L267 (claude-sonnet-5-5); recorder recorder-L267-L273 (this session). No session is two of these.",
+  "Counts (from the file, by script): 25-1022.00: 23 rows: 0 covered, 8 partial (5710, 5713, 5712, 5714, 5717, 21110, 5728, 5729), 15 missing.",
+  "Follow-ups: NO new draft row and NO amendment (L068 FU-ATLAS-STUDENT-RECORD with its L239 amendment and L033 FU-ATLAS-PUBLIC-BODY-SCOPE referenced as they stand). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review: row 5712 says a generated document 'goes by email only to a member'; it also downloads as a text file and the instance has Drive-link routes; the substance (no hand-out to students through the app) holds. Optional fix: 'is emailed to a member or downloaded'. | Minor in the r1 PASS review, no fix needed: notes.batchStatus names atlas commit 0f2c5c2 (303 ledgers, 526 payloads, A313 last), older than the checkout the reviewer read; the counts it gives reproduce.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 the review names. All three were uploaded to Drive Claude/ (followups.json as LEAN-L267-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L267/receipts/DRIVE-IDS.json.",
+  "Lean total: 529 before, 530 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 529,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 530
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}
