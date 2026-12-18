@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L334",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2051.00-L334r2.json",
+  "sha256": "af2276e23639550cc05fc7f8e2d674b0c36a284e006df3dfe8895dfbae9a1afa"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4fb13977cb2c7864a9b450d6967ffc46fad2204a05ea640de76f9ab73d214191"
+ },
+ "result": "PASS",
+ "checked": "Delta re-check of revision r2: hash af2276e2... matched; lean_check LEAN_OK and lane_check LANE_OK on r2. Full structural diff against r1 by script: only batch, revision, timing.revisionUtc, scopeStatement (author judgement marker), ownedEventsNote and the followUp strings of productGaps rows 20490, 20491, 151 and 152 changed; no status, count, cite, role, approval, ownedEvents prefix, O*NET or follow-up file change, and followups.json is unchanged (4fb13977...). Each new pointer re-read against its draft: L026 (requirements, configuration, revisions kept), L112 (tender and certificate events, names left to the build; site-inspection event now marked author judgement), L036 (project deliverable issued by revision with a named checker when Projects returns), L002 (record per engagement spanning bookings and suppliers, linked to bookings, quote, invoice, expenses, tasks), L110 (cost lines, markup and margin, costed alternatives, unit-rate library). revision.changes lists every change. Recount: 0 covered, 1 partial, 15 missing unchanged.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Both r1 holds are fixed and the minor scope sentence is marked author judgement. No new issue.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "No new row; none needed. Each gap is an act with no record of its own under the rating rule, or is held by a named draft, apart from the two mis-descriptions in the findings above.",
+  "amendsDrafts": "No amendment; none needed. All referenced base drafts exist in the latest file of the batch named.",
+  "checkedAgainstCounts": "All reproduced: WORK-LEDGER 106/361/171 and six zero searches; draft-index counts 2, 0, 1, 3."
+ },
+ "productGapsRecount": {
+  "covered": 0,
+  "partial": 1,
+  "missing": 15,
+  "partialRows": [
+   "152"
+  ]
+ }
+}

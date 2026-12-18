@@ -1,0 +1,157 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A389-r1",
+  "ledgerSequence": "A389",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L334-L343",
+  "timestampUtc": "2026-12-18T06:01:03Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L343",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "19-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-1011.00",
+      "title": "Animal Scientists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L343",
+      "authorBatch": "L343",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-1011.00-L343.json",
+        "sha256": "2893888a7b007e255f3e3e9d71324c68f66771daa165743d7cc77c6a00a9eb07",
+        "bytes": 122024,
+        "driveFileId": "19lWe1uiGGLGDRAC5jr_8Vc4iX4dXqrD2",
+        "receiptFile": "LEAN-19-1011.00-L343-receipt.json",
+        "receiptSha256": "a7057a303202f90ca1922bc27a1a784a55d76177f90b3add0293ae320e32eb47",
+        "receiptDriveFileId": "1LrE7GC-WkzNgwzqfeVzgL1iWle9upidh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L343",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-1011.00-L343-reviewer-sonnet-L343.json",
+        "sha256": "f08dc8b47abce3dea544f3daaf3494fed22361f1724e68bf8b263eb7af989592",
+        "branchPath": "reviews/LEAN/REVIEW-19-1011.00-L343-reviewer-sonnet-L343.json",
+        "driveFileId": "1vHE6qXaVFT0wBJARCRw7dGd9y8nx3yi4",
+        "receiptSha256": "2175526db33f2db1377ac9485661d397298ab610d2b638b9d1b4bed3ae287c47",
+        "receiptDriveFileId": "15IS1ZudTrlQrXp-XOFzy0FChQaFDjjSU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-1011.00-L343.json), the only revision; its review is a PASS with no earlier HOLD. Tier C (relevance.csv:208, score 30.4, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:313, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the payload. Gaps (recomputed by script from productGaps): 9 rows: 0 covered, 1 partial (20865), 8 missing (5415, 5417, 5414, 5413, 5416, 5418, 5419, 5420). The reviewer recounted 0/1/8, recomputed the sibling counts over the certified payloads (row 5413 gives 53/47 against the stated 52/46 only because six later ledgers A378-A383 post-date the labelled state commit e081b06; the six differing rows match) and found no unreachable module counted as coverage. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L343, batch 'L343', as found (matches the brief). Not a supersession: 19-1011.00 was never lean-certified before.",
+        "counts": {
+          "rows": 9,
+          "covered": 0,
+          "partial": 1,
+          "missing": 8,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "20865"
+            ],
+            "missing": [
+              "5415",
+              "5417",
+              "5414",
+              "5413",
+              "5416",
+              "5418",
+              "5419",
+              "5420"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L343, one occupation; precedents as the author names them (notes.precedentsUsed): certified dossiers in O*NET minor group 19-1: L278 (food scientists and technologists, 19-1012.00), L167c2 (zoologists and wildlife biologists, 19-1023.00), L264 (range managers, 19-1031.02), L128c2 (park naturalists, 19-1031.03) and L226c1 (foresters, 19-1032.00); closely related: L117c1 (farm and home management educators, 25-9021.00), L177c2 (veterinarians, 29-1131.00), L070c3 (farmers, ranchers and other agricultural managers, 11-9013.00), L065c2 (veterinary assistants and laboratory animal caretakers, 31-9096.00), L022c1 (animal caretakers, 39-2021.00) and L106c2 (39-2011.00), and for the report row L271r2 (19-3041.00), L248c2 (19-2043.00) and L300 (19-2041.03). Each was read in the payload its ledger certifies, matched by sha256; the reverse error was checked against each named row (siblingCheck). The reviewer matched the ledger names of A294, A298, A301, A308, A310, A311, A314, A324, A327 and A350 to their occupations.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Reviewer note, left as backlog: row 20865 partial is a judgement (closer to L167c2 row 1496, missing, than to the report rows L271r2 5464, L248c2 24022, L300 19978); accepted because the oral and publication halves are marked missing within the row.",
+          "Reviewer note, left as backlog: record Client engagement says the invoice and the payments each name the member who recorded them, but only Payment.recordedBy (schema.prisma:3699) is cited; the Invoice model has no creator field, only the team activity log (invoice_created) names the actor.",
+          "Reviewer note, left as backlog: row 5417 follow-up says no clinical content is proposed while the referenced L070 draft points (3) and (4) include treatments and disease found; wording tension only.",
+          "Sibling counts for row 5413 read 52/46 at atlas commit e081b06 and 53/47 after A378-A383; no rating changes."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L343",
+        "file": "LEAN-L343-followups.json",
+        "sourceFile": "followups.json (batch folder L343; the file of record)",
+        "sha256": "b9938f4191d15aa037b3223bb3edd8fb9a1f734ba00a45e714753f5ac8b3cfb8",
+        "driveFileId": "1ED8-Fh9FVeY9ncQOYabpTd3-KqXX7sO7",
+        "receiptFile": "LEAN-L343-followups-receipt.json",
+        "receiptSha256": "b698e77fb3c2e04a36a634642cbde2c333348b3de1cd8d1779731c8be3589576",
+        "receiptDriveFileId": "12-UBmKBbeNja0Tvub69R0EKlS9YFgDhZ",
+        "review": {
+          "files": [
+            "REVIEW-19-1011.00-L343-reviewer-sonnet-L343.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 b9938f41...) in the PASS review; the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L343",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "b9938f4191d15aa037b3223bb3edd8fb9a1f734ba00a45e714753f5ac8b3cfb8"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is a research, analysis, advising, speaking, publishing or physical act with no record of its own, or is held by an existing draft named on its row (L002 with its L222 amendment, L022 with its L065 amendment, L070, L117, L051, L036 with its L048 amendment, L011, L033 with its L117 and L167 amendments).",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L343."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L343 (one new occupation under LC-D65), certified from its ; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L343, batch 'L343'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L343. Reviewer reviewer-sonnet-L343 (claude-sonnet-5-5); recorder recorder-L334-L343 (this session). No session is two of these.",
+    "Counts (from the file, by script): 19-1011.00: 9 rows: 0 covered, 1 partial (20865), 8 missing (5415, 5417, 5414, 5413, 5416, 5418, 5419, 5420).",
+    "Follow-ups: 0 new rows, 0 amendments; every gap is an act with no record of its own or is held by a named existing draft (see the follow-up block).",
+    "Reviewer backlog (left in the review files; nothing edited): Reviewer note, left as backlog: row 20865 partial is a judgement (closer to L167c2 row 1496, missing, than to the report rows L271r2 5464, L248c2 24022, L300 19978); accepted because the oral and publication halves are marked missing within the row. | Reviewer note, left as backlog: record Client engagement says the invoice and the payments each name the member who recorded them, but only Payment.recordedBy (schema.prisma:3699) is cited; the Invoice model has no creator field, only the team activity log (invoice_created) names the actor. | Reviewer note, left as backlog: row 5417 follow-up says no clinical content is proposed while the referenced L070 draft points (3) and (4) include treatments and disease found; wording tension only. | Sibling counts for row 5413 read 52/46 at atlas commit e081b06 and 53/47 after A378-A383; no rating changes.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L343 and uploaded to Drive Claude/ (follow-up file as LEAN-L343-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L343/receipts/.",
+    "Lean total: 601 before, 602 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 601,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A388-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 602
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

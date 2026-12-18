@@ -1,0 +1,192 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A388-r1",
+  "ledgerSequence": "A388",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L334-L343",
+  "timestampUtc": "2026-12-18T06:01:03Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L334",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "17-2051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-2051.00",
+      "title": "Civil Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L334",
+      "authorBatch": "L334",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2051.00-L334r2.json",
+        "sha256": "af2276e23639550cc05fc7f8e2d674b0c36a284e006df3dfe8895dfbae9a1afa",
+        "bytes": 79027,
+        "driveFileId": "1F_NLHo6Wt1Q4Oz7Iw_GO2qD4jOdYgA-4",
+        "receiptFile": "LEAN-17-2051.00-L334r2-receipt.json",
+        "receiptSha256": "a3d0e2d8c2ec8fa2bb3fe98fe33942910470dba8720b443d3fa96a118773a933",
+        "receiptDriveFileId": "1tc6k1-AVBNG-vTjQEEoSwDt6jmAyfrDR"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L334",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2051.00-L334r2-reviewer-sonnet-L334.json",
+        "sha256": "132a6baa4c3dffdb868406e76973635f6be562ff0e224b51662bc33b8af00e83",
+        "branchPath": "reviews/LEAN/REVIEW-17-2051.00-L334r2-reviewer-sonnet-L334.json",
+        "driveFileId": "1C8pcnQ2pouJ5T6_sFDzexVmus-T9jXbP",
+        "receiptSha256": "39ef28158c64492edb3aec5de0080388186ffa11f8c6e0bd979ee2fd695a0c76",
+        "receiptDriveFileId": "1_aL6Z139WnNIyktK8VlFubkk_bCzY2Kj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-17-2051.00-L334r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:158, score 30.9, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:304, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 16 rows: 0 covered, 1 partial (152), 15 missing (19610, 20490, 148, 147, 20491, 20489, 20492, 150, 151, 19607, 153, 19611, 155, 19609, 19608). The r1 payload (LEAN-17-2051.00-L334.json, sha256 3ff803361f246fa489154ab8315229a509f34774440e1799bd94dc40b4bf06d5, same author-L334, batch 'L334'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L334. Why HOLD: (1) productGaps row 152 followUp described the L026 draft FU-ATLAS-SOLUTION-QUOTE as 'a technical quote by phase', but the draft holds a quote built from recorded requirements, a configuration of options and revisions kept, and the words phase, stage, milestone and section appear nowhere in its file, so a phased fee proposal was not held by L026; (2) ownedEventsNote said a site-inspection event family was intended if the L112 draft FU-ATLAS-CONTRACT-ADMINISTRATION is built, but neither the L112 row nor the L320 amendment names such events (the draft says 'tender and certificate events, names left to the build'). Minor in the same review: a scopeStatement sentence on civil engineers working for public bodies was stated as fact and needed an author-judgement mark. What changed in r2 (as its revision.changes lists it): row 152 followUp now describes L026 as a quote built from recorded requirements and a configuration of options with revisions kept; ownedEventsNote now says the L112 draft names tender and certificate events, names left to the build, and marks the site-inspection event as this dossier's suggestion (author judgement); scopeStatement sentence marked author judgement; four other draft descriptions re-read and worded closer to their drafts (L036 on rows 152 and 20491, L002 on row 20490, L110 on row 151); batch 'L334r2' and timing.revisionUtc added. No status, count, cite, role, approval, O*NET or follow-up field changed (statuses and counts 0/1/15 unchanged) and followups.json is unchanged (4fb13977...). The same reviewer rechecked r2 as a delta (full structural diff against r1) and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L334, batch 'L334r2', as found (matches the brief's author-L334). Not a supersession: 17-2051.00 was never lean-certified before (r1 was held, never recorded).",
+        "counts": {
+          "rows": 16,
+          "covered": 0,
+          "partial": 1,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "152"
+            ],
+            "missing": [
+              "19610",
+              "20490",
+              "148",
+              "147",
+              "20491",
+              "20489",
+              "20492",
+              "150",
+              "151",
+              "19607",
+              "153",
+              "19611",
+              "155",
+              "19609",
+              "19608"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L334, one occupation; as the author names them (derivedFrom, productGapsNote): the contact, note, booking, calendar, Gmail, upload, quote, document generator, approval, role and event fragments were taken in the words of the L284 mechanical engineers dossier (17-2141.00, same pin 114b7eeaf0, reviewed PASS, lean-L284/review), with each cite resolved again on this batch's own archive of the pin; the engineering consultancy frame follows L284 and the certified L170c2 civil engineering technologists (17-3022.00), L174c2 energy engineers (17-2199.03), L253c1 industrial engineers (17-2112.00) and L112c4 architects (17-1011.00), with the uncertified L277 environmental engineers (17-2081.00, PASS at r2) and L316 surveyors (17-1022.00, PASS) dossiers read for consistency. Precedent statuses were read by script from the current certified payloads. Precedents used (productGapsNote): 11-1011.03, 11-9021.00, 11-9041.00, 11-9199.10, 11-9199.11, 13-1041.01, 13-2054.00, 15-1299.08, 17-1011.00, 17-2112.00, 17-2199.03, 17-3022.00, 19-3051.00, 23-1011.00, 41-9022.00, 47-1011.00, 47-1011.03, 47-2021.00, 47-3012.00, 47-4011.00, 53-1042.01, 53-6041.00. The single partial row 152 agrees with L170c2 row 1465, L174c2 row 20861 and L185c3 row 15373 (per the reviewer).",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor in the r1 HOLD review, repaired in r2: scopeStatement sentence on civil engineers in public bodies marked author judgement.",
+          "Minor in the r1 HOLD review, no change needed: productGaps 20490 wording that Projects sits under More only when its dormant flag is on or the business already used the module matches use-app-layout.ts:218-226 and the certified corpus; nav-config.ts:78-82 notes screens stay reachable under More until NAV-B-HIDE."
+        ],
+        "holdReview": {
+          "file": "REVIEW-17-2051.00-L334-reviewer-sonnet-L334.json",
+          "result": "HOLD",
+          "sha256": "4ab4330e60d920a5ff57aab2cfaf5448be333b0d72584b79bed74d0ff39ce212",
+          "payloadSha256": "3ff803361f246fa489154ab8315229a509f34774440e1799bd94dc40b4bf06d5",
+          "followupsPayloadSha256": "4fb13977cb2c7864a9b450d6967ffc46fad2204a05ea640de76f9ab73d214191",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L334",
+          "branchPath": "reviews/LEAN/REVIEW-17-2051.00-L334-reviewer-sonnet-L334.json",
+          "driveFileId": "1gU6GQDugilyXxL5IXr4ohe4W9KE6Rz37",
+          "receiptSha256": "ca8e6d36ce8af6bd37e6db8c02fcd2faef6d1ea917754310cdd4b94d890d38d2",
+          "receiptDriveFileId": "1GUyzi3ojvN7HlHiyg_eIzYqsKtl1cYzv"
+        },
+        "fixReview": {
+          "file": "REVIEW-17-2051.00-L334r2-reviewer-sonnet-L334.json",
+          "result": "PASS",
+          "sha256": "132a6baa4c3dffdb868406e76973635f6be562ff0e224b51662bc33b8af00e83",
+          "payloadSha256": "af2276e23639550cc05fc7f8e2d674b0c36a284e006df3dfe8895dfbae9a1afa",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L334"
+        },
+        "r1Payload": {
+          "file": "LEAN-17-2051.00-L334.json",
+          "sha256": "3ff803361f246fa489154ab8315229a509f34774440e1799bd94dc40b4bf06d5",
+          "bytes": 76485,
+          "driveFileId": "1Eh3EnRGjcw-nbHvIzAdGDCd-edkan3e6",
+          "receiptFile": "LEAN-17-2051.00-L334-receipt.json",
+          "receiptSha256": "947079d6bad00e23392bfe8eb1a735669c32e87facde8c5a38d0bddafd07ad5c",
+          "receiptDriveFileId": "1ntluQwIwaKxSTh_th7bx-ojq46illF97",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L334",
+        "file": "LEAN-L334-followups.json",
+        "sourceFile": "followups.json (batch folder L334; the file of record)",
+        "sha256": "4fb13977cb2c7864a9b450d6967ffc46fad2204a05ea640de76f9ab73d214191",
+        "driveFileId": "1dp1APaOdrg-2wcuFvti0T-27kWgHkoZj",
+        "receiptFile": "LEAN-L334-followups-receipt.json",
+        "receiptSha256": "76cfce7033097ecd0d6d2eb36af1d6c31f86139c7289907492d9e6fb660673a2",
+        "receiptDriveFileId": "1PdfJ6V0wZkTYkrjhObwuO7FPk1xg2ppB",
+        "review": {
+          "files": [
+            "REVIEW-17-2051.00-L334r2-reviewer-sonnet-L334.json",
+            "REVIEW-17-2051.00-L334-reviewer-sonnet-L334.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 4fb13977...) in the r2 PASS review and in the r1 HOLD review, whose holds were on the dossier's draft descriptions and not on the follow-up file (unchanged r1 to r2); the one follow-up file of the batch, the file of record",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L334",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "4fb13977cb2c7864a9b450d6967ffc46fad2204a05ea640de76f9ab73d214191"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: each gap is an act with no record of its own under the rating rule, or is held by a named existing draft (L033 with its L170 amendment, L061, L002, L112 with its L320 amendment, L036, L005, L011, L008 with its L085 and L316 amendments, L110, L026, L183 with its L186 amendment, L058, L128 with its L175 amendment).",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L334."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L334 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L334, batch 'L334r2'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L334. Reviewer reviewer-sonnet-L334 (claude-sonnet-5-5); recorder recorder-L334-L343 (this session). No session is two of these.",
+    "Counts (from the file, by script): 17-2051.00: 16 rows: 0 covered, 1 partial (152), 15 missing (19610, 20490, 148, 147, 20491, 20489, 20492, 150, 151, 19607, 153, 19611, 155, 19609, 19608).",
+    "Follow-ups: 0 new rows, 0 amendments; each gap is an act with no record of its own or is held by a named existing draft (see the follow-up block).",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, repaired in r2: scopeStatement sentence on civil engineers in public bodies marked author judgement. | Minor in the r1 HOLD review, no change needed: productGaps 20490 wording that Projects sits under More only when its dormant flag is on or the business already used the module matches use-app-layout.ts:218-226 and the certified corpus; nav-config.ts:78-82 notes screens stay reachable under More until NAV-B-HIDE.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L334 and uploaded to Drive Claude/ (follow-up file as LEAN-L334-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L334/receipts/. The r1 payload and the r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 600 before, 601 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 600,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A387-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 601
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

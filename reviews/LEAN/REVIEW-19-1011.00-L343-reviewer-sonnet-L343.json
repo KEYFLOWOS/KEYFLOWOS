@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L343",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1011.00-L343.json",
+  "sha256": "2893888a7b007e255f3e3e9d71324c68f66771daa165743d7cc77c6a00a9eb07"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b9938f4191d15aa037b3223bb3edd8fb9a1f734ba00a45e714753f5ac8b3cfb8"
+ },
+ "result": "PASS",
+ "checked": "Animal Scientists 19-1011.00 (tier C, relevance.csv:208 reproduced, score 30.4). Both hashes verified before reading. lean_check LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json prints dossier-schema problems, as expected for a follow-up file). O*NET by script against the pinned CSVs: all 9 task texts, types (7 Core, 2 Supplemental), IM values, row numbers 4210-4218 and 36443-36523 (81 rows), 27 software rows 15512-15538 with all 27 category/example pairs, 11 Hot Technology and 0 In Demand, occupation_data.csv:208, importance ranks. Product: all 82 distinct path:line cites opened with git show 114b7eeaf0 (none out of range); key lines read for the scope guards (crm, revenue, bookings, expenses, storefront, approval decide at operations write), Gmail DTO (to, subject, htmlBody, no attachment), Booking/Quote/ContactNote/ContactTask/Payment/Expense/DocumentInstance schema fields and models, booking-form staff required (245), documents.controller class-level operations write, document approver identity and time (491-498, 514-524), Staff preset and owner defaults (team/page.tsx:113-126), approval filing levels (15-25, 105-121), policy-engine tiers 2 and 3, flow-bridge patterns (booking. line 32, quote. line 76, /^calendar\\./ line 91) and the emitters (booking.created, booking.completed, quote.created, quote.accepted), v1-modules deferrals (projects, events, portal, marketing, key_inbox, capture hidden), compliance workbench six tabs and equipment register. The term search was re-run over 3,316 .ts/.tsx/.prisma files and reproduces every stated count (0 for all farm and genetics terms, breed 1, animal 2, nutrition 3, agriculture 1). The template-matcher replay of five phrases was re-run and agrees. 9 rows recounted: 0 covered, 1 partial (20865), 8 missing. The sibling counts were recomputed over the certified payloads and match for all nine rows (row 5413 gives 53/47 against the stated 52/46 only because six later ledgers A378-A383 post-date the labelled state commit e081b06; the 6 differing rows match). Ledger names of the cited precedents (A294, A298, A301, A308, A310, A311, A314, A324, A327, A350) match their occupations. 40 absolute-word sentences (no, only, none, nothing, cannot, never) swept; the checked ones hold, including no v1 upload filed against a contact, booking or generated document (the capture sheet that links a card photo to a contact is the hidden Capture module), Gmail with no attachment, no generator link to a contact, the Staff and owner levels, and no clinical datum or clinical-named record proposed. No named statute, board, licence or regulated-data claim; ttNote and licensing are UNVERIFIED. No unreachable module counted as coverage. followups.json: 0 rows and 0 amendments; the 13 referenced drafts each exist in the named file (L002, L222, L022, L065 r2, L070 r2, L117 r2, L051 r2, L036, L048 r2, L011 r2, L033, L167 r2); the WORK-LEDGER search on origin/main (106 in_flight, 361 follow_ups, 171 owner_queue; 0 hits for animal, livestock, breed, ration, herd, genetic, veterinary, farmers) and the follow-up file index (456 files, livestock 8, breed 5, herds 3, experiment 1, others 0) reproduce exactly; no duplicate dossier for 19-1011.00 exists in state or in other batch folders.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 20865 (write up or orally communicate research findings) is partial on the Gmail report kept as a contact note. This follows the certified L271r2 5464, L248c2 24022 and L300 19978 and the author names the same-group L167c2 1496 (missing, dissemination by papers and talks) with a reason. The task text is closer to 1496 than to those 'prepare a report' rows, so the call is a judgement; the oral and publication halves are marked missing within the row, so I accept it.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Record 'Client engagement' says the invoice and the payments are each 'naming the member who recorded it'. The basis cites only Payment.recordedBy (schema.prisma:3699); the Invoice model has no creator field, only the team activity log (invoice_created audit) names the actor.",
+   "fix": "say 'the payments naming the member who recorded them' or cite the activity log"
+  },
+  {
+   "severity": "note",
+   "text": "Row 5417 follow-up says the animal's clinical content is not proposed, while the referenced L070 draft points (3) and (4) include treatments and disease found. The dossier itself proposes nothing clinical, so this is a wording tension only.",
+   "fix": "optionally say 'this dossier proposes no clinical field; L070 points 3 to 4 are the farm's own'"
+  },
+  {
+   "severity": "note",
+   "text": "The pin 114b7eeaf0 is behind origin/main 4aa096763; none of the cited files changed except contact-detail-info.tsx (the useCompose line moved from 118) and reports.controller.ts, neither affecting a rating.",
+   "fix": "none"
+  }
+ ]
+}

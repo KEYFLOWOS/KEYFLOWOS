@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L334",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2051.00-L334.json",
+  "sha256": "3ff803361f246fa489154ab8315229a509f34774440e1799bd94dc40b4bf06d5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4fb13977cb2c7864a9b450d6967ffc46fad2204a05ea640de76f9ab73d214191"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both files matched the brief. lean_check LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json prints problems only because it is not a dossier). O*NET by script against the pinned CSVs: all 16 tasks (ids, text, Core/Supplemental 11/5, IM values, task_statements and task_ratings row numbers, ratings rows 26993-27136 = 144), 73 software rows 12806-12878 with category and example per row, Hot 24 and In Demand 8 with the eight names, occupation_data.csv:158, every 'above N' rank in coreDutiesSelectionNote, relevance.csv:158 (score 30.9, tier C) and lane allocation line 304; the occupation is in neither leanCertifiedIds nor depthCertifiedIds. Product: every path:line cite (full-path and short-form) read with git show 114b7eeaf0 (origin/main equals the pin); statuses, scopes and fields checked against code: contact statuses LEAD/PROSPECT/CLIENT/LOST, note 10,000 characters, quote create/convert/public accept with termsVersion and acceptedAt, quote fields, booking staff requirement (booking-form.tsx:245) and six statuses, booking notes route at bookings write, calendar dialog fields, Mark done, Gmail send DTO (to, subject, htmlBody only) and the compose modal's rich-text editor, document generator at operations write via HiddenModuleWrites (documents.controller.ts:21), Settings > Business profile > Outputs door, updateSection change log without a new version, approval recording approvedBy and approvedAt, DocumentInstance with no contact or project link, upload allow-list and the upload callers (none against a contact, booking or generated document), Staff and Owner preset defaults, nine approval types and filing levels, policy-engine discount Tier 2 and refund Tier 3, flow-bridge patterns (booking., quote. match; /^calendar\\./ does not match calendar_event.), emitters at bookings.service.ts:720/1945 and commerce.service.ts:2467/3439, rebook 42 days, Do Not Contact at transactional-email.service.ts:506, T&T checklist regulatedIndustry item with no body named, the V1_HIDDEN_MODULES ranges for projects, governance, contracts, procurement, presence_pages and key_inbox. Ratings: recounted 0 covered, 1 partial (152), 15 missing from productGaps; all 45 distinct sibling mentions (Lnnn row N, occupation, status, CL ledger) reproduced against current4 payloads and ledgers by sha256 (3 differ only by an Oxford comma in the task text); all 22 precedent occupations are in current_payloads4.tsv; the 17-2141, 17-2081, 17-2112, 17-2199.03 and 17-1022 payloads were compared for consistency; each missing row tested against the rating rule and LC-D63b/LC-D64, and the single partial (152, written report via generator plus customer fee proposal as quote) agrees with L170c2 1465, L174c2 20861, L185c3 15373. Counts reproduced by git grep on the pin: the six term searches (all 0, same file types and exclusions) and the 'deed' search of document-taxonomy.ts (0); onboarding replay by a port of matchIndustryTemplate (score 0 falls back to consulting for the three short names, 1.1 consulting for the two consultancy names); WORK-LEDGER at the pin (106 in_flight, 361 follow_ups, 171 owner_queue; the six searches 0 rows); the follow-up index over 442 draft files (civil engineer 2, right-of-way 0, site observation 1, traffic 3, same ids as stated). About 45 absolute-word sentences (only, no, none, nothing, cannot, never) were extracted by script and the checkable ones read against the code. No clinical datum, no named law, board, licence or standard (ttNote and licensing UNVERIFIED), no truncated string. Follow-ups: rows is empty and amendsDrafts is empty; each of the 13 named drafts and amendments exists in the latest file of the batch named (L061 r3, L011 r2, L110 r2, L058 r2, L170 r2 and so on) and the L170 (b), L112 (2) and L183 (3) points exist as cited.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "productGaps row 152 followUp describes the L026 draft wrongly: it lists 'a technical quote by phase: L026 draft FU-ATLAS-SOLUTION-QUOTE (lean-L026/followups.json)'. The L026 draft (a row of lean-L026/followups.json) holds a technical quote built from recorded requirements, a configuration of options, and revisions kept; the words phase, stage, milestone and section appear nowhere in that file (checked by script). A gap named as held must be held by the draft cited, so a phased fee proposal is not held by L026.",
+   "fix": "Reword the pointer to what L026 holds, for example 'a quote with its requirements, configuration and sent revisions kept: L026 draft FU-ATLAS-SOLUTION-QUOTE', or drop it; the same applies to any other place that repeats 'by phase'."
+  },
+  {
+   "severity": "hold",
+   "text": "ownedEventsNote ends 'Intended, not emitted: a site-inspection event family (inspection done, defect found), if L112 draft FU-ATLAS-CONTRACT-ADMINISTRATION is built.' Neither the L112 row nor the L320 amendment names such events: the L112 draft says 'Events: tender and certificate events, names left to the build', and the L320 amendment names no event. The sentence attributes an intent to a draft that does not hold it.",
+   "fix": "Say what the draft names ('tender and certificate events, names left to the build', L112) or state plainly that a site-inspection event is this dossier's suggestion (author judgement) and not in any draft."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement states as fact that 'Many civil engineers work for ministries, municipal corporations or statutory bodies on public infrastructure'. It is not an O*NET fact or sourced, though it is hedged to the owner-first L033/L170 question and names no law or body. Mark it author judgement.",
+   "fix": "Add '(author judgement)'."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 20490 says Projects is under More only when its dormant flag is on or the business already used the module. This is the wording used in the certified corpus and matches use-app-layout.ts:218-226, so it is not a hold; noted only because nav-config.ts:78-82 says screens stay reachable under More until NAV-B-HIDE.",
+   "fix": "None needed."
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "No new row; none needed. Each gap is an act with no record of its own under the rating rule, or is held by a named draft, apart from the two mis-descriptions in the findings above.",
+  "amendsDrafts": "No amendment; none needed. All referenced base drafts exist in the latest file of the batch named.",
+  "checkedAgainstCounts": "All reproduced: WORK-LEDGER 106/361/171 and six zero searches; draft-index counts 2, 0, 1, 3."
+ },
+ "productGapsRecount": {
+  "covered": 0,
+  "partial": 1,
+  "missing": 15,
+  "partialRows": [
+   "152"
+  ]
+ }
+}
