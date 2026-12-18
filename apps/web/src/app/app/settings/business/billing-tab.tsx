@@ -481,7 +481,7 @@ export function BillingTab() {
           <button
             key={key}
             onClick={() => setActiveSubTab(key)}
-            className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all shrink-0 ${
+            className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors shrink-0 ${
               activeSubTab === key ? "text-foreground" : "text-muted-foreground hover:text-foreground/80"
             }`}
           >
@@ -653,7 +653,7 @@ export function BillingTab() {
                       {!r.isUnlimited && r.limit > 0 && (
                         <div className="h-1 bg-background/40 rounded-full overflow-hidden mt-1.5">
                           <div
-                            className={`h-full rounded-full transition-all ${
+                            className={`h-full rounded-full transition-colors ${
                               r.atLimit ? "bg-red-400" : r.nearLimit ? "bg-amber-400" : "bg-emerald-400"
                             }`}
                             style={{ width: `${r.percent}%` }}
@@ -678,7 +678,7 @@ export function BillingTab() {
                         <button
                           key={c}
                           onClick={() => setSelectedCurrency(c)}
-                          className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+                          className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
                             selectedCurrency === c
                               ? "bg-background text-foreground shadow-sm border border-border/60"
                               : "text-muted-foreground hover:text-foreground"
@@ -705,7 +705,7 @@ export function BillingTab() {
                         return (
                           <div
                             key={planId}
-                            className={`relative rounded-xl border p-4 transition-all hover:shadow-md ${
+                            className={`relative rounded-xl border p-4 transition-colors hover:shadow-md ${
                               isPopular ? "border-[hsl(var(--kf-accent1))]/40 ring-1 ring-[hsl(var(--kf-accent1))]/20" : "border-border/40"
                             }`}
                           >
@@ -739,7 +739,7 @@ export function BillingTab() {
                               <button
                                 onClick={() => handleStartTrial(planId)}
                                 disabled={upgrading}
-                                className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl bg-[hsl(var(--kf-accent1))] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-all"
+                                className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl bg-[hsl(var(--kf-accent1))] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-colors"
                               >
                                 {upgrading ? "..." : "Start Trial"}
                                 <ArrowUpRight className="w-3 h-3" />
@@ -747,7 +747,7 @@ export function BillingTab() {
                               <button
                                 onClick={() => { setCheckoutPlan(planId); setCheckoutMethod("manual"); setCheckoutRef(""); setCheckoutNotes(""); }}
                                 disabled={upgrading}
-                                className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border border-border/60 text-xs font-medium hover:bg-muted/20 disabled:opacity-50 transition-all"
+                                className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border border-border/60 text-xs font-medium hover:bg-muted/20 disabled:opacity-50 transition-colors"
                               >
                                 <CreditCard className="w-3 h-3" /> Pay
                               </button>
@@ -1140,7 +1140,7 @@ export function BillingTab() {
                       key={m.id}
                       onClick={() => !("disabled" in m && m.disabled) && setCheckoutMethod(m.id)}
                       disabled={"disabled" in m && m.disabled}
-                      className={`relative p-3 rounded-xl border text-left transition-all ${
+                      className={`relative p-3 rounded-xl border text-left transition-colors ${
                         checkoutMethod === m.id
                           ? "border-[hsl(var(--kf-accent1))]/60 bg-[hsl(var(--kf-accent1))]/5"
                           : "border-border/30 hover:border-border/60"
@@ -1181,14 +1181,14 @@ export function BillingTab() {
               <div className="flex gap-2">
                 <button
                   onClick={() => setCheckoutPlan(null)}
-                  className="flex-1 py-2.5 rounded-xl border border-border/60 text-sm font-medium hover:bg-muted/20 transition-all"
+                  className="flex-1 py-2.5 rounded-xl border border-border/60 text-sm font-medium hover:bg-muted/20 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCheckoutPay}
                   disabled={checkoutProcessing}
-                  className="flex-1 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
                   style={{ backgroundColor: "hsl(var(--kf-accent1))" }}
                 >
                   {checkoutProcessing ? (

@@ -340,7 +340,7 @@ export function CatalogManager({
                             key={opt.value}
                             type="button"
                             onClick={() => onCategoryEmphasisChange(cat, opt.value)}
-                            className="text-[9px] px-2 py-0.5 rounded-md transition-all"
+                            className="text-[9px] px-2 py-0.5 rounded-md transition-colors"
                             style={{
                               background: current === opt.value ? `${opt.color}20` : "hsl(var(--kf-muted) / 0.3)",
                               color: current === opt.value ? opt.color : "hsl(var(--kf-muted-foreground))",
@@ -396,7 +396,7 @@ export function CatalogManager({
                   <button
                     key={cat}
                     onClick={() => setCategoryFilter(cat)}
-                    className={`px-3 py-1.5 text-xs rounded-lg transition-all ${categoryFilter === cat ? "kf-btn-primary" : "kf-btn-secondary"}`}
+                    className={`px-3 py-1.5 text-xs rounded-lg transition-colors ${categoryFilter === cat ? "kf-btn-primary" : "kf-btn-secondary"}`}
                   >
                     {cat}
                   </button>
@@ -417,7 +417,7 @@ export function CatalogManager({
             <button
               onClick={handleBulkAdd}
               disabled={bulkRunning || products.every((p) => liveProductIds.has(p.id))}
-              className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-all ${
+              className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${
                 bulkConfirm === "add"
                   ? "bg-emerald-500/20 border border-emerald-500/30 text-emerald-400"
                   : "kf-btn-secondary"
@@ -432,7 +432,7 @@ export function CatalogManager({
                 onClick={handleBulkRemove}
                 disabled={bulkRunning}
                 style={{ opacity: bulkRunning ? 0.3 : 1 }}
-                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-all ${
+                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${
                   bulkConfirm === "remove"
                     ? "bg-red-500/20 border border-red-500/30 text-red-400"
                     : "kf-btn-secondary text-red-400"
@@ -593,7 +593,7 @@ function CatalogItem({
       value={p}
       dragListener={isDraggable}
       onDragEnd={onDragEnd}
-      className={`w-full rounded-xl overflow-hidden transition-all ${isProcessing ? "opacity-60 pointer-events-none" : ""}`}
+      className={`w-full rounded-xl overflow-hidden transition-colors ${isProcessing ? "opacity-60 pointer-events-none" : ""}`}
       style={{
         border: isSelected
           ? "1px solid hsl(var(--kf-accent2) / 0.4)"
@@ -635,7 +635,7 @@ function CatalogItem({
 
         <button
           onClick={(e) => { e.stopPropagation(); onSelect(); }}
-          className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0 border transition-all"
+          className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0 border transition-colors"
           style={{
             borderColor: isSelected ? "hsl(var(--kf-accent2))" : "hsl(var(--kf-border))",
             background: isSelected ? "hsl(var(--kf-accent2))" : "transparent",
@@ -654,7 +654,7 @@ function CatalogItem({
           aria-label={isOnStore ? "Remove from store" : "Add to store"}
         >
           <div
-            className="h-5 w-5 rounded-md border-2 flex items-center justify-center transition-all"
+            className="h-5 w-5 rounded-md border-2 flex items-center justify-center transition-colors"
             style={isOnStore ? { backgroundColor: "hsl(var(--kf-accent1))", borderColor: "hsl(var(--kf-accent1))" } : { borderColor: "hsl(var(--kf-muted-foreground)/0.3)" }}
           >
             {isProcessing ? (

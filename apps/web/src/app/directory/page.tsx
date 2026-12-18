@@ -155,7 +155,7 @@ export default function DirectoryPage() {
             </Link>
             <Link
               href="/auth/signup"
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors"
             >
               Start Free
             </Link>
@@ -214,7 +214,7 @@ export default function DirectoryPage() {
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
               placeholder="Search by business name, category or location"
-              className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] pl-11 pr-4 py-3.5 text-sm placeholder:text-[hsl(30_10%_40%)] focus:border-[hsl(24_95%_53%)] focus:outline-none focus:ring-1 focus:ring-[hsl(24_95%_53%/0.2)] transition-all"
+              className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] pl-11 pr-4 py-3.5 text-sm placeholder:text-[hsl(30_10%_40%)] focus:border-[hsl(24_95%_53%)] focus:outline-none focus:ring-1 focus:ring-[hsl(24_95%_53%/0.2)] transition-colors"
             />
           </div>
         </motion.div>
@@ -231,7 +231,7 @@ export default function DirectoryPage() {
             <button
               key={cat}
               onClick={() => { setActiveCategory(cat); setPage(1); }}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 activeCategory === cat
                   ? "bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] text-white shadow-lg shadow-orange-500/20"
                   : "bg-white/[0.04] border border-white/[0.08] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.07]"
@@ -255,7 +255,7 @@ export default function DirectoryPage() {
               <button
                 key={city}
                 onClick={() => { setActiveCity(city); setPage(1); }}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   activeCity === city
                     ? "bg-[hsl(173_58%_39%/0.2)] border border-[hsl(173_58%_39%/0.4)] text-[hsl(173_58%_60%)]"
                     : "bg-white/[0.03] border border-white/[0.06] text-[hsl(30_10%_45%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.06]"
@@ -293,7 +293,7 @@ export default function DirectoryPage() {
             <p className="text-sm text-[hsl(30_10%_45%)] mb-4">{error}</p>
             <button
               onClick={() => { void fetchDirectory(); }}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors"
             >
               Try Again
             </button>
@@ -342,7 +342,7 @@ export default function DirectoryPage() {
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.06] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.06] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -352,7 +352,7 @@ export default function DirectoryPage() {
             <button
               onClick={() => setPage((p) => Math.min(data.pageCount, p + 1))}
               disabled={page >= data.pageCount}
-              className="p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.06] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.06] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -411,7 +411,7 @@ function BusinessCard({ business }: { business: DirectoryBusiness }) {
     .join(", ");
 
   return (
-    <div className="group flex h-full flex-col rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-[hsl(24_95%_53%/0.25)] transition-all p-5">
+    <div className="group flex h-full flex-col rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-[hsl(24_95%_53%/0.25)] transition-colors p-5">
       <div className="flex items-start gap-4 mb-4">
         <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-[hsl(24_95%_53%/0.15)] to-[hsl(173_58%_39%/0.1)] ring-1 ring-white/[0.08] flex items-center justify-center text-sm font-bold text-[hsl(30_20%_85%)]">
           {business.logoUrl ? (
@@ -454,7 +454,7 @@ function BusinessCard({ business }: { business: DirectoryBusiness }) {
         <div className="flex items-center gap-2">
           <Link
             href={`/book/${encodeURIComponent(business.slug)}`}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all shadow-lg shadow-orange-500/10"
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors shadow-lg shadow-orange-500/10"
           >
             Visit
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -464,7 +464,7 @@ function BusinessCard({ business }: { business: DirectoryBusiness }) {
               href={business.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.06] transition-all"
+              className="p-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.06] transition-colors"
               title="External website"
             >
               <Globe className="w-4 h-4" />
