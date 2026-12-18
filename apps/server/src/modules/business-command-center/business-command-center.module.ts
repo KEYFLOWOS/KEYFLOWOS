@@ -1,4 +1,5 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
+import { BUSINESS_COMMAND_CENTER_PORT } from '../../core/ports/domain-ports';
 import { IntelligenceModule } from '../intelligence/intelligence.module';
 import { KeyAutonomyModule } from '../key-autonomy/key-autonomy.module';
 import { TemporalFlowModule } from '../temporal-flow/temporal-flow.module';
@@ -14,6 +15,7 @@ import { CommandCenterKeyGenomeBridgeService } from './command-center-key-genome
 import { TodayController } from './today.controller';
 import { TodayService } from './today.service';
 
+@Global()
 @Module({
   imports: [
     IntelligenceModule,
@@ -23,11 +25,11 @@ import { TodayService } from './today.service';
     BusinessAssetsModule,
     BlueprintModule,
     KeyGenomeModule,
-    forwardRef(() => FinanceModule),
-    forwardRef(() => CommerceModule),
+    FinanceModule,
+    CommerceModule,
   ],
   controllers: [BusinessCommandCenterController, TodayController],
-  providers: [BusinessCommandCenterService, CommandCenterKeyGenomeBridgeService, TodayService],
-  exports: [BusinessCommandCenterService, CommandCenterKeyGenomeBridgeService, TodayService],
+  providers: [BusinessCommandCenterService, { provide: BUSINESS_COMMAND_CENTER_PORT, useExisting: BusinessCommandCenterService }, CommandCenterKeyGenomeBridgeService, TodayService],
+  exports: [BusinessCommandCenterService, BUSINESS_COMMAND_CENTER_PORT, CommandCenterKeyGenomeBridgeService, TodayService],
 })
 export class BusinessCommandCenterModule {}

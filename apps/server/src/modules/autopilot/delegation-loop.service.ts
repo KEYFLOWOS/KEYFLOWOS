@@ -6,7 +6,7 @@ import { AiMemoryService } from '../ai/ai-memory.service';
 import { modulesFromIdentifiers } from '../ai/memory-classification';
 import { AiExecutionLogService } from '../ai/ai-execution-log.service';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
-import { ClientMomentumService } from '../momentum/client-momentum.service';
+import { CLIENT_MOMENTUM_PORT, type ClientMomentumPort } from '../../core/ports/domain-ports';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CrmTimelineService } from '../crm/crm-timeline.service';
 import { CommerceService } from '../commerce/commerce.service';
@@ -113,7 +113,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     @Inject(TransactionalEmailService) private readonly emailService: TransactionalEmailService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
     @Inject(CrmTimelineService) private readonly timeline: CrmTimelineService,
-    @Optional() @Inject(ClientMomentumService) private readonly momentumService: ClientMomentumService | null,
+    @Optional() @Inject(CLIENT_MOMENTUM_PORT) private readonly momentumService: ClientMomentumPort | null,
     // AutopilotModule does not import CommerceModule; CommerceService is
     // resolved at call time, as FlowOrchestratorService resolves it.
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
