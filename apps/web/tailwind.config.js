@@ -79,9 +79,9 @@ module.exports = {
         'depth-3': '0 24px 48px rgba(0, 0, 0, 0.16)',
       },
       borderRadius: {
-        lg: '14px',
-        xl: '18px',
-        '2xl': '16px',
+        lg: '12px',
+        xl: '16px',
+        '2xl': '20px',
         '3xl': '24px',
       },
       transitionTimingFunction: {

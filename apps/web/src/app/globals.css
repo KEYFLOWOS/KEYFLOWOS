@@ -4,10 +4,13 @@
 
 @layer base {
   :root {
-    --kf-accent1: 24 95% 53%;
-    --kf-accent2: 173 58% 39%;
-    --kf-accent1-hex: #F97316;
-    --kf-accent2-hex: #14B8A6;
+    /* WCAG 2.1 AA calibrated brand tokens (>= 4.5:1 contrast with foreground) */
+    --kf-accent1: 21 90% 40%;
+    --kf-accent2: 174 72% 28%;
+    --kf-accent1-hex: #C2410C;
+    --kf-accent2-hex: #147B70;
+    --kf-accent1-foreground: 0 0% 100%;
+    --kf-accent2-foreground: 0 0% 100%;
 
     --kf-background: 30 20% 98%;
     --kf-foreground: 24 10% 10%;
@@ -18,8 +21,8 @@
     --kf-popover: 0 0% 100%;
     --kf-popover-foreground: 24 10% 10%;
 
-    --kf-border: 30 15% 90%;
-    --kf-input: 30 15% 90%;
+    --kf-border: 30 15% 88%;
+    --kf-input: 30 15% 88%;
 
     --kf-primary: var(--kf-accent1);
     --kf-primary-foreground: 0 0% 100%;
@@ -28,12 +31,12 @@
     --kf-secondary-foreground: 0 0% 100%;
 
     --kf-muted: 30 10% 94%;
-    --kf-muted-foreground: 24 5% 45%;
+    --kf-muted-foreground: 24 8% 38%;
 
     --kf-accent: var(--kf-accent2);
     --kf-accent-foreground: 0 0% 100%;
 
-    --kf-destructive: 0 84% 60%;
+    --kf-destructive: 0 74% 42%;
     --kf-destructive-foreground: 0 0% 100%;
 
     --kf-ring: var(--kf-accent1);
@@ -54,17 +57,17 @@
     --kf-depth-3: 0 24px 48px -8px rgb(0 0 0 / 0.25), 0 8px 16px -4px rgb(0 0 0 / 0.15);
     --kf-glass-highlight: linear-gradient(180deg, hsl(var(--kf-foreground) / 0.06) 0%, transparent 100%);
     --kf-unlock-gold: 45 90% 55%;
-    --kf-violet-accent: 260 70% 60%;
+    --kf-violet-accent: 260 70% 54%;
 
-    --kf-success: 142 76% 36%;
+    --kf-success: 142 72% 29%;
     --kf-success-foreground: 0 0% 100%;
     --kf-warning: 38 92% 50%;
-    --kf-warning-foreground: 0 0% 100%;
-    --kf-error: 0 84% 60%;
+    --kf-warning-foreground: 24 10% 10%;
+    --kf-error: 0 74% 42%;
     --kf-error-foreground: 0 0% 100%;
-    --kf-info: 217 91% 60%;
+    --kf-info: 217 85% 45%;
     --kf-info-foreground: 0 0% 100%;
-    --kf-neutral: 215 16% 47%;
+    --kf-neutral: 215 18% 40%;
 
     /* ─── Layers: the one z-index table (SWP-LAYERS, FU-OVERLAY-LAYER-TABLE) ───
        Every fixed element, the shell's and the pages', takes its z-index from
@@ -143,6 +146,9 @@
   }
 
   .dark {
+    --kf-accent1-foreground: 0 0% 100%;
+    --kf-accent2-foreground: 0 0% 100%;
+
     --kf-background: 240 6% 5%;
     --kf-foreground: 0 0% 95%;
 
@@ -152,8 +158,8 @@
     --kf-popover: 240 5% 9%;
     --kf-popover-foreground: 0 0% 95%;
 
-    --kf-border: 240 4% 14%;
-    --kf-input: 240 4% 14%;
+    --kf-border: 240 4% 16%;
+    --kf-input: 240 4% 16%;
 
     --kf-primary: var(--kf-accent1);
     --kf-primary-foreground: 0 0% 100%;
@@ -162,12 +168,13 @@
     --kf-secondary-foreground: 0 0% 100%;
 
     --kf-muted: 240 4% 12%;
-    --kf-muted-foreground: 240 4% 46%;
+    /* WCAG 2.1 AA: >= 6.4:1 on dark card & background, >= 5.5:1 on dark muted */
+    --kf-muted-foreground: 240 5% 66%;
 
     --kf-accent: var(--kf-accent2);
     --kf-accent-foreground: 0 0% 100%;
 
-    --kf-destructive: 0 62% 50%;
+    --kf-destructive: 0 72% 45%;
     --kf-destructive-foreground: 0 0% 100%;
 
     --kf-ring: var(--kf-accent1);
@@ -186,26 +193,26 @@
     --kf-depth-3: 0 24px 48px -8px rgb(0 0 0 / 0.6), 0 8px 16px -4px rgb(0 0 0 / 0.4);
 
     --kf-success: 142 71% 45%;
-    --kf-success-foreground: 0 0% 100%;
+    --kf-success-foreground: 24 10% 8%;
     --kf-warning: 38 92% 50%;
-    --kf-warning-foreground: 0 0% 100%;
-    --kf-error: 0 62% 50%;
+    --kf-warning-foreground: 24 10% 8%;
+    --kf-error: 0 72% 45%;
     --kf-error-foreground: 0 0% 100%;
     --kf-info: 217 91% 60%;
-    --kf-info-foreground: 0 0% 100%;
-    --kf-neutral: 215 14% 55%;
+    --kf-info-foreground: 24 10% 8%;
+    --kf-neutral: 215 16% 64%;
 
     /* ─── NEW v2: dark mode tokens ─── */
     --kf-violet: 260 80% 72%;
-    --kf-violet-foreground: 0 0% 100%;
+    --kf-violet-foreground: 24 10% 8%;
     --kf-gold: 45 85% 55%;
-    --kf-gold-foreground: 24 10% 10%;
+    --kf-gold-foreground: 24 10% 8%;
     --kf-rose: 342 80% 62%;
-    --kf-rose-foreground: 0 0% 100%;
+    --kf-rose-foreground: 24 10% 8%;
     --kf-mint: 158 60% 48%;
-    --kf-mint-foreground: 0 0% 100%;
+    --kf-mint-foreground: 24 10% 8%;
     --kf-sky: 199 85% 58%;
-    --kf-sky-foreground: 0 0% 100%;
+    --kf-sky-foreground: 24 10% 8%;
 
     --kf-surface: 240 6% 8%;
     --kf-surface-foreground: 0 0% 95%;
@@ -672,8 +679,22 @@
   }
 }
 
-.safe-area-pb {
-  padding-bottom: env(safe-area-inset-bottom, 0);
+.safe-area-pb,
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-pt,
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.h-safe-area-inset-bottom {
+  height: env(safe-area-inset-bottom, 0px);
+}
+
+.h-safe-area-inset-top {
+  height: env(safe-area-inset-top, 0px);
 }
 
 html {
