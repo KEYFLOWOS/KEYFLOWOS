@@ -39,7 +39,7 @@ import type { BusinessAsset, Prisma } from '@prisma/client';
 import type { KeyGenomeScore, ModuleReadinessData } from '../business-genome/key-genome/key-genome.types';
 import type { KeyExecutiveMode, KeyExecutiveModeBrief } from '../intelligence/key-executive-mode.types';
 import type { BusinessExecutiveBrief } from '../intelligence/business-intelligence.types';
-import type { TemporalFlowAnalysis } from '../temporal-flow/temporal-flow.types';
+import type { TemporalFlowAnalysis } from '../../core/temporal/temporal-flow.types';
 import type { GenomeIntegrityResult } from '../blueprint/blueprint.types';
 import type { ConstitutionStaleness } from '../business-genome/constitution-version.types';
 import type {

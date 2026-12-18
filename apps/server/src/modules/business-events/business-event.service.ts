@@ -6,7 +6,7 @@ import {
   filterOutSecretRows,
   projectBusinessEventRowsForReader,
   type MemoryReaderContext,
-} from '../key-cortex/memory-class-read-projection';
+} from '../../core/memory/memory-class-read-projection';
 import { safeRedactedSnapshot } from '../../core/security/redaction';
 import {
   CreateBusinessEventInput,

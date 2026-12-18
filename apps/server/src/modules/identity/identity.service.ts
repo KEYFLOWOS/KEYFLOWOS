@@ -41,7 +41,7 @@ import {
 import { memberModuleLevel as resolveMemberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { membershipApprovalTier } from '../../core/authority/approval-tier';
 import { draftPayloadFollowingBusinessSlug } from '../site/presence/presence.service';
-import { resolveCrmAccess, type CrmAccess } from '../crm/crm-permissions.helper';
+import { resolveCrmAccess, type CrmAccess } from '../../core/crm/crm-permissions.helper';
 
 /**
  * W6-IDENTITY-REKEY-CREATOR (D-73): the reserved key a trigger rule records its creator under,

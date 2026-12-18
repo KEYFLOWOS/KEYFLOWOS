@@ -6,7 +6,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { ExpenseCreatedPayload } from '../../core/event-bus/events.types';
 import { ExpensePostingService } from '../finance/expense-posting.service';
 import { PostingService, normalizeCurrency } from '../finance/posting.service';
-import { moneyEquals, roundMoney, toCents } from '../commerce/money';
+import { moneyEquals, roundMoney, toCents } from '../../core/commerce/money';
 import { TimelineService } from '../timeline/timeline.service';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { isSystemActor } from '../../core/auth/system-actor';

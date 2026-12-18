@@ -9,7 +9,7 @@ import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import { TemporalFlowService, type TemporalFlowReader } from '../temporal-flow/temporal-flow.service';
-import type { TemporalFlowGenomeCandidate } from '../temporal-flow/temporal-flow.types';
+import type { TemporalFlowGenomeCandidate } from '../../core/temporal/temporal-flow.types';
 import { DNA_SECTION_KEYS, type DnaSectionKey } from '../blueprint/blueprint.types';
 import type {
   GenomeEvolutionProposalData,

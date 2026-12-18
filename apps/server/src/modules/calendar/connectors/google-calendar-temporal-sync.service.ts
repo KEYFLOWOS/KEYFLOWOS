@@ -1,7 +1,7 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { CalendarService } from '../../bookings/calendar.service';
 import { TemporalFlowService } from '../../temporal-flow/temporal-flow.service';
-import type { TemporalConnectorNormalizer, TemporalFlowEventInput } from '../../temporal-flow/temporal-flow.types';
+import type { TemporalConnectorNormalizer, TemporalFlowEventInput } from '../../../core/temporal/temporal-flow.types';
 
 const PULL_HORIZON_DAYS = 60;
 
