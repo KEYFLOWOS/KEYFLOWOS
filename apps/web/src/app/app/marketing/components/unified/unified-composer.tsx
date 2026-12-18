@@ -238,7 +238,7 @@ interface DraftState {
 }
 
 function saveDraftToStorage(data: DraftState) {
-  try { sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({ ...data, savedAt: Date.now() })); } catch {}
+  try { sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({ ...data, savedAt: Date.now() })); } catch (__nfErr) { console.warn(`[unified-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 function loadDraftFromStorage(): DraftState | null {
@@ -251,11 +251,11 @@ function loadDraftFromStorage(): DraftState | null {
       return null;
     }
     return parsed;
-  } catch { return null; }
+  } catch (__nfErr) { console.warn(`[unified-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return null; }
 }
 
 function clearDraftFromStorage() {
-  try { sessionStorage.removeItem(DRAFT_STORAGE_KEY); } catch {}
+  try { sessionStorage.removeItem(DRAFT_STORAGE_KEY); } catch (__nfErr) { console.warn(`[unified-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 function peekCrossModulePrefill(): { body?: string; subject?: string } {
@@ -265,7 +265,7 @@ function peekCrossModulePrefill(): { body?: string; subject?: string } {
     const s = sessionStorage.getItem("kf_composer_subject");
     if (b) result.body = b;
     if (s) result.subject = s;
-  } catch {}
+  } catch (__nfErr) { console.warn(`[unified-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   return result;
 }
 
@@ -273,7 +273,7 @@ function clearCrossModulePrefill() {
   try {
     sessionStorage.removeItem("kf_composer_body");
     sessionStorage.removeItem("kf_composer_subject");
-  } catch {}
+  } catch (__nfErr) { console.warn(`[unified-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 export function UnifiedComposer({
@@ -632,7 +632,7 @@ export function UnifiedComposer({
           break;
         }
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[unified-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("AI action failed — try again");
     } finally {
       setAiRunning(null);
@@ -683,7 +683,7 @@ export function UnifiedComposer({
           toast.error(`Failed to upload ${file.name}`);
         }
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[unified-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Media upload failed");
     } finally {
       setUploading(false);

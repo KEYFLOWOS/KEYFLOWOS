@@ -201,7 +201,7 @@ function MarketplacePageInner() {
             break;
           }
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       setLoading(false);
     },
     [businessId, basePath, commercePath]
@@ -245,7 +245,7 @@ function MarketplacePageInner() {
       }
       setShowProductEditor(false);
       await loadTab("catalog");
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setProductSaving(false);
   };
 
@@ -313,7 +313,7 @@ function MarketplacePageInner() {
         return;
       }
       setShowModal(false);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSaving(false);
   };
 
@@ -336,7 +336,7 @@ function MarketplacePageInner() {
           break;
         }
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 
   const handleStatusUpdate = async (orderId: string, status: string) => {
@@ -344,7 +344,7 @@ function MarketplacePageInner() {
     try {
       await apiPatch(`${basePath}/orders/${orderId}/status`, { status });
       await loadTab("orders");
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 
   const handleUpdateListing = async (id: string, data: Record<string, unknown>) => {
@@ -352,7 +352,7 @@ function MarketplacePageInner() {
     try {
       await apiPatch(`${basePath}/listings/${id}`, data);
       await loadTab("listings");
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 
   const updateForm = (key: string, value: unknown) =>

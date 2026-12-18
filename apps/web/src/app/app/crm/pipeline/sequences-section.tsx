@@ -133,7 +133,7 @@ export const SequencesSection = React.memo(function SequencesSection({ businessI
         setSequences((prev) => prev.filter((s) => s.id !== id));
         if (selectedSequence?.id === id) setSelectedSequence(null);
       }
-    } catch { /* swallow */ }
+    } catch (__nfErr) { console.warn(`[sequences-section] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* swallow */ }
     setConfirmDelete(null);
   }, [businessId, selectedSequence, confirmDelete]);
 
@@ -156,14 +156,14 @@ export const SequencesSection = React.memo(function SequencesSection({ businessI
         handleViewSequence(enrollSequenceId);
       }
       loadSequences();
-    } catch { /* swallow */ }
+    } catch (__nfErr) { console.warn(`[sequences-section] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* swallow */ }
   }, [businessId, enrollSequenceId, selectedSequence, handleViewSequence, loadSequences]);
 
   const handleAdvance = useCallback(async (sequenceId: string, enrollmentId: string) => {
     try {
       await advanceSequenceEnrollment(businessId, sequenceId, enrollmentId);
       handleViewSequence(sequenceId);
-    } catch { /* swallow */ }
+    } catch (__nfErr) { console.warn(`[sequences-section] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* swallow */ }
   }, [businessId, handleViewSequence]);
 
   const handleUnenroll = useCallback(async (sequenceId: string, enrollmentId: string) => {
@@ -171,7 +171,7 @@ export const SequencesSection = React.memo(function SequencesSection({ businessI
       await unenrollFromSequence(businessId, sequenceId, enrollmentId);
       handleViewSequence(sequenceId);
       loadSequences();
-    } catch { /* swallow */ }
+    } catch (__nfErr) { console.warn(`[sequences-section] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* swallow */ }
   }, [businessId, handleViewSequence, loadSequences]);
 
   const handleCreateSequence = useCallback(async (data: { name: string; description?: string; steps: CrmSequenceStep[] }) => {

@@ -129,7 +129,7 @@ async function fetchMarketingBundle(businessId: string) {
         try {
           const subRes = await fetchLeadFormSubmissions(businessId, f.id);
           if (subRes.data) subsMap![f.id] = subRes.data;
-        } catch {}
+        } catch (__nfErr) { console.warn(`[use-marketing] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       }),
     );
   }
@@ -221,7 +221,7 @@ export function useMarketing(): UseMarketingReturn {
           try {
             const subRes = await fetchLeadFormSubmissions(businessId, f.id);
             if (subRes.data) subsMap[f.id] = subRes.data;
-          } catch {}
+          } catch (__nfErr) { console.warn(`[use-marketing] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
         }),
       );
       setSubmissions(subsMap);
@@ -240,7 +240,7 @@ export function useMarketing(): UseMarketingReturn {
       if (result.subsMap) setSubmissions(result.subsMap);
       if (result.availableTags) setAvailableTags(result.availableTags);
       setBusinessPulse(result.businessPulse);
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-marketing] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load marketing data");
     } finally {
       setLoadedBusinessId(businessId);
@@ -262,7 +262,7 @@ export function useMarketing(): UseMarketingReturn {
         if (result.subsMap) setSubmissions(result.subsMap);
         if (result.availableTags) setAvailableTags(result.availableTags);
         setBusinessPulse(result.businessPulse);
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-marketing] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load marketing data");
       } finally {
         if (!cancelled) setLoadedBusinessId(businessId);
@@ -366,7 +366,7 @@ export function useMarketing(): UseMarketingReturn {
           toast.success(res.data.isActive ? "Form activated" : "Form deactivated");
           bumpVersion();
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-marketing] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Failed to toggle form status");
       }
     },

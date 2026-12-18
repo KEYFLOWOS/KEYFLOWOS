@@ -247,7 +247,7 @@ export default function PublicProfilePage() {
         await createNetworkConnection(myBusinessId, businessId, "FOLLOW");
         setConnectionStatus((s) => ({ ...s, following: true }));
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setTogglingConnection(false);
   }, [myBusinessId, businessId, connectionStatus.following, togglingConnection]);
 
@@ -262,7 +262,7 @@ export default function PublicProfilePage() {
         await saveBusinessToShortlist(myBusinessId, businessId);
         setSaved(true);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSavingBookmark(false);
   }, [myBusinessId, businessId, saved, savingBookmark]);
 
@@ -275,7 +275,7 @@ export default function PublicProfilePage() {
         setMyEndorsedSkills(prev => prev.filter(s => s !== skill));
         setTopSkills(prev => prev.map(s => s.skill === skill ? { ...s, count: Math.max(0, s.count - 1) } : s).filter(s => s.count > 0));
         setEndorsements(prev => prev.filter(e => !(e.skill === skill && e.fromBusiness.id === myBusinessId)));
-      } catch {}
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       setEndorsingSkill(null);
     } else {
       setEndorseMessage("");
@@ -312,7 +312,7 @@ export default function PublicProfilePage() {
         setEndorsements(prev => [result.data!, ...prev]);
       }
       closeEndorseModal();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setEndorseError("Failed to endorse. Please try again.");
     }
     setEndorsingSkill(null);
@@ -332,7 +332,7 @@ export default function PublicProfilePage() {
         ));
         setEditingEndorsement(null);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSavingEdit(false);
   }, [myBusinessId, editingEndorsement, editMessage, savingEdit]);
 

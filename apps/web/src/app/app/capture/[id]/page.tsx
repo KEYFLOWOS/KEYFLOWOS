@@ -133,7 +133,7 @@ export default function CaptureDetailPage() {
       const res = await getCapture(businessId, id);
       if (res.error) throw new Error(res.error);
       setCapture(res.data ?? null);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load capture");
     } finally {
       setLoading(false);
@@ -148,7 +148,7 @@ export default function CaptureDetailPage() {
         const res = await getCapture(businessId, id);
         if (res.error) throw new Error(res.error);
         if (!cancelled) setCapture(res.data ?? null);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load capture");
       } finally {
         if (!cancelled) setLoading(false);
@@ -167,7 +167,7 @@ export default function CaptureDetailPage() {
       if (res.error) throw new Error(res.error);
       toast.success("AI processing complete");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("AI processing failed");
     } finally {
       setActionLoading(null);
@@ -182,7 +182,7 @@ export default function CaptureDetailPage() {
       if (res.error) throw new Error(res.error);
       toast.success("Approved");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to approve");
     } finally {
       setActionLoading(null);
@@ -197,7 +197,7 @@ export default function CaptureDetailPage() {
       if (res.error) throw new Error(res.error);
       toast.success("Rejected");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to reject");
     } finally {
       setActionLoading(null);
@@ -221,7 +221,7 @@ export default function CaptureDetailPage() {
       if (res.error) throw new Error(res.error);
       toast.success("Contact created");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create contact");
     } finally {
       setActionLoading(null);

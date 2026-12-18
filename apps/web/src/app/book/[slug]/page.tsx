@@ -111,7 +111,7 @@ function httpImageOf(raw: string): string | null {
     const base = typeof window !== "undefined" ? window.location.origin : "http://localhost";
     const { protocol } = new URL(value, base);
     return protocol === "http:" || protocol === "https:" ? value : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -385,7 +385,7 @@ function PublicBookingPageInner() {
         setPromoCode(newPromo);
         savePromoCode(slug, newPromo);
         return { success: true };
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         return { success: false, error: "Could not validate promo code. Please try again." };
       }
     },
@@ -512,7 +512,7 @@ function PublicBookingPageInner() {
       let parsed: unknown;
       try {
         parsed = JSON.parse(raw);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         return;
       }
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
@@ -548,7 +548,7 @@ function PublicBookingPageInner() {
               outcome = "failed";
             }
           }
-        } catch {
+        } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           outcome = "pending";
         }
       } else {
@@ -830,7 +830,7 @@ function PublicBookingPageInner() {
             customerEmail: orderPayload?.customer?.email ?? null,
             confirmedDetails: serviceDetails,
           }));
-        } catch {}
+        } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       }
       const safePayRedirect = safeRedirectUrl(storeOrder.payment.redirectUrl);
       if (!safePayRedirect) {
@@ -1119,7 +1119,7 @@ function PublicBookingPageInner() {
         confirmedDetails,
         completedBookingKey,
       );
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setPaymentFailed(true);
     }
   }, [failedOrderPayload, completedBookingResults, completedBookingKey, confirmedPaymentMethod, confirmedDetails, handleStoreOrderResult, submitStoreOrder]);
@@ -1204,14 +1204,14 @@ function PublicBookingPageInner() {
 
     const formatDate = (d: string) => {
       try { return new Date(d + "T00:00:00").toLocaleDateString("en-TT", { weekday: "short", month: "short", day: "numeric" }); }
-      catch { return d; }
+      catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return d; }
     };
     const formatTime = (t: string) => {
       try {
         const [h, m] = t.split(":").map(Number);
         const ampm = h >= 12 ? "PM" : "AM";
         return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${ampm}`;
-      } catch { return t; }
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return t; }
     };
 
     return (

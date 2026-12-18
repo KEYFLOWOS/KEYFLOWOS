@@ -219,7 +219,7 @@ export default function FinancialFlowPage() {
           `/commerce/businesses/${encodeURIComponent(businessId)}/invoices/${encodeURIComponent(id)}`,
         );
         return !res.error && typeof res.data?.status === "string" ? res.data.status : null;
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         return null;
       }
     };
@@ -296,7 +296,7 @@ export default function FinancialFlowPage() {
     let next: ReservingRuns;
     try {
       next = await readReservingRuns(businessId);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       next = { error: "The payroll runs could not be read." };
     }
     if (seq === runsSeq.current) setReservingRuns(next);
@@ -404,7 +404,7 @@ export default function FinancialFlowPage() {
       }
       // Review COR-FO-4: merged, never written over, so a re-read's failure said while this load ran stays said.
       if (failed.length > 0) setLoadErrors((prev) => [...prev, ...failed.filter((label) => !prev.includes(label))]);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setLoadErrors((prev) => (prev.includes("financial data") ? prev : [...prev, "financial data"]));
     } finally {
       setLoading(false);
@@ -454,7 +454,7 @@ export default function FinancialFlowPage() {
           }
         }
         if (failed.length > 0) setLoadErrors((prev) => [...prev, ...failed.filter((label) => !prev.includes(label))]);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) {
           setLoadErrors((prev) => (prev.includes("financial data") ? prev : [...prev, "financial data"]));
         }
