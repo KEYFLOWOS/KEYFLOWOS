@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L328",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2171.00-L328.json",
+  "sha256": "dce5eab0cf7a8e7b0f6dd89d236b34d400756707f1f932f7fc3e2e71a229e167"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7bc7d84d8f51e3885db635c1bec25180cc3d2d7d5c87eb5aa8377ecead372abb"
+ },
+ "scope": "full review of the one dossier (47-2171.00 Reinforcing Iron and Rebar Workers, tier C, Claude lane LC-D65) and its followups.json, on origin/main 114b7eeaf0 (read with git show, no checkout); LC-D63/LC-D64 overrides applied",
+ "checked": "Both sha256 match the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET against the pinned CSVs: 9 tasks (task_statements.csv:14153-14161, texts, Core), 9 IM values (task_ratings.csv rows 124128..124200, 81 rows for the code), 4 software rows (28977-28980, Hot and In Demand all N), description (occupation_data.csv:739), 10 reported titles (5968-5977), relevance.csv:739 tier C 31.3. Product: all 71 distinct path:line cites resolve at 114b7eeaf0 and I read the load-bearing ones (documents.controller.ts:21 operations write; bookings, crm, commerce, expenses, marketplace, uploads, calendar, approvals controllers; booking-form.tsx:245; booking-detail-drawer.tsx:726-733; quotes-panel.tsx:716-735; compliance register fields 230-262 and page.tsx:131-136; team/page.tsx 113-126 and 615; nav-config 219-223, 279, 292, 339; v1-modules.ts hidden blocks for projects, procurement, key_inbox, store, operations, assets, fixed_assets; schema.prisma Product 3470-3524, QuoteItem, Booking, InventoryStock, BookingStatus six values; plans.ts:360 Free 1 and :408 Flow 3; policy-engine 178-183, 216-221; autonomy and KEY AI limit labels; trinidad-compliance-rules.ts:60-67; industry-templates and the template replay, which I re-ran: trades, food, food, consulting results reproduce). Counts by my own scripts: term search over 3,316 .ts/.tsx/.prisma files (rebar 0, steel 0, rods 0, forklifts 0, cranes 0, tie wire 0, bar schedule terms 0, take-offs 0, reinforc 7 lines/5 files, mesh 3/2, weld 3/3, blueprints 988/139) all reproduce exactly and each reinforc/mesh/weld hit line read; productGaps 0 covered, 0 partial, 9 missing; rebuilt the certified corpus from state/ATLAS-STATE.json ledgersReplayed: 578 current payloads, 9,846 productGaps rows, and each of the nine siblingCheck patterns gives the stated match/same/differ counts (4, 18/17/1, 3, 28/27/1, 13, 13/12/1, 8, 8, 16/13/3); all 27 'Lnnn row n (occ, status, ledger[, superseding])' labels match the certified payloads; the 11 precedentsUsed row counts match. All nine rows are physical, reading or judging acts under the rating rule; no partial exists to test; 13569 missing under LC-D63b matches 17 certified siblings and the one differing sibling (L137c2 row 11382, count record) is correctly distinguished; no LC-D64 trigger (no task names scheduling, supervising, course materials or patient information); no clinical datum or clinically named record. roleAccess, approvals and licensing: operations write for the document generator is on the owner role only and the fixer is not given it; Time Off, Expense, Quote Discount filing levels match approval-request.service.ts:15-25; money limits wording (Autonomy enforced on KEY, Authority Grants Max Amount stored) matches; ownedEvents booking. and quote. both have real emitters (bookings.service.ts:720, 1945; commerce.service.ts:2467, 3439) and calendar_event versus /^calendar\\./ is stated correctly; ownedEventsNote does not tie the review email to price; licensing and ttNote are UNVERIFIED and name no law, board or standard. Absolute-word sentences: 66 'no/none/only/never/not held' sentences listed by script and about 25 checked against code, among them no v1 upload filed against a contact, booking or generated document (the business-card scan creates a contact but writes no ContactMedia; createContactFromOcr has no web caller), none of the nine approval types, Staff preset none levels and connect none for every role, register holds no work done, Product has no components or weight field, completion invoice conditions (bookings.service.ts:959-990), no O*NET tools file in the pinned folder. Hidden modules (Projects, Procurement, KEY inbox) are named as deferred and counted nowhere. followups.json: no new row; the one amendment names FU-ATLAS-PRODUCTION-ORDER, which exists in lean-L046/followups-r2.json (the latest L046 file), and the L083, L209 and L266 amendments it builds on exist; all 17 referenced drafts exist in the named files and the named files are the latest of their batches; my own search of 994 FU objects in 435 followups files for rebar, reinforc, bar schedule and cut list terms finds 0, offcuts 1 (L266), take-offs 4, matching the stated counts; WORK-LEDGER at 114b7eeaf0 has 106 in_flight, 361 follow_ups, 171 owner_queue rows and 0 matches for the author's patterns, 5 for work/production orders.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess owner row for operations says the document generator is used for 'a method statement or an incident write-up'. The generator takes a documentTypeSlug from the taxonomy (GenerateDocumentDto, documents.dto.ts:5-9); there is an Incident Report Template (document-taxonomy.ts:282) and a Standard Operating Procedure (:224) but no method statement type.",
+   "fix": "Say 'an incident report or a standard operating procedure' (the real types)."
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment says a Product has no weight field (schema.prisma:3470-3524). That holds for the Product model, but MarketplaceListing (schema.prisma:5742-5743) and Shipment (5971) carry a shipping weight and dimensions. Neither is a bar weight per metre, so the gap stands.",
+   "fix": "Add 'a listing or shipment carries a shipping weight, not a weight per metre'."
+  },
+  {
+   "severity": "minor",
+   "text": "journeyNote says a completed booking with a contact sets off automatic follow-ups to that contact, among them the review-request email, without saying Do Not Contact stops the booking-completed and review-request emails (the CRM tasks and rebook reminder are not stopped).",
+   "fix": "Add 'unless the contact is marked Do Not Contact, which stops those emails'."
+  },
+  {
+   "severity": "info",
+   "text": "No wrong O*NET fact, no wrong status, no false absolute claim found, no invented law or licence, no ownedEvents prefix without an emitter, no use of the document generator in a role without operations write.",
+   "fix": "none"
+  }
+ ]
+}

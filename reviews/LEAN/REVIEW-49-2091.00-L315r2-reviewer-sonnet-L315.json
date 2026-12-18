@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L315",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2091.00-L315r2.json",
+  "sha256": "eff85cb724e349d1bb08af895fa0ce7faf9c98ecddeda795155f8e078093845c"
+ },
+ "followups": {
+  "file": "followups.json",
+  "sha256": "273514a8d00f5a0c31374652c7be51b4327b946d3da04741271ee3966d09da70",
+  "verdict": "PASS, unchanged since the r1 review"
+ },
+ "result": "PASS",
+ "checked": "Revision of Avionics Technicians 49-2091.00 (r1 83838a77...). Hash verified; lean_check LEAN_OK; lane_check LANE_OK. Structural diff r1 to r2 by script: changes are exactly productGaps[6] (9936 status, product, followUp), productGapsNote, roleAccess[6].why, siblingCheck[6], notes.batchStatus and siblingMethod, batch, revision and timing.revisionR2Utc; every change is listed in revision.changes. Row 9936 is now missing, as certified 49-2022 row 11662 and AGL001r2 row 9972; productGapsNote counts 0 covered, 1 partial (9935), 12 missing recounted by script from productGaps. I rebuilt the certified corpus from state ledgersReplayed and the payloads by sha256 (578 payloads, through A365) and re-ran every siblingCheck pattern: 11 of 13 rows reproduce exactly (including 9936 with 10 matches, 2 same, 8 differ, and the eight named partial siblings); 9936 and 9945 show one extra missing match each, both from 17-1022.00 in CL-LEAN-20261218-A365-r1.json, which is later than the corpus the dossier states (through A360), so they reproduce against the stated corpus. Cites for the rewritten 9936 text were checked in the r1 review and are unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The state now runs to A365; 17-1022.00 (A365) adds one missing match to the 9936 and 9945 sibling counts. The dossier states its corpus as through A360, so the counts are as labelled.",
+   "fix": "none required"
+  }
+ ]
+}

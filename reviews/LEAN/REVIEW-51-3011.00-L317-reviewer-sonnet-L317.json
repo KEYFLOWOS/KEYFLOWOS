@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L317",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-3011.00-L317.json",
+  "sha256": "14a9cb0e576f5652871486f395f9c02643fd54733268d26e687426b599396794"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d1022a2c7ecb2dae559017e44b5190b18f009b2a01302376db2d974a36469996"
+ },
+ "result": "HOLD",
+ "checked": "Bakers 51-3011.00 only. Hashes of both files matched. lean_check LEAN_OK and lane_check LANE_OK on the dossier (followups.json is not a dossier, so lean_check does not apply to it). O*NET by script against the pinned CSVs: all 18 task ids, texts, types, importance values and row numbers; 13 Core and 5 Supplemental; every 'above N' rank; 23 software rows with categories, examples, 13 elements, Hot Technology 4 and In Demand 0; description at occupation_data.csv:839; relevance.csv:839 tier C. All 76 distinct path:line cites resolved on 114b7eeaf0 (file and line exist) and the load-bearing ones read, including documents.controller.ts:21 and 71-72, nav-config.ts:279 and 282, documents.service.ts:489-524, booking-form.tsx:245 and 257, bookings.controller.ts:204-207, marketplace.controller.ts:531-542, plans.ts:343-344, 360, 397, 408, the approval map at approval-request.service.ts:15-25, policy-engine.ts:176-222 and the v1-modules.ts gate (store, Continental, Procurement, Suppliers hidden; documents still listed in Settings > Business profile). Statuses recounted by script: 0 covered, 5 partial, 13 missing, as stated. All 25 precedent row/status/ledger triples named on the rows were reproduced from /home/user/work/current4 and the certifying ledgers (including L089c3, L061c4, L076c2, L209c1, L257, L046c1, L025c2, L051c4, L028c2, L168c1, L205c1, L102c2); the 51-3xxx group (L209c1 3 partial, L257 and L263 all missing) is consistent with this dossier. Every term-search count in scopeStatement was rerun on a git archive of the pin (dough 0, flour 0, haccp or food safety 0, bakery pattern 8, recipes 11, ingredients 3, production 1, bom 2, lot number 15) and matches; WORK-LEDGER counts (106, 361, 171) and the 0 hits for bakery, baker, recipe, ingredient in BUILD-MAP-001.md and PROGRAMME-PLAN-001.json reproduced. 61 absolute-word sentences listed by script across both files and the 20 that make product claims checked against code. Rows 11928 (delivery runs as bookings naming the driver) and 11931 (recipe text in a generated SOP; operations write) read closely: both ratings are right under LC-D64 and match precedents, and the document-generator roles hold operations write (owner, head baker) while the Staff-preset baker is correctly excluded; the driver role row is the failure. No law, licence or regulated-data claim is made; T&T is UNVERIFIED. No clinical datum. ownedEvents is empty with a note. Follow-ups: base draft FU-ATLAS-PRODUCTION-ORDER exists in lean-L046/followups-r2.json (and the L083, L089, L207, L209, L304 amendments named exist); searched all followups*.json of lean-L0*, L1*, L2*, L3* and drive/LEAN-L*-followups.json for recipe versions, test-bake notes, batch-size scaling and found no duplicate.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "roleAccess row 'Delivery driver (Staff preset, author judgement)', module bookings: the why says the driver 'sees and completes the delivery bookings named to them'. That is false on the pin. Booking.staffId points to StaffMember (schema.prisma:3769-3792, 3870), a record with a name, hours, rate, skills and availability and no link to a login or membership; the bookings list route GET businesses/:businessId (bookings.controller.ts:116) and the status route (:139-140) take no per-member filter, so a Staff-preset user sees and can complete every booking at bookings write, not those 'named to them'. The 'driver' on a booking is a scheduling resource, not a login. The same wrong idea sits in the journey and row 11928 only as 'naming the driver', which is true; the role row is the wrong fact.",
+   "fix": "Reword the row to what is true: a delivery driver with a login is a Staff-preset member with bookings write who sees all bookings of the business; the driver named on a booking is a StaffMember record that is not tied to that login, so no page shows a driver only their own runs. Drop 'named to them'. If kept, add that a per-driver view is not built (it can ride on L006 FU-ATLAS-BOOKING-REASSIGN or the L096 vehicle and driver amendment, which are existing drafts) and keep row 11928 partial."
+  },
+  {
+   "severity": "hold",
+   "text": "An incomplete list of Product fields is stated as complete. Rows 11918, 11922, 11927 and the followups.json amendment say 'a Product has a name, a free-text description, a price, a category, an image link and a SKU' and cite schema.prisma:3473-3479. Lines 3470-3524 also hold currency, duration, isActive, execution model fields, fulfillment and inventory mode, compareAtPrice, resource fields, and relations to variants, tier prices, source links and a cost profile (ProductCostProfile: source, shipping, duties, packaging, transaction and landed cost). The conclusion 'no ingredient or component field' is true (checked all of 3470-3524 and ProductVariant, ProductCostProfile, ProductSourceLink), but the list is not complete and does not say 'including'.",
+   "fix": "Write 'a Product has fields including a name, free-text description, price, category, image link and SKU, and a cost profile and variants, and no ingredient or component field (schema.prisma:3470-3524)', in all four places, then re-run the final scan for the same pattern."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json says hand edits of a document section 'keep no version'. updateSection writes no DocumentVersion, but it logs the previous and new text to a DocumentChangeLog (documents.service.ts:486, 1049-1064) which the document page shows as an Audit Log (documents/[instanceId]/page.tsx:1319, 1350). 'Keep no version' is literally true but a reader may take it to mean no edit history.",
+   "fix": "Say 'keep no version, only an audit log of previous and new text'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 11928 and the journey do not warn that a delivery booking made for a cafe contact that has an email address triggers the booking emails (confirmation, reminder, and on completion a review request); Do Not Contact stops those but not CRM tasks. Not a false claim, but it affects whether the workaround suits deliveries.",
+   "fix": "Optionally add one clause to row 11928 naming those emails."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess lists Owner settings as read while roleAccessNote says the owner defaults to admin on every module except connect. Consistent in effect (read is all the generator door needs) but could be read as a limit.",
+   "fix": "Say 'at least read' on that row."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json checkedAgainst names L083, L089, L207, L209 amendments of FU-ATLAS-PRODUCTION-ORDER but not the L076 (prep and batch list), L263 or L266 amendments, which also exist; none names recipe scaling or versions, so the amendment is still new.",
+   "fix": "Optional: add them to the draftBatch list."
+  }
+ ]
+}

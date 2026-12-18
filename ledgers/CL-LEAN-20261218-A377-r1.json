@@ -1,0 +1,154 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A377-r1",
+  "ledgerSequence": "A377",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L315-L328",
+  "timestampUtc": "2026-12-18T05:07:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L328",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "47-2171.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2171.00",
+      "title": "Reinforcing Iron and Rebar Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L328",
+      "authorBatch": "L328",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-2171.00-L328.json",
+        "sha256": "dce5eab0cf7a8e7b0f6dd89d236b34d400756707f1f932f7fc3e2e71a229e167",
+        "bytes": 78973,
+        "driveFileId": "1s33cIcpZPQnNdw-xVujq1JY82ARWp73B",
+        "receiptFile": "LEAN-47-2171.00-L328-receipt.json",
+        "receiptSha256": "fd5e309ebd09c40f01f50c9623dbb9135a2485712023121dadac837cc67332a6",
+        "receiptDriveFileId": "1k5c45g5IA-WFauWSI7CrTi0CCYIghN3o"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L328",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2171.00-L328-reviewer-sonnet-L328.json",
+        "sha256": "5db1750a7bf08b47bc13fbc33343d20f53dca8aa7c48dd1589128373b11279b1",
+        "branchPath": "reviews/LEAN/REVIEW-47-2171.00-L328-reviewer-sonnet-L328.json",
+        "driveFileId": "17o6sU71cGWDEmfLWfvvhwlt25KpRdyG2",
+        "receiptSha256": "bba35cde56a2a8709182e0c303e26efca9855f2a37512f5f3672d9af2d23259b",
+        "receiptDriveFileId": "1y4PVnmcJpHj_xioehm18jtbgKu5jUTPp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-47-2171.00-L328.json). Tier C (relevance.csv:739, score 31.3, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 9 rows: 0 covered, 0 partial (none), 9 missing. No HOLD: one independent review (reviewer-sonnet-L328) passed the r1 payload and its followups.json; no revision exists. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L328, batch 'L328', as found (matches the brief's author-L328). Not a supersession: 47-2171.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 9,
+          "covered": 0,
+          "partial": 0,
+          "missing": 9,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "13567",
+              "13569",
+              "13568",
+              "24051",
+              "13571",
+              "24052",
+              "13570",
+              "13572",
+              "13573"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L328, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, contact notes, quotes, invoices, expenses, stock, the document generator, approvals and the equipment register) were carried over from the builder of the L319 construction laborers dossier (LEAN-47-2061.00-L319, written on the same pin 114b7eeaf0, not yet reviewed, read as a draft and not cited as a precedent), and each cite was resolved again on this batch's own archive of the pin; the frame and the ratings follow the certified dossiers of the structural iron and steel workers (LEAN-47-2221.00-L131c2), whose work this occupation shares most closely, and of the concrete trades it works beside, among them the cement masons (LEAN-47-2051.00-L176c2) and the terrazzo workers (LEAN-47-2053.00-L243r2); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor in the PASS review, left as backlog: roleAccess owner row for operations says the document generator is used for 'a method statement or an incident write-up'. The generator takes a documentTypeSlug from the taxonomy (GenerateDocumentDto, documents.dto.ts:5-9); there is an Incident Report Template (document-taxonomy.ts:282) and a Standard Operating Procedure (:224) but no method statement type.",
+          "Minor in the PASS review, left as backlog: The amendment says a Product has no weight field (schema.prisma:3470-3524). That holds for the Product model, but MarketplaceListing (schema.prisma:5742-5743) and Shipment (5971) carry a shipping weight and dimensions. Neither is a bar weight per metre, so the gap stands.",
+          "Minor in the PASS review, left as backlog: journeyNote says a completed booking with a contact sets off automatic follow-ups to that contact, among them the review-request email, without saying Do Not Contact stops the booking-completed and review-request emails (the CRM tasks and rebook reminder are not stopped)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L328",
+        "file": "LEAN-L328-followups.json",
+        "sourceFile": "followups.json (batch folder L328; the file of record)",
+        "sha256": "7bc7d84d8f51e3885db635c1bec25180cc3d2d7d5c87eb5aa8377ecead372abb",
+        "driveFileId": "1wy1TKkjQNMNM3FdLFIw_bfGsAZ9XbIZt",
+        "receiptSha256": "ae37635ce6ddceda6c760296b1db9a48695dc1a677c121d2e35d7c641a1a2b70",
+        "receiptDriveFileId": "1PkM1XU6f9ZPTw7UZ_hvfypgjMEXi_rHc",
+        "review": {
+          "files": [
+            "REVIEW-47-2171.00-L328-reviewer-sonnet-L328.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L328",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "7bc7d84d8f51e3885db635c1bec25180cc3d2d7d5c87eb5aa8377ecead372abb"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-PRODUCTION-ORDER (base L046, lean-L046/followups-r2.json): a bar schedule or cut-and-bend order of reinforcing steel for one pour as a production order whose outputs are shaped pieces for one client's job, additive to L046 points (1) to (3) and the L266 amendment",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L328."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L328 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A354-r1.json and CL-LEAN-20261218-A360-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it).",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L328, batch 'L328'. Reviewer reviewer-sonnet-L328 (claude-sonnet-5-5); recorder recorder-L315-L328 (this session). No session is two of these.",
+    "Counts (from the file, by script): 47-2171.00: 9 rows: 0 covered, 0 partial (none), 9 missing (13567, 13569, 13568, 24051, 13571, 24052, 13570, 13572, 13573).",
+    "Follow-ups: 0 new row, 1 amendment: AMENDS FU-ATLAS-PRODUCTION-ORDER (base L046, lean-L046/followups-r2.json): a bar schedule or cut-and-bend order of reinforcing steel for one pour as a production order whose outputs are shaped pieces for one client's job, additive to L046 points (1) to (3) and the L266 amendment",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the PASS review, left as backlog: roleAccess owner row for operations says the document generator is used for 'a method statement or an incident write-up'. The generator takes a documentTypeSlug from the taxonomy (GenerateDocumentDto, documents.dto.ts:5-9); there is an Incident Report Template (document-taxonomy.ts:282) and a Standard Operating Procedure (:224) but no method statement type. | Minor in the PASS review, left as backlog: The amendment says a Product has no weight field (schema.prisma:3470-3524). That holds for the Product model, but MarketplaceListing (schema.prisma:5742-5743) and Shipment (5971) carry a shipping weight and dimensions. Neither is a bar weight per metre, so the gap stands. | Minor in the PASS review, left as backlog: journeyNote says a completed booking with a contact sets off automatic follow-ups to that contact, among them the review-request email, without saying Do Not Contact stops the booking-completed and review-request emails (the CRM tasks and rebook reminder are not stopped).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (the payload, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L328 and uploaded to Drive Claude/ (follow-up files as LEAN-L328-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L328/receipts/.",
+    "Lean total: 589 before, 590 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 589,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A376-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 590
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

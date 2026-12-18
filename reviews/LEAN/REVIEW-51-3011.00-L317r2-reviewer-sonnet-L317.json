@@ -1,0 +1,16 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L317",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-3011.00-L317r2.json",
+  "sha256": "f93baf9e1b9f88662c48049a3d88e99b5db9496bff3f88332fb189b9fa1cce84"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1e3478ca58e9f5d314b47199ad2f28635bd947f3706f36b2544a2d8a743fe325"
+ },
+ "result": "PASS",
+ "checked": "L317r2 Bakers 51-3011.00 revision of r1. Both hashes matched; lean_check LEAN_OK and lane_check LANE_OK on the r2 dossier. Field-level diff against r1 by script: every changed field is listed in revision.changes (6 entries, none missing). Rechecked: driver role row (StaffMember has no login link, schema.prisma:3769-3792; bookings list and status routes bookings.controller.ts:115-116, 138-140 take no per-member filter) now true; Product list now says including and cites 3470-3524 in rows 11918, 11922, 11927 and 11931 (the diff also shows it in the amendment), no-ingredient conclusion unchanged; 11928 booking-email clause true (review request on booking.completed, review-solicitation.service.ts:38-44; Do Not Contact refuses in transactional-email.service.ts:506-508), status stays partial; owner settings 'at least read'; 20819 cite widened to schema.prisma:3470-3524, 5847-5867, which are exactly the Product and InventoryStock models, no status or wording change. Statuses unchanged (0/5/13). followups-r2.json: no rows, one amendment of FU-ATLAS-PRODUCTION-ORDER with the Product list fixed, the audit-log wording cited (documents.service.ts:1049-1064, page.tsx:1319) and L076, L263, L266 added to draftBatch; still new, base draft exists in lean-L046/followups-r2.json.",
+ "findings": []
+}

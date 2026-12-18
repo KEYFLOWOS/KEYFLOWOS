@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L317",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "d1022a2c7ecb2dae559017e44b5190b18f009b2a01302376db2d974a36469996"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L317 only. Hash matched. Zero new rows, one amendment (FU-ATLAS-PRODUCTION-ORDER). Base draft exists in lean-L046/followups-r2.json (the latest file of L046; no r3) and the named amending batches L083, L089, L207, L209, L304 exist and amend the same id. Searched every followups*.json in lean-L0*, L1*, L2*, L3* and drive/LEAN-L*-followups.json (423 files) for recipe, test-bake, batch size and scaling a recipe or formula: L004 FU-ATLAS-RECIPE-STOCK (ingredients per portion), L025 amendments, L046 point (2) (what one unit is made of), L076, L263 and L266 amendments do not ask for a recipe kept with its yield and scaled to a batch, or for recipe versions with test-bake notes, so the amendment is new and additive. Its product cites (schema.prisma:3473-3479 and 5856, document-taxonomy.ts:224, documents.controller.ts:102, documents.service.ts:489-498 and 514-524) were read; the approval-records-who claim is correct. Counts in checkedAgainst (106, 361, 171) reproduce. Minor: the Product field list needs 'including' and 'keep no version' should mention the audit log, both stated in the dossier review.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Product field list stated as complete in proposedNoteAddition (same defect as dossier finding 2); 'keep no version' omits the document audit log of previous and new text.",
+   "fix": "Add 'including' to the Product list and name the audit log."
+  }
+ ]
+}

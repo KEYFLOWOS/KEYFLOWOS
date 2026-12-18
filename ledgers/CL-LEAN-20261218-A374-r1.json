@@ -1,0 +1,167 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A374-r1",
+  "ledgerSequence": "A374",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L315-L328",
+  "timestampUtc": "2026-12-18T05:07:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L325",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "33-3031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "33-3031.00",
+      "title": "Fish and Game Wardens",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L325",
+      "authorBatch": "L325",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-3031.00-L325.json",
+        "sha256": "972c72684e9983712d08086cf578dc93fa76c53cd7a6ba37f2b45f34a724e0ed",
+        "bytes": 110541,
+        "driveFileId": "1Ch-NcdsIPaz3Ky-6PTv_fb7aIluKoSEB",
+        "receiptFile": "LEAN-33-3031.00-L325-receipt.json",
+        "receiptSha256": "50b33b4f2aeab04b5a093ad34607bf33b140081cda72879449b46d985304c1ef",
+        "receiptDriveFileId": "17L5Np8prMCFN2OcVkbpQ4O29CCoNkO-0"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L325",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-3031.00-L325-reviewer-sonnet-L325.json",
+        "sha256": "4e1715d722ddb08d9c7bfedf189d5da4ced9eed57be2b27de5d5b9adc289ef39",
+        "branchPath": "reviews/LEAN/REVIEW-33-3031.00-L325-reviewer-sonnet-L325.json",
+        "driveFileId": "1pIapa1ZDink-7VXsVL5olFcJyGwRW-Pp",
+        "receiptSha256": "18257c2b3b237cfcc8cb6951e703e9eb2c2e561f5151ae1dfc67b22d0613851e",
+        "receiptDriveFileId": "1pXsHSD8AZSAvq6p3GR9niLp-xHA8iVFQ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-33-3031.00-L325.json). Tier C (relevance.csv:542, score 31.5, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 23 rows: 0 covered, 4 partial (20584, 7925, 7926, 7930), 19 missing. No HOLD: one independent review (reviewer-sonnet-L325) passed the r1 payload and its followups.json; no revision exists. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L325, batch 'L325', as found (matches the brief's author-L325). Not a supersession: 33-3031.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "partial": 4,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "20584",
+              "7925",
+              "7926",
+              "7930"
+            ],
+            "missing": [
+              "20586",
+              "20582",
+              "7918",
+              "7915",
+              "20583",
+              "7921",
+              "7933",
+              "20585",
+              "20587",
+              "7919",
+              "20588",
+              "7922",
+              "7923",
+              "7932",
+              "7924",
+              "7929",
+              "7928",
+              "7934",
+              "20589"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L325; the document-generator, calendar, booking, contact-note, upload, approvals and events fragments were taken in the words of the L311 customs and border protection officers dossier (33-3051.04, reviewed PASS, lean-L311/review), authored on the same pin 114b7eeaf0, and each cite was read again on this batch's own archive of the pin; the Gmail and contact-note fragments follow the certified L294 (19-4071.00, CL-LEAN-20261218-A341-r1.json) and L167c2 (19-1023.00, CL-LEAN-20261217-A308-r1.json) rows, re-read at this pin; the public-body frame follows the certified L292 (33-3051.00), L306 (33-9011.00) and L252 (33-9093.00) dossiers; precedent statuses and ledgers were read by script (certmap.py, stat.py, corp.py); the ratings, the term searches and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor in the PASS review, left as backlog: Several rows say no v1 upload is filed against a contact, a booking or a generated document. True of a direct link (Booking has no file field, DocumentInstance has none, ContactNote has none; ContactMedia is only written by the web-unreached import/image/ocr route). The dossier itself notes an Expense can name a client contact (Expense.contactId, schema:4968) and carry a receipt (receiptUrl, :4946), so a receipt is filed against a cost for a client, not against the contact."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L325",
+        "file": "LEAN-L325-followups.json",
+        "sourceFile": "followups.json (batch folder L325; the file of record)",
+        "sha256": "cb4440e80a9db5bf4c84acc7a533bc381fa88c7e45c0b5a24e8ca0d8dc3c2aae",
+        "driveFileId": "163lrF3IVOyv8gNYcy3xZBYk07DWxneei",
+        "receiptSha256": "51ebeb9cb4bc4ad9802faeff9afe1441f04295249ef542aa3afbbdf800823b43",
+        "receiptDriveFileId": "1jDFG-RLZV1yWUbidwMs-xU_BOUx1sx6T",
+        "review": {
+          "files": [
+            "REVIEW-33-3031.00-L325-reviewer-sonnet-L325.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L325",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "cb4440e80a9db5bf4c84acc7a533bc381fa88c7e45c0b5a24e8ca0d8dc3c2aae"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-PUBLIC-BODY-SCOPE (base L033, lean-L033/followups.json): enforcement of fishing and boating law, citations, warrants and arrests, seized equipment and catch, hunting, trapping and fishing licences, beside the L167 wildlife-authority amendment; point (1) asks the owner whether a private reserve or wildlife consultancy is in the product's audience",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L325."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L325 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A354-r1.json and CL-LEAN-20261218-A360-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it).",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L325, batch 'L325'. Reviewer reviewer-sonnet-L325 (claude-sonnet-5-5); recorder recorder-L315-L328 (this session). No session is two of these.",
+    "Counts (from the file, by script): 33-3031.00: 23 rows: 0 covered, 4 partial (20584, 7925, 7926, 7930), 19 missing (20586, 20582, 7918, 7915, 20583, 7921, 7933, 20585, 20587, 7919, 20588, 7922, 7923, 7932, 7924, 7929, 7928, 7934, 20589).",
+    "Follow-ups: 0 new row, 1 amendment: AMENDS FU-ATLAS-PUBLIC-BODY-SCOPE (base L033, lean-L033/followups.json): enforcement of fishing and boating law, citations, warrants and arrests, seized equipment and catch, hunting, trapping and fishing licences, beside the L167 wildlife-authority amendment; point (1) asks the owner whether a private reserve or wildlife consultancy is in the product's audience",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the PASS review, left as backlog: Several rows say no v1 upload is filed against a contact, a booking or a generated document. True of a direct link (Booking has no file field, DocumentInstance has none, ContactNote has none; ContactMedia is only written by the web-unreached import/image/ocr route). The dossier itself notes an Expense can name a client contact (Expense.contactId, schema:4968) and carry a receipt (receiptUrl, :4946), so a receipt is filed against a cost for a client, not against the contact.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (the payload, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L325 and uploaded to Drive Claude/ (follow-up files as LEAN-L325-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L325/receipts/.",
+    "Lean total: 586 before, 587 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 586,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A373-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 587
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

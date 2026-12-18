@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L325",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3031.00-L325.json",
+  "sha256": "972c72684e9983712d08086cf578dc93fa76c53cd7a6ba37f2b45f34a724e0ed"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cb4440e80a9db5bf4c84acc7a533bc381fa88c7e45c0b5a24e8ca0d8dc3c2aae"
+ },
+ "result": "PASS",
+ "checked": "Fish and Game Wardens 33-3031.00 only. Hashes of both files matched the brief before anything else. lean_check LEAN_OK and lane_check LANE_OK on the dossier. O*NET against the pinned CSVs by script: all 23 task statements and types (15 Core, 8 Supplemental; task_statements.csv:10662-10684), all 23 IM importances at the cited task_ratings rows (207 occupation rows, 92981-93187), the 23 'above N' ranks and the ordering (no ties), the 10 software rows (24988-24997, 6 Hot, 0 In Demand), and the occupation_data.csv:542 description. Relevance row 542 (31.5, tier C, 5 / 26.5 / 0) read; 33-3031.00 is not in leanCertifiedIds. All 68 path:line cites resolved on 114b7eeaf0 (equal to origin/main) and the load-bearing ones read: documents.controller.ts:21, 71-72, 162-170; document-taxonomy.ts:281-282; documents.service.ts:489-498, 514-524; DocumentInstance schema:7019-7050 (no contact, booking or site field); [instanceId]/page.tsx:909-912, 1117-1135; calendar.controller.ts:448-450 (bookings write); create-event-dialog.tsx:165-174; event-drawer.tsx:302-306; bookings.controller.ts:170-179, 204-207; booking-form.tsx:245; crm.controller.ts:599-606, 1041-1045; create-note.dto.ts:6; crm-access.ts:42-49; team/page.tsx:113-128, 615; email-editor.tsx:146-170; commerce.controller.ts:1588-1590 and dto 117-128; uploads.controller.ts:9-20; custom-field-definition.dto.ts:3-13 (nine types); approval-request.service.ts:15-25, 105-121; approval.controller.ts:134-135; policy-engine.ts:174-184, 212-221; emitters for booking.created/completed, quote.created/accepted, the flow bridge patterns (calendar_event.* not matched by /^calendar\\./); review-solicitation.service.ts:38-44; transactional-email.service.ts:506; trinidad-compliance-rules.ts:60-67; v1-modules.ts key_inbox. Onboarding replayed by script on the 12 templates at the pin: 'game warden', 'fish and game warden', 'wildlife officer', 'gamekeeper', 'game reserve', 'hunting lodge', 'fishing lodge', 'fishing charter', 'hunting guide', 'wildlife control', 'conservation officer', 'estate security' (and 'warden', 'reserve', 'lodge') fall back to Consulting; 'wildlife consultant' reaches Consulting by 'consult' (:121); 'hunter safety training' reaches Fitness by 'training' (:85); matcher lower.includes at :296. Term searches re-run by script over the 3,319 .ts/.tsx files (same exclusions): every count reproduces, including trapping 1, citations? 20 (18+1+1 in the named files) and warrants? 5 (all comments); grep -ic of BUILD-MAP-001.md, WORK-LEDGER.json and PROGRAMME-PLAN-001.json finds 0 for all eight terms; WORK-LEDGER counts 106/361/171 and its row-level searches find 0. Ratings: recounted from productGaps by script (0 covered, 4 partial 20584/7925/7926/7930, 19 missing, lists match). All 61 precedent citations (row, occupation, status, ledger) were checked against the payload of the ledger's leanCertified entry by sha256 and none differs from the current4 map; same-minor-group and wildlife/report/survey siblings compared. The four partials rest on a record the task names (filed reports, reported information, compiled figures, documented damage) kept by generator, notes or calendar; enforcement, patrol, investigation, inspection, arrest, seizure, teaching, speaking and advice rows are missing; 7930 keeps LC-D63b (loss estimate not counted as a quote). 72 absolute-word sentences (no, only, none, nothing, cannot, never) listed by script and checked against the code, including: no field linking a generated document to a contact, booking or site; no upload filed against a contact, booking or generated document (ContactMedia is written only by the unreached import/image/ocr route; the web scan button uses import/scan); calendar dialog sends no contact, staff or attendee; Gmail send is to, subject, body only; Staff preset none on settings, team, ai, connect; ties none; ownedEvents booking. and quote. both have emitters and calendar_event. is not claimed. No named law, board, licence, standard or 'regulated' claim; ttNote and licensing are UNVERIFIED; no suspected-violator data and no clinical datum. followups.json: 0 new rows, 1 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE; base draft exists in lean-L033/followups.json (the only L033 follow-up file); every referenced draft and amendment exists in the file named (L167 r2, L128, L236 drive, L306, L105, L115 r2, L272, L003, L084 r2, L087, L061 r3, L011 r2, L068 r2, L004, L031 r2, L002, L220 drive); my own index of all lean-L0*/L1* and drive L172-L242 follow-up files reproduces wildlife 13 and hunt 2, and finds no held draft for fish or boating law, seizure, hunter safety training or wildlife-damage compensation; origin/main is still 114b7eeaf0.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Several rows say no v1 upload is filed against a contact, a booking or a generated document. True of a direct link (Booking has no file field, DocumentInstance has none, ContactNote has none; ContactMedia is only written by the web-unreached import/image/ocr route). The dossier itself notes an Expense can name a client contact (Expense.contactId, schema:4968) and carry a receipt (receiptUrl, :4946), so a receipt is filed against a cost for a client, not against the contact.",
+   "fix": "Optional: say 'no upload is filed directly against...'."
+  },
+  {
+   "severity": "minor",
+   "text": "The partials on 20584, 7926 and 7930 are rated for a private reserve or consultancy, whose place in v1's audience the amendment itself asks the owner to rule (point 1). This is the same pattern as the certified L306 (33-9011.00) and L167c2 frames, and the wildlife consultancy is an ordinary service business, so it is a note, not a hold.",
+   "fix": "None needed; recorder may keep the amendment's point (1) wording as written."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.batchStatus says 387 ledgers replayed, last A360; state now replays 392 ledgers, last A365. 33-3031.00 is still not certified. The figure is stamped to the survey time.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Journey step 'accepted at the quote's link' cites only the in-app accept (quotes-panel.tsx:716-735); the public accept route exists (commerce.controller.ts:1259-1260).",
+   "fix": "None."
+  }
+ ]
+}

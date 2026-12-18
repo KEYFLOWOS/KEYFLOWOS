@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L315",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2091.00-L315.json",
+  "sha256": "83838a772a523c0fbe76fb6b2b21e6649a4c4f184a2ab06064289c69b60304dc"
+ },
+ "followups": {
+  "file": "followups.json",
+  "sha256": "273514a8d00f5a0c31374652c7be51b4327b946d3da04741271ee3966d09da70",
+  "verdict": "PASS: no new row; one amendment to FU-ATLAS-AIR-CARRIER-SCOPE whose base draft exists as an id in lean-L072/followups.json (the batch's only follow-up file); not a duplicate (no avionics, transponder or aircraft-maintenance shop text in any other followups file, including the concurrent L313 and L316-L317); the WORK-LEDGER search (0 rows on aircraft, avionics, drone, airworth, aviation, solder, WORK-ORDER, AIR-CARRIER; 106 in_flight, 361 follow_ups, 171 owner_queue) reproduces; every local file named exists."
+ },
+ "result": "HOLD",
+ "checked": "Avionics Technicians 49-2091.00 only. Hashes verified. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier. O*NET by script: all 13 task ids, 13 Core, importance values and task_ratings row numbers (130572-130680), 19 software rows 29471-29489 with 12 Hot Technology Y and 2 In Demand Y, description occupation_data.csv:780, emerging task emerging_tasks.csv:285. Reproduced the 14 scopeStatement term searches on a git archive of 114b7eeaf0 (3,316 .ts/.tsx/.prisma files in apps and packages, spec/test/e2e paths skipped): 13 patterns 0 lines, drone pattern 2 lines (industry-templates.ts:103, genome-mobile-morph.ts:145); 'serial' 0 lines in schema.prisma. Read cites with git show: booking-form.tsx:245 (staffId required), bookings.service.ts:1366-1380 (overlap per staff, service resource when no staff), create-event-dialog.tsx:165-174 (no contact, staff or attendee), booking-detail-drawer.tsx:593-616 (customer sign-off) and 726-733 (Complete), event-drawer.tsx:305 (Mark done), create-note.dto.ts (MaxLength 10000), team/page.tsx:113-126 (presets), approval-request.service.ts:15-25 and 105-121 (nine types, filing levels), approval.controller.ts:134-135, policy-engine.ts:178-183 and 216-221, trinidad-compliance-rules.ts:60-67, uploads.controller.ts:9-22. Sampled and checked about 25 absolute-word sentences. Counts: 13 rows, 0 covered, 2 partial, 11 missing recounted by script. Role access, approvals (no document generator, no operations-write gap), ownedEvents empty with note (no invented prefix), licensing UNVERIFIED with no law or body named: all honest. No clinical datum. Sibling counts: could only partly reproduce (my current4 map holds 524 of 566 occupations, so counts differ by missing payloads); not held on that. Row 9936 tested against the rating rule, LC-D64(1) and same-group precedents: see finding.",
+ "findings": [
+  {
+   "severity": "HOLD",
+   "text": "Row 9936 ('Coordinate work with that of engineers, technicians, and other aircraft maintenance personnel') is rated partial, but the duty does not involve assigning anyone via a booking. It is working in step with other maintenance people (conferring and coordinating, rated missing under LC-D55c). The booking that names a staff member is the owner's or lead's scheduling of the technician, which is not this duty. The row's own text concedes that coordinating with the operator's engineers and other shops, who are not members, is not held, and the calendar event dialog sends no staff, assignee or attendee. LC-D64(1) makes partial only staff scheduling or assigning through bookings. Same-group precedents split: certified missing are 49-2022.00 row 11662 ('Collaborate with other workers to locate and correct malfunctions') and AGL001r2 row 9972 (49-3011.00, coordinate fitting and alignment); L274 row 893 (49-2094.00) and L216c1 row 8419 are partial, but 8419 is explicitly 'work assignment preparation and completion', a schedule.",
+   "fix": "Rate 9936 missing, with the booking and calendar facts as context only. Restate productGapsNote counts as 0 covered, 1 partial (9935), 12 missing, and reword the 9935 and 9936 sentences in productGapsNote ('they do part of the duty itself on rows 9935 and 9936 only' becomes 9935 only), the 'two partial rows' sentence, roleAccess 'why' texts that cite task 9936, the records and approvals basis strings naming 9936 as a partial, and the siblingCheck entry for 9936 (thisStatus missing, recount its counts). The rest of followUp text for 9936 (L064 crew amendment) can stay as a referenced draft. Then lean_check and lane_check again."
+  },
+  {
+   "severity": "note",
+   "text": "Sibling counts in siblingCheck rest on 566 current payloads; I could only rebuild 524 and so did not reproduce them. After the 9936 repair they must be rerun by script.",
+   "fix": "Rerun the sibling counts for 9936 after the status change."
+  },
+  {
+   "severity": "note",
+   "text": "All other 12 row statuses (9935 partial, 11 missing) are right under the rating rule, LC-D63b and LC-D64; no row counts a v1-hidden module as coverage; the Settings > Compliance workbench is correctly not counted.",
+   "fix": "none"
+  }
+ ]
+}

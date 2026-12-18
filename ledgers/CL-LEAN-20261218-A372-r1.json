@@ -1,0 +1,218 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A372-r1",
+  "ledgerSequence": "A372",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L315-L328",
+  "timestampUtc": "2026-12-18T05:07:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L317",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "51-3011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-3011.00",
+      "title": "Bakers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L317",
+      "authorBatch": "L317",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-3011.00-L317r2.json",
+        "sha256": "f93baf9e1b9f88662c48049a3d88e99b5db9496bff3f88332fb189b9fa1cce84",
+        "bytes": 67886,
+        "driveFileId": "1qBbbnMqycobyG60f1IS0x9MgVp0dGZJk",
+        "receiptFile": "LEAN-51-3011.00-L317r2-receipt.json",
+        "receiptSha256": "f592786c2caf2365e64bdfecb0b8e58fde95f1f12a18fcb8320212da81450586",
+        "receiptDriveFileId": "1fSgWupB2l-FUogEvedMgTvr7qLoyAVks"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L317",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-3011.00-L317r2-reviewer-sonnet-L317.json",
+        "sha256": "6d022724107503f38cea222b1e89289c6c37f6c6213ff5b19f398d62d1c5edc4",
+        "branchPath": "reviews/LEAN/REVIEW-51-3011.00-L317r2-reviewer-sonnet-L317.json",
+        "driveFileId": "1jXtqV81hoJFtCUQEV1HZFUyPRD8pM6X3",
+        "receiptSha256": "520952ea8871f6d38b80a7245312ee77db92a832ec7406c72c84f689ca41cc24",
+        "receiptDriveFileId": "1WTeO5I9Uz3ZC66E_ySEzXZ3CVBD3EO5z",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-51-3011.00-L317r2.json). Tier C (relevance.csv:839, score 32.1, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 18 rows: 0 covered, 5 partial (20819, 11929, 11927, 11928, 11931), 13 missing. The r1 payload (LEAN-51-3011.00-L317.json, sha256 14a9cb0e576f5652871486f395f9c02643fd54733268d26e687426b599396794, same author-L317, batch 'L317'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L317. Why HOLD: two holds. (1) roleAccess row 'Delivery driver' (module bookings) said the driver 'sees and completes the delivery bookings named to them', which is false on the pin: Booking.staffId points to StaffMember (schema.prisma:3769-3792, 3870), a record with no link to a login, and the bookings list and status routes (bookings.controller.ts:116, 139-140) take no per-member filter, so a Staff-preset user sees and can complete every booking of the business. (2) An incomplete Product field list was stated as complete on rows 11918, 11922 and 11927 and in the followups.json amendment ('a name, a free-text description, a price, a category, an image link and a SKU', schema.prisma:3473-3479), although lines 3470-3524 also hold currency, duration, variants, a cost profile and more; the conclusion 'no ingredient or component field' was true but the list was worded as complete. Notes in the same review: 'keep no version' omits the DocumentChangeLog audit log of previous and new text; row 11928 does not warn of the booking emails to a contact with an email address; the owner settings row should say 'at least read'. What changed: the r2 revision, as its revision.changes lists it: the Delivery driver roleAccess row rewritten (the driver named on a booking is a StaffMember with no login link and the bookings routes take no per-member filter); productGaps 11918, 11922, 11927 and 11931 now say 'including' and add variants and a cost profile (schema.prisma:3470-3524) with the no-ingredient-field conclusion unchanged; 11928 adds that the owner or office records the booking, the named driver has no login link and the booking emails with the Do Not Contact flag (status stays partial); roleAccess Owner/settings says at least read; the cite on 20819 widened to schema.prisma:3470-3524, 5847-5867 with no status or wording change; timing r2 span, notes.finalCheck and notes.followUps updated for followups-r2.json. The same reviewer rechecked r2 as a delta (every changed field listed in the six revision.changes entries) and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L317, batch 'L317', as found (matches the brief's author-L317). Not a supersession: 51-3011.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 18,
+          "covered": 0,
+          "partial": 5,
+          "missing": 13,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "20819",
+              "11929",
+              "11927",
+              "11928",
+              "11931"
+            ],
+            "missing": [
+              "11918",
+              "11916",
+              "11924",
+              "11922",
+              "11920",
+              "11915",
+              "11926",
+              "11917",
+              "11921",
+              "11919",
+              "11925",
+              "11923",
+              "11930"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L317; the stock, adjustment, expense, approval and document-generator fragments follow the words of the certified L257 (51-3022.00) and L089c3 (35-2014.00) dossiers and of the L313 batch on the same pin, each cite resolved again on this batch's own archive of the pin (cites.py); precedent statuses and ledgers read by script (certmap.py, stat.py, sib.py, corp.py); the ratings, term searches and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Note in the r1 HOLD review, left as backlog: followups.json says hand edits of a document section 'keep no version'. updateSection writes no DocumentVersion, but it logs the previous and new text to a DocumentChangeLog (documents.service.ts:486, 1049-1064) which the document page shows as an Audit Log (documents/[instanceId]/page.tsx:1319, 1350). 'Keep no version' is literally true but a reader may take it to mean no edit history.",
+          "Note in the r1 HOLD review, left as backlog: Row 11928 and the journey do not warn that a delivery booking made for a cafe contact that has an email address triggers the booking emails (confirmation, reminder, and on completion a review request); Do Not Contact stops those but not CRM tasks. Not a false claim, but it affects whether the workaround suits deliveries.",
+          "Note in the r1 HOLD review, left as backlog: roleAccess lists Owner settings as read while roleAccessNote says the owner defaults to admin on every module except connect. Consistent in effect (read is all the generator door needs) but could be read as a limit.",
+          "Note in the r1 HOLD review, left as backlog: followups.json checkedAgainst names L083, L089, L207, L209 amendments of FU-ATLAS-PRODUCTION-ORDER but not the L076 (prep and batch list), L263 or L266 amendments, which also exist; none names recipe scaling or versions, so the amendment is still new."
+        ],
+        "holdReview": {
+          "file": "REVIEW-51-3011.00-L317-reviewer-sonnet-L317.json",
+          "result": "HOLD",
+          "sha256": "485c5a8780ace6ff005580b337aee7f9a3bf70a8c510069688fb23f6abbe69b4",
+          "payloadSha256": "14a9cb0e576f5652871486f395f9c02643fd54733268d26e687426b599396794",
+          "followupsPayloadSha256": "d1022a2c7ecb2dae559017e44b5190b18f009b2a01302376db2d974a36469996",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L317",
+          "branchPath": "reviews/LEAN/REVIEW-51-3011.00-L317-reviewer-sonnet-L317.json",
+          "driveFileId": "127W7G0_XOhZ6V2VH1Yl-gpQWoUmjzQjZ",
+          "receiptSha256": "680223cc1fd824c96d1c08ce612b842f684d55b182fbb0b87092304c3d57b3cb",
+          "receiptDriveFileId": "1OEJ1FBoeZL9gN4-jxGs5RPsxdDv1mhUZ"
+        },
+        "fixReview": {
+          "file": "REVIEW-51-3011.00-L317r2-reviewer-sonnet-L317.json",
+          "result": "PASS",
+          "sha256": "6d022724107503f38cea222b1e89289c6c37f6c6213ff5b19f398d62d1c5edc4",
+          "payloadSha256": "f93baf9e1b9f88662c48049a3d88e99b5db9496bff3f88332fb189b9fa1cce84",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L317"
+        },
+        "r1Payload": {
+          "file": "LEAN-51-3011.00-L317.json",
+          "sha256": "14a9cb0e576f5652871486f395f9c02643fd54733268d26e687426b599396794",
+          "bytes": 64778,
+          "driveFileId": "17mi2gRzsk6VcKo2aMXp-M-NE-qkAZjTD",
+          "receiptSha256": "1cb1e6bd5068542c96a7aa28f7f67356901d23681560d6cc0f925ba7578187eb",
+          "receiptDriveFileId": "1H2XXhXRBZFJJ_x1QzmH6I5TG45-D3ppV",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L317",
+        "file": "LEAN-L317-followups.json",
+        "sourceFile": "followups.json (batch folder L317; r1, superseded by followups-r2.json)",
+        "sha256": "d1022a2c7ecb2dae559017e44b5190b18f009b2a01302376db2d974a36469996",
+        "driveFileId": "1FKsbUfbMqKEHJPf_fpga_KbNe-bK6VXW",
+        "receiptSha256": "c8919a37323b07a0ad9321a5c41fbe27bc8416bcc641cc403bad177ac557a1df",
+        "receiptDriveFileId": "1AktqZ4eBjYFR829YJ9VmOh1go0Eee0kX",
+        "review": {
+          "files": [
+            "REVIEW-followups-L317-reviewer-sonnet-L317.json",
+            "REVIEW-51-3011.00-L317-reviewer-sonnet-L317.json"
+          ],
+          "result": "PASS",
+          "note": "PASS in REVIEW-followups-L317-reviewer-sonnet-L317.json (followups.json r1); named as followupsPayload in the r1 HOLD review; superseded by followups-r2.json, which the r2 PASS review names",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L317",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "d1022a2c7ecb2dae559017e44b5190b18f009b2a01302376db2d974a36469996"
+        },
+        "status": "superseded draft, not certified; not filed on main",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-PRODUCTION-ORDER (base L046, lean-L046/followups-r2.json): a formula kept with its yield and ingredient quantities scaled to the batch ordered, and recipe versions with test-bake notes (r2 adds 'including' to the Product field list and names the document audit log)",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      },
+      {
+        "batch": "L317",
+        "file": "LEAN-L317-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L317; the file of record)",
+        "sha256": "1e3478ca58e9f5d314b47199ad2f28635bd947f3706f36b2544a2d8a743fe325",
+        "driveFileId": "1bnN5xDPXQsN06hGzzjjgE9-m7PmJSn-7",
+        "receiptSha256": "143091d4ade5879b0f6a8d83d1fe180db73aae77c954555af3eb97db775f7a48",
+        "receiptDriveFileId": "1zqyBLytVj2CaFYdrDky8MevWK_OTzhi1",
+        "review": {
+          "files": [
+            "REVIEW-51-3011.00-L317r2-reviewer-sonnet-L317.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the r2 PASS review; no separate review file for r2",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L317",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "1e3478ca58e9f5d314b47199ad2f28635bd947f3706f36b2544a2d8a743fe325"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-PRODUCTION-ORDER (base L046, lean-L046/followups-r2.json): a formula kept with its yield and ingredient quantities scaled to the batch ordered, and recipe versions with test-bake notes (r2 adds 'including' to the Product field list and names the document audit log)",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L317. followups-r2.json is the file of record; the superseded r1 file was uploaded with a receipt"
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L317 (one new occupation under LC-D65), certified from its r2 payload on a delta PASS review after an r1 HOLD, in the shape of CL-LEAN-20261218-A354-r1.json and CL-LEAN-20261218-A360-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it).",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L317, batch 'L317'; r1 payload and followups.json author-L317, batch 'L317'. Reviewer reviewer-sonnet-L317 (claude-sonnet-5-5); recorder recorder-L315-L328 (this session). No session is two of these.",
+    "Counts (from the file, by script): 51-3011.00: 18 rows: 0 covered, 5 partial (20819, 11929, 11927, 11928, 11931), 13 missing (11918, 11916, 11924, 11922, 11920, 11915, 11926, 11917, 11921, 11919, 11925, 11923, 11930).",
+    "Follow-ups: 0 new row, 1 amendment: AMENDS FU-ATLAS-PRODUCTION-ORDER (base L046, lean-L046/followups-r2.json): a formula kept with its yield and ingredient quantities scaled to the batch ordered, and recipe versions with test-bake notes (r2 adds 'including' to the Product field list and names the document audit log)",
+    "Reviewer backlog (left in the review files; nothing edited): Note in the r1 HOLD review, left as backlog: followups.json says hand edits of a document section 'keep no version'. updateSection writes no DocumentVersion, but it logs the previous and new text to a DocumentChangeLog (documents.service.ts:486, 1049-1064) which the document page shows as an Audit Log (documents/[instanceId]/page.tsx:1319, 1350). 'Keep no version' is literally true but a reader may take it to mean no edit history. | Note in the r1 HOLD review, left as backlog: Row 11928 and the journey do not warn that a delivery booking made for a cafe contact that has an email address triggers the booking emails (confirmation, reminder, and on completion a review request); Do Not Contact stops those but not CRM tasks. Not a false claim, but it affects whether the workaround suits deliveries. | Note in the r1 HOLD review, left as backlog: roleAccess lists Owner settings as read while roleAccessNote says the owner defaults to admin on every module except connect. Consistent in effect (read is all the generator door needs) but could be read as a limit. | Note in the r1 HOLD review, left as backlog: followups.json checkedAgainst names L083, L089, L207, L209 amendments of FU-ATLAS-PRODUCTION-ORDER but not the L076 (prep and batch list), L263 or L266 amendments, which also exist; none names recipe scaling or versions, so the amendment is still new.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (both payload revisions, the follow-up files, every review). All were copied byte-exact to /home/claude/up/L317 and uploaded to Drive Claude/ (follow-up files as LEAN-L317-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L317/receipts/. The r1 payload, the r1 follow-up file and the r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 584 before, 585 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 584,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A371-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 585
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

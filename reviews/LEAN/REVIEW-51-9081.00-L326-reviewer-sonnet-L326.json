@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L326",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9081.00-L326.json",
+  "sha256": "4e0d60cf14a7b6c6db9d953cc5341eeb1416be6055c6d17f6ad75650f44a188a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c55c2f012fe908754100ce390be20d0077fc6d87135c430a1c81f496adb3f59d"
+ },
+ "result": "PASS",
+ "checked": "51-9081.00 Dental Laboratory Technicians, tier C. (1) lean_check LEAN_OK and lane_check LANE_OK on the dossier; followups.json is not a dossier (lean_check prints dossier-schema problems on it, expected). Hashes matched the brief (4e0d60cf..., c55c2f01...). (2) O*NET by script against the pinned CSVs: all 17 tasks (task_statements.csv:17511-17527, 7 Core, 10 Supplemental), text, type, IM value and both row numbers; 153 rating rows (154100-154252); all 24 software rows (30886-30909) with example and category, Hot Technology Y on 7 and In Demand Y on 0; occupation_data.csv:920; relevance.csv:920 (31.5, tier C, 5/10.5/16, bookings;finance_books); tierCAll entry in the lane allocation; the 'above N' importance ranks recomputed; 51-9081.00 not yet certified. (3) Code on 114b7eeaf0 (origin/main still that commit): read by git show every cited path:line group, among them the Booking, StaffMember, QuoteItem, InventoryStock and Product models, bookings.controller 115/170-179/204-207, bookings.service 720-734/959/987-990/1945, the completion invoice conditions, calendar create (bookings write) and its dialog payload, event-drawer Mark done, booking-detail-drawer Complete (CONFIRMED only), quotes-panel accept, commerce.controller quote/invoice/payment/product/Gmail routes, the 9-type approval map and decide scope, approvals form (no item lines), policy-engine 20% and 500 tiers, team page presets (Staff: bookings write, settings/team/ai none, connect none for all) and permission grid, Free plan warehouses 1 and products 25 (plans.ts:344,360) and Flow 3 (:408), marketplace adjust (reason required, note only for MANUAL), the Settings > Compliance equipment register (five inputs) and six-tab workbench, nav-config 219/223/292/339, v1-modules keys projects, procurement, key_inbox in V1_HIDDEN_MODULES (none counted as coverage), transactional-email Do Not Contact refusal (:506), flow-bridge patterns, booking.created/completed and quote.created/accepted emitters, Non-PHI guard reach (contact notes, tags, custom values, source detail; booking notes unguarded), uploads allow-list, OQ-A2-06, OQ-ALB-01, OQ-E3-02, D-395. (4) Counts by script: 17 rows 0 covered 0 partial 17 missing; term-search counts reproduced exactly on the pin (3,316 files; 0 for dentures, prosthe*, occlusion|articulators|micrometers, porcelain|acrylic|plaster, furnaces|kilns, solder*, orthodont*; dental 4 lines/4 files; crowns 17/8; tooth|teeth 1; wax 3; prescription terms 11 lines/4 files with the exact line lists); industry-template replay of six phrases; every cited certified sibling row (39 distinct batch-and-task labels) found by script in the current payloads with the stated status and ledger sha match (32 ledger-cited rows), and the precedentsUsed status counts for 13 occupations; the siblingCheck regex counts for all 17 rows recomputed over the replayed corpus (16 identical; row 7145 gives 6/3/3 now against the stated 5/2/3 because ledger A362, certified after the author's A360 snapshot, adds L312 row 6518, missing); corpus size 573 + 5 (A361-A365, 100 rows) = 578 payloads, 9,746 + 100 = 9,846 rows. (5) Rating rule: each missing row tested against the rating rule, LC-D63b and LC-D64 and the same-minor-group certified rows (prosthodontists L156c2 all missing, orthotists/prosthetists L123c2, dental assistants L099c2 rows 556/558/559/562 missing and 550 partial, gem workers, potters, glass workers, stone carvers); all-missing is consistent; no task names a record, schedule, order, purchase or estimate as its duty; 7147 train/supervise is missing under LC-D64(1) as L123c2 9393 and L125c2 17101. (6) Absolute-word sentences: 58 sentences with no/only/cannot/nothing/none/never/neither/nor listed by script and the code-relevant ones checked (at least 25 against code), among them the upload list ('not a complete list'), no contact/staff/assignee on the calendar dialog, the Staff preset levels, quote and expense filing levels, Free plan stock location, booking notes outside the Non-PHI guard, no due-back/try-in/remake field on Booking, no item lines on the approval form, no keyword in the industry templates, 'No role here uses the document generator or the Asset Registry' (the equipment register is a separate Compliance panel from the Business Genome Asset Registry). (7) Clinical data: no patient identity, prescription content, impression, model, tooth, shade or diagnosis is proposed or claimed held (LC-D64(3)); the dossier and the amendment keep them out under D-395 as a restrictive default and name no service, product or record after a patient's treatment (OQ-ALB-01). No law, board, licence or standard is named; ttNote and licensing are UNVERIFIED with nothing stated. (8) Follow-ups: 0 new rows; one amendment of FU-ATLAS-OPTICAL-DISPENSARY-SCOPE: base draft present in lean-L067/followups-r2.json and in each named amendment file (L074 r2, L123, L124, L156 r2, the latest of each); not a duplicate (the L156 amendment asks the practice side only; 'dental laborator*|dental labs?' finds 2 follow-up objects, both L156; no later batch folder or drive file carries a dental-laboratory entry); WORK-LEDGER on the pin has 106/361/171 rows and 0 for the dental-laboratory, denture, prosthe*, crown and OPTICAL-DISPENSARY patterns, 1 for 'dental' (OQ-A2-06) and 1 for 'technicians?' (OQ-E3-02); the checkedAgainst follow-up-file counts (2, 2, 2, 3, 4, 11) reproduced exactly over 435 follow-up files; FU-ATLAS-PRODUCTION-ORDER points (1) and (3), its L083 quality amendment and FU-ATLAS-STAFF-FILE (L004) exist with the content cited.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "journeyNote: 'the follow-ups ... (among them a rebook reminder ... and booking-completed and review-request emails ...), which the business can stop per email type or per contact marked Do Not Contact'. Do Not Contact refuses the emails (transactional-email.service.ts:475-478, 506), not the rebook reminder, which is a REBOOK obligation raised at bookings.service.ts:529-551, 733. The cites are all email suppression, so the clause reads as the emails, but the antecedent is the whole list.",
+   "fix": "Reword to 'the emails, which the business can stop per email type or per contact marked Do Not Contact; the rebook reminder is not an email and is not stopped by it'."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 2 and the Case record put 'the practice's own case reference' in the booking notes, while the amendment's point (3) concedes that this reference may itself identify the patient; booking notes are outside the Non-PHI guard. The dossier does not claim patient data is held and says the patient's identity stays outside KEYFLOW, so this is not a hold.",
+   "fix": "Carry the amendment's recommended default into the journey and Case record: a case reference the laboratory assigns, until the owner rules on whether the practice's reference may identify the patient."
+  },
+  {
+   "severity": "minor",
+   "text": "siblingCheck row 7145 states 5 matches and 2 same-status; over the corpus replayed today it is 6 and 3 because ledger A362 (L312 row 6518, 'Prepare materials, classrooms ...', 25-2012.00, missing) was certified after the author's A360 snapshot. The author's counts were correct for the stated snapshot; the added row is a missing row of a different sense and does not change a status.",
+   "fix": "None needed; optionally restate at A365."
+  },
+  {
+   "severity": "minor",
+   "text": "Records, 'Alloys ... used, as a stock adjustment with a reason and note': the adjust route requires a reason code always and a note only for the MANUAL reason (marketplace.controller.ts:538-539).",
+   "fix": "Say 'with a reason, and a note where the reason is Manual Adjustment'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified: every row is correctly missing under the rating rule, LC-D63b and LC-D64 (physical, checking, reading and training acts; the booking, quote, stock, calendar event and equipment register are context only), consistent with the certified prosthodontist, orthotist/prosthetist, dental assistant, gem worker, potter and glass worker rows; the one dental-assistant row that differs (L099c2 550, set-up of a procedure) and the surgical technologist tray row (L101c3 4291) are explained on row 7145 with a reason; ownedEvents 'booking.' and 'quote.' both have v1 emitters and the 'calendar_event.' non-match of /^calendar\\./ is stated correctly; roleAccess, approvals (Time Off needs operations write; Staff preset has operations read) and licensing (UNVERIFIED, nothing named) are honest; no hidden module is counted as coverage; no ownedEvents prefix lacks an emitter; no upload list is written as complete; no document-generator role is used.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "none drafted (0); agreed: every gap is a physical, checking, reading or training act or is held by a named draft",
+  "amendments": [
+   {
+    "id": "FU-ATLAS-OPTICAL-DISPENSARY-SCOPE",
+    "verdict": "ACCEPT",
+    "why": "base draft exists in the latest file of each batch named; not a duplicate of the L156 practice-side amendment; proposes no clinical datum"
+   }
+  ]
+ }
+}

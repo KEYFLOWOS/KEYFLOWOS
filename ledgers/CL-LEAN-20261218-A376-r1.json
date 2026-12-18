@@ -1,0 +1,156 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A376-r1",
+  "ledgerSequence": "A376",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L315-L328",
+  "timestampUtc": "2026-12-18T05:07:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L327",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "27-4014.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-4014.00",
+      "title": "Sound Engineering Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L327",
+      "authorBatch": "L327",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-27-4014.00-L327.json",
+        "sha256": "41794aca3b9f778be3afcc6ce7fcf097b7b876a09f352ece28da9f6b4e884a0c",
+        "bytes": 62072,
+        "driveFileId": "1NiMQBdoITy86DyxNeiw6-CEV_By43FTE",
+        "receiptFile": "LEAN-27-4014.00-L327-receipt.json",
+        "receiptSha256": "136c359f93991e3f4e32d6379050c62d61cd20d1db8f51c00963d9bba0c0ef49",
+        "receiptDriveFileId": "1D_3M29vGLuqIr2n9tjdCCgkogSHVYBWh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L327",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-4014.00-L327-reviewer-sonnet-L327.json",
+        "sha256": "6a2d3cba19a5d6b8096bccf4047d244dea68bf5b8e686298fae19ff826cac872",
+        "branchPath": "reviews/LEAN/REVIEW-27-4014.00-L327-reviewer-sonnet-L327.json",
+        "driveFileId": "1ntsO5o9vGWf0lZkKSeaikQLpXzBZIUhD",
+        "receiptSha256": "c910393edfafd58edd4434048d82772f4807a5f45133250c852a7ee65b986a24",
+        "receiptDriveFileId": "1fd-SfQ507R2KY_GZ415XNf2LcQ0CibWU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-27-4014.00-L327.json). Tier C (relevance.csv:407, score 31.3, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 14 rows: 0 covered, 1 partial (7730), 13 missing. No HOLD: one independent review (reviewer-sonnet-L327) passed the r1 payload and its followups.json; no revision exists. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); no named law, board or licence; ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L327, batch 'L327', as found (matches the brief's author-L327). Not a supersession: 27-4014.00 was never lean-certified before (not in leanCertifiedIds of state/ATLAS-STATE.json).",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 1,
+          "missing": 13,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "7730"
+            ],
+            "missing": [
+              "7720",
+              "7722",
+              "7727",
+              "7729",
+              "18662",
+              "7724",
+              "7723",
+              "7725",
+              "18660",
+              "7726",
+              "7728",
+              "18661",
+              "7731"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "derivedFrom: new dossier, batch L327; the booking, calendar event, contact note, Gmail, quote, upload, approval, role and event fragments were taken in the words of the certified L175c3 audio and video technicians dossier (27-4011.00) and of the L309 art directors dossier written on the same pin, and each cite was read again on this batch's own archive of the pin 114b7eeaf0; precedent statuses and ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, corp.py, chk_sib.py); the ratings, the private-studio frame, the term searches, the onboarding replay and the SITE-DIARY amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": []
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L327",
+        "file": "LEAN-L327-followups.json",
+        "sourceFile": "followups.json (batch folder L327; the file of record)",
+        "sha256": "d361f313c21ef363d698b028a6b1011c9bd85e3bcff432e0d661999ee3ca6a6b",
+        "driveFileId": "1zeiJh96F4TpSvjZTDF0-sj8Gg1jKLEn7",
+        "receiptSha256": "e4a17df2b5bb4bf681232f8c6b7e53223743502a970df883aee4b2aec11fa7cc",
+        "receiptDriveFileId": "1IeCLWegQIa1XnUvMacwVGEVo9vuXGfZu",
+        "review": {
+          "files": [
+            "REVIEW-27-4014.00-L327-reviewer-sonnet-L327.json"
+          ],
+          "result": "PASS",
+          "note": "the follow-up file is named as followupsPayload with this sha256 in the PASS review",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L327",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "d361f313c21ef363d698b028a6b1011c9bd85e3bcff432e0d661999ee3ca6a6b"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new row, 1 amendment: AMENDS FU-ATLAS-SITE-DIARY (base L061, lean-L061/followups-r3.json): a recording session log per booking (takes, tracks and inputs, file format and location), additive to the L061 daily log and the L087 timed entries",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L327."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L327 (one new occupation under LC-D65), certified from its r1 payload on a PASS review, in the shape of CL-LEAN-20261218-A354-r1.json and CL-LEAN-20261218-A360-r1.json; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it).",
+    "Authors, as each file declares, recorded as found: certified payload session_017o9EBhgSujo8htk3tDp9Gr/author-L327, batch 'L327'. Reviewer reviewer-sonnet-L327 (claude-sonnet-5-5); recorder recorder-L315-L328 (this session). No session is two of these.",
+    "Counts (from the file, by script): 27-4014.00: 14 rows: 0 covered, 1 partial (7730), 13 missing (7720, 7722, 7727, 7729, 18662, 7724, 7723, 7725, 18660, 7726, 7728, 18661, 7731).",
+    "Follow-ups: 0 new row, 1 amendment: AMENDS FU-ATLAS-SITE-DIARY (base L061, lean-L061/followups-r3.json): a recording session log per booking (takes, tracks and inputs, file format and location), additive to the L061 daily log and the L087 timed entries",
+    "Reviewer backlog (left in the review files; nothing edited): none",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (the payload, the follow-up file, every review). All were copied byte-exact to /home/claude/up/L327 and uploaded to Drive Claude/ (follow-up files as LEAN-L327-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L327/receipts/.",
+    "Lean total: 588 before, 589 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 588,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A375-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 589
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

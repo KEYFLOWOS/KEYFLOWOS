@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L327",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-4014.00-L327.json",
+  "sha256": "41794aca3b9f778be3afcc6ce7fcf097b7b876a09f352ece28da9f6b4e884a0c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d361f313c21ef363d698b028a6b1011c9bd85e3bcff432e0d661999ee3ca6a6b"
+ },
+ "result": "PASS",
+ "checked": "27-4014.00 Sound Engineering Technicians, one dossier. Hashes of both files matched. lean_check (also with --require-mechanisms) printed LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: the 14 tasks (task_statements.csv:8206-8219, 13 Core and 1 Supplemental), every statement, type, IM value and both row cites, the 14 'above N' ranks, the 7 listed software rows, the 32 software rows (22102-22133), 20 elements, 17 Hot Technology Y and 0 In Demand Y, the description at occupation_data.csv:407, 0 emerging-task rows, relevance.csv:407 and the lane allocation entry. Product: 60 distinct path:line cites on a git archive of 114b7eeaf0 (all resolve; read the load-bearing ones: Staff preset levels team/page.tsx:113-126, bookings notes route, booking form staff requirement :245, staff-less Service resource bookings.service.ts:1376-1378, public page staffId || undefined :966, calendar dialog payload :165-174, Mark done :302-306, Gmail DTO to/subject/htmlBody, revenue write on Gmail send, crm write on notes and tasks, expenses write on bills, nine approval types and their filing modules, policy-engine Tier 2 and Tier 3 rules, plan staffMembers 1/5/-1, upload allow-list and 10 MB cap, Asset Registry panel create/delete with no status, T&T regulatedIndustry item, v1-modules defer entries for events, assets, projects and portal, booking.* emitters at the cited lines, flow-bridge /^booking\\./ and /^calendar\\./ against calendar_event.*). Counts reproduced by script: 0 covered, 1 partial (7730), 13 missing; the 7 term searches (0,0,0,0,3,7,1 over apps and packages .ts/.tsx with the stated skips); WORK-LEDGER 106/361/171 rows and the six term counts (0,0,0,0,3,1); the onboarding keyword replay for all 14 phrases; 0 'upload' lines under the bookings pages. Rating: tested 7730 (partial) and 7724 (the author-flagged row, missing against certified partial L119c2 row 8039) against the rating rule, LC-D63/LC-D64 and the certified rows of the same minor group by script (L175c3 3980 missing, 18652 partial; L245 4037; L219c2; L162c3; L184r2; L163c2; L260 9544; L119c2 8039; L079c3; L225r2), each status and ledger (A311, A272, A295, A240, A303, A200, A301, A288, A309) matched by sha256 to its certifying ledger. Absolute-word sentences: 66 scanned, about 30 checked against code. Follow-ups: no new row; the one SITE-DIARY amendment has its base draft in lean-L061/followups-r3.json (latest of L061), is new against all 436 followups files (no other FU-ATLAS-SITE-DIARY object names a recording session; FU-ATLAS-BROADCAST-PROGRAMME-LOG is a station as-run log), and every referenced draft exists in the file named, which is its batch's latest.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 7724 (flagged by the author), missing against the certified partial L119c2 row 8039: the missing rating is right. The task produces a report and a repair chase, and the record a report produces (a fault report against a unit with its status) is kept by no v1 page: the Asset Registry panel only creates and deletes entries (asset-registry-panel.tsx:110, 137) and sets no status. Under LC-D64 (reporting is missing unless the record is the duty) and the certified same-group row L175c3 3980 ('notify supervisors when major equipment repairs are needed', missing, A311), plus L260 9544 and L101c3 4298 (report defective equipment, missing), missing is the consistent rating; a loose script over current4 (report or notify near equipment, repair or problem) finds 38 rows, 25 missing and 13 partial, many unrelated; the rows whose task is to report a fault to a supervisor or maintenance (L175c3 3980, L260 9544, L101c3 4298, L204c1 8617, L262 12770) are all missing, and L119c2 8039 was rated on its 'notify maintenance personnel' half with a minor repair beside it and is in another minor group (39-3). The row states the departure and its reason. The stated reason (the report goes to the owner) is thin, because the owner-to-repairer step in this dossier uses the same Gmail, contact task and bill pages as L119c2; the row's missing status rests on LC-D64 and the same-group precedent, not on that reason. The claim that the Staff-preset technician cannot send the email or create the contact task without a grant is true (revenue read and crm read, team/page.tsx:126; revenue write and crm write on the routes).",
+   "fix": "none required. Optionally say that the rating follows the same-group row L175c3 3980 and the LC-D64 reporting rule."
+  },
+  {
+   "severity": "note",
+   "text": "Row 7730 partial tested hard: the task's product is a record (a log of recordings), booking notes, a calendar event description and a contact note each keep free text, the Staff preset holds bookings write, and the certified L175c3 18652, L184r2 11406 and L163c2 7953 are partial on the same basis; it does not rest on an unruled owner question, no clinical datum is involved, and nothing is named after one. The other 13 rows are physical, technical, creative, conferring or reporting acts and are missing under the rule; the booking, quote and Gmail context is labelled as context and counts for no row.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The 'no upload door of the web app files a file against a client, a booking or a job' claim holds for those three records (uploads exist for expense receipts, payment evidence, product images, logo, imports and KEY chat, none of which files against a client, booking or job); the allow-list statement (image types including SVG, PDF, CSV, Excel, vCard, 10 MB) is complete as written.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess, approvals and licensing are honest: no role uses the document generator or the Asset Registry, so no operations-write row is missing; ownedEvents 'booking.' has real emitters at the cited lines and the calendar_event.* note is right; no law, board, licence or 'regulated' data is named and every such point is UNVERIFIED; no clinical datum.",
+   "fix": "none"
+  }
+ ]
+}
