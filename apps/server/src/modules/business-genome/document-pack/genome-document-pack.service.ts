@@ -5,7 +5,7 @@ import { BlueprintService } from '../../blueprint/blueprint.service';
 import { ConstitutionVersionService } from '../constitution-version.service';
 import type { ConstitutionVersionData } from '../constitution-version.types';
 import type { BusinessExecutiveBrief } from '../../intelligence/business-intelligence.types';
-import type { GenomeIntegrityResult } from '../../blueprint/blueprint.types';
+import type { GenomeIntegrityResult } from '../../../core/blueprint/blueprint.types';
 import type { GenomeReader } from '../key-genome/genome-finance-scope';
 import {
   constitutionVersionForReader,

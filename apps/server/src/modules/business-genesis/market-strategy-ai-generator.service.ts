@@ -1,11 +1,11 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { coerceToContractState } from '../ai/ai-output-contracts';
+import { coerceToContractState } from '../../core/ai/ai-output-contracts';
 import type {
   GenesisSwotPestlePositioningResult,
   GenesisCompetitorResult,
   GenesisLaunchPlanResult,
-} from '../ai/ai-output-contracts';
+} from '../../core/ai/ai-output-contracts';
 
 const SWOT_FALLBACK: GenesisSwotPestlePositioningResult = {
   swot: { strengths: [], weaknesses: [], opportunities: [], threats: [] },
