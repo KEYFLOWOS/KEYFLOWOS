@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L336",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3016.00-L336r2.json",
+  "sha256": "ce8e081e3df537fb72306e540cad4dadf58abb17dc0562871b90d9d4af90262f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "57675dbc0317eae13c9c531a5317badb5de4547902ace03f85a8c18d217700c7"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-3016.00-L336-reviewer-sonnet-L336.json",
+  "sha256": "a9b1e862b554b487a6267ed30f1b26cf0adef65ffff86f1b233108a3ee77df1d",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 against r1 by script: only batch, revision, timing.r2 and notes.batchStatus differ. batchStatus now says A377 certifies 47-2171.00 (LEAN-47-2171.00-L328.json), matching the A377 ledger; the revision field lists exactly that change. Hash verified, lean_check LEAN_OK, lane_check LANE_OK. All other r1 checks (O*NET, cites, ratings 0/0/18, sibling counts, follow-ups) are unchanged because no other field differs; followups.json is unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired; nothing else differs.",
+   "fix": "none"
+  }
+ ]
+}

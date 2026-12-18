@@ -1,0 +1,212 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A391-r1",
+  "ledgerSequence": "A391",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L336-L351",
+  "timestampUtc": "2026-12-18T06:22:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L340",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "15-1241.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1241.00",
+      "title": "Computer Network Architects",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L340",
+      "authorBatch": "L340r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1241.00-L340r2.json",
+        "sha256": "4353271576a4a26db6ff21a0945aea1d387a2e31d1080b1da5f59d72290ccb5a",
+        "bytes": 123714,
+        "driveFileId": "1yVY_mzxrmNIMsiRwIR5Shy8xXgiSPxbD",
+        "receiptFile": "LEAN-15-1241.00-L340r2-receipt.json",
+        "receiptSha256": "719cfb67bc6268b7dad397d07d066840e2b06d03c2f2d9a81fc02cf2bfaa7d83",
+        "receiptDriveFileId": "11hUGccQ06OTptGJHhPmKvGS02b-frub4"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L340",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1241.00-L340r2-reviewer-sonnet-L340.json",
+        "sha256": "aec02678340ad65c7b2e6abfafe8e26e988e4f7ab95838703aa4721d6f2f2a10",
+        "branchPath": "reviews/LEAN/REVIEW-15-1241.00-L340r2-reviewer-sonnet-L340.json",
+        "driveFileId": "15vUBemfdy6SAh2V5pm8TiMmyKQltT2Zb",
+        "receiptSha256": "c99edff1f1741a797c711d28b3fa740ac106192371dbbd669862964dda9a8635",
+        "receiptDriveFileId": "16xtFSuYVKCNJHnBEjm5DXmXNE4fQEMPn",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-15-1241.00-L340r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:117, score 30.5, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 33 rows: 0 covered, 8 partial (18960, 18959, 18969, 18966, 18982, 18973, 18981, 18978), 25 missing. Why HOLD (r1, reviewer-sonnet-L340): row 18988 ('Communicate with vendors to gather information about products, alert them to future needs, resolve problems, or address system maintenance issues') was rated partial but is conferring; a Supplier contact, note, task and Gmail send existing around the act do not make it partial under the rating rule, and the same-act rows in the corpus (15-1221.00, 13-1081.02, 49-1011.00, 43-5011.00, 11-3061.00, 15-1254/15-1255) are missing. What changed in r2 (as its revision.changes lists it): row 18988 partial to missing with six certified missing siblings cited (L224r2 14628, L191c2 15887, L024c1 2930, L195c3 20275, L215c2 1021, L240c1 21687) and the departures from L196c2 1291 and L023c2 stated; scopeStatement and productGapsNote counts 0 covered, 8 partial, 25 missing (r1: 0/9/24); the 'Partial rows rest on' sentence drops the vendor clause and the reverse-check list names 18988; the Vendor record is labelled context only; row 18973 says its partial rests on the written procedure alone (reviewer minor); the shared upload sentence on rows 18969, 18962, 18967, 18982 and 18986 adds that a generated document's Google Drive link needs the deferred Drive connection (reviewer minor); batch 'L340r2' and timing.r2. The same reviewer rechecked r2 by full structural diff against r1 (every difference listed in revision.changes) and passed it; followups.json is unchanged. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L340, batch 'L340r2', as found (matches the brief's author-L340). Not a supersession: 15-1241.00 was never lean-certified before (r1 was held, never recorded).",
+        "counts": {
+          "rows": 33,
+          "covered": 0,
+          "partial": 8,
+          "missing": 25,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "18960",
+              "18959",
+              "18969",
+              "18966",
+              "18982",
+              "18973",
+              "18981",
+              "18978"
+            ],
+            "missing": [
+              "18968",
+              "18971",
+              "18965",
+              "18977",
+              "18979",
+              "18980",
+              "18962",
+              "18956",
+              "18958",
+              "18967",
+              "18975",
+              "18988",
+              "18972",
+              "18957",
+              "18964",
+              "18985",
+              "18984",
+              "18974",
+              "18963",
+              "18976",
+              "18961",
+              "18983",
+              "18986",
+              "18987",
+              "18970"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L340, one occupation; as the author names them (derivedFrom): new dossier; precedents read from the payloads the atlas ledgers currently certify, 583 ids in state/ATLAS-STATE.json ledgersReplayed order, each payload found by sha256 among /home/user/work/current4, the lean-L* batch folders and the correction folders (certall.py in /home/user/work/scratch/L340gen, 583 of 583 found), so certified batches after the current4 set, such as L283 (15-1251.00, CL-LEAN-20261218-A333-r1.json), are read too; the closest certified occupations are 15-1244.00 Network and Computer Systems Administrators (L216c1), 15-1299.08 Computer Systems Engineers/Architects (L205c1), 15-1212.00 Information Security Analysts (L211c1), 15-1232.00 Computer User Support Specialists (L196c2) and 15-1211.00 Computer Systems Analysts (L182c1), with 15-1242.00 (L202c1), 15-1252.00 (L234r2), 15-1253.00 (L230r5), 15-1254.00 (L261r2), 15-1255.00 (L240c1), 15-1251.00 (L283), 15-1299.09 (L058c3) and 11-3021.00 (L057c2); 15-1241.00 is not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json as read; each cite re-read on the pin || Precedents used (notes): Every currently certified payload found by script (certall.py): for each id, the payload sha256 of its latest leanCertified entry in state/ATLAS-STATE.json ledgersReplayed order, matched by sha256 to a file in /home/user/work/current4, the lean-L* batch folders or the correction folders; comparable rows found by case-insensitive regular-expression searches of their task text (q.py over allrows.json, both in the scratch folder); each named row's status asserted by the sib() helper of build.py.",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor in the r1 HOLD review, repaired in r2: row 18973 wording (partial rests on the written procedure alone).",
+          "Minor in the r1 HOLD review, no change (not held): row 18982 is partial on the written half although most of what the task names is design content; the dossier states the split and follows L205c1 14668.",
+          "Minor in the r1 HOLD review, repaired in r2: upload and generated-document sentences now say the Drive link needs the hidden Drive connection (schema.prisma:7039-7042; v1-modules.ts:487-510)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1241.00-L340-reviewer-sonnet-L340.json",
+          "result": "HOLD",
+          "sha256": "10246a3305650302dbab6657a76117f9fd76f97fc7f3c137ac678e9a1796cfcc",
+          "payloadSha256": "493dcb1dabf2f71db14487362a8df63d70426c737e2311640b7ea97ddc1b93ce",
+          "followupsPayloadSha256": "7c289eb8d4c7523ee00ad03203ece36cc39bb986c918ac2fe12ff0068b2871cf",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L340",
+          "branchPath": "reviews/LEAN/REVIEW-15-1241.00-L340-reviewer-sonnet-L340.json",
+          "driveFileId": "1hZDiuvTqOZlyz07lhe-E0bvPLnsO4yvH",
+          "receiptSha256": "3e5899fd74c04aebfc0126f57aabe9994c84e13e33084c3108f2b3fd81542c00",
+          "receiptDriveFileId": "1vDQI8g_hR1GJ40WAHaxw3tJS30yV2jcE"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1241.00-L340r2-reviewer-sonnet-L340.json",
+          "result": "PASS",
+          "sha256": "aec02678340ad65c7b2e6abfafe8e26e988e4f7ab95838703aa4721d6f2f2a10",
+          "payloadSha256": "4353271576a4a26db6ff21a0945aea1d387a2e31d1080b1da5f59d72290ccb5a",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L340"
+        },
+        "r1Payload": {
+          "file": "LEAN-15-1241.00-L340.json",
+          "sha256": "493dcb1dabf2f71db14487362a8df63d70426c737e2311640b7ea97ddc1b93ce",
+          "bytes": 120617,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L340",
+          "driveFileId": "1RpaV4SzBHvJ1A4j5iy6zqNL7h8RyPaR0",
+          "receiptFile": "LEAN-15-1241.00-L340-receipt.json",
+          "receiptSha256": "3b3d8ced16b5480be31351da2edb514a82c00e1b778e48d4efb500d50a7d9310",
+          "receiptDriveFileId": "1cyDmVZhlURifCLWrPgHR8qBoHkp5-wuh",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L340",
+        "file": "LEAN-L340-followups.json",
+        "sourceFile": "followups.json (batch folder L340; the file of record, accepted by the PASS review)",
+        "sha256": "7c289eb8d4c7523ee00ad03203ece36cc39bb986c918ac2fe12ff0068b2871cf",
+        "driveFileId": "1QwGVbUOetF2__khgjE6D9UNwksMRO4UU",
+        "receiptFile": "LEAN-L340-followups-receipt.json",
+        "receiptSha256": "f06c1ca48020d8750423aa582f43412341b57301be32ace070ff8b315451dfd4",
+        "receiptDriveFileId": "1CwFfX65jMhiS5_xw5-0zVJTzmhiGjn1b",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L340",
+        "review": {
+          "files": [
+            "REVIEW-15-1241.00-L340-reviewer-sonnet-L340.json",
+            "REVIEW-15-1241.00-L340r2-reviewer-sonnet-L340.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 7c289eb8...) in REVIEW-15-1241.00-L340-reviewer-sonnet-L340.json, REVIEW-15-1241.00-L340r2-reviewer-sonnet-L340.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L340",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "7c289eb8d4c7523ee00ad03203ece36cc39bb986c918ac2fe12ff0068b2871cf"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: the gaps are held by existing drafts or planned items named on each row (16 referenced drafts, among them points (1) to (3) of the L202 amendment of FU-MAINTENANCE-PLAN, the L211 amendment, the L196 amendment); 18988's followUp (talking with vendors is not proposed) is unchanged.",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L340."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L340 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L340, batch 'L340r2'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L340. Reviewer reviewer-sonnet-L340 (claude-sonnet-5-5); recorder recorder-L336-L351 (this session). No session is two of these.",
+    "Counts (from the file, by script): 15-1241.00: 33 rows: 0 covered, 8 partial (18960, 18959, 18969, 18966, 18982, 18973, 18981, 18978), 25 missing (18968, 18971, 18965, 18977, 18979, 18980, 18962, 18956, 18958, 18967, 18975, 18988, 18972, 18957, 18964, 18985, 18984, 18974, 18963, 18976, 18961, 18983, 18986, 18987, 18970).",
+    "Follow-ups: 0 new rows, 0 amendments: the gaps are held by existing drafts or planned items named on each row (16 referenced drafts, among them points (1) to (3) of the L202 amendment of FU-MAINTENANCE-PLAN, the L211 amendment, the L196 amendment); 18988's followUp (talking with vendors is not proposed) is unchanged.",
+    "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, repaired in r2: row 18973 wording (partial rests on the written procedure alone). | Minor in the r1 HOLD review, no change (not held): row 18982 is partial on the written half although most of what the task names is design content; the dossier states the split and follows L205c1 14668. | Minor in the r1 HOLD review, repaired in r2: upload and generated-document sentences now say the Drive link needs the hidden Drive connection (schema.prisma:7039-7042; v1-modules.ts:487-510).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L340 and uploaded to Drive Claude/ (follow-up file as LEAN-L340-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L340/receipts/. The r1 payload and the r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 603 before, 604 after: one net-new id, never lean-certified before. 15-1241.00 is already a breadth-baseline id (combined count unchanged)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 603,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A390-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 604
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

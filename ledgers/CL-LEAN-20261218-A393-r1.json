@@ -1,0 +1,169 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A393-r1",
+  "ledgerSequence": "A393",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L336-L351",
+  "timestampUtc": "2026-12-18T06:22:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L348",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-1194.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1194.00",
+      "title": "Career/Technical Education Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L348",
+      "authorBatch": "L348",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1194.00-L348.json",
+        "sha256": "a050aa33973938029faaeb5827b49cb2200d0f8216d5cb96ce52d3b9e533ae28",
+        "bytes": 172444,
+        "driveFileId": "1sFiVoL3hle22pKChLp43n7XIQByt9AKD",
+        "receiptFile": "LEAN-25-1194.00-L348-receipt.json",
+        "receiptSha256": "79dda1b99eb700e6a0918c26c77fab553e49d63c4e990f1f12face2118f9095c",
+        "receiptDriveFileId": "1w5SE5c4DDzqLKEB6NjihTHj5EHQBAZ3i"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L348",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1194.00-L348-reviewer-sonnet-L348.json",
+        "sha256": "bacf18cd4404cd48a7e14452a0e75e1caec164b85496f117053a081b101e1bd6",
+        "branchPath": "reviews/LEAN/REVIEW-25-1194.00-L348-reviewer-sonnet-L348.json",
+        "driveFileId": "13eI_gMGtJbFUT3WqZy0BR7ftyZLb7SDC",
+        "receiptSha256": "cea879176ce63e6d6ae4bea0640463f3302d87f24b57e6b48d419a3d8913bd22",
+        "receiptDriveFileId": "1Lijm4ua1icQx6s9b9uz9GZh8SXGQQzrt",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-1194.00-L348.json), the highest revision (there is no other revision), reviewed PASS by reviewer-sonnet-L348. Tier C (relevance.csv:335, score 30.2, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:318, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 20 rows: 0 covered, 6 partial (6449, 20106, 6455, 6457, 6463, 6462), 14 missing. No HOLD review exists for this batch: one review, PASS, on the only payload. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L348, batch 'L348', as found (matches the brief's author-L348). 25-1194.00 was never lean-certified before.",
+        "counts": {
+          "rows": 20,
+          "covered": 0,
+          "partial": 6,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6449",
+              "20106",
+              "6455",
+              "6457",
+              "6463",
+              "6462"
+            ],
+            "missing": [
+              "6446",
+              "6447",
+              "6445",
+              "6448",
+              "6452",
+              "6454",
+              "6451",
+              "6450",
+              "6456",
+              "6458",
+              "6453",
+              "6459",
+              "6460",
+              "6461"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L348, one occupation; as the author names them (derivedFrom): new dossier, batch L348, the batch's one occupation; no certified row has the same task text as any of its 20 tasks after case and commas are set aside, and none carries one of its Task IDs (checked by script over the certified rows; the closest task texts were listed by near.py in the batch's scratch folder), so each row was written in this batch from the certified rows of the closest teaching dossiers, chiefly L324 (criminal justice and law enforcement teachers, postsecondary, 25-1111.00, CL-LEAN-20261218-A373-r1.json) and L286r2 (career/technical education teachers, middle school, 25-2023.00, CL-LEAN-20261218-A342-r1.json), both written on KEYFLOWOS 114b7eeaf0, whose product fragments (calendar events, bookings, contacts, notes and custom fields, the document generator, Gmail, expenses, stock and the gated modules) are reused with each cite resolved on this batch's pin and its cited lines compared with 114b7eeaf0 by script (citediff.py); the Asset Registry fragment follows the certified L239c1 row 5837 (25-1043.00); the ratings, the sibling search and its reasons, the term searches and the follow-up searches are this batch's || Precedents used (notes): L324 (25-1111.00; CL-LEAN-20261218-A373-r1.json) for rows 6446, 6447, 6449, 6454, 6450, 6456, 6459, 6460, 6457, 6461 and 6462; L286r2 (25-2023.00; CL-LEAN-20261218-A342-r1.json) for rows 6445, 6447, 6452, 6449, 6453, 6455 and 6463; L239c1 (25-1043.00; CL-LEAN-20261217-A294-r1.json) for row 20106 and the Asset Registry fragment; L289 (25-1123.00), L267 (25-1022.00), L296 (25-1011.00), L299 (25-1031.00) and L291 (25-1072.00) for rows 6448, 6458, 6459 and 6450; L288 (25-2021.00) and L312 (25-2012.00) for rows 6448, 6455 and 6463; L220c1 (25-9042.00), L237c2 (25-3041.00), L252 (25-9031.00), L189c1 (13-1151.00), L068c4 (11-9033.00), L088c3 (27-3031.00), L301r2 (25-4011.00) and L128c2 (19-1031.03) as each row names them; each status read from the certified payload by script, and the opening of each differing sibling's certified text read before its reason was written.",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS checkout; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor: row 6460 followUp says a member's training and credentials are L004 FU-ATLAS-STAFF-FILE, but that draft does not contain the word credentials (wording overreach only; the gap is held by its training part).",
+          "Minor: the Approvals row and approvalsNote cite commerce-policy-authority.ts:112-118 for a member below the tier being refused; those lines are the allow condition, the refusal is at :128-132 (the fact is true).",
+          "Minor: notes.batchStatus gives 377 ledgers, last A387, 600 payloads as read at atlas f73b0d7; the state now lists A388 and A389; true as dated to its commit.",
+          "Notes: rows 6463 (partial) and 6458 (missing) judged consistent with certified rows; rows 6457 and 20106 are the closest calls, not a hold."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L348",
+        "file": "LEAN-L348-followups.json",
+        "sourceFile": "followups.json (batch folder L348; the file of record, accepted by the PASS review)",
+        "sha256": "d8a369cb9364fe26c24ca474fd87c3b6cc93bc1561a15e7e8143550893c8e18f",
+        "driveFileId": "1MhpdWPBdSaQbl3t7dte8P5tfscTNX8Ti",
+        "receiptFile": "LEAN-L348-followups-receipt.json",
+        "receiptSha256": "e07794d1a9e3776cea188182b9f0c53c0999b50960589bdfb9757ffe5245779e",
+        "receiptDriveFileId": "1KqJU_gVw5IN5TbDigGinGuxEqsp6xsAN",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L348",
+        "review": {
+          "files": [
+            "REVIEW-25-1194.00-L348-reviewer-sonnet-L348.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 d8a369cb...) in REVIEW-25-1194.00-L348-reviewer-sonnet-L348.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L348",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "d8a369cb9364fe26c24ca474fd87c3b6cc93bc1561a15e7e8143550893c8e18f"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is held by an existing draft named on its row (L068 FU-ATLAS-STUDENT-RECORD parts (1), (2), (3), (4), (7), L239, L189, L252 and L291 amendments, L002 SLOT-CAPACITY with the L003 timetable amendment, L050 r2, L003 EQUIPMENT-REGISTER, SERVICE-CONSENT and INCIDENT, L019, L013, L004, L011 r2, L031 r2 with the L199 and L280 amendments, L033 with its L239 amendment) or is a teaching, supervising, planning or conferring act with no record of its own.",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L348."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L348 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS checkout; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L348, batch 'L348'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L348. Reviewer reviewer-sonnet-L348 (claude-sonnet-5-5); recorder recorder-L336-L351 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-1194.00: 20 rows: 0 covered, 6 partial (6449, 20106, 6455, 6457, 6463, 6462), 14 missing (6446, 6447, 6445, 6448, 6452, 6454, 6451, 6450, 6456, 6458, 6453, 6459, 6460, 6461).",
+    "Follow-ups: 0 new rows, 0 amendments: every gap is held by an existing draft named on its row (L068 FU-ATLAS-STUDENT-RECORD parts (1), (2), (3), (4), (7), L239, L189, L252 and L291 amendments, L002 SLOT-CAPACITY with the L003 timetable amendment, L050 r2, L003 EQUIPMENT-REGISTER, SERVICE-CONSENT and INCIDENT, L019, L013, L004, L011 r2, L031 r2 with the L199 and L280 amendments, L033 with its L239 amendment) or is a teaching, supervising, planning or conferring act with no record of its own.",
+    "Reviewer backlog (left in the review files; nothing edited): Minor: row 6460 followUp says a member's training and credentials are L004 FU-ATLAS-STAFF-FILE, but that draft does not contain the word credentials (wording overreach only; the gap is held by its training part). | Minor: the Approvals row and approvalsNote cite commerce-policy-authority.ts:112-118 for a member below the tier being refused; those lines are the allow condition, the refusal is at :128-132 (the fact is true). | Minor: notes.batchStatus gives 377 ledgers, last A387, 600 payloads as read at atlas f73b0d7; the state now lists A388 and A389; true as dated to its commit. | Notes: rows 6463 (partial) and 6458 (missing) judged consistent with certified rows; rows 6457 and 20106 are the closest calls, not a hold.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L348 and uploaded to Drive Claude/ (follow-up file as LEAN-L348-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L348/receipts/.",
+    "Lean total: 605 before, 606 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 605,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A392-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 606
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L340",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1241.00-L340.json",
+  "sha256": "493dcb1dabf2f71db14487362a8df63d70426c737e2311640b7ea97ddc1b93ce"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7c289eb8d4c7523ee00ad03203ece36cc39bb986c918ac2fe12ff0068b2871cf"
+ },
+ "result": "HOLD",
+ "checked": "15-1241.00 Computer Network Architects, one dossier. Both sha256 verified before reading. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script on the pinned CSVs: all 33 tasks (30 Core, 3 Supplemental, task_statements.csv:2310-2342), text, type, importance and both row cites; every 'above N' rank and the importance order; 278 software rows (7224-7501), 65 elements, 23/23/20/17/13/13/11/11 plus 147 across 57 others, 101 Hot, 13 In Demand; the 12 tool rows; occupation_data.csv:117, 10 reported titles (942-951), no emerging task. Product: all 70 distinct path:line cites read on 114b7eeaf0 by script (none outside its file), plus the document service (status, approver, pending-review refusal, section edit without a version), Gmail DTO, quote accept, calendar dialog, booking form, Staff and Owner presets, approval types, booking completion invoice, calendar_event.* emitters against /^calendar\\./, the onboarding matcher replayed on 9 business types. Term search re-run over the 3,320 .ts/.tsx/.prisma files (same exclusions): 9 zero-hit terms, 2 'capacity planning' lines in 2 files, 1 'topology' line. Counts 0/9/24 and both id lists reproduced. Every cited precedent status (about 140 'row N (occ, status, ledger)' cites) re-matched by script against the 589 currently certified payloads: none changed. The 9 partials tested one by one against the rating rule and LC-D63b/LC-D64 and against same-text rows of the corpus (vendor, coordinate, procedure, specification, proposal rows by script). Follow-ups: no new row, no amendment; all 16 referenced drafts found in the named files (latest file of each batch) and their points read. Absolute-word sentences (about 30 sampled) checked against code. No law, board, licence, health or regulated claim appears.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 18988 ('Communicate with vendors to gather information about products, alert them to future needs, resolve problems, or address system maintenance issues') is rated partial but is conferring. The dossier's own row says the task 'is conferring and missing under the rating rule' and then rates partial because a Supplier contact, a contact note, a contact task and a Gmail send 'exist around' it. The RATING RULE and the dossier's own productGapsNote say a note, task, event or Gmail send that merely exists around an act does not make it partial, and that conferring is missing unless keeping the record is itself the duty; here the duty is the communication (gather, alert, resolve), not a vendor record. Corpus (by script): same-act rows are missing at 15-1221.00 'Meet with managers, vendors, and others to solicit cooperation and resolve problems', 13-1081.02 'Contact potential vendors to determine material availability', 49-1011.00 'Meet with vendors or suppliers', 43-5011.00 'Contact vendors ... to resolve shipment problems', 11-3061.00 'Locate vendors ... and interview them' and 15-1254/15-1255 'Communicate with network personnel or hosting agencies'. The partial precedents relied on are a referral that is itself sent and recorded (L196c2 1291) and purchasing-clerk rows (L023c2, 43-3061.00) whose duty is the purchasing record. Wrong gap status.",
+   "fix": "Rate 18988 missing; keep the Vendor record as context (a Supplier contact with notes, tasks and a Gmail send, with the case number and unit round trip held by the L196 amendment). Then change every count: productGapsNote 0 covered, 8 partial (drop 18988), 25 missing (add 18988), scopeStatement 'Rows are rated ... 0 covered, 8 partial, 25 missing', the 'Partial rows rest on' sentence (drop the vendor clause), and the reverse-check list if it names the row. Rewrite the row's product text so it no longer says 'rated partial on that half'; keep its followUp, which already says talking with vendors is not proposed."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18973 ('Develop procedures to track, project, or report network availability, reliability, capacity, or utilization') rests on a Standard Operating Procedure drafted with the generator. It follows L230r5 and L261r2 and so is defensible, but the duty is a method for measuring and forecasting, and 15-1255.00 and 15-1254.00 'Develop or implement procedures for ongoing Web site revision' are missing in the corpus. Left partial; a reviewer of the consistency pass may wish to look at it with 18966.",
+   "fix": "none required; optionally say that the partial rests only on the written procedure."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18982 is rated partial on the written half although most of what the task names (diagrams, charts, equipment configurations, recommended technologies) is design content; 13-1081.01 'Develop specifications for equipment, tools, facility layouts' and 13-1199.07 'Develop or review specifications for ... security systems' are missing in the corpus. The dossier states the split and follows L205c1 14668 'document design specifications', so it is not held.",
+   "fix": "none required."
+  },
+  {
+   "severity": "minor",
+   "text": "The sentences 'no v1 upload is filed against a contact or a generated document' and 'a diagram or configuration file made elsewhere stays outside KEYFLOW' are true for uploads, but a generated document does carry a Google Drive link (DocumentInstance.driveFileId, schema.prisma:7039-7042; save, import, link and pull on apps/web/src/app/app/documents/[instanceId]/page.tsx:471-802). The Drive connection itself is a hidden connector (v1-modules.ts:487-510), so it is not a v1 capability and the status is unaffected.",
+   "fix": "Optionally add that Drive linking of a generated document needs the hidden Drive connection."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts and counts; lean_check and lane_check; the other eight partials (18960, 18959, 18978 under LC-D64 part 1 as booking-assigned staff schedules, with the operating, installing and maintaining halves missing; 18969 and 18966 as generator-drafted written documentation with operations write and settings read; 18981 under LC-D63b; 18982 and 18973 as above); the document generator gate (operations write, documents.controller.ts:21) is stated for every role that uses it; approval records the approver and the time; hidden modules (Helpdesk, Time tracking, Budgets, Projects, Procurement, Suppliers, Connectors) are named as deferred and counted nowhere; no ownedEvents prefix is claimed and the note's two routing facts are right; licensing and T&T are UNVERIFIED with no law or body named; no clinical datum or open owner question carries a partial. Precedent ledgers are unchanged for every cited row although 589 payloads are now certified against the 583 the author read. followups.json: no new row and no amendment is correct (every gap is held by a named existing draft or is a skilled act with no record); all 16 referenced drafts exist in the files named, in the latest file of their batch, and the points cited (L202 points 1-3, L211 point 1, L216 points 1 and 3, L196 point 1, L057, L182, L080, L026, L036, L011, L048, L005, L012, L002, L031) say what the rows claim. The followups file is accepted as written; if 18988 becomes missing, its followUp needs no change.",
+   "fix": "none"
+  }
+ ]
+}

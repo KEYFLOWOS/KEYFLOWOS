@@ -1,0 +1,166 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A394-r1",
+  "ledgerSequence": "A394",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L336-L351",
+  "timestampUtc": "2026-12-18T06:22:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L349",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "37-3011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "37-3011.00",
+      "title": "Landscaping and Groundskeeping Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L349",
+      "authorBatch": "L349",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-37-3011.00-L349.json",
+        "sha256": "10f19c61567092448695a9f39a5e3a85e974c57b26af08e121e5da7e18cfdd15",
+        "bytes": 65178,
+        "driveFileId": "1RnEirzhmG169Ise2ST5yjbGjm_9Ctu4p",
+        "receiptFile": "LEAN-37-3011.00-L349-receipt.json",
+        "receiptSha256": "dc5ec2f988ec65bf2ab37befe04a9df9b294722cf40e5eedeebb98d3f297eb7e",
+        "receiptDriveFileId": "15UuW2pcUqJfwn5QUMvNVjnzObjTOx4hO"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L349",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-37-3011.00-L349-reviewer-sonnet-L349.json",
+        "sha256": "03a1dacc5a0b5c6107615a187f2b96de05b0b67b0302adf568f9f49eab92b504",
+        "branchPath": "reviews/LEAN/REVIEW-37-3011.00-L349-reviewer-sonnet-L349.json",
+        "driveFileId": "1mzJUTkkV88k7d7vRTRkcD1ukQgSYAKrm",
+        "receiptSha256": "07ca0d0b27431bd606fce26e31859b75e56815c774b91e47a2475020c5aa606e",
+        "receiptDriveFileId": "1jt46w0jcZQIGH9gGA2wZ5LIGPPVkc6Yj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-37-3011.00-L349.json), the highest revision (there is no other revision), reviewed PASS by reviewer-sonnet-L349. Tier C (relevance.csv:581, score 30.2, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 19 rows: 0 covered, 0 partial (none), 19 missing. No HOLD review exists for this batch: one review, PASS, on the only payload. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L349, batch 'L349', as found (matches the brief's author-L349). 37-3011.00 was never lean-certified before.",
+        "counts": {
+          "rows": 19,
+          "covered": 0,
+          "partial": 0,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "9589",
+              "20761",
+              "9592",
+              "9593",
+              "9594",
+              "9599",
+              "9591",
+              "9601",
+              "9598",
+              "9595",
+              "9600",
+              "9597",
+              "9602",
+              "9610",
+              "9607",
+              "9590",
+              "9605",
+              "9596",
+              "9611"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L349, one occupation; as the author names them (derivedFrom): new dossier, batch L349; the booking, note, calendar, expense, stock and Asset Registry fragments follow the words of the L331 batch (LEAN-45-4022.00-L331) and of the certified L226c1 (37-3013.00) dossier, each cite resolved again on this batch's own archive of the pin (cites.py) and the cited lines read; none of the full product paths cited here is among the files that differ between the L331 pin 114b7eeaf0 and this pin (git diff --name-only, intersected by script); precedent statuses and ledgers read by script (certmap.py, stat.py, sib.py, corp.py) and asserted when the rows were built (build349.py); the ratings, term searches and the follow-up amendment are this batch's || Precedents used (notes): Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv (LC-D63/LC-D64 corrections included); each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py); row statuses and task texts read by script (stat.py, sib.py, corp.py with a pattern of lawn, mowing, pruning, trimming, mulch, sod, litter, snow, flower, turf, hedge, shrub, landscaping, groundskeeping, fertiliser, herbicide, insecticide, compost, topsoil, seed and garden words) and asserted again by build349.py for each mention. The certified 37-3xxx dossiers in the map are 37-3012.00 (L190c2) and 37-3013.00 (L226c1). Each departure from a precedent is named on its row.",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS checkout; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor: row 9600 follow-up names L083 FU-ATLAS-WASTE-LOAD-DISPOSAL for green waste taken to a tip; that draft is written for septic, drain and grease-trap loads (reference only, no status change).",
+          "Minor: rows 20761 and the Machines record say the Asset Registry sends no reminder (true); creating an asset with an expiry also emits asset.expiring_soon (business-assets.service.ts:71-79) read by the deferred temporal flow hub, which the dossier does not mention.",
+          "Minor: rows 9597 and 9605 mention burial sites and sports fields kept by a municipal corporation or public body as outside the frame; unsourced for Trinidad and Tobago but marked author judgement and naming no law."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L349",
+        "file": "LEAN-L349-followups.json",
+        "sourceFile": "followups.json (batch folder L349; the file of record, accepted by the PASS review)",
+        "sha256": "ac36520fa7c04643df76c039f815618d921c62a2406b4670e13f9f1cc76765d9",
+        "driveFileId": "1HbWx5Cyz7boILHHIhE98Hihh1RC7DMiJ",
+        "receiptFile": "LEAN-L349-followups-receipt.json",
+        "receiptSha256": "ef18a99c61542b0c3dc08ea55e44c8ddc1fc1caf265a7bec8170af9d61926b12",
+        "receiptDriveFileId": "14pskrEu53cmUdRxoEguxR8LgckjVPEyX",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L349",
+        "review": {
+          "files": [
+            "REVIEW-37-3011.00-L349-reviewer-sonnet-L349.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 ac36520f...) in REVIEW-37-3011.00-L349-reviewer-sonnet-L349.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L349",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "ac36520fa7c04643df76c039f815618d921c62a2406b4670e13f9f1cc76765d9"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 amendment, 0 new rows: FU-ATLAS-TREE-REGISTER (L226 draft) gains three points for the grounds of a client site beside its trees (one note addition, dossier LEAN-37-3011.00-L349); every other gap is held by an existing draft named on its row (FU-ATLAS-SERVICE-RECORD with L086, REPEAT-BOOKING, EQUIPMENT-REGISTER, WORK-ORDER with L069, RECORD-FILING, CONTRACT-ADMINISTRATION with L320, WASTE-LOAD-DISPOSAL, SERVICE-CONSUMPTION, PESTICIDE-USE-RECORD with L069, PUBLIC-BODY-SCOPE, INDUSTRY-MATCH-SUBSTRING with L226).",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L349."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L349 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS checkout; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L349, batch 'L349'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L349. Reviewer reviewer-sonnet-L349 (claude-sonnet-5-5); recorder recorder-L336-L351 (this session). No session is two of these.",
+    "Counts (from the file, by script): 37-3011.00: 19 rows: 0 covered, 0 partial (none), 19 missing (9589, 20761, 9592, 9593, 9594, 9599, 9591, 9601, 9598, 9595, 9600, 9597, 9602, 9610, 9607, 9590, 9605, 9596, 9611).",
+    "Follow-ups: 1 amendment, 0 new rows: FU-ATLAS-TREE-REGISTER (L226 draft) gains three points for the grounds of a client site beside its trees (one note addition, dossier LEAN-37-3011.00-L349); every other gap is held by an existing draft named on its row (FU-ATLAS-SERVICE-RECORD with L086, REPEAT-BOOKING, EQUIPMENT-REGISTER, WORK-ORDER with L069, RECORD-FILING, CONTRACT-ADMINISTRATION with L320, WASTE-LOAD-DISPOSAL, SERVICE-CONSUMPTION, PESTICIDE-USE-RECORD with L069, PUBLIC-BODY-SCOPE, INDUSTRY-MATCH-SUBSTRING with L226).",
+    "Reviewer backlog (left in the review files; nothing edited): Minor: row 9600 follow-up names L083 FU-ATLAS-WASTE-LOAD-DISPOSAL for green waste taken to a tip; that draft is written for septic, drain and grease-trap loads (reference only, no status change). | Minor: rows 20761 and the Machines record say the Asset Registry sends no reminder (true); creating an asset with an expiry also emits asset.expiring_soon (business-assets.service.ts:71-79) read by the deferred temporal flow hub, which the dossier does not mention. | Minor: rows 9597 and 9605 mention burial sites and sports fields kept by a municipal corporation or public body as outside the frame; unsourced for Trinidad and Tobago but marked author judgement and naming no law.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L349 and uploaded to Drive Claude/ (follow-up file as LEAN-L349-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L349/receipts/.",
+    "Lean total: 606 before, 607 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 606,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A393-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 607
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L349",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-3011.00-L349.json",
+  "sha256": "10f19c61567092448695a9f39a5e3a85e974c57b26af08e121e5da7e18cfdd15"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ac36520fa7c04643df76c039f815618d921c62a2406b4670e13f9f1cc76765d9"
+ },
+ "result": "PASS",
+ "checked": "Landscaping and Groundskeeping Workers 37-3011.00 (tier C, relevance.csv:581), against origin/main 4aa0967638 (confirmed as origin/main; git show only, no checkout). Hashes of both files matched. lean_check LEAN_OK and lane_check LANE_OK on the dossier (followups.json is not a dossier, as stated). O*NET by script: all 19 task rows (task_statements.csv:11331-11349, 6 Core and 13 Supplemental), every Task ID, text, type, IM value and ratings row (99009...99171), the 'above N' ranks and the order, the 6 software rows (25376-25381, Hot Technology Y on 5, In Demand Y on 0), the 171 ratings rows 99002-99172 and the description at occupation_data.csv:581. All 68 distinct product path:line cites resolved on the pin and the key ones read (booking, notes, quote, invoice, recurring invoice, plans.ts 360/369/408/417/456/465, approval types, Staff preset defaults, Asset Registry panel and controller, inventory adjust reasons, calendar dialog, Compliance register and its owner-only save, onboarding templates, T&T checklist line). Term searches re-run on my own archive of the pin with the stated method: all 14 counts reproduce (turf 0, mulch 0, hedge 0, sod 0, irrigat/sprinkler 0, fertili 0, groundskeep 0, pesticide 0, lawn 3, mow 1, garden 1, snow 5, landscap 22 = 2 keyword lists + 20 competitive-landscape or page orientation, prune 27 all data or interface code); 'recurr|repeat' in the bookings server and web folders 0; no stock term in the bookings module (0). Onboarding replay of matchIndustryTemplate on the 12 templates reproduces all 11 strings. Ratings: 19 rows, 0 covered, 0 partial, 19 missing by script; every row is a physical, planning or cultivating act, and none of the 19 statements names a record, schedule or quote, so the rating rule leaves no partial; 32 certified precedent rows quoted in the rows were checked by script against current4 (status, duty text, occupation) and their ledgers found by payload sha256, 0 mismatches; 37-3012.00 (1 partial 24043, 11 missing), 37-3013.00 (24 missing) and the 37-1012.00 partials were read. No clinical datum or clinical-named session is involved. Sampled 55 absolute-word sentences (no, only, none, nothing, never, every, cannot) across both files by script; the product ones checked against code: no stock writer in bookings, saving booking notes emits no event, no upload is filed against a contact or a booking (the only upload routes in crm are a CSV import and a card scan held in memory), Asset Registry sends no reminder (temporal event asset.expiring_soon only), every approval type needs expenses, revenue, content or operations write and Staff holds read on those, the in-app booking form requires a staff member (booking-form.tsx:245), the Free plan has one stock location, a recurring invoice is Flow and above. Role access, approvals (nine types counted), ownedEvents (empty with a note; booking.* regex and emitters confirmed) and licensing (unknown, UNVERIFIED, no law or body named) are honest. Follow-ups: no new row; the one amendment of FU-ATLAS-TREE-REGISTER has its base draft in drive/LEAN-L226-followups.json (the only L226 file), no other file in lean-L* or drive amends it, no draft holds lawn, bed, hedge or turf site features, WORK-LEDGER at the pin (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for all 12 stated patterns, and the draft-file counts (garden 0, snow 0, mulch or compost 0, sod 0, recurring booking 0, lawn 5, turf 2, planting 4, soil 7, square met 9) reproduce exactly on the stated file set; every referenced draft exists in the file named.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 9600 follow-up names L083 FU-ATLAS-WASTE-LOAD-DISPOSAL for green waste taken to a tip with its ticket. That draft is written for septic, drain and grease-trap loads; its disposal point (3) (site, ticket number, volume, fee) fits generically but green waste is not named in it. It is a reference only and changes no status.",
+   "fix": "Say 'the disposal record of L083 FU-ATLAS-WASTE-LOAD-DISPOSAL (septic loads today)' or leave as is."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 20761 and the Machines record say the Asset Registry sends no reminder, which is true. Creating an asset with an expiry also emits a temporal event asset.expiring_soon dated 30 days before (business-assets.service.ts:71-79), read by the deferred temporal flow hub; the dossier does not mention it.",
+   "fix": "Optionally add 'a temporal event is recorded 30 days before, no message is sent'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9597 and 9605 mention burial sites and sports fields kept by a municipal corporation or public body as outside the frame; whether such bodies keep them in Trinidad and Tobago is unsourced, but it is stated as author judgement with the share not checked and names no law or regulator.",
+   "fix": "None needed."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L351",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7081.00-L351.json",
+  "sha256": "b15984fdf9e7aa44e05d2ccc386c13ff25595749eb7be2a1c4b57de960d1704b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e382a380c5fd30a2365935350367d16397c14308e79a33ba804815871da29294"
+ },
+ "result": "PASS",
+ "checked": "Payload and followups.json hashes matched the brief. lean_check (pinned O*NET 31.0 CSVs) printed LEAN_OK and lane_check printed LANE_OK. O*NET re-read from the CSVs by script: 14 tasks at task_statements.csv:18807-18820 (11 Core, 3 Supplemental), every IM row (165485-165610 range, 126 rows), every importance and 'above N' rank, 10 software rows 31806-31815 (all Hot and In Demand N), 10 reported titles 8171-8180, occupation_data.csv:996, relevance.csv:996 (30.2, tier C) and tierCAll at CL-LANE-ALLOCATION-20261218-r2.json:321. Product: pin 4aa0967638 equals origin/main; every cited path exists and the key path:line cites were read with git show/awk: booking create/status/notes/reschedule/staff routes, completion invoice rule and the booking.completed emit, overlap clash, Free 1 / Flow 5 staff, Staff preset (team/page.tsx:113-126), Only their book (615), calendar event dialog and Mark done, booking drawer notes/Complete/Maps, booking-form.tsx:245, document generator (documents.controller.ts:21, profile Outputs tab, taxonomy 282/311), equipment register fields (five inputs, handleAddAsset) and nav-config 279/292/339, approvals (nine types, filing and deciding levels), Gmail send (revenue write, DTO to/subject/htmlBody, compose-modal one email per recipient, rich-text editor), Do Not Contact refusal (transactional-email 506), review-solicitation 38-44, flow bridge patterns (/^booking\\./ and /^calendar\\./), calendar_event.* emit, uploads allow-list, custom-field types, v1-modules hidden list (time tracking, payroll, fixed assets, procurement, projects, operations hubs, inbox) and that no row counts a hidden module. Counts by script: 14 rows = 0 covered, 3 partial (7172, 7180, 7183), 11 missing; all 15 term-search counts reproduced on my own archive of the pin (3,319 files); 'recurr|repeat' 0 lines in the bookings code; 12 onboarding templates and none of the 8 waste phrases matches a keyword; 31 files changed since 114b7eeaf0, none under docs/reconstruction, only book/[slug]/page.tsx and contact-detail-info.tsx among the cited files; WORK-LEDGER counts (106/361/171) and the refuse (7) and tag (3) rows. Sampled 65 sentences with no/only/none/nothing/cannot/never across the dossier (all checked, 25+ against code), including: no v1 upload against a contact, booking or document; booking does not repeat; no odometer field; no route order or vehicle position; register has no defect or check field; calendar dialog sends no contact, staff or attendee; none of the nine approval types names a stand-down or excess charge; no step books a staff-less resource in-app; none of the term hits is a refuse sense. Ratings: 7180 tested as a written notice (email in the rich-text Gmail composer at revenue write, sent through the Gmail API, so it stays in the business's own Gmail sent mail; not a spoken act; no listener logs it on the contact, so the 'not held on the contact' statement is true) and kept partial on informing the customer with the tag act missing within the row, matching L195c3 20272 and L013 2670; 7183 tested against LC-D64(1) (booking carries staffId and contactId, in-app form requires staff) and L225c1 17890/17891; 7172 tested against L238c1 12760, L262 12772 and the newer L342r2 53-4031.00 report row; the 11 missing rows are physical, inspecting, communicating or checking acts and none has a reachable page that does part of the duty. Precedent labels (about 30) were looked up by script in the certified payloads: statuses match, and the 5 sibling pattern counts (7171, 7172, 7180, 7183, 20313) reproduced on a rebuilt corpus. roleAccess: the document generator is used only by the owner role with operations write and settings; collector holds bookings write, crm/revenue/operations read. ownedEvents lists only booking., which has real emitters. No law, board, licence, standard or regulated claim is named; ttNote and licensing are UNVERIFIED and name none; no clinical datum. followups.json: no new row; one amendment of FU-ATLAS-REPEAT-BOOKING whose base draft is in lean-L050/followups-r2.json (and its L076 and L225 amendments exist in the files named); checked as not duplicated against WORK-LEDGER on the pin, every followups*.json in lean-L* (390 files, 280 folders) and the 71 drive LEAN-L172..L242 files.",
+ "followupVerdicts": [
+  {
+   "item": "rows (none)",
+   "verdict": "OK: no new row, and every gap the dossier calls held is held by a draft or planned item that exists (L050 r2, L225, L190, L083 r2, L213, L041, L096 r2, L204, L230, L003 drafts, L033, L031 r2, H1-E3-DISPATCH-BOARD-WEB and H1-E3-CREW-MOBILE-WEB both todo)"
+  },
+  {
+   "item": "amendsDrafts FU-ATLAS-REPEAT-BOOKING (L351)",
+   "verdict": "OK: base draft exists in lean-L050/followups-r2.json (latest L050 file); L076 and L225 amendments exist; the points (a problem found at a stop with its kind and emptied/left state, a notice from it kept on the occurrence and contact, an excess charge carried to the invoice) are in no existing draft, WORK-LEDGER row or other followups file (term hits on excess, not permitted, tag, missed pickup reproduced exactly as labelled)"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified clean. All O*NET facts, counts, cites, term-search counts, sibling counts and the follow-up searches reproduce as labelled. Ratings follow the rating rule and the LC-D63b and LC-D64 overrides; no row is rated partial on an unruled owner question and no hidden module counts as coverage.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7180 says a notice 'kept on the customer's contact' is not held but never says where the sent email does stay: Gmail send goes through the Gmail API (gmail.service.ts:981-1030) and the message remains in the business's own Gmail sent mail, with no contact-timeline entry (no listener of message.sent).",
+   "fix": "Add one clause: the sent email stays in the business's Gmail sent mail and is not logged on the contact."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 7172 and 7170 describe the document generator as a 'fixed list of types' without naming the Incident Report Template (document-taxonomy.ts:282, named only on row 7178), Maintenance Schedule (:296) or Quality Control Checklist (:302). They do not change a status (7170 is an inspecting act, 7172 is already partial on the generator).",
+   "fix": "Name the Incident Report Template on 7172 and say the generated checklist or schedule is the business's own document, not a per-truck record."
+  },
+  {
+   "severity": "minor",
+   "text": "journeyNote offers invoicing the month 'by hand'; the schema has a RecurringInvoice model (schema.prisma:5176) and the dossier does not say whether a recurring-invoice page is reachable in v1. It is framed as author judgement, so not a false claim.",
+   "fix": "Say whether recurring invoices are reachable in v1, or word it 'for example by hand'."
+  },
+  {
+   "severity": "minor",
+   "text": "checkedAgainst reports 388 followups files in 280 folders; 390 now exist (lean-L342 and lean-L344 followups-r2.json were written after the author's check). I read both: neither names refuse, containers, excess or REPEAT-BOOKING, so no duplicate and no change.",
+   "fix": "none (date the count as at 05:50Z)"
+  },
+  {
+   "severity": "minor",
+   "text": "Overlap to name: FU-ATLAS-INTERACTION-LOG (L005 draft, widely amended) already proposes a v1 door to log a communication on the contact timeline. Point (2) of the amendment (a notice kept on the contact with time and sender) should name it so the two are built as one record.",
+   "fix": "Add a reference to FU-ATLAS-INTERACTION-LOG in point (2)."
+  }
+ ]
+}

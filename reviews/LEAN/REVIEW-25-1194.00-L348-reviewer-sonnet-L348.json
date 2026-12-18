@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L348",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1194.00-L348.json",
+  "sha256": "a050aa33973938029faaeb5827b49cb2200d0f8216d5cb96ce52d3b9e533ae28"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d8a369cb9364fe26c24ca474fd87c3b6cc93bc1561a15e7e8143550893c8e18f"
+ },
+ "result": "PASS",
+ "checked": "25-1194.00 Career/Technical Education Teachers, Postsecondary, own checks, hashes verified first. (1) lean_check LEAN_OK and lane_check LANE_OK; all 20 tasks (19 Core, 1 Supplemental, task_statements.csv:6706-6725), every IM value and its task_ratings row, the importance ordering and all 20 'above N' ranks, the 26 software rows (19929-19954), 14 kinds, Hot 6 and In Demand 1 (:19948), emerging_tasks 0 rows and the occupation_data.csv:335 description re-derived from the pinned CSVs; relevance.csv:335 (tier C, 30.2) and the lane allocation line 318. (2) About 110 path:line cites read with git on 4aa0967638 (calendar controller and dialog, event-drawer Mark done, documents controller/service/page, Outputs tab, nav-config, crm controller/DTOs/custom fields, bookings controller/service/form/drawer, Gmail send, DTO, compose modal and email editor, expenses, bills, approvals, policy engine, team presets, v1-modules gate entries, asset registry, plans.ts, industry-templates); statuses, roleAccess (instructor operations write plus settings read for the generator, revenue write for Gmail, Staff preset), approvals and ownedEvents (empty, with note; calendar_event.* and the /^calendar\\./ bridge pattern checked) are true; no hidden module is called usable or counted as coverage. (3) Counts by script: 20 rows, 0 covered, 6 partial, 14 missing; term search 3,319 files and each term count reproduced; WORK-LEDGER 106/361/171 and its nine zero-hit terms; onboarding replay of the seven business-type strings; the 36 changed files since 114b7eeaf0; all 20 siblingCheck counts (match, same, differ) rerun with the author's patterns on my own rebuilt corpus of 602 current payloads and reproduced exactly; no certified row shares a task text or Task ID. (4) Rating rule: each of the 6 partials (6449, 20106, 6455, 6457, 6463, 6462) tested against the certified precedents of 25-1111, 25-1043, 25-2023, 25-9031, 27-3031 and the 'arrange for' and 'acquire' rows corpus-wide and against LC-D63b and LC-D64; 6458 and the 14 missing rows tested the other way. (5) The 96 distinct absolute-word sentences (no, only, none, nothing, cannot, never, every, all) outside siblingCheck were listed by script and about 20 of the product claims checked against code. (6) followups.json: no new row and no amendment, so nothing to duplicate; the checkedAgainst counts reproduced; every named base draft exists in the latest file of its batch with the cited point.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Rating of 6463 (arranging experts' lectures, partial) judged. The row is partial on setting the lecture date in a calendar event (bookings write) and inviting the expert from the business's Gmail (revenue write, held by the office administrator in roleAccess); agreeing the talk with the expert is conferring and is stated as missing within the row. This matches the certified 'arrange for ... ' rows rated on the schedule or letter they keep (L088 row 1768 27-3031.00 lectures, partial; 39-4031 L002 row 3341; 41-3011 L027 row 4597; 27-2012.04 L091 row 11026) and differs from L286r2 row 6632 and L288 row 6563, which join planning and supervising guest-speaker visits and are missing. The partial rests on no unruled owner question. Borderline but consistent; accepted.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Rating of 6458 (select and assemble materials, missing) judged. Selecting is judgement and assembling the items for a class is a physical act; the task names no purchase and no page keeps the assembled set. This matches L165c1 row 19308 (gather, arrange, or assemble instruments or supplies, missing) and differs correctly from L324 row 6203 and L239c1 row 5837 (select and obtain, rated partial on the purchase). Stock records and expenses are stated as context only. Missing is right.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The other five partials pass the rating rule. 6449 keeps the record itself (contacts, notes, custom fields, calendar event description, booking status), matching L324 6202, L239c1 5834, L220c1 22479. 6455 and 6457 are written text drafted and kept by the document generator in a role that holds operations write and settings read, per LC-D64(2) and L324 6198, L252 22444, L286r2 6621; instructional software and media are stated as missing within the 6457 row. 20106 is rated on the purchase only (expense, bill, approval request) as L239c1 5837, L060c1 7672 and L192 1761; maintaining and repairing are stated as missing within the row. 6462 is rated on the applicant record and the Gmail letter, as L324 21124 and L068c4 5249; the review itself is stated as missing within the row. Row 6457 and 20106 are the closest calls (mixed rows, partial on one named half); not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6460 followUp says 'a member's training and credentials are L004 FU-ATLAS-STAFF-FILE'. The L004 draft (lean-L004/followups.json) covers training given, evaluations and disciplinary write-ups; the word credentials does not appear in it. The gap itself (the instructor's own continuing development) is held by its training part, so this is a wording overreach only.",
+   "fix": "Say 'a member's training given and evaluations' or add credentials to a note on the L004 draft."
+  },
+  {
+   "severity": "minor",
+   "text": "Approvals row and approvalsNote cite commerce-policy-authority.ts:112-118 for 'a member below the tier being refused'. Lines 112-118 are the allow condition (maxApprovalTier >= escalationTier); the refusal itself (ForbiddenException POLICY_ESCALATION_REQUIRED) is at :128-132. The fact is true.",
+   "fix": "Cite :112-132."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.batchStatus gives 377 ledgers, last A387, 600 payloads, 10,228 rows 'as read' at atlas f73b0d7. The state file now lists A388 and A389 (379 CL-LEAN and AG-LEAN ledgers, 602 payloads, 10,253 rows). The text is dated to its commit, so it is true as written; the sibling counts reproduce on the newer corpus.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct, no hold: the 'no contact, staff member, assignee or attendee' claim (create-event-dialog.tsx:165-174 sends exactly eight fields); 'the in-app form requires one' (booking-form.tsx:245); the overlap refusal by staff, or by Service when no staff (bookings.service.ts:1366-1381); document generation reachable in Settings > Business profile > Outputs and needing operations write plus settings read, and the instructor holds both; document approval records approver and time (documents.service.ts:491-498, 514-524); email goes to the asker or the first member only (:779-834); Gmail send needs revenue write, has to, subject and body only, is rich text, and connect is none for every preset; nine custom-field types; Free plan has one stock location (plans.ts:360); Asset Registry sends no reminder, emits asset.expiring_soon read only on the deferred temporal-flow page, and lists Upcoming expirations; Procurement, Suppliers, Learn/Community, KEY inbox and Events are gated and not counted. No law, board, licence, standard or 'regulated' claim is made; ttNote and licensing are UNVERIFIED. No clinical datum enters KEYFLOW and nothing is named after one (OQ-ALB-01 at WORK-LEDGER.json:9269). No upload list, no 'document writes are hidden', no timed-report claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json: rows empty and amendsDrafts empty, each with its note. checkedAgainst reproduces: WORK-LEDGER 106 in_flight, 361 follow_ups, 171 owner_queue and nine zero-hit terms; the cross-batch searches reproduce at the author's time (vocational 3, competenc 3, placements 9, tool issue 4 and the zero-hit terms; apprentic finds 1 at 05:47 UTC, and 2 now because lean-L344/followups-r2.json was written after that time). Every gap held by a draft is held: L068 FU-ATLAS-STUDENT-RECORD (lean-L068/followups-r2.json, latest) parts (1), (2), (3), (4), (7); the L239, L189, L252 and L291 amendments with the cited points; L002 SLOT-CAPACITY with the L003 timetable amendment; L050 r2; L003 EQUIPMENT-REGISTER, the SERVICE-CONSENT amendment and INCIDENT; L019; L013; L004; L011 r2; L031 r2 with the L199 and L280 amendments; L033 with its L239 amendment. No new gap was missed and no duplicate was drafted.",
+   "fix": "none"
+  }
+ ]
+}

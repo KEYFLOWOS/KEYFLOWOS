@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L350",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2072.00-L350.json",
+  "sha256": "6fc43391b1f04d3041f352218f952e361d45bcf5fce2003234252afd7527abdf"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "47d46e76cc7daf1a844d1b7f6a893d099bde171f3918bb7f44db60c20e9f34c0"
+ },
+ "result": "PASS",
+ "checked": "47-2072.00 Pile Driver Operators only. Hashes of both files matched. lean_check with the pinned O*NET folder printed LEAN_OK and lane_check printed LANE_OK. O*NET by script: the 5 Core tasks at task_statements.csv:13899-13903 with exact text and IDs, the 5 IM values at task_ratings.csv:121842/851/860/869/878 (4.69, 4.58, 4.55, 4.47, 4.29), 45 occupation rows 121835-121879, the 6 software rows 28794-28799 (Hot Y on Excel only), occupation_data.csv:725, titles 5848-5850, relevance.csv:725 (30.2, tier C), lane list line 320. Every path:line cite (77 distinct, 45 files) opened with git show 4aa0967638 and read; none of the 31 files changed since 114b7eeaf0 is cited. Read against code: Booking fields and six statuses, bookings write on create, notes and status routes, completion drawer button, completion invoice conditions (contact, price above zero, no existing invoice, balance after deposit), booking.completed emit and the review-request listener, quote create/accept/public accept with terms version, quote-in-app accept, QuoteItem, expense route and fields (project, contact, service; no machine field), expense Client picker, Compliance equipment register form (five inputs, save route at operations write, Compliance nav entry), PM cadence tab, calendar create route at bookings write and the dialog payload (no contact, staff, assignee, attendee), Mark done, Staff/Owner presets and 'Only their book', nine approval types and filing levels, approval decide at operations write, plan staff limits 1/5/unlimited, policy-engine discount and refund tiers, flow bridge prefixes (booking., quote. emitted; calendar_event.* not matched by /^calendar\\./), T&T checklist lines, V1_HIDDEN_MODULES (projects, procurement, key_inbox deferred; no row counts them; Compliance and calendar not hidden). Term search rerun by script on a git archive of the pin: 3,319 files and all 12 counts (0,0,0,0,0,0,7 in 6 files,6 in 3,1,1,1,37 in 22) reproduce exactly with the same hit readings; industry-template keyword replay reproduced (contractor matches trades; the five other phrases fall back to consulting). Ratings: all 5 rows missing (4 physical acts, 1 inspecting act); no duty names keeping a record or schedule, no estimate (LC-D63b) and no staff coordination (LC-D64), so none can be partial; no unruled owner question is relied on; no clinical datum and no clinical naming (OQ-ALB-01). Counts recomputed by script from the 600 current certified payloads (10,228 rows, matched by sha256): 14901 6/6/0, 14904 11/11/0, 14903 4/4/0, 14902 9/8/1 (L092c2 3002 partial), 14905 94/73/21 (5 named plus 16 not comparable = 21) all as stated; all 22 'Lnnn row n (occ, status, ledger)' labels match payload status and batch, ledgers contain the occupation, and the 25 'superseding' ledgers contain it. Absolute-word scan: 67 hits listed by script, 30+ read against code (including: no machine on an expense, calendar dialog sends no contact/staff/assignee/attendee, none of the nine approval types, Staff none levels and connect none for every role, completion invoice only for a priced service, term-search zero counts, no tools file in the O*NET folder, 'one booking per crew member'). No law, board, licence or 'regulated' claim is made; ttNote and licensing are UNVERIFIED and name nothing; the two product checklist lines were read. No document generator use, no ownedEvents without an emitter. State claim at atlas f73b0d7 (377 CL-LEAN/AG-LEAN ledgers, last A387, 47-2072.00 absent, 600 ids) reproduced from that commit. followups.json: no new row; one amendment of research draft FU-ATLAS-WORK-ORDER, which exists in research/RP-DOSSIER-PURPOSE/followups.json; every referenced amendment and draft exists in the file named (L024, L057 r2, L158 r2, L224, L308, L096 r2 points 3 and 4, L204 point 2, L092 r2, L131 r2, L064 r2 point 4, L031 r2, L003, L041, L097 r2, L033) and says what it is cited for; WORK-LEDGER at the pin (106/361/171) holds 0 hits for pile, hammer, crane, lubricat, pre-use, blow count; follow-up index over 460 files (1,042 FU objects) reproduces 0/0/0/0 and 6 and 1 for pre-use and lubricat; no other batch's follow-up names a pile.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "records 'A day on the piling job' lists booking fields (client, service, site, date and time, one staff member, notes) without 'including'. It describes the job's record in the dossier, not an exhaustive claim about Booking, so it is not a false claim, but Booking holds more fields.",
+   "fix": "Optional: prefix with 'including'."
+  },
+  {
+   "severity": "note",
+   "text": "The Asset Registry in Settings > Business profile also has an Equipment type (asset-registry-panel.tsx:38), a second place a rig could be entered. The dossier names only the Settings > Compliance register and cites the Equipment type only as a Hammer icon. Rating is unaffected (a register entry around an act does not make a row partial).",
+   "fix": "Optional: name it beside the Compliance register."
+  },
+  {
+   "severity": "note",
+   "text": "'fuel ... expenses naming no machine' is true of structured fields (projectId, contactId, serviceId) but an expense also has free-text notes, vendor and tags, so a fleet number can be typed there; the L096 point (4) draft already says so.",
+   "fix": "Optional wording: 'with no machine field'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 14905's sibling L089c2 row 3164 (53-3031.00, partial) names the same act on a register entry plus expenses and was left partial in its certified payload; the author states the conflict and follows the rating rule and the three same-status precedents. Consistent with LC-D55c; the older row may need its own correction.",
+   "fix": "None for this batch."
+  },
+  {
+   "severity": "info",
+   "text": "followups.json verdict: no new row; the single amendment of FU-ATLAS-WORK-ORDER (per pile record, engineer decision, schedule of piles driven, units against quote) is new (no pile text in any follow-up file, the research drafts or the WORK-LEDGER), additive to L158 point 2 and L224, and its base draft exists. PASS.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A396-r1",
+  "ledgerSequence": "A396",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L336-L351",
+  "timestampUtc": "2026-12-18T06:22:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L351",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-7081.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-7081.00",
+      "title": "Refuse and Recyclable Material Collectors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L351",
+      "authorBatch": "L351",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-7081.00-L351.json",
+        "sha256": "b15984fdf9e7aa44e05d2ccc386c13ff25595749eb7be2a1c4b57de960d1704b",
+        "bytes": 113947,
+        "driveFileId": "1UdD7JMRLb6GHM65IpzJ2JeDehuKVvstw",
+        "receiptFile": "LEAN-53-7081.00-L351-receipt.json",
+        "receiptSha256": "75828e1c7f9fb117273ab4259755f76d810f28530fb93212e80da354a5fa80f2",
+        "receiptDriveFileId": "1GaNsHrnTmfwPp4lJkhurslZhW4IplWiW"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L351",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-7081.00-L351-reviewer-sonnet-L351.json",
+        "sha256": "59cab81ee5c6ca80d0bd698897bcc78c665cec08948da10b7dc252e9bf4fcd6d",
+        "branchPath": "reviews/LEAN/REVIEW-53-7081.00-L351-reviewer-sonnet-L351.json",
+        "driveFileId": "1ZgpE3sM9kG8TnfzeGqHeywIW3zTCWQsJ",
+        "receiptSha256": "b9cc9864cfa374da5dd3c4cc42a02765374e958236d981314cfa071605681490",
+        "receiptDriveFileId": "1KXhjMNH5xEHRtk-bp_wFXzGWb3Q89fig",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-53-7081.00-L351.json), the highest revision (there is no other revision), reviewed PASS by reviewer-sonnet-L351. Tier C (relevance.csv:996, score 30.2, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 14 rows: 0 covered, 3 partial (7172, 7180, 7183), 11 missing. No HOLD review exists for this batch: one review, PASS, on the only payload. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L351, batch 'L351', as found (matches the brief's author-L351). 53-7081.00 was never lean-certified before.",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 3,
+          "missing": 11,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "7172",
+              "7180",
+              "7183"
+            ],
+            "missing": [
+              "7170",
+              "7174",
+              "7171",
+              "20313",
+              "7176",
+              "7177",
+              "7175",
+              "7178",
+              "7179",
+              "7181",
+              "19932"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L351, one occupation; as the author names them (derivedFrom): new dossier, batch L351, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, contact notes, expenses, the document generator, approvals and the equipment register) were carried over from the builder of the L339 tank car, truck and ship loaders dossier (LEAN-53-7121.00-L339, written on the pin 114b7eeaf0, reviewed PASS and certified by CL-LEAN-20261218-A387-r1.json during this batch's final check, read as a builder and not cited as a precedent); the diff from 114b7eeaf0 to this batch's pin 4aa0967638 was listed by script (`git diff --stat`, 31 files under apps and packages, none under docs/reconstruction), every fragment file cited here is outside it except the contact page (apps/web/src/components/contacts/contact-detail-info.tsx) and the public booking page (apps/web/src/app/book/[slug]/page.tsx), whose cites were read again and replaced, and each cite was resolved again on this batch's own archive of the pin; the frame and the ratings follow the certified dossiers of the material moving and transport occupations, among them the recycling coordinators (LEAN-53-1042.01-L225c1), the heavy and light truck drivers (LEAN-53-3032.00-L214c1, LEAN-53-3033.00-L204c1), the bus drivers (LEAN-53-3052.00-L230r3), the shuttle drivers and chauffeurs (LEAN-53-3053.00-L279) and the cleaners of vehicles and equipment (LEAN-53-7061.00-L237c1); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's || Precedents used (notes): Read before rating, by script from the certified payloads, with the status counts of each: 53-1042.01 Recycling Coordinators (L225c1, CL-LEAN-20261217-A307-r1.json): 23 rows, 13 missing, 10 partial, 0 covered; 53-3032.00 Heavy and Tractor-Trailer Truck Drivers (L214c1, CL-LEAN-20261217-A307-r1.json): 29 rows, 26 missing, 3 partial, 0 covered; 53-3033.00 Light Truck Drivers (L204c1, CL-LEAN-20261217-A307-r1.json): 13 rows, 11 missing, 2 partial, 0 covered; 53-3052.00 Bus Drivers, Transit and Intercity (L230r3, CL-LEAN-20261216-A253-r1.json): 14 rows, 13 missing, 1 partial, 0 covered; 53-3053.00 Shuttle Drivers and Chauffeurs (L279, CL-LEAN-20261218-A328-r1.json): 26 rows, 20 missing, 6 partial, 0 covered; 53-7061.00 Cleaners of Vehicles and Equipment (L237c1, CL-LEAN-20261217-A307-r1.json): 20 rows, 19 missing, 1 partial, 0 covered; 53-7021.00 Crane and Tower Operators (L218c1, CL-LEAN-20261217-A307-r1.json): 11 rows, 11 missing, 0 partial, 0 covered; 53-4041.00 Subway and Streetcar Operators (L262, CL-LEAN-20261217-A290-r1.json): 10 rows, 9 missing, 1 partial, 0 covered; 53-4011.00 Locomotive Engineers (L238c1, CL-LEAN-20261217-A307-r1.json): 15 rows, 14 missing, 1 partial, 0 covered; 47-4041.00 Hazardous Materials Removal Workers (L213c1, CL-LEAN-20261217-A304-r1.json): 19 rows, 17 missing, 2 partial, 0 covered. The recycling coordinators (L225c1) rate coordinating recycling collection schedules (row 17891) and assigning truck drivers to routes (row 17890) partial on bookings naming the worker, and operating balers and crushers (row 17901) missing; the heavy truck drivers (L214c1) rate reporting vehicle defects (row 10644), adding oil or fuel (row 10653) and driving routes (row 20694) missing; the light truck drivers (L204c1) rate reporting mechanical problems (row 8617) and delays (row 8624) missing; the bus drivers (L230r3) rate inspecting vehicles before departure (row 3144) and reporting delays or accidents (row 3148) missing; the shuttle drivers and chauffeurs (L279) rate reporting vehicle malfunctions (row 23754) missing and receiving requests for passenger service from dispatchers (row 23735) partial; the locomotive engineers (L238c1) and the subway and streetcar operators (L262) rate preparing or completing reports of problems and incidents (rows 12760 and 12772) partial; the hazardous materials removal workers (L213c1) rate recording containers at disposal sites (row 11585) partial and sorting waste at landfills (row 19873) missing; the cleaners of vehicles and equipment (L237c1) rate cleaning vehicles missing. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS checkout; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Minor: row 7180 says a notice 'kept on the customer's contact' is not held but not where the sent email stays (Gmail API, gmail.service.ts:981-1030; stays in the business's Gmail sent mail, no contact-timeline entry).",
+          "Minor: rows 7172 and 7170 describe the document generator as a 'fixed list of types' without naming the Incident Report Template (document-taxonomy.ts:282), Maintenance Schedule (:296) or Quality Control Checklist (:302); no status effect.",
+          "Minor: journeyNote offers invoicing the month 'by hand' without saying whether a recurring-invoice page (schema.prisma:5176 RecurringInvoice) is reachable in v1; framed as author judgement.",
+          "Minor: checkedAgainst reports 388 followups files; 390 now exist (lean-L342 and lean-L344 followups-r2.json written later); the reviewer read both and found no duplicate.",
+          "Minor: point (2) of the amendment (a notice kept on the contact) should name L005 FU-ATLAS-INTERACTION-LOG so the two are built as one record."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L351",
+        "file": "LEAN-L351-followups.json",
+        "sourceFile": "followups.json (batch folder L351; the file of record, accepted by the PASS review)",
+        "sha256": "e382a380c5fd30a2365935350367d16397c14308e79a33ba804815871da29294",
+        "driveFileId": "1R8ELoH3YiPMXBDBjvfuYMav9JLMUEaCd",
+        "receiptFile": "LEAN-L351-followups-receipt.json",
+        "receiptSha256": "9231300a415e00c4916c6cd1e4bccff418b8f55b0d970698a8cc88c1218abe06",
+        "receiptDriveFileId": "1kbbinBhNGb5vgA_ChgSO3LxNvIrpNNs6",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L351",
+        "review": {
+          "files": [
+            "REVIEW-53-7081.00-L351-reviewer-sonnet-L351.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 e382a380...) in REVIEW-53-7081.00-L351-reviewer-sonnet-L351.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L351",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "e382a380c5fd30a2365935350367d16397c14308e79a33ba804815871da29294"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 amendment, 0 new rows: FU-ATLAS-REPEAT-BOOKING (L050 r2 draft with its L076 and L225 amendments) gains a problem found at a stop, a notice left for or sent to the customer, and a charge for excess; every other gap is held by an existing draft or planned item named on its row (L050 r2, L225, L190, L083 r2, L213, L041, L096 r2, L204, L230, L003, L033, L031 r2, H1-E3-DISPATCH-BOARD-WEB and H1-E3-CREW-MOBILE-WEB, both todo).",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L351."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L351 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS checkout; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L351, batch 'L351'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L351. Reviewer reviewer-sonnet-L351 (claude-sonnet-5-5); recorder recorder-L336-L351 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-7081.00: 14 rows: 0 covered, 3 partial (7172, 7180, 7183), 11 missing (7170, 7174, 7171, 20313, 7176, 7177, 7175, 7178, 7179, 7181, 19932).",
+    "Follow-ups: 1 amendment, 0 new rows: FU-ATLAS-REPEAT-BOOKING (L050 r2 draft with its L076 and L225 amendments) gains a problem found at a stop, a notice left for or sent to the customer, and a charge for excess; every other gap is held by an existing draft or planned item named on its row (L050 r2, L225, L190, L083 r2, L213, L041, L096 r2, L204, L230, L003, L033, L031 r2, H1-E3-DISPATCH-BOARD-WEB and H1-E3-CREW-MOBILE-WEB, both todo).",
+    "Reviewer backlog (left in the review files; nothing edited): Minor: row 7180 says a notice 'kept on the customer's contact' is not held but not where the sent email stays (Gmail API, gmail.service.ts:981-1030; stays in the business's Gmail sent mail, no contact-timeline entry). | Minor: rows 7172 and 7170 describe the document generator as a 'fixed list of types' without naming the Incident Report Template (document-taxonomy.ts:282), Maintenance Schedule (:296) or Quality Control Checklist (:302); no status effect. | Minor: journeyNote offers invoicing the month 'by hand' without saying whether a recurring-invoice page (schema.prisma:5176 RecurringInvoice) is reachable in v1; framed as author judgement. | Minor: checkedAgainst reports 388 followups files; 390 now exist (lean-L342 and lean-L344 followups-r2.json written later); the reviewer read both and found no duplicate. | Minor: point (2) of the amendment (a notice kept on the contact) should name L005 FU-ATLAS-INTERACTION-LOG so the two are built as one record.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L351 and uploaded to Drive Claude/ (follow-up file as LEAN-L351-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L351/receipts/.",
+    "Lean total: 608 before, 609 after: one net-new id, never lean-certified before. 53-7081.00 is already a breadth-baseline id (combined count unchanged)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 608,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A395-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 609
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L340",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1241.00-L340r2.json",
+  "sha256": "4353271576a4a26db6ff21a0945aea1d387a2e31d1080b1da5f59d72290ccb5a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7c289eb8d4c7523ee00ad03203ece36cc39bb986c918ac2fe12ff0068b2871cf"
+ },
+ "result": "PASS",
+ "checked": "Revision r2 of 15-1241.00 L340 (hash verified; lean_check LEAN_OK; lane_check LANE_OK). Full structural diff against r1 by script: only scopeStatement, productGapsNote, productGaps 7,10,13,15,19,25,29, records[5] name, batch, timing.r2 and revision differ, and every difference is listed in revision.changes. Row 18988 now missing: the six new missing precedents (L224r2, L191c2, L024c1, L195c3, L215c2, L240c1) re-matched by script to their ledgers and statuses; departures from L196c2 1291 and L023c2 stated. Counts recounted: 0/8/25, partial and missing id lists, reverse-check list, scopeStatement. 18973 now rests on the written procedure alone. Drive-link sentence added to rows 18969, 18962, 18967, 18982, 18986: schema.prisma:7039-7042 and v1-modules.ts:487-510 read on 114b7eeaf0 and correct. Followups file unchanged and still correct (18988 followUp unchanged and valid). All r1 verifications of O*NET, cites and role facts carry over unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (row 18988 partial for a conferring task) is repaired; the other r1 minors are addressed (18973 wording, Drive link). No new issue found in the changed text.",
+   "fix": "none"
+  }
+ ],
+ "revisionOf": {
+  "review": "REVIEW-15-1241.00-L340-reviewer-sonnet-L340.json",
+  "sha256": "10246a3305650302dbab6657a76117f9fd76f97fc7f3c137ac678e9a1796cfcc"
+ }
+}

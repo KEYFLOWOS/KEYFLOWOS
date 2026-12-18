@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L341",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-4013.00-L341.json",
+  "sha256": "89590b08a1e5901005d830a0256c3058d31b74f2936bd6f9faa16fea0ecdf2dc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3c5870e26f1b66a50a78e85b6ea677379e9e5c6870046dbb0bbcc5b7cecadd8b"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, row 10678 (Receive, relay, and act upon instructions and inquiries from train operations and customer service staff), rated partial. The task is receiving and relaying instructions and inquiries (in this work by radio, telephone or in person) and then acting on them by moving cars (rows 10668, 10677, 10674, missing). Under the rating rule (a page must do part of the duty itself; a booking, note or event that merely exists around the act does not make it partial; conferring and spoken exchanges are missing unless keeping the record is the duty) the typed booking note or contact note is a record made around the exchange, and the task is not to record it. The dossier's own row 10665 (confer by radio, missing) and 10666 (signalling, missing) describe the same exchange. The siblingCheck reason for 10678 says this task 'receives and passes on a written instruction for the work', but the O*NET text (task_statements.csv:18306) says nothing about a written instruction; that characterisation is the author's, not O*NET's. The row's own siblingCheck shows 21 matching certified rows, 10 partial and 11 other, and the nearest twins are missing (L200c2 row 11661 49-2022.00 'communicate with bases ... to receive instructions'; L238c1 row 12754; L231c1 row 7019). Re-run by script: counts reproduce, so the evidence is the author's own.",
+   "fix": "Rate 10678 missing, with the notes and booking as context only. Then update: productGapsNote (counts 0 covered, partial 10680 and 10684 only, 21 missing, the 'One rule' sentence and reverse check), siblingCheck entry 10678 (recompute matches/sameStatus/differing by script), the journey step tagged 10678, the records and roleAccess text that name 10678, and followups.json rowsNote and notDrafted (the '4 partial' wording). The follow-up references to the L228 switch list can stay as referenced context."
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, row 10671 (Read switching instructions and daily car schedules, or receive orders from yard conductors), rated partial. Reading is the crew member's act and the product does not read for them; the page only holds text the office typed, which is the booking or note 'around the act'. The second half, receiving orders from yard conductors, is a spoken exchange. The nearest textual twin in the current certified corpus, L198c3 row 11516 (47-2141.00, 'Read work orders or receive instructions from supervisors'), is missing, as are L169c2 row 23509 (47-5044.00, 'Read written instructions ... about schedules'), L156c2 row 19407 and L200c2 row 11661. By the author's own siblingCheck, only 8 of 24 matching certified rows are partial. The sole same-group support is L228r2 row 23784 (53-4022.00, partial, certified 2026-12-16), which this dossier follows; the other cited partials (L214c1 row 10647, L108c2 row 13812) are about collecting or being given an assignment from an office, not reading. A new dossier should not extend the minority rating. If the owner or a correction ledger settles that receiving a written assignment is partial, this row can be partial then.",
+   "fix": "Rate 10671 missing (booking notes and the calendar event as context only), with the same edits as the 10678 finding. If the author wants to keep it partial, the row must name what a page does of the reading itself and why L198c3 row 11516 and L169c2 row 23509 differ."
+  },
+  {
+   "severity": "minor",
+   "text": "Everything else verified. O*NET: all 23 tasks (task_statements.csv:18295-18317, 19 Core, 4 Supplemental), every Task ID, text, type and IM value and its task_ratings.csv row (160920-161118), the 'above N' ranks for all 23, the 207 rating rows, the 8 software rows (software_skills.csv:31487-31494, none Hot or In Demand), the description row and the 8 title rows, match the pinned CSVs. lean_check LEAN_OK; lane_check LANE_OK.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Product: all 58 distinct path:line cites exist on 114b7eeaf0 and about 60 lines read: bookings routes at bookings write (controller 139-140, 170-179, 204-207, 595-597), booking-form.tsx:245 requires a staff member, Complete only on a CONFIRMED booking (drawer 726-733), booking.created/completed emitters (service 1945, 720) and the /^booking\\./ bridge pattern (bridge 32; /^calendar\\./ at 91 does not match calendar_event.*, calendar-action-intelligence.service.ts:63), calendar dialog fields (create-event-dialog.tsx:165-174), Mark done (event-drawer.tsx:302-306), contact note at crm write, 10,000 characters, authorId, equipment register (DTO 249-262 has no out-of-service field; form fields 111-128; PUT at operations write plus the owner check; panel tiles 203-223, last four 276-281; BusinessAsset.status four values), approval types and levels (approval-request.service.ts:15-25, 105-121, controller 134-135), policy thresholds, Autonomy and Authority Grants labels, Staff preset (team/page.tsx:113-114, 126; connect none for every role), tel: link (contact-detail-header.tsx:244), Time tracking deferred (v1-modules.ts:234-242), Compliance not hidden, review-request on every booking.completed with a contact email (review-solicitation.service.ts:38-44, 138) and Do Not Contact refusal (transactional-email.service.ts:506). ownedEvents 'booking.' has real emitters and the note does not tie the email to price. Absolute-word sentences (more than 15 sampled by script: 'none for whether a unit is available', 'no field for a car', 'no actual arrival or departure time', 'no contact, staff member, assignee or attendee', connect 'none for each role', 'not held' items, 'no out-of-service field', zero-count term searches) are true at the pin. No law, body, licence or regulated claim is made; ttNote and licensing are UNVERIFIED and name nothing. No clinical datum, no document generator use, no upload list.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Counts reproduced by script: 23 rows, 4 partial and 19 missing as stated (before the fix above); the scopeStatement term search (3,319 .ts/.tsx files under apps and packages with the stated skips; counts 0,0,0,0,0,0,0,3,1,1,8 for the 11 patterns); grep -ic 0 for 7 terms in BUILD-MAP-001.md, WORK-LEDGER.json and PROGRAMME-PLAN-001.json; all 22 siblingCheck match, same-status and differing counts; all 36 'certified Lnnn row n (...; occupation, status, ledger)' mentions match the current certified payloads and ledgers; L262 row 12770, L238c1 rows 12750, 12760 and 12763 statuses.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json: no new row and no amendment, so nothing to duplicate. Checked: WORK-LEDGER at the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows and 0 hits for the 7 stated patterns; the 448 followups files give 8, 16, 2, 0, 1 and 0 (file, draft id) pairs for the six stated rail searches; every referencedNotRepeated draft exists in the file named (L072, L228 and L238 AIR-CARRIER-SCOPE; L003/L041 EQUIPMENT-REGISTER; L004/L007/L214 SHIFT-ROTA; L121r2/L166r2 WORK-ORDER; L003/L027r2 ROUTINE-CHECKLIST; L033/L166r2 PUBLIC-BODY-SCOPE; L031r2 INDUSTRY-MATCH-SUBSTRING), and the L228 (points 1 to 3) and L238 (point 1) contents are as described. Follow-up verdict: PASS as written; its '4 partial' wording and row lists need the same edit as the status fix.",
+   "fix": "Update rowsNote and notDrafted after the status fix."
+  }
+ ],
+ "checked": "Dossier 53-4013.00 L341 (Rail Yard Engineers, Dinkey Operators, and Hostlers, tier C): hashes of both payloads; lean_check and lane_check; every O*NET fact by script against the pinned CSVs (23 tasks, ratings rows, ranks, 8 software rows, title rows); all 58 path:line cites and the cited lines read on 114b7eeaf0 with git show; v1-modules.ts gating (Time tracking deferred, bookings, calendar and Compliance not hidden); each of the 23 gap statuses tested against the LC-D55c rating rule, LC-D63/LC-D64 overrides and the certified rail and receive-instruction precedents (current4 payloads by sha256, ledgers A265-A270 and the 2026-12-18 ledgers); every precedent mention and siblingCheck count by script; term-search and doc-grep counts by script; roleAccess, approvals, ownedEvents and licensing; absolute-word sentences by script; followups.json against WORK-LEDGER and every draft file.",
+ "reviewedUtc": "2026-12-18"
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L341",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-4013.00-L341r2.json",
+  "sha256": "d9025b331b9132086148cfd6420c128ab49e5e0f6eb099ed39469a0516359424"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "fa6445b9281bfd2d5688c4d25f2dcd719f6d260c65841a5cc7ad20192eeb850a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both prior holds fixed: rows 10671 and 10678 now missing (0 covered, 2 partial 10680 and 10684, 21 missing, recounted by script). Diff of r2 against r1 changes only batch, authorSession, revision, timing, records, notes, siblingCheck, productGaps (10671, 10678 and the reasons on 10665 and 10666), productGapsNote; the 6 listed changes cover them. The 'written instruction' characterisation is gone. siblingCheck 10665, 10671 and 10678 recomputed by script match (9/6/3, 24/16/8, 21/11/10). 34 precedent mentions match current payloads and ledgers. lean_check LEAN_OK, lane_check LANE_OK. followups-r2.json differs from r1 only in batch, authorSession, revision, rowsNote and notDrafted (counts 2 partial, 21 missing); no rows or amendments, referenced drafts unchanged.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step tagged 10678 and the roleAccess and records text still describe booking notes carrying instructions; as context this is true and no longer claims partial.",
+   "fix": "none"
+  }
+ ],
+ "checked": "r2 of 53-4013.00 L341: hashes of both r2 files; lean_check and lane_check on the r2 dossier; full key-by-key diff against r1 and against the revision.changes list; recount of statuses; rerun by script of the precedent mentions and the 23 siblingCheck counts; followups-r2.json diff against r1 and its rowsNote and notDrafted counts. Unchanged parts rely on the r1 review (O*NET, 58 cites, term searches, follow-up searches).",
+ "reviewedUtc": "2026-12-18"
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A395-r1",
+  "ledgerSequence": "A395",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L336-L351",
+  "timestampUtc": "2026-12-18T06:22:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L350",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "47-2072.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2072.00",
+      "title": "Pile Driver Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L350",
+      "authorBatch": "L350",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-2072.00-L350.json",
+        "sha256": "6fc43391b1f04d3041f352218f952e361d45bcf5fce2003234252afd7527abdf",
+        "bytes": 74946,
+        "driveFileId": "1f7g9lHO_iCmUgj26pfHlL71kCHxqQa2X",
+        "receiptFile": "LEAN-47-2072.00-L350-receipt.json",
+        "receiptSha256": "d9f778915403f19a515338ae5e0efdc386ea8c71f0c0f3876c532898681a80ce",
+        "receiptDriveFileId": "18EeP1AJHE0SXyaEtdoqFspo1_qB-4ykO"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L350",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2072.00-L350-reviewer-sonnet-L350.json",
+        "sha256": "a052d3e90ed674ab52412a8b88e177676a29e1207bc4d0f72eaeee47fd2079ae",
+        "branchPath": "reviews/LEAN/REVIEW-47-2072.00-L350-reviewer-sonnet-L350.json",
+        "driveFileId": "1dd4ns9zwyPQamnGg1uM9VbaGG5N-fZ_U",
+        "receiptSha256": "7bf5464a84924f7d4ef60e9ef4a5a998ebd2f81354c18e5a87126853f41cdaaa",
+        "receiptDriveFileId": "1tosYfljQ3YcMw9XWXsyXMasj6eZ47_2h",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-47-2072.00-L350.json), the highest revision (there is no other revision), reviewed PASS by reviewer-sonnet-L350. Tier C (relevance.csv:725, score 30.2, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 5 rows: 0 covered, 0 partial (none), 5 missing. No HOLD review exists for this batch: one review, PASS, on the only payload. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L350, batch 'L350', as found (matches the brief's author-L350). 47-2072.00 was never lean-certified before.",
+        "counts": {
+          "rows": 5,
+          "covered": 0,
+          "partial": 0,
+          "missing": 5,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "14901",
+              "14904",
+              "14903",
+              "14902",
+              "14905"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L350, one occupation; as the author names them (derivedFrom): new dossier, batch L350, one occupation; the shared product fragments (bookings, contact notes, contact custom fields, quotes, expenses, calendar events, approvals and the equipment register) and the generic scripts (certmap.py, corpus.py, sib.py, common.py, term.py, tpl.py, wl.py, fuidx.py, fuloc.py, cites.py, chk_sib.py, refchk.py, scan2.py) were carried over from the builder of the L328 rebar workers dossier (LEAN-47-2171.00-L328, certified in CL-LEAN-20261218-A377-r1.json), read as a tool and not cited as a precedent, and each cite was resolved again on this batch's own archive of the pin; the frame and the ratings follow the certified 47-2 equipment operators (L140c2, L162c3) and the drilling and lifting dossiers named in notes.precedentsUsed; the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's || Precedents used (notes): Read before rating, by script from the certified payloads, with the status counts of each: 47-2073.00 Operating Engineers and Other Construction Equipment Operators (L140c2, CL-LEAN-20261217-A303-r1.json): 20 rows, 18 missing, 2 partial, 0 covered; 47-2071.00 Paving, Surfacing, and Tamping Equipment Operators (L162c3, CL-LEAN-20261217-A303-r1.json): 20 rows, 20 missing, 0 partial, 0 covered; 47-2061.00 Construction Laborers (L319, CL-LEAN-20261218-A367-r1.json): 27 rows, 26 missing, 1 partial, 0 covered; 47-2171.00 Reinforcing Iron and Rebar Workers (L328, CL-LEAN-20261218-A377-r1.json): 9 rows, 9 missing, 0 partial, 0 covered; 47-5012.00 Rotary Drill Operators, Oil and Gas (L224c1, CL-LEAN-20261217-A304-r1.json): 21 rows, 20 missing, 1 partial, 0 covered; 47-5023.00 Earth Drillers, Except Oil and Gas (L308, CL-LEAN-20261218-A358-r1.json): 29 rows, 26 missing, 3 partial, 0 covered; 53-7021.00 Crane and Tower Operators (L218c1, CL-LEAN-20261217-A307-r1.json): 11 rows, 11 missing, 0 partial, 0 covered; 49-9092.00 Commercial Divers (L232r2, CL-LEAN-20261216-A260-r1.json): 24 rows, 24 missing, 0 partial, 0 covered; 49-3042.00 Mobile Heavy Equipment Mechanics, Except Engines (L092c2, CL-LEAN-20261217-A305-r1.json): 10 rows, 0 missing, 10 partial, 0 covered; 53-1043.00 First-Line Supervisors of Material-Moving Machine and Vehicle Operators (L096c3, CL-LEAN-20261217-A307-r1.json): 15 rows, 4 missing, 11 partial, 0 covered. The 47-2 group holds the operating engineers and other construction equipment operators (L140c2), the paving equipment operators (L162c3), the construction laborers (L319) and the rebar workers (L328); the rotary drill operators (L224c1) and earth drillers (L308) share the heavy rig worked at a client's site, the crane and tower operators (L218c1) the lifting plant, the commercial divers (L232r2) the installing of pilings, and the mobile heavy equipment mechanics (L092c2) and supervisors of material-moving machine operators (L096c3) the machine checks and servicing. The operating engineers rate operating machines with levers and pedals (row 9852) and repairing and maintaining equipment (row 9860) missing; the paving operators rate driving guardrail posts with interchangeable hammers (row 4811) and inspecting, cleaning and maintaining equipment (row 4797) missing; the commercial divers rate installing pilings (rows 13863, 13869) missing; the crane operators rate moving levers and pedals to operate cranes (row 10768) missing; the laborers rate lubricating and cleaning machinery (row 11465) missing; the mobile heavy equipment mechanics rate their booked inspections and routine services partial (rows 3002, 3005), named on rows 14902 and 14905 with the reason this row differs. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS checkout; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Note: records 'A day on the piling job' lists booking fields without 'including' (describes the job record; Booking holds more fields).",
+          "Note: the Asset Registry in Settings > Business profile also has an Equipment type (asset-registry-panel.tsx:38), a second place a rig could be entered; rating unaffected.",
+          "Note: 'fuel ... expenses naming no machine' is true of structured fields, but expense notes, vendor and tags are free text (the L096 point (4) draft says so).",
+          "Note: row 14905's sibling L089c2 row 3164 (53-3031.00) is partial for the same act; the author states the conflict and follows the rating rule and three same-status precedents (consistent with LC-D55c; the older row may need its own correction)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L350",
+        "file": "LEAN-L350-followups.json",
+        "sourceFile": "followups.json (batch folder L350; the file of record, accepted by the PASS review)",
+        "sha256": "47d46e76cc7daf1a844d1b7f6a893d099bde171f3918bb7f44db60c20e9f34c0",
+        "driveFileId": "1Y9R7U-kS188HbZ-xRdUlZTigZU8gndSF",
+        "receiptFile": "LEAN-L350-followups-receipt.json",
+        "receiptSha256": "e3399ac2f7df96b171e8bbc505692eb3bfc6c3d5e1bf4ab73ef6663c1c6dd203",
+        "receiptDriveFileId": "13cOLddkTdD69VDD3ZjYgKmRe3Fl13-CK",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L350",
+        "review": {
+          "files": [
+            "REVIEW-47-2072.00-L350-reviewer-sonnet-L350.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 47d46e76...) in REVIEW-47-2072.00-L350-reviewer-sonnet-L350.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L350",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "47d46e76cc7daf1a844d1b7f6a893d099bde171f3918bb7f44db60c20e9f34c0"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 amendment, 0 new rows: FU-ATLAS-WORK-ORDER (research draft with its L024, L057, L158, L224 and L308 amendments) gains a pile record per pile, the engineer's decision, a schedule of piles driven and units against the quote (additive to L158 point 2 and L224; reviewer verified no pile text in any follow-up file, research draft or WORK-LEDGER); the other gaps are referenced to existing drafts (L096 amendment of L003 EQUIPMENT-REGISTER, L003 ROUTINE-CHECKLIST, L041, L204).",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L350."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L350 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS checkout; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L350, batch 'L350'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L350. Reviewer reviewer-sonnet-L350 (claude-sonnet-5-5); recorder recorder-L336-L351 (this session). No session is two of these.",
+    "Counts (from the file, by script): 47-2072.00: 5 rows: 0 covered, 0 partial (none), 5 missing (14901, 14904, 14903, 14902, 14905).",
+    "Follow-ups: 1 amendment, 0 new rows: FU-ATLAS-WORK-ORDER (research draft with its L024, L057, L158, L224 and L308 amendments) gains a pile record per pile, the engineer's decision, a schedule of piles driven and units against the quote (additive to L158 point 2 and L224; reviewer verified no pile text in any follow-up file, research draft or WORK-LEDGER); the other gaps are referenced to existing drafts (L096 amendment of L003 EQUIPMENT-REGISTER, L003 ROUTINE-CHECKLIST, L041, L204).",
+    "Reviewer backlog (left in the review files; nothing edited): Note: records 'A day on the piling job' lists booking fields without 'including' (describes the job record; Booking holds more fields). | Note: the Asset Registry in Settings > Business profile also has an Equipment type (asset-registry-panel.tsx:38), a second place a rig could be entered; rating unaffected. | Note: 'fuel ... expenses naming no machine' is true of structured fields, but expense notes, vendor and tags are free text (the L096 point (4) draft says so). | Note: row 14905's sibling L089c2 row 3164 (53-3031.00) is partial for the same act; the author states the conflict and follows the rating rule and three same-status precedents (consistent with LC-D55c; the older row may need its own correction).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L350 and uploaded to Drive Claude/ (follow-up file as LEAN-L350-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L350/receipts/.",
+    "Lean total: 607 before, 608 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 607,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A394-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 608
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

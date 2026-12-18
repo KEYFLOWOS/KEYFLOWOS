@@ -1,0 +1,195 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A390-r1",
+  "ledgerSequence": "A390",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L336-L351",
+  "timestampUtc": "2026-12-18T06:22:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L336",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "47-3016.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-3016.00",
+      "title": "Helpers--Roofers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L336",
+      "authorBatch": "L336r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-3016.00-L336r2.json",
+        "sha256": "ce8e081e3df537fb72306e540cad4dadf58abb17dc0562871b90d9d4af90262f",
+        "bytes": 113509,
+        "driveFileId": "1FUDPDpXqFpKrKaiINnlgL20FVRRw_NqX",
+        "receiptFile": "LEAN-47-3016.00-L336r2-receipt.json",
+        "receiptSha256": "73065aa9066ebefb2d1196b4dd0cbc16308006ab6ccadc67b6d257aa4ad12014",
+        "receiptDriveFileId": "1jmgsPYEjMpBnsDTHJPEor_Dods6hTD5C"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L336",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-3016.00-L336r2-reviewer-sonnet-L336.json",
+        "sha256": "d1784764f7aea97bbb14564eb975ce126059bb10427924bafab0f2cd2ba4b0a6",
+        "branchPath": "reviews/LEAN/REVIEW-47-3016.00-L336r2-reviewer-sonnet-L336.json",
+        "driveFileId": "1W7DSLLdqJObsfQzLRQE6L9S1RlNMvDMe",
+        "receiptSha256": "5647ce11d1da7fac3b353606ad3ecc40f85f6eee883ad76f9f4aa9a9f2495d56",
+        "receiptDriveFileId": "1p7TLgtvA3CogJLtsdkKbsBIemdLstFqY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-47-3016.00-L336r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:749, score 30.8, tier C, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:306, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 18 rows: 0 covered, 0 partial (none), 18 missing. Why HOLD (r1, reviewer-sonnet-L336): notes.batchStatus said CL-LEAN-20261218-A377-r1.json 'certifies 47-3016.00 (Reinforcing Iron and Rebar Workers, LEAN-47-3016.00-L328.json)'; that is wrong, A377 certifies 47-2171.00 with payload LEAN-47-2171.00-L328.json, and 47-3016.00 (this occupation) is in neither lean nor depth id list, so the note contradicted itself and named a payload that does not exist. What changed in r2 (as its revision.changes lists it): only notes.batchStatus, which now names 47-2171.00 (Reinforcing Iron and Rebar Workers, LEAN-47-2171.00-L328.json); plus batch 'L336r2', the revision field and timing.r2. The same reviewer rechecked r2 as a delta by script (only batch, revision, timing.r2 and notes.batchStatus differ; followups.json unchanged) and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L336, batch 'L336r2', as found (matches the brief's author-L336). Not a supersession: 47-3016.00 was never lean-certified before (r1 was held, never recorded).",
+        "counts": {
+          "rows": 18,
+          "covered": 0,
+          "partial": 0,
+          "missing": 18,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "14926",
+              "14934",
+              "14929",
+              "14930",
+              "14936",
+              "14928",
+              "14927",
+              "14932",
+              "14938",
+              "14933",
+              "14940",
+              "14943",
+              "14931",
+              "14939",
+              "14941",
+              "14942",
+              "14937",
+              "14935"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L336, one occupation; as the author names them (derivedFrom): new dossier, batch L336, one occupation; the generator scripts and the shared product fragments (bookings, stock, expenses, quotes, approvals, events and the equipment register) were carried over from the builder of the L328 reinforcing ironworkers dossier (LEAN-47-2171.00-L328, written on the same pin 114b7eeaf0, reviewed PASS and not yet certified when its builder was copied, certified by CL-LEAN-20261218-A377-r1.json by the final check and read then only as one more certified payload of the sibling searches), and each cite was resolved again on this batch's own archive of the pin; the frame, the records and the ratings follow the certified dossiers of the roofers (LEAN-47-2181.00-L259), whose work this occupation helps with, and of the other construction helpers (LEAN-47-3011.00-L161c2, LEAN-47-3012.00-L141c2, LEAN-47-3013.00-L255r2, LEAN-47-3014.00-L171c2); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches and the sibling patterns and reasons are this batch's || Precedents used (notes): Read before rating, by script from the certified payloads, with the status counts of each: 47-2181.00 Roofers (L259, CL-LEAN-20261217-A287-r1.json): 25 rows, 25 missing, 0 partial, 0 covered; 47-3011.00 Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and Marble Setters (L161c2, CL-LEAN-20261217-A304-r1.json): 15 rows, 15 missing, 0 partial, 0 covered; 47-3012.00 Helpers--Carpenters (L141c2, CL-LEAN-20261217-A304-r1.json): 19 rows, 19 missing, 0 partial, 0 covered; 47-3013.00 Helpers--Electricians (L255r2, CL-LEAN-20261217-A283-r1.json): 25 rows, 23 missing, 2 partial, 0 covered; 47-3014.00 Helpers--Painters, Paperhangers, Plasterers, and Stucco Masons (L171c2, CL-LEAN-20261217-A304-r1.json): 11 rows, 11 missing, 0 partial, 0 covered; 47-3015.00 Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters (L273, CL-LEAN-20261218-A320-r1.json): 15 rows, 14 missing, 1 partial, 0 covered; 47-2211.00 Sheet Metal Workers (L251r2, CL-LEAN-20261217-A279-r1.json): 19 rows, 19 missing, 0 partial, 0 covered; 47-2061.00 Construction Laborers (L319, CL-LEAN-20261218-A367-r1.json): 27 rows, 26 missing, 1 partial, 0 covered; 47-4099.03 Weatherization Installers and Technicians (L095c3, CL-LEAN-20261217-A304-r1.json): 10 rows, 1 missing, 9 partial, 0 covered. The roofers (L259) do the work this occupation helps with and rate inspecting problem roofs (row 13574), setting up scaffolding (row 13575), removing debris from roofs (row 13586), laying felt and membranes (row 13592), paper (row 20794), gravel (row 13595), hot asphalt or tar (rows 13591, 13587) and sealing nailheads (row 13583) missing; the other construction helpers rate cleaning work areas (L171c2 row 13612, L141c2 row 8271, L255r2 row 4844), erecting scaffolding (L141c2 row 8268, L161c2 row 13598, L171c2 row 13615) and assisting the skilled worker (L161c2 row 13604) missing, and the electricians' helpers (L255r2) rate maintaining tools, vehicles and equipment missing within row 4834, which is partial only on keeping parts and supplies in order, a half this occupation's task does not name; the sheet metal workers (L251r2) rate installing gutters and downspouts (row 5170) and fastening sheet metal (row 5173) missing; the weatherization installers (L095c3) rate a blower-door test (row 21205) and a building survey (row 17787) partial on booked visits, which rows 14926 and 14928 name as differing siblings with their reasons. Every row here was rated against these precedents and against every certified row its sibling pattern finds; the reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote).",
+        "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+        "minorFindings": [
+          "Note in the r1 HOLD review, no change: sibling labels use the correction-ledger batch label (L095c3, L027c1, L062c2 and so on) where the payload's own batch field is L095r2, L027, L062r2; occupation, row, status and ledger in every label match the certified payloads.",
+          "Note in the r1 HOLD review, no change: 'one of six reasons' for stock adjustment is the in-app list (inventory-command-center.tsx:1966-1971); the server only requires a reasonCode; true as a UI claim."
+        ],
+        "holdReview": {
+          "file": "REVIEW-47-3016.00-L336-reviewer-sonnet-L336.json",
+          "result": "HOLD",
+          "sha256": "a9b1e862b554b487a6267ed30f1b26cf0adef65ffff86f1b233108a3ee77df1d",
+          "payloadSha256": "1b788e926594d7d9492ae138da992c6bc3a65baf98f7d1500ced7b480822e610",
+          "followupsPayloadSha256": "57675dbc0317eae13c9c531a5317badb5de4547902ace03f85a8c18d217700c7",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L336",
+          "branchPath": "reviews/LEAN/REVIEW-47-3016.00-L336-reviewer-sonnet-L336.json",
+          "driveFileId": "16SYKrHzdwGo8gvLKgmvCWM5LMh5Ajxlw",
+          "receiptSha256": "985c868fd92044c348411b2ad1eef82878166d04a566b333cb510edf473fd30b",
+          "receiptDriveFileId": "1V_9J7KrCTiRtrkUmqh24v13IaWOwkDp-"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-3016.00-L336r2-reviewer-sonnet-L336.json",
+          "result": "PASS",
+          "sha256": "d1784764f7aea97bbb14564eb975ce126059bb10427924bafab0f2cd2ba4b0a6",
+          "payloadSha256": "ce8e081e3df537fb72306e540cad4dadf58abb17dc0562871b90d9d4af90262f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L336"
+        },
+        "r1Payload": {
+          "file": "LEAN-47-3016.00-L336.json",
+          "sha256": "1b788e926594d7d9492ae138da992c6bc3a65baf98f7d1500ced7b480822e610",
+          "bytes": 112618,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L336",
+          "driveFileId": "15YCPJEMGFoko_EnqChJKOss5KzstQ52k",
+          "receiptFile": "LEAN-47-3016.00-L336-receipt.json",
+          "receiptSha256": "acba6978d7827bc37f54543ca0d07abcff46acd905231fc51d356aa931a9e125",
+          "receiptDriveFileId": "1pOKZwtcwi8uyoS6s9nZatxBeyXFUeS6l",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L336",
+        "file": "LEAN-L336-followups.json",
+        "sourceFile": "followups.json (batch folder L336; the file of record, accepted by the PASS review)",
+        "sha256": "57675dbc0317eae13c9c531a5317badb5de4547902ace03f85a8c18d217700c7",
+        "driveFileId": "18pSrUVTcIdIVInWHZGXBIRda-K2weBw6",
+        "receiptFile": "LEAN-L336-followups-receipt.json",
+        "receiptSha256": "2256c14a3f2bc82f48b9013a8d1723a3c30f088db2ede8dfcde0112e65f2002a",
+        "receiptDriveFileId": "1X5aHOkBe5KSQeH8JQYxpryIz9-6byVEf",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L336",
+        "review": {
+          "files": [
+            "REVIEW-47-3016.00-L336-reviewer-sonnet-L336.json",
+            "REVIEW-47-3016.00-L336r2-reviewer-sonnet-L336.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 57675dbc...) in REVIEW-47-3016.00-L336-reviewer-sonnet-L336.json, REVIEW-47-3016.00-L336r2-reviewer-sonnet-L336.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L336",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "57675dbc0317eae13c9c531a5317badb5de4547902ace03f85a8c18d217700c7"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is a physical act or an inspection made on the roof, rated missing under the rating rule; the records around them are held by drafts named on each row (L024 amendment point 5 of research FU-ATLAS-WORK-ORDER, L170 amendment of L003 FU-ATLAS-ROUTINE-CHECKLIST, L064, L061, L072, L097, L131, L184, L183, L087, L003, L001, L083, L111, L214, L031 and research FU-ATLAS-MAINTENANCE-PLAN).",
+          "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block per follow-up file of batch L336."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L336 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', as pinned in CL-LEAN-20261218-A354-r1.json; the payload and its follow-up file state origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L336, batch 'L336r2'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L336. Reviewer reviewer-sonnet-L336 (claude-sonnet-5-5); recorder recorder-L336-L351 (this session). No session is two of these.",
+    "Counts (from the file, by script): 47-3016.00: 18 rows: 0 covered, 0 partial (none), 18 missing (14926, 14934, 14929, 14930, 14936, 14928, 14927, 14932, 14938, 14933, 14940, 14943, 14931, 14939, 14941, 14942, 14937, 14935).",
+    "Follow-ups: 0 new rows, 0 amendments: every gap is a physical act or an inspection made on the roof, rated missing under the rating rule; the records around them are held by drafts named on each row (L024 amendment point 5 of research FU-ATLAS-WORK-ORDER, L170 amendment of L003 FU-ATLAS-ROUTINE-CHECKLIST, L064, L061, L072, L097, L131, L184, L183, L087, L003, L001, L083, L111, L214, L031 and research FU-ATLAS-MAINTENANCE-PLAN).",
+    "Reviewer backlog (left in the review files; nothing edited): Note in the r1 HOLD review, no change: sibling labels use the correction-ledger batch label (L095c3, L027c1, L062c2 and so on) where the payload's own batch field is L095r2, L027, L062r2; occupation, row, status and ledger in every label match the certified payloads. | Note in the r1 HOLD review, no change: 'one of six reasons' for stock adjustment is the in-app list (inventory-command-center.tsx:1966-1971); the server only requires a reasonCode; true as a UI claim.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, the follow-up file(s), every review). All were copied byte-exact to /home/claude/up/L336 and uploaded to Drive Claude/ (follow-up file as LEAN-L336-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L336/receipts/. The r1 payload and the r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 602 before, 603 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 602,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A389-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 603
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

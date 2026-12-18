@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L336",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3016.00-L336.json",
+  "sha256": "1b788e926594d7d9492ae138da992c6bc3a65baf98f7d1500ced7b480822e610"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "57675dbc0317eae13c9c531a5317badb5de4547902ace03f85a8c18d217700c7"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both files matched the brief. lean_check (pinned O*NET) printed LEAN_OK on the dossier and lane_check printed LANE_OK; lean_check on followups.json prints LEAN_PROBLEMS only because it is not a dossier. O*NET by independent script: all 18 task statements, types (17 Core, 1 Supplemental), IM values, CSV row numbers, the 'above N' ranks, the 12 software rows and their element counts (3/4/4/1), Hot/In Demand all N, occupation_data.csv:749, titles 6053-6055, relevance.csv:749 (30.8, tier C), all matched. Product: every path:line cite (73 cite groups) read with git show 114b7eeaf0:<path>; module-vocabulary, Staff preset (team/page.tsx:113-126, 615), approval filing levels (nine types, operations write to decide), expenses/bills/quote/invoice/convert routes, booking status/notes/create routes, booking form staff requirement (:245), complete button, completion invoice and review/Do-Not-Contact paths, plans.ts staff and warehouse limits (Free 1/1, Flow 5/3), stock adjustment reasons and note rule, equipment register fields, compliance workbench tabs, industry template keywords and substring match, v1-modules.ts hidden entries (projects, procurement, key_inbox) and that approvals, inventory, quotes, bookings and compliance are not hidden, flow-bridge patterns and emitters for booking. and quote., calendar_event. vs /^calendar\\./, MD-HR-LEAVE-SERVER at PROGRAMME-PLAN-001.json:17333-17334, OQ-ALB-01 at WORK-LEDGER.json:9269 were all true. Term searches reproduced exactly by my own script over 3,316 .ts/.tsx/.prisma files (roof\\w* 3/3, roofing|roofers? 2, shingles 0, scaffold 0, gutters|downspouts 0, watertight|waterproof 0, tar|asphalt|bitumen 0, hoists|pulleys 0, flashings 0, ladders? 6/5, leaks? 57/47, felt 6). Ratings: all 18 rows missing, recount 0 covered, 0 partial, 18 missing matches; each is a physical act or inspection under the rating rule, consistent with the certified roofers L259 and helpers L161c2, L141c2, L255r2, L171c2 precedents; the only partials in 47-3 and 47-2181 corpora are requisition, keep-supplies and record-keeping tasks this occupation lacks. I rebuilt the certified corpus (590 current payloads, 10,061 productGaps rows) independently and reproduced every siblingCheck count (hits/same/differ) for all 18 rows, and all 41 same-status precedent citations (occupation, status, ledger, text opening). No absolute claim contradicted by code (39 'no/only/none/never' sentences scanned and the product ones checked); no law, board or licence named; ttNote and licensing UNVERIFIED; no clinical datum; document generator unused by any role; ownedEvents booking. and quote. have real emitters. Follow-ups: rows is empty and amendsDrafts is empty, so nothing to duplicate; every referenced draft and amendment exists in the file named (L024 pt 5, L064 r2 pt 4, L061 r3 pt 1, L072, L097 r2, L131 r2, L170 r2, L184, L183, L087, L003, L001, L083 r2, L111, L214, L031 r2, research FU-ATLAS-WORK-ORDER and FU-ATLAS-MAINTENANCE-PLAN) and holds what is said of it; WORK-LEDGER counts (106/361/171) and zero search hits reproduce, and follow-up-file hits reproduce (scaffold 3, roof 7, others 0).",
+ "findings": [
+  {
+   "severity": "important",
+   "text": "notes.batchStatus says CL-LEAN-20261218-A377-r1.json 'certifies 47-3016.00 (Reinforcing Iron and Rebar Workers, LEAN-47-3016.00-L328.json)'. That is wrong: A377 certifies 47-2171.00 with payload LEAN-47-2171.00-L328.json (ledger leanCertified[0], and derivedFrom in the same dossier says 47-2171.00). 47-3016.00 is this occupation, is in neither leanCertifiedIds nor depthCertifiedIds, and the same string says so a few words later, so the note contradicts itself and names a certified payload that does not exist.",
+   "fix": "In notes.batchStatus change the parenthesis to '(47-2171.00, Reinforcing Iron and Rebar Workers, LEAN-47-2171.00-L328.json)'; no other field changes. Rerun lean_check and lane_check; I re-check the delta."
+  },
+  {
+   "severity": "note",
+   "text": "Sibling labels use the correction-ledger batch label (L095c3, L027c1, L062c2 and so on) where the payload's own batch field is L095r2, L027, L062r2; occupation, row, status and ledger in every label match the certified payloads. Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Stock-adjustment 'one of six reasons' is the in-app list (inventory-command-center.tsx:1966-1971); the server only requires a reasonCode. Wording is true as the UI claim.",
+   "fix": "none"
+  }
+ ]
+}
