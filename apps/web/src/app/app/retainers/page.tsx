@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Plus, Trash2, Calendar, DollarSign, Clock, RefreshCw } from "lucide-react";
 import { listRetainers, getRetainerSummary, createRetainer, deleteRetainer } from "@/lib/retainers";
 import { useControlTowerData } from "../control-tower/components/use-control-tower-data";
+import { useConfirmDialog } from "@/components/ui/use-confirm-dialog";
 
 interface Retainer {
   id: string;
@@ -19,6 +20,7 @@ interface Retainer {
 }
 
 export default function RetainersPage() {
+  const { confirm: confirmAction, confirmDialog } = useConfirmDialog();
   const { businessId } = useControlTowerData();
   const [retainers, setRetainers] = useState<Retainer[]>([]);
   const [summary, setSummary] = useState({ total: 0, active: 0, totalRevenue: 0 });
@@ -70,7 +72,14 @@ export default function RetainersPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!businessId || !confirm("Delete this retainer agreement?")) return;
+    if (!businessId) return;
+    const ok = await confirmAction({
+      title: "Delete retainer agreement?",
+      message: "This retainer agreement will be permanently removed.",
+      confirmLabel: "Delete",
+      variant: "danger",
+    });
+    if (!ok) return;
     await deleteRetainer(businessId, id);
     loadData();
   }
@@ -135,7 +144,12 @@ export default function RetainersPage() {
                     {r.includedHours && <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{r.includedHours}h included</span>}
                   </div>
                 </div>
-                <button onClick={() => handleDelete(r.id)} className="p-1.5 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-400/10 transition-colors">
+                <button
+                  type="button"
+                  onClick={() => handleDelete(r.id)}
+                  aria-label={`Delete retainer ${r.name}`}
+                  className="p-2 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-400/10 transition-colors"
+                >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -143,6 +157,7 @@ export default function RetainersPage() {
           </div>
         )}
       </div>
+      {confirmDialog}
     </div>
   );
 }

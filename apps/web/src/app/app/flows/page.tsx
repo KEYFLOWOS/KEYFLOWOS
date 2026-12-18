@@ -27,6 +27,7 @@ import {
 import { SectionCard } from "@/components/ui/section-card";
 import { Button } from "@/components/ui/button";
 import { ListPageSkeleton } from "@/components/ui/skeleton";
+import { useConfirmDialog } from "@/components/ui/use-confirm-dialog";
 
 function statusBadge(status: string) {
   switch (status) {
@@ -58,6 +59,7 @@ function statusBadge(status: string) {
 }
 
 export default function FlowsPage() {
+  const { confirm: confirmAction, confirmDialog } = useConfirmDialog();
   const router = useRouter();
   const businessId = getStoredBusinessId() ?? "";
   const [flows, setFlows] = useState<AutomationFlow[]>([]);
@@ -111,7 +113,13 @@ export default function FlowsPage() {
 
   const handleDelete = async (id: string) => {
     if (!businessId) return;
-    if (!confirm("Delete this flow?")) return;
+    const ok = await confirmAction({
+      title: "Delete flow?",
+      message: "This automation flow will be deleted.",
+      confirmLabel: "Delete",
+      variant: "danger",
+    });
+    if (!ok) return;
     await deleteFlow(businessId, id);
     await load();
   };
@@ -304,9 +312,11 @@ export default function FlowsPage() {
                     </button>
                   )}
                   <button
+                    type="button"
                     onClick={() => handleDelete(flow.id)}
-                    className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-red-400 transition-colors"
+                    className="p-2 rounded-md hover:bg-muted text-muted-foreground hover:text-red-400 transition-colors"
                     title="Delete"
+                    aria-label={`Delete flow ${flow.name}`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -316,6 +326,7 @@ export default function FlowsPage() {
           </div>
         )}
       </SectionCard>
+      {confirmDialog}
     </UnifiedPageShell>
   );
 }

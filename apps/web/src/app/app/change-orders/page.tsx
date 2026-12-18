@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Plus, Trash2, FileText, CheckCircle, Clock, AlertCircle } from "lucide-react";
 import { listChangeOrders, createChangeOrder, updateChangeOrder, deleteChangeOrder } from "@/lib/change-orders";
 import { useControlTowerData } from "../control-tower/components/use-control-tower-data";
+import { useConfirmDialog } from "@/components/ui/use-confirm-dialog";
 
 interface ChangeOrderItem {
   id: string;
@@ -19,6 +20,7 @@ interface ChangeOrderItem {
 }
 
 export default function ChangeOrdersPage() {
+  const { confirm: confirmAction, confirmDialog } = useConfirmDialog();
   const { businessId } = useControlTowerData();
   const [items, setItems] = useState<ChangeOrderItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -61,7 +63,14 @@ export default function ChangeOrdersPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!businessId || !confirm("Delete this change order?")) return;
+    if (!businessId) return;
+    const ok = await confirmAction({
+      title: "Delete change order?",
+      message: "This change order will be permanently removed.",
+      confirmLabel: "Delete",
+      variant: "danger",
+    });
+    if (!ok) return;
     await deleteChangeOrder(businessId, id);
     loadData();
   }
@@ -134,7 +143,12 @@ export default function ChangeOrdersPage() {
                       Approve
                     </button>
                   )}
-                  <button onClick={() => handleDelete(item.id)} className="p-1.5 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-400/10 transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(item.id)}
+                    aria-label={`Delete change order ${item.title}`}
+                    className="p-2 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-400/10 transition-colors"
+                  >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -143,6 +157,7 @@ export default function ChangeOrdersPage() {
           </div>
         )}
       </div>
+      {confirmDialog}
     </div>
   );
 }
