@@ -1,0 +1,161 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A433-r1",
+  "ledgerSequence": "A433",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L384-L389",
+  "timestampUtc": "2026-12-18T07:54:54Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L384",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "17-1021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-1021.00",
+      "title": "Cartographers and Photogrammetrists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L384",
+      "authorBatch": "L384",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-1021.00-L384.json",
+        "sha256": "b75aa55e062e9dc167ee85908f19bbacb20a91aef11d20a420ef544f02250cea",
+        "bytes": 72824,
+        "driveFileId": "1eRvN8xqSqi4Xe3Pxl5bzPveT1oBgOQuT",
+        "receiptFile": "LEAN-17-1021.00-L384-receipt.json",
+        "receiptSha256": "9d06ab88c3125b4fb601aa9af826b697f307f9c1041d453842bab54f87388c1d",
+        "receiptDriveFileId": "1mgUTP77v7h4gV3rKMNMhysLwkRgnzTfI"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L384",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-1021.00-L384-reviewer-sonnet-L384.json",
+        "sha256": "f1116f8ac8465ed659d047edc4da681518c99e1d5e743b0b27586845da50dcfc",
+        "branchPath": "reviews/LEAN/REVIEW-17-1021.00-L384-reviewer-sonnet-L384.json",
+        "driveFileId": "1JNxSLg6frcixnZBVhw1rC5K09dcMHkDL",
+        "receiptSha256": "f567120fba3d0fae10e65fce400ec716b103592dcdbd111892973dfc8b778283",
+        "receiptDriveFileId": "1ZYdpsWjHEcrFFnPDKafhYmM2ZUe9WXNf",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-1021.00-L384.json), the only revision, whose review is a PASS (no HOLD, no earlier review). Tier C (relevance.csv:151, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier and score 27.5 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 17-1021.00: 14 rows: 0 covered, 2 partial (3523, 3527), 12 missing (3517, 3522, 3524, 3526, 3518, 3516, 3514, 3515, 3520, 3519, 3525, 3521). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L384, batch 'L384', as found (matches the brief's author-L384). Not a supersession: 17-1021.00 was never lean-certified before.",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 2,
+          "missing": 12,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3523",
+              "3527"
+            ],
+            "missing": [
+              "3517",
+              "3522",
+              "3524",
+              "3526",
+              "3518",
+              "3516",
+              "3514",
+              "3515",
+              "3520",
+              "3519",
+              "3525",
+              "3521"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L384, one occupation; as the author names them (derivedFrom): new dossier, batch L384; the contact, note, calendar, booking, Gmail, upload, approval, role and event fragments were taken in the words of the certified L316 surveyors dossier (17-1022.00, CL-LEAN-20261218-A365-r1.json, written on pin 114b7eeaf0), and each cite was read again on this batch's own archive of the pin 7b1fd04dfe, where the contact page's Gmail opener moved from contact-detail-info.tsx:118 to :119; precedent statuses and ledgers were read by script from the current certified payloads named by the latest ledger entry of each id in state/ATLAS-STATE.json ledgersReplayed order, resolved by sha256 under /home/user/work (corpus2.py); the ratings, the term searches, the onboarding replay and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', as read by this recorder from the pin the payload and review name; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "[note] 'photogramm' has 0 draft-index entries (lean-L316/followups.json mentions photogrammetry only in a timing note); local file count 431 against the stated 428 because later batches were written after the index was built. No fix needed.",
+          "[note] Cite drift of one line: module-vocabulary.ts access levels sit at :71, not :72; team page connect-none lines are :110-128. Content correct."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L384",
+        "file": "LEAN-L384-followups.json",
+        "sourceFile": "followups.json (batch folder L384; the file of record, accepted by the PASS review)",
+        "sha256": "71b00e7c09289a87ebc23652ac54b508ae2e645f62822301e567c56613db6bcd",
+        "driveFileId": "1WrwIQd71o5cWvrunxQ04wmipQENRKoWQ",
+        "receiptFile": "LEAN-L384-followups-receipt.json",
+        "receiptSha256": "c0f5e18fa9ba2a15e35bed831d1dcfd44ee8a2130fb0dc8399db2d54dc8c2a8d",
+        "receiptDriveFileId": "1gsGVUiYCBxLkZ_5YYAjMQon__8kT0qqh",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L384",
+        "review": {
+          "files": [
+            "REVIEW-17-1021.00-L384-reviewer-sonnet-L384.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 71b00e7c...) in REVIEW-17-1021.00-L384-reviewer-sonnet-L384.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L384",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "71b00e7c09289a87ebc23652ac54b508ae2e645f62822301e567c56613db6bcd"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (amendment): geospatial, photogrammetry and drone mapping fall into the wrong onboarding templates by substring.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L384: 0 new rows, 1 amendment."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L384 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A432-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', as read by this recorder from the pin the payload and review name; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L384, batch 'L384'; follow-up file as its authorSession field states. Reviewer reviewer-sonnet-L384 (claude-sonnet-5-5); recorder recorder-L384-L389 (this session). No session is two of these.",
+    "Counts (from the file, by script): 17-1021.00: 14 rows: 0 covered, 2 partial (3523, 3527), 12 missing (3517, 3522, 3524, 3526, 3518, 3516, 3514, 3515, 3520, 3519, 3525, 3521).",
+    "Follow-ups: 0 new rows, 1 amendment: FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (amendment, additive to the L031 draft with its L199, L230 and L242 amendments): 'geospatial' reaches the Salon & Beauty template through its keyword 'spa' (score 1.1), and 'photogrammetry' and 'drone mapping' reach Photography & Media through 'photo' and 'drone', replayed by script on the pin (author judgement).",
+    "Reviewer backlog (left in the review file; nothing edited): [note] 'photogramm' has 0 draft-index entries (lean-L316/followups.json mentions photogrammetry only in a timing note); local file count 431 against the stated 428 because later batches were written after the index was built. No fix needed. || [note] Cite drift of one line: module-vocabulary.ts access levels sit at :71, not :72; team page connect-none lines are :110-128. Content correct.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L384 and uploaded to Drive Claude/ (follow-up file as LEAN-L384-followups.json, the payload, the review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L384/receipts/.",
+    "Lean total: 645 before, 646 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 645,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A432-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 646
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

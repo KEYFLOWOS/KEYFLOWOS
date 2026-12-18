@@ -1,0 +1,176 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A435-r1",
+  "ledgerSequence": "A435",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L384-L389",
+  "timestampUtc": "2026-12-18T07:54:54Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L386",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "51-9151.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-9151.00",
+      "title": "Photographic Process Workers and Processing Machine Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L386",
+      "authorBatch": "L386",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-9151.00-L386.json",
+        "sha256": "b565189d7215999b563eb2447d7ba5122ba2b07bfe034f138eae26a5d878f277",
+        "bytes": 147202,
+        "driveFileId": "1cQVvG19Qmhwi2Ti34evqCGMvgO_G7nUs",
+        "receiptFile": "LEAN-51-9151.00-L386-receipt.json",
+        "receiptSha256": "d1c960457d373b87f0f0099901fa20eeb8c4faf78a8ae52a89162ab9a165b15d",
+        "receiptDriveFileId": "1HAf-xd8QXKlOSJyhNhOf6ksYua-SnXUg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L386",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-9151.00-L386-reviewer-sonnet-L386.json",
+        "sha256": "165516e85ee06572b732530031a7a74a9ba8c2e08a2ffff61d01e96425381376",
+        "branchPath": "reviews/LEAN/REVIEW-51-9151.00-L386-reviewer-sonnet-L386.json",
+        "driveFileId": "15LUivfi_6Z93eykXHOCnTLGWW4nJsWqf",
+        "receiptSha256": "9f0a65e03b049ca1277d43481c98e1e4c860f7f743bbf1b8a22e74de0f6119f4",
+        "receiptDriveFileId": "1rfI5sRVwyF_v00Xn1xrxgSt1Rhk8oWpD",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-9151.00-L386.json), the only revision, whose review is a PASS (no HOLD, no earlier review). Tier C (relevance.csv:927, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier and score 27.5 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 51-9151.00: 27 rows: 0 covered, 1 partial (19472), 26 missing (19484, 19465, 19479, 19486, 19483, 19476, 19467, 19473, 19471, 19477, 19466, 19480, 19470, 19469, 19481, 19488, 19474, 19468, 19492, 19499, 19491, 19478, 19500, 19496, 19498, 19482). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L386, batch 'L386', as found (matches the brief's author-L386). Not a supersession: 51-9151.00 was never lean-certified before. It was already a breadth-admitted id, so combined is unchanged (lean is counted separately).",
+        "counts": {
+          "rows": 27,
+          "covered": 0,
+          "partial": 1,
+          "missing": 26,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "19472"
+            ],
+            "missing": [
+              "19484",
+              "19465",
+              "19479",
+              "19486",
+              "19483",
+              "19476",
+              "19467",
+              "19473",
+              "19471",
+              "19477",
+              "19466",
+              "19480",
+              "19470",
+              "19469",
+              "19481",
+              "19488",
+              "19474",
+              "19468",
+              "19492",
+              "19499",
+              "19491",
+              "19478",
+              "19500",
+              "19496",
+              "19498",
+              "19482"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L386, one occupation; as the author names them (derivedFrom): new dossier, batch L386, one occupation; the generator scripts (certmap.py, corpus.py, sib.py, common.py, assemble.py, rowsbase.py, term.py, tpl.py, wl.py, fuidx.py, fuloc.py and the checkers) and the product fragments (frag.py, frag2.py) were copied from the builder of the woodworking machine setters dossier (LEAN-51-7042.00-L381, written on the same pin 7b1fd04dfe and not yet reviewed, read as a builder and not cited as a precedent) into /home/user/work/scratch/L386gen, and this batch made its own git archive of the pin there; the row wording follows the certified L363 molders dossier (LEAN-51-9195.00-L363), the printing press operators dossier (LEAN-51-5112.00-L256) and the office machine operators dossier (LEAN-43-9071.00-L085c4), read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up draft are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', as read by this recorder from the pin the payload and review name; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] uploads.controller.ts:27-28 is cited for the member guard (rows 19484, 19471, 19500, and the follow-up title); at the pin line 27 is blank and the guard is on 28 with the route on 29, so 28-29 or 28-30 would be exact. The claim is true.",
+          "[minor] The follow-up's point (1) counter half and point (4) sit next to L011 FU-ATLAS-RECORD-FILING and point (6) of the L085 amendment of FU-ATLAS-PRODUCTION-ORDER; worth saying in the row that they reuse L011 rather than add a second upload path. Optional wording.",
+          "[minor] Server-side ContactMedia (crm-import.service.ts:706, import/image/ocr route) writes a media URL and OCR text against a contact but no web page calls it, so 'none filed against a contact' is true for v1 pages; the dossier could say 'no v1 page' on rows 19484, 19471, 19500. Optional wording.",
+          "[minor] checkedAgainst labels the follow-up files 'lean-L001 to lean-L389'; folders now run to lean-L395 (counts reproduce). No fix needed."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L386",
+        "file": "LEAN-L386-followups.json",
+        "sourceFile": "followups.json (batch folder L386; the file of record, accepted by the PASS review)",
+        "sha256": "ea54a9c2e8ae54d464334982250721045162d511359e5a36b90c82593f7c0935",
+        "driveFileId": "1efEI58iMoNZz6eaaopnxyeFz4F9RVlrQ",
+        "receiptFile": "LEAN-L386-followups-receipt.json",
+        "receiptSha256": "7015ae5534dd985905c09ac46037f8867b965b0b919b7403285ca399c6a70758",
+        "receiptDriveFileId": "1C8QGTkJwYzhGME7nme8NiS-ufLsiBM25",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L386",
+        "review": {
+          "files": [
+            "REVIEW-51-9151.00-L386-reviewer-sonnet-L386.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 ea54a9c2...) in REVIEW-51-9151.00-L386-reviewer-sonnet-L386.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L386",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "ea54a9c2e8ae54d464334982250721045162d511359e5a36b90c82593f7c0935"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "1 new row, 0 amendments: FU-ATLAS-CUSTOMER-PRINT-FILES (new row, lane both, size M, P3, status todo): a customer's image files received with a print order, per-file print choices feeding the invoice, files handed back, keep-until date with recorded deletion.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L386: 1 new row, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L386 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A432-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', as read by this recorder from the pin the payload and review name; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L386, batch 'L386'; follow-up file as its authorSession field states. Reviewer reviewer-sonnet-L386 (claude-sonnet-5-5); recorder recorder-L384-L389 (this session). No session is two of these.",
+    "Counts (from the file, by script): 51-9151.00: 27 rows: 0 covered, 1 partial (19472), 26 missing (19484, 19465, 19479, 19486, 19483, 19476, 19467, 19473, 19471, 19477, 19466, 19480, 19470, 19469, 19481, 19488, 19474, 19468, 19492, 19499, 19491, 19478, 19500, 19496, 19498, 19482).",
+    "Follow-ups: 1 new row, 0 amendments: FU-ATLAS-CUSTOMER-PRINT-FILES (new row, lane both, size M, P3, status todo): a customer's image files received with a print order, kept against the order and the customer's contact, with size, finish and number of prints per file feeding the invoice lines, files of a scan or restoration order handed back, and a keep-until date with recorded deletion; storage follows L011 FU-ATLAS-RECORD-FILING rather than a second upload path; retention law UNVERIFIED (counsel), owner has not ruled.",
+    "Reviewer backlog (left in the review file; nothing edited): [minor] uploads.controller.ts:27-28 is cited for the member guard (rows 19484, 19471, 19500, and the follow-up title); at the pin line 27 is blank and the guard is on 28 with the route on 29, so 28-29 or 28-30 would be exact. The claim is true. || [minor] The follow-up's point (1) counter half and point (4) sit next to L011 FU-ATLAS-RECORD-FILING and point (6) of the L085 amendment of FU-ATLAS-PRODUCTION-ORDER; worth saying in the row that they reuse L011 rather than add a second upload path. Optional wording. || [minor] Server-side ContactMedia (crm-import.service.ts:706, import/image/ocr route) writes a media URL and OCR text against a contact but no web page calls it, so 'none filed against a contact' is true for v1 pages; the dossier could say 'no v1 page' on rows 19484, 19471, 19500. Optional wording. || [minor] checkedAgainst labels the follow-up files 'lean-L001 to lean-L389'; folders now run to lean-L395 (counts reproduce). No fix needed.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L386 and uploaded to Drive Claude/ (follow-up file as LEAN-L386-followups.json, the payload, the review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L386/receipts/.",
+    "Lean total: 647 before, 648 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 647,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A434-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 648
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

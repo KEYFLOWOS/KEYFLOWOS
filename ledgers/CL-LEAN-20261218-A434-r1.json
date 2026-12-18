@@ -1,0 +1,172 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A434-r1",
+  "ledgerSequence": "A434",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L384-L389",
+  "timestampUtc": "2026-12-18T07:54:54Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L385",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "17-2051.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-2051.01",
+      "title": "Transportation Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L385",
+      "authorBatch": "L385",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2051.01-L385.json",
+        "sha256": "3abd005cb54cd3ad6df9e0e3b408c516ee41acfc65268a1dc4092a1abe362b24",
+        "bytes": 95730,
+        "driveFileId": "1HiGV6ScvG91qLStgEmdMkdnywlDafeQh",
+        "receiptFile": "LEAN-17-2051.01-L385-receipt.json",
+        "receiptSha256": "59aee9ff6d483d72de7510907c5d52b0dacc36757690c4a4360112e1c230fb3c",
+        "receiptDriveFileId": "1wlVlL9-roMYlKFjudQDrvmyNdydSX4lF"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L385",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2051.01-L385-reviewer-sonnet-L385.json",
+        "sha256": "54663b771160f29a5847e46063037c2532ada9764a7d1ac11bf926b05000e305",
+        "branchPath": "reviews/LEAN/REVIEW-17-2051.01-L385-reviewer-sonnet-L385.json",
+        "driveFileId": "15-3Zl3_NxMsIx-K41iJLsEVQEEL_avOj",
+        "receiptSha256": "53a6bdc830b4ce49221a881d242f2a8cd56688b987bf05c2a69dc6b558b720f7",
+        "receiptDriveFileId": "1XwpXRTbS0sNKmNT3ukKjkQAHKtrssLTH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-2051.01-L385.json), the only revision, whose review is a PASS (no HOLD, no earlier review). Tier C (relevance.csv:159, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier and score 27.5 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 17-2051.01: 26 rows: 0 covered, 3 partial (16305, 16309, 16312), 23 missing (16323, 16320, 16311, 16319, 16303, 16310, 16314, 16318, 19612, 16307, 16316, 16304, 16306, 16321, 16322, 16313, 19616, 19615, 16317, 19613, 16315, 16308, 19614). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L385, batch 'L385', as found (matches the brief's author-L385). Not a supersession: 17-2051.01 was never lean-certified before.",
+        "counts": {
+          "rows": 26,
+          "covered": 0,
+          "partial": 3,
+          "missing": 23,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16305",
+              "16309",
+              "16312"
+            ],
+            "missing": [
+              "16323",
+              "16320",
+              "16311",
+              "16319",
+              "16303",
+              "16310",
+              "16314",
+              "16318",
+              "19612",
+              "16307",
+              "16316",
+              "16304",
+              "16306",
+              "16321",
+              "16322",
+              "16313",
+              "19616",
+              "19615",
+              "16317",
+              "19613",
+              "16315",
+              "16308",
+              "19614"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L385, one occupation; as the author names them (derivedFrom): new dossier, batch L385, one occupation. The contact, note, booking, calendar, Gmail, upload, quote, document generator, approval, role and event fragments were taken in the words of the certified L334r2 civil engineers dossier (17-2051.00, CL-LEAN-20261218-A388-r1.json), written on 114b7eeaf0; every product cite it shares with this dossier was compared line by line between an archive of 114b7eeaf0 and this batch's archive of the pin by script (cmpcites.py in /home/user/work/scratch/L385gen): each cited line range reads the same on both, except apps/web/src/components/contacts/contact-detail-info.tsx:118, which moved, so the Gmail opener is cited here at the pin's own lines (contact-detail-info.tsx:314; quotes-panel.tsx:905). The engineering consultancy frame follows L334r2 and the traffic rows follow the certified L175c2 traffic technicians dossier (53-6041.00, CL-LEAN-20261217-A307-r1.json). Precedent statuses, labels and ledgers were read by script from the current certified payloads (certmap.py, sib.py and sibl.py over /home/user/work/current4 and, for ids certified after that map, the local payload whose sha256 matches the latest ledger entry in state/ATLAS-STATE.json ledgersReplayed order); the ratings, the term searches and the onboarding replay are this batch's.",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', as read by this recorder from the pin the payload and review name; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "[note] No hold. The 26 'above N' ranks of coreDutiesSelectionNote were recomputed and match; follow-up search counts depend on the file set at about 07:30 UTC on 2026-12-18 and reproduced."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L385",
+        "file": "LEAN-L385-followups.json",
+        "sourceFile": "followups.json (batch folder L385; the file of record, accepted by the PASS review)",
+        "sha256": "f764affb06a1610db6acef819ce26c5b39006951a57a2d77b9f53c3caac58b6a",
+        "driveFileId": "1QZNQU8R_U5rFWtQAh35xItdgcn0J8PgM",
+        "receiptFile": "LEAN-L385-followups-receipt.json",
+        "receiptSha256": "8cddc9cc1b9127005cecdaa4c011e5346f48a0c77025a5db1121a1f60949bc35",
+        "receiptDriveFileId": "1bguJQWdx5mPbAZwkMe0w4DDGQzG-HosV",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L385",
+        "review": {
+          "files": [
+            "REVIEW-17-2051.01-L385-reviewer-sonnet-L385.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 f764affb...) in REVIEW-17-2051.01-L385-reviewer-sonnet-L385.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L385",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "f764affb06a1610db6acef819ce26c5b39006951a57a2d77b9f53c3caac58b6a"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: each gap is a design, planning, review, conferring, presenting, drawing, investigation, internal estimating, evaluation, inspection, analysis, modelling, supervision, direction, testing or software act with no record of its own, or is held by a draft named on its row (L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L165, L166, L170 and L175 amendments).",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L385: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L385 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A432-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', as read by this recorder from the pin the payload and review name; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L385, batch 'L385'; follow-up file as its authorSession field states. Reviewer reviewer-sonnet-L385 (claude-sonnet-5-5); recorder recorder-L384-L389 (this session). No session is two of these.",
+    "Counts (from the file, by script): 17-2051.01: 26 rows: 0 covered, 3 partial (16305, 16309, 16312), 23 missing (16323, 16320, 16311, 16319, 16303, 16310, 16314, 16318, 19612, 16307, 16316, 16304, 16306, 16321, 16322, 16313, 19616, 19615, 16317, 19613, 16315, 16308, 19614).",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review file; nothing edited): [note] No hold. The 26 'above N' ranks of coreDutiesSelectionNote were recomputed and match; follow-up search counts depend on the file set at about 07:30 UTC on 2026-12-18 and reproduced.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L385 and uploaded to Drive Claude/ (follow-up file as LEAN-L385-followups.json, the payload, the review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L385/receipts/.",
+    "Lean total: 646 before, 647 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 646,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A433-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 647
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

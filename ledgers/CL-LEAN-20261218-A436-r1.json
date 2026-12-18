@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A436-r1",
+  "ledgerSequence": "A436",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L384-L389",
+  "timestampUtc": "2026-12-18T07:54:54Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L389",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-2031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-2031.00",
+      "title": "Secondary School Teachers, Except Special and Career/Technical Education",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L389",
+      "authorBatch": "L389",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-2031.00-L389.json",
+        "sha256": "bfb3c6ec7f204d2dd7010e9b144ff0ad922282ae6b43f6bcbe9ac4566e23a4c3",
+        "bytes": 115423,
+        "driveFileId": "17T7t13z2LqORkadosuozRDijyQ13wNI-",
+        "receiptFile": "LEAN-25-2031.00-L389-receipt.json",
+        "receiptSha256": "7de305b6f4df9bdccd01dc15052c04541a901456ad3ace5344d23f7a950bd8d7",
+        "receiptDriveFileId": "1nWA6wc938WzutK_mU_AAQ51ANuxQEsRE"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L389",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-2031.00-L389-reviewer-sonnet-L389.json",
+        "sha256": "aa584d9d3b657506496e7928364983703bcc00b8a85307929ca8bf20e8315adb",
+        "branchPath": "reviews/LEAN/REVIEW-25-2031.00-L389-reviewer-sonnet-L389.json",
+        "driveFileId": "1GhBHiCtI5xUmpv18bcRIGBH9_TF7qvV2",
+        "receiptSha256": "15ac96a2816ce49f4cc6c1660f888fd4d913bd6eace171ca81ed266e9513ff59",
+        "receiptDriveFileId": "1oD08eE48cBHAaRJ7Xs11o4mCbLm-r0aI",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-2031.00-L389.json), the only revision, whose review is a PASS (no HOLD, no earlier review). Tier C (relevance.csv:342, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier and score 27.4 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-2031.00: 32 rows: 0 covered, 6 partial (6642, 6657, 6645, 6663, 6653, 6664), 26 missing (6650, 6640, 6639, 6643, 6644, 6641, 6647, 6649, 6651, 6654, 6646, 6648, 6656, 6661, 6659, 6670, 6658, 6655, 6652, 6662, 6660, 6665, 6668, 6667, 6666, 6669). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L389, batch 'L389', as found (matches the brief's author-L389). Not a supersession: 25-2031.00 was never lean-certified before.",
+        "counts": {
+          "rows": 32,
+          "covered": 0,
+          "partial": 6,
+          "missing": 26,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6642",
+              "6657",
+              "6645",
+              "6663",
+              "6653",
+              "6664"
+            ],
+            "missing": [
+              "6650",
+              "6640",
+              "6639",
+              "6643",
+              "6644",
+              "6641",
+              "6647",
+              "6649",
+              "6651",
+              "6654",
+              "6646",
+              "6648",
+              "6656",
+              "6661",
+              "6659",
+              "6670",
+              "6658",
+              "6655",
+              "6652",
+              "6662",
+              "6660",
+              "6665",
+              "6668",
+              "6667",
+              "6666",
+              "6669"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L389, one occupation; as the author names them (derivedFrom): Batch L389, one occupation. Product fragments (contacts, notes, custom fields, calendar events, bookings, Gmail, generated documents, stock, approvals and expenses) were adapted from the certified L288, L286r2 and L312 rows and re-read line by line on the pinned archive of 7b1fd04dfe (show.py in the batch's scratch folder /home/user/work/scratch/L389gen), where a line that had moved was corrected; precedent statuses and task texts were read by script from the latest certified payload of every lean id (certall.py: the payload named by each id's latest ledger entry in state/ATLAS-STATE.json ledgersReplayed order, located under /home/user/work by sha256; corp.py, sib2.py); the ratings, the term searches and the sibling reasons are this batch's.",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', as read by this recorder from the pin the payload and review name; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] Row 6663 and the journey say 'the head' sends parents the written report by Gmail at revenue write, but roleAccess lists no revenue module for the Head of department (operations write and settings read only); suggested wording 'the office or owner'.",
+          "[minor] The corpus of minor group 25-2 now rates the same task wording partial (L286r2, L389: operations write granted per member) and missing (L288, L312: not granted); each is honest, a consistency pass by the owner may prefer one grant frame. Row 6653 also sits against the certified L237c2 row 17028 (missing), as L286r2 flagged."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L389",
+        "file": "LEAN-L389-followups.json",
+        "sourceFile": "followups.json (batch folder L389; the file of record, accepted by the PASS review)",
+        "sha256": "da13e441724ee1d9a5e88fa9703eba628e8d8e49817f6d89c6fe8291fbe80375",
+        "driveFileId": "1v5xjaxkIVuLSZVJ82h65CU-WyTu-osat",
+        "receiptFile": "LEAN-L389-followups-receipt.json",
+        "receiptSha256": "2fa338699022924edcbc1d827fdaaf8a2eaf1ac9110ffc5042016928cb9d2262",
+        "receiptDriveFileId": "16jwNX0ZvaWQTvuKTcPS0cD3FVLpeO3b3",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L389",
+        "review": {
+          "files": [
+            "REVIEW-25-2031.00-L389-reviewer-sonnet-L389.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 da13e441...) in REVIEW-25-2031.00-L389-reviewer-sonnet-L389.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L389",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "da13e441724ee1d9a5e88fa9703eba628e8d8e49817f6d89c6fe8291fbe80375"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is held by the drafts named in the follow-up file's checkedAgainst (L220 and L239 amendments of FU-ATLAS-STUDENT-RECORD, among them) or is an act with no record of its own (rating rule; author judgement).",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L389: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L389 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A432-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', as read by this recorder from the pin the payload and review name; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L389, batch 'L389'; follow-up file as its authorSession field states. Reviewer reviewer-sonnet-L389 (claude-sonnet-5-5); recorder recorder-L384-L389 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-2031.00: 32 rows: 0 covered, 6 partial (6642, 6657, 6645, 6663, 6653, 6664), 26 missing (6650, 6640, 6639, 6643, 6644, 6641, 6647, 6649, 6651, 6654, 6646, 6648, 6656, 6661, 6659, 6670, 6658, 6655, 6652, 6662, 6660, 6665, 6668, 6667, 6666, 6669).",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review file; nothing edited): [minor] Row 6663 and the journey say 'the head' sends parents the written report by Gmail at revenue write, but roleAccess lists no revenue module for the Head of department (operations write and settings read only); suggested wording 'the office or owner'. || [minor] The corpus of minor group 25-2 now rates the same task wording partial (L286r2, L389: operations write granted per member) and missing (L288, L312: not granted); each is honest, a consistency pass by the owner may prefer one grant frame. Row 6653 also sits against the certified L237c2 row 17028 (missing), as L286r2 flagged.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L389 and uploaded to Drive Claude/ (follow-up file as LEAN-L389-followups.json, the payload, the review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L389/receipts/.",
+    "Lean total: 648 before, 649 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 648,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A435-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 649
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

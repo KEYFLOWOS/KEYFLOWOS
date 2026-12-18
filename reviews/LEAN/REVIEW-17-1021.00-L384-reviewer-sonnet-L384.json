@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L384",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-1021.00-L384.json",
+  "sha256": "b75aa55e062e9dc167ee85908f19bbacb20a91aef11d20a420ef544f02250cea"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "71b00e7c09289a87ebc23652ac54b508ae2e645f62822301e567c56613db6bcd"
+ },
+ "result": "PASS",
+ "checked": "Cartographers and Photogrammetrists 17-1021.00 only. Hashes verified. lean_check LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json prints dossier problems, as expected for a draft file). All 14 task texts, types and IM importances re-read from the pinned task_statements/task_ratings; 70 software rows with 24 Hot and 2 In Demand recounted. productGaps recounted 0 covered, 2 partial (3523, 3527), 12 missing. Term searches (apps and packages, .ts/.tsx, test dirs and spec/test files skipped) reproduced exactly: 0,0,0,0,0 and 6 LiDAR lines at native-adapter.ts 6,28,151,152,156 and phone-bridge.ts:38; 446 schema models with the carto/layer/parcel/survey/gis/spatial/aerial/imag zero count, 5 'map' and 2 'geo' models; measureWithLidar only in its definition and its test. Onboarding replay re-implemented: all stated template results reproduce including geospatial reaching Salon (spa). About 45 path:line cites read on 7b1fd04dfe (calendar, event drawer, contact notes 10,000 cap, quotes, Gmail DTO with no attachment, bookings, booking form staff requirement at :245, Staff preset levels, approval filing/decision levels, uploads allow-list, document generator at operations write, Do Not Contact refusal, 42-day rebook, quote.* emitters and bridge, calendar_event.* not matched by /^calendar\\./, custom-field nine types, contacts export with 0 'custom' lines, Autonomy and Authority Grant fields, T&T checklist). 'No v1 upload is filed against a contact' holds: ContactMedia is written only from import/capture, and Capture is a hidden module. Every precedent mention (35 rows) re-read in the current certified payloads and the L294/L316/L320/L334/L347 payloads: batch label and status match. Partials 3523 and 3527 tested against the rating rule and the L294/L244c1/L110c3/L186c1 precedents; no unruled owner question, no clinical datum, no hidden module counted. ownedEvents quote. has real emitters; booking. correctly not listed. No named law, licence or body (ttNote and licensing UNVERIFIED). Absolute-word sentences scanned by script (about 80 distinct, 20+ checked against code). WORK-LEDGER (106/361/171) and draft-file searches reproduced; amendment base FU-ATLAS-INDUSTRY-MATCH-SUBSTRING exists in lean-L031/followups-r2.json with the L199, L230 and L242 amendments, and no draft names geospatial, so it is not a duplicate.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The draft-file search says 'photogramm' has 0 index entries; lean-L316/followups.json mentions photogrammetry in a timing note, but in no row or amendsDrafts entry, so the claim about index entries holds. Local file count is now 431 against the stated 428 because later batches were written after the index was built, which the file says.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Cite drift of one line only: module-vocabulary.ts access levels sit at :71, not :72; the team page connect-none lines are :110-128. Content is correct.",
+   "fix": "None needed."
+  }
+ ]
+}
