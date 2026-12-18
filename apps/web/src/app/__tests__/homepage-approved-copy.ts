@@ -88,12 +88,13 @@ export const APPROVED_LOADING_TEXT: readonly string[] = ["Loading KeyflowOS..."]
 /**
  * R7: every file directly in src/app (the `/` route's own folder). A new wrapper (template.tsx), a route group, or a
  * social or icon image with alt text (opengraph-image.*, twitter-image.*, icon.*, apple-icon.*, *.alt.txt) fails until
- * it is rendered or read here and its copy approved. favicon.ico has no alt text; global-error.ts and not-found.tsx are
- * not shown on `/`; robots.ts, sitemap.ts and manifest.ts are machine files (the manifest's strings are listed above).
+ * it is rendered or read here and its copy approved. favicon.ico has no alt text; error.tsx, global-error.ts,
+ * global-error.tsx and not-found.tsx are not shown on `/`; robots.ts, sitemap.ts and manifest.ts are machine files
+ * (the manifest's strings are listed above).
  */
 export const APPROVED_APP_ROOT_FILES: readonly string[] = [
-  "favicon.ico", "global-error.ts", "globals.css", "hero-words.ts", "layout.tsx", "loading.tsx", "manifest.ts",
-  "not-found.tsx", "page.tsx", "robots.ts", "sitemap.ts",
+  "error.tsx", "favicon.ico", "global-error.ts", "global-error.tsx", "globals.css", "hero-words.ts", "layout.tsx",
+  "loading.tsx", "manifest.ts", "not-found.tsx", "page.tsx", "robots.ts", "sitemap.ts",
 ];
 
 /** The hero's typed words (hero-words.ts), each typed from empty, in order. */

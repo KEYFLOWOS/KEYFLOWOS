@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, NotFoundException, ConflictException, BadRequestException } from '@nestjs/common';
 import type { BankRule as BankRuleModel } from '@prisma/client';
 import { Prisma } from '@prisma/client';
@@ -389,7 +391,7 @@ export class BankRuleService {
       case 'regex':
         try {
           return new RegExp(pattern, 'i').test(text);
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[bank-rule.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           return false;
         }
       default:

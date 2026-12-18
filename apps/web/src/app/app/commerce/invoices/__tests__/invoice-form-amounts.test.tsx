@@ -21,6 +21,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { settle } from "@/test/settle";
 
 vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }) }));
 const nav = vi.hoisted(() => ({ push: vi.fn() }));
@@ -161,6 +162,7 @@ describe("SWP-INV-MATH: the preview total is the total the server saves", () => 
   it("IFA-04 RED-BEFORE: the quote and composer builder totals 3 x 1.115 as TTD 3.35", async () => {
     installServer();
     render(builder([{ description: "Ribbon", quantity: "3", unitPrice: "1.115" }], "", ""));
+    await settle();
     expect(builderTotal()).toContain("TTD 3.35");
     // The line row's own "Subtotal:" (form-line-items-section) reads the same amount.
     const row = screen.getAllByText(/^Subtotal:/).map((el) => (el.textContent ?? "").replace(/\s+/g, " "));
@@ -170,6 +172,7 @@ describe("SWP-INV-MATH: the preview total is the total the server saves", () => 
   it("IFA-05 control: the builder's total for journey D's quote is TTD 1,066.00", async () => {
     installServer();
     render(builder([{ description: "Wedding cake, 3 tier", quantity: "1", unitPrice: "800" }, { description: "Cupcakes", quantity: "24", unitPrice: "10" }], "12.5", "10"));
+    await settle();
     expect(builderTotal()).toContain("TTD 1,066.00");
   });
 

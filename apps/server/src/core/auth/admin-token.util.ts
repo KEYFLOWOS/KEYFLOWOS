@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../observability/non-fatal-error';
 import { createHmac, timingSafeEqual, randomUUID } from 'crypto';
 import type { Redis } from 'ioredis';
 
@@ -32,7 +33,7 @@ export async function verifyAdminToken(
     if (!timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))) {
       return null;
     }
-  } catch {
+  } catch (__nfErr) { logNonFatalError('admin-token.util', __nfErr);
     return null;
   }
 
@@ -57,7 +58,7 @@ export async function verifyAdminToken(
     }
 
     return { id: payload.sub, email: payload.email, role: payload.role };
-  } catch {
+  } catch (__nfErr) { logNonFatalError('admin-token.util', __nfErr);
     return null;
   }
 }

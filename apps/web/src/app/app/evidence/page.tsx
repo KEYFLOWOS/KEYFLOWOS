@@ -108,7 +108,7 @@ function EvidencePage() {
       toast.success("Evidence verified");
       setShowVerify(null);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Verification failed");
     } finally {
       setVerifyingId(null);

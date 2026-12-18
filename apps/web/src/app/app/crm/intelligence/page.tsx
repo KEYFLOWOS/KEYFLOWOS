@@ -144,7 +144,7 @@ export default function ContactIntelligencePage() {
           setTopOpportunities(topRes.data?.contacts ?? []);
           setNeglected(neglectedRes.data?.contacts ?? []);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // silent
       } finally {
         if (!cancelled) setLoading(false);

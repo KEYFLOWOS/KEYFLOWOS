@@ -30,7 +30,7 @@ export function ProgressivePrompts({ businessId = null, moduleFilter }: { busine
     const stored = localStorage.getItem(`dismissed-prompts-${businessId}`);
     try {
       setDismissed(stored ? new Set(JSON.parse(stored)) : new Set());
-    } catch {
+    } catch (__nfErr) { console.warn(`[progressive-prompts] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setDismissed(new Set());
     }
 

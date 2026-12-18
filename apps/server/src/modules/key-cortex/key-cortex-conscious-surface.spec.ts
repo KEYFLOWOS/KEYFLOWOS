@@ -186,7 +186,7 @@ describe('phase emission', () => {
     const start = consciousness.indexOf('const emit = (');
     const emitFn = consciousness.slice(start, consciousness.indexOf('\n    };', start));
     expect(emitFn).toMatch(/try \{/);
-    expect(emitFn).toMatch(/\} catch \{/);
+    expect(emitFn).toMatch(/\} catch(?:\s*\([^)]*\))?\s*\{/);
     expect(emitFn).toMatch(/onPhase\(\{/);
   });
 

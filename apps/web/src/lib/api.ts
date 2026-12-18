@@ -341,7 +341,7 @@ export async function apiGet<T>(path: string, opts?: { signal?: AbortSignal }): 
     let data: unknown = null;
     try {
       data = JSON.parse(snapshot.text) as unknown;
-    } catch {
+    } catch (__nfErr) { console.warn(`[api] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // Empty or non-JSON body — matches the previous `res.json().catch(() => null)`.
       data = null;
     }

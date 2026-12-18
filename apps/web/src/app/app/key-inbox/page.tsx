@@ -364,7 +364,7 @@ export default function KeyInboxPage() {
     let answer: Awaited<ReturnType<typeof executeThreadAction>>;
     try {
       answer = await executeThreadAction(businessId, selectedThread.id, index, messageId, payloadOverride);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       answer = { data: null, error: null };
     } finally {
       setConfirmLoading(false);

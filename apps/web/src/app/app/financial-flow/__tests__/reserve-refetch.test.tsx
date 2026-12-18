@@ -254,14 +254,16 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
   it("RACE-02 RED-BEFORE: a bucket added while the first load is in flight: the figure and the list are the server's after the add", async () => {
     const server = stubServer({ readDelayMs: 300 });
     render(<FinancialFlowPage />);
+    await settle(0);
     // The load's reads are in flight (they read 1,000 and no bucket); add a bucket of 300 now.
     await clickAndSettle(screen.getAllByRole("button", { name: /add bucket/i })[0]);
     fireEvent.change(screen.getByPlaceholderText(/Bucket name/), { target: { value: "Tax reserve" } });
     fireEvent.change(screen.getByPlaceholderText("Current amount"), { target: { value: "300" } });
     await clickAndSettle(screen.getByRole("button", { name: /create bucket/i }));
+    await settle(400); // P297: the delayed answers that land while the test waits land inside act
     await waitFor(() => expect(server.safeAnswers).toContain(700), { timeout: 2_000 });
     await waitFor(() => expect(safeMetric()).toMatch(/TTD 700\b/), { timeout: 2_000 });
-    await settle(500); // P297: the delayed answers that land while the test waits land inside act
+    await settle(200); // P297: the delayed answers that land while the test waits land inside act
     expect(safeMetric()).toMatch(/TTD 700\b/);
     expect(screen.getByText("Tax reserve")).toBeInTheDocument();
   });
@@ -271,13 +273,14 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     // safe-to-spend read fails.
     stubServer({ forecast: { delayMs: 400, status: 500 }, safeFailsAfter: 1 });
     render(<FinancialFlowPage />);
+    await settle(0);
     await clickAndSettle(screen.getAllByRole("button", { name: /add bucket/i })[0]);
     fireEvent.change(screen.getByPlaceholderText(/Bucket name/), { target: { value: "Tax reserve" } });
     fireEvent.change(screen.getByPlaceholderText("Current amount"), { target: { value: "300" } });
     await settle(50); // P297: the delayed answers that land while the test waits land inside act
     await clickAndSettle(screen.getByRole("button", { name: /create bucket/i }));
+    await settle(500); // P297: the delayed answers that land while the test waits land inside act
     const banner = await screen.findByText(/Some data failed to load/, undefined, { timeout: 2_000 });
-    await settle(600); // P297: the delayed answers that land while the test waits land inside act
     expect(banner.textContent).toMatch(/Forecast/);
     expect(banner.textContent).toMatch(/Safe-to-spend/);
     // The figure before the add is not current, and none is invented.
@@ -289,6 +292,7 @@ describe("V1-65 Financial Flow: Safe to Spend refreshes after a reserve change",
     // The load's reserves read answers at 500 ms with no bucket; every later read answers at once.
     stubServer({ reservesDelays: [500] });
     render(<FinancialFlowPage />);
+    await settle(0);
     await clickAndSettle(screen.getAllByRole("button", { name: /add bucket/i })[0]);
     fireEvent.change(screen.getByPlaceholderText(/Bucket name/), { target: { value: "Tax reserve" } });
     fireEvent.change(screen.getByPlaceholderText("Current amount"), { target: { value: "300" } });

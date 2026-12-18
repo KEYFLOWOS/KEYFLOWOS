@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { toast } from "sonner";
+import { escapeHtmlText } from "@/lib/safe-url";
+import { sanitizeDocumentPrintHtml } from "@/lib/sanitize";
 import {
   ArrowLeft,
   Loader2,
@@ -124,7 +126,7 @@ export default function ApprovalDetailPage() {
       await approveRequest(businessId, id);
       toast.success("Approval request approved");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to approve");
     } finally {
       setActionLoading(null);
@@ -138,7 +140,7 @@ export default function ApprovalDetailPage() {
       await rejectRequest(businessId, id);
       toast.success("Approval request rejected");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to reject");
     } finally {
       setActionLoading(null);
@@ -153,7 +155,7 @@ export default function ApprovalDetailPage() {
       await cancelApprovalRequest(businessId, id);
       toast.success("Approval request cancelled");
       router.push("/app/approvals");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to cancel");
     } finally {
       setActionLoading(null);
@@ -164,11 +166,14 @@ export default function ApprovalDetailPage() {
     if (typeof window === "undefined") return;
     const printWindow = window.open("", "_blank");
     if (!printWindow) return;
-    const content = printRef.current?.innerHTML ?? "";
-    printWindow.document.write(`
+    const content = sanitizeDocumentPrintHtml(printRef.current?.innerHTML ?? "");
+    const safeTitle = escapeHtmlText(req?.title ?? "");
+    printWindow.document.write(`<!DOCTYPE html>
       <html>
         <head>
-          <title>Approval Audit - ${req?.title ?? ""}</title>
+          <meta charset="utf-8" />
+          <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: http: data: blob:;" />
+          <title>Approval Audit - ${safeTitle}</title>
           <style>
             body { font-family: system-ui, sans-serif; padding: 2rem; color: #111; }
             h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }

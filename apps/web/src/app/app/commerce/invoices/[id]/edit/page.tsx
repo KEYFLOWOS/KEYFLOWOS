@@ -98,7 +98,7 @@ export default function EditInvoicePage() {
         setDiscountValue(inv.discountValue ? String(inv.discountValue) : "");
         setNotes(inv.notes || "");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (mountedRef.current && seq === reqSeqRef.current) toast.error("Failed to load");
     } finally {
       if (mountedRef.current && seq === reqSeqRef.current) {
@@ -136,7 +136,7 @@ export default function EditInvoicePage() {
           setDiscountValue(inv.discountValue ? String(inv.discountValue) : "");
           setNotes(inv.notes || "");
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled && mountedRef.current && seq === reqSeqRef.current) toast.error("Failed to load");
       } finally {
         if (!cancelled && mountedRef.current && seq === reqSeqRef.current) {

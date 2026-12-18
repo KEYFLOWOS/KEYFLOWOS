@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { sanitizeDocumentPrintHtml } from "@/lib/sanitize";
 import {
   Lightbulb,
   Rocket,
@@ -1044,7 +1045,10 @@ function ResultsPanel({ model, tab, version, businessId, saveError, onTabChange,
     if (res.data?.html) {
       const printWindow = window.open("", "_blank", "width=800,height=600");
       if (printWindow) {
-        printWindow.document.write(res.data.html);
+        const safeHtml = sanitizeDocumentPrintHtml(res.data.html);
+        printWindow.document.write(
+          `<!DOCTYPE html><html><head><meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: http: data: blob:; font-src https: data:;" /></head><body>${safeHtml}</body></html>`,
+        );
         printWindow.document.close();
         printWindow.focus();
         setTimeout(() => printWindow.print(), 500);

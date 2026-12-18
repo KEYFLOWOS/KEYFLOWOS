@@ -59,7 +59,7 @@ export default function ProcurementPage() {
         if (cancelled) return;
         if (reqRes.data) setRequests(reqRes.data);
         if (statsRes.data) setStats(statsRes.data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load procurement data");
       } finally {
         if (!cancelled) setLoading(false);

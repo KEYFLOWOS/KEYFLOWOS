@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { createHash } from 'node:crypto';
 import { deflateRawSync } from 'node:zlib';
 
@@ -33,7 +35,7 @@ export function buildZip(entries: ZipEntry[]): Buffer {
         method = 0;
         compressed = raw;
       }
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[contact-zip.util] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       method = 0;
       compressed = raw;
     }

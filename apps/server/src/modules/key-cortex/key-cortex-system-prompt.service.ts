@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Optional, Inject } from '@nestjs/common';
 import { KeyCortexPersonalityService } from './key-cortex-personality.service';
 import { KeyCortexConnectorService } from './key-cortex-connector.service';
@@ -78,7 +79,7 @@ export class KeyCortexSystemPromptService {
       try {
         capabilitiesBlock =
           (this.connectorService as any).formatCapabilitiesForPrompt();
-      } catch {
+      } catch (__nfErr) { logNonFatalError('key-cortex-system-prompt.service', __nfErr);
         capabilitiesBlock = '';
       }
     }
@@ -230,7 +231,7 @@ export class KeyCortexSystemPromptService {
       if (bookingsCtx?.upcomingCount) {
         snapshot.keyMetrics['upcomingBookings'] = bookingsCtx.upcomingCount;
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-system-prompt.service', __nfErr);
       // Non-critical enrichment
     }
   }
@@ -260,7 +261,7 @@ export class KeyCortexSystemPromptService {
       snapshot.keyMetrics['genomeSignals'] = genomeContext.signals.length;
       snapshot.keyMetrics['genomeOpportunities'] =
         genomeContext.opportunities.length;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-system-prompt.service', __nfErr);
       // Non-critical enrichment
     }
   }
@@ -293,7 +294,7 @@ export class KeyCortexSystemPromptService {
         default:
           return `${module}: ${Object.keys(context).length} data points.`;
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-system-prompt.service', __nfErr);
       return '';
     }
   }

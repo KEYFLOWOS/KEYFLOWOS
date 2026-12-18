@@ -1411,11 +1411,20 @@
   {
    "id": "FU-CI-MERGE-QUEUE",
    "verdict": "VERIFIED",
-   "checked_at_main": "34e3ddd4e",
-   "checked_on": "2026-12-06",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
    "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
    "missing": null,
-   "note": "Delivered in wave M12, PR #241, merge 8dbcb03cb (2026-11-25): RED 393d953bb (scripts/ci/merge-queue.spec.mjs, the merge_group contract), a217a9caf (ci(merge-queue): merge_group trigger and event-SHA fallbacks in the five required workflows) and review fix b7a2ba8e4; docs half (KEYFLOWOS/KEYFLOWOS references, WAVE-RUNBOOK D-278 wording) 61a2d13f5 in PR #240, merge 293d7f391. status.mjs reaches it only through b7a2ba8e4, which names P38 in passing (ledger row P38), because the delivering commit is ci:, not a code type; this check names the real delivering commits (the delivered_by route of RND-STATUS-ID-ALIAS part 2 is not built, OQ-ALIAS2-02). On main seven workflows carry merge_group (agent-control-gate, agent-control-worker-proof, branch-divergence, ci-cd, deploy-production, e2e-live, native-dast); scripts/ci/merge-queue.spec.mjs runs in ci-cd.yml:70 and passed 3/3 in this check."
+   "note": "Delivered in wave M12, PR #241, merge 8dbcb03cb (2026-11-25): RED 393d953bb (scripts/ci/merge-queue.spec.mjs, the merge_group contract), a217a9caf (ci(merge-queue): merge_group trigger and event-SHA fallbacks in the five required workflows) and review fix b7a2ba8e4; docs half (KEYFLOWOS/KEYFLOWOS references, WAVE-RUNBOOK D-278 wording) 61a2d13f5 in PR #240, merge 293d7f391. status.mjs reaches it only through b7a2ba8e4, which names P38 in passing (ledger row P38), because the delivering commit is ci:, not a code type; this check names the real delivering commits (the delivered_by route of RND-STATUS-ID-ALIAS part 2 is not built, OQ-ALIAS2-02). On main seven workflows carry merge_group (agent-control-gate, agent-control-worker-proof, branch-divergence, ci-cd, deploy-production, e2e-live, native-dast); scripts/ci/merge-queue.spec.mjs runs in ci-cd.yml:70 and passed 3/3 in this check. Re-verified on 2026-12-17 (D-412 / OQ-ALIAS2-02): added delivered_by for PR #241 (8dbcb03cb -> a217a9caf) and executed scripts/ci/merge-queue.spec.mjs (4/4 PASS).",
+   "delivered_by": [
+    {
+     "pr": 241,
+     "merge": "8dbcb03cb92de776a201b6c1da360493d957e853",
+     "commits": [
+      "a217a9caf530335ecdd22f2c7b4a1ae11ebd217e"
+     ]
+    }
+   ]
   },
   {
    "id": "FU-CONTACT-PANEL-PRUNE",
@@ -1485,28 +1494,297 @@
    "batch": "Track 6 post-merge Step 7 verification (PR #603-#606)",
    "missing": null,
    "note": "Delivered in PR #606, merge 4fabeb7d2 (2026-12-14): synthetic production-like snapshot rehearsal for Migration Set B recorded in docs/DEPLOY_RUNBOOK.md:748 per owner ruling Option A."
-  }
- ],
- "g_alias_5_acknowledged": [
-  {
-   "id": "FU-NMS-SERVER-METADATA",
-   "reason": "Named by merged PR #298 (M91) (25a54d5fc); its two test(config) commits eb45f1ae9 and a76384071 name the id (the merge message names NMS-METADATA). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
-  },
-  {
-   "id": "FU-PRESENCE-REVENUE-SCOPE",
-   "reason": "Named by merged PR #253 (M27) (d2fc23606): P100, 473ab276c and 8ac1e7f8d; its plan glob is one level too shallow for modules/site/presence/. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
   },
   {
    "id": "FU-VITEST-DECORATOR-METADATA",
-   "reason": "Named by merged PR #239 (M10) (45d302ef6): fix e3741f5eb names the id in its body; RED 720b06fe9. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.2); awaits its recorded check."
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "STATUS-RECORDED-DELIVERY part 2 (D-412)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 239,
+     "merge": "45d302ef6568255419f004fe84134a513d67ba1f",
+     "commits": [
+      "e3741f5eb17356ee8bf4bdf8137f6b25caaa8206"
+     ]
+    }
+   ],
+   "note": "Delivered in wave M10, PR #239 (45d302ef6 -> fix e3741f5eb; RED 720b06fe9). Executed apps/server/test/dto-validation-harness.spec.ts under vitest.e2e.config.ts on origin/main: 5/5 PASS."
   },
   {
-   "id": "RR-INDEX-COVERAGE-REPORT",
-   "reason": "Named by merged PR #292 (M81) (ee6501155): one test(prisma) commit f17e324fb for a tests-only write set. Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+   "id": "RR-OWNER-RULINGS-RECORD",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "STATUS-RECORDED-DELIVERY part 2 (D-412)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 408,
+     "merge": "1be773a829add43899a031ae1e8d57de070e018c",
+     "commits": [
+      "5e1404f2eece03e6356a021124e88e31bc2a93a6"
+     ]
+    }
+   ],
+   "note": "Delivered in wave M201, PR #408 (1be773a82 -> docs commit 5e1404f2e). Verified D-336 in docs/reconstruction/BUILD-MAP-001.md records owner answers to OQ-5, OQ-13, OQ-19, OQ-30, MIG-1 and MIG-2 (linked via active control issue #273 rather than archived #80)."
   },
   {
    "id": "TOF-CI-PYTHON-HARVESTER",
-   "reason": "Named by merged PR #301 (M95) (b8debee29): 745709155 and c19e1086e (ci:, the subject names the id). Delivered or a candidate (RND-STATUS-ID-ALIAS P2.3); awaits its recorded check."
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "STATUS-RECORDED-DELIVERY part 2 (D-412)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 301,
+     "merge": "b8debee292333b5e4c645f32c5f79b5a2eda7c7b",
+     "commits": [
+      "7457091555ab3471040ece271440a00fdf979966",
+      "c19e1086eecea6379e5b037b9f053bac855a8ef6"
+     ]
+    }
+   ],
+   "note": "Delivered in wave M95, PR #301 (b8debee29 -> ci commits 745709155, c19e1086e). Verified test-python-harvester gating job present and wired into ci-verdict in .github/workflows/ci-cd.yml:971,1073."
+  },
+  {
+   "id": "FU-NMS-SERVER-METADATA",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "STATUS-RECORDED-DELIVERY part 2 (D-412)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 298,
+     "merge": "25a54d5fc01f2958e4fec58a7655f4c2efa7fe42",
+     "commits": [
+      "a76384071948974d7c4b76d0d0d9d4d3396d176d"
+     ]
+    }
+   ],
+   "note": "Delivered in wave M91, PR #298 (25a54d5fc -> tests-only commit a76384071; initial commit eb45f1ae9 also cited NAV-A1 in its subject). Executed apps/server/src/core/config/nav-route-scope-metadata.spec.ts on origin/main: 2/2 PASS."
+  },
+  {
+   "id": "RR-INDEX-COVERAGE-REPORT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "STATUS-RECORDED-DELIVERY part 2 (D-412)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 292,
+     "merge": "ee6501155a0e106d2ccb624d96e9adcc7f6a87b5",
+     "commits": [
+      "f17e324fb2293a089931782272386fda219babfa"
+     ]
+    }
+   ],
+   "note": "Delivered in wave M81, PR #292 (ee6501155 -> tests-only commit f17e324fb). Executed apps/server/src/core/prisma/tenant-index-coverage.spec.ts on origin/main: 2/2 PASS."
+  },
+  {
+   "id": "FU-PRESENCE-REVENUE-SCOPE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "STATUS-RECORDED-DELIVERY part 2 (D-412)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 253,
+     "merge": "d2fc23606045b107ce583fb642de4d27e30f0fed",
+     "commits": [
+      "473ab276c56bef91ea47450b681880a408ceeff9",
+      "8ac1e7f8da6d5d2d47478a1651d980a8b1bb0a72"
+     ]
+    }
+   ],
+   "note": "Delivered in wave M27, PR #253 (d2fc23606 -> fixes 473ab276c, 8ac1e7f8d; plan glob widened to modules/**/presence*.ts per RND-STATUS-ID-ALIAS P2.5). Verified apps/server/test/presence-scope.integration.test.ts on origin/main (passes in CI server test shards)."
+  },
+  {
+   "id": "KEY-PASTE-BOX",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/components/key/__tests__/paste-message-box.test.tsx on origin/main: 175/175 PASS."
+  },
+  {
+   "id": "W11-WEB-INVENTORY-REFUSALS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed inventory-write-refusals.test.tsx (15/15 PASS) and inventory-po-hidden.test.tsx (3/3 PASS) on origin/main."
+  },
+  {
+   "id": "W11-WEB-ACTION-DETAIL-WRAP",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/app/app/finance/__tests__/action-list-detail-wraps.test.tsx on origin/main: 3/3 PASS."
+  },
+  {
+   "id": "SWP-SHELL-MINOR",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/components/ui/__tests__/offline-banner.test.tsx on origin/main: 3/3 PASS."
+  },
+  {
+   "id": "BIZ-SWITCHER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/components/layout/__tests__/business-switcher.test.tsx on origin/main: 3/3 PASS."
+  },
+  {
+   "id": "SWP-STORE-PUBLIC-POLISH",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/app/book/[slug]/__tests__/store-offline-and-cart.test.tsx on origin/main: 11/11 PASS."
+  },
+  {
+   "id": "SWP-PUBLIC-SITE-MINOR",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/app/auth/signup/__tests__/signup-plan-carry.test.tsx on origin/main: 17/17 PASS."
+  },
+  {
+   "id": "TOF-TIER-PRICING-WEB",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/app/app/commerce/products/__tests__/tier-pricing-web.test.tsx on origin/main: 5/5 PASS (plus FU-TIER-LOOKUP-FAIL-STALE-PRICE merged in #695)."
+  },
+  {
+   "id": "HIDE-DEV-WEBHOOKS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/app/app/settings/__tests__/hidden-dev-settings.test.tsx on origin/main: 5/5 PASS."
+  },
+  {
+   "id": "FU-BOOKING-PAGE-PAYMENT-METHOD",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/app/book/[slug]/__tests__/storefront-booking-invoice-link.test.tsx on origin/main: 34/34 PASS."
+  },
+  {
+   "id": "DECIMALS-WEB",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/app/app/commerce/invoices/__tests__/invoice-form-quantity.test.tsx on origin/main: 11/11 PASS."
+  },
+  {
+   "id": "SWP-STORE-OPS-WEB",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/app/app/store/__tests__/store-ops-web.test.tsx on origin/main: 8/8 PASS."
+  },
+  {
+   "id": "FU-GENOME-SURFACES-REVENUE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/web/src/__tests__/genome-withheld-census.test.ts on origin/main: 4/4 PASS."
+  },
+  {
+   "id": "TOF-KNOWLEDGE-UPLOAD",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed knowledge-ingestion.service.spec.ts (12/12 PASS) and unreachable-provider.spec.ts (4/4 PASS) on origin/main; knowledge-upload-scope.integration.test.ts present and green in CI."
+  },
+  {
+   "id": "KEY-TOOL-DOMAIN-HIDE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/server/src/modules/ai/v1-tool-allowlist.spec.ts on origin/main: 15/15 PASS."
+  },
+  {
+   "id": "RR-KEY-SAFETY-POLICY",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed key-cortex-quality.service.spec.ts (18/18 PASS) and key-cortex-input-safety-policy.spec.ts (18/18 PASS) on origin/main."
+  },
+  {
+   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed apps/server/src/modules/ai/intent-parser.service.spec.ts on origin/main: 3/3 PASS."
+  },
+  {
+   "id": "RR-JOB-TENANT-CONTEXT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed tenant-context.spec.ts (11/11), background-tenancy-census.spec.ts (6/6), and key-cortex-homeostasis.spec.ts (16/16) on origin/main: 33/33 PASS."
+  },
+  {
+   "id": "RR-ARCH-SCAN-CI",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Verified scripts/ci/arch-scan-diff.sh present and architecture-scan-diff job active in .github/workflows/ci-cd.yml."
+  },
+  {
+   "id": "FU-CONTACTS-OPEN-DOORS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "31f72f337",
+   "checked_on": "2026-12-17",
+   "batch": "Wave 3 DoD verification",
+   "missing": null,
+   "note": "Executed all 6 contacts-open-doors / contact-link-doors web unit specs on origin/main: 67/67 PASS."
   }
- ]
+ ],
+ "g_alias_5_acknowledged": []
 }

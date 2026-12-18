@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, Optional, ServiceUnavailableException, HttpException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'crypto';
@@ -863,7 +864,7 @@ export class ModelGatewayService {
         );
       }
       return { ...validation, contractType };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
       return {
         valid: false,
         errors: ['Response is not valid JSON'],
@@ -1830,7 +1831,7 @@ export class ModelGatewayService {
                 sawErrorEvent = true;
                 streamErrorEvent = event.error && typeof event.error === 'object' ? event.error : {};
               }
-            } catch {
+            } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
               /* intentionally empty */
             }
             if (sawErrorEvent) {
@@ -2744,7 +2745,7 @@ export class ModelGatewayService {
       let serialized: string;
       try {
         serialized = JSON.stringify(rawArgs);
-      } catch {
+      } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
         serialized = String(rawArgs);
       }
       return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(serialized) };
@@ -2764,7 +2765,7 @@ export class ModelGatewayService {
         };
       }
       return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(rawArgs) };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
       return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(rawArgs) };
     }
   }
@@ -3660,7 +3661,7 @@ export class ModelGatewayService {
         });
         return prefs;
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
       /* intentionally empty */
     }
 
@@ -3675,7 +3676,7 @@ export class ModelGatewayService {
     if (!value || !value.includes(':')) return value;
     try {
       return this.decryptSecret(value);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
       return value;
     }
   }

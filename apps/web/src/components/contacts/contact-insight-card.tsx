@@ -54,7 +54,7 @@ function formatCurrency(value: number, currency: string): string {
       currency,
       maximumFractionDigits: 0,
     }).format(value);
-  } catch {
+  } catch (__nfErr) { console.warn(`[contact-insight-card] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${Math.round(value).toLocaleString()}`;
   }
 }

@@ -72,7 +72,7 @@ export function NotificationsPanel({ businessId, onNavigateToInbox, onNavigateTo
         setNotifications(res.data.data);
         setUnreadCount(res.data.unreadCount);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[notifications-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -87,7 +87,7 @@ export function NotificationsPanel({ businessId, onNavigateToInbox, onNavigateTo
       await markNotificationRead(businessId, notifId);
       setNotifications((prev) => prev.map((n) => n.id === notifId ? { ...n, isRead: true } : n));
       setUnreadCount((c) => Math.max(0, c - 1));
-    } catch {}
+    } catch (__nfErr) { console.warn(`[notifications-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, [businessId]);
 
   const handleMarkAllRead = useCallback(async () => {
@@ -97,7 +97,7 @@ export function NotificationsPanel({ businessId, onNavigateToInbox, onNavigateTo
       await markAllNotificationsRead(businessId);
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
       setUnreadCount(0);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[notifications-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setMarkingAll(false);
   }, [businessId]);
 

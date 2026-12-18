@@ -14,7 +14,7 @@ import {
   CreateBundleOrderProjectDto,
   FulfillMarketplaceOrderDto,
 } from './dto/marketplace-actions.dto';
-import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 import { CommerceIntegrationService } from './commerce-integration.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertContactVisible, contactVisibilityFilter, resolveCrmAccess } from '../crm/crm-permissions.helper';

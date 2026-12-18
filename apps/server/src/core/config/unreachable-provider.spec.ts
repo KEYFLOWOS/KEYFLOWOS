@@ -51,8 +51,6 @@ const UNREACHABLE_ACKNOWLEDGED = new Set<string>([
   // The compensation engine: written, correct, reverse-order, and never
   // executed. Named in docs/CAPABILITY_MAP_2026-08-09.md.
   'KeyCortexSagaExecutorService',
-  'KeyAuditorService',
-  'KeyPlannerService',
   // Slack integration that nothing calls.
   'SlackService',
 

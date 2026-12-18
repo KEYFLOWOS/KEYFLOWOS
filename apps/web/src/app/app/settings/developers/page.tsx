@@ -73,7 +73,7 @@ export default function DevelopersSettingsPage() {
       const res = await apiGet<{ keys: ApiKey[] }>(`/api/businesses/${businessId}/api-keys`);
       if (res.data?.keys) setApiKeys(res.data.keys);
       setLoadError(res.data ? null : res.error ?? null);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -97,7 +97,7 @@ export default function DevelopersSettingsPage() {
         // SWEEP-P0-SCOPES (BUG-013): creating a key is settings admin; say why it was refused.
         toast.error(res.error || "Failed to create API key");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create API key");
     }
     setCreating(false);
@@ -117,7 +117,7 @@ export default function DevelopersSettingsPage() {
       }
       setApiKeys((prev) => prev.filter((k) => k.id !== id));
       toast.success("API key revoked");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to revoke key");
     }
     setDeleting(null);

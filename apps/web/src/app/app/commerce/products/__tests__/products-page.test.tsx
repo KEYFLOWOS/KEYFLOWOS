@@ -235,7 +235,7 @@ describe("CATALOG-1 Sales > Products (/app/commerce/products)", () => {
   // shortcut (use-keyboard-shortcuts: kf:escape -> the parent route) whenever focus was not in a field, so the owner
   // was sent from Sales > Products to the Sales overview. Escape that closes something on this page closes only it.
   describe("Escape closes what is open on Sales > Products and goes no further (not to the app's Escape shortcut)", () => {
-    let appEscape: ReturnType<typeof vi.fn>;
+    let appEscape: ReturnType<typeof vi.fn<() => void>>;
     let onWindowKey: (e: KeyboardEvent) => void;
     beforeEach(() => {
       appEscape = vi.fn();

@@ -4,7 +4,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { CrmRateLimitGuard, CrmRateLimit } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimitGuard, CrmRateLimit } from '../../core/guards/crm-rate-limit.guard';
 import { resolveTimelineViewer } from '../timeline/timeline-visibility';
 import { briefingContactRule } from './revenue-intelligence.controller';
 

@@ -37,7 +37,7 @@ function storedSession(): StoredSession | null {
   let admin: string | null = null;
   try {
     admin = window.localStorage.getItem(ADMIN_TOKEN_KEY);
-  } catch {
+  } catch (__nfErr) { console.warn(`[require-auth] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     admin = null;
   }
   return { key: `${token}\n${admin ?? ""}`, token, sub: tokenSubject(token), admin };

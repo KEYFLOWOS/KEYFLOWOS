@@ -81,7 +81,7 @@ export function useFlowIntelligence(businessId: string | null) {
     try {
       await completeNextAction(actionId, businessId);
       setNextActions((prev) => prev.filter((a) => a.id !== actionId));
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-flow-intelligence] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to complete action");
     }
   }, [businessId]);
@@ -91,7 +91,7 @@ export function useFlowIntelligence(businessId: string | null) {
     setAutopilotActions((prev) => prev.map((a) => (a.id === id ? { ...a, status: "completed" as const } : a)));
     try {
       await approveAutopilotActionApi(id, businessId);
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-flow-intelligence] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setAutopilotActions((prev) => prev.map((a) => (a.id === id ? { ...a, status: "needs_approval" as const } : a)));
       toast.error("Failed to approve action");
     }
@@ -106,7 +106,7 @@ export function useFlowIntelligence(businessId: string | null) {
     });
     try {
       await denyAutopilotActionApi(id, businessId);
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-flow-intelligence] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setAutopilotActions(backup);
       toast.error("Failed to deny action");
     }

@@ -11,7 +11,7 @@ function detectFlowFromState(state: string): string | null {
     const payload = decoded.substring(0, lastDot);
     const parsed = JSON.parse(payload);
     return parsed.flow || null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[route] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }

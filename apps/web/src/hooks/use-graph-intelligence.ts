@@ -31,7 +31,7 @@ export function useGraphIntelligence({ businessId, module, enabled = true }: Use
       ]);
       if (recsRes.data) setRecommendations(recsRes.data);
       if (covRes.data) setCoverage(covRes.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-graph-intelligence] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setLoading(false);
     }

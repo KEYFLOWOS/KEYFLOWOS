@@ -66,7 +66,7 @@ const DESC_MAX_LENGTH = 500;
 function isHttpsLink(value: string): boolean {
   try {
     return new URL(value.trim()).protocol === "https:";
-  } catch {
+  } catch (__nfErr) { console.warn(`[product-form-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }
@@ -153,7 +153,7 @@ function LivePreviewCard({
         currency,
         minimumFractionDigits: 2,
       }).format(num);
-    } catch {
+    } catch (__nfErr) { console.warn(`[product-form-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return `${currency} ${num.toFixed(2)}`;
     }
   }, [form.price, currency]);
@@ -355,7 +355,7 @@ export const ProductFormModal = React.memo(function ProductFormModal({
         currency,
         minimumFractionDigits: 2,
       }).format(num);
-    } catch {
+    } catch (__nfErr) { console.warn(`[product-form-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return `${currency} ${num.toFixed(2)}`;
     }
   }, [productForm.price, currency]);

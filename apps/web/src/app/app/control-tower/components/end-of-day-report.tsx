@@ -41,7 +41,7 @@ export function EndOfDayReport({ businessId }: EndOfDayReportProps) {
       const res = await fetchEodReport(businessId);
       if (res.data) setData(res.data);
       setOpen(true);
-    } catch {
+    } catch (__nfErr) { console.warn(`[end-of-day-report] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load end-of-day report");
     } finally {
       setLoading(false);

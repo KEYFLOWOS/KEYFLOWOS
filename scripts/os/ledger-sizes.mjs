@@ -158,6 +158,10 @@ export const LEDGERS = [
   { name: 'constitution.enforced_in_code', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'ENFORCED_IN_CODE' }, kind: 'json-array', direction: 'grow' },
   { name: 'constitution.unenforced_code_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'UNENFORCED_CODE_LAW' }, kind: 'json-array', direction: 'shrink' },
   { name: 'constitution.partially_enforced_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'PARTIALLY_ENFORCED' }, kind: 'json-array', direction: 'shrink' },
+  // P09 Code-Hygiene & God-File Shrink-Only CI Ratchet (Wave 8): bare catch ceilings and legacy god-file allowlist only shrink.
+  { name: 'hygiene.server_bare_catches', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'SERVER_BARE_CATCH_CEILING', kind: 'number', direction: 'shrink' },
+  { name: 'hygiene.web_bare_catches', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'WEB_BARE_CATCH_CEILING', kind: 'number', direction: 'shrink' },
+  { name: 'hygiene.legacy_god_files', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'LEGACY_GOD_FILE_CAPS', kind: 'object-keys', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

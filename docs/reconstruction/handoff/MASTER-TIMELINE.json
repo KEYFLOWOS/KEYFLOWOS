@@ -1,35 +1,41 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "619d61edc66554dfcbf4991be76a29ed71a575ac",
+ "main_sha": "dcf0c6ad626064e473bdd3b288431cfea4cbb476",
  "totals": {
   "packets": 1277,
-  "left": 902,
-  "ready": 201
+  "left": 887,
+  "ready": 199
  },
  "milestones": [
   {
    "id": "M1",
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
-   "window": null,
+   "window": {
+    "earliest": "2026-12-20",
+    "latest": "2026-12-27"
+   },
    "packets": 342,
-   "left": 45,
-   "points_left": 64,
+   "left": 30,
+   "points_left": 40.5,
    "readiness": {
-    "done": 297,
+    "done": 312,
     "in flight": 15,
     "waits on an owner answer": 1,
     "design or decision first (provisional)": 0,
-    "waits on earlier packets": 19,
-    "ready to code": 10
+    "waits on earlier packets": 11,
+    "ready to code": 3
    },
-   "left_without_deterministic_dod": 16,
-   "left_without_record": 10,
+   "left_without_deterministic_dod": 15,
+   "left_without_record": 7,
    "max_depth": 8
   },
   {
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
-   "window": null,
+   "window": {
+    "earliest": "2027-01-05",
+    "latest": "2027-03-02"
+   },
    "packets": 415,
    "left": 357,
    "points_left": 313,
@@ -38,8 +44,8 @@
     "in flight": 26,
     "waits on an owner answer": 3,
     "design or decision first (provisional)": 173,
-    "waits on earlier packets": 12,
-    "ready to code": 143
+    "waits on earlier packets": 7,
+    "ready to code": 148
    },
    "left_without_deterministic_dod": 191,
    "left_without_record": 196,
@@ -48,7 +54,10 @@
   {
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
-   "window": null,
+   "window": {
+    "earliest": "2027-02-18",
+    "latest": "2027-06-26"
+   },
    "packets": 186,
    "left": 177,
    "points_left": 279.5,
@@ -67,7 +76,10 @@
   {
    "id": "M4",
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
-   "window": null,
+   "window": {
+    "earliest": "2027-04-05",
+    "latest": "2027-11-03"
+   },
    "packets": 192,
    "left": 186,
    "points_left": 334.5,
@@ -86,7 +98,10 @@
   {
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
-   "window": null,
+   "window": {
+    "earliest": "2027-04-17",
+    "latest": "2028-01-25"
+   },
    "packets": 142,
    "left": 137,
    "points_left": 253,
@@ -171,7 +186,7 @@
     "MIGRATION-SET-B",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 137
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -209,78 +224,9 @@
     "A"
    ],
    "unlocks_direct": [
-    "NAV-B-LINKS",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 113
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "FU-PRESENCE-REVENUE-SCOPE",
-   "title": "Presence overview revenue and leads contact details are scoped",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P1",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-100",
-    "D-104"
-   ],
-   "records": [
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [
-    "H"
-   ],
-   "unlocks_direct": [
-    "WEB-HALVES-PAIRING"
-   ],
-   "unlocks_all": 1
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "FU-VITEST-DECORATOR-METADATA",
-   "title": "Server tests run with decorator metadata, so DTO validation is exercised the way production runs it",
-   "source": "V1-PLAN-RECUT",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P1",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-239"
-   ],
-   "records": [
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "server: core"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "FU-BARE-400-AUDIT",
-    "FU-CORTEX-EXECUTE-STRUCTURED-DTO"
-   ],
-   "unlocks_all": 2
+   "unlocks_all": 108
   },
   {
    "milestone": "M1",
@@ -330,10 +276,51 @@
    ],
    "unlocks_direct": [
     "KP2-LINK-COMPAT-PINS",
-    "NAV-B-HIDE",
     "SWEEP-RERUN-S6"
    ],
-   "unlocks_all": 110
+   "unlocks_all": 105
+  },
+  {
+   "milestone": "M1",
+   "wave": 0,
+   "id": "RR-DB-CRYPTO-PROD-GUARD",
+   "title": "packages/db token encryption refuses the in-repo fallback key in production (lands only on the owner's evidence)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P1",
+   "kind": "new",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-DB-CRYPTO-KEY-CENSUS",
+    "RR-OWNER-RULINGS-RECORD"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-174"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "package: db",
+    "server: core",
+    "server: diagnostics"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -442,10 +429,8 @@
     "architecture"
    ],
    "journeys": [],
-   "unlocks_direct": [
-    "RR-ARCH-SCAN-CI"
-   ],
-   "unlocks_all": 1
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -542,6 +527,40 @@
   {
    "milestone": "M1",
    "wave": 0,
+   "id": "FU-CORTEX-EXECUTE-STRUCTURED-DTO",
+   "title": "KEY execute accepts the structured module+action call its handler documents",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "FU-VITEST-DECORATOR-METADATA"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261"
+   ],
+   "records": [
+    "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md"
+   ],
+   "areas": [
+    "server: key-cortex"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M1",
+   "wave": 0,
    "id": "FU-LIST-CREDIT-AWARE-REMAINING",
    "title": "Invoice list rows serve a credit-aware remaining amount, so web owed figures can count PARTIALLY_CREDITED",
    "source": "V1-PLAN-RECUT",
@@ -572,41 +591,6 @@
    ],
    "journeys": [
     "H"
-   ],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "FU-NMS-SERVER-METADATA",
-   "title": "A server spec reads the compiled controllers' module scopes for every NAV-A1 cited route",
-   "source": "V1-PLAN-RECUT",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-A1"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-179"
-   ],
-   "records": [
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "web: shared"
-   ],
-   "journeys": [
-    "A",
-    "J"
    ],
    "unlocks_direct": [],
    "unlocks_all": 0
@@ -735,93 +719,6 @@
   {
    "milestone": "M1",
    "wave": 0,
-   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
-   "title": "IntentParser offers the model the same per-business v1 tool set as chat, derived from FLOW_TOOLS, not a hand-written list",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "KEY-TOOL-ALLOWLIST",
-    "KEY-TOOL-DOMAIN-HIDE"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-17",
-    "D-119"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
-    "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md"
-   ],
-   "areas": [
-    "server: ai"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [
-    "H2-L6-PATHWAY-INTENT-PARSER"
-   ],
-   "unlocks_all": 1
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "RR-OWNER-RULINGS-RECORD",
-   "title": "Record the owner's answers to the research-recommendation owner questions that hold packets (OQ-5, OQ-13, OQ-19, OQ-30) and the two RR migration approvals",
-   "source": "V1-PLAN-RECUT",
-   "lane": "docs",
-   "size": "XS",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "S1-RULINGS-RECORD"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-167"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "docs"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "RR-CONNECTOR-CONFORMANCE",
-    "RR-DB-CRYPTO-PROD-GUARD",
-    "RR-ERASE-BUSINESS-TWO-STEP",
-    "RR-MIGRATION-CASH-TARGET",
-    "RR-MIGRATION-UNDO-TABLE"
-   ],
-   "unlocks_all": 15
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
    "id": "S0-DEPENDABOT-FREEZE",
    "title": "Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted)",
    "source": "V1-PLAN-RECUT",
@@ -844,121 +741,6 @@
    "records": [
     "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
     "docs/reconstruction/rnd/RND-H-HYGIENE.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "CI and scripts"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "GATE-JOURNEY-RUN"
-   ],
-   "unlocks_all": 49
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "RR-INDEX-COVERAGE-REPORT",
-   "title": "Census: every tenant model has an index led by businessId, or is acknowledged in a shrink-only list (first slice of the access-path audit)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-167"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "SWP-SHELL-MINOR",
-   "title": "The offline banner is silent while online",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P3",
-   "kind": "shrunk",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "W11-WEB-ACTION-DETAIL-WRAP"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "web: shared"
-   ],
-   "journeys": [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I",
-    "J",
-    "K"
-   ],
-   "unlocks_direct": [
-    "BIZ-SWITCHER",
-    "SWEEP-RERUN-S5"
-   ],
-   "unlocks_all": 53
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "TOF-CI-PYTHON-HARVESTER",
-   "title": "CI runs the scripts/intelligence harvester tests with Python (PRS-M54)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P3",
-   "kind": "kept",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [
-    "TOF-WORKER-CURSOR-PROOF"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-D-github.md",
     "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
    ],
    "areas": [
@@ -1022,144 +804,7 @@
     "SWEEP-RERUN-S5",
     "VAT-BASICS"
    ],
-   "unlocks_all": 135
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
-   "id": "NAV-B-HIDE",
-   "title": "Hide census, part 1: the per-business read-only mechanism and the hidden routes around Customers, Sales, Schedule, Money and Settings",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "L",
-   "priority": "P1",
-   "kind": "consolidated",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-B-LEGACY-SERVER",
-    "USAGE-COUNT-SCRIPT",
-    "NAV-A1",
-    "SWP-CALENDAR-TRUTH",
-    "W11-WEB-INVENTORY-REFUSALS",
-    "HARNESS-REMOVAL"
-   ],
-   "unmet_deps": [
-    "HARNESS-REMOVAL"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "hide",
-    "hubs",
-    "payroll",
-    "whatsapp"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
-    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md",
-    "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
-    "docs/reconstruction/rnd/RND-H-HYGIENE.md",
-    "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "web: /app/accounting",
-    "web: /app/budgeting",
-    "web: /app/call-tasks",
-    "web: /app/continental-ops",
-    "web: /app/crm",
-    "web: /app/events",
-    "web: /app/finance",
-    "web: /app/helpdesk",
-    "web: /app/inbox",
-    "web: /app/key-connect",
-    "web: /app/payroll",
-    "web: /app/presence",
-    "web: /app/retainers",
-    "web: /app/sales-team",
-    "web: /app/seo",
-    "web: /app/settings",
-    "web: /app/structure",
-    "web: /app/time-tracking",
-    "web: /me",
-    "web: shared"
-   ],
-   "journeys": [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I",
-    "J",
-    "K",
-    "L"
-   ],
-   "unlocks_direct": [
-    "HIDE-DEV-WEBHOOKS",
-    "KP2-EVENTS-OWNER-WEB",
-    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
-    "NAV-B-HIDE-2",
-    "NAV-B-HIDE-ALIASES",
-    "SWEEP-RERUN-S7"
-   ],
-   "unlocks_all": 71
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
-   "id": "RR-DB-CRYPTO-PROD-GUARD",
-   "title": "packages/db token encryption refuses the in-repo fallback key in production (lands only on the owner's evidence)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "XS",
-   "priority": "P1",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-DB-CRYPTO-KEY-CENSUS",
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "unmet_deps": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-174"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "package: db",
-    "server: core",
-    "server: diagnostics"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
+   "unlocks_all": 130
   },
   {
    "milestone": "M1",
@@ -1233,123 +878,6 @@
   {
    "milestone": "M1",
    "wave": 1,
-   "id": "BIZ-SWITCHER",
-   "title": "A small business switcher in the account menu for owners and accountants with more than one business (D-10)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "SWP-SHELL-MINOR",
-    "SWP-REMOVED-MEMBER-NOTICE",
-    "NAV-A1",
-    "SWP-KEY-SHELL-SMOKE"
-   ],
-   "unmet_deps": [
-    "SWP-SHELL-MINOR"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "switcher"
-   ],
-   "records": [],
-   "areas": [
-    "web: shared"
-   ],
-   "journeys": [
-    "J"
-   ],
-   "unlocks_direct": [
-    "H1-S1-GATE",
-    "SWEEP-RERUN-S5"
-   ],
-   "unlocks_all": 52
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
-   "id": "FU-CORTEX-EXECUTE-STRUCTURED-DTO",
-   "title": "KEY execute accepts the structured module+action call its handler documents",
-   "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "FU-VITEST-DECORATOR-METADATA"
-   ],
-   "unmet_deps": [
-    "FU-VITEST-DECORATOR-METADATA"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261"
-   ],
-   "records": [
-    "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md"
-   ],
-   "areas": [
-    "server: key-cortex"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
-   "id": "RR-ARCH-SCAN-CI",
-   "title": "CI runs the deterministic architecture scanners on each PR and reports the map diff (report-only; blocking needs an owner ruling)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "FU-ARCH-MAP-REFRESH"
-   ],
-   "unmet_deps": [
-    "FU-ARCH-MAP-REFRESH"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-22"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "CI and scripts"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
    "id": "SWP-QUERY-CORS-HEADERS",
    "title": "Public visitor/cart/checkout events pass CORS (X-Visitor-Id, X-Session-Id allowed)",
    "source": "V1-PLAN-RECUT",
@@ -1384,99 +912,6 @@
     "W11-ORDER-METADATA-WRITERS"
    ],
    "unlocks_all": 52
-  },
-  {
-   "milestone": "M1",
-   "wave": 2,
-   "id": "NAV-B-HIDE-2",
-   "title": "Hide census, part 2: the marketing, projects, contracts, procurement, automation, flow and KEY-extras route families",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "L",
-   "priority": "P1",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-B-HIDE"
-   ],
-   "unmet_deps": [
-    "NAV-B-HIDE"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "hide",
-    "hubs",
-    "whatsapp",
-    "crons",
-    "taskassignee"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-B-books-genome.md",
-    "docs/reconstruction/rnd/RND-F-PIPELINE.md"
-   ],
-   "areas": [
-    "web: /app/assets",
-    "web: /app/automations",
-    "web: /app/capture",
-    "web: /app/change-orders",
-    "web: /app/communicate",
-    "web: /app/content-ops",
-    "web: /app/contracts",
-    "web: /app/data-inbox",
-    "web: /app/evidence",
-    "web: /app/flows",
-    "web: /app/goals",
-    "web: /app/governance-flow",
-    "web: /app/intelligence",
-    "web: /app/key",
-    "web: /app/key-flows",
-    "web: /app/key-inbox",
-    "web: /app/key-modes",
-    "web: /app/legal",
-    "web: /app/market",
-    "web: /app/marketing",
-    "web: /app/marketing-flow",
-    "web: /app/operations",
-    "web: /app/operations-flow",
-    "web: /app/people-flow",
-    "web: /app/performance",
-    "web: /app/plans",
-    "web: /app/portal",
-    "web: /app/procurement",
-    "web: /app/projects",
-    "web: /app/social",
-    "web: /app/temporal-flow",
-    "web: /app/whatsapp",
-    "web: /app/workflows",
-    "web: shared"
-   ],
-   "journeys": [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I",
-    "J",
-    "K",
-    "L"
-   ],
-   "unlocks_direct": [
-    "HIDE-DEV-WEBHOOKS",
-    "NAV-B-HIDE-ALIASES",
-    "NAV-B-LINKS",
-    "SWEEP-RERUN-S7"
-   ],
-   "unlocks_all": 54
   },
   {
    "milestone": "M1",
@@ -1655,70 +1090,6 @@
   {
    "milestone": "M1",
    "wave": 3,
-   "id": "NAV-B-LINKS",
-   "title": "Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters",
-   "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "L",
-   "priority": "P1",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-B-HIDE-2",
-    "TODAY-AGGREGATE",
-    "SWP-SERVICE-DEPOSIT",
-    "W11-RUNWAY-BURN-CURRENCY",
-    "DEMO-PREVIEW"
-   ],
-   "unmet_deps": [
-    "NAV-B-HIDE-2",
-    "DEMO-PREVIEW"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "hide",
-    "hubs"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md"
-   ],
-   "areas": [
-    "package: shared",
-    "server: business-command-center",
-    "server: chatwoot",
-    "server: commerce",
-    "server: community",
-    "server: core",
-    "server: crm",
-    "server: documents",
-    "server: finance",
-    "server: flow",
-    "server: google-drive",
-    "server: growth-intelligence",
-    "server: identity",
-    "server: intelligence",
-    "server: onboarding-concierge",
-    "server: payments",
-    "server: site",
-    "server: social",
-    "web: shared"
-   ],
-   "journeys": [
-    "I",
-    "K"
-   ],
-   "unlocks_direct": [
-    "NAV-B-LINKS-KEY",
-    "SWEEP-RERUN-S7"
-   ],
-   "unlocks_all": 51
-  },
-  {
-   "milestone": "M1",
-   "wave": 3,
    "id": "SWEEP-RERUN-S5",
    "title": "Browser sweep checkpoint after step 5",
    "source": "V1-PLAN-RECUT",
@@ -1758,8 +1129,6 @@
    "unmet_deps": [
     "DEMO-PREVIEW",
     "CLAIM-LOOP",
-    "SWP-SHELL-MINOR",
-    "BIZ-SWITCHER",
     "SWEEP-RERUN-S4"
    ],
    "owner_questions": [],
@@ -1775,49 +1144,6 @@
     "SWEEP-RERUN-S6"
    ],
    "unlocks_all": 51
-  },
-  {
-   "milestone": "M1",
-   "wave": 3,
-   "id": "HIDE-DEV-WEBHOOKS",
-   "title": "Hide Settings > Developers (API keys) and Settings > Webhooks until V1.5; the scope fixes stay",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-B-HIDE",
-    "NAV-B-HIDE-2",
-    "NAV-A2"
-   ],
-   "unmet_deps": [
-    "NAV-B-HIDE",
-    "NAV-B-HIDE-2"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "devhooks",
-    "hide",
-    "apikeyrevoke",
-    "webhookcreator"
-   ],
-   "records": [],
-   "areas": [
-    "web: /app/settings",
-    "web: shared"
-   ],
-   "journeys": [
-    "J"
-   ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S7"
-   ],
-   "unlocks_all": 50
   },
   {
    "milestone": "M1",
@@ -1884,56 +1210,6 @@
   },
   {
    "milestone": "M1",
-   "wave": 4,
-   "id": "NAV-B-LINKS-KEY",
-   "title": "Server link census and remap, part 2: the KEY emitters (capability map, tool registry, role engine, KEY services)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "L",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-B-LINKS",
-    "KEY-TOOL-DOMAIN-HIDE"
-   ],
-   "unmet_deps": [
-    "NAV-B-LINKS"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "hide",
-    "hubs"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-B-books-genome.md",
-    "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md"
-   ],
-   "areas": [
-    "server: ai",
-    "server: autopilot",
-    "server: blueprint",
-    "server: business-genome",
-    "server: core",
-    "server: intelligence",
-    "server: key-inbox",
-    "server: keyflow-command"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S7"
-   ],
-   "unlocks_all": 50
-  },
-  {
-   "milestone": "M1",
    "wave": 5,
    "id": "SWEEP-RERUN-S7",
    "title": "Browser sweep checkpoint after step 7",
@@ -1961,11 +1237,6 @@
     "SWEEP-RERUN-S6"
    ],
    "unmet_deps": [
-    "NAV-B-HIDE",
-    "HIDE-DEV-WEBHOOKS",
-    "NAV-B-LINKS",
-    "NAV-B-HIDE-2",
-    "NAV-B-LINKS-KEY",
     "MIGRATION-SET-B",
     "SWEEP-RERUN-S6"
    ],
@@ -2009,7 +1280,6 @@
    ],
    "unmet_deps": [
     "S0-DEPENDABOT-FREEZE",
-    "TOF-CI-PYTHON-HARVESTER",
     "SWEEP-RERUN-S7"
    ],
    "owner_questions": [],
@@ -2294,7 +1564,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -2334,7 +1604,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -2420,7 +1690,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -3000,7 +2270,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -3049,7 +2319,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S2"
    ],
-   "unlocks_all": 150
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -3413,7 +2683,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -3457,7 +2727,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -3509,14 +2779,11 @@
     "K"
    ],
    "unlocks_direct": [
-    "BIZ-SWITCHER",
-    "FU-NMS-SERVER-METADATA",
-    "NAV-B-HIDE",
     "QUICK-SALE-WEB",
     "SWEEP-RERUN-S3",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -3557,10 +2824,9 @@
     "H"
    ],
    "unlocks_direct": [
-    "HIDE-DEV-WEBHOOKS",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 54
+   "unlocks_all": 53
   },
   {
    "milestone": "M1",
@@ -3600,7 +2866,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 129
+   "unlocks_all": 124
   },
   {
    "milestone": "M1",
@@ -3642,7 +2908,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 128
   },
   {
    "milestone": "M1",
@@ -3683,7 +2949,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 181
+   "unlocks_all": 170
   },
   {
    "milestone": "M1",
@@ -3788,10 +3054,8 @@
     "docs"
    ],
    "journeys": [],
-   "unlocks_direct": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "unlocks_all": 150
+   "unlocks_direct": [],
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -4046,7 +3310,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S6"
    ],
-   "unlocks_all": 78
+   "unlocks_all": 72
   },
   {
    "milestone": "M1",
@@ -4085,7 +3349,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -4124,7 +3388,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -4167,7 +3431,7 @@
     "FU-LIST-CREDIT-AWARE-REMAINING",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -4205,7 +3469,7 @@
     "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -4242,7 +3506,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 121
+   "unlocks_all": 113
   },
   {
    "milestone": "M1",
@@ -4289,7 +3553,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 149
+   "unlocks_all": 140
   },
   {
    "milestone": "M1",
@@ -4326,7 +3590,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -4402,10 +3666,9 @@
     "F"
    ],
    "unlocks_direct": [
-    "NAV-B-LINKS",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 56
+   "unlocks_all": 54
   },
   {
    "milestone": "M1",
@@ -4457,7 +3720,7 @@
     "RR-ACTION-UNDERSTANDING-WEB",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 113
+   "unlocks_all": 108
   },
   {
    "milestone": "M1",
@@ -4506,10 +3769,9 @@
    ],
    "unlocks_direct": [
     "DEMO-PREVIEW",
-    "NAV-B-LINKS",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 109
   },
   {
    "milestone": "M1",
@@ -4544,7 +3806,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 139
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -4582,7 +3844,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 146
   },
   {
    "milestone": "M1",
@@ -4620,7 +3882,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 145
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -4655,7 +3917,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 153
+   "unlocks_all": 147
   },
   {
    "milestone": "M1",
@@ -4690,7 +3952,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 146
+   "unlocks_all": 140
   },
   {
    "milestone": "M1",
@@ -4730,7 +3992,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 139
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -5124,7 +4386,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 143
+   "unlocks_all": 136
   },
   {
    "milestone": "M1",
@@ -6125,6 +5387,41 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "FU-PRESENCE-REVENUE-SCOPE",
+   "title": "Presence overview revenue and leads contact details are scoped",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-100",
+    "D-104"
+   ],
+   "records": [
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [
+    "H"
+   ],
+   "unlocks_direct": [
+    "WEB-HALVES-PAIRING"
+   ],
+   "unlocks_all": 1
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "FU-PROPOSAL-MONEY-TAG",
    "title": "KEY proposal writers tag money at creation, so proposal visibility stops depending on wording",
    "source": "V1-PLAN-RECUT",
@@ -6538,6 +5835,39 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "FU-VITEST-DECORATOR-METADATA",
+   "title": "Server tests run with decorator metadata, so DTO validation is exercised the way production runs it",
+   "source": "V1-PLAN-RECUT",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-239"
+   ],
+   "records": [
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: core"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "FU-BARE-400-AUDIT",
+    "FU-CORTEX-EXECUTE-STRUCTURED-DTO"
+   ],
+   "unlocks_all": 2
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "FU-WA-CONTACT-PHONE",
    "title": "A contact with only a phone number can get a WhatsApp share after the owner confirms the number once",
    "source": "V1-PLAN-RECUT",
@@ -6783,10 +6113,9 @@
    ],
    "unlocks_direct": [
     "DECIMALS-SERVER",
-    "RR-INTENT-PARSER-ONE-TOOL-LIST",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 145
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -6835,12 +6164,10 @@
    ],
    "unlocks_direct": [
     "H2-K6-CAPABILITY-PROJECTIONS",
-    "NAV-B-LINKS-KEY",
-    "RR-INTENT-PARSER-ONE-TOOL-LIST",
     "S3-E12-KEY-TOOL-LINK-CHECK",
     "SWEEP-RERUN-S7"
    ],
-   "unlocks_all": 54
+   "unlocks_all": 52
   },
   {
    "milestone": "M1",
@@ -6875,7 +6202,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -7137,7 +6464,187 @@
     "SWEEP-RERUN-S4",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 128
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "NAV-B-HIDE",
+   "title": "Hide census, part 1: the per-business read-only mechanism and the hidden routes around Customers, Sales, Schedule, Money and Settings",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "L",
+   "priority": "P1",
+   "kind": "consolidated",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-B-LEGACY-SERVER",
+    "USAGE-COUNT-SCRIPT",
+    "NAV-A1",
+    "SWP-CALENDAR-TRUTH",
+    "W11-WEB-INVENTORY-REFUSALS",
+    "HARNESS-REMOVAL"
+   ],
+   "unmet_deps": [
+    "HARNESS-REMOVAL"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "hide",
+    "hubs",
+    "payroll",
+    "whatsapp"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
+    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md",
+    "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "web: /app/accounting",
+    "web: /app/budgeting",
+    "web: /app/call-tasks",
+    "web: /app/continental-ops",
+    "web: /app/crm",
+    "web: /app/events",
+    "web: /app/finance",
+    "web: /app/helpdesk",
+    "web: /app/inbox",
+    "web: /app/key-connect",
+    "web: /app/payroll",
+    "web: /app/presence",
+    "web: /app/retainers",
+    "web: /app/sales-team",
+    "web: /app/seo",
+    "web: /app/settings",
+    "web: /app/structure",
+    "web: /app/time-tracking",
+    "web: /me",
+    "web: shared"
+   ],
+   "journeys": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "unlocks_direct": [
+    "KP2-EVENTS-OWNER-WEB",
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
+    "NAV-B-HIDE-ALIASES",
+    "SWEEP-RERUN-S7"
+   ],
+   "unlocks_all": 67
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "NAV-B-HIDE-2",
+   "title": "Hide census, part 2: the marketing, projects, contracts, procurement, automation, flow and KEY-extras route families",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "L",
+   "priority": "P1",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-B-HIDE"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "hide",
+    "hubs",
+    "whatsapp",
+    "crons",
+    "taskassignee"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-B-books-genome.md",
+    "docs/reconstruction/rnd/RND-F-PIPELINE.md"
+   ],
+   "areas": [
+    "web: /app/assets",
+    "web: /app/automations",
+    "web: /app/capture",
+    "web: /app/change-orders",
+    "web: /app/communicate",
+    "web: /app/content-ops",
+    "web: /app/contracts",
+    "web: /app/data-inbox",
+    "web: /app/evidence",
+    "web: /app/flows",
+    "web: /app/goals",
+    "web: /app/governance-flow",
+    "web: /app/intelligence",
+    "web: /app/key",
+    "web: /app/key-flows",
+    "web: /app/key-inbox",
+    "web: /app/key-modes",
+    "web: /app/legal",
+    "web: /app/market",
+    "web: /app/marketing",
+    "web: /app/marketing-flow",
+    "web: /app/operations",
+    "web: /app/operations-flow",
+    "web: /app/people-flow",
+    "web: /app/performance",
+    "web: /app/plans",
+    "web: /app/portal",
+    "web: /app/procurement",
+    "web: /app/projects",
+    "web: /app/social",
+    "web: /app/temporal-flow",
+    "web: /app/whatsapp",
+    "web: /app/workflows",
+    "web: shared"
+   ],
+   "journeys": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "unlocks_direct": [
+    "NAV-B-HIDE-ALIASES",
+    "SWEEP-RERUN-S7"
+   ],
+   "unlocks_all": 51
   },
   {
    "milestone": "M1",
@@ -7180,10 +6687,71 @@
     "J"
    ],
    "unlocks_direct": [
-    "NAV-B-HIDE",
     "SWEEP-RERUN-S7"
    ],
-   "unlocks_all": 77
+   "unlocks_all": 71
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "NAV-B-LINKS",
+   "title": "Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "L",
+   "priority": "P1",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-B-HIDE-2",
+    "TODAY-AGGREGATE",
+    "SWP-SERVICE-DEPOSIT",
+    "W11-RUNWAY-BURN-CURRENCY",
+    "DEMO-PREVIEW"
+   ],
+   "unmet_deps": [
+    "DEMO-PREVIEW"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "hide",
+    "hubs"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md"
+   ],
+   "areas": [
+    "package: shared",
+    "server: business-command-center",
+    "server: chatwoot",
+    "server: commerce",
+    "server: community",
+    "server: core",
+    "server: crm",
+    "server: documents",
+    "server: finance",
+    "server: flow",
+    "server: google-drive",
+    "server: growth-intelligence",
+    "server: identity",
+    "server: intelligence",
+    "server: onboarding-concierge",
+    "server: payments",
+    "server: site",
+    "server: social",
+    "web: shared"
+   ],
+   "journeys": [
+    "I",
+    "K"
+   ],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S7"
+   ],
+   "unlocks_all": 50
   },
   {
    "milestone": "M1",
@@ -7220,7 +6788,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 113
+   "unlocks_all": 108
   },
   {
    "milestone": "M1",
@@ -7873,7 +7441,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -8140,7 +7708,7 @@
     "FU-CONTACT-PANEL-PRUNE",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 78
+   "unlocks_all": 71
   },
   {
    "milestone": "M1",
@@ -8177,7 +7745,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -8215,7 +7783,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 109
   },
   {
    "milestone": "M1",
@@ -8295,7 +7863,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 109
   },
   {
    "milestone": "M1",
@@ -8330,7 +7898,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 69
   },
   {
    "milestone": "M1",
@@ -8373,7 +7941,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 137
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -8415,10 +7983,9 @@
     "K"
    ],
    "unlocks_direct": [
-    "BIZ-SWITCHER",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 121
+   "unlocks_all": 113
   },
   {
    "milestone": "M1",
@@ -8534,7 +8101,7 @@
     "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -8570,7 +8137,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 57
+   "unlocks_all": 55
   },
   {
    "milestone": "M1",
@@ -8605,7 +8172,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 143
   },
   {
    "milestone": "M1",
@@ -8644,7 +8211,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 69
   },
   {
    "milestone": "M1",
@@ -8716,7 +8283,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 146
   },
   {
    "milestone": "M1",
@@ -8754,10 +8321,8 @@
     "server: core"
    ],
    "journeys": [],
-   "unlocks_direct": [
-    "NAV-B-HIDE"
-   ],
-   "unlocks_all": 148
+   "unlocks_direct": [],
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -8796,7 +8361,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 109
   },
   {
    "milestone": "M1",
@@ -8831,7 +8396,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 117
+   "unlocks_all": 112
   },
   {
    "milestone": "M1",
@@ -8903,7 +8468,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 139
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -8944,7 +8509,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 146
   },
   {
    "milestone": "M1",
@@ -8985,7 +8550,7 @@
     "RR-ACTION-UNDERSTANDING-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 117
+   "unlocks_all": 112
   },
   {
    "milestone": "M1",
@@ -9026,7 +8591,7 @@
     "RR-CASH-TARGET",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 116
+   "unlocks_all": 111
   },
   {
    "milestone": "M1",
@@ -9206,10 +8771,8 @@
    "journeys": [
     "G"
    ],
-   "unlocks_direct": [
-    "NAV-B-HIDE"
-   ],
-   "unlocks_all": 76
+   "unlocks_direct": [],
+   "unlocks_all": 69
   },
   {
    "milestone": "M1",
@@ -9484,7 +9047,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 135
+   "unlocks_all": 130
   },
   {
    "milestone": "M1",
@@ -9530,7 +9093,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 148
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -9571,6 +9134,44 @@
     "QUICK-SALE-WEB"
    ],
    "unlocks_all": 51
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "BIZ-SWITCHER",
+   "title": "A small business switcher in the account menu for owners and accountants with more than one business (D-10)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "SWP-SHELL-MINOR",
+    "SWP-REMOVED-MEMBER-NOTICE",
+    "NAV-A1",
+    "SWP-KEY-SHELL-SMOKE"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "switcher"
+   ],
+   "records": [],
+   "areas": [
+    "web: shared"
+   ],
+   "journeys": [
+    "J"
+   ],
+   "unlocks_direct": [
+    "H1-S1-GATE",
+    "SWEEP-RERUN-S5"
+   ],
+   "unlocks_all": 52
   },
   {
    "milestone": "M1",
@@ -9994,6 +9595,41 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "FU-NMS-SERVER-METADATA",
+   "title": "A server spec reads the compiled controllers' module scopes for every NAV-A1 cited route",
+   "source": "V1-PLAN-RECUT",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-A1"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-179"
+   ],
+   "records": [
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "web: shared"
+   ],
+   "journeys": [
+    "A",
+    "J"
+   ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "FU-OPENAI-FINISH-REASON",
    "title": "OpenAI-compatible stream adapters treat a close without a finish reason as a failure",
    "source": "V1-PLAN-RECUT",
@@ -10253,6 +9889,94 @@
    "journeys": [],
    "unlocks_direct": [],
    "unlocks_all": 0
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "HIDE-DEV-WEBHOOKS",
+   "title": "Hide Settings > Developers (API keys) and Settings > Webhooks until V1.5; the scope fixes stay",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-B-HIDE",
+    "NAV-B-HIDE-2",
+    "NAV-A2"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "devhooks",
+    "hide",
+    "apikeyrevoke",
+    "webhookcreator"
+   ],
+   "records": [],
+   "areas": [
+    "web: /app/settings",
+    "web: shared"
+   ],
+   "journeys": [
+    "J"
+   ],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S7"
+   ],
+   "unlocks_all": 50
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "NAV-B-LINKS-KEY",
+   "title": "Server link census and remap, part 2: the KEY emitters (capability map, tool registry, role engine, KEY services)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "L",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-B-LINKS",
+    "KEY-TOOL-DOMAIN-HIDE"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "hide",
+    "hubs"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-B-books-genome.md",
+    "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md"
+   ],
+   "areas": [
+    "server: ai",
+    "server: autopilot",
+    "server: blueprint",
+    "server: business-genome",
+    "server: core",
+    "server: intelligence",
+    "server: key-inbox",
+    "server: keyflow-command"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S7"
+   ],
+   "unlocks_all": 50
   },
   {
    "milestone": "M1",
@@ -10527,6 +10251,50 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
+   "title": "IntentParser offers the model the same per-business v1 tool set as chat, derived from FLOW_TOOLS, not a hand-written list",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "KEY-TOOL-ALLOWLIST",
+    "KEY-TOOL-DOMAIN-HIDE"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-17",
+    "D-119"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+    "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md"
+   ],
+   "areas": [
+    "server: ai"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [
+    "H2-L6-PATHWAY-INTENT-PARSER"
+   ],
+   "unlocks_all": 1
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "RR-JOB-TENANT-CONTEXT",
    "title": "Per-business background work runs inside a tenant context so the Prisma tenant extension scopes it; a census lists every background entry point's tenancy mode",
    "source": "V1-PLAN-RECUT",
@@ -10766,6 +10534,49 @@
    "journeys": [],
    "unlocks_direct": [],
    "unlocks_all": 0
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "RR-OWNER-RULINGS-RECORD",
+   "title": "Record the owner's answers to the research-recommendation owner questions that hold packets (OQ-5, OQ-13, OQ-19, OQ-30) and the two RR migration approvals",
+   "source": "V1-PLAN-RECUT",
+   "lane": "docs",
+   "size": "XS",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "S1-RULINGS-RECORD"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-167"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "RR-CONNECTOR-CONFORMANCE",
+    "RR-DB-CRYPTO-PROD-GUARD",
+    "RR-ERASE-BUSINESS-TWO-STEP",
+    "RR-MIGRATION-CASH-TARGET",
+    "RR-MIGRATION-UNDO-TABLE"
+   ],
+   "unlocks_all": 15
   },
   {
    "milestone": "M1",
@@ -11147,10 +10958,9 @@
     "F"
    ],
    "unlocks_direct": [
-    "NAV-B-HIDE",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 69
   },
   {
    "milestone": "M1",
@@ -11225,7 +11035,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11259,7 +11069,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -11298,7 +11108,7 @@
     "CLAIM-LOOP",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 137
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -11332,7 +11142,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -11403,10 +11213,9 @@
     "J"
    ],
    "unlocks_direct": [
-    "BIZ-SWITCHER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -11439,7 +11248,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11479,7 +11288,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 145
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -11519,7 +11328,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 145
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -11560,7 +11369,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 145
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -11594,7 +11403,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 109
   },
   {
    "milestone": "M1",
@@ -11813,7 +11622,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 146
   },
   {
    "milestone": "M1",
@@ -11853,7 +11662,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 145
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -11888,7 +11697,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 115
+   "unlocks_all": 110
   },
   {
    "milestone": "M1",
@@ -11924,7 +11733,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 145
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -11998,7 +11807,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 152
+   "unlocks_all": 143
   },
   {
    "milestone": "M1",
@@ -12042,7 +11851,7 @@
     "DEMO-PREVIEW",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 145
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -12120,7 +11929,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 140
   },
   {
    "milestone": "M1",
@@ -12188,10 +11997,9 @@
     "H"
    ],
    "unlocks_direct": [
-    "NAV-B-LINKS",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 114
+   "unlocks_all": 109
   },
   {
    "milestone": "M1",
@@ -12263,7 +12071,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 138
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -12503,6 +12311,47 @@
    "journeys": [
     "K"
    ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "RR-ARCH-SCAN-CI",
+   "title": "CI runs the deterministic architecture scanners on each PR and reports the map diff (report-only; blocking needs an owner ruling)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "FU-ARCH-MAP-REFRESH"
+   ],
+   "unmet_deps": [
+    "FU-ARCH-MAP-REFRESH"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-22"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "CI and scripts"
+   ],
+   "journeys": [],
    "unlocks_direct": [],
    "unlocks_all": 0
   },
@@ -12810,6 +12659,42 @@
    "areas": [
     "CI and scripts",
     "repository setup"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "RR-INDEX-COVERAGE-REPORT",
+   "title": "Census: every tenant model has an index led by businessId, or is acknowledged in a shrink-only list (first slice of the access-path audit)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-167"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "lane: server"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -13228,7 +13113,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 69
   },
   {
    "milestone": "M1",
@@ -13306,6 +13191,48 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "SWP-SHELL-MINOR",
+   "title": "The offline banner is silent while online",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "kind": "shrunk",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "W11-WEB-ACTION-DETAIL-WRAP"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "web: shared"
+   ],
+   "journeys": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K"
+   ],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S5"
+   ],
+   "unlocks_all": 52
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "SWP-UI-COPY",
    "title": "Plain words instead of developer text in Calendar, Events and Settings",
    "source": "V1-PLAN-RECUT",
@@ -13336,7 +13263,43 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 76
+   "unlocks_all": 69
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "TOF-CI-PYTHON-HARVESTER",
+   "title": "CI runs the scripts/intelligence harvester tests with Python (PRS-M54)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P3",
+   "kind": "kept",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [
+    "TOF-WORKER-CURSOR-PROOF"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-D-github.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "CI and scripts"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "GATE-JOURNEY-RUN"
+   ],
+   "unlocks_all": 49
   },
   {
    "milestone": "M1",
@@ -13366,7 +13329,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 50
+   "unlocks_all": 49
   },
   {
    "milestone": "M1",
@@ -13396,7 +13359,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 50
+   "unlocks_all": 49
   },
   {
    "milestone": "M1",
@@ -13427,10 +13390,8 @@
     "CI and scripts"
    ],
    "journeys": [],
-   "unlocks_direct": [
-    "TOF-CI-PYTHON-HARVESTER"
-   ],
-   "unlocks_all": 50
+   "unlocks_direct": [],
+   "unlocks_all": 49
   },
   {
    "milestone": "M1",
@@ -13596,10 +13557,8 @@
     "web: /app/finance"
    ],
    "journeys": [],
-   "unlocks_direct": [
-    "SWP-SHELL-MINOR"
-   ],
-   "unlocks_all": 54
+   "unlocks_direct": [],
+   "unlocks_all": 52
   },
   {
    "milestone": "M2",
@@ -16048,6 +16007,35 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "NAV-B-HIDE-ALIASES",
+   "title": "Hidden modules stay hidden at their alias addresses too",
+   "source": "WORK-LEDGER follow_ups",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "kind": "follow-up",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "NAV-B-HIDE",
+    "NAV-B-HIDE-2"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "PLAN-STATUS-RECONCILE",
    "title": "The plans agree with main: no done packet depends on an open one, and no premise is stale",
    "source": "WORK-LEDGER follow_ups",
@@ -16317,6 +16305,40 @@
     "lane: server"
    ],
    "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "FU-BARE-400-AUDIT",
+   "title": "HTTP negative tests that assert a bare 400 still prove the check they target",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "kind": "new",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [
+    "FU-VITEST-DECORATOR-METADATA"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261"
+   ],
+   "records": [
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [
+    "K"
+   ],
    "unlocks_direct": [],
    "unlocks_all": 0
   },
@@ -19195,6 +19217,87 @@
     "server: core",
     "web: /app/change-orders",
     "web: shared"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "RR-CONNECTOR-CONFORMANCE",
+   "title": "Connector conformance harness: a platform env key or a stored row is not 'connected'; failed smoke tests write no status; unimplemented sync is never success",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-CONNECTOR-STACK-CENSUS",
+    "RR-OWNER-RULINGS-RECORD"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-138"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: core"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "WEB-HALVES-PAIRING"
+   ],
+   "unlocks_all": 1
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "RR-ERASE-BUSINESS-TWO-STEP",
+   "title": "Whole-business GDPR erasure needs a second, deliberate act and leaves a durable record (form set by the owner's answer)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "kind": "new",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-OWNER-RULINGS-RECORD"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-25",
+    "D-167"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: admin-platform",
+    "server: core"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -22979,6 +23082,94 @@
   {
    "milestone": "M2",
    "wave": 0,
+   "id": "RR-MIGRATION-CASH-TARGET",
+   "title": "Isolated migration: Business.cashRunwayTargetMonths (nullable Float), proven on a fresh database",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "new",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-OWNER-RULINGS-RECORD"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-167"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "package: db",
+    "server: core"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [
+    "RR-CASH-TARGET"
+   ],
+   "unlocks_all": 2
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
+   "id": "RR-MIGRATION-UNDO-TABLE",
+   "title": "Isolated migration: the key_undoable_actions table for durable KEY undo records, proven on a fresh database",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "todo",
+   "readiness": "ready to code",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-OWNER-RULINGS-RECORD"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-167"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "package: db",
+    "server: core"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [
+    "RR-UNDO-DURABLE"
+   ],
+   "unlocks_all": 7
+  },
+  {
+   "milestone": "M2",
+   "wave": 0,
    "id": "RR-MODEL-SELECTION-ONE-SEAM",
    "title": "One model-selection seam: delete the dead cortex provider-selection map and ratchet model ids outside the gateway",
    "source": "V1-PLAN-RECUT",
@@ -23241,42 +23432,6 @@
   {
    "milestone": "M2",
    "wave": 1,
-   "id": "FU-BARE-400-AUDIT",
-   "title": "HTTP negative tests that assert a bare 400 still prove the check they target",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "M",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [
-    "FU-VITEST-DECORATOR-METADATA"
-   ],
-   "unmet_deps": [
-    "FU-VITEST-DECORATOR-METADATA"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261"
-   ],
-   "records": [
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 1,
    "id": "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
    "title": "Adopt a second capability (commerce_send_invoice) into the action boundary so it leaves a fingerprint-bound outcome-evidence receipt",
    "source": "V1-PLAN-RECUT",
@@ -23374,91 +23529,6 @@
   {
    "milestone": "M2",
    "wave": 1,
-   "id": "RR-CONNECTOR-CONFORMANCE",
-   "title": "Connector conformance harness: a platform env key or a stored row is not 'connected'; failed smoke tests write no status; unimplemented sync is never success",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-CONNECTOR-STACK-CENSUS",
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "unmet_deps": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-138"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "server: core"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "WEB-HALVES-PAIRING"
-   ],
-   "unlocks_all": 1
-  },
-  {
-   "milestone": "M2",
-   "wave": 1,
-   "id": "RR-ERASE-BUSINESS-TWO-STEP",
-   "title": "Whole-business GDPR erasure needs a second, deliberate act and leaves a durable record (form set by the owner's answer)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "M",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "unmet_deps": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-25",
-    "D-167"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "server: admin-platform",
-    "server: core"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 1,
    "id": "FU-PRODUCT-FORM-LEAVE-NOTES",
    "title": "Leave-while-saving review notes: audit every write that opts out of the in-flight count; the census of opt-outs matches only the literal nonMutating: true; a GET sent through apiPost counts as a write",
    "source": "WORK-LEDGER follow_ups",
@@ -23522,177 +23592,6 @@
   {
    "milestone": "M2",
    "wave": 1,
-   "id": "RR-EVAL-RUN-LINEAGE",
-   "title": "Every eval run records the suite version, a definition hash and the commit it ran on, and a suite whose assertions change without a version bump fails a ratchet",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "XS",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-EVAL-HARNESS-NO-VACUOUS"
-   ],
-   "unmet_deps": [
-    "RR-EVAL-HARNESS-NO-VACUOUS"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-257"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
-   ],
-   "areas": [
-    "server: key-cortex"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [
-    "H2-ORGAN-MEASURE-HARNESS",
-    "KMA-01-HARNESS",
-    "RW-R6-OFFLINE-LIVE-MODEL-RUNNER",
-    "S3-E9-BETA-EVAL-GATE"
-   ],
-   "unlocks_all": 33
-  },
-  {
-   "milestone": "M2",
-   "wave": 1,
-   "id": "RR-MIGRATION-CASH-TARGET",
-   "title": "Isolated migration: Business.cashRunwayTargetMonths (nullable Float), proven on a fresh database",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "XS",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "unmet_deps": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-167"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "package: db",
-    "server: core"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [
-    "RR-CASH-TARGET"
-   ],
-   "unlocks_all": 2
-  },
-  {
-   "milestone": "M2",
-   "wave": 1,
-   "id": "RR-MIGRATION-UNDO-TABLE",
-   "title": "Isolated migration: the key_undoable_actions table for durable KEY undo records, proven on a fresh database",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "unmet_deps": [
-    "RR-OWNER-RULINGS-RECORD"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-167"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "package: db",
-    "server: core"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [
-    "RR-UNDO-DURABLE"
-   ],
-   "unlocks_all": 7
-  },
-  {
-   "milestone": "M2",
-   "wave": 2,
-   "id": "W11-ORDER-METADATA-WRITERS",
-   "title": "Abandoned-checkout flag and Shopify order sync write order metadata in one statement (F-27)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P2",
-   "kind": "kept",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "SWP-QUERY-CORS-HEADERS"
-   ],
-   "unmet_deps": [
-    "SWP-QUERY-CORS-HEADERS"
-   ],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "server: core",
-    "server: marketplace",
-    "server: public-events",
-    "server: shopify"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 2,
    "id": "RR-CASH-TARGET",
    "title": "Owner-set cash runway target: the 'Protect cash runway' money move fires against the business's own target instead of a hard-coded three months, revenue-scoped and suggestion-only",
    "source": "V1-PLAN-RECUT",
@@ -23746,7 +23645,53 @@
   },
   {
    "milestone": "M2",
-   "wave": 2,
+   "wave": 1,
+   "id": "RR-EVAL-RUN-LINEAGE",
+   "title": "Every eval run records the suite version, a definition hash and the commit it ran on, and a suite whose assertions change without a version bump fails a ratchet",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "kind": "new",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-EVAL-HARNESS-NO-VACUOUS"
+   ],
+   "unmet_deps": [
+    "RR-EVAL-HARNESS-NO-VACUOUS"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-257"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
+   ],
+   "areas": [
+    "server: key-cortex"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [
+    "H2-ORGAN-MEASURE-HARNESS",
+    "KMA-01-HARNESS",
+    "RW-R6-OFFLINE-LIVE-MODEL-RUNNER",
+    "S3-E9-BETA-EVAL-GATE"
+   ],
+   "unlocks_all": 33
+  },
+  {
+   "milestone": "M2",
+   "wave": 1,
    "id": "RR-UNDO-DURABLE",
    "title": "KEY undo records are durable (database, business-scoped, atomic claim) instead of a 5-minute in-process Map",
    "source": "V1-PLAN-RECUT",
@@ -23796,39 +23741,7 @@
   },
   {
    "milestone": "M2",
-   "wave": 3,
-   "id": "NAV-B-HIDE-ALIASES",
-   "title": "Hidden modules stay hidden at their alias addresses too",
-   "source": "WORK-LEDGER follow_ups",
-   "lane": "web",
-   "size": "S",
-   "priority": "P1",
-   "kind": "follow-up",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "NAV-B-HIDE",
-    "NAV-B-HIDE-2"
-   ],
-   "unmet_deps": [
-    "NAV-B-HIDE",
-    "NAV-B-HIDE-2"
-   ],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 3,
+   "wave": 2,
    "id": "RR-CASH-TARGET-WEB",
    "title": "The cash runway target can be set from the finance settings screen",
    "source": "WORK-LEDGER follow_ups",
@@ -23858,6 +23771,39 @@
   },
   {
    "milestone": "M2",
+   "wave": 2,
+   "id": "W11-ORDER-METADATA-WRITERS",
+   "title": "Abandoned-checkout flag and Shopify order sync write order metadata in one statement (F-27)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "kept",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "SWP-QUERY-CORS-HEADERS"
+   ],
+   "unmet_deps": [
+    "SWP-QUERY-CORS-HEADERS"
+   ],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [],
+   "areas": [
+    "server: core",
+    "server: marketplace",
+    "server: public-events",
+    "server: shopify"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
    "wave": 8,
    "id": "WEB-HALVES-PAIRING",
    "title": "Four server packets get their missing web halves",
@@ -23877,7 +23823,6 @@
     "RR-CONNECTOR-CONFORMANCE"
    ],
    "unmet_deps": [
-    "FU-PRESENCE-REVENUE-SCOPE",
     "KP2-PAYMENT-STATUS-VOCAB",
     "R23-STOREFRONT-INTELLIGENCE-TRUTH",
     "RR-CONNECTOR-CONFORMANCE"
@@ -27353,6 +27298,49 @@
   {
    "milestone": "M3",
    "wave": 1,
+   "id": "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
+   "title": "Apply the healthcare enterprise profile per business, including turning on selected v1-hidden modules (governance, structure, payroll, contracts, procurement) for that business only",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "server",
+   "size": "M",
+   "priority": "P0",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-DESIGN",
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
+    "NAV-B-HIDE"
+   ],
+   "unmet_deps": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-DESIGN",
+    "H1-FND-ENGINE-ENTITLEMENT-SERVER"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-397",
+    "D-396",
+    "D-388"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "MD-CS-CASES-SERVER",
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "unlocks_all": 14
+  },
+  {
+   "milestone": "M3",
+   "wave": 1,
    "id": "H1-BETA-IMPORT-BATCH-SERVER",
    "title": "Import batches with a dry run and an undo",
    "source": "PROGRAMME-PLAN-001",
@@ -28441,6 +28429,51 @@
   {
    "milestone": "M3",
    "wave": 2,
+   "id": "MD-HR-ENGAGEMENTS-SERVER",
+   "title": "Engagement on each position: permanent, part-time, fixed-term, contractor or external provider, with start and end, pay basis (salary, hourly, per visit) and offboarding that revokes access in the same step",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "server",
+   "size": "M",
+   "priority": "P0",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
+    "R23-MEMBER-SUSPENSION"
+   ],
+   "unmet_deps": [
+    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
+    "R23-MEMBER-SUSPENSION"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-397",
+    "D-396",
+    "D-388"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "MD-FIELD-TERRITORY-TRAVEL-SERVER",
+    "MD-HR-LEAVE-SERVER",
+    "MD-HR-PAY-INPUTS-SERVER",
+    "MD-HR-RECRUIT-SERVER",
+    "MD-HR-REVIEWS-SERVER"
+   ],
+   "unlocks_all": 11
+  },
+  {
+   "milestone": "M3",
+   "wave": 2,
    "id": "MD-INT-CONTRACT-DESIGN",
    "title": "Clinical app contract: system-of-record table per field; event types (service requested, availability, appointment booked/rescheduled/cancelled, visit completed with no clinical content, billing item, de-identified performance); JSON schemas with a forbidden-field list from the data-class register; per-business credentials, signed requests with timestamp, key rotation; idempotency keys, ordering, retries, dead letters; opaque cross-references",
    "source": "PROGRAMME-PLAN-001",
@@ -28567,50 +28600,6 @@
    "journeys": [],
    "unlocks_direct": [],
    "unlocks_all": 0
-  },
-  {
-   "milestone": "M3",
-   "wave": 2,
-   "id": "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
-   "title": "Apply the healthcare enterprise profile per business, including turning on selected v1-hidden modules (governance, structure, payroll, contracts, procurement) for that business only",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "server",
-   "size": "M",
-   "priority": "P0",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MD-PROFILE-HEALTH-ENTERPRISE-DESIGN",
-    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
-    "NAV-B-HIDE"
-   ],
-   "unmet_deps": [
-    "MD-PROFILE-HEALTH-ENTERPRISE-DESIGN",
-    "H1-FND-ENGINE-ENTITLEMENT-SERVER",
-    "NAV-B-HIDE"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-397",
-    "D-396",
-    "D-388"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "MD-CS-CASES-SERVER",
-    "MD-HR-ENGAGEMENTS-SERVER"
-   ],
-   "unlocks_all": 14
   },
   {
    "milestone": "M3",
@@ -29476,51 +29465,6 @@
     "MD-JOURNEY-MED-DAY1"
    ],
    "unlocks_all": 1
-  },
-  {
-   "milestone": "M3",
-   "wave": 3,
-   "id": "MD-HR-ENGAGEMENTS-SERVER",
-   "title": "Engagement on each position: permanent, part-time, fixed-term, contractor or external provider, with start and end, pay basis (salary, hourly, per visit) and offboarding that revokes access in the same step",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "server",
-   "size": "M",
-   "priority": "P0",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
-    "R23-MEMBER-SUSPENSION"
-   ],
-   "unmet_deps": [
-    "MD-PROFILE-HEALTH-ENTERPRISE-SERVER",
-    "R23-MEMBER-SUSPENSION"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-397",
-    "D-396",
-    "D-388"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "MD-FIELD-TERRITORY-TRAVEL-SERVER",
-    "MD-HR-LEAVE-SERVER",
-    "MD-HR-PAY-INPUTS-SERVER",
-    "MD-HR-RECRUIT-SERVER",
-    "MD-HR-REVIEWS-SERVER"
-   ],
-   "unlocks_all": 11
   },
   {
    "milestone": "M3",
@@ -32662,7 +32606,6 @@
     "H1-S1-SWEEP-RECONCILE",
     "H1-S1-SWJS-HARDENING",
     "H1-S1-ROTATION-REHEARSAL",
-    "BIZ-SWITCHER",
     "P251",
     "P358",
     "P384",
@@ -37182,6 +37125,45 @@
   {
    "milestone": "M4",
    "wave": 3,
+   "id": "MD-FIELD-TERRITORY-TRAVEL-SERVER",
+   "title": "Territories per field team, travel buffer between visits, mileage claim inputs",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "unmet_deps": [
+    "H1-E3-DISPATCH-BOARD-SERVER",
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-397",
+    "D-396",
+    "D-388"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M4",
+   "wave": 3,
    "id": "MD-GOV-REGISTER-WEB",
    "title": "Registers and resolutions screens: governing documents, directors, shareholders, resolutions with vote status",
    "source": "PROGRAMME-PLAN-001",
@@ -37211,6 +37193,123 @@
    ],
    "areas": [
     "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M4",
+   "wave": 3,
+   "id": "MD-HR-LEAVE-SERVER",
+   "title": "Leave: requests, approval by the configured approver (never self), balances by engagement policy, approved leave blocks availability and dispatch",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MD-HR-ENGAGEMENTS-SERVER",
+    "S3-E6-REGISTER-SCHEMA"
+   ],
+   "unmet_deps": [
+    "MD-HR-ENGAGEMENTS-SERVER",
+    "S3-E6-REGISTER-SCHEMA"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-397",
+    "D-396",
+    "D-388"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "MD-HR-ROSTER-SERVER"
+   ],
+   "unlocks_all": 3
+  },
+  {
+   "milestone": "M4",
+   "wave": 3,
+   "id": "MD-HR-RECRUIT-SERVER",
+   "title": "Recruitment: vacancies, applicants (minimum data, retention period), offer to engagement",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "unmet_deps": [
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-397",
+    "D-396",
+    "D-388"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "MD-HR-RECRUIT-WEB"
+   ],
+   "unlocks_all": 1
+  },
+  {
+   "milestone": "M4",
+   "wave": 3,
+   "id": "MD-HR-REVIEWS-SERVER",
+   "title": "Performance reviews on the existing staff performance snapshot: review cycles, objectives, sign-off",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "unmet_deps": [
+    "MD-HR-ENGAGEMENTS-SERVER"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-397",
+    "D-396",
+    "D-388"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "lane: server"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -38368,10 +38467,10 @@
   {
    "milestone": "M4",
    "wave": 4,
-   "id": "MD-FIELD-TERRITORY-TRAVEL-SERVER",
-   "title": "Territories per field team, travel buffer between visits, mileage claim inputs",
+   "id": "MD-HR-RECRUIT-WEB",
+   "title": "Recruitment screens",
    "source": "PROGRAMME-PLAN-001",
-   "lane": "server",
+   "lane": "web",
    "size": "M",
    "priority": "P2",
    "kind": "build",
@@ -38380,12 +38479,10 @@
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
-    "H1-E3-DISPATCH-BOARD-SERVER",
-    "MD-HR-ENGAGEMENTS-SERVER"
+    "MD-HR-RECRUIT-SERVER"
    ],
    "unmet_deps": [
-    "H1-E3-DISPATCH-BOARD-SERVER",
-    "MD-HR-ENGAGEMENTS-SERVER"
+    "MD-HR-RECRUIT-SERVER"
    ],
    "owner_questions": [],
    "decisions": [
@@ -38398,7 +38495,7 @@
     "docs/reconstruction/programme-designs/med-domain-enterprise.json"
    ],
    "areas": [
-    "lane: server"
+    "lane: web"
    ],
    "journeys": [],
    "unlocks_direct": [],
@@ -38407,11 +38504,11 @@
   {
    "milestone": "M4",
    "wave": 4,
-   "id": "MD-HR-LEAVE-SERVER",
-   "title": "Leave: requests, approval by the configured approver (never self), balances by engagement policy, approved leave blocks availability and dispatch",
+   "id": "MD-HR-ROSTER-SERVER",
+   "title": "Rosters: shifts per location and field team built on availability; conflicts with leave, bookings and credential validity",
    "source": "PROGRAMME-PLAN-001",
    "lane": "server",
-   "size": "M",
+   "size": "L",
    "priority": "P2",
    "kind": "build",
    "status": "todo",
@@ -38419,12 +38516,12 @@
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
-    "MD-HR-ENGAGEMENTS-SERVER",
-    "S3-E6-REGISTER-SCHEMA"
+    "MD-HR-LEAVE-SERVER",
+    "S3-E6-CREDENTIAL-DISPATCH-BLOCK"
    ],
    "unmet_deps": [
-    "MD-HR-ENGAGEMENTS-SERVER",
-    "S3-E6-REGISTER-SCHEMA"
+    "MD-HR-LEAVE-SERVER",
+    "S3-E6-CREDENTIAL-DISPATCH-BLOCK"
    ],
    "owner_questions": [],
    "decisions": [
@@ -38441,85 +38538,9 @@
    ],
    "journeys": [],
    "unlocks_direct": [
-    "MD-HR-ROSTER-SERVER"
+    "MD-HR-ROSTER-LEAVE-WEB"
    ],
-   "unlocks_all": 3
-  },
-  {
-   "milestone": "M4",
-   "wave": 4,
-   "id": "MD-HR-RECRUIT-SERVER",
-   "title": "Recruitment: vacancies, applicants (minimum data, retention period), offer to engagement",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "server",
-   "size": "M",
-   "priority": "P2",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MD-HR-ENGAGEMENTS-SERVER"
-   ],
-   "unmet_deps": [
-    "MD-HR-ENGAGEMENTS-SERVER"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-397",
-    "D-396",
-    "D-388"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "MD-HR-RECRUIT-WEB"
-   ],
-   "unlocks_all": 1
-  },
-  {
-   "milestone": "M4",
-   "wave": 4,
-   "id": "MD-HR-REVIEWS-SERVER",
-   "title": "Performance reviews on the existing staff performance snapshot: review cycles, objectives, sign-off",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "server",
-   "size": "M",
-   "priority": "P2",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MD-HR-ENGAGEMENTS-SERVER"
-   ],
-   "unmet_deps": [
-    "MD-HR-ENGAGEMENTS-SERVER"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-397",
-    "D-396",
-    "D-388"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
+   "unlocks_all": 2
   },
   {
    "milestone": "M4",
@@ -39483,11 +39504,11 @@
   {
    "milestone": "M4",
    "wave": 5,
-   "id": "MD-HR-RECRUIT-WEB",
-   "title": "Recruitment screens",
+   "id": "MD-HR-ROSTER-LEAVE-WEB",
+   "title": "Roster and leave screens",
    "source": "PROGRAMME-PLAN-001",
    "lane": "web",
-   "size": "M",
+   "size": "L",
    "priority": "P2",
    "kind": "build",
    "status": "todo",
@@ -39495,10 +39516,10 @@
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
-    "MD-HR-RECRUIT-SERVER"
+    "MD-HR-ROSTER-SERVER"
    ],
    "unmet_deps": [
-    "MD-HR-RECRUIT-SERVER"
+    "MD-HR-ROSTER-SERVER"
    ],
    "owner_questions": [],
    "decisions": [
@@ -39514,49 +39535,10 @@
     "lane: web"
    ],
    "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M4",
-   "wave": 5,
-   "id": "MD-HR-ROSTER-SERVER",
-   "title": "Rosters: shifts per location and field team built on availability; conflicts with leave, bookings and credential validity",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "server",
-   "size": "L",
-   "priority": "P2",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MD-HR-LEAVE-SERVER",
-    "S3-E6-CREDENTIAL-DISPATCH-BLOCK"
-   ],
-   "unmet_deps": [
-    "MD-HR-LEAVE-SERVER",
-    "S3-E6-CREDENTIAL-DISPATCH-BLOCK"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-397",
-    "D-396",
-    "D-388"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
    "unlocks_direct": [
-    "MD-HR-ROSTER-LEAVE-WEB"
+    "MD-GATE-ENTERPRISE"
    ],
-   "unlocks_all": 2
+   "unlocks_all": 1
   },
   {
    "milestone": "M4",
@@ -39912,22 +39894,34 @@
   {
    "milestone": "M4",
    "wave": 6,
-   "id": "MD-HR-ROSTER-LEAVE-WEB",
-   "title": "Roster and leave screens",
+   "id": "MD-GATE-ENTERPRISE",
+   "title": "Enterprise gate: the twelve gates at PRODUCTION_VERIFIED with live journeys, and founders acceptance of each",
    "source": "PROGRAMME-PLAN-001",
-   "lane": "web",
-   "size": "L",
+   "lane": "gate",
+   "size": "M",
    "priority": "P2",
-   "kind": "build",
+   "kind": "gate",
    "status": "todo",
    "readiness": "waits on earlier packets",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
-    "MD-HR-ROSTER-SERVER"
+    "MD-INT-SYNTHETIC-CONTRACT-TEST",
+    "MD-REV-BILLING-WEB",
+    "MD-INV-BATCH-WEB",
+    "MD-INV-EQUIPMENT-WEB",
+    "MD-HR-ROSTER-LEAVE-WEB",
+    "MD-COMP-AUDIT-PROGRAMME-SERVER",
+    "MD-PRIV-MARKETING-FENCE-SERVER"
    ],
    "unmet_deps": [
-    "MD-HR-ROSTER-SERVER"
+    "MD-INT-SYNTHETIC-CONTRACT-TEST",
+    "MD-REV-BILLING-WEB",
+    "MD-INV-BATCH-WEB",
+    "MD-INV-EQUIPMENT-WEB",
+    "MD-HR-ROSTER-LEAVE-WEB",
+    "MD-COMP-AUDIT-PROGRAMME-SERVER",
+    "MD-PRIV-MARKETING-FENCE-SERVER"
    ],
    "owner_questions": [],
    "decisions": [
@@ -39940,13 +39934,11 @@
     "docs/reconstruction/programme-designs/med-domain-enterprise.json"
    ],
    "areas": [
-    "lane: web"
+    "lane: gate"
    ],
    "journeys": [],
-   "unlocks_direct": [
-    "MD-GATE-ENTERPRISE"
-   ],
-   "unlocks_all": 1
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M4",
@@ -40065,55 +40057,6 @@
     "KP2-OFFER-TRACKING-SERVER"
    ],
    "unlocks_all": 3
-  },
-  {
-   "milestone": "M4",
-   "wave": 7,
-   "id": "MD-GATE-ENTERPRISE",
-   "title": "Enterprise gate: the twelve gates at PRODUCTION_VERIFIED with live journeys, and founders acceptance of each",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P2",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MD-INT-SYNTHETIC-CONTRACT-TEST",
-    "MD-REV-BILLING-WEB",
-    "MD-INV-BATCH-WEB",
-    "MD-INV-EQUIPMENT-WEB",
-    "MD-HR-ROSTER-LEAVE-WEB",
-    "MD-COMP-AUDIT-PROGRAMME-SERVER",
-    "MD-PRIV-MARKETING-FENCE-SERVER"
-   ],
-   "unmet_deps": [
-    "MD-INT-SYNTHETIC-CONTRACT-TEST",
-    "MD-REV-BILLING-WEB",
-    "MD-INV-BATCH-WEB",
-    "MD-INV-EQUIPMENT-WEB",
-    "MD-HR-ROSTER-LEAVE-WEB",
-    "MD-COMP-AUDIT-PROGRAMME-SERVER",
-    "MD-PRIV-MARKETING-FENCE-SERVER"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-397",
-    "D-396",
-    "D-388"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "lane: gate"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
   },
   {
    "milestone": "M4",
@@ -40532,8 +40475,7 @@
    ],
    "unmet_deps": [
     "KP2-TICKET-CHECKIN-SERVER",
-    "KP2-OWNER-SECTIONS-WEB",
-    "NAV-B-HIDE"
+    "KP2-OWNER-SECTIONS-WEB"
    ],
    "owner_questions": [],
    "decisions": [
@@ -45769,8 +45711,7 @@
    ],
    "unmet_deps": [
     "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "RR-INTENT-PARSER-ONE-TOOL-LIST"
+    "H2-KERNEL-GOVERNANCE-NEGATIVES"
    ],
    "owner_questions": [],
    "decisions": [

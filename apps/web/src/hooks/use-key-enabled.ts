@@ -51,7 +51,7 @@ function sessionKey(): string {
   if (typeof window === "undefined") return "";
   try {
     return window.localStorage?.getItem("kf_admin_token") ?? window.localStorage?.getItem("kf_token") ?? "";
-  } catch {
+  } catch (__nfErr) { console.warn(`[use-key-enabled] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "";
   }
 }

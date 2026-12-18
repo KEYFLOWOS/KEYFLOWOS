@@ -100,7 +100,7 @@ export function usePlan(): UsePlanResult {
         planCache.businessId = businessId;
         setData(planData);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-plan] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       if (reqSeqRef.current === seq) {
         setLoadedBusinessId(businessId);
@@ -147,7 +147,7 @@ export function usePlan(): UsePlanResult {
           planCache.businessId = businessId;
           setData(planData);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-plan] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       } finally {
         if (reqSeqRef.current === seq) {
           setLoadedBusinessId(businessId);

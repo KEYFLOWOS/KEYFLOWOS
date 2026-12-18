@@ -417,7 +417,6 @@ export function LaunchMode({
             <CustomDomainPanel
               businessId={businessId}
               domain={_storefrontConfig?.customDomain || ""}
-              onChange={() => {}}
             />
           </AccordionSection>
           <AccordionSection

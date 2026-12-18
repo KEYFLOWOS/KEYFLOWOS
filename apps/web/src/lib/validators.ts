@@ -43,7 +43,7 @@ export function validateUrl(value: string): string | null {
       return "URL must start with http:// or https://";
     }
     return null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[validators] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "Please enter a valid URL";
   }
 }

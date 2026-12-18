@@ -599,7 +599,7 @@ function resolveImport(spec: string, fromFile: string, appRoot: string): string[
 function read(file: string): string {
   try {
     return fs.readFileSync(file, 'utf8');
-  } catch {
+  } catch (__nfErr) { console.warn(`[tool-route-audit] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return '';
   }
 }

@@ -41,7 +41,7 @@ function loadSettings(): LocalVoiceSettings {
         autoSpeak: parsed.autoSpeak !== false,
       };
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // ignore
   }
   return { provider: "browser", voice: "default", speed: 1, muted: false, autoSpeak: true };

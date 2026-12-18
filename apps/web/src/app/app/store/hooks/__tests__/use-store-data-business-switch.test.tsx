@@ -62,6 +62,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.clearAllMocks();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -108,8 +109,9 @@ describe("a reload of A still in flight when B is selected", () => {
     // The next read of A's products waits until released.
     let releaseA: () => void = () => {};
     const aHeld = new Promise<void>((r) => { releaseA = r; });
-    const plain = (globalThis.fetch as unknown as ReturnType<typeof vi.fn>).getMockImplementation()!;
-    (globalThis.fetch as unknown as ReturnType<typeof vi.fn>).mockImplementation(async (input: RequestInfo | URL) => {
+    const fetchMock = globalThis.fetch as unknown as ReturnType<typeof vi.fn<(input: RequestInfo | URL) => Promise<Response>>>;
+    const plain = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
       if (String(input).includes(`/commerce/businesses/${A}/products`)) await aHeld;
       return plain(input);
     });

@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
 import { isIP } from 'node:net';
 import type { Prisma } from '@prisma/client';
@@ -367,7 +368,7 @@ export class CrmImportService {
     let parsed: URL;
     try {
       parsed = new URL(url);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('crm-import.service', __nfErr);
       throw new BadRequestException('Invalid URL');
     }
 
@@ -427,7 +428,7 @@ export class CrmImportService {
       let next: string;
       try {
         next = new URL(location, url).toString();
-      } catch {
+      } catch (__nfErr) { logNonFatalError('crm-import.service', __nfErr);
         throw new BadRequestException('Invalid redirect URL');
       }
       target = await this.checkImportUrl(next);
@@ -461,7 +462,7 @@ export class CrmImportService {
       
       try {
         rows = parse(text, { columns: true, skip_empty_lines: true, relax_column_count: true }) as ParsedRow[];
-      } catch {
+      } catch (__nfErr) { logNonFatalError('crm-import.service', __nfErr);
         rows = [];
       }
 

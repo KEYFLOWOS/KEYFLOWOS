@@ -30,6 +30,7 @@ export interface VoicePersistenceDbClient {
     findFirst(args: Record<string, unknown>): Promise<{ id: string } | null>;
     findMany?(args: Record<string, unknown>): Promise<Array<{ id: string; commandItems?: unknown }>>;
     update(args: Record<string, unknown>): Promise<unknown>;
+    updateMany?(args: Record<string, unknown>): Promise<unknown>;
   };
   aiUsageLog?: {
     create(args: Record<string, unknown>): Promise<unknown>;
@@ -61,12 +62,21 @@ export class VoiceTranscriptRecorder {
   }
 
   recordTurn(speaker: 'USER' | 'KEY', text: string, now: Date = new Date()): void {
-    const clean = (text || '').trim();
+    const clean = (text || '').trim().slice(0, 1500);
     if (!clean) return;
     if (this.turns.length >= MAX_VOICE_TURNS) return;
+    const prev = this.turns[this.turns.length - 1];
+    if (
+      prev &&
+      prev.speaker === speaker &&
+      prev.text === clean &&
+      Math.abs(now.getTime() - Date.parse(prev.at)) < 5_000
+    ) {
+      return;
+    }
     this.turns.push({
       speaker,
-      text: clean.slice(0, 1500),
+      text: clean,
       at: now.toISOString(),
     });
   }
@@ -121,8 +131,9 @@ export class VoiceTranscriptRecorder {
 
   /**
    * Persists transcript, summary, and tool call receipts onto the tenant's
-   * `VoiceSession` row. When `finalize` is true, marks the session `ENDED`
-   * and writes a single idempotent `AiUsageLog` row for realtime voice spend.
+   * `VoiceSession` row. Strictly matches `sessionId` or exact `roomName` —
+   * never falls back to an unrelated prior session row. When `finalize` is true,
+   * marks the session `ENDED` and writes a single idempotent `AiUsageLog` row.
    */
   async persist(
     db: VoicePersistenceDbClient,
@@ -156,14 +167,8 @@ export class VoiceTranscriptRecorder {
           Array.isArray(row.commandItems) &&
           (row.commandItems as Array<{ roomName?: string }>).some((item) => item?.roomName === this.params.roomName),
       );
-      targetId = matched?.id ?? recent[0]?.id ?? null;
-    } else {
-      const latest = await db.voiceSession.findFirst({
-        where: { businessId, mode: 'livekit_full_duplex' },
-        orderBy: { startedAt: 'desc' },
-        select: { id: true },
-      });
-      targetId = latest?.id ?? null;
+      // Fail closed: never fall back to `recent[0]?.id` (would overwrite an earlier call).
+      targetId = matched?.id ?? null;
     }
 
     if (targetId) {
@@ -176,15 +181,21 @@ export class VoiceTranscriptRecorder {
         updateData.status = 'ENDED';
         updateData.endedAt = endedAt;
       }
-      await db.voiceSession.update({
-        where: { id: targetId },
-        data: updateData,
-      });
+      if (typeof db.voiceSession.updateMany === 'function') {
+        await db.voiceSession.updateMany({
+          where: { id: targetId, businessId },
+          data: updateData,
+        });
+      } else {
+        await db.voiceSession.update({
+          where: { id: targetId },
+          data: updateData,
+        });
+      }
     }
 
     let usageLogged = false;
     if (options.finalize && !this.usageRecorded && db.aiUsageLog) {
-      this.usageRecorded = true;
       const { durationSeconds, estimatedCostUsd, creditsUsed } = this.estimateSessionCost(endedAt.getTime());
       await db.aiUsageLog.create({
         data: {
@@ -211,6 +222,8 @@ export class VoiceTranscriptRecorder {
           },
         },
       });
+      // Mark recorded ONLY after the DB write resolves so transient failures can retry.
+      this.usageRecorded = true;
       usageLogged = true;
     }
 

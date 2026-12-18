@@ -57,8 +57,8 @@ const SERVICE: CartItem = {
   quantity: 1,
 } as CartItem;
 
-function renderToSchedule(opts: { hours?: Record<string, unknown>; staff?: Staff[]; onSubmit?: ReturnType<typeof vi.fn> } = {}) {
-  const onSubmit = opts.onSubmit ?? vi.fn(async () => undefined);
+function renderToSchedule(opts: { hours?: Record<string, unknown>; staff?: Staff[]; onSubmit?: ReturnType<typeof vi.fn<Parameters<typeof CheckoutFlow>[0]["onSubmit"]>> } = {}) {
+  const onSubmit = opts.onSubmit ?? vi.fn<Parameters<typeof CheckoutFlow>[0]["onSubmit"]>(async () => undefined);
   const view = render(
     <CheckoutFlow
       business={business(opts.hours)}

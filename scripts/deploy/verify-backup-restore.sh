@@ -44,8 +44,14 @@ fi
 
 echo "[$STAMP] Restore drill starting for archive: $ARCHIVE_PATH"
 
+ALLOW_MISSING_SHA256="${ALLOW_MISSING_SHA256:-0}"
 if [ -f "${ARCHIVE_PATH}.sha256" ]; then
   sha256sum -c "${ARCHIVE_PATH}.sha256"
+elif [ "$ALLOW_MISSING_SHA256" = "1" ]; then
+  echo "[$STAMP] WARN: Missing ${ARCHIVE_PATH}.sha256 (explicitly bypassed via ALLOW_MISSING_SHA256=1)" >&2
+else
+  echo "[$STAMP] ERROR: Refusing unverified restore — missing required checksum file ${ARCHIVE_PATH}.sha256 (set ALLOW_MISSING_SHA256=1 to override)." >&2
+  exit 1
 fi
 
 RESTORE_INPUT="$ARCHIVE_PATH"

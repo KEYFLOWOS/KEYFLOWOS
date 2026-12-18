@@ -268,7 +268,7 @@ export default function ContentRequestDetailPage() {
       setShowAssignInput(false);
       setAssignees("");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Assignment failed");
     } finally {
       setActionLoading(null);

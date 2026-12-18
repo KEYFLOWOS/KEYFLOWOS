@@ -225,7 +225,8 @@ describe('ModelGatewayService retired-model guard (RR-MODEL-LIFECYCLE-GUARD)', (
   });
 
   afterEach(() => {
-    process.env = savedEnv;
+    for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
     vi.restoreAllMocks();
   });
 

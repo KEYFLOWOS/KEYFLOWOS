@@ -8444,7 +8444,7 @@
    "priority": "P1",
    "depends_on": [],
    "files": [
-    "apps/server/src/modules/*/presence*.ts",
+    "apps/server/src/modules/**/presence*.ts",
     "apps/server/test/presence-scope.integration.test.ts (new)"
    ],
    "decisions": [
