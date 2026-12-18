@@ -7,6 +7,12 @@ export type GetActiveCustomersFn = (
   businessId: string,
 ) => Promise<Array<{ id: string; name: string }>>;
 
+export type AnalyzeEngagementTrendFn = (
+  businessId: string,
+  contactId: string,
+  since: Date,
+) => Promise<{ declineRate: number; dataPoints: string[] }>;
+
 /**
  * Behavioral & temporal anomaly weak-signal detection delegate.
  */
@@ -14,6 +20,7 @@ export class BehavioralTemporalSignalsDelegate {
   constructor(
     private readonly prisma: PrismaService,
     private readonly getActiveCustomers: GetActiveCustomersFn,
+    private readonly analyzeEngagementTrend: AnalyzeEngagementTrendFn,
     private readonly logger: Logger,
   ) {}
 
@@ -83,19 +90,10 @@ export class BehavioralTemporalSignalsDelegate {
     return signals;
   }
 
-  private async analyzeEngagementTrend(
-    businessId: string,
-    contactId: string,
+  computeEngagementTrendFromEvents(
+    recentEvents: Array<{ createdAt: Date }>,
     since: Date,
-  ): Promise<{ declineRate: number; dataPoints: string[] }> {
-    // Get monthly engagement metrics
-    const recentEvents = await this.prisma.client.businessEvent
-      .findMany({
-        where: { businessId, createdAt: { gte: since } },
-        orderBy: { createdAt: 'asc' },
-      })
-      .catch(() => []);
-
+  ): { declineRate: number; dataPoints: string[] } {
     if (recentEvents.length < 6) return { declineRate: 0, dataPoints: [] };
 
     // Bin events by week

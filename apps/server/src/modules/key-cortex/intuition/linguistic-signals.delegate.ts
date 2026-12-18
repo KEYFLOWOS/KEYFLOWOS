@@ -137,7 +137,7 @@ export class LinguisticSignalsDelegate {
     return corpus.filter((c) => c.text.toLowerCase().includes(keyword.toLowerCase())).map((c) => c.source);
   }
 
-  private async aiSemanticAnalysis(
+  async aiSemanticAnalysis(
     businessId: string,
     corpus: Array<{ source: string; text: string; timestamp: Date }>,
   ): Promise<WeakSignal[]> {

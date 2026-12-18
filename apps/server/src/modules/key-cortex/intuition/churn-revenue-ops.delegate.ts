@@ -21,6 +21,10 @@ export class ChurnRevenueOpsDelegate {
     private readonly churnPatternLibrary: Map<string, PrecursorMatch[]>,
     private readonly logger: Logger,
     private readonly persistSignal: (signal: WeakSignal) => Promise<void>,
+    private readonly matchCustomerCallback: (
+      businessId: string,
+      customer: { id: string; name: string },
+    ) => Promise<PatternMatch>,
   ) {}
 
   async detectChurnPrecursors(businessId: string): Promise<PatternMatch[]> {
@@ -35,7 +39,7 @@ export class ChurnRevenueOpsDelegate {
     // 3. Match each customer against churn patterns
     const matches: PatternMatch[] = [];
     for (const customer of activeCustomers) {
-      const match = await this.matchCustomerAgainstChurnPatterns(businessId, customer);
+      const match = await this.matchCustomerCallback(businessId, customer);
       if (match.riskScore > 0.3) {
         // Only return meaningful matches
         matches.push(match);
@@ -300,6 +304,8 @@ export class ChurnRevenueOpsDelegate {
   async matchCustomerAgainstChurnPatterns(
     businessId: string,
     customer: { id: string; name: string },
+    recentEvents: number,
+    olderEvents: number,
   ): Promise<PatternMatch> {
     const patterns = this.churnPatternLibrary.get(businessId) ?? [];
     const precursors: PrecursorMatch[] = [];
@@ -342,12 +348,6 @@ export class ChurnRevenueOpsDelegate {
           break;
         }
         case 'engagement_decline': {
-          const recentEvents = await this.prisma.client.businessEvent
-            .count({ where: { businessId, createdAt: { gte: since30 } } })
-            .catch(() => 0);
-          const olderEvents = await this.prisma.client.businessEvent
-            .count({ where: { businessId, createdAt: { gte: since60, lt: since30 } } })
-            .catch(() => 0);
           matchScore = Math.max(recentEvents, 1) === 0 ? 0 : Math.min((1 - Math.max(recentEvents, 1) / Math.max(olderEvents, 1)) / 0.5, 1);
           break;
         }

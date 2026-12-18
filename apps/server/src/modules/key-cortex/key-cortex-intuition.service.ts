@@ -200,6 +200,7 @@ export class KeyCortexIntuitionService {
       this.churnPatternLibrary,
       this.logger,
       (signal) => this.persistSignal(signal),
+      (businessId, customer) => this.matchCustomerAgainstChurnPatterns(businessId, customer),
     );
     this.linguisticDelegate = new LinguisticSignalsDelegate(
       this.aiUsage,
@@ -209,6 +210,7 @@ export class KeyCortexIntuitionService {
     this.behavioralTemporalDelegate = new BehavioralTemporalSignalsDelegate(
       this.prisma,
       (businessId) => this.churnRevenueOpsDelegate.getActiveCustomers(businessId),
+      (businessId, contactId, since) => this.analyzeEngagementTrend(businessId, contactId, since),
       this.logger,
     );
     this.crossDomainNetworkDelegate = new CrossDomainNetworkSignalsDelegate(
@@ -851,6 +853,47 @@ export class KeyCortexIntuitionService {
 
   private detectNetworkSignals(businessId: string): Promise<WeakSignal[]> {
     return this.crossDomainNetworkDelegate.detectNetworkSignals(businessId);
+  }
+
+  private aiSemanticAnalysis(
+    businessId: string,
+    corpus: Array<{ source: string; text: string; timestamp: Date }>,
+  ): Promise<WeakSignal[]> {
+    return this.linguisticDelegate.aiSemanticAnalysis(businessId, corpus);
+  }
+
+  private async analyzeEngagementTrend(
+    businessId: string,
+    _contactId: string,
+    since: Date,
+  ): Promise<{ declineRate: number; dataPoints: string[] }> {
+    const recentEvents = await this.prisma.client.businessEvent
+      .findMany({
+        where: { businessId, createdAt: { gte: since } },
+        orderBy: { createdAt: 'asc' },
+      })
+      .catch(() => []);
+    return this.behavioralTemporalDelegate.computeEngagementTrendFromEvents(recentEvents, since);
+  }
+
+  private async matchCustomerAgainstChurnPatterns(
+    businessId: string,
+    customer: { id: string; name: string },
+  ): Promise<PatternMatch> {
+    const since30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    const since60 = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000);
+    const recentEvents = await this.prisma.client.businessEvent
+      .count({ where: { businessId, createdAt: { gte: since30 } } })
+      .catch(() => 0);
+    const olderEvents = await this.prisma.client.businessEvent
+      .count({ where: { businessId, createdAt: { gte: since60, lt: since30 } } })
+      .catch(() => 0);
+    return this.churnRevenueOpsDelegate.matchCustomerAgainstChurnPatterns(
+      businessId,
+      customer,
+      recentEvents,
+      olderEvents,
+    );
   }
 
   /* ═══════════════════════════════════════════════════════════════
