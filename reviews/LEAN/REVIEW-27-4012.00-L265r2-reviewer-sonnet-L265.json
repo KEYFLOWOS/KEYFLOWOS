@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L265",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-4012.00-L265r2.json",
+  "sha256": "1785fa9064f8bca9d180b199e85b79b481808ada6f8281c2579b5ce2f8a6ca2c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fdb8696a963d9506066456cd5a7765ab25a646589894ada50b5a3c1257464bb7"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 against r1 by script: hashes (r2 1785fa90..., followups.json unchanged fdb8696a...), lean_check LEAN_OK, lane_check LANE_OK. Changed fields are exactly records, productGaps, productGapsNote, roleAccess, roleAccessNote, notes, siblingCheck, revision, each listed in revision.changes. Hold fix: equipment register stated as saved by the business owner only in rows 4014, 18653, 18655, 18656, 4026, records and roleAccess; no technician operations or settings reason rests on it any more. Row 4014 now missing (message, supervising, physical), consistent with L175c3 3980, L013c1 20283, L195c3 20275 and LC-D64(1). Recounted: 6 partial (18653, 4018, 4007, 4021, 24029, 4027), 22 missing, 0 covered; 4014 sibling count reproduced (12 match, 5 same, 7 differ, 6 named, 1 not comparable). The two payloads outside the tsv are named. Other rows unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Previous hold resolved; r2 introduces no new false fact found in the changed fields.",
+   "fix": "None."
+  }
+ ]
+}

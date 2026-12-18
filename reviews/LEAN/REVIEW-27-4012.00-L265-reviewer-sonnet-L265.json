@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L265",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-4012.00-L265.json",
+  "sha256": "6ccb7c6046db4770eeceb94ade20e6d0693e80bd6f1cbd532b508127222c5d85"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fdb8696a963d9506066456cd5a7765ab25a646589894ada50b5a3c1257464bb7"
+ },
+ "result": "HOLD",
+ "checked": "Broadcast Technicians 27-4012.00 (28 tasks, 19 Core and 9 Supplemental, not the 51-3023.00 / 14-row description in the brief text). Both hashes matched before reading. lean_check printed LEAN_OK on the dossier and lane_check LANE_OK; lane_check on followups.json prints CODE_NOT_CLAUDE_LANE because it is not a dossier (not a finding). O*NET by script against the pinned CSVs: all 28 task ids, texts, Core/Supplemental types, IM values, ordering, row numbers (task_statements 8178-8205, ratings 71660-71911, 252 rows), every 'above N' rank in coreDutiesSelectionNote, 23 software rows, 13 Hot Technology and 2 In Demand rows and the element counts, occupation_data.csv:406 text, relevance.csv:406 (34.8, tier C). Every path:line cite (about 150) read on 114b7eeaf0 via git show; v1-modules.ts hidden-module entries (budgets, events, projects, procurement, key_inbox) read; productGaps recounted by script (0 covered, 7 partial, 21 missing, partial ids match the note); siblingCheck counts for all 28 rows reproduced by script on the current4 corpus (all match); term search reproduced (3,316 files; 0/0/0/0/0/0, transmitters 1 at risc.service.ts:263, signal strength 1 at key-cortex-expertise-lens.service.ts:256); WORK-LEDGER counts (106/361/171) and the eight zero-hit searches reproduced; industry-template fallback replayed (all five descriptions score 0); 78 absolute-word sentences listed by script and the ones touching code checked (calendar dialog payload has no contact/staff/assignee/attendee, CalendarEvent has no repeat field, Mark done at event-drawer.tsx:305, document statuses and approver record, Gmail DTO to/subject/htmlBody and per-recipient loop, rich-text editor imported by compose-modal, in-app booking form requires staff, public page staffId||undefined, service-as-resource at bookings.service.ts:1378-1380, nine approval types and their filing modules, policy-engine tiers 2 and 3, Staff/Owner defaults and connect none, nav every-module rule); ownedEvents booking. has emitters (bookings.service.ts:720, 1945) and calendar_event. is correctly noted as not matched by /^calendar\\./; ttNote and licensing are UNVERIFIED and name no law or body; rating rule applied to every partial against certified precedents (27-4011.00 L175c3, 27-2012.03 L060c1, 27-3011.00 L181c1, 11-3013.00 L056c1, 11-9199.09 L097c3 and the 4014 and 24029 comparison rows read in full); 24029 decided under LC-D63b and LC-D64; followups.json: the one amendment of FU-ATLAS-METER-READINGS has its base in lean-L055/followups.json (only file of that batch), no transmitter, antenna, off-air or recording-session entry exists in any other followups file, the drafts it references exist in the latest files it names (L060 r2, L020 r2, L017, L003, L002, L178 drive, L033), and its counts reproduce.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim on who can enter a unit on the Settings > Compliance equipment register. The dossier says entering a unit needs operations write and gives it to the Broadcast technician as a per-module grant (roleAccess row 'Broadcast technician / operations / write': 'and so does entering a unit on the Settings > Compliance equipment register (reusable-capabilities.controller.ts:423-424)'), and rows 4014, 18655, 18653, 18656 and 4026 say the unit is 'saved at operations write (reusable-capabilities.controller.ts:423-424)'. The route also calls await this.assertCapabilitiesOwner(businessId, req?.user) (reusable-capabilities.controller.ts:103-111, called in saveSiteAssets at 425-430): it refuses anyone but a SUPER_ADMIN or a member whose membership role is OWNER (isBusinessOwnerMember, apps/server/src/core/auth/business-owner.ts:28-39) with BUSINESS_PROFILE_OWNER_ONLY. A technician, administrator or other member with operations write cannot save the register entry; only the business owner can. The panel's own call is PUT /businesses/:id/reusable-capabilities/assets (workspace-assets-and-state-panel.tsx:127). The statuses of the five rows do not depend on the register (it is context), but the roleAccess grant and the 'at operations write' wording are wrong.",
+   "fix": "Say the register entry is saved only by the business owner (an OWNER membership, or SUPER_ADMIN) at operations write, cite reusable-capabilities.controller.ts:103-111 and 423-430 and business-owner.ts:28-39, delete the register reason from the technician's operations-write row (the generator reason, documents.controller.ts:21, stands) and from the technician's settings-read reason (keep the generator door), and reword the five rows and records/toolsNote text that say the technician or any member can enter a unit."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4014 (partial) is borderline. Two of its three acts, the report to the engineer or owner and the emergency repair, are missing under the rating rule, and the partial rests on 'ensure that repairs are made' being kept as a repair-visit event, a dated contact task and a bill. Five certified rows of the same act are missing (L175c3 3980 in the same minor group, L013c1 20283, L162c3 4797, L195c3 20275, L204c1 8629), against two post-LC-D64 partials for overseeing maintenance (L056c1 21278, L097c3 15823, the latter A310 after D64). The author names all five and gives reasons, so the status is defensible, but the corpus does not agree with itself here.",
+   "fix": "Keep partial only if the author is content to follow L056c1 and L097c3; otherwise rate it missing (6 partial, 22 missing, with the productGapsNote lists and counts changed to match). Either way the LC-D63c consistency pass should reconcile the same-act rows."
+  },
+  {
+   "severity": "note",
+   "text": "Row 24029 (Develop budgets) decided under LC-D63b and the rating rule: LC-D63b splits estimate rows (customer estimate partial, internal costing of materials, labour or quantities missing); this task names a budget, an internal plan, and no estimating of materials, labour or quantities. The record the task produces is the budget document, which the Budget Template drafts, keeps, edits and records an approver for (document-taxonomy.ts:201; documents.service.ts:491-524), reached at Settings > Business profile > Outputs at operations write; lines and spend against them are not held because Expense budgets are deferred (v1-modules.ts:278-288). The latest certified same-act rows are partial (L087c2 21291 A292, L060c1 7670 A311 for broadcasting, L191r2 3287 and 11 of the 15 matches by script); the four missing rows name costing or valuation (L093c3 11002, L170c2 20965, L226c1 13131) or planning programmes and agendas (L071c2 1213). Partial stands; the row rests on no unruled owner question.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The brief text for this review describes a different dossier (51-3023.00, 14 rows all missing, all Supplemental, a FU-ATLAS-PRODUCTION-ORDER amendment). The hashes given match the files and the payload is 27-4012.00 (28 rows: 7 partial, 21 missing; one FU-ATLAS-METER-READINGS amendment), so I reviewed the payload by its hash. The FU-ATLAS-PRODUCTION-ORDER check does not apply to this batch.",
+   "fix": "None for the author."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.siblingMethod and precedentsUsed state 526 current payloads and 8,783 productGaps rows. /home/user/work/current_payloads4.tsv holds 524 payloads and 8,742 rows (counted by script); the difference is the two occupations certified after it was written, 43-6012.00 (L037r3, 9 rows) and 49-3011.00 (AGL001r2, 32 rows), which makes 526 and 8,783. The count reproduces, but only with those two files, which the note does not name.",
+   "fix": "Name the two payloads outside the tsv, or say the tsv holds 524."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; the tools and toolsNote counts; the 28 sibling counts; term-search and WORK-LEDGER counts; calendar, booking, Gmail, document-generator, approval, role-default and v1-gate cites; the 'including' wording on field lists; nine approval types complete; ownedEvents booking. is emitted and calendar_event. is correctly described; ttNote and licensing are UNVERIFIED and name no law, regulator or licence; no clinical datum is involved.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json passes: 0 new rows; the one amendment of FU-ATLAS-METER-READINGS names a base that exists in lean-L055/followups.json (that batch has no later file), is additive to the L056, L072, L097 and L139 amendments (the nine amendments listed are exactly the nine that exist) and is not a duplicate: a script search of every followups*.json in lean-L*/ and drive/LEAN-L*-followups*.json finds no transmitter, off-air, signal-strength or broadcast-technician entry (antenna appears only in L156 FU-ATLAS-WORK-ORDER, a client's tower site, and 27-4012 only in L175's search note). Every draft the dossier cites as holding a gap exists in the file it names. The amendment's counts and the 'intended, not claimed' wording about an out-of-limits event are accurate. Not affected by the hold except that, if the author drops the register reason from the technician, nothing in followups.json changes.",
+   "fix": "None."
+  }
+ ]
+}

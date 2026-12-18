@@ -1,0 +1,166 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A323-r1",
+ "ledgerSequence": "A323",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L265-L275",
+ "timestampUtc": "2026-12-18T02:53:49Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L275",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "51-9195.04"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "51-9195.04",
+   "title": "Glass Blowers, Molders, Benders, and Finishers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L275",
+   "authorBatch": "L275",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-51-9195.04-L275.json",
+    "sha256": "d24ce66055f098c2b2e9237977e558246503d7846a99b0bcff3dba848c124c11",
+    "bytes": 119296,
+    "driveFileId": "18FJPxJPFTGHfggzvxTUNe1spzEes2lpW",
+    "receiptFile": "LEAN-51-9195.04-L275-receipt.json",
+    "receiptSha256": "3593eb61e85e477638914c545653ba75b9dbba623de9c227e3ce481f76e2a5cd",
+    "receiptDriveFileId": "19dSpwch2ZR8dSgxXg7FZ0kQ-uwLdlEhn"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L275",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-51-9195.04-L275-reviewer-sonnet-L275.json",
+    "sha256": "2e5622fa553c2da2722ac9330759a817217900d45233e6646d7c4ddbd23fd2aa",
+    "branchPath": "reviews/LEAN/REVIEW-51-9195.04-L275-reviewer-sonnet-L275.json",
+    "driveFileId": "1hmYUQdc1iO6fnVmgYjHS-QjaU7nCrn3c",
+    "receiptSha256": "31bc058510c3204116dfb5307ed644999314d8d4a84d7725b94d98e100eedb91",
+    "receiptDriveFileId": "1g_iwf3iB0MB8m45A7vm1SuMsLPYuvoig",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.4, research/RP-DOSSIER-PURPOSE/relevance.csv:936 (row of 51-9195.04: score 34.4, tier C, firm prior 5, customer 13.4, product 16, module families inventory_procurement and invoicing_payments); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:245, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 19 (task_statements.csv:17816-17834), counted from the CSV by script: 12 Core and 7 Supplemental. Gaps (recomputed by script from productGaps): 19 rows: 0 covered, 1 partial (12631), 18 missing. Reviewed in full by reviewer-sonnet-L275 and passed with three minors and no blocking finding (O*NET facts, 171 rating rows, 4 software rows, all 72 distinct cites resolved on 114b7eeaf0 and about 45 read, term searches over 3,316 files and the industry-template replay, all 36 precedent labels and 25 differingSiblings entries matched, every siblingCheck count recomputed, 50 absolute-word hits sampled). The one partial row, 12631 (recording what was made), rests on stock adjustment movements and the Movements tab, as certified L256 19435, L261r2 12510 and L046c1 11367, on no unruled owner question; the 18 physical, inspecting, measuring, drawing, design or internal-estimate rows are missing (LC-D63b for 12638, LC-D64 respected), with each differing partial sibling named with a reason (among them L080c2 11640, L084c2 13838 against 12649 and L094c3 23637 against 12637). Rated for a glassblower or finisher of a small Trinidad and Tobago glass studio by author judgement (scopeStatement; UNVERIFIED); no workplace-safety, gas-handling, product-safety or licensing law, standard, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L275 and batch 'L275', matching the brief. Not a supersession: 51-9195.04 was never lean-certified before (it appears only in breadth admission CG-ADMIT-20261208-A007-r1.json).",
+    "counts": {
+     "rows": 19,
+     "covered": 0,
+     "partial": 1,
+     "missing": 18,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "12631"
+      ],
+      "missing": [
+       "12632",
+       "12635",
+       "12633",
+       "12645",
+       "12630",
+       "12637",
+       "12638",
+       "12647",
+       "12649",
+       "20829",
+       "12641",
+       "12643",
+       "12639",
+       "12646",
+       "12648",
+       "12644",
+       "12640",
+       "12634"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L275, one occupation; the row builder and product fragments (stock, calendar events, quotes, bookings, uploads, approvals and events) were taken in the words of the L269 builders (scratch folder L269gen), whose dossier LEAN-47-2151.00-L269 was written on the same pin 114b7eeaf0 and reviewed PASS (lean-L269/review), and each cite was resolved again on this batch's own archive of the pin; the production-record row follows the certified L256 print-shop and L261r2 coating dossiers; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons are this batch's | notes.precedentsUsed: Read before rating, by script from the certified payloads, with the status counts of each: 51-9124.00 Coating, Painting, and Spraying Machine Setters, Operators, and Tenders (L261r2, CL-LEAN-20261217-A289-r1.json): 23 rows, 22 missing, 1 partial, 0 covered; 51-9071.00 Jewelers and Precious Stone and Metal Workers (L094c3, CL-LEAN-20261217-A306-r1.json): 11 rows, 7 missing, 4 partial, 0 covered; 51-9071.06 Gem and Diamond Workers (L217c1, CL-LEAN-20261217-A306-r1.json): 22 rows, 21 missing, 1 partial, 0 covered; 27-1012.00 Craft Artists (L180c1, CL-LEAN-20261217-A294-r1.json): 16 rows, 15 missing, 1 partial, 0 covered; 49-3022.00 Automotive Glass Installers and Repairers (L148c2, CL-LEAN-20261217-A305-r1.json): 18 rows, 18 missing, 0 partial, 0 covered; 51-5112.00 Printing Press Operators (L256, CL-LEAN-20261217-A284-r1.json): 23 rows, 20 missing, 3 partial, 0 covered; 43-5061.00 Production, Planning, and Expediting Clerks (L046c1, CL-LEAN-20261217-A269-r1.json): 13 rows, 5 missing, 8 partial, 0 covered; 51-6041.00 Shoe and Leather Workers and Repairers (L212c1, CL-LEAN-20261217-A306-r1.json): 26 rows, 25 missing, 1 partial, 0 covered; 51-6052.00 Tailors, Dressmakers, and Custom Sewers (L091c3, CL-LEAN-20261217-A292-r1.json): 7 rows, 3 missing, 4 partial, 0 covered. The coating operators (L261r2, 51-9124.00) are the closest certified occupation in the minor group and rate 22 of their 23 rows missing and their record row 12510 partial, as this dossier rates row 12631; the jewellers (L094c3) and gem workers (L217c1) rate their making, polishing and examining rows missing; the craft artists (L180c1) rate sketching (9257), making (9247, 9248) and setting specifications (9253) missing, as rows 12637 and 12647 here; the automotive glass installers (L148c2) rate cutting and working glass missing; the print shop (L256) and the production clerks (L046c1) rate recording production partial. Rows of these precedents that differ from rows of this dossier are named on the rows with reasons (siblingCheck), among them the jewellers' L094c3 row 23637 (writing design specifications, partial), against row 12637. The reverse error (a row rated missing that a reachable page does in part) was checked on every row (productGapsNote), including against the equipment-maintenance oversight rows L056c1 row 21278 and L097c3 row 15823. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 12632<-L149c2 row 8266; 12635<-L251r2 row 5178; 12633<-L180c1 row 9248; 12645<-L247r2 row 13630; 12630<-L261r2 row 12521; 12637<-L180c1 row 9257; 12631<-L256 row 19435; 12638<-L198c3 row 11515; 12647<-L180c1 row 9247; 12649<-L217c1 row 15104; 20829<-L261r2 row 12512; 12641<-L261r2 row 12517; 12643<-L180c1 row 9248; 12639<-L261r2 row 12513; 12646<-L182c1 row 20659; 12648<-L211c1 row 11825; 12644<-L261r2 row 23664; 12640<-L261r2 row 12521; 12634<-L261r2 row 12508",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, optional fix: roleAccess lists no settings module for the owner while rows 12649 and 20829 name the Settings > Compliance equipment register as context; the owner holds admin on every module by default (team/page.tsx:123) and both rows are missing.",
+     "Minor in the r1 PASS review, optional fix: the Free plan allows 1 bookable staff seat (plans.ts), not stated beside the journey's session booked to a named glassblower; no row depends on it.",
+     "Minor in the r1 PASS review, optional fix: roleAccessNote says no role uses the Asset Registry while rows 12649 and 20829 name the Settings > Compliance equipment register; two different pages, so true, but say 'the Business profile Asset Registry'."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L275",
+    "file": "LEAN-L275-followups.json",
+    "sourceFile": "followups.json (batch folder L275, r1; the only follow-up file of the batch)",
+    "sha256": "ed570ded3f35a58eaeccb133116804ecbe0908ca870baebb09a959e736c75bfc",
+    "driveFileId": "1FcOxxU5BgzGejoE8pM2LEu51F_YQQlZP",
+    "receiptSha256": "daede5e1fc9c81d32c6a068e93c98b6036b81b1b156dcb29b421d48b06245f7b",
+    "receiptDriveFileId": "10KqtEh_pKBKMVMZ2w77ObhFSmMN0N294",
+    "review": {
+     "files": [
+      "REVIEW-51-9195.04-L275-reviewer-sonnet-L275.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (followups verdict: no new rows and no amendments, both counts true; WORK-LEDGER 106/361/171 rows and the glass, kiln, blowpipe, neon and PRODUCTION-ORDER searches reproduced; across 377 follow-up files glass finds only FU-ATLAS-INSURED-REPAIR twice and FU-ATLAS-WORK-ORDER, as stated; every named base draft exists in its batch's latest file and holds the point cited)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L275",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "ed570ded3f35a58eaeccb133116804ecbe0908ca870baebb09a959e736c75bfc"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is a physical, drawing, design, inspecting, measuring or estimating act with no record of its own (rating rule; LC-D63b for row 12638), or is held by an existing draft named on its row.",
+     "NO amendment (amendsDrafts []). Referenced as they stand: L046 FU-ATLAS-PRODUCTION-ORDER with its L083 and L207 amendments; L003 FU-ATLAS-EQUIPMENT-REGISTER with its L059 amendment; L128 FU-ATLAS-STYLE-SPEC; L011 FU-ATLAS-RECORD-FILING; L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L275. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L275 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A320-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L275, batch 'L275', matching the brief. Reviewer reviewer-sonnet-L275 (claude-sonnet-5-5); recorder recorder-L265-L275 (this session). No session is two of these.",
+  "Counts (from the file, by script): 51-9195.04: 19 rows: 0 covered, 1 partial (12631), 18 missing.",
+  "Follow-ups: NO new draft row and NO amendment (PRODUCTION-ORDER, EQUIPMENT-REGISTER, STYLE-SPEC, RECORD-FILING and INDUSTRY-MATCH-SUBSTRING drafts referenced as they stand). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review, optional fix: roleAccess lists no settings module for the owner while rows 12649 and 20829 name the Settings > Compliance equipment register as context; the owner holds admin on every module by default (team/page.tsx:123) and both rows are missing. | Minor in the r1 PASS review, optional fix: the Free plan allows 1 bookable staff seat (plans.ts), not stated beside the journey's session booked to a named glassblower; no row depends on it. | Minor in the r1 PASS review, optional fix: roleAccessNote says no role uses the Asset Registry while rows 12649 and 20829 name the Settings > Compliance equipment register; two different pages, so true, but say 'the Business profile Asset Registry'.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L275-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L275/receipts/DRIVE-IDS.json.",
+  "Lean total: 535 before, 536 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 535,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 536
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L275",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9195.04-L275.json",
+  "sha256": "d24ce66055f098c2b2e9237977e558246503d7846a99b0bcff3dba848c124c11"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ed570ded3f35a58eaeccb133116804ecbe0908ca870baebb09a959e736c75bfc"
+ },
+ "result": "PASS",
+ "checked": "51-9195.04 Glass Blowers, Molders, Benders, and Finishers (tier C, LC-D65 Claude lane). Both hashes matched before review. lean_check (--onet pinned CSVs) printed LEAN_OK; lane_check printed LANE_OK on the dossier (on followups.json it prints CODE_NOT_CLAUDE_LANE None because it is not a dossier payload; no finding). O*NET by script: 19 tasks (task_statements.csv:17816-17834; 12 Core, 7 Supplemental), every statement identical to the CSV, every duty's statement and IM row line resolves to the right Task ID, Scale IM and value; 171 rating rows (156773-156943); 4 software rows (31159-31162, Hot Technology Y on 2, In Demand Y on 0); description occupation_data.csv:936; the 'above N' ranks recomputed. Code at 114b7eeaf0 (equals origin/main): all 72 distinct path:line cites resolve, and I read about 45 of them (stock adjust and the six reasons and Manual note rule, Free 1 stock location and 25 products and Flow 3 and 100, Staff preset line 126, Inventory page door at revenue, calendar create at bookings write and the dialog's eight fields with no contact/staff/attendee, Mark done, quote/convert/accept, booking Complete, the nine approval types and their filing levels, decide at operations write, policy-engine 20%/Tier 2 and 500/Tier 3, Time Off and MD-HR-LEAVE-SERVER, Gmail send DTO, compose-modal, equipment register fields and save handler, the three deferred v1 modules, emitters booking.created/completed and quote.created/accepted with bridge patterns and /^calendar\\./, T&T checklist line, uploads allowlist and the product-image refusal). Counts reproduced by script: 19 rows = 0 covered, 1 partial (12631), 18 missing; term searches over the 3,316 .ts/.tsx/.prisma files (kilns 0, blowpipes 0, neon 0, micrometers 0, glass 66 lines in 30 files with none a material, manufactur 5 lines in 5 files); industry-template replay (neon sign shop and art glass and handmade glassware match Retail; glass studio, glassblowing studio, glass blowing, scientific glassblowing fall to Consulting); all 36 'Lnnn row n (occ, status)' precedent labels match the certified payloads; all 25 differingSiblings entries match their payloads; every siblingCheck count line (match/same/differ) recomputed from the 8,742 certified rows and reproduced for all 19 rows. Absolute-word sentences: 50 hits sampled by script and the substantive ones checked against code (no upload filed against a contact, booking or document: the only ContactMedia writer, createContactFromOcr, has no web caller; none of the nine approval types names a write-off; no item lines on the approval form; the Asset Registry is not claimed to remind; no reminder or Do Not Contact claim; no named law or board). Rating rule: the one partial (12631) rests on stock adjustment movements and the Movements tab keeping what was made (same as certified L256 19435, L261r2 12510, L046c1 11367) and no unruled owner question; the 18 missing rows are physical, inspecting, measuring, drawing, design or internal-estimate acts (LC-D63b for 12638, LC-D64 respected) and each partial sibling that differs is named with a reason. roleAccess checked: the document generator and the Asset Registry are not used by the member role; Staff preset facts, approvals and ownedEvents (booking., quote. both have emitters) are honest. No clinical datum enters KEYFLOW.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Followups verdict: no new rows and no amendments, both counts true. WORK-LEDGER at 114b7eeaf0 has 106 in_flight, 361 follow_ups, 171 owner_queue; the searches for glass, kilns/furnaces/anneal/lehr, blowpipe/glassblow/lampwork, neon and PRODUCTION-ORDER find 0 ledger rows and manufactur finds only OQ-HB-10 (hearing-aid warranty, not glass). Across the 377 followups*.json files of lean-L* (excluding L275) and drive/LEAN-L*-followups*.json, kiln, blowpipe, neon and micrometer terms find 0 FU entries and glass finds 3 (FU-ATLAS-INSURED-REPAIR twice, FU-ATLAS-WORK-ORDER), as stated. Every named base draft exists in the file named, which is its batch's latest (L046 r2, L083 r2, L207, L003, L059 r2, L128, L011 r2, L031 r2) and each point cited (materials per unit, issue/output, production report, quality inspection, process readings, service log, specification with revisions, file against record) is in it. L270 drafts no row or amendment, as stated. Every gap held by a draft is held by the draft cited.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess lists no settings module for the owner, yet rows 12649 and 20829 name the Settings > Compliance equipment register as context. The owner holds admin on every module by default (team/page.tsx:123), so nothing is wrong, and both rows are missing.",
+   "fix": "Optionally add owner settings with the register in the why."
+  },
+  {
+   "severity": "minor",
+   "text": "The Free plan allows 1 bookable staff seat (plans.ts staffMembers 1 at the Free tier; staff 5 on Flow), while the scope frame has one or two glassblowers and the journey books a session naming the glassblower. Not stated in the dossier; no row depends on it.",
+   "fix": "Optionally note the staff seat limit in row 12631 or roleAccessNote."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says no role uses the Asset Registry, while rows 12649 and 20829 name the Settings > Compliance equipment register. These are two different pages (the register is in the Compliance workbench, the Asset Registry is in the Business profile), so it is true, but a reader may take it as a contradiction.",
+   "fix": "Say 'the Business profile Asset Registry' in the roleAccessNote."
+  },
+  {
+   "severity": "note",
+   "text": "Rating consistency: 12649 (operating and maintaining machines) is missing while certified L080c2 row 11640 and L084c2 row 13838 are partial; those rest on a booking that is the service call itself or a rebook reminder, which a glassblower's task does not name, and the dossier names both with that reason. Row 12637 missing against L094c3 23637 partial is likewise named with its reason and follows certified L180c1 9257. Neither is a hold.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A322-r1",
+ "ledgerSequence": "A322",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L265-L275",
+ "timestampUtc": "2026-12-18T02:53:49Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L272",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "33-9021.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "33-9021.00",
+   "title": "Private Detectives and Investigators",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L272",
+   "authorBatch": "L272",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-33-9021.00-L272.json",
+    "sha256": "c3ada16c829abafff8aff9487f85ffa3a0c97d0c90565e4d4cef9c9715870d4b",
+    "bytes": 76681,
+    "driveFileId": "1zk3NgzbOBKTJhn-WlSfEI8_J0KSNUBaG",
+    "receiptFile": "LEAN-33-9021.00-L272-receipt.json",
+    "receiptSha256": "72da3dd96b869e0e2ed3212015bc1e07d7e24db198bb9cac93f43828ef3a1b04",
+    "receiptDriveFileId": "14HN6_LGhFdTh3WMkv90DemVciGZIWjRi"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L272",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-33-9021.00-L272-reviewer-sonnet-L272.json",
+    "sha256": "8dcf83838df2cc097dd4f825159644763e67d9f04f9d15952dffdf469c7442cf",
+    "branchPath": "reviews/LEAN/REVIEW-33-9021.00-L272-reviewer-sonnet-L272.json",
+    "driveFileId": "1oFTCF2zKxA6axZCYWbw6sdKu2TffzAi_",
+    "receiptSha256": "7e96a7a91808d5624eb7a14e5508aea64c9c9b56fb212f164754af7efdba2706",
+    "receiptDriveFileId": "13ClODfnSSOYIFmLR2BVPBe8nwhTbysXZ",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.5, research/RP-DOSSIER-PURPOSE/relevance.csv:548 (row of 33-9021.00: score 34.5, tier C, firm prior 5, customer 21.5, product 8, module family finance_books); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:242, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 14 (task_statements.csv:10774-10787), counted from the CSV by script: 10 Core and 4 Supplemental. Gaps (recomputed by script from productGaps): 14 rows: 0 covered, 1 partial (13095), 13 missing. Reviewed in full by reviewer-sonnet-L272 and passed with four minors and no blocking finding (O*NET facts, 126 rating rows, 12 software rows, all 75 distinct cites resolved on 114b7eeaf0 and the key ones read, term searches and onboarding replay, WORK-LEDGER counts, status counts, the 20 certified precedent rows re-read, 51 absolute-word sentences sampled, the new follow-up searched against WORK-LEDGER and 375 follow-up files). The one partial row, 13095 (writing reports or case summaries), rests on the document generator drafting the agency's own report at operations write, following certified L215c1 row 16046, L229r2 row 21497 and L113c2 row 22960, not on keeping subject data, on no unruled owner question; the 13 investigating, searching, questioning, surveillance, conferring, testifying, undercover, alerting or cash-counting rows are missing under the rating rule, with the stricter ratings than L081c3 21062, L046r2 18855, L055c3 21422, L169c2 15194, L150c2 11120 and L059c3 15782 explained on each row. Data about the person investigated has no owner ruling; the batch drafts FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE, no partial rests on keeping subject data and no example names a subject or a case. Rated for a small Trinidad and Tobago private investigation agency by author judgement (scopeStatement; UNVERIFIED); no law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L272 and batch 'L272', matching the brief. Not a supersession: 33-9021.00 was never lean-certified before.",
+    "counts": {
+     "rows": 14,
+     "covered": 0,
+     "partial": 1,
+     "missing": 13,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "13095"
+      ],
+      "missing": [
+       "13099",
+       "13096",
+       "20758",
+       "13106",
+       "13097",
+       "13100",
+       "13101",
+       "13102",
+       "13107",
+       "13105",
+       "13104",
+       "13103",
+       "13109"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L272; the contact-note, calendar, booking, document-generator, upload, approvals and events fragments were taken in the words of the certified L215c1 fraud examiners dossier (13-2099.04) and L252 screeners dossier (33-9093.00) and each cite was resolved again on this batch's own archive of the pin 114b7eeaf0 (several line numbers moved, among them the document generator's AI call, now documents.service.ts:233, the DocumentInstance model, now schema.prisma:7019-7050, and the Do Not Contact check, now transactional-email.service.ts:506); precedent statuses and ledgers were read by script from the current certified payloads in /home/user/work/current4 (certmap.py, stat.py); the ratings, the frame, the term searches and the new follow-up are this batch's | notes.precedentMethod: Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv (LC-D63/LC-D64 corrections included); each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py); row statuses read by script (stat.py). Same minor group 33-9xxx certified: 33-9091.00 (L150c2) and 33-9093.00 (L252); closely related: 13-2099.04 (L215c1), 13-1031.00 (L055c3), 13-1199.07 (L229r2), 33-1091.00 (L113c2), 11-9199.08 (L059c3). | first certified precedent named on each row (row<-precedent, read by script from productGaps): 13095<-L215c1 row 16046; 13099<-L215c1 row 16056; 13096<-L085c2 row 21565; 20758<-L046r2 row 18855; 13106<-L215c1 row 16056; 13097<-L215c1 row 16056; 13100<-L215c1 row 16043; 13101<-L215c1 row 16049; 13102<-L215c1 row 16041; 13107<-L215c1 row 16055; 13105<-L215c1 row 16056; 13104<-(none named by label); 13103<-L252 row 15345; 13109<-L059c3 row 15782",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, optional fix: cite drift, approval.controller.ts:132-133 (roleAccess operations row, roleAccessNote, approvals row 2, approvalsNote) lands on a closing brace and blank line on the pin; the decide decorator is at :134-135 (and :154, :173, :192, :205); the fact is true.",
+     "Minor in the r1 PASS review, optional fix: the release path in the journey and row 13095 names Print and Download only; the document page also has Email document (to the sender's own inbox, page.tsx:687-698) and Save to Drive (page.tsx:669); the hand-over still happens outside KEYFLOW.",
+     "Minor in the r1 PASS review, optional fix: the new follow-up's note and row 13097 describe the L105 and L115 point (2) amendments of FU-ATLAS-PUBLIC-BODY-SCOPE loosely (L115 (2): who may hold information on suspects in a v1 business; L105 (2): criminal-record data and court reports); the new row is still new.",
+     "Minor in the r1 PASS review, optional fix: approvalsNote opens 'neither O*NET nor the product sets a figure' and then lists the product's 20% discount and 500 refund thresholds, so moneyLimit null on those rows reads as inconsistent."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L272",
+    "file": "LEAN-L272-followups.json",
+    "sourceFile": "followups.json (batch folder L272, r1; the only follow-up file of the batch)",
+    "sha256": "54b899d5a4540f4eda4031c3564b929baf20f13757275ddfcf49871695e789c9",
+    "driveFileId": "1eimf4keu-QQEzn0inJzgCJ3kEfdV2Wpy",
+    "receiptSha256": "e6a40042bde092eb3b1f70f5fa87134d1aa994df20ccbab40b1acd9654da8a23",
+    "receiptDriveFileId": "1c_PPVO0bZbSDWKuLe94_dw-Q8F5vu9nV",
+    "review": {
+     "files": [
+      "REVIEW-33-9021.00-L272-reviewer-sonnet-L272.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (the one new row FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE searched against WORK-LEDGER at the pin and every followups*.json in lean-L001 to lean-L278 and drive LEAN-L172 to L242 (375 files, 885 entries): no draft or ruling asks what a business may hold about a non-consenting person it investigates; every referenced draft exists in the latest file of the batch named; no row treats subject data as held)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L272",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "54b899d5a4540f4eda4031c3564b929baf20f13757275ddfcf49871695e789c9"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "ONE new row (draft only): FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE, an owner question: may a v1 business keep information about the person it investigates for a client (a subject who is neither customer nor member and has not consented), and under which rule; today such data could only sit on a contact or in free text.",
+     "NO amendment (amendsDrafts []). Its amendsNote: the investigation case, parties, interviews, evidence log and report are already proposed by the L055 and L170 amendments of FU-ATLAS-ENGAGEMENT-RECORD and the L059 amendment of FU-ATLAS-INCIDENT.",
+     "Referenced, not amended: L002 FU-ATLAS-ENGAGEMENT-RECORD with its L055 and L170 amendments; L003 FU-ATLAS-INCIDENT with its L059 amendment; L011 FU-ATLAS-RECORD-FILING; L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L105 and L115 amendments; L001 FU-ATLAS-CASH-UP with its L022 and L059 amendments; L201 FU-ATLAS-DECEASED-DATA-SCOPE.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L272. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L272 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A320-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L272, batch 'L272', matching the brief. Reviewer reviewer-sonnet-L272 (claude-sonnet-5-5); recorder recorder-L265-L275 (this session). No session is two of these.",
+  "Counts (from the file, by script): 33-9021.00: 14 rows: 0 covered, 1 partial (13095), 13 missing.",
+  "Follow-ups: ONE new draft row FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE (owner question on holding data about a non-consenting investigated person) and NO amendment. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review, optional fix: cite drift, approval.controller.ts:132-133 (roleAccess operations row, roleAccessNote, approvals row 2, approvalsNote) lands on a closing brace and blank line on the pin; the decide decorator is at :134-135 (and :154, :173, :192, :205); the fact is true. | Minor in the r1 PASS review, optional fix: the release path in the journey and row 13095 names Print and Download only; the document page also has Email document (to the sender's own inbox, page.tsx:687-698) and Save to Drive (page.tsx:669); the hand-over still happens outside KEYFLOW. | Minor in the r1 PASS review, optional fix: the new follow-up's note and row 13097 describe the L105 and L115 point (2) amendments of FU-ATLAS-PUBLIC-BODY-SCOPE loosely (L115 (2): who may hold information on suspects in a v1 business; L105 (2): criminal-record data and court reports); the new row is still new. | Minor in the r1 PASS review, optional fix: approvalsNote opens 'neither O*NET nor the product sets a figure' and then lists the product's 20% discount and 500 refund thresholds, so moneyLimit null on those rows reads as inconsistent.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L272-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L272/receipts/DRIVE-IDS.json.",
+  "Lean total: 534 before, 535 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 534,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 535
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

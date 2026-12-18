@@ -1,0 +1,196 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A321-r1",
+ "ledgerSequence": "A321",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L265-L275",
+ "timestampUtc": "2026-12-18T02:53:49Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L265",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "27-4012.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "27-4012.00",
+   "title": "Broadcast Technicians",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L265",
+   "authorBatch": "L265",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-27-4012.00-L265r2.json",
+    "sha256": "1785fa9064f8bca9d180b199e85b79b481808ada6f8281c2579b5ce2f8a6ca2c",
+    "bytes": 133118,
+    "driveFileId": "1UHbmZOeSEP8uX3nGFesN65A6_XRNVm0y",
+    "receiptFile": "LEAN-27-4012.00-L265r2-receipt.json",
+    "receiptSha256": "bf458335970effa02ee05dfdcf6d3572f5cb687b0167b0550f75a4313ebcc3c1",
+    "receiptDriveFileId": "1YC2PDIcmXpZSrSbL2Td9Cnjj22Kbw-6d"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L265",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-27-4012.00-L265r2-reviewer-sonnet-L265.json",
+    "sha256": "e120f1f4a146d0a411f4c5b425ad231305ad4070b177b847778a021a89be1083",
+    "branchPath": "reviews/LEAN/REVIEW-27-4012.00-L265r2-reviewer-sonnet-L265.json",
+    "driveFileId": "1tWNORqIe1sg2GPplp2mZbGYRh-M-peQw",
+    "receiptSha256": "902ee278b69f1851974aaed8b3748e6632b8fc44b12c8b156a510ae60aa75179",
+    "receiptDriveFileId": "1pcEf1npNxlT-IkJpr21EcbryFOs4SdL8",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload. Tier C (relevance 34.8, research/RP-DOSSIER-PURPOSE/relevance.csv:406 (row of 27-4012.00: score 34.8, tier C, firm prior 20, customer 14.8, product 0, no module family); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:235, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. The r1 payload (LEAN-27-4012.00-L265.json, sha256 6ccb7c6046db4770eeceb94ade20e6d0693e80bd6f1cbd532b508127222c5d85, by author-L265, batch 'L265'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L265. Why HOLD: a false product claim on who can enter a unit on the Settings > Compliance equipment register: the dossier gave it to the broadcast technician at operations write (roleAccess, and rows 4014, 18655, 18653, 18656 and 4026 'saved at operations write', reusable-capabilities.controller.ts:423-424), while the route also calls assertCapabilitiesOwner (reusable-capabilities.controller.ts:103-111, 425-430; business-owner.ts:28-39) and refuses any member who is not the business owner (or SUPER_ADMIN); the five rows' statuses did not depend on it. Minors: row 4014 borderline partial against five missing same-act rows; the 526/8,783 corpus count reproduced only with two payloads outside current_payloads4.tsv, unnamed. The r2 change (revision of L265, r 2), as its revision.changes lists it: the register stated as saved by the business owner only in rows 4014, 18653, 18655, 18656, 4026, records and roleAccess (no technician operations or settings reason rests on it); row 4014 partial -> missing (reporting is a message, ensuring repairs are made is supervising under LC-D64(1), the emergency repair physical; precedents L175c3 3980, L013c1 20283, L195c3 20275), with its siblingCheck pattern widened and six partial siblings each given a reason; productGapsNote recounted; the two payloads outside the tsv named; precedentsUsed adds 47-1011.00 and 43-6014.00; followups.json unchanged. The same reviewer rechecked r2 as a delta (changed fields are exactly those revision.changes lists) and passed it. Status diff by the recorder's script of r1 and r2: only 4014 changed (partial -> missing); the other 27 statuses identical. Rated set: all 28 tasks, 19 Core and 9 Supplemental (task_statements.csv:8178-8205). Gaps (recomputed by script from productGaps of r2): 28 rows: 0 covered, 6 partial (18653, 4018, 4007, 4021, 24029, 4027), 22 missing. 24029 (develop budgets) partial on the Budget Template document under LC-D63b and the rating rule, as the r1 review's note confirms, on no unruled owner question. Rated for a broadcast technician of a small private Trinidad and Tobago radio, television or internet station by author judgement (scopeStatement; UNVERIFIED); whether stations are in v1's audience is L060 FU-ATLAS-BROADCAST-PROGRAMME-LOG's owner question, on which no partial rests; no broadcasting, telecommunications, spectrum, copyright or licensing law, regulator or licence is named (ttNote, licensing UNVERIFIED); no clinical datum. Both payloads declare authorSession author-L265 and batch 'L265', matching the brief. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 27-4012.00 was never lean-certified before.",
+    "counts": {
+     "rows": 28,
+     "covered": 0,
+     "partial": 6,
+     "missing": 22,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "18653",
+       "4018",
+       "4007",
+       "4021",
+       "24029",
+       "4027"
+      ],
+      "missing": [
+       "18654",
+       "4014",
+       "18655",
+       "4011",
+       "4009",
+       "4008",
+       "4010",
+       "4013",
+       "18656",
+       "4012",
+       "4015",
+       "4017",
+       "4016",
+       "4026",
+       "4022",
+       "4025",
+       "4024",
+       "18659",
+       "4023",
+       "4020",
+       "4028",
+       "4029"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L265, the batch's one occupation; the generator scripts and shared product fragments were copied from the L263 batch's scratch folder (slaughterers and meat packers, 51-3023.00, certified by CL-LEAN-20261217-A291-r1.json on the pin d37089a71f) into this batch's scratch folder, and each cite was resolved by script (cites.py) on this batch's own archive of the pin 114b7eeaf0 and the cited lines read there; the rows follow the certified L175c3 (audio and video technicians, 27-4011.00), L060c1 (media programming directors, 27-2012.03) and L181c1 (broadcast announcers and radio disc jockeys, 27-3011.00) dossiers, read by script from the payloads the atlas ledgers certify (each payload matched by its sha256 against /home/user/work/current_payloads4.tsv); the ratings, the term searches, the sibling patterns and reasons are this batch's | notes.precedentsUsed (r2): Certified payloads read by script before rating, from /home/user/work/current4 (matched by sha256 against /home/user/work/current_payloads4.tsv): 27-4011.00 Audio and Video Technicians (L175c3, CL-LEAN-20261217-A311-r1.json): 29 rows, 23 missing, 6 partial, 0 covered; 27-4021.00 Photographers (L078c3, CL-LEAN-20261217-A311-r1.json): 9 rows, 5 missing, 4 partial, 0 covered; 27-2012.03 Media Programming Directors (L060c1, CL-LEAN-20261217-A311-r1.json): 10 rows, 2 missing, 8 partial, 0 covered; 27-2012.05 Media Technical Directors/Managers (L154c3, CL-LEAN-20261217-A311-r1.json): 11 rows, 8 missing, 3 partial, 0 covered; 27-3011.00 Broadcast Announcers and Radio Disc Jockeys (L181c1, CL-LEAN-20261217-A297-r1.json): 24 rows, 21 missing, 3 partial, 0 covered; 47-1011.00 First-Line Supervisors of Construction Trades and Extraction Workers (L111c3, CL-LEAN-20261217-A303-r1.json): 15 rows, 5 missing, 10 partial, 0 covered; 43-6014.00 Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (L013c1, CL-LEAN-20261217-A269-r1.json): 21 rows, 6 missing, 15 partial, 0 covered; 27-4031.00 Camera Operators, Television, Video, and Film (L245, CL-LEAN-20261217-A272-r1.json): 21 rows, 21 missing, 0 partial, 0 covered; 27-4032.00 Film and Video Editors (L219c2, CL-LEAN-20261217-A311-r1.json): 22 rows, 21 missing, 1 partial, 0 covered; 49-2021.00 Radio, Cellular, and Tower Equipment Installers and Repairers (L156c2, CL-LEAN-20261217-A305-r1.json): 12 rows, 11 missing, 1 partial, 0 covered; 11-3013.00 Facilities Managers (L056c1, CL-LEAN-20261217-A308-r1.json): 11 rows, 0 missing, 11 partial, 0 covered; 11-9199.09 Wind Energy Operations Managers (L097c3, CL-LEAN-20261217-A310-r1.json): 15 rows, 3 missing, 12 partial, 0 covered; 11-3013.01 Security Managers (L087c2, CL-LEAN-20261217-A292-r1.json): 14 rows, 1 missing, 13 partial, 0 covered. Each status is the one in the certified payload the current ledger names. The minor group 27-4xxx has four certified dossiers (27-4011.00, 27-4021.00, 27-4031.00 and 27-4032.00, counted by script over the current payloads), each read, of which 27-4011.00 is the nearest work; the reverse error was checked against each row of 27-4011.00, 27-2012.03, 27-2012.05 and 27-3011.00 named on this dossier's rows. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 18654<-L175c3 row 18649; 4014<-L175c3 row 3980; 18655<-L216c1 row 1318; 4011<-L154c3 row 3897; 4009<-L175c3 row 3981; 4008<-L175c3 row 3982; 18653<-L223c1 row 11777; 4010<-L175c3 row 3982; 4013<-L175c3 row 3987; 18656<-L175c3 row 18649; 4012<-L175c3 row 3999; 4015<-L175c3 row 3997; 4017<-L175c3 row 3987; 4016<-L156c2 row 19402; 4026<-L200c2 row 11657; 4022<-L245 row 18663; 4018<-L175c3 row 3993; 4025<-L175c3 row 18649; 4024<-L154c3 row 3902; 4007<-L181c1 row 3936; 18659<-L175c3 row 4000; 4023<-L200c2 row 15503; 4021<-L060c1 row 7662; 4020<-L154c3 row 3903; 24029<-L087c2 row 21291; 4028<-L146c1 row 9794; 4029<-L175c3 row 3994; 4027<-L179c2 row 5623",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 HOLD review, carried as backlog: row 4014 was borderline (five certified same-act rows missing against two post-LC-D64 partials); r2 rated it missing, and the reviewer asks the LC-D63c consistency pass to reconcile the same-act rows (L056c1 21278, L097c3 15823 against L175c3 3980, L013c1 20283, L162c3 4797, L195c3 20275, L204c1 8629).",
+     "Minor in the r1 HOLD review, fixed in r2: notes.siblingMethod and precedentsUsed counted 526 payloads and 8,783 rows while current_payloads4.tsv holds 524 and 8,742; r2 names the two payloads outside the tsv (43-6012.00 L037r3, 49-3011.00 AGL001r2).",
+     "Minor in the r1 HOLD review, no fix for the author: the reviewer's brief text described a different dossier (51-3023.00); the review was done on the payload by its hash.",
+     "The r2 delta PASS review has no finding beyond a note (hold resolved; no new false fact in the changed fields). Follow-up verdict held in the r1 review (followups.json passes: 0 new rows, one FU-ATLAS-METER-READINGS amendment); the r2 review names the same followups.json sha256."
+    ],
+    "holdReview": {
+     "file": "REVIEW-27-4012.00-L265-reviewer-sonnet-L265.json",
+     "result": "HOLD",
+     "sha256": "084213fccf5eb4b9c18151a38dafe4c840393683f14dbc8b8bb9e8e42fb7c3b2",
+     "payloadSha256": "6ccb7c6046db4770eeceb94ade20e6d0693e80bd6f1cbd532b508127222c5d85",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L265",
+     "branchPath": "reviews/LEAN/REVIEW-27-4012.00-L265-reviewer-sonnet-L265.json",
+     "driveFileId": "16_uo4E5l0qb0cUaWhVrHgDDFNThR92PC",
+     "receiptSha256": "b95d12ca575ec6883c1e7735e34a63fc2adc500c7c49c359fe9fc1f52a74c33d",
+     "receiptDriveFileId": "15L5jTUNr-qYsetbtzs-p553L9skTvF5_"
+    },
+    "fixReview": {
+     "file": "REVIEW-27-4012.00-L265r2-reviewer-sonnet-L265.json",
+     "result": "PASS",
+     "sha256": "e120f1f4a146d0a411f4c5b425ad231305ad4070b177b847778a021a89be1083",
+     "payloadSha256": "1785fa9064f8bca9d180b199e85b79b481808ada6f8281c2579b5ce2f8a6ca2c",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L265"
+    }
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L265",
+    "file": "LEAN-L265-followups.json",
+    "sourceFile": "followups.json (batch folder L265, r1; the only follow-up file of the batch)",
+    "sha256": "fdb8696a963d9506066456cd5a7765ab25a646589894ada50b5a3c1257464bb7",
+    "driveFileId": "1GDQeT1SdXd1JRc3-wuvzqDzyPFWVYtQH",
+    "receiptSha256": "6f27facb3321c6922fade46275bdc88d9e41a890d9584e7b39636193c1a510e6",
+    "receiptDriveFileId": "1-7P5NscWr4GBWQLxhPlD4VLcRmF8irr2",
+    "review": {
+     "files": [
+      "REVIEW-27-4012.00-L265-reviewer-sonnet-L265.json",
+      "REVIEW-27-4012.00-L265r2-reviewer-sonnet-L265.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the r1 dossier review (its finding on followups.json passes: 0 new rows; the one FU-ATLAS-METER-READINGS amendment has its base in lean-L055/followups.json, is additive to the L056, L072, L097 and L139 amendments and is not a duplicate; every draft the dossier cites exists in the file it names; counts reproduce), which held only on the dossier; the r2 delta PASS review names the same followups.json sha256 (unchanged); no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L265",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "fdb8696a963d9506066456cd5a7765ab25a646589894ada50b5a3c1257464bb7"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is an act with no record of its own (rating rule), or is held by an existing draft named on its row; the one remainder, the reading log per transmitter, is the amendment.",
+     "ONE amendment (draft only) of L055 FU-ATLAS-METER-READINGS (lean-L055/followups.json, with its L056, L072, L097 and L139 amendments), from LEAN-27-4012.00-L265: a reading log per transmitter (Core tasks 18653 and 4009): per transmitter a unit of the L003 FU-ATLAS-EQUIPMENT-REGISTER with the parameters the station reads and their limits, a timed reading set per check by the member who took it, out-of-limit flags with the action taken, off-air periods and a signed-off log.",
+     "Referenced, not amended: L060 FU-ATLAS-BROADCAST-PROGRAMME-LOG; L003 FU-ATLAS-EQUIPMENT-REGISTER with its L017 amendment; L002 FU-ATLAS-SLOT-CAPACITY with its L020 amendment; L178 FU-ATLAS-OPERATING-BUDGET; L033 FU-ATLAS-PUBLIC-BODY-SCOPE.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L265. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L265 (one new occupation under LC-D65), certified from its r2 payload on a delta PASS review after an r1 HOLD, in the shape of CL-LEAN-20261217-A283-r1.json and CL-LEAN-20261218-A320-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: both payloads and followups.json author-L265, batch 'L265', matching the brief. Reviewer reviewer-sonnet-L265 (claude-sonnet-5-5); recorder recorder-L265-L275 (this session). No session is two of these.",
+  "Counts (from the file, by script): 27-4012.00: 28 rows: 0 covered, 6 partial (18653, 4018, 4007, 4021, 24029, 4027), 22 missing.",
+  "Follow-ups: NO new draft row; ONE amendment of L055 FU-ATLAS-METER-READINGS (a reading log per transmitter, with limits, out-of-limit flags, off-air periods and sign-off). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 HOLD review, carried as backlog: row 4014 was borderline (five certified same-act rows missing against two post-LC-D64 partials); r2 rated it missing, and the reviewer asks the LC-D63c consistency pass to reconcile the same-act rows (L056c1 21278, L097c3 15823 against L175c3 3980, L013c1 20283, L162c3 4797, L195c3 20275, L204c1 8629). | Minor in the r1 HOLD review, fixed in r2: notes.siblingMethod and precedentsUsed counted 526 payloads and 8,783 rows while current_payloads4.tsv holds 524 and 8,742; r2 names the two payloads outside the tsv (43-6012.00 L037r3, 49-3011.00 AGL001r2). | Minor in the r1 HOLD review, no fix for the author: the reviewer's brief text described a different dossier (51-3023.00); the review was done on the payload by its hash.",
+  "Inputs verified: every file was hashed in full before upload (both payload revisions, followups.json, both reviews), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L265-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L265/receipts/DRIVE-IDS.json.",
+  "Lean total: 533 before, 534 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 533,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 534
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

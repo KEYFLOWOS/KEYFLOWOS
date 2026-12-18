@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L272",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-9021.00-L272.json",
+  "sha256": "c3ada16c829abafff8aff9487f85ffa3a0c97d0c90565e4d4cef9c9715870d4b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "54b899d5a4540f4eda4031c3564b929baf20f13757275ddfcf49871695e789c9"
+ },
+ "checked": "Private Detectives and Investigators (33-9021.00, tier C, LC-D65 lane). Both hashes matched before review. lean_check printed LEAN_OK and lane_check printed LANE_OK on the dossier (lane_check on followups.json reports only that it is not a dossier). O*NET by script against the pinned CSVs: all 14 tasks, task types, row numbers and importances, the 126 rating rows (93989-94114), the 12 software rows and their Hot Technology (8) and In Demand (3) counts, occupation_data.csv:548, and every 'above N' rank. All 75 distinct path:line cites resolved with git show 114b7eeaf0 (origin/main still equals the pin) and the key ones read for content: document generator and its operations-write class gate, status route, approver and time recording, DocumentInstance fields, Incident Report and Risk Assessment catalogue entries, booking, calendar-dialog, quote, invoice, expense and Gmail routes, crm-access defaults, Only their book, Staff preset, Free plan staff limit, upload types, nine custom-field types, policy-engine thresholds, nine approval types, flow-bridge patterns, booking.completed and quote.accepted emitters, Do Not Contact check, v1-modules entries for evidence, key_inbox and legal. Search counts reproduced with git grep on the pin (detective 0, private.?investigat 0, undercover 0, surveillance 12, background.?check 1, chain.?of.?custody 2), the onboarding replay of seven business-type strings, and the WORK-LEDGER counts (106, 361, 171 rows; surveillance, suspect, privacy, personal data, background check 0; data protection 1; investigat 18). Status counts recounted by script (0 covered, 1 partial, 13 missing). Statuses and wording of all 20 certified precedent rows re-read from /home/user/work/current4 by script. Sampled 51 absolute-word sentences across the dossier and the new follow-up row against the code. No law, licence or body is named; T&T is UNVERIFIED; no clinical datum; the document generator is used only by roles with operations write; ownedEvents booking. and quote. both have emitters. Follow-ups: the one new row FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE searched against WORK-LEDGER at the pin and against every followups*.json in lean-L001 to lean-L278 and drive LEAN-L172 to L242 (375 files, 885 entries): no draft or ruling asks what a business may hold about a non-consenting person it investigates; every referenced draft exists in the latest file of the batch named; no row treats subject data as held.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Cite drift: approval.controller.ts:132-133 (roleAccess operations row, roleAccessNote, approvals row 2, approvalsNote) lands on a closing brace and a blank line on the pin. The decide-at-operations-write decorator is at :134-135 (approve) and :154, :173, :192, :205 for the other decide routes. The fact is true.",
+   "fix": "Cite approval.controller.ts:134-135."
+  },
+  {
+   "severity": "minor",
+   "text": "The release path in the journey and the 13095 row names Print and Download only. The document page also has an Email document button (sends to the signed-in sender's own inbox, page.tsx:687-698) and Save to Drive (page.tsx:669). Handing the report to the client still happens outside KEYFLOW, so the substance holds.",
+   "fix": "Say 'printed, downloaded, saved to Drive or emailed to the member's own inbox'."
+  },
+  {
+   "severity": "minor",
+   "text": "The new follow-up's note and row 13097 say suspects' information 'held by a public body' is point (2) of the L105 and L115 amendments of FU-ATLAS-PUBLIC-BODY-SCOPE. L115 point (2) asks who may hold information on suspects 'in a v1 business', and L105 point (2) is about criminal-record data, court reports and drug-test results, not suspects. The new row is still new (it covers subjects who have not consented, surveillance media, background and credit findings, readers, retention and the AI model), but the description of the neighbours is loose.",
+   "fix": "Describe L115 point (2) as who may hold information on suspects in a v1 business, and L105 point (2) as criminal-record data and court reports."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote opens with 'neither O*NET nor the product sets a figure for these decisions' and then lists the product's 20% discount and 500 refund thresholds, so moneyLimit null on the refund and discount rows reads as inconsistent.",
+   "fix": "Say the business sets the figures except the discount (20%) and refund (500) thresholds for a member who is not the owner."
+  },
+  {
+   "severity": "note",
+   "text": "Judgement on the one partial, 13095: it follows certified L215c1 row 16046, L229r2 21497 and L113c2 22960, and it rests on the generator drafting the agency's own report with operations write, not on keeping subject data (the dossier says so, and asks the AI-model question as part of FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE). The 13 missing rows are all investigating, searching, questioning, surveillance, conferring, testifying, undercover, alerting or cash-counting acts, and the stricter ratings than L081c3 21062, L046r2 18855, L055c3 21422, L169c2 15194, L150c2 11120 and L059c3 15782 are explained on each row and follow the rule. Nothing here is held.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: hidden-module treatment (evidence and key_inbox described as deferred, the document generator reachable through Settings > Business profile > Outputs); both roles that use the generator hold operations write plus a settings door; upload lists say 'include' and 'not a complete list'; the calendar-dialog and custom-field lists say 'including'; the Do Not Contact and review-request wording matches transactional-email.service.ts:506 and review-solicitation.service.ts:38-44, with the review email tied to the contact's email and not to price; calendar_event.* emits are noted as not matched by /^calendar\\./; 'Only their book' and the CRM view-all default are stated correctly; the approver is recorded with the time.",
+   "fix": "none"
+  }
+ ]
+}
