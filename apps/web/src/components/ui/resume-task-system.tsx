@@ -185,7 +185,7 @@ export function ResumePrompt({
                 </button>
                 <button
                   onClick={() => handleDiscard(task)}
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors opacity-0 group-hover:opacity-100"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
                   title="Discard"
                 >
                   <X className="w-3.5 h-3.5" />

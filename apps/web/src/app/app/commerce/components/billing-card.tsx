@@ -92,7 +92,7 @@ export function BillingCard({
             </span>
 
             <div
-              className="hidden md:flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+              className="hidden md:flex items-center gap-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
               onClick={(e) => e.stopPropagation()}
             >
               {desktopActions}

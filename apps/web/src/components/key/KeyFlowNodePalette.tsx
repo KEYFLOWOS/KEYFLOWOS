@@ -298,7 +298,7 @@ function PaletteNodeItem({
       {/* Grip handle */}
       <GripVertical
         size={12}
-        className="text-[#3C4043] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+        className="text-[#3C4043] shrink-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
       />
 
       {/* Icon */}

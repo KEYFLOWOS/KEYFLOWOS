@@ -90,7 +90,7 @@ function SubHeading({ children }: { children: ReactNode }) {
 }
 
 const buttonClass =
-  "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-ring disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium transition-colors focus-ring disabled:opacity-50";
 const primaryButton = `${buttonClass} bg-primary text-primary-foreground hover:bg-primary/90`;
 const quietButton = `${buttonClass} border border-border/60 bg-background hover:bg-muted`;
 

@@ -58,13 +58,13 @@ export function KeyMessageBubble({
           <div
             className={cn(
               "w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-1",
-              isUser ? "bg-primary/10" : "bg-gradient-to-br from-violet/20 to-primary/20",
+              isUser ? "bg-primary/10" : "bg-gradient-to-br from-violet-500/20 to-primary/20",
             )}
           >
             {isUser ? (
-              <User className="w-3.5 h-3.5 text-primary" />
+              <User className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
             ) : (
-              <Sparkles className="w-3.5 h-3.5 text-violet" />
+              <Sparkles className="w-3.5 h-3.5 text-violet-500" aria-hidden="true" />
             )}
           </div>
         )}
@@ -86,36 +86,39 @@ export function KeyMessageBubble({
           </div>
 
           {/* Meta row */}
-          <div className="flex items-center gap-2 mt-1 px-1">
-            <span className="text-[10px] text-muted-foreground">{formatTime(message.timestamp)}</span>
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1 px-1">
+            <span className="text-xs text-muted-foreground">{formatTime(message.timestamp)}</span>
             {isAssistant && !isStreaming && (
               <>
                 <KeyMessageVoice messageId={message.id} text={message.content} />
                 <button
+                  type="button"
                   onClick={handleCopy}
-                  className="text-[10px] text-muted-foreground hover:text-foreground flex items-center gap-0.5 transition-colors"
+                  className="min-h-[44px] sm:min-h-0 px-2 sm:px-1 text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label="Copy message"
                 >
-                  {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
                   {copied ? "Copied" : "Copy"}
                 </button>
                 {onRegenerate && (
                   <button
+                    type="button"
                     onClick={onRegenerate}
-                    className="text-[10px] text-muted-foreground hover:text-foreground flex items-center gap-0.5 transition-colors"
+                    className="min-h-[44px] sm:min-h-0 px-2 sm:px-1 text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label="Regenerate response"
                   >
-                    <RotateCcw className="w-3 h-3" />
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     Regenerate
                   </button>
                 )}
                 {onFlagWrong && (
                   <button
+                    type="button"
                     onClick={onFlagWrong}
-                    className="text-[10px] text-muted-foreground hover:text-destructive flex items-center gap-0.5 transition-colors"
+                    className="min-h-[44px] sm:min-h-0 px-2 sm:px-1 text-xs text-muted-foreground hover:text-destructive inline-flex items-center gap-1 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label="Flag wrong response"
                   >
-                    <Flag className="w-3 h-3" />
+                    <Flag className="w-3.5 h-3.5" aria-hidden="true" />
                     Flag
                   </button>
                 )}

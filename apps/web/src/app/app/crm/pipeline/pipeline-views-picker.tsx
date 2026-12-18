@@ -297,7 +297,7 @@ export function PipelineViewsPicker({
                 <button
                   type="button"
                   onClick={() => { setRenamingId(v.id); setRenameValue(v.name); }}
-                  className="p-1 rounded-md text-muted-foreground/60 opacity-0 group-hover:opacity-100 hover:bg-white/[0.06] hover:text-foreground transition-opacity"
+                  className="p-1 rounded-md text-muted-foreground/60 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white/[0.06] hover:text-foreground transition-opacity"
                   title="Rename view"
                   aria-label={`Rename ${v.name}`}
                 >
@@ -306,7 +306,7 @@ export function PipelineViewsPicker({
                 <button
                   type="button"
                   onClick={() => void handlePromoteToSegment(v)}
-                  className="p-1 rounded-md text-muted-foreground/60 opacity-0 group-hover:opacity-100 hover:bg-white/[0.06] hover:text-[hsl(var(--kf-accent2))] transition-opacity"
+                  className="p-1 rounded-md text-muted-foreground/60 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white/[0.06] hover:text-[hsl(var(--kf-accent2))] transition-opacity"
                   title="Promote to smart segment"
                   aria-label={`Promote ${v.name} to smart segment`}
                 >
@@ -315,7 +315,7 @@ export function PipelineViewsPicker({
                 <button
                   type="button"
                   onClick={() => void handleDelete(v)}
-                  className="p-1 rounded-md text-muted-foreground/60 opacity-0 group-hover:opacity-100 hover:bg-white/[0.06] hover:text-red-400 transition-opacity"
+                  className="p-1 rounded-md text-muted-foreground/60 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-white/[0.06] hover:text-red-400 transition-opacity"
                   title="Delete view"
                   aria-label={`Delete ${v.name}`}
                 >

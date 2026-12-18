@@ -616,7 +616,7 @@ const AiNextActionsCard = React.memo(function AiNextActionsCard({
 
               <button
                 onClick={() => onViewContact(action.contactId)}
-                className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-semibold rounded-lg bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] hover:bg-[hsl(var(--kf-accent1))]/20 transition-colors border border-[hsl(var(--kf-accent1))]/20 opacity-0 group-hover:opacity-100"
+                className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-semibold rounded-lg bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] hover:bg-[hsl(var(--kf-accent1))]/20 transition-colors border border-[hsl(var(--kf-accent1))]/20 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
               >
                 {config.action}
                 <ArrowUpRight className="w-3 h-3" />
