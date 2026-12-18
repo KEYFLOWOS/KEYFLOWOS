@@ -1,5 +1,5 @@
 import { apiGet, apiPost } from "@/lib/api";
-import type { GenomeRecommendationData, GenomeSignal, GenomeFinanceRiskLevel, GenomeFinanceWarning, GenomeFinanceRecommendation, GenomeFinanceSnapshotData } from "./core-types";
+import type { GenomeRecommendationData, GenomeSignal, GenomeFinanceSnapshotData } from "./core-types";
 
 // Phase 13 — Finance Genome
 // ---------------------------------------------------------------------------

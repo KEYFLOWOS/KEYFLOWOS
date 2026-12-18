@@ -1,5 +1,5 @@
 import { apiDelete, apiGet, apiPost } from "@/lib/api";
-import type { GenomeRecommendationData, GenomeSignal, GenomeCustomerSalesRiskLevel, GenomeCustomerSalesWarning, GenomeCustomerSalesRecommendation, GenomeCustomerSalesSnapshotData } from "./core-types";
+import type { GenomeRecommendationData, GenomeSignal, GenomeCustomerSalesSnapshotData } from "./core-types";
 
 // Phase 14 — Customer / Sales / Revenue Genome
 // ---------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 import { apiDelete, apiGet, apiPost } from "@/lib/api";
-import type { GenomeRecommendationData, GenomeSignal, GenomeOperationsRiskLevel, GenomeOperationsWarning, GenomeOperationsRecommendation, GenomeOperationsSnapshotData } from "./core-types";
+import type { GenomeRecommendationData, GenomeSignal, GenomeOperationsRiskLevel, GenomeOperationsSnapshotData } from "./core-types";
 
 export type GenomeOperationalProcessType =
   | 'DELIVERY'

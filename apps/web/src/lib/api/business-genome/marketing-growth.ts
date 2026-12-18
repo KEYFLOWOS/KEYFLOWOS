@@ -1,5 +1,5 @@
 import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
-import type { GenomeRecommendationData, GenomeSignal, GenomeMarketingGrowthRiskLevel, GenomeMarketingGrowthWarning, GenomeMarketingGrowthRecommendation, GenomeMarketingGrowthChannelMixItem, GenomeMarketingGrowthSnapshot } from "./core-types";
+import type { GenomeRecommendationData, GenomeSignal, GenomeMarketingGrowthSnapshot } from "./core-types";
 
 export interface GenomeGrowthChannel {
   id: string;
