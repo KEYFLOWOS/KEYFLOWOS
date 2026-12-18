@@ -16,7 +16,7 @@ function fmtMoney(value: number | null | undefined, currency: string = "TTD") {
   if (value == null) return "—";
   try {
     return new Intl.NumberFormat("en-TT", { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${value.toFixed(0)}`;
   }
 }

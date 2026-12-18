@@ -74,7 +74,7 @@ export function QuoteRequestModal({
         if (!cancelled && res.data && Array.isArray(res.data)) {
           setSuggestions(res.data.filter((s) => s.businessId !== toBusinessId));
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[quote-request-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       finally {
         if (!cancelled) setLoadingSuggestions(false);
       }

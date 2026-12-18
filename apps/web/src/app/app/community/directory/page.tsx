@@ -46,7 +46,7 @@ export default function DirectoryPage() {
         setBusinesses(res.data.data);
         setTotal(res.data.total);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [search, industry, page]);
 

@@ -118,7 +118,7 @@ async function afterMarkPaid(inv: Invoice, answered: Partial<Invoice>, businessI
       if (data && data.id === inv.id) {
         return { ...inv, status: data.status, paidAt: data.paidAt ?? null, payments: data.payments ?? inv.payments };
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[payments-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // fall back below
     }
   }

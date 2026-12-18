@@ -343,7 +343,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
         // The stored template stays selected: the selection changes only on success.
         setTemplateRefusal(templateRefusalText(res));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[billing-form-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setTemplateRefusal(TEMPLATE_UPDATE_FAILED_TEXT);
     } finally {
       setSavingTemplate(false);

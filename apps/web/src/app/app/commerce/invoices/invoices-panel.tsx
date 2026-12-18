@@ -426,7 +426,7 @@ export default function InvoicesPanel({
       setCopiedLink(inv.id);
       setTimeout(() => setCopiedLink(null), 2000);
       toast.success("Payment link copied");
-    } catch {
+    } catch (__nfErr) { console.warn(`[invoices-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setInvoiceError("Failed to copy link");
     }
   }
