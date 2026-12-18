@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
   Inject,
   Param,
@@ -16,13 +17,13 @@ import type { MembershipStanding } from '@keyflow/shared';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
-import { memberModuleLevel } from '../../core/auth/member-module-level';
+import { assertMemberModuleLevel, memberModuleLevel } from '../../core/auth/member-module-level';
 import { LEVEL_RANK } from '../../core/authority/module-vocabulary';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { AuditAction, TeamAuditInterceptor } from '../../core/interceptors/team-audit.interceptor';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { MembershipService, type MembershipActor } from './membership.service';
+import { MAX_MEMBER_PAGE, MembershipService, type MembershipActor } from './membership.service';
 import {
   CreateAssociationMemberDto,
   CreateCommitteeDto,
@@ -36,6 +37,15 @@ import {
 } from './dto/membership.dto';
 
 type ActorRequest = { user?: MembershipActor };
+
+/**
+ * AC-15 (PR 709 review): paid-through moves standing and voting and is what dues payments set, and
+ * the plan decides the dues owed, so changing either needs revenue:write on top of the route's
+ * crm:write (the same 403 ModuleScopeGuard answers).
+ */
+export async function assertDuesWriter(prisma: PrismaService, businessId: string, req: ActorRequest): Promise<void> {
+  await assertMemberModuleLevel(prisma, businessId, req?.user, 'revenue', 'write');
+}
 
 const STANDINGS: readonly MembershipStanding[] = ['ACTIVE', 'GRACE_PERIOD', 'LAPSED', 'SUSPENDED'];
 
@@ -104,7 +114,12 @@ export class MembershipController {
   @Get('members')
   @RequireModuleScope('crm', 'read')
   @RateLimit(120, 60_000)
-  listMembers(@Param('businessId') businessId: string, @Query('standing') standing?: string) {
+  listMembers(
+    @Param('businessId') businessId: string,
+    @Query('standing') standing?: string,
+    @Query('limit') limit?: string,
+    @Query('cursor') cursor?: string,
+  ) {
     let filter: MembershipStanding | undefined;
     if (standing !== undefined && standing !== '') {
       if (!(STANDINGS as readonly string[]).includes(standing)) {
@@ -112,7 +127,21 @@ export class MembershipController {
       }
       filter = standing as MembershipStanding;
     }
-    return this.membership.listMembers(businessId, filter);
+    let take: number | undefined;
+    if (limit !== undefined && limit !== '') {
+      if (!/^\d{1,3}$/.test(limit) || Number(limit) < 1 || Number(limit) > MAX_MEMBER_PAGE) {
+        throw new BadRequestException(`limit must be a whole number from 1 to ${MAX_MEMBER_PAGE}`);
+      }
+      take = Number(limit);
+    }
+    if (cursor !== undefined && cursor !== '' && !/^[A-Za-z0-9_-]{1,64}$/.test(cursor)) {
+      throw new BadRequestException('cursor is not a member id');
+    }
+    return this.membership.listMembers(businessId, {
+      standing: filter,
+      limit: take,
+      cursor: cursor || undefined,
+    });
   }
 
   @Get('members/:memberId')
@@ -127,7 +156,12 @@ export class MembershipController {
   @RateLimit(60, 60_000)
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('crm', 'association_member_created', 'association_member')
-  createMember(@Param('businessId') businessId: string, @Body() body: CreateAssociationMemberDto) {
+  async createMember(
+    @Param('businessId') businessId: string,
+    @Body() body: CreateAssociationMemberDto,
+    @Req() req: ActorRequest,
+  ) {
+    if (body.paidThrough !== undefined) await assertDuesWriter(this.prisma, businessId, req);
     return this.membership.createMember(businessId, body);
   }
 
@@ -136,12 +170,23 @@ export class MembershipController {
   @RateLimit(60, 60_000)
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('crm', 'association_member_updated', 'association_member')
-  updateMember(
+  async updateMember(
     @Param('businessId') businessId: string,
     @Param('memberId') memberId: string,
     @Body() body: UpdateAssociationMemberDto,
+    @Req() req: ActorRequest,
   ) {
+    if (body.paidThrough !== undefined || body.planId !== undefined) await assertDuesWriter(this.prisma, businessId, req);
     return this.membership.updateMember(businessId, memberId, body);
+  }
+
+  @Delete('members/:memberId')
+  @RequireModuleScope('crm', 'write')
+  @RateLimit(30, 60_000)
+  @UseInterceptors(TeamAuditInterceptor)
+  @AuditAction('crm', 'association_member_removed', 'association_member')
+  removeMember(@Param('businessId') businessId: string, @Param('memberId') memberId: string) {
+    return this.membership.removeMember(businessId, memberId);
   }
 
   @Post('members/:memberId/suspend')

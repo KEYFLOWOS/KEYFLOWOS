@@ -11,10 +11,12 @@ import 'reflect-metadata';
 import { BadRequestException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AssociationStandingDto, SplitPayerDto } from './dto/reusable-capabilities.dto';
 import { ReusableCapabilitiesController } from './reusable-capabilities.controller';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
+import { CapabilityAiToolsService } from './capability-ai-tools.service';
+import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
 
 const RULE = {
   primaryPayerId: 'payer-1',
@@ -83,27 +85,70 @@ describe('ATLAS-E4 split-payer calculator routes (AC-2)', () => {
     expect(out.secondaryShareMinor).toBe(10_000);
   });
 
-  it('association standing: fractional grace days refused by the DTO; NaN grace from a direct call answers 400', () => {
+  it('association standing: fractional grace days refused by the DTO; NaN grace from a direct call answers 400', async () => {
     const dto = plainToInstance(AssociationStandingDto, {
       member: { memberId: 'm-1', tierCode: 'T', duesPaidThrough: '2026-12-17' },
       graceDays: 1.5,
     });
     expect(validateSync(dto).map((e) => e.property)).toContain('graceDays');
-    expect(() =>
+    await expect(
       controller().associationStanding({
         member: { memberId: 'm-1', tierCode: 'T', duesPaidThrough: '2026-12-17' },
         graceDays: Number.NaN,
         asOfIso: '2026-12-17T12:00:00Z',
       }),
-    ).toThrow(BadRequestException);
+    ).rejects.toBeInstanceOf(BadRequestException);
   });
 
-  it('association standing: a member paid through the as-of day is ACTIVE and may vote', () => {
-    const out = controller().associationStanding({
+  it('association standing: a member paid through the as-of day is ACTIVE and may vote', async () => {
+    const out = await controller().associationStanding({
       member: { memberId: 'm-1', tierCode: 'T', duesPaidThrough: '2026-12-17' },
       asOfIso: '2026-12-17T12:00:00Z',
     });
     expect(out.standing.standing).toBe('ACTIVE');
     expect(out.standing.votingEligible).toBe(true);
+  });
+
+  it('association standing reads "today" in the business time zone (AC-8)', async () => {
+    const prisma = {
+      client: { business: { findUnique: vi.fn(async () => ({ timezone: 'America/Port_of_Spain' })) } },
+    };
+    const ctrl = new ReusableCapabilitiesController(prisma as never, new NonPhiBoundaryService());
+    // 03:59Z on the 18th is 23:59 on the 17th in Port of Spain: still the paid-through day.
+    const out = await ctrl.associationStanding(
+      { member: { memberId: 'm-1', tierCode: 'T', duesPaidThrough: '2026-12-17' }, asOfIso: '2026-12-18T03:59:00Z' },
+      'biz_1',
+    );
+    expect(out.timeZone).toBe('America/Port_of_Spain');
+    expect(out.standing.standing).toBe('ACTIVE');
+    const utc = await controller().associationStanding({
+      member: { memberId: 'm-1', tierCode: 'T', duesPaidThrough: '2026-12-17' },
+      asOfIso: '2026-12-18T03:59:00Z',
+    });
+    expect(utc.standing.standing).toBe('GRACE_PERIOD');
+  });
+
+  it('KEY tools: a refused input comes back as { error: { code } }; standing uses the business time zone', async () => {
+    const prisma = {
+      client: { business: { findUnique: vi.fn(async () => ({ timezone: 'America/Port_of_Spain' })) } },
+    };
+    const nonPhi = new NonPhiBoundaryService();
+    const tools = new CapabilityAiToolsService(
+      prisma as never,
+      nonPhi,
+      new WorkspaceCapabilityStoreService(prisma as never, nonPhi),
+    );
+    const refused = await tools.execute('biz_1', 'cap_split_payer_calculate', { totalMinor: 100.5, rule: RULE });
+    expect(refused).toEqual({ error: { code: 'TOTAL_INVALID', message: expect.any(String) } });
+    const standing = (await tools.execute('biz_1', 'cap_association_standing', {
+      member: { memberId: 'm-1', tierCode: 'T', duesPaidThrough: '2026-12-17' },
+      asOfIso: '2026-12-18T03:59:00Z',
+    })) as { standing: { standing: string } };
+    expect(standing.standing.standing).toBe('ACTIVE');
+    const badGrace = await tools.execute('biz_1', 'cap_association_standing', {
+      member: { memberId: 'm-1', tierCode: 'T', duesPaidThrough: '2026-12-17' },
+      graceDays: 'x',
+    });
+    expect(badGrace).toEqual({ error: { code: 'GRACE_DAYS_INVALID', message: expect.any(String) } });
   });
 });

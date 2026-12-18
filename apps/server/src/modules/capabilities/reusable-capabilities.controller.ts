@@ -41,6 +41,7 @@ import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
+import { businessTimeZone } from './membership.service';
 import { validateIteSupplierOrderForm } from './ite-order-validator';
 import { extractDecisionsAndRuleProposals } from '../ai/decision-rule-extractor.service';
 import { evaluateContractRisk } from '../contracts/contract-risk-evaluator';
@@ -286,10 +287,12 @@ export class ReusableCapabilitiesController {
   @Post('association/standing')
   @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
-  associationStanding(@Body() dto: AssociationStandingDto) {
+  async associationStanding(@Body() dto: AssociationStandingDto, @Param('businessId') businessId?: string) {
     const asOf = parseDateOrNow(dto.asOfIso);
+    // ATLAS-E4 (AC-8, PR 709 review): "today" is the business's calendar date, not UTC's.
+    const timeZone = businessId ? await businessTimeZone(this.prisma, businessId) : 'UTC';
     return mapSplitPayerDuesInputError(() => {
-      const standing = evaluateMembershipStanding(dto.member, asOf, dto.graceDays ?? 30);
+      const standing = evaluateMembershipStanding(dto.member, asOf, dto.graceDays ?? 30, { timeZone });
       let continuingEducation = null;
       if (dto.includeContinuingEd && dto.continuingEdRecords && dto.cycleStartIso && dto.cycleEndIso) {
         continuingEducation = summarizeContinuingEducation(
@@ -300,7 +303,7 @@ export class ReusableCapabilitiesController {
           dto.requiredCredits ?? 0,
         );
       }
-      return { asOf: asOf.toISOString(), standing, continuingEducation };
+      return { asOf: asOf.toISOString(), timeZone, standing, continuingEducation };
     });
   }
 

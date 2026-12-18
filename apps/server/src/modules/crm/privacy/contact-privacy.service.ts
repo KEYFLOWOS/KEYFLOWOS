@@ -1118,6 +1118,13 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
     const relationships = await tx.contactRelationship.deleteMany({
       where: { businessId, OR: [{ fromContactId: { in: ids } }, { toContactId: { in: ids } }] },
     });
+    // ATLAS-E4 (PR 709 review): an association membership names the person
+    // (member number, joined/paid-through dates, suspension reason) and its
+    // committee seats name them too. Seats first, then the member rows.
+    const committeeSeats = await tx.committeeSeat.deleteMany({
+      where: { businessId, member: { contactId: { in: ids } } },
+    });
+    const associationMembers = await tx.associationMember.deleteMany({ where: byContact });
 
     // 5. Scrub the audit trails: keep the entries (tamper-evident compliance
     //    evidence), anchored by each contact's hash only and carrying no
@@ -1245,6 +1252,8 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
             relationships: relationships.count,
             auditEntriesScrubbed,
             businessEventsScrubbed,
+            associationMembers: associationMembers.count,
+            committeeSeats: committeeSeats.count,
           },
           // Deleted from object storage after this transaction commits; a key
           // that cannot be deleted is recorded in a forget_storage_cleanup_failed entry.
@@ -1363,7 +1372,7 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
         message: 'Cannot export a soft-deleted or forget-pending contact; restore the contact first',
       });
     }
-    const [events, notes, tasks, media, quotes, invoices, bookings, audit, sequences] =
+    const [events, notes, tasks, media, quotes, invoices, bookings, audit, sequences, associationMembers] =
       await Promise.all([
         c.contactEvent.findMany({ where: { contactId, businessId }, orderBy: { createdAt: 'desc' } }),
         c.contactNote.findMany({ where: { contactId, businessId }, orderBy: { createdAt: 'desc' } }),
@@ -1378,6 +1387,14 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
           take: 5000,
         }),
         c.crmSequenceEnrollment.findMany({ where: { contactId } }).catch(() => []),
+        // ATLAS-E4 (PR 709 review): the person's association membership and committee seats.
+        c.associationMember.findMany({
+          where: { contactId, businessId },
+          include: {
+            plan: { select: { tierCode: true, name: true } },
+            seats: { include: { committee: { select: { name: true } } } },
+          },
+        }),
       ]);
     return {
       meta: {
@@ -1394,6 +1411,7 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
       deals: { quotes, invoices },
       bookings,
       sequenceEnrollments: sequences,
+      associationMemberships: associationMembers,
       auditLog: audit,
     };
   }

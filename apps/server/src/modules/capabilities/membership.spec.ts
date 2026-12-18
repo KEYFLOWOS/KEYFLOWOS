@@ -13,6 +13,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { GUARDS_METADATA, INTERCEPTORS_METADATA } from '@nestjs/common/constants';
@@ -21,7 +22,7 @@ import { validateSync } from 'class-validator';
 import { ModuleScopeGuard, MODULE_SCOPE_KEY } from '../../core/auth/module-scope.guard';
 import { AUDIT_ACTION_KEY, TeamAuditInterceptor } from '../../core/interceptors/team-audit.interceptor';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
-import { MembershipService } from './membership.service';
+import { MembershipService, standingWhere } from './membership.service';
 import { MembershipController } from './membership.controller';
 import { CreateAssociationMemberDto, CreateMembershipPlanDto } from './dto/membership.dto';
 
@@ -100,7 +101,8 @@ function fakePrisma(mode: Mode, member = memberRow('2026-12-17'), planRow = plan
     },
     associationMember: {
       findFirst: vi.fn(async () => member),
-      findMany: vi.fn(async () => [member]),
+      findMany: vi.fn(async (_args?: Record<string, unknown>) => [member]),
+      deleteMany: vi.fn(async () => ({ count: 1 })),
       create: writes.memberCreate,
       update: writes.memberUpdate,
     },
@@ -112,7 +114,8 @@ function fakePrisma(mode: Mode, member = memberRow('2026-12-17'), planRow = plan
       update: vi.fn(async () => ({ id: 'com_1' })),
     },
     committeeSeat: {
-      findFirst: vi.fn(async () => null),
+      findFirst: vi.fn(async (): Promise<{ id: string } | null> => null),
+      deleteMany: vi.fn(async () => ({ count: 2 })),
       findMany: vi.fn(async () => []),
       create: writes.seatCreate,
       update: vi.fn(async () => ({})),
@@ -124,7 +127,10 @@ function fakePrisma(mode: Mode, member = memberRow('2026-12-17'), planRow = plan
       })),
     },
   };
-  return { prisma: { client }, client, writes };
+  const withTx = Object.assign(client, {
+    $transaction: async <T>(fn: (tx: typeof client) => Promise<T>) => fn(client),
+  });
+  return { prisma: { client: withTx }, client: withTx, writes };
 }
 
 function service(mode: Mode, member = memberRow('2026-12-17'), planRow = plan()) {
@@ -320,6 +326,7 @@ describe('ATLAS-E4 membership routes: enforced scopes and audit (AC-15)', () => 
     listSeats: { module: 'crm', minLevel: 'read' },
     addSeat: { module: 'crm', minLevel: 'write' },
     updateSeat: { module: 'crm', minLevel: 'write' },
+    removeMember: { module: 'crm', minLevel: 'write' },
   };
 
   it('reads the controller: every handler is listed (not vacuous)', () => {
@@ -347,5 +354,114 @@ describe('ATLAS-E4 membership routes: enforced scopes and audit (AC-15)', () => 
         expect(audit, name).toBeUndefined();
       }
     }
+  });
+});
+
+describe('ATLAS-E4 PR 709 review fixes', () => {
+  function controllerWith(scopes: Record<string, string>) {
+    const fake = fakePrisma('STANDARD', memberRow('2027-01-01'));
+    fake.client.membership.findUnique.mockResolvedValue({ role: 'STAFF', permissionScopes: scopes });
+    const ctrl = new MembershipController(
+      new MembershipService(fake.prisma as never, new NonPhiBoundaryService()),
+      fake.prisma as never,
+    );
+    return { ctrl, fake };
+  }
+  const actor = { user: { id: 'u1', role: 'USER' } };
+
+  it('AC-15: paid-through and plan changes need revenue:write on top of crm:write (403, nothing written)', async () => {
+    const crmOnly = controllerWith({ crm: 'write' });
+    await expect(crmOnly.ctrl.updateMember(BIZ, 'mem_1', { paidThrough: '2027-12-31' }, actor)).rejects.toBeInstanceOf(
+      ForbiddenException,
+    );
+    await expect(crmOnly.ctrl.updateMember(BIZ, 'mem_1', { planId: 'plan_2' }, actor)).rejects.toBeInstanceOf(
+      ForbiddenException,
+    );
+    await expect(
+      crmOnly.ctrl.createMember(BIZ, { contactId: 'ct_1', planId: 'plan_1', joinedOn: '2026-01-01', paidThrough: '2027-01-01' }, actor),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(crmOnly.fake.writes.memberUpdate).not.toHaveBeenCalled();
+    expect(crmOnly.fake.writes.memberCreate).not.toHaveBeenCalled();
+    // A member number change is crm data: crm:write is enough.
+    await crmOnly.ctrl.updateMember(BIZ, 'mem_1', { memberNumber: 'M-002' }, actor);
+    expect(crmOnly.fake.writes.memberUpdate).toHaveBeenCalledTimes(1);
+
+    const both = controllerWith({ crm: 'write', revenue: 'write' });
+    await both.ctrl.updateMember(BIZ, 'mem_1', { paidThrough: '2027-12-31' }, actor);
+    expect(both.fake.writes.memberUpdate).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses a plan currency money.ts does not define minor units for (400)', async () => {
+    const { svc, writes } = service('STANDARD');
+    await expect(
+      svc.createPlan(BIZ, { tierCode: 'FELLOW', name: 'Fellow', duesAmountMinor: 100, period: 'ANNUAL', currency: 'JPY' }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(writes.planCreate).not.toHaveBeenCalled();
+    await svc.createPlan(BIZ, { tierCode: 'FELLOW', name: 'Fellow', duesAmountMinor: 100, period: 'ANNUAL', currency: 'USD' });
+    expect(writes.planCreate).toHaveBeenCalledTimes(1);
+  });
+
+  it('AC-13: category minimum keys go through the Non-PHI guard', async () => {
+    const { svc, writes } = service('NON_PHI_PRACTICE');
+    await expect(
+      svc.createPlan(BIZ, {
+        tierCode: 'FELLOW',
+        name: 'Fellow',
+        duesAmountMinor: 100,
+        period: 'ANNUAL',
+        categoryMinimums: { diagnosis: 100 },
+      }),
+    ).rejects.toBeInstanceOf(UnprocessableEntityException);
+    expect(writes.planCreate).not.toHaveBeenCalled();
+  });
+
+  it('member list pages in the query, leaves out soft-deleted contacts and filters standing there', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-18T12:00:00Z'));
+    const { svc, client } = service('STANDARD');
+    const two = [memberRow('2027-01-01'), { ...memberRow('2027-01-01'), id: 'mem_2' }];
+    client.associationMember.findMany.mockResolvedValueOnce(two);
+    const page = await svc.listMembers(BIZ, { limit: 1 });
+    expect(page.members).toHaveLength(1);
+    expect(page.nextCursor).toBe('mem_1');
+    const args = client.associationMember.findMany.mock.calls[0][0] as Record<string, unknown>;
+    expect(args.take).toBe(2);
+    expect(args.where).toMatchObject({ businessId: BIZ, deletedAt: null, contact: { deletedAt: null } });
+    expect(args.orderBy).toEqual([{ joinedOn: 'asc' }, { id: 'asc' }]);
+
+    await svc.listMembers(BIZ, { standing: 'ACTIVE', cursor: 'mem_1' });
+    const second = client.associationMember.findMany.mock.calls[1][0] as Record<string, unknown>;
+    expect(second).toMatchObject({ cursor: { id: 'mem_1' }, skip: 1, take: 101 });
+    expect(second.where).toMatchObject({ suspendedAt: null, paidThrough: { gte: new Date('2026-12-18T00:00:00.000Z') } });
+  });
+
+  it('standingWhere bounds agree with the engine (grace 30 days before today, per plan)', () => {
+    const plans = [{ id: 'p30', graceDays: 30 }];
+    expect(standingWhere('GRACE_PERIOD', '2027-01-17', plans)).toEqual({
+      suspendedAt: null,
+      OR: [{ planId: 'p30', paidThrough: { gte: new Date('2026-12-18T00:00:00.000Z'), lt: new Date('2027-01-17T00:00:00.000Z') } }],
+    });
+    expect(standingWhere('LAPSED', '2027-01-17', plans)).toEqual({
+      suspendedAt: null,
+      OR: [{ paidThrough: null }, { planId: 'p30', paidThrough: { lt: new Date('2026-12-18T00:00:00.000Z') } }],
+    });
+    expect(standingWhere('SUSPENDED', '2027-01-17', plans)).toEqual({ suspendedAt: { not: null } });
+  });
+
+  it('refuses a second seat for the same member on the same committee over the same dates (409)', async () => {
+    const { svc, client, writes } = service('STANDARD', memberRow('2027-12-31'));
+    client.committeeSeat.findFirst.mockResolvedValueOnce({ id: 'seat_0' });
+    await expect(
+      svc.addSeat(BIZ, 'com_1', { memberId: 'mem_1', role: 'MEMBER', votingSeat: false, fromOn: '2026-12-01' }),
+    ).rejects.toBeInstanceOf(ConflictException);
+    expect(writes.seatCreate).not.toHaveBeenCalled();
+  });
+
+  it('removes a member and its seats, tenant-bound', async () => {
+    const { svc, client } = service('STANDARD');
+    const out = await svc.removeMember(BIZ, 'mem_1');
+    expect(out).toEqual({ id: 'mem_1', removed: true, seatsRemoved: 2 });
+    expect(client.committeeSeat.deleteMany).toHaveBeenCalledWith({ where: { businessId: BIZ, memberId: 'mem_1' } });
+    expect(client.associationMember.deleteMany).toHaveBeenCalledWith({ where: { businessId: BIZ, id: 'mem_1' } });
   });
 });

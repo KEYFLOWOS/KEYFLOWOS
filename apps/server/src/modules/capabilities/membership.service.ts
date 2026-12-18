@@ -6,6 +6,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import {
   calendarDateInZone,
   evaluateMembershipStanding,
@@ -15,6 +16,7 @@ import {
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
+import { isMoneyCentsCurrency, MONEY_CENTS_CURRENCIES } from '../commerce/money';
 import type {
   CreateAssociationMemberDto,
   CreateCommitteeDto,
@@ -97,6 +99,69 @@ const CONTACT_NAME_SELECT = { displayName: true, firstName: true, lastName: true
 
 const MAX_CATEGORY_MINIMUMS = 20;
 const CATEGORY_KEY = /^[A-Za-z0-9][A-Za-z0-9 _-]{0,39}$/;
+
+/**
+ * The business's IANA time zone (Business.timezone), for reading "today" as its calendar date
+ * (AC-8). A zone Intl does not know, or no row, reads as UTC rather than refusing the request.
+ */
+export async function businessTimeZone(prisma: PrismaService, businessId: string): Promise<string> {
+  const row = await prisma.client.business.findUnique({ where: { id: businessId }, select: { timezone: true } });
+  const zone = row?.timezone || 'UTC';
+  try {
+    calendarDateInZone(new Date(), zone);
+    return zone;
+  } catch {
+    return 'UTC';
+  }
+}
+
+export const DEFAULT_MEMBER_PAGE = 100;
+export const MAX_MEMBER_PAGE = 200;
+
+export interface MemberListQuery {
+  standing?: MembershipStanding;
+  limit?: number;
+  cursor?: string;
+}
+
+/** YYYY-MM-DD minus whole days, as the Date a @db.Date filter compares with. */
+function dayColumn(date: string, minusDays = 0): Date {
+  const d = new Date(`${date}T00:00:00.000Z`);
+  d.setUTCDate(d.getUTCDate() - minusDays);
+  return d;
+}
+
+/**
+ * The query filter for one standing on calendar date `today` (evaluateMembershipStanding's rule):
+ * SUSPENDED = suspended; ACTIVE = paid through today or later; GRACE = paid through within the
+ * plan's grace days before today; LAPSED = never paid or paid through before the grace window.
+ */
+export function standingWhere(
+  standing: MembershipStanding,
+  today: string,
+  plans: ReadonlyArray<{ id: string; graceDays: number }>,
+): Prisma.AssociationMemberWhereInput {
+  const todayCol = dayColumn(today);
+  switch (standing) {
+    case 'SUSPENDED':
+      return { suspendedAt: { not: null } };
+    case 'ACTIVE':
+      return { suspendedAt: null, paidThrough: { gte: todayCol } };
+    case 'GRACE_PERIOD':
+      return {
+        suspendedAt: null,
+        OR: plans.map((p) => ({ planId: p.id, paidThrough: { gte: dayColumn(today, p.graceDays), lt: todayCol } })),
+      };
+    case 'LAPSED':
+      return {
+        suspendedAt: null,
+        OR: [
+          { paidThrough: null },
+          ...plans.map((p) => ({ planId: p.id, paidThrough: { lt: dayColumn(today, p.graceDays) } })),
+        ],
+      };
+  }
+}
 
 /** A @db.Date column as YYYY-MM-DD (Prisma returns it at UTC midnight). */
 function ymd(d: Date | null | undefined): string | null {
@@ -281,16 +346,25 @@ export class MembershipService {
   }
 
   async createPlan(businessId: string, dto: CreateMembershipPlanDto) {
-    await this.guardText(businessId, { name: dto.name, tierCode: dto.tierCode }, 'membership.plan');
+    await this.guardText(
+      businessId,
+      { name: dto.name, tierCode: dto.tierCode, categoryMinimums: dto.categoryMinimums ?? null },
+      'membership.plan',
+    );
     const categoryMinimums = checkCategoryMinimums(dto.categoryMinimums);
     const { currency: businessCurrency } = await this.businessCalendar(businessId);
+    const currency = dto.currency ?? businessCurrency;
+    // Dues are stored in integer minor units, which money.ts defines for its 2-decimal currencies only (D-13).
+    if (!isMoneyCentsCurrency(currency)) {
+      throw new BadRequestException(`currency must be one of ${MONEY_CENTS_CURRENCIES.join(', ')}`);
+    }
     try {
       const plan = await this.prisma.client.membershipPlan.create({
         data: {
           tierCode: dto.tierCode,
           name: dto.name.trim(),
           duesAmountMinor: BigInt(dto.duesAmountMinor),
-          currency: dto.currency ?? businessCurrency,
+          currency,
           period: dto.period,
           graceDays: dto.graceDays ?? 30,
           votingEligible: dto.votingEligible ?? true,
@@ -310,7 +384,13 @@ export class MembershipService {
 
   async updatePlan(businessId: string, planId: string, dto: UpdateMembershipPlanDto) {
     await this.findPlan(businessId, planId);
-    if (dto.name !== undefined) await this.guardText(businessId, { name: dto.name }, 'membership.plan');
+    if (dto.name !== undefined || dto.categoryMinimums !== undefined) {
+      await this.guardText(
+        businessId,
+        { name: dto.name ?? null, categoryMinimums: dto.categoryMinimums ?? null },
+        'membership.plan',
+      );
+    }
     const categoryMinimums = checkCategoryMinimums(dto.categoryMinimums);
     const plan = await this.prisma.client.membershipPlan.update({
       where: { id: planId },
@@ -334,18 +414,38 @@ export class MembershipService {
   // Members
   // ---------------------------------------------------------------------------
 
-  async listMembers(businessId: string, standingFilter?: MembershipStanding) {
+  /**
+   * One page of members, filtered and ordered in the query (never a silent cap): members whose
+   * contact is soft-deleted are left out; `standing` is turned into date bounds per plan (its own
+   * grace days) on the business's calendar date, so the filter and the page agree.
+   */
+  async listMembers(businessId: string, query: MemberListQuery = {}) {
     const { today } = await this.businessCalendar(businessId);
+    const limit = query.limit ?? DEFAULT_MEMBER_PAGE;
+    const where: Prisma.AssociationMemberWhereInput = {
+      businessId,
+      deletedAt: null,
+      contact: { deletedAt: null },
+    };
+    if (query.standing) {
+      const plans = await this.prisma.client.membershipPlan.findMany({
+        where: { businessId },
+        select: { id: true, graceDays: true },
+      });
+      Object.assign(where, standingWhere(query.standing, today, plans));
+    }
     const rows = await this.prisma.client.associationMember.findMany({
-      where: { businessId, deletedAt: null },
+      where,
       select: { ...MEMBER_SELECT, contact: { select: CONTACT_NAME_SELECT } },
-      orderBy: { joinedOn: 'asc' },
-      take: 1000,
+      orderBy: [{ joinedOn: 'asc' }, { id: 'asc' }],
+      take: limit + 1,
+      ...(query.cursor ? { cursor: { id: query.cursor }, skip: 1 } : {}),
     });
-    const members = rows.map((m) => this.presentMember(m, today));
+    const page = rows.slice(0, limit);
     return {
       asOf: today,
-      members: standingFilter ? members.filter((m) => m.standing === standingFilter) : members,
+      members: page.map((m) => this.presentMember(m, today)),
+      nextCursor: rows.length > limit ? page[page.length - 1].id : null,
     };
   }
 
@@ -415,6 +515,20 @@ export class MembershipService {
       if (isUniqueViolation(err)) throw new ConflictException('This member number is taken');
       throw err;
     }
+  }
+
+  /**
+   * Removes a member: the row and its committee seats are deleted (seats first, then the member;
+   * the FK cascade would also take them). The contact and its invoices stay. Hard delete, so the
+   * person's member number, dates and suspension reason do not linger and the contact may join again.
+   */
+  async removeMember(businessId: string, memberId: string) {
+    await this.findMember(businessId, memberId);
+    return this.prisma.client.$transaction(async (tx) => {
+      const seats = await tx.committeeSeat.deleteMany({ where: { businessId, memberId } });
+      const members = await tx.associationMember.deleteMany({ where: { businessId, id: memberId } });
+      return { id: memberId, removed: members.count === 1, seatsRemoved: seats.count };
+    });
   }
 
   async suspendMember(businessId: string, memberId: string, reason: string) {
@@ -542,6 +656,19 @@ export class MembershipService {
     if (toOn && toOn.getTime() < fromOn.getTime()) throw new BadRequestException('toOn must not be before fromOn');
     const votingSeat = dto.votingSeat ?? false;
     if (votingSeat) this.assertVotingSeatAllowed(member, today);
+    // One open seat per member and committee: refuse a seat that overlaps one the member holds.
+    const overlapping = await this.prisma.client.committeeSeat.findFirst({
+      where: {
+        businessId,
+        committeeId,
+        memberId: dto.memberId,
+        deletedAt: null,
+        OR: [{ toOn: null }, { toOn: { gte: fromOn } }],
+        ...(toOn ? { fromOn: { lte: toOn } } : {}),
+      },
+      select: { id: true },
+    });
+    if (overlapping) throw new ConflictException('This member already holds a seat on this committee for these dates');
     const seat = await this.prisma.client.committeeSeat.create({
       data: { committeeId, memberId: dto.memberId, role: dto.role, votingSeat, fromOn, toOn, businessId },
       select: { id: true, role: true, votingSeat: true, fromOn: true, toOn: true, memberId: true, committeeId: true },

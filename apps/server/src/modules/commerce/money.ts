@@ -64,6 +64,18 @@ function centsNumber(c: bigint): number {
 }
 
 /**
+ * The currencies this helper's integer-cents rule is right for (D-13: 2-decimal
+ * TTD and USD). A writer that stores minor units of another currency (ATLAS-E4
+ * dues plans) refuses it here rather than store a wrong exponent.
+ */
+export const MONEY_CENTS_CURRENCIES: readonly string[] = Object.freeze(['TTD', 'USD']);
+
+/** True when `code` is one of MONEY_CENTS_CURRENCIES. */
+export function isMoneyCentsCurrency(code: unknown): code is string {
+  return typeof code === 'string' && MONEY_CENTS_CURRENCIES.includes(code);
+}
+
+/**
  * The amount in integer cents (half away from zero on its decimal value).
  * A non-finite amount answers NaN, so the amount guards downstream
  * (Number.isFinite) refuse it as they did before.
