@@ -98,7 +98,7 @@ export function useCommerceShell() {
           if (currentRequestId === requestIdRef.current && mountedRef.current) {
             setCachedImages(imgs);
           }
-        } catch {
+        } catch (__nfErr) { console.warn(`[use-commerce-shell] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           // silently ignore image fetch failures
         }
       } catch (err) {
@@ -124,7 +124,7 @@ export function useCommerceShell() {
             if (mountedRef.current) {
               setProducts((productsRes.data ?? []).map((p) => ({ ...p, currency: p.currency ?? "TTD" } as Product)));
             }
-          } catch {
+          } catch (__nfErr) { console.warn(`[use-commerce-shell] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
             // ignore visibility reload errors
           }
         };
@@ -142,7 +142,7 @@ export function useCommerceShell() {
       if (mountedRef.current) {
         setProducts((res.data ?? []).map((p) => ({ ...p, currency: p.currency ?? "TTD" } as Product)));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-commerce-shell] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // ignore refresh errors
     }
   }, [businessId]);

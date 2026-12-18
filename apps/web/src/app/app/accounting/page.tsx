@@ -47,7 +47,7 @@ function contactName(c: UnsyncedInvoiceRow["contact"]) {
 function formatMoney(n: number, currency: string) {
   try {
     return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(n);
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${n.toFixed(2)}`;
   }
 }
@@ -56,7 +56,7 @@ function formatDate(d: string | null) {
   if (!d) return "—";
   try {
     return new Date(d).toLocaleDateString();
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return d;
   }
 }

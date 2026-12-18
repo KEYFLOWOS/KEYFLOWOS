@@ -219,7 +219,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
     try {
       await onSave(form, imageFile);
       setEditing(false);
-    } catch {
+    } catch (__nfErr) { console.warn(`[product-detail-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setSaving(false);
     }
@@ -230,7 +230,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
     if (isNaN(num) || num <= 0) return null;
     try {
       return new Intl.NumberFormat(undefined, { style: "currency", currency, minimumFractionDigits: 2 }).format(num);
-    } catch { return `${currency} ${num.toFixed(2)}`; }
+    } catch (__nfErr) { console.warn(`[product-detail-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return `${currency} ${num.toFixed(2)}`; }
   }, [form.price, currency]);
 
   if (!product) return null;
@@ -560,7 +560,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                           } else {
                             toast.error("Failed to update cost profile");
                           }
-                        } catch {
+                        } catch (__nfErr) { console.warn(`[product-detail-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
                           toast.error("Failed to update cost profile");
                         } finally {
                           setSavingCost(false);

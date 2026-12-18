@@ -82,7 +82,7 @@ function decodeEscapes(segment: string): string {
   return segment.replace(/(?:%[0-9a-f]{2})+/gi, (run) => {
     try {
       return decodeURIComponent(run);
-    } catch {
+    } catch (__nfErr) { console.warn(`[_defaults] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return run;
     }
   });
@@ -101,7 +101,7 @@ function wireSegments(pathOrUrl: string): string[] | null {
   try {
     const url = SCHEME_AND_AUTHORITY.test(pathOrUrl) ? new URL(pathOrUrl) : new URL(`${WIRE_ORIGIN}${pathOrUrl}`);
     return segmentsOf(url.pathname).map(decodeEscapes);
-  } catch {
+  } catch (__nfErr) { console.warn(`[_defaults] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -164,7 +164,7 @@ export function requestNamesNoBusiness(pathOrUrl: string, body?: unknown): boole
   if (typeof value === "string") {
     try {
       value = JSON.parse(value) as unknown;
-    } catch {
+    } catch (__nfErr) { console.warn(`[_defaults] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return false;
     }
   }

@@ -57,7 +57,7 @@ export function ApprovalsQueue({
       try {
         const res = await fetchAiPendingApprovals(businessId);
         if (!cancelled) setApprovals(res.data ?? []);
-      } catch {
+      } catch (__nfErr) { console.warn(`[approvals-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load approvals");
       } finally {
         if (!cancelled) setLoaded(true);
@@ -82,7 +82,7 @@ export function ApprovalsQueue({
       );
       window.dispatchEvent(new CustomEvent("kf:approval.resolved"));
       onResolve?.();
-    } catch {
+    } catch (__nfErr) { console.warn(`[approvals-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to resolve approval");
     } finally {
       setResolving(null);
@@ -99,7 +99,7 @@ export function ApprovalsQueue({
       try {
         await resolveAiApproval(businessId, item.id, "approved");
         resolvedIds.add(item.id);
-      } catch {}
+      } catch (__nfErr) { console.warn(`[approvals-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     setApprovals((prev) => prev.filter((a) => !resolvedIds.has(a.id)));
     const failedCount = tier1Items.length - resolvedIds.size;

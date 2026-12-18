@@ -31,7 +31,7 @@ export function saveScrollPosition(route: string, scrollY: number) {
   if (typeof window === "undefined") return;
   try {
     sessionStorage.setItem(SCROLL_STORAGE_PREFIX + route, String(scrollY));
-  } catch {}
+  } catch (__nfErr) { console.warn(`[use-return-navigation] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 export function getScrollPosition(route: string): number | null {
@@ -39,7 +39,7 @@ export function getScrollPosition(route: string): number | null {
   try {
     const v = sessionStorage.getItem(SCROLL_STORAGE_PREFIX + route);
     return v !== null ? Number(v) : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[use-return-navigation] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -55,7 +55,7 @@ export function restoreScrollPosition(route: string, containerEl?: HTMLElement |
     } else {
       window.scrollTo({ top: y, behavior: "auto" });
     }
-  } catch {}
+  } catch (__nfErr) { console.warn(`[use-return-navigation] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 export function useReturnNavigation(options: ReturnNavigationOptions = {}) {
