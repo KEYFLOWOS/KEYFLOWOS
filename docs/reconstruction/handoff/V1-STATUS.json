@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "dcf0c6ad626064e473bdd3b288431cfea4cbb476",
-  "main_commit_date": "2026-12-18T08:10:58Z",
+  "main_sha": "a6c49c93d9e4a5533709abfc86f60ae218b6ac51",
+  "main_commit_date": "2026-12-18T22:01:14Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -57,9 +57,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 318,
-    "points": 474.5,
-    "pct_by_points": 83.2
+    "packets": 321,
+    "points": 477.5,
+    "pct_by_points": 83.7
    },
    "in-progress": {
     "packets": 16,
@@ -67,16 +67,16 @@
     "pct_by_points": 4
    },
    "todo": {
-    "packets": 62,
-    "points": 73,
-    "pct_by_points": 12.8
+    "packets": 59,
+    "points": 70,
+    "pct_by_points": 12.3
    }
   },
   "by_step": {
    "0": {
-    "done": 2,
+    "done": 3,
     "in-progress": 0,
-    "todo": 1,
+    "todo": 0,
     "total": 3
    },
    "1": {
@@ -86,15 +86,15 @@
     "total": 13
    },
    "2": {
-    "done": 6,
+    "done": 7,
     "in-progress": 0,
-    "todo": 1,
+    "todo": 0,
     "total": 7
    },
    "3": {
-    "done": 119,
+    "done": 120,
     "in-progress": 1,
-    "todo": 29,
+    "todo": 28,
     "total": 149
    },
    "4": {
@@ -136,9 +136,9 @@
     "total": 87
    },
    "launch": {
-    "done": 225,
+    "done": 228,
     "in-progress": 14,
-    "todo": 16,
+    "todo": 13,
     "total": 255
    },
    "follow-on": {
@@ -149,10 +149,10 @@
    }
   },
   "by_derivation": {
-   "prior-status-file": 36,
-   "prior-status-file+moot": 1,
+   "prior-status-file": 34,
+   "prior-status-file+moot": 2,
    "code-commit-subject+verified": 154,
-   "recorded-delivery+verified": 6,
+   "recorded-delivery+verified": 8,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-one-side+verified": 1,
@@ -160,8 +160,8 @@
    "prior-status-file+partial": 1,
    "code-commit-subject+partial": 12,
    "code-commit-subject": 4,
-   "no-evidence": 45,
    "code-commit-one-side+partial": 2,
+   "no-evidence": 44,
    "compacted-tests-only": 2
   },
   "uncertain": [
@@ -170,10 +170,10 @@
    "FU-COA-SEEDER-AND-INPUT",
    "FU-KEY-SEND-INVOICE-PAID-REFUSE"
   ],
-  "todo_with_dependencies_met": 45,
-  "todo_with_dependencies_met_launch": 5,
-  "stalled_ready": 38,
-  "stalled_ready_launch": 3
+  "todo_with_dependencies_met": 43,
+  "todo_with_dependencies_met_launch": 3,
+  "stalled_ready": 36,
+  "stalled_ready_launch": 1
  },
  "critical_path": {
   "plan_recorded_remaining": [
@@ -202,28 +202,16 @@
  },
  "ready": [
   {
-   "id": "SWEEP-RERUN-S2",
-   "step": 2,
+   "id": "SWEEP-RERUN-S3",
+   "step": 3,
    "priority": "P1",
    "size": "S",
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 10,
+   "unblocks": 9,
    "ready_since": null,
    "stalled": false
-  },
-  {
-   "id": "S0-DEPENDABOT-FREEZE",
-   "step": 0,
-   "priority": "P2",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
   },
   {
    "id": "RR-ACTION-UNDERSTANDING-SERVER",
@@ -271,18 +259,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-12-02T18:48:59Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-ARCH-MAP-REFRESH",
-   "step": 3,
-   "priority": "P2",
-   "size": "S",
-   "lane": "docs",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
   },
   {
@@ -744,28 +720,16 @@
  ],
  "ready_launch": [
   {
-   "id": "SWEEP-RERUN-S2",
-   "step": 2,
+   "id": "SWEEP-RERUN-S3",
+   "step": 3,
    "priority": "P1",
    "size": "S",
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 10,
+   "unblocks": 9,
    "ready_since": null,
    "stalled": false
-  },
-  {
-   "id": "S0-DEPENDABOT-FREEZE",
-   "step": 0,
-   "priority": "P2",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
   },
   {
    "id": "RR-DB-CRYPTO-PROD-GUARD",
@@ -777,18 +741,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-12-02T18:48:59Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-ARCH-MAP-REFRESH",
-   "step": 3,
-   "priority": "P2",
-   "size": "S",
-   "lane": "docs",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
   },
   {
@@ -843,13 +795,14 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "prior-status-file+moot",
    "uncertain": false,
    "evidence": [],
+   "ruling": "D-413",
    "depends_on": [],
    "title": "Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted)",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "S1-RULINGS-RECORD",
@@ -1144,10 +1097,16 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "86008ee4",
+    "e0cde49d"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "GATE-HARNESS",
     "GATE-JOURNEYS-A-F",
@@ -1155,7 +1114,7 @@
     "SWP-CENSUS-HIDDEN"
    ],
    "title": "Browser sweep checkpoint after step 2",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "TOF-GRAPH-SCOPE-ARRAY",
@@ -1862,7 +1821,7 @@
     "SWEEP-RERUN-S2"
    ],
    "title": "Browser sweep checkpoint after step 3",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "MOUNT-QUOTES",
@@ -4865,13 +4824,18 @@
    "size": "S",
    "lane": "docs",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "e86e91a3"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [],
    "title": "Regenerate the architecture dependency and inventory maps from the deterministic scanners",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-PROPOSAL-MONEY-TAG",

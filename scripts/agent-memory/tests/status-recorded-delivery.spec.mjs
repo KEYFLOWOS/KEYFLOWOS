@@ -529,11 +529,11 @@ test('SRD-05d (F1): the real build map: D-394 rules S0-SEC-LANE-DEPLOY moot, D-1
   assert.equal(check('D-394', { later_rows_read: ['D-397', 'D-399', 'D-412'] }), null);
   assert.match(String(check('D-394')), /D-397.*D-399|later_rows_read/);
   assert.match(String(check('D-172', { later_rows_read: [] })), /moot|later_rows_read/);
-  // Only D-394 holds a sentence that rules any plan packet moot.
+  // Only D-394 and D-413 hold sentences that rule any plan packet moot.
   const planIds = readPlanIds();
   const mootable = [];
   for (const r of rulings) for (const id of planIds) if (lib.rowRulesMoot(`${r.text} | ${r.effect}`, id)) mootable.push(`${r.id}:${id}`);
-  assert.deepEqual([...new Set(mootable)].sort(), ['D-394:S0-SEC-LANE-DEPLOY']);
+  assert.deepEqual([...new Set(mootable)].sort(), ['D-394:S0-SEC-LANE-DEPLOY', 'D-413:S0-DEPENDABOT-FREEZE']);
 });
 const readPlanIds = () => JSON.parse(fs.readFileSync(path.join(root, lib.PLAN_PATH), 'utf8')).packets.map((x) => x.id);
 

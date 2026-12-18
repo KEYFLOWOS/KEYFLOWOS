@@ -2,7 +2,7 @@
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
   "today": "2026-12-18",
-  "v1_main_sha": "dcf0c6ad626064e473bdd3b288431cfea4cbb476",
+  "v1_main_sha": "a6c49c93d9e4a5533709abfc86f60ae218b6ac51",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -27,9 +27,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1203,
-  "points_done": 487,
-  "pct_done": 28.8
+  "points_remaining": 1200,
+  "points_done": 490,
+  "pct_done": 29
  },
  "milestones": [
   {
@@ -66,7 +66,7 @@
    ],
    "in_flight": 22,
    "uncertain_done": 4,
-   "owner_questions_open": 49,
+   "owner_questions_open": 48,
    "window": {
     "earliest": "2026-12-18",
     "latest": "2026-12-18"
@@ -80,18 +80,18 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 30,
-   "packets_done": 312,
-   "points_remaining": 40.5,
+   "packets_remaining": 27,
+   "packets_done": 315,
+   "points_remaining": 37.5,
    "points_remaining_range": [
-    40.5,
-    40.5
+    37.5,
+    37.5
    ],
-   "points_done": 467.5,
-   "pct_done": 92,
+   "points_done": 470.5,
+   "pct_done": 92.6,
    "build_weeks": [
     0.3,
-    1.3
+    1.2
    ],
    "beta_weeks": [
     0,
@@ -109,7 +109,7 @@
    ],
    "window": {
     "earliest": "2026-12-20",
-    "latest": "2026-12-27"
+    "latest": "2026-12-26"
    }
   },
   {
@@ -143,7 +143,7 @@
    ],
    "window": {
     "earliest": "2027-01-05",
-    "latest": "2027-03-02"
+    "latest": "2027-03-01"
    }
   },
   {
@@ -417,7 +417,7 @@
    ],
    "window": {
     "earliest": "2027-04-05",
-    "latest": "2027-11-03"
+    "latest": "2027-11-02"
    }
   },
   {
@@ -530,7 +530,7 @@
    ],
    "window": {
     "earliest": "2027-04-17",
-    "latest": "2028-01-25"
+    "latest": "2028-01-24"
    }
   }
  ],
@@ -569,7 +569,7 @@
    ],
    "window": {
     "earliest": "2027-01-09",
-    "latest": "2027-02-18"
+    "latest": "2027-02-17"
    }
   },
   {
@@ -607,7 +607,7 @@
    ],
    "window": {
     "earliest": "2027-01-10",
-    "latest": "2027-02-22"
+    "latest": "2027-02-21"
    }
   }
  ],

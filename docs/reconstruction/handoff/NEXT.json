@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "dcf0c6ad626064e473bdd3b288431cfea4cbb476"
+  "v1_main_sha": "a6c49c93d9e4a5533709abfc86f60ae218b6ac51"
  },
  "actions": {
   "claude": {
@@ -162,13 +162,6 @@
  "owner": {
   "blocking": [
    {
-    "id": "OQ-ALIAS2-01",
-    "blocks": [
-     "S0-DEPENDABOT-FREEZE"
-    ],
-    "default": "yes: recorded as a D row naming S0-DEPENDABOT-FREEZE, cited by a MOOT check; until answered the packet stays todo"
-   },
-   {
     "id": "OQ-ATTACHED-ASSETS-DRIVE",
     "blocks": [
      "FU-ATTACHED-ASSETS-DRIVE-REVIEW"
@@ -302,15 +295,9 @@
  "pull": {
   "claude": [
    {
-    "id": "SWEEP-RERUN-S2",
+    "id": "SWEEP-RERUN-S3",
     "lane": "gate",
     "priority": "P1",
-    "source": "v1"
-   },
-   {
-    "id": "S0-DEPENDABOT-FREEZE",
-    "lane": "gate",
-    "priority": "P2",
     "source": "v1"
    },
    {
@@ -402,6 +389,13 @@
     "priority": "P1",
     "source": "follow-up",
     "title": "CATALOG-GAPS: New service from Schedule; services in the invoice and quote line pickers; product tax field after an owner ruling (journeys B1-B3)"
+   },
+   {
+    "id": "FU-L-070",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Customers AOV Trend chart draws hard-coded history for revenue readers: show real data or remove it (no fake data, D-392)"
    }
   ],
   "antigravity": [
@@ -1511,6 +1505,6 @@
  "counts": {
   "in_flight_open": 22,
   "follow_ups_todo": 288,
-  "owner_open": 49
+  "owner_open": 48
  }
 }

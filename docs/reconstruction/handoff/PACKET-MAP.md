@@ -8,9 +8,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Area | Packets | Done | Left |
 |---|---|---|---|
-| CI and scripts | 27 | 19 | 8 |
-| architecture | 1 | 0 | 1 |
-| docs | 34 | 21 | 13 |
+| CI and scripts | 27 | 20 | 7 |
+| architecture | 1 | 1 | 0 |
+| docs | 34 | 22 | 12 |
 | engine: E1-CHAINED-COMMERCE | 39 | 3 | 36 |
 | engine: E10-SOCIAL-CREATIVE-CONNECTOR-HUB | 38 | 2 | 36 |
 | engine: E11-MEETING-SECRETARY | 24 | 2 | 22 |
@@ -227,16 +227,16 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 |---|---|---|---|---|---|
 | DECIMALS-SERVER | Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units | M1 | in-progress | D, E | 132 (next: CLAIM-LOOP, MIGRATION-SET-B, SWEEP-RERUN-S4) |
 | DEMO-PREVIEW | Onboarding stops seeding a demo contact and DRAFT invoice; the checklist shows a sample as a preview instead | M1 | in-progress | A | 108 (next: SWEEP-RERUN-S5) |
-| S0-DEPENDABOT-FREEZE | Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted) | M1 | todo | - | 49 (next: GATE-JOURNEY-RUN) |
 | FU-FINANCE-SETTINGS-PATCH | Finance settings PATCH applies the D-205 rule; the accountant box learns in advance whether 'Remember' will be allowed | M1 | done | H, J | - |
-| GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 141 (next: SWEEP-RERUN-S2) |
-| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 170 (next: ) |
+| GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 140 (next: ) |
+| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 169 (next: ) |
 | FU-CI-PG-NO-PASSWORD | CI's throwaway Postgres containers run password-less | M1 | done | - | - |
 | TOF-CONTACT-AUDIT-CREATE | A contact create writes its audit row in its own transaction (D-25), with the CP-FH-01 amendment ruled in D-204 | M1 | done | C | - |
 | FU-CI-WINDOWS-INPUT-GATE | The Windows worker proof always reports, runs in full only when its inputs changed, and is sharded (C2) | M1 | done | - | - |
 | RR-CI-REQUIRED-JOBS-AGGREGATE | One 'CI verdict' job that is red when any gating CI job failed, was skipped or was cancelled | M1 | done | - | - |
 | RR-GATE-LEDGER-MONOTONIC | CI compares every registered shrink-only ledger and floor ratchet between base and head and goes red when one moves t... | M1 | done | - | - |
 | RR-SCRIPT-SPECS-IN-CI | Every scripts/** node:test spec runs in a workflow, or is exempt with a reason (the agent-memory tests run nowhere to... | M1 | done | - | 4 (next: RR-BUNDLE-PROOF-PROFILE, RR-BUNDLE-RULING-CONFLICTS, RR-HOTSPOT-SCANNER, RR-STATUS-REVIEW-CYCLES) |
+| S0-DEPENDABOT-FREEZE | Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted) | M1 | done | - | 49 (next: GATE-JOURNEY-RUN) |
 | W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 143 (next: SWEEP-RERUN-S3) |
 | RR-ARCH-SCAN-CI | CI runs the deterministic architecture scanners on each PR and reports the map diff (report-only; blocking needs an o... | M1 | done | - | - |
 | RR-GATE-LEDGER-CENSUS | Every file that declares a shrink-only ledger or ratchet is registered in ledger-sizes.mjs, or exempt with a reason | M1 | done | - | - |
@@ -257,37 +257,37 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| FU-ARCH-MAP-REFRESH | Regenerate the architecture dependency and inventory maps from the deterministic scanners | M1 | todo | - | - |
+| FU-ARCH-MAP-REFRESH | Regenerate the architecture dependency and inventory maps from the deterministic scanners | M1 | done | - | - |
 
 ## docs
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWEEP-RERUN-S2 | Browser sweep checkpoint after step 2 | M1 | todo | - | 54 (next: SWEEP-RERUN-S3) |
 | SWEEP-RERUN-S3 | Browser sweep checkpoint after step 3 | M1 | todo | - | 53 (next: SWEEP-RERUN-S4) |
 | SWEEP-RERUN-S4 | Browser sweep checkpoint after step 4 | M1 | todo | - | 52 (next: SWEEP-RERUN-S5) |
-| MIGRATION-SET-B | Rehearse the v1 hold migration set with deploy.sh against a production-like snapshot and record the single deploy | M1 | todo | - | 52 (next: GATE-STAGING-RUN, H1-BETA-ROLLBACK-RUNBOOK, H1-S1-ROTATION-REHEARSAL, MD-OPS-BACKUP-RESTORE-DRILL, SWEEP-RERUN-S7) |
 | SWEEP-RERUN-S5 | Browser sweep checkpoint after step 5 | M1 | todo | - | 51 (next: SWEEP-RERUN-S6) |
+| MIGRATION-SET-B | Rehearse the v1 hold migration set with deploy.sh against a production-like snapshot and record the single deploy | M1 | todo | - | 52 (next: GATE-STAGING-RUN, H1-BETA-ROLLBACK-RUNBOOK, H1-S1-ROTATION-REHEARSAL, MD-OPS-BACKUP-RESTORE-DRILL, SWEEP-RERUN-S7) |
 | SWEEP-RERUN-S6 | Browser sweep checkpoint after step 6 | M1 | todo | - | 50 (next: SWEEP-RERUN-S7) |
 | SWEEP-RERUN-S7 | Browser sweep checkpoint after step 7 | M1 | todo | - | 49 (next: GATE-JOURNEY-RUN) |
 | GATE-JOURNEY-RUN | Gate part 1: the launch journeys (A-F, H-J; D-263) green at 375x812 and 1440x900 under AI_DISABLED and KEY_DISABLED a... | M1 | todo | A, B, C, D, E, F, H, I, J | 48 (next: GATE-PILOT-10, GATE-SCHEDULER-RUN, GATE-STAGING-RUN, H1-S2-JOURNEY-CHS, H1-S2-JOURNEY-CONTINENTAL, +5) |
 | GATE-PILOT-10 | Ten real Trinidad and Tobago businesses run on the launch build for two weeks; the owner decides go or no-go on what ... | M1 | todo | A, B, C, D, E, F, H, I, J | 1 (next: GATE-OWNER-TEST) |
 | GATE-STAGING-RUN | Gate part 3: staging provider run checklist and execution (sandbox Supabase, WiPay, Gmail, push; capped AI-on smoke) | M1 | todo | A, E, F, K | 36 (next: GATE-OWNER-TEST, H1-E10-SANDBOX-PROOF, H1-S1-ROTATION-REHEARSAL, H2-L6-EVIDENCE-HARNESS, HB-GATE-CHS-DAY1, +9) |
 | GATE-OWNER-TEST | Gate part 4: owner-test protocol with five Trinidad and Tobago owners on their own phones, unassisted | M1 | todo | A, D, F | - |
-| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 170 (next: ) |
+| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 169 (next: ) |
 | S0-SEC-LANE-DEPLOY | Security-only deploy lane: sec/v1-hold-1 = production's deployed ref plus SWEEP-P0's fix commits, proven on that ref ... | M1 | done | J | 49 (next: GATE-JOURNEY-RUN, GATE-PILOT-10) |
 | S1-RULINGS-RECORD | Record the 37 owner rulings (D-150 onward) and the authorities the plan needs | M1 | done | - | 144 (next: ) |
 | SWEEP-P0-FOLLOWUP | Close the last credential-binding and export-receiver holes the SWEEP-P0 round-3 rechecks found, and the census owner... | M1 | done | J | - |
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | SWP-CENSUS-V1-A | REST scope census, v1 hubs batch A: bookings, calendar, catalog, document templates, commerce insights, lead forms (4... | M1 | done | B, F, J | 51 (next: SWEEP-RERUN-S6) |
 | SWP-CENSUS-V1-B | REST scope census, v1 hubs batch B: site, presence, onboarding concierge, approvals, identity, actions, notifications... | M1 | done | B, F, J | 72 (next: SWEEP-RERUN-S6) |
 | KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 57 (next: RR-KEY-SAFE-MODE, SWEEP-RERUN-S3) |
+| SWEEP-RERUN-S2 | Browser sweep checkpoint after step 2 | M1 | done | - | 54 (next: SWEEP-RERUN-S3) |
 | SWP-CENSUS-GENOME | REST scope census, KEY batch C: genome, genesis, blueprint, keyflow command, momentum, growth intelligence (70 open r... | M1 | done | J | 53 (next: SWEEP-RERUN-S4) |
 | SWP-CENSUS-KEY-A | REST scope census, KEY batch A: ai, agent, output templates, graph actions, bookings AI, blueprint onboarding (60 ope... | M1 | done | J | 53 (next: SWEEP-RERUN-S4) |
 | SWP-CENSUS-KEY-B | REST scope census, KEY batch B: cortex, goals, audit, action proposals, genome bridge (46 open rows, 5 controllers) | M1 | done | J | 53 (next: SWEEP-RERUN-S4) |
 | SWP-CENSUS-MARKETPLACE | REST scope census, Marketplace batch: operator order create, post-purchase jobs, promote to content (3 open rows, 1 c... | M1 | done | J | 51 (next: SWEEP-RERUN-S6) |
 | SWP-CENSUS-OPEN-WRITES | Chart-of-accounts writes under Money write (D-146, coawrite) and the census batch plan | M1 | done | - | 54 (next: SWEEP-RERUN-S6) |
-| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 142 (next: ) |
+| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 141 (next: ) |
 | W11-STOREFRONT-ROUTE-DECREMENTED | Routing does not reserve storefront lines whose stock the checkout already decremented (F-36) | M1 | done | G | 53 (next: SWEEP-RERUN-S6) |
 | FU-RESEARCH-CORPUS-YAML | The research ledger RESEARCH-CORPUS.yaml parses, and a test keeps it parsing | M1 | done | - | - |
 | RR-LANGFUSE-INGESTION-CUTOVER | AI trace export leaves Langfuse's legacy /api/public/ingestion for OTLP/HTTP traces; exporter failures are counted an... | M1 | done | K | 3 (next: RR-AI-TRACE-ATTEMPTS-CORRELATION) |
@@ -327,11 +327,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | H1-FND-METADATA-RETIRE | Remove the engine JSON documents from Business.metaData once every engine reads its tables | M3 | todo | - | 11 (next: H1-BETA-TENANT-EXPORT, H1-S2-GATE) |
 | H1-E1-COLLATED-PACK-PDF | One collated customer pack (quote, deposit receipt, invoice, signed delivery note, warranty certificate) as a PDF | M3 | todo | - | 10 (next: H1-E1-CHAIN-LINKS-WEB) |
 | H1-S2-KSV-WEB | Success variables page for a beta business | M3 | todo | - | 4 (next: H1-S2-GATE) |
+| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-E1-CHAIN-LINKS-WEB | Quote, invoice, goods receipt and delivery note pages link along the chain and offer the pack | M3 | todo | - | 9 (next: H1-S2-JOURNEY-CHS, H1-S2-JOURNEY-CONTINENTAL) |
 | H1-S2-JOURNEY-MAP-TRUTH | Journey maps and the module manifest name the routes and models the Stage 2 engines really use | M3 | todo | - | 4 (next: H1-S2-GATE) |
 | H1-S2-JOURNEY-CHS | Live journey test for the CHS Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
 | H1-S2-JOURNEY-CONTINENTAL | Live journey test for the CONTINENTAL Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
-| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-BETA-ACCEPT-CHS | Acceptance and go-live: Caribbean Hearing Solutions (first in rollout order) | M3 | todo | - | 6 (next: H1-BETA-ACCEPT-CONTINENTAL-A, H1-BETA-ACCEPT-MEDDOMAIN, H1-STAGE2-BETA-GATE) |
 | H1-BETA-ACCEPT-MEDDOMAIN | Acceptance: Med Domain governance and dispatch dry run | M3 | todo | - | 3 (next: H1-STAGE2-BETA-GATE, HB-GATE-MED-LIVE) |
 | H1-S2-GATE | Stage 2 gate: the six engines meet their proof level and the three journeys pass live | M3 | todo | - | 3 (next: H1-BETA-ACCEPT-CONTINENTAL-A) |
@@ -465,11 +465,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | H1-E1-COLLATED-PACK-PDF | One collated customer pack (quote, deposit receipt, invoice, signed delivery note, warranty certificate) as a PDF | M3 | todo | - | 10 (next: H1-E1-CHAIN-LINKS-WEB) |
 | H1-E2-WARRANTY-WEB | Warranty register on the web: list, issue, claim, void, certificate download | M3 | todo | - | 16 (next: H1-E2-AFTERCARE-WEB, H1-S2-JOURNEY-CHS, H1-S2-JOURNEY-MAP-TRUTH, HB-JOURNEY-CHS-DAY1) |
 | H1-S2-KSV-WEB | Success variables page for a beta business | M3 | todo | - | 4 (next: H1-S2-GATE) |
+| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-E2-AFTERCARE-WEB | Aftercare due queue on the web | M3 | todo | - | 8 (next: H1-S2-JOURNEY-CHS) |
 | H1-S2-JOURNEY-MAP-TRUTH | Journey maps and the module manifest name the routes and models the Stage 2 engines really use | M3 | todo | - | 4 (next: H1-S2-GATE) |
 | H1-S2-JOURNEY-CHS | Live journey test for the CHS Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
 | H1-S2-JOURNEY-CONTINENTAL | Live journey test for the CONTINENTAL Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
-| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-BETA-ACCEPT-CHS | Acceptance and go-live: Caribbean Hearing Solutions (first in rollout order) | M3 | todo | - | 6 (next: H1-BETA-ACCEPT-CONTINENTAL-A, H1-BETA-ACCEPT-MEDDOMAIN, H1-STAGE2-BETA-GATE) |
 | H1-BETA-ACCEPT-MEDDOMAIN | Acceptance: Med Domain governance and dispatch dry run | M3 | todo | - | 3 (next: H1-STAGE2-BETA-GATE, HB-GATE-MED-LIVE) |
 | H1-S2-GATE | Stage 2 gate: the six engines meet their proof level and the three journeys pass live | M3 | todo | - | 3 (next: H1-BETA-ACCEPT-CONTINENTAL-A) |
@@ -507,11 +507,11 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | H1-FND-METADATA-RETIRE | Remove the engine JSON documents from Business.metaData once every engine reads its tables | M3 | todo | - | 11 (next: H1-BETA-TENANT-EXPORT, H1-S2-GATE) |
 | KP2-PORTAL-LOCATIONS-WEB | Branch picker on the portal: Book and Contact follow the chosen location | M3 | todo | - | 1 (next: KP2-BETA-GATE) |
 | H1-S2-KSV-WEB | Success variables page for a beta business | M3 | todo | - | 4 (next: H1-S2-GATE) |
+| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-S2-JOURNEY-MAP-TRUTH | Journey maps and the module manifest name the routes and models the Stage 2 engines really use | M3 | todo | - | 4 (next: H1-S2-GATE) |
 | KP2-QR-CAMPAIGN-PORTAL-LINK | The QR campaign booking page wears the portal header and ends on the booking page | M3 | todo | - | 1 (next: KP2-BETA-GATE) |
 | H1-S2-JOURNEY-CHS | Live journey test for the CHS Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
 | H1-S2-JOURNEY-CONTINENTAL | Live journey test for the CONTINENTAL Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
-| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-BETA-ACCEPT-CHS | Acceptance and go-live: Caribbean Hearing Solutions (first in rollout order) | M3 | todo | - | 6 (next: H1-BETA-ACCEPT-CONTINENTAL-A, H1-BETA-ACCEPT-MEDDOMAIN, H1-STAGE2-BETA-GATE) |
 | H1-BETA-ACCEPT-MEDDOMAIN | Acceptance: Med Domain governance and dispatch dry run | M3 | todo | - | 3 (next: H1-STAGE2-BETA-GATE, HB-GATE-MED-LIVE) |
 | H1-S2-GATE | Stage 2 gate: the six engines meet their proof level and the three journeys pass live | M3 | todo | - | 3 (next: H1-BETA-ACCEPT-CONTINENTAL-A) |
@@ -550,10 +550,10 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | KMA-MT-07-AUTHORITY | Mission test: authority, chat and scheduled entries (part A, L5 in CI) | M3 | todo | - | 4 (next: KMA-99-SUITE-GATE, KMA-MT-07B-AUTHORITY-ALL-ENTRIES) |
 | H1-E4-KSV-GOVERNANCE-SERVER | Measured success variables for governance: reserved-matter enforcement and spend-cap compliance | M3 | todo | - | 8 (next: H1-BETA-ACCEPT-MEDDOMAIN, H1-S2-KSV-WEB) |
 | H1-S2-KSV-WEB | Success variables page for a beta business | M3 | todo | - | 4 (next: H1-S2-GATE) |
+| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-S2-JOURNEY-MAP-TRUTH | Journey maps and the module manifest name the routes and models the Stage 2 engines really use | M3 | todo | - | 4 (next: H1-S2-GATE) |
 | H1-S2-JOURNEY-CHS | Live journey test for the CHS Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
 | H1-S2-JOURNEY-CONTINENTAL | Live journey test for the CONTINENTAL Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
-| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-BETA-ACCEPT-CHS | Acceptance and go-live: Caribbean Hearing Solutions (first in rollout order) | M3 | todo | - | 6 (next: H1-BETA-ACCEPT-CONTINENTAL-A, H1-BETA-ACCEPT-MEDDOMAIN, H1-STAGE2-BETA-GATE) |
 | H1-BETA-ACCEPT-MEDDOMAIN | Acceptance: Med Domain governance and dispatch dry run | M3 | todo | - | 3 (next: H1-STAGE2-BETA-GATE, HB-GATE-MED-LIVE) |
 | H1-S2-GATE | Stage 2 gate: the six engines meet their proof level and the three journeys pass live | M3 | todo | - | 3 (next: H1-BETA-ACCEPT-CONTINENTAL-A) |
@@ -694,10 +694,10 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | H1-BETA-IMPORT-CUSTOMERS-OPEN-ITEMS | Import customers with tiers and consent status, open invoices and deposits, and the existing warranty register | M3 | todo | - | 7 (next: H1-BETA-ACCEPT-CHS, H1-BETA-ACCEPT-CONTINENTAL-A) |
 | H1-E10-WHATSAPP-BROADCAST-SERVER | WhatsApp template broadcast to consenting contacts | M3 | todo | - | 5 (next: H1-E10-SANDBOX-PROOF) |
 | H1-FND-METADATA-RETIRE | Remove the engine JSON documents from Business.metaData once every engine reads its tables | M3 | todo | - | 11 (next: H1-BETA-TENANT-EXPORT, H1-S2-GATE) |
+| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-S2-JOURNEY-MAP-TRUTH | Journey maps and the module manifest name the routes and models the Stage 2 engines really use | M3 | todo | - | 4 (next: H1-S2-GATE) |
 | H1-S2-JOURNEY-CHS | Live journey test for the CHS Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
 | H1-S2-JOURNEY-CONTINENTAL | Live journey test for the CONTINENTAL Stage 2 journey on a synthetic tenant | M3 | todo | - | 7 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA) |
-| H1-S2-JOURNEY-MEDDOMAIN | Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant | M3 | todo | - | 8 (next: H1-S2-GATE, KP2-JOURNEY-PORTAL-BETA, MD-JOURNEY-MED-DAY1) |
 | H1-BETA-ACCEPT-CHS | Acceptance and go-live: Caribbean Hearing Solutions (first in rollout order) | M3 | todo | - | 6 (next: H1-BETA-ACCEPT-CONTINENTAL-A, H1-BETA-ACCEPT-MEDDOMAIN, H1-STAGE2-BETA-GATE) |
 | H1-BETA-ACCEPT-MEDDOMAIN | Acceptance: Med Domain governance and dispatch dry run | M3 | todo | - | 3 (next: H1-STAGE2-BETA-GATE, HB-GATE-MED-LIVE) |
 | H1-S2-GATE | Stage 2 gate: the six engines meet their proof level and the three journeys pass live | M3 | todo | - | 3 (next: H1-BETA-ACCEPT-CONTINENTAL-A) |
@@ -790,9 +790,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | RW-R10-MCP-SERVER-READ-FIRST | Opt-in, tenant-scoped, read-first MCP server behind the autonomy orchestrator (RD-MCP-03), outside production | M5 | todo | - | - |
 | H3-JARVIS-ISOLATION-NEGATIVES | Negative controls: no bleed between personal and business scopes, or between any two of the eight scopes | M5 | todo | - | 4 (next: H2-S4-STAGE-GATE, H3-JARVIS-CONTEXT-BRIDGE, H3-JARVIS-L6-PROOF) |
 | H3-JARVIS-IDENTITY-CONTINUITY | Identity continuity: the same KEY identity and memory across a model, device and session change | M5 | todo | - | 4 (next: KMA-MT-01B-IDENTITY-ALL-SCOPES) |
+| H2-L6-EVIDENCE-HARNESS | L6 evidence harness: record a real-runtime run of a pathway as a signed receipt the registry can cite | M5 | todo | - | 7 (next: H2-L6-PATHWAY-CONSCIOUSNESS, H2-L6-PATHWAY-FLOW, H2-L6-PATHWAY-INTENT-PARSER, H2-L6-PATHWAY-PHONE-VOICE, H2-L6-PATHWAY-QUERY-PIPELINE, +2) |
 | KMA-MT-01B-IDENTITY-ALL-SCOPES | Mission test: identity continuity across the eight scopes (part B) | M5 | todo | - | 3 (next: KMA-99-SUITE-GATE) |
 | H3-JARVIS-CONTEXT-BRIDGE | Governed bridge: whether and how personal JARVIS may read business context, by consent and one direction only | M5 | todo | - | - |
-| H2-L6-EVIDENCE-HARNESS | L6 evidence harness: record a real-runtime run of a pathway as a signed receipt the registry can cite | M5 | todo | - | 7 (next: H2-L6-PATHWAY-CONSCIOUSNESS, H2-L6-PATHWAY-FLOW, H2-L6-PATHWAY-INTENT-PARSER, H2-L6-PATHWAY-PHONE-VOICE, H2-L6-PATHWAY-QUERY-PIPELINE, +2) |
 | H2-L6-PATHWAY-CONSCIOUSNESS | L6 proof of the Deep think (cortex-consciousness) pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-FLOW | L6 proof of the Flow chat (flow-orchestrator) pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-INTENT-PARSER | L6 proof of the Intent parser pathway on its kernel contracts | M5 | todo | - | - |
@@ -800,9 +800,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | H2-L6-PATHWAY-QUERY-PIPELINE | L6 proof of the Cortex query pipeline pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-REASONING | L6 proof of the Cortex reasoning pathway on its kernel contracts | M5 | todo | - | - |
 | H3-JARVIS-L6-PROOF | L6 proof of the personal scope: real-runtime receipts for the personal journeys and the bleed controls | M5 | todo | - | - |
+| KMA-99-SUITE-GATE | Mission acceptance suite gate: all 16 at Level 6 across the three businesses and the personal scope | M5 | todo | - | 2 (next: H2-S4-STAGE-GATE) |
 | H3-L3-KB-019 | Loop 3 (KB-019): Owner surface in KEYFLOW: runs, questions, spend and a stop button, behind a server proxy | M5 | todo | - | - |
 | H3-L3-PROPOSAL-ADMISSION-GATE | Loop 3 admission gate: a self-improvement proposal cannot merge without independent proof, two reviews and a human ru... | M5 | todo | - | 3 (next: H2-S4-STAGE-GATE, H3-L3-KB-020) |
-| KMA-99-SUITE-GATE | Mission acceptance suite gate: all 16 at Level 6 across the three businesses and the personal scope | M5 | todo | - | 2 (next: H2-S4-STAGE-GATE) |
 | H2-S4-STAGE-GATE | Stage 4 gate: the plan JSON and its CI spec enforce the Stage 4 definition of done | M5 | todo | - | 1 (next: KP2-PORTAL-L6-GATE) |
 
 ## kernel: K2
@@ -842,8 +842,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | H2-ORGAN-RM-AFFECT | Retire or measure: affect and presentation services (emotion, mood detection, personality, awareness) | M5 | todo | - | - |
 | H2-ORGAN-RM-VIABILITY | Retire or measure: viability services (homeostasis, interoception, immune, cerebellum) | M5 | todo | - | - |
 | H3-JARVIS-HEALTH-DATA-BAR | The personal store refuses health and biometric data until the D-360 checks exist | M5 | todo | - | - |
-| H3-JARVIS-CONTEXT-BRIDGE | Governed bridge: whether and how personal JARVIS may read business context, by consent and one direction only | M5 | todo | - | - |
 | H2-L6-EVIDENCE-HARNESS | L6 evidence harness: record a real-runtime run of a pathway as a signed receipt the registry can cite | M5 | todo | - | 7 (next: H2-L6-PATHWAY-CONSCIOUSNESS, H2-L6-PATHWAY-FLOW, H2-L6-PATHWAY-INTENT-PARSER, H2-L6-PATHWAY-PHONE-VOICE, H2-L6-PATHWAY-QUERY-PIPELINE, +2) |
+| H3-JARVIS-CONTEXT-BRIDGE | Governed bridge: whether and how personal JARVIS may read business context, by consent and one direction only | M5 | todo | - | - |
 | H2-L6-PATHWAY-CONSCIOUSNESS | L6 proof of the Deep think (cortex-consciousness) pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-FLOW | L6 proof of the Flow chat (flow-orchestrator) pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-INTENT-PARSER | L6 proof of the Intent parser pathway on its kernel contracts | M5 | todo | - | - |
@@ -894,8 +894,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | H3-JARVIS-ERASURE-EXPORT | Personal store export and erasure, covering embeddings and derived items | M5 | todo | - | 2 (next: H3-JARVIS-SURFACE-WEB) |
 | H3-JARVIS-HEALTH-DATA-BAR | The personal store refuses health and biometric data until the D-360 checks exist | M5 | todo | - | - |
 | H3-JARVIS-IDENTITY-CONTINUITY | Identity continuity: the same KEY identity and memory across a model, device and session change | M5 | todo | - | 4 (next: KMA-MT-01B-IDENTITY-ALL-SCOPES) |
-| H3-JARVIS-CONTEXT-BRIDGE | Governed bridge: whether and how personal JARVIS may read business context, by consent and one direction only | M5 | todo | - | - |
 | H2-L6-EVIDENCE-HARNESS | L6 evidence harness: record a real-runtime run of a pathway as a signed receipt the registry can cite | M5 | todo | - | 7 (next: H2-L6-PATHWAY-CONSCIOUSNESS, H2-L6-PATHWAY-FLOW, H2-L6-PATHWAY-INTENT-PARSER, H2-L6-PATHWAY-PHONE-VOICE, H2-L6-PATHWAY-QUERY-PIPELINE, +2) |
+| H3-JARVIS-CONTEXT-BRIDGE | Governed bridge: whether and how personal JARVIS may read business context, by consent and one direction only | M5 | todo | - | - |
 | H2-L6-PATHWAY-CONSCIOUSNESS | L6 proof of the Deep think (cortex-consciousness) pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-FLOW | L6 proof of the Flow chat (flow-orchestrator) pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-INTENT-PARSER | L6 proof of the Intent parser pathway on its kernel contracts | M5 | todo | - | - |
@@ -1077,24 +1077,24 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | KMA-MT-11-LEARNING | Mission test MT-11: Learning | M5 | todo | - | 3 (next: KMA-99-SUITE-GATE) |
 | H3-L3-KB-008 | Loop 3 (KB-008): First runner, the Foreman brief and the M0 run: one real packet built end to end | M5 | todo | - | 14 (next: H3-L3-KB-009, H3-L3-KB-010) |
 | H2-K7-LEARNING-CONVERGE | K7 migration: apply the learning-loop design | M5 | todo | - | - |
+| H2-L6-EVIDENCE-HARNESS | L6 evidence harness: record a real-runtime run of a pathway as a signed receipt the registry can cite | M5 | todo | - | 7 (next: H2-L6-PATHWAY-CONSCIOUSNESS, H2-L6-PATHWAY-FLOW, H2-L6-PATHWAY-INTENT-PARSER, H2-L6-PATHWAY-PHONE-VOICE, H2-L6-PATHWAY-QUERY-PIPELINE, +2) |
 | H3-L3-KB-009 | Loop 3 (KB-009): Second and third runners on other providers | M5 | todo | - | - |
 | H3-L3-KB-010 | Loop 3 (KB-010): kf wave and kf merge: parallel packets to one proven wave head within the divergence limits | M5 | todo | - | 12 (next: H3-L3-KB-011, H3-L3-KB-012, H3-L3-KB-013) |
-| H2-L6-EVIDENCE-HARNESS | L6 evidence harness: record a real-runtime run of a pathway as a signed receipt the registry can cite | M5 | todo | - | 7 (next: H2-L6-PATHWAY-CONSCIOUSNESS, H2-L6-PATHWAY-FLOW, H2-L6-PATHWAY-INTENT-PARSER, H2-L6-PATHWAY-PHONE-VOICE, H2-L6-PATHWAY-QUERY-PIPELINE, +2) |
-| H3-L3-KB-011 | Loop 3 (KB-011): Reviewer evidence: mutation testing on changed files and reviews published as check runs | M5 | todo | - | - |
-| H3-L3-KB-012 | Loop 3 (KB-012): Measurement: a private replay set, seeded-defect canaries and per-packet cost and time | M5 | todo | - | 10 (next: H3-L3-KB-013) |
 | H2-L6-PATHWAY-CONSCIOUSNESS | L6 proof of the Deep think (cortex-consciousness) pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-FLOW | L6 proof of the Flow chat (flow-orchestrator) pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-INTENT-PARSER | L6 proof of the Intent parser pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-PHONE-VOICE | L6 proof of the Phone and realtime voice pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-QUERY-PIPELINE | L6 proof of the Cortex query pipeline pathway on its kernel contracts | M5 | todo | - | - |
 | H2-L6-PATHWAY-REASONING | L6 proof of the Cortex reasoning pathway on its kernel contracts | M5 | todo | - | - |
+| H3-L3-KB-011 | Loop 3 (KB-011): Reviewer evidence: mutation testing on changed files and reviews published as check runs | M5 | todo | - | - |
+| H3-L3-KB-012 | Loop 3 (KB-012): Measurement: a private replay set, seeded-defect canaries and per-packet cost and time | M5 | todo | - | 10 (next: H3-L3-KB-013) |
 | H3-L3-KB-013 | Loop 3 (KB-013): The Foreman service on its own host with its own database and queue (D-270) | M5 | todo | - | 9 (next: H3-L3-KB-014, H3-L3-KB-015, H3-L3-KB-016, H3-L3-KB-019, H3-L3-KB-020) |
+| KMA-99-SUITE-GATE | Mission acceptance suite gate: all 16 at Level 6 across the three businesses and the personal scope | M5 | todo | - | 2 (next: H2-S4-STAGE-GATE) |
 | H3-L3-KB-014 | Loop 3 (KB-014): Source-host App with least privilege: cannot edit CI, rulesets or administration | M5 | todo | - | 4 (next: H3-L3-PROPOSAL-ADMISSION-GATE) |
 | H3-L3-KB-015 | Loop 3 (KB-015): Sandboxed workers with an egress allowlist per run | M5 | todo | - | 1 (next: H3-L3-KB-017) |
 | H3-L3-KB-016 | Loop 3 (KB-016): Spend limits at three levels, on keys that no tenant call can use | M5 | todo | - | - |
 | H3-L3-KB-019 | Loop 3 (KB-019): Owner surface in KEYFLOW: runs, questions, spend and a stop button, behind a server proxy | M5 | todo | - | - |
 | H3-L3-PROPOSAL-ADMISSION-GATE | Loop 3 admission gate: a self-improvement proposal cannot merge without independent proof, two reviews and a human ru... | M5 | todo | - | 3 (next: H2-S4-STAGE-GATE, H3-L3-KB-020) |
-| KMA-99-SUITE-GATE | Mission acceptance suite gate: all 16 at Level 6 across the three businesses and the personal scope | M5 | todo | - | 2 (next: H2-S4-STAGE-GATE) |
 | H3-L3-KB-017 | Loop 3 (KB-017): Optional further runner inside the sandbox only (D-363 keeps it optional) | M5 | todo | - | - |
 | H2-S4-STAGE-GATE | Stage 4 gate: the plan JSON and its CI spec enforce the Stage 4 definition of done | M5 | todo | - | 1 (next: KP2-PORTAL-L6-GATE) |
 | H3-L3-KB-020 | Loop 3 (KB-020): Proposals: Loop 3 reads the plans and proposes the next packets with reasons and evidence; the owner... | M5 | todo | - | - |
@@ -1717,10 +1717,10 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | NAV-B-LEGACY-SERVER | Per-business legacy modules: a server read of which hidden modules this business already has data in | M1 | done | A, J | 71 (next: SWEEP-RERUN-S7) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 50 (next: SWEEP-RERUN-S7) |
-| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 142 (next: ) |
+| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 141 (next: ) |
 | WEDGE-HIDE-STORE | Store checkout, Sales > Orders and Quick sale are offered at launch only to a business that already sells online; eve... | M1 | done | - | 51 (next: GATE-JOURNEY-RUN, QUICK-SALE-WEB) |
 
 ## repository setup
@@ -1836,13 +1836,13 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: autopilot
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | FU-KEY-INVOICE-EMAIL-PAY-LINK | KEY does not email an invoice without its pay button on a transient pay-link conflict, and never sends it twice | M1 | done | D, K | - |
 | NAV-B-LINKS-KEY | Server link census and remap, part 2: the KEY emitters (capability map, tool registry, role engine, KEY services) | M1 | done | K | 50 (next: SWEEP-RERUN-S7) |
 
@@ -1868,7 +1868,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: business-command-center
 
@@ -1935,7 +1935,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | RR-CHANGE-ORDER-APPROVE-COMMAND | Change orders are approved and rejected through commands that record the real approver; PATCH can no longer set a dec... | M2 | todo | - | - |
 
 ## server: chatwoot
@@ -1960,7 +1960,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | VAT-BASICS | VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages wheneve... | M1 | in-progress | A, E | 112 (next: MIGRATION-SET-B, SWEEP-RERUN-S6) |
 | FU-PENDING-OWED-SERVER | Every server owed figure counts PENDING invoices (D-256) | M1 | done | H | - |
 | READY-TO-SEND | 'Ready to send' reminders: overdue invoices and tomorrow's bookings as rows with WhatsApp text and the token link; em... | M1 | done | E, F, I | 128 (next: SWEEP-RERUN-S5) |
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | SWP-CENSUS-V1-A | REST scope census, v1 hubs batch A: bookings, calendar, catalog, document templates, commerce insights, lead forms (4... | M1 | done | B, F, J | 51 (next: SWEEP-RERUN-S6) |
 | SWP-INV-MONEY-TOTALS | Money totals count deposits and part payments: commerce stats, Executive Summary outstanding, Collections health | M1 | done | D, H, I | 134 (next: FU-LIST-CREDIT-AWARE-REMAINING, SWEEP-RERUN-S4) |
 | SWP-INV-PUBLIC-LINK | Invoice links: no customer link for a draft; a voided link says voided; the customer page shows tax, discount and the... | M1 | done | E | 133 (next: CLAIM-LOOP, DECIMALS-SERVER, SWEEP-RERUN-S4) |
@@ -1982,7 +1982,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | RR-SECURITY-SIGNAL-COUNTERS | Runtime counters for security signals (bearer verification failures, cross-business refusals, webhook signature failu... | M1 | done | - | - |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
 
@@ -1990,7 +1990,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 50 (next: SWEEP-RERUN-S7) |
 
 ## server: connect
@@ -1998,7 +1998,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | SWEEP-P0-FOLLOWUP | Close the last credential-binding and export-receiver holes the SWEEP-P0 round-3 rechecks found, and the census owner... | M1 | done | J | - |
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | W11-PROVIDER-OUTAGE-CONNECT | Google connect, Graph, CRM-Google and Calendar clients map provider outages to 503 provider_unavailable | M1 | done | - | 55 (next: RR-OAUTH-PKCE-GOOGLE-MICROSOFT, SWEEP-RERUN-S3) |
 | RR-OAUTH-PKCE-GOOGLE-MICROSOFT | Google Suite and Microsoft OAuth use PKCE (S256), with the verifier derived from the signed state so no new store is ... | M2 | todo | - | - |
 
@@ -2006,14 +2006,14 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
 
 ## server: continental-ops
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: contracts
 
@@ -2028,7 +2028,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: core
 
@@ -2053,7 +2053,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | READY-TO-SEND | 'Ready to send' reminders: overdue invoices and tomorrow's bookings as rows with WhatsApp text and the token link; em... | M1 | done | E, F, I | 128 (next: SWEEP-RERUN-S5) |
 | SEC-KEY-CUSTOM-LOGIC | Tenant KEY's execute_custom_logic never runs model-written code on the API host: local child-process execution and th... | M1 | done | K | 49 (next: GATE-JOURNEY-RUN) |
 | SWEEP-P0-FOLLOWUP | Close the last credential-binding and export-receiver holes the SWEEP-P0 round-3 rechecks found, and the census owner... | M1 | done | J | - |
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | SWP-CENSUS-V1-A | REST scope census, v1 hubs batch A: bookings, calendar, catalog, document templates, commerce insights, lead forms (4... | M1 | done | B, F, J | 51 (next: SWEEP-RERUN-S6) |
 | SWP-CENSUS-V1-B | REST scope census, v1 hubs batch B: site, presence, onboarding concierge, approvals, identity, actions, notifications... | M1 | done | B, F, J | 72 (next: SWEEP-RERUN-S6) |
 | SWP-INV-MONEY-TOTALS | Money totals count deposits and part payments: commerce stats, Executive Summary outstanding, Collections health | M1 | done | D, H, I | 134 (next: FU-LIST-CREDIT-AWARE-REMAINING, SWEEP-RERUN-S4) |
@@ -2107,7 +2107,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 143 (next: SWEEP-RERUN-S3) |
 | TOF-CONTACT-AUDIT-CREATE | A contact create writes its audit row in its own transaction (D-25), with the CP-FH-01 amendment ruled in D-204 | M1 | done | C | - |
 | TOF-GRAPH-SCOPE-ARRAY | KEY graph actions read a JSON-array permissionScopes as an explicit map, like ModuleScopeGuard | M1 | done | K | 146 (next: SWEEP-RERUN-S3) |
-| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 142 (next: ) |
+| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 141 (next: ) |
 | W11-CASH-READERS-LEDGER | Cashflow forecast and health score read the ledger cash position, not the currentBalance snapshot | M1 | done | H | 109 (next: SWEEP-RERUN-S5) |
 | W11-GENOME-RECS-DOMAIN | Genome recommendation generation creates FINANCIAL recommendations only for members with revenue write; genome bridge... | M1 | done | I | 112 (next: SWEEP-RERUN-S4) |
 | W11-INV-SET-MOVEMENT | A direct stock set writes one ADJUSTMENT movement with its actor and protects reserved (D-139) | M1 | done | G | 53 (next: SWEEP-RERUN-S6) |
@@ -2183,7 +2183,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | FU-PENDING-OWED-SERVER | Every server owed figure counts PENDING invoices (D-256) | M1 | done | H | - |
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | FU-TIMELINE-EVENTS-PAGING | The contact events read pages back through a customer's whole history | M1 | done | C | - |
 | FU-UNTRUSTED-INBOUND-FENCE | Customer messages (email, WhatsApp, CRM) reach KEY's prompts only inside the untrusted-content fence | M1 | done | K, C | - |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 50 (next: SWEEP-RERUN-S7) |
@@ -2204,7 +2204,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | W11-PAGING-TOTAL-ORDER-C | Paged lists get a total order (admin, analytics, device, identity, signals lists); census allow-list emptied | M1 | done | - | 51 (next: SWEEP-RERUN-S7, W11-RELEASE0-INDEX-STALE) |
 
 ## server: diagnostics
@@ -2227,32 +2227,32 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 50 (next: SWEEP-RERUN-S7) |
 
 ## server: education
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: email-marketing
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: events
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: evidence
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | W11-PAGING-TOTAL-ORDER-A | Paged lists get a total order (money and customer-facing lists) plus a paged-order census with a shrinking allow-list | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
 
 ## server: expenses
@@ -2294,7 +2294,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | FU-PENDING-OWED-SERVER | Every server owed figure counts PENDING invoices (D-256) | M1 | done | H | - |
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | FU-KEY-INVOICE-EMAIL-PAY-LINK | KEY does not email an invoice without its pay button on a transient pay-link conflict, and never sends it twice | M1 | done | D, K | - |
 | FU-SEARCH-MONEY-SCOPE | Cmd/K search shows no money figure to a member without revenue read | M1 | done | F | - |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 50 (next: SWEEP-RERUN-S7) |
@@ -2304,7 +2304,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
 
 ## server: fulfillment
@@ -2317,13 +2317,13 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: google-drive
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 50 (next: SWEEP-RERUN-S7) |
 | W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 140 (next: SWEEP-RERUN-S3) |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
@@ -2332,7 +2332,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: growth-intelligence
 
@@ -2346,7 +2346,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: identity
 
@@ -2470,7 +2470,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: lead-forms
 
@@ -2482,7 +2482,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: marketplace
 
@@ -2563,14 +2563,14 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | FU-TEST-FLAKES-2026-11-23 | Three load-sensitive or random-collision tests become deterministic | M1 | done | - | - |
 
 ## server: portal
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: product-analytics
 
@@ -2607,7 +2607,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: security-audit
 
@@ -2625,7 +2625,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | W11-ORDER-METADATA-WRITERS | Abandoned-checkout flag and Shopify order sync write order metadata in one statement (F-27) | M2 | todo | - | - |
 
 ## server: site
@@ -2649,7 +2649,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 50 (next: SWEEP-RERUN-S7) |
 | RR-WEBHOOK-INGRESS-CENSUS | Inbound webhook census (verification, replay, tenant source) and the per-business social webhook bound to the busines... | M1 | done | - | - |
 
@@ -2657,7 +2657,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: storefront
 
@@ -2684,14 +2684,14 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | W11-PAGING-TOTAL-ORDER-A | Paged lists get a total order (money and customer-facing lists) plus a paged-order census with a shrinking allow-list | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
 
 ## server: task-assignments
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | W11-PAGING-TOTAL-ORDER-A | Paged lists get a total order (money and customer-facing lists) plus a paged-order census with a shrinking allow-list | M1 | done | - | 51 (next: SWEEP-RERUN-S7) |
 
 ## server: templates
@@ -2706,20 +2706,20 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | MEM-TEMPORAL-MEMORY-ROUTES-SIGHT | Temporal-flow memory routes, KEY recall/search_memories and analyze's memory insights apply the reader projection | M1 | done | K | - |
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | FU-TEMPORAL-FLOW-INBOX-SCOPE | The temporal-flow timeline withholds KEY Inbox events from readers without operations read | M1 | done | H | - |
 
 ## server: time-tracking
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: voice
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 57 (next: FU-COMMUNITY-LIKE-OWN-ACTION, SWEEP-RERUN-S2) |
+| SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 56 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 
 ## server: webhooks
 
@@ -3376,9 +3376,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FIX-CONTACT-PARAMS | Every link to a contact's main page opens it: /app/crm/contacts/[contactId] awaits params (Next 16), plus a census of... | M1 | done | C | 139 (next: SWEEP-RERUN-S3) |
 | FU-GENOME-SURFACES-REVENUE | The genome's other surfaces show finance and sales scores and rows only to revenue readers | M1 | done | K | - |
 | FU-PENDING-OWED-WEB | Every web owed figure counts PENDING invoices (D-256) | M1 | done | H | - |
-| GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 141 (next: SWEEP-RERUN-S2) |
-| GATE-JOURNEYS-A-F | Journeys A-F as failing Playwright specs (start, catalog, customer, quote-to-deposit, invoice and get paid, bookings) | M1 | done | A, B, C, D, E, F | 141 (next: SWEEP-RERUN-S2) |
-| GATE-JOURNEYS-G-L | Journeys G-L as failing Playwright specs (sell online, money, Today, team, KEY, quick sale) | M1 | done | G, H, I, J, K, L | 55 (next: SWEEP-RERUN-S2) |
+| GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 140 (next: ) |
+| GATE-JOURNEYS-A-F | Journeys A-F as failing Playwright specs (start, catalog, customer, quote-to-deposit, invoice and get paid, bookings) | M1 | done | A, B, C, D, E, F | 140 (next: ) |
+| GATE-JOURNEYS-G-L | Journeys G-L as failing Playwright specs (sell online, money, Today, team, KEY, quick sale) | M1 | done | G, H, I, J, K, L | 54 (next: ) |
 | MOUNT-QUOTES | Sales > Quotes mounts quotes-panel.tsx: edit a draft, WhatsApp and Copy link, Send carries the link, Convert on accep... | M1 | done | D | 133 (next: SWEEP-RERUN-S4) |
 | NAV-A1 | Hub navigation: seven hubs by business type, bottom bar, disclosure modes removed, plain labels, the redirect table, ... | M1 | done | A, B, C, D, E, F, G, H, I, J, K | 139 (next: QUICK-SALE-WEB, SWEEP-RERUN-S3, SWP-STORE-FRAME) |
 | SWP-INV-LIST | Invoices list: business currency, complete Duplicate and search, readable cards, honest Unpaid filter, and Record bal... | M1 | done | D, E | 132 (next: SWEEP-RERUN-S4) |
@@ -3448,7 +3448,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M1 v1 launch: a business runs its day on KEYFLOWOS by hand
 
-30 of 342 packets left.
+27 of 342 packets left.
 
 - Contacts and customers, with a module list that hides what a business does not use (v1 steps 1, 7)
 - Quotes to invoices to payments: pay links, Stripe and PayPal, receipts, credits; Money overview and Getting paid (steps 4 to 6)
