@@ -158,6 +158,11 @@ export const LEDGERS = [
   { name: 'constitution.enforced_in_code', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'ENFORCED_IN_CODE' }, kind: 'json-array', direction: 'grow' },
   { name: 'constitution.unenforced_code_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'UNENFORCED_CODE_LAW' }, kind: 'json-array', direction: 'shrink' },
   { name: 'constitution.partially_enforced_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'PARTIALLY_ENFORCED' }, kind: 'json-array', direction: 'shrink' },
+  // DM-04: Evolutionary monolith fitness function shrink-only ceilings (Ford et al. 2021).
+  { name: 'arch.monolith_server_over_1000', file: 'architecture/MONOLITH-FITNESS-BASELINE.json', property: 'serverFilesOver1000Lines', kind: 'json-number', direction: 'shrink' },
+  { name: 'arch.monolith_server_over_2000', file: 'architecture/MONOLITH-FITNESS-BASELINE.json', property: 'serverFilesOver2000Lines', kind: 'json-number', direction: 'shrink' },
+  { name: 'arch.monolith_web_over_1000', file: 'architecture/MONOLITH-FITNESS-BASELINE.json', property: 'webFilesOver1000Lines', kind: 'json-number', direction: 'shrink' },
+  { name: 'arch.monolith_web_over_2000', file: 'architecture/MONOLITH-FITNESS-BASELINE.json', property: 'webFilesOver2000Lines', kind: 'json-number', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

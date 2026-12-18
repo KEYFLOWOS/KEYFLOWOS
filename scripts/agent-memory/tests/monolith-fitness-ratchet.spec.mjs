@@ -100,6 +100,8 @@ describe('DM-04 Evolutionary Monolith Fitness Function (shrink-only ratchet)', (
   });
 
   it('enforces shrink-only server monolith ceilings and bans new >2,000-line server files', () => {
+    assert.equal(baseline.serverFilesOver1000Lines, baseline.ceilings.server.filesOver1000Lines);
+    assert.equal(baseline.serverFilesOver2000Lines, baseline.ceilings.server.filesOver2000Lines);
     const result = evaluateFitness(
       serverEntries,
       baseline.ceilings.server,
@@ -110,6 +112,8 @@ describe('DM-04 Evolutionary Monolith Fitness Function (shrink-only ratchet)', (
   });
 
   it('enforces shrink-only web monolith ceilings and bans new >2,000-line web files', () => {
+    assert.equal(baseline.webFilesOver1000Lines, baseline.ceilings.web.filesOver1000Lines);
+    assert.equal(baseline.webFilesOver2000Lines, baseline.ceilings.web.filesOver2000Lines);
     const result = evaluateFitness(
       webEntries,
       baseline.ceilings.web,

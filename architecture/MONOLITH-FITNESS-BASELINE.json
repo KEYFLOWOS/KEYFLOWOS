@@ -4,6 +4,10 @@
   "pinnedCommit": "525e25376",
   "pinnedAt": "2026-12-18",
   "description": "Automated architectural fitness function (Ford, Richards, Sadalage, Dehghani 2021) enforcing shrink-only monolith ceilings and a strict ban on introducing any new >2,000-line non-test file across apps/server/src and apps/web/src.",
+  "serverFilesOver1000Lines": 98,
+  "serverFilesOver2000Lines": 22,
+  "webFilesOver1000Lines": 37,
+  "webFilesOver2000Lines": 3,
   "ceilings": {
     "newFileHardCeilingLines": 2000,
     "server": {
