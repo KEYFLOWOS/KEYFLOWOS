@@ -403,7 +403,7 @@ export class KeyCortexEthicsService {
       try {
         const parsed = JSON.parse(storedEvaluation) as EthicalEvaluation;
         return this.formatStoredExplanation(parsed, event);
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         // Fall through to reconstruction
       }
     }
@@ -1101,7 +1101,7 @@ export class KeyCortexEthicsService {
         wasRejected: rejectionCount > 0,
         count: rejectionCount,
       };
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { wasRejected: false, count: 0 };
     }
   }
@@ -1258,7 +1258,7 @@ export class KeyCortexEthicsService {
     const safeObjectKeys = (obj: object): string[] | null => {
       try {
         return Object.keys(obj);
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         exceeded = true;
         return null;
       }
@@ -1303,7 +1303,7 @@ export class KeyCortexEthicsService {
         let propVal: unknown;
         try {
           propVal = (obj as Record<string, unknown>)[k];
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           exceeded = true;
           return '+<limit>';
         }
@@ -1372,7 +1372,7 @@ export class KeyCortexEthicsService {
             encodedName = encode(rawName, depth + 1);
             if (exceeded) return 'limit';
           }
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           exceeded = true;
           return 'limit';
         }
@@ -1438,7 +1438,7 @@ export class KeyCortexEthicsService {
       let isErr: boolean;
       try {
         isErr = utilTypes.isNativeError(obj) || obj instanceof Error;
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         exceeded = true;
         return 'limit';
       }
@@ -1481,7 +1481,7 @@ export class KeyCortexEthicsService {
             errorsSuffix = `,errors=${encode((obj as { errors?: unknown }).errors, depth + 1)}`;
             if (exceeded) return 'limit';
           }
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           exceeded = true;
           return 'limit';
         }
@@ -1494,7 +1494,7 @@ export class KeyCortexEthicsService {
         if (!isDataView) {
           try {
             isBuf = Buffer.isBuffer(obj);
-          } catch {
+          } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
             exceeded = true;
             return 'limit';
           }
@@ -1524,14 +1524,14 @@ export class KeyCortexEthicsService {
             isDataView ? DATA_VIEW_BYTE_LENGTH_GETTER?.call(obj) : TYPED_ARRAY_BYTE_LENGTH_GETTER?.call(obj),
           );
           skipIndexCount = isDataView ? undefined : Number(TYPED_ARRAY_LENGTH_GETTER?.call(obj) ?? 0);
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           return `bin@${refId}:${JSON.stringify(tag)}:detached${encodeExtraProps(obj, depth)}`;
         }
         if (!consumeBytes(byteLength)) return 'limit';
         try {
           const bytes = Buffer.from(buf, byteOffset, byteLength).toString('hex');
           return `bin@${refId}:${JSON.stringify(tag)}:${bytes}${encodeExtraProps(obj, depth, skipIndexCount)}`;
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           return `bin@${refId}:${JSON.stringify(tag)}:detached${encodeExtraProps(obj, depth)}`;
         }
       }
@@ -1551,7 +1551,7 @@ export class KeyCortexEthicsService {
           // Pin byteLength so a concurrently growable SharedArrayBuffer cannot exceed the checked budget.
           const bytes = Buffer.from(obj as ArrayBuffer, 0, byteLength).toString('hex');
           return `${tag}@${refId}:${bytes}${encodeExtraProps(obj, depth)}`;
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           return `${tag}@${refId}:detached${encodeExtraProps(obj, depth)}`;
         }
       }
@@ -1559,7 +1559,7 @@ export class KeyCortexEthicsService {
       let isArr: boolean;
       try {
         isArr = Array.isArray(obj);
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         exceeded = true;
         return 'limit';
       }
@@ -1572,7 +1572,7 @@ export class KeyCortexEthicsService {
             return 'limit';
           }
           len = rawLen;
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           exceeded = true;
           return 'limit';
         }
@@ -1586,7 +1586,7 @@ export class KeyCortexEthicsService {
           let hasIndex: boolean;
           try {
             hasIndex = Object.prototype.hasOwnProperty.call(obj, i);
-          } catch {
+          } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
             exceeded = true;
             return 'limit';
           }
@@ -1594,7 +1594,7 @@ export class KeyCortexEthicsService {
             let elem: unknown;
             try {
               elem = (obj as unknown[])[i];
-            } catch {
+            } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
               exceeded = true;
               return 'limit';
             }
@@ -1625,7 +1625,7 @@ export class KeyCortexEthicsService {
         let propVal: unknown;
         try {
           propVal = (obj as Record<string, unknown>)[k];
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-ethics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           exceeded = true;
           return 'limit';
         }

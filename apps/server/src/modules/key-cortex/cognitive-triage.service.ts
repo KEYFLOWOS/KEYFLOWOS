@@ -264,7 +264,7 @@ export class CognitiveTriageService {
     if (!this.endocrine) return 1;
     try {
       return this.endocrine.effortMultiplier(businessId, now, sight);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return 1;
     }
   }
@@ -371,21 +371,21 @@ export class CognitiveTriageService {
     let body = null;
     try {
       body = this.interoception?.peekBody(businessId) ?? null;
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* body state is framing, never required */
     }
 
     try {
       const hormones = this.endocrine?.describeForPrompt(businessId, now, sight);
       if (hormones) parts.push(hormones);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* disposition is framing, never required */
     }
 
     try {
       const described = body ? this.interoception?.describeForPrompt(body) : null;
       if (described) parts.push(described);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* body state is framing, never required */
     }
 
@@ -396,7 +396,7 @@ export class CognitiveTriageService {
       // so at 3am the detection was simply discarded.
       const threats = this.immune?.describeForPrompt(businessId) ?? null;
       if (threats) parts.push(threats);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* immune state is framing, never required */
     }
 
@@ -407,7 +407,7 @@ export class CognitiveTriageService {
       // that a tone preference does not.
       const concerns = this.salience?.describeForPrompt(businessId, now, sight) ?? null;
       if (concerns) parts.push(concerns);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* counted facts are framing too — never required */
     }
 
@@ -418,7 +418,7 @@ export class CognitiveTriageService {
       // anything further to say.
       const style = this.epigenetics?.describeForPrompt(businessId) ?? null;
       if (style) parts.push(style);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* expression is framing, never required */
     }
 
@@ -427,7 +427,7 @@ export class CognitiveTriageService {
       // every hormone above this line is addressed to KEY itself.
       const team = this.incentive?.describeForPrompt(businessId) ?? null;
       if (team) parts.push(team);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* team contribution is framing, never required */
     }
 

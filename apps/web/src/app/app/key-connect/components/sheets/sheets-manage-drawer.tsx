@@ -115,7 +115,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
       const res = await apiGet<{ url: string }>(`/drive/businesses/${businessId}/auth-url`);
       if (res.data?.url) window.location.href = res.data.url;
       else toast.error(res.error || "Could not start Google Drive sign-in");
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
   };
 
   // SWEEP-P0-SCOPES round 1 class repair (RC-3): the inventory-sheet writes need storefront write.
@@ -134,7 +134,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
           linkedSheetName: sheetData.name ?? null,
         }));
       }
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
     setSheetLoading(false);
   };
 
@@ -147,7 +147,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
       }
       const res = await apiGet<InventorySheetStatusDto>(`/drive/businesses/${businessId}/inventory-sheet/status`);
       if (res.data) setSheetStatus(res.data);
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
   };
 
   const handleUnlinkSheet = async () => {
@@ -164,7 +164,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
           lastSyncAt: null,
         }));
       }
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
     setSheetLoading(false);
   };
 
@@ -179,7 +179,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
         const res = await apiGet<InventorySheetStatusDto>(`/drive/businesses/${businessId}/inventory-sheet/status`);
         if (res.data) setSheetStatus(res.data);
       }
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
     setSheetLoading(false);
     setSheetAction(null);
   };
@@ -190,7 +190,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
     try {
       const res = await apiGet<InventorySheetPullPreviewDto>(`/drive/businesses/${businessId}/inventory-sheet/pull`);
       if (res.data) setPullPreview(res.data);
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
     setSheetLoading(false);
     setSheetAction(null);
   };
@@ -209,7 +209,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
         setSheetDiff(null);
         setConflictResolutions({});
       }
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
     setSheetLoading(false);
     setSheetAction(null);
   };
@@ -225,7 +225,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
         (res.data.conflicts || []).forEach((_, i) => { defaultResolutions[i] = "sheet"; });
         setConflictResolutions(defaultResolutions);
       }
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
     setSheetLoading(false);
     setSheetAction(null);
   };
@@ -250,7 +250,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
       if (!res.ok) return;
       const blob = await res.blob();
       saveAs(blob, `inventory-export-${new Date().toISOString().slice(0, 10)}.xlsx`);
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
   };
 
   const handleDownloadTemplate = async () => {
@@ -259,7 +259,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
       if (!res.ok) return;
       const blob = await res.blob();
       saveAs(blob, "inventory-template.xlsx");
-    } catch {}
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));}
   };
 
   const handleXlsxImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -277,7 +277,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
         autoMap[expected] = match || "";
       }
       setXlsxWizard({ file, headers, previewRows, columnMap: autoMap });
-    } catch {
+    } catch (err) { console.warn(`[sheets-manage-drawer] operation failed:`, err instanceof Error ? err.message : String(err));
       setImportResult({ imported: 0, skipped: 0, errors: ["Failed to parse Excel file"] });
     }
   };
