@@ -25,14 +25,16 @@ export class CommerceInsightsController {
     @Inject(MarginSnapshotSchedulerService) private readonly snapshotScheduler: MarginSnapshotSchedulerService,
   ) {}
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/insights/landed-costs')
   getLandedCosts(@Param('businessId') businessId: string) {
     return this.landedCostEngine.calculateForBusiness(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/products/:productId/insights/landed-cost')
   getProductLandedCost(
@@ -42,14 +44,16 @@ export class CommerceInsightsController {
     return this.landedCostEngine.calculateForProduct(productId, businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/insights/margins')
   getMarginAnalysis(@Param('businessId') businessId: string) {
     return this.marginAnalysis.analyzeAllProducts(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/products/:productId/insights/margin')
   getProductMargin(
@@ -59,14 +63,16 @@ export class CommerceInsightsController {
     return this.marginAnalysis.analyzeProduct(productId, businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/insights/source-risk')
   getSourceRisk(@Param('businessId') businessId: string) {
     return this.sourceRisk.evaluateAllProducts(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/products/:productId/insights/source-risk')
   getProductSourceRisk(
@@ -76,14 +82,16 @@ export class CommerceInsightsController {
     return this.sourceRisk.evaluateProduct(productId, businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/insights/inventory-risk')
   getInventoryRisk(@Param('businessId') businessId: string) {
     return this.inventoryRisk.evaluateAllProducts(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/products/:productId/insights/inventory-risk')
   getProductInventoryRisk(
@@ -93,7 +101,8 @@ export class CommerceInsightsController {
     return this.inventoryRisk.evaluateProduct(productId, businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @CrmRateLimit(60, 60_000)
   @Get('businesses/:businessId/insights/overview')
   async getInsightsOverview(@Param('businessId') businessId: string) {
@@ -141,7 +150,8 @@ export class CommerceInsightsController {
     };
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @CrmRateLimit(30, 60_000)
   @Get('businesses/:businessId/products/:productId/insights/margin-history')
   async getMarginHistory(
