@@ -1,6 +1,6 @@
 {
  "schema": "peopleworks.lc.ingestion-state.v1",
- "updatedUtc": "2026-12-18T15:09:50Z",
+ "updatedUtc": "2026-12-18T15:45:40Z",
  "ownerDecision": "LC-D33",
  "watermarks": {
   "latestOwnerDecision": "LC-D65",
