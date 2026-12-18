@@ -28,13 +28,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 - Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **587** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **330** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **586** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **606** (586 membership-only GET + 5 membership-only SSE + 15 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 9 |
+| applied | 10 |
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -43,7 +43,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 429 |
+| open | 428 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -982,7 +982,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `MarketplaceController.getOrderCrossLinks` | GET | `/marketplace/businesses/:businessId/orders/:orderId/cross-links` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getOrders` | GET | `/marketplace/businesses/:businessId/orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getPreOrders` | GET | `/marketplace/businesses/:businessId/pre-orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
-| `MarketplaceController.getPurchaseOrders` | GET | `/marketplace/businesses/:businessId/purchase-orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
+| `MarketplaceController.getPurchaseOrders` | GET | `/marketplace/businesses/:businessId/purchase-orders` | applied | `expenses:read` — FU-L-042 (`FU-PURCHASE-ORDER-SCOPE`, D-146): enforced via `@RequireModuleScope('expenses', 'read')` + `ModuleScopeGuard` |
 | `MarketplaceController.getShipments` | GET | `/marketplace/businesses/:businessId/shipments` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getShippingZones` | GET | `/marketplace/businesses/:businessId/shipping-zones` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getWarehouses` | GET | `/marketplace/businesses/:businessId/warehouses` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
