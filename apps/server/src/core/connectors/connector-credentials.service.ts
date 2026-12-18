@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../observability/non-fatal-error';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -213,7 +214,7 @@ function parseKeyRing(): ParsedKeyRing | null {
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawRing);
-  } catch {
+  } catch (__nfErr) { logNonFatalError('connector-credentials.service', __nfErr);
     throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a JSON object mapping key IDs to secrets');
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -346,7 +347,7 @@ export function decryptConnectorCredentials(payload: string): Record<string, str
   if (!payload.startsWith(PREFIX)) {
     try {
       return JSON.parse(payload);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('connector-credentials.service', __nfErr);
       return {};
     }
   }

@@ -6,6 +6,7 @@
  * alerts, missed task detection, revenue anomaly detection.
  * Connects to: Temporal Flow, Notifications, Command Center, KEY Inbox, Autonomy.
  */
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
@@ -516,7 +517,7 @@ export class KeyProactiveEngineService {
           dueDate: { lt: new Date() },
         },
       });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-proactive-engine.service', __nfErr);
       return 0;
     }
   }
@@ -530,7 +531,7 @@ export class KeyProactiveEngineService {
           updatedAt: { lt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
         },
       });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-proactive-engine.service', __nfErr);
       return 0;
     }
   }
@@ -546,7 +547,7 @@ export class KeyProactiveEngineService {
         _sum: { total: true },
       });
       return Number(result._sum?.total ?? 0);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-proactive-engine.service', __nfErr);
       return 0;
     }
   }

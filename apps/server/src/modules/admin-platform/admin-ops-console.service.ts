@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
@@ -149,7 +150,7 @@ function safeGithubHtmlUrl(raw: unknown): string {
     const parsed = new URL(raw.trim());
     if (parsed.protocol !== 'https:' || parsed.hostname !== 'github.com') return '';
     return parsed.toString();
-  } catch {
+  } catch (__nfErr) { logNonFatalError('admin-ops-console.service', __nfErr);
     return '';
   }
 }
@@ -518,7 +519,7 @@ export class AdminOpsConsoleService {
           uncertainCount: Array.isArray(summary.uncertain) ? summary.uncertain.length : null,
         },
       };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('admin-ops-console.service', __nfErr);
       return {
         status: 'unavailable',
         source,
@@ -578,7 +579,7 @@ export class AdminOpsConsoleService {
       }
       const data = (await res.json()) as T;
       return { ok: true, data };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('admin-ops-console.service', __nfErr);
       // Never echo upstream error messages, which could include headers or URLs.
       return { ok: false, reason: 'GitHub API unreachable' };
     }

@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SemanticMemoryService, aiMemoryWithoutSettings } from '../ai/semantic-memory.service';
@@ -116,7 +117,7 @@ export class UnifiedMemoryRetrievalService {
         return cfg.memoryScope;
       }
       return 'business';
-    } catch {
+    } catch (__nfErr) { logNonFatalError('unified-memory-retrieval.service', __nfErr);
       return 'business';
     }
   }
@@ -1269,7 +1270,7 @@ export class UnifiedMemoryRetrievalService {
           projectedCount,
           diffs,
         });
-      } catch {
+      } catch (__nfErr) { logNonFatalError('unified-memory-retrieval.service', __nfErr);
         // Crash-isolated: shadow failure never impacts live retrieval.
       }
       return rows;
@@ -1450,7 +1451,7 @@ export class UnifiedMemoryRetrievalService {
     if (typeof metadata === 'object') return metadata as Record<string, unknown>;
     try {
       return JSON.parse(metadata) as Record<string, unknown>;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('unified-memory-retrieval.service', __nfErr);
       return { raw: metadata };
     }
   }

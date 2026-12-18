@@ -14,6 +14,7 @@
  * is behind BusinessGuard, but a guard establishes which tenant is asking — it
  * does not constrain what the query returns. Both are required.
  */
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 
 import { Injectable, Logger } from '@nestjs/common';
 import {
@@ -222,7 +223,7 @@ export class KeyCortexAwarenessService {
                     return false;
                   }
                   return true;
-                } catch {
+                } catch (__nfErr) { logNonFatalError('key-cortex-awareness.service', __nfErr);
                   this.logger.debug(`[Awareness] Skipping unparseable ${kind} ${row.key}`);
                   return false;
                 }
@@ -241,7 +242,7 @@ export class KeyCortexAwarenessService {
                 noticedAt: row.createdAt,
                 detail: parsed,
               });
-            } catch {
+            } catch (__nfErr) { logNonFatalError('key-cortex-awareness.service', __nfErr);
               this.logger.debug(`[Awareness] Skipping unparseable ${kind} ${row.key}`);
             }
           }
@@ -293,7 +294,7 @@ export class KeyCortexAwarenessService {
                       reason: decision.reason,
                     });
                   }
-                } catch {
+                } catch (__nfErr) { logNonFatalError('key-cortex-awareness.service', __nfErr);
                   // Crash-isolated shadow evaluation
                 }
               }
@@ -308,7 +309,7 @@ export class KeyCortexAwarenessService {
                 noticedAt: row.createdAt,
                 detail: parsed,
               });
-            } catch {
+            } catch (__nfErr) { logNonFatalError('key-cortex-awareness.service', __nfErr);
               this.logger.debug(`[Awareness] Skipping unparseable ${kind} ${row.key}`);
             }
           }

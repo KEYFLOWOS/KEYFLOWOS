@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -116,12 +117,12 @@ export class AiUsageAlertSchedulerService implements OnModuleInit, OnModuleDestr
     let systemEmail: SystemEmailService | undefined;
     try {
       notifications = this.moduleRef.get(NotificationsService, { strict: false });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('ai-usage-alert-scheduler.service', __nfErr);
       this.logger.warn('NotificationsService not available for alert dispatch');
     }
     try {
       systemEmail = this.moduleRef.get(SystemEmailService, { strict: false });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('ai-usage-alert-scheduler.service', __nfErr);
       this.logger.warn('SystemEmailService not available for alert dispatch');
     }
 

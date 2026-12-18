@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { randomBytes } from 'crypto';
 import type Redis from 'ioredis';
@@ -131,7 +132,7 @@ export class CodeExecutorService {
           if (Number.isFinite(parsed) && parsed > totalCalls) totalCalls = parsed;
         }
         await this.redis.del(key);
-      } catch {
+      } catch (__nfErr) { logNonFatalError('code-executor.service', __nfErr);
         // Best-effort cleanup; key TTL will expire automatically.
       }
     }
@@ -269,7 +270,7 @@ export class CodeExecutorService {
     let parsedUrl: URL;
     try {
       parsedUrl = new URL(publicUrl);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('code-executor.service', __nfErr);
       return { ok: false, error: 'PUBLIC_API_URL must be a valid https URL for the E2B tool bridge', logs: [], toolCalls: 0 };
     }
     if (parsedUrl.protocol !== 'https:') {
@@ -342,7 +343,7 @@ export class CodeExecutorService {
       return { ok: false, error: `E2B sandbox error: ${(err as Error).message}`, logs: [], toolCalls: totalCalls };
     } finally {
       await this.unregisterExecution(token);
-      try { await sandbox?.kill?.(); } catch { /* best effort */ }
+      try { await sandbox?.kill?.(); } catch (__nfErr) { logNonFatalError('code-executor.service', __nfErr); /* best effort */ }
     }
   }
 }
@@ -360,7 +361,7 @@ function capOutput(value: unknown): unknown {
     const text = JSON.stringify(value ?? null);
     if (text.length <= MAX_OUTPUT_CHARS) return value;
     return text.slice(0, MAX_OUTPUT_CHARS) + '…(truncated)';
-  } catch {
+  } catch (__nfErr) { logNonFatalError('code-executor.service', __nfErr);
     return String(value).slice(0, MAX_OUTPUT_CHARS);
   }
 }

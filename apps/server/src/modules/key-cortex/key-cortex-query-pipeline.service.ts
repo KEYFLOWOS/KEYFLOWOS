@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { randomUUID } from 'node:crypto';
 import {
   Injectable,
@@ -590,7 +591,7 @@ export class KeyCortexQueryPipelineService {
         if (valueBlock) {
           systemPrompt += `\n\n${valueBlock}`;
         }
-      } catch {
+      } catch (__nfErr) { logNonFatalError('key-cortex-query-pipeline.service', __nfErr);
         // Non-blocking
       }
 
@@ -1243,7 +1244,7 @@ export class KeyCortexQueryPipelineService {
             this.readsRevenue(query),
           ]);
           genomeContext = genomeContextForReader(loadedGenome, readsRevenue);
-        } catch {
+        } catch (__nfErr) { logNonFatalError('key-cortex-query-pipeline.service', __nfErr);
           // Non-critical
         }
       }
@@ -1257,7 +1258,7 @@ export class KeyCortexQueryPipelineService {
           const v2ReaderCtx = await this.readerContextForQuery(query, 'v2ContextStream');
           v2Context = await this.contextV2Service.getFullContext(query.businessId, v2ReaderCtx);
           this.systemPromptService.enrichSnapshotFromV2(contextSnapshot, v2Context);
-        } catch {
+        } catch (__nfErr) { logNonFatalError('key-cortex-query-pipeline.service', __nfErr);
           // Non-critical
         }
       }
@@ -1366,7 +1367,7 @@ export class KeyCortexQueryPipelineService {
       if (routeDecision.includeMemoryContext && this.memoryRetrieval) {
         try {
           streamMemoryFragments = await this.chatMemoryFragments(query);
-        } catch {
+        } catch (__nfErr) { logNonFatalError('key-cortex-query-pipeline.service', __nfErr);
           // Non-critical
         }
       }
@@ -1464,7 +1465,7 @@ export class KeyCortexQueryPipelineService {
             let params: Record<string, unknown> = {};
             try {
               params = JSON.parse(entry.arguments);
-            } catch {
+            } catch (__nfErr) { logNonFatalError('key-cortex-query-pipeline.service', __nfErr);
               params = { raw: entry.arguments };
             }
             yield {
@@ -1862,7 +1863,7 @@ export class KeyCortexQueryPipelineService {
           timestamp: new Date(),
           service: 'KeyCortexReasoningService',
         });
-      } catch {
+      } catch (__nfErr) { logNonFatalError('key-cortex-query-pipeline.service', __nfErr);
         // Non-critical
       }
     }
