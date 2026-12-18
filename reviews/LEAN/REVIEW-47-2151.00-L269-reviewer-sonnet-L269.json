@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L269",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2151.00-L269.json",
+  "sha256": "3b2898e6cfb6a249a81ac5009a929eff589ac23e53552c8ce7007cc49d3b53c6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3b2fb36cd147ca550cfeb5ab78dc7a104c8254ca96560ba92a8c597b3e0cf164"
+ },
+ "result": "PASS",
+ "checked": "47-2151.00 Pipelayers only. Both hashes matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier (lane_check on followups.json prints CODE_NOT_CLAUDE_LANE, expected for a non-dossier file). O*NET by script against the pinned CSVs: all 14 task ids, texts, types (14 Core, 0 Supplemental), IM importances, task_statements and task_ratings row numbers, the importance ranks, the 2 software rows (Hot Technology Y, In Demand N), occupation_data.csv:735 and relevance.csv:735 (tier C, 34.7) all match; tierCAll lists the code at CL-LANE-ALLOCATION-20261218-r2.json:239; not in state certified ids. All 91 distinct path:line cites resolve on 114b7eeaf0 and the load-bearing ones were read: bookings.controller 139-140/170-179/204-207 (bookings write), booking-form.tsx:245 (staff required), BookingStatus 6 values, Quote/QuoteItem schema and acceptedAt, quote.accepted/booking.completed emitters and the flow-bridge patterns (/^calendar\\./ at :91 does not match calendar_event.*), stock adjust reasons (6 codes, MANUAL needs a note), plans.ts:360 (Free 1 warehouse, FLOW 3), Staff preset team/page.tsx:113-126, approval types and levels (approval-request.service.ts:15-25, approve at operations write), approvals form fields, v1-modules (projects, procurement, key_inbox deferred), compliance tabs and equipment-register fields, industry-template replay (2 phrases reach trades via 'contractor', 3 fall back to consulting), Autonomy and Authority Grants labels, policy-engine limits. Term searches reproduced exactly on 3,316 files: pipelay 0, pipes 0, sewer 0, trench 0, excavat 0, culvert 0, storm water 0, manhole 0, machines 0, lasers 0, pipe|piping 53 lines/26 files, slopes? 3/1, tamp 19/11, drain 10/2, plumb 7/6. WORK-LEDGER search counts reproduced (638 rows; 0 for sewer/trench/excavat/water main/culvert/UTILITY-OPERATOR/PUBLIC-BODY; 3 and 3 for pipe and drain, none relevant). Ratings: 14 missing, 0 partial, 0 covered recounted by script, duty order equals task order; each row tested against the rating rule, LC-D63b and LC-D64 (11541 train or supervise is missing under LC-D64(1); 11537 coordination is with supervisors, not staff scheduling). 37 cited precedent rows re-read in current4 payloads (36 matched; the 37th, AGL001r2 row 9962, matched in payloads/): all statuses as stated. siblingCheck counts (79, 8, 4, 2) reproduce internally. 70 absolute-word sentences extracted by script and 20+ checked against code (no clinical datum or law named; roleAccess, approvals and ownedEvents booking./quote. honest; no document-generator or Asset Registry use; Time Off at operations write above the Staff preset's read; review email not tied to price; uploads list says not complete).",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Followups: 0 new rows, 1 amendment of FU-ATLAS-UTILITY-OPERATOR-SCOPE (water and sewer networks). The base draft exists in drive/LEAN-L200-followups.json (batch L200r2, rows), with amendments in L207r2, L216r2 and L241 files; none mentions water main, sewer or pipe (script, all lean-L* followups*.json and drive/LEAN-L*-followups.json); WORK-LEDGER has no matching row. Not a duplicate. Referenced drafts (L111 PERMIT-TO-WORK points 1-2 excavation permit and locate; L083 WORK-ORDER; L057, L082, L114 amendments; L001 SERVICE-CONSUMPTION; L033/L170/L186 PUBLIC-BODY-SCOPE; L031) all exist in the latest files named. Counts '0 new, 1 amendment' reproduce.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "The brief's item list names 51-3023.00, an 'all tasks Supplemental' check and an amendment of FU-ATLAS-PRODUCTION-ORDER (L046), which do not match this batch: the hash-matched payload is 47-2151.00 (14 Core, 0 Supplemental) and its one amendment is of FU-ATLAS-UTILITY-OPERATOR-SCOPE. I reviewed the payload that the pinned hashes name. The PRODUCTION-ORDER item was not applicable.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "11537 says 'no v1 upload is filed against a contact, a booking or a generated document'. I found no upload call tied to those records in apps/web (callers: expense receipt, payment evidence, social composer, avatar, business logo, KEY chat, capture sheet), so it holds, but it is an absolute worth keeping tied to the 'not a complete list' wording it already has.",
+   "fix": "none required"
+  }
+ ]
+}

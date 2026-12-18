@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L264",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1031.02-L264.json",
+  "sha256": "f43c9ed9289942c980e9899ec07e72f7af39016f3743cdee5440f4e57175d3f3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a59d8c505f6024310f5dcd8dafc20a2276a24d60555e00899ceec970f004f93d"
+ },
+ "scope": "Full review of the one dossier in batch L264, Range Managers 19-1031.02 (tier C, Claude lane LC-D65). The brief's own text describes 51-3023.00 (14 rows all missing, all Supplemental, an amendment of FU-ATLAS-PRODUCTION-ORDER); the hash-named payload is 19-1031.02 with 18 rows and two amendments of other drafts, so those brief checks were applied to the delivered payload instead.",
+ "checked": "Hashes of LEAN-19-1031.02-L264.json and followups.json match the brief; lean_check LEAN_OK on the payload and lane_check LANE_OK (lean_check on followups.json is not applicable to a follow-up file). O*NET by script against the pinned CSVs: 18 tasks at task_statements.csv:4429-4446 (17 Core, 1 Supplemental), every text, type, IM value and both row cites of the 18 coreDuties, descending order and every 'above N' rank, 162 ratings rows 38414-38575, 52 software rows 16004-16055 with all 18 Hot Technology rows and 0 In Demand, occupation_data.csv:220, relevance.csv:220 (34.8, tier C, team_scheduling) and the lane-allocation entry. Product on 114b7eeaf0 via git archive: all 74 distinct path:line cites resolve, and I read the cites behind every product claim (crm, quote, invoice, payment, product, gmail, booking, calendar, expense, inventory add and adjust, plans.ts Free 1 stock location and Flow 3, six adjustment reasons, 10,000-character note, staff required in the in-app booking form, DocumentInstance with no contact, document generator at operations write with Settings door, nav doors, Staff preset, nine approval types, policy-engine limits, Autonomy and Authority Grants labels, compliance workbench tabs and asset panel fields, v1-modules deferrals, event emitters and flow-bridge patterns including the calendar_event non-match, industry-template replay). The term search reproduces exactly (3,316 files; 0 for twelve patterns; 1 for reveget/reseed at vitest.unit.config.ts:44). Counts: 18 rows = 0 covered, 1 partial (7510), 17 missing, recounted by script; the sibling counts per row (3, 1, 2, 3) and all 13 named siblings with status reproduce; all 24 cited certified rows exist in current4 with the stated status and ledger files; 526 payloads, 8,783 rows, 303 ledgers, 30 changed files (none cited), WORK-LEDGER 106/361/171 reproduce. Rating rule: 17 missing rows are planning, study, research, field survey, advising, conferring, mediating, regulation or physical work with the product named as context only; the one partial (7510) is rated on the herd count as stock, purchases as expenses and sales as invoices, matching certified L070c3 row 21382 and L226c1 row 212, and rests on no unruled owner question. 50 sentences carrying no/only/none/nothing/never/neither/cannot were extracted by script and the product ones checked against code (no link to a contact, no attachment on the Gmail send DTO, no contact/staff/assignee/attendee on the calendar dialog, Staff preset none levels, connect none for every role, no body named in the T&T checklist, only the owner uses the generator, hidden-module treatments). roleAccess, approvals (all filed and decided levels) and ownedEvents (booking. and quote. both emitted and bridged) are honest. No T&T law, board, licence or standard is named; ttNote and licensing are UNVERIFIED and say so; no clinical datum. Follow-ups: 0 new rows and 2 amendments; bases FU-ATLAS-FARM-PRODUCTION-RECORD (lean-L070/followups-r2.json, latest of L070, points 3 and 6 present) and FU-ATLAS-NATURE-SURVEY (lean-L128/followups.json, only file of L128) exist, and the L122, L226, L167, L175, L045, L069, L033, L117, L166, L031 and L011 drafts it references exist; none holds grazing, pasture, forage, stocking rate, carrying capacity or photo point (grep over every followups*.json in lean-L* and drive/LEAN-L*-followups.json, and over WORK-LEDGER.json on the pin: 0), and the paddock, vegetation, transect counts in checkedAgainst reproduce.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "No wrong O*NET fact, false product claim, missing required field, or invented legal claim found. Document generator is attributed to the owner only, with operations write and Settings read; ownedEvents prefixes booking. and quote. both have v1 emitters.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7510 (manage private livestock operations) is rated partial although managing is direction; it is defensible only because the rating is stated as partial on the records (herd count, purchases, sales) and follows certified L070c3 row 21382 and L226c1 row 212. A stricter reading of LC-D64 might rate it missing.",
+   "fix": "Optional: keep as is; the recorder may confirm against precedent."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote lists Content Delivery at content write, and content is a deferred (hidden) module in V1_HIDDEN_MODULES; the note only lists approval-type filing levels and does not count it as coverage.",
+   "fix": "Optional: add 'content is deferred by the v1 gate'."
+  },
+  {
+   "severity": "minor",
+   "text": "The dossier's brief-text mismatch (51-3023.00 in the brief versus 19-1031.02 delivered) is not an author defect; flagged to the coordinator.",
+   "fix": "none"
+  }
+ ]
+}

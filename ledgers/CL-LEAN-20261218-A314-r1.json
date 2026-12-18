@@ -1,0 +1,165 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A314-r1",
+ "ledgerSequence": "A314",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L264-L269",
+ "timestampUtc": "2026-12-18T02:31:38Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L264",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "19-1031.02"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "19-1031.02",
+   "title": "Range Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L264",
+   "authorBatch": "L264",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-19-1031.02-L264.json",
+    "sha256": "f43c9ed9289942c980e9899ec07e72f7af39016f3743cdee5440f4e57175d3f3",
+    "bytes": 106460,
+    "driveFileId": "1JgPKP1yctdVOIxkBf1wr_F9CBxxHjEp4",
+    "receiptFile": "LEAN-19-1031.02-L264-receipt.json",
+    "receiptSha256": "929c3d160b73de0b0a88821b8352d66c718d329bf2f59b5e866642f24ce7385c",
+    "receiptDriveFileId": "1FwrVXjV-G-r3f99uh0O0AzH5SwLAXZ5G"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L264",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-19-1031.02-L264-reviewer-sonnet-L264.json",
+    "sha256": "726fdff76d0d383bcaca600d4e33c1384c555139cf98656621c364d48ddbb65b",
+    "branchPath": "reviews/LEAN/REVIEW-19-1031.02-L264-reviewer-sonnet-L264.json",
+    "driveFileId": "1fp4yc0tnAmk68YQJ2VnEj9UQ1jr-4dVW",
+    "receiptSha256": "7c5dadeb5247fa97a1c81bd04137a6a388a0e008171a2889991628d768164b7b",
+    "receiptDriveFileId": "1Ut7qklcGATonMVAZdri_TmAiN2Q8l2HY",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.8, research/RP-DOSSIER-PURPOSE/relevance.csv:220 (row of 19-1031.02: score 34.8, tier C, firm prior 5, customer 21.8, product 8, module family team_scheduling, from the Time accounting software row); LC-D65 tier C (scope/CL-LANE-ALLOCATION-20261218-r2.json:234, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 18 (task_statements.csv:4429-4446), counted from the CSV by script: 17 Core and 1 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 18 rows: 0 covered, 1 partial, 17 missing. Reviewed in full by reviewer-sonnet-L264 and passed with three minor findings and no blocking finding (18 tasks, IM values and ranks, 162 rating rows, 52 software rows, 74 cites, the term search over 3,316 files, the sibling counts and 24 cited certified rows reproduced on 114b7eeaf0). Rated for a range manager working for a small private Trinidad and Tobago ranch, estate or land-management consultancy, by author judgement (scopeStatement; UNVERIFIED); ttNote and licensing UNVERIFIED; no law, board, licence or standard named; no clinical datum. The payload declares authorSession author-L264 and batch 'L264', matching the brief. Not a supersession: 19-1031.02 was never lean-certified before.",
+    "counts": {
+     "rows": 18,
+     "covered": 0,
+     "partial": 1,
+     "missing": 17,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "7510"
+      ],
+      "missing": [
+       "7504",
+       "7506",
+       "7498",
+       "7500",
+       "7499",
+       "7501",
+       "7502",
+       "21170",
+       "7497",
+       "7507",
+       "7503",
+       "21169",
+       "7505",
+       "7508",
+       "7511",
+       "7509",
+       "24019"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L264, the batch's one occupation; product fragments (contacts, quotes, invoices and payments, bookings, contact notes, calendar events, the Gmail composer, the document generator, expenses, products and stock, stock adjustments, the plan limits and the approval levels) were taken in the words of the L263 and earlier builders, written on the pin d37089a71f, each cite resolved again on this batch's own archive of the pin 114b7eeaf0, where none of the cited files changed; the rows follow the certified L226c1 (foresters, 19-1032.00), L167c2 (zoologists and wildlife biologists, 19-1023.00) and L070c3 (farmers, ranchers and other agricultural managers, 11-9013.00) dossiers, read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendments are this batch's | notes.precedentsUsed: Certified dossiers in the O*NET minor group 19-1, found by script over the current certified payloads: L226c1 (foresters, 19-1032.00), L167c2 (zoologists and wildlife biologists, 19-1023.00) and L128c2 (park naturalists, 19-1031.03); 19-1031.01 (soil and water conservationists) has no certified payload. Closely related: L070c3 (farmers, ranchers and other agricultural managers, 11-9013.00), L122c2 (first-line supervisors of farming, fishing and forestry workers, 45-1011.00), L183c2 (11-9199.11), L069c3 (37-1012.00) and L190c2 (37-3012.00). Their rows were read before rating; the reverse error (a row rated missing that a reachable page does in part) was checked against each: L070c3 rates its herd, records and operations rows partial, which row 7510 follows for the herd count, purchases and sales; its planning, monitoring and directing rows rated partial before the LC-D55c and LC-D64 rules are not followed where this occupation's task is planning, study or direction, as the L226c1 rows named on each row rate them; L128c2 rates partial only rows that keep a schedule, files or a written brochure, none of which this occupation's tasks name. | same-status or differing precedents named on the rows (row<-precedent, read by script from productGaps): 7504<-L226c1 row 196; 7506<-L226c1 row 203; 7498<-L226c1 row 205; 7500<-L226c1 row 198; 7499<-L139c1 row 5655; 7501<-L226c1 row 217; 7502<-L226c1 row 216; 21170<-L172c2 row 12895; 7497<-L167c2 row 1493; 7507<-L183c2 row 15851; 7510<-L070c3 row 21382; 7510<-L226c1 row 212; 7503<-L226c1 row 214; 21169<-L170c3 row 23018; 7505<-L226c1 row 219; 7508<-L226c1 row 217; 7511<-L226c1 row 218; 7509<-L191r2 row 3279; 24019<-L190c2 row 11228",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18; the payload's sources.product checks the files changed since d37089a71f against its cites)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, no fix required: row 7510 (manage private livestock operations) is rated partial on the records (herd count as stock, purchases as expenses, sales as invoices), following certified L070c3 row 21382 and L226c1 row 212; a stricter reading of LC-D64 might rate it missing. Recorder confirms the stated precedents exist as named.",
+     "Minor in the r1 PASS review, optional fix: approvalsNote lists Content Delivery at content write while content is deferred by the v1 gate (V1_HIDDEN_MODULES); the note does not count it as coverage.",
+     "Minor in the r1 PASS review, no fix: the reviewer brief's text described 51-3023.00; the hash-named payload 19-1031.02 was reviewed (not an author defect)."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L264",
+    "file": "LEAN-L264-followups.json",
+    "sourceFile": "followups.json (batch folder L264, r1; the only follow-up file of the batch)",
+    "sha256": "a59d8c505f6024310f5dcd8dafc20a2276a24d60555e00899ceec970f004f93d",
+    "driveFileId": "1udP51_saO7-O74WsEG66zvq7U0VoLXQ2",
+    "receiptSha256": "7db698cb4c53cf7fe36bf80fcc7cf738a8c3e911d6463cd362e50a56734197b8",
+    "receiptDriveFileId": "1AAljbeH-FweRXioVKcG81SdL0C2rsyLV",
+    "review": {
+     "files": [
+      "REVIEW-19-1031.02-L264-reviewer-sonnet-L264.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256, finds the bases FU-ATLAS-FARM-PRODUCTION-RECORD (lean-L070/followups-r2.json, latest) and FU-ATLAS-NATURE-SURVEY (lean-L128/followups.json) and the referenced drafts, and finds no grazing, pasture, forage, stocking-rate, carrying-capacity or photo-point entry in any follow-up file or WORK-LEDGER (0 hits); no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L264",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "a59d8c505f6024310f5dcd8dafc20a2276a24d60555e00899ceec970f004f93d"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: No new row: every gap of the dossier is planning, study, field, advisory or physical work with no record of its own (rating rule), or is held by an existing draft named on its row; the remainders, the paddock and grazing record with range improvements and the vegetation measures, are the two amendments below.",
+     "TWO amendments (draft only): FU-ATLAS-FARM-PRODUCTION-RECORD (L070 base, with L122 and L226 amendments): pasture or paddock as a place, the grazing record (herd in and out by date and class, grazing and rest days, stocking rate), range improvements as records, carrying capacity per paddock and season; FU-ATLAS-NATURE-SURVEY (L128 base, with L167 and L175 amendments): typed vegetation measures per plot or transect point, forage production from clipped plots, use by grazing, photo points, trend per plot. Public grazing permits stay with L033 FU-ATLAS-PUBLIC-BODY-SCOPE (referenced, not repeated).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L264: NO new row and 2 amendment(s) (FU-ATLAS-FARM-PRODUCTION-RECORD, FU-ATLAS-NATURE-SURVEY). followups.json (r1) is the only follow-up file and the file of record; Two amendments, for LEAN-19-1031.02-L264: pastures and paddocks, the grazing record, range improvements and carrying capacity as an amendment of L070 FU-ATLAS-FARM-PRODUCTION-RECORD; vegetation cover, forage weight, use by grazing and photo points as an amendment of L128 FU-ATLAS-NATURE-SURVEY."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L264 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261217-A291-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18; the payload's sources.product checks the files changed since d37089a71f against its cites); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L264, batch 'L264', matching the brief. Reviewer reviewer-sonnet-L264 (claude-sonnet-5-5); recorder recorder-L264-L269 (this session). No session is two of these.",
+  "Counts (from the file, by script): 19-1031.02: 18 rows: 0 covered, 1 partial, 17 missing.",
+  "Follow-ups: NO new draft row; amendments: FU-ATLAS-FARM-PRODUCTION-RECORD (L070 base); FU-ATLAS-NATURE-SURVEY (L128 base). Two amendments, for LEAN-19-1031.02-L264: pastures and paddocks, the grazing record, range improvements and carrying capacity as an amendment of L070 FU-ATLAS-FARM-PRODUCTION-RECORD; vegetation cover, forage weight, use by grazing and photo points as an amendment of L128 FU-ATLAS-NATURE-SURVEY. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review, no fix required: row 7510 (manage private livestock operations) is rated partial on the records (herd count as stock, purchases as expenses, sales as invoices), following certified L070c3 row 21382 and L226c1 row 212; a stricter reading of LC-D64 might rate it missing. Recorder confirms the stated precedents exist as named. | Minor in the r1 PASS review, optional fix: approvalsNote lists Content Delivery at content write while content is deferred by the v1 gate (V1_HIDDEN_MODULES); the note does not count it as coverage. | Minor in the r1 PASS review, no fix: the reviewer brief's text described 51-3023.00; the hash-named payload 19-1031.02 was reviewed (not an author defect).",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 the review names. All three were uploaded to Drive Claude/ (followups.json as LEAN-L264-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L264/receipts/DRIVE-IDS.json.",
+  "Lean total: 526 before, 527 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 526,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 527
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

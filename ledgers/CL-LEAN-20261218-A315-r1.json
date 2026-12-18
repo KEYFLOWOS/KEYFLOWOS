@@ -1,0 +1,154 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A315-r1",
+ "ledgerSequence": "A315",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L264-L269",
+ "timestampUtc": "2026-12-18T02:31:38Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L266",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "47-5051.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "47-5051.00",
+   "title": "Rock Splitters, Quarry",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L266",
+   "authorBatch": "L266",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-47-5051.00-L266.json",
+    "sha256": "90ec34c8ae9bb29d7a07a99c11545ec3be46c60116e981ac69b2406de5f58f83",
+    "bytes": 65892,
+    "driveFileId": "1tr96GbVM6tCiTM8HPCBm2_kti3g21_p3",
+    "receiptFile": "LEAN-47-5051.00-L266-receipt.json",
+    "receiptSha256": "89b8fc635d8c11ac2bff680762408acbceee38c49d26ea58faffd5e4e55a129b",
+    "receiptDriveFileId": "1LvjG1XA7ZjVHW6X6oHhulJ5mut3pCIAD"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L266",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-47-5051.00-L266-reviewer-sonnet-L266.json",
+    "sha256": "452ff3acf225720127a8ade14fd95e644cf7dc24d9094c206df4818f48dd08a9",
+    "branchPath": "reviews/LEAN/REVIEW-47-5051.00-L266-reviewer-sonnet-L266.json",
+    "driveFileId": "1TvmLm9f8Kcowmhd3kpsmUw-xj-TdPPVi",
+    "receiptSha256": "a8071942f839a34901287f5c38f26a47215ebe02ae734ebbc5566699eecf110e",
+    "receiptDriveFileId": "1pA1627jYYy74-S8AmL-vCq4Rwwlw_bwU",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 34.8, research/RP-DOSSIER-PURPOSE/relevance.csv:772 (row of 47-5051.00: score 34.8, tier C, firm prior 20, customer 6.8, product 8, module family team_scheduling, from the Time accounting software row); LC-D65 tierCAll (scope/CL-LANE-ALLOCATION-20261218-r2.json:236, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 9 (task_statements.csv:14734-14742), counted from the CSV by script: 4 Core and 5 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 9 rows: 0 covered, 0 partial, 9 missing. Reviewed in full by reviewer-sonnet-L266 and passed with two minor findings and no blocking finding (9 tasks, IM values and ranks, 12 software rows, about 45 cited ranges, the term search over 3,316 files, the sibling check over 8,783 certified rows and the cited precedent statuses reproduced on 114b7eeaf0). All 9 rows are physical acts or judgements, missing under the rating rule, LC-D63b and LC-D64. Rated for a rock splitter employed by a small private Trinidad and Tobago quarry or stone yard, by author judgement (scopeStatement; UNVERIFIED); ttNote and licensing UNVERIFIED; no law, licence or body named; no clinical datum; ownedEvents empty. The payload declares authorSession author-L266 and batch 'L266', matching the brief. Not a supersession: 47-5051.00 was never lean-certified before.",
+    "counts": {
+     "rows": 9,
+     "covered": 0,
+     "partial": 0,
+     "missing": 9,
+     "dutyIds": {
+      "covered": [],
+      "partial": [],
+      "missing": [
+       "14966",
+       "14967",
+       "14968",
+       "14969",
+       "14970",
+       "14971",
+       "14972",
+       "14973",
+       "14974"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L266, the batch's one occupation; the row texts, product fragments and checks were written for this batch on the pin 114b7eeaf0, with the shape of the certified L263 dossier (51-3023.00) and its generator scripts (copied into /home/user/work/scratch/L266gen); the rows follow the certified 47-5 dossiers and the stonemasons dossier L203c2 (47-2022.00), read by script from /home/user/work/current4 (each payload matched by its sha256 to the ledger that certifies it); the ratings, the term searches and the sibling patterns and reasons are this batch's | same-status or differing precedents named on the rows (row<-precedent, read by script from productGaps): 14966<-L158c2 row 9904; 14967<-L203c2 row 8767; 14968<-L203c2 row 8770; 14969<-L262c1 row 11500; 14970<-L203c2 row 8767; 14971<-L158c2 row 9907; 14972<-L203c2 row 8776; 14973<-L250 row 11442; 14974<-L203c2 row 8777",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18; the payload's sources.product checks the files changed since d37089a71f against its cites)",
+    "minorFindings": [
+     "Minor in the r1 PASS review, no fix needed: the reviewer brief's text described 51-3023.00 (L263); the hash-named L266 payload 47-5051.00 was reviewed.",
+     "Minor in the r1 PASS review, optional fix: the shot-record row's explosives issued and returned could also cite FU-ATLAS-CONTROLLED-MATERIAL-REGISTER; the cited STOCK-COUNT-SHRINK L158 amendment already holds the gap."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L266",
+    "file": "LEAN-L266-followups.json",
+    "sourceFile": "followups.json (batch folder L266, r1; the only follow-up file of the batch)",
+    "sha256": "72ac07b00292bdc81b3b8c3561a96cb26af656b2d8e9e1c4eaead688caa3e7ff",
+    "driveFileId": "1jAt6-q7-r1bYmq6lmLFUnhxlXFC9hYLp",
+    "receiptSha256": "c26ecb081315f49cfaca5b42d66d01fab703ca55270e7edd1715e5acb6a3fb4d",
+    "receiptDriveFileId": "1I5LWx_JZEWfY-cgNmbOQWPTc1CpJfqdZ",
+    "review": {
+     "files": [
+      "REVIEW-47-5051.00-L266-reviewer-sonnet-L266.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256, finds the base FU-ATLAS-PRODUCTION-ORDER (lean-L046/followups-r2.json) and the L207, L209 and L263 amendments, reproduces the 14 PRODUCTION-ORDER objects in 14 files (none names slab, stone, quarry, block, area, serial or offcut) and the WORK-LEDGER zero counts; no separate follow-up review file",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L266",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "72ac07b00292bdc81b3b8c3561a96cb26af656b2d8e9e1c4eaead688caa3e7ff"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: No new row: every gap of the dossier is a physical act or a judgement with no record of its own (rating rule), or is held by an existing draft named on its row; the one remainder, the block quarried and the slabs cut from it by size, is the amendment below.",
+     "ONE amendment (draft only) of L046 FU-ATLAS-PRODUCTION-ORDER (with L207, L209 and L263 amendments), additive to the L209 breakdown: (1) the quarried block as input (block number, face or bench, date, dimensions and volume, grain direction, flaws, member; no supplier); (2) slabs measured by size with their own number linked to the block (planned H1-E2-SERIAL-SCHEMA may carry the number); (3) a slab sold by area from the slab record; (4) saleable offcuts as outputs and the rest as waste, with yield per block. Fractional stock stays with L004 FU-ATLAS-RECIPE-STOCK and V1-DECIMALS-SERVER (referenced, not repeated).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L266: NO new row and 1 amendment(s) (FU-ATLAS-PRODUCTION-ORDER). followups.json (r1) is the only follow-up file and the file of record; One amendment, for LEAN-47-5051.00-L266: the block quarried from the business's own face as the input of the L209 breakdown of FU-ATLAS-PRODUCTION-ORDER, with slabs measured by size and numbered, sold by area, and offcuts kept."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L266 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261217-A291-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18; the payload's sources.product checks the files changed since d37089a71f against its cites); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L266, batch 'L266', matching the brief. Reviewer reviewer-sonnet-L266 (claude-sonnet-5-5); recorder recorder-L264-L269 (this session). No session is two of these.",
+  "Counts (from the file, by script): 47-5051.00: 9 rows: 0 covered, 0 partial, 9 missing.",
+  "Follow-ups: NO new draft row; amendments: FU-ATLAS-PRODUCTION-ORDER (L046 base). One amendment, for LEAN-47-5051.00-L266: the block quarried from the business's own face as the input of the L209 breakdown of FU-ATLAS-PRODUCTION-ORDER, with slabs measured by size and numbered, sold by area, and offcuts kept. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review file; nothing edited): Minor in the r1 PASS review, no fix needed: the reviewer brief's text described 51-3023.00 (L263); the hash-named L266 payload 47-5051.00 was reviewed. | Minor in the r1 PASS review, optional fix: the shot-record row's explosives issued and returned could also cite FU-ATLAS-CONTROLLED-MATERIAL-REGISTER; the cited STOCK-COUNT-SHRINK L158 amendment already holds the gap.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 the review names. All three were uploaded to Drive Claude/ (followups.json as LEAN-L266-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L266/receipts/DRIVE-IDS.json.",
+  "Lean total: 527 before, 528 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 527,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 528
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

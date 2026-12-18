@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L266",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5051.00-L266.json",
+  "sha256": "90ec34c8ae9bb29d7a07a99c11545ec3be46c60116e981ac69b2406de5f58f83"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "72ac07b00292bdc81b3b8c3561a96cb26af656b2d8e9e1c4eaead688caa3e7ff"
+ },
+ "result": "PASS",
+ "checked": "Rock Splitters, Quarry (47-5051.00, tier C): both hashes matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET 31.0 re-read from the CSVs: all 9 task rows (task_statements 14734-14742: 4 Core, 5 Supplemental), every IM value and rating-row number, the nine 'above N' ranks by script, description (occupation_data:772), six reported titles, 12 software rows (8 Hot Technology), relevance.csv:772 (34.8, tier C). Pin 114b7eeaf0 = origin/main; ~45 cited path:line ranges read with git archive (inventory add/adjust/transfer, product, stock, expense, quote, invoice, plans.ts Free warehouses 1, nav-config, v1-modules gates, team presets, approval types and filing levels, policy-engine tiers, autonomy and authority-grant fields, compliance workbench, ProductVariant routes). Term search re-run over 3,316 files: quarr, rock, granite etc, slab, jackhammer, sledgehammer, chisel, grain line, chalk line, dimension stone, sling, explosive 0; stones? 3 lines in 1 file; wedges? 35/20; drill 25/7, all reproduce. Productgaps 9 rows, 0 covered, 0 partial, 9 missing (script); all 9 are physical acts or judgements, none is a record duty, so missing is right under the rating rule, LC-D63b and LC-D64 (task 14973 'direct' is signalling a lift). Sibling check re-run by script over 8,783 certified rows (8,742 current4 plus 2 AG payloads): all nine match counts and the 3 differing partials; cited precedent statuses (L158c2, L203c2, L262c1, L221c1, L149c2, L250) all current and as stated. No clinical datum, no law/licence/body named (ttNote and licensing UNVERIFIED, regulatedIndustry checklist cite true). ownedEvents empty and honest. roleAccess, approvals and licensing plausible; no document generator use. About 25 absolute-word sentences (no/only/none/cannot/never) checked against the code, none false. Follow-ups: 0 new rows; 1 amendment of FU-ATLAS-PRODUCTION-ORDER: base (lean-L046/followups-r2.json) and the L207, L209 and L263 amendments exist; the 14 objects in 14 files reproduce, none names slab/stone/quarry/block/area/serial/offcut; WORK-LEDGER.json (106/361/171) has 0 hits for all searched terms; quarr hits 4 FU objects, none a stone record; referenced drafts (L003, L004, L025, L033, L059, L094, L097, L131, L158) exist and H1-E2-SERIAL-SCHEMA (plan:1525, todo) and V1-DECIMALS-SERVER (ledger:1510) are true.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The brief's task text describes a different batch (51-3023.00, 14 rows, all Supplemental, a kill step before the L209 breakdown); that is L263. This batch is 47-5051.00 with 9 rows (4 Core, 5 Supplemental) and the amendment adds the quarried block before the L209 breakdown. The brief's payload hash list names the L266 files, so I reviewed those.",
+   "fix": "None needed in the dossier."
+  },
+  {
+   "severity": "minor",
+   "text": "The Shot record row's explosives issued and returned could also cite the FU-ATLAS-CONTROLLED-MATERIAL-REGISTER draft, which mentions explosives; the existing STOCK-COUNT-SHRINK L158 amendment cited already holds the gap, so nothing is unheld.",
+   "fix": "Optional: name the controlled-material register beside it."
+  }
+ ]
+}
