@@ -1,10 +1,8 @@
 import { apiGet, apiPost } from "@/lib/api";
-import type { GenomeRecommendationData, GenomeSignal } from "./core-types";
+import type { GenomeRecommendationData, GenomeSignal, GenomeFinanceRiskLevel, GenomeFinanceWarning, GenomeFinanceRecommendation, GenomeFinanceSnapshotData } from "./core-types";
 
 // Phase 13 — Finance Genome
 // ---------------------------------------------------------------------------
-
-export type GenomeFinanceRiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
 
 export type GenomeFinancialMetricType =
   | 'REVENUE'
@@ -43,53 +41,6 @@ export interface GenomeFinancialMetricData {
   occurredAt?: string | null;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface GenomeFinanceWarning {
-  code: string;
-  message: string;
-  severity: GenomeFinanceRiskLevel;
-}
-
-export interface GenomeFinanceRecommendation {
-  title: string;
-  reason: string;
-  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  suggestedAction?: string;
-}
-
-export interface GenomeFinanceSnapshotData {
-  id: string;
-  businessId: string;
-  period?: string | null;
-  currency: string;
-
-  revenue?: number | null;
-  grossProfit?: number | null;
-  netProfit?: number | null;
-  monthlyExpenses?: number | null;
-  cashOnHand?: number | null;
-  accountsReceivable?: number | null;
-  accountsPayable?: number | null;
-  taxReserve?: number | null;
-
-  grossMarginPercent?: number | null;
-  netMarginPercent?: number | null;
-  runwayMonths?: number | null;
-  averageTicket?: number | null;
-
-  healthScore: number;
-  cashFlowRisk: GenomeFinanceRiskLevel;
-  marginRisk: GenomeFinanceRiskLevel;
-  pricingRisk: GenomeFinanceRiskLevel;
-  taxRisk: GenomeFinanceRiskLevel;
-  overallRisk: GenomeFinanceRiskLevel;
-
-  missingInputs: string[];
-  warnings: GenomeFinanceWarning[];
-  recommendations: GenomeFinanceRecommendation[];
-
-  computedAt: string;
 }
 
 export interface UpsertGenomeFinancialMetricInput {
@@ -188,6 +139,5 @@ export async function generateGenomeFinanceRecommendations(businessId: string) {
     body: {},
   });
 }
-
 
 // ---------------------------------------------------------------------------

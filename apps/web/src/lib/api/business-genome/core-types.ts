@@ -344,3 +344,201 @@ export interface ConstitutionStaleness {
   currentGenomeStage?: string | null;
   constitutionGenomeStage?: string | null;
 }
+
+// --- Domain Snapshot & Risk Response Types (consolidated for GWC-01/02) ---
+
+export type GenomeFinanceRiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
+
+export interface GenomeFinanceWarning {
+  code: string;
+  message: string;
+  severity: GenomeFinanceRiskLevel;
+}
+
+export interface GenomeFinanceRecommendation {
+  title: string;
+  reason: string;
+  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  suggestedAction?: string;
+}
+
+export interface GenomeFinanceSnapshotData {
+  id: string;
+  businessId: string;
+  period?: string | null;
+  currency: string;
+
+  revenue?: number | null;
+  grossProfit?: number | null;
+  netProfit?: number | null;
+  monthlyExpenses?: number | null;
+  cashOnHand?: number | null;
+  accountsReceivable?: number | null;
+  accountsPayable?: number | null;
+  taxReserve?: number | null;
+
+  grossMarginPercent?: number | null;
+  netMarginPercent?: number | null;
+  runwayMonths?: number | null;
+  averageTicket?: number | null;
+
+  healthScore: number;
+  cashFlowRisk: GenomeFinanceRiskLevel;
+  marginRisk: GenomeFinanceRiskLevel;
+  pricingRisk: GenomeFinanceRiskLevel;
+  taxRisk: GenomeFinanceRiskLevel;
+  overallRisk: GenomeFinanceRiskLevel;
+
+  missingInputs: string[];
+  warnings: GenomeFinanceWarning[];
+  recommendations: GenomeFinanceRecommendation[];
+
+  computedAt: string;
+}
+
+
+export type GenomeCustomerSalesRiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
+
+export interface GenomeCustomerSalesWarning {
+  code: string;
+  message: string;
+  severity: GenomeCustomerSalesRiskLevel;
+}
+
+export interface GenomeCustomerSalesRecommendation {
+  title: string;
+  reason: string;
+  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  suggestedAction?: string;
+}
+
+export interface GenomeCustomerSalesSnapshotData {
+  id: string;
+  businessId: string;
+  period?: string | null;
+  currency: string;
+
+  totalCustomers?: number | null;
+  activeCustomers?: number | null;
+  newCustomers?: number | null;
+  churnedCustomers?: number | null;
+  retentionRate?: number | null;
+  conversionRate?: number | null;
+  averageRevenuePerCustomer?: number | null;
+  lifetimeValue?: number | null;
+  customerAcquisitionCost?: number | null;
+  ltvCacRatio?: number | null;
+
+  revenueQualityScore: number;
+  revenueConcentrationRisk: GenomeCustomerSalesRiskLevel;
+  cacRisk: GenomeCustomerSalesRiskLevel;
+  ltvRisk: GenomeCustomerSalesRiskLevel;
+  churnRisk: GenomeCustomerSalesRiskLevel;
+  conversionRisk: GenomeCustomerSalesRiskLevel;
+  overallRisk: GenomeCustomerSalesRiskLevel;
+
+  missingInputs: string[];
+  warnings: GenomeCustomerSalesWarning[];
+  recommendations: GenomeCustomerSalesRecommendation[];
+
+  computedAt: string;
+}
+
+
+export type GenomeOperationsRiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
+
+export interface GenomeOperationsWarning {
+  code: string;
+  message: string;
+  severity: GenomeOperationsRiskLevel;
+}
+
+export interface GenomeOperationsRecommendation {
+  title: string;
+  reason: string;
+  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  suggestedAction?: string;
+}
+
+export interface GenomeOperationsSnapshotData {
+  id: string;
+  businessId: string;
+  period?: string | null;
+
+  processCount: number;
+  documentedCount: number;
+  sopCoverageRate?: number | null;
+
+  averageProcessMaturity?: number | null;
+  averageUtilizationRate?: number | null;
+  averageLeadTimeDays?: number | null;
+
+  bottleneckCount: number;
+  highRiskProcessCount: number;
+  overloadedCapabilityCount: number;
+
+  deliveryReadinessScore: number;
+  qualityRisk: GenomeOperationsRiskLevel;
+  capacityRisk: GenomeOperationsRiskLevel;
+  sopRisk: GenomeOperationsRiskLevel;
+  overallRisk: GenomeOperationsRiskLevel;
+
+  missingInputs: string[];
+  warnings: GenomeOperationsWarning[];
+  recommendations: GenomeOperationsRecommendation[];
+
+  computedAt: string;
+}
+
+
+export type GenomeMarketingGrowthRiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
+
+export interface GenomeMarketingGrowthWarning {
+  type: string;
+  message: string;
+  severity: GenomeMarketingGrowthRiskLevel;
+  channelKey?: string | null;
+}
+
+export interface GenomeMarketingGrowthRecommendation {
+  type: string;
+  title: string;
+  insight: string;
+  diagnosis: string;
+  recommendation: string;
+  expectedGain?: string | null;
+  riskLevel: GenomeMarketingGrowthRiskLevel;
+  effortLevel: 'LOW' | 'MEDIUM' | 'HIGH';
+  channelKey?: string | null;
+}
+
+export interface GenomeMarketingGrowthChannelMixItem {
+  channelKey: string;
+  label: string;
+  channelType: 'owned' | 'earned' | 'paid';
+  /** null: withheld from a member without revenue read (D-234). */
+  sharePercent: number | null;
+  status: 'ACTIVE' | 'TESTING' | 'PAUSED' | 'DEPRECATED';
+}
+
+export interface GenomeMarketingGrowthSnapshot {
+  id: string;
+  businessId: string;
+  period?: string | null;
+  channelMix: GenomeMarketingGrowthChannelMixItem[];
+  leadVolumeEstimate?: number | null;
+  blendedCac?: number | null;
+  contentConsistencyScore: number;
+  /** null: withheld from a member without revenue read (D-234), with the CAC, lead volume, conversion and shares. */
+  channelDiversificationScore: number | null;
+  funnelConversionEstimate?: number | null;
+  overallRisk: GenomeMarketingGrowthRiskLevel | null;
+  missingInputs: string[];
+  warnings: GenomeMarketingGrowthWarning[];
+  recommendations: GenomeMarketingGrowthRecommendation[];
+  signalsGeneratedAt?: string | null;
+  recommendationsGeneratedAt?: string | null;
+  computedAt: string;
+  withheldForRevenue?: string[];
+}
+

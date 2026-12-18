@@ -1,7 +1,5 @@
 import { apiDelete, apiGet, apiPost } from "@/lib/api";
-import type { GenomeRecommendationData, GenomeSignal } from "./core-types";
-
-export type GenomeOperationsRiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
+import type { GenomeRecommendationData, GenomeSignal, GenomeOperationsRiskLevel, GenomeOperationsWarning, GenomeOperationsRecommendation, GenomeOperationsSnapshotData } from "./core-types";
 
 export type GenomeOperationalProcessType =
   | 'DELIVERY'
@@ -73,49 +71,6 @@ export interface GenomeDeliveryCapabilityData {
   sourceEntityId?: string | null;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface GenomeOperationsWarning {
-  code: string;
-  message: string;
-  severity: GenomeOperationsRiskLevel;
-}
-
-export interface GenomeOperationsRecommendation {
-  title: string;
-  reason: string;
-  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  suggestedAction?: string;
-}
-
-export interface GenomeOperationsSnapshotData {
-  id: string;
-  businessId: string;
-  period?: string | null;
-
-  processCount: number;
-  documentedCount: number;
-  sopCoverageRate?: number | null;
-
-  averageProcessMaturity?: number | null;
-  averageUtilizationRate?: number | null;
-  averageLeadTimeDays?: number | null;
-
-  bottleneckCount: number;
-  highRiskProcessCount: number;
-  overloadedCapabilityCount: number;
-
-  deliveryReadinessScore: number;
-  qualityRisk: GenomeOperationsRiskLevel;
-  capacityRisk: GenomeOperationsRiskLevel;
-  sopRisk: GenomeOperationsRiskLevel;
-  overallRisk: GenomeOperationsRiskLevel;
-
-  missingInputs: string[];
-  warnings: GenomeOperationsWarning[];
-  recommendations: GenomeOperationsRecommendation[];
-
-  computedAt: string;
 }
 
 export interface UpsertGenomeOperationalProcessInput {

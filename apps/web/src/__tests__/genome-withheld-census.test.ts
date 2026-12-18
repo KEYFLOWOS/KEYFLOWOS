@@ -97,10 +97,6 @@ const FIELD_RE = new RegExp(`\\b(${WITHHELD_FIELDS.join("|")})\\b`);
 /** Reviewed: files that name a withheld field without rendering it from a reader-projected response. */
 const ALLOWLIST: Record<string, string> = {
   "lib/api/business-genome/core-types.ts": "response type declarations (GWC-01 checks them)",
-  "lib/api/business-genome/customer-sales.ts": "response type declarations (customer-sales genome snapshot)",
-  "lib/api/business-genome/finance.ts": "response type declarations (finance genome snapshot)",
-  "lib/api/business-genome/marketing-growth.ts": "response type declarations (GWC-01 checks them)",
-  "lib/api/business-genome/operations.ts": "response type declarations (operations genome snapshot)",
   "lib/api/intelligence.ts": "response type declarations (GWC-01 checks them)",
   "lib/api/business-command-center.ts": "response type declarations (GWC-01 checks them)",
   "lib/api/onboarding-concierge.ts":
@@ -128,8 +124,8 @@ describe("V1-GENOME-SURFACES-REVENUE: the withheld-genome census", () => {
       ["lib/api/business-genome/core-types.ts", "GenomeIntegrityResult", ["genomeIntegrity", "executiveReadinessScore", "genomeStage"]],
       ["lib/api/business-genome/core-types.ts", "GenomeIntegritySummary", ["genomeIntegrity", "executiveReadinessScore", "genomeStage"]],
       ["lib/api/business-genome/core-types.ts", "ConstitutionStaleness", ["currentGenomeIntegrity", "currentExecutiveReadiness", "currentGenomeStage"]],
-      ["lib/api/business-genome/marketing-growth.ts", "GenomeMarketingGrowthSnapshot", ["channelDiversificationScore", "overallRisk", "blendedCac", "leadVolumeEstimate", "funnelConversionEstimate"]],
-      ["lib/api/business-genome/marketing-growth.ts", "GenomeMarketingGrowthChannelMixItem", ["sharePercent"]],
+      ["lib/api/business-genome/core-types.ts", "GenomeMarketingGrowthSnapshot", ["channelDiversificationScore", "overallRisk", "blendedCac", "leadVolumeEstimate", "funnelConversionEstimate"]],
+      ["lib/api/business-genome/core-types.ts", "GenomeMarketingGrowthChannelMixItem", ["sharePercent"]],
       ["lib/api/intelligence.ts", "BusinessExecutiveBrief", ["genomeIntegrity", "executiveReadinessScore", "genomeStage"]],
       ["lib/api/business-command-center.ts", "CommandCenterHealth", ["genomeIntegrity", "executiveReadinessScore", "genomeStage", "keyGenomeOverall", "keyGenomeReadiness", "keyGenomeConfidence"]],
       ["lib/api/business-command-center.ts", "CommandCenterGenome", ["integrity", "readiness", "stage"]],

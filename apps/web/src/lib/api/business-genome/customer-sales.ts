@@ -1,10 +1,8 @@
 import { apiDelete, apiGet, apiPost } from "@/lib/api";
-import type { GenomeRecommendationData, GenomeSignal } from "./core-types";
+import type { GenomeRecommendationData, GenomeSignal, GenomeCustomerSalesRiskLevel, GenomeCustomerSalesWarning, GenomeCustomerSalesRecommendation, GenomeCustomerSalesSnapshotData } from "./core-types";
 
 // Phase 14 — Customer / Sales / Revenue Genome
 // ---------------------------------------------------------------------------
-
-export type GenomeCustomerSalesRiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
 
 export type GenomeCustomerSegmentType =
   | 'HIGH_VALUE'
@@ -78,51 +76,6 @@ export interface GenomeSalesMotionData {
   sourceEntityId?: string | null;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface GenomeCustomerSalesWarning {
-  code: string;
-  message: string;
-  severity: GenomeCustomerSalesRiskLevel;
-}
-
-export interface GenomeCustomerSalesRecommendation {
-  title: string;
-  reason: string;
-  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  suggestedAction?: string;
-}
-
-export interface GenomeCustomerSalesSnapshotData {
-  id: string;
-  businessId: string;
-  period?: string | null;
-  currency: string;
-
-  totalCustomers?: number | null;
-  activeCustomers?: number | null;
-  newCustomers?: number | null;
-  churnedCustomers?: number | null;
-  retentionRate?: number | null;
-  conversionRate?: number | null;
-  averageRevenuePerCustomer?: number | null;
-  lifetimeValue?: number | null;
-  customerAcquisitionCost?: number | null;
-  ltvCacRatio?: number | null;
-
-  revenueQualityScore: number;
-  revenueConcentrationRisk: GenomeCustomerSalesRiskLevel;
-  cacRisk: GenomeCustomerSalesRiskLevel;
-  ltvRisk: GenomeCustomerSalesRiskLevel;
-  churnRisk: GenomeCustomerSalesRiskLevel;
-  conversionRisk: GenomeCustomerSalesRiskLevel;
-  overallRisk: GenomeCustomerSalesRiskLevel;
-
-  missingInputs: string[];
-  warnings: GenomeCustomerSalesWarning[];
-  recommendations: GenomeCustomerSalesRecommendation[];
-
-  computedAt: string;
 }
 
 export interface UpsertGenomeCustomerSegmentInput {

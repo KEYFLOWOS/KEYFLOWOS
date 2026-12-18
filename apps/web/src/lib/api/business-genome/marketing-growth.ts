@@ -1,26 +1,5 @@
 import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
-import type { GenomeRecommendationData, GenomeSignal } from "./core-types";
-
-export type GenomeMarketingGrowthRiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
-
-export interface GenomeMarketingGrowthWarning {
-  type: string;
-  message: string;
-  severity: GenomeMarketingGrowthRiskLevel;
-  channelKey?: string | null;
-}
-
-export interface GenomeMarketingGrowthRecommendation {
-  type: string;
-  title: string;
-  insight: string;
-  diagnosis: string;
-  recommendation: string;
-  expectedGain?: string | null;
-  riskLevel: GenomeMarketingGrowthRiskLevel;
-  effortLevel: 'LOW' | 'MEDIUM' | 'HIGH';
-  channelKey?: string | null;
-}
+import type { GenomeRecommendationData, GenomeSignal, GenomeMarketingGrowthRiskLevel, GenomeMarketingGrowthWarning, GenomeMarketingGrowthRecommendation, GenomeMarketingGrowthChannelMixItem, GenomeMarketingGrowthSnapshot } from "./core-types";
 
 export interface GenomeGrowthChannel {
   id: string;
@@ -59,36 +38,6 @@ export interface GenomeContentStrategy {
   sourceEntityId?: string | null;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface GenomeMarketingGrowthChannelMixItem {
-  channelKey: string;
-  label: string;
-  channelType: 'owned' | 'earned' | 'paid';
-  /** null: withheld from a member without revenue read (D-234). */
-  sharePercent: number | null;
-  status: 'ACTIVE' | 'TESTING' | 'PAUSED' | 'DEPRECATED';
-}
-
-export interface GenomeMarketingGrowthSnapshot {
-  id: string;
-  businessId: string;
-  period?: string | null;
-  channelMix: GenomeMarketingGrowthChannelMixItem[];
-  leadVolumeEstimate?: number | null;
-  blendedCac?: number | null;
-  contentConsistencyScore: number;
-  /** null: withheld from a member without revenue read (D-234), with the CAC, lead volume, conversion and shares. */
-  channelDiversificationScore: number | null;
-  funnelConversionEstimate?: number | null;
-  overallRisk: GenomeMarketingGrowthRiskLevel | null;
-  missingInputs: string[];
-  warnings: GenomeMarketingGrowthWarning[];
-  recommendations: GenomeMarketingGrowthRecommendation[];
-  signalsGeneratedAt?: string | null;
-  recommendationsGeneratedAt?: string | null;
-  computedAt: string;
-  withheldForRevenue?: string[];
 }
 
 export interface CreateGenomeGrowthChannelInput {
