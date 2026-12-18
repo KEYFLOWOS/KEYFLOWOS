@@ -229,9 +229,10 @@ services:
       - data
 
   minio:
-    # Note: public minio/minio registry tags currently return HTTP 401; in
-    # production prefer managed S3 (R2/AWS S3) or a privately mirrored tag.
-    image: minio/minio:latest
+    # Note: public minio/minio registry tags may require auth; in production
+    # prefer managed S3 (R2/AWS S3) or a privately mirrored tag. Pin a concrete
+    # release tag (never :latest) to satisfy Audit Finding 8 (D05-06).
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
     restart: unless-stopped
     logging: *default-logging
     mem_limit: 512m
