@@ -63,19 +63,39 @@ export function ConfirmDialog({
   const messageId = useId();
   if (!open) return null;
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+    const container = overlayRef.current;
+    if (!container) return;
+    const focusables = Array.from(
+      container.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   return (
-    <div ref={overlayRef} tabIndex={-1} className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center outline-none" role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={messageId}>
+    <div ref={overlayRef} tabIndex={-1} onKeyDown={handleKeyDown} className="fixed inset-0 z-[var(--kf-z-modal)] flex items-center justify-center outline-none" role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={messageId}>
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={cancel}
-        role="button"
-        aria-label="Close dialog"
+        aria-hidden="true"
       />
-      <div className="relative z-10 w-full max-w-md mx-4 rounded-xl border border-border/60 bg-slate-900/95 backdrop-blur-xl p-6 shadow-2xl">
-        <h3 className="text-lg font-semibold mb-2" id={titleId}>{title}</h3>
+      <div className="relative z-10 w-full max-w-md mx-4 rounded-xl border border-border bg-popover text-popover-foreground backdrop-blur-xl p-6 shadow-2xl">
+        <h3 className="text-lg font-semibold mb-2 text-popover-foreground" id={titleId}>{title}</h3>
         <p className="text-sm text-muted-foreground mb-6" id={messageId}>{message}</p>
         <div className="flex justify-end gap-2">
-          <Button ref={cancelRef} variant="subtle" onClick={cancel} disabled={inFlight}>
+          <Button ref={cancelRef} variant="subtle" onClick={cancel} disabled={inFlight} className="min-h-[44px]">
             {cancelLabel}
           </Button>
           <Button
@@ -84,8 +104,8 @@ export function ConfirmDialog({
             aria-busy={busy || inFlight || undefined}
             className={
               variant === "danger"
-                ? "bg-red-600 hover:bg-red-700 text-white"
-                : undefined
+                ? "min-h-[44px] bg-destructive hover:bg-destructive/90 text-destructive-foreground"
+                : "min-h-[44px]"
             }
           >
             {confirmLabel}
