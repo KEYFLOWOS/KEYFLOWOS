@@ -153,6 +153,7 @@ beforeAll(async () => {
   const { ContactAuditService } = await import('../src/modules/crm/privacy/contact-audit.service');
   const { TransactionalEmailService } = await import('../src/modules/notifications/transactional-email.service');
   const { GmailService } = await import('../src/modules/commerce/gmail.service');
+  const { GMAIL_PORT } = await import('../src/core/ports/commerce-structure-ports');
 
   const moduleRef = await Test.createTestingModule({
     controllers: [ContactPrivacyController],
@@ -171,6 +172,7 @@ beforeAll(async () => {
           sendEmail: gmailSendEmail,
         },
       },
+      { provide: GMAIL_PORT, useExisting: GmailService },
     ],
   }).compile();
 
