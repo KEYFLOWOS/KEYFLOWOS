@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "7e665b2b96dbbffc3462571de571d7f5346eab69",
-  "main_commit_date": "2026-12-17T20:56:28Z",
+  "main_sha": "dcf0c6ad626064e473bdd3b288431cfea4cbb476",
+  "main_commit_date": "2026-12-18T08:10:58Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -158,10 +158,10 @@
    "code-commit-one-side+verified": 1,
    "code-commit-subject+not_found": 1,
    "prior-status-file+partial": 1,
-   "code-commit-subject+partial": 11,
-   "code-commit-one-side+partial": 3,
+   "code-commit-subject+partial": 12,
    "code-commit-subject": 4,
    "no-evidence": 45,
+   "code-commit-one-side+partial": 2,
    "compacted-tests-only": 2
   },
   "uncertain": [
@@ -3159,13 +3159,11 @@
    "lane": "both",
    "track": "launch",
    "status": "in-progress",
-   "derived_from": "code-commit-one-side+partial",
+   "derived_from": "code-commit-subject+partial",
    "uncertain": false,
    "evidence": [
+    "0765d058",
     "8345e5d2"
-   ],
-   "missing_sides": [
-    "web"
    ],
    "depends_on": [
     "MIGRATION-SET-A",

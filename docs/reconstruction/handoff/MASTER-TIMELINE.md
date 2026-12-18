@@ -14,11 +14,11 @@ How to read it:
 
 | Milestone | Window | Packets | Left | Points left | done | in flight | waits on an owner answer | design or decision first (provisional) | waits on earlier packets | ready to code | Left without RED/GREEN stated | Left without a record or existing-state note | Waves |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| M1 v1 launch: a business runs its day on KEYFLOWOS by hand | 2026-12-19 to 2026-12-26 | 342 | 30 | 40.5 | 312 | 15 | 1 | 0 | 11 | 3 | 15 | 7 | 9 |
-| M2 v1 follow-on: KEY's internals made safe and honest while it stays off | 2027-01-04 to 2027-03-01 | 415 | 357 | 313 | 58 | 26 | 3 | 173 | 7 | 148 | 191 | 196 | 9 |
-| M3 Phase 6: the three-business beta on the core engines | 2027-02-17 to 2027-06-25 | 186 | 177 | 279.5 | 9 | 4 | 5 | 27 | 118 | 23 | 6 | 0 | 14 |
-| M4 Phase 7: governance and AI; KEY switched on for the beta | 2027-04-04 to 2027-11-02 | 192 | 186 | 334.5 | 6 | 0 | 0 | 52 | 115 | 19 | 12 | 0 | 11 |
-| M5 Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement | 2027-04-16 to 2028-01-24 | 142 | 137 | 253 | 5 | 5 | 0 | 95 | 31 | 6 | 4 | 0 | 14 |
+| M1 v1 launch: a business runs its day on KEYFLOWOS by hand | 2026-12-20 to 2026-12-27 | 342 | 30 | 40.5 | 312 | 15 | 1 | 0 | 11 | 3 | 15 | 7 | 9 |
+| M2 v1 follow-on: KEY's internals made safe and honest while it stays off | 2027-01-05 to 2027-03-02 | 415 | 357 | 313 | 58 | 26 | 3 | 173 | 7 | 148 | 191 | 196 | 9 |
+| M3 Phase 6: the three-business beta on the core engines | 2027-02-18 to 2027-06-26 | 186 | 177 | 279.5 | 9 | 4 | 5 | 27 | 118 | 23 | 6 | 0 | 14 |
+| M4 Phase 7: governance and AI; KEY switched on for the beta | 2027-04-05 to 2027-11-03 | 192 | 186 | 334.5 | 6 | 0 | 0 | 52 | 115 | 19 | 12 | 0 | 11 |
+| M5 Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement | 2027-04-17 to 2028-01-25 | 142 | 137 | 253 | 5 | 5 | 0 | 95 | 31 | 6 | 4 | 0 | 14 |
 
 Windows come from ROADMAP.md (measured speed; milestones in sequence).
 

@@ -1,8 +1,8 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
-  "today": "2026-12-17",
-  "v1_main_sha": "7e665b2b96dbbffc3462571de571d7f5346eab69",
+  "today": "2026-12-18",
+  "v1_main_sha": "dcf0c6ad626064e473bdd3b288431cfea4cbb476",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -68,8 +68,8 @@
    "uncertain_done": 4,
    "owner_questions_open": 49,
    "window": {
-    "earliest": "2026-12-17",
-    "latest": "2026-12-17"
+    "earliest": "2026-12-18",
+    "latest": "2026-12-18"
    }
   },
   {
@@ -108,8 +108,8 @@
     "The four-part gate passes: launch journeys A to F and H to J (D-263), owner test, sweep, release evidence (step 8)"
    ],
    "window": {
-    "earliest": "2026-12-19",
-    "latest": "2026-12-26"
+    "earliest": "2026-12-20",
+    "latest": "2026-12-27"
    }
   },
   {
@@ -142,8 +142,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2027-01-04",
-    "latest": "2027-03-01"
+    "earliest": "2027-01-05",
+    "latest": "2027-03-02"
    }
   },
   {
@@ -293,8 +293,8 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-02-17",
-    "latest": "2027-06-25"
+    "earliest": "2027-02-18",
+    "latest": "2027-06-26"
    }
   },
   {
@@ -416,8 +416,8 @@
     "MD-GATE-ENTERPRISE"
    ],
    "window": {
-    "earliest": "2027-04-04",
-    "latest": "2027-11-02"
+    "earliest": "2027-04-05",
+    "latest": "2027-11-03"
    }
   },
   {
@@ -529,8 +529,8 @@
     "KP2-PORTAL-L6-GATE"
    ],
    "window": {
-    "earliest": "2027-04-16",
-    "latest": "2028-01-24"
+    "earliest": "2027-04-17",
+    "latest": "2028-01-25"
    }
   }
  ],
@@ -568,8 +568,8 @@
     "Every capability is general and configured per business (D-388)"
    ],
    "window": {
-    "earliest": "2027-01-08",
-    "latest": "2027-02-17"
+    "earliest": "2027-01-09",
+    "latest": "2027-02-18"
    }
   },
   {
@@ -606,8 +606,8 @@
     "Everything works with KEY and AI off"
    ],
    "window": {
-    "earliest": "2027-01-09",
-    "latest": "2027-02-21"
+    "earliest": "2027-01-10",
+    "latest": "2027-02-22"
    }
   }
  ],

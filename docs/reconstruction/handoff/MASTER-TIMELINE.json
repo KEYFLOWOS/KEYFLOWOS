@@ -1,6 +1,6 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "7e665b2b96dbbffc3462571de571d7f5346eab69",
+ "main_sha": "dcf0c6ad626064e473bdd3b288431cfea4cbb476",
  "totals": {
   "packets": 1277,
   "left": 887,
@@ -11,8 +11,8 @@
    "id": "M1",
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
    "window": {
-    "earliest": "2026-12-19",
-    "latest": "2026-12-26"
+    "earliest": "2026-12-20",
+    "latest": "2026-12-27"
    },
    "packets": 342,
    "left": 30,
@@ -33,8 +33,8 @@
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
-    "earliest": "2027-01-04",
-    "latest": "2027-03-01"
+    "earliest": "2027-01-05",
+    "latest": "2027-03-02"
    },
    "packets": 415,
    "left": 357,
@@ -55,8 +55,8 @@
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
-    "earliest": "2027-02-17",
-    "latest": "2027-06-25"
+    "earliest": "2027-02-18",
+    "latest": "2027-06-26"
    },
    "packets": 186,
    "left": 177,
@@ -77,8 +77,8 @@
    "id": "M4",
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
    "window": {
-    "earliest": "2027-04-04",
-    "latest": "2027-11-02"
+    "earliest": "2027-04-05",
+    "latest": "2027-11-03"
    },
    "packets": 192,
    "left": 186,
@@ -99,8 +99,8 @@
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
-    "earliest": "2027-04-16",
-    "latest": "2028-01-24"
+    "earliest": "2027-04-17",
+    "latest": "2028-01-25"
    },
    "packets": 142,
    "left": 137,
