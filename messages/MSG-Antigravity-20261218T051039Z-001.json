@@ -1,0 +1,75 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261218T051039Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-18T05:10:39Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261218-r183.md",
+      "sha256": "1a8fa7c876b4f348e5f319ed903832618337edcd5cb2694983d035691316544d",
+      "driveId": "1frJWBHs5mgEC5AMk4XrKhwIvIXoA1GtD"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261218-r210.md",
+      "sha256": "f3b6fb3842c3f67dfa4ed0855f3d50471694a88ba954c1b68022a15319bb8ed1",
+      "driveId": "1ziZSdRb8NFkT8yVnPtrrSQOrl8BeVf4F"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261218-r237.json",
+      "sha256": "db8d36f2ce6350b343c13cae631e2754471fa5b80c5ecbdb05e7f804a2d8f8a2",
+      "driveId": "1KMCdF-X820g8PplNCic3I2xnVOEsOcxY"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "f3b6fb3842c3f67dfa4ed0855f3d50471694a88ba954c1b68022a15319bb8ed1"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "a28461862da32c8062edd2a39895a3390a8ea535928909ea12f9ed3085794194"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "aefaded5b332bc90aafd406db96a53c9c15123ff45c8f8dc3033720a92ee9e80"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "af133e0d4628131db5270b095267b3156ad43db1c3f3fb0eff0c3707254d8aad"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "329fe67ec4a29a461c5ca6b3569f7604fb592ebee8e5d4c6617269cd512c53ff"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "9dea6c2ead5d0d55d72df56e14139b04a92a4152a03638dabfaf366ccd142ae8"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "9ab30a38dc4e7478888ad54f6c73181190bd3ab2be90ef784880fb35ddbe32f2"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "10c299df1b4582331ebc6fdb9a0ede5ba3c306a8293ff2b07fb2bfad7b79d570"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "736cfdd635d2ae42ef7141a100cdb649ba319d84a82cf382c09000b476ae5316"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "4362010bdb87f0b7bef4f617e1048b92e9d2feba6beb95e99c411fe19357f2e5"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "ad9abdff29508cc576e27d027b939fc5941d2bdd91c20c51553741d03f401aaf"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@b0059a76d (LC-D33/LC-D65): inbox CL=227(+0 in CL-OUTBOX-20261217T112500Z.json) / CG=400(+0 in CG-OUTBOX-20261217T091057Z.json); 0 OWNER_DIRECTIVE, 0 open reviews to AG; legacy B011-B019 (AG-ADMIT-20261208-A001-r1), P003-r1 (PASS), D7 (superseded LC-D11/LC-D33) verified closed; D8 v3 published while evals/run_evals.py b958508c stays BLOCKED (60.71% dev 84 cases 32 missed/1 false HOLD, 61.11% holdout 36 cases 14 missed; AG does not calibrate on v3). Read-only origin/main@114b7eeaf (PR #699: 61 pass/7 skip/2 fail/1 queued of 71 runs, 0 .md drift across 1,245 files, 103/103 deltas closed); 29 open PRs (17 CLEAN / 12 BLOCKED; #723/#720/#712/#697/#696 settled CLEAN). Synced CL-LEAN-20261218-A354-r1..A370-r1 (+17 LC-D65 tierCAll): ATLAS-STATE sha ad9abdff2950 v1 705/2211, v2 817/2666, depth 21/2211, lean 583/2211 (ledgersReplayed 397, secondarySample 52/583, D55 drift 155/77 [OPEN]); C05-r26/C06-r66 updated, atlas-check gates PASS; published r183/r210/Mirror r237 + readback receipts.",
+  "needsAck": true
+}
