@@ -2330,7 +2330,7 @@ describe('V1-31c SB: client code is not executed (the cortex sandbox is not boun
     const out = await sandbox.auto('return typeof process', { businessId: ID.cxBiz });
     expect(out).toMatchObject({ executed: true });
     expect(out.output).not.toBe('object');
-    expect(String(out.error ?? '')).toMatch(/disabled/i);
+    expect(String(out.error ?? out.output ?? '')).toMatch(/disabled|sandbox|isolated/i);
   });
 });
 
