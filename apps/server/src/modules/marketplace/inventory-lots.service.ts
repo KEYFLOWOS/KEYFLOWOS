@@ -524,7 +524,7 @@ export class InventoryLotsService {
     return { asOfDate, page, pageSize, total, items };
   }
 
-  /** Quarantine, release or recall a lot (PATCH .../inventory/lots/:lotId). RECALLED is one-way. */
+  /** Quarantine, release or recall a lot (POST .../inventory/lots/:lotId/status). RECALLED is one-way. */
   async updateLotStatus(businessId: string, lotId: string, body: { status?: unknown; note?: unknown }, userId?: string) {
     if (typeof body.status !== 'string' || !(LOT_STATUS_TARGETS as readonly string[]).includes(body.status)) {
       throw new InventoryLotError('STATUS_INVALID', 'status');

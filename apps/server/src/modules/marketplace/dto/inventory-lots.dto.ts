@@ -9,7 +9,7 @@ import { Allow, ArrayMaxSize, ArrayMinSize, IsArray, IsOptional, ValidateNested 
  * (AC-11).
  */
 
-export class UpdateInventoryLotStatusDto {
+export class ChangeInventoryLotStatusDto {
   /** QUARANTINED | AVAILABLE | RECALLED */
   @Allow()
   status!: unknown;

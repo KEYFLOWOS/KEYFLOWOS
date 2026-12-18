@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Inject, Param, Patch, Post, Put, Query, Req, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Param, Post, Put, Query, Req, UseGuards, UseInterceptors } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
@@ -8,7 +8,7 @@ import { InventoryLotsService } from './inventory-lots.service';
 import {
   PreviewLotAllocationDto,
   SetProductUnitsDto,
-  UpdateInventoryLotStatusDto,
+  ChangeInventoryLotStatusDto,
   WriteOffInventoryLotDto,
 } from './dto/inventory-lots.dto';
 
@@ -55,11 +55,13 @@ export class InventoryLotsController {
   @RequireModuleScope('storefront', 'write')
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('storefront', 'inventory_lot_status_changed', 'inventory_lot')
-  @Patch('businesses/:businessId/inventory/lots/:lotId')
+  // A dedicated action route, not a generic PATCH: the status machine (RECALLED one-way) lives in
+  // InventoryLotsService.updateLotStatus, and no update DTO of a lot accepts a status.
+  @Post('businesses/:businessId/inventory/lots/:lotId/status')
   updateLotStatus(
     @Param('businessId') businessId: string,
     @Param('lotId') lotId: string,
-    @Body() body: UpdateInventoryLotStatusDto,
+    @Body() body: ChangeInventoryLotStatusDto,
     @Req() req: { user?: { id?: string } },
   ) {
     return this.lots.updateLotStatus(businessId, lotId, body, req?.user?.id);
