@@ -1,0 +1,212 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A410-r1",
+  "ledgerSequence": "A410",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L354-L371",
+  "timestampUtc": "2026-12-18T07:13:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L358",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "15-1299.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1299.01",
+      "title": "Web Administrators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L358",
+      "authorBatch": "L358",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1299.01-L358r2.json",
+        "sha256": "22a50c91d0c72399fd46117a6be1607a6b70be58f4a996f2e0aa9df2d07aac78",
+        "bytes": 111411,
+        "driveFileId": "1YHDV4oEaGbcmEV6RatMo1APcEMA3X2wZ",
+        "receiptFile": "LEAN-15-1299.01-L358r2-receipt.json",
+        "receiptSha256": "b8db1d6498d92fc826acd742085b8fe625fd17f707f585339e25dca46a13c8ca",
+        "receiptDriveFileId": "1P_ydBh0T_Aw9lnePOzkDuOszY5v2R97t"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L358",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1299.01-L358r2-reviewer-sonnet-L358.json",
+        "sha256": "dbbe0dbcc811e787a0a531166ff1aaa7237d72db5ab414a9c07e8bcc8e50c3a8",
+        "branchPath": "reviews/LEAN/REVIEW-15-1299.01-L358r2-reviewer-sonnet-L358.json",
+        "driveFileId": "14vzq6ANwUQtixXjrlkzy7v4pax46X2sA",
+        "receiptSha256": "77df9392459527c259b706d39c8972a9775a1f7aa75ab679cb3bc0805bfd7983",
+        "receiptDriveFileId": "1kmZ9cF22PqRcN4fuz_Vdxk_5rXfuF7VM",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-15-1299.01-L358r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:130, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 29.8 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 15-1299.01: 35 rows: 0 covered, 12 partial (14741, 14748, 14756, 14753, 14749, 14751, 14733, 14744, 14759, 14752, 14747, 14760), 23 missing (14734, 14731, 14758, 14732, 14740, 14735, 14737, 14750, 14738, 14743, 14762, 14739, 14745, 14742, 14746, 14754, 14761, 14755, 14764, 14763, 14765, 14757, 14736). Why HOLD (r1, reviewer-sonnet-L358): three holds. (1) The own public page's traffic sources were called 'not held' (record 'Own public page: content and usage' and row 14749) although Presence > Live Dashboard has a 'Top traffic sources' card and Presence > Insights a referrer leaderboard. (2) The Presence figure lists were written as complete, without 'including', in the record, rows 14749 and 14745 and the followups amendment. (3) Row 14756 (user testing or usage analyses, rated missing) rested on that picture, though Presence > Insights generates the usage analysis for the own page. What changed in r2 (as its revision.changes lists it): the record's field lists say 'including' and add the top product and service views, the Live Dashboard's today figures and top traffic sources and the Insights referrer leaderboard, with only search-engine data 'not held'; row 14749 drops 'traffic sources' from Not held and points to row 14756; row 14745 restated as figures the product sets with no field for the business's own metric or target; row 14756 re-rated missing to partial for the business's own page only (client sites and user testing stay missing; precedents L021c2 15719 and L218c1 16192); scopeStatement, mechanismNote and productGapsNote counts now 0 covered, 12 partial, 23 missing; followups-r2.json restates the amendment's Presence list with 'including' and names task 14756. The same reviewer rechecked r2 as a delta against r1 and passed it (REVIEW-15-1299.01-L358r2-reviewer-sonnet-L358.json). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L358, batch 'L358', as found (matches the brief's author-L358). Not a supersession: 15-1299.01 was never lean-certified before.",
+        "counts": {
+          "rows": 35,
+          "covered": 0,
+          "partial": 12,
+          "missing": 23,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "14741",
+              "14748",
+              "14756",
+              "14753",
+              "14749",
+              "14751",
+              "14733",
+              "14744",
+              "14759",
+              "14752",
+              "14747",
+              "14760"
+            ],
+            "missing": [
+              "14734",
+              "14731",
+              "14758",
+              "14732",
+              "14740",
+              "14735",
+              "14737",
+              "14750",
+              "14738",
+              "14743",
+              "14762",
+              "14739",
+              "14745",
+              "14742",
+              "14746",
+              "14754",
+              "14761",
+              "14755",
+              "14764",
+              "14763",
+              "14765",
+              "14757",
+              "14736"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch 358, one occupation; as the author names them (derivedFrom): new dossier, batch L358, one occupation; 15-1299.01 is not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json as read at the survey; precedents read from the payloads the atlas ledgers currently certify (certall.py in /home/user/work/scratch/L358gen: for each id the payload sha256 of its latest leanCertified entry in state/ATLAS-STATE.json ledgersReplayed order, matched by sha256 among /home/user/work/current4, the lean-L* batch folders, the correction folders and /home/user/work/payloads; 600 of 600 found), their rows indexed by script (allrows.py) and searched by word overlap with each task (sim.py) and by case-insensitive regular expressions on the task text (q.py); each precedent's label, status and ledger on the rows is written by the P() helper of common.py from that index and asserts the status the row states, so a stated status is the certified one. Closest certified occupations: in the 15-1xxx minor group 15-1254.00 Web Developers (L261r2), 15-1255.00 Web and Digital Interface Designers (L240c1), 15-1244.00 (L216c1), 15-1212.00 (L211c1), 15-1242.00 (L202c1), 15-1253.00 (L230r5), 15-1252.00 (L234r2), 15-1299.08 (L205c1), 15-1299.09 (L058c3), 15-1232.00 (L196c2), 15-1211.00 (L182c1) and 15-1243.01 (L333); outside it 11-3021.00 (L057c2), 13-1199.06 (L021c2), 27-3031.00 (L088c3), 11-9179.01 (L187c2) and 13-1161.01 (L218c1). The uncertified L340 (15-1241.00) and L346 (15-1299.03) dossiers were read for format and wording only and are not cited as precedents; the fragments taken from L346's builder were each read again on this batch's own archive of the pin.",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "r1 HOLD review: the three holds (repaired in r2) and two notes: scripts not in the batch folder (the '600 of 600 found' precedent map, the cite resolver) could not be rerun by the reviewer, who re-derived the facts independently; row 14751 is a borderline LC-D63b case accepted as author judgement.",
+          "r2 review: one note (all three r1 holds repaired, the 14756 re-rating judged correct)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1299.01-L358-reviewer-sonnet-L358.json",
+          "result": "HOLD",
+          "sha256": "0fe40b225c775d78c0c03e2312b90f1bb9057be6309112bb24958c05208ff42f",
+          "payloadSha256": "26124b8599fecaa71d0c8d16f0e27a8e7d725d2ef9df969c0483851cc7202105",
+          "followupsPayloadSha256": "8a5bbb250afe92b82831ecbd41d052310fc56c5070d45b8cb1a6496d9fc2dc66",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L358",
+          "branchPath": "reviews/LEAN/REVIEW-15-1299.01-L358-reviewer-sonnet-L358.json",
+          "driveFileId": "1rsjNWAJ5acEl2zLC4ATrJdpORQ8CaN7Z",
+          "receiptSha256": "366195721a3423a6b838b88d22fd65a14fcd93787e0079699328b6abccbd0275",
+          "receiptDriveFileId": "1q-i4ZzRZfBdq2ixYDqRVMnF3JpAkA-KG"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1299.01-L358r2-reviewer-sonnet-L358.json",
+          "result": "PASS",
+          "sha256": "dbbe0dbcc811e787a0a531166ff1aaa7237d72db5ab414a9c07e8bcc8e50c3a8",
+          "payloadSha256": "22a50c91d0c72399fd46117a6be1607a6b70be58f4a996f2e0aa9df2d07aac78",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L358"
+        },
+        "r1Payload": {
+          "file": "LEAN-15-1299.01-L358.json",
+          "sha256": "26124b8599fecaa71d0c8d16f0e27a8e7d725d2ef9df969c0483851cc7202105",
+          "bytes": 106743,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L358",
+          "driveFileId": "1ZmbbHifG2fDHgADrHmiqZ2nsJpkPEdOY",
+          "receiptFile": "LEAN-15-1299.01-L358-receipt.json",
+          "receiptSha256": "8df177c167f0b4282a90ca72c7f3fb4e84650ec4644e3e572e06e7328a62947d",
+          "receiptDriveFileId": "17KOU0zOBa7vEeSWBPH9bYMAg6Ft692db",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L358",
+        "file": "LEAN-L358-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L358; supersedes followups.json (r1, sha256 8a5bbb250afe92b82831ecbd41d052310fc56c5070d45b8cb1a6496d9fc2dc66, uploaded as LEAN-L358-followups.json, Drive 11VpQlH-fgrF0G1HT7d63i8YsKk803i_o, receipt 14jSynoKKyoq4f8nV79dXQWlFVyby8W-m), whose Presence list the r1 HOLD review asked to repair)",
+        "sha256": "acb5a52e8c97a4cb0f78e48a89e54ae1dea947c5435f21a0dcc92356f7f39c1f",
+        "driveFileId": "19Ra0Su2bU_SM_6CdZnkvhWyB2OkZRC44",
+        "receiptFile": "LEAN-L358-followups-r2-receipt.json",
+        "receiptSha256": "55eba787a9a7fa4967dc592629be97656e725b1a82448ed5a23899feee5f330f",
+        "receiptDriveFileId": "1DH1r8EV_yt5YoZT02m0N0nJy3XV5RINg",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L358",
+        "review": {
+          "files": [
+            "REVIEW-15-1299.01-L358r2-reviewer-sonnet-L358.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 acb5a52e...) in REVIEW-15-1299.01-L358r2-reviewer-sonnet-L358.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L358",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "acb5a52e8c97a4cb0f78e48a89e54ae1dea947c5435f21a0dcc92356f7f39c1f"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-MAINTENANCE-PLAN (research draft, with its L202, L211, L216 and L240 amendments): for a website care arrangement, (1) usage figures per client site per period against the metrics agreed with the client, (2) a security event per client site (kind of attack, data exposed or changed, containment, who at the client was told). followups-r2.json only repairs the Presence list ('including', top item views, Live Dashboard sources, Insights referrer leaderboard) and names task 14756.",
+          "Every other gap is held by an existing draft named on its row. Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L358: 0 new rows and 1 amendment (FU-ATLAS-MAINTENANCE-PLAN). followups-r2.json is the file of record; followups.json (r1) was uploaded with a receipt but not certified."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L358 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A401-r1.json (r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L358, batch 'L358'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L358 (claude-sonnet-5-5); recorder recorder-L354-L371 (this session). No session is two of these.",
+    "Counts (from the file, by script): 15-1299.01: 35 rows: 0 covered, 12 partial (14741, 14748, 14756, 14753, 14749, 14751, 14733, 14744, 14759, 14752, 14747, 14760), 23 missing (14734, 14731, 14758, 14732, 14740, 14735, 14737, 14750, 14738, 14743, 14762, 14739, 14745, 14742, 14746, 14754, 14761, 14755, 14764, 14763, 14765, 14757, 14736).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-MAINTENANCE-PLAN (research draft): usage figures per client site per period and a security event per client site; r2 repairs the Presence list and names task 14756",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: the three holds (repaired in r2) and two notes: scripts not in the batch folder (the '600 of 600 found' precedent map, the cite resolver) could not be rerun by the reviewer, who re-derived the facts independently; row 14751 is a borderline LC-D63b case accepted as author judgement. r2 review: one note (all three r1 holds repaired, the 14756 re-rating judged correct).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L358 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L358-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L358/receipts/. The r1 payload, r1 follow-up file and r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 622 before, 623 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 622,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A409-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 623
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A415-r1",
+  "ledgerSequence": "A415",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L354-L371",
+  "timestampUtc": "2026-12-18T07:13:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L371",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-7062.04"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-7062.04",
+      "title": "Recycling and Reclamation Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L371",
+      "authorBatch": "L371",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-7062.04-L371.json",
+        "sha256": "d65df87d9225b29fa9b1004e06ff4f5fb3f6000646595e8893117ea8172234ec",
+        "bytes": 96581,
+        "driveFileId": "1o-4xxJwwJFXbgOGSuYTd9vN8HXW40oBW",
+        "receiptFile": "LEAN-53-7062.04-L371-receipt.json",
+        "receiptSha256": "e151235dc86045df9183b5b69f9f903cfb172660142d2d7fc83ff7607e794773",
+        "receiptDriveFileId": "1mzbtVAuBMCC_70VTCHXDONZ2vA17LVxB"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L371",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-7062.04-L371-reviewer-sonnet-L371.json",
+        "sha256": "d5830317c5daf6a2b3c8c6b278cf02f2343557e03a4d5ac0bae0ca65c40d0d34",
+        "branchPath": "reviews/LEAN/REVIEW-53-7062.04-L371-reviewer-sonnet-L371.json",
+        "driveFileId": "1pBWiTF-JOfLZzTytnIBgdsx55_2HIGey",
+        "receiptSha256": "2415423344f0327a8a0fa241ef29f736f69ee304f3a2f9e27c83e89f9e23fefa",
+        "receiptDriveFileId": "1bq5QV2t9t5WewY24S_7bMIZbSd1tEJJQ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-53-7062.04-L371.json), the only revision, whose only review is a PASS. Tier C (relevance.csv:989, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 29.0 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 53-7062.04: 14 rows: 0 covered, 1 partial (17881), 13 missing (17872, 17884, 17878, 17882, 17886, 17885, 17871, 17874, 17877, 17883, 17879, 17873, 17876). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L371, batch 'L371', as found (matches the brief's author-L371). Not a supersession: 53-7062.04 was never lean-certified before.",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 1,
+          "missing": 13,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "17881"
+            ],
+            "missing": [
+              "17872",
+              "17884",
+              "17878",
+              "17882",
+              "17886",
+              "17885",
+              "17871",
+              "17874",
+              "17877",
+              "17883",
+              "17879",
+              "17873",
+              "17876"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch 371, one occupation; as the author names them (derivedFrom): new dossier, batch L371, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, stock, movements, expenses, approvals and the equipment register) were carried over from the builder of the L356 hand laborers and material movers dossier (LEAN-53-7062.00-L356, written on pin 4aa0967638, read as a builder when this batch began and certified by CL-LEAN-20261218-A403-r1.json before its final check, so it is also read as a precedent), whose fragments came from the L351 refuse and recyclable material collectors builder (LEAN-53-7081.00-L351, certified by CL-LEAN-20261218-A396-r1.json); `git diff --stat 4aa0967638 54bee40da8 -- apps packages docs/reconstruction` lists one changed file, apps/compute-engine/Dockerfile, which no cite here names, and every product cite here was resolved again on this batch's own archive of its pin; the frame and the ratings follow the certified dossiers of the related occupations O*NET lists (related_occupations.csv:18282-18301), among them the recycling coordinators (LEAN-53-1042.01-L225c1), the hazardous materials removal workers (LEAN-47-4041.00-L213c1), the refuse and recyclable material collectors (LEAN-53-7081.00-L351) and the cleaners of vehicles and equipment (LEAN-53-7061.00-L237c1), with the HVAC mechanics (LEAN-49-9021.00-L075c3) for refrigerant recovery; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 54bee40da8 (origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7, commit time 05:41:57 UTC on 2026-12-18, merge of PR #696 'fix/docker-and-actions-hardening', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Review minors (left in the review file): roleAccess says the equipment register is reached 'under Settings > Compliance' for settings write, but saving an entry needs operations write and a business-owner membership (reusable-capabilities.controller.ts:423-433), no row rests on it; the followups.json checkedAgainst count (409 files in 298 folders) read 411 files in 298 folders at review (two later files, no refrigerant, appliance or recycling text; verdicts unchanged)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L371",
+        "file": "LEAN-L371-followups.json",
+        "sourceFile": "followups.json (batch folder L371; the file of record, accepted by the PASS review)",
+        "sha256": "84dda287cff71af92445cec78ff0ce0656aef387138275f8795eb75c3e8b4a63",
+        "driveFileId": "12yNAKOOSoC2W64drzhDLX6n-OehDv55n",
+        "receiptFile": "LEAN-L371-followups-receipt.json",
+        "receiptSha256": "6ef35c29df8a4e3db7eb123770eb5d226124d2140dea92fb94e5f000dabd5b9a",
+        "receiptDriveFileId": "1LL8qVKkmxYOcD-aeNhtW1hDhezlywvgC",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L371",
+        "review": {
+          "files": [
+            "REVIEW-53-7062.04-L371-reviewer-sonnet-L371.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 84dda287...) in REVIEW-53-7062.04-L371-reviewer-sonnet-L371.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L371",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "84dda287cff71af92445cec78ff0ce0656aef387138275f8795eb75c3e8b4a63"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-REFRIGERANT-LOG (research draft, with its L075 amendment): (1) an entry for an appliance taken in for scrapping (kind, intake reference, the purchase it came with), (2) every substance removed from it (refrigerant, compressor oil and others) with quantity, container, worker and date, (3) a list per container of what went into it, its later disposal staying with L083 FU-ATLAS-WASTE-LOAD-DISPOSAL.",
+          "Every other gap is held by an existing draft named on its row or is a physical act with no record of its own. Cites pinned to KEYFLOWOS 54bee40da8. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L371: 0 new rows and 1 amendment (FU-ATLAS-REFRIGERANT-LOG)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L371 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 54bee40da8 (origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7, commit time 05:41:57 UTC on 2026-12-18, merge of PR #696 'fix/docker-and-actions-hardening', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L371, batch 'L371'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L371 (claude-sonnet-5-5); recorder recorder-L354-L371 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-7062.04: 14 rows: 0 covered, 1 partial (17881), 13 missing (17872, 17884, 17878, 17882, 17886, 17885, 17871, 17874, 17877, 17883, 17879, 17873, 17876).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-REFRIGERANT-LOG (research draft): appliance taken in for scrapping, every substance removed with quantity and container, contents per container",
+    "Reviewer backlog (left in the review files; nothing edited): Review minors (left in the review file): roleAccess says the equipment register is reached 'under Settings > Compliance' for settings write, but saving an entry needs operations write and a business-owner membership (reusable-capabilities.controller.ts:423-433), no row rests on it; the followups.json checkedAgainst count (409 files in 298 folders) read 411 files in 298 folders at review (two later files, no refrigerant, appliance or recycling text; verdicts unchanged).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L371 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L371-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L371/receipts/.",
+    "Lean total: 627 before, 628 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 627,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A414-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 628
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

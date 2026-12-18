@@ -1,0 +1,53 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L367",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7051.00-L367.json",
+  "sha256": "99be6b5865377eb0b74a8d5a9c9c4d0eaad3e63255aeeeeda0ce0bdeed729889"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6d42710225bfd68ef4b98d357512a8dcca30d3e5a062dbab342c89128506fa9a"
+ },
+ "result": "PASS",
+ "checked": "Dossier 53-7051.00 (Industrial Truck and Tractor Operators), batch L367, tier C, pinned KEYFLOWOS 54bee40da8 (read with git show; no checkout). Hashes of both files verified before reading. lean_check LEAN_OK and lane_check LANE_OK run. O*NET by script against the pinned CSVs: all 9 task statements, types (5 Core, 4 Supplemental), importances, task_statements and task_ratings row numbers, the 'above N' ranks, 17 software rows (8 elements, 6 Hot Technology, 1 In Demand), 10 reported titles, description at occupation_data.csv:986, relevance.csv:986 (tier C). Product: read the cited lines of v1-modules.ts (Time tracking, Payroll, Fixed assets, Continental operations, Store checkout/Orders/Quick sale, Projects, Procurement are defer-v1plus and none counts as coverage), nav-config.ts (Inventory door in the Sales hub, Compliance entry, Schedule hub dropped for a products-only business), team/page.tsx (Staff preset: bookings write, settings/team/ai none, connect none for every role, read elsewhere), plans.ts (Free warehouses 1, Flow 3), inventory page and inventory-command-center (six reason codes, note required for Manual, log fields, createdBy not shown, Spreadsheets tab), marketplace.controller and service (storefront write on set/adjust/transfer/import, TRANSFER_OUT/IN, import movement note, 100-movement default, no emit in the stock methods), schema.prisma (InventoryStock Int quantity, StockMovement, Product with no weight field, weight only on MarketplaceListing and Shipment, Warehouse has type and capacity), calendar controller, create-event dialog and drawer (Mark done), approval-request.service (nine types and filing modules), approval.controller, policy-engine, autonomy and KEY AI pages, equipment register panel (five fields) and Compliance page, workbench tabs (six, demo evaluators), asset registry form, document taxonomy, trinidad-compliance-rules, uploads controller, industry templates (twelve; the ten replayed terms match no keyword). Term searches re-run by script over 3,319 .ts/.tsx/.prisma files: every stated zero reproduces and 'vehicles?' gives 7 lines in 6 files at the stated places. Counts: 9 rows, 0 covered, 1 partial (3206), 8 missing reproduced; the 11 'Lnnn row n (occ, status)' precedent statuses read from the certified payloads (plus L328 and L351 payloads) all match; the nine siblingCheck counts reproduce exactly on the 609-payload, 10,385-row corpus rebuilt from ledgers up to A396. Rating rule: each missing row tested against the physical, inspecting and upkeep precedents; 3206 tested hard against L046c1 11367, L137c2 11383, L339 12796 (partial) and L094c3 23640, L257 8804, L137c1 11379 (missing). Absolute-word sentences: 85 sentences with no/only/none/nothing/never/cannot extracted by script and every one read; 20 checked against code, including the no-upload-against-a-contact claim (ContactMedia is written only by an OCR route no web page calls), the equipment register five-field claim, the no-emit claim, the Product weight claim and the template fallback. No law, board, licence or 'regulated' claim is made; ttNote and licensing are UNVERIFIED and name none; no clinical datum. Follow-ups: see followupsVerdicts.",
+ "followupsVerdicts": [
+  {
+   "id": "FU-ATLAS-EQUIPMENT-REGISTER (L367 amendment)",
+   "verdict": "ACCEPT",
+   "text": "Base draft FU-ATLAS-EQUIPMENT-REGISTER exists in lean-L003/followups.json, the only file of that batch; the other amendments named exist (L041 lean-L041/followups.json, L096 lean-L096/followups-r2.json, the latest of that batch, L204 drive/LEAN-L204-followups.json). Not already held by L096 or L204: L096 holds equipment class, hand-out to a named operator for a shift, the pre-use check and fuel and repair cost per unit; L204 holds odometer readings and fuel fills with litres per van. Neither records a battery charge or a gas-cylinder change. Re-run by script over all 410 followups*.json in lean-L001..L370 (297 folders), lean-L371 and the 71 drive/LEAN-L172..L242 files: 'battery charg|charger' 0, 'LPG|liquefied|gas cylinder|cylinder change' 0, forklift/industrial truck 4 (L092 x2, L096 x2), fuel fill 3 (L204, L217, L290), battery 3 (L071, L082 x2), all as the author read them; the other cylinder hits (L038 locks, L075 and L371 refrigerant) are unrelated. WORK-LEDGER.json on the pin (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for battery charg, cylinder, liquefied or forklift. The author's 408-file count was 410 when I counted because lean-L360 and lean-L361 gained a followups-r2.json after the author read; neither bears on the topic."
+  },
+  {
+   "id": "rows",
+   "verdict": "ACCEPT",
+   "text": "No new row, rows is empty and rowsNote says so; every gap the dossier names as held is held by a draft or amendment that exists in the file it names (L031 PARTS-CATALOG, L096 WAREHOUSE-DETAILS-DOOR and ORDER-DELIVERY, L137 PRODUCE-INTAKE and PRICE-LABELS, L059 LOSS-EXCEPTION-REPORT, L013 and L006 ORDER-DELIVERY, L046 PRODUCTION-ORDER, L002 INVOICE-STOCK, L055 METER-READINGS, L004 RECIPE-STOCK, L005 PRICE-LABELS)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Stock Movement record, fields line: 'type, including an adjustment, a set from Add Stock Record, and a transfer out and in'. A set is not a type: Add Stock Record writes a movement of type ADJUSTMENT with reason code SET (marketplace.service.ts:590, 650); only the transfer has its own types. Journey step 1 also says Add Stock Record 'adds the units', while the set writes the quantity on hand as a total and the movement holds the difference (marketplace.service.ts:639).",
+   "fix": "Say 'a set (reason code SET) from Add Stock Record' and 'sets the quantity on hand'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3206 (partial) is the weakest rating. It rests on the record half ('record weight or other production data'), as certified L046c1 11367, L137c2 11383 and L339 12796 do, but L257 8804 (weigh and tag containers) and L137c1 11379 (weight labels) are missing, and weight itself has no field (free text only). The partial holds only on the units moved kept as stock movements; the dossier says so and names both sibling sets, and no partial rests on an unruled owner question.",
+   "fix": "None required; keep the stated reason."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment point (3), the energy bought drawn from the expense that paid for it and shown per truck, overlaps L096 point (4), fuel and repair costs per unit. Points (1) and (2) (battery charge and gas-cylinder change per truck, shift and operator) and (4) (fault into the L041 defect report) are new.",
+   "fix": "State (3) as a cross-reference to L096 point (4) when filed."
+  },
+  {
+   "severity": "minor",
+   "text": "Sibling quotes in the row texts end in '...' (for example 'Move levers, depress foot pedals, or turn dials to ...'). These are opening-word quotes of the certified statements, labelled as such in notes.siblingMethod, not cut-off author text; every author string over 150 characters ends whole.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no hold: no ownedEvents prefix (none of the stock methods emits; inventory.low and inventory.out are emitted only from the store-order reorder check; calendar_event.* is not matched by /^calendar\\./, bridge line 91); the Free plan allows one stock location and Flow three; a transfer needs a second location; document generator and Asset Registry are used by no role; Time Off and approvals filing levels are right; approvals and licensing are honest; no law, standard or 'regulated' claim; OQ-ALB-01 neutral naming; Compliance register and workbench claims are true (the workbench tabs are demo evaluators that keep no record); all missing ratings follow the certified precedents named, and hidden modules are used for rating only, never as coverage."
+  }
+ ]
+}

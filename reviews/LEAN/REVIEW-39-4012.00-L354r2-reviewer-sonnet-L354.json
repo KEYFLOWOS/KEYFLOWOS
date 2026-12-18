@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L354",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-4012.00-L354r2.json",
+  "sha256": "fa1573101876b89861a79d6e5fd8a9c5c865f7ce58cb5fbe6807b552275d94b1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "614ee9e72bd7dff850172796c35be94fae64c46be459a8790e060f9f5c130d4e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck of r2 against r1: only records, journey, mechanismNote, timing, batch, siblingCheck, productGapsNote, productGaps, roleAccess and the new revision field changed, and every change is listed in revision.changes. Row 23183 is missing (counts 0/1/11 reproduce by script); its text rates it as a spoken conferring act with L147c2 18449 as precedent, and the email, catalogue description and FAQ are context. siblingCheck 23183 recomputed: 19 match, 6 same, 13 differ, 13 reasons given (reproduced). Dependent text (productGapsNote, mechanismNote, journey, roleAccess, row 23184) consistent. Asset Registry named with fields at asset-registry-panel.tsx and business-genome-tab.tsx:387, says it sends no reminder (true). lean_check LEAN_OK, lane_check LANE_OK. followups.json unchanged (614ee9e7...), verdicts as in the r1 review.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Revision r2 of 39-4012.00 (hash verified): full diff against r1 by key; recount of productGaps statuses (11 missing, 1 partial, 0 covered); 23183 text, siblingCheck counts (19/6/13) and all text citing 23183; Asset Registry cite; revision.changes against the actual diff; lean_check and lane_check; followups.json hash unchanged."
+}

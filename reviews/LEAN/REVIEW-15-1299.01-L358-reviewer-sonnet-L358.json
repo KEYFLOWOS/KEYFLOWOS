@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L358",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.01-L358.json",
+  "sha256": "26124b8599fecaa71d0c8d16f0e27a8e7d725d2ef9df969c0483851cc7202105"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8a5bbb250afe92b82831ecbd41d052310fc56c5070d45b8cb1a6496d9fc2dc66"
+ },
+ "result": "HOLD",
+ "checked": "15-1299.01 Web Administrators, pin 4aa0967638. Hashes of both files match. lean_check LEAN_OK and lane_check LANE_OK on the dossier (followups.json is not a dossier, so lean_check does not apply to it). O*NET by script: 35 tasks (34 Core, 1 Supplemental) at task_statements.csv:2597-2631 with text and type equal to the dossier; every importance value and every 'above N' rank in coreDutiesSelectionNote reproduces; task_ratings rows 22079-22393 (315) are IM rows of the right task; software_skills.csv:10281-10397 (117), the 14 tools rows match example and category, element counts (18, 9, 8, 8, 6, 6, 6; 56 across 29 others), Hot 46 and In Demand 22 reproduce; reported titles rows 1045, 1048, 1051, 1053 and the description at occupation_data.csv:130 match. Counts by script: 0 covered, 11 partial, 24 missing, equal to productGapsNote; the four scopeStatement term searches over 3,323 files reproduce (1 line; 0; 4 lines in 3 files; 4 lines in 4 files); the 14-line export/backup/restore route grep in row 14731 reproduces and no hit is in the site controller; WORK-LEDGER counts 106/361/171 and the six term counts (0,0,0,0,0,2,1) reproduce. All 52 'certified Lxxx row N (occ, status, ledger)' precedent assertions match the certified payloads and the named ledger holds that payload sha256. Product cites read with git show 4aa0967638 (documents.controller.ts:21, documents.service.ts 97-99/312/437-446/457-526, taxonomy and blueprints, nav-config 269/273/279/339, plans.ts 274/277, site.controller 115-119, team page presets/grid/Only their book/activity 50, identity.controller 1319-1372, commerce.controller 1254-1298/1588-1590, SendGmailMessageDto, crm note/task routes, create-note.dto 10,000, schema rows, booking-form.tsx:245, bookings.controller 204-207, booking drawer Complete, calendar create, merchandising banner, book/[slug]/page.tsx:1572-1574, Presence page, presence.controller 88-96, overview checks, flow router prefixes, event-bridge /^calendar\\./, v1-modules gate ranges). Roles: operations write plus settings read for the generator is stated; approver is recorded (documents.service 491-498, 514-524); no ownedEvents prefix claimed; T&T and licensing named no law or body. Rated each of the 11 partials against the rating rule, LC-D63b and LC-D64 and against 15-1xxx and nearby certified rows by word overlap (no same-task row rated differently; 13-1161.01 L218c1 row 16192 and 13-1199.06 L021c2 row 15719 support the own-page usage partial); partials resting on the business's own booking page (14733, 14749, 14760, 14748) are honestly scoped in the text and none rests on an unruled owner question; FAQ and policy pages are correctly not counted. About 85 absolute-word sentences (no, only, none, cannot, nothing, never) scanned and checked. Follow-ups: base draft FU-ATLAS-MAINTENANCE-PLAN exists in research/RP-DOSSIER-PURPOSE/followups.json (the batch it names), and the L202, L211, L216, L240 amendments exist; the three term searches over rows and amendsDrafts of 468 follow-up files reproduce 0, 0 and 3; no new row is claimed.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim: the own public page's 'traffic sources' are said not to be held. Record 'Own public page: content and usage (held)' fields end '(traffic sources and search-engine data (not held))', and row 14749 says 'Not held: usage data of a client's site ..., traffic sources and search-engine data'. A reachable v1 page contradicts it for the business's own page: Presence > Live Dashboard (tab in apps/web/src/app/app/presence/layout.tsx, route /app/presence/dashboard) has a 'Top traffic sources' card (apps/web/src/app/app/presence/dashboard/page.tsx:221-226), page views and unique visitors (134-135) and a views-to-bookings funnel (181-185); Presence > Insights (presence/insights/page.tsx; presence.controller.ts:146-153) generates '<source> drives most of your traffic: N% of recent visits' and a 'Referrer leaderboard' (apps/server/src/modules/site/presence/storefront-intelligence.service.ts:900-940). Neither is in V1_HIDDEN_MODULES (only /app/presence/pages is).",
+   "fix": "Say that Presence holds the own page's visit sources (Live Dashboard 'Top traffic sources', Insights referrer leaderboard) and keep 'not held' only for search-engine data (SEO is deferred, v1-modules.ts:403-419) and for client sites. Fix the record field list, row 14749 and the same wording in followups.json amendsDrafts."
+  },
+  {
+   "severity": "hold",
+   "text": "The own-page Presence figures are written as a complete list without 'including'. The record field list, row 14749 ('visits ... conversion, share clicks and WhatsApp clicks (page.tsx:217-234)') and the followups.json amendment ('its figures on Presence (visits, leads, bookings, orders, paid revenue, conversion, share and WhatsApp clicks ...)') name the eight KPI tiles only. The same Presence page also shows a Top product (views, orders) and Top service (views, bookings) row (apps/web/src/app/app/presence/page.tsx:405-419), and the Live Dashboard and Insights tabs add views, funnel and sources. Row 14745's 'Presence shows a set list of figures' rests on the same eight.",
+   "fix": "Write 'including' before each of these lists (dossier record, rows 14749 and 14745, and the amendment in followups.json) and add the top product/service views, the Live Dashboard and Insights."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 14756 (user testing or usage analyses, rated missing) rests on the same false picture: it says analysis is judgement and that the own page only has the 'Presence figures of row 14749'. Presence > Insights produces the analysis itself for the own page (storefront-intelligence.service.ts:900-940: top source, referrer leaderboard, per-category insights), so under the dossier's own treatment of own-page usage (14749 partial; certified 13-1161.01 L218c1 row 16192 'Collect and analyze Web metrics ... traffic mix' partial) the status needs a decision.",
+   "fix": "Re-rate 14756 partial for the business's own page with the Insights cite and 'Not held' for client sites, or state in the row why generated insights do not count; update productGapsNote counts (11/24 would become 12/23 if re-rated) and the reverse-check list."
+  },
+  {
+   "severity": "note",
+   "text": "Partials 14741, 14753, 14747, 14759 (document generator, operations write, settings read), 14744 and 14753 (contact note), 14752 and 14748 (Gmail send at revenue write), 14751 (quote under LC-D63b), 14733 and 14760 (own-page banner, storefront write, Free plan) checked and accepted: each cites code that exists as stated, the missing halves are named, and the generator rows state operations write. 14748's partial rests on the Settings > Team grid for who edits the public page (storefront level) plus the Gmail message, which is thin but honest about scope. 14751 is a borderline LC-D63b case (the budget supports a recommendation to a client); acceptable as author judgement and stated as such.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Stated counts that are produced by author scripts not in the batch folder (the '600 of 600 found' precedent map, the cite resolver, the parenthesis check in timing.finalCheckUtc) could not be re-run; the facts they assert (precedent statuses and ledgers) were re-derived independently and match. 14731's export list is a grep result and is labelled as one (14 lines, reproduced).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json verdict: no new row. One amendment of FU-ATLAS-MAINTENANCE-PLAN: base draft exists in research/RP-DOSSIER-PURPOSE/followups.json (the file it names) and the four earlier amendments exist; it is not a duplicate (no draft or WORK-LEDGER row holds visitor analytics, usage data, web admin or webmaster; 'intrusion|denial of service|ddos|firewall' matches only the L087, L211, L216 entries, none about a client site's usage figures or attack). checkedAgainst counts reproduce. Needs only the wording repair in findings 1 and 2 (the Presence list and the 'traffic sources' premise), not a different draft.",
+   "fix": "Repair the amendment text with the dossier and re-run the review."
+  }
+ ]
+}

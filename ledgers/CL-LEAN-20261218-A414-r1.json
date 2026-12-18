@@ -1,0 +1,165 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A414-r1",
+  "ledgerSequence": "A414",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L354-L371",
+  "timestampUtc": "2026-12-18T07:13:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L370",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "29-2036.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2036.00",
+      "title": "Medical Dosimetrists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L370",
+      "authorBatch": "L370",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-2036.00-L370.json",
+        "sha256": "6578ec5149e1fd3bbff79602efcecc7f87010680ccdcf5a7c9e2199bc9bfdda9",
+        "bytes": 67159,
+        "driveFileId": "1bpdYqCDdr-ZBAHoX-_Di3jZxemJGmyaD",
+        "receiptFile": "LEAN-29-2036.00-L370-receipt.json",
+        "receiptSha256": "64f746d5317e18a89441ed55e7200978998d84bf9d244ce10708cb15157bcf21",
+        "receiptDriveFileId": "1-ot4FjIKrEmB7bd3u4oaFwgBOQML_vVY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L370",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2036.00-L370-reviewer-sonnet-L370.json",
+        "sha256": "09a5ab87099ebeb6eb2b733440d572013930622e4c211956538a5ade4f5baf81",
+        "branchPath": "reviews/LEAN/REVIEW-29-2036.00-L370-reviewer-sonnet-L370.json",
+        "driveFileId": "1W1RiCZGDRAz8O5RGKL9aAmGVavUBSq0-",
+        "receiptSha256": "c835a3b79ea72e284d87bb3b541c9dd94bd8f909a6fdc72ad121a2ade60f7de6",
+        "receiptDriveFileId": "1iE3R_nMSwoMK28XBTa_Tt1p7Was88abg",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-29-2036.00-L370.json), the only revision, whose only review is a PASS. Tier C (relevance.csv:485, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 29.0 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 29-2036.00: 19 rows: 0 covered, 1 partial (22849), 18 missing (22837, 22848, 22844, 22834, 22833, 22838, 22850, 22836, 22832, 22842, 22847, 22843, 22839, 22851, 22835, 22840, 22846, 22841). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L370, batch 'L370', as found (matches the brief's author-L370). Not a supersession: 29-2036.00 was never lean-certified before.",
+        "counts": {
+          "rows": 19,
+          "covered": 0,
+          "partial": 1,
+          "missing": 18,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "22849"
+            ],
+            "missing": [
+              "22837",
+              "22848",
+              "22844",
+              "22834",
+              "22833",
+              "22838",
+              "22850",
+              "22836",
+              "22832",
+              "22842",
+              "22847",
+              "22843",
+              "22839",
+              "22851",
+              "22835",
+              "22840",
+              "22846",
+              "22841"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch 370, one occupation; as the author names them (derivedFrom): new dossier, batch L370; the health-data framing and the treatment rows follow the certified L199c1 radiation therapist dossier (29-1124.00, current payload LEAN-29-1124.00-L199c1.json in /home/user/work/current4/), with the imaging rows of the certified L125c2 (29-2034.00) and L143c2 (29-2033.00) dossiers and the LC-D64(3) patient-information rows of L194c2 (29-1221.00) and L075c2 (29-1215.00); precedent statuses were read by script (findrow.py in the scratch folder) from the current certified Claude payloads in /home/user/work/current4/ (map /home/user/work/current_payloads4.tsv)",
+        "keyflowosPin": "KEYFLOWOS 54bee40da8 (origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7, commit time 05:41:57 UTC on 2026-12-18, merge of PR #696 'fix/docker-and-actions-hardening', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Review minors (left in the review file): row 22849 equates the NON_PHI_PRACTICE mode with the privacy tier route where the mode also resolves from the archetype pack (non-phi-boundary.service.ts:40-100), stated as a risk and not a hold; approvalsNote cites FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN whose todo is about approvals completable without the named approver (optional rewording). One note: roleAccess crm write by per-module grant is honest at the pin."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L370",
+        "file": "LEAN-L370-followups.json",
+        "sourceFile": "followups.json (batch folder L370; the file of record, accepted by the PASS review)",
+        "sha256": "4e6af67e6e18c36f9d9ff45d38517fd67e4d980ea5b54fc0ab54c0251ac243f4",
+        "driveFileId": "1PcGnUe2W83WUc405FmL-nDc_W2Gz43ll",
+        "receiptFile": "LEAN-L370-followups-receipt.json",
+        "receiptSha256": "6f0bef59f2d407761140a91290f0ead93c383337c0f0f0811a2ce30bbaf02c89",
+        "receiptDriveFileId": "1TNgtE_6AL-3BLg3EHuLszTb0BpIG8vaI",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L370",
+        "review": {
+          "files": [
+            "REVIEW-29-2036.00-L370-reviewer-sonnet-L370.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 4e6af67e...) in REVIEW-29-2036.00-L370-reviewer-sonnet-L370.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L370",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "4e6af67e6e18c36f9d9ff45d38517fd67e4d980ea5b54fc0ab54c0251ac243f4"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is restricted by ruling (D-395, D-396 (1)), an act the rating rule leaves missing with no record named, or held by an existing draft or planned item named on its row; nothing is drafted here.",
+          "Cites pinned to KEYFLOWOS 54bee40da8. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L370: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L370 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 54bee40da8 (origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7, commit time 05:41:57 UTC on 2026-12-18, merge of PR #696 'fix/docker-and-actions-hardening', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L370, batch 'L370'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L370 (claude-sonnet-5-5); recorder recorder-L354-L371 (this session). No session is two of these.",
+    "Counts (from the file, by script): 29-2036.00: 19 rows: 0 covered, 1 partial (22849), 18 missing (22837, 22848, 22844, 22834, 22833, 22838, 22850, 22836, 22832, 22842, 22847, 22843, 22839, 22851, 22835, 22840, 22846, 22841).",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review files; nothing edited): Review minors (left in the review file): row 22849 equates the NON_PHI_PRACTICE mode with the privacy tier route where the mode also resolves from the archetype pack (non-phi-boundary.service.ts:40-100), stated as a risk and not a hold; approvalsNote cites FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN whose todo is about approvals completable without the named approver (optional rewording). One note: roleAccess crm write by per-module grant is honest at the pin.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L370 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L370-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L370/receipts/.",
+    "Lean total: 626 before, 627 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 626,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A413-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 627
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

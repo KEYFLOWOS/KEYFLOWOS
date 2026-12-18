@@ -1,0 +1,155 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A412-r1",
+  "ledgerSequence": "A412",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L354-L371",
+  "timestampUtc": "2026-12-18T07:13:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L367",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-7051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-7051.00",
+      "title": "Industrial Truck and Tractor Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L367",
+      "authorBatch": "L367",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-7051.00-L367.json",
+        "sha256": "99be6b5865377eb0b74a8d5a9c9c4d0eaad3e63255aeeeeda0ce0bdeed729889",
+        "bytes": 87341,
+        "driveFileId": "1GmFQqPxpDv4HFyKlFL9F1_8X7SsPYc8M",
+        "receiptFile": "LEAN-53-7051.00-L367-receipt.json",
+        "receiptSha256": "759de084e2b7d062e9aeecf494bbe39a130c0fc1eaabf79f8668362905139f20",
+        "receiptDriveFileId": "1f1fGIzLY_D6zEbkxyYzVdI3WfFcq3hFO"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L367",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-7051.00-L367-reviewer-sonnet-L367.json",
+        "sha256": "2e5abf7c68e130246a65b6b83927f97aa47317c9bb636075c3ad5ae2820d401d",
+        "branchPath": "reviews/LEAN/REVIEW-53-7051.00-L367-reviewer-sonnet-L367.json",
+        "driveFileId": "1n6MDjPAcqn25_eHUj8NxUKgyvtDy7yxG",
+        "receiptSha256": "ba865681ffb19fa90be3e0692fa87ac634f08ae9c8a3d031b2005269445974da",
+        "receiptDriveFileId": "1ad-h6XAGpWBKBepbR3m_CafRpsSLF3ZV",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-53-7051.00-L367.json), the only revision, whose only review is a PASS. Tier C (relevance.csv:986, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 29.1 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 53-7051.00: 9 rows: 0 covered, 1 partial (3206), 8 missing (3202, 3201, 15266, 3203, 15265, 3205, 3207, 3210). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L367, batch 'L367', as found (matches the brief's author-L367). Not a supersession: 53-7051.00 was never lean-certified before.",
+        "counts": {
+          "rows": 9,
+          "covered": 0,
+          "partial": 1,
+          "missing": 8,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3206"
+            ],
+            "missing": [
+              "3202",
+              "3201",
+              "15266",
+              "3203",
+              "15265",
+              "3205",
+              "3207",
+              "3210"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch 367, one occupation; as the author names them (derivedFrom): new dossier, batch L367, one occupation; the generator scripts and the shared product fragments (stock and its movements, calendar events, expenses, approvals and the equipment register) were copied from the builder of the hand laborers and freight, stock and material movers dossier (LEAN-53-7062.00-L356, written on the pin 4aa0967638, reviewed PASS with minor findings and not yet certified when read, read as a builder and not cited as a precedent) into /home/user/work/scratch/L367gen, its review's minor findings applied where the fragments carry them (the member stored on a movement, 'including' before incomplete lists, the Schedule hub's menu condition); every product cite here was resolved again on this batch's own archive of its pin; the frame and the ratings follow the certified dossiers of the material moving and handling occupations, among them the crane and tower operators (LEAN-53-7021.00-L218c1), the tank car, truck and ship loaders (LEAN-53-7121.00-L339), the refuse and recyclable material collectors (LEAN-53-7081.00-L351), the heavy and light truck drivers (LEAN-53-3032.00-L214c1, LEAN-53-3033.00-L204c1), the couriers and messengers (LEAN-43-5021.00-L231c1) and the weighers, measurers, checkers and samplers (LEAN-43-5111.00-L137c2); precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 54bee40da8 (origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7, commit time 05:41:57 UTC on 2026-12-18, merge of PR #696 'fix/docker-and-actions-hardening', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7 and every product cite is path:line on it)",
+        "minorFindings": [
+          "Review minors (left in the review file): the Stock Movement record says a set is a type (it is an ADJUSTMENT with reason code SET, marketplace.service.ts:590, 650) and journey step 1 says Add Stock Record 'adds the units' where a set writes the total on hand; row 3206 (partial) is the weakest rating and rests only on the units moved kept as stock movements; amendment point (3) overlaps L096 point (4) and should be a cross-reference when filed; sibling quotes end in '...' as opening-word quotes (not a defect)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L367",
+        "file": "LEAN-L367-followups.json",
+        "sourceFile": "followups.json (batch folder L367; the file of record, accepted by the PASS review)",
+        "sha256": "6d42710225bfd68ef4b98d357512a8dcca30d3e5a062dbab342c89128506fa9a",
+        "driveFileId": "1SSEuPvXBRw3GT9oh7idMB0rAyQ5Vi5P5",
+        "receiptFile": "LEAN-L367-followups-receipt.json",
+        "receiptSha256": "b432c8837d1d06a66a256dfb3656b06b939814e48e3c84c74cebc8fd15ce9920",
+        "receiptDriveFileId": "1Vthk9c8pv4ujfGyBpAfKudsVwsG9eb8e",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L367",
+        "review": {
+          "files": [
+            "REVIEW-53-7051.00-L367-reviewer-sonnet-L367.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 6d427102...) in REVIEW-53-7051.00-L367-reviewer-sonnet-L367.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L367",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "6d42710225bfd68ef4b98d357512a8dcca30d3e5a062dbab342c89128506fa9a"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-EQUIPMENT-REGISTER (L003 draft, with its L041, L096 and L204 amendments): (1) each battery charge of an electric truck recorded against the truck, shift and operator, (2) a liquefied-gas cylinder change per truck, (3) the energy bought drawn from the expense that paid for it and shown per truck (overlaps L096 point (4)), (4) a fault into the L041 defect report. Reviewed ACCEPT: not held by L096 or L204.",
+          "Every other gap is held by an existing draft named on its row or is a physical or inspecting act with no record of its own. Cites pinned to KEYFLOWOS 54bee40da8. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L367: 0 new rows and 1 amendment (FU-ATLAS-EQUIPMENT-REGISTER)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L367 (one new occupation under LC-D65), certified from its r1; relevanceTier 'C' on the entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 54bee40da8 (origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7, commit time 05:41:57 UTC on 2026-12-18, merge of PR #696 'fix/docker-and-actions-hardening', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L367, batch 'L367'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L367 (claude-sonnet-5-5); recorder recorder-L354-L371 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-7051.00: 9 rows: 0 covered, 1 partial (3206), 8 missing (3202, 3201, 15266, 3203, 15265, 3205, 3207, 3210).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-EQUIPMENT-REGISTER (L003 draft): battery charge and gas-cylinder change per truck, shift and operator, energy cost per truck, fault into the L041 defect report",
+    "Reviewer backlog (left in the review files; nothing edited): Review minors (left in the review file): the Stock Movement record says a set is a type (it is an ADJUSTMENT with reason code SET, marketplace.service.ts:590, 650) and journey step 1 says Add Stock Record 'adds the units' where a set writes the total on hand; row 3206 (partial) is the weakest rating and rests only on the units moved kept as stock movements; amendment point (3) overlaps L096 point (4) and should be a cross-reference when filed; sibling quotes end in '...' as opening-word quotes (not a defect).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L367 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L367-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L367/receipts/.",
+    "Lean total: 624 before, 625 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 624,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A411-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 625
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

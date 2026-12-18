@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L358",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.01-L358r2.json",
+  "sha256": "22a50c91d0c72399fd46117a6be1607a6b70be58f4a996f2e0aa9df2d07aac78"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "acb5a52e8c97a4cb0f78e48a89e54ae1dea947c5435f21a0dcc92356f7f39c1f"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 against r1 by field-level diff: hashes match, lean_check LEAN_OK, lane_check LANE_OK. Every change is listed in revision.changes. Counts by script 0/12/23 equal productGapsNote with 14756 moved to partial. New cites read at 4aa0967638: presence/page.tsx:403-420, presence/layout.tsx:35-36 and 80-81, insights/page.tsx:58, dashboard/page.tsx:134-135, 178-185, 221-226, presence.controller.ts:145-153, storefront-intelligence.service.ts:902-940. Row 14756: partial for the own page only, with client sites and user testing kept missing, supported by certified L021c2 15719 and L218c1 16192 (both partial) and consistent with 14749; the L240c1 21688 missing difference is stated. Traffic sources no longer called not held; only search-engine data is. Presence lists now say including. followups-r2.json: only the amendment text changed (including, top item views, dashboard sources, insights, task 14756 at task_statements.csv:2607 with importance 4.06); base draft and non-duplicate verdict unchanged, no new row.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 holds are repaired. 14756 re-rating judged correct: Presence Insights generates the usage analysis itself for the own page; the client-site and testing halves stay missing and are stated.",
+   "fix": "none"
+  }
+ ],
+ "priorReview": {
+  "file": "REVIEW-15-1299.01-L358-reviewer-sonnet-L358.json",
+  "sha256": "0fe40b225c775d78c0c03e2312b90f1bb9057be6309112bb24958c05208ff42f",
+  "result": "HOLD"
+ }
+}

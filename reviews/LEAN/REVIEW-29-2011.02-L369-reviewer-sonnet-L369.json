@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L369",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2011.02-L369.json",
+  "sha256": "8d190fa4f27d48082bac9036bd81b630f08fb96c5bc3bd24889270262feb4627"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cb252feb39fb82dfec83d0b6b315464f95474d5c0e7035396e06177be844657e"
+ },
+ "result": "PASS",
+ "checked": "29-2011.02 Cytotechnologists, pin 54bee40da8, hashes matched before reading. lean_check LEAN_OK and lane_check LANE_OK on the dossier (followups.json is not a dossier, so lean_check does not apply to it). O*NET by script against the pinned CSVs: 13 tasks (9444-9456, 12 Core, 1 Supplemental), every task text, type, row number and IM value and rating row, the 'above N' ranks, 39 software rows (23646-23684; 35 Medical, 5 Hot Technology, 0 In Demand), description row 476, 0 emerging tasks, relevance.csv:476 tier C and tierCAll in the lane file. All 98 distinct cited path:line ranges resolve on the pin; I read about 70 of them (bookings.controller 139/161/183/204, booking-form:245, Booking.staffId schema:3870, performance-view:124-142, crm controller/notes, custom-field DTO (nine types), contact search, Non-PHI guard sites and the booking note gap, privacy tier default and route, inventory adjust and six reason codes, plans.ts 343 and 360, Asset Registry form, statuses, Upcoming expirations and asset.expiring_soon, compliance equipment panel, calendar create dialog and Mark done, team presets and Only their book, approval types and filing levels, policy-engine tiers, autonomy and authority-grant labels, nav-config doors, v1-modules entries for portal, key_inbox and performance, event bridge patterns). Term search reproduced exactly (3,319 files; cytolog, cytotech, papanicolaou, pap smear, specimen, microscop, laborator, fna 0; patholog 5 lines in 4 files; biops 2 in 1; aspirat 6 in 5, each hit read). WORK-LEDGER counts (106, 361, 171) and every term count (0 except slides 2 unrelated rows) reproduced; the draft-file counts (pathologist 1, specimen 14 pairs, continuing.education 2, work assignment 1, the rest 0) reproduced across 482 followups files. Rating: recount 0 covered, 2 partial, 11 missing matches productGapsNote; every certified precedent row cited (L247c1 x9, L138c2 19389 partial and 19381 missing, L125c2 22828, L111c3 11432, L160c2, L123c2, L099c4, L056c1, L097c3, L164c1 18535, L177c2, L243c1, L210c1, L004c1 2150) read by script from current4 with the status the dossier states. LC-D64(3): 17401 is partial only for the contact's identity and contact details (name, phone, email, Date custom field, referring doctor as a contact); the specimen documentation, findings, slides and reports are held out by D-395 and D-396 (1), no clinical datum or clinical field enters KEYFLOW, no service or record is named after a clinical datum ('clinic visit', OQ-ALB-01), the Non-PHI guard scope is stated correctly (contact notes and fields in NON_PHI_PRACTICE only, booking notes unguarded), D-395/D-396/D-381 text matches BUILD-MAP-001.md:1386, 1400, 1401, open owner questions OQ-A2-02, -03, -07 and OQ-ALB-01 are quoted at the right lines and not relied on to rate coverage. LC-D64(1): 17407 is partial because a clinic visit is a booking that names a staff member (Booking.staffId; the in-app form requires one, booking-form.tsx:245; Bookings > Performance counts per staff member); bench work assignment, moving a booking to another member (reschedule takes only a start time), assigning work with a deadline (no web caller of the contact-task route sends an assignee) and a rota are named as not held and as held by FU-ATLAS-WORK-ASSIGNMENT (L012), FU-ATLAS-BOOKING-REASSIGN (L006) and FU-ATLAS-SHIFT-ROTA (L004), all of which exist. Supervising, clinical, bench, repair and attending rows are missing, consistent with L247c1. Absolute-word scan by script: 80 sentences with no/only/none/nothing/cannot/never/every/all listed and about 30 checked against code, ledgers or CSVs (none contradicted). roleAccess, approvals (nine types, filing at expenses/revenue/content/operations write, decided at operations write), licensing (unknown, UNVERIFIED, no body named), ttNote (no law, board or standard named, nothing called regulated) and ownedEvents (empty with a note; booking, asset.expiring_soon and calendar_event emitters exist, and calendar_event is correctly not matched by /^calendar\\./) are honest. No role uses the document generator, so the operations-write rule is not engaged; its AI-off exclusion (documents.service.ts:233) matches the L247c1 precedent. No hidden module (portal, key_inbox, performance) is counted as coverage. Strings over 200 characters end whole. followups.json: no new row and no amendment; checked that each draft it references exists in the file named (L003, L004, L006, L012, L033, L099 amendment, L167 r2, L247) and that nothing in WORK-LEDGER, the lean-L0*/L1*/ files or the drive L172-L242 files already or newly overlaps a gap it would draft.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "siblingCheck names L004c1 row 2150 for 17407 but not the nearest same-group row, L247c1 row 1894 ('Supervise, train, or direct lab assistants, medical and clinical laboratory technicians or technologists', missing). The ratings are still consistent: 1894 is supervising and directing (missing under LC-D64), 17407 is assigning, and partial follows L125c2 22828 and L111c3 11432. 17407's partial rests only on clinic-visit bookings, which the row says plainly.",
+   "fix": "Optional: add L247c1 row 1894 to siblingCheck with that reason."
+  },
+  {
+   "severity": "note",
+   "text": "17401 is the thinnest partial: the task wording (verifying a specimen label against the patient) sits close to L138c2 19381 (missing). It stays partial because the row is explicitly rated on the non-clinical identity record only (LC-D64 (3), as L138c2 19389), and the dossier states the specimen half is not held by ruling.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json fails lean_check with schema problems because it is a follow-up file, not a dossier; this is expected and not a defect.",
+   "fix": "none"
+  }
+ ]
+}

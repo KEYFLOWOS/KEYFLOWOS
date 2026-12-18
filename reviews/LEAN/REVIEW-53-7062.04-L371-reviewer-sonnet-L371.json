@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L371",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7062.04-L371.json",
+  "sha256": "d65df87d9225b29fa9b1004e06ff4f5fb3f6000646595e8893117ea8172234ec"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "84dda287cff71af92445cec78ff0ce0656aef387138275f8795eb75c3e8b4a63"
+ },
+ "result": "PASS",
+ "checked": "Both hashes matched before reading. lean_check (pinned O*NET folder) printed LEAN_OK on the dossier and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: the 14 task rows (task_statements.csv:18697-18710, text, Task ID, type; 5 Core, 9 Supplemental), every IM value and task_ratings row, the 'above N' ranks, ordering, the 4 software rows (31747-31750, 3 Hot Technology), occupation_data:989, sample titles 8106-8113, related_occupations 18282-18301, relevance.csv:989 (tier C). Product cites read with git show 54bee40da8 (no checkout): Product, InventoryStock, StockMovement, Expense, Invoice, Booking and ContactNote schema lines; inventory-command-center six reasons and Stock Movement Log; marketplace.controller stock routes and the 100-movement default; commerce and expense controllers and the whole-unit invoice check; calendar create dialog and Mark done; booking notes drawer; booking-form staff requirement; booking.completed invoice-draft conditions; Staff preset levels (team/page.tsx:113-127); approval types and filing/decision levels; plans.ts Free limits (1 stock location, 5 invoices a month); nav-config Sales hub, Compliance entry and Schedule hub rule; v1-modules hidden list (no row counts a hidden module as coverage); equipment register panel fields. The scopeStatement term search was rerun by script on my own archive of the pin (3,319 files; 16 patterns): every count reproduces, including the 3 refrigerant lines in 3 LC-D57 files and the 1 'appliance' line. The twelve onboarding templates and the eight no-match phrases were replayed. Counts recomputed by script: 14 rows = 0 covered, 1 partial (17881), 13 missing; the 9 precedent payloads' row and status counts; every cited precedent row's status (33 rows across L213c1, L232c1, L225c1, L351, L356, L075c3, L062c2 and others) in current4, lean-L351/L356/L339/L318 and the corr folders; a wider script search of certified record-or-log-of-waste rows finds only partial rows, consistent with 17881. 63 absolute-word sentences (no, only, cannot, nothing, none, never) were extracted by script and the code-dependent ones checked (uploads, inventory.low/out callers, stock routes emitting no event, Schedule hub, approval types, calendar_event prefix, equipment-register absence of use logs, Free-plan limits). ownedEvents is empty and the note is true. Licensing/ttNote are UNVERIFIED and name no law, board or standard. No clinical datum, no document generator use, no role using it without operations write. Follow-ups: the base draft FU-ATLAS-REFRIGERANT-LOG exists in the research file and in lean-L075/followups-r2.json (the latest L075 follow-up file); the L371 amendment (an entry per appliance taken in for scrapping, other substances, per-container contents) is new against the WORK-LEDGER on the pin and on origin/main 7b1fd04dfe (0 refrigerant, recycl, appliance rows), every followups*.json in lean-L001 to lean-L377 (including L360r2, L361r2, L367, L372-L377 written after the author's index) and drive/LEAN-L172 to L242; every referenced draft id exists in the file named. The followups checkedAgainst counts (106/361/171 ledger rows, 15 research drafts, and the per-pattern object counts 6, 7, 18, 9, 0, 0, 8, 1, 8, with the leading-boundary-only wording used for the file index) reproduce by script; the 409-file figure is 411 now only because lean-L360r2 and lean-L361r2 were written after the author's index. The diff of the L356 pin against this pin lists the one Dockerfile.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess row for the owner's 'settings write' says the equipment register is reached 'under Settings > Compliance'. The register save (PUT reusable-capabilities/assets) needs operations write and a business-owner membership (reusable-capabilities.controller.ts:423-433, assertCapabilitiesOwner :103-111), not settings write; a Staff member (operations read) can open the page but not save an entry. The owner's operations write row already covers it, and no row rests on the register, so the status is unaffected.",
+   "fix": "In the settings row's why, say the page is under Settings and that saving an entry needs operations write and the owner; the register entry also requires a label and a serial number."
+  },
+  {
+   "severity": "minor",
+   "text": "Time-dependent counts in followups.json checkedAgainst (409 files in 298 folders) read 411 files in 298 folders now, because lean-L360r2 and lean-L361r2 were written after the author's index. Both new files contain no refrigerant, appliance or recycling text, so the verdicts are unchanged.",
+   "fix": "None needed; a recorder may restate the count with its time."
+  }
+ ]
+}

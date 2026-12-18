@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L370",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2036.00-L370.json",
+  "sha256": "6578ec5149e1fd3bbff79602efcecc7f87010680ccdcf5a7c9e2199bc9bfdda9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4e6af67e6e18c36f9d9ff45d38517fd67e4d980ea5b54fc0ab54c0251ac243f4"
+ },
+ "result": "PASS",
+ "checked": "Medical Dosimetrists 29-2036.00 (tier C, LC-D65 lane). Hashes matched both files. lean_check LEAN_OK and lane_check LANE_OK on the dossier. O*NET re-read from the pinned CSVs by script: all 19 tasks (16 Core, 3 Supplemental, task_statements.csv:9606-9624), text, type, IM value and both row numbers match; the 'above N' ranks reproduce; 4 software rows (23806-23809), 3 Medical and 1 Development environment, Hot 3, In Demand 2; occupation description at occupation_data.csv:485; no emerging_tasks row. Product cites opened with git show/archive at 54bee40da8: team presets (page.tsx:113-114,126,139,153-159: Staff crm read, Front desk crm read, per-module PermissionEditor exists so crm write by grant is honest and disclosed), crm.controller 600-606 and 1042-1045 and custom-fields controller 44-47 (crm write), nine custom-field types (dto:3-13), contact form Status/Tags/Lifecycle (free text), Booking schema and booking-form.tsx:245 (staff required in app), calendar create dialog payload and Mark done (event-drawer.tsx:302-306), Asset Registry form fields, content write gate, asset.expiring_soon emission, Upcoming expirations list and deferral of /app/temporal-flow, approval types and levels (approval-request.service.ts:15-25,105-121), approval.controller 134-135, nav-config 279/282/339, flow-router 77-79, ownedEvents emitters (crm.service 1005/1535, bridge :34, bookings.service 720/1945), Non-PHI guard calls and STANDARD pass-through, privacy tier default and PUT route; V1_HIDDEN_MODULES (portal :697, flow_hubs :851) not counted as coverage. D-395, D-396 (1), D-381 text and OQ/plan/ledger ids (9181, 9189, 9221, 9269, 7693; plan 16343, 16469, 14213, 14249, 17333, 17668, 18249) read at the pin. Counts reproduced by script: 19 rows, 0 covered, 1 partial (22849), 18 missing; term search over apps and packages (.ts/.tsx/.prisma, spec/test skipped): dosimetr, radiat, radiother, brachy, linac, immobili 0 each, oncolog 4, treatment-plan 1; assertPayloadAllowed list (no bookings file); 0 web hits for healthcare-privacy, privacy/tier, privacyTier. Rating rule: 22849 partial is consistent with LC-D64(3) and certified precedents of the 29- group (7774, 7791, 7811, 7822, 22717, 22819 partial); every other row (clinical, planning, calculating, imaging, fabricating, checking, conferring, teaching, research) is missing as in L199c1, L143c2, L125c2 and L147c2 precedents read from /home/user/work/current4/. LC-D64(3) respected: the partial is the non-clinical contact record only; doses and plans stay out under D-395/D-396; no clinical datum or clinical session name enters KEYFLOW (service named neutrally, OQ-ALB-01). No law, board, licence or 'regulated' claim is made (ttNote UNVERIFIED, licensing unknown/UNVERIFIED). Sampled 20 absolute-word sentences (no/only/none/nothing/cannot) across scopeStatement, productGaps, roleAccessNote, approvals and ownedEventsNote against the code; all hold. Document generator is used by no role. Every field list says 'including' or is complete. Follow-ups: rows is empty, amendsDrafts is empty; WORK-LEDGER at the pin (106 in_flight, 361 follow_ups, 171 owner_queue) holds 0 rows for dosimetr, radiat, radiother, brachy, oncolog, treatment plan; the 404 follow-up files/293 folders and 1054 FU objects at the author's time reproduce (411 files now, later batches added); referenced FU ids exist in the named files.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "roleAccess gives the dosimetrist crm write 'by per-module grant' while the Staff preset is crm read. This is honest at the pin: the Permissions editor sets each of the 14 modules per member (team/page.tsx:531-600), the owner holds admin, crm write is sufficient for contact create, notes and custom-field values (crm.controller.ts:600-606, 1042-1045), and the grant is stated in roleAccess and in row 22849. D-395/D-396 (1) and LC-D64(3) are respected: only the non-clinical contact and note part is partial.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22849 says a contact's tags, custom values and notes are checked 'in a workspace whose compliance mode is NON_PHI_PRACTICE' and then discusses the strict privacy tier default. The mode resolves from complianceData and the industry archetype pack (non-phi-boundary.service.ts:40-100), not from the privacyTier, so a clinic archetype may be guarded without the tier route being called. The text does not equate the two and states it as a risk, so it is not a hold.",
+   "fix": "Optionally say the mode also comes from the archetype pack."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote cites FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN for 'An approval must be decided by a named person'; that todo is about approvals being completable without the named approver. Meaning is close enough.",
+   "fix": "Optionally reword to 'a todo says an approval can be completed without its named approver'."
+  }
+ ]
+}

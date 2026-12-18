@@ -1,0 +1,190 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A409-r1",
+  "ledgerSequence": "A409",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L354-L371",
+  "timestampUtc": "2026-12-18T07:13:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L354",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "39-4012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-4012.00",
+      "title": "Crematory Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L354",
+      "authorBatch": "L354r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-39-4012.00-L354r2.json",
+        "sha256": "fa1573101876b89861a79d6e5fd8a9c5c865f7ce58cb5fbe6807b552275d94b1",
+        "bytes": 111377,
+        "driveFileId": "169fP_EZYb9u_Hq3V1QrSkBgsXrYymOLe",
+        "receiptFile": "LEAN-39-4012.00-L354r2-receipt.json",
+        "receiptSha256": "19c83088673ae7d76b0b6abc53717f0154630ad9591e537ab62df661738a8399",
+        "receiptDriveFileId": "16RrVS9pappXDs3zgyCSRde5loCYVQXW-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L354",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-4012.00-L354r2-reviewer-sonnet-L354.json",
+        "sha256": "00fa1ae898499dd11240a7fc1d67c6418a35488ebee6594b3ca35bde18bfc2f1",
+        "branchPath": "reviews/LEAN/REVIEW-39-4012.00-L354r2-reviewer-sonnet-L354.json",
+        "driveFileId": "1VvRw4nYOsjcudmuK_net3ux1xzxCUozT",
+        "receiptSha256": "418b09867ccd581565939cdfd1551b5987b5d7692b80cd58fde6498babe339aa",
+        "receiptDriveFileId": "1xD1HmcaIMhq9GHuTC7BW-La1sH7_SqBe",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-39-4012.00-L354r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:600, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 30 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 39-4012.00: 12 rows: 0 covered, 1 partial (23181), 11 missing (23180, 23182, 23183, 23184, 23185, 23186, 23187, 23188, 23189, 23190, 23191). Why HOLD (r1, reviewer-sonnet-L354): row 23183 ('Explain the cremation process to family or friends of the deceased.') was rated partial on a substitute (an email composed from the booking drawer, the public catalogue's service description and a generator FAQ Document), but the task names a spoken explanation, a conferring act, so under the rating rule and LC-D55c it is missing. What changed in r2 (as its revision.changes lists it): 23183 partial to missing with the email, catalogue description and FAQ named as context around the act and L147c2 row 18449 as precedent; siblingCheck 23183 recomputed (19 match, 6 same, 13 differ, with a reason for each of the 13); productGapsNote, mechanismNote, journey step 2, roleAccess texts and row 23184 aligned (counts now 0 covered, 1 partial, 11 missing); the Asset Registry named beside the equipment register in the records row (a reviewer minor); followups.json unchanged. The same reviewer rechecked r2 as a delta against r1 and passed it (REVIEW-39-4012.00-L354r2-reviewer-sonnet-L354.json). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L354, batch 'L354r2', as found (matches the brief's author-L354). Not a supersession: 39-4012.00 was never lean-certified before.",
+        "counts": {
+          "rows": 12,
+          "covered": 0,
+          "partial": 1,
+          "missing": 11,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "23181"
+            ],
+            "missing": [
+              "23180",
+              "23182",
+              "23183",
+              "23184",
+              "23185",
+              "23186",
+              "23187",
+              "23188",
+              "23189",
+              "23190",
+              "23191"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch 354, one occupation; as the author names them (derivedFrom): new dossier, batch L354, one occupation; the generator scripts and the shared product fragments (bookings, calendar events, contact notes and tasks, expenses, the document generator, approvals and the equipment register) were carried over from the builder of the L351 refuse and recyclable material collectors dossier (LEAN-53-7081.00-L351, written on the same pin 4aa0967638 and not yet certified when read, so read as a builder and not cited as a precedent), each cite resolved again on this batch's own archive of the pin; the frame and the ratings follow the certified dossiers of the funeral occupations, the embalmers (LEAN-39-4011.00-L106c3), the funeral attendants (LEAN-39-4021.00-L049r2), the morticians, undertakers and funeral arrangers (LEAN-39-4031.00-L002c2) and the funeral home managers (LEAN-11-9171.00-L016c2), with the coroners (LEAN-13-1041.06-L201c2) for records about a deceased person and the veterinary technologists (LEAN-29-2056.00-L098c4) for the remains of animals; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+        "minorFindings": [
+          "r1 HOLD review: the row 23183 rating (repaired in r2) and two minors: the followups.json checkedAgainst count (394 files in 284 folders) was true at 06:10Z and read 396 files in 286 folders at review (left as written; the amendment is unaffected), and the Asset Registry was not named beside the equipment register (repaired in r2).",
+          "r2 review: one note (delta recheck, no finding)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-39-4012.00-L354-reviewer-sonnet-L354.json",
+          "result": "HOLD",
+          "sha256": "33c8ff8afcc78eb023289af2899c51b9d66a6c52042180774bde9f0eb247549f",
+          "payloadSha256": "b3180e051369bd2f61066b9ff7e0b0375c501a472096f03a0f30039b2ebfa611",
+          "followupsPayloadSha256": "614ee9e72bd7dff850172796c35be94fae64c46be459a8790e060f9f5c130d4e",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L354",
+          "branchPath": "reviews/LEAN/REVIEW-39-4012.00-L354-reviewer-sonnet-L354.json",
+          "driveFileId": "1phOz_4g2URcduPAHdwYtGBgEN8sK3KUo",
+          "receiptSha256": "261350868580e875cd7ff3da712d5e2cb313e9027c8bf0a8a965ade890ed64ec",
+          "receiptDriveFileId": "1oQzJBof3JPurEe1fXBHD8wo5rW6XdnS1"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-4012.00-L354r2-reviewer-sonnet-L354.json",
+          "result": "PASS",
+          "sha256": "00fa1ae898499dd11240a7fc1d67c6418a35488ebee6594b3ca35bde18bfc2f1",
+          "payloadSha256": "fa1573101876b89861a79d6e5fd8a9c5c865f7ce58cb5fbe6807b552275d94b1",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L354"
+        },
+        "r1Payload": {
+          "file": "LEAN-39-4012.00-L354.json",
+          "sha256": "b3180e051369bd2f61066b9ff7e0b0375c501a472096f03a0f30039b2ebfa611",
+          "bytes": 98174,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L354",
+          "driveFileId": "1yqvoacu5g7K12F7vwRlRMffz76LLa1Gk",
+          "receiptFile": "LEAN-39-4012.00-L354-receipt.json",
+          "receiptSha256": "a14f3a7629f6b86280e858c871a9ab8921ea1215d501b1f09ba44357cb5bc081",
+          "receiptDriveFileId": "1cAsSFp1blMTUI4ek9hYjQeuESteTUssp",
+          "status": "held, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L354",
+        "file": "LEAN-L354-followups.json",
+        "sourceFile": "followups.json (batch folder L354; the file of record, accepted by the PASS review; unchanged between r1 and r2)",
+        "sha256": "614ee9e72bd7dff850172796c35be94fae64c46be459a8790e060f9f5c130d4e",
+        "driveFileId": "1kgeMQJX-iqImZwxCw-nSEv74i5xfgcvB",
+        "receiptFile": "LEAN-L354-followups-receipt.json",
+        "receiptSha256": "802b06a08549e1891d5eb440ca6f90965885fbf561508c876fe66a5c82d21f38",
+        "receiptDriveFileId": "1l_H-wSYYwKzbvkYX9VGBmDQ_cFOIyNrP",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L354",
+        "review": {
+          "files": [
+            "REVIEW-39-4012.00-L354-reviewer-sonnet-L354.json",
+            "REVIEW-39-4012.00-L354r2-reviewer-sonnet-L354.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 614ee9e7...) in REVIEW-39-4012.00-L354-reviewer-sonnet-L354.json, REVIEW-39-4012.00-L354r2-reviewer-sonnet-L354.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L354",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "614ee9e72bd7dff850172796c35be94fae64c46be459a8790e060f9f5c130d4e"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-ENGAGEMENT-RECORD (L002 draft, with its L016, L049 and L106 funeral amendments): a cremation record on the case with the identity check before cremation, a cremation register entry per cremation (date, times, chamber, operator) and the divided portions of the remains with container or tag, recipient and release; person's data waits on the L201 FU-ATLAS-DECEASED-DATA-SCOPE owner question. Every other gap is held by a draft named on its row or is a physical, checking or conferring act with no record of its own (rating rule).",
+          "Cites pinned to KEYFLOWOS 4aa0967638. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L354: 0 new rows and 1 amendment (FU-ATLAS-ENGAGEMENT-RECORD). followups.json is the file of record for both revisions."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L354 (one new occupation under LC-D65), certified from its r2; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A401-r1.json (r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 4aa0967638 (origin/main 4aa09676388c875f44fff909bbc2a54390bac205, commit time 04:44:34 UTC on 2026-12-18, merge of PR #723 'fix/dissector-w7-formal-dst-pbt-aisvs-otel', read by this recorder with git log in the KEYFLOWOS clone and as pinned in CL-LEAN-20261218-A393-r1.json; the payload and its follow-up file state origin/main 4aa09676388c875f44fff909bbc2a54390bac205 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L354, batch 'L354r2'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L354 (claude-sonnet-5-5); recorder recorder-L354-L371 (this session). No session is two of these.",
+    "Counts (from the file, by script): 39-4012.00: 12 rows: 0 covered, 1 partial (23181), 11 missing (23180, 23182, 23183, 23184, 23185, 23186, 23187, 23188, 23189, 23190, 23191).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-ENGAGEMENT-RECORD (L002 draft): cremation record (identity check, cremation register entry, divided portions of the remains and their release); person's data waits on L201 FU-ATLAS-DECEASED-DATA-SCOPE",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: the row 23183 rating (repaired in r2) and two minors: the followups.json checkedAgainst count (394 files in 284 folders) was true at 06:10Z and read 396 files in 286 folders at review (left as written; the amendment is unaffected), and the Asset Registry was not named beside the equipment register (repaired in r2). r2 review: one note (delta recheck, no finding).",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L354 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L354-followups*.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L354/receipts/. The r1 payload and r1 HOLD review were uploaded with receipts but not certified.",
+    "Lean total: 621 before, 622 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 621,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A408-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 622
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

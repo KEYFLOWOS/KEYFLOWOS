@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L366",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1113.00-L366.json",
+  "sha256": "9846758ad83c614444d90cb2b5f837161319819dc2a3bba59a0e9672a39953d2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e60a3a89eb2c4a776f662e780c2beb8341617e25958912df4c97d2e709d919fb"
+ },
+ "result": "PASS",
+ "checked": "25-1113.00 Social Work Teachers, Postsecondary (tier C, LC-D65). Hashes of both files matched the brief. lean_check printed LEAN_OK on the dossier (it rejects followups.json as a non-dossier, as expected) and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: 24 tasks at task_statements.csv:6481-6504 (20 Core, 4 Supplemental), all 24 Task IDs and texts, every IM value, the 'above N' rank of each task and the 3 ties, task_ratings rows 56585-56800 (216), 19 software rows 19679-19697 (7 Hot Technology, 1 In Demand, 10 kinds), description at occupation_data.csv:326, no emerging_tasks row, relevance.csv:326 score 29.1 tier C. Product: all 54 cited files and 96 cited ranges resolve on 54bee40da8 (script, no out-of-range line), and I read the load-bearing ones with git show: documents.controller.ts:21 (generator, operations write), profile/page.tsx:74 and documents-tab.tsx:287-296 (Outputs tab and generate), nav-config.ts:279/339, plans.ts:341-343/358-360/396-397/407-408 (staff 1 and 5, one stock location on Free, 3 on Flow, 5 invoices a month on Free), documents.service.ts:491-498/514-524/797-811 (approver recorded, refused without identity, email to the asker or the first member), documents page .txt download at :725 and statuses at :909-912, document-taxonomy.ts (0 lines for syllab, course, handout, lesson, exam, quiz, bibliograph, reading list; Proposal Template at :206), bookings.service.ts:1241-1256/1366-1381 (windows; clash by staff or by service when none), book/[slug]/page.tsx:971, booking-form.tsx:245, booking-detail-drawer.tsx:726-733, create-note.dto.ts:6 (10,000), custom-field-definition.dto.ts:3-13 (nine types), crm.controller.ts 600-606/737-743/1042-1045, calendar controller 448-450, create-event-dialog.tsx:165-174, event-drawer.tsx:302-306 (Mark done), approval-request.service.ts:15-25/105-122 (nine types and filing levels), approval.controller.ts:134-135, approvals/page.tsx:148-151 and the nine type options, policy-engine.ts:178-183/216-221, team/page.tsx:113-126/582-589/612-616 (Staff preset bookings write, settings/team/ai/connect none, read elsewhere; 'Only their book'), module-vocabulary.ts:72, autonomy page:156, ai page:886, v1-modules.ts procurement/suppliers/community entries (deferred, none counted as coverage), WORK-LEDGER.json:9268-9273 (OQ-ALB-01 open), BUILD-MAP-001.md:1400 (D-395), flow-router.service.ts:35-36, bookings.service.ts:720 (booking.completed), calendar-action-intelligence.service.ts:63 (calendar_event.*). Counts reproduced by script: 24 rows = 0 covered, 7 partial (6244, 6249, 6251, 6246, 6255, 6256, 6252), 17 missing; term search on the pinned archive (3,319 .ts/.tsx/.prisma files, tests skipped): 0 for syllab, lecturer, gradebook, universit, faculty, semester, timetabl, social work, practicum, field work, intern; 1 for office hours; 6 lines in 5 files for placement; 21 lines in 9 files for mentor; WORK-LEDGER at the pin 106 in_flight, 361 follow_ups, 171 owner_queue and zero hits for each author term; every siblingCheck row's stated total, shared, differ, named and not-comparable counts add up and match the counts quoted in the row text; 18 of 24 task texts equal an L324 task after normalising and the 22 mapped rows carry the status of their L324 row (6244 and 6256 map to L324 6198 and 6203, both partial). Rating rule: I tested each of the 7 partials against it and against every certified payload (ledgers replayed, 618 entries, all payload files found by sha256) that holds the same task text: 6251 partial 8 of 8, 6246 partial 8 of 8, 6249 partial 7 of 8, 6252 partial 7 of 8, 6255 partial 7 of 8; the only missing in each is L291 25-1072.00 (A343), which the row names and explains (its dossier keeps the generator out of a healthcare role; the author's reason is a judgement and stated as such). 6244 and 6256 follow L239c1 5829/5837 and L324 6198/6203 (partial). Each partial rests on a page that keeps the record, schedule, written text or purchase itself (register and grades in contact fields and notes, weekly availability, generated document at operations write with settings read, expense or bill), not on teaching, grading or supervising, which each row rates missing within the row; none rests on the unruled L068 owner question (scopeStatement says so and the rows cite only pages any business reaches). Roles: the Lecturer and Head of department hold operations write and settings read as per-member grants above the Staff preset, so the document generator is not used without operations write. No clinical datum and no session or record named after one (Office hours, Field visit, group B; OQ-ALB-01 open, D-395 cited correctly). No law, board, licence or 'regulated' claim: ttNote and licensing are UNVERIFIED and name none. ownedEvents is empty with a note (no prefix claimed). Absolute-word sentences: I extracted all 79 sentences with no, only, cannot, nothing, none, never or neither outside siblingCheck and notes (more than the 15 required) and checked each against the code or the CSVs; none is contradicted by a v1 page. Follow-ups: no new row and no amendment; every referenced draft exists in the file named (L068 r2 STUDENT-RECORD, its L239 and L291 amendments, L002, L050 r2, L004, L049 with the L183 amendment, L033 with the L167 and L202 amendments, L031 r2); my own index over 482 follow-up files (411 local, 71 drive; the author saw 478 earlier today) reproduces every pattern count the author gives, and the WORK-LEDGER search finds no row for any of the author's terms.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The L291 amendment's point (1) is worded as a 'clinical placement' with non-clinical fields, and its point (2) names agencies among partner sites; the dossier cites it as the draft that holds a social work field placement per student. The shape serves it, and the dossier says so as an inference, so this is not a false claim.",
+   "fix": "None needed. If the owner later rules, the draft's wording can name non-clinical placements too."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6241 and row 23911 link the missing acts to L004 FU-ATLAS-STAFF-FILE (training given per team member). 6241 says 'a member's training and credentials'; the draft names training given, evaluations and write-ups, not credentials. Marked author judgement and no status depends on it.",
+   "fix": "Optional: say 'a member's training given' on row 6241."
+  },
+  {
+   "severity": "minor",
+   "text": "The timing note counts 478 follow-up files at 06:38 UTC; the folders now hold 482. Four files were added after that moment and none changes a search result.",
+   "fix": "None needed."
+  }
+ ],
+ "followUpVerdicts": {
+  "newRows": "none; PASS (every gap is held by an existing draft that exists in the file named, or is an act with no record under the rating rule)",
+  "amendments": "none; PASS"
+ }
+}
