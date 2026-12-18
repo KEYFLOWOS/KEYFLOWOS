@@ -39,7 +39,9 @@ describe('Wave 3A financial precision and transactional atomicity', () => {
 
   describe('PromoCodeService exact math & atomic redemption guard', () => {
     it('computes PERCENT and FIXED discounts with exact half-up rounding', () => {
-      const svc = new PromoCodeService({ client: {} } as any);
+      const svc = new PromoCodeService(
+        { client: {} } as unknown as ConstructorParameters<typeof PromoCodeService>[0],
+      );
       expect(svc.apply({ type: 'PERCENT', value: 12.5 }, 19.99)).toEqual({
         discount: 2.5,
         freeShipping: false,
@@ -61,7 +63,9 @@ describe('Wave 3A financial precision and transactional atomicity', () => {
     it('rejects concurrent over-redemption when atomic UPDATE affects 0 rows', async () => {
       const executeRaw = vi.fn().mockResolvedValueOnce(1).mockResolvedValueOnce(0);
       const tx = { $executeRawUnsafe: executeRaw };
-      const svc = new PromoCodeService({ client: { $executeRawUnsafe: vi.fn() } } as any);
+      const svc = new PromoCodeService(
+        { client: { $executeRawUnsafe: vi.fn() } } as unknown as ConstructorParameters<typeof PromoCodeService>[0],
+      );
 
       await expect(svc.incrementUsage('promo-1', 'biz-1', tx)).resolves.toBeUndefined();
       expect(executeRaw).toHaveBeenCalledWith(
@@ -83,7 +87,7 @@ describe('Wave 3A financial precision and transactional atomicity', () => {
           expenseCategory: {
             findFirst: vi.fn().mockResolvedValue({ id: 'cat-1', businessId: 'biz-1', name: 'Travel' }),
           },
-          $transaction: vi.fn(async (cb: (tx: any) => Promise<any>) =>
+          $transaction: vi.fn(async (cb: (tx: unknown) => Promise<unknown>) =>
             cb({
               expense: { updateMany: txUpdateMany },
               expenseCategory: { delete: txDelete },
@@ -93,11 +97,11 @@ describe('Wave 3A financial precision and transactional atomicity', () => {
       };
 
       const svc = new ExpensesService(
-        prisma as any,
-        undefined as any,
-        undefined as any,
-        undefined as any,
-        undefined as any,
+        prisma as unknown as ConstructorParameters<typeof ExpensesService>[0],
+        undefined as unknown as ConstructorParameters<typeof ExpensesService>[1],
+        undefined as unknown as ConstructorParameters<typeof ExpensesService>[2],
+        undefined as unknown as ConstructorParameters<typeof ExpensesService>[3],
+        undefined as unknown as ConstructorParameters<typeof ExpensesService>[4],
       );
       const res = await svc.deleteCategory('biz-1', 'cat-1');
 
