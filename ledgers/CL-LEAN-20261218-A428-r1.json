@@ -1,0 +1,214 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A428-r1",
+  "ledgerSequence": "A428",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L368-L387",
+  "timestampUtc": "2026-12-18T07:45:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L380",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "45-3031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "45-3031.00",
+      "title": "Fishing and Hunting Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L380",
+      "authorBatch": "L380",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-45-3031.00-L380r2.json",
+        "sha256": "52dc2215b1aa76c65cfcdf72de3f7e667dfb0afa55161959e08c0f1963ca181f",
+        "bytes": 92219,
+        "driveFileId": "1e8AYair82zYyG5nPQJjUJ0aRXFOuGe7h",
+        "receiptFile": "LEAN-45-3031.00-L380r2-receipt.json",
+        "receiptSha256": "ec643ffd4f20f31f7b2a5e1772b044738fbbcf72ea56460582f26af58ea2063d",
+        "receiptDriveFileId": "1dT9vKisdgyjRDrYD9OD5sM5cx5H6NWL1"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L380",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-45-3031.00-L380r2-reviewer-sonnet-L380.json",
+        "sha256": "a08ddbeee8166f17b1fa202e691b95c42f272ad661ef2e800b0ab4316bad935a",
+        "branchPath": "reviews/LEAN/REVIEW-45-3031.00-L380r2-reviewer-sonnet-L380.json",
+        "driveFileId": "1g08xJJbNfg03uIIIa6TdHXi50Frn3-0H",
+        "receiptSha256": "999bd3fe0c39197b4d77b606614be9e4e260784a52141e9e138e54b469027260",
+        "receiptDriveFileId": "17CMfSIV03BLK_FNixFpcZaON_MncOGI_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-45-3031.00-L380r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:705, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 28.2 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 45-3031.00: 29 rows: 0 covered, 0 partial, 29 missing (23403, 23410, 23428, 23419, 23402, 23415, 23408, 23424, 23423, 23427, 23429, 23426, 23406, 23400, 23411, 23421, 23405, 23401, 23407, 23414, 23409, 23412, 23413, 23404, 23418, 23416, 23425, 23420, 23417). Why HOLD (r1, reviewer-sonnet-L380; its review file is named REVIEW-45-3031.00-L380-sonnet.json, kept as found): one hold. Row 23429 ('Oversee the purchase of supplies, gear, and equipment.', Core) was rated partial on expense, bill and approval records, but the three precedents it cited (L220c2 23826, L122c2 23363, L305 14544) are tasks that do the buying, while this task is overseeing, which is directing under LC-D64, and the sibling 23428 (direct the operation and supervise the crew) was rated missing. What changed in r2 (as its revision.changes lists it): row 23429 re-rated partial to missing, its text now saying overseeing is directing and names no purchase record, with the expense, bill, approval request and stock as context only and L220c2 23826, L122c2 23363, L305 14544, L038c1 2399 and L178c3 5197 as reverse checks; productGapsNote counts now 0 covered, 0 partial, 29 missing; scopeStatement, journeyNote, records[4].basis and the Owner expenses roleAccess why no longer rest on a partial row; batch L380 became L380r2, revision field and timing.r2 added. followups-r2.json differs from followups.json only in rowsNote (drops 'except the purchase row'), the amendment's dossier name (L380r2) and a revision field. The same reviewer rechecked r2 as a delta against r1 and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L380, batch 'L380r2', as found (matches the brief's author-L380). Not a supersession: 45-3031.00 was never lean-certified before.",
+        "counts": {
+          "rows": 29,
+          "covered": 0,
+          "partial": 0,
+          "missing": 29,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "23403",
+              "23410",
+              "23428",
+              "23419",
+              "23402",
+              "23415",
+              "23408",
+              "23424",
+              "23423",
+              "23427",
+              "23429",
+              "23426",
+              "23406",
+              "23400",
+              "23411",
+              "23421",
+              "23405",
+              "23401",
+              "23407",
+              "23414",
+              "23409",
+              "23412",
+              "23413",
+              "23404",
+              "23418",
+              "23416",
+              "23425",
+              "23420",
+              "23417"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L380, one occupation; as the author names them (derivedFrom): new dossier, batch L380; the booking, note, calendar, Asset Registry, expense, approval, stock and role fragments follow the words of the L376 batch (45-4021.00, written on the same pin, not yet certified) and the certified L220c2 (53-5021.00), L305 (53-5022.00) and L122c2 (45-1011.00) dossiers, each cite read again on this batch's own archive of the pin (/home/user/work/scratch/L380gen/pin); precedent statuses and their certifying ledgers read by script (pstat.py) and asserted when the rows were built (build380.py); the ratings, the term searches, the onboarding replay and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "holdReview": {
+          "file": "REVIEW-45-3031.00-L380-sonnet.json",
+          "result": "HOLD",
+          "sha256": "57ff13019e522d7eac679eaf143db230ff27a0664d9fda3c289b3afacd9a9a73",
+          "payloadSha256": "96e2836ebf55e6f0a9ad5bbe00f6a0cbefc0cef296d7de00f39bcd310dfdf50c",
+          "followupsPayloadSha256": "605a61bf442674b3cb4b78d7d42007322162c76e0c5578893a5de3a811cbddd6",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L380",
+          "branchPath": "reviews/LEAN/REVIEW-45-3031.00-L380-sonnet.json",
+          "driveFileId": "1UKFEGiRSyvOG0d_JVQeD3W-BLAzu18Ym",
+          "receiptSha256": "1796b631d379aa4d3a130261256bf8764803dd91fab0694131396cd50008cc15",
+          "receiptDriveFileId": "1Fkp5mJaeKMYz9hkwwslxIUx8D_ht8fA-"
+        },
+        "fixReview": {
+          "file": "REVIEW-45-3031.00-L380r2-reviewer-sonnet-L380.json",
+          "result": "PASS",
+          "sha256": "a08ddbeee8166f17b1fa202e691b95c42f272ad661ef2e800b0ab4316bad935a",
+          "payloadSha256": "52dc2215b1aa76c65cfcdf72de3f7e667dfb0afa55161959e08c0f1963ca181f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L380"
+        },
+        "r1Payload": {
+          "file": "LEAN-45-3031.00-L380.json",
+          "sha256": "96e2836ebf55e6f0a9ad5bbe00f6a0cbefc0cef296d7de00f39bcd310dfdf50c",
+          "bytes": 89086,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L380",
+          "driveFileId": "1QfkDjtcyRxC4H2O-hXQ7QCffCGMHN-Ow",
+          "receiptFile": "LEAN-45-3031.00-L380-receipt.json",
+          "receiptSha256": "bd6112210f93010dbfb4442e58a10902fdc30df4aae1553df8e2adfde1d2d440",
+          "receiptDriveFileId": "1j2JxwfF6iuogpb9N4qWv2aZ7SOsyHpOa",
+          "status": "held, not certified"
+        },
+        "minorFindings": [
+          "r1 HOLD review: [hold] Row 23429 ('Oversee the purchase of supplies, gear, and equipment.', Core) is rated partial. The three precedents it cites (L220c2 23826 'purchase supplies or equipment', L122c2 23363 'requisition or purchase supplies', L305 14544 'arrange repairs, fuel and supplies') are all tasks that do the buyin... | [minor] productGapsNote and several rows quote long precedent lists; they are accurate but dense. No action required.",
+          "r2 review: "
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L380",
+        "file": "LEAN-L380-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L380; the file of record, accepted by the PASS review; supersedes followups.json (r1, sha256 605a61bf442674b3cb4b78d7d42007322162c76e0c5578893a5de3a811cbddd6, uploaded as LEAN-L380-followups.json, Drive 1UPVXWejg9HEnw4nnTVC1tguiG_FhdVIz, receipt 1pOc5YCFuVRhV9sEvD0Drm2F7o7-ACXuK), accepted by the r1 HOLD review for its other content and not certified)",
+        "sha256": "c060e701919ee6e83f28a50f17dec516873704b9d4b8dd4e8fb751dbe6ac37fd",
+        "driveFileId": "1xlj7b9FEhoqPOTL7_nE1jznnSdq-oKtB",
+        "receiptFile": "LEAN-L380-followups-r2-receipt.json",
+        "receiptSha256": "da950362b7a5eec3a018a18820048a0c503bd4cf46dceabb1e34be5f97bea274",
+        "receiptDriveFileId": "1as6lAJV0MagXLozjANOh1m6IlX88hTZ0",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L380",
+        "review": {
+          "files": [
+            "REVIEW-45-3031.00-L380r2-reviewer-sonnet-L380.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 c060e701...) in REVIEW-45-3031.00-L380r2-reviewer-sonnet-L380.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L380",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "c060e701919ee6e83f28a50f17dec516873704b9d4b8dd4e8fb751dbe6ac37fd"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-FARM-PRODUCTION-RECORD (L070 draft, additive to L122): (1) a fishing trip's catch by species with count, weight and sizes measured against a minimum, and the catch returned; (2) landed catch as a harvest lot carrying its trip; (3) a trapper's trap line, a check per trap and the take per trap by species.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ],
+        "r1File": {
+          "file": "LEAN-L380-followups.json",
+          "sha256": "605a61bf442674b3cb4b78d7d42007322162c76e0c5578893a5de3a811cbddd6",
+          "driveFileId": "1UPVXWejg9HEnw4nnTVC1tguiG_FhdVIz",
+          "receiptFile": "LEAN-L380-followups-receipt.json",
+          "receiptSha256": "4763e07eecec1258fcb9140a8ab515aab755c633b6bd0ba706cfff679a70cf7a",
+          "receiptDriveFileId": "1pOc5YCFuVRhV9sEvD0Drm2F7o7-ACXuK",
+          "status": "superseded, not certified"
+        }
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L380: 0 new rows and 1 amendments. followups-r2.json is the file of record; followups.json (r1) was uploaded with a receipt but not certified."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L380 (one new occupation under LC-D65), certified from its r2; r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A416-r1.json to A422 (A416 to A418 for r2 after a HOLD).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L380, batch 'L380r2'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L380 (claude-sonnet-5-5); recorder recorder-L368-L387 (this session). No session is two of these.",
+    "Counts (from the file, by script): 45-3031.00: 29 rows: 0 covered, 0 partial, 29 missing (23403, 23410, 23428, 23419, 23402, 23415, 23408, 23424, 23423, 23427, 23429, 23426, 23406, 23400, 23411, 23421, 23405, 23401, 23407, 23414, 23409, 23412, 23413, 23404, 23418, 23416, 23425, 23420, 23417).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-FARM-PRODUCTION-RECORD",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: [hold] Row 23429 ('Oversee the purchase of supplies, gear, and equipment.', Core) is rated partial. The three precedents it cites (L220c2 23826 'purchase supplies or equipment', L122c2 23363 'requisition or purchase supplies', L305 14544 'arrange repairs, fuel and supplies') are all tasks that do the buyin... | [minor] productGapsNote and several rows quote long precedent lists; they are accurate but dense. No action required. || r2 review: ",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L380 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L380-followups*.json, every payload revision, every review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L380/receipts/.",
+    "Lean total: 640 before, 641 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 640,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A427-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 641
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L368",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1081.00-L368r2.json",
+  "sha256": "41f891337c6dba0e6e118991529ab987c3627732daf0f97ce6ac9baf8e50bf93"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1d0a9ce8c51430911a6cc0f95bd3d72b7706adf572daf8a7d31595b5241839de"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Re-check of r2: hash 41f89133... verified; lean_check LEAN_OK and lane_check LANE_OK on r2. Diffed r1 to r2 by script: only notes.batchStatus, the revision block and timing.revisionUtc differ; no row, status or count changed. batchStatus now says 386 ledgers, last A396, 609 payloads at atlas f4f3cd7, which I confirmed with git show f4f3cd7:state/ATLAS-STATE.json (423 replayed, 386 LEAN, last A396, 609 ids). The siblingCheck counts reproduce exactly at that state by script with the author's patterns (6148 32/19, 6159 44/14, 6156 10/10, 6157 31/27, 6161 15/13, 6166 18/17, 6165 7/6). The 7 partials stay sound as in the r1 review. followups.json is unchanged (rows and amendments empty).",
+   "fix": "none"
+  }
+ ]
+}

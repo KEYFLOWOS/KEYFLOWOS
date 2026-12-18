@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L381",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-7042.00-L381.json",
+  "sha256": "568581b99ba975bcf9ca9e6449d26919c7e4f1aabb1ed8aa7c31d347b18ef357"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d7ed6e47e10d08a0b7f021fc28242d231094fa1a69aada35ebded9f64f7801fd"
+ },
+ "scope": "full review of the one dossier (51-7042.00, tier C, LC-D65 lane) and its followups.json on KEYFLOWOS 7b1fd04dfe, read by git archive of the pin; no checkout",
+ "result": "PASS",
+ "checked": "Hashes of both files match. lean_check LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json prints schema problems only because it is not a dossier). O*NET by script against the pinned CSVs: all 25 tasks (text, Core/Supplemental 20/5, IM values, task_statements.csv:16996-17020 and task_ratings.csv row numbers), 23 software rows with category and the 15 Hot Technology rows, 9 reported titles, occupation_data.csv:894, relevance.csv:894 tier C and scope allocation line 354. Product: all 49 cited files and 108 path:line cites resolve on the pin; I read the cited lines for Staff preset and owner defaults (team/page.tsx:113-126), approval types and levels (approval-request.service.ts:15-25, 105-121), operations-write decide (approval.controller.ts:134-135), policy-engine 20% and 500 limits, plans.ts Free 1 location 25 products and Flow 3 and 100, InventoryStock, StockMovement, Product (no machine, step or setup field), Quote and QuoteItem, quote create/convert/payment controllers, quote accept (quotes-panel.tsx), calendar create dialog payload and Mark done, stock adjustment six reasons, equipment register form and page, Gmail composer and DTO, time-log widget, custom-order gate, uploads allow-list, product image-link refusal, nav-config doors, v1-modules hidden entries, quote.* emitters and flow bridge patterns, calendar_event.* emitter. Term searches reproduced exactly on my own archive (3,319 files; wood 0, timber 0, CNC 0, lathe 0, planer 0, sander 0, cutter 0, drill press 0, mortis 0, veneer 0, calipers 0, setup sheet 0, lubricat/greas 0, pallet 0, hoist 0, lumber 1, joinery 10 in 5 files, furniture 3, work order 6 in 4 files, blueprints 988 in 139 files). Industry-template count (twelve) and the keyword fall-backs replayed by script. Recount: 25 rows, 0 covered, 0 partial, 25 missing. Rating tested against the rating rule and LC-D63b/LC-D64: every row is a physical, inspecting, reading or choosing act with no record of its own; no partial rests on an owner question. All 28 precedent labels (batch, row, statement, status, ledger) matched against the certified payloads and ledgers; siblingCheck match counts for all 25 rows reproduced by script (same status counts; differing siblings L137c2 11383, L053c2 2017, L057c2 14976, L088c2 8393, L092c2 3001, L119c2 8039, L029c2 23704, L096c3 8599, L111c3 20291, L059c2 20672 each named with a reason). Sampled over 60 absolute-word sentences (no, only, none, nothing, cannot) across the dossier, including the Staff-preset, equipment-register, custom-order-gate, uploads, approval-form, T&T checklist and no-staff-resource claims, each checked against the code. No law, board, licence or standard is named; ttNote and licensing are UNVERIFIED. roleAccess, approvals and licensing honest; ownedEvents is empty with a note and claims no prefix; no role uses the document generator; no clinical datum. Follow-ups: base draft FU-ATLAS-PRODUCTION-ORDER exists in lean-L046/followups-r2.json; the named amendments (L083 r2, L207, L304, L363) exist and none holds a machine setup per product, searched by script across every followups*.json of lean-L001..L383 and drive/LEAN-L172..L242 (object hits 15, 0, 0, 3, 3, 0, 3 reproduced); WORK-LEDGER on the pin (106, 361, 171 rows; set-up 4, tooling 1, woodwork 0, CNC 0, machine settings 0, production order 0) reproduced; 34 follow-up file references exist and 29 draft-in-file pairs verified.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Result PASS: no wrong O*NET fact, no wrong or invented status, no false product claim and no missing required field found. Every status is missing and each is correct under the rating rule and the certified same-family precedents (51-9195.00 L363, 51-9124.00 L261r2, 51-1011.00 L304, 49-9043.00 L130c2).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdicts: one amendment (machine setup per product and step, named on each production order) of FU-ATLAS-PRODUCTION-ORDER. Base draft exists in lean-L046/followups-r2.json. It is not held by the L046, L304 or L363 amendments (nor L083, L207, L317, L266 or any other): L304 is a standard rate per product and step, L363 is moulds and cure period, L317 is recipe versions. It is new and not a duplicate. No new rows, and no duplicate row. The amendment's cited facts reproduce.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 422 files in 309 batch folders; recounted now, lean-L001 to lean-L383 holds 425 files in 310 folders. The extra three were written by sibling batches after the author's count; the object hit counts are unchanged.",
+   "fix": "optional: restate the count, or say as of the author's time"
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote says nine approval types; the Governance tab also files contract_legal_escalation and business_rule_proposal requests, which fall to operations write. The nine are the types in the filing map and the select, so the claim is bounded and true as worded.",
+   "fix": "optional: say including two more filed from the Governance tab"
+  },
+  {
+   "severity": "minor",
+   "text": "The certified corpus has moved on since the author's state (628 current payloads now, A409-A415). The sibling counts reproduce exactly on the author's state; three rows (12288, 20823, 12298) gain one more same-status certified match afterward. No rating changes.",
+   "fix": "none"
+  }
+ ]
+}

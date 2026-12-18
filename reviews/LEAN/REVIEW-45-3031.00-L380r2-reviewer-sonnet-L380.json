@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L380",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-3031.00-L380r2.json",
+  "sha256": "52dc2215b1aa76c65cfcdf72de3f7e667dfb0afa55161959e08c0f1963ca181f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c060e701919ee6e83f28a50f17dec516873704b9d4b8dd4e8fb751dbe6ac37fd"
+ },
+ "result": "PASS",
+ "checked": "Verified both r2 hashes. lean_check LEAN_OK, lane_check LANE_OK. Diffed r2 against r1 by script: changed fields are batch, revision, timing.r2, notes.followUps, journeyNote, scopeStatement, productGapsNote, records[4].basis, roleAccess expenses why, and productGaps row 23429 only; every change is listed in revision.changes. Recount: 29 missing, 0 partial, 0 covered, matching productGapsNote. 23429 now says overseeing is directing under LC-D64 rule (1), with the purchase precedents 23826, 23363 and 14544 as reverse checks. Cited L038c1 2399 and L178c3 5197 exist as certified partial in current4. No stale 'one partial' wording remains except in the revision change log. followups-r2.json differs from r1 only in rowsNote, the amendment's dossier name (L380r2) and revision; the base draft L070 exists and the amendment is not a duplicate.",
+ "findings": [],
+ "followupVerdicts": {
+  "rows": "none, accepted",
+  "amendsDrafts": "FU-ATLAS-FARM-PRODUCTION-RECORD amendment accepted"
+ }
+}

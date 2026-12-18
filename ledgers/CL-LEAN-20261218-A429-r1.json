@@ -1,0 +1,174 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A429-r1",
+  "ledgerSequence": "A429",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L368-L387",
+  "timestampUtc": "2026-12-18T07:45:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L381",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "51-7042.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-7042.00",
+      "title": "Woodworking Machine Setters, Operators, and Tenders, Except Sawing",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L381",
+      "authorBatch": "L381",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-7042.00-L381.json",
+        "sha256": "568581b99ba975bcf9ca9e6449d26919c7e4f1aabb1ed8aa7c31d347b18ef357",
+        "bytes": 135737,
+        "driveFileId": "1lQ-wFrI0kfToX5IqU9F4hqtwAghSwKW9",
+        "receiptFile": "LEAN-51-7042.00-L381-receipt.json",
+        "receiptSha256": "9ee74be4b528d63baaafdc9e11d2bb6a86fa5988a675abde34edb209e06ae484",
+        "receiptDriveFileId": "1BmeGdo5wjmNdRYT8uhUjUFD2oVQlRbKm"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L381",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-7042.00-L381-reviewer-sonnet-L381.json",
+        "sha256": "8795d37ff9a0960de81210786dc230911aa40c3a1fa2d7527617a0cf9a9cd619",
+        "branchPath": "reviews/LEAN/REVIEW-51-7042.00-L381-reviewer-sonnet-L381.json",
+        "driveFileId": "1fpo66OebjebDT4BHq__OK9L7MhpPcOuq",
+        "receiptSha256": "fb597c27bfd4eed2527c48cc590b45f1c72c0fea25aa4b34c4d6c847cd905183",
+        "receiptDriveFileId": "1dgM4_O3yerOqnWECF0Xl8mlhL8LBLPEq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-7042.00-L381.json), the only revision, whose review is a PASS. Tier C (relevance.csv:894, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 28.1 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 51-7042.00: 25 rows: 0 covered, 0 partial, 25 missing (12279, 12281, 12274, 12278, 12291, 12277, 12282, 12285, 12275, 12276, 12284, 12280, 12287, 12288, 12283, 12286, 12289, 12290, 12295, 20823, 12296, 12297, 12293, 12292, 12298). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L381, batch 'L381', as found (matches the brief's author-L381). Not a supersession: 51-7042.00 was never lean-certified before.",
+        "counts": {
+          "rows": 25,
+          "covered": 0,
+          "partial": 0,
+          "missing": 25,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "12279",
+              "12281",
+              "12274",
+              "12278",
+              "12291",
+              "12277",
+              "12282",
+              "12285",
+              "12275",
+              "12276",
+              "12284",
+              "12280",
+              "12287",
+              "12288",
+              "12283",
+              "12286",
+              "12289",
+              "12290",
+              "12295",
+              "20823",
+              "12296",
+              "12297",
+              "12293",
+              "12292",
+              "12298"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L381, one occupation; as the author names them (derivedFrom): new dossier, batch L381, one occupation; the generator scripts (certmap.py, corpus.py, sib.py, common.py, assemble.py, rowsbase.py, term.py, tpl.py, wl.py, fuidx.py, fuloc.py and the checkers) and the product fragments (frag.py, frag2.py) were copied from the builder of the certified molders, shapers and casters dossier (LEAN-51-9195.00-L363, certified by CL-LEAN-20261218-A407-r1.json, written on the pin 4aa0967638) into /home/user/work/scratch/L381gen; between 4aa0967638 and this batch's pin 7b1fd04dfe, `git diff --stat` over apps and packages names two changed files (apps/compute-engine/Dockerfile and a constitution evidence registry JSON), neither cited here, and each cite was resolved again on this batch's own archive of the pin; the row wording follows the certified L363 dossier and the coating, painting and spraying machine setters dossier (LEAN-51-9124.00-L261r2), read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "[info] Result PASS: no wrong O*NET fact, no wrong or invented status, no false product claim and no missing required field found. Every status is missing and each is correct under the rating rule and the certified same-family precedents (51-9195.00 L363, 51-9124.00 L261r2, 51-1011.00 L304, 49-9043.00 L130c...",
+          "[info] Follow-up verdicts: one amendment (machine setup per product and step, named on each production order) of FU-ATLAS-PRODUCTION-ORDER. Base draft exists in lean-L046/followups-r2.json. It is not held by the L046, L304 or L363 amendments (nor L083, L207, L317, L266 or any other): L304 is a standard rat...",
+          "[minor] followups.json checkedAgainst says 422 files in 309 batch folders; recounted now, lean-L001 to lean-L383 holds 425 files in 310 folders. The extra three were written by sibling batches after the author's count; the object hit counts are unchanged.",
+          "[minor] approvalsNote says nine approval types; the Governance tab also files contract_legal_escalation and business_rule_proposal requests, which fall to operations write. The nine are the types in the filing map and the select, so the claim is bounded and true as worded.",
+          "[minor] The certified corpus has moved on since the author's state (628 current payloads now, A409-A415). The sibling counts reproduce exactly on the author's state; three rows (12288, 20823, 12298) gain one more same-status certified match afterward. No rating changes."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L381",
+        "file": "LEAN-L381-followups.json",
+        "sourceFile": "followups.json (batch folder L381; the file of record, accepted by the PASS review)",
+        "sha256": "d7ed6e47e10d08a0b7f021fc28242d231094fa1a69aada35ebded9f64f7801fd",
+        "driveFileId": "1BAlHCeskcJ6Y0MauKEI1cuWGQT_8sSlG",
+        "receiptFile": "LEAN-L381-followups-receipt.json",
+        "receiptSha256": "95e0c674cc66d3ecba21d37951bebbe2ae1b77f67ee4983056cc2f8eaa490fd1",
+        "receiptDriveFileId": "1KojS_9oBS3fqA1c2disgSqGzab0ZStUO",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L381",
+        "review": {
+          "files": [
+            "REVIEW-51-7042.00-L381-reviewer-sonnet-L381.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 d7ed6e47...) in REVIEW-51-7042.00-L381-reviewer-sonnet-L381.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L381",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "d7ed6e47e10d08a0b7f021fc28242d231094fa1a69aada35ebded9f64f7801fd"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-PRODUCTION-ORDER (L046 draft, with the L083, L207, L304 and L363 amendments): (1) a machine setup per product and step (machine, cutting tools fitted, guide, fence, stop and table settings, feed speed, CNC program name and version), revised rather than overwritten; (2) each production order naming the setup revision it ran on.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L381: 0 new rows and 1 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L381 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A416-r1.json to A422 (A416 to A418 for r2 after a HOLD).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L381, batch 'L381'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L381 (claude-sonnet-5-5); recorder recorder-L368-L387 (this session). No session is two of these.",
+    "Counts (from the file, by script): 51-7042.00: 25 rows: 0 covered, 0 partial, 25 missing (12279, 12281, 12274, 12278, 12291, 12277, 12282, 12285, 12275, 12276, 12284, 12280, 12287, 12288, 12283, 12286, 12289, 12290, 12295, 20823, 12296, 12297, 12293, 12292, 12298).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-PRODUCTION-ORDER",
+    "Reviewer backlog (left in the review files; nothing edited): [info] Result PASS: no wrong O*NET fact, no wrong or invented status, no false product claim and no missing required field found. Every status is missing and each is correct under the rating rule and the certified same-family precedents (51-9195.00 L363, 51-9124.00 L261r2, 51-1011.00 L304, 49-9043.00 L130c... || [info] Follow-up verdicts: one amendment (machine setup per product and step, named on each production order) of FU-ATLAS-PRODUCTION-ORDER. Base draft exists in lean-L046/followups-r2.json. It is not held by the L046, L304 or L363 amendments (nor L083, L207, L317, L266 or any other): L304 is a standard rat... || [minor] followups.json checkedAgainst says 422 files in 309 batch folders; recounted now, lean-L001 to lean-L383 holds 425 files in 310 folders. The extra three were written by sibling batches after the author's count; the object hit counts are unchanged. || [minor] approvalsNote says nine approval types; the Governance tab also files contract_legal_escalation and business_rule_proposal requests, which fall to operations write. The nine are the types in the filing map and the select, so the claim is bounded and true as worded. || [minor] The certified corpus has moved on since the author's state (628 current payloads now, A409-A415). The sibling counts reproduce exactly on the author's state; three rows (12288, 20823, 12298) gain one more same-status certified match afterward. No rating changes.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L381 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L381-followups*.json, every payload revision, every review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L381/receipts/.",
+    "Lean total: 641 before, 642 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 641,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A428-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 642
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L375",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6011.00-L375r2.json",
+  "sha256": "6e273f69a2212988ad0075becfb11cc5cd497eead7ce751e7370531f86372af4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "711e62bd6eb77396ac9c603df13944eb620f524262c44a151ccf9c770aa7c25f"
+ },
+ "result": "PASS",
+ "checked": "Re-review of r2 (revision of L375, changes listed). Hash matched; lean_check LEAN_OK; lane_check LANE_OK. Field-by-field diff against r1: only batch (L375r2), derivedFrom and the new revision field differ; every other field is identical, and followups.json is unchanged (sha 711e6259...). I reran git diff --name-only 54bee40da8 7b1fd04dfe: six files, one under packages/shared, none under apps, none cited, matching the new derivedFrom text. The r1 review's checks of O*NET, cites, term searches, ratings, siblings and follow-ups stand unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 HOLD is repaired. The remaining r1 minor notes (follow-up file count drift 416/303 vs 417/304 in followups.json, cleaning precedents L031c1 and L060c1, 'people hurt' wording) are unchanged and do not hold.",
+   "fix": "None required."
+  }
+ ]
+}

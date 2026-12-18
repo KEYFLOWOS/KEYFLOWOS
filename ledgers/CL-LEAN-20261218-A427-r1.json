@@ -1,0 +1,175 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A427-r1",
+  "ledgerSequence": "A427",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L368-L387",
+  "timestampUtc": "2026-12-18T07:45:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L379",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-4013.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-4013.00",
+      "title": "Museum Technicians and Conservators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L379",
+      "authorBatch": "L379",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-4013.00-L379.json",
+        "sha256": "5a61d28e23d5b413cdac2eef6726b60d7efe92eb728947618cd384d71e72391f",
+        "bytes": 80910,
+        "driveFileId": "1P87dqlHcPJES0Z8jen1KJAjMzcEMH6If",
+        "receiptFile": "LEAN-25-4013.00-L379-receipt.json",
+        "receiptSha256": "5858b71258713191fe192338aaa85b29036e97e9816fd7530d95af96c2a77dd2",
+        "receiptDriveFileId": "151NSu054OABnPsfnGNlLVuuTaO60ypSB"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L379",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-4013.00-L379-reviewer-sonnet-L379.json",
+        "sha256": "f7ca5ff49ec468c52a66d8bf41846ed3092e309d8e2b24b3bda7dc1a41e4dad0",
+        "branchPath": "reviews/LEAN/REVIEW-25-4013.00-L379-reviewer-sonnet-L379.json",
+        "driveFileId": "17FFBdq_3p4PU7EvCksfeGe86AzdcMg95",
+        "receiptSha256": "9b074c8c8849ee494c2fa47409e8328819283aba48d2252ceead5cdec8197bf4",
+        "receiptDriveFileId": "1bS57WBJVhdz41YWPfHBxjz2n7ldLCXo_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-4013.00-L379.json), the only revision, whose review is a PASS. Tier C (relevance.csv:358, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 28.2 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-4013.00: 24 rows: 0 covered, 5 partial (3819, 21065, 3825, 3807, 3815), 19 missing (3808, 3813, 3814, 3806, 3820, 3809, 3818, 3822, 18643, 18644, 3823, 3810, 3817, 3824, 18646, 3811, 3826, 3828, 18645). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L379, batch 'L379', as found (matches the brief's author-L379). Not a supersession: 25-4013.00 was never lean-certified before.",
+        "counts": {
+          "rows": 24,
+          "covered": 0,
+          "partial": 5,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3819",
+              "21065",
+              "3825",
+              "3807",
+              "3815"
+            ],
+            "missing": [
+              "3808",
+              "3813",
+              "3814",
+              "3806",
+              "3820",
+              "3809",
+              "3818",
+              "3822",
+              "18643",
+              "18644",
+              "3823",
+              "3810",
+              "3817",
+              "3824",
+              "18646",
+              "3811",
+              "3826",
+              "3828",
+              "18645"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L379, one occupation; as the author names them (derivedFrom): new dossier, batch L379, the batch's one occupation; no certified row carries one of its Task IDs (checked by script over the product-gap rows of the 621 certified payloads named by the latest ledger entry of each id in state/ATLAS-STATE.json ledgersReplayed order, the last ledger CL-LEAN-20261218-A408-r1.json, each payload matched by sha256); precedents read from those payloads: the same minor group 25-4 (25-4011.00 L301r2, 25-4012.00 L169c2, 25-4022.00 L153c2, 25-4031.00 L145c2) and the closely related 27-1027.00 L176c3 (set and exhibit designers), with the other certified rows named on each row found by a text-similarity script (near.py) and read by script; the ratings, the row texts, the term searches, the onboarding replay and the follow-up searches are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] Row 3807 is the weakest partial: the task names coordinating the installation work and a one-conservator studio mostly schedules itself. It matches certified L176c3 9290 and the LC-D64 booking rule, so it stays.",
+          "[minor] Rows 21065 and 3815 are rated for a museum's own collection, yet the dossier persona is a studio whose clients own the objects. The partial does not depend on the unruled L169 audience question as written, but the rating is the same as certified L169c2 1644.",
+          "[minor] Rows 21065 and 3815 omit the precedent's warning that an active product shows on the public booking page unless marked inactive (book/[slug]/page.tsx:666 skips only inactive products).",
+          "[minor] Records and row 3808 name contact notes and booking notes for the object description but not a contact Text custom field, which can also hold free text.",
+          "[minor] followups.json states 489 files (418 local, 71 drive) at about 07:15 UTC. By file times I count 419 local and 71 drive at that time (490), 496 now as parallel batches wrote; the pattern counts reproduce exactly. The 'condition report' search count of 0 does not match the plural, and L169's draft hol...",
+          "[minor] Amendment points (4) and (5) of FU-ATLAS-WORK-ORDER largely restate L095(4) and L011; only the care advice and the condition at release are new there."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L379",
+        "file": "LEAN-L379-followups.json",
+        "sourceFile": "followups.json (batch folder L379; the file of record, accepted by the PASS review)",
+        "sha256": "fc02a7242eef16b19b2a442bf9a61ee188eb9be508255702567b222dcbb4c08f",
+        "driveFileId": "1YG0wQUynW4D9mctn0pAM-p0wF1MXzP86",
+        "receiptFile": "LEAN-L379-followups-receipt.json",
+        "receiptSha256": "50391dbe1c9e2c3c2d8df976499deda1ce3af54762ae115c8543b94ab811533b",
+        "receiptDriveFileId": "1Wf4Xe10E1j_MFSRSK9qqcD7tVdwUDQ1C",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L379",
+        "review": {
+          "files": [
+            "REVIEW-25-4013.00-L379-reviewer-sonnet-L379.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsFile (sha256 fc02a724...) in REVIEW-25-4013.00-L379-reviewer-sonnet-L379.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L379",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "fc02a7242eef16b19b2a442bf9a61ee188eb9be508255702567b222dcbb4c08f"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-WORK-ORDER (research draft, with the L024 and L057 amendments): a conservation record of a client's object: (1) an examination record before treatment, (2) a treatment proposal with options, (3) a treatment log with materials drawn from stock and reversibility, (4) the condition at release and an after-treatment report with care advice, (5) photographs before, during and after filed through L011.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L379: 0 new rows and 1 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L379 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A416-r1.json to A422 (A416 to A418 for r2 after a HOLD).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L379, batch 'L379'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L379 (claude-sonnet-5-5); recorder recorder-L368-L387 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-4013.00: 24 rows: 0 covered, 5 partial (3819, 21065, 3825, 3807, 3815), 19 missing (3808, 3813, 3814, 3806, 3820, 3809, 3818, 3822, 18643, 18644, 3823, 3810, 3817, 3824, 18646, 3811, 3826, 3828, 18645).",
+    "Follow-ups: 0 new rows, 1 amendments: FU-ATLAS-WORK-ORDER",
+    "Reviewer backlog (left in the review files; nothing edited): [minor] Row 3807 is the weakest partial: the task names coordinating the installation work and a one-conservator studio mostly schedules itself. It matches certified L176c3 9290 and the LC-D64 booking rule, so it stays. || [minor] Rows 21065 and 3815 are rated for a museum's own collection, yet the dossier persona is a studio whose clients own the objects. The partial does not depend on the unruled L169 audience question as written, but the rating is the same as certified L169c2 1644. || [minor] Rows 21065 and 3815 omit the precedent's warning that an active product shows on the public booking page unless marked inactive (book/[slug]/page.tsx:666 skips only inactive products). || [minor] Records and row 3808 name contact notes and booking notes for the object description but not a contact Text custom field, which can also hold free text. || [minor] followups.json states 489 files (418 local, 71 drive) at about 07:15 UTC. By file times I count 419 local and 71 drive at that time (490), 496 now as parallel batches wrote; the pattern counts reproduce exactly. The 'condition report' search count of 0 does not match the plural, and L169's draft hol... || [minor] Amendment points (4) and (5) of FU-ATLAS-WORK-ORDER largely restate L095(4) and L011; only the care advice and the condition at release are new there.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L379 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L379-followups*.json, every payload revision, every review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L379/receipts/.",
+    "Lean total: 639 before, 640 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 639,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A426-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 640
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,78 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L379",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-4013.00-L379.json",
+  "sha256": "5a61d28e23d5b413cdac2eef6726b60d7efe92eb728947618cd384d71e72391f"
+ },
+ "followupsFile": {
+  "file": "followups.json",
+  "sha256": "fc02a7242eef16b19b2a442bf9a61ee188eb9be508255702567b222dcbb4c08f"
+ },
+ "result": "PASS",
+ "checked": "Both hashes matched before work. lean_check (pinned O*NET 31.0 CSVs) printed LEAN_OK on the dossier and lane_check printed LANE_OK. Independently from the CSVs: the 24 tasks (task_statements.csv:7293-7316, 20 Core and 4 Supplemental), every task text and type, every IM value and both row numbers, the 216 rating rows, the 17 software rows (20452-20468) with 12 Hot and 0 In Demand, the 8 tools listed, occupation_data.csv:358 and emerging_tasks.csv:150-151; all 24 'above N' ranks recomputed by script and equal. Recounted productGaps by script: 0 covered, 5 partial (3819, 21065, 3825, 3807, 3815), 19 missing, and both named id lists equal the rows. Read the cited lines of 7b1fd04dfe (origin/main re-fetched, still that commit) for the document generator (documents.controller.ts:21, 71-72, 164-170; documents.service.ts:491-498, 514-524; documents-tab.tsx:287-296; taxonomy 224, 235, 282; nav-config 279, 282), products and stock (schema 3470-3480, 5847-5881; create-product.dto; plans.ts 344/360/398/408/446/456; marketplace controller and service lines; Add Stock Record; products-panel search), quotes (schema 3544-3597; commerce.controller 1254-1260, 1291-1297, 1360-1361; quotes-panel 716-720), bookings (schema 3862-3886; bookings.controller 204-207; booking-form 245), crm notes/tasks/contacts, calendar, expenses, bills, approvals (nine types, 15-25; decide 134-135), team presets (113-114, 123, 126), autonomy and authority-grant fields, module vocabulary, the Client portal and Capture and Events deferrals (v1-modules.ts), the onboarding fallback (industry-templates.ts 281-309) and the T&T rule line (60-67); all 211 path:line cites resolve inside their files and the claims read true. Replayed the onboarding match by script (11 phrases, no keyword hit, fallback to consulting) and the term searches by script (3,319 files; museum, conservator, accession, specimen, condition report 0; conservation 3, artifact 15 in 7 files, restoration 4, humidity 2, courier 4, with the same lines). Tested 23 absolute-word sentences (no/only/none/nothing/neither): products carry no custom fields (custom-field definitions are contact-only, nine types), no SKU uniqueness, DocumentInstance has no contact link, the Gmail composer sends to, subject and htmlBody only, no web page uploads a photograph against a contact, booking or product (product takes an https link, local files refused), the Staff preset has crm and operations read only, the owner has no portal, calendar_event.* is not matched by /^calendar\\./ (bridge line 91), booking.* and quote.* have real emitters; none is false. ownedEvents lists only booking. and quote. (emitters found). Document generator is correctly tied to operations write plus settings read, and the assistant (operations read) is correctly excluded. No clinical datum and no session or record named after one; no law, board, licence or standard is named (ttNote and licensing UNVERIFIED, regulatedIndustry is only the product flag at trinidad-compliance-rules.ts:60-67). Rating: every physical, examining, testing, inspecting, advising, communicating, supervising, research, teaching and courier row is missing, and the context-only text is labelled as not counted; the 5 partials are tested below. All 45 certified precedent rows named (e.g. L169c2 1655/1644/18641, L301r2 7630/7631/7637, L176c3 9290/9304, L145c2 1693/1696, L248c2 24022, L322r2 10732, L094c3 23623, L057c2 14976, L059c2 3023) were looked up in the certified payloads (current4 and the batch folders) and each status equals the one stated; no certified payload carries any of this occupation's Task IDs. Follow-ups: one amendment of FU-ATLAS-WORK-ORDER, no new row; the base draft exists in research/RP-DOSSIER-PURPOSE/followups.json and its named amendments exist in lean-L024/followups.json (latest) and lean-L057/followups-r2.json (latest); every referenced draft and amendment (16 checked) exists in the latest file of the batch named; WORK-LEDGER (106/361/171 rows) searched: museum, conservat, condition report, courier, treatment 0; the follow-up index searches reproduce (condition report 0, repair ticket 0, job card 0, conservat 13, treatment record/report/proposal 1, left for repair 2).",
+ "partialsTested": [
+  {
+   "duty": "3819",
+   "verdict": "stays partial",
+   "why": "The duty's product is the written report; the document generator drafts from typed context at operations write and keeps it with status and approver, as certified L248c2 24022, L322r2 10732 and L169c2 1654. The condition and treatment facts themselves are examination and stay outside the row."
+  },
+  {
+   "duty": "21065",
+   "verdict": "stays partial",
+   "why": "Keeping a catalogue entry is the record duty; Products and Inventory keep it in part, same as certified L169c2 1644 and L301r2 7630 (same minor group). The row text states it does not rest on the unruled L169 audience question."
+  },
+  {
+   "duty": "3825",
+   "verdict": "stays partial",
+   "why": "LC-D63b: the estimate given to the client is a quote (lines, expiry, public acceptance); internal costing and museum-own estimates are marked missing within the row."
+  },
+  {
+   "duty": "3807",
+   "verdict": "stays partial, weakest of the five",
+   "why": "LC-D64: assigning a named staff member to each job day is a booking; design, construction and materials are marked missing within the row. Same shape as certified L176c3 9290. Installing itself (3806) is rightly missing."
+  },
+  {
+   "duty": "3815",
+   "verdict": "stays partial",
+   "why": "Registration number (SKU) and inventory are the record, kept in part, as L301r2 7631 and L031c1 20777; classifying and supervising are marked missing within the row."
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "none proposed, so nothing to duplicate",
+  "amendsDrafts": "FU-ATLAS-WORK-ORDER amendment: base draft and the L024, L057, L064, L094 and L095 amendments it builds on exist in the latest files; accepted as not already held. L024 holds the quote as the estimate, parts and labour lines and a completed-work check after the work; L094 holds intake description and condition photograph; L095 holds before and after readings and a job report. None holds a pre-treatment examination with method, sample, result and who ran it, a treatment proposal with options and risks, a step log with materials batch and reversibility, or care advice. Points (4) and (5) mostly restate L095(4) and L011 and are marked as built on them."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 3807 is the weakest partial: the task names coordinating the installation work and a one-conservator studio mostly schedules itself. It matches certified L176c3 9290 and the LC-D64 booking rule, so it stays.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 21065 and 3815 are rated for a museum's own collection, yet the dossier persona is a studio whose clients own the objects. The partial does not depend on the unruled L169 audience question as written, but the rating is the same as certified L169c2 1644.",
+   "fix": "None required; revisit if the owner rules out a collection kept and not sold."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 21065 and 3815 omit the precedent's warning that an active product shows on the public booking page unless marked inactive (book/[slug]/page.tsx:666 skips only inactive products).",
+   "fix": "Add one clause in a later revision."
+  },
+  {
+   "severity": "minor",
+   "text": "Records and row 3808 name contact notes and booking notes for the object description but not a contact Text custom field, which can also hold free text.",
+   "fix": "Optional wording."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json states 489 files (418 local, 71 drive) at about 07:15 UTC. By file times I count 419 local and 71 drive at that time (490), 496 now as parallel batches wrote; the pattern counts reproduce exactly. The 'condition report' search count of 0 does not match the plural, and L169's draft holds 'dated condition reports', which the amendment already references.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment points (4) and (5) of FU-ATLAS-WORK-ORDER largely restate L095(4) and L011; only the care advice and the condition at release are new there.",
+   "fix": "Optional trim."
+  }
+ ]
+}

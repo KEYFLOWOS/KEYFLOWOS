@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L368",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1081.00-L368.json",
+  "sha256": "a8346ca4b2c3ab82a8a9be58f39891a101e50b0b5b306a9e865d75bb1b0ae3b1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1d0a9ce8c51430911a6cc0f95bd3d72b7706adf572daf8a7d31595b5241839de"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "A stated count does not reproduce as labelled. notes.batchStatus says the replay is at atlas commit f4f3cd7c6ded, with ledgersReplayed holding 395 CL-LEAN and AG-LEAN ledgers and the last CL-LEAN-20261218-A405-r1.json, and 609 current payloads. At f4f3cd7 the state file holds 386 LEAN ledgers, the last is A396 and there are 609 payloads; at A405 (atlas HEAD) there are 618 current payloads. So the 395/A405 label is wrong for the commit named, and the siblingCheck counts (609-payload set) do not reproduce against the A405 set the text claims. Reproduced by script with the author's own patterns: through A396 the counts match exactly (6148 32/19, 6159 44/14, 6156 10/10, 6157 31/27, 6161 15/13, 6166 18/17, 6165 7/6); through A405 they are 36/21, 46/16, 11/11, 33/29, 17/15, 19/18, 8/7. For row 6148 the A405 set adds two certified rows rated missing that are not named: L345r2 rows 22503 (prepare lesson materials, displays, exhibits; 25-9043.00) and 22504 (lesson outlines and plans), CL-LEAN-20261218-A399-r1.json. No status changes, since every partial still agrees with its precedents.",
+   "fix": "Either relabel the replay as the f4f3cd7 state (386 LEAN ledgers, last A396, 609 payloads) in notes.batchStatus, derivedFrom and siblingMethod, or rerun every siblingCheck count at A405 (618 payloads), adding L345r2 22503 and 22504 as differing siblings of 6148 with reasons, and update the counts in the productGaps rows that quote them."
+  },
+  {
+   "severity": "minor",
+   "text": "Rating-rule test of the 7 partials: all hold. 6148, 6159, 6165, 6166 are written text the document generator drafts at operations write (LC-D64(2)); 6157 is record keeping (contact note, custom fields, calendar description, booking status); 6156 is the weekly availability schedule offered on the public booking page; 6161 is the purchase (expense, bill, Purchase Order approval) with the teaching-side judgement stated as missing. Each has same-text certified precedents partial (L267, L289, L324, L239c1; by script across all 618 current payloads the only missing same-task row is L291 25-1072.00, nursing, rated on its clinical side). None rests on an unruled owner question (scopeStatement says so), and no clinical datum or clinical session name is used. 24 rows: 0 covered, 7 partial, 17 missing recount by script; the other 17 rows were not re-rated beyond the mapping to L324."
+  },
+  {
+   "severity": "minor",
+   "text": "Checked and correct at 54bee40da8: 56 distinct path:line cites of the productGaps all resolve within their files; documents.controller.ts:21, documents.service.ts:491-498, 514-524 (approver recorded), page.tsx:909-912, taxonomy 206 (Proposal Template), nav-config.ts:279, plans.ts:343/360/397/408 (Free: 1 staff, 1 stock location; Flow: 5 and 3), create-event-dialog.tsx:165-174 (no contact or attendee field), event-drawer.tsx:302-306 (Mark done), booking-form.tsx:245, bookings.service.ts:1241-1256 and 1366-1381, book/[slug]/page.tsx:971, custom-field types (nine), 'Only their book' (team/page.tsx:612-616), Gmail send at revenue write (commerce.controller.ts:1588-1590), approval-request.service.ts:15-25 and approval.controller.ts:134-135. Inventory is not hidden (nav-config.ts:219-223; v1-modules.ts:765-769 lists only /app/community, /app/learn, /app/marketplace). ownedEvents is empty and the note claims no prefix, so no invented emitter. No law, board or licence is named; ttNote and licensing are UNVERIFIED with nothing named. 95 sentences with no/only/none/cannot/never/not held were listed by script and 30 checked against the code, no false absolute found."
+  },
+  {
+   "severity": "minor",
+   "text": "O*NET and counts verified by script: 24 tasks at task_statements.csv:6386-6409 (18 Core, 6 Supplemental), 216 rating rows 55730-55945, 24 software rows 19554-19577, occupation_data.csv:322, emerging_tasks.csv:139, relevance.csv:322, importance ranks (spot-checked 7 of 24), lean_check LEAN_OK, lane_check LANE_OK. Follow-ups: rows [] and amendsDrafts [] (nothing new, nothing amended); every draft the dossier names as holding a gap (L068 r2, L239, L291, L189, L073, L002, L050 r2, L004, L049, L183, L033, L167 r2, L252, L031 r2) exists in the file named; the follow-up search counts were not independently rerun beyond that."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L387",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1042.00-L387.json",
+  "sha256": "f22a2564be207a68a2057dfb84af1f55a0c5902b8c0e607782efb69e266f8e2f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "bcd8d240f3fcb4fe0e38df873d3a5b1512728aeec87b9eda54b41986ddf9fa05"
+ },
+ "result": "PASS",
+ "checked": "25-1042.00 Biological Science Teachers, Postsecondary (tier C, LC-D65 tierCAll). Hashes of both files verified before reading. lean_check printed LEAN_OK and lane_check printed LANE_OK on the dossier. O*NET (pinned CSVs) by script: 27 tasks at task_statements.csv:6008-6034 (22 Core, 5 Supplemental); every task text, type, row cite and IM value in coreDuties; all 27 'above N' ranks in the selection note; the Core-then-importance order; ratings rows 52328-52570 (243); 36 software rows at 19048-19083 with category, example, hot and in-demand flags; emerging_tasks.csv:131; occupation_data.csv:306; relevance.csv:306 (27.4, tier C) and the tierCAll listing at line 360. Product: every cited path:line read with git show at 7b1fd04dfe (documents controller and service incl. approver identity, status options, text download and email-to-member; DocumentInstance has no contact field; crm contact, note (10,000), custom-field types (nine), statuses; bookings routes, status enum (six), availability, overlap check 1366-1380, public page staffId; booking and event drawers (Complete, No-show, Mark done); calendar dialog payload; flow.listener reminder window; plans.ts staff 1/5 and stock location 1 (Free)/3 (Flow); expenses, bills, approval types (nine) and filing/decision levels; inventory reasons (six); Asset Registry panel, content write, asset.expiring_soon; policy-engine tiers; Staff preset; nav-config; v1-modules for events, procurement, suppliers, community/Learn, flow_hubs). The document generator is rated v1-reachable (Settings > Business profile > Outputs) and needs operations write, which the Lecturer role holds; no role uses it without operations write. Status counts recomputed from productGaps by script: 27 rows, 0 covered, 7 partial (20061, 5805, 5802, 5809, 5811, 5816, 5819), 20 missing, exactly as stated. Each of the 7 partials was tested against the rating rule and LC-D63b/LC-D64: each rests on a reachable page keeping the record, schedule, purchase or generated written material (contacts and custom fields, bookings and availability, expenses and stock, document generator), none on an unruled owner question, none names or holds a clinical datum. Precedents: all 27 rows' named certified rows read by script from /home/user/work/current4 and the lean-L125/123/128 payloads (L239c1 5822-5842, L220c1 22462-22481, L237c2 17020/17037, L056c1 21278, L097c3 15823, L125r2 17101, L123r2 9393, L128r2 24020): every cited status and task text is right. The claim that L239c1 is the 'one certified 25-1xxx dossier in the map' is true of current_payloads4.tsv only: ledgers A263-A422 certify 11 further 25-1 occupations (1022, 1123, 1072, 1011, 1031, 1111, 1194, 1193, 1113, 1071, 1066, sha256 checked against the ledgers). I compared every matching task by script: all agree with this dossier on 5805, 5809, 5811, 5806, 5810, 5808, 5812, 5813, 5814, 5815, 5817, 5818, 5821, 5804, 5807 and on 5802, 5816, 5819 (partial in 8 of 10; missing only in the two healthcare dossiers 1072 and 1071, which apply D-381 AI-off and do not apply to biology). No status changes. Term search reproduced exactly (3,319 files; 0 for syllab, lecturer, laborator, field trip; 1 for biolog; 1 for office hours at document-blueprints.ts:117); document-taxonomy.ts grep 0; emit-prefix grep 0; WORK-LEDGER at the pin: 106/361/171 rows and 0 for each of the nine terms; follow-up index search (502 files, 977 FU entries): 0 for field trip, excursion, lab equipment, extra help; 1 each for office hours and lecturer (L239 STUDENT-RECORD amendment). 46 absolute-word sentences scanned and the product-fact ones checked against code. followups.json: rows [] and amendsDrafts []; nothing new, nothing to dedupe; every named held draft (STUDENT-RECORD parts (1)-(4) and the L239 amendment points (1) and (2), SLOT-CAPACITY, ENGAGEMENT-RECORD, DONATIONS point (4) with the L183 amendment, EQUIPMENT-REGISTER with L087, MAINTENANCE-PLAN, SERVICE-CONSUMPTION, SUPPLIER-BILL-DETAIL, MEETING-SCHEDULE, STAFF-FILE, INCIDENT, PUBLIC-BODY-SCOPE with L167/L239) exists in the named file. No law, board, licence or regulated-data claim is made; licensing is unknown/UNVERIFIED.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "derivedFrom and productGapsNote call L239c1 'the one certified 25-1xxx dossier in the map' / 'the one certified dossier of minor group 25-1 in current_payloads4.tsv'. True of that map file, but misleading: 11 other 25-1 occupations are certified in ledgers A263-A422 (L267, L289, L291, L296, L299, L324, L348, L357, L364r2, L366, L377). They agree with every status here (checked by script), so no rating changes.",
+   "fix": "Say 'the only 25-1 dossier in current_payloads4.tsv; later certified 25-1 dossiers (L267 to L377) rate the same tasks the same way'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 21113 says the Asset Registry panel lists entries 'expiring within 30 days'. The filter (business-assets.service.ts:162-164) is expiresAt < now + 30 days, so entries already past expiry are listed too.",
+   "fix": "Say 'expiring within 30 days or already expired'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5809 gives the reminder-email conditions as Gmail connected and a reminder setting above 0; the contact must also have an email and not be Do Not Contact for the email to go.",
+   "fix": "Add 'to a contact with an email address who is not Do Not Contact'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5810 cites L125r2 17101, L123r2 9393 and L128r2 24020 'as the brief records'. They exist and are missing (checked), but are not in current_payloads4.tsv.",
+   "fix": "Name the payload files."
+  }
+ ]
+}

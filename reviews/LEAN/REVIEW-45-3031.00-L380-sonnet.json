@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L380",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-3031.00-L380.json",
+  "sha256": "96e2836ebf55e6f0a9ad5bbe00f6a0cbefc0cef296d7de00f39bcd310dfdf50c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "605a61bf442674b3cb4b78d7d42007322162c76e0c5578893a5de3a811cbddd6"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both files matched the brief. lean_check printed LEAN_OK and lane_check printed LANE_OK. Recounted 29 rows by script: 12 Core and 17 Supplemental, statuses 0 covered, 1 partial, 28 missing, matching productGapsNote. Read at 7b1fd04dfe: approval-request.service.ts:14-25 and 103-123 (the nine types and who files and decides), approval.controller.ts:134-135, nav-config.ts:339, plans.ts:343 and 358-360, expenses.controller.ts:163-168, bookings.service.ts:1088-1105 (notes save emits no event), booking-form.tsx:245, approvals/page.tsx:148-156 (type, title, description, approvers only), consent.service.ts:31, crm-constants.ts:1, document-line-item.dto.ts:58, and the Expense schema (vendor, tags, projectId, contactId, serviceId, no vessel or asset field); all true. Checked the cited certified rows' statuses in /home/user/work/current4 (23826, 23363, 23341, 11383, 7985 partial; 23802 missing) and tested the oversee verbs against the certified corpus. No clinical datum, no legal, licensing or regulated claim (ttNote and licensing are UNVERIFIED and name no body), ownedEvents empty, no document-generator or hidden-module misuse. Sampled absolute-word sentences against the code. followups.json: no new rows; one amendment of FU-ATLAS-FARM-PRODUCTION-RECORD, whose base draft exists in lean-L070/followups-r2.json and in lean-L122/followups-r2.json.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 23429 ('Oversee the purchase of supplies, gear, and equipment.', Core) is rated partial. The three precedents it cites (L220c2 23826 'purchase supplies or equipment', L122c2 23363 'requisition or purchase supplies', L305 14544 'arrange repairs, fuel and supplies') are all tasks that do the buying or arranging. This task is overseeing, which is directing and supervising work, and the purchase record is not the duty. The dossier itself rates the sibling 'direct the operation and supervise the crew' (23428) missing under LC-D64 (supervising and directing missing) and never says why overseeing purchases differs. An expense, a bill or an Expense/Purchase Order approval request records the purchase, but does not oversee it. The row is therefore a wrong gap status under the rating rule. The corpus is not uniform (for example 39-9032.00 2399 'oversee the purchase, planning ... of recreation facilities' and 11-9031.00 5197 'authorize purchases' are certified partial), but those rest on authorizing or on facility records, not on a bare oversee.",
+   "fix": "Rate 23429 missing. Reword the product text as 'overseeing purchases is directing, and the task names no purchase record; the expense, bill and approval request are context only'. Make the counts 0 covered, 0 partial, 29 missing in productGapsNote and the notes. Fix the scopeStatement sentence that says the one partial row rests on expense and bill records, the 'Overseeing purchases is the one partial row' sentence, and the journey and roleAccess wording that depends on it. Update followups.json notes, which say 'except the purchase row'. Keep FU-ATLAS-SUPPLIER-BILL-DETAIL and FU-ATLAS-BILL-PAY-APPROVAL as references."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote and several rows quote long precedent lists; they are accurate but dense. No action required."
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "none proposed; accepted",
+  "amendsDrafts": "FU-ATLAS-FARM-PRODUCTION-RECORD amendment accepted: the base draft exists in lean-L070/followups-r2.json (and the L122 amendment in lean-L122/followups-r2.json) and no existing draft names a wild catch by trip, sizes measured, catch returned or a trap line. Its note wording about the 'purchase row' must be edited after the 23429 fix."
+ }
+}

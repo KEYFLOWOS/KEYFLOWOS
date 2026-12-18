@@ -1,0 +1,210 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A424-r1",
+  "ledgerSequence": "A424",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L368-L387",
+  "timestampUtc": "2026-12-18T07:45:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L374",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "19-4092.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-4092.00",
+      "title": "Forensic Science Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L374",
+      "authorBatch": "L374",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-4092.00-L374r2.json",
+        "sha256": "ade32f87a3f98e0b62d4ef9c92e996c86b6957b16455b83ac2ba2c08ac94c968",
+        "bytes": 120644,
+        "driveFileId": "15mRV0iueodYf8TfsRUMiuEW31h3JLLJc",
+        "receiptFile": "LEAN-19-4092.00-L374r2-receipt.json",
+        "receiptSha256": "afd762c76d8c38c027f6e349cd6f99c43e3bd4634aa0280bc05d775a3452ea00",
+        "receiptDriveFileId": "1sT-8Quto7np-zoSaCSQzlFnYnkJ0Z5sn"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L374",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-4092.00-L374r2-reviewer-sonnet-L374.json",
+        "sha256": "52e6f3c7d04d0e0817f7b3e4773ddfb72c90e8b36ece7fe4d2a68a5e7a7ab8b9",
+        "branchPath": "reviews/LEAN/REVIEW-19-4092.00-L374r2-reviewer-sonnet-L374.json",
+        "driveFileId": "1GyyVg6VnxE5kLTbD-nNYiSOAwkD_m3eM",
+        "receiptSha256": "270464456e6043813c1bde9dd3219182ebe1f072e0b85243a3a203e85eb822be",
+        "receiptDriveFileId": "1JtvV-1fKoFijxdnxqpB_FS_QEwFwMiFF",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-19-4092.00-L374r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:268, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 28.9 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 19-4092.00: 24 rows: 0 covered, 1 partial (18478), 23 missing (1577, 20399, 1571, 18479, 23965, 1584, 18481, 1574, 1582, 18482, 1583, 1589, 1575, 23966, 23967, 1580, 20401, 20400, 1573, 1590, 1578, 1587, 23969). Why HOLD (r1, reviewer-sonnet-L374): one hold. Row 23965 ('Measure and sketch crime scenes to document evidence', Core) was rated partial on measurements typed into a booking, contact note or calendar description, but the task names two physical scene acts and no record to keep, so the rating rule makes it missing; every certified partial precedent the row cited names recording in its task text (L294 5575, L319 11461, L175c2 8642, L316 3528). What changed in r2 (as its revision.changes lists it): row 23965 re-rated partial to missing with those four named as departures and L295 23028 and L201c2 8916 as agreeing; productGapsNote counts now 0 covered, 1 partial, 23 missing, with the reverse check and departure sentences updated; the 'Scene measurements and working notes' record renamed 'Working notes of an engagement' with its measurements field dropped; the case-file basis no longer counts 23965 partial; timing and notes.finalCheck carry the r2 span. followups-r2.json differs from followups.json only in the writtenUtc note about 23965 (rows, amendments and counts unchanged). The same reviewer rechecked r2 as a delta against r1 and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L374, batch 'L374', as found (matches the brief's author-L374). Not a supersession: 19-4092.00 was never lean-certified before.",
+        "counts": {
+          "rows": 24,
+          "covered": 0,
+          "partial": 1,
+          "missing": 23,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "18478"
+            ],
+            "missing": [
+              "1577",
+              "20399",
+              "1571",
+              "18479",
+              "23965",
+              "1584",
+              "18481",
+              "1574",
+              "1582",
+              "18482",
+              "1583",
+              "1589",
+              "1575",
+              "23966",
+              "23967",
+              "1580",
+              "20401",
+              "20400",
+              "1573",
+              "1590",
+              "1578",
+              "1587",
+              "23969"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L374, one occupation; as the author names them (derivedFrom): new dossier, batch L374; the contact-note, calendar, booking-note, document-generator, upload, approvals, role-access and events fragments were taken in the words of the certified L295 detectives and criminal investigators dossier (33-3021.00, CL-LEAN-20261218-A345-r1.json), whose cited files are unchanged between its pin 114b7eeaf0 and this batch's pin (git diff --stat of those paths, run in /home/user/KEYFLOWOS, prints nothing); the Asset Registry and stock context was taken from the certified L247c1 row 1892 and L164c1 row 1915 and its line numbers were read again on this batch's archive of the pin; every path:line cite was checked by script to exist on that archive (cites.py); precedent statuses and ledgers were read by script (corpus.py, sib.py, rowtxt.py, stat.py); the ratings, the private frame, the term searches and the two amendments are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "holdReview": {
+          "file": "REVIEW-19-4092.00-L374-reviewer-sonnet-L374.json",
+          "result": "HOLD",
+          "sha256": "297eaf65650edeca5d3e633df8bf1a93d62a7a59362cc7e22e677466d1c6f9eb",
+          "payloadSha256": "76457a541b3a38bb09bb2811a321ba06d5a75e2b47ea7ca96f20a1687210ee2c",
+          "followupsPayloadSha256": "f13a7173f5d03647e0089fa78dab57de914bed2f7474840e4b1e2391a1ef8020",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L374",
+          "branchPath": "reviews/LEAN/REVIEW-19-4092.00-L374-reviewer-sonnet-L374.json",
+          "driveFileId": "1rgzR7tg5Kp4IP0vwnJIVXTryIkuUS7UC",
+          "receiptSha256": "8cafcfc97ed5d51e229373e95250fea86a006307a520cfb4e6499c024cab120d",
+          "receiptDriveFileId": "1Vp-m9lCqe0n9mmCdBCZIx6Mvi5j8YPSi"
+        },
+        "fixReview": {
+          "file": "REVIEW-19-4092.00-L374r2-reviewer-sonnet-L374.json",
+          "result": "PASS",
+          "sha256": "52e6f3c7d04d0e0817f7b3e4773ddfb72c90e8b36ece7fe4d2a68a5e7a7ab8b9",
+          "payloadSha256": "ade32f87a3f98e0b62d4ef9c92e996c86b6957b16455b83ac2ba2c08ac94c968",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L374"
+        },
+        "r1Payload": {
+          "file": "LEAN-19-4092.00-L374.json",
+          "sha256": "76457a541b3a38bb09bb2811a321ba06d5a75e2b47ea7ca96f20a1687210ee2c",
+          "bytes": 119490,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L374",
+          "driveFileId": "1sSbFL8SdXSaFxdJypmqDEXU598VR0MKF",
+          "receiptFile": "LEAN-19-4092.00-L374-receipt.json",
+          "receiptSha256": "8078e914df4f01eb51ded77ce952a70aea9ab6105e158648a1f40a9a863348ed",
+          "receiptDriveFileId": "1c9W9UA_NB5jQunOmBtyzI2VAHtcEdNiI",
+          "status": "held, not certified"
+        },
+        "minorFindings": [
+          "r1 HOLD review: [hold] Row 23965 ('Measure and sketch crime scenes to document evidence', Core 4.42) is rated partial and the rating rule makes it missing. The task names two physical scene acts, measuring and sketching; it names no record, log or file to keep, and 'to document evidence' is only the purpose. The row itsel... | [note] Follow-up verdicts: PASS. Both amendments are new: FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE points (9) and (10) are not held by L272, L295, any draft or WORK-LEDGER; FU-ATLAS-PUBLIC-BODY-SCOPE addition (state forensic laboratory, private forensic firm audience, state identification databases) is not hel... | [note] Everything else checked is correct: records, journey (booking form needs staff, not contact; review email and Do Not Contact wording), roleAccess and approvals (operations write for the generator, approver and time recorded), ownedEvents, licensing and the T&T note (UNVERIFIED, no body named), the F...",
+          "r2 review: [note] The r1 hold is repaired: 23965 is missing, counts reproduce as 0/1/23, and no other stale partial wording for 23965 remains. Follow-ups still pass: two new amendments, base drafts exist, no biometric or bodily data proposed to be held, no unsourced law named."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L374",
+        "file": "LEAN-L374-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L374; the file of record, accepted by the PASS review; supersedes followups.json (r1, sha256 f13a7173f5d03647e0089fa78dab57de914bed2f7474840e4b1e2391a1ef8020, uploaded as LEAN-L374-followups.json, Drive 1M7SMxc1-8iQWo_Q8ARoMdP5VHZSu7N8_, receipt 165WZWGiLWs37k_AgUVkQESTApMHQSj3X), accepted by the r1 HOLD review for its other content and not certified)",
+        "sha256": "55ef60586912fdb46f3cc02a3b886a0541a8c124e334c7c1ca5057fdf40534a5",
+        "driveFileId": "1BXcYBOn--UWmLC5yf5id5ZE4A9JalxJR",
+        "receiptFile": "LEAN-L374-followups-r2-receipt.json",
+        "receiptSha256": "028021f305867cacdc732a9200da60d4d0152d0bf462ed71804e5eb6ed8e5e16",
+        "receiptDriveFileId": "1iLQLfwv66FAfCUigENELbo8J-gXjQtAG",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L374",
+        "review": {
+          "files": [
+            "REVIEW-19-4092.00-L374r2-reviewer-sonnet-L374.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 55ef6058...) in REVIEW-19-4092.00-L374r2-reviewer-sonnet-L374.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L374",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "55ef60586912fdb46f3cc02a3b886a0541a8c124e334c7c1ca5057fdf40534a5"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 2 amendments: FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE (L272 draft, after the L295 points (6) to (8)): points (9) and (10) ask whether a v1 business may keep a person's fingerprints, DNA profile or other biometric identifier, and body-fluid analytical results about a person (questions only, no record proposed); FU-ATLAS-PUBLIC-BODY-SCOPE (L033 draft): adds a state forensic laboratory (casework, examiners' reports, identification databases) and asks whether a private forensic firm is in v1's audience.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ],
+        "r1File": {
+          "file": "LEAN-L374-followups.json",
+          "sha256": "f13a7173f5d03647e0089fa78dab57de914bed2f7474840e4b1e2391a1ef8020",
+          "driveFileId": "1M7SMxc1-8iQWo_Q8ARoMdP5VHZSu7N8_",
+          "receiptFile": "LEAN-L374-followups-receipt.json",
+          "receiptSha256": "7925109873782d847c28301b6411a2c8f26f85dc2f54d69002b3a2333fcf08f2",
+          "receiptDriveFileId": "165WZWGiLWs37k_AgUVkQESTApMHQSj3X",
+          "status": "superseded, not certified"
+        }
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L374: 0 new rows and 2 amendments. followups-r2.json is the file of record; followups.json (r1) was uploaded with a receipt but not certified."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L374 (one new occupation under LC-D65), certified from its r2; r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A416-r1.json to A422 (A416 to A418 for r2 after a HOLD).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L374, batch 'L374'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L374 (claude-sonnet-5-5); recorder recorder-L368-L387 (this session). No session is two of these.",
+    "Counts (from the file, by script): 19-4092.00: 24 rows: 0 covered, 1 partial (18478), 23 missing (1577, 20399, 1571, 18479, 23965, 1584, 18481, 1574, 1582, 18482, 1583, 1589, 1575, 23966, 23967, 1580, 20401, 20400, 1573, 1590, 1578, 1587, 23969).",
+    "Follow-ups: 0 new rows, 2 amendments: FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: [hold] Row 23965 ('Measure and sketch crime scenes to document evidence', Core 4.42) is rated partial and the rating rule makes it missing. The task names two physical scene acts, measuring and sketching; it names no record, log or file to keep, and 'to document evidence' is only the purpose. The row itsel... | [note] Follow-up verdicts: PASS. Both amendments are new: FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE points (9) and (10) are not held by L272, L295, any draft or WORK-LEDGER; FU-ATLAS-PUBLIC-BODY-SCOPE addition (state forensic laboratory, private forensic firm audience, state identification databases) is not hel... | [note] Everything else checked is correct: records, journey (booking form needs staff, not contact; review email and Do Not Contact wording), roleAccess and approvals (operations write for the generator, approver and time recorded), ownedEvents, licensing and the T&T note (UNVERIFIED, no body named), the F... || r2 review: [note] The r1 hold is repaired: 23965 is missing, counts reproduce as 0/1/23, and no other stale partial wording for 23965 remains. Follow-ups still pass: two new amendments, base drafts exist, no biometric or bodily data proposed to be held, no unsourced law named.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L374 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L374-followups*.json, every payload revision, every review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L374/receipts/.",
+    "Lean total: 636 before, 637 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 636,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A423-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 637
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

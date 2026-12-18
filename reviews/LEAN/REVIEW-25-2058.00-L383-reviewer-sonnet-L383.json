@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L383",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2058.00-L383.json",
+  "sha256": "140877065c3a220d1d3ba4561025c73ebdbca4444134caab7a6683c069c5068f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1632a682f777a7cde2f4cb2b06d2f8bbf33ec0459fb9a611b19affc4a27b5b9c"
+ },
+ "checked": "25-2058.00 Special Education Teachers, Secondary School, pinned KEYFLOWOS 7b1fd04dfe. Hashes matched before review. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier (followups.json is not a dossier). O*NET by script: 40 tasks (33 Core, 7 Supplemental), text, type, importance and row numbers of all 40 duties, the 40 'above N' ranks, 20 software rows with Hot/In Demand (12 Y, 2 Y), 360 rating rows, occupation_data:348, emerging_tasks:146, relevance.csv:348 (27.7, C) and the lane file. All 76 distinct path:line cites resolve on the pin; I read the load-bearing ones (crm notes, custom fields, calendar create, bookings create and notes, booking-form:245, Staff and Owner presets, 'Only their book', documents.controller:21 HiddenModuleWrites, approval type map and decide level, policy-engine thresholds, plans.ts Free/Flow products and warehouses, inventory adjust reasons, v1-modules procurement/suppliers/community, Non-PHI guard sites, Gmail send, contacts export, flow-router and bridge course., onboarding matcher). Recounted by script: 40 rows = 0 covered, 2 partial (6784, 6818), 38 missing; term search 3,319 files with IEP 0, special needs 0, pupils 0, braille 3, assistive 2, students 2; emit search 0; onboarding replay (special education -> Pet Grooming & Care tie; secondary school/special needs school/learning support -> Consulting); WORK-LEDGER 106/361/171 and 13 terms 0 rows; follow-up index of 496 files and 1068 FU objects (special education 4, support plan 2, assistive 2, others 0); reverse-error scan reproduced exactly (6787, 6795, 6804, 6808, 6809, 6814). Ratings compared by script with same-text rows in current4 plus L312, L288, L286r2, L345r2: no unexplained difference (6787, 6804, 6808, 6809, 6814 differ only for the operations-write or split-corpus reasons the rows give). Both partials tested against the rating rule, LC-D64 and LC-D63b: 6784 rests on the non-clinical record only (contacts, Under 18 age group, dated notes, custom fields, calendar event, Gmail report by the head) and on no unruled owner question; 6818 rests on stock, adjustments, Purchase Order request and expense, with procurement/suppliers deferred and not counted. No pupil disability, need, test result, plan or therapy datum enters KEYFLOW anywhere (records row 5 not held; journey, ttNote, rows 6788, 6790, 6795, 6812, 6820, 6822 all state it) and no session, service or record is named after one (OQ-ALB-01). roleAccess: teacher has no operations write and does not use the document generator; head has operations write and settings read. ownedEvents is empty with a 0-line emit note. Absolute-word scan: 115 sentences read, about 30 product claims checked against code. No law, board, licence or 'regulated' claim is made; ttNote and licensing are UNVERIFIED. followups.json: no new row, no amendment; every FU id cited exists in the named batch file (L068 r2, L073 r2, L220, L237, L239, L252, L194, L033, L002, L003, L004, L012, L013, L280, L031 r2).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 6822 followUp has a grammar slip ('is part of special educational needs and a support plan ... are point (6)'); meaning is clear.",
+   "fix": "Reword to 'a pupil's need for Braille or sign language is part of special educational needs and a support plan, point (6) of ...'."
+  },
+  {
+   "severity": "minor",
+   "text": "Several follow-up notes say point (6) of the L073 amendment holds 'an individual education plan among them'. The L073 text says 'special educational needs and a support plan'; no draft names an IEP (index search for IEP and individualized education finds 0). The gloss is the author's reading, though a support plan reasonably covers it.",
+   "fix": "Say 'a support plan (read here to include an individual education plan; author judgement)'."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 4 has the office record the supply expense, but roleAccess lists no expenses row for the head or owner role (the owner and admin presets hold admin on expenses, team/page.tsx:113, 123).",
+   "fix": "Add a Head or owner expenses write row or note the preset."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6818 names a classroom requisition with items and quantities as 'Not held' but points to no draft; earlier drafts mention requisitions (for example L006, L012, L023), and the certified L288 and L312 rows do the same.",
+   "fix": "Cite the existing draft that holds requisitions."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6818 says procurement and supplier nav entries show under More only when a dormant flag is on or the business already used the module. That fits the Purchasing item (dormantFlag and hiddenModule, nav-config.ts:245) but the Supplier item (nav-config.ts:410) has a dormantFlag and no hiddenModule. The comment at nav-config.ts:82-83 also says hidden screens stay reachable under More until NAV-B-HIDE. The row does not count either module, so rating is unaffected.",
+   "fix": "Say 'under More when a dormant flag is on, or for Purchasing when the business already used it'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified: the 6784 partial is stated on the non-clinical part only and does not rest on OQ-A2-03, OQ-ALB-01 or the open question whether fee-charging schools are in v1's audience. The claim that partial 6784 and 6818 have no missing sibling by the reverse scan reproduces.",
+   "fix": "none"
+  }
+ ]
+}

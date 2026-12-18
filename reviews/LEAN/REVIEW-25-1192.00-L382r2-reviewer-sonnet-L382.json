@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L382",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1192.00-L382r2.json",
+  "sha256": "e6ecf4b42b28dfe7d41bd4dbc92e0d6c514135bd4e2fa2c012772c358bce7675"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a71f6f852be9bd009437419947019f843f8bed442c1c54fb33d7aca8db9af51b"
+ },
+ "result": "PASS",
+ "checked": "r2 re-check. Hash matched e6ecf4b4.... lean_check LEAN_OK, lane_check LANE_OK. Full-key diff against r1: only batch, notes.batchStatus, notes.precedentsUsed and the new revision field differ; every listed change is in revision.changes (the orchestrator edit is disclosed). At commit 2e3a5f2 the state holds 435 entries, 398 LEAN ledgers, last A408 and 621 payloads, and the 621 payloads hold 10,614 productGaps rows, all reproduced by script; the 23 siblingCheck count lines reproduce exactly on that corpus. L366 (25-1113.00) is certified in CL-LEAN-20261218-A411-r1.json, and its same-text rows carry the same statuses (7 partial, 16 missing), as I checked in the r1 review. All other r1 checks (O*NET, cites, ratings, precedents, term searches, followups.json unchanged) carry over because nothing else changed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The 07:10 reading time in batchStatus is still stated for a state that was read at 2e3a5f2; harmless. Earlier minor notes on followups.json (file count, L291 practicum wording) remain minor.",
+   "fix": "None required."
+  }
+ ]
+}

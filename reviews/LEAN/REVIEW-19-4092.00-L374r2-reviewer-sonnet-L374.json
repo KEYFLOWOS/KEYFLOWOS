@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L374",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4092.00-L374r2.json",
+  "sha256": "ade32f87a3f98e0b62d4ef9c92e996c86b6957b16455b83ac2ba2c08ac94c968"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "55ef60586912fdb46f3cc02a3b886a0541a8c124e334c7c1ca5057fdf40534a5"
+ },
+ "priorReview": {
+  "file": "REVIEW-19-4092.00-L374-reviewer-sonnet-L374.json",
+  "sha256": "297eaf65650edeca5d3e633df8bf1a93d62a7a59362cc7e22e677466d1c6f9eb",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 19-4092.00 r2 against r1 by script diff, all top-level fields. Hashes of both r2 files matched; lean_check LEAN_OK and lane_check LANE_OK on the r2 dossier. Changed fields only: productGaps 23965 (partial to missing, row text now says the task names measuring and sketching and no record, with L294 5575, L319 11461, L175c2 8642, L316 3528 as departures and L295 23028 and L201c2 8916 as agreeing), productGapsNote (recounted by script: 24 rows, 0 covered, 1 partial (18478), 23 missing, list matches; reverse check, shared-workaround and departure sentences updated), records (scene-measurement record renamed and its measurements field dropped; case-file basis no longer counts 23965 partial), timing and notes.finalCheck (r2 span added), and a revision field listing each change; nothing else differs from r1. followups-r2.json differs from followups.json only in the writtenUtc note about 23965; rows, amendments and counts are unchanged, so the r1 follow-up verdicts stand. The r1 finalCheck sentence about the row moving to partial is kept as history and followed by the r2 correction.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired: 23965 is missing, counts reproduce as 0/1/23, and no other stale partial wording for 23965 remains. Follow-ups still pass: two new amendments, base drafts exist, no biometric or bodily data proposed to be held, no unsourced law named.",
+   "fix": "none"
+  }
+ ]
+}

@@ -450,7 +450,17 @@
   "CL-LEAN-20261218-A419-r1.json",
   "CL-LEAN-20261218-A420-r1.json",
   "CL-LEAN-20261218-A421-r1.json",
-  "CL-LEAN-20261218-A422-r1.json"
+  "CL-LEAN-20261218-A422-r1.json",
+  "CL-LEAN-20261218-A423-r1.json",
+  "CL-LEAN-20261218-A424-r1.json",
+  "CL-LEAN-20261218-A425-r1.json",
+  "CL-LEAN-20261218-A426-r1.json",
+  "CL-LEAN-20261218-A427-r1.json",
+  "CL-LEAN-20261218-A428-r1.json",
+  "CL-LEAN-20261218-A429-r1.json",
+  "CL-LEAN-20261218-A430-r1.json",
+  "CL-LEAN-20261218-A431-r1.json",
+  "CL-LEAN-20261218-A432-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -636,9 +646,9 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 635,
+  "covered": 645,
   "denominator": 2211,
-  "percent": 28.72
+  "percent": 29.1723
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -4240,6 +4250,86 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A423-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A424-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A425-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A426-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A427-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A428-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A429-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A430-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A431-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261218-A432-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
   }
  ],
  "admittedIds": [
@@ -5106,6 +5196,7 @@
   "19-3041.00",
   "19-3051.00",
   "19-4071.00",
+  "19-4092.00",
   "21-1011.00",
   "21-1012.00",
   "21-1013.00",
@@ -5130,21 +5221,27 @@
   "25-1011.00",
   "25-1022.00",
   "25-1031.00",
+  "25-1042.00",
   "25-1043.00",
+  "25-1054.00",
   "25-1066.00",
   "25-1071.00",
   "25-1072.00",
+  "25-1081.00",
   "25-1111.00",
   "25-1113.00",
   "25-1123.00",
+  "25-1192.00",
   "25-1193.00",
   "25-1194.00",
   "25-2012.00",
   "25-2021.00",
   "25-2023.00",
+  "25-2058.00",
   "25-3041.00",
   "25-4011.00",
   "25-4012.00",
+  "25-4013.00",
   "25-4022.00",
   "25-4031.00",
   "25-9021.00",
@@ -5431,6 +5528,7 @@
   "43-9081.00",
   "43-9111.00",
   "45-1011.00",
+  "45-3031.00",
   "45-4021.00",
   "45-4022.00",
   "45-4023.00",
@@ -5551,6 +5649,7 @@
   "51-5112.00",
   "51-6041.00",
   "51-6052.00",
+  "51-7042.00",
   "51-8031.00",
   "51-9071.00",
   "51-9071.06",
@@ -5584,6 +5683,7 @@
   "53-5021.00",
   "53-5022.00",
   "53-5031.00",
+  "53-6011.00",
   "53-6021.00",
   "53-6031.00",
   "53-6032.00",

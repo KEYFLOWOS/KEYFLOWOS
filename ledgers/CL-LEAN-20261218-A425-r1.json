@@ -1,0 +1,195 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A425-r1",
+  "ledgerSequence": "A425",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L368-L387",
+  "timestampUtc": "2026-12-18T07:45:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L375",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "53-6011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-6011.00",
+      "title": "Bridge and Lock Tenders",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L375",
+      "authorBatch": "L375",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-6011.00-L375r2.json",
+        "sha256": "6e273f69a2212988ad0075becfb11cc5cd497eead7ce751e7370531f86372af4",
+        "bytes": 100661,
+        "driveFileId": "1sOZ-51UBgMbHVpZd7dCL_ltPBbpwOlH4",
+        "receiptFile": "LEAN-53-6011.00-L375r2-receipt.json",
+        "receiptSha256": "6ccffd4ca8ed00b355ba60d6844e983aaf7379d35b9f00a88de886ad515f97f5",
+        "receiptDriveFileId": "1Hxjr28fj2kBhKV3vdE7OeM5DbdTqNQ6G"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L375",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-6011.00-L375r2-reviewer-sonnet-L375.json",
+        "sha256": "6cbad612485e4643f833180b178c106f404f574e302d7f6cfd9b1cdb7627e5c3",
+        "branchPath": "reviews/LEAN/REVIEW-53-6011.00-L375r2-reviewer-sonnet-L375.json",
+        "driveFileId": "1P0E_coAzKNfP8X_pqB2IeTIPco9XH_Qs",
+        "receiptSha256": "b5b47bdff0a4d9d7a36f5470584552c8a5614c534f1b44ddbc606ef72aa55c62",
+        "receiptDriveFileId": "1pC1SKYaSfcjDgL93CILoQVY6jfsJsjrp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-53-6011.00-L375r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:972, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 28.7 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 53-6011.00: 18 rows: 0 covered, 4 partial (7151, 7161, 7160, 7154), 14 missing (7152, 7153, 7156, 7155, 7150, 7162, 7164, 7163, 7165, 7166, 7157, 7159, 7158, 7169). Why HOLD (r1, reviewer-sonnet-L375): one hold. derivedFrom said `git diff --name-only 54bee40da8 7b1fd04dfe` 'lists four changed files, none under apps or packages'; run in the KEYFLOWOS clone it lists six (architecture/CANONICAL-STATE.md, architecture/ENFORCEMENT-AND-RD-LEDGER.json, docs/FREELANCER_HARDENING_ROADMAP.md, docs/PRODUCTION_READINESS.md, packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json, scripts/ci/rd-atlas-integrity.spec.mjs), one under packages/shared, none cited in the dossier, so no product row was affected. What changed in r2 (as its revision.changes lists it): derivedFrom restated as six files, one under packages and none under apps, none cited; batch L375 became L375r2 and a revision field was added; every other field is identical and followups.json is unchanged. The same reviewer rechecked r2 (diff by script, git diff rerun) and passed it. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L375, batch 'L375r2', as found (matches the brief's author-L375). Not a supersession: 53-6011.00 was never lean-certified before.",
+        "counts": {
+          "rows": 18,
+          "covered": 0,
+          "partial": 4,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "7151",
+              "7161",
+              "7160",
+              "7154"
+            ],
+            "missing": [
+              "7152",
+              "7153",
+              "7156",
+              "7155",
+              "7150",
+              "7162",
+              "7164",
+              "7163",
+              "7165",
+              "7166",
+              "7157",
+              "7159",
+              "7158",
+              "7169"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L375, one occupation; as the author names them (derivedFrom): new dossier, batch L375, one occupation; the generator scripts and the shared product fragments (calendar events, bookings, contact notes and tasks, the document generator, approvals and the equipment register) were carried over from the builder of the L371 recycling and reclamation workers dossier (LEAN-53-7062.04-L371, written on pin 54bee40da8, not yet certified when this batch began); `git diff --name-only 54bee40da8 7b1fd04dfe`, rerun for r2, lists six changed files: architecture/CANONICAL-STATE.md, architecture/ENFORCEMENT-AND-RD-LEDGER.json, docs/FREELANCER_HARDENING_ROADMAP.md, docs/PRODUCTION_READINESS.md, packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json and scripts/ci/rd-atlas-integrity.spec.mjs; one is under packages and none is under apps, and none of the six is cited here, and every product cite here was resolved again on this batch's own archive of its pin; the frame and the ratings follow the certified dossiers of the related occupations O*NET lists (related_occupations.csv:17962-17981), among them the captains, mates and pilots of water vessels (LEAN-53-5021.00-L220c2), the motorboat operators (LEAN-53-5022.00-L305), the railroad brake, signal and switch operators (LEAN-53-4022.00-L228r2), the railroad conductors and yardmasters (LEAN-53-4031.00-L342r2) and the highway maintenance workers (LEAN-47-4051.00-L165c2), with the traffic technicians (LEAN-53-6041.00-L175c2) of the same minor group for work orders; precedent statuses were read by script from the payloads the atlas ledgers certify (each payload matched by its sha256); the ratings, the term searches, the sibling patterns and reasons and the two follow-up amendments are this batch's",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "holdReview": {
+          "file": "REVIEW-53-6011.00-L375-reviewer-sonnet-L375.json",
+          "result": "HOLD",
+          "sha256": "5b05e1be7dc19fef36407be81112f3f8c60d4879c7ab2ce24ea6f0a40c73ac9a",
+          "payloadSha256": "e91469789c5c46585502693c02bb09fb28339ecf67037e70b7f1cccbeee05e4b",
+          "followupsPayloadSha256": "711e62bd6eb77396ac9c603df13944eb620f524262c44a151ccf9c770aa7c25f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L375",
+          "branchPath": "reviews/LEAN/REVIEW-53-6011.00-L375-reviewer-sonnet-L375.json",
+          "driveFileId": "1RBBp1e6vtFpQ27_qTUUbMZC_e_zIUASR",
+          "receiptSha256": "558b2aa9c6fb9d21c7e16ffe44e7fa0a044fd163be60cf8e1170a23128ff4a75",
+          "receiptDriveFileId": "1J70sEXJu_srWOvgpNFdcQhuFw2cfnhf0"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-6011.00-L375r2-reviewer-sonnet-L375.json",
+          "result": "PASS",
+          "sha256": "6cbad612485e4643f833180b178c106f404f574e302d7f6cfd9b1cdb7627e5c3",
+          "payloadSha256": "6e273f69a2212988ad0075becfb11cc5cd497eead7ce751e7370531f86372af4",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L375"
+        },
+        "r1Payload": {
+          "file": "LEAN-53-6011.00-L375.json",
+          "sha256": "e91469789c5c46585502693c02bb09fb28339ecf67037e70b7f1cccbeee05e4b",
+          "bytes": 99933,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L375",
+          "driveFileId": "1D-EYmv7vxplva9iOdHjC3TDIzkOBUM8z",
+          "receiptFile": "LEAN-53-6011.00-L375-receipt.json",
+          "receiptSha256": "9f1b9603d2a768d7722e16162f391373ffef74e77f381e43a32dbd6cf4987774",
+          "receiptDriveFileId": "1nW0wpSjh2tHdWtmIC8lGM-5Nb8K7D77m",
+          "status": "held, not certified"
+        },
+        "minorFindings": [
+          "r1 HOLD review: [hold] derivedFrom says `git diff --name-only 54bee40da8 7b1fd04dfe` 'lists four changed files, none under apps or packages'. Run in /home/user/KEYFLOWOS it lists SIX files: architecture/CANONICAL-STATE.md, architecture/ENFORCEMENT-AND-RD-LEDGER.json, docs/FREELANCER_HARDENING_ROADMAP.md, docs/PRODUCTION_R... | [minor] followups.json checkedAgainst states '416 files in 303 batch folders, lean-L001 to lean-L377' for the other batches' followups*.json. At review time the same glob (excluding lean-L375) finds 417 files in 304 folders; lean-L373 and lean-L374 wrote theirs at 07:02:51Z and 07:03:11Z, after the author's... | [note] Row 7162 (sweeping, painting, yard work) is rated missing under the rating rule, which is right. Two older certified rows still rate cleaning partial (L031c1 row 23102, named in siblingCheck; and L060c1 row 10715, 53-6031.00, same minor group, 'Clean parking areas, offices, restrooms, or equipment',... | [note] Row 7154's 'Not held' list includes 'the people hurt'. The same sentence says no clinical detail of an injury is entered, and a name is not a clinical datum, so it passes OQ-ALB-01 as written, but 'people involved' would avoid inviting injury detail. | [note] Verified true, among the absolute-word sentences checked: the calendar dialog sends no contact, staff, assignee or attendee (create-event-dialog.tsx:165-174, and no such field anywhere in the file); the Approvals form carries no amount, item or equipment link and none of the nine types names a gate ...",
+          "r2 review: [note] The r1 HOLD is repaired. The remaining r1 minor notes (follow-up file count drift 416/303 vs 417/304 in followups.json, cleaning precedents L031c1 and L060c1, 'people hurt' wording) are unchanged and do not hold."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L375",
+        "file": "LEAN-L375-followups.json",
+        "sourceFile": "followups.json (batch folder L375; the file of record, accepted by the PASS review)",
+        "sha256": "711e62bd6eb77396ac9c603df13944eb620f524262c44a151ccf9c770aa7c25f",
+        "driveFileId": "1UvtC_inzlLzsErfnKyqlqBPTKI_UnPtL",
+        "receiptFile": "LEAN-L375-followups-receipt.json",
+        "receiptSha256": "56afe44f2e46e044a7649c41cdff828d95051b47b6ef0b2f116072de18d5ae41",
+        "receiptDriveFileId": "18CfbLPIQGs1sTLrrMg4Be4HWARta_8kJ",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L375",
+        "review": {
+          "files": [
+            "REVIEW-53-6011.00-L375r2-reviewer-sonnet-L375.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 711e62bd...) in REVIEW-53-6011.00-L375r2-reviewer-sonnet-L375.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L375",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "711e62bd6eb77396ac9c603df13944eb620f524262c44a151ccf9c770aa7c25f"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 2 amendments: FU-ATLAS-SITE-DIARY (L061 draft, additive to the L087 occurrence book and L242 readings): a passage entry per opening or lockage with the vessels passed as typed lines, the road vehicles and trains held, water-level readings with unit and time and an out-of-range flag, and a list of passages per day and per vessel; FU-ATLAS-PUBLIC-BODY-SCOPE (L033 draft): adds a public authority's bridges, locks, canals and waterways (tasks 7152, 7153, 7161, 7166) to the bodies the ruling covers.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L375: 0 new rows and 2 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L375 (one new occupation under LC-D65), certified from its r2; r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A416-r1.json to A422 (A416 to A418 for r2 after a HOLD).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L375, batch 'L375r2'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L375 (claude-sonnet-5-5); recorder recorder-L368-L387 (this session). No session is two of these.",
+    "Counts (from the file, by script): 53-6011.00: 18 rows: 0 covered, 4 partial (7151, 7161, 7160, 7154), 14 missing (7152, 7153, 7156, 7155, 7150, 7162, 7164, 7163, 7165, 7166, 7157, 7159, 7158, 7169).",
+    "Follow-ups: 0 new rows, 2 amendments: FU-ATLAS-SITE-DIARY",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: [hold] derivedFrom says `git diff --name-only 54bee40da8 7b1fd04dfe` 'lists four changed files, none under apps or packages'. Run in /home/user/KEYFLOWOS it lists SIX files: architecture/CANONICAL-STATE.md, architecture/ENFORCEMENT-AND-RD-LEDGER.json, docs/FREELANCER_HARDENING_ROADMAP.md, docs/PRODUCTION_R... | [minor] followups.json checkedAgainst states '416 files in 303 batch folders, lean-L001 to lean-L377' for the other batches' followups*.json. At review time the same glob (excluding lean-L375) finds 417 files in 304 folders; lean-L373 and lean-L374 wrote theirs at 07:02:51Z and 07:03:11Z, after the author's... | [note] Row 7162 (sweeping, painting, yard work) is rated missing under the rating rule, which is right. Two older certified rows still rate cleaning partial (L031c1 row 23102, named in siblingCheck; and L060c1 row 10715, 53-6031.00, same minor group, 'Clean parking areas, offices, restrooms, or equipment',... | [note] Row 7154's 'Not held' list includes 'the people hurt'. The same sentence says no clinical detail of an injury is entered, and a name is not a clinical datum, so it passes OQ-ALB-01 as written, but 'people involved' would avoid inviting injury detail. | [note] Verified true, among the absolute-word sentences checked: the calendar dialog sends no contact, staff, assignee or attendee (create-event-dialog.tsx:165-174, and no such field anywhere in the file); the Approvals form carries no amount, item or equipment link and none of the nine types names a gate ... || r2 review: [note] The r1 HOLD is repaired. The remaining r1 minor notes (follow-up file count drift 416/303 vs 417/304 in followups.json, cleaning precedents L031c1 and L060c1, 'people hurt' wording) are unchanged and do not hold.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L375 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L375-followups*.json, every payload revision, every review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L375/receipts/.",
+    "Lean total: 637 before, 638 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 637,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A424-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 638
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

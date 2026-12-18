@@ -1,0 +1,200 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A430-r1",
+  "ledgerSequence": "A430",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L368-L387",
+  "timestampUtc": "2026-12-18T07:45:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L382",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-1192.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1192.00",
+      "title": "Family and Consumer Sciences Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L382",
+      "authorBatch": "L382",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1192.00-L382r2.json",
+        "sha256": "e6ecf4b42b28dfe7d41bd4dbc92e0d6c514135bd4e2fa2c012772c358bce7675",
+        "bytes": 454917,
+        "driveFileId": "1PAjNfn2zBUZXkpL-5TEHXvkeJiJqhc6v",
+        "receiptFile": "LEAN-25-1192.00-L382r2-receipt.json",
+        "receiptSha256": "0b98e5c39c3c029bde9ee36b7809746753427decff98c050dcf290498b297e2c",
+        "receiptDriveFileId": "1Owzwkx6Hpv15Tok_gli1UsHutLppfxQv"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L382",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1192.00-L382r2-reviewer-sonnet-L382.json",
+        "sha256": "9b340d3c22ed493f16890dc5c6cc117853dabe0624c2348b88b6f90eb63fde71",
+        "branchPath": "reviews/LEAN/REVIEW-25-1192.00-L382r2-reviewer-sonnet-L382.json",
+        "driveFileId": "1esEd0EN2FkPeMrp-uuxOStmFMpsmvNOH",
+        "receiptSha256": "5b103ff7e4a9864c1763753d5c6599628c667a9a8142b02852551afa18bf6cd4",
+        "receiptDriveFileId": "1IJdw50BZPv14SU1rVfSmtEWO42imNeTS",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-25-1192.00-L382r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:333, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 27.8 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-1192.00: 23 rows: 0 covered, 7 partial (6403, 6407, 6405, 6409, 6411, 6418, 6420), 16 missing (6400, 6402, 6404, 6401, 6406, 6408, 6410, 6413, 6415, 6416, 6417, 21132, 6419, 6412, 6414, 6421). Why HOLD (r1, reviewer-sonnet-L382): one hold. notes.batchStatus, notes.siblingMethod and notes.precedentsUsed mixed two atlas states: the text named atlas 2e3a5f2 with 442 entries, 405 LEAN ledgers, last A415, 621 payloads and 10,614 rows, but at 2e3a5f2 the state holds 435 entries, 398 lean ledgers, last A408 and 621 payloads, and the 442/405/A415 figures belong to the later state (628 payloads, 10,740 rows); it also called L366 (25-1113.00) 'not certified' although A412 certifies it with the same task texts and statuses. What changed in r2 (as its revision.changes lists it): notes.batchStatus relabelled to the 2e3a5f2 state (435 entries, 398 LEAN, last A408); notes.precedentsUsed scoped 'not certified' to that state and names L366 as certified later; no row, status or count changed. The r2 payload was edited by the orchestrator session at 2026-12-18T07:29:30Z because the author agent could not be resumed (its revision block says so); its authorSession field still reads session_017o9EBhgSujo8htk3tDp9Gr/author-L382 and is recorded as found. The same reviewer (reviewer-sonnet-L382) reviewed r2 and passed it; followups.json is unchanged. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L382, batch 'L382r2', as found (matches the brief's author-L382). Not a supersession: 25-1192.00 was never lean-certified before.",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "partial": 7,
+          "missing": 16,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6403",
+              "6407",
+              "6405",
+              "6409",
+              "6411",
+              "6418",
+              "6420"
+            ],
+            "missing": [
+              "6400",
+              "6402",
+              "6404",
+              "6401",
+              "6406",
+              "6408",
+              "6410",
+              "6413",
+              "6415",
+              "6416",
+              "6417",
+              "21132",
+              "6419",
+              "6412",
+              "6414",
+              "6421"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L382, one occupation; as the author names them (derivedFrom): new dossier, batch L382, the batch's one occupation; no certified row carries one of its Task IDs (checked by script over the certified rows); 21 of its 23 tasks have certified rows with the same task text after case and punctuation are set aside (same.py in the batch's scratch folder), all in the postsecondary teacher dossiers of the 25-1 group, and 2 do not (6400, 6402: 6400 adds laboratory work and projects to those dossiers' grading task, and 6402 is a lecture task of the same kind as theirs with other topics). Each of the other rows was written in this batch from the certified L357 row of the same or nearly the same task (recreation and fitness studies teachers, postsecondary, 25-1193.00, CL-LEAN-20261218-A404-r1.json, written on KEYFLOWOS 4aa0967638), and row 21132 from the certified L267 row 21111 (mathematical science teachers, postsecondary, 25-1022.00, CL-LEAN-20261218-A317-r1.json); their sibling patterns and reasons are carried to the mapped rows (sib.py), the topic words are this occupation's (rows.py), the precedent sentences are regenerated from the certified corpus (follows.py), and the reasons for differing certified rows those batches did not list are this batch's (sibwhy.py); every cite is resolved on this batch's pin (cites.py) and its cited lines compared with 4aa0967638 by script (citediff.py)",
+        "keyflowosPin": "KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+        "holdReview": {
+          "file": "REVIEW-25-1192.00-L382-reviewer-sonnet-L382.json",
+          "result": "HOLD",
+          "sha256": "e1b26f20f8bdec2b7e3395e8b456335880508c95ec7660507a1b08c5d99aa1f0",
+          "payloadSha256": "ae80a8f20e7dfa670ade2efeccfd3a13600454276ce52b16134f2230219f3f2f",
+          "followupsPayloadSha256": "a71f6f852be9bd009437419947019f843f8bed442c1c54fb33d7aca8db9af51b",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L382",
+          "branchPath": "reviews/LEAN/REVIEW-25-1192.00-L382-reviewer-sonnet-L382.json",
+          "driveFileId": "1WOSyQftZoz8Jl8oyN3mCIm4uxj3FR7JM",
+          "receiptSha256": "4938c22c58b71e193ad5386a23223c9ab11f4a8adec7972e769d219e47f03ac4",
+          "receiptDriveFileId": "1beS3lxxwJ0a6clT3iJmeE24qQhovP69X"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-1192.00-L382r2-reviewer-sonnet-L382.json",
+          "result": "PASS",
+          "sha256": "9b340d3c22ed493f16890dc5c6cc117853dabe0624c2348b88b6f90eb63fde71",
+          "payloadSha256": "e6ecf4b42b28dfe7d41bd4dbc92e0d6c514135bd4e2fa2c012772c358bce7675",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L382"
+        },
+        "r1Payload": {
+          "file": "LEAN-25-1192.00-L382.json",
+          "sha256": "ae80a8f20e7dfa670ade2efeccfd3a13600454276ce52b16134f2230219f3f2f",
+          "bytes": 439057,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L382",
+          "driveFileId": "1FKWQlkTD1Ye0wkL2EvajvrfEODD__TNf",
+          "receiptFile": "LEAN-25-1192.00-L382-receipt.json",
+          "receiptSha256": "5ee35ca6ea43f1f679f33a97740adcc8342bc629741bdc5f4504dffe546fb6c3",
+          "receiptDriveFileId": "1Iyah-2NOe5iN_uMOD9JYkVB2YEq9JLrh",
+          "status": "held, not certified"
+        },
+        "minorFindings": [
+          "r1 HOLD review: [hold] Stated corpus counts in notes.batchStatus, notes.siblingMethod and notes.precedentsUsed do not reproduce as labelled, and one status claim is stale. The text says atlas commit 2e3a5f2 with 'ledgersReplayed holds 442 entries, 405 of them CL-LEAN or AG-LEAN ledgers, the last CL-LEAN-20261218-A415-r1.j... | [minor] followups.json checkedAgainst says 491 follow-up files (420 local, 71 drive) 'at about 07:16 UTC'; by file modification time 419 local files existed then, 425 now (five more batches written after 07:16). All search-hit counts reproduce at the current 496 files, so the conclusions are unaffected. | [minor] followups.json says the L291 amendment (placement per student at a partner site) 'serves a practicum at a day-care centre, a food business or a community agency'. The amendment is written for a clinical placement with non-clinical fields; applying it to a food or child-care practicum is the author's...",
+          "r2 review: [minor] The 07:10 reading time in batchStatus is still stated for a state that was read at 2e3a5f2; harmless. Earlier minor notes on followups.json (file count, L291 practicum wording) remain minor."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L382",
+        "file": "LEAN-L382-followups.json",
+        "sourceFile": "followups.json (batch folder L382; the file of record, accepted by the PASS review)",
+        "sha256": "a71f6f852be9bd009437419947019f843f8bed442c1c54fb33d7aca8db9af51b",
+        "driveFileId": "1KZ7k_jDl55Qnt0uidK2nWavIyf7xZbDd",
+        "receiptFile": "LEAN-L382-followups-receipt.json",
+        "receiptSha256": "eedb1d50d2ca92bcc5b2a574ca6556b6f2ecb10ab0fb94b99f5e153dc4e43736",
+        "receiptDriveFileId": "1n3as1xodV6_Ye7YQVFXiwcFXQ5oLJTt4",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L382",
+        "review": {
+          "files": [
+            "REVIEW-25-1192.00-L382r2-reviewer-sonnet-L382.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 a71f6f85...) in REVIEW-25-1192.00-L382r2-reviewer-sonnet-L382.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L382",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "a71f6f852be9bd009437419947019f843f8bed442c1c54fb33d7aca8db9af51b"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: every gap is held by an existing draft named on its row or is a teaching, assessing, supervising, evaluating, planning, advising, research or directing act with no record of its own; a practicum placement per student is held by the L291 amendment of FU-ATLAS-STUDENT-RECORD.",
+          "Cites pinned to KEYFLOWOS 7b1fd04dfe. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L382: 0 new rows and 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L382 (one new occupation under LC-D65), certified from its r2; r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A416-r1.json to A422 (A416 to A418 for r2 after a HOLD).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 7b1fd04dfe (origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c, commit time 06:18:02 UTC on 2026-12-18, merge of PR #698 'chore/wave4-constitution-529-truth-and-legacy-archive', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L382, batch 'L382r2'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L382 (claude-sonnet-5-5); recorder recorder-L368-L387 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-1192.00: 23 rows: 0 covered, 7 partial (6403, 6407, 6405, 6409, 6411, 6418, 6420), 16 missing (6400, 6402, 6404, 6401, 6406, 6408, 6410, 6413, 6415, 6416, 6417, 21132, 6419, 6412, 6414, 6421).",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: [hold] Stated corpus counts in notes.batchStatus, notes.siblingMethod and notes.precedentsUsed do not reproduce as labelled, and one status claim is stale. The text says atlas commit 2e3a5f2 with 'ledgersReplayed holds 442 entries, 405 of them CL-LEAN or AG-LEAN ledgers, the last CL-LEAN-20261218-A415-r1.j... | [minor] followups.json checkedAgainst says 491 follow-up files (420 local, 71 drive) 'at about 07:16 UTC'; by file modification time 419 local files existed then, 425 now (five more batches written after 07:16). All search-hit counts reproduce at the current 496 files, so the conclusions are unaffected. | [minor] followups.json says the L291 amendment (placement per student at a partner site) 'serves a practicum at a day-care centre, a food business or a community agency'. The amendment is written for a clinical placement with non-clinical fields; applying it to a food or child-care practicum is the author's... || r2 review: [minor] The 07:10 reading time in batchStatus is still stated for a state that was read at 2e3a5f2; harmless. Earlier minor notes on followups.json (file count, L291 practicum wording) remain minor.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L382 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L382-followups*.json, every payload revision, every review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L382/receipts/.",
+    "Lean total: 642 before, 643 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 642,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261218-A429-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 643
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

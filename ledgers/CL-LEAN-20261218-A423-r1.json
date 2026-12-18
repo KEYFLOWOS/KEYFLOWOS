@@ -1,0 +1,201 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261218-A423-r1",
+  "ledgerSequence": "A423",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L368-L387",
+  "timestampUtc": "2026-12-18T07:45:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L368",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-1081.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1081.00",
+      "title": "Education Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L368",
+      "authorBatch": "L368",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1081.00-L368r2.json",
+        "sha256": "41f891337c6dba0e6e118991529ab987c3627732daf0f97ce6ac9baf8e50bf93",
+        "bytes": 434621,
+        "driveFileId": "1UQUEvoI6nCKO1pfInT8sa1R_atEIpBjQ",
+        "receiptFile": "LEAN-25-1081.00-L368r2-receipt.json",
+        "receiptSha256": "fdf4b28a39e94b71a8e3c74fc559802ef9f8cc6823b6b8818e86e18536f55fd2",
+        "receiptDriveFileId": "1HMJZ8l8TPNzeSk6PLSItQfd5AyXoyyFi"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L368",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1081.00-L368r2-reviewer-sonnet-L368.json",
+        "sha256": "29d54c5173adb907a5e61f342586ee231a7fe70c8793f02b77286ebcce7d7f1c",
+        "branchPath": "reviews/LEAN/REVIEW-25-1081.00-L368r2-reviewer-sonnet-L368.json",
+        "driveFileId": "1mZsD4O87jPM_X877j6hfz2hDokMRJOGo",
+        "receiptSha256": "ac0b31f4229e3335803ddf9ebb300f0c0dde56d00d1683f60794ac506baf8199",
+        "receiptDriveFileId": "1rUOChkUIecUzMW7d1-1NyFNlw0J1dgBy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-25-1081.00-L368r2.json), the highest revision, whose latest review is a delta-recheck PASS. Tier C (relevance.csv:322, checked by this recorder against research/RP-DOSSIER-PURPOSE/relevance.csv: code, tier C and score 29.0 match the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json tierCAll, newDossiers.Claude.tierCAll), taken from the file under LC-D60; lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-1081.00: 24 rows: 0 covered, 7 partial (6148, 6159, 6156, 6157, 6161, 6166, 6165), 17 missing (6160, 6154, 6153, 6151, 6149, 6150, 6158, 6152, 6155, 6162, 6168, 6164, 20086, 6163, 6167, 6169, 6170). Why HOLD (r1, reviewer-sonnet-L368): one hold. notes.batchStatus said the replay was at atlas f4f3cd7 with 395 CL-LEAN and AG-LEAN ledgers, the last A405, and 609 current payloads; at f4f3cd7 the state holds 386 LEAN ledgers, the last A396, and 609 payloads, and at A405 there are 618 payloads, so the siblingCheck counts did not reproduce against the A405 set the text claimed (for row 6148, two certified rows rated missing, L345r2 22503 and 22504, are added at A405). What changed in r2 (as its revision.changes lists it): notes.batchStatus relabelled to the f4f3cd7 state (386 ledgers, last A396, 609 payloads, A397 onward not in it) and revision and timing.revisionUtc added; no row, status or count changed. The same reviewer rechecked r2 as a delta against r1, reproduced the seven siblingCheck counts at f4f3cd7 and passed it; followups.json is unchanged. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L368, batch 'L368', as found (matches the brief's author-L368). Not a supersession: 25-1081.00 was never lean-certified before.",
+        "counts": {
+          "rows": 24,
+          "covered": 0,
+          "partial": 7,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6148",
+              "6159",
+              "6156",
+              "6157",
+              "6161",
+              "6166",
+              "6165"
+            ],
+            "missing": [
+              "6160",
+              "6154",
+              "6153",
+              "6151",
+              "6149",
+              "6150",
+              "6158",
+              "6152",
+              "6155",
+              "6162",
+              "6168",
+              "6164",
+              "20086",
+              "6163",
+              "6167",
+              "6169",
+              "6170"
+            ]
+          },
+          "source": "recomputed by the recorder's script from productGaps of the certified payload"
+        },
+        "precedents": "new dossier, batch L368, one occupation; as the author names them (derivedFrom): new dossier, batch L368, the batch's one occupation; 22 of its 24 rows follow the certified L324 dossier (criminal justice and law enforcement teachers, postsecondary, 25-1111.00, certified by CL-LEAN-20261218-A373-r1.json, payload /home/user/work/lean-L324/LEAN-25-1111.00-L324.json matched by its sha256 d40f5e20e33efe1706f44254d57cd491e6d1d131fe3fa8c546405c1e567f6f77), the closest certified occupation of the same family whose rows were written on a private, fee-charging college frame with no clinical side; 20 of those 22 have the same task text (case-insensitive, commas ignored, checked by script) and the other 2 are of the same kind (6149, lectures on another set of topics, and 6153, supervising fieldwork, internship and research work against L324's supervising teaching, internship and research work); mapped by Task ID in mapping.py in the batch's scratch folder. The row texts are those certified rows' with their Task IDs replaced by this occupation's, each 'the same task text' claim re-checked against this occupation's statement (chk_same.py), the closing sibling count recomputed, and the education wording (lecture topics, practice teaching at a placement school, physical teaching aids) this batch's. The two rows with no L324 counterpart, 6163 (advising and instructing teachers employed in school systems through in-service seminars) and 20086 (liaison with governmental and educational agencies), were written in this batch with their own sibling patterns (ownpat.py). L324 was written on KEYFLOWOS 114b7eeaf0; the product cites of this dossier were resolved on this batch's pin 54bee40da8 by script (cites.py), and the cites into files changed between the two commits were compared line by line (citeshift.py), one moving: row 6156's cite of the public booking page's staff choice, line 966 of apps/web/src/app/book/[slug]/page.tsx at 114b7eeaf0, is line 971 on this pin. The sibling search was rerun on the current certified set; the reasons L324 gave were kept for the siblings it met, and the reasons for siblings certified after it, for a row of L324 itself, and for the two new rows' siblings are this batch's (newwhy.py); the term searches, the follow-up searches and the onboarding replay are this batch's",
+        "keyflowosPin": "KEYFLOWOS 54bee40da8 (origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7, commit time 05:41:57 UTC on 2026-12-18, merge of PR #696 'fix/docker-and-actions-hardening', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7 and every product cite is path:line on it)",
+        "holdReview": {
+          "file": "REVIEW-25-1081.00-L368-reviewer-sonnet-L368.json",
+          "result": "HOLD",
+          "sha256": "3d2753b964515a5cf3252a7b055c08f539c965b8c8ec163dca2be851c746c4ed",
+          "payloadSha256": "a8346ca4b2c3ab82a8a9be58f39891a101e50b0b5b306a9e865d75bb1b0ae3b1",
+          "followupsPayloadSha256": "1d0a9ce8c51430911a6cc0f95bd3d72b7706adf572daf8a7d31595b5241839de",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L368",
+          "branchPath": "reviews/LEAN/REVIEW-25-1081.00-L368-reviewer-sonnet-L368.json",
+          "driveFileId": "1cTVDBNk7v9_hvBsI29zb1RUPYkOatX2T",
+          "receiptSha256": "56340cac2c1e72ce5db5bd3f7fde1ce7812a1112b7390abaace76e87d65f2470",
+          "receiptDriveFileId": "1PX-wPYSxbGlJuj8KZYO1G532KE2Ihtdw"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-1081.00-L368r2-reviewer-sonnet-L368.json",
+          "result": "PASS",
+          "sha256": "29d54c5173adb907a5e61f342586ee231a7fe70c8793f02b77286ebcce7d7f1c",
+          "payloadSha256": "41f891337c6dba0e6e118991529ab987c3627732daf0f97ce6ac9baf8e50bf93",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L368"
+        },
+        "r1Payload": {
+          "file": "LEAN-25-1081.00-L368.json",
+          "sha256": "a8346ca4b2c3ab82a8a9be58f39891a101e50b0b5b306a9e865d75bb1b0ae3b1",
+          "bytes": 433302,
+          "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L368",
+          "driveFileId": "1EUmlnV-CAiFX0YDsM2mu3qsGXdk2QEkw",
+          "receiptFile": "LEAN-25-1081.00-L368-receipt.json",
+          "receiptSha256": "71634c6b6c2fb50ecf544f24c08d5062fcb550be6041d48c57c24d3f2f6fe41f",
+          "receiptDriveFileId": "1SnceYMAVHkPLMH-fYBFbuVKim-xHYF7F",
+          "status": "held, not certified"
+        },
+        "minorFindings": [
+          "r1 HOLD review: [hold] A stated count does not reproduce as labelled. notes.batchStatus says the replay is at atlas commit f4f3cd7c6ded, with ledgersReplayed holding 395 CL-LEAN and AG-LEAN ledgers and the last CL-LEAN-20261218-A405-r1.json, and 609 current payloads. At f4f3cd7 the state file holds 386 LEAN ledgers, the l... | [minor] Rating-rule test of the 7 partials: all hold. 6148, 6159, 6165, 6166 are written text the document generator drafts at operations write (LC-D64(2)); 6157 is record keeping (contact note, custom fields, calendar description, booking status); 6156 is the weekly availability schedule offered on the pub... | [minor] Checked and correct at 54bee40da8: 56 distinct path:line cites of the productGaps all resolve within their files; documents.controller.ts:21, documents.service.ts:491-498, 514-524 (approver recorded), page.tsx:909-912, taxonomy 206 (Proposal Template), nav-config.ts:279, plans.ts:343/360/397/408 (Fr... | [minor] O*NET and counts verified by script: 24 tasks at task_statements.csv:6386-6409 (18 Core, 6 Supplemental), 216 rating rows 55730-55945, 24 software rows 19554-19577, occupation_data.csv:322, emerging_tasks.csv:139, relevance.csv:322, importance ranks (spot-checked 7 of 24), lean_check LEAN_OK, lane_c...",
+          "r2 review: [minor] Re-check of r2: hash 41f89133... verified; lean_check LEAN_OK and lane_check LANE_OK on r2. Diffed r1 to r2 by script: only notes.batchStatus, the revision block and timing.revisionUtc differ; no row, status or count changed. batchStatus now says 386 ledgers, last A396, 609 payloads at atlas f4f3cd7..."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L368",
+        "file": "LEAN-L368-followups.json",
+        "sourceFile": "followups.json (batch folder L368; the file of record, accepted by the PASS review)",
+        "sha256": "1d0a9ce8c51430911a6cc0f95bd3d72b7706adf572daf8a7d31595b5241839de",
+        "driveFileId": "1vCGhDXt2JV-YOEcx1zbAFAhCWnRuXvI2",
+        "receiptFile": "LEAN-L368-followups-receipt.json",
+        "receiptSha256": "67bc8c5210d2aaa7e1361eccc49af0e8a4a5b7b3e55db08a8675dc108af91302",
+        "receiptDriveFileId": "1L4RxmX-Ve5QZ0qBaq0DuZ21ofyh3IOBM",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L368",
+        "review": {
+          "files": [
+            "REVIEW-25-1081.00-L368r2-reviewer-sonnet-L368.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 1d0a9ce8...) in REVIEW-25-1081.00-L368r2-reviewer-sonnet-L368.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L368",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "1d0a9ce8c51430911a6cc0f95bd3d72b7706adf572daf8a7d31595b5241839de"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments: each gap is held by an existing draft or deferred module named on its row, or is a teaching, supervising, assessing, planning, advising or directing act with no record of its own; the two tasks L324 lacks (in-service seminars, liaison with agencies) are held already.",
+          "Cites pinned to KEYFLOWOS 54bee40da8. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L368: 0 new rows and 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L368 (one new occupation under LC-D65), certified from its r2; r2 after a HOLD, delta-recheck PASS, r1 HOLD kept as notes.holdReview; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A416-r1.json to A422 (A416 to A418 for r2 after a HOLD).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 54bee40da8 (origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7, commit time 05:41:57 UTC on 2026-12-18, merge of PR #696 'fix/docker-and-actions-hardening', read by this recorder with git log in the KEYFLOWOS clone; the payload and its follow-up file state origin/main 54bee40da8ac98f33f4a44c698aeb7a1c61bdab7 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L368, batch 'L368'; follow-up file(s) as their authorSession fields state. Reviewer reviewer-sonnet-L368 (claude-sonnet-5-5); recorder recorder-L368-L387 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-1081.00: 24 rows: 0 covered, 7 partial (6148, 6159, 6156, 6157, 6161, 6166, 6165), 17 missing (6160, 6154, 6153, 6151, 6149, 6150, 6158, 6152, 6155, 6162, 6168, 6164, 20086, 6163, 6167, 6169, 6170).",
+    "Follow-ups: 0 new rows, 0 amendments",
+    "Reviewer backlog (left in the review files; nothing edited): r1 HOLD review: [hold] A stated count does not reproduce as labelled. notes.batchStatus says the replay is at atlas commit f4f3cd7c6ded, with ledgersReplayed holding 395 CL-LEAN and AG-LEAN ledgers and the last CL-LEAN-20261218-A405-r1.json, and 609 current payloads. At f4f3cd7 the state file holds 386 LEAN ledgers, the l... | [minor] Rating-rule test of the 7 partials: all hold. 6148, 6159, 6165, 6166 are written text the document generator drafts at operations write (LC-D64(2)); 6157 is record keeping (contact note, custom fields, calendar description, booking status); 6156 is the weekly availability schedule offered on the pub... | [minor] Checked and correct at 54bee40da8: 56 distinct path:line cites of the productGaps all resolve within their files; documents.controller.ts:21, documents.service.ts:491-498, 514-524 (approver recorded), page.tsx:909-912, taxonomy 206 (Proposal Template), nav-config.ts:279, plans.ts:343/360/397/408 (Fr... | [minor] O*NET and counts verified by script: 24 tasks at task_statements.csv:6386-6409 (18 Core, 6 Supplemental), 216 rating rows 55730-55945, 24 software rows 19554-19577, occupation_data.csv:322, emerging_tasks.csv:139, relevance.csv:322, importance ranks (spot-checked 7 of 24), lean_check LEAN_OK, lane_c... || r2 review: [minor] Re-check of r2: hash 41f89133... verified; lean_check LEAN_OK and lane_check LANE_OK on r2. Diffed r1 to r2 by script: only notes.batchStatus, the revision block and timing.revisionUtc differ; no row, status or count changed. batchStatus now says 386 ledgers, last A396, 609 payloads at atlas f4f3cd7...",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file, review). All were copied byte-exact to /home/claude/up/L368 and uploaded to Drive Claude/ (follow-up file(s) as LEAN-L368-followups*.json, every payload revision, every review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L368/receipts/.",
+    "Lean total: 635 before, 636 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 635,
+      "source": "state/ATLAS-STATE.json after the latest ledger at pull time"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 636
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
