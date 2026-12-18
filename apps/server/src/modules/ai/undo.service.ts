@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, ForbiddenException, HttpException, NotFoundException } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import type { Prisma } from '@prisma/client';
@@ -389,7 +391,7 @@ export class UndoService {
         where: { id: action.entityId },
         data: { deletedAt: new Date() },
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[undo.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       await (this.prisma.client as any).task.update({
         where: { id: action.entityId },
         data: { status: 'CANCELLED' },

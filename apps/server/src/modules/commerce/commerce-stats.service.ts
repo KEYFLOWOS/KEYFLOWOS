@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
 import type { InvoiceStatus } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -453,7 +455,7 @@ export class CommerceStatsService {
     try {
       await this.prisma.client.$queryRaw`SELECT 1`;
       return true;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[commerce-stats.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }

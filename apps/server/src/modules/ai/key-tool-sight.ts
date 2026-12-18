@@ -32,6 +32,8 @@
  *   - a read that fails or times out gives the fail-closed answer (no legacy modules and every switch off), the caller
  *     carries on (a turn is not aborted), and a failed read is never cached.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { v1ModuleSight, type V1HiddenModule, type V1ModuleSightLevel } from '@keyflow/shared';
 import { readBusinessSettings } from '../../core/prisma/business-meta';
 import type { PrismaService } from '../../core/prisma/prisma.service';
@@ -190,7 +192,7 @@ export async function resolveKeyToolSight(
   const report = (part: 'legacy-list' | 'settings', error: unknown) => {
     try {
       options.onReadFailure?.(part, error);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-tool-sight] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       /* a reporter's failure changes no answer */
     }
   };

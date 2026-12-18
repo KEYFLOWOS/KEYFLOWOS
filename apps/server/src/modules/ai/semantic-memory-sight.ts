@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { Logger } from '@nestjs/common';
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { CanonicalModule } from '../../core/authority/module-vocabulary';
@@ -415,7 +417,7 @@ export async function semanticHitsVisibleTo(
           projectedCount,
           diffs,
         });
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[semantic-memory-sight] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         // Crash-isolated: shadow failure never impacts live semantic search.
       }
       return legacyResults;
