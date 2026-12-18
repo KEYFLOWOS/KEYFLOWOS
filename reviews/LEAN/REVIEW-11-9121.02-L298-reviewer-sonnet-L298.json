@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L298",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9121.02-L298.json",
+  "sha256": "0c3fee31d21428a3e7bed367c4d1ec9d2dff4a8afdd8be2fa3bf8ca60307d34a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "05853e82a973b8358ff39684bd61383c50f6adfb4ba9b12ccb41678d6d121b9e"
+ },
+ "result": "PASS",
+ "checked": "11-9121.02 Water Resource Specialists, one dossier. Hashes matched the brief; lean_check printed LEAN_OK and lane_check LANE_OK. O*NET (pinned 31.0 CSVs), by script: 21 tasks at task_statements.csv:911-931 (20 Core, 1 Supplemental), every importance and task_ratings row, every 'above N' rank, 34 software rows at 2565-2598 (8 Hot, 4 In Demand, the 12 element counts), description occupation_data.csv:45, title Water Resources Planner at sample_of_reported_titles.csv:368, no emerging tasks. Product: origin/main is still 114b7eeaf0; I read about 80 path:line cites with git show (bookings, crm notes, quotes, Gmail send DTO and composer, calendar dialog, expenses, document generator and taxonomy, approvals, policy engine, team presets, v1-modules gates, flow bridge, schema models). The scopeStatement term search was rerun on a git archive of the pin: 3,316 files, and 'water resources?', watersheds, storm water, wastewater, water quality, water rights, hydrolog, hydraulic and cost-benefit all give 0, pollut 4, GIS 12, floods 1, water 1, as labelled. Rating: 21 rows = 0 covered, 2 partial (15621, 15620), 19 missing, recounted; both partials rest on a reachable page keeping the record (quote, Gmail send, contact note, document generator at operations write; free-text documentation) and match certified L248c2 rows 24022 and 9100 and L242c1 row 11113; the missing rows are modelling, study, investigation, planning, evaluation, advice, sampling, presenting, negotiating, supervising and costing and match L248c2, L183c2 and L186c1 siblings; sibling rows named in siblingCheck were read in the certified payloads. 24 certified 11-9 dossiers and 548 current payloads at A335 reproduced from the ledgers. About 20 absolute-word sentences sampled (no attachment, no v1 upload filed against a contact or booking, none of the nine approval types, no link to a contact on DocumentInstance, calendar dialog sends no contact, Staff none levels, brochure search 0 lines) and each is true at the pin; upload list says 'include ... not a complete list'. roleAccess, approvals (nine types, filing levels, Tier 2 discount, money limits) and ownedEvents (booking., quote. both emitted and bridged; calendar_event. correctly excluded) are honest; the generator is tied to operations write and the Settings door; Projects and KEY inbox are deferred and counted on no row; ttNote and licensing are UNVERIFIED and name no law or body. Follow-ups: no new row; the one amendment of FU-ATLAS-PUBLIC-BODY-SCOPE has its base draft in lean-L033/followups.json (the only L033 file) and extends the L248 amendment; searches over 403 followups files for water rights, watersheds, storm water, water resources and abstraction reproduce the stated hits (0, 0, 3 other drafts, 1, 1), and WORK-LEDGER, BUILD-MAP-001 and PROGRAMME-PLAN-001 at the pin have 0 lines for water resources, watershed, storm water, water rights and hydrolog; every referenced draft exists in the latest file of its batch (L011, L051, L167 and L048 r2 files).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 15629 (developing or implementing standardised water monitoring and assessment methods) is rated missing although the row itself says an SOP can be drafted with the document generator, and four certified siblings (L094c2 5443, L120c2 17249, L223c1 18899, L230r5 14649) are partial for procedures of the business's own practice. The reason given (scientific method development, as certified L248c2 row 9111, L247c1 1895, L253c1 1402) is consistent with the hydrologist precedent and errs toward missing.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "Row 15619 (compile water resource data with GIS or GPS software) is missing against 13 partial siblings that compile the business's own records; the reason (spatial data made in outside GIS software, as L248c2 row 9122) holds.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "The follow-up amendment is largely a ruling-first audience note (public water authority planning, allocation, rule-making, storm water programmes). Its distinct content is new against all follow-up files and the ledgers; no product change is proposed.",
+   "fix": "None required."
+  }
+ ]
+}

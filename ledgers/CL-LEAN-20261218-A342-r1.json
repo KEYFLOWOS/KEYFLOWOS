@@ -1,0 +1,210 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A342-r1",
+ "ledgerSequence": "A342",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L286-L298",
+ "timestampUtc": "2026-12-18T03:43:45Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L286",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "25-2023.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "25-2023.00",
+   "title": "Career/Technical Education Teachers, Middle School",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L286",
+   "authorBatch": "L286",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-25-2023.00-L286r2.json",
+    "sha256": "e1ede56d15781fac5f6280cd046f701c4f1dd0cd6bd070a378c0784fca6f7fce",
+    "bytes": 314605,
+    "driveFileId": "1KaA7ZtqGyeOsJZCGIoo3sR1yjCECp-U0",
+    "receiptFile": "LEAN-25-2023.00-L286r2-receipt.json",
+    "receiptSha256": "81092b743e7a7a03dfc0d30581d500fac6e02aa986af026f5c93bc31eff3862c",
+    "receiptDriveFileId": "1ZmQTjPE6iJ3Jf-gXbSFW96BWScOygTiX"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L286",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-25-2023.00-L286r2-reviewer-sonnet-L286.json",
+    "sha256": "981d58e3874842d680127419fc9c8cb20ecec0816c2bc5eb2674e149a4325483",
+    "branchPath": "reviews/LEAN/REVIEW-25-2023.00-L286r2-reviewer-sonnet-L286.json",
+    "driveFileId": "1o2WBB-9tYPybJKgptdHNNE3WFC69hogx",
+    "receiptSha256": "9a705be912d413bf07a066055bb77343f877d24f73c998a1519832cf932738c2",
+    "receiptDriveFileId": "11HP6k6hjnLOJ1x4bZJ5d5HHH-74G6GNe",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload. Tier C (relevance 33.8, research/RP-DOSSIER-PURPOSE/relevance.csv:341 (row of 25-2023.00: score 33.8, tier C, firm prior 10, customer 15.8, product 8, module family crm); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:256, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. The r1 payload (LEAN-25-2023.00-L286.json, sha256 d60fa253406fa8e5f18a9c19524c5dcbfc4e9f353c9380afd38b39bfc1bc6393, by author-L286, batch 'L286'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L286. Why HOLD: a stated search count did not reproduce: row 6616 said a case-insensitive search of document-taxonomy.ts on 114b7eeaf0 finds 0 lines for exam, quiz, test, lesson or assignment; 'assignment' matches 3 lines (68, 250, 290; 2 whole-word), all intellectual-property assignment types, so the conclusion held but the count was wrong as labelled; with four minors. The r2 change (revision of L286, r 2), as its revision.changes lists it: row 6616 restates exact counts (0 each for exam, quiz, test, lesson; 3 lines for assignment, 2 whole-word) and names the unrelated hits; toolsNote cites the Excel export (contacts-export.ts:91-119); rows 6626 and 6608 rechecked and kept partial with stated reasons; timing r2 repair span; followups.json unchanged. The same reviewer rechecked r2 as a delta (changed fields exactly rows 6608, 6616, 6626, toolsNote, revision and timing, all listed; the count reproduced) and passed it. Status diff by the recorder's script of r1 and r2: no status changed (0/7/24 on both). Selection rule: every task of the occupation, all 31 (task_statements.csv:6870-6900), counted from the CSV by script: 31 Core and 0 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps of r2): 31 rows: 0 covered, 7 partial (6608, 6611, 6616, 6626, 6631, 6621, 20241), 24 missing. Reviewed in full by reviewer-sonnet-L286 on r1 (31 tasks, 31 Core, IM values and ranks, 279 rating rows, 94 software rows, all 125 distinct path:line cites resolved on 114b7eeaf0) and re-checked on r2 as a delta, which passed with one minor. The seven partial rows name a record, written text or a purchase kept as the duty: 6611 (pupil records), 6631 (reports on pupils and activities), 20241 (ordering and counting classroom supplies) and, as written text the document generator drafts in a role holding operations write (LC-D64(2)), 6608 (its written-rules half), 6616 (its test and assignment half), 6621 (its course-outline half) and 6626 (its written evidence of preparation); the 24 missing rows are teaching, demonstrating, supervising, enforcing, observing, assessing, guiding, planning, conferring, attending, sponsoring and physical acts under the rating rule, LC-D55c and LC-D64; the reviewer names 6626 (against the certified L237c2 row 17028, missing) and 6608 (on L179c2 row 18632) as defensible and flagged for a later consistency pass. Rated for a teacher of a career or technical subject at a small private, fee-charging school, or in a private after-school or holiday programme for pupils of middle-school age, in Trinidad and Tobago that runs on KEYFLOW, by author judgement (scopeStatement; UNVERIFIED); state schools stay with L033 FU-ATLAS-PUBLIC-BODY-SCOPE and point (0) of the L073 amendment of L068 FU-ATLAS-STUDENT-RECORD (unruled; no partial rests on it); no school-registration, curriculum, child-protection or licensing law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The r1 and r2 payloads declare authorSession author-L286 and batch 'L286' (r2 with revision {of L286, r 2}), matching the brief. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 25-2023.00 was never lean-certified before.",
+    "counts": {
+     "rows": 31,
+     "covered": 0,
+     "partial": 7,
+     "missing": 24,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "6608",
+       "6611",
+       "6616",
+       "6626",
+       "6631",
+       "6621",
+       "20241"
+      ],
+      "missing": [
+       "6610",
+       "6612",
+       "6615",
+       "6620",
+       "6609",
+       "6613",
+       "6619",
+       "6618",
+       "6623",
+       "6622",
+       "6614",
+       "6625",
+       "6617",
+       "6624",
+       "6627",
+       "6629",
+       "6632",
+       "6628",
+       "6635",
+       "6634",
+       "6633",
+       "6636",
+       "6638",
+       "6637"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L286, the batch's one occupation; no certified dossier of the 25-2 minor group exists (leanCertifiedIds of state/ATLAS-STATE.json holds no 25-2 code, by script), so the rows were rated against the closest certified teaching and school dossiers, read by script from the payloads the atlas ledgers certify and matched by sha256 (notes.siblingMethod): L220c1 (25-9042.00, teaching assistants, preschool, elementary, middle, and secondary school), whose tasks include four of this occupation's word for word or nearly so (6609, 6617, 6620 and 6636) and the bus-loading example of 6637; L179c2 (21-1012.00, educational, guidance, and career counselors and advisors), whose tasks include five of this occupation's word for word (6611, 6622, 6628, 6631 and 6638) and three in part (6619, 6625 and 6635); and L267 (25-1022.00, mathematical science teachers, postsecondary), whose patterns are reused for six rows (patternFrom); each product fragment was read again on this batch's own archive of the pin 114b7eeaf0, which is also L267's pin; the ratings, the term searches, the other sibling patterns and every sibling reason are this batch's | notes.precedentsUsed: L220c1 (25-9042.00, teaching assistants) for rows 6609, 6610, 6611, 6612, 6617, 6618, 6619, 6620, 6625, 6636, 6637 and 20241; L179c2 (21-1012.00, educational, guidance, and career counselors and advisors) for rows 6608, 6611, 6619, 6622, 6624, 6625, 6628, 6629, 6631, 6633, 6634, 6635 and 6638; L267 (25-1022.00, mathematical science teachers, postsecondary; CL-LEAN-20261218-A317-r1.json) for rows 6610, 6612, 6616, 6618, 6621, 6623, 6633 and 20241; L237c2 (25-3041.00, tutors) for rows 6610 and 6626; L252 (25-9031.00, instructional coordinators) for rows 6616, 6621 and 6626; L073c5 (11-9032.00) and L178c3 (11-9031.00) for row 6624; L010c1 (39-1014.00) for row 6634; each status read from the certified payload by script. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 6610<-L220c1 row 22481; 6612<-L267 row 5712; 6608<-L179c2 row 18632; 6615<-L003 row 4565; 6620<-L220c1 row 22483; 6609<-L220c1 row 22465; 6613<-L128c2 row 20866; 6619<-L179c2 row 18629; 6618<-L220c1 row 22464; 6611<-L179c2 row 5606; 6623<-L239c1 row 5831; 6622<-L179c2 row 5611; 6614<-L128c2 row 20866; 6625<-L220c1 row 22472; 6617<-L220c1 row 22463; 6616<-L267 row 5710; 6624<-L179c2 row 18624; 6627<-L128c2 row 20866; 6629<-L179c2 row 18624; 6626<-L252 row 22444; 6631<-L179c2 row 5623; 6628<-L179c2 row 5634; 6621<-L267 row 5712; 20241<-L220c1 row 22477; 6635<-L179c2 row 18628; 6634<-L010c1 row 23160; 6633<-L267 row 20060; 6636<-L220c1 row 22456; 6638<-L179c2 row 5640; 6637<-L220c1 row 22454",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Hold in the r1 HOLD review, fixed in r2: A stated search count does not reproduce. Row 6616 says a case-insensitive search of apps/server/src/modules/documents/document-taxonomy.ts on the pin 114b7eeaf0 'finds 0 lines for exam, quiz, test, lesson or assignment'. By script (git show 114b7eeaf0:<path>, grep -i), 'assignment' matches 3 lines: 68 (category description 'Contractor agreements, SOWs, and IP assignments'), 250 (Contractor IP Assignment) and 290 (IP Assignment Agreement). With a word boundary it is still 2 lines (250, 290). 'exam', 'quiz', 'test' and 'lesson' do find 0 lines, and the row 6621 search ('syllab', 'course', 'curricul', 'lesson') does find 0. The conclusion (no taxonomy type is a test or exam paper) still holds, since the three hits are intellectual-property types, but a count must reproduce exactly as labelled. Fix: Reword row 6616 to 'finds 0 lines for exam, quiz, test or lesson, and 3 lines for assignment, all intellectual-property assignment types (lines 68, 250, 290), none a school assignment', or drop 'assignment' from the list. Re-run lean_check and lane_check after the edit.",
+     "Minor in the r1 HOLD review, kept with its reason in r2: Row 6626 is rated partial on the written evidence of preparation (a lesson plan as a generated document), following L252 row 22444 (lesson plans, handouts or examinations; partial) and LC-D64(2). The certified L237c2 row 17028 (prepare lesson plans or learning modules for sessions; 25-3041.00) is missing, so the corpus holds both ratings for a lesson plan. The author names 17028 and gives a reason (its task names no written evidence shown to anyone), which is a defensible split, but it rests on the 'show written evidence' clause alone; a consistency pass by the owner may prefer missing. Fix: No change required; keep the stated reason. Flag the 17028 versus 22444 tension for the next consistency pass.",
+     "Minor in the r1 HOLD review, kept with its reason in r2: Row 6608 is partial on the written-rules half, as L179c2 row 18632 (establish and enforce administration policies and rules governing student behavior; partial). It is not course or teaching material, so LC-D64(2) does not itself support it; the support is the L179c2 precedent and the policy-document reading. The enforcing half is rated missing within the row, consistent with L220c1 row 22463 and this dossier's own row 6617 (missing). Fix: No change required.",
+     "Minor in the r1 HOLD review, fixed in r2: toolsNote cites apps/web/src/lib/contacts-export.ts:72-88 for 'the CSV or Excel exports'. Lines 72-88 hold only exportToCSV; exportToExcel starts at line 91 (also exportToVCard 121 and exportToPDF 149). The claim is true; the cite range covers only half of it. Fix: Cite contacts-export.ts:72-88, 91-119.",
+     "Minor in the r1 HOLD review, left as backlog: The remaining 'in this session' absolute wording is sound: 'no health datum' is stated as this dossier's own design, and the NON_PHI_PRACTICE guard (crm-timeline.service.ts:573-580) is described correctly as refusing clinical markers in such a workspace and not checking a STANDARD one. No law, board, licence, standard or 'regulated' claim is named; ttNote and licensing are UNVERIFIED and name no body.",
+     "Minor in the r2 delta PASS review: Rows 6626 and 6608 stay partial with stated reasons (written evidence named by the task; L179c2 row 18632); defensible, flagged for a later consistency pass."
+    ],
+    "holdReview": {
+     "file": "REVIEW-25-2023.00-L286-reviewer-sonnet-L286.json",
+     "result": "HOLD",
+     "sha256": "84b9325eb8e3fea8427477a59353fb30376b7590c4594619d52546a90a8dd209",
+     "payloadSha256": "d60fa253406fa8e5f18a9c19524c5dcbfc4e9f353c9380afd38b39bfc1bc6393",
+     "followupsPayloadSha256": "8398d12b32da9261533d7f5fd5575cd3cd13d0837023cef0e3b254106efb2726",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L286",
+     "branchPath": "reviews/LEAN/REVIEW-25-2023.00-L286-reviewer-sonnet-L286.json",
+     "driveFileId": "1o3fR4-Nm5JquexCM2NHm6yhAM6I1MvYu",
+     "receiptSha256": "597dfa29c81ff8cf144eefc7f9493b3227dcc68dcc6a96f7babcbb24758a3ada",
+     "receiptDriveFileId": "15h2ZBTNB5Ub7RTfHm-rdMmoz4FOoEDU_"
+    },
+    "fixReview": {
+     "file": "REVIEW-25-2023.00-L286r2-reviewer-sonnet-L286.json",
+     "result": "PASS",
+     "sha256": "981d58e3874842d680127419fc9c8cb20ecec0816c2bc5eb2674e149a4325483",
+     "payloadSha256": "e1ede56d15781fac5f6280cd046f701c4f1dd0cd6bd070a378c0784fca6f7fce",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L286"
+    },
+    "r1Payload": {
+     "file": "LEAN-25-2023.00-L286.json",
+     "sha256": "d60fa253406fa8e5f18a9c19524c5dcbfc4e9f353c9380afd38b39bfc1bc6393",
+     "bytes": 312149,
+     "driveFileId": "16sVrRaWkIfrRN5hhKRbo5W_X_6IpMff7",
+     "receiptSha256": "bb732fa8cd1fcfd9f577d8ac66dcb84acae7496b6cc478e6b5ba6a67bd4bb34f",
+     "receiptDriveFileId": "17grtQzEmdMOfpjXNZD15_0YFm5QuPnKz",
+     "status": "held, not certified"
+    }
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L286",
+    "file": "LEAN-L286-followups.json",
+    "sourceFile": "followups.json (batch folder L286, r1; the only follow-up file of the batch)",
+    "sha256": "8398d12b32da9261533d7f5fd5575cd3cd13d0837023cef0e3b254106efb2726",
+    "driveFileId": "1kmACHmVT5eu3VeWWgTWy2jW-YZnhm6Jg",
+    "receiptSha256": "f2678b839a4c4466ac6eadd2da03335740bd87dcc07298cd2d3dec06c7d2334c",
+    "receiptDriveFileId": "19NmrMrBq42-Z2ORBPbqwbmWQCXvfzMUe",
+    "review": {
+     "files": [
+      "REVIEW-25-2023.00-L286-reviewer-sonnet-L286.json",
+      "REVIEW-25-2023.00-L286r2-reviewer-sonnet-L286.json"
+     ],
+     "result": "PASS",
+     "note": "followups.json is unchanged between r1 and r2; both the r1 HOLD review (whose hold was on the dossier only) and the r2 delta PASS review name it as followupsPayload with this sha256 (0 new rows and 0 amendments)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L286",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "8398d12b32da9261533d7f5fd5575cd3cd13d0837023cef0e3b254106efb2726"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is held by an existing draft named on its row (the middle-school needs by points (1) to (7) of the L073 amendment of L068 FU-ATLAS-STUDENT-RECORD; a field trip's money per pupil by point (2) of its L220 amendment; a parent's consent by the L003 amendment of L001 FU-ATLAS-SERVICE-CONSENT), or is a teaching, supervising, assessing, counselling, conferring, attending, planning or physical act with no record of its own.",
+     "NO amendment (amendsDrafts []).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L286. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L286 (one new occupation under LC-D65), certified from its r2 payload on a delta PASS review after an r1 HOLD, in the shape of CL-LEAN-20261218-A324-r1.json and CL-LEAN-20261217-A271-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: both payload revisions and followups.json author-L286, batch 'L286', matching the brief. Reviewer reviewer-sonnet-L286 (claude-sonnet-5-5); recorder recorder-L286-L298 (this session). No session is two of these.",
+  "Counts (from the file, by script): 25-2023.00: 31 rows: 0 covered, 7 partial (6608, 6611, 6616, 6626, 6631, 6621, 20241), 24 missing.",
+  "Follow-ups: NO new draft row and NO amendment. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Hold in the r1 HOLD review, fixed in r2: A stated search count does not reproduce. Row 6616 says a case-insensitive search of apps/server/src/modules/documents/document-taxonomy.ts on the pin 114b7eeaf0 'finds 0 lines for exam, quiz, test, lesson or assignment'. By script (git show 114b7eeaf0:<path>, grep -i), 'assignment' matches 3 lines: 68 (category description 'Contractor agreements, SOWs, and IP assignments'), 250 (Contractor IP Assignment) and 290 (IP Assignment Agreement). With a word boundary it is still 2 lines (250, 290). 'exam', 'quiz', 'test' and 'lesson' do find 0 lines, and the row 6621 search ('syllab', 'course', 'curricul', 'lesson') does find 0. The conclusion (no taxonomy type is a test or exam paper) still holds, since the three hits are intellectual-property types, but a count must reproduce exactly as labelled. Fix: Reword row 6616 to 'finds 0 lines for exam, quiz, test or lesson, and 3 lines for assignment, all intellectual-property assignment types (lines 68, 250, 290), none a school assignment', or drop 'assignment' from the list. Re-run lean_check and lane_check after the edit. | Minor in the r1 HOLD review, kept with its reason in r2: Row 6626 is rated partial on the written evidence of preparation (a lesson plan as a generated document), following L252 row 22444 (lesson plans, handouts or examinations; partial) and LC-D64(2). The certified L237c2 row 17028 (prepare lesson plans or learning modules for sessions; 25-3041.00) is missing, so the corpus holds both ratings for a lesson plan. The author names 17028 and gives a reason (its task names no written evidence shown to anyone), which is a defensible split, but it rests on the 'show written evidence' clause alone; a consistency pass by the owner may prefer missing. Fix: No change required; keep the stated reason. Flag the 17028 versus 22444 tension for the next consistency pass. | Minor in the r1 HOLD review, kept with its reason in r2: Row 6608 is partial on the written-rules half, as L179c2 row 18632 (establish and enforce administration policies and rules governing student behavior; partial). It is not course or teaching material, so LC-D64(2) does not itself support it; the support is the L179c2 precedent and the policy-document reading. The enforcing half is rated missing within the row, consistent with L220c1 row 22463 and this dossier's own row 6617 (missing). Fix: No change required. | Minor in the r1 HOLD review, fixed in r2: toolsNote cites apps/web/src/lib/contacts-export.ts:72-88 for 'the CSV or Excel exports'. Lines 72-88 hold only exportToCSV; exportToExcel starts at line 91 (also exportToVCard 121 and exportToPDF 149). The claim is true; the cite range covers only half of it. Fix: Cite contacts-export.ts:72-88, 91-119. | Minor in the r1 HOLD review, left as backlog: The remaining 'in this session' absolute wording is sound: 'no health datum' is stated as this dossier's own design, and the NON_PHI_PRACTICE guard (crm-timeline.service.ts:573-580) is described correctly as refusing clinical markers in such a workspace and not checking a STANDARD one. No law, board, licence, standard or 'regulated' claim is named; ttNote and licensing are UNVERIFIED and name no body. | Minor in the r2 delta PASS review: Rows 6626 and 6608 stay partial with stated reasons (written evidence named by the task; L179c2 row 18632); defensible, flagged for a later consistency pass.",
+  "Inputs verified: every file was hashed in full before upload (both payload revisions, followups.json, both reviews), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L286-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L286/receipts/DRIVE-IDS.json.",
+  "Lean total: 554 before, 555 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 554,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 555
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

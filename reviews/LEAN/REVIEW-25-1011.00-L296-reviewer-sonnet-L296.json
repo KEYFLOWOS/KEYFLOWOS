@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L296",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1011.00-L296.json",
+  "sha256": "51cdc17add13df960e87ac0bac8e2a760fb108126a9bb0690129ccc1cbbfd8a9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "97fedc45a79c740cad7b5770305ef26be5863c9cbfbbb0553e7af743c02a0f78"
+ },
+ "result": "PASS",
+ "checked": "25-1011.00 Business Teachers, Postsecondary (tier C, relevance.csv:300 score 33.3, in tierCAll at CL-LANE-ALLOCATION-20261218-r2.json:266). Both hashes verified before reading. lean_check printed LEAN_OK and lane_check LANE_OK on the dossier (lean_check on followups.json prints problems, as expected for a non-dossier file). O*NET by script against the pinned CSVs: all 25 task texts, Core/Supplemental types (19/6), task_statements 5865-5889, task_ratings line numbers (225 rows, 51041-51265), every IM value, every 'above N' rank in coreDutiesSelectionNote and the absence of IM ties, the 29 software_skills rows 18865-18893 (category and example per row, 10 Hot Technology Y, 1 In Demand Y at 18881, 13 element names, and the toolsNote row groups summing to 29), occupation_data.csv:300, and no emerging_tasks row. Product: all 92 distinct path:line cites in the non-sibling text resolve on 114b7eeaf0 (origin/main equals the pin); I read the lines for the document generator gate and approval/identity code (documents.controller.ts:21, documents.service.ts:491-498, 514-524, 779-834), custom-field types (nine, dto:3-13), note length 10,000, BookingStatus six values, StaffMember/Availability, plans.ts staff 1/5, invoices 5, stock locations 1/3 (Free allows one), calendar dialog payload and Mark done, booking clash rule 1366-1381 and public staffId, in-app staff requirement booking-form.tsx:245, Gmail send DTO and composer, approval filing levels (nine types) and operations-write decisions, policy-engine tiers, Autonomy and Authority Grants wording, Staff preset and Only their book, nav doors, and V1_HIDDEN_MODULES entries (Learn/Community, Website pages builder, Procurement, Suppliers, Team performance). Reproduced by script: the term searches (3,316 files; zeros, office hours 1, lms|learning management 6 lines in 2 files, mentor 21 lines in 9 files, 16 in 5 key-cortex files); the document-taxonomy.ts zero counts; the sibling counts for all 25 rows against a corpus rebuilt from the ledgers (543 payloads and 9,083 rows through A330, as the dossier labels it), including the same-status, differ, named and not-comparable splits; the status of all 80 named certified rows; every row that names a certified L267 or L239c1 same-text row carries that row's status. Counts 0 covered, 7 partial (5665, 5666, 5664, 5669, 5672, 5678, 5684), 18 missing reproduce from productGaps. Each partial tested against the rating rule, LC-D64 and the L267/L239c1/L252/L220c1 precedents: all rest on a record, schedule, purchase or generated text a reachable page keeps, none on an unruled owner question, and the teaching, grading, leading, advising and mentoring halves are rated missing within the row. The three new rows (20058, 5674, 21108) and consulting 5683 follow certified precedents of the same kind. The document generator is used only by roles holding operations write plus settings read; ownedEvents is empty with a note naming real emitters; approvals and licensing are honest (licensing unknown/UNVERIFIED, no law, board or regulated data named). 74 absolute-word sentences (no, only, cannot, nothing, none, never) sampled by script outside siblingCheck and the code-bearing ones checked, among them the Gmail no-attachment claim, the calendar dialog fields, Only their book, connect none for every role, the Staff preset none levels, Free-plan counts, and the Procurement and Suppliers nav claim. No truncated author strings. Uncertified L289 and L291 drafts are cited only as 'not certified' and no rating rests on them. followups.json: no new row and no amendment; the WORK-LEDGER search (106 in_flight, 361 follow_ups, 171 owner_queue at the pin) returns 0 for all twelve stated patterns; the follow-up index search over 402 files today (398 as of the author's read: 327 local lean-L001 to L294 plus 71 drive L172 to L242) reproduces mentor 0, course website 0, lms 0, business community 0, internship 1 (L291 draft), lecturer 1 and faculty 1 (L239); every draft named on a row exists in the latest file of its batch with the point the row cites (L068 r2 parts 1, 3, 4; L239 amendment points 1, 2 and (b); L002; L050 r2; L004; L049 point 4 with the L183 amendment; L033 with the L167, L179 and L239 amendments).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Payment.recordedBy is nullable (schema.prisma:3699 is String?), but rows 5675 and 5683 say payments each name the member who recorded them. The application sets it for in-app payments, so the substance holds.",
+   "fix": "Optional: say 'naming the member who recorded it where set'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 5665, 5664, 5678 and 5684 say a generated document is downloaded or emailed to a member. The documents controller also has Drive import and pull routes (documents.controller.ts:124-153). None reaches students or links to a course, so the 'not held' conclusion stands.",
+   "fix": "Optional: add 'or kept in Drive' to the 'Not held' clause."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 5675 and 5683 describe invoice lines as description, quantity and unit price; InvoiceItem and QuoteItem also hold a total and, for quotes, an optional product.",
+   "fix": "Optional: write 'lines including description, quantity and unit price'."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote says the word-processing and similar rows have a v1 counterpart 'in part'; the Gmail send needs revenue write, a level none of the dossier's lecturer or head-of-department roles holds. The note does not assign it to those roles, so no role claim is wrong.",
+   "fix": "None needed."
+  }
+ ]
+}

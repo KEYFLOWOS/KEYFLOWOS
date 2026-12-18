@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L295",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3021.00-L295.json",
+  "sha256": "4087fb30d88e4fec8a03a131343b582bf8ab1d1e1494b927496da4caddcb7770"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "98577143a1f3fa8a70a45cef5998044a8c3ab2978480771bdf860065a7ecd121"
+ },
+ "result": "PASS",
+ "checked": "33-3021.00 Detectives and Criminal Investigators (tier C, LC-D65 tierCAll index 31; relevance.csv:539 score 33.4). Hashes verified before reading. lean_check LEAN_OK, lane_check LANE_OK. O*NET by script against the pinned CSVs: all 30 tasks (task_statements.csv:10595-10624, all Core), text, IM values and both row numbers per duty; the 270 rating rows (92378-92647); the importance ranks ('above N') recomputed; 36 software rows (24845-24880) with 11 Hot Technology and 2 In Demand; description at occupation_data.csv:539. Product: origin/main is 114b7eeaf0; I extracted the pin and opened all 79 distinct path:line cites (all exist) and read the load-bearing ones: documents.controller.ts:21, documents.service.ts:489-524 (approver and time recorded), DocumentInstance (no contact or case field), document page status options and Save to Drive, Email (to yourself), Download, Print buttons, create-event-dialog.tsx:165-174 (fields sent), uploads.controller.ts:9-20 (allowed types complete), plans.ts:343 (Free = 1 staff), transactional-email.service.ts:506 (Do Not Contact), approval-request.service.ts:15-25 and 105-121, policy-engine.ts:174-184 and 212-221, team page presets (113-126), nav-config.ts:279, v1-modules.ts evidence and key_inbox (deferred), booking and quote emitters (bookings.service.ts:720, 1945; commerce.service.ts:2467, 3439) with the flow-bridge patterns (calendar_event.* not matched by /^calendar\\./). Recounted by script: 0 covered, 2 partial (23029, 23024), 28 missing, as stated. Re-ran every term search over apps and packages .ts and .tsx (tests excluded): detective, criminal, wiretap, arrest, crime scene, magistrate, grand jury, medical examiner 0; police 1; crime 2; victim 2; witness 10 (7 healthcare-privacy, 3 comments); suspect 18; warrant 5; chain of custody 2; fingerprint 202 lines in 30 files; all match. WORK-LEDGER counts (106 in_flight, 361 follow_ups, 171 owner_queue) and the zero-row term hits (victim, witness, complainant, suspect, crime, police, detective, wiretap, interview) and the 3 'recording' rows reproduce. Onboarding replay of all eight business-type phrases gives Consulting. Every cited precedent row status (L215c1, L272, L134c2, L113c2, L170c3, L239r3, L222c1, L252, L139c1, L085c2, L128c2, L129c2, L132c1, L213r3, L144c2, L189c2, L038c1, L042c2) read by script from current4 or the L272 payload (sha256 matches CL-LEAN-20261218-A322-r1.json); all statuses are as cited. About 38 absolute-word sentences scanned and the product-facing ones checked against code. Amendment of FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE: base row exists in lean-L272/followups.json (only file of that batch); it asks new questions (complainants, victims and witnesses who are not the subject, interview audio or video), no existing draft in 384 followups files asks interview-recording questions (only call-recording hits, a different subject), and it names the L292 FU-ATLAS-PUBLIC-BODY-SCOPE point (2) overlap. The referenced drafts and their latest files (L033, L134 r2, L115 r2, L055, L170 r2, L059 r2, L011 r2, L004, L201 drive, L002, L003) exist and carry the cited points; PROGRAMME-PLAN-001.json:6519 and 6553 are the two planned S3-E6-INCIDENT-CAPA items. No row holds data on a suspect, victim or witness; no clinical datum; names are neutral; T&T and licensing are UNVERIFIED with no law, licence or body named.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "journeyNote ends 'so the owner may book field days without a contact or set the flag'. The Do Not Contact flag stops the review-request email (transactional-email.service.ts:506) and other booking emails, but not the CRM tasks or rebook reminder, so 'these' set off by a completed booking are not all stopped by the flag. The in-app booking form does not require a contact (booking-form.tsx:245), so the first branch is true. The sentence is marked author judgement and the review-request claim itself is accurate.",
+   "fix": "Optional: say the flag stops the review-request and booking emails to that contact, not every follow-up."
+  },
+  {
+   "severity": "note",
+   "text": "The investigator role is given operations write (needed for the generator), which also lets that member mark a report Approved and decide approval requests, so the owner as approver of the findings report is a firm convention (marked author judgement), not something the product enforces. roleAccessNote already says operations write lets a member decide approval requests.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Row 23029 is partial on the generator producing the firm's own findings report, as L272 row 13095 and L215c1 row 16046 were rated. A real report would name the persons investigated; the dossier states it keeps no such data and the question is held by L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE and this batch's amendment, so the partial does not rest on subject data. Rating consistent with the rule; 23039 departs from L134c2 row 574 with its reason stated on the row.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Timing note says 357 ledgers replayed (last A330) at the survey; state now holds 368 (last A341). This is a dated reading, correct as labelled, and 33-3021.00 is still not certified.",
+   "fix": "none"
+  }
+ ]
+}

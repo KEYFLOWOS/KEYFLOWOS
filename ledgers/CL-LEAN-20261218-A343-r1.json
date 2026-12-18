@@ -1,0 +1,176 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A343-r1",
+ "ledgerSequence": "A343",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L286-L298",
+ "timestampUtc": "2026-12-18T03:43:45Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L291",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "25-1072.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "25-1072.00",
+   "title": "Nursing Instructors and Teachers, Postsecondary",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L291",
+   "authorBatch": "L291",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-25-1072.00-L291.json",
+    "sha256": "8aa8289bd31d6bc79185619ddf4ba808aeed8a763550b71d578a7babee7414a3",
+    "bytes": 444178,
+    "driveFileId": "1jR_zKnUdMC8bJSH5UPE98Dqr5Ck0kXs2",
+    "receiptFile": "LEAN-25-1072.00-L291-receipt.json",
+    "receiptSha256": "a7f2657bbc80c75db7d5f3ea2b5ee2433bd68b8fa2bae24c0173723685b3643e",
+    "receiptDriveFileId": "1JqnXwiT91nfTSBOu5LmYwWp_zoMzEqwA"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L291",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-25-1072.00-L291-reviewer-sonnet-L291.json",
+    "sha256": "fa96564e78ea2c3bfae0f12c9fe4b71d0e98daf591cc45fcce217c39c74102a1",
+    "branchPath": "reviews/LEAN/REVIEW-25-1072.00-L291-reviewer-sonnet-L291.json",
+    "driveFileId": "1YijWDZrPjN_fg614rpAo-OrXWOAwW107",
+    "receiptSha256": "2ebd2b9a52127dc0ba74410fc9b3bf491738714ec84176ede4aa7b377a673c2b",
+    "receiptDriveFileId": "1_xkaj5BelroGkKqVOAaiC-QRpz6OxMmJ",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.5, research/RP-DOSSIER-PURPOSE/relevance.csv:321 (row of 25-1072.00: score 33.5, tier C, firm prior 10, customer 23.5, product 0, no module family named); LC-D65 tier C, every remaining tier C code (scope/CL-LANE-ALLOCATION-20261218-r2.json:261, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 29 (task_statements.csv:6357-6385), counted from the CSV by script: 22 Core and 7 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 29 rows: 0 covered, 3 partial (6133, 6134, 6141), 26 missing. Reviewed in full by reviewer-sonnet-L291 and passed with three minors and no blocking finding (29 tasks, 22 Core and 7 Supplemental, IM values and all 29 ranks, 261 rating rows, 23 software rows, about 80 cites read on 114b7eeaf0, all 29 siblingCheck counts rebuilt over 536 certified payloads, the 0/3/26 recount reproduced). The three partial rows name a record, a schedule or a purchase kept as the duty: 6133 (attendance records and grades), 6134 (scheduled office hours) and 6141 (obtaining textbooks and laboratory equipment); the 26 missing rows are lecturing, grading, supervising laboratory and clinical work, demonstrating patient care, mentoring and evaluating faculty, planning, advising, research, consulting, coordinating, conferring, committee and event acts, and the four written-text rows (6131, 6125, 6140, 6143), which the certified L267 and L239c1 rows of the same tasks rate partial on the document generator, are rated missing because the author holds the nursing instructor to be a healthcare role under D-381 as LC-D64(2) applies it; the reviewer calls that reason unsound but the direction cautious and not a hold (a sounder basis, as certified L237c2 row 17031, is that no role here holds operations write; or the four could be partial, giving 7 partial), and leaves it as a minor for the owner. Rated for a nursing instructor at a small private, fee-charging nursing school or college in Trinidad and Tobago that runs on KEYFLOW, with the students' clinical practice at partner hospitals and clinics whose wards, patients and records stay theirs, by author judgement (scopeStatement; UNVERIFIED); whether fee-charging colleges are in v1's audience (L068) and whether a nursing school is a healthcare business under D-381 are unruled and no partial rests on either; no clinical datum and no student health detail enters KEYFLOW (D-395, D-396 (1), OQ-ALB-01); no nursing, education, accreditation or licensing law, licence or body is named (ttNote, licensing UNVERIFIED). The payload declares authorSession author-L291 and batch 'L291', matching the brief. Not a supersession: 25-1072.00 was never lean-certified before.",
+    "counts": {
+     "rows": 29,
+     "covered": 0,
+     "partial": 3,
+     "missing": 26,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "6133",
+       "6134",
+       "6141"
+      ],
+      "missing": [
+       "6127",
+       "6126",
+       "6122",
+       "6130",
+       "6131",
+       "6123",
+       "6125",
+       "6145",
+       "6124",
+       "6129",
+       "6132",
+       "6128",
+       "20084",
+       "6139",
+       "20085",
+       "6138",
+       "6137",
+       "6140",
+       "6142",
+       "6135",
+       "6136",
+       "6146",
+       "21122",
+       "6143",
+       "6144",
+       "6147"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L291, the batch's one occupation; the rows follow the certified L267 dossier (mathematical science teachers, postsecondary, 25-1022.00; CL-LEAN-20261218-A317-r1.json), whose task texts match 22 of this occupation's 29 word for word or nearly so (matched by script, difflib ratio 0.8 or more, and read by eye), read by script from the payload the atlas ledgers certify (/home/user/work/lean-L267/LEAN-25-1022.00-L267.json, matched by its sha256 f5196566cb1c1fcc5e181bf843793a08586eaa9a6332ae3528db3f3927eb3bf6), on the same product pin 114b7eeaf0, and the certified L239c1 dossier (forestry and conservation science teachers, postsecondary, 25-1043.00; /home/user/work/current4/LEAN-25-1043.00-L239c1.json, sha256 48cbcb1e948c07bef0b34f06511987eced7b984694fcb3453902cd23c70b067d) for the supervision of laboratory work (5833) and consulting (5840); each product fragment was read again on this batch's own archive of the pin. Seven tasks have no match in L267 (6126, 6130, 6145, 20084, 6139, 20085, 6147) and were rated against the certified L239c1, L125c2, L123c2, L128c2, L189c1 and L042c2 rows, LC-D64(1) and D-395. One departure from L267 and L239c1: the four written-text rows they rate partial on the document generator (examination papers 6131, course materials 6125, bibliographies 6140 and grant proposals 6143) are missing here, since the generator always calls an AI model (apps/server/src/modules/documents/documents.service.ts:233-243), D-381 puts healthcare businesses live with AI off (docs/reconstruction/BUILD-MAP-001.md:1386), LC-D64(2) keeps D-381 for healthcare roles, and this dossier holds the nursing instructor, who demonstrates patient care in clinical units and keeps a clinical practice, to be a healthcare role (author judgement); the ratings, the term searches, the patterns for the seven new tasks and every sibling reason are this batch's | notes.precedentsUsed: L267 (25-1022.00, mathematical science teachers, postsecondary; CL-LEAN-20261218-A317-r1.json) for the 22 rows whose task matches; L239c1 (25-1043.00, forestry and conservation science teachers, postsecondary; CL-LEAN-20261217-A294-r1.json) for the same rows and for 6126 and 6147; L252 (25-9031.00), L220c1 (25-9042.00) and L237c2 (25-3041.00) for the teaching, materials and records rows; L068c4 (11-9033.00) and L073c5 (11-9032.00) for advising, recruitment and department rows; L125c2 (29-1229.02), L123c2 (29-2091.00) and L128c2 (19-1031.03) for supervision and mentoring; L189c1 (13-1151.00) for 6130; L042c2 (39-9041.00) for 6139; L167c2 (29-1141.01) and L243c1 (29-1141.02) for 20085; L255r2, L258c1, L259c1 and L260c1 for the document generator under D-381; each status read from the certified payload by script. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 6127<-L220c1 row 22464; 6126<-L239c1 row 5833; 6122<-L058c3 row 16156; 6130<-L189c1 row 103; 6131<-L239c1 row 5830; 6123<-L239c1 row 5824; 6125<-L239c1 row 5829; 6124<-L239c1 row 5823; 6129<-L128c2 row 20866; 6133<-L239c1 row 5834; 6132<-L239c1 row 5831; 6128<-L239c1 row 5835; 6134<-L239c1 row 5836; 6139<-L042c2 row 20137; 6138<-L239c1 row 5839; 6141<-L239c1 row 5837; 6137<-L239c1 row 5838; 6140<-L239c1 row 5842; 6142<-L239c1 row 5844; 6135<-L239c1 row 5827; 6136<-L239c1 row 5822; 6146<-L239c1 row 5841; 21122<-L267 row 21111; 6143<-L239c1 row 5826; 6144<-L239c1 row 5843; 6147<-L239c1 row 5840",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: The four missing ratings (6131, 6125, 6140, 6143) rest on an unsound reason, though the direction is cautious. D-381 (BUILD-MAP-001.md:1386) concerns healthcare businesses going live with AI off. The dossier's own frame is a fee-charging nursing school (enrolment, invoicing, office hours), with wards and patients staying with partner hospitals, and scopeStatement admits it is unruled whether a private nursing school is a healthcare business. LC-D64(2) says D-381 applies to healthcare roles, not to teachers of a health subject. The corpus does not apply it that way: by script, 23 certified 29- dossiers (among them 29-1141.04 L173c3, 29-1171.00 L123c2, 29-1141.03 L115c3, 29-1229.02 L125c2) still rate a facility's own non-patient written document partial on the generator (operations write, ai none for the role). The author's check that L255r2, L258c1, L259c1 and L260c1 rate none partial on the generator is true but selective: those are surgeons, psychiatric aides and technicians and a neuropsychologist whose rows are patient reports, not course text. A syllabus, bibliography, grant proposal or examination paper names no patient. No false product claim and no clinical datum results, the rating is stated openly with its reason and the follow-up names it an owner ruling, and the generator really does always call an AI model (documents.service.ts:233-243), so the status is a defensible caution, not a hold. A sounder basis, used by certified L237c2 row 17031, is that no role in this dossier holds operations write for the generator; or the four could be partial as L267 rows 5710, 5712, 5728, 5729 and L239c1, with an author role given operations write (then 7 partial, 22 missing). Fix: Either keep missing but reword 'holds the nursing instructor to be a healthcare role' as caution pending an owner ruling on whether a nursing school is a healthcare business (not as an application of D-381), or rate the four partial like L267 and L239c1 and give the document author operations write (no other change needed; ai stays none).",
+     "Minor in the r1 PASS review: Row 6147 cites commerce.controller.ts:1254-1261 for 'a consulting engagement can be quoted at revenue write'. Those lines are the comment and the head of the public quote-acceptance endpoint (public/quotes/:token/accept). Quote creation at revenue write is at :1291-1298 (the certified L239c1 row 5840 cites 1291-1298). The claim is true, the cite is wrong. Fix: Cite commerce.controller.ts:1291-1298 for creating a quote.",
+     "Minor in the r1 PASS review: Row 6126 and the records section give 'Clinical day, group B' as an example of a neutral event title, and the journey says 'neutral title' (OQ-ALB-01). The word 'Clinical' names the kind of session, which OQ-ALB-01 (restrictive until ruled) asks not to do; the title holds no patient datum, so no clinical datum is held, but the example does not match the claim. Fix: Use 'Placement day, group B' (or similar) as the example."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L291",
+    "file": "LEAN-L291-followups.json",
+    "sourceFile": "followups.json (batch folder L291, r1; the only follow-up file of the batch)",
+    "sha256": "2c72ec831779d522288a1552df85ebfdc6308b166f958ff23034095eaf39f587",
+    "driveFileId": "1hBqm8SJL5LoUSqBeW-iC4_VvtzrFqc3a",
+    "receiptSha256": "78489475acaed9384b295e78d7515aecb6930400b98efbcafaa6495ee01e1072",
+    "receiptDriveFileId": "1RK1oXkWO1qz7J_0KFXh5PGruX__WKSpd",
+    "review": {
+     "files": [
+      "REVIEW-25-1072.00-L291-reviewer-sonnet-L291.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 1 amendment; each accepted in the review)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L291",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "2c72ec831779d522288a1552df85ebfdc6308b166f958ff23034095eaf39f587"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: each gap is held by an existing draft named on its row, is the clinical placement record amended below, or is a teaching, clinical, judging, conferring, attending or directing act with no record of its own; whether a nursing school may use the AI document generator is D-381 as LC-D64(2) applies it, an owner ruling, not a product gap.",
+     "AMENDS L068 FU-ATLAS-STUDENT-RECORD (lean-L068/followups-r2.json, with its L073, L179, L189, L220, L237 and L239 amendments and the L252 entry), non-clinical fields only: (1) a clinical placement per student (partner site as a contact, unit under a neutral name, dates and shifts, supervising instructor, clinical hours scheduled and completed, status), listed per site and per instructor; (2) a partner site with the agreement's dates and places offered per term; (3) for the owner, no answer proposed: whether a school may hold a yes-or-no 'cleared for placement' mark for a student whose health clearance is checked outside KEYFLOW; accepted by the reviewer as new against 396 follow-up files (no placement, practicum or preceptor entry).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L291. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L291 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A341-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L291, batch 'L291', matching the brief. Reviewer reviewer-sonnet-L291 (claude-sonnet-5-5); recorder recorder-L286-L298 (this session). No session is two of these.",
+  "Counts (from the file, by script): 25-1072.00: 29 rows: 0 covered, 3 partial (6133, 6134, 6141), 26 missing.",
+  "Follow-ups: NO new draft row; AMENDS L068 FU-ATLAS-STUDENT-RECORD (lean-L068/followups-r2.json, with its L073, L179, L189, L220, L237 and L239 amendments and the L252 entry), non-clinical fields only: (1) a clinical placement per student (partner site as a contact, unit under a neutral name, dates and shifts, supervising instructor, clinical hours scheduled and completed, status), listed per site and per instructor; (2) a partner site with the agreement's dates and places offered per term; (3) for the owner, no answer proposed: whether a school may hold a yes-or-no 'cleared for placement' mark for a student whose health clearance is checked outside KEYFLOW; accepted by the reviewer as new against 396 follow-up files (no placement, practicum or preceptor entry). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 PASS review: The four missing ratings (6131, 6125, 6140, 6143) rest on an unsound reason, though the direction is cautious. D-381 (BUILD-MAP-001.md:1386) concerns healthcare businesses going live with AI off. The dossier's own frame is a fee-charging nursing school (enrolment, invoicing, office hours), with wards and patients staying with partner hospitals, and scopeStatement admits it is unruled whether a private nursing school is a healthcare business. LC-D64(2) says D-381 applies to healthcare roles, not to teachers of a health subject. The corpus does not apply it that way: by script, 23 certified 29- dossiers (among them 29-1141.04 L173c3, 29-1171.00 L123c2, 29-1141.03 L115c3, 29-1229.02 L125c2) still rate a facility's own non-patient written document partial on the generator (operations write, ai none for the role). The author's check that L255r2, L258c1, L259c1 and L260c1 rate none partial on the generator is true but selective: those are surgeons, psychiatric aides and technicians and a neuropsychologist whose rows are patient reports, not course text. A syllabus, bibliography, grant proposal or examination paper names no patient. No false product claim and no clinical datum results, the rating is stated openly with its reason and the follow-up names it an owner ruling, and the generator really does always call an AI model (documents.service.ts:233-243), so the status is a defensible caution, not a hold. A sounder basis, used by certified L237c2 row 17031, is that no role in this dossier holds operations write for the generator; or the four could be partial as L267 rows 5710, 5712, 5728, 5729 and L239c1, with an author role given operations write (then 7 partial, 22 missing). Fix: Either keep missing but reword 'holds the nursing instructor to be a healthcare role' as caution pending an owner ruling on whether a nursing school is a healthcare business (not as an application of D-381), or rate the four partial like L267 and L239c1 and give the document author operations write (no other change needed; ai stays none). | Minor in the r1 PASS review: Row 6147 cites commerce.controller.ts:1254-1261 for 'a consulting engagement can be quoted at revenue write'. Those lines are the comment and the head of the public quote-acceptance endpoint (public/quotes/:token/accept). Quote creation at revenue write is at :1291-1298 (the certified L239c1 row 5840 cites 1291-1298). The claim is true, the cite is wrong. Fix: Cite commerce.controller.ts:1291-1298 for creating a quote. | Minor in the r1 PASS review: Row 6126 and the records section give 'Clinical day, group B' as an example of a neutral event title, and the journey says 'neutral title' (OQ-ALB-01). The word 'Clinical' names the kind of session, which OQ-ALB-01 (restrictive until ruled) asks not to do; the title holds no patient datum, so no clinical datum is held, but the example does not match the claim. Fix: Use 'Placement day, group B' (or similar) as the example.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L291-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L291/receipts/DRIVE-IDS.json.",
+  "Lean total: 555 before, 556 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 555,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 556
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

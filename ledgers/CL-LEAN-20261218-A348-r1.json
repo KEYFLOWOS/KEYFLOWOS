@@ -1,0 +1,168 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A348-r1",
+ "ledgerSequence": "A348",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L286-L298",
+ "timestampUtc": "2026-12-18T03:43:45Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L298",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "11-9121.02"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "11-9121.02",
+   "title": "Water Resource Specialists",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L298",
+   "authorBatch": "L298",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-11-9121.02-L298.json",
+    "sha256": "0c3fee31d21428a3e7bed367c4d1ec9d2dff4a8afdd8be2fa3bf8ca60307d34a",
+    "bytes": 150907,
+    "driveFileId": "1q1p_gE9gi7y24rn-8NZp2REnZwoCO44q",
+    "receiptFile": "LEAN-11-9121.02-L298-receipt.json",
+    "receiptSha256": "d60fdb7e4f4e15ecce69f70b709bf51af0be80c0ce6287c8bbf7c8997bd9d863",
+    "receiptDriveFileId": "1BQjVqrUgZ7JayN_i8yiPdTe7c-YDJHrN"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L298",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9121.02-L298-reviewer-sonnet-L298.json",
+    "sha256": "5dac2d118d57dc6fa0a0f86e3b7088f4b1d735385a7a005f331b594cdba8fd67",
+    "branchPath": "reviews/LEAN/REVIEW-11-9121.02-L298-reviewer-sonnet-L298.json",
+    "driveFileId": "19vQxGVD3H_ZETQp7IqSU0MUvxVq8huzd",
+    "receiptSha256": "cce6e343ff220440bb0986cf6be8c9aa1a30b156b7491519e7383a1680bd68bb",
+    "receiptDriveFileId": "1s_ra1Y2Gvk5jpydDCwnVph-bHsGoqSX2",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.2, research/RP-DOSSIER-PURPOSE/relevance.csv:45 (row of 11-9121.02: score 33.2, tier C, firm prior 15, customer 18.2, product 0, no module family); LC-D65 tier C (scope/CL-LANE-ALLOCATION-20261218-r2.json:268, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 21 (task_statements.csv:911-931), counted from the CSV by script: 20 Core and 1 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 21 rows: 0 covered, 2 partial (15621, 15620), 19 missing. Reviewed in full by reviewer-sonnet-L298 and passed with three notes and no blocking finding (21 tasks, 20 Core and 1 Supplemental, IM values and ranks, the software rows, the cites read on 114b7eeaf0, the 0/2/19 recount reproduced, the amendment checked new against all follow-up files and the ledgers). The two partial rows are 15621 (the client's proposal as a quote, the project report emailed and kept and the text of a proposal or brochure drafted by the document generator, as certified L248c2 row 24022 and L236c2 row 7267; layout, pictures and maps missing) and 15620 (documentation of a water body's health kept as free text, as certified L248c2 row 9100 and L242c1 row 11113; the assessment missing); the 19 missing rows are modelling, analysis, research, investigation, planning, design evaluation, advice, method development, sampling, monitoring, presenting, negotiating and supervising (LC-D64 (1)) acts; the reviewer notes 15629 (method development, against four partial SOP siblings) and 15619 (GIS compilation, against 13 partial siblings) as erring toward missing, consistent with the hydrologist precedent L248c2. The public water authority's work (permits and enforcement, watershed strategy, water rights, regulations, area-wide monitoring, community programmes) is framed through what a private business could use and left, owner ruling first, to L033 FU-ATLAS-PUBLIC-BODY-SCOPE (amended here) and the abstraction crews to L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE; the rows are rated, by author judgement, for a water resource specialist in a small private Trinidad and Tobago water resources consultancy doing storm water, drainage, watershed and water quality studies for private clients (scopeStatement; UNVERIFIED); models and maps are made in outside tools; no water, environmental, planning or licensing law, permit, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L298 and batch 'L298', matching the brief. Not a supersession: 11-9121.02 was never lean-certified before (it is among the baseline canonical ids of the breadth count; lean certification counts separately).",
+    "counts": {
+     "rows": 21,
+     "covered": 0,
+     "partial": 2,
+     "missing": 19,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "15621",
+       "15620"
+      ],
+      "missing": [
+       "15618",
+       "15633",
+       "15631",
+       "15634",
+       "15630",
+       "15616",
+       "15624",
+       "15628",
+       "15632",
+       "15623",
+       "15627",
+       "15635",
+       "15619",
+       "15622",
+       "15629",
+       "15615",
+       "15617",
+       "15626",
+       "15625"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L298 (one occupation); the consultancy frame, the records, the journey and the shared product fragments (notes, emails, field visits, calendar events, quotes, expenses, the document generator, uploads and the Projects gate) follow the certified LEAN-19-2043.00-L248c2 (hydrologists), each cite read again on this batch's own git archive of the pin 114b7eeaf0; the precedents read are listed in notes.precedentsUsed; the ratings, the term searches, the sibling patterns and reasons and the follow-up amendment are this batch's | notes.precedentsUsed: Read before rating, each from its certified payload (matched by sha256 through certmap.py): LEAN-19-2043.00-L248c2 (hydrologists, the closest occupation; the consultancy frame, records, journey and many fragments follow it); LEAN-11-9199.11-L183c2 (brownfield redevelopment specialists and site managers); LEAN-13-1041.01-L186c1 (environmental compliance inspectors); LEAN-11-9161.00-L236c2 (emergency management directors, a public-body frame); LEAN-11-9041.00-L036c1 (architectural and engineering managers); LEAN-11-9121.01-L068c2 (clinical research coordinators, the sibling O*NET code); LEAN-19-1031.02-L264 (range managers); LEAN-33-2022.00-L242c1 (forest fire inspectors and prevention specialists, row 11113). The O*NET minor group 11-9 has 24 current certified dossiers (by script over certmap.json), listed in minor_group_11-9.txt in the batch's scratch folder; those of other kinds of work (food service, lodging, education, funeral, spa and similar) were checked only through the per-row sibling searches below. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 15618<-L248c2 row 18617; 15633<-L186c1 row 10846; 15631<-L248c2 row 9104; 15634<-L185c3 row 15384; 15630<-L183c2 row 15855; 15616<-L183c2 row 15840; 15624<-L225c1 row 17898; 15621<-L248c2 row 24022; 15632<-L183c2 row 15859; 15620<-L248c2 row 9100; 15635<-L186c1 row 10838; 15619<-L248c2 row 9122; 15622<-L227r2 row 7317; 15629<-L284 row 20735; 15615<-L061c5 row 20340",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Note in the r1 PASS review: Row 15629 (developing or implementing standardised water monitoring and assessment methods) is rated missing although the row itself says an SOP can be drafted with the document generator, and four certified siblings (L094c2 5443, L120c2 17249, L223c1 18899, L230r5 14649) are partial for procedures of the business's own practice. The reason given (scientific method development, as certified L248c2 row 9111, L247c1 1895, L253c1 1402) is consistent with the hydrologist precedent and errs toward missing.",
+     "Note in the r1 PASS review: Row 15619 (compile water resource data with GIS or GPS software) is missing against 13 partial siblings that compile the business's own records; the reason (spatial data made in outside GIS software, as L248c2 row 9122) holds.",
+     "Note in the r1 PASS review: The follow-up amendment is largely a ruling-first audience note (public water authority planning, allocation, rule-making, storm water programmes). Its distinct content is new against all follow-up files and the ledgers; no product change is proposed."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L298",
+    "file": "LEAN-L298-followups.json",
+    "sourceFile": "followups.json (batch folder L298, r1; the only follow-up file of the batch)",
+    "sha256": "05853e82a973b8358ff39684bd61383c50f6adfb4ba9b12ccb41678d6d121b9e",
+    "driveFileId": "1MFu5MKVtILJH9V43JaK3Cz83DQ38efDV",
+    "receiptSha256": "ad29fdec30d50e65abf625620c2c51c95d5b30908e9bf918be486cbd8f86cdf6",
+    "receiptDriveFileId": "1CwjftTmJURJM-CUAmxwJxraXXvzEY194",
+    "review": {
+     "files": [
+      "REVIEW-11-9121.02-L298-reviewer-sonnet-L298.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 1 amendment; each accepted in the review)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L298",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "05853e82a973b8358ff39684bd61383c50f6adfb4ba9b12ccb41678d6d121b9e"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is modelling, analysis, study, investigation, planning, evaluation, advice, sampling, monitoring, presenting, negotiating or supervising with no record of its own, or is held by an existing draft named on its row, except a public water authority's planning and allocation work, added as an amendment.",
+     "AMENDS L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json, beside its L248 public water resources authority amendment and the L186 amendment): the authority's planning and allocation work, so one ruling covers both: (1) watershed strategies and plans; (2) water rights and allocations negotiated with communities and water facilities; (3) policies, procedures and regulations proposed; (4) storm water monitoring and other community water programmes; (5) the crews capturing water from wells and rivers left to L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE with its L269 amendment; accepted by the reviewer as new (a ruling-first audience note proposing no product change).",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L298. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L298 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A341-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L298, batch 'L298', matching the brief. Reviewer reviewer-sonnet-L298 (claude-sonnet-5-5); recorder recorder-L286-L298 (this session). No session is two of these.",
+  "Counts (from the file, by script): 11-9121.02: 21 rows: 0 covered, 2 partial (15621, 15620), 19 missing.",
+  "Follow-ups: NO new draft row; AMENDS L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json, beside its L248 public water resources authority amendment and the L186 amendment): the authority's planning and allocation work, so one ruling covers both: (1) watershed strategies and plans; (2) water rights and allocations negotiated with communities and water facilities; (3) policies, procedures and regulations proposed; (4) storm water monitoring and other community water programmes; (5) the crews capturing water from wells and rivers left to L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE with its L269 amendment; accepted by the reviewer as new (a ruling-first audience note proposing no product change). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Note in the r1 PASS review: Row 15629 (developing or implementing standardised water monitoring and assessment methods) is rated missing although the row itself says an SOP can be drafted with the document generator, and four certified siblings (L094c2 5443, L120c2 17249, L223c1 18899, L230r5 14649) are partial for procedures of the business's own practice. The reason given (scientific method development, as certified L248c2 row 9111, L247c1 1895, L253c1 1402) is consistent with the hydrologist precedent and errs toward missing. | Note in the r1 PASS review: Row 15619 (compile water resource data with GIS or GPS software) is missing against 13 partial siblings that compile the business's own records; the reason (spatial data made in outside GIS software, as L248c2 row 9122) holds. | Note in the r1 PASS review: The follow-up amendment is largely a ruling-first audience note (public water authority planning, allocation, rule-making, storm water programmes). Its distinct content is new against all follow-up files and the ledgers; no product change is proposed.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L298-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L298/receipts/DRIVE-IDS.json.",
+  "Lean total: 560 before, 561 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 560,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 561
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

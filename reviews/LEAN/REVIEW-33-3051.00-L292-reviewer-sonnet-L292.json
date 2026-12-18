@@ -1,0 +1,61 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L292",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3051.00-L292.json",
+  "sha256": "99d84281931f5c45062c6f26b2b79ddc460d1f9112fc308880fedd3ad1a89692"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1aee9754026cefe69d80598f4b1b5d0855b59b17079b406804b860511c61f4bf"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 23057 (monitor, note, report and investigate suspicious persons and situations, hazards and unusual activity) is partial on the reading that 'note' means keeping a record. The same-minor-group certified L163c2 row 7943 (observe and report hazardous conditions) is missing, and L113c2 22947 and L272 13102 (observe and document) are missing, while L150c2 11121, L252 15347 and L222c1 2109 are partial where the task names the record or report. The row is defensible because the partial rests only on hazards and unusual activity on a client's site (calendar event, booking note, contact note, Incident Report Template; all cites verified), not on person data, and the row states the departure. It is the softest rating in the file.",
+   "fix": "Optional: rate 23057 missing, which matches L163c2 7943 and removes the dependence on reading 'note' as a record; 23053 stays partial as the L113c2 22960 precedent."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json amendment says today any victim or witness information (including an injured person's health detail) 'could be typed into a contact note'. In a NON_PHI_PRACTICE workspace the Non-PHI boundary refuses clinical text in a contact note (crm.service.ts and crm-timeline.service.ts use NonPhiBoundaryService); a security company is not such a workspace, so the sentence holds for the frame, but booking notes and calendar descriptions are the unguarded paths.",
+   "fix": "Add 'in a workspace that is not a NON_PHI_PRACTICE one' to the sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'delivery.', 'document.' and 'loan.' 'are taken'. 'delivery.' and 'document.' are emitted on main (delivery-queue.service.ts:381, document-intelligence.service.ts:397); 'loan.' has no emitter on main and is only a prefix other dossiers list as intended. The list itself is clean: booking. and quote. both have v1 emitters (bookings.service.ts:1945 and 720, commerce.service.ts:3439 and 2467) and the flow bridge forwards both (:32, :76).",
+   "fix": "Say 'taken or intended by other dossiers' for loan."
+  },
+  {
+   "severity": "minor",
+   "text": "records[0] lists five fields of the police service's own record without 'including'; it is a record the dossier says is not held and is marked trade practice, UNVERIFIED, so this is a wording point only.",
+   "fix": "Begin the list with 'including'."
+  },
+  {
+   "severity": "note",
+   "text": "O*NET verified by script against the pinned CSVs: occupation row occupation_data.csv:544; 30 tasks at task_statements.csv:10705-10734 (25 Core, 5 Supplemental), each id, text, type and IM value against task_ratings.csv (rows 93368-93637, 270 rows); all 27 software rows 25010-25036 (13 elements, 8 Hot Technology, 0 In Demand); every 'above N' rank in coreDutiesSelectionNote reproduces; order (Core then Supplemental, descending IM, ties in file order) holds. Hashes of both files match the brief. lean_check printed LEAN_OK and lane_check printed LANE_OK; relevance.csv:544 (tier C, score 33.5, firm 5, customer 28.5, product 0) and tierCAll at lane file line 262 match; 33-3051.00 is not in state."
+  },
+  {
+   "severity": "note",
+   "text": "Product cites: all 65 distinct path:line cites resolve on 114b7eeaf0 (the pinned origin/main, equal to current origin/main) and the load-bearing ones were read: crm contact and note routes, quote and invoice routes, Gmail send at revenue write, booking create and notes at bookings write, booking-form.tsx:245 (staff required), plans.ts Free 1 / Flow 5 / KEYFLOW 'KEY Assistant' unlimited, documents.controller.ts:21 and :71-72 and :162-170, documents.service.ts approver and approvedAt, approval.controller.ts:134-135, approval-request.service.ts nine types and their filing levels, policy-engine 20% Tier 2 and 500 Tier 3, calendar create at bookings write, create-event-dialog payload (no contact, staff, assignee or attendee), event-drawer Mark done, documents page status options, Download, Print and Email-to-yourself, team page Staff preset and 'Only their book', crm-access defaults, uploads allowed types, schema lines, review-solicitation 38-44, Do Not Contact at transactional-email.service.ts:506, flow-bridge patterns, trinidad-compliance-rules 60-67. Helpdesk, Evidence, KEY inbox and Capture are deferred by v1-modules.ts and no row counts them; 0 covered rows."
+  },
+  {
+   "severity": "note",
+   "text": "Counts reproduced by script as labelled: 30 rows, 0 covered, 2 partial (23053, 23057), 28 missing, with the id lists matching; term search over 3,319 .ts/.tsx files (tests skipped) gives police 0, patrol 0, arrest 0, sheriff 0, law enforcement 0, subpoena or summons 0, victim 2 (phone-voice.controller.ts:84-85), first aid 1 (document-blueprints.ts:69), custod 2, incident report 1 (document-taxonomy.ts:282); grep -ic of BUILD-MAP-001.md, WORK-LEDGER.json and PROGRAMME-PLAN-001.json is 0 for all six terms; the onboarding matcher port sends all 11 listed phrases to the Consulting fallback; WORK-LEDGER is 106 in_flight, 361 follow_ups, 171 owner_queue. All 55 'certified Lxxx row N (task; status, ledger)' precedent citations were checked by script against the current payloads (current4 by sha256, L272 from its folder): status, task text and certifying ledger all match."
+  },
+  {
+   "severity": "note",
+   "text": "Absolute-word scan: 73 distinct sentences with no, only, cannot, nothing, none or never were extracted and the substantive ones (about 25) checked against code or drafts: no upload filed against a contact, shift or document (true for v1: the only contact-linking upload path, contacts-from-card, sits on the deferred Capture page; the list says 'include' and 'not a complete list'); calendar dialog sends no contact, staff, assignee or attendee; no field links a generated report to a site or shift (DocumentInstance has none); 'Only their book' and crm viewAll default; Free plan 1 staff; calendar_event.* not matched by /^calendar\\./; booking-form requires staffId; operations write needed for the generator and for Time Off filing, with the officer role granted it explicitly above the Staff preset's read and the owner told to weigh it; approval records approver and time; Do Not Contact stops the review email only. No named statute, board, licence or 'regulated' claim; ttNote and licensing are UNVERIFIED with nothing named. No row holds data on a suspect, victim or witness, no clinical datum enters KEYFLOW and no record is named after one (OQ-ALB-01)."
+  },
+  {
+   "severity": "note",
+   "text": "Ratings tested against the rating rule and LC-D63/LC-D64: every physical, spoken, investigating, supervising (23078 under LC-D64 split rule 1), teaching, serving and judging row is missing; the two partials are record duties on pages a user reaches (document generator at operations write, calendar events, booking notes, contact notes). Same-minor-group precedents L239r3, L222c1 and L163c2 are consistent with the missing rows; rows that depart from certified partial siblings (23054, 23067, 23061, 23058, 23071, 23074, 23076, 23075, 23070) depart in the safer direction with a stated reason, and none rests on an unruled owner question."
+  }
+ ],
+ "checked": "Dossier LEAN-33-3051.00-L292 (police and sheriff's patrol officers, tier C, public-body role framed as a private security firm): sha256 of both files; lean_check and lane_check; every O*NET task, importance, rank, tool, hot-technology count and the description against the pinned CSVs; relevance.csv and lane-file rows; all 65 product cites on 114b7eeaf0 read with git show (no checkout); v1-modules.ts deferral of Helpdesk, Evidence, KEY inbox and Capture; the document generator at operations write, approver and time recording, Free plan staff limit, calendar dialog fields, Staff preset, Do Not Contact scope, owned-event emitters and the flow bridge; term-search, grep and WORK-LEDGER counts and the onboarding replay re-run by script; 55 precedent citations checked by script; 73 absolute-word sentences extracted and the substantive ones checked; row statuses retested against the rating rule, LC-D63/LC-D64 and the L243r2 unruled-question rule, with specific attention to 23053 and 23057; no person data on suspects, victims or witnesses.",
+ "followupsVerdict": {
+  "result": "PASS",
+  "text": "followups.json: no new row (rows is empty) and one amendment of FU-ATLAS-PUBLIC-BODY-SCOPE. Base draft exists: the L033 row in lean-L033/followups.json, with the L105, L115 (r2), L134 (r2), L163 (r3), L222 and L239 amendments all present in the named files (latest file of each batch). Not a duplicate: across 398 followups files in lean-L0 to lean-L2 and drive/LEAN-L* (901 rows and amendments, indexed by script) 'victim' and 'sheriff' and 'protective custody' and 'community polic' find 0 entries, 'witness' and 'suspect' hits are fields or other questions (L105 and L115 point (2) name criminal-record data, drug tests, a caller's health detail and suspects, not victims or witnesses; L193 is child and older-person abuse reporting), and 'process serv' appears only in L081 item (12) (a law practice's service log), which the amendment cites rather than repeats. WORK-LEDGER search counts (106 in_flight, 361 follow_ups, 171 owner_queue; ten terms, 0 rows each) reproduce. Every draft referenced on a row exists in the file named (FU-ATLAS-SHIFT-ROTA, SITE-DIARY, INCIDENT with L087, L096 and L115 amendments, RECORD-FILING, VISITOR-LOG, STAFF-FILE, ITEM-CUSTODY, LEGAL-PRACTICE-SCOPE, SAFEGUARDING-REPORT-RULE, INVESTIGATION-SUBJECT-SCOPE). Counts '0 new rows and 1 amendment' reproduce."
+ }
+}

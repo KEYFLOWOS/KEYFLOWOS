@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L291",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1072.00-L291.json",
+  "sha256": "8aa8289bd31d6bc79185619ddf4ba808aeed8a763550b71d578a7babee7414a3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2c72ec831779d522288a1552df85ebfdc6308b166f958ff23034095eaf39f587"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The four missing ratings (6131, 6125, 6140, 6143) rest on an unsound reason, though the direction is cautious. D-381 (BUILD-MAP-001.md:1386) concerns healthcare businesses going live with AI off. The dossier's own frame is a fee-charging nursing school (enrolment, invoicing, office hours), with wards and patients staying with partner hospitals, and scopeStatement admits it is unruled whether a private nursing school is a healthcare business. LC-D64(2) says D-381 applies to healthcare roles, not to teachers of a health subject. The corpus does not apply it that way: by script, 23 certified 29- dossiers (among them 29-1141.04 L173c3, 29-1171.00 L123c2, 29-1141.03 L115c3, 29-1229.02 L125c2) still rate a facility's own non-patient written document partial on the generator (operations write, ai none for the role). The author's check that L255r2, L258c1, L259c1 and L260c1 rate none partial on the generator is true but selective: those are surgeons, psychiatric aides and technicians and a neuropsychologist whose rows are patient reports, not course text. A syllabus, bibliography, grant proposal or examination paper names no patient. No false product claim and no clinical datum results, the rating is stated openly with its reason and the follow-up names it an owner ruling, and the generator really does always call an AI model (documents.service.ts:233-243), so the status is a defensible caution, not a hold. A sounder basis, used by certified L237c2 row 17031, is that no role in this dossier holds operations write for the generator; or the four could be partial as L267 rows 5710, 5712, 5728, 5729 and L239c1, with an author role given operations write (then 7 partial, 22 missing).",
+   "fix": "Either keep missing but reword 'holds the nursing instructor to be a healthcare role' as caution pending an owner ruling on whether a nursing school is a healthcare business (not as an application of D-381), or rate the four partial like L267 and L239c1 and give the document author operations write (no other change needed; ai stays none)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6147 cites commerce.controller.ts:1254-1261 for 'a consulting engagement can be quoted at revenue write'. Those lines are the comment and the head of the public quote-acceptance endpoint (public/quotes/:token/accept). Quote creation at revenue write is at :1291-1298 (the certified L239c1 row 5840 cites 1291-1298). The claim is true, the cite is wrong.",
+   "fix": "Cite commerce.controller.ts:1291-1298 for creating a quote."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6126 and the records section give 'Clinical day, group B' as an example of a neutral event title, and the journey says 'neutral title' (OQ-ALB-01). The word 'Clinical' names the kind of session, which OQ-ALB-01 (restrictive until ruled) asks not to do; the title holds no patient datum, so no clinical datum is held, but the example does not match the claim.",
+   "fix": "Use 'Placement day, group B' (or similar) as the example."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct. O*NET: all 29 tasks (task_statements.csv:6357-6385, 22 Core, 7 Supplemental), every importance and all 29 'above N' ranks recomputed by script from task_ratings.csv (all match), ratings rows 55469-55729 (261), 23 software rows 19531-19553 with 7 Hot and 2 In Demand, description occupation_data.csv:321, no emerging-task row. lean_check LEAN_OK; lane_check LANE_OK; relevance.csv:321 tier C and tierCAll membership confirmed. Counts: 29 rows, 0 covered, 3 partial (6133, 6134, 6141), 26 missing, recounted by script. Rating rule: the 3 partials match the L267/L239c1 rows of the same task text and rest on a record or schedule a reachable page keeps; 21 of the 22 'matches L267' rows are identical-text by difflib at 0.8 and the 22nd (6123) at 0.78 read by eye, and each carries the L267 status except the four above; every other missing row is a teaching, assessing, supervising, conferring, attending, research or clinical act, correct under LC-D55c/LC-D64(1). No partial rests on an unruled owner question (fee-charging colleges are named as unruled and no partial rests on it). Siblings: I rebuilt the 536 certified current payloads as at ledger A323 (8,956 productGaps rows) and all 29 siblingCheck counts (matched, same, differ) reproduce exactly; 354 'Lnnn row N' mentions in the dossier all resolve to certified rows and every status stated in brackets matches. Term search reproduced on a git archive of the pin: 3,316 .ts/.tsx/.prisma files, 0 for every pattern except 'office hours' 1 (document-blueprints.ts:117). About 80 path:line cites read on 114b7eeaf0, all resolve and say what is claimed apart from the 6147 cite (plans.ts:343/397 staff 1 and 5, :360/408 warehouses 1 and 3, :341 five invoices; custom fields nine types; ContactNote 10,000; booking enum six values; clash check 1366-1381 including 'same Service when no staff member is set'; booking-form.tsx:245; 'Only their book' team/page.tsx:612-616; Mark done event-drawer.tsx:302-306; Staff preset 113-114,126; approval type map and 105-122; refund 500 tier 3 and discount 20% tier 2; Non-PHI guard on notes, tags, custom-field values and source detail, booking notes unguarded; V1 hidden modules procurement, suppliers, performance and the Learn key). 25 absolute-word sentences sampled and checked (no, only, none, nothing, cannot) including 'no contact, staff member, assignee or attendee' in the calendar dialog, 'a custom field keeps one value', 'ai none' for Staff, 'connect none for every role', 'no step books a staff-less resource in-app', 'no emitter under course. or training.', and the term-search zeros; none is contradicted. Lists say 'including' where incomplete. roleAccess is honest (crm write and expenses write are per-member grants above the Staff preset's read; head of department holds operations write to decide approvals; no role uses the generator). ownedEvents is empty with a note; booking.completed (bookings.service.ts:720) and calendar_event.* (calendar-action-intelligence.service.ts:63) are real emitters. T&T and licensing are UNVERIFIED, no statute, board or regulator named, no data called regulated. No clinical datum or health detail of a student is placed in KEYFLOW; the 'cleared for placement' mark is an owner question with no answer proposed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json: no new row (rows is empty). One amendment of FU-ATLAS-STUDENT-RECORD: the base draft exists in the latest file of the batch it names (lean-L068/followups-r2.json, with its L073, L179, L189, L220, L237, L239 amendments and the L252 entry). It is not a duplicate: across every followups*.json in lean-L001 to L294 and drive LEAN-L172 to L242 (396 files, 948 FU objects) and WORK-LEDGER.json on 114b7eeaf0 (106 in_flight, 361 follow_ups, 171 owner_queue), the terms 'clinical placement|practicum|preceptor', 'internships?', 'adjunct|mentor', 'affiliation agreement|partner institution', 'skills lab|simulation' give 0, 'placements?' 7, 'immuni[sz]' 1 and 'nursing' 5 (none about a student's clinical placement), and the STUDENT-RECORD entries hold no placement, site or hours. The WORK-LEDGER searches all give 0. Referenced drafts L002 SLOT-CAPACITY, L050 REPEAT-BOOKING, L004 STAFF-FILE, L049 DONATIONS (with L183), L033 PUBLIC-BODY-SCOPE (with L167 and L239) exist in the files named. Cites in the amendment (create-event-dialog.tsx:165-174, schema.prisma:3866, 3870, 2726, bookings.service.ts:1366-1381, crm.controller.ts, custom-field-definition.dto.ts:3-13) are correct. The stated counts reproduce by script. The health-clearance point is an owner question only, with no clinical datum entered.",
+   "fix": "none"
+  }
+ ]
+}

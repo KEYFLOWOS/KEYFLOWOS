@@ -1,0 +1,178 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A344-r1",
+ "ledgerSequence": "A344",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L286-L298",
+ "timestampUtc": "2026-12-18T03:43:45Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L292",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "33-3051.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "33-3051.00",
+   "title": "Police and Sheriff's Patrol Officers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L292",
+   "authorBatch": "L292",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-33-3051.00-L292.json",
+    "sha256": "99d84281931f5c45062c6f26b2b79ddc460d1f9112fc308880fedd3ad1a89692",
+    "bytes": 117850,
+    "driveFileId": "1I2ly6TR0KcUOyd-FmwA8YnhWHZCtt4F2",
+    "receiptFile": "LEAN-33-3051.00-L292-receipt.json",
+    "receiptSha256": "1f7f3f2f072ee70ded651cd411c3d1772bd0666cc404a0b80d1613faa88c78ab",
+    "receiptDriveFileId": "1j7hNNRyOO4a4ejkUQEKVu1sGnLBjh9K9"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L292",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-33-3051.00-L292-reviewer-sonnet-L292.json",
+    "sha256": "44531377615290eae108cfa2f58da0f8b4fe580db131317989388d5a426f1f24",
+    "branchPath": "reviews/LEAN/REVIEW-33-3051.00-L292-reviewer-sonnet-L292.json",
+    "driveFileId": "16VnuQbSBVkugFOKR0GfrfzSSNFCoRYCD",
+    "receiptSha256": "f9117e0c80da4662f07ada9af28ec6ccc3fd3ef9201905bc068abc663cb32867",
+    "receiptDriveFileId": "1tVn0eDYA4_XYbJSg_SYzKBMY1rie3hMM",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.5, research/RP-DOSSIER-PURPOSE/relevance.csv:544 (row of 33-3051.00: score 33.5, tier C, firm prior 5, customer 28.5, product 0, no module family); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:262, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 30 (task_statements.csv:10705-10734), counted from the CSV by script: 25 Core and 5 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 30 rows: 0 covered, 2 partial (23053, 23057), 28 missing. Reviewed in full by reviewer-sonnet-L292 and passed with four minors and no blocking finding (30 tasks, 25 Core and 5 Supplemental, 270 rating rows, 27 software rows, all 65 distinct path:line cites resolved on 114b7eeaf0, 55 precedent citations checked by script, the 0/2/28 recount reproduced, follow-up verdict PASS). The two partial rows are the firm's own activity and incident report (23053) and the noting half of 23057 (hazards and unusual activity on a client's site), neither resting on data about a person; the 28 missing rows are patrolling, guarding, arresting, pursuing, escorting, directing traffic, first aid, investigating, interviewing, monitoring, testifying, teaching, supervising (LC-D64 (1)), seizing property, serving papers and judging acts, and 23077 (prisoner booking records) is missing as the custody authority's register, as certified L222c1 rows 15257 and 2117; the reviewer names 23057 as the softest rating (certified L163c2 row 7943 is missing) and leaves the optional change to missing as a minor. The employer is a police service or sheriff's office, a public body outside v1's audience pending the unruled L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L134 amendment (amended here), so every row is rated, by author judgement, for the nearest v1 business, a private security company employing former police officers, as the certified L113c2, L134c2 and L222c1 dossiers rated the same work; no policing, custody, citation, warrant or court-process feature is proposed; no data about suspects, victims or witnesses is kept and no partial rests on it (L243r2); no police, security, licensing law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L292 and batch 'L292', matching the brief. Not a supersession: 33-3051.00 was never lean-certified before.",
+    "counts": {
+     "rows": 30,
+     "covered": 0,
+     "partial": 2,
+     "missing": 28,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "23053",
+       "23057"
+      ],
+      "missing": [
+       "23052",
+       "23051",
+       "23062",
+       "23054",
+       "23056",
+       "23055",
+       "23059",
+       "23067",
+       "23065",
+       "23061",
+       "23066",
+       "23060",
+       "23058",
+       "23064",
+       "23079",
+       "23072",
+       "23073",
+       "23063",
+       "23069",
+       "23068",
+       "23071",
+       "23074",
+       "23076",
+       "23078",
+       "23077",
+       "23075",
+       "23080",
+       "23070"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L292; the contact-note, calendar, booking, document-generator, upload, approvals and events fragments were taken in the words of the certified L272 private investigators dossier (33-9021.00, CL-LEAN-20261218-A322-r1.json), authored on the same pin 114b7eeaf0, and each cite was resolved again on this batch's own archive of the pin (the approval decide route is cited at approval.controller.ts:134-135, the line the L272 review named); the public-body frame follows the certified L134c2 (33-1012.00) and L222c1 (33-3012.00) dossiers; precedent statuses and ledgers were read by script (certmap.py, stat.py); the ratings, the term searches and the follow-up amendment are this batch's | notes.precedentMethod: Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv (LC-D63/LC-D64 corrections included); each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py); row statuses read by script (stat.py); L272 (33-9021.00), certified after that map in CL-LEAN-20261218-A322-r1.json, read from /home/user/work/lean-L272/LEAN-33-9021.00-L272.json, whose sha256 c3ada16c829abafff8aff9487f85ffa3a0c97d0c90565e4d4cef9c9715870d4b matches the ledger. Same minor group 33-3xxx certified: 33-3011.00 (L239r3), 33-3012.00 (L222c1) and 33-3041.00 (L163c2); closely related: 33-1012.00 (L134c2), 33-1091.00 (L113c2), 33-9091.00 (L150c2), 33-9093.00 (L252), 33-2021.00 (L170c3), 43-5031.00 (L115c2), 33-9021.00 (L272). | productGapsNote: Precedents used (current certified payloads, statuses and ledgers read by script): L134c2 (33-1012.00, A301) rows 569 partial, 573, 576, 577 and 570 missing; L222c1 (33-3012.00, A301) rows 2109 partial, 15257, 2117, 2105, 2111 and 2118 missing; L113c2 (33-1091.00, A301) rows 22960 partial, 22953, 22941, 22947, 22943 and 22949 missing, 22942 partial; L239r3 (33-3011.00, A263) rows 21197, 20124, 20127 and 20123 missing; L163c2 (33-3041.00, A301) rows 7935, 7937, 7943, 7946, 7947 and 24040 missing; L150c2 (33-9091.00, A301) rows 11116 and 11118 missing, 11121 partial; L252 (33-9093.00, A280) rows 15345, 15353, 15355 and 15356 missing, 15347 partial; L170c3 (33-2021.00, A312) rows 22996 and 23011 missing; L115c2 (43-5031.00, A309) row 2705 missing; L272 (33-9021.00, A322) rows 13100 and 13101 missing. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 23052<-L113c2 row 22953; 23051<-L134c2 row 573; 23062<-L134c2 row 577; 23054<-L042c2 row 6971; 23053<-L113c2 row 22960; 23056<-L134c2 row 577; 23055<-L113c2 row 22947; 23059<-L163c2 row 7935; 23057<-L150c2 row 11121; 23067<-L024c1 row 2922; 23065<-L239r3 row 21197; 23061<-L115c2 row 2710; 23066<-L113c2 row 22953; 23060<-L150c2 row 11116; 23058<-L134c2 row 576; 23064<-L115c2 row 2705; 23079<-L222c1 row 2105; 23072<-L239r3 row 20124; 23073<-L222c1 row 2105; 23063<-L170c3 row 22996; 23069<-L115c2 row 2705; 23068<-L150c2 row 11118; 23071<-L113c2 row 22949; 23074<-L231r2 row 3753; 23076<-L252 row 15356; 23078<-L222c1 row 2118; 23077<-L222c1 row 15257; 23075<-L034c1 row 2484; 23080<-L170c3 row 23011; 23070<-L081c3 row 1639",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Minor in the r1 PASS review: Row 23057 (monitor, note, report and investigate suspicious persons and situations, hazards and unusual activity) is partial on the reading that 'note' means keeping a record. The same-minor-group certified L163c2 row 7943 (observe and report hazardous conditions) is missing, and L113c2 22947 and L272 13102 (observe and document) are missing, while L150c2 11121, L252 15347 and L222c1 2109 are partial where the task names the record or report. The row is defensible because the partial rests only on hazards and unusual activity on a client's site (calendar event, booking note, contact note, Incident Report Template; all cites verified), not on person data, and the row states the departure. It is the softest rating in the file. Fix: Optional: rate 23057 missing, which matches L163c2 7943 and removes the dependence on reading 'note' as a record; 23053 stays partial as the L113c2 22960 precedent.",
+     "Minor in the r1 PASS review: followups.json amendment says today any victim or witness information (including an injured person's health detail) 'could be typed into a contact note'. In a NON_PHI_PRACTICE workspace the Non-PHI boundary refuses clinical text in a contact note (crm.service.ts and crm-timeline.service.ts use NonPhiBoundaryService); a security company is not such a workspace, so the sentence holds for the frame, but booking notes and calendar descriptions are the unguarded paths. Fix: Add 'in a workspace that is not a NON_PHI_PRACTICE one' to the sentence.",
+     "Minor in the r1 PASS review: ownedEventsNote says 'delivery.', 'document.' and 'loan.' 'are taken'. 'delivery.' and 'document.' are emitted on main (delivery-queue.service.ts:381, document-intelligence.service.ts:397); 'loan.' has no emitter on main and is only a prefix other dossiers list as intended. The list itself is clean: booking. and quote. both have v1 emitters (bookings.service.ts:1945 and 720, commerce.service.ts:3439 and 2467) and the flow bridge forwards both (:32, :76). Fix: Say 'taken or intended by other dossiers' for loan.",
+     "Minor in the r1 PASS review: records[0] lists five fields of the police service's own record without 'including'; it is a record the dossier says is not held and is marked trade practice, UNVERIFIED, so this is a wording point only. Fix: Begin the list with 'including'."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L292",
+    "file": "LEAN-L292-followups.json",
+    "sourceFile": "followups.json (batch folder L292, r1; the only follow-up file of the batch)",
+    "sha256": "1aee9754026cefe69d80598f4b1b5d0855b59b17079b406804b860511c61f4bf",
+    "driveFileId": "1pLh5GkXFGPPPm5X1NgMw43M-F3nFIF8d",
+    "receiptSha256": "eaae277af6bb13dc813919f24227493c761cb2f64e6452d4f647301683d66228",
+    "receiptDriveFileId": "1Wk4S728L8PV3ZsZ96FNYzK3WnqQhWu5s",
+    "review": {
+     "files": [
+      "REVIEW-33-3051.00-L292-reviewer-sonnet-L292.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 1 amendment; each accepted in the review)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L292",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "1aee9754026cefe69d80598f4b1b5d0855b59b17079b406804b860511c61f4bf"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is an act of a police service or sheriff's office, out of v1's audience pending FU-ATLAS-PUBLIC-BODY-SCOPE, or a physical, spoken, investigating, supervising, teaching or judging act with no record of its own, or is held by an existing draft named on its row.",
+     "AMENDS L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json, with its L105, L115, L134, L163, L222 and L239 amendments): (a) additive to the L134 police-services amendment, the general patrol and sheriff's work of the same public bodies (patrol, traffic enforcement and citations, accidents, arrests, protective custody, booking in prisoners, serving court process, seizing property under court orders, policing at educational institutions); the ruling should also say (1) whether a private firm serving court process or seizing goods for a creditor is in v1's audience and (2) who may hold information on victims and witnesses of crime, answered with points (2) of the L105 and L115 amendments and L193 FU-ATLAS-SAFEGUARDING-REPORT-RULE; accepted by the reviewer as not a duplicate across 398 follow-up files.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L292. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L292 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A341-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L292, batch 'L292', matching the brief. Reviewer reviewer-sonnet-L292 (claude-sonnet-5-5); recorder recorder-L286-L298 (this session). No session is two of these.",
+  "Counts (from the file, by script): 33-3051.00: 30 rows: 0 covered, 2 partial (23053, 23057), 28 missing.",
+  "Follow-ups: NO new draft row; AMENDS L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json, with its L105, L115, L134, L163, L222 and L239 amendments): (a) additive to the L134 police-services amendment, the general patrol and sheriff's work of the same public bodies (patrol, traffic enforcement and citations, accidents, arrests, protective custody, booking in prisoners, serving court process, seizing property under court orders, policing at educational institutions); the ruling should also say (1) whether a private firm serving court process or seizing goods for a creditor is in v1's audience and (2) who may hold information on victims and witnesses of crime, answered with points (2) of the L105 and L115 amendments and L193 FU-ATLAS-SAFEGUARDING-REPORT-RULE; accepted by the reviewer as not a duplicate across 398 follow-up files. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Minor in the r1 PASS review: Row 23057 (monitor, note, report and investigate suspicious persons and situations, hazards and unusual activity) is partial on the reading that 'note' means keeping a record. The same-minor-group certified L163c2 row 7943 (observe and report hazardous conditions) is missing, and L113c2 22947 and L272 13102 (observe and document) are missing, while L150c2 11121, L252 15347 and L222c1 2109 are partial where the task names the record or report. The row is defensible because the partial rests only on hazards and unusual activity on a client's site (calendar event, booking note, contact note, Incident Report Template; all cites verified), not on person data, and the row states the departure. It is the softest rating in the file. Fix: Optional: rate 23057 missing, which matches L163c2 7943 and removes the dependence on reading 'note' as a record; 23053 stays partial as the L113c2 22960 precedent. | Minor in the r1 PASS review: followups.json amendment says today any victim or witness information (including an injured person's health detail) 'could be typed into a contact note'. In a NON_PHI_PRACTICE workspace the Non-PHI boundary refuses clinical text in a contact note (crm.service.ts and crm-timeline.service.ts use NonPhiBoundaryService); a security company is not such a workspace, so the sentence holds for the frame, but booking notes and calendar descriptions are the unguarded paths. Fix: Add 'in a workspace that is not a NON_PHI_PRACTICE one' to the sentence. | Minor in the r1 PASS review: ownedEventsNote says 'delivery.', 'document.' and 'loan.' 'are taken'. 'delivery.' and 'document.' are emitted on main (delivery-queue.service.ts:381, document-intelligence.service.ts:397); 'loan.' has no emitter on main and is only a prefix other dossiers list as intended. The list itself is clean: booking. and quote. both have v1 emitters (bookings.service.ts:1945 and 720, commerce.service.ts:3439 and 2467) and the flow bridge forwards both (:32, :76). Fix: Say 'taken or intended by other dossiers' for loan. | Minor in the r1 PASS review: records[0] lists five fields of the police service's own record without 'including'; it is a record the dossier says is not held and is marked trade practice, UNVERIFIED, so this is a wording point only. Fix: Begin the list with 'including'.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L292-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L292/receipts/DRIVE-IDS.json.",
+  "Lean total: 556 before, 557 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 556,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 557
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

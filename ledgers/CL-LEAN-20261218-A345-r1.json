@@ -1,0 +1,178 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261218-A345-r1",
+ "ledgerSequence": "A345",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L286-L298",
+ "timestampUtc": "2026-12-18T03:43:45Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L295",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "33-3021.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "33-3021.00",
+   "title": "Detectives and Criminal Investigators",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L295",
+   "authorBatch": "L295",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-33-3021.00-L295.json",
+    "sha256": "4087fb30d88e4fec8a03a131343b582bf8ab1d1e1494b927496da4caddcb7770",
+    "bytes": 120785,
+    "driveFileId": "1HJxd8NynNSMqLN4WvOg-J2dBVW49YbTf",
+    "receiptFile": "LEAN-33-3021.00-L295-receipt.json",
+    "receiptSha256": "c808e68011278e9289836e0b801ff8f56480777bad56132c7399adf102298460",
+    "receiptDriveFileId": "14D6_3EaqplEPKppaE6i2aOtUCWngJuDv"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L295",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-33-3021.00-L295-reviewer-sonnet-L295.json",
+    "sha256": "760393cae3dd31ec22459639bc0f9ce38f067e55298e2764db1e23abb0a70378",
+    "branchPath": "reviews/LEAN/REVIEW-33-3021.00-L295-reviewer-sonnet-L295.json",
+    "driveFileId": "1uiabpZm8YzZInCZLkA5SbPMMESWIBYfh",
+    "receiptSha256": "c641dde617b37158e1a1e1e4e23f04b4b9148cf382ba0e2a2ca03b6f8e9188f6",
+    "receiptDriveFileId": "1wG0b7TTVJLaI8m2fgl-do-AyzkVgUOtn",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (the only revision; its review is PASS, no HOLD, so no holdReview or priorReview). Tier C (relevance 33.4, research/RP-DOSSIER-PURPOSE/relevance.csv:539 (row of 33-3021.00: score 33.4, tier C, firm prior 5, customer 28.4, product 0); LC-D65 tier C in Claude's lane (scope/CL-LANE-ALLOCATION-20261218-r2.json:265, newDossiers.Claude.tierCAll)), taken from the file under LC-D60, in Claude's lane under LC-D65 (tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder. Selection rule: every task of the occupation, all 30 (task_statements.csv:10595-10624), counted from the CSV by script: 30 Core and 0 Supplemental, kept so the occupation is complete. Gaps (recomputed by script from productGaps): 30 rows: 0 covered, 2 partial (23029, 23024), 28 missing. Reviewed in full by reviewer-sonnet-L295 and passed with four notes and no blocking finding (30 tasks, all Core, IM values and ranks, 270 rating rows, 36 software rows, all 79 distinct path:line cites opened on 114b7eeaf0, the 0/2/28 recount reproduced). The two partial rows are 23029 (prepare reports; partial on the firm's own generated findings report, as certified L272 row 13095 and L215c1 row 16046) and 23024 (record progress and keep files; partial on the firm's own progress record alone); the 28 missing rows are investigating, searching, interviewing, analysing, judging, planning, scene, evidence, surveillance, undercover, conferring, notifying, testifying, raid and arrest acts, directing staff (LC-D64 split rule), and the record rows 23022, 23028, 23025 and 23035, whose records (statements, recordings, scene photographs, court filings, warrants) are about persons investigated or in a public body's process, rated missing rather than resting on an unruled question (L243r2). Investigating crimes for the state is a police service's work, outside v1's audience as drafted in L033 FU-ATLAS-PUBLIC-BODY-SCOPE and its L134 amendment (unruled); rated, by author judgement, for a small Trinidad and Tobago private investigation firm taking criminal-matter instructions from private clients (defence counsel, insurers, employers), the certified L272 dossier (33-9021.00) being its precedent; whether a private firm may do such work is UNVERIFIED; no data about a suspect, victim, witness or complainant is kept and no partial rests on it; no law, licence or body is named (ttNote, licensing UNVERIFIED); no clinical datum. The payload declares authorSession author-L295 and batch 'L295', matching the brief. Not a supersession: 33-3021.00 was never lean-certified before.",
+    "counts": {
+     "rows": 30,
+     "covered": 0,
+     "partial": 2,
+     "missing": 28,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "23029",
+       "23024"
+      ],
+      "missing": [
+       "23034",
+       "23026",
+       "23022",
+       "23033",
+       "23028",
+       "23023",
+       "23046",
+       "23045",
+       "23039",
+       "23030",
+       "23050",
+       "23035",
+       "23027",
+       "23042",
+       "23031",
+       "23038",
+       "23037",
+       "23036",
+       "23048",
+       "23025",
+       "23021",
+       "23032",
+       "23040",
+       "23043",
+       "23044",
+       "23047",
+       "23041",
+       "23049"
+      ]
+     },
+     "source": "recomputed by the recorder's script from productGaps of the certified payload"
+    },
+    "precedents": "Named by the author: derivedFrom: new dossier, batch L295; the contact-note, calendar, booking, document-generator, upload, Gmail, approvals, role-access and events fragments were taken in the words of the certified L272 private detectives and investigators dossier (33-9021.00, CL-LEAN-20261218-A322-r1.json), written at the same pin 114b7eeaf0, with that review's minor findings applied (the approve route at approval.controller.ts:134-135, the document page's Save to Drive and Email buttons, the approvalsNote wording); key cites were opened again on this batch's own archive of the pin and every path:line cite checked by script to exist on that archive (cites.py); precedent statuses and ledgers were read by script (certmap.py, stat.py); the ratings, the public-body frame, the term searches and the amendment are this batch's | notes.precedentMethod: Current certified payloads from /home/user/work/current4 by the map /home/user/work/current_payloads4.tsv (LC-D63/LC-D64 corrections included); each payload's certifying ledger found by script among state/ATLAS-STATE.json ledgersReplayed by matching its sha256 (certmap.py); row statuses read by script (stat.py). L272 is not in current4: its payload in /home/user/work/lean-L272 has the sha256 that CL-LEAN-20261218-A322-r1.json certifies (c3ada16c829abafff8aff9487f85ffa3a0c97d0c90565e4d4cef9c9715870d4b). Same minor group 33-3xxx certified: 33-3011.00 (L239r3), 33-3012.00 (L222c1) and 33-3041.00 (L163c2); 33-3051.00 (L292) is an in-flight sibling, not certified when read, and is not relied on; closely related: 33-9021.00 (L272), 13-2099.04 (L215c1), 33-1012.00 (L134c2), 33-1091.00 (L113c2), 33-2021.00 (L170c3), 33-9093.00 (L252), 23-1023.00 (L139c1). | productGapsNote: Precedents used (current certified payloads, statuses and ledgers read by script from /home/user/work/current4, and the L272 payload from /home/user/work/lean-L272 matched to its A322 ledger by sha256): same minor group 33-3xxx: L239r3 (33-3011.00, A263) rows 20126, 21197 and 2095 missing; L222c1 (33-3012.00, A301) row 23976 missing; L163c2 (33-3041.00, A301) read, no row cited; closely related: L272 (33-9021.00, A322) row 13095 partial and rows 13096, 13097, 13100, 13101, 13102, 13104 and 13107 missing; L215c1 (13-2099.04, A293) rows 16046 and 16053 partial and 16038, 16039, 16041, 16042, 16043, 16045, 16049, 16055 and 16057 missing; L134c2 (33-1012.00, A301) rows 569 and 574 partial and 566, 571, 573 and 576 missing; L113c2 (33-1091.00, A301) row 22960 partial and 22943 missing; L170c3 (33-2021.00, A312) rows 22993 and 22996 missing; L252 (33-9093.00, A280) rows 15333, 15336 and 15345 missing; L139c1 (23-1023.00, A249) row 21182 missing; L085c2 (13-2023.00, A293) row 21565 missing; L128c2 20866, L129c2 20750 and L132c1 1779 missing; L213r3 4247, L144c2 22865 and L189c2 23940 missing. | first certified precedent named on each row (row<-precedent, read by script from productGaps): 23029<-L272 row 13095; 23034<-L215c1 row 16049; 23026<-L170c3 row 22993; 23022<-L215c1 row 16049; 23024<-L215c1 row 16053; 23033<-L215c1 row 16045; 23028<-L170c3 row 22996; 23046<-L128c2 row 20866; 23045<-L222c1 row 23976; 23039<-L134c2 row 566; 23030<-L272 row 13096; 23050<-L215c1 row 16057; 23035<-L139c1 row 21182; 23027<-L215c1 row 16055; 23042<-L215c1 row 16043; 23031<-L134c2 row 573; 23038<-L134c2 row 573; 23037<-L215c1 row 16045; 23048<-L215c1 row 16055; 23025<-L215c1 row 16038; 23021<-L213r3 row 4247; 23032<-L215c1 row 16055; 23040<-L252 row 15336; 23043<-L252 row 15333; 23044<-L252 row 15345; 23047<-L272 row 13102; 23041<-L252 row 15345",
+    "keyflowosPin": "KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18)",
+    "minorFindings": [
+     "Note in the r1 PASS review: journeyNote ends 'so the owner may book field days without a contact or set the flag'. The Do Not Contact flag stops the review-request email (transactional-email.service.ts:506) and other booking emails, but not the CRM tasks or rebook reminder, so 'these' set off by a completed booking are not all stopped by the flag. The in-app booking form does not require a contact (booking-form.tsx:245), so the first branch is true. The sentence is marked author judgement and the review-request claim itself is accurate. Fix: Optional: say the flag stops the review-request and booking emails to that contact, not every follow-up.",
+     "Note in the r1 PASS review: The investigator role is given operations write (needed for the generator), which also lets that member mark a report Approved and decide approval requests, so the owner as approver of the findings report is a firm convention (marked author judgement), not something the product enforces. roleAccessNote already says operations write lets a member decide approval requests.",
+     "Note in the r1 PASS review: Row 23029 is partial on the generator producing the firm's own findings report, as L272 row 13095 and L215c1 row 16046 were rated. A real report would name the persons investigated; the dossier states it keeps no such data and the question is held by L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE and this batch's amendment, so the partial does not rest on subject data. Rating consistent with the rule; 23039 departs from L134c2 row 574 with its reason stated on the row.",
+     "Note in the r1 PASS review: Timing note says 357 ledgers replayed (last A330) at the survey; state now holds 368 (last A341). This is a dated reading, correct as labelled, and 33-3021.00 is still not certified."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L295",
+    "file": "LEAN-L295-followups.json",
+    "sourceFile": "followups.json (batch folder L295, r1; the only follow-up file of the batch)",
+    "sha256": "98577143a1f3fa8a70a45cef5998044a8c3ab2978480771bdf860065a7ecd121",
+    "driveFileId": "1ooBBBzYdAKIrNUuSXc0SuzSKAB9_R2DU",
+    "receiptSha256": "93deeba851c15629b4af3ff8518db5f3558f64fa68f099f2df06930db6902c10",
+    "receiptDriveFileId": "1_WYj7V_yHtSvKa7LfHh9V6tU753myKbY",
+    "review": {
+     "files": [
+      "REVIEW-33-3021.00-L295-reviewer-sonnet-L295.json"
+     ],
+     "result": "PASS",
+     "note": "the follow-up file is verified in the PASS dossier review, which names it as followupsPayload with this sha256; no separate follow-up review file (0 new rows and 1 amendment; each accepted in the review)",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L295",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "98577143a1f3fa8a70a45cef5998044a8c3ab2978480771bdf860065a7ecd121"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "NO new row: rows []. Its rowsNote: every gap is an act with no record of its own, a police service's work held by FU-ATLAS-PUBLIC-BODY-SCOPE, or a record held by an existing draft named on its row; the data question for complainants, victims, witnesses and interview recordings is added as an amendment.",
+     "AMENDS L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE (lean-L272/followups.json, certified with CL-LEAN-20261218-A322-r1.json), additive to its questions (1) to (5) on the subject: (6) whether a v1 business may keep the identity, contact details and statement of a complainant, victim or witness it interviews for a client, and on which record; (7) whether it may keep audio or video recordings of interviews (the web upload has no such type today); (8) whether points (3) and (4) (readers, retention, sending to the AI model) apply to these persons; it names its overlap with point (2) of the L292 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE.",
+     "Cites pinned to KEYFLOWOS 114b7eeaf0. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L295. followups.json (r1) is the only follow-up file and the file of record."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L295 (one new occupation under LC-D65), certified from its r1 payload on a full PASS review (no HOLD, no later revision), in the shape of CL-LEAN-20261218-A341-r1.json; relevanceTier 'C' on the entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+  "Pin: KEYFLOWOS 114b7eeaf0 (origin/main 114b7eeaf0049445647bfb7146f5452edf5ba7ee, commit time 00:33:35 UTC on 2026-12-18, merge of PR #699 'docs/fu-arch-map-refresh-d412', fetched at the batch's survey on 2026-12-18); every product cite is path:line on that pin.",
+  "Authors, as each file declares, recorded as found: the payload and followups.json author-L295, batch 'L295', matching the brief. Reviewer reviewer-sonnet-L295 (claude-sonnet-5-5); recorder recorder-L286-L298 (this session). No session is two of these.",
+  "Counts (from the file, by script): 33-3021.00: 30 rows: 0 covered, 2 partial (23029, 23024), 28 missing.",
+  "Follow-ups: NO new draft row; AMENDS L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE (lean-L272/followups.json, certified with CL-LEAN-20261218-A322-r1.json), additive to its questions (1) to (5) on the subject: (6) whether a v1 business may keep the identity, contact details and statement of a complainant, victim or witness it interviews for a client, and on which record; (7) whether it may keep audio or video recordings of interviews (the web upload has no such type today); (8) whether points (3) and (4) (readers, retention, sending to the AI model) apply to these persons; it names its overlap with point (2) of the L292 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE. Nothing is filed on KEYFLOWOS main.",
+  "Reviewer backlog (left in the review files; nothing edited): Note in the r1 PASS review: journeyNote ends 'so the owner may book field days without a contact or set the flag'. The Do Not Contact flag stops the review-request email (transactional-email.service.ts:506) and other booking emails, but not the CRM tasks or rebook reminder, so 'these' set off by a completed booking are not all stopped by the flag. The in-app booking form does not require a contact (booking-form.tsx:245), so the first branch is true. The sentence is marked author judgement and the review-request claim itself is accurate. Fix: Optional: say the flag stops the review-request and booking emails to that contact, not every follow-up. | Note in the r1 PASS review: The investigator role is given operations write (needed for the generator), which also lets that member mark a report Approved and decide approval requests, so the owner as approver of the findings report is a firm convention (marked author judgement), not something the product enforces. roleAccessNote already says operations write lets a member decide approval requests. | Note in the r1 PASS review: Row 23029 is partial on the generator producing the firm's own findings report, as L272 row 13095 and L215c1 row 16046 were rated. A real report would name the persons investigated; the dossier states it keeps no such data and the question is held by L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE and this batch's amendment, so the partial does not rest on subject data. Rating consistent with the rule; 23039 departs from L134c2 row 574 with its reason stated on the row. | Note in the r1 PASS review: Timing note says 357 ledgers replayed (last A330) at the survey; state now holds 368 (last A341). This is a dated reading, correct as labelled, and 33-3021.00 is still not certified.",
+  "Inputs verified: every file was hashed in full before upload (payload, followups.json, review), each matching the sha256 its review names. All were uploaded to Drive Claude/ (followups.json as LEAN-L295-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; ids in /home/user/work/lean-L295/receipts/DRIVE-IDS.json.",
+  "Lean total: 557 before, 558 after: one net-new id, never lean-certified before."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 557,
+   "source": "state/ATLAS-STATE.json after the preceding CL-LEAN ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 558
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

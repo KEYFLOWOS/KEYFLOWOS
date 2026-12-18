@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L297",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2023.00-L297.json",
+  "sha256": "d6ed95c37eec16c9bedcc08582909cc56038f98b8d062b5d4f6204e29b8adda6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3f342f02da7aa48ca48954c490c1499202490312bdf753859d2db20dea9c9d82"
+ },
+ "result": "PASS",
+ "checked": "27-2023.00 Umpires, Referees, and Other Sports Officials (tier C, LC-D65 lane). Both hashes matched. lean_check (pinned O*NET dir) printed LEAN_OK and lane_check printed LANE_OK. O*NET by script against the pinned CSVs: all 16 task texts, Core/Supplemental types (8 and 8), IM importance values, the task_statements 7849-7864 and task_ratings row numbers, the 'above N' ranks, the 10 software rows (21505-21514, Hot Y 6, In Demand Y 0), occupation_data.csv:388 description, 0 emerging_tasks rows, 144 task_ratings rows (68717-68860). Every path:line cite (66 distinct) read with git show 114b7eeaf0:<path>, all in range and matching the claim: crm contact and note write scopes, note MaxLength 10000, bookings write, booking notes drawer and endpoint, Booking.staffId and form line 245, Complete button at CONFIRMED, issueFinalInvoice conditions (959, 987, 990), review-solicitation 38-44, doNotContact 506, Gmail send at revenue write and its three-field DTO, compose-modal per-recipient loop, upload allow-list (no video), nine custom-field types, calendar dialog fields and type list (no match type), team-page presets, approval filing map (nine types), approve at operations write, policy-engine tiers 2 and 3, autonomy and authority-grant labels, booking. emitters and flow-bridge patterns (/^calendar\\./ at line 91), calendar_event emit, T&T regulatedIndustry rule, D-263 and D-395, relevance.csv:388, lane allocation line 267. v1-modules.ts read: no row relies on a hidden module (Events and tickets is stated as deferred and counted for nothing; 'operations' in V1_HIDDEN_MODULES is the hubs dashboards, not the permission module). Term-search counts reproduced by script over 3319 .ts/.tsx files of the pin with the stated skips: referee 0, umpire 0, officiat 0, tournament 0, league 0, handicap 0, sport 2 (storefront-themes.ts:128, 229); the emit/eventType grep for match., game., fixture. gives 0; the onboarding replay (12 templates, score 0 for all eight terms, Consulting fallback) reproduced. Productgaps counts recomputed: 16 rows, 0 covered, 3 partial (3918, 3923, 3913), 13 missing, in task order. Every cited precedent row (L192c2, L143c2, L242c1, L236c1, L047c3, L139c1, L044c1 11-9072.00, L017c1, L193c2, L025c1, L026c1, L020r2, L020c1, L175c2, L038c1, L177c3) read in /home/user/work/current4: status and certifying ledger match as stated. Rating rule applied row by row: acts at the game (officiate, signal, start, direct, inspect, examine, judge, rule, confer, teach, research) missing; 3922 missing is consistent with certified 47-4011.01 row 19563 (verify eligibility, missing) and the credentials list is the organiser's; 23912/3912 missing agrees with L242c1 and L236c1 and the L047c3 departure is reasoned; 3918 partial agrees with L192c2 1748, L193c2 20719 and 11-9199.02 15653; 3923 partial agrees with L192c2 20114; 3913 partial on the recording half agrees with L175c2 8642. No partial rests on an unruled owner question. No clinical datum enters KEYFLOW and nothing is named after one (D-395 stated). roleAccess (official has bookings write, crm write, revenue write and expenses write as per-module grants over the Staff preset; operations read only; document generator not used), approvals (levels, tiers and the Autonomy and Authority Grants facts) and licensing (UNVERIFIED, no law or body named) are honest; ownedEvents lists only 'booking.', which has real emitters. 53 absolute-word sentences (no, only, none, nothing, cannot, never) listed by script and every one checked against the code or the sources; the 15+ sentences about no attachment on the Gmail send, no contact or attendee on the calendar dialog, no match type, no video upload type, Staff and owner 'none' levels, no staff-less resource booked in-app, DNC scope, review email tied to contact email and not price, and the term-search sentences all hold. followups.json: one new row FU-ATLAS-MATCH-REPORT, amendsDrafts empty. New against WORK-LEDGER on 114b7eeaf0 (106 in_flight, 361 follow_ups, 171 owner_queue reproduced; 0 rows for referee, umpire, officiat, sport, tournament, league, disciplin, match report, game report, score sheet) and against 411 followups files (lean-L0*, L1*, L2*, L29* and drive/LEAN-L*-followups*.json): the stated hit counts reproduce (referee|umpire|officiat 1, league 2, tournament|competition 4, score sheet 0, disciplinary|caution|send-off|sanction 13 of the seven named ids, none an officials' game report). SQUAD-FIXTURES part (3) and the L143 TRAINING-PROGRAMME amendment are result-per-fixture and per-athlete results for a coaching business; the new draft's officials' report, judges' score sheet with a second-member check and per-league disciplinary list is a different record and says it shares the result shape. Every referenced draft exists in the latest file of the batch named (L064 r2 point (4), L020 r2, L011 r2, L042 r2, L003, L013, L091, L033, L143, L192, L035 r2).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "records[2] 'payments, each naming the member who recorded it' is slightly absolute: Payment.recordedBy is nullable and some write paths pass actorId ?? null (commerce.service.ts:4837).",
+   "fix": "Say 'payments, including the member who recorded each one' or 'where recorded by a member'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 3918 'no v1 upload is filed against a contact, a booking or a document' leans on the L011 draft. ContactMedia exists and is written by createContactFromOcr (crm-import.service.ts:706-713), but no v1 web page calls the client function (client.ts:2027), so the sentence holds at the pin; a wording such as 'no v1 page files an upload against ...' would be safer.",
+   "fix": "Optional rewording only."
+  },
+  {
+   "severity": "note",
+   "text": "Row 3922 is missing, as the author reasons (credential check at the event, organiser's entry list). The 'starting order' half of the task could be read as a schedule the official makes; it is still the organiser's entry record, and the L297 brief's RATING RULE leaves the row missing. No change needed.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 3913 partial rests on the recording half only (L175c2 8642 precedent). It is borderline: running the clock is a real-time act. It stays within the rule because the times are a record the task produces and booking notes hold them; reviewer accepts.",
+   "fix": "None."
+  }
+ ]
+}

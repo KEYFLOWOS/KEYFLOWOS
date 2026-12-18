@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L286",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2023.00-L286r2.json",
+  "sha256": "e1ede56d15781fac5f6280cd046f701c4f1dd0cd6bd070a378c0784fca6f7fce"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8398d12b32da9261533d7f5fd5575cd3cd13d0837023cef0e3b254106efb2726"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 6626 and 6608 stay partial with stated reasons (written evidence named by the task; L179c2 row 18632); defensible, flagged for a later consistency pass.",
+   "fix": "None required."
+  }
+ ],
+ "checked": "Delta recheck of LEAN-25-2023.00-L286r2.json against r1 by script: lean_check LEAN_OK, lane_check LANE_OK. Changed fields are exactly rows 6608, 6616, 6626, toolsNote, revision and timing.r2RepairUtc, and all are listed in revision.changes. Row 6616 now states 0 lines each for exam, quiz, test and lesson, and 3 lines for assignment (2 whole-word; lines 68, 250, 290), which I reproduced from document-taxonomy.ts at 114b7eeaf0. The toolsNote Excel cite now covers :91-119. Statuses and counts are unchanged (0 covered, 7 partial, 24 missing). followups.json is unchanged and was PASS."
+}
