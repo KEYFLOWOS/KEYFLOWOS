@@ -3,7 +3,7 @@
   "ownerDecision": "LC-D40 / LC-D41 (EG-027)",
   "rule": "Every Prisma model in packages/db/prisma/schema.prisma MUST have an explicit canonical semantic owner matching an existing server module or core subsystem (0 unassigned).",
   "totals": {
-    "models": 446,
+    "models": 450,
     "unassigned": 0
   },
   "owners": {
@@ -31,6 +31,7 @@
     "ApprovalStep": "approvals",
     "AssessmentResult": "blueprint",
     "Asset": "assets",
+    "AssociationMember": "capabilities",
     "AttributionResult": "marketing",
     "AuthAuditLog": "identity",
     "AuthRateLimit": "identity",
@@ -97,6 +98,8 @@
     "CollaborationRequest": "community",
     "CommandItem": "command",
     "CommercialDocumentTemplate": "documents",
+    "Committee": "capabilities",
+    "CommitteeSeat": "capabilities",
     "CommunityCollaboration": "community",
     "CommunityComment": "trash",
     "CommunityNotification": "community",
@@ -306,6 +309,7 @@
     "MaturityScore": "analytics",
     "MediaAsset": "device",
     "Membership": "ai",
+    "MembershipPlan": "capabilities",
     "MergeOperation": "crm",
     "Message": "key-cortex",
     "MessageIntake": "communications",
