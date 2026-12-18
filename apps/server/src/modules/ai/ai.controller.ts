@@ -1166,14 +1166,16 @@ export class AiController {
     return { patterns };
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @CrmRateLimit(10, 60_000)
   @Get('businesses/:businessId/ai/strategic/dashboard')
   async strategicDashboard(@Param('businessId') businessId: string) {
     return this.strategic.getStrategicDashboard(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/ai/strategic/revenue-forecast')
   async revenueForecast(
     @Param('businessId') businessId: string,
@@ -1184,44 +1186,51 @@ export class AiController {
     return this.strategic.forecastRevenue(businessId, { horizonDays: clamped });
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/ai/strategic/profitability')
   async profitability(@Param('businessId') businessId: string) {
     return this.strategic.analyzeProfitability(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/ai/strategic/pricing-advisor')
   async pricingAdvisor(@Param('businessId') businessId: string) {
     return this.strategic.advisePricing(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/ai/strategic/seasonal-patterns')
   async seasonalPatterns(@Param('businessId') businessId: string) {
     return this.strategic.detectSeasonalPatterns(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/ai/strategic/opportunities')
   async opportunities(@Param('businessId') businessId: string) {
     return this.strategic.scanOpportunities(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/ai/strategic/risks')
   async risks(@Param('businessId') businessId: string) {
     return this.strategic.scanRisks(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @CrmRateLimit(5, 60_000)
   @Get('businesses/:businessId/ai/strategic/weekly-plan')
   async weeklyPlan(@Param('businessId') businessId: string) {
     return this.strategic.generateWeeklyPlan(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/ai/strategic/actions')
   async strategicActions(@Param('businessId') businessId: string) {
     const actions = await this.strategic.getStrategicActions(businessId);
