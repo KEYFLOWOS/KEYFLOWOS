@@ -1,0 +1,95 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-18T07:08:30Z",
+ "repoMainCommit": "7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c",
+ "notes": "Absorbed 4 updated origin/main files from PR #698 (7b1fd04df, merged 2026-12-18T06:41:13Z, chore(enforcement): zero paper-green Constitution 529 citations (344/344 wired/CI-gated), lock 0-regression gate & banner legacy checklists): architecture/CANONICAL-STATE.md (DELTA-00104 -> C05.18 C05-r28, superseding DELTA-00085), architecture/ENFORCEMENT-AND-RD-LEDGER.json (DELTA-00105 -> C05.18 C05-r28, superseding DELTA-00086), docs/FREELANCER_HARDENING_ROADMAP.md (DELTA-00106 -> C03.14 C03-r6, extending LIB-00432), and docs/PRODUCTION_READINESS.md (DELTA-00107 -> C03.14 C03-r6, extending LIB-00460), plus synthesized PR #696 (54bee40da, merged 2026-12-18T06:16:35Z) Dockerfile/Compose/Node-24 hardening into C05.18 (C05-r28), redacted raw VPS IP literals per EG-003, preserved [OPEN] discrepancies (ENFORCEMENT-AND-RD-LEDGER activeParallelLanesRegistry staleness & DELTA-00107 scripts/deploy/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md path drift), verified deduplication of architecture/rd-atlas/MASTER-SPECIFICATION-v2.0.md (exact sha256 match to DELTA-00026), and refreshed C06.29 (C06-r68) for main@7b1fd04df and lean 628/2211 (A390-A415). Zero unabsorbed .md drift remains across all 1,245 origin/main .md files.",
+ "verifiedCount": 4,
+ "entries": [
+  {
+   "deltaId": "DELTA-00104",
+   "path": "architecture/CANONICAL-STATE.md",
+   "prNumber": 698,
+   "mergeCommit": "7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c",
+   "format": "md",
+   "sha256": "2fbe991ded607ef64650b29ae3c15773623caee86562e1264ca59080249c4331",
+   "bytes": 5114,
+   "supersedes": "DELTA-00085",
+   "sections": [
+    "C05.18"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r28",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [
+    "Redacted raw production VPS IP literal per C09 / LC-D40b EG-003"
+   ]
+  },
+  {
+   "deltaId": "DELTA-00105",
+   "path": "architecture/ENFORCEMENT-AND-RD-LEDGER.json",
+   "prNumber": 698,
+   "mergeCommit": "7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c",
+   "format": "json",
+   "sha256": "3ec1b2a9e9ec2c1811bf3ca690fdf4d21684a97d59e75161bb7d2cc17d5d2080",
+   "bytes": 4292,
+   "supersedes": "DELTA-00086",
+   "sections": [
+    "C05.18"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r28",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [
+    "Redacted raw production VPS IP literal per C09 / LC-D40b EG-003"
+   ]
+  },
+  {
+   "deltaId": "DELTA-00106",
+   "path": "docs/FREELANCER_HARDENING_ROADMAP.md",
+   "prNumber": 698,
+   "mergeCommit": "7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c",
+   "format": "md",
+   "sha256": "438fdf2f27158ba3f959f2b984b0f828dabe829f15bb8e4d2cef2979dad78e8a",
+   "bytes": 8080,
+   "supersedes": null,
+   "baselineLibId": "LIB-00432",
+   "sections": [
+    "C03.14"
+   ],
+   "chapterFile": "constitution/chapters/C03-product-and-domains.md",
+   "chapterRevision": "C03-r6",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00107",
+   "path": "docs/PRODUCTION_READINESS.md",
+   "prNumber": 698,
+   "mergeCommit": "7b1fd04dfec7f41d10eb4105ab5b89709d4baa5c",
+   "format": "md",
+   "sha256": "d90eb53e83dce46345c8278d936eb75894912e50bc8c593aeae9eb1acdb40328",
+   "bytes": 4634,
+   "supersedes": null,
+   "baselineLibId": "LIB-00460",
+   "sections": [
+    "C03.14"
+   ],
+   "chapterFile": "constitution/chapters/C03-product-and-domains.md",
+   "chapterRevision": "C03-r6",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  }
+ ],
+ "reconciledDiscrepancies": [
+  "Verified architecture/rd-atlas/MASTER-SPECIFICATION-v2.0.md (89,346 B, sha256 1c0d68f7e586...) matches DELTA-00026 verbatim (deduplicated; no duplicate delta row added).",
+  "Preserved [OPEN] staleness inside architecture/ENFORCEMENT-AND-RD-LEDGER.json activeParallelLanesRegistry (still lists merged PRs #655, #673-#676, #656-#671 as pending/open).",
+  "Preserved [OPEN] path citation drift in docs/PRODUCTION_READINESS.md archive banner ('scripts/deploy/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md' vs committed 'docs/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md')."
+ ],
+ "confirmed": true
+}

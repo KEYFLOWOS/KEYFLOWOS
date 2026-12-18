@@ -319,3 +319,12 @@ Absorbed from `LIB-00437` §§4, 6.
 | `LIB-01215` | `ABSORB-C03-8` | `repo-main` | `docs/repo-consolidation-runbook.md` | 2,142 | `c3590aeaa4ec` | `C03.11`, `C03.12` |
 | `LIB-01216` | `ABSORB-C03-8` | `repo-main` | `docs/revenue-audit.md` | 6,365 | `c0bb2e68bcbb` | `C03.10`, `C03.12` |
 | `LIB-01232` | `ABSORB-C03-8` | `repo-main` | `docs/ui-surfaces.md` | 3,769 | `7607e34e8c70` | `C03.8`, `C03.12` |
+
+---
+
+## C03.14 Post-Cutoff Intercepted Deltas: `PR #698` Historical-Archive Banners on Legacy Roadmaps & Checklists (`DELTA-00106`, `DELTA-00107`) `[HISTORICAL]` / `[LC]`
+
+1. **Source provenance (`origin/main@7b1fd04df`, PR `#698` `chore/wave4-constitution-529-truth-and-legacy-archive`, merged `2026-12-18T06:41:13Z`):**
+   - Intercepted and verified under `LC-D33` via `tools/lc_sync.py` (`C03-r6`, `verificationReceipt`: `constitution/verification/AG-LC-DELTA-20261218-r1.json`):
+     - **`DELTA-00106` (`ABSORBED`, extends `LIB-00432`):** `docs/FREELANCER_HARDENING_ROADMAP.md` (`8,080` B, sha256 `438fdf2f27158ba3f959f2b984b0f828dabe829f15bb8e4d2cef2979dad78e8a`) prepends an explicit `HISTORICAL ARCHIVE (Superseded Plan)` banner instructing readers never to treat its 85 unticked pre-reconstruction boxes as active backlog and redirecting to `architecture/CANONICAL-STATE.md` and `docs/reconstruction/handoff/V1-STATUS.md`. `[HISTORICAL]` / `[LC]` (`DELTA-00106`)
+     - **`DELTA-00107` (`ABSORBED`, extends `LIB-00460`):** `docs/PRODUCTION_READINESS.md` (`4,634` B, sha256 `d90eb53e83dce46345c8278d936eb75894912e50bc8c593aeae9eb1acdb40328`) prepends an explicit `HISTORICAL ARCHIVE (Legacy Checklist)` banner declaring its 58 unticked boxes superseded by automated CI gates, `.github/workflows/e2e-live.yml`, `docs/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md` (note: the banner text in `main` cites `scripts/deploy/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md` while the committed runbook lives at `docs/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md` per `DELTA-00089`, preserved as `[OPEN]` citation drift), and canonical trackers `architecture/CANONICAL-STATE.md` / `docs/reconstruction/handoff/V1-STATUS.md`. `[HISTORICAL]` / `[LC]` / `[OPEN]` (`DELTA-00107`)
