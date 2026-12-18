@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "policy": "shrink-only-evolutionary-fitness-function",
+  "pinnedCommit": "525e25376",
+  "pinnedAt": "2026-12-18",
+  "description": "Automated architectural fitness function (Ford, Richards, Sadalage, Dehghani 2021) enforcing shrink-only monolith ceilings and a strict ban on introducing any new >2,000-line non-test file across apps/server/src and apps/web/src.",
+  "ceilings": {
+    "newFileHardCeilingLines": 2000,
+    "server": {
+      "filesOver1000Lines": 98,
+      "filesOver2000Lines": 22,
+      "observedMaxFileLines": 9851,
+      "observedMaxFile": "apps/server/src/modules/ai/flow-orchestrator.service.ts"
+    },
+    "web": {
+      "filesOver1000Lines": 37,
+      "filesOver2000Lines": 3,
+      "observedMaxFileLines": 15873,
+      "observedMaxFile": "apps/web/src/lib/client.ts"
+    }
+  },
+  "grandfatheredFilesOver2000Lines": {
+    "server": [
+      "apps/server/src/core/ai/llm-mechanism-registry.ts",
+      "apps/server/src/modules/ai/ai.controller.ts",
+      "apps/server/src/modules/ai/capability-map/capability-map.seed.ts",
+      "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+      "apps/server/src/modules/ai/flow-tool-registry.ts",
+      "apps/server/src/modules/ai/model-gateway.service.ts",
+      "apps/server/src/modules/bookings/bookings.service.ts",
+      "apps/server/src/modules/commerce/commerce.controller.ts",
+      "apps/server/src/modules/commerce/commerce.service.ts",
+      "apps/server/src/modules/crm/crm.controller.ts",
+      "apps/server/src/modules/crm/crm.service.ts",
+      "apps/server/src/modules/identity/identity.service.ts",
+      "apps/server/src/modules/key-cortex/key-cortex-capability-registry.service.ts",
+      "apps/server/src/modules/key-cortex/key-cortex-flow-studio.service.ts",
+      "apps/server/src/modules/key-cortex/key-cortex-intuition.service.ts",
+      "apps/server/src/modules/key-cortex/key-cortex-query-pipeline.service.ts",
+      "apps/server/src/modules/key-cortex/key-cortex.controller.ts",
+      "apps/server/src/modules/key-cortex/memory-path-registry.ts",
+      "apps/server/src/modules/marketplace/fulfillment-routing.service.ts",
+      "apps/server/src/modules/marketplace/marketplace.service.ts",
+      "apps/server/src/modules/payments/payments.service.ts",
+      "apps/server/src/modules/site/store-order.service.ts"
+    ],
+    "web": [
+      "apps/web/src/app/app/marketplace/components/inventory-command-center.tsx",
+      "apps/web/src/lib/api/business-genome.ts",
+      "apps/web/src/lib/client.ts"
+    ]
+  },
+  "researchRegister": [
+    {
+      "id": "ARCH-RES-01",
+      "citation": "Parnas, D. L. (1972). On the Criteria To Be Used in Decomposing Systems into Modules. Communications of the ACM, 15(12), 1053-1058.",
+      "principle": "Information hiding along independent change boundaries rather than arbitrary execution steps.",
+      "executableMechanism": "Bounded-context decomposition of capability-map.seed.ts (DM-01, PR #740) and business-genome.ts / fulfillment-routing.service.ts (DM-03, PR #743).",
+      "verificationSpec": "apps/server/src/modules/ai/capability-map/capability-map-modularity.spec.ts"
+    },
+    {
+      "id": "ARCH-RES-02",
+      "citation": "Tarjan, R. (1972). Depth-First Search and Linear Graph Algorithms. SIAM Journal on Computing, 1(2), 146-160.",
+      "principle": "Linear-time Strongly Connected Component (SCC) detection to locate and bound dependency cycles.",
+      "executableMechanism": "Automated NestJS module graph Tarjan SCC detector & shrink-only ratchet.",
+      "verificationSpec": "scripts/ci/module-dag-ratchet.spec.mjs"
+    },
+    {
+      "id": "ARCH-RES-03",
+      "citation": "Lakos, J. (1996, 2019). Large-Scale C++ Software Design / Large-Scale C++ Volume I: Process and Architecture. Addison-Wesley.",
+      "principle": "Levelization, Acyclic Physical Dependency Graph, and Cumulative Component Dependency (CCD/NCCD) minimization.",
+      "executableMechanism": "NestJS forwardRef/SCC ratchet plus parallel Wave 10A-10E module levelization & Hexagonal Platform Ports.",
+      "verificationSpec": "scripts/ci/module-dag-ratchet.spec.mjs"
+    },
+    {
+      "id": "ARCH-RES-04",
+      "citation": "Baldwin, C. Y., & Clark, K. B. (2000). Design Rules, Vol. 1: The Power of Modularity. MIT Press.",
+      "principle": "Modular splitting operator isolating hidden implementation modules behind stable visible design rules.",
+      "executableMechanism": "Preserving visible facades (CAPABILITY_MAP_SEED, business-genome.ts barrel, FulfillmentRoutingService) while splitting hidden internals.",
+      "verificationSpec": "apps/server/src/modules/marketplace/fulfillment-routing-modularity.spec.ts"
+    },
+    {
+      "id": "ARCH-RES-05",
+      "citation": "Evans, E. (2003). Domain-Driven Design: Tackling Complexity in the Heart of Software. Addison-Wesley.",
+      "principle": "Bounded Contexts and Aggregate cohesion separating orthogonal business subdomains.",
+      "executableMechanism": "12 capability domain modules, 9 business-genome bounded-context web APIs, and dedicated fulfillment domain/execution/PO delegates.",
+      "verificationSpec": "apps/server/src/modules/ai/capability-map/capability-map-modularity.spec.ts"
+    },
+    {
+      "id": "ARCH-RES-06",
+      "citation": "Feathers, M. C. (2004). Working Effectively with Legacy Code. Prentice Hall.",
+      "principle": "Characterization tests and seam models proving bit-for-bit behavioral parity across structural refactorings.",
+      "executableMechanism": "SHA-256 characterization hash on CAPABILITY_MAP_SEED and 234/234 export-parity + 826-helper runtime census on business-genome.",
+      "verificationSpec": "apps/web/src/lib/api/business-scope.spec.ts"
+    },
+    {
+      "id": "ARCH-RES-07",
+      "citation": "Wiggins, A. (2011). The Twelve-Factor App (Factor VI: Processes; Factor VIII: Concurrency).",
+      "principle": "Stateless share-nothing execution scaled horizontally via explicit process types (web/api vs worker).",
+      "executableMechanism": "KEYFLOW_PROCESS_ROLE=all|api|worker fail-closed process role bulkhead in apps/server/src/core/config/process-role.ts and main.ts (DM-02, PR #742).",
+      "verificationSpec": "apps/server/src/core/config/process-role.spec.ts"
+    },
+    {
+      "id": "ARCH-RES-08",
+      "citation": "Martin, R. C. (2017). Clean Architecture: A Craftsman's Guide to Software Structure and Design. Prentice Hall.",
+      "principle": "Common Closure Principle (CCP) and Acyclic Dependencies Principle (ADP).",
+      "executableMechanism": "Strict acyclic 9-module web genome DAG and co-located fulfillment execution vs PO/inventory delegates.",
+      "verificationSpec": "scripts/agent-memory/tests/monolith-fitness-ratchet.spec.mjs"
+    },
+    {
+      "id": "ARCH-RES-09",
+      "citation": "Fowler, M. (2018). Refactoring: Improving the Design of Existing Code (2nd ed.). Addison-Wesley.",
+      "principle": "Extract Class, Extract Module, and Strangler Fig incremental decomposition without big-bang rewrites.",
+      "executableMechanism": "Incremental wave-by-wave delegate extraction behind existing NestJS service facades with zero DI churn.",
+      "verificationSpec": "apps/server/src/modules/marketplace/fulfillment-routing-modularity.spec.ts"
+    },
+    {
+      "id": "ARCH-RES-10",
+      "citation": "Nygard, M. T. (2018). Release It! Design and Deploy Production-Ready Software (2nd ed.). Pragmatic Bookshelf.",
+      "principle": "Bulkhead isolation preventing background batch/cron workload surges from starving customer-facing HTTP traffic.",
+      "executableMechanism": "API process role automatically disables 100% of @Cron, @Interval, @Timeout, OnModuleInit, and BullMQ repeatable schedulers via schedulersDisabled() (DM-02, PR #742).",
+      "verificationSpec": "apps/server/src/core/config/scheduler-kill-switch.spec.ts"
+    },
+    {
+      "id": "ARCH-RES-11",
+      "citation": "Ford, N., Richards, M., Sadalage, P., & Dehghani, Z. (2021). Building Evolutionary Architectures (2nd ed.). O'Reilly Media.",
+      "principle": "Continuous automated architectural fitness functions enforcing structural invariants in CI.",
+      "executableMechanism": "Auto-gated CI shrink-only monolith fitness ratchet blocking any new >2,000-line file and any growth in >1,000-line file counts (DM-04).",
+      "verificationSpec": "scripts/agent-memory/tests/monolith-fitness-ratchet.spec.mjs"
+    }
+  ]
+}
