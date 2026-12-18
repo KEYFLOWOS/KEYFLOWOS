@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "a6c49c93d9e4a5533709abfc86f60ae218b6ac51",
-  "main_commit_date": "2026-12-18T22:01:14Z",
+  "main_sha": "6c74b89d07eacaa5f1067229c02658ddc98d137d",
+  "main_commit_date": "2026-12-18T22:09:16Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -57,14 +57,14 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 321,
-    "points": 477.5,
-    "pct_by_points": 83.7
+    "packets": 323,
+    "points": 481.5,
+    "pct_by_points": 84.4
    },
    "in-progress": {
-    "packets": 16,
-    "points": 23,
-    "pct_by_points": 4
+    "packets": 14,
+    "points": 19,
+    "pct_by_points": 3.3
    },
    "todo": {
     "packets": 59,
@@ -98,14 +98,14 @@
     "total": 149
    },
    "4": {
-    "done": 46,
-    "in-progress": 2,
+    "done": 47,
+    "in-progress": 1,
     "todo": 5,
     "total": 53
    },
    "5": {
-    "done": 77,
-    "in-progress": 7,
+    "done": 78,
+    "in-progress": 6,
     "todo": 8,
     "total": 92
    },
@@ -136,8 +136,8 @@
     "total": 87
    },
    "launch": {
-    "done": 228,
-    "in-progress": 14,
+    "done": 230,
+    "in-progress": 12,
     "todo": 13,
     "total": 255
    },
@@ -151,14 +151,13 @@
   "by_derivation": {
    "prior-status-file": 34,
    "prior-status-file+moot": 2,
-   "code-commit-subject+verified": 154,
-   "recorded-delivery+verified": 8,
+   "code-commit-subject+verified": 155,
+   "recorded-delivery+verified": 9,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-one-side+verified": 1,
    "code-commit-subject+not_found": 1,
-   "prior-status-file+partial": 1,
-   "code-commit-subject+partial": 12,
+   "code-commit-subject+partial": 11,
    "code-commit-subject": 4,
    "code-commit-one-side+partial": 2,
    "no-evidence": 44,
@@ -177,7 +176,6 @@
  },
  "critical_path": {
   "plan_recorded_remaining": [
-   "CLAIM-LOOP",
    "DEMO-PREVIEW",
    "HARNESS-REMOVAL",
    "SWEEP-RERUN-S7",
@@ -187,12 +185,12 @@
   ],
   "plan_recorded_total": 34,
   "longest_remaining_depends_on_chain": {
-   "weight": 13,
+   "weight": 10,
    "chain": [
-    "DECIMALS-SERVER",
-    "CLAIM-LOOP",
-    "VAT-BASICS",
-    "MIGRATION-SET-B",
+    "SWEEP-RERUN-S3",
+    "SWEEP-RERUN-S4",
+    "SWEEP-RERUN-S5",
+    "SWEEP-RERUN-S6",
     "SWEEP-RERUN-S7",
     "GATE-JOURNEY-RUN",
     "GATE-STAGING-RUN",
@@ -2310,10 +2308,16 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "prior-status-file+partial",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "cd34756a",
+    "fe547cd8"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "MIGRATION-SET-A",
     "SWP-INV-PUBLIC-LINK",
@@ -2321,7 +2325,7 @@
     "SWP-STORE-LISTING-SERVER"
    ],
    "title": "Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-BOOKING-PAYMENT-GATE",
@@ -2724,8 +2728,8 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "0bf75d2e",
@@ -2740,7 +2744,7 @@
     "SWP-INV-REFUND-UI"
    ],
    "title": "Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one tap; the pay page tells the truth",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "READY-TO-SEND",
@@ -3132,7 +3136,7 @@
     "BIZ-SETTINGS-WEB"
    ],
    "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "CUSTOMER-PAGE-HONESTY",

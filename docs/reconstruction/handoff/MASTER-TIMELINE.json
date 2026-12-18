@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "a6c49c93d9e4a5533709abfc86f60ae218b6ac51",
+ "main_sha": "6c74b89d07eacaa5f1067229c02658ddc98d137d",
  "totals": {
   "packets": 1277,
-  "left": 884,
+  "left": 882,
   "ready": 199
  },
  "milestones": [
@@ -12,14 +12,14 @@
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
    "window": {
     "earliest": "2026-12-20",
-    "latest": "2026-12-26"
+    "latest": "2026-12-25"
    },
    "packets": 342,
-   "left": 27,
-   "points_left": 37.5,
+   "left": 25,
+   "points_left": 33.5,
    "readiness": {
-    "done": 315,
-    "in flight": 14,
+    "done": 317,
+    "in flight": 12,
     "waits on an owner answer": 0,
     "design or decision first (provisional)": 0,
     "waits on earlier packets": 10,
@@ -34,7 +34,7 @@
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
     "earliest": "2027-01-05",
-    "latest": "2027-03-01"
+    "latest": "2027-02-27"
    },
    "packets": 415,
    "left": 357,
@@ -56,7 +56,7 @@
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
     "earliest": "2027-02-18",
-    "latest": "2027-06-26"
+    "latest": "2027-06-24"
    },
    "packets": 186,
    "left": 177,
@@ -78,7 +78,7 @@
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
    "window": {
     "earliest": "2027-04-05",
-    "latest": "2027-11-02"
+    "latest": "2027-11-01"
    },
    "packets": 192,
    "left": 186,
@@ -100,7 +100,7 @@
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
     "earliest": "2027-04-17",
-    "latest": "2028-01-24"
+    "latest": "2028-01-22"
    },
    "packets": 142,
    "left": 137,
@@ -133,61 +133,6 @@
   "unplaced_phase": []
  },
  "packets": [
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "DECIMALS-SERVER",
-   "title": "Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "M",
-   "priority": "P1",
-   "kind": "new",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MIGRATION-SET-A",
-    "SWP-INV-PUBLIC-LINK",
-    "KEY-TOOL-ALLOWLIST",
-    "SWP-STORE-LISTING-SERVER"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "decimals",
-    "migrations"
-   ],
-   "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
-    "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "CI and scripts",
-    "server: ai",
-    "server: commerce",
-    "server: core",
-    "server: finance"
-   ],
-   "journeys": [
-    "D",
-    "E"
-   ],
-   "unlocks_direct": [
-    "CLAIM-LOOP",
-    "MIGRATION-SET-B",
-    "SWEEP-RERUN-S4"
-   ],
-   "unlocks_all": 132
-  },
   {
    "milestone": "M1",
    "wave": 0,
@@ -388,6 +333,63 @@
     "SWEEP-RERUN-S4"
    ],
    "unlocks_all": 53
+  },
+  {
+   "milestone": "M1",
+   "wave": 0,
+   "id": "VAT-BASICS",
+   "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "M",
+   "priority": "P1",
+   "kind": "new",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MIGRATION-SET-A",
+    "SWP-QUOTE-PUBLIC-PAGE",
+    "SWP-INV-DETAIL",
+    "CLAIM-LOOP",
+    "BIZ-SETTINGS-WEB"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "vat",
+    "migrations"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: commerce",
+    "server: core",
+    "server: finance",
+    "server: identity",
+    "web: /app/commerce",
+    "web: /app/profile",
+    "web: /public",
+    "web: /quote"
+   ],
+   "journeys": [
+    "A",
+    "E"
+   ],
+   "unlocks_direct": [
+    "MIGRATION-SET-B",
+    "SWEEP-RERUN-S6"
+   ],
+   "unlocks_all": 112
   },
   {
    "milestone": "M1",
@@ -715,56 +717,49 @@
   {
    "milestone": "M1",
    "wave": 1,
-   "id": "CLAIM-LOOP",
-   "title": "Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one tap; the pay page tells the truth",
+   "id": "MIGRATION-SET-B",
+   "title": "Rehearse the v1 hold migration set with deploy.sh against a production-like snapshot and record the single deploy",
    "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "M",
+   "lane": "gate",
+   "size": "S",
    "priority": "P0",
    "kind": "new",
-   "status": "in-progress",
-   "readiness": "in flight",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
    "confidence": "firm",
-   "deterministic_dod": true,
+   "deterministic_dod": false,
    "depends_on": [
-    "SWP-INV-PUBLIC-LINK",
+    "MIGRATION-SET-A",
+    "VAT-BASICS",
     "DECIMALS-SERVER",
-    "SWP-STORE-LISTING-SERVER",
-    "SWP-INV-REFUND-UI"
+    "TOF-TIER-PRICING-ROUTES"
    ],
    "unmet_deps": [
-    "DECIMALS-SERVER"
+    "VAT-BASICS"
    ],
    "owner_questions": [],
    "decisions": [
-    "alerts"
+    "migrations",
+    "staging"
    ],
    "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
     "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
-    "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+    "docs/reconstruction/programme-designs/health-beta-v1.json",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
    ],
    "areas": [
-    "server: commerce",
-    "server: core",
-    "web: /app/payments",
-    "web: /pay"
+    "docs"
    ],
-   "journeys": [
-    "E",
-    "H",
-    "I"
-   ],
+   "journeys": [],
    "unlocks_direct": [
-    "SWEEP-RERUN-S5",
-    "VAT-BASICS"
+    "GATE-STAGING-RUN",
+    "H1-BETA-ROLLBACK-RUNBOOK",
+    "H1-S1-ROTATION-REHEARSAL",
+    "MD-OPS-BACKUP-RESTORE-DRILL",
+    "SWEEP-RERUN-S7"
    ],
-   "unlocks_all": 130
+   "unlocks_all": 52
   },
   {
    "milestone": "M1",
@@ -816,7 +811,6 @@
     "SWEEP-RERUN-S3"
    ],
    "unmet_deps": [
-    "DECIMALS-SERVER",
     "SWEEP-RERUN-S3"
    ],
    "owner_questions": [],
@@ -912,7 +906,6 @@
    ],
    "unmet_deps": [
     "DEMO-PREVIEW",
-    "CLAIM-LOOP",
     "SWEEP-RERUN-S4"
    ],
    "owner_questions": [],
@@ -928,113 +921,6 @@
     "SWEEP-RERUN-S6"
    ],
    "unlocks_all": 51
-  },
-  {
-   "milestone": "M1",
-   "wave": 2,
-   "id": "VAT-BASICS",
-   "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
-   "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "M",
-   "priority": "P1",
-   "kind": "new",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MIGRATION-SET-A",
-    "SWP-QUOTE-PUBLIC-PAGE",
-    "SWP-INV-DETAIL",
-    "CLAIM-LOOP",
-    "BIZ-SETTINGS-WEB"
-   ],
-   "unmet_deps": [
-    "CLAIM-LOOP"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "vat",
-    "migrations"
-   ],
-   "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "server: commerce",
-    "server: core",
-    "server: finance",
-    "server: identity",
-    "web: /app/commerce",
-    "web: /app/profile",
-    "web: /public",
-    "web: /quote"
-   ],
-   "journeys": [
-    "A",
-    "E"
-   ],
-   "unlocks_direct": [
-    "MIGRATION-SET-B",
-    "SWEEP-RERUN-S6"
-   ],
-   "unlocks_all": 112
-  },
-  {
-   "milestone": "M1",
-   "wave": 3,
-   "id": "MIGRATION-SET-B",
-   "title": "Rehearse the v1 hold migration set with deploy.sh against a production-like snapshot and record the single deploy",
-   "source": "V1-PLAN-RECUT",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P0",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [
-    "MIGRATION-SET-A",
-    "VAT-BASICS",
-    "DECIMALS-SERVER",
-    "TOF-TIER-PRICING-ROUTES"
-   ],
-   "unmet_deps": [
-    "VAT-BASICS",
-    "DECIMALS-SERVER"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "migrations",
-    "staging"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/health-beta-v1.json",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "docs"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "GATE-STAGING-RUN",
-    "H1-BETA-ROLLBACK-RUNBOOK",
-    "H1-S1-ROTATION-REHEARSAL",
-    "MD-OPS-BACKUP-RESTORE-DRILL",
-    "SWEEP-RERUN-S7"
-   ],
-   "unlocks_all": 52
   },
   {
    "milestone": "M1",
@@ -1454,7 +1340,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -1494,7 +1380,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -1550,6 +1436,58 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "CLAIM-LOOP",
+   "title": "Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one tap; the pay page tells the truth",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "M",
+   "priority": "P0",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "SWP-INV-PUBLIC-LINK",
+    "DECIMALS-SERVER",
+    "SWP-STORE-LISTING-SERVER",
+    "SWP-INV-REFUND-UI"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "alerts"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
+    "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: commerce",
+    "server: core",
+    "web: /app/payments",
+    "web: /pay"
+   ],
+   "journeys": [
+    "E",
+    "H",
+    "I"
+   ],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S5",
+    "VAT-BASICS"
+   ],
+   "unlocks_all": 130
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "FIX-CONTACT-PARAMS",
    "title": "Every link to a contact's main page opens it: /app/crm/contacts/[contactId] awaits params (Next 16), plus a census of dynamic server pages",
    "source": "V1-PLAN-RECUT",
@@ -1580,7 +1518,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -2158,7 +2096,7 @@
     "L"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -2205,7 +2143,7 @@
     "F"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -2562,12 +2500,11 @@
     "E"
    ],
    "unlocks_direct": [
-    "DECIMALS-SERVER",
     "MIGRATION-SET-B",
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -2611,7 +2548,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -2667,7 +2604,7 @@
     "SWEEP-RERUN-S3",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -2770,9 +2707,7 @@
     "CLAIM-LOOP",
     "WA-E164-SERVER"
    ],
-   "unmet_deps": [
-    "CLAIM-LOOP"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "whatsapp",
@@ -2833,7 +2768,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 169
+   "unlocks_all": 167
   },
   {
    "milestone": "M1",
@@ -2939,7 +2874,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 144
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -3232,7 +3167,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -3271,7 +3206,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -3314,7 +3249,7 @@
     "FU-LIST-CREDIT-AWARE-REMAINING",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -3348,11 +3283,9 @@
     "E"
    ],
    "unlocks_direct": [
-    "CLAIM-LOOP",
-    "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -3436,7 +3369,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -3473,7 +3406,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -3625,9 +3558,7 @@
     "READY-TO-SEND",
     "CLAIM-LOOP"
    ],
-   "unmet_deps": [
-    "CLAIM-LOOP"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "hubs",
@@ -3689,7 +3620,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -3727,7 +3658,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -3765,7 +3696,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -3800,7 +3731,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 147
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -3835,7 +3766,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 140
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -3875,7 +3806,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -4074,6 +4005,60 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "DECIMALS-SERVER",
+   "title": "Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MIGRATION-SET-A",
+    "SWP-INV-PUBLIC-LINK",
+    "KEY-TOOL-ALLOWLIST",
+    "SWP-STORE-LISTING-SERVER"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "decimals",
+    "migrations"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "CI and scripts",
+    "server: ai",
+    "server: commerce",
+    "server: core",
+    "server: finance"
+   ],
+   "journeys": [
+    "D",
+    "E"
+   ],
+   "unlocks_direct": [
+    "MIGRATION-SET-B",
+    "SWEEP-RERUN-S4"
+   ],
+   "unlocks_all": 131
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "DECIMALS-WEB",
    "title": "Invoice and quote forms accept part quantities (2 decimals) on non-stock lines and say plainly that stock lines take whole units",
    "source": "V1-PLAN-RECUT",
@@ -4089,9 +4074,7 @@
     "SWP-INV-REFUND-UI",
     "DECIMALS-SERVER"
    ],
-   "unmet_deps": [
-    "DECIMALS-SERVER"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "decimals"
@@ -4269,7 +4252,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -5995,10 +5978,9 @@
     "K"
    ],
    "unlocks_direct": [
-    "DECIMALS-SERVER",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -6085,7 +6067,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -7362,7 +7344,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -7666,7 +7648,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -7862,7 +7844,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -8018,11 +8000,9 @@
     "G"
    ],
    "unlocks_direct": [
-    "CLAIM-LOOP",
-    "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -8093,7 +8073,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 143
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -8204,7 +8184,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -8243,7 +8223,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 141
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -8389,7 +8369,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -8430,7 +8410,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -9014,7 +8994,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -11057,7 +11037,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11093,10 +11073,9 @@
     "E"
    ],
    "unlocks_direct": [
-    "CLAIM-LOOP",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11130,7 +11109,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11151,9 +11130,7 @@
     "READY-TO-SEND",
     "CLAIM-LOOP"
    ],
-   "unmet_deps": [
-    "CLAIM-LOOP"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
    "records": [
@@ -11203,7 +11180,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11276,7 +11253,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11316,7 +11293,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11357,7 +11334,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11447,10 +11424,7 @@
     "CLAIM-LOOP",
     "READY-TO-SEND"
    ],
-   "unmet_deps": [
-    "DECIMALS-SERVER",
-    "CLAIM-LOOP"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "migrations"
@@ -11610,7 +11584,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -11650,7 +11624,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11721,7 +11695,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11795,7 +11769,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 143
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -11839,7 +11813,7 @@
     "DEMO-PREVIEW",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11917,7 +11891,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -12059,7 +12033,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -13404,7 +13378,6 @@
     "QUICK-SALE-SERVER"
    ],
    "unmet_deps": [
-    "CLAIM-LOOP",
     "VAT-BASICS"
    ],
    "owner_questions": [],
