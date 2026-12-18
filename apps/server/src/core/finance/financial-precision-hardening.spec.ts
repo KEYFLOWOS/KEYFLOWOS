@@ -92,7 +92,13 @@ describe('Wave 3A financial precision and transactional atomicity', () => {
         },
       };
 
-      const svc = new ExpensesService(prisma as any);
+      const svc = new ExpensesService(
+        prisma as any,
+        undefined as any,
+        undefined as any,
+        undefined as any,
+        undefined as any,
+      );
       const res = await svc.deleteCategory('biz-1', 'cat-1');
 
       expect(prisma.client.$transaction).toHaveBeenCalledTimes(1);
