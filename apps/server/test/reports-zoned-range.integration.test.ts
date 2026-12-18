@@ -115,6 +115,7 @@ function attachIdentity(nestApp: INestApplication) {
 async function cashPosting(businessId: string, key: string, at: string, amount: number, type: 'INCOME' | 'EXPENSE', debitKey: string, creditKey: string) {
   const dr = await coa.getBySystemKey(businessId, debitKey);
   const cr = await coa.getBySystemKey(businessId, creditKey);
+  if (!dr || !cr) throw new Error(`Missing COA account for ${debitKey}/${creditKey}`);
   const date = new Date(at);
   const id = `${P}${key}`;
   await db.financialTransaction.create({
