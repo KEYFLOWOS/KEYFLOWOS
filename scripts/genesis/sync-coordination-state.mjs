@@ -77,6 +77,7 @@ export function buildContinuitySnapshot({
   openPrs = [],
   missionState = null,
   hubStatus = { reachable: false, status: 'not_probed' },
+  livingMemory = null,
 }) {
   const activePrs = openPrs.filter((pr) => !String(pr.headRefName ?? '').startsWith('dependabot/'));
   const fileOwners = new Map();
@@ -168,6 +169,7 @@ export function buildContinuitySnapshot({
     recommendedMergeOrder,
     missionSummary,
     hubStatus,
+    ...(livingMemory ? { livingMemory } : {}),
   };
 
   return {
@@ -236,12 +238,27 @@ export async function collectLiveContinuitySnapshot(repoRoot = REPO_ROOT) {
     hubStatus = { reachable: false, status: 'offline_or_blocked' };
   }
 
+  const livingMemoryPath = path.join(repoRoot, 'architecture', 'LIVING-MEMORY-GRAPH.json');
+  const livingMemoryRaw = fs.existsSync(livingMemoryPath)
+    ? JSON.parse(fs.readFileSync(livingMemoryPath, 'utf8'))
+    : null;
+  const livingMemory = livingMemoryRaw
+    ? {
+        graphHash: livingMemoryRaw.graphHash,
+        totalArtifacts: livingMemoryRaw.totals?.totalArtifacts ?? 0,
+        enforcedE3Plus: livingMemoryRaw.totals?.enforcedE3Plus ?? 0,
+        openObligationsE0ToE2: livingMemoryRaw.totals?.openObligationsE0ToE2 ?? 0,
+        paperGreenViolations: livingMemoryRaw.totals?.paperGreenViolations ?? 0,
+      }
+    : null;
+
   return buildContinuitySnapshot({
     mainHeadSha,
     overridesYaml,
     openPrs,
     missionState,
     hubStatus,
+    livingMemory,
   });
 }
 
