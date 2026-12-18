@@ -19,6 +19,8 @@ import {
   type WorkspaceComplianceMode,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import type { BusinessMetaTx } from '../../core/prisma/business-meta';
+import { lockBusinessComplianceData } from '../../core/prisma/compliance-data';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 
 export interface WorkspaceSiteAssetRecord {
@@ -163,62 +165,60 @@ export class WorkspaceCapabilityStoreService {
     };
   }
 
+  /**
+   * ATLAS-E6 PRE-E6-1: the read-modify-write of complianceData.capabilityState
+   * runs under the business row lock (lockBusinessComplianceData), in the
+   * caller's transaction when one is passed (FEFO consume) and in its own
+   * otherwise, so a concurrent pack activation or Forge save is never undone.
+   */
   async patchState(
     businessId: string,
     patch: Partial<Omit<WorkspaceCapabilityState, 'updatedAt'>>,
     surface: string,
-    txClient?: {
-      business: {
-        findUnique: (args: {
-          where: { id: string };
-          select: { complianceData: true };
-        }) => Promise<{ complianceData?: unknown } | null>;
-        update: (args: {
-          where: { id: string };
-          data: { complianceData: never };
-        }) => Promise<unknown>;
-      };
-    },
+    tx?: BusinessMetaTx,
   ): Promise<{
     businessId: string;
     complianceMode: WorkspaceComplianceMode;
     state: WorkspaceCapabilityState;
   }> {
-    const db = txClient ?? this.prisma.client;
-    const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-      db,
-      businessId,
-    );
-    if (complianceMode === 'NON_PHI_PRACTICE') {
-      this.nonPhiBoundary.assertPayloadAllowed(patch, complianceMode, {
-        businessId,
-        surface,
+    return this.inComplianceTransaction(tx, async (db) => {
+      // Lock first (PR 700 review): the mode is resolved and the payload checked
+      // under the row lock, so a pack activation that raises the business to
+      // NON_PHI_PRACTICE cannot commit between the check and this write.
+      const locked = await lockBusinessComplianceData(db, businessId);
+      const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(db, businessId);
+      if (complianceMode === 'NON_PHI_PRACTICE') {
+        this.nonPhiBoundary.assertPayloadAllowed(patch, complianceMode, {
+          businessId,
+          surface,
+        });
+      }
+
+      const prevMeta = locked?.complianceData ?? {};
+      const current = this.normalizeState(prevMeta.capabilityState);
+      const nextState: WorkspaceCapabilityState = {
+        ...current,
+        ...patch,
+        updatedAt: new Date().toISOString(),
+      };
+
+      await db.business.update({
+        where: { id: businessId },
+        data: {
+          complianceData: {
+            ...prevMeta,
+            capabilityState: nextState,
+          } as never,
+        },
       });
-    }
 
-    const biz = await db.business.findUnique({
-      where: { id: businessId },
-      select: { complianceData: true },
+      return { businessId, complianceMode, state: nextState };
     });
-    const prevMeta = asPlainObject(biz?.complianceData);
-    const current = this.normalizeState(prevMeta.capabilityState);
-    const nextState: WorkspaceCapabilityState = {
-      ...current,
-      ...patch,
-      updatedAt: new Date().toISOString(),
-    };
+  }
 
-    await db.business.update({
-      where: { id: businessId },
-      data: {
-        complianceData: {
-          ...prevMeta,
-          capabilityState: nextState,
-        } as never,
-      },
-    });
-
-    return { businessId, complianceMode, state: nextState };
+  /** Runs `fn` on the caller's transaction when one is passed, else in a new one. */
+  private inComplianceTransaction<T>(tx: BusinessMetaTx | undefined, fn: (db: BusinessMetaTx) => Promise<T>): Promise<T> {
+    return tx ? fn(tx) : this.prisma.client.$transaction((t) => fn(t));
   }
 
   private readonly fefoLocks = new Map<string, Promise<unknown>>();
@@ -262,32 +262,15 @@ export class WorkspaceCapabilityStoreService {
       throw new Error('consumeLotsFefo: requestedQty must be a finite non-negative number');
     }
 
-    type FefoTxClient = {
-      $executeRaw?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>;
-      business: {
-        findUnique: (args: {
-          where: { id: string };
-          select: { complianceData: true };
-        }) => Promise<{ complianceData?: unknown } | null>;
-        update: (args: {
-          where: { id: string };
-          data: { complianceData: never };
-        }) => Promise<unknown>;
-      };
-    };
+    return this.runSerializedForBusiness(businessId, async () =>
+      this.prisma.client.$transaction(async (db) => {
+        const lockKey = `keyflow:fefo:${businessId}`;
+        await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
 
-    return this.runSerializedForBusiness(businessId, async () => {
-      const executeWithinClient = async (db: FefoTxClient) => {
-        if (typeof db.$executeRaw === 'function') {
-          const lockKey = `keyflow:fefo:${businessId}`;
-          await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
-        }
-
-        const biz = await db.business.findUnique({
-          where: { id: businessId },
-          select: { complianceData: true },
-        });
-        const prevMeta = asPlainObject(biz?.complianceData);
+        // ATLAS-E6 PRE-E6-1: the business row lock, so the lot read below and the
+        // patchState write are one locked read-modify-write of complianceData.
+        const locked = await lockBusinessComplianceData(db, businessId);
+        const prevMeta = locked?.complianceData ?? {};
         const state = this.normalizeState(prevMeta.capabilityState);
 
         const allocation = allocateLotsFefo(state.inventoryLots, sku, requestedQty, asOf);
@@ -323,17 +306,8 @@ export class WorkspaceCapabilityStoreService {
           criticalDays: 14,
         });
         return { allocation, expiryAlerts, updatedLots };
-      };
-
-      const prismaWithTx = this.prisma.client as unknown as FefoTxClient & {
-        $transaction?: <R>(fn: (tx: FefoTxClient) => Promise<R>) => Promise<R>;
-      };
-
-      if (typeof prismaWithTx.$transaction === 'function') {
-        return prismaWithTx.$transaction((tx) => executeWithinClient(tx));
-      }
-      return executeWithinClient(prismaWithTx);
-    });
+      }),
+    );
   }
 
   /**

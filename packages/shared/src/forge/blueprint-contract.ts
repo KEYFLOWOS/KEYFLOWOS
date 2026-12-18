@@ -16,6 +16,7 @@
  */
 
 import {
+  REUSABLE_CAPABILITY_IDS,
   scanForPhiViolation,
   type ReusableCapabilityId,
   type WorkspaceComplianceMode,
@@ -127,14 +128,8 @@ export interface ForgeCompiledPlan {
 
 const ALLOWED_FIELD_TYPES = new Set<string>(['string', 'int', 'boolean', 'datetime', 'money', 'json']);
 const BANNED_FLOAT_TYPES = new Set<string>(['float', 'double', 'number', 'decimal_float']);
-const VALID_CAPABILITIES = new Set<string>([
-  'CAP-NON-PHI-GUARD',
-  'CAP-LOT-EXPIRY-UOM',
-  'CAP-SERIAL-WARRANTY-DISPATCH',
-  'CAP-RECALL-AND-MAINTENANCE-CADENCE',
-  'CAP-CREDENTIALS-RESOURCES-COMMISSIONS',
-  'CAP-SPLIT-PAYER-AND-DUES',
-]);
+// ATLAS-E6: one capability id list (archetype-packs.ts REUSABLE_CAPABILITY_IDS), not a second copy.
+const VALID_CAPABILITIES = new Set<string>(REUSABLE_CAPABILITY_IDS);
 
 export function toKebabCase(pascal: string): string {
   return pascal

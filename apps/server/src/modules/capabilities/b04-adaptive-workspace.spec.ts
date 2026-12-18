@@ -26,15 +26,17 @@ describe('B04: Self-Adapting Needs-to-Workspace Engine (Dormant Capacity Until N
     expect(plan.dormantNeeds.map((d) => d.id)).toContain('association_dues');
   });
 
-  it('keeps hair salon workspace uncluttered (hides FEFO lots, split-payer, association dues, and field dispatch)', () => {
+  it('keeps hair salon workspace uncluttered (hides split-payer, association dues, and field dispatch)', () => {
     const plan = resolveAdaptiveWorkspace({ packId: 'salon_studio' });
     expect(plan.complianceMode).toBe('STANDARD');
     const activeIds = plan.activeSteps.map((s) => s.id);
     const dormantIds = plan.dormantNeeds.map((d) => d.id);
     expect(activeIds).toContain('appointments_recalls');
-    expect(activeIds).toContain('staff_commissions');
     expect(activeIds).toContain('digital_storefront');
-    expect(dormantIds).toContain('fefo_lot_inventory');
+    // ATLAS-E6 (M4, T8): the salon pack enables CAP-LOT-EXPIRY-UOM, so its derived needs include
+    // FEFO inventory; staff commissions (/app/payroll, v1-hidden) waits for E3's v1 commissions page.
+    expect(activeIds).toContain('fefo_lot_inventory');
+    expect(dormantIds).toContain('staff_commissions');
     expect(dormantIds).toContain('split_payer_billing');
     expect(dormantIds).toContain('association_dues');
     expect(dormantIds).toContain('field_dispatch_credentials');
@@ -57,5 +59,14 @@ describe('B04: Self-Adapting Needs-to-Workspace Engine (Dormant Capacity Until N
 
   it('exposes all 11 declarative industry archetype summaries', () => {
     expect(listAvailableArchetypeSummaries().length).toBe(11);
+  });
+
+  it('ATLAS-E6 AC13: pack detection matches cues on word boundaries only', () => {
+    expect(parseNeedsFromPlainEnglish('Year-round landscaping company').recommendedPackId).not.toBe('audiology_practice_non_phi');
+    expect(parseNeedsFromPlainEnglish('We write software').recommendedPackId).not.toBe('audiology_practice_non_phi');
+    expect(parseNeedsFromPlainEnglish('I clear and learn search engine optimisation').recommendedPackId).not.toBe(
+      'audiology_practice_non_phi',
+    );
+    expect(parseNeedsFromPlainEnglish('We sell medical supplies to hospitals').recommendedPackId).toBe('medical_distribution');
   });
 });

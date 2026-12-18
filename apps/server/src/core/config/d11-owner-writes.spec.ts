@@ -146,7 +146,7 @@ type Entry = OwnerEntry | OpenEntry | NotProfileEntry;
 const OWNER_WRITES: Record<string, Entry> = {
   [PROFILE_PATCH_WRITER]: {
     kind: 'owner',
-    writes: [OPAQUE, OPAQUE_META, 'acceptingWork', 'budgetFit', 'currentCapacity', 'interests', 'lastHealthCheck', 'leadTime', 'positioningStatement', 'preferredProjectTypes', 'skills'],
+    writes: [OPAQUE, OPAQUE_META, 'acceptingWork', 'budgetFit', 'complianceData', 'currentCapacity', 'interests', 'lastHealthCheck', 'leadTime', 'positioningStatement', 'preferredProjectTypes', 'skills'],
     guards: ['assertBusinessOwner', 'assertProfileOwner'],
     why: "The owner-only profile PATCH (R0-09): the rest of UpdateBusinessDto is copied by key (opaque), and the caller's metaData bag is merged over the stored one (opaque metaData: R0-SEC2b, it refuses a PROFILE_PATCH_RESERVED_META_KEYS key first, D11W-09). PATCH /identity/businesses/:id runs IdentityService.assertBusinessOwner; the KEY settings adapter runs assertProfileOwner (R0-09c).",
   },
@@ -210,11 +210,17 @@ const OWNER_WRITES: Record<string, Entry> = {
     guards: ['assertConfigOwner'],
     why: 'R0-SEC2 (D-11 sending identity), listed by R0-SEC2b: PATCH /whatsapp/businesses/:businessId/config runs WhatsAppService.assertConfigOwner (isConfigOwner: the SUPER_ADMIN bypass, then isBusinessOwnerMember, an OWNER membership of the route business) before saveConfig, which re-encrypts the credentials and refuses foreign ciphertext and a phoneNumberId another business holds. PATCH /identity/businesses/:id refuses the key (PROFILE_PATCH_RESERVED_META_KEYS, D11W-09).',
   },
-  'modules/capabilities/reusable-capabilities.controller.ts#ReusableCapabilitiesController.activateArchetype': {
+  'modules/capabilities/business-capability-profile.service.ts#BusinessCapabilityProfileService.activatePack': {
     kind: 'owner',
     writes: ['archetype', 'complianceData'],
     guards: ['assertCapabilitiesOwner'],
-    why: 'LC-D57 Stage 2B: POST /businesses/:businessId/reusable-capabilities/archetypes/activate writes Business.archetype and Business.complianceData; the controller runs assertCapabilitiesOwner (SUPER_ADMIN bypass + isBusinessOwnerMember) first and refuses non-owners 403 BUSINESS_PROFILE_OWNER_ONLY.',
+    why: 'ATLAS-E6 (was ReusableCapabilitiesController.activateArchetype, LC-D57 Stage 2B): POST /businesses/:businessId/reusable-capabilities/archetypes/activate writes Business.archetype and the capability snapshot in Business.complianceData under the row lock; activatePack runs assertCapabilitiesOwner (SUPER_ADMIN bypass + isBusinessOwnerMember) first and refuses non-owners 403 BUSINESS_PROFILE_OWNER_ONLY.',
+  },
+  'modules/capabilities/business-capability-profile.service.ts#BusinessCapabilityProfileService.adjustCapability': {
+    kind: 'owner',
+    writes: ['complianceData'],
+    guards: ['assertCapabilitiesOwner'],
+    why: 'ATLAS-E6 (OQ3=B): PUT /businesses/:businessId/capability-profile/:capabilityId records an owner adjustment in Business.complianceData under the row lock; adjustCapability runs assertCapabilitiesOwner (SUPER_ADMIN bypass + isBusinessOwnerMember) first and refuses non-owners 403 BUSINESS_PROFILE_OWNER_ONLY.',
   },
   'modules/capabilities/workspace-capability-store.service.ts#WorkspaceCapabilityStoreService.patchState': {
     kind: 'owner',

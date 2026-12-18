@@ -23,15 +23,6 @@ import type {
   WorkspaceComplianceMode,
 } from '@keyflow/shared';
 
-export class ActivateArchetypePackDto {
-  @IsString()
-  packId!: string;
-
-  @IsOptional()
-  @IsIn(['STANDARD', 'NON_PHI_PRACTICE'])
-  complianceMode?: WorkspaceComplianceMode;
-}
-
 export class NonPhiCheckDto {
   @IsObject()
   payload!: Record<string, unknown>;

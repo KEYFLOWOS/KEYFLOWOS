@@ -18,7 +18,8 @@ import {
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import { DefaultTriggersService } from '../ai/default-triggers.service';
-import { publicGettingPaid } from '@keyflow/shared';
+import { publicComplianceChecklist, publicGettingPaid } from '@keyflow/shared';
+import { asComplianceBag, complianceChecklistProblems } from '../../core/prisma/compliance-data';
 import { BUSINESS_META_PAYMENT_SECRET_KEYS, sanitizeBusiness } from '../../core/security/sanitize-business';
 import { isWipayPublicSandboxKey } from '../../core/connectors/implementations/wipay-merchant';
 import { computeProfileCompleteness, computeTieredCompleteness, COMPLETENESS_TIERS, PROGRESSIVE_DEEPENING_PROMPTS } from './profile-completeness.constants';
@@ -373,7 +374,13 @@ export class IdentityService {
       where: { id: businessId },
     });
     if (!business) throw new NotFoundException('Business not found');
-    const answer = { ...sanitizeBusiness(business), ...readBusinessSettings(business.metaData) };
+    // ATLAS-E6 (AC8): complianceData answers the checklist booleans only; the pack keys and engine
+    // data (PACK_RESERVED_KEYS) are read through GET .../capability-profile and the engines' routes.
+    const answer = {
+      ...sanitizeBusiness(business),
+      complianceData: publicComplianceChecklist(business.complianceData),
+      ...readBusinessSettings(business.metaData),
+    };
     if (viewer === undefined) return answer;
     return withholdBusinessFinanceSettings(answer, await this.readsRevenue(businessId, viewer));
   }
@@ -710,6 +717,17 @@ export class IdentityService {
     const settingsWrite = mergeBusinessSettingsWrites(fromBag.write, fromFields.write);
     const writesSettings = Object.keys(settingsWrite).length > 0;
 
+    // ATLAS-E6 (packet E6 spec.server.identityPatch, AC7): the complianceData
+    // this PATCH takes is the owner's checklist only, booleans by key; the pack
+    // and engine keys (PACK_RESERVED_KEYS) belong to their owning services. A
+    // reserved key or a non-boolean value refuses the whole PATCH before
+    // anything is read or written; an accepted bag is merged under the row lock
+    // below, never written over the stored one.
+    const complianceProblems = complianceChecklistProblems(input.complianceData);
+    if (complianceProblems.length > 0) {
+      throw new BadRequestException({ code: BUSINESS_SETTING_INVALID, message: complianceProblems.join('; '), problems: complianceProblems });
+    }
+
     if (input.slug) {
       const existing = await this.prisma.client.business.findFirst({
         where: { slug: input.slug.trim(), NOT: { id: businessId } },
@@ -765,13 +783,19 @@ export class IdentityService {
         }
       }
 
+      // ATLAS-E6 (AC7): merged over the bag read under the row lock above, so the
+      // pack keys, capabilityState and forgeBlueprints are kept.
+      if (rest.complianceData !== undefined) {
+        data.complianceData = { ...asComplianceBag(oldBusiness.complianceData), ...rest.complianceData };
+      }
+
       if (currentCapacity !== undefined) data.currentCapacity = currentCapacity?.trim();
       if (leadTime !== undefined) data.leadTime = leadTime?.trim();
       if (budgetFit !== undefined) data.budgetFit = budgetFit?.trim();
       if (positioningStatement !== undefined) data.positioningStatement = positioningStatement?.trim();
 
       const nonStringFields: (keyof typeof rest)[] = [
-        'defaultTaxRate', 'complianceData', 'storeEnabled', 'businessHours', 'messageIntakeEnabled',
+        'defaultTaxRate', 'storeEnabled', 'businessHours', 'messageIntakeEnabled',
       ];
       for (const key of nonStringFields) {
         if (rest[key] !== undefined) {
@@ -908,7 +932,11 @@ export class IdentityService {
     // token column; GET already redacts them, so the PATCH response and the
     // KEY settings adapter's connector result must too. V1-63: and it answers
     // the v1 settings as GET does.
-    return { ...sanitizeBusiness(result), ...readBusinessSettings(result.metaData) };
+    return {
+      ...sanitizeBusiness(result),
+      complianceData: publicComplianceChecklist(result.complianceData),
+      ...readBusinessSettings(result.metaData),
+    };
   }
 
   /**

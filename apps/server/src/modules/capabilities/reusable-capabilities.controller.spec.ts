@@ -1,12 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
-import { BadRequestException, ForbiddenException, UnprocessableEntityException } from '@nestjs/common';
+import { UnprocessableEntityException } from '@nestjs/common';
 import { ReusableCapabilitiesController } from './reusable-capabilities.controller';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { CrmTimelineService } from '../crm/crm-timeline.service';
 
 describe('LC-D57 Stage 2B: ReusableCapabilitiesController & live CRM Non-PHI enforcement', () => {
-  it('lists and activates D-388 industry archetype packs and locks NON_PHI_PRACTICE mode fail-safe (enforcing D-11 OWNER check)', async () => {
-    const updateMock = vi.fn(async () => ({ id: 'biz_1' }));
+  it('lists D-388 industry archetype packs with the resolved compliance mode', async () => {
+    // ATLAS-E6: activation (owner-only, NON_PHI downgrade refused without confirmation, unknown pack 400)
+    // moved to BusinessCapabilityProfileService; see business-capability-profile.service.spec.ts.
     const prisma = {
       client: {
         business: {
@@ -14,45 +15,15 @@ describe('LC-D57 Stage 2B: ReusableCapabilitiesController & live CRM Non-PHI enf
             archetype: 'audiology_practice_non_phi',
             complianceData: { archetypePackId: 'audiology_practice_non_phi', complianceMode: 'NON_PHI_PRACTICE' },
           })),
-          update: updateMock,
-        },
-        membership: {
-          findUnique: vi.fn(async (args: { where: { userId_businessId: { userId: string } } }) =>
-            args.where.userId_businessId.userId === 'owner_1' ? { role: 'OWNER' } : { role: 'STAFF' },
-          ),
         },
       },
     };
-    const nonPhi = new NonPhiBoundaryService();
-    const ctrl = new ReusableCapabilitiesController(prisma as never, nonPhi);
-    const ownerReq = { user: { id: 'owner_1', role: 'USER' } };
-    const staffReq = { user: { id: 'staff_1', role: 'USER' } };
+    const ctrl = new ReusableCapabilitiesController(prisma as never, new NonPhiBoundaryService());
 
     const listed = await ctrl.listArchetypes('biz_1');
     expect(listed.activeComplianceMode).toBe('NON_PHI_PRACTICE');
+    expect(listed.activeArchetypePackId).toBe('audiology_practice_non_phi');
     expect(listed.packs.length).toBeGreaterThanOrEqual(11);
-
-    // Negative control (D-11): non-owner staff member must be refused 403 before mutating Business
-    await expect(
-      ctrl.activateArchetype('biz_1', { packId: 'clinic_operations_non_phi' }, staffReq),
-    ).rejects.toThrow(ForbiddenException);
-    expect(updateMock).not.toHaveBeenCalled();
-
-    // Attempting to downgrade a NON_PHI_PRACTICE pack to STANDARD must still stay NON_PHI_PRACTICE
-    const activated = await ctrl.activateArchetype(
-      'biz_1',
-      {
-        packId: 'clinic_operations_non_phi',
-        complianceMode: 'STANDARD',
-      },
-      ownerReq,
-    );
-    expect(activated.complianceMode).toBe('NON_PHI_PRACTICE');
-    expect(updateMock).toHaveBeenCalledTimes(1);
-
-    await expect(
-      ctrl.activateArchetype('biz_1', { packId: 'nonexistent_pack' }, ownerReq),
-    ).rejects.toThrow(BadRequestException);
   });
 
   it('executes FEFO lots, UOM convert, cadence, credential-gated dispatch, commissions, split-payer & association standing via REST controller', async () => {

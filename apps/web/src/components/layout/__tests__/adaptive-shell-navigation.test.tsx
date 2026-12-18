@@ -55,7 +55,8 @@ describe("D01: Global Shell & Sidebar Self-Adaptation (DesktopSidebar + MobileDr
     expect(salonShell.activeHubIds).toContain("settings");
     expect(isHrefDormantForAdaptivePlan("/app/bookings", salonPlan)).toBe(false);
     expect(isHrefDormantForAdaptivePlan("/app/procurement", salonPlan)).toBe(true);
-    expect(isHrefDormantForAdaptivePlan("/app/inventory", salonPlan)).toBe(true);
+    // ATLAS-E6 (M4, T8): the salon pack enables CAP-LOT-EXPIRY-UOM, so inventory is part of its derived needs.
+    expect(isHrefDormantForAdaptivePlan("/app/inventory", salonPlan)).toBe(false);
     expect(isHrefDormantForAdaptivePlan("/app/assets", salonPlan)).toBe(true);
     // Core doors are NEVER marked dormant
     expect(isHrefDormantForAdaptivePlan("/app/command-center", salonPlan)).toBe(false);
@@ -63,8 +64,12 @@ describe("D01: Global Shell & Sidebar Self-Adaptation (DesktopSidebar + MobileDr
     expect(isHrefDormantForAdaptivePlan("/app/approvals", salonPlan)).toBe(false);
 
     const hvacPlan = resolveAdaptiveWorkspace({ packId: "hvac_field_service" });
-    expect(isHrefDormantForAdaptivePlan("/app/assets", hvacPlan)).toBe(false);
-    expect(isHrefDormantForAdaptivePlan("/app/procurement", hvacPlan)).toBe(false);
+    // ATLAS-E6 (lintPack: no pack default need routes to a v1-hidden page): HVAC's default needs are its
+    // v1 engine pages (bookings for recalls, inventory for lots); /app/assets and /app/procurement are v1-hidden.
+    expect(isHrefDormantForAdaptivePlan("/app/bookings", hvacPlan)).toBe(false);
+    expect(isHrefDormantForAdaptivePlan("/app/inventory", hvacPlan)).toBe(false);
+    expect(isHrefDormantForAdaptivePlan("/app/assets", hvacPlan)).toBe(true);
+    expect(isHrefDormantForAdaptivePlan("/app/procurement", hvacPlan)).toBe(true);
     expect(isHrefDormantForAdaptivePlan("/app/events", hvacPlan)).toBe(true);
     expect(isHrefDormantForAdaptivePlan("/app/payroll", hvacPlan)).toBe(true);
   });

@@ -28,6 +28,8 @@ describe('U04: Atomic FEFO Stock Allocation (Defect D-02) & Native E05 Inventory
 
     const lockCalls: string[] = [];
     const txStub = {
+      // ATLAS-E6 PRE-E6-1: the business row lock (lockBusinessComplianceData) beside the FEFO advisory lock.
+      $queryRaw: vi.fn().mockResolvedValue([]),
       $executeRaw: vi.fn().mockImplementation(async (_tpl: TemplateStringsArray, val: unknown) => {
         lockCalls.push(String(val));
         return 1;

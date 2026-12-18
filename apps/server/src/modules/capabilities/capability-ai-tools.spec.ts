@@ -29,21 +29,26 @@ function makeMockPrisma() {
       updatedAt: null,
     },
   };
-  return {
-    client: {
-      business: {
-        findUnique: async () => ({ archetype: 'audiology_practice_non_phi', complianceData }),
-        update: async (args: { data: { complianceData?: Record<string, unknown> } }) => {
-          complianceData = args.data.complianceData ?? complianceData;
-          return { archetype: 'audiology_practice_non_phi', complianceData };
-        },
-      },
-      membership: {
-        findUnique: async (args: { where: { userId_businessId: { userId: string; businessId: string } } }) =>
-          args.where.userId_businessId.userId === 'owner-1' ? { role: 'OWNER' } : { role: 'STAFF' },
+  const client = {
+    // ATLAS-E6 PRE-E6-1: complianceData writers (FEFO consume included) lock the business row in a transaction.
+    $queryRaw: async () => [],
+    $executeRaw: async () => 1,
+    business: {
+      findUnique: async () => ({ archetype: 'audiology_practice_non_phi', complianceData, name: 'Tools Test Co' }),
+      update: async (args: { data: { complianceData?: Record<string, unknown> } }) => {
+        complianceData = args.data.complianceData ?? complianceData;
+        return { archetype: 'audiology_practice_non_phi', complianceData };
       },
     },
+    membership: {
+      findUnique: async (args: { where: { userId_businessId: { userId: string; businessId: string } } }) =>
+        args.where.userId_businessId.userId === 'owner-1' ? { role: 'OWNER' } : { role: 'STAFF' },
+    },
   };
+  const withTx = Object.assign(client, {
+    $transaction: async <T>(fn: (tx: typeof client) => Promise<T>): Promise<T> => fn(client),
+  });
+  return { client: withTx };
 }
 
 describe('CapabilityAiToolsService (LC-D57 KEY AI Tool Bridge)', () => {

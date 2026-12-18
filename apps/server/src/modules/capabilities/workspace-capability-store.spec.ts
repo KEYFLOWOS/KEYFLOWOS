@@ -13,19 +13,26 @@ function makeStatefulPrisma(initialArchetype: string, initialMode: 'STANDARD' | 
       complianceMode: initialMode,
     },
   };
-  return {
-    client: {
-      business: {
-        findUnique: async () => ({ ...row }),
-        update: async (args: { data: { archetype?: string; complianceData?: Record<string, unknown> } }) => {
-          row = {
-            archetype: args.data.archetype ?? row.archetype,
-            complianceData: args.data.complianceData ?? row.complianceData,
-          };
-          return { ...row };
-        },
+  const client = {
+    // ATLAS-E6 PRE-E6-1: complianceData writers lock the business row inside a transaction.
+    $queryRaw: async () => [],
+    $executeRaw: async () => 1,
+    business: {
+      findUnique: async () => ({ ...row, name: 'Store Test Co' }),
+      update: async (args: { data: { archetype?: string; complianceData?: Record<string, unknown> } }) => {
+        row = {
+          archetype: args.data.archetype ?? row.archetype,
+          complianceData: args.data.complianceData ?? row.complianceData,
+        };
+        return { ...row };
       },
     },
+  };
+  const withTx = Object.assign(client, {
+    $transaction: async <T>(fn: (tx: typeof client) => Promise<T>): Promise<T> => fn(client),
+  });
+  return {
+    client: withTx,
     getRaw: () => row,
   };
 }
@@ -82,6 +89,40 @@ describe('LC-D57 Stage 2D — Persistent Workspace Capability Store & Non-PHI In
         'reusable_capabilities.save_site_assets',
       ),
     ).rejects.toBeInstanceOf(UnprocessableEntityException);
+  });
+
+  it('PR 700 review: patchState takes the business row lock before it resolves the mode and checks the PHI payload', async () => {
+    const prisma = makeStatefulPrisma('audiology_practice_non_phi', 'NON_PHI_PRACTICE');
+    const order: string[] = [];
+    const lock = prisma.client.$queryRaw;
+    const read = prisma.client.business.findUnique;
+    prisma.client.$queryRaw = async () => {
+      order.push('lock');
+      return lock();
+    };
+    prisma.client.business.findUnique = async () => {
+      order.push('read');
+      return read();
+    };
+    const nonPhi = new NonPhiBoundaryService();
+    const assertPayloadAllowed = nonPhi.assertPayloadAllowed.bind(nonPhi);
+    nonPhi.assertPayloadAllowed = (...args) => {
+      order.push('check');
+      return assertPayloadAllowed(...args);
+    };
+    const store = new WorkspaceCapabilityStoreService(prisma as never, nonPhi);
+
+    await expect(
+      store.patchState(
+        'biz-aud-2',
+        { siteAssets: [{ assetId: 'a-bad', label: 'Patient audiogram 65 dB HL ICD-10 H90.3', serialNumber: 'SN-101' }] },
+        'reusable_capabilities.save_site_assets',
+      ),
+    ).rejects.toBeInstanceOf(UnprocessableEntityException);
+    expect(order[0]).toBe('lock');
+    expect(order.indexOf('check')).toBeGreaterThan(order.indexOf('lock'));
+    expect(order.filter((o) => o === 'read').length).toBeGreaterThanOrEqual(2);
+    expect(prisma.getRaw().complianceData.capabilityState).toBeUndefined();
   });
 
   it('synthesizes persisted multi-site asset warranty, calibration, and PM dates into prioritized live dashboard cadence actions', async () => {

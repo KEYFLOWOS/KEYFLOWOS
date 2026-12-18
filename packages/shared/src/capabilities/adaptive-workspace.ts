@@ -167,111 +167,29 @@ export const OPERATIONAL_NEED_CATALOG: readonly OperationalNeedSpec[] = Object.f
   },
 ]);
 
-export const PACK_DEFAULT_NEEDS: Readonly<Record<string, readonly OperationalNeedId[]>> = Object.freeze({
-  audiology_practice_non_phi: [
-    'client_inbox_outreach',
-    'appointments_recalls',
-    'quotes_invoices',
-    'split_payer_billing',
-    'supplier_orders',
-    'fefo_lot_inventory',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  medical_distribution: [
-    'client_inbox_outreach',
-    'quotes_invoices',
-    'supplier_orders',
-    'fefo_lot_inventory',
-    'field_dispatch_credentials',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  clinic_operations_non_phi: [
-    'client_inbox_outreach',
-    'appointments_recalls',
-    'quotes_invoices',
-    'split_payer_billing',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  hvac_field_service: [
-    'client_inbox_outreach',
-    'appointments_recalls',
-    'quotes_invoices',
-    'supplier_orders',
-    'field_dispatch_credentials',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  salon_studio: [
-    'digital_storefront',
-    'client_inbox_outreach',
-    'appointments_recalls',
-    'quotes_invoices',
-    'staff_commissions',
-    'daily_brief_sweep',
-  ],
-  professional_association: [
-    'client_inbox_outreach',
-    'association_dues',
-    'quotes_invoices',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  hardware_retail: [
-    'digital_storefront',
-    'quotes_invoices',
-    'supplier_orders',
-    'fefo_lot_inventory',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  grocery_retail: [
-    'digital_storefront',
-    'quotes_invoices',
-    'supplier_orders',
-    'fefo_lot_inventory',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  school_academy: [
-    'client_inbox_outreach',
-    'appointments_recalls',
-    'association_dues',
-    'quotes_invoices',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  accounting_practice: [
-    'client_inbox_outreach',
-    'quotes_invoices',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-  insurance_brokerage: [
-    'client_inbox_outreach',
-    'quotes_invoices',
-    'split_payer_billing',
-    'staff_commissions',
-    'double_entry_accounting',
-    'daily_brief_sweep',
-  ],
-});
+/**
+ * ATLAS-E6 (M4): the default needs of each pack, derived from the pack data
+ * (IndustryArchetypePack.defaultNeeds) instead of a second hand-kept list that
+ * disagreed with enabledCapabilities. Kept as an export for one release for its
+ * importers.
+ */
+export const PACK_DEFAULT_NEEDS: Readonly<Record<string, readonly OperationalNeedId[]>> = Object.freeze(
+  Object.fromEntries(Object.values(INDUSTRY_ARCHETYPE_PACKS).map((p) => [p.packId, p.defaultNeeds])),
+);
 
-const ARCHETYPE_DETECTION_RULES: ReadonlyArray<{ packId: string; cues: readonly string[] }> = [
-  { packId: 'audiology_practice_non_phi', cues: ['hearing', 'audiology', 'audiologist', 'ite', 'hearing aid', 'ear'] },
-  { packId: 'medical_distribution', cues: ['medical supply', 'medical equipment', 'biomedical', 'hospital supply', 'medical distributor'] },
-  { packId: 'clinic_operations_non_phi', cues: ['clinic', 'doctor', 'physician', 'dental', 'practice', 'patient', 'front desk'] },
-  { packId: 'hvac_field_service', cues: ['hvac', 'air condition', 'chiller', 'compressor', 'coil', 'mechanical', 'refrigeration'] },
-  { packId: 'salon_studio', cues: ['salon', 'hair', 'stylist', 'beauty', 'barber', 'spa', 'nails'] },
-  { packId: 'professional_association', cues: ['association', 'oncology', 'hematology', 'society', 'membership dues', 'medical society'] },
-  { packId: 'grocery_retail', cues: ['grocery', 'supermarket', 'perishable', 'produce', 'food store'] },
-  { packId: 'hardware_retail', cues: ['hardware', 'lumber', 'building supply', 'plumbing supply', 'tools store'] },
-  { packId: 'school_academy', cues: ['school', 'academy', 'tuition', 'students', 'training institute'] },
-  { packId: 'insurance_brokerage', cues: ['insurance', 'brokerage', 'policyholder', 'underwriting'] },
-  { packId: 'accounting_practice', cues: ['accounting firm', 'bookkeeping', 'cpa', 'tax advisory', 'audit practice'] },
-];
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * True when `cue` occurs in `lowerText` as whole words (ATLAS-E6 AC13): the cue
+ * 'ear' no longer fires inside 'year' or 'learn', nor 'ite' inside 'write'.
+ */
+export function containsCueWord(lowerText: string, cue: string): boolean {
+  const c = cue.trim().toLowerCase();
+  if (!c) return false;
+  return new RegExp(`(?<![a-z0-9])${escapeRegExp(c)}(?![a-z0-9])`).test(lowerText);
+}
 
 export interface ParsedUserNeeds {
   readonly recommendedPackId: string | null;
@@ -295,11 +213,11 @@ export function parseNeedsFromPlainEnglish(description: string): ParsedUserNeeds
   let bestScore = 0;
   const matchedSignals: string[] = [];
 
-  for (const rule of ARCHETYPE_DETECTION_RULES) {
-    const hits = rule.cues.filter((cue) => lower.includes(cue));
+  for (const pack of Object.values(INDUSTRY_ARCHETYPE_PACKS)) {
+    const hits = pack.detectionCues.filter((cue) => containsCueWord(lower, cue));
     if (hits.length > bestScore) {
       bestScore = hits.length;
-      recommendedPackId = rule.packId;
+      recommendedPackId = pack.packId;
     }
     for (const h of hits) {
       if (!matchedSignals.includes(h)) matchedSignals.push(h);

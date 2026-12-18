@@ -26,11 +26,11 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 ## Summary
 
-- Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
-- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **587** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Total `@Get` routes scanned in `apps/server/src`: **994** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
+- Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **918** (plus **6** member `@Sse` routes)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **330** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **588** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **607** (588 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
@@ -38,7 +38,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
-| exempt-membership | 1 |
+| exempt-membership | 2 |
 | exempt-own | 13 |
 | exempt-owner | 1 |
 | exempt-public | 3 |
@@ -412,6 +412,12 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `CalendarController.getSyncSettings` | GET | `/calendar/businesses/:businessId/sync/settings` | open | follow-up: `bookings:read` (membership-only read; no enforced module scope) |
 | `CalendarController.listSyncCalendars` | GET | `/calendar/businesses/:businessId/sync/calendars` | exempt-check | check:assertCalendarNamesReader (requires calendar/bookings read authority) |
 | `CalendarController.syncStatus` | GET | `/calendar/businesses/:businessId/sync/status` | open | follow-up: `bookings:read` (membership-only read; no enforced module scope) |
+
+### `modules/capabilities/business-capability-profile.controller.ts` (1)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `BusinessCapabilityProfileController.getProfile` | GET | `/businesses/:businessId/capability-profile` | exempt-membership | ATLAS-E6 (packet E6 spec.rolesAndAccess.profileRead): every member reads which engines and parts their business has on, to draw their menu; the answer holds pack id, versions, mode, on/off flags, lot options, terminology and need ids only, never engine data, adjustments or user ids |
 
 ### `modules/capabilities/capabilities.controller.ts` (3)
 

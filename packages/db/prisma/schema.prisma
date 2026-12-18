@@ -231,7 +231,7 @@ model Business {
 
   // Compliance & Health
   complianceStatus String?   @map("compliance_status") // GREEN, YELLOW, RED
-  complianceData   Json?     @map("compliance_data") // { itemId: boolean, ... }
+  complianceData   Json?     @map("compliance_data") // checklist { itemId: boolean }; reserved keys (PACK_RESERVED_KEYS, written only by their services): archetypePackId, complianceMode, enabledCapabilities, activatedAt, activatedBy, packVersion, capabilityParts, capabilityOptions, adjustments, modeChangedAt, modeChangedBy, capabilityState, forgeBlueprints
   lastHealthCheck  DateTime? @map("last_health_check")
 
   // CRM Relationship-Health thresholds (override defaults per business)
