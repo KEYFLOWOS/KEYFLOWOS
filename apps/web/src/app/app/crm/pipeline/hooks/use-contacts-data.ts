@@ -54,14 +54,14 @@ export const SEGMENT_THRESHOLDS = {
 
 function getPinnedIds(): string[] {
   if (typeof window === "undefined") return [];
-  try { return JSON.parse(localStorage.getItem(PINNED_KEY) || "[]"); } catch { return []; }
+  try { return JSON.parse(localStorage.getItem(PINNED_KEY) || "[]"); } catch (__nfErr) { console.warn(`[use-contacts-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return []; }
 }
 function setPinnedIds(ids: string[]) {
   localStorage.setItem(PINNED_KEY, JSON.stringify(ids));
 }
 function getRecentIds(): string[] {
   if (typeof window === "undefined") return [];
-  try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch { return []; }
+  try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch (__nfErr) { console.warn(`[use-contacts-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return []; }
 }
 function addRecentId(id: string) {
   const ids = getRecentIds().filter((i) => i !== id);
@@ -349,7 +349,7 @@ export function useContactsData() {
           lastTotalCountRef.current = data.totalCount;
           void loadContacts();
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-contacts-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       }
     };
 

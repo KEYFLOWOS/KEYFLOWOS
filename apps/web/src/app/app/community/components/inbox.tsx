@@ -55,7 +55,7 @@ export function Inbox({ businessId, openConversationWith, onClearOpenWith }: Inb
     try {
       const res = await fetchConversations(businessId);
       if (res.data) setConversations(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inbox] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -74,7 +74,7 @@ export function Inbox({ businessId, openConversationWith, onClearOpenWith }: Inb
         setMessages(res.data.messages);
         setOtherBusiness(res.data.otherBusiness);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inbox] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoadingMessages(false);
   }, [businessId]);
 
@@ -103,7 +103,7 @@ export function Inbox({ businessId, openConversationWith, onClearOpenWith }: Inb
         setNewMessage("");
         void loadConversations();
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inbox] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSending(false);
   }, [businessId, otherBusiness, newMessage, sending, loadConversations]);
 

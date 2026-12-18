@@ -70,7 +70,7 @@ export function DoItForMePanel({ businessId }: DoItForMePanelProps) {
       } else {
         toast.error("KEY couldn't process that request");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[do-it-for-me-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to process command");
     } finally {
       setLoading(false);
@@ -96,7 +96,7 @@ export function DoItForMePanel({ businessId }: DoItForMePanelProps) {
             }
           : null
       );
-    } catch {
+    } catch (__nfErr) { console.warn(`[do-it-for-me-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to execute action");
     } finally {
       setApproving((p) => ({ ...p, [action.id]: false }));
@@ -116,7 +116,7 @@ export function DoItForMePanel({ businessId }: DoItForMePanelProps) {
       });
       toast.success("All actions executed");
       setResult((prev) => (prev ? { ...prev, actions: [] } : null));
-    } catch {
+    } catch (__nfErr) { console.warn(`[do-it-for-me-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to execute all actions");
     } finally {
       setLoading(false);

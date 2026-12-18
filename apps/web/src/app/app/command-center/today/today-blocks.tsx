@@ -45,7 +45,7 @@ const contactHref = (id: string) => `/app/crm/contacts/${encodeURIComponent(id)}
 function dayIn(at: Date, timeZone: string): string {
   try {
     return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
-  } catch {
+  } catch (__nfErr) { console.warn(`[today-blocks] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return at.toISOString().slice(0, 10);
   }
 }
@@ -53,7 +53,7 @@ function dayIn(at: Date, timeZone: string): string {
 function timeIn(iso: string, timeZone: string): string {
   try {
     return new Intl.DateTimeFormat("en-TT", { timeZone, hour: "numeric", minute: "2-digit" }).format(new Date(iso));
-  } catch {
+  } catch (__nfErr) { console.warn(`[today-blocks] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return iso.slice(11, 16);
   }
 }

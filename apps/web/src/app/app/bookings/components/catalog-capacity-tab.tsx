@@ -163,7 +163,7 @@ function AvailabilityHours({ businessId, onSaved }: { businessId?: string | null
       toast.success("Business hours saved");
       setDirty(false);
       onSaved?.();
-    } catch {
+    } catch (__nfErr) { console.warn(`[catalog-capacity-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save business hours");
     } finally {
       setSaving(false);
@@ -436,7 +436,7 @@ function ServiceTimingEditor({ serviceId, businessId, initialBuffer, initialLead
       }, businessId);
       toast.success("Timing settings updated");
       setEditing(false);
-    } catch {
+    } catch (__nfErr) { console.warn(`[catalog-capacity-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update timing");
     } finally {
       setSaving(false);
@@ -650,7 +650,7 @@ function ServiceDepositEditor({
         depositType: next.type,
         depositValue: next.value,
       });
-    } catch {
+    } catch (__nfErr) { console.warn(`[catalog-capacity-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       const text = "Could not save the deposit. Please try again.";
       setRefusal(text);
       toast.error(text);

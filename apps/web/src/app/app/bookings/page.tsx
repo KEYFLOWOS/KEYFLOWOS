@@ -518,7 +518,7 @@ export default function BookingsPage() {
             } else {
               setBanner({ text: "Booking created! (Calendar sync failed)", type: "info" });
             }
-          } catch {
+          } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
             setBanner({ text: "Booking created! (Calendar sync failed)", type: "info" });
           }
         } else {
@@ -666,7 +666,7 @@ export default function BookingsPage() {
       setStaffForm({ name: "", email: "" });
       await loadData();
       setBanner({ text: "Staff member added.", type: "success" });
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setBanner({ text: "Failed to add staff member.", type: "error" });
     }
   }
@@ -678,7 +678,7 @@ export default function BookingsPage() {
       await deleteStaff(staffId, businessId);
       await loadData();
       setBanner({ text: "Staff member removed.", type: "info" });
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setBanner({ text: "Failed to remove staff member.", type: "error" });
     }
   }

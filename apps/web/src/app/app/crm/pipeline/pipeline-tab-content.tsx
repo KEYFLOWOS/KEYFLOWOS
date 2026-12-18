@@ -63,7 +63,7 @@ function getStoredViewMode(): ViewMode {
     const stored = localStorage.getItem(PIPELINE_VIEW_KEY);
     if (stored === "focus" || stored === "list" || stored === "kanban" || stored === "table" || stored === "data-quality") return stored;
     return "focus";
-  } catch {
+  } catch (__nfErr) { console.warn(`[pipeline-tab-content] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "focus";
   }
 }
@@ -161,14 +161,14 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
   const handleViewModeChange = useCallback((mode: ViewMode) => {
     setViewMode(mode);
     setTableDeniedFor(null);
-    try { localStorage.setItem(PIPELINE_VIEW_KEY, mode); } catch {}
+    try { localStorage.setItem(PIPELINE_VIEW_KEY, mode); } catch (__nfErr) { console.warn(`[pipeline-tab-content] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     if (typeof window !== "undefined") {
       try {
         const url = new URL(window.location.href);
         if (mode === "list") url.searchParams.delete("view");
         else url.searchParams.set("view", mode);
         window.history.replaceState({}, "", url.toString());
-      } catch {}
+      } catch (__nfErr) { console.warn(`[pipeline-tab-content] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
   }, []);
   const handleToggleImport = useCallback(() => setShowImport((prev) => !prev), []);

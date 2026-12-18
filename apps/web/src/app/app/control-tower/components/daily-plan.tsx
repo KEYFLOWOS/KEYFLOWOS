@@ -139,7 +139,7 @@ export function DailyPlan({ businessId }: { businessId: string }) {
       } else {
         setError(true);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[daily-plan] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError(true);
     } finally {
       setLoading(false);
@@ -161,7 +161,7 @@ export function DailyPlan({ businessId }: { businessId: string }) {
         } else {
           setError(true);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[daily-plan] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) setError(true);
       } finally {
         if (!cancelled) setLoading(false);
@@ -196,7 +196,7 @@ export function DailyPlan({ businessId }: { businessId: string }) {
         } else {
           toast.error("Action failed");
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[daily-plan] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Failed to execute");
       } finally {
         setExecutingBlock(null);
