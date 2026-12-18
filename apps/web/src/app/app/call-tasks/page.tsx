@@ -323,6 +323,7 @@ function CallTasksPage() {
           />
         ) : (
           <SectionCard title="Call History" icon={BarChart3} compact noPadding>
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-muted/50">
                 <tr>
@@ -403,6 +404,7 @@ function CallTasksPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </SectionCard>
         )}
       </div>

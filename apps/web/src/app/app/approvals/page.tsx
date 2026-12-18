@@ -310,7 +310,7 @@ export default function ApprovalsPage() {
             <h3 className="text-lg font-medium">No approval requests</h3>
           </div>
         ) : (
-          <div className="border rounded-xl overflow-hidden">
+          <div className="border rounded-xl overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-muted/50">
                 <tr>

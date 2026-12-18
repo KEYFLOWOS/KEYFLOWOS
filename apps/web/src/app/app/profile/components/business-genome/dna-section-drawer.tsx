@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, Save } from "lucide-react";
+import { toast } from "sonner";
 import { apiGet } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { updateDnaSection, type DnaSectionKey, type DnaSectionScore } from "@/lib/api/business-genome";
@@ -249,7 +250,7 @@ export function DnaSectionDrawer({ section, onClose, onUpdate }: DnaSectionDrawe
     setSaving(false);
 
     if (error) {
-      alert(`Failed to save: ${error}`);
+      toast.error(`Failed to save: ${error}`);
       return;
     }
 
