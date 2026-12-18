@@ -121,7 +121,7 @@ export default function AssetsPage() {
       await deleteAsset(businessId, id);
       toast.success("Asset deleted");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete");
     }
   };
@@ -138,7 +138,7 @@ export default function AssetsPage() {
       toast.success("Asset updated");
       setEditingAsset(null);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Update failed");
     }
   };
@@ -150,7 +150,7 @@ export default function AssetsPage() {
       toast.success("Tag added");
       setNewTag("");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to add tag");
     }
   };
@@ -178,7 +178,7 @@ export default function AssetsPage() {
       toast.success("Asset created");
       setShowUpload(false);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create asset");
     } finally {
       setUploading(false);

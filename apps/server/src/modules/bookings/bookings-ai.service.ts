@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from '../ai/ai-usage.service';
@@ -166,7 +168,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       const parsed = JSON.parse(result.content);
       const resultData = await this.executeNlSearch(businessId, parsed);
       return { ...parsed, results: resultData };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[bookings-ai.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return { type: 'bookings', filters: {}, interpretation: result.content, confidence: 0, results: [] };
     }
   }
@@ -263,7 +265,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
         hour: Number.isFinite(hourToken) ? ((hourToken % 24) + 24) % 24 : date.getUTCHours(),
         day: weekdayMap[weekdayToken] ?? date.getUTCDay(),
       };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[bookings-ai.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return { hour: date.getUTCHours(), day: date.getUTCDay() };
     }
   }

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Optional, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
@@ -251,7 +253,7 @@ export class SiteService {
             this.logger.warn(
               `Legacy modules read failed for public storefront business=${business.id} (${errName}${errCode}); failing closed to storeCheckout=false${suffix}`,
             );
-          } catch {
+          } catch (__nfErr) { __kfNfLogger.warn(`[site.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
             // Observability formatting/logging must never turn a caught failure back into a 500.
           }
           return [] as string[];
@@ -1082,7 +1084,7 @@ export class SiteService {
       try {
         const cleaned = result.content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
         recommendations = JSON.parse(cleaned) as AiRecommendation[];
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[site.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         this.logger.warn('Failed to parse AI conversion advice response');
         recommendations = [{
           title: 'Review your storefront',

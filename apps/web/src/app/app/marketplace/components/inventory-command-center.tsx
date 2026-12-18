@@ -315,7 +315,7 @@ export function InventoryCommandCenter({
           const res = await apiGet<InventorySheetStatusDto>(`/drive/businesses/${businessId}/inventory-sheet/status`);
           if (!cancelled && res.data) setSheetStatus(res.data);
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       if (!cancelled) setLoadedTabKey(tabLoadKey);
     })();
     return () => {
@@ -359,7 +359,7 @@ export function InventoryCommandCenter({
       if (res.data) setInventory(res.data);
       const movRes = await apiGet<InventoryMovementDto[]>(`${basePath}/inventory/movements`);
       if (movRes.data) setMovements(movRes.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setAdjustSaving(false);
   };
 
@@ -380,7 +380,7 @@ export function InventoryCommandCenter({
       if (res.data) setInventory(res.data);
       const movRes = await apiGet<InventoryMovementDto[]>(`${basePath}/inventory/movements`);
       if (movRes.data) setMovements(movRes.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setTransferSaving(false);
   };
 
@@ -390,7 +390,7 @@ export function InventoryCommandCenter({
       if (!res.ok) return;
       const blob = await res.blob();
       saveAs(blob, `inventory-export-${new Date().toISOString().slice(0, 10)}.xlsx`);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 
   const handleDownloadTemplate = async () => {
@@ -399,7 +399,7 @@ export function InventoryCommandCenter({
       if (!res.ok) return;
       const blob = await res.blob();
       saveAs(blob, "inventory-template.xlsx");
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 
   const handleXlsxImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -417,7 +417,7 @@ export function InventoryCommandCenter({
         autoMap[expected] = match || "";
       }
       setXlsxWizard({ file, headers, previewRows, columnMap: autoMap });
-    } catch {
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setImportResult({ imported: 0, skipped: 0, errors: ["Failed to parse Excel file"] });
     }
   };
@@ -482,7 +482,7 @@ export function InventoryCommandCenter({
       if (pushed.error) toast.error(pushed.error);
       const res = await apiGet<InventorySheetStatusDto>(`/drive/businesses/${businessId}/inventory-sheet/status`);
       if (res.data) setSheetStatus(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSheetLoading(false);
     setSheetAction(null);
   };
@@ -493,7 +493,7 @@ export function InventoryCommandCenter({
     try {
       const res = await apiGet<InventorySheetPullPreviewDto>(`/drive/businesses/${businessId}/inventory-sheet/pull`);
       if (res.data) setPullPreview(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSheetLoading(false);
     setSheetAction(null);
   };
@@ -510,7 +510,7 @@ export function InventoryCommandCenter({
       setPullPreview(null);
       setSheetDiff(null);
       setConflictResolutions({});
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSheetLoading(false);
     setSheetAction(null);
   };
@@ -526,7 +526,7 @@ export function InventoryCommandCenter({
         (res.data.conflicts || []).forEach((_, i) => { defaultResolutions[i] = "sheet"; });
         setConflictResolutions(defaultResolutions);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSheetLoading(false);
     setSheetAction(null);
   };
@@ -552,7 +552,7 @@ export function InventoryCommandCenter({
       if (res.error) toast.error(res.error);
       const sheetData = res.data as { fileId?: string; name?: string } | undefined;
       if (sheetData) setSheetStatus({ ...sheetStatus, linkedSheetId: sheetData.fileId ?? null, linkedSheetName: sheetData.name ?? null });
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSheetLoading(false);
   };
 
@@ -567,7 +567,7 @@ export function InventoryCommandCenter({
       } else {
         setSheetStatus({ ...sheetStatus, linkedSheetId: null, linkedSheetName: null, lastSyncAt: null });
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSheetLoading(false);
   };
 
@@ -585,7 +585,7 @@ export function InventoryCommandCenter({
       const res = await apiGet<PurchaseOrderDto[] | { data: PurchaseOrderDto[] }>(`${basePath}/purchase-orders`);
       if (res.data) setPurchaseOrders(Array.isArray(res.data) ? res.data : (res.data.data ?? []));
       onRefresh();
-    } catch {}
+    } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 
   return (
@@ -744,7 +744,7 @@ export function InventoryCommandCenter({
                   const res = await apiGet<{ url: string }>(`/drive/businesses/${businessId}/auth-url`);
                   if (res.data?.url) window.location.href = res.data.url;
                   else toast.error(res.error || "Could not start Google Drive sign-in");
-                } catch {}
+                } catch (__nfErr) { console.warn(`[inventory-command-center] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
               }}
               onLinkSheet={async (sheetId: string, sheetName: string) => {
                 // SWEEP-P0-SCOPES second review repair (CRV-2): a refused link (storefront write) says

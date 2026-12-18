@@ -212,7 +212,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
         }
       }
       setShowCampaignModal(false);
-    } catch {
+    } catch (__nfErr) { console.warn(`[campaigns-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save campaign");
     } finally {
       setSaving(false);
@@ -227,7 +227,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
       setCampaigns(prev => prev.filter(c => c.id !== id));
       moduleEvents.emit("marketing:campaign_deleted", "marketing", { campaignId: id });
       toast.success("Campaign deleted");
-    } catch {
+    } catch (__nfErr) { console.warn(`[campaigns-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete campaign");
     } finally {
       setDeletingId(null);
@@ -253,7 +253,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
           toast.info(warning);
         }
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[campaigns-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to send campaign");
     } finally {
       setSending(false);
@@ -278,7 +278,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
         onCampaignCreated?.(res.data);
         toast.success("Campaign duplicated");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[campaigns-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to duplicate campaign");
     }
   }, [businessId, setCampaigns, onCampaignCreated]);
@@ -293,7 +293,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
         moduleEvents.emit("marketing:campaign_scheduled", "marketing", { campaignId: id, scheduledAt: scheduleDate });
         toast.success("Campaign scheduled");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[campaigns-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to schedule campaign");
     } finally {
       setScheduling(false);
@@ -311,7 +311,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
         setCampaigns(prev => prev.map(c => c.id === id ? res.data! : c));
         toast.success("Schedule cancelled");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[campaigns-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to cancel schedule");
     }
   }, [businessId, setCampaigns]);
@@ -349,7 +349,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
       try {
         await deleteCampaign(businessId, id);
         deleted++;
-      } catch {}
+      } catch (__nfErr) { console.warn(`[campaigns-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     setCampaigns(prev => prev.filter(c => !selectedIds.has(c.id)));
     ids.forEach(id => moduleEvents.emit("marketing:campaign_deleted", "marketing", { campaignId: id }));
@@ -371,7 +371,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
           setCampaigns(prev => prev.map(c => c.id === id ? { ...c, status: "SENT", sentAt: new Date().toISOString(), totalRecipients: sentCount, sentCount } : c));
           sent++;
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[campaigns-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     setSelectedIds(new Set());
     setBulkLoading(false);

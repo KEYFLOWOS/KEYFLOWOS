@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   BadRequestException,
   ConflictException,
@@ -298,7 +300,7 @@ export class KeyActionBoundaryService {
     let legacyModules: LegacyModulesService | null;
     try {
       legacyModules = this.moduleRef.get(LegacyModulesService, { strict: false }) ?? null;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-action-boundary.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       legacyModules = null;
     }
     return keyToolSightFor(this.prisma, businessId, carried ?? null, {
@@ -980,7 +982,7 @@ export class KeyActionBoundaryService {
         const safeResult = (() => {
           try {
             return JSON.parse(JSON.stringify(domainResult ?? null)) as Prisma.InputJsonValue;
-          } catch {
+          } catch (__nfErr) { __kfNfLogger.warn(`[key-action-boundary.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
             return { id: entityId, capability: fresh.capability.name } as Prisma.InputJsonValue;
           }
         })();

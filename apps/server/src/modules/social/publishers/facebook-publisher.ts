@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BasePublisher, PublishResult, RecentPost } from './base-publisher';
 
 export class FacebookPublisher extends BasePublisher {
@@ -115,7 +117,7 @@ export class FacebookPublisher extends BasePublisher {
         `https://graph.facebook.com/v19.0/me?access_token=${connection.token}`,
       );
       return response.ok;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[facebook-publisher] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }
@@ -136,7 +138,7 @@ export class FacebookPublisher extends BasePublisher {
         publishedAt: p.created_time,
         externalUrl: p.permalink_url || `https://www.facebook.com/${p.id}`,
       }));
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[facebook-publisher] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
   }

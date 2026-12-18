@@ -58,7 +58,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
         setReviews(res.data.reviews);
         setStats(res.data.stats);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setLoadedQueryKey(queryKey);
       setManualLoading(false);
@@ -78,7 +78,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
           setReviews(res.data.reviews);
           setStats(res.data.stats);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       } finally {
         if (!cancelled) setLoadedQueryKey(queryKey);
       }
@@ -93,7 +93,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
     try {
       await apiPatch(`/site/businesses/${businessId}/reviews/${reviewId}`, { status });
       await loadReviews();
-    } catch {
+    } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setSaving((prev) => ({ ...prev, [reviewId]: false }));
     }
@@ -107,7 +107,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
       await apiPatch(`/site/businesses/${businessId}/reviews/${reviewId}`, { sellerResponse: text });
       setReplyText((prev) => ({ ...prev, [reviewId]: "" }));
       await loadReviews();
-    } catch {
+    } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setSaving((prev) => ({ ...prev, [reviewId]: false }));
     }
@@ -116,7 +116,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
   const formatDate = (d: string) => {
     try {
       return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    } catch {
+    } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return d;
     }
   };

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'crypto';
 
 const PKCE_SEAL_PREFIX = 'pkce:v1:';
@@ -57,7 +59,7 @@ export function unsealPkceVerifier(sealed: string, stateSecret: string): string 
     decipher.setAuthTag(tag);
     const plaintext = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
     return plaintext.length > 0 ? plaintext : null;
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[oauth-pkce] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return null;
   }
 }

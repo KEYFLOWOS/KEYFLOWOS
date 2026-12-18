@@ -105,7 +105,7 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
       const res = await apiGet<DelegationLoop[]>(`/autopilot/businesses/${businessId}/loops`);
       if (res.data) setLoops(res.data);
       if (res.error) setError(res.error);
-    } catch {
+    } catch (__nfErr) { console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to load delegation loops");
     } finally {
       setLoading(false);
@@ -122,7 +122,7 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
           if (res.data) setLoops(res.data);
           setError(res.error ?? null);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) setError("Failed to load delegation loops");
       } finally {
         if (!cancelled) setLoading(false);
@@ -141,7 +141,7 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
       if (res.data) {
         setLoops((prev) => prev.map((l) => (l.id === loopId ? { ...l, ...res.data! } : l)));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to toggle loop");
     } finally {
       setTogglingLoops((prev) => {
@@ -161,7 +161,7 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
         body: {},
       });
       await fetchLoops();
-    } catch {
+    } catch (__nfErr) { console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to run loop");
     } finally {
       setRunningLoops((prev) => {
@@ -184,7 +184,7 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
       if (res.data) {
         setRunHistory((prev) => ({ ...prev, [loopId]: res.data! }));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to load run history");
     }
   };
