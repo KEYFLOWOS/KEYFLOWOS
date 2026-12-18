@@ -131,6 +131,35 @@ export async function lockStockRowPairsInOrder(
 }
 
 /**
+ * ATLAS-E5 (CAP-LOT-EXPIRY-UOM, packet PRE-LOCK): lot rows join the rule above.
+ * A transaction that writes inventory_lots rows takes its stock row locks first
+ * (lockStockRowsInOrder / lockStockRowPairsInOrder), then, in one statement,
+ * every lot row of those stock rows it can need, in id order, and locks no
+ * stock or lot row afterwards. Lots hang under one stock row each, so two
+ * transactions that follow both steps meet their shared lot rows only after
+ * holding the same stock rows: no cycle through lots either.
+ *
+ * Locks (FOR UPDATE) the business's inventory_lots rows under `inventoryStockIds`
+ * (every lot of those stock rows, whatever its status), in id order, on the
+ * caller's transaction. Returns the ids locked, in that order. A lot created
+ * after the statement is not locked by it.
+ */
+export async function lockLotRowsInOrder(
+  client: StockLockClient,
+  businessId: string,
+  inventoryStockIds: readonly (string | null | undefined)[],
+): Promise<string[]> {
+  const ids = [...new Set(inventoryStockIds.filter((id): id is string => typeof id === 'string' && id.length > 0))];
+  if (ids.length === 0) return [];
+  const rows = await (client as Pick<BusinessMetaTx, '$queryRaw'>).$queryRaw<Array<{ id: string }>>`
+    SELECT id FROM inventory_lots
+     WHERE business_id = ${businessId} AND inventory_stock_id IN (${Prisma.join(ids)})
+     ORDER BY id
+       FOR UPDATE`;
+  return rows.map((row) => row.id);
+}
+
+/**
  * The options of an interactive transaction that waits for stock row locks
  * (a transfer): longer than Prisma's 5s default, as the routing claim's, so a
  * wait behind a routing or a receipt does not end it.
