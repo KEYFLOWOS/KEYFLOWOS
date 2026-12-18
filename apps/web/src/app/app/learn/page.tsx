@@ -69,7 +69,7 @@ function LearnPageInner() {
       ]);
       if (coursesRes.data) setCourses(coursesRes.data);
       if (enrollmentsRes.data) setEnrollments(enrollmentsRes.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -86,7 +86,7 @@ function LearnPageInner() {
       if (res.data) {
         setEnrollments((prev) => [...prev, res.data!]);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setEnrollingId(null);
   }, [businessId]);
 

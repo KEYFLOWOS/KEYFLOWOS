@@ -181,7 +181,7 @@ function ProductsPageInner() {
   // SEC-CAT-4: a browser that kept product photos (the old IndexedDB store) is told once; the store is not opened.
   useEffect(() => {
     let dismissed = false;
-    try { dismissed = window.localStorage.getItem(PHOTO_NOTICE_DISMISSED) === "1"; } catch { /* private mode */ }
+    try { dismissed = window.localStorage.getItem(PHOTO_NOTICE_DISMISSED) === "1"; } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* private mode */ }
     if (dismissed) return;
     let live = true;
     void hadBrowserOnlyPhotos().then((had) => { if (live && had) setPhotoNotice(true); });
@@ -190,7 +190,7 @@ function ProductsPageInner() {
 
   const dismissPhotoNotice = useCallback(() => {
     setPhotoNotice(false);
-    try { window.localStorage.setItem(PHOTO_NOTICE_DISMISSED, "1"); } catch { /* private mode */ }
+    try { window.localStorage.setItem(PHOTO_NOTICE_DISMISSED, "1"); } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* private mode */ }
   }, []);
 
   // A product is created and priced in the business currency, so New product waits for it; never while the page

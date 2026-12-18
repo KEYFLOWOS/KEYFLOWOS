@@ -58,7 +58,7 @@ export function AutopilotRulesSettings() {
       try {
         const res = await fetchAutopilotRules(biz);
         if (!cancelled && res.data) setRules(res.data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[autopilot-rules-settings] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load autopilot rules");
       } finally {
         if (!cancelled) setLoading(false);
@@ -79,7 +79,7 @@ export function AutopilotRulesSettings() {
         prev.map((r) => (r.id === rule.id ? { ...r, enabled: !r.enabled } : r))
       );
       toast.success(`${rule.label} ${rule.enabled ? "disabled" : "enabled"}`);
-    } catch {
+    } catch (__nfErr) { console.warn(`[autopilot-rules-settings] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update rule");
     } finally {
       setSavingId(null);

@@ -49,7 +49,7 @@ export function createSilenceMonitor(
 
   try {
     ctx = new AudioContext();
-  } catch {
+  } catch (__nfErr) { console.warn(`[voice-utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // AudioContext unavailable — caller still gets a max-duration stop.
     const t0 = Date.now();
     const timer = setTimeout(() => opts.onSilence?.(), maxMs - (Date.now() - t0));
@@ -70,7 +70,7 @@ export function createSilenceMonitor(
     cancelAnimationFrame(raf);
     try {
       source.disconnect();
-    } catch {
+    } catch (__nfErr) { console.warn(`[voice-utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // already disconnected
     }
     void ctx?.close().catch(() => undefined);
