@@ -78,7 +78,7 @@ export default function manifest(): MetadataRoute.Manifest {
         name: 'Add Contact',
         short_name: 'Contact',
         description: 'Save a customer in 3 fields',
-        url: '/app/crm/contacts?new=1',
+        url: '/app/crm/contacts?action=new',
         icons: [{ src: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
       },
       {

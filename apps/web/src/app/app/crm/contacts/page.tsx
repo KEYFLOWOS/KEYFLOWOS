@@ -32,7 +32,7 @@ import {
 import { BroadcastDrawer } from "@/components/contacts";
 import { NextActionQueue } from "@/components/contacts/next-action-queue";
 import { AutopilotActions } from "@/components/contacts/autopilot-actions";
-import { KanbanSkeleton } from "@/components/ui/skeleton";
+import { ListPageSkeleton } from "@/components/ui/skeleton";
 import { WorkspaceError } from "@/components/ui/workspace-error";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { PageHeader } from "@/components/ui/page-header";
@@ -121,7 +121,7 @@ export default function ContactsPage() {
         : "Something went wrong with Google import";
       toast.error(`Google import failed: ${msg}`);
       router.replace("/app/crm/contacts");
-    } else if (action === "new") {
+    } else if (action === "new" || params.get("new") === "1") {
       googleHandled.current = true;
       if (typeof window !== "undefined") {
         quickAddTimer.current = setTimeout(() => {
@@ -198,7 +198,7 @@ export default function ContactsPage() {
     return items.slice(0, 3);
   }, [state.segmentCounts, workspaceLoading, workspaceError]);
 
-  if (workspaceLoading) return <KanbanSkeleton />;
+  if (workspaceLoading) return <ListPageSkeleton />;
   if (workspaceError) return <WorkspaceError />;
 
   return (
