@@ -190,14 +190,14 @@ describe('Wave 1A Server Security Hardening (XSS, CSV Injection, SSRF, Sandbox, 
       const jsRes = await sandbox.executeCode({
         code: 'return 1 + 1;',
         language: 'javascript',
-        context: { businessId: 'biz_1' },
+        context: { businessId: 'biz_1', userId: 'user-1' },
       });
       expect(jsRes).toMatchObject({ success: false, errorType: 'security' });
 
       const pyRes = await sandbox.executeCode({
         code: 'print(1 + 1)',
         language: 'python',
-        context: { businessId: 'biz_1' },
+        context: { businessId: 'biz_1', userId: 'user-1' },
       });
       expect(pyRes).toMatchObject({ success: false, errorType: 'security' });
     });
