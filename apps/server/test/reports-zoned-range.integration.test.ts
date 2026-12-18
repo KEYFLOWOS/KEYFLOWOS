@@ -181,9 +181,8 @@ beforeAll(async () => {
       { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true, current: 0, limit: -1 }) } },
       ChartOfAccountsSeederService,
       LedgerBalanceService,
+      ReceivablesService,
       LedgerReportingService,
-      // Off the figures these cases read (the cash flow's upcoming-receivables read tolerates a failed read).
-      { provide: ReceivablesService, useValue: {} },
       { provide: ReportsService, useValue: {} },
     ],
   }).compile();
