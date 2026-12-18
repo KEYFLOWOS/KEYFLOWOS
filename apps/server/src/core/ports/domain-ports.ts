@@ -44,7 +44,7 @@ export interface AnalyticsEnginePort {
   getOverview(businessId: string, days?: number): Promise<unknown>;
   getAvailableMetrics(businessId: string): Promise<Array<{ key: string; label: string; type: string }> | string[]>;
   getTrends(businessId: string, metric: string, days?: number): Promise<unknown>;
-  getSnapshots?(businessId: string, days?: number): Promise<unknown>;
+  getSnapshots?(businessId: string, type: string, days?: number): Promise<unknown>;
 }
 
 export const BUSINESS_COMMAND_CENTER_PORT = Symbol.for('KEYFLOWOS.PORT.BUSINESS_COMMAND_CENTER');
