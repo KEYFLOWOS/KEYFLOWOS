@@ -67,6 +67,11 @@ loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 const P = 'v66r_';
 const HEADER = 'x-v66r-user';
 
+import type { INestApplication } from '@nestjs/common';
+import type { NextFunction, Request, Response } from 'express';
+import type { db as DbClient } from '@keyflow/db';
+import type { ChartOfAccountsSeederService as CoaSeeder } from '../src/modules/finance/chart-of-accounts-seeder.service';
+
 const ID = {
   ownerP: `${P}ownerP`,
   bizP: `${P}bizP`, // America/Port_of_Spain (UTC-4)
@@ -74,9 +79,9 @@ const ID = {
   bizK: `${P}bizK`, // Asia/Kolkata (UTC+5:30)
 };
 
-let db: any;
-let app: any;
-let coa: any;
+let db: typeof DbClient;
+let app: INestApplication;
+let coa: CoaSeeder;
 
 async function cleanup() {
   for (const sql of [
@@ -94,8 +99,8 @@ async function cleanup() {
 }
 
 /** Identity attachment only. No guard is overridden. */
-function attachIdentity(nestApp: any) {
-  nestApp.use(async (req: any, _res: any, next: any) => {
+function attachIdentity(nestApp: INestApplication) {
+  nestApp.use(async (req: Request & { user?: { id: string; email: string | null; role: string } }, _res: Response, next: NextFunction) => {
     const header = req.headers[HEADER];
     const id = typeof header === 'string' ? header : undefined;
     if (id && id.startsWith(P)) {
@@ -155,6 +160,8 @@ beforeAll(async () => {
   const { AuthGuard } = await import('../src/core/auth/auth.guard');
   const { BusinessGuard } = await import('../src/core/auth/business.guard');
   const { ModuleScopeGuard } = await import('../src/core/auth/module-scope.guard');
+  const { PlanLimitGuard } = await import('../src/modules/subscriptions/plan-limit.guard');
+  const { SubscriptionsService } = await import('../src/modules/subscriptions/subscriptions.service');
   const { TenantInterceptor } = await import('../src/core/tenant/tenant.interceptor');
   const { ChartOfAccountsSeederService } = await import('../src/modules/finance/chart-of-accounts-seeder.service');
   const { LedgerBalanceService } = await import('../src/modules/finance/ledger-balance.service');
@@ -170,6 +177,8 @@ beforeAll(async () => {
       AuthGuard,
       BusinessGuard,
       ModuleScopeGuard,
+      PlanLimitGuard,
+      { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true, current: 0, limit: -1 }) } },
       ChartOfAccountsSeederService,
       LedgerBalanceService,
       LedgerReportingService,
@@ -255,7 +264,12 @@ describe('V1-FU-E2E-H1-F1-REGRESSION: a date-only report range is the business-z
   });
 
   it('RZR-07 RED-BEFORE: a day that is not on the calendar is refused 400; words that are no date keep their 400', async () => {
-    for (const query of [{ from: '2026-12-01', to: '2026-02-31' }, { from: '2026-02-31', to: '2026-12-04' }, { startDate: '2026-02-30' }]) {
+    const invalidQueries: Array<Record<string, string>> = [
+      { from: '2026-12-01', to: '2026-02-31' },
+      { from: '2026-02-31', to: '2026-12-04' },
+      { startDate: '2026-02-30' },
+    ];
+    for (const query of invalidQueries) {
       const res = await get('pnl', ID.bizP, query, ID.ownerP);
       expect(res.status, `${JSON.stringify(query)}: ${JSON.stringify(res.body)}`).toBe(400);
     }

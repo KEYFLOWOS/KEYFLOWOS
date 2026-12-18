@@ -24,8 +24,8 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 const DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
-/** The last instant a PostgreSQL timestamp can hold (end of year 9999). */
-const MAX_POSTGRES_INSTANT_MS = Date.UTC(9999, 11, 31, 23, 59, 59, 999);
+/** The last instant a PostgreSQL timestamp can hold (`9999-12-31T23:59:59.999Z`). */
+const MAX_POSTGRES_INSTANT_MS = 253_402_300_799_999;
 
 /**
  * Date-only query params (`YYYY-MM-DD`) used as inclusive upper bounds (`asOf`)
