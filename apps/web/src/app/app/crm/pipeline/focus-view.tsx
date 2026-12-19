@@ -241,7 +241,7 @@ export function FocusView({
                       e.stopPropagation();
                       void onCompleteNextAction(action.id);
                     }}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 rounded-lg hover:bg-white/[0.06] text-muted-foreground/60 hover:text-emerald-400 shrink-0"
+                    className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity p-1.5 rounded-lg hover:bg-white/[0.06] text-muted-foreground/60 hover:text-emerald-400 shrink-0"
                     title="Complete"
                   >
                     <CheckCircle2 className="w-4 h-4" />

@@ -79,7 +79,7 @@ function SortableTaskCard({ task }: { task: KanbanTask }) {
       className="group bg-card border border-border rounded-lg p-3 mb-2 cursor-grab active:cursor-grabbing hover:shadow-sm transition-shadow"
     >
       <div className="flex items-start gap-2">
-        <div {...attributes} {...listeners} className="mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div {...attributes} {...listeners} className="mt-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
           <GripVertical className="w-3.5 h-3.5 text-muted-foreground" />
         </div>
         <div className="flex-1 min-w-0">

@@ -350,7 +350,7 @@ export function KeyBusinessHealth({
                   </div>
                   <button
                     onClick={() => onAskKey?.(metric.key)}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-white/[0.05] text-[hsl(30_10%_50%)]"
+                    className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity p-1 rounded hover:bg-white/[0.05] text-[hsl(30_10%_50%)]"
                     title={`Ask KEY about ${metric.label}`}
                   >
                     <Bot className="w-3 h-3" />

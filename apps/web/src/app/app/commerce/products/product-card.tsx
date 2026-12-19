@@ -108,7 +108,7 @@ export const ProductCard = React.memo(function ProductCard({
             tabIndex={0}
             onClick={(e) => { e.stopPropagation(); onAiPricing(product); }}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); onAiPricing(product); } }}
-            className="absolute bottom-1 right-1 p-1 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/25 backdrop-blur-md hover:bg-purple-500/30 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer"
+            className="absolute bottom-1 right-1 p-1 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/25 backdrop-blur-md hover:bg-purple-500/30 transition-colors opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
             title="AI Pricing Advisor"
             aria-label="AI Pricing Advisor"
           >

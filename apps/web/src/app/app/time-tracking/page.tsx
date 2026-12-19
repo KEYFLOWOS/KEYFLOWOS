@@ -517,7 +517,7 @@ export default function TimeTrackingPage() {
                   ) : (
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium truncate">{entry.description || "Untitled"}</span>
-                      <button onClick={() => setEditingId(entry.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button onClick={() => setEditingId(entry.id)} className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
                         <Edit3 className="w-3 h-3 text-muted-foreground" />
                       </button>
                     </div>

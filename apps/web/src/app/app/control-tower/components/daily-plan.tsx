@@ -315,7 +315,7 @@ export function DailyPlan({ businessId }: { businessId: string }) {
                     <button
                       onClick={() => handleExecuteBlock(block, i)}
                       disabled={isExecuting}
-                      className="flex items-center gap-1 px-2 py-1 rounded-lg text-[9px] font-semibold transition-all hover:opacity-80 opacity-0 group-hover:opacity-100 min-h-[24px] flex-shrink-0 mt-0.5"
+                      className="flex items-center gap-1 px-2 py-1 rounded-lg text-[9px] font-semibold transition-all hover:opacity-80 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 min-h-[24px] flex-shrink-0 mt-0.5"
                       style={{ background: `${color}15`, color }}
                       title={block.toolName ? "Execute with AI" : "Go to"}
                     >
