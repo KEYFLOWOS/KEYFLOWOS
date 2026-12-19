@@ -3,7 +3,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import type { GatewayMessage } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
-import type { DnaSectionKey, GenomeIntegrityResult } from '../blueprint/blueprint.types';
+import type { DnaSectionKey, GenomeIntegrityResult } from '../../core/blueprint/blueprint.types';
 import { GenomeFactService } from '../business-genome/key-genome/genome-fact.service';
 import { GenomeEvidenceService } from '../business-genome/key-genome/genome-evidence.service';
 import { DNA_TO_KEY_GENOME_SECTION } from '../business-genome/key-genome/key-genome.service';

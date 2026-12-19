@@ -6,7 +6,7 @@ import { modulesFromIdentifiers } from './memory-classification';
 import { AiUsageService } from './ai-usage.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
-import { EXCLUDE_WHATSAPP_INBOUND_CONTACT_EVENTS } from '../crm/whatsapp-inbound-exclusion';
+import { EXCLUDE_WHATSAPP_INBOUND_CONTACT_EVENTS } from '../../core/communications/whatsapp-inbound-exclusion';
 
 export interface DetectedPattern {
   id: string;
