@@ -1,0 +1,83 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261219T130610Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-19T13:06:10Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261219-r215.md",
+      "sha256": "95158c55950c41f964c6f28a991f980719ed8538e70deeb1c97a7024ae62cbe6",
+      "driveId": "1ITho8u5-YR6AJQF-ILhHy3GsT-p1OdrH"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261219-r242.md",
+      "sha256": "b8a881fdbcd96f05dd21f6e2dcfcaa78ae9d45158e4a34c0b259c522df34b01b",
+      "driveId": "14u3clT11Kpa0jGoAesiP5Figv3KyBOA8"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261219-r269.json",
+      "sha256": "83c934d84b2caa8cf6a51dc135445e6644dc4de44686db3cc5e7e2500ace2e30",
+      "driveId": "1-k9a4ow5iukdoLuOba5Ve1uhTKGH4EY3"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "b8a881fdbcd96f05dd21f6e2dcfcaa78ae9d45158e4a34c0b259c522df34b01b"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "a28461862da32c8062edd2a39895a3390a8ea535928909ea12f9ed3085794194"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "9ae5a253187b0708ff888cb5081083fe1afe2148255f27d2b5f262fc67bddcdc"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "93f043c8ee04da93c5ad5b0e40a40b3892388dc6ae9d084d752b96c033a1a80f"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "17baab27c89ce5203002ac60b09e790a3029b7aac781e97f3e30de19c5bd7339"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "b491ea477a76c764141790962c9cab5e9fa2154c0f8e53ebf3ce43841bf94241"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "9a9d43d9b603a81cee523a3aa65b0b3e8afb91bcf5c83caea9d000f559739484"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "5e75aae65a4f6b93fe7cbe4041a2d9131c6cb420732f0009543d18d2a77cd42c"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "63d4228e446e3be047f7520b586b1e9917ae6f9b009560fc13a873d3a58c347e"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "653ed60c79f7b3e5eaa918cf89c9da39c24f10d5594636db3b386f3f55a9d197"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "76fa840f7a3b43ede8b3fe4ee9ea49389dc584bfcb5e22cf1ab2aa98f5d7987b"
+    },
+    {
+      "file": "constitution/verification/AG-LC-DELTA-20261219-r2.json",
+      "sha256": "c7c56b0a469c5504c28ff155f0af09d4d668cc98ad56362844056b5ee7e9f9f2"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "32363f276e32113b77fc1a045876641cb45ee7cc48d17183dae340d4512a8897"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@cdbb2c07a (LC-D33/LC-D65): CL=227(+0) / CG=400(+0), 0 new OWNER_DIRECTIVE, 0 open AG reviews; legacy B011-B019 (AG-ADMIT-20261208-A001-r1), CL-RSCH-20261208-P003-r1 (AG-REVIEW-20261208-CL-RSCH-P003-r1 PASS), and D7 (superseded LC-D11/LC-D33) verified closed; D8 v3 BLOCKED on evals/run_evals.py b958508c (sha256 6a23ff78195a...; v2 dev 96.49%/114 PASS, v2 holdout 92.73%/55 BLOCKED; AG-EVAL-LEGALGATES-v3-dev84-20261211-blind.jsonl sha256 6abe31bc85e0...; selfCalibrated=false). origin/main moved f09aa0a8c->27f0525e0 (+3 merges: #788 e449a8cf4 KEY_SAFE_MODE thread-isolation settled 57/7/0p/2f[66], #757 03873bbd1 FU-L-042 PO expenses:read|write+D-46 at 37/6/6ip/1q/2c/1f[53] +2 .md diffs DELTA-00116..00117, #743 27f0525e0 DM-03 business-genome 2392->16L & fulfillment-routing 2100->979L at 24/6/2ip/3q/1f[36]). Earlier settled: #742 49/6/2c/0p/1f[58], #745 76/12/0p/2f[90]. 71 open PRs (6d/65nd; 3 CLEAN/2 BLOCKED/66 UNKNOWN recomputing post-#743; 20 MERGEABLE/47 UNKNOWN/4 CONFLICTING #703,#704,#744,#786; #754->CLEAN; 0 head updates). ATLAS-STATE 32363f276e32 unchanged (v1 705/2211, v2 817/2666, d21[1 frz 49-9098.00], l653/2211, 467 ledgers, sample 58/653). C05-r52/C06-r98 synced, 117/117 deltas closed, lc_sync/absorption/atlas_state/check_orchestration (0 fail,16 warn) PASS; published r215/r242/r269 + receipts.",
+  "needsAck": true
+}
