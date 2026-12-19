@@ -674,6 +674,7 @@ describe('FU-MERGE-CONTACTS-UNIQUE: existing-identity conflicts refuse cleanly (
 
     const selfRes = await mergeReq(ID.bizB, C.cPrimary, C.cPrimary);
     expect(selfRes.status).toBe(400);
+    expect(selfRes.body?.message).toBe('Cannot merge a contact into itself');
 
     const crossRes = await mergeReq(ID.bizB, C.cPrimary, C.ePrimary);
     expect(crossRes.status).toBe(404);

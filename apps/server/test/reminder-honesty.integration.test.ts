@@ -517,6 +517,7 @@ describe('FU-REMINDER-HONESTY (server half)', () => {
         .set(HEADER, ID.ownerA)
         .send({ channel: 'email', recipientEmail: bad });
       expect(r.status).toBe(400);
+      expect(r.body?.message).toBe('recipientEmail must be a valid email address');
     }
     expect(sentEmails).toHaveLength(0);
     expect(loggedEvents).toHaveLength(0);

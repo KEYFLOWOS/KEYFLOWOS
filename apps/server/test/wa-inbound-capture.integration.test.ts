@@ -435,12 +435,15 @@ describe('P46 (WEDGE-WA-INBOUND-CAPTURE, server half): POST /crm/businesses/:bus
 
     const badPhone = await capture(ID.ownerA, ID.bizTT, { phone: 'not-a-number', message: 'Hello' });
     expect(badPhone.status).toBe(400);
+    expect(String(badPhone.body?.message ?? '')).toMatch(/Phone number could not be normalised/i);
 
     const blankMsg = await capture(ID.ownerA, ID.bizTT, { phone: '712-4955', message: '    \n\t  ' });
     expect(blankMsg.status).toBe(400);
+    expect(String(blankMsg.body?.message ?? '')).toMatch(/Message text is required|message/i);
 
     const tooLong = await capture(ID.ownerA, ID.bizTT, { phone: '712-4955', message: 'a'.repeat(10001) });
     expect(tooLong.status).toBe(400);
+    expect(String(tooLong.body?.message ?? '')).toMatch(/10,000|10000|message/i);
 
     const afterNotes = await db.contactNote.count({ where: { businessId: ID.bizTT } });
     expect(afterNotes).toBe(beforeNotes);

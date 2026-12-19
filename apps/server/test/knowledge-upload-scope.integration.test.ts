@@ -422,6 +422,7 @@ describe('P110 (TOF-KNOWLEDGE-UPLOAD, #134) real-DB proof', () => {
       .set(HEADER, ID.staffWriteA)
       .send({ title: 'Too large ASCII', content: 'a'.repeat(64 * 1024 + 1) });
     expect(overAscii.status).toBe(400);
+    expect(overAscii.body?.code).toBe('KNOWLEDGE_INGESTION_INPUT_INVALID');
 
     // > 64 KiB multi-byte UTF-8 text (32,769 2-byte chars = 65,538 bytes > 65,536 bytes, even though .length < 65,536!)
     const overUtf8 = await request(app.getHttpServer())
@@ -429,6 +430,7 @@ describe('P110 (TOF-KNOWLEDGE-UPLOAD, #134) real-DB proof', () => {
       .set(HEADER, ID.staffWriteA)
       .send({ title: 'Too large UTF-8', content: 'é'.repeat(32 * 1024 + 1) });
     expect(overUtf8.status).toBe(400);
+    expect(overUtf8.body?.code).toBe('KNOWLEDGE_INGESTION_INPUT_INVALID');
 
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -469,6 +471,9 @@ describe('P110 (TOF-KNOWLEDGE-UPLOAD, #134) real-DB proof', () => {
         .get(`${basePath(ID.bizA)}?${qs}`)
         .set(HEADER, ID.staffReadA);
       expect(bad.status, `GET ?${qs} should be 400`).toBe(400);
+      expect(bad.body?.code, `GET ?${qs} code`).toBe(
+        qs.startsWith('status=') ? 'KNOWLEDGE_SOURCE_STATUS_INVALID' : 'KNOWLEDGE_SOURCE_PAGE_INVALID',
+      );
     }
   });
 
