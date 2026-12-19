@@ -42,7 +42,13 @@ export function SpreadsheetsTab({ sheetStatus, sheetLoading, sheetAction, pullPr
     const match = linkUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
     if (!match) return;
     const sheetId = match[1];
-    const sheetName = linkUrl.includes("docs.google.com") ? "Linked Sheet" : "Sheet";
+    let isGoogleDocsHost = false;
+    try {
+      isGoogleDocsHost = new URL(linkUrl).hostname === "docs.google.com";
+    } catch (_err) {
+      isGoogleDocsHost = false;
+    }
+    const sheetName = isGoogleDocsHost ? "Linked Sheet" : "Sheet";
     onLinkSheet(sheetId, sheetName);
     setShowLinkInput(false);
     setLinkUrl("");
