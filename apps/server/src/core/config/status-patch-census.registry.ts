@@ -68,9 +68,12 @@ export const STATUS_PATCH_CENSUS: readonly StatusPatchCensusEntry[] = [
     file: 'apps/server/src/modules/change-orders/change-order.controller.ts',
     dtoName: 'UpdateChangeOrderDto',
     fields: ['status'],
-    mode: 'OPEN',
+    mode: 'DECISION_REFUSED',
     reason:
-      'Generic PATCH accepts arbitrary status string and client-supplied approvedBy without decision command guard; tracked by RR-CHANGE-ORDER-APPROVE-COMMAND.',
+      'RR-CHANGE-ORDER-APPROVE-COMMAND: generic PATCH refuses APPROVED/REJECTED and any client-supplied approvedBy/approvedAt with 400 and limits status to DRAFT, PENDING_APPROVAL, or INVOICED (from APPROVED with a tenant-owned invoiceId); approvals and rejections route through audited POST /:id/approve and /:id/reject commands.',
+    specFile: 'apps/server/test/change-order-decisions.integration.test.ts',
+    specCaseTitle:
+      'RED-BEFORE: a STAFF member with projects write PATCHing status APPROVED or REJECTED or client-supplied approvedBy/approvedAt on a DRAFT change order is refused 400 and leaves the row and audit trail unchanged',
   },
   {
     file: 'apps/server/src/modules/command/dto/update-command-item.dto.ts',

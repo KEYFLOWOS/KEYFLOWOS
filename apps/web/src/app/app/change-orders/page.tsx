@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Plus, Trash2, FileText, CheckCircle, Clock, AlertCircle } from "lucide-react";
-import { listChangeOrders, createChangeOrder, updateChangeOrder, deleteChangeOrder } from "@/lib/change-orders";
+import { listChangeOrders, createChangeOrder, approveChangeOrder, deleteChangeOrder } from "@/lib/change-orders";
 import { useControlTowerData } from "../control-tower/components/use-control-tower-data";
 import { useConfirmDialog } from "@/components/ui/use-confirm-dialog";
 
@@ -58,7 +58,7 @@ export default function ChangeOrdersPage() {
 
   async function handleApprove(id: string) {
     if (!businessId) return;
-    await updateChangeOrder(businessId, id, { status: "APPROVED", approvedAt: new Date().toISOString() });
+    await approveChangeOrder(businessId, id);
     loadData();
   }
 
