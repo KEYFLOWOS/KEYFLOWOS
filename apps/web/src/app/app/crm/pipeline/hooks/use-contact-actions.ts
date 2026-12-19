@@ -323,10 +323,18 @@ export function useContactActions({
    * delete, an Undo or leaving the page acts on that delete alone (FU-CONTACT-DELETE-LEAVE).
    */
   const pendingDeletesRef = useRef(new Map<string, { timer: ReturnType<typeof setTimeout>; toastId: string | number; send: () => void }>());
+  /**
+   * Reactive mirror of contact ids with a pending (or in-flight) single delete so the focus view and
+   * next-action queue hide them throughout the Undo window and restore them on Undo (FU-FOCUS-QUEUE-PENDING-DELETE).
+   */
+  const [pendingDeleteIds, setPendingDeleteIds] = useState<ReadonlySet<string>>(() => new Set());
+  const mountedRef = useRef(true);
 
   useEffect(() => {
+    mountedRef.current = true;
     const pending = pendingDeletesRef.current;
     return () => {
+      mountedRef.current = false;
       // Leaving the page: the owner was told "Contact deleted", so what is pending is sent now, and its Undo goes.
       for (const entry of [...pending.values()]) {
         clearTimeout(entry.timer);
@@ -334,6 +342,25 @@ export function useContactActions({
         entry.send();
       }
     };
+  }, []);
+
+  const addPendingDeleteId = useCallback((id: string) => {
+    setPendingDeleteIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  }, []);
+
+  const removePendingDeleteId = useCallback((id: string) => {
+    if (!mountedRef.current) return;
+    setPendingDeleteIds((prev) => {
+      if (!prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
   }, []);
 
   const handleDeleteContact = useCallback(async (contact?: { id: string }) => {
@@ -346,11 +373,13 @@ export function useContactActions({
     if (!backup) return;
 
     const wasSelected = currentSelectedId === id;
+    addPendingDeleteId(id);
     setContacts((prev) => prev.filter((c) => c.id !== id));
     if (wasSelected) { setSelectedContactId(null); setContactDetail(null); }
     setShowMobileDetail(false);
 
     const restore = () => {
+      removePendingDeleteId(id);
       setContacts((prev) => [backup, ...prev]);
       if (wasSelected) { setSelectedContactId(id); }
     };
@@ -366,7 +395,8 @@ export function useContactActions({
       void (async () => {
         try {
           await deleteContact(id, businessId);
-          void loadFlowData();
+          await loadFlowData();
+          removePendingDeleteId(id);
         } catch (err) { console.warn(`[use-contact-actions] operation failed:`, err instanceof Error ? err.message : String(err));
           // Not deleted: the row is back, so a later Undo has nothing to do (and nothing is in Trash).
           state = "failed";
@@ -398,7 +428,7 @@ export function useContactActions({
     });
 
     pending.set(id, { timer: setTimeout(send, 5500), toastId, send });
-  }, [businessId, loadFlowData, setContacts, setSelectedContactId, setContactDetail, setShowMobileDetail]);
+  }, [businessId, loadFlowData, setContacts, setSelectedContactId, setContactDetail, setShowMobileDetail, addPendingDeleteId, removePendingDeleteId]);
 
   const handleImportFile = useCallback(async (type: "csv" | "xlsx" | "vcf" | "image", file: File) => {
     if (!businessId) return;
@@ -620,5 +650,6 @@ export function useContactActions({
     handleQuickAction, handleViewExpiringQuotes, handleViewOverdueInvoices,
     handleBulkStatusChange, handleBulkTag, handleBulkDelete, handleBulkAddToList,
     bulkLoading,
+    pendingDeleteIds,
   };
 }
