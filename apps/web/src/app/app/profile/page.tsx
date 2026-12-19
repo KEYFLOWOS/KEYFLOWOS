@@ -134,7 +134,7 @@ export default function ProfileSettingsPage() {
   const [completenessFields, setCompletenessFields] = useState<ProfileCompletenessField[]>([]);
   const [intelligenceTiers, setIntelligenceTiers] = useState<IntelligenceTier[]>([]);
   const [overallIntelligenceScore, setOverallIntelligenceScore] = useState(0);
-  const [blueprintCompleteness, setBlueprintCompleteness] = useState(0);
+  const [blueprintCompleteness, setBlueprintCompleteness] = useState<number | null>(null);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>(initialTab);
   const [prevUrlTab, setPrevUrlTab] = useState<ActiveTab>(initialTab);
@@ -264,9 +264,11 @@ export default function ProfileSettingsPage() {
         console.error("Failed to load intelligence tiers:", err);
       });
 
-    apiGet<{ completeness: number }>(`/blueprint/businesses/${businessId}`)
+    apiGet<{ completeness: number | null }>(`/blueprint/businesses/${businessId}`)
       .then(({ data }) => {
-        if (!cancelled && data) setBlueprintCompleteness(data.completeness || 0);
+        if (!cancelled && data) {
+          setBlueprintCompleteness(typeof data.completeness === "number" ? data.completeness : null);
+        }
       })
       .catch((err) => {
         console.error("Failed to load blueprint completeness:", err);
@@ -330,7 +332,7 @@ export default function ProfileSettingsPage() {
         </span>
       );
     }
-    if ((tabId as string) === "business-genome" && blueprintCompleteness > 0 && blueprintCompleteness < 80) {
+    if ((tabId as string) === "business-genome" && blueprintCompleteness !== null && blueprintCompleteness > 0 && blueprintCompleteness < 80) {
       return (
         <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full flex-shrink-0" style={{
           background: blueprintCompleteness >= 40 ? "hsl(var(--kf-warning) / 0.15)" : "hsl(var(--kf-error) / 0.15)",

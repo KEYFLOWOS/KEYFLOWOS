@@ -81,16 +81,23 @@ const WITHHELD_FIELDS = [
   "executiveReadinessScore",
   "genomeStage",
   "sourceGenomeIntegrity",
+  "sourceExecutiveReadiness",
   "sourceGenomeStage",
   "currentGenomeIntegrity",
   "currentExecutiveReadiness",
   "currentGenomeStage",
+  "constitutionGenomeIntegrity",
+  "constitutionExecutiveReadiness",
+  "constitutionGenomeStage",
   "keyGenomeOverall",
   "keyGenomeReadiness",
   "keyGenomeConfidence",
   "channelDiversificationScore",
   "overallRisk",
   "blendedCac",
+  "leadVolumeEstimate",
+  "funnelConversionEstimate",
+  "sharePercent",
 ];
 const FIELD_RE = new RegExp(`\\b(${WITHHELD_FIELDS.join("|")})\\b`);
 
@@ -176,5 +183,12 @@ describe("V1-GENOME-SURFACES-REVENUE: the withheld-genome census", () => {
       });
     }
     expect(offenders).toEqual([]);
+  });
+
+  it("GWC-04 (FU-GENOME-WEB-MINORS): profile page keeps blueprint completeness null as null instead of coercing to 0", () => {
+    const profilePage = files.find((f) => f.file === "app/app/profile/page.tsx");
+    expect(profilePage).toBeDefined();
+    expect(profilePage!.source).not.toMatch(/setBlueprintCompleteness\s*\([^)]*\|\|\s*0/);
+    expect(profilePage!.source).toMatch(/useState<number\s*\|\s*null>\(\s*null\s*\)/);
   });
 });
