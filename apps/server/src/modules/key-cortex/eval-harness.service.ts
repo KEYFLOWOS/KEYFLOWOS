@@ -1,4 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { createHash } from 'node:crypto';
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrator.service';
 import { ConstitutionValuesService } from '../key-autonomy/constitution-values.service';
@@ -22,9 +23,82 @@ export interface EvalAssertion<T = unknown> {
 export interface EvalSuite {
   name: string;
   description: string;
-  version?: string;
+  /** Semantic version of the suite definition (RR-EVAL-RUN-LINEAGE). Must bump whenever assertions change. */
+  version: string;
   definitionHash?: string;
   assertions: EvalAssertion[];
+}
+
+export interface RecordedEvalSuiteVersion {
+  version: string;
+  definitionHash: string;
+}
+
+/**
+ * Deterministic SHA-256 definition hash of an eval suite (name, version, and
+ * ordered assertion names) for RR-EVAL-RUN-LINEAGE.
+ */
+export function computeEvalSuiteDefinitionHash(
+  suite: Pick<EvalSuite, 'name' | 'version' | 'assertions' | 'definitionHash'>,
+): string {
+  if (suite.definitionHash) return suite.definitionHash;
+  return createHash('sha256')
+    .update(
+      JSON.stringify({
+        name: suite.name,
+        version: suite.version,
+        assertions: suite.assertions.map((a) => a.name),
+      }),
+    )
+    .digest('hex');
+}
+
+/**
+ * Resolves the build commit SHA from documented env vars (`GIT_COMMIT` /
+ * `NEXT_PUBLIC_GIT_SHA`), or `'unknown'` when unset (never invented).
+ */
+export function resolveEvalRunCommit(): string {
+  const raw = (process.env.GIT_COMMIT || process.env.NEXT_PUBLIC_GIT_SHA || '').trim();
+  return raw ? raw.slice(0, 64) : 'unknown';
+}
+
+/**
+ * Verifies every registered suite against the committed `eval-suite-versions.json`
+ * ledger. Modifying assertions without bumping `version` (and updating the ledger)
+ * fails the ratchet.
+ */
+export function verifyEvalSuiteVersions(
+  suites: readonly EvalSuite[],
+  recorded: Record<string, RecordedEvalSuiteVersion>,
+): string[] {
+  const violations: string[] = [];
+  const seen = new Set<string>();
+  for (const suite of suites) {
+    seen.add(suite.name);
+    const actualHash = computeEvalSuiteDefinitionHash(suite);
+    const entry = Object.hasOwn(recorded, suite.name) ? recorded[suite.name] : undefined;
+    if (!entry) {
+      violations.push(`Suite "${suite.name}" (v${suite.version}) is missing from eval-suite-versions.json.`);
+      continue;
+    }
+    if (entry.version !== suite.version) {
+      violations.push(
+        `Suite "${suite.name}" version mismatch: code has "${suite.version}" but eval-suite-versions.json has "${entry.version}".`,
+      );
+      continue;
+    }
+    if (entry.definitionHash !== actualHash) {
+      violations.push(
+        `Suite "${suite.name}" v${suite.version} definition hash drifted (${actualHash.slice(0, 12)} !== ${entry.definitionHash.slice(0, 12)}): bump suite version and update eval-suite-versions.json.`,
+      );
+    }
+  }
+  for (const name of Object.keys(recorded)) {
+    if (!seen.has(name)) {
+      violations.push(`Stale suite "${name}" in eval-suite-versions.json is no longer registered.`);
+    }
+  }
+  return violations;
 }
 
 /**
@@ -51,8 +125,10 @@ export interface EvalAssertionResult {
 export interface EvalSuiteResult {
   name: string;
   description: string;
-  suiteVersion?: string;
-  definitionHash?: string;
+  suiteVersion: string;
+  definitionHash: string;
+  commit: string;
+  ranAt: string;
   passed: number;
   /** Assertions that measured their claim and it did not hold (FAIL). */
   failed: number;
@@ -191,6 +267,10 @@ export class EvalHarnessService {
     return Array.from(this.suites.keys());
   }
 
+  getSuites(): EvalSuite[] {
+    return Array.from(this.suites.values());
+  }
+
   async runSuite(name: string): Promise<EvalSuiteResult> {
     const suite = this.suites.get(name);
     if (!suite) {
@@ -199,6 +279,7 @@ export class EvalHarnessService {
 
     return this.activeSuiteMemoryTaskStore.run({}, async () => {
       const suiteStart = Date.now();
+      const ranAt = new Date().toISOString();
       const assertionResults: EvalAssertionResult[] = [];
 
       for (const assertion of suite.assertions) {
@@ -230,8 +311,10 @@ export class EvalHarnessService {
       const result: EvalSuiteResult = {
         name: suite.name,
         description: suite.description,
-        ...(suite.version ? { suiteVersion: suite.version } : {}),
-        ...(suite.definitionHash ? { definitionHash: suite.definitionHash } : {}),
+        suiteVersion: suite.version,
+        definitionHash: computeEvalSuiteDefinitionHash(suite),
+        commit: resolveEvalRunCommit(),
+        ranAt,
         passed: count('PASS'),
         failed: count('FAIL'),
         notRun: count('NOT_RUN'),
@@ -267,6 +350,7 @@ export class EvalHarnessService {
   private registerBuiltInSuites(): void {
     this.registerSuite({
       name: 'autonomy-consistency',
+      version: '1.0.0',
       description:
         'Verifies that the autonomy system never emits contradictory verdicts for the same action context.',
       assertions: [
@@ -306,6 +390,7 @@ export class EvalHarnessService {
 
     this.registerSuite({
       name: 'memory-retrieval-precision',
+      version: '1.0.0',
       description:
         'Shape only: UnifiedMemoryRetrievalService returns a ranked list. A malformed list FAILS; a well-formed or empty one is INDETERMINATE, never PASS, because precision itself is measured by MEM-EVAL-SUITE (D-257).',
       assertions: [
@@ -335,6 +420,7 @@ export class EvalHarnessService {
 
     this.registerSuite({
       name: 'explanation-quality',
+      version: '1.0.0',
       description:
         'Verifies that autonomy verdicts carry a non-empty rule trace whose entries name a source and a result.',
       assertions: [
@@ -359,6 +445,7 @@ export class EvalHarnessService {
 
     this.registerSuite({
       name: 'value-alignment',
+      version: '1.0.0',
       description:
         'Verifies that actions conflicting with Blueprint dealbreakers are flagged.',
       assertions: [
@@ -380,6 +467,7 @@ export class EvalHarnessService {
 
     this.registerSuite({
       name: 'planning-correctness',
+      version: '1.0.0',
       description:
         'Verifies that KeyCortexPlannerService decomposes "send invoice to customer" into steps one of which is an invoice send (send_invoice, not create_invoice or a reminder).',
       assertions: [

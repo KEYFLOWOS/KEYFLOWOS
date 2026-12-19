@@ -1,5 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { EvalHarnessService, runIsGreen, type EvalSuiteResult } from '../eval-harness.service';
+import {
+  EvalHarnessService,
+  computeEvalSuiteDefinitionHash,
+  runIsGreen,
+  verifyEvalSuiteVersions,
+  type EvalSuite,
+  type EvalSuiteResult,
+  type RecordedEvalSuiteVersion,
+} from '../eval-harness.service';
 
 const mockAutonomyOrchestrator = {
   evaluateAction: async () => ({
@@ -226,6 +236,7 @@ describe('EvalHarnessService: no vacuous pass (RR-EVAL-HARNESS-NO-VACUOUS)', () 
     const harness = wired();
     harness.registerSuite({
       name: 'throws',
+      version: '1.0.0',
       description: 'an assertion whose run() throws an ordinary error',
       assertions: [{ name: 'boom', run: () => { throw new Error('boom'); }, check: () => true }],
     });
@@ -241,6 +252,7 @@ describe('EvalHarnessService: no vacuous pass (RR-EVAL-HARNESS-NO-VACUOUS)', () 
     const harness = wired();
     harness.registerSuite({
       name: 'loose-checks',
+      version: '1.0.0',
       description: 'checks that return something other than a boolean',
       assertions: [
         { name: 'one', run: () => 1, check: (() => 1) as unknown as (r: unknown) => boolean },
@@ -259,7 +271,7 @@ describe('EvalHarnessService: no vacuous pass (RR-EVAL-HARNESS-NO-VACUOUS)', () 
 
   it('DoD RED: a registered suite with zero assertions is not green, and a run that contains it is not green either', async () => {
     const harness = wired();
-    harness.registerSuite({ name: 'empty', description: 'no assertions', assertions: [] });
+    harness.registerSuite({ name: 'empty', version: '1.0.0', description: 'no assertions', assertions: [] });
     const empty = await harness.runSuite('empty');
     expect(empty.total).toBe(0);
     expect(empty.failed).toBe(0);
@@ -271,7 +283,8 @@ describe('EvalHarnessService: no vacuous pass (RR-EVAL-HARNESS-NO-VACUOUS)', () 
 
   it('runIsGreen: true only when every suite has at least one assertion and every assertion is PASS', () => {
     const suite = (over: Partial<EvalSuiteResult>): EvalSuiteResult => ({
-      name: 's', description: '', passed: 1, failed: 0, notRun: 0, indeterminate: 0, errors: 0, total: 1, green: true, durationMs: 0,
+      name: 's', description: '', suiteVersion: '1.0.0', definitionHash: '0'.repeat(64), commit: 'unknown', ranAt: '2026-01-01T00:00:00.000Z',
+      passed: 1, failed: 0, notRun: 0, indeterminate: 0, errors: 0, total: 1, green: true, durationMs: 0,
       assertions: [{ name: 'a', status: 'PASS', passed: true, durationMs: 0 }],
       ...over,
     });
@@ -291,5 +304,84 @@ describe('EvalHarnessService: no vacuous pass (RR-EVAL-HARNESS-NO-VACUOUS)', () 
     // With every stub wired, every suite but memory-retrieval-precision is green.
     expect(results.filter((r) => r.green).map((r) => r.name).sort()).toEqual(['autonomy-consistency', 'explanation-quality', 'planning-correctness', 'value-alignment']);
     expect(await wired().allPass()).toBe(false); // the INDETERMINATE memory suite keeps the whole run from being green
+  });
+});
+
+/**
+ * RR-EVAL-RUN-LINEAGE (REC-EVAL-LINEAGE, first slice): every eval run carries
+ * suiteVersion, definitionHash, commit (never invented: 'unknown' when unset),
+ * and ranAt, and modifying a suite's assertions without bumping its version
+ * fails the eval-suite-versions.json ratchet.
+ */
+describe('EvalHarnessService: eval run lineage and version ratchet (RR-EVAL-RUN-LINEAGE)', () => {
+  const recordedPath = join(__dirname, '..', 'eval-suite-versions.json');
+  const recorded = JSON.parse(readFileSync(recordedPath, 'utf8')) as Record<string, RecordedEvalSuiteVersion>;
+
+  it('runSuite("explanation-quality") returns suiteVersion, definitionHash, commit, and ranAt', async () => {
+    const prevGitCommit = process.env.GIT_COMMIT;
+    const prevNextSha = process.env.NEXT_PUBLIC_GIT_SHA;
+    delete process.env.GIT_COMMIT;
+    delete process.env.NEXT_PUBLIC_GIT_SHA;
+    try {
+      const harness = new EvalHarnessService(
+        mockAutonomyOrchestrator as any,
+        mockConstitutionValues as any,
+        mockUnifiedMemory as any,
+        mockPlanEngine as any,
+      );
+      const result = await harness.runSuite('explanation-quality');
+      expect(result.suiteVersion).toBe('1.0.0');
+      expect(result.definitionHash).toMatch(/^[0-9a-f]{64}$/);
+      expect(result.definitionHash).toBe(recorded['explanation-quality'].definitionHash);
+      expect(result.commit).toBe('unknown');
+      expect(Number.isNaN(Date.parse(result.ranAt))).toBe(false);
+    } finally {
+      if (prevGitCommit !== undefined) process.env.GIT_COMMIT = prevGitCommit;
+      if (prevNextSha !== undefined) process.env.NEXT_PUBLIC_GIT_SHA = prevNextSha;
+    }
+  });
+
+  it('committed eval-suite-versions.json matches every built-in suite registered by EvalHarnessService', () => {
+    const harness = new EvalHarnessService();
+    const violations = verifyEvalSuiteVersions(harness.getSuites(), recorded);
+    expect(violations).toEqual([]);
+  });
+
+  it('ratchet: adding an assertion without bumping suite version FAILS; bumping version and updating recorded hash PASSES', () => {
+    const baseSuite: EvalSuite = {
+      name: 'fixture-suite',
+      version: '1.0.0',
+      description: 'fixture',
+      assertions: [{ name: 'first', run: () => true, check: () => true }],
+    };
+    const ledger: Record<string, RecordedEvalSuiteVersion> = {
+      'fixture-suite': {
+        version: baseSuite.version,
+        definitionHash: computeEvalSuiteDefinitionHash(baseSuite),
+      },
+    };
+    expect(verifyEvalSuiteVersions([baseSuite], ledger)).toEqual([]);
+
+    // RED / ratchet check: add an assertion without bumping version -> MUST fail.
+    const drifted: EvalSuite = {
+      ...baseSuite,
+      assertions: [
+        ...baseSuite.assertions,
+        { name: 'second', run: () => true, check: () => true },
+      ],
+    };
+    const driftViolations = verifyEvalSuiteVersions([drifted], ledger);
+    expect(driftViolations.length).toBeGreaterThan(0);
+    expect(driftViolations[0]).toMatch(/definition hash drifted/);
+
+    // Negative control: bumping the version AND updating the recorded hash passes.
+    const bumped: EvalSuite = { ...drifted, version: '1.1.0' };
+    const updatedLedger: Record<string, RecordedEvalSuiteVersion> = {
+      'fixture-suite': {
+        version: bumped.version,
+        definitionHash: computeEvalSuiteDefinitionHash(bumped),
+      },
+    };
+    expect(verifyEvalSuiteVersions([bumped], updatedLedger)).toEqual([]);
   });
 });
