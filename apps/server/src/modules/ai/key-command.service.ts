@@ -1,4 +1,4 @@
-import { ForbiddenException, Inject, Injectable, Logger, Optional, forwardRef } from '@nestjs/common';
+import { ForbiddenException, Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
 import { REMINDABLE_INVOICE_STATUSES } from '../commerce/invoice-workflow.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -228,16 +228,16 @@ export class KeyCommandService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(TimelineService) private readonly timeline: TimelineService,
-    @Inject(forwardRef(() => CommandService)) private readonly commandService: CommandService,
+    @Inject(CommandService) private readonly commandService: CommandService,
     @Optional()
-    @Inject(forwardRef(() => KeyCortexToolRegistryService))
+    @Inject(KeyCortexToolRegistryService)
     private readonly keyCortexToolRegistry?: KeyCortexToolRegistryService,
     // V1-09. Appended, never inserted: specs construct this positionally. Not
     // @Optional: Nest refuses to boot without them, and executeApprovedPlan
     // fails closed if a hand-built instance lacks them.
-    @Inject(forwardRef(() => AiOversightService))
+    @Inject(AiOversightService)
     private readonly oversight?: AiOversightService,
-    @Inject(forwardRef(() => KeyAutonomySafetyService))
+    @Inject(KeyAutonomySafetyService)
     private readonly safety?: KeyAutonomySafetyService,
   ) {}
 

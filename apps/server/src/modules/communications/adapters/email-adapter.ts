@@ -1,4 +1,5 @@
 import { createHmac } from 'crypto';
+import { escapeHtml } from '../../../core/security/html-escape';
 import {
   ChannelAdapter,
   PublishPayload,
@@ -30,7 +31,7 @@ export class EmailAdapter implements ChannelAdapter {
       let htmlBody = payload.htmlBody || payload.textBody || '';
 
       if (previewText) {
-        const previewHtml = `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${previewText}</div>`;
+        const previewHtml = `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${escapeHtml(previewText)}</div>`;
         htmlBody = previewHtml + htmlBody;
       }
 

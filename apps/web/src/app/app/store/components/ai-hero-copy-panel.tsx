@@ -124,7 +124,7 @@ function OptionList({
                   style={{ border: "1px solid hsl(var(--kf-border)/0.3)" }}
                 >
                   <span className="text-xs flex-1 leading-snug" style={{ color: "hsl(var(--kf-foreground)/0.7)" }}>{opt}</span>
-                  <span className="text-[9px] font-medium opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "hsl(var(--kf-accent1))" }}>Use</span>
+                  <span className="text-[9px] font-medium opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity" style={{ color: "hsl(var(--kf-accent1))" }}>Use</span>
                 </button>
               ))}
             </div>

@@ -8,6 +8,7 @@ import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorat
 import { CreateEmailCampaignDto, ScheduleEmailCampaignDto, UpdateEmailCampaignDto } from './dto/email-marketing.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { Public } from '../../core/auth/public.decorator';
+import { escapeHtml } from '../../core/security/html-escape';
 
 @HiddenModuleWrites('marketing', 'content')
 @Controller()
@@ -238,11 +239,11 @@ export class EmailMarketingController {
   <div class="card">
     <div class="icon">${result.success ? '✅' : '⚠️'}</div>
     <h1>${result.success ? 'Unsubscribed' : 'Error'}</h1>
-    <p>${result.message}</p>
+    <p>${escapeHtml(result.message)}</p>
   </div>
 </body>
 </html>`;
-    res.setHeader('Content-Type', 'text/html');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(html);
   }
 }

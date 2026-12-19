@@ -357,7 +357,7 @@ export function CartDrawer({
                     style={{ backgroundColor: primaryColor, boxShadow: `0 8px 32px ${primaryColor}35` }}
                   >
                     <span
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      className="absolute inset-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
                       style={{
                         background: `linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.06) 50%, transparent 100%)`,
                       }}
@@ -466,7 +466,7 @@ export function CartDrawer({
 
           <button
             onClick={() => handleRemove(item.id, item.itemType)}
-            className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-500/10 transition-all duration-200 text-muted-foreground/50 hover:text-red-400 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="p-1.5 rounded-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-red-500/10 transition-all duration-200 text-muted-foreground/50 hover:text-red-400 min-h-[44px] min-w-[44px] flex items-center justify-center"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>

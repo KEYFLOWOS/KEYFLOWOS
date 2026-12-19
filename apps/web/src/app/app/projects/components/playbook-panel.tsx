@@ -201,7 +201,7 @@ export function PlaybookPanel() {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden"
           >
-            <div className="rounded-2xl border border-primary/40 bg-slate-950/80 p-4 space-y-4">
+            <div className="rounded-2xl border border-primary/40 bg-background/80 p-4 space-y-4">
               <h3 className="text-sm font-medium flex items-center gap-2">
                 <Zap className="w-4 h-4" /> Create Playbook
               </h3>
@@ -215,7 +215,7 @@ export function PlaybookPanel() {
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">When this happens...</label>
                   <select
-                    className="w-full rounded-lg border border-border/60 bg-slate-900 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-border/60 bg-card px-3 py-2 text-sm"
                     value={form.triggerEvent}
                     onChange={(e) => setForm((f) => ({ ...f, triggerEvent: e.target.value }))}
                   >
@@ -246,7 +246,7 @@ export function PlaybookPanel() {
                   <div key={i} className="flex items-center gap-2">
                     <span className="text-[10px] font-bold text-muted-foreground/40 w-5 shrink-0 text-center">{i + 1}</span>
                     <select
-                      className="flex-1 rounded-lg border border-border/60 bg-slate-900 px-3 py-2 text-sm"
+                      className="flex-1 rounded-lg border border-border/60 bg-card px-3 py-2 text-sm"
                       value={step.type}
                       onChange={(e) => updateStep(i, e.target.value)}
                     >
@@ -280,7 +280,7 @@ export function PlaybookPanel() {
         )}
       </AnimatePresence>
 
-      <div className="rounded-3xl border border-border/60 bg-slate-950/60 backdrop-blur p-4 space-y-3">
+      <div className="rounded-3xl border border-border/60 bg-background/60 backdrop-blur p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div>
             <div className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Live Playbooks</div>
@@ -309,7 +309,7 @@ export function PlaybookPanel() {
                 className={`rounded-2xl border p-3 flex flex-col gap-2 text-sm transition-colors ${
                   pb.enabled
                     ? "border-emerald-500/40 bg-emerald-500/5"
-                    : "border-border/60 bg-slate-900/60"
+                    : "border-border/60 bg-card/60"
                 }`}
               >
                 <div className="flex items-center justify-between">

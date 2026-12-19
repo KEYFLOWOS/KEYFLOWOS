@@ -507,7 +507,7 @@ function MemberCard({
               variant="subtle"
               size="sm"
               onClick={() => onEditPermissions(member)}
-              className="text-muted-foreground hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"
+              className="text-muted-foreground hover:text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
               aria-label="Edit permissions"
             >
               <Settings2 className="h-4 w-4" />
@@ -516,7 +516,7 @@ function MemberCard({
               variant="subtle"
               size="sm"
               onClick={() => onRemove(member.id, displayName)}
-              className="text-red-400 hover:text-red-300 hover:bg-red-900/20 opacity-0 group-hover:opacity-100 transition-opacity"
+              className="text-red-400 hover:text-red-300 hover:bg-red-900/20 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
               aria-label="Remove team member"
             >
               <Trash2 className="h-4 w-4" />
