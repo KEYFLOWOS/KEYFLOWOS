@@ -1293,6 +1293,11 @@
       "packet": "V1-66 (W11-CALLS-LIST-PAGING)"
     },
     {
+      "prefix": "v66j_",
+      "owner": "apps/server/test/order-metadata-writers.integration.test.ts",
+      "packet": "V1-66 (W11-ORDER-METADATA-WRITERS)"
+    },
+    {
       "prefix": "v66k_",
       "owner": "apps/server/test/census-v1-a.integration.test.ts",
       "packet": "V1-66 (SWP-CENSUS-V1-A)"

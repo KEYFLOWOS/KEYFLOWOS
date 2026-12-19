@@ -3,6 +3,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { CrmService } from '../crm/crm.service';
 import { CrmTimelineService } from '../crm/crm-timeline.service';
 import { schedulersDisabled } from '../../core/config/env';
+import { removeOrderMetadataKeyIf, setOrderMetadataKeyOnce } from '../marketplace/order-metadata';
 
 const TICK_MS = 30 * 60 * 1000;
 const ABANDON_AFTER_HOURS = 6;
@@ -15,7 +16,8 @@ const ABANDONED_FLAG_KEY = 'abandonedFollowupAt';
  * Periodically scans MarketplaceOrder rows that look like abandoned
  * storefront checkouts (PENDING + UNPAID, customerEmail present, older
  * than ABANDON_AFTER_HOURS) and creates a ContactTask for the seller to
- * follow up. Idempotent — flagged orders are skipped via metadata.
+ * follow up. Idempotent — orders are claimed atomically via one-statement
+ * order-metadata writes before task creation (W11-ORDER-METADATA-WRITERS).
  */
 @Injectable()
 export class AbandonedCheckoutScheduler implements OnModuleInit, OnModuleDestroy {
@@ -80,6 +82,16 @@ export class AbandonedCheckoutScheduler implements OnModuleInit, OnModuleDestroy
           : {};
       if (meta[ABANDONED_FLAG_KEY]) continue;
 
+      const claimIso = new Date().toISOString();
+      const claimed = await setOrderMetadataKeyOnce(
+        this.prisma.client,
+        order.businessId,
+        order.id,
+        ABANDONED_FLAG_KEY,
+        claimIso,
+      );
+      if (!claimed) continue;
+
       try {
         const contact = await this.crm.findOrCreateContact(order.businessId, {
           firstName: order.customerName?.split(/\s+/)[0] ?? null,
@@ -89,7 +101,20 @@ export class AbandonedCheckoutScheduler implements OnModuleInit, OnModuleDestroy
           source: 'storefront',
           sourceDetail: `order:${order.orderNumber}`,
         });
-        if (!contact) continue;
+        if (!contact) {
+          await removeOrderMetadataKeyIf(
+            this.prisma.client,
+            order.businessId,
+            order.id,
+            ABANDONED_FLAG_KEY,
+            claimIso,
+          ).catch((undoErr: unknown) => {
+            this.logger.warn(
+              `[AbandonedCheckout] claim release failed for order=${order.id}: ${(undoErr as Error).message}`,
+            );
+          });
+          continue;
+        }
 
         await this.prisma.client.contactTask.create({
           data: {
@@ -121,15 +146,19 @@ export class AbandonedCheckoutScheduler implements OnModuleInit, OnModuleDestroy
           this.logger.debug?.(`[AbandonedCheckout] timeline log skipped: ${(err as Error).message}`);
         }
 
-        await this.prisma.client.marketplaceOrder.update({
-          where: { id: order.id },
-          data: {
-            metadata: { ...meta, [ABANDONED_FLAG_KEY]: new Date().toISOString() },
-          },
-        });
-
         tasksCreated++;
       } catch (err: any) {
+        await removeOrderMetadataKeyIf(
+          this.prisma.client,
+          order.businessId,
+          order.id,
+          ABANDONED_FLAG_KEY,
+          claimIso,
+        ).catch((undoErr: unknown) => {
+          this.logger.warn(
+            `[AbandonedCheckout] claim release failed for order=${order.id}: ${(undoErr as Error).message}`,
+          );
+        });
         this.logger.warn(
           `[AbandonedCheckout] failed for order=${order.id}: ${(err as Error).message}`,
         );
