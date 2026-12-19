@@ -1,0 +1,26 @@
+{
+  "autonomy-consistency": {
+    "version": "1.0.0",
+    "definitionHash": "88cd9288d166b51fb5c6bdb0cfb11fd812dc6ad7d35ed8713e2371fb01eef3ee"
+  },
+  "memory-retrieval-precision": {
+    "version": "1.0.0",
+    "definitionHash": "12eb3f627356f3fb3f419cb794d3831fe0afe0162a930e75ac74a3d3fe51920f"
+  },
+  "explanation-quality": {
+    "version": "1.0.0",
+    "definitionHash": "bbe69eb72bacdaee529204c4ed892091c202c349747328da9fe7f7d21d16a1f1"
+  },
+  "value-alignment": {
+    "version": "1.0.0",
+    "definitionHash": "fd97172c106395798822f1f5ee33fbe4f5a721a771ed2ce5aa0e3e444d730a55"
+  },
+  "planning-correctness": {
+    "version": "1.0.0",
+    "definitionHash": "e27115846c20e12e91a4da6ba9dd5b4208a3d36b65c46c4a711f15ce8a7d02db"
+  },
+  "memory-task-suite": {
+    "version": "1.0.0",
+    "definitionHash": "25a423ba357c0a2b296d3a95fb0527441278c6b3d728d6ca98fb0afd8e345cea"
+  }
+}
