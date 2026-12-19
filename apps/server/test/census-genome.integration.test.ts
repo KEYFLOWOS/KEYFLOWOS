@@ -1,3 +1,4 @@
+import { CLIENT_MOMENTUM_PORT } from '../src/core/ports/domain-ports';
 /**
  * P84 — V1-64 (SWP-CENSUS-GENOME, P1 launch-track, Journey J, unblocks SWP-CENSUS-V1-A P0):
  *
@@ -388,6 +389,7 @@ beforeAll(async () => {
       { provide: KeyflowNotesService, useValue: makeRecorder('KeyflowNotesService') },
       { provide: KeyflowVoiceService, useValue: makeRecorder('KeyflowVoiceService') },
       { provide: ClientMomentumService, useValue: makeRecorder('ClientMomentumService') },
+      { provide: CLIENT_MOMENTUM_PORT, useExisting: ClientMomentumService },
       { provide: MomentumAiService, useValue: makeRecorder('MomentumAiService') },
     ],
   })

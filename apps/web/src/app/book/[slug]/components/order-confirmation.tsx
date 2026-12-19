@@ -205,7 +205,7 @@ export function OrderConfirmation({
           {onRetryPayment && (
             <button
               onClick={onRetryPayment}
-              className="w-full py-3.5 rounded-2xl font-semibold text-sm text-white transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] inline-flex items-center justify-center gap-2 min-h-[48px]"
+              className="w-full py-3.5 rounded-2xl font-semibold text-sm text-white transition-colors duration-300 hover:scale-[1.015] active:scale-[0.98] inline-flex items-center justify-center gap-2 min-h-[48px]"
               style={{ backgroundColor: primaryColor, boxShadow: `0 8px 32px ${primaryColor}30` }}
             >
               <RefreshCw className="w-4 h-4" />
@@ -214,7 +214,7 @@ export function OrderConfirmation({
           )}
           <button
             onClick={onContinueShopping}
-            className="w-full py-3 rounded-2xl border border-gray-200 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-all duration-200 flex items-center justify-center gap-2 min-h-[48px]"
+            className="w-full py-3 rounded-2xl border border-gray-200 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors duration-200 flex items-center justify-center gap-2 min-h-[48px]"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             Back to Shop
@@ -255,7 +255,7 @@ export function OrderConfirmation({
           {onRetryPayment && (
             <button
               onClick={onRetryPayment}
-              className="w-full py-3.5 rounded-2xl font-semibold text-sm text-white transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] inline-flex items-center justify-center gap-2 min-h-[48px]"
+              className="w-full py-3.5 rounded-2xl font-semibold text-sm text-white transition-colors duration-300 hover:scale-[1.015] active:scale-[0.98] inline-flex items-center justify-center gap-2 min-h-[48px]"
               style={{ backgroundColor: primaryColor, boxShadow: `0 8px 32px ${primaryColor}30` }}
             >
               <RefreshCw className="w-4 h-4" />
@@ -264,7 +264,7 @@ export function OrderConfirmation({
           )}
           <button
             onClick={onContinueShopping}
-            className="w-full py-3 rounded-2xl border border-gray-200 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-all duration-200 flex items-center justify-center gap-2 min-h-[48px]"
+            className="w-full py-3 rounded-2xl border border-gray-200 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors duration-200 flex items-center justify-center gap-2 min-h-[48px]"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             Back to Shop
@@ -537,7 +537,7 @@ export function OrderConfirmation({
             href={calendarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 rounded-2xl font-semibold text-sm text-white transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] inline-flex items-center justify-center gap-2 min-h-[48px] shadow-lg"
+            className="w-full py-3.5 rounded-2xl font-semibold text-sm text-white transition-colors duration-300 hover:scale-[1.015] active:scale-[0.98] inline-flex items-center justify-center gap-2 min-h-[48px] shadow-lg"
             style={{ backgroundColor: primaryColor, boxShadow: `0 8px 32px ${primaryColor}30` }}
           >
             <CalendarPlus className="w-4 h-4" />
@@ -550,7 +550,7 @@ export function OrderConfirmation({
           <button
             onClick={() => window.open(orderLink, "_blank")}
             aria-label="View order details"
-            className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
+            className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-colors duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
             style={linkButtonStyle}
           >
             <FileText className="w-4 h-4" />
@@ -566,7 +566,7 @@ export function OrderConfirmation({
                 // authenticated receipt (401).
                 onClick={() => window.open(url, "_blank", "noopener,noreferrer")}
                 aria-label={`View invoice and receipt${of}`}
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-colors duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
                 style={linkButtonStyle}
               >
                 <FileText className="w-4 h-4" />
@@ -590,7 +590,7 @@ export function OrderConfirmation({
 
         <button
           onClick={onContinueShopping}
-          className="w-full py-3 rounded-2xl border border-gray-200 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-all duration-200 flex items-center justify-center gap-2 min-h-[48px]"
+          className="w-full py-3 rounded-2xl border border-gray-200 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors duration-200 flex items-center justify-center gap-2 min-h-[48px]"
         >
           <ShoppingBag className="w-3.5 h-3.5" />
           Continue Shopping
