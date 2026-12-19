@@ -498,7 +498,7 @@ export class KeyCortexReflectionService {
 
     try {
       /* 1. Clean expired approval requests */
-      const cleanedApprovals = await this.maintenanceDelegate.cleanExpiredApprovals(businessId);
+      const cleanedApprovals = await this.cleanExpiredApprovals(businessId);
       actionsTaken.push(`Cleaned ${cleanedApprovals} expired approval requests`);
 
       /* 2. Archive old events — disabled; see archiveOldEvents. */
@@ -982,6 +982,14 @@ export class KeyCortexReflectionService {
     businessId: string,
   ): Promise<{ ran: true; issues: string[] } | { ran: false; reason: string }> {
     return this.maintenanceDelegate.checkDataIntegrity(businessId);
+  }
+
+  private async cleanExpiredApprovals(businessId: string): Promise<number> {
+    const expiryThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const result = await this.prisma.client.approvalRequest
+      ?.deleteMany({ where: { businessId, status: 'pending', createdAt: { lt: expiryThreshold } } })
+      .catch(() => ({ count: 0 }));
+    return (result as { count: number })?.count ?? 0;
   }
 
   private async storeDreamHypotheses(
