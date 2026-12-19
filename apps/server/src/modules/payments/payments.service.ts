@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'crypto';
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { BadRequestException, ConflictException, Inject, Injectable, Logger, NotFoundException, Optional, forwardRef } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
@@ -938,7 +939,76 @@ export class PaymentsService {
     successUrl: string,
     cancelUrl: string,
   ): Promise<{ redirectUrl: string }> {
-    return this.stripeDelegate.createStripeCheckout(invoiceId, successUrl, cancelUrl);
+    const invoice = await this.prisma.client.invoice.findUnique({
+      where: { id: invoiceId },
+      include: {
+        contact: { select: { email: true } },
+        business: { select: { id: true, name: true, metaData: true } },
+      },
+    });
+    if (!invoice) throw new BadRequestException('Invoice not found');
+    this.assertInvoicePayable(invoice.status, invoiceId);
+    // W5-CREDIT-AWARE-PAY (CR-V44-1; D-13): the remainder net of payments and APPLIED credit notes.
+    const due = await this.checkoutAmountOf(invoice);
+
+    const meta = (invoice.business.metaData as Record<string, any>) || {};
+    const secretKey = meta.stripeSecretKey || process.env.STRIPE_SECRET_KEY;
+    if (!secretKey) throw new BadRequestException('Stripe is not configured for this business');
+
+    const allowed = (process.env.PUBLIC_URL_ALLOWLIST || process.env.NEXT_PUBLIC_BASE_URL || '')
+      .split(',').map((s) => s.trim()).filter(Boolean)
+      .map((s) => s.startsWith('http') ? s : `https://${s}`);
+    if (allowed.length === 0) {
+      this.logger.error('No PUBLIC_URL_ALLOWLIST configured; rejecting Stripe checkout for safety');
+      throw new BadRequestException('Server misconfigured: no allowed return-URL origins set');
+    }
+    const isAllowedUrl = (u: string): boolean => {
+      try {
+        const parsed = new URL(u);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+        return allowed.some((a) => {
+          try { return new URL(a).origin === parsed.origin; } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
+        });
+      } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
+    };
+    if (!isAllowedUrl(successUrl) || !isAllowedUrl(cancelUrl)) {
+      throw new BadRequestException('Invalid success/cancel URL');
+    }
+
+    const currency = (invoice.currency || 'USD').toLowerCase();
+    const amount = toCents(due);
+    const description = `Invoice ${invoice.invoiceNumber || invoice.id} — ${invoice.business.name || ''}`.trim();
+
+    const body = new URLSearchParams();
+    body.append('mode', 'payment');
+    body.append('success_url', successUrl);
+    body.append('cancel_url', cancelUrl);
+    body.append('client_reference_id', invoiceId);
+    body.append('metadata[invoiceId]', invoiceId);
+    body.append('metadata[businessId]', invoice.business.id);
+    if (invoice.contact?.email) body.append('customer_email', invoice.contact.email);
+    body.append('line_items[0][quantity]', '1');
+    body.append('line_items[0][price_data][currency]', currency);
+    body.append('line_items[0][price_data][unit_amount]', String(amount));
+    body.append('line_items[0][price_data][product_data][name]', description);
+
+    const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${secretKey}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: body.toString(),
+    });
+
+    if (!res.ok) {
+      const text = await res.text();
+      this.logger.error(`Stripe checkout creation failed: ${text}`);
+      throw new BadRequestException('Failed to create Stripe checkout session');
+    }
+
+    const session = (await res.json()) as { id: string; url: string };
+    return { redirectUrl: session.url };
   }
 
   private verifyStripeSignature(rawPayload: string, signatureHeader: string, secret: string): boolean {
@@ -1368,7 +1438,73 @@ export class PaymentsService {
   }
 
   async createWipayCheckout(invoiceId: string, returnUrl: string): Promise<{ redirectUrl: string }> {
-    return this.wipayDelegate.createWipayCheckout(invoiceId, returnUrl);
+    const invoice = await this.prisma.client.invoice.findUnique({
+      where: { id: invoiceId },
+      include: {
+        contact: { select: { firstName: true, lastName: true, email: true, phone: true } },
+        business: { select: { id: true, metaData: true } },
+      },
+    });
+
+    if (!invoice) throw new Error('Invoice not found');
+    this.assertInvoicePayable(invoice.status, invoiceId);
+    WipayPaymentsDelegate.assertWipayCurrency(invoice.currency, 'invoice');
+    WipayPaymentsDelegate.assertWipayReturnUrl(returnUrl);
+    // W5-CREDIT-AWARE-PAY (CR-V44-1; D-13): the remainder net of payments and APPLIED credit notes,
+    // the amount handleWipayCallback verifies WiPay's proof against.
+    const due = await this.checkoutAmountOf(invoice);
+
+    const { apiUrl, environment, developerId, accountNumber } = WipayPaymentsDelegate.wipayCheckoutTarget(invoice.business.metaData);
+
+    const contactName = invoice.contact
+      ? `${invoice.contact.firstName || ''} ${invoice.contact.lastName || ''}`.trim()
+      : 'Customer';
+    const contactEmail = invoice.contact?.email || 'customer@example.com';
+    const contactPhone = invoice.contact?.phone || '0000000000';
+
+    const params = new URLSearchParams();
+    params.append('total', due.toFixed(2));
+    params.append('phone', contactPhone);
+    params.append('email', contactEmail);
+    params.append('name', contactName);
+    params.append('order_id', invoiceId);
+    params.append('return_url', returnUrl);
+    params.append('developer_id', developerId);
+    params.append('environment', environment);
+    if (accountNumber) {
+      params.append('account_number', accountNumber);
+    }
+
+    // W5-CREDIT-AWARE-PAY review (SEC-CAP-1, CR-CAP-1; D-19): the amount asked is kept before WiPay is
+    // called (a failed write starts no checkout), so the callback verifies against what was asked.
+    await this.keepWipayRequestedAmount(invoice, due);
+
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params.toString(),
+      redirect: 'manual',
+    });
+
+    const locationHeader = response.headers.get('location');
+    if (locationHeader) {
+      return { redirectUrl: locationHeader };
+    }
+
+    const body = await response.text();
+
+    const urlMatch = body.match(/https?:\/\/[^\s"'<>]+/);
+    if (urlMatch) {
+      return { redirectUrl: urlMatch[0] };
+    }
+
+    if (response.ok) {
+      // The request's own parameters (TG-16b). Review V05-SEC-1: they carry no secret any more (wipayCheckoutTarget).
+      return { redirectUrl: `${apiUrl}?${params.toString()}` };
+    }
+
+    this.logger.error(`WiPay checkout creation failed: ${response.status} - ${body}`);
+    throw new Error('Failed to create WiPay checkout');
   }
 
   /**
@@ -1395,7 +1531,11 @@ export class PaymentsService {
    * merchant's API key, concatenated in that order with no separator.
    */
   private static wipayResponseHash(transactionId: string, originalTotal: number, apiKey: string): string {
-    return WipayPaymentsDelegate.wipayResponseHash(transactionId, originalTotal, apiKey);
+    return createHash('md5').update(`${transactionId}${originalTotal.toFixed(2)}${apiKey}`).digest('hex');
+  }
+
+  computeWipayResponseHash(transactionId: string, originalTotal: number, apiKey: string): string {
+    return PaymentsService.wipayResponseHash(transactionId, originalTotal, apiKey);
   }
 
   /**
@@ -1519,7 +1659,10 @@ export class PaymentsService {
     originalTotal: number,
     hash: unknown,
   ): boolean {
-    return WipayPaymentsDelegate.wipayProofVerifies(apiKey, transactionId, originalTotal, hash);
+    if (!apiKey || !transactionId || typeof hash !== 'string' || !Number.isFinite(originalTotal)) return false;
+    const expected = Buffer.from(PaymentsService.wipayResponseHash(transactionId, originalTotal, apiKey), 'utf8');
+    const given = Buffer.from(hash.trim().toLowerCase(), 'utf8');
+    return given.length === expected.length && timingSafeEqual(given, expected);
   }
 
   /**
