@@ -6,20 +6,15 @@ import { AdminOpsConsoleService } from '../../admin-platform/admin-ops-console.s
 describe('LC-D56 Lens 4 (L4-P5): Spacecraft Safe Mode (KEY_SAFE_MODE) & /admin/ops runtime posture', () => {
   afterEach(() => {
     vi.restoreAllMocks();
-    vi.unstubAllEnvs();
   });
 
   it('keySafeModeActive() defaults to false and activates on KEY_SAFE_MODE=1/true', () => {
-    try {
-      vi.stubEnv('KEY_SAFE_MODE', '');
-      expect(envMod.keySafeModeActive()).toBe(false);
-      vi.stubEnv('KEY_SAFE_MODE', '1');
-      expect(envMod.keySafeModeActive()).toBe(true);
-      vi.stubEnv('KEY_SAFE_MODE', 'true');
-      expect(envMod.keySafeModeActive()).toBe(true);
-    } finally {
-      vi.unstubAllEnvs();
-    }
+    // Pass isolated env maps instead of mutating shared process.env across Vitest worker threads.
+    expect(envMod.keySafeModeActive({})).toBe(false);
+    expect(envMod.keySafeModeActive({ KEY_SAFE_MODE: '' })).toBe(false);
+    expect(envMod.keySafeModeActive({ KEY_SAFE_MODE: '0' })).toBe(false);
+    expect(envMod.keySafeModeActive({ KEY_SAFE_MODE: '1' })).toBe(true);
+    expect(envMod.keySafeModeActive({ KEY_SAFE_MODE: 'true' })).toBe(true);
   });
 
   it('KeyActionBoundaryService.prepare() holds Tier >= 2 writes fail-closed when KEY_SAFE_MODE=1', async () => {
