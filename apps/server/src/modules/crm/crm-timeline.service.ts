@@ -261,7 +261,7 @@ export async function hydrateNoteCreatedEvents<T extends Pick<ContactEvent, 'typ
 export class CrmTimelineService {
   private readonly logger = new Logger(CrmTimelineService.name);
   private readonly contactAudit: ContactAuditService;
-  private readonly nonPhiBoundary = new NonPhiBoundaryService();
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -270,8 +270,19 @@ export class CrmTimelineService {
     @Inject(EvidenceService) private readonly evidence: EvidenceService,
     @Inject(TaskAssignmentService) private readonly assignments: TaskAssignmentService,
     @Optional() @Inject(ContactAuditService) contactAudit?: ContactAuditService,
+    // E1 (PRE-E1-1): injected by NonPhiBoundaryModule (global); hand-built suites get a guard over the same Prisma and events.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
   ) {
     this.contactAudit = contactAudit ?? new ContactAuditService(prisma);
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
+  }
+
+  /** E1: the Non-PHI actor for a timeline write (a member when a user is named, else the ambient user or system). */
+  private nonPhiActor(audit?: ContactAuditContext | null, fallbackUserId?: string | null) {
+    const actor = this.resolveAuditActor(audit, fallbackUserId);
+    return actor.type === 'USER' && actor.id
+      ? { kind: 'member' as const, userId: actor.id }
+      : undefined;
   }
 
   private resolveAuditActor(audit?: ContactAuditContext | null, fallbackUserId?: string | null): ContactAuditActor {
@@ -570,13 +581,12 @@ export class CrmTimelineService {
     audit?: ContactAuditContext,
   ) {
     await this.assertContact(input.businessId, input.contactId);
-    const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-      this.prisma.client,
-      input.businessId,
-    );
-    this.nonPhiBoundary.assertPayloadAllowed({ body: input.body }, complianceMode, {
+    await this.nonPhiBoundary.enforce({
       businessId: input.businessId,
-      surface: 'crm.addNote',
+      surface: 'crm.note.add',
+      payload: { body: input.body },
+      actor: this.nonPhiActor(audit, input.authorId),
+      entity: { type: 'contact', id: input.contactId },
     });
     const actor = this.resolveAuditActor(audit, input.authorId);
     return this.prisma.client.$transaction(async (tx) => {
@@ -635,6 +645,13 @@ export class CrmTimelineService {
     audit?: ContactAuditContext,
   ) {
     await this.assertContact(input.businessId, input.contactId);
+    await this.nonPhiBoundary.enforce({
+      businessId: input.businessId,
+      surface: 'crm.task.add',
+      payload: { title: input.title },
+      actor: this.nonPhiActor(audit, input.creatorId),
+      entity: { type: 'contact', id: input.contactId },
+    });
     const actor = this.resolveAuditActor(audit, input.creatorId);
 
     const task = await this.prisma.client.$transaction(async (tx) => {
@@ -721,6 +738,16 @@ export class CrmTimelineService {
     input: { businessId: string; noteId: string; body?: string; source?: string },
     audit?: ContactAuditContext,
   ) {
+    // E1: an edit is refused exactly as addNote refuses (closes the edit bypass), before any write.
+    if (input.body !== undefined) {
+      await this.nonPhiBoundary.enforce({
+        businessId: input.businessId,
+        surface: 'crm.note.update',
+        payload: { body: input.body },
+        actor: this.nonPhiActor(audit),
+        entity: { type: 'note', id: input.noteId },
+      });
+    }
     const actor = this.resolveAuditActor(audit);
     return this.prisma.client.$transaction(async (tx) => {
       const note = await tx.contactNote.findFirst({
@@ -809,6 +836,15 @@ export class CrmTimelineService {
     input: { businessId: string; taskId: string; title?: string; dueDate?: string; priority?: string; remindAt?: string },
     audit?: ContactAuditContext,
   ) {
+    if (input.title !== undefined) {
+      await this.nonPhiBoundary.enforce({
+        businessId: input.businessId,
+        surface: 'crm.task.update',
+        payload: { title: input.title },
+        actor: this.nonPhiActor(audit),
+        entity: { type: 'task', id: input.taskId },
+      });
+    }
     const actor = this.resolveAuditActor(audit);
     const { task, updated } = await this.prisma.client.$transaction(async (tx) => {
       const existing = await tx.contactTask.findFirst({

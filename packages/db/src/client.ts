@@ -452,6 +452,12 @@ export const BUSINESS_ID_MODELS = new Set([
   // Added in the same commit as the ProductTierPrice model so the tenant
   // interceptor scopes every read and write by default from day one.
   'ProductTierPrice',
+
+  // ── E1 CAP-NON-PHI-GUARD (LC-D57c), 2026-12-17 ────────────────────────────
+  // Added in the same commit as the ComplianceBoundaryEvent model. Every call
+  // site (NonPhiBoundaryService) names businessId in its own where/data and no
+  // lookup is by a global key, so default scoping restates the caller's predicate.
+  'ComplianceBoundaryEvent',
 ]);
 
 /**

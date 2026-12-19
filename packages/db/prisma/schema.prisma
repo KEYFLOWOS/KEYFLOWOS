@@ -657,6 +657,7 @@ model Business {
   businessSetting        BusinessSetting?
   businessGenome         BusinessGenome?
   activityLogs           ActivityLog[]
+  complianceBoundaryEvents ComplianceBoundaryEvent[]
   tasks                  Task[]
   messages               Message[]
   flowDefinitions        FlowDefinition[]
@@ -12620,6 +12621,45 @@ model ActivityLog {
   @@index([businessId, type])
   @@index([businessId, createdAt])
   @@map("activity_logs")
+}
+
+/// E1 CAP-NON-PHI-GUARD (LC-D57c): append-only record of Non-PHI boundary events:
+/// a refused save (REFUSED), a compliance mode change (MODE_CHANGED) or a read-only
+/// check of stored data (BACKSCAN_RUN). It never holds clinical content: no matched
+/// text, no field values, no caller-supplied object keys; violationPaths are built
+/// only from registry field names, array indexes and '[key]' tokens (max 20).
+/// Code only creates rows; the one update path increments counts.overCap on the
+/// per-surface daily aggregate REFUSED row once the daily cap is reached (AC17).
+model ComplianceBoundaryEvent {
+  id             String   @id @default(cuid())
+  businessId     String   @map("business_id")
+  /// REFUSED | MODE_CHANGED | BACKSCAN_RUN
+  kind           String
+  /// NON_PHI_SURFACES registry id, e.g. crm.note.update, bookings.public.create
+  surface        String?
+  entityType     String?  @map("entity_type")
+  entityId       String?  @map("entity_id")
+  /// member | public | key_ai | system
+  actorKind      String   @map("actor_kind")
+  actorUserId    String?  @map("actor_user_id")
+  /// PhiViolationKind values
+  violationKinds String[] @default([]) @map("violation_kinds")
+  /// Sanitised paths only (registry field names, array indexes, '[key]'), max 20
+  violationPaths String[] @default([]) @map("violation_paths")
+  modeFrom       String?  @map("mode_from")
+  modeTo         String?  @map("mode_to")
+  /// explicit | pack | fail_closed
+  resolvedFrom   String?  @map("resolved_from")
+  /// BACKSCAN_RUN: {surface: n}; daily aggregate REFUSED row: {overCap: n}
+  counts         Json?
+  requestId      String?  @map("request_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId, createdAt])
+  @@index([businessId, kind, createdAt])
+  @@map("compliance_boundary_events")
 }
 
 model Task {

@@ -127,6 +127,7 @@ import { CapabilitiesModule } from './modules/capabilities/capabilities.module';
 import { ForgeModule } from './modules/forge/forge.module';
 import { RiscModule } from './modules/risc/risc.module';
 import { DeterministicModule } from './core/deterministic/deterministic.module';
+import { NonPhiBoundaryModule } from './core/capabilities/non-phi-boundary.module';
 
 @Module({
   imports: [
@@ -238,6 +239,8 @@ import { DeterministicModule } from './core/deterministic/deterministic.module';
     AnalyticsModule,
     AdminPlatformModule,
     DeterministicModule,
+    // E1 CAP-NON-PHI-GUARD: the Non-PHI boundary guard, injected into every person-linked writer.
+    NonPhiBoundaryModule,
     TrashModule,
     PushNotificationModule,
     DeviceModule,

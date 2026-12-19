@@ -1,4 +1,4 @@
-import { ForbiddenException, Inject, Injectable, NotFoundException, BadRequestException, ConflictException, Logger } from '@nestjs/common';
+import { ForbiddenException, Inject, Injectable, NotFoundException, BadRequestException, ConflictException, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   QuoteCreatedPayload,
@@ -12,6 +12,7 @@ import {
 } from '../../core/event-bus/events.types';
 import { createHash, randomBytes } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { Service, Prisma, Payment, QuoteStatus as StoredQuoteStatus } from '@keyflow/db';
 import { CrmService } from '../crm/crm.service';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
@@ -532,6 +533,21 @@ class QuoteConvertRaceLost extends Error {
   }
 }
 
+/**
+ * E1 (commerce.invoice.create / commerce.invoice.update): the person-linked text of an
+ * invoice the Non-PHI boundary scans: its notes and each line's free-text description.
+ * Amounts, quantities and product ids are not text and are not passed.
+ */
+function invoiceNonPhiPayload(input: {
+  notes?: string | null;
+  items?: ReadonlyArray<{ description?: string | null }> | null;
+}): Record<string, unknown> {
+  return {
+    notes: input.notes ?? null,
+    items: (input.items ?? []).map((item) => ({ description: item?.description ?? null })),
+  };
+}
+
 /** The distinct, non-empty productIds of a set of quote lines ('' and null are "no product"). */
 function lineProductIds(items: ReadonlyArray<{ productId?: string | null } | null | undefined>): string[] {
   return Array.from(
@@ -566,6 +582,7 @@ const RECORD_PAYMENT_TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 } as const;
 @Injectable()
 export class CommerceService {
   private readonly logger = new Logger(CommerceService.name);
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
@@ -576,7 +593,12 @@ export class CommerceService {
     @Inject(CatalogService) private readonly catalog: CatalogService,
     @Inject(PublicEventsService) private readonly publicEvents: PublicEventsService,
     @Inject(RevenuePostingService) private readonly revenuePosting: RevenuePostingService,
-  ) {}
+    // E1 CAP-NON-PHI-GUARD: injected by NonPhiBoundaryModule (global). Optional only so suites that
+    // build CommerceService by hand keep working; they get a guard over the same Prisma and events.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
+  ) {
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
+  }
 
   /**
    * @deprecated Use CatalogService.listProducts directly. This pass-through
@@ -1104,6 +1126,15 @@ export class CommerceService {
       this.prisma.client.invoice.findFirst({ where: { id, businessId: input.businessId }, include: { items: true, contact: true } }).then((r) => (r ? serializeInvoice(r) : null));
     const prior = claim ? await this.usedCreateSlot(input.businessId, 'invoice', claim, loadCreated) : null;
     if (prior) return prior;
+
+    // E1: invoice notes and line descriptions are person-linked text; refused before any write.
+    await this.nonPhiBoundary.enforce({
+      businessId: input.businessId,
+      surface: 'commerce.invoice.create',
+      payload: invoiceNonPhiPayload(input),
+      actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
+      entity: { type: 'invoice' },
+    });
 
     this.validateTaxAndDiscount(input.taxRate, input.discountValue, input.discountType);
     // P108 (V1-64 / DECIMALS-SERVER, D-166): validate quantities (<= 2 decimals),
@@ -5363,6 +5394,17 @@ export class CommerceService {
     });
     if (!invoice) {
       throw new NotFoundException('Invoice not found');
+    }
+    if (input.notes != null || input.items !== undefined) {
+      // Over HTTP the acting member arrives as actorId (commerce.controller updateInvoice).
+      const guardActorId = input.actorUserId ?? actorId;
+      await this.nonPhiBoundary.enforce({
+        businessId: input.businessId,
+        surface: 'commerce.invoice.update',
+        payload: invoiceNonPhiPayload(input),
+        actor: guardActorId ? { kind: 'member', userId: guardActorId } : undefined,
+        entity: { type: 'invoice', id: input.invoiceId },
+      });
     }
     this.validateTaxAndDiscount(input.taxRate, input.discountValue ?? undefined, input.discountType ?? undefined);
     if (invoice.status === 'PAID' || invoice.status === 'PARTIALLY_PAID') {

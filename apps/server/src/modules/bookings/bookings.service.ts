@@ -16,6 +16,7 @@ import {
   type ObligationSettledPayload,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { CrmService } from '../crm/crm.service';
 import { contactWhereWithId } from '../crm/crm.helpers';
 import { contactPhoneForStorage, phoneKeyReadsAs } from '../crm/crm-data-quality.util';
@@ -348,6 +349,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   private reminderInterval: ReturnType<typeof setInterval> | null = null;
   private emailWarnedBusinesses = new Set<string>();
   private warnedZones = new Set<string>();
+  private readonly nonPhiBoundary: NonPhiBoundaryService;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -363,7 +365,12 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     // only so suites that build BookingsService without it keep working;
     // BookingsModule provides it.
     @Optional() @Inject(BookingWaitlistService) private readonly waitlist?: BookingWaitlistService,
-  ) {}
+    // E1 CAP-NON-PHI-GUARD: injected by NonPhiBoundaryModule (global). Optional only so suites that
+    // build BookingsService by hand keep working; they get a guard over the same Prisma and events.
+    @Optional() @Inject(NonPhiBoundaryService) nonPhiBoundary?: NonPhiBoundaryService,
+  ) {
+    this.nonPhiBoundary = nonPhiBoundary ?? new NonPhiBoundaryService(prisma, events);
+  }
 
   onModuleInit() {
     if (schedulersDisabled()) {
@@ -1091,6 +1098,16 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     });
     if (!booking) {
       throw new BadRequestException('Booking not found');
+    }
+    // E1: booking notes describe a person's visit; refused before anything is written. Run
+    // after the existence check so a refusal is only ever recorded against a real booking.
+    if (notes) {
+      await this.nonPhiBoundary.enforce({
+        businessId,
+        surface: 'bookings.notes.update',
+        payload: { notes },
+        entity: { type: 'booking', id: bookingId },
+      });
     }
     return this.prisma.client.booking.update({
       where: { id: bookingId },
@@ -1869,6 +1886,15 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       throw new BadRequestException('startTime and endTime must be valid dates.');
     }
     if (endMs <= startMs) throw new BadRequestException('The end time must be after the start time.');
+    if (input.notes) {
+      await this.nonPhiBoundary.enforce({
+        businessId: input.businessId,
+        surface: 'bookings.create',
+        payload: { notes: input.notes },
+        actor: input.actorUserId ? { kind: 'member', userId: input.actorUserId } : undefined,
+        entity: { type: 'booking' },
+      });
+    }
     const bookedService = await this.prisma.client.service.findFirst({
       where: { id: input.serviceId, businessId: input.businessId, deletedAt: null },
       select: { bufferMins: true, leadTimeMins: true },
@@ -2397,6 +2423,22 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
+  /**
+   * E1 (Q2=A): a customer's booking notes that carry medical details are refused with a
+   * customer-safe message asking them to remove it, before any contact, event, invoice or
+   * booking is written; the refusal is recorded with actor 'public'.
+   */
+  private async assertPublicNotesNonPhi(businessId: string, notes: string | null | undefined): Promise<void> {
+    if (!notes || !notes.trim()) return;
+    await this.nonPhiBoundary.enforce({
+      businessId,
+      surface: 'bookings.public.create',
+      payload: { notes },
+      actor: { kind: 'public' },
+      entity: { type: 'booking' },
+    });
+  }
+
   async publicCreateBooking(input: {
     businessId: string;
     serviceId: string;
@@ -2445,6 +2487,8 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       input.paymentMethod,
       input.storefrontSlugAsSent !== undefined ? input.storefrontSlugAsSent : input.storefrontSlug,
     );
+
+    await this.assertPublicNotesNonPhi(input.businessId, input.notes); // E1 (Q2=A): before any write
 
     let service;
     try {

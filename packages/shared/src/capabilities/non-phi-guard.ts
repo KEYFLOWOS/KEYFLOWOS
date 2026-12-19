@@ -27,6 +27,12 @@ export interface PhiViolation {
   path: string;
   indicator: string;
   reason: string;
+  /**
+   * E1 (LC-D57c): the structured path (object keys and array indexes) the scanner
+   * walked to reach the violation. Only `sanitiseViolations` reads it, so a
+   * caller-supplied key is never copied out of the guard (see NON_PHI_SURFACES).
+   */
+  segments?: ReadonlyArray<string | number>;
 }
 
 export interface NonPhiCheckResult {
@@ -95,6 +101,13 @@ const PROHIBITED_KEY_NORMALIZED = new Set<string>([
   'oncologystage',
   'tumorstage',
   'hematologyresults',
+  // E1 key aliases (detectorProbe): short and compound forms of the keys above.
+  'dx',
+  'meds',
+  'currentmedication',
+  'currentmedications',
+  'chartnumber',
+  'chartno',
 ]);
 
 interface TextRule {
@@ -111,16 +124,46 @@ const CLINICAL_TEXT_RULES: readonly TextRule[] = [
     reason: 'ICD-10 clinical diagnosis code detected in text payload',
   },
   {
+    kind: 'ICD10_DIAGNOSIS_CODE',
+    // E1: a bare dotted ICD-10-shaped code with a clinical cue word near it
+    // (e.g. "Code E11.9 per referral", "diagnosed E11.9", "H90.3 dx").
+    pattern:
+      /\b(?:diagnos\w*|dx|icd(?:[-\s]?10)?|code)\b[\s:#=-]{0,3}(?:[A-Za-z]+\s+){0,2}?[A-TV-Z]\d{2}\.[0-9A-Z]{1,4}\b|\b[A-TV-Z]\d{2}\.[0-9A-Z]{1,4}\s+(?:[A-Za-z]+\s+){0,2}?(?:diagnos\w*|dx)\b/i,
+    reason: 'ICD-10-shaped diagnosis code with a clinical cue detected in text payload',
+  },
+  {
     kind: 'CLINICAL_AUDIOGRAM_MEASUREMENT',
-    // Matches audiological threshold readings (e.g., "45 dB HL", "audiogram: 50dB @ 4kHz", "tympanogram type B")
-    pattern: /\b(?:\d{1,3}\s*dB\s*HL\b|audiogram\b|tympanogram\b|pure[-\s]?tone\s+threshold\b)/i,
+    // Matches audiological threshold readings (e.g., "45 dB HL", "audiogram: 50dB @ 4kHz", "tympanogram type B").
+    // E1: the bare word "audiogram" is not flagged when it only says one exists elsewhere
+    // ("audiogram on file", "audiogram referral", "audiogram sent to ENT").
+    pattern:
+      /\b(?:\d{1,3}\s*dB\s*HL\b|audiogram\b(?!\s+(?:on\s+file|referral|sent\s+to)\b)|tympanogram\b|pure[-\s]?tone\s+threshold\b)/i,
     reason: 'Clinical audiometry/audiogram measurement detected in text payload',
   },
   {
+    kind: 'CLINICAL_AUDIOGRAM_MEASUREMENT',
+    // E1: a dB reading next to "hearing loss" or "threshold" (e.g. "hearing loss in left ear, 55 dB").
+    // "threshold" counts only right next to the reading, so device settings such as
+    // "warranty threshold 2 years, 3 dB gain" are not refused.
+    pattern:
+      /\b\d{1,3}\s*dB\b[^.;\n]{0,40}?\bhearing\s+loss\b|\bhearing\s+loss\b[^.;\n]{0,40}?\b\d{1,3}\s*dB\b|\bthresholds?\s*(?:of|at|:)?\s*\d{1,3}\s*dB\b|\b\d{1,3}\s*dB\s+thresholds?\b/i,
+    reason: 'Hearing-loss decibel reading detected in text payload',
+  },
+  {
     kind: 'PRESCRIPTION_OR_DOSAGE',
-    // Matches explicit Rx / dosage instructions (e.g., "Rx: Amoxicillin 500mg BID", "take 20mg daily")
-    pattern: /\b(?:Rx\s*:\s*\S+|\d+(?:\.\d+)?\s*(?:mg|mcg|IU)\s+(?:PO|IV|IM|SC|QD|BID|TID|QID|PRN|daily|twice\s+daily)\b)/i,
+    // Matches explicit Rx / dosage instructions (e.g., "Rx: Amoxicillin 500mg BID", "take 20mg daily").
+    // E1: "Rx:" counts only when followed by a drug-like word and a strength, so an
+    // operational "Rx: hearing aid order #1234" is not refused.
+    pattern:
+      /\b(?:Rx\s*:\s*[A-Za-z][A-Za-z-]{2,}\s+\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|IU|units?)\b|\d+(?:\.\d+)?\s*(?:mg|mcg|IU)\s+(?:PO|IV|IM|SC|QD|BID|TID|QID|PRN|daily|twice\s+daily)\b)/i,
     reason: 'Prescription or clinical medication dosage detected in text payload',
+  },
+  {
+    kind: 'PRESCRIPTION_OR_DOSAGE',
+    // E1: a strength with a frequency in words ("500mg twice a day", "20 mg per day", "5mg every 6 hours").
+    pattern:
+      /\b\d+(?:\.\d+)?\s*(?:mg|mcg)\s+(?:(?:once|twice|three\s+times|\d+\s*x)\s+)?(?:a|per)\s+day\b|\b\d+(?:\.\d+)?\s*(?:mg|mcg)\b[^.;\n]{0,20}?\bevery\s+\d+\s*(?:hours?|hrs?|h)\b/i,
+    reason: 'Medication dosage with a frequency detected in text payload',
   },
   {
     kind: 'MEDICAL_RECORD_NUMBER',
@@ -140,32 +183,47 @@ function normalizeKey(key: string): string {
 
 const MAX_SCAN_DEPTH = 12;
 
+function scanText(
+  value: string,
+  currentPath: string,
+  violations: PhiViolation[],
+  segments: ReadonlyArray<string | number>,
+): void {
+  const seenKinds = new Set<PhiViolationKind>();
+  for (const rule of CLINICAL_TEXT_RULES) {
+    // One violation per kind per string: two rules of the same kind add nothing.
+    if (seenKinds.has(rule.kind)) continue;
+    const m = rule.pattern.exec(value);
+    if (m) {
+      seenKinds.add(rule.kind);
+      violations.push({
+        kind: rule.kind,
+        path: currentPath || '$',
+        indicator: m[0].slice(0, 48),
+        reason: rule.reason,
+        segments,
+      });
+    }
+  }
+}
+
 function scanValue(
   value: unknown,
   currentPath: string,
   depth: number,
   violations: PhiViolation[],
+  segments: ReadonlyArray<string | number> = [],
 ): void {
   if (depth > MAX_SCAN_DEPTH || value === null || value === undefined) return;
 
   if (typeof value === 'string') {
-    for (const rule of CLINICAL_TEXT_RULES) {
-      const m = rule.pattern.exec(value);
-      if (m) {
-        violations.push({
-          kind: rule.kind,
-          path: currentPath || '$',
-          indicator: m[0].slice(0, 48),
-          reason: rule.reason,
-        });
-      }
-    }
+    scanText(value, currentPath, violations, segments);
     return;
   }
 
   if (Array.isArray(value)) {
     for (let i = 0; i < value.length; i++) {
-      scanValue(value[i], `${currentPath}[${i}]`, depth + 1, violations);
+      scanValue(value[i], `${currentPath}[${i}]`, depth + 1, violations, [...segments, i]);
     }
     return;
   }
@@ -174,7 +232,11 @@ function scanValue(
     const obj = value as Record<string, unknown>;
     for (const key of Object.keys(obj)) {
       const nextPath = currentPath ? `${currentPath}.${key}` : key;
+      const nextSegments = [...segments, key];
       const norm = normalizeKey(key);
+      // E1: a caller-supplied key is data too (lead-form field names, keys inside
+      // `custom`), so clinical text written as a key is refused like a value.
+      scanText(key, nextPath, violations, nextSegments);
       if (PROHIBITED_KEY_NORMALIZED.has(norm)) {
         const val = obj[key];
         const hasContent =
@@ -188,10 +250,11 @@ function scanValue(
             path: nextPath,
             indicator: key,
             reason: `Field "${key}" is reserved for clinical PHI and prohibited in NON_PHI_PRACTICE workspaces`,
+            segments: nextSegments,
           });
         }
       }
-      scanValue(obj[key], nextPath, depth + 1, violations);
+      scanValue(obj[key], nextPath, depth + 1, violations, nextSegments);
     }
   }
 }
@@ -269,4 +332,241 @@ export function filterIntakeFieldsForComplianceMode<T extends IntakeFieldDescrip
     }
   }
   return { mode, allowedFields, hiddenFields };
+}
+
+// ---------------------------------------------------------------------------
+// E1 (LC-D57c): field-definition check, surface registry and redaction.
+// ---------------------------------------------------------------------------
+
+export interface FieldDefinitionDescriptor {
+  name?: string | null;
+  label?: string | null;
+  description?: string | null;
+  options?: unknown;
+}
+
+/**
+ * Checks one field definition (a custom field, a lead-form field) rather than a
+ * value: a definition whose name or label normalizes to a prohibited clinical key
+ * (e.g. "Diagnosis", "Current medications"), or whose label, description or
+ * options carry a clinical marker, would invite clinical data and is refused in
+ * NON_PHI_PRACTICE. Violation paths name only the definition's own attributes.
+ */
+export function scanFieldDefinitionForPhi(
+  definition: FieldDefinitionDescriptor,
+  mode: WorkspaceComplianceMode,
+): NonPhiCheckResult {
+  if (mode !== 'NON_PHI_PRACTICE') {
+    return { allowed: true, mode, code: 'OK', violations: [] };
+  }
+  const violations: PhiViolation[] = [];
+  for (const attr of ['name', 'label'] as const) {
+    const raw = definition[attr];
+    if (typeof raw === 'string' && PROHIBITED_KEY_NORMALIZED.has(normalizeKey(raw))) {
+      violations.push({
+        kind: 'PROHIBITED_FIELD_KEY',
+        path: attr,
+        indicator: raw.slice(0, 48),
+        reason: `Field ${attr} names a clinical PHI field prohibited in NON_PHI_PRACTICE workspaces`,
+        segments: [attr],
+      });
+    }
+  }
+  for (const attr of ['label', 'description', 'options'] as const) {
+    const raw = definition[attr];
+    if (raw === null || raw === undefined) continue;
+    scanValue(raw, attr, 1, violations, [attr]);
+  }
+  return {
+    allowed: violations.length === 0,
+    mode,
+    code: violations.length === 0 ? 'OK' : 'NON_PHI_BOUNDARY_VIOLATION',
+    violations,
+  };
+}
+
+/** Who sends the data a surface writes. */
+export type NonPhiSurfaceInbound = 'member' | 'public' | 'channel' | 'ai';
+
+export interface NonPhiSurface {
+  /** Registry id, passed as `surface` to NonPhiBoundaryService.enforce at exactly one kind of call site. */
+  id: string;
+  /** The Prisma model (or JSON location) the surface writes. */
+  model: string;
+  /** Top-level payload field names the server scans; the only path segments a refusal may name. */
+  fields: readonly string[];
+  personLinked: true;
+  inbound: NonPhiSurfaceInbound;
+  /** Plain-words area name for the owner's refused-saves list. */
+  label: string;
+}
+
+const CONTACT_SCANNED_FIELDS = [
+  'custom',
+  'customFieldValues',
+  'sourceDetail',
+  'tags',
+  'notesInternal',
+  'jobTitle',
+  'department',
+  'relationshipType',
+  'nextActionType',
+  'segment',
+  'lifecycleStage',
+] as const;
+
+const CAPABILITY_STATE_FIELDS = [
+  'inventoryLots',
+  'uomRules',
+  'cadenceRules',
+  'cadenceRecords',
+  'staffCredentials',
+  'commissionDefaults',
+  'splitPayerRules',
+  'associationMembers',
+  'continuingEdRecords',
+  'siteAssets',
+] as const;
+
+/**
+ * E1: every person-linked write the Non-PHI boundary guards. Product, catalog and
+ * inventory records are not person-linked and are deliberately absent, so product
+ * labelling such as "500mg tablet pack of 30" is never refused (AC7).
+ * A CI spec (non-phi-surface-registry.spec.ts) fails when a registry id has no
+ * `enforce({ surface: '<id>' })` call site or a call site names an id not listed here.
+ */
+export const NON_PHI_SURFACES: readonly NonPhiSurface[] = Object.freeze([
+  { id: 'crm.contact.create', model: 'Contact', fields: CONTACT_SCANNED_FIELDS, personLinked: true, inbound: 'member', label: 'New contact' },
+  { id: 'crm.contact.update', model: 'Contact', fields: CONTACT_SCANNED_FIELDS, personLinked: true, inbound: 'member', label: 'Contact edit' },
+  { id: 'crm.note.add', model: 'ContactNote', fields: ['body'], personLinked: true, inbound: 'member', label: 'Contact note' },
+  { id: 'crm.note.update', model: 'ContactNote', fields: ['body'], personLinked: true, inbound: 'member', label: 'Contact note edit' },
+  { id: 'crm.task.add', model: 'ContactTask', fields: ['title'], personLinked: true, inbound: 'member', label: 'Contact task' },
+  { id: 'crm.task.update', model: 'ContactTask', fields: ['title'], personLinked: true, inbound: 'member', label: 'Contact task edit' },
+  {
+    id: 'crm.customField.definition',
+    model: 'CustomFieldDefinition',
+    fields: ['name', 'label', 'description', 'options'],
+    personLinked: true,
+    inbound: 'member',
+    label: 'Contact custom field',
+  },
+  { id: 'bookings.create', model: 'Booking', fields: ['notes'], personLinked: true, inbound: 'member', label: 'Booking' },
+  { id: 'bookings.notes.update', model: 'Booking', fields: ['notes'], personLinked: true, inbound: 'member', label: 'Booking note' },
+  { id: 'bookings.public.create', model: 'Booking', fields: ['notes'], personLinked: true, inbound: 'public', label: 'Public booking page' },
+  { id: 'leadForms.submit', model: 'LeadFormSubmission', fields: ['data'], personLinked: true, inbound: 'public', label: 'Lead form' },
+  {
+    id: 'commerce.invoice.create',
+    model: 'Invoice',
+    fields: ['notes', 'items', 'description'],
+    personLinked: true,
+    inbound: 'member',
+    label: 'Invoice',
+  },
+  {
+    id: 'commerce.invoice.update',
+    model: 'Invoice',
+    fields: ['notes', 'items', 'description'],
+    personLinked: true,
+    inbound: 'member',
+    label: 'Invoice edit',
+  },
+  { id: 'ai.memory.upsert', model: 'AiMemory', fields: ['category', 'key', 'value'], personLinked: true, inbound: 'ai', label: 'KEY memory' },
+  {
+    id: 'ai.semantic.store',
+    model: 'SemanticMemory',
+    fields: ['sourceType', 'content', 'metadata'],
+    personLinked: true,
+    inbound: 'ai',
+    label: 'KEY memory search copy',
+  },
+  {
+    id: 'capabilities.state.patch',
+    model: 'Business.complianceData.capabilityState',
+    fields: CAPABILITY_STATE_FIELDS,
+    personLinked: true,
+    inbound: 'member',
+    label: 'Workspace records (assets, credentials, dues)',
+  },
+]);
+
+export function getNonPhiSurface(id: string): NonPhiSurface | null {
+  return NON_PHI_SURFACES.find((s) => s.id === id) ?? null;
+}
+
+/** Plain-words names of each violation kind, shown to members and owners instead of the matched text. */
+export const PHI_VIOLATION_KIND_LABELS: Readonly<Record<PhiViolationKind, string>> = Object.freeze({
+  PROHIBITED_FIELD_KEY: 'a clinical field (such as a diagnosis or medication field)',
+  ICD10_DIAGNOSIS_CODE: 'a diagnosis code',
+  CLINICAL_AUDIOGRAM_MEASUREMENT: 'a hearing test result',
+  PRESCRIPTION_OR_DOSAGE: 'a prescription or medication dose',
+  MEDICAL_RECORD_NUMBER: 'a medical record number',
+  CLINICAL_NOTE_MARKER: 'a clinical chart note',
+});
+
+export interface SanitisedPhiViolation {
+  kind: PhiViolationKind;
+  label: string;
+  /** Built only from the surface's registry field names, array indexes and '[key]' tokens. */
+  path: string;
+}
+
+/** Most paths a refusal may carry (ComplianceBoundaryEvent.violationPaths). */
+export const MAX_SANITISED_VIOLATIONS = 20;
+
+/** The token every caller-supplied object key is replaced with. */
+export const SANITISED_KEY_TOKEN = '[key]';
+
+function sanitisedPath(
+  segments: ReadonlyArray<string | number> | undefined,
+  allowedFields: ReadonlySet<string>,
+): string {
+  if (!segments || segments.length === 0) return '$';
+  let out = '';
+  for (const seg of segments) {
+    if (typeof seg === 'number' && Number.isInteger(seg) && seg >= 0) {
+      out += `[${seg}]`;
+      continue;
+    }
+    // Exact comparison against the registry list (never a normalized form), so a
+    // caller key can only survive by being byte-for-byte a declared field name.
+    const name = typeof seg === 'string' && allowedFields.has(seg) ? seg : SANITISED_KEY_TOKEN;
+    out += out.length === 0 ? name : `.${name}`;
+  }
+  return out;
+}
+
+/**
+ * Reduces a raw scan result to what may leave the guard: the kind, its plain-words
+ * label and a path whose segments are registry field names, array indexes or '[key]'.
+ * The matched text (`indicator`), the reason and the raw path are dropped.
+ * Deduplicated on (kind, path) and capped at MAX_SANITISED_VIOLATIONS.
+ */
+export function sanitiseViolations(
+  result: Pick<NonPhiCheckResult, 'violations'>,
+  surface: Pick<NonPhiSurface, 'fields'> | null,
+): SanitisedPhiViolation[] {
+  const allowed = new Set<string>(surface?.fields ?? []);
+  const out: SanitisedPhiViolation[] = [];
+  const seen = new Set<string>();
+  for (const v of result.violations) {
+    const path = sanitisedPath(v.segments, allowed);
+    const dedupe = `${v.kind}|${path}`;
+    if (seen.has(dedupe)) continue;
+    seen.add(dedupe);
+    out.push({ kind: v.kind, label: PHI_VIOLATION_KIND_LABELS[v.kind], path });
+    if (out.length >= MAX_SANITISED_VIOLATIONS) break;
+  }
+  return out;
+}
+
+/**
+ * AC14 consistency rule: a pack that declares NON_PHI_PRACTICE must list
+ * CAP-NON-PHI-GUARD, and a STANDARD pack must not. Returns the offending pack ids.
+ */
+export function findNonPhiPackInconsistencies(
+  packs: ReadonlyArray<{ packId: string; complianceMode: WorkspaceComplianceMode; enabledCapabilities: readonly string[] }>,
+): string[] {
+  return packs
+    .filter((p) => (p.complianceMode === 'NON_PHI_PRACTICE') !== p.enabledCapabilities.includes('CAP-NON-PHI-GUARD'))
+    .map((p) => p.packId);
 }
