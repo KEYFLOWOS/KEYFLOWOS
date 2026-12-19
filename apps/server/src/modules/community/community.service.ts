@@ -1,12 +1,15 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
-const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { ReputationService } from './reputation.service';
 import { BusinessMatchingService } from '../ai/business-matching.service';
-import { LISTED_BUSINESS, LIVE_PRODUCT, LIVE_SERVICE } from './community-listing';
+import { LISTED_BUSINESS } from './community-listing';
+import { CommunityDirectoryCommerceDelegate, type CommunityDirectoryCommerceHost } from './delegates/community-directory-commerce.delegate';
+import { CommunityMessagingTrustDelegate, type CommunityMessagingTrustHost } from './delegates/community-messaging-trust.delegate';
+
+export const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 export interface TrustSignals {
   reputationScore: number;
@@ -51,7 +54,7 @@ interface BadgeComputeInput {
   cohortCount: number;
 }
 
-function computeBadgesAndReputation(input: BadgeComputeInput): { badges: Badge[]; reputationScore: number } {
+export function computeBadgesAndReputation(input: BadgeComputeInput): { badges: Badge[]; reputationScore: number } {
   const badges: Badge[] = [];
   for (const def of BADGE_DEFINITIONS) {
     let earned = false;
@@ -87,6 +90,16 @@ export class CommunityService {
     @Inject(ReputationService) private readonly reputation: ReputationService,
     @Inject(BusinessMatchingService) private readonly matching: BusinessMatchingService,
   ) {}
+
+  private _directoryCommerceDelegate?: CommunityDirectoryCommerceDelegate;
+  private get directoryCommerceDelegate(): CommunityDirectoryCommerceDelegate {
+    return (this._directoryCommerceDelegate ??= new CommunityDirectoryCommerceDelegate(this as unknown as CommunityDirectoryCommerceHost));
+  }
+
+  private _messagingTrustDelegate?: CommunityMessagingTrustDelegate;
+  private get messagingTrustDelegate(): CommunityMessagingTrustDelegate {
+    return (this._messagingTrustDelegate ??= new CommunityMessagingTrustDelegate(this as unknown as CommunityMessagingTrustHost));
+  }
 
   async listPosts(filters?: { type?: string; tag?: string; page?: number; limit?: number }) {
     const where: any = { deletedAt: null };
@@ -426,163 +439,7 @@ export class CommunityService {
     limit?: number;
     sort?: string;
   }) {
-    // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
-    const where: any = { ...LISTED_BUSINESS };
-    const andClauses: any[] = [];
-
-    if (filters.search) {
-      andClauses.push({
-        OR: [
-          { name: { contains: filters.search, mode: 'insensitive' } },
-          { headline: { contains: filters.search, mode: 'insensitive' } },
-          { bio: { contains: filters.search, mode: 'insensitive' } },
-          { positioningStatement: { contains: filters.search, mode: 'insensitive' } },
-          { skills: { hasSome: [filters.search] } },
-        ],
-      });
-    }
-
-    if (filters.industry) where.industry = { contains: filters.industry, mode: 'insensitive' };
-    if (filters.city) where.city = { contains: filters.city, mode: 'insensitive' };
-    if (filters.country) where.country = { contains: filters.country, mode: 'insensitive' };
-    if (filters.businessStage) where.businessStage = filters.businessStage;
-    if (filters.acceptingWork !== undefined) where.acceptingWork = filters.acceptingWork;
-    if (filters.currentCapacity) where.currentCapacity = filters.currentCapacity;
-    if (filters.budgetFit) where.budgetFit = filters.budgetFit;
-    if (filters.skills?.length) where.skills = { hasSome: filters.skills };
-
-    if (filters.serviceType) {
-      andClauses.push({
-        OR: [
-          { products: { some: { category: { contains: filters.serviceType, mode: 'insensitive' }, ...LIVE_PRODUCT } } },
-          { services: { some: { name: { contains: filters.serviceType, mode: 'insensitive' }, ...LIVE_SERVICE } } },
-          { preferredProjectTypes: { hasSome: [filters.serviceType] } },
-        ],
-      });
-    }
-
-    if (filters.priceMin !== undefined || filters.priceMax !== undefined) {
-      const priceWhere: any = {};
-      if (filters.priceMin !== undefined) priceWhere.price = { ...priceWhere.price, gte: filters.priceMin };
-      if (filters.priceMax !== undefined) priceWhere.price = { ...priceWhere.price, lte: filters.priceMax };
-      andClauses.push({
-        OR: [
-          { products: { some: { ...priceWhere, ...LIVE_PRODUCT } } },
-          { services: { some: { ...priceWhere, ...LIVE_SERVICE } } },
-        ],
-      });
-    }
-
-    if (andClauses.length > 0) {
-      where.AND = andClauses;
-    }
-
-    const page = filters.page ?? 1;
-    const limit = filters.limit ?? 20;
-    const skip = (page - 1) * limit;
-
-    const orderBy =
-      filters.sort === 'newest'
-        ? [{ createdAt: 'desc' as const }, { id: 'desc' as const }]
-        : filters.sort === 'name'
-          ? [{ name: 'asc' as const }, { id: 'asc' as const }]
-          : filters.sort
-            ? [{ profileCompleteness: 'desc' as const }, { id: 'desc' as const }]
-            : [{ profileCompleteness: 'desc' as const }, { createdAt: 'desc' as const }, { id: 'desc' as const }];
-
-    const [data, total] = await Promise.all([
-      this.prisma.client.business.findMany({
-        where,
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-          logoUrl: true,
-          headline: true,
-          bio: true,
-          industry: true,
-          skills: true,
-          businessStage: true,
-          city: true,
-          country: true,
-          tagline: true,
-          acceptingWork: true,
-          currentCapacity: true,
-          leadTime: true,
-          preferredProjectTypes: true,
-          budgetFit: true,
-          positioningStatement: true,
-          profileCompleteness: true,
-          products: {
-            where: { ...LIVE_PRODUCT },
-            select: { id: true, name: true, price: true, currency: true, category: true },
-            take: 3,
-            orderBy: { createdAt: 'desc' },
-          },
-          services: {
-            where: { ...LIVE_SERVICE },
-            select: { id: true, name: true, price: true },
-            take: 3,
-            orderBy: { createdAt: 'desc' },
-          },
-          _count: {
-            select: {
-              communityPosts: true,
-              cohortMembers: true,
-              networkConnectionsTo: true,
-              endorsementsReceived: true,
-            },
-          },
-          reputation: {
-            select: {
-              averageRating: true,
-              totalReviews: true,
-              totalCompleted: true,
-              isVerified: true,
-              reputationScore: true,
-              onTimeRate: true,
-            },
-          },
-          createdAt: true,
-        },
-        skip,
-        take: limit,
-        orderBy,
-      }),
-      this.prisma.client.business.count({ where }),
-    ]);
-
-    const enriched = data.map((biz) => {
-      const { badges, reputationScore: badgeRep } = computeBadgesAndReputation({
-        profileCompleteness: biz.profileCompleteness,
-        productCount: biz.products?.length ?? 0,
-        serviceCount: biz.services?.length ?? 0,
-        postCount: biz._count.communityPosts,
-        followerCount: biz._count.networkConnectionsTo,
-        endorsementCount: biz._count.endorsementsReceived ?? 0,
-        cohortCount: biz._count.cohortMembers,
-      });
-      const rep = biz.reputation;
-      if (rep?.isVerified && !badges.some((b) => b.id === 'verified_provider')) {
-        badges.push({ id: 'verified_provider', label: 'Verified Provider', icon: 'shield-check' });
-      }
-      const reputationScore = rep && (rep.totalReviews > 0 || rep.totalCompleted > 0)
-        ? rep.reputationScore
-        : badgeRep;
-      const { reputation, ...rest } = biz as any;
-      return {
-        ...rest,
-        reputationScore,
-        badges,
-        averageRating: rep?.averageRating ?? 0,
-        totalReviews: rep?.totalReviews ?? 0,
-        totalCompleted: rep?.totalCompleted ?? 0,
-        isVerified: rep?.isVerified ?? false,
-        onTimeRate: rep?.onTimeRate ?? 0,
-      };
-    });
-
-    return { data: enriched, total, page, limit };
+    return this.directoryCommerceDelegate.searchDirectory(filters);
   }
 
   // ==========================================
@@ -603,99 +460,18 @@ export class CommunityService {
     aiSuggestionSource?: string;
     aiSuggestionScore?: number;
   }) {
-    await this.assertMayContact(fromBusinessId, input.toBusinessId);
-    const request = await this.prisma.client.communityQuoteRequest.create({
-      data: {
-        fromBusinessId,
-        toBusinessId: input.toBusinessId,
-        title: input.title,
-        description: input.description,
-        budgetMin: input.budgetMin ?? null,
-        budgetMax: input.budgetMax ?? null,
-        currency: input.currency ?? 'TTD',
-        timeline: input.timeline ?? null,
-        attachments: input.attachments ?? [],
-      },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    await this.notifications.create({
-      businessId: input.toBusinessId,
-      type: 'community_quote_request',
-      title: 'New Quote Request',
-      body: `${request.fromBusiness.name} sent you a quote request: "${input.title}"`,
-      data: { quoteRequestId: request.id, fromBusinessId },
-    });
-
-    if (input.aiSuggestionSource) {
-      void this.matching.recordSuggestionEvent(fromBusinessId, {
-        eventType: 'QUOTE_REQUESTED',
-        source: input.aiSuggestionSource,
-        targetBusinessId: input.toBusinessId,
-        score: input.aiSuggestionScore,
-        metadata: { quoteRequestId: request.id, title: input.title },
-      });
-    }
-
-    return request;
+    return this.directoryCommerceDelegate.createQuoteRequest(fromBusinessId, input);
   }
 
   async listQuoteRequests(businessId: string, direction: 'sent' | 'received' = 'received') {
-    const where = direction === 'sent'
-      ? { fromBusinessId: businessId }
-      : { toBusinessId: businessId };
-
-    return this.prisma.client.communityQuoteRequest.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
+    return this.directoryCommerceDelegate.listQuoteRequests(businessId, direction);
   }
 
   async respondToQuoteRequest(businessId: string, requestId: string, input: {
     status: 'RESPONDED' | 'DECLINED';
     responseNote?: string;
   }) {
-    const request = await this.prisma.client.communityQuoteRequest.update({
-      where: { id: requestId, toBusinessId: businessId },
-      data: {
-        status: input.status,
-        responseNote: input.responseNote ?? null,
-        respondedAt: new Date(),
-      },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    const action = input.status === 'RESPONDED' ? 'responded to' : 'declined';
-    await this.notifications.create({
-      businessId: request.fromBusinessId,
-      type: 'community_quote_response',
-      title: `Quote Request ${input.status === 'RESPONDED' ? 'Response' : 'Declined'}`,
-      body: `${request.toBusiness.name} ${action} your quote request: "${request.title}"`,
-      data: { quoteRequestId: request.id, toBusinessId: businessId },
-    });
-
-    if (input.status === 'RESPONDED') {
-      void this.matching.recordSuggestionEvent(request.fromBusinessId, {
-        eventType: 'CONNECTION_MADE',
-        source: 'quote_request',
-        targetBusinessId: businessId,
-        metadata: { quoteRequestId: request.id, title: request.title },
-      });
-    }
-
-    await this.reputation.recalculate(businessId).catch(() => {});
-
-    return request;
+    return this.directoryCommerceDelegate.respondToQuoteRequest(businessId, requestId, input);
   }
 
   // ==========================================
@@ -710,81 +486,18 @@ export class CommunityService {
     opportunity: string;
     context?: string;
   }) {
-    await this.assertMayContact(fromBusinessId, input.toBusinessId);
-    const referral = await this.prisma.client.communityReferral.create({
-      data: {
-        fromBusinessId,
-        toBusinessId: input.toBusinessId,
-        referredToName: input.referredToName,
-        referredToEmail: input.referredToEmail ?? null,
-        referredToPhone: input.referredToPhone ?? null,
-        opportunity: input.opportunity,
-        context: input.context ?? null,
-      },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    await this.notifications.create({
-      businessId: input.toBusinessId,
-      type: 'community_referral',
-      title: 'New Referral',
-      body: `${referral.fromBusiness.name} referred you to ${input.referredToName} for: "${input.opportunity}"`,
-      data: { referralId: referral.id, fromBusinessId },
-    });
-
-    return referral;
+    return this.directoryCommerceDelegate.createReferral(fromBusinessId, input);
   }
 
   async listReferrals(businessId: string, direction: 'sent' | 'received' = 'received') {
-    const where = direction === 'sent'
-      ? { fromBusinessId: businessId }
-      : { toBusinessId: businessId };
-
-    return this.prisma.client.communityReferral.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
+    return this.directoryCommerceDelegate.listReferrals(businessId, direction);
   }
 
   async updateReferralStatus(businessId: string, referralId: string, input: {
     status: 'VIEWED' | 'ACCEPTED' | 'COMPLETED' | 'DECLINED';
     statusNote?: string;
   }) {
-    const referral = await this.prisma.client.communityReferral.update({
-      where: { id: referralId, toBusinessId: businessId },
-      data: {
-        status: input.status,
-        statusNote: input.statusNote ?? null,
-      },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    if (['ACCEPTED', 'COMPLETED', 'DECLINED'].includes(input.status)) {
-      await this.notifications.create({
-        businessId: referral.fromBusinessId,
-        type: 'community_referral_update',
-        title: `Referral ${input.status.toLowerCase()}`,
-        body: `${referral.toBusiness.name} ${input.status.toLowerCase()} your referral for "${referral.opportunity}"`,
-        data: { referralId: referral.id },
-      });
-    }
-
-    await Promise.all([
-      this.reputation.recalculate(referral.fromBusinessId).catch(() => {}),
-      this.reputation.recalculate(referral.toBusinessId).catch(() => {}),
-    ]);
-
-    return referral;
+    return this.directoryCommerceDelegate.updateReferralStatus(businessId, referralId, input);
   }
 
   // ==========================================
@@ -799,81 +512,18 @@ export class CommunityService {
     proposedTerms?: string;
     timeline?: string;
   }) {
-    await this.assertMayContact(fromBusinessId, input.toBusinessId);
-    const collab = await this.prisma.client.communityCollaboration.create({
-      data: {
-        fromBusinessId,
-        toBusinessId: input.toBusinessId,
-        type: input.type ?? 'SUBCONTRACTING',
-        title: input.title,
-        scope: input.scope,
-        proposedTerms: input.proposedTerms ?? null,
-        timeline: input.timeline ?? null,
-      },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    await this.notifications.create({
-      businessId: input.toBusinessId,
-      type: 'community_collaboration',
-      title: 'New Collaboration Proposal',
-      body: `${collab.fromBusiness.name} proposed a collaboration: "${input.title}"`,
-      data: { collaborationId: collab.id, fromBusinessId, type: input.type ?? 'SUBCONTRACTING' },
-    });
-
-    return collab;
+    return this.directoryCommerceDelegate.createCollaboration(fromBusinessId, input);
   }
 
   async listCollaborations(businessId: string, direction: 'sent' | 'received' = 'received') {
-    const where = direction === 'sent'
-      ? { fromBusinessId: businessId }
-      : { toBusinessId: businessId };
-
-    return this.prisma.client.communityCollaboration.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
+    return this.directoryCommerceDelegate.listCollaborations(businessId, direction);
   }
 
   async respondToCollaboration(businessId: string, collabId: string, input: {
     status: 'ACCEPTED' | 'DECLINED';
     responseNote?: string;
   }) {
-    const collab = await this.prisma.client.communityCollaboration.update({
-      where: { id: collabId, toBusinessId: businessId },
-      data: {
-        status: input.status,
-        responseNote: input.responseNote ?? null,
-        respondedAt: new Date(),
-      },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    const action = input.status === 'ACCEPTED' ? 'accepted' : 'declined';
-    await this.notifications.create({
-      businessId: collab.fromBusinessId,
-      type: 'community_collaboration_response',
-      title: `Collaboration ${input.status === 'ACCEPTED' ? 'Accepted' : 'Declined'}`,
-      body: `${collab.toBusiness.name} ${action} your collaboration proposal: "${collab.title}"`,
-      data: { collaborationId: collab.id },
-    });
-
-    await Promise.all([
-      this.reputation.recalculate(collab.fromBusinessId).catch(() => {}),
-      this.reputation.recalculate(collab.toBusinessId).catch(() => {}),
-    ]);
-
-    return collab;
+    return this.directoryCommerceDelegate.respondToCollaboration(businessId, collabId, input);
   }
 
   // ==========================================
@@ -881,8 +531,7 @@ export class CommunityService {
   // ==========================================
 
   private generateThreadId(businessId1: string, businessId2: string): string {
-    const sorted = [businessId1, businessId2].sort();
-    return `thread_${sorted[0]}_${sorted[1]}`;
+    return this.messagingTrustDelegate.generateThreadId(businessId1, businessId2);
   }
 
   async sendMessage(fromBusinessId: string, input: {
@@ -891,116 +540,15 @@ export class CommunityService {
     aiDraftUsed?: boolean;
     aiSuggestionSource?: string;
   }) {
-    await this.assertMayContact(fromBusinessId, input.toBusinessId);
-    const threadId = this.generateThreadId(fromBusinessId, input.toBusinessId);
-
-    const message = await this.prisma.client.businessMessage.create({
-      data: {
-        fromBusinessId,
-        toBusinessId: input.toBusinessId,
-        threadId,
-        content: input.content,
-      },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    await this.notifications.create({
-      businessId: input.toBusinessId,
-      type: 'community_message',
-      title: 'New Message',
-      body: `${message.fromBusiness.name} sent you a message`,
-      data: { messageId: message.id, threadId, fromBusinessId },
-    });
-
-    if (input.aiDraftUsed || input.aiSuggestionSource) {
-      const source = input.aiSuggestionSource || 'message_modal';
-      if (input.aiDraftUsed) {
-        void this.matching.recordSuggestionEvent(fromBusinessId, {
-          eventType: 'INTRO_DRAFT_USED',
-          source,
-          targetBusinessId: input.toBusinessId,
-          metadata: { messageId: message.id },
-        });
-      }
-      void this.matching.recordSuggestionEvent(fromBusinessId, {
-        eventType: 'MESSAGE_SENT',
-        source,
-        targetBusinessId: input.toBusinessId,
-        metadata: { messageId: message.id, aiDraftUsed: !!input.aiDraftUsed },
-      });
-    }
-
-    return message;
+    return this.messagingTrustDelegate.sendMessage(fromBusinessId, input);
   }
 
   async listThreads(businessId: string) {
-    const messages = await this.prisma.client.businessMessage.findMany({
-      where: {
-        OR: [
-          { fromBusinessId: businessId },
-          { toBusinessId: businessId },
-        ],
-      },
-      orderBy: { createdAt: 'desc' },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    const threadMap = new Map<string, {
-      threadId: string;
-      otherBusiness: any;
-      lastMessage: any;
-      unreadCount: number;
-    }>();
-
-    for (const msg of messages) {
-      const tid = msg.threadId ?? this.generateThreadId(msg.fromBusinessId, msg.toBusinessId);
-      if (!threadMap.has(tid)) {
-        const otherBusiness = msg.fromBusinessId === businessId ? msg.toBusiness : msg.fromBusiness;
-        threadMap.set(tid, {
-          threadId: tid,
-          otherBusiness,
-          lastMessage: msg,
-          unreadCount: 0,
-        });
-      }
-      if (msg.toBusinessId === businessId && !msg.read) {
-        const existing = threadMap.get(tid)!;
-        existing.unreadCount++;
-      }
-    }
-
-    return Array.from(threadMap.values());
+    return this.messagingTrustDelegate.listThreads(businessId);
   }
 
   async getThread(businessId: string, otherBusinessId: string) {
-    const threadId = this.generateThreadId(businessId, otherBusinessId);
-
-    const messages = await this.prisma.client.businessMessage.findMany({
-      where: { threadId },
-      orderBy: { createdAt: 'asc' },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-      },
-    });
-    // V1-AR-ACCESS-2 (D-376, D-377): the other business is named when a thread
-    // between the two exists, or when it is listed and not deleted; otherwise
-    // the answer is the unknown id's (no messages, otherBusiness null).
-    const otherBusiness = messages.length > 0
-      ? await this.prisma.client.business.findUnique({ where: { id: otherBusinessId }, select: this.businessSelect })
-      : await this.prisma.client.business.findFirst({ where: { id: otherBusinessId, ...LISTED_BUSINESS }, select: this.businessSelect });
-
-    await this.prisma.client.businessMessage.updateMany({
-      where: { threadId, toBusinessId: businessId, read: false },
-      data: { read: true, readAt: new Date() },
-    });
-
-    return { messages, otherBusiness };
+    return this.messagingTrustDelegate.getThread(businessId, otherBusinessId);
   }
 
   // ==========================================
@@ -1048,39 +596,19 @@ export class CommunityService {
   }
 
   async saveBusiness(businessId: string, savedBusinessId: string, note?: string) {
-    await this.assertListedTarget(savedBusinessId);
-    return this.prisma.client.savedBusiness.upsert({
-      where: { businessId_savedBusinessId: { businessId, savedBusinessId } },
-      create: { businessId, savedBusinessId, note: note ?? null },
-      update: { note: note ?? undefined },
-      include: {
-        savedBusiness: { select: { ...this.businessSelect, bio: true, city: true, country: true, skills: true } },
-      },
-    });
+    return this.messagingTrustDelegate.saveBusiness(businessId, savedBusinessId, note);
   }
 
   async unsaveBusiness(businessId: string, savedBusinessId: string) {
-    return this.prisma.client.savedBusiness.delete({
-      where: { businessId_savedBusinessId: { businessId, savedBusinessId } },
-    });
+    return this.messagingTrustDelegate.unsaveBusiness(businessId, savedBusinessId);
   }
 
   async listSavedBusinesses(businessId: string) {
-    return this.prisma.client.savedBusiness.findMany({
-      // V1-AR-ACCESS-2 (D-376): the shortlist shows listed, live businesses only.
-      where: { businessId, savedBusiness: { ...LISTED_BUSINESS } },
-      orderBy: { createdAt: 'desc' },
-      include: {
-        savedBusiness: { select: { ...this.businessSelect, bio: true, city: true, country: true, skills: true } },
-      },
-    });
+    return this.messagingTrustDelegate.listSavedBusinesses(businessId);
   }
 
   async isBusinessSaved(businessId: string, savedBusinessId: string) {
-    const record = await this.prisma.client.savedBusiness.findUnique({
-      where: { businessId_savedBusinessId: { businessId, savedBusinessId } },
-    });
-    return { saved: !!record };
+    return this.messagingTrustDelegate.isBusinessSaved(businessId, savedBusinessId);
   }
 
   // ==========================================
@@ -1088,50 +616,7 @@ export class CommunityService {
   // ==========================================
 
   async getInteractionHistory(businessId: string, otherBusinessId: string) {
-    const [quoteRequests, referrals, collaborations, messages] = await Promise.all([
-      this.prisma.client.communityQuoteRequest.findMany({
-        where: {
-          OR: [
-            { fromBusinessId: businessId, toBusinessId: otherBusinessId },
-            { fromBusinessId: otherBusinessId, toBusinessId: businessId },
-          ],
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 10,
-      }),
-      this.prisma.client.communityReferral.findMany({
-        where: {
-          OR: [
-            { fromBusinessId: businessId, toBusinessId: otherBusinessId },
-            { fromBusinessId: otherBusinessId, toBusinessId: businessId },
-          ],
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 10,
-      }),
-      this.prisma.client.communityCollaboration.findMany({
-        where: {
-          OR: [
-            { fromBusinessId: businessId, toBusinessId: otherBusinessId },
-            { fromBusinessId: otherBusinessId, toBusinessId: businessId },
-          ],
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 10,
-      }),
-      this.prisma.client.businessMessage.findMany({
-        where: {
-          OR: [
-            { fromBusinessId: businessId, toBusinessId: otherBusinessId },
-            { fromBusinessId: otherBusinessId, toBusinessId: businessId },
-          ],
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 5,
-      }),
-    ]);
-
-    return { quoteRequests, referrals, collaborations, recentMessages: messages };
+    return this.messagingTrustDelegate.getInteractionHistory(businessId, otherBusinessId);
   }
 
   // ==========================================
@@ -1139,468 +624,63 @@ export class CommunityService {
   // ==========================================
 
   async listDirectory(filters?: { search?: string; industry?: string; stage?: string; skill?: string; page?: number; limit?: number }) {
-    // V1-AR-ACCESS-2 (D-376): only businesses that opted in to the public listing, never a deleted one.
-    const where: any = { ...LISTED_BUSINESS };
-    if (filters?.industry) where.industry = filters.industry;
-    if (filters?.stage) where.businessStage = filters.stage;
-    if (filters?.skill) where.skills = { has: filters.skill };
-    if (filters?.search) {
-      where.OR = [
-        { name: { contains: filters.search, mode: 'insensitive' } },
-        { headline: { contains: filters.search, mode: 'insensitive' } },
-        { industry: { contains: filters.search, mode: 'insensitive' } },
-      ];
-    }
-
-    const page = filters?.page ?? 1;
-    const limit = filters?.limit ?? 20;
-    const skip = (page - 1) * limit;
-
-    const [data, total] = await Promise.all([
-      this.prisma.client.business.findMany({
-        where,
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-          logoUrl: true,
-          headline: true,
-          bio: true,
-          industry: true,
-          skills: true,
-          businessStage: true,
-          city: true,
-          country: true,
-          tagline: true,
-          acceptingWork: true,
-          currentCapacity: true,
-          leadTime: true,
-          preferredProjectTypes: true,
-          budgetFit: true,
-          positioningStatement: true,
-          profileCompleteness: true,
-          products: {
-            where: { ...LIVE_PRODUCT },
-            select: { id: true, name: true, price: true, currency: true, category: true },
-            take: 3,
-            orderBy: { createdAt: 'desc' },
-          },
-          services: {
-            where: { ...LIVE_SERVICE },
-            select: { id: true, name: true, price: true },
-            take: 3,
-            orderBy: { createdAt: 'desc' },
-          },
-          _count: {
-            select: {
-              communityPosts: true,
-              cohortMembers: true,
-              networkConnectionsTo: true,
-              endorsementsReceived: true,
-            },
-          },
-          reputation: {
-            select: {
-              averageRating: true,
-              totalReviews: true,
-              totalCompleted: true,
-              isVerified: true,
-              reputationScore: true,
-              onTimeRate: true,
-            },
-          },
-          createdAt: true,
-        },
-        skip,
-        take: limit,
-        orderBy: [{ profileCompleteness: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
-      }),
-      this.prisma.client.business.count({ where }),
-    ]);
-
-    const enriched = data.map((biz: any) => {
-      const { reputation, ...rest } = biz;
-      return {
-        ...rest,
-        averageRating: reputation?.averageRating ?? 0,
-        totalReviews: reputation?.totalReviews ?? 0,
-        totalCompleted: reputation?.totalCompleted ?? 0,
-        isVerified: reputation?.isVerified ?? false,
-        reputationScore: reputation?.reputationScore ?? 0,
-        onTimeRate: reputation?.onTimeRate ?? 0,
-      };
-    });
-
-    return { data: enriched, total, page, limit };
+    return this.directoryCommerceDelegate.listDirectory(filters);
   }
+
   async createConnection(fromBusinessId: string, toBusinessId: string, type: string = 'FOLLOW') {
-    if (fromBusinessId === toBusinessId) return { error: 'Cannot connect to yourself' };
-
-    const existing = await this.prisma.client.networkConnection.findUnique({
-      where: {
-        fromBusinessId_toBusinessId_type: { fromBusinessId, toBusinessId, type },
-      },
-    });
-    if (existing) return existing;
-    await this.assertListedTarget(toBusinessId);
-
-    return this.prisma.client.networkConnection.create({
-      data: { fromBusinessId, toBusinessId, type },
-    });
+    return this.messagingTrustDelegate.createConnection(fromBusinessId, toBusinessId, type);
   }
 
   async removeConnection(fromBusinessId: string, toBusinessId: string, type: string = 'FOLLOW') {
-    try {
-      return await this.prisma.client.networkConnection.delete({
-        where: {
-          fromBusinessId_toBusinessId_type: { fromBusinessId, toBusinessId, type },
-        },
-      });
-    } catch (__nfErr) { __kfNfLogger.warn(`[community.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
-      return null;
-    }
+    return this.messagingTrustDelegate.removeConnection(fromBusinessId, toBusinessId, type);
   }
 
   async getConnections(businessId: string, direction: 'from' | 'to' = 'from', type?: string) {
-    // V1-AR-ACCESS-2 (D-376): the businesses the caller follows are shown while
-    // they are listed and live; those that follow the caller are unchanged.
-    const where: any = direction === 'from'
-      ? { fromBusinessId: businessId, toBusiness: { ...LISTED_BUSINESS } }
-      : { toBusinessId: businessId };
-    if (type) where.type = type;
-
-    return this.prisma.client.networkConnection.findMany({
-      where,
-      include: {
-        fromBusiness: {
-          select: { id: true, name: true, logoUrl: true, headline: true, industry: true, acceptingWork: true, currentCapacity: true, slug: true },
-        },
-        toBusiness: {
-          select: { id: true, name: true, logoUrl: true, headline: true, industry: true, acceptingWork: true, currentCapacity: true, slug: true },
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+    return this.messagingTrustDelegate.getConnections(businessId, direction, type);
   }
 
   async getConnectionStatus(fromBusinessId: string, toBusinessId: string) {
-    const connections = await this.prisma.client.networkConnection.findMany({
-      where: { fromBusinessId, toBusinessId },
-    });
-    return {
-      following: connections.some((c) => c.type === 'FOLLOW'),
-      saved: connections.some((c) => c.type === 'SAVE'),
-    };
+    return this.messagingTrustDelegate.getConnectionStatus(fromBusinessId, toBusinessId);
   }
 
   async createEndorsement(fromBusinessId: string, toBusinessId: string, skill: string, message?: string) {
-    if (fromBusinessId === toBusinessId) return { error: 'Cannot endorse yourself' };
-
-    const isConnected = await this.prisma.client.networkConnection.findFirst({
-      where: {
-        OR: [
-          { fromBusinessId, toBusinessId, type: 'FOLLOW' },
-          { fromBusinessId: toBusinessId, toBusinessId: fromBusinessId, type: 'FOLLOW' },
-        ],
-      },
-    });
-    if (!isConnected) return { error: 'Must be connected to endorse' };
-
-    const existing = await this.prisma.client.endorsement.findUnique({
-      where: {
-        fromBusinessId_toBusinessId_skill: { fromBusinessId, toBusinessId, skill },
-      },
-    });
-    if (existing) return { error: 'Already endorsed this skill' };
-
-    const endorsement = await this.prisma.client.endorsement.create({
-      data: { fromBusinessId, toBusinessId, skill, message: message ?? null },
-      include: {
-        fromBusiness: { select: { id: true, name: true, logoUrl: true, headline: true } },
-      },
-    });
-
-    this.notifications.create({
-      businessId: toBusinessId,
-      type: 'endorsement',
-      title: `${endorsement.fromBusiness.name} endorsed your skill`,
-      body: `${endorsement.fromBusiness.name} endorsed you for "${skill}"`,
-      data: {
-        endorserBusinessId: fromBusinessId,
-        endorserName: endorsement.fromBusiness.name,
-        skill,
-        link: `/app/command-center`,
-      },
-    }).catch(() => {});
-
-    return endorsement;
+    return this.messagingTrustDelegate.createEndorsement(fromBusinessId, toBusinessId, skill, message);
   }
 
   async updateEndorsement(fromBusinessId: string, toBusinessId: string, skill: string, message: string) {
-    const endorsement = await this.prisma.client.endorsement.findUnique({
-      where: {
-        fromBusinessId_toBusinessId_skill: { fromBusinessId, toBusinessId, skill },
-      },
-    });
-    if (!endorsement) return { error: 'Endorsement not found' };
-
-    return this.prisma.client.endorsement.update({
-      where: {
-        fromBusinessId_toBusinessId_skill: { fromBusinessId, toBusinessId, skill },
-      },
-      data: { message: message || null },
-      include: {
-        fromBusiness: { select: { id: true, name: true, logoUrl: true, headline: true } },
-      },
-    });
+    return this.messagingTrustDelegate.updateEndorsement(fromBusinessId, toBusinessId, skill, message);
   }
 
   async removeEndorsement(fromBusinessId: string, toBusinessId: string, skill: string) {
-    try {
-      return await this.prisma.client.endorsement.delete({
-        where: {
-          fromBusinessId_toBusinessId_skill: { fromBusinessId, toBusinessId, skill },
-        },
-      });
-    } catch (__nfErr) { __kfNfLogger.warn(`[community.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
-      return null;
-    }
+    return this.messagingTrustDelegate.removeEndorsement(fromBusinessId, toBusinessId, skill);
   }
 
   async getEndorsements(businessId: string) {
-    const endorsements = await this.prisma.client.endorsement.findMany({
-      where: { toBusinessId: businessId },
-      include: {
-        fromBusiness: { select: { id: true, name: true, logoUrl: true, headline: true } },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-
-    const skillMap = new Map<string, number>();
-    for (const e of endorsements) {
-      skillMap.set(e.skill, (skillMap.get(e.skill) || 0) + 1);
-    }
-    const topSkills = Array.from(skillMap.entries())
-      .map(([skill, count]) => ({ skill, count }))
-      .sort((a, b) => b.count - a.count);
-
-    return { endorsements, topSkills, total: endorsements.length };
+    return this.messagingTrustDelegate.getEndorsements(businessId);
   }
 
   async getMyEndorsementsGiven(fromBusinessId: string, toBusinessId: string) {
-    return this.prisma.client.endorsement.findMany({
-      where: { fromBusinessId, toBusinessId },
-      select: { skill: true, message: true },
-    });
+    return this.messagingTrustDelegate.getMyEndorsementsGiven(fromBusinessId, toBusinessId);
   }
 
   async getTrustSignals(businessId: string): Promise<TrustSignals> {
-    // V1-AR-ACCESS-2 (D-376): an unlisted or deleted business answers the empty signals of an unknown id.
-    const business = await this.prisma.client.business.findFirst({
-      where: { id: businessId, ...LISTED_BUSINESS },
-      select: {
-        profileCompleteness: true,
-        acceptingWork: true,
-        _count: {
-          select: {
-            communityPosts: true,
-            cohortMembers: true,
-            networkConnectionsTo: true,
-            endorsementsReceived: true,
-            products: true,
-            services: true,
-          },
-        },
-      },
-    });
-
-    if (!business) return {
-      reputationScore: 0, badges: [], endorsementCount: 0, topEndorsedSkills: [],
-      isVerified: false, verifiedAt: null, averageRating: 0, totalReviews: 0,
-      totalCompleted: 0, completedQuotes: 0, completedCollabs: 0, completedReferrals: 0,
-      onTimeRate: 0, responseTimeHours: null, repeatClientRate: 0,
-      referralsSent: 0, referralsConverted: 0, referralsReceived: 0, referralsAccepted: 0,
-    };
-
-    const [endorsementData, repSnap] = await Promise.all([
-      this.getEndorsements(businessId),
-      this.reputation.getOrCompute(businessId),
-    ]);
-
-    const { badges, reputationScore: badgeRep } = computeBadgesAndReputation({
-      profileCompleteness: business.profileCompleteness,
-      productCount: business._count.products,
-      serviceCount: business._count.services,
-      postCount: business._count.communityPosts,
-      followerCount: business._count.networkConnectionsTo,
-      endorsementCount: endorsementData.total,
-      cohortCount: business._count.cohortMembers,
-    });
-
-    if (repSnap.isVerified && !badges.some((b) => b.id === 'verified_provider')) {
-      badges.push({ id: 'verified_provider', label: 'Verified Provider', icon: 'shield-check' });
-    }
-
-    const reputationScore = repSnap.totalReviews > 0 || repSnap.totalCompleted > 0
-      ? repSnap.reputationScore
-      : badgeRep;
-
-    return {
-      reputationScore,
-      badges,
-      endorsementCount: endorsementData.total,
-      topEndorsedSkills: endorsementData.topSkills.slice(0, 5),
-      isVerified: repSnap.isVerified,
-      verifiedAt: repSnap.verifiedAt ? repSnap.verifiedAt.toISOString() : null,
-      averageRating: repSnap.averageRating,
-      totalReviews: repSnap.totalReviews,
-      totalCompleted: repSnap.totalCompleted,
-      completedQuotes: repSnap.completedQuotes,
-      completedCollabs: repSnap.completedCollabs,
-      completedReferrals: repSnap.completedReferrals,
-      onTimeRate: repSnap.onTimeRate,
-      responseTimeHours: repSnap.responseTimeHours,
-      repeatClientRate: repSnap.repeatClientRate,
-      referralsSent: repSnap.referralsSent,
-      referralsConverted: repSnap.referralsConverted,
-      referralsReceived: repSnap.referralsReceived,
-      referralsAccepted: repSnap.referralsAccepted,
-    };
+    return this.messagingTrustDelegate.getTrustSignals(businessId);
   }
 
   async getOrCreateConversation(businessIdA: string, businessIdB: string) {
-    if (businessIdA === businessIdB) return { error: 'Cannot message yourself' };
-
-    const [participantAId, participantBId] = [businessIdA, businessIdB].sort();
-
-    const existing = await this.prisma.client.conversation.findUnique({
-      where: { participantAId_participantBId: { participantAId, participantBId } },
-      include: {
-        participantA: { select: this.businessSelect },
-        participantB: { select: this.businessSelect },
-      },
-    });
-    if (existing) return existing;
-
-    return this.prisma.client.conversation.create({
-      data: { participantAId, participantBId },
-      include: {
-        participantA: { select: this.businessSelect },
-        participantB: { select: this.businessSelect },
-      },
-    });
+    return this.messagingTrustDelegate.getOrCreateConversation(businessIdA, businessIdB);
   }
 
   async getConversations(businessId: string) {
-    const conversations = await this.prisma.client.conversation.findMany({
-      where: {
-        OR: [
-          { participantAId: businessId },
-          { participantBId: businessId },
-        ],
-      },
-      include: {
-        participantA: { select: this.businessSelect },
-        participantB: { select: this.businessSelect },
-        messages: {
-          orderBy: { createdAt: 'desc' },
-          take: 1,
-          include: {
-            senderBusiness: { select: { id: true, name: true } },
-          },
-        },
-      },
-      orderBy: { lastMessageAt: 'desc' },
-    });
-
-    return conversations.map((c) => {
-      const otherBusiness = c.participantAId === businessId ? c.participantB : c.participantA;
-      const lastMessage = c.messages[0] ?? null;
-      return {
-        id: c.id,
-        otherBusiness,
-        lastMessage: lastMessage ? {
-          id: lastMessage.id,
-          content: lastMessage.content,
-          senderName: lastMessage.senderBusiness.name,
-          isMine: lastMessage.senderBusinessId === businessId,
-          createdAt: lastMessage.createdAt,
-          readAt: lastMessage.readAt,
-        } : null,
-        lastMessageAt: c.lastMessageAt,
-        createdAt: c.createdAt,
-      };
-    });
+    return this.messagingTrustDelegate.getConversations(businessId);
   }
 
   async getConversationMessages(businessId: string, conversationId: string, page = 1, limit = 50) {
-    const conversation = await this.prisma.client.conversation.findFirst({
-      where: {
-        id: conversationId,
-        OR: [
-          { participantAId: businessId },
-          { participantBId: businessId },
-        ],
-      },
-      include: {
-        participantA: { select: this.businessSelect },
-        participantB: { select: this.businessSelect },
-      },
-    });
-
-    if (!conversation) return { error: 'Conversation not found' };
-
-    const skip = (page - 1) * limit;
-    const [messages, total] = await Promise.all([
-      this.prisma.client.directMessage.findMany({
-        where: { conversationId },
-        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
-        include: {
-          senderBusiness: { select: this.businessSelect },
-        },
-        skip,
-        take: limit,
-      }),
-      this.prisma.client.directMessage.count({ where: { conversationId } }),
-    ]);
-
-    await this.prisma.client.directMessage.updateMany({
-      where: {
-        conversationId,
-        senderBusinessId: { not: businessId },
-        readAt: null,
-      },
-      data: { readAt: new Date() },
-    });
-
-    const otherBusiness = conversation.participantAId === businessId
-      ? conversation.participantB : conversation.participantA;
-
-    return { messages, total, page, limit, otherBusiness, conversationId };
+    return this.messagingTrustDelegate.getConversationMessages(businessId, conversationId, page, limit);
   }
 
   async getUnreadMessageCount(businessId: string) {
-    const conversations = await this.prisma.client.conversation.findMany({
-      where: {
-        OR: [
-          { participantAId: businessId },
-          { participantBId: businessId },
-        ],
-      },
-      select: { id: true },
-    });
-
-    if (conversations.length === 0) return { count: 0 };
-
-    const count = await this.prisma.client.directMessage.count({
-      where: {
-        conversationId: { in: conversations.map((c) => c.id) },
-        senderBusinessId: { not: businessId },
-        readAt: null,
-      },
-    });
-
-    return { count };
+    return this.messagingTrustDelegate.getUnreadMessageCount(businessId);
   }
 
   async createCollabRequest(
@@ -1608,146 +688,30 @@ export class CommunityService {
     toBusinessId: string,
     input: { type?: string; title: string; message?: string; aiSuggestionSource?: string },
   ) {
-    if (fromBusinessId === toBusinessId) return { error: 'Cannot send a request to yourself' };
-    await this.assertMayContact(fromBusinessId, toBusinessId);
-
-    const existing = await this.prisma.client.collaborationRequest.findFirst({
-      where: {
-        fromBusinessId,
-        toBusinessId,
-        status: 'PENDING',
-      },
-    });
-    if (existing) return { error: 'You already have a pending request with this business' };
-
-    const request = await this.prisma.client.collaborationRequest.create({
-      data: {
-        fromBusinessId,
-        toBusinessId,
-        type: input.type ?? 'COLLABORATION',
-        title: input.title,
-        message: input.message ?? null,
-      },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    await this.prisma.client.communityNotification.create({
-      data: {
-        businessId: toBusinessId,
-        type: 'COLLAB_REQUEST',
-        title: `${request.fromBusiness.name} sent you a ${request.type.toLowerCase()} request`,
-        body: request.title,
-        referenceId: request.id,
-        referenceType: 'COLLAB_REQUEST',
-      },
-    });
-
-    if (input.aiSuggestionSource) {
-      void this.matching.recordSuggestionEvent(fromBusinessId, {
-        eventType: 'COLLAB_CREATED',
-        source: input.aiSuggestionSource,
-        targetBusinessId: toBusinessId,
-        metadata: { collabRequestId: request.id, type: request.type, title: request.title },
-      });
-    }
-
-    return request;
+    return this.messagingTrustDelegate.createCollabRequest(fromBusinessId, toBusinessId, input);
   }
 
   async respondToCollabRequest(businessId: string, requestId: string, status: 'ACCEPTED' | 'DECLINED') {
-    const request = await this.prisma.client.collaborationRequest.findFirst({
-      where: { id: requestId, toBusinessId: businessId, status: 'PENDING' },
-      include: {
-        toBusiness: { select: { name: true } },
-      },
-    });
-    if (!request) return { error: 'Request not found or already responded' };
-
-    const updated = await this.prisma.client.collaborationRequest.update({
-      where: { id: requestId },
-      data: { status, respondedAt: new Date() },
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-    });
-
-    if (status === 'ACCEPTED') {
-      void this.matching.recordSuggestionEvent(request.fromBusinessId, {
-        eventType: 'CONNECTION_MADE',
-        source: 'collab_request',
-        targetBusinessId: request.toBusinessId,
-        metadata: { collabRequestId: request.id, type: request.type },
-      });
-    }
-
-    await this.prisma.client.communityNotification.create({
-      data: {
-        businessId: request.fromBusinessId,
-        type: 'COLLAB_RESPONSE',
-        title: `${request.toBusiness.name} ${status.toLowerCase()} your ${request.type.toLowerCase()} request`,
-        body: request.title,
-        referenceId: request.id,
-        referenceType: 'COLLAB_REQUEST',
-      },
-    });
-
-    return updated;
+    return this.messagingTrustDelegate.respondToCollabRequest(businessId, requestId, status);
   }
 
   async getCollabRequests(businessId: string, direction: 'incoming' | 'outgoing' = 'incoming', status?: string) {
-    const where: any = direction === 'incoming'
-      ? { toBusinessId: businessId }
-      : { fromBusinessId: businessId };
-    if (status) where.status = status;
-
-    return this.prisma.client.collaborationRequest.findMany({
-      where,
-      include: {
-        fromBusiness: { select: this.businessSelect },
-        toBusiness: { select: this.businessSelect },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+    return this.messagingTrustDelegate.getCollabRequests(businessId, direction, status);
   }
 
   async getNotifications(businessId: string, page = 1, limit = 20) {
-    const skip = (page - 1) * limit;
-    const [data, total, unreadCount] = await Promise.all([
-      this.prisma.client.communityNotification.findMany({
-        where: { businessId },
-        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-        skip,
-        take: limit,
-      }),
-      this.prisma.client.communityNotification.count({ where: { businessId } }),
-      this.prisma.client.communityNotification.count({ where: { businessId, isRead: false } }),
-    ]);
-
-    return { data, total, unreadCount, page, limit };
+    return this.messagingTrustDelegate.getNotifications(businessId, page, limit);
   }
 
   async markNotificationRead(businessId: string, notificationId: string) {
-    return this.prisma.client.communityNotification.update({
-      where: { id: notificationId, businessId },
-      data: { isRead: true },
-    });
+    return this.messagingTrustDelegate.markNotificationRead(businessId, notificationId);
   }
 
   async markAllNotificationsRead(businessId: string) {
-    return this.prisma.client.communityNotification.updateMany({
-      where: { businessId, isRead: false },
-      data: { isRead: true },
-    });
+    return this.messagingTrustDelegate.markAllNotificationsRead(businessId);
   }
 
   async getUnreadNotificationCount(businessId: string) {
-    const count = await this.prisma.client.communityNotification.count({
-      where: { businessId, isRead: false },
-    });
-    return { count };
+    return this.messagingTrustDelegate.getUnreadNotificationCount(businessId);
   }
 }

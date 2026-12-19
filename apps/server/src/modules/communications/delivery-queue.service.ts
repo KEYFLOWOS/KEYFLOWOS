@@ -1,32 +1,33 @@
-import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { randomUUID } from 'node:crypto';
 import { decryptNestedRecord } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import type { ModuleLevelActor } from '../../core/auth/member-module-level';
-import { channelRecipients, channelSendRefusal, RECEIVER_MAY_NOT_OPEN } from '../../core/communications/channel-audience';
+import { channelSendRefusal, RECEIVER_MAY_NOT_OPEN } from '../../core/communications/channel-audience';
 import { AdapterRegistryService } from './adapters/adapter-registry.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
-import { ChannelAdapter, PublishPayload, PublishResponse } from './adapters/channel-adapter.interface';
-import {
-  buildResendEffectSnapshot,
-  fingerprintResendEffect,
-  parseResendEffectSnapshot,
-  resendProviderIdempotencyKey,
-  ResendEffectSnapshot,
-} from './adapters/resend-effect';
-import { resolveSystemEmailFrom } from '../notifications/system-email.service';
+import { ChannelAdapter, PublishPayload } from './adapters/channel-adapter.interface';
+import { ResendEffectSnapshot } from './adapters/resend-effect';
 import { schedulersDisabled } from '../../core/config/env';
+import { DeliveryQueueResendDelegate, type DeliveryQueueResendHost } from './delegates/delivery-queue-resend.delegate';
+import { DeliveryQueueSchedulingDelegate, type DeliveryQueueSchedulingHost } from './delegates/delivery-queue-scheduling.delegate';
 
 const POLL_INTERVAL_MS = 30_000;
-const MAX_BATCH_SIZE = 20;
-const BACKOFF_BASE_MS = 60_000;
-const DEFAULT_TIMEZONE = 'America/Port_of_Spain';
-const RESEND_IDEMPOTENCY_WINDOW_MS = 24 * 60 * 60 * 1000;
-const RESEND_ATTEMPT_LEASE_MS = 10 * 60 * 1000;
+
+export const MAX_BATCH_SIZE = 20;
+
+export const BACKOFF_BASE_MS = 60_000;
+
+export const DEFAULT_TIMEZONE = 'America/Port_of_Spain';
+
+export const RESEND_IDEMPOTENCY_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+export const RESEND_ATTEMPT_LEASE_MS = 10 * 60 * 1000;
+
 const EMAIL_ACCOUNT_NOT_CONNECTED_MESSAGE =
   "Not sent: business email goes out only from the business's own Gmail account, and none is connected (or its access has expired). Connect Gmail in Settings > Connections, then retry.";
-const PLATFORM_SEND_UNRESOLVED_MESSAGE =
+
+export const PLATFORM_SEND_UNRESOLVED_MESSAGE =
   'An earlier send of this email through the platform sender has an unknown outcome. Business email is no longer sent that way (D-82), and sending it again through Gmail could deliver it twice: reconcile it first.';
 
 type DeliveryVariantRuntime = {
@@ -47,7 +48,7 @@ type DeliveryContentRuntime = {
   variants?: DeliveryVariantRuntime[];
 };
 
-type ResendDeliveryRuntime = {
+export type ResendDeliveryRuntime = {
   id: string;
   businessId: string;
   contentId: string;
@@ -105,7 +106,8 @@ type ResendDeliveryRuntime = {
  * abort the tick (DTD-07); sending the ciphertext is what this fixes.
  */
 const decryptLogger = new Logger('DeliveryQueueService');
-function withDecryptedConnection<T extends { destination?: { connection?: unknown } | null }>(delivery: T): T {
+
+export function withDecryptedConnection<T extends { destination?: { connection?: unknown } | null }>(delivery: T): T {
   const destination = delivery.destination;
   if (!destination?.connection) return delivery;
   let connection: unknown;
@@ -119,7 +121,7 @@ function withDecryptedConnection<T extends { destination?: { connection?: unknow
   return { ...delivery, destination: { ...destination, connection } };
 }
 
-function resolveScheduledAtUtc(scheduledAt: string, timezone?: string): Date {
+export function resolveScheduledAtUtc(scheduledAt: string, timezone?: string): Date {
   const tz = timezone || DEFAULT_TIMEZONE;
   try {
     const formatted = new Intl.DateTimeFormat('en-US', {
@@ -162,7 +164,9 @@ function resolveScheduledAtUtc(scheduledAt: string, timezone?: string): Date {
 @Injectable()
 export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(DeliveryQueueService.name);
+
   private pollInterval: ReturnType<typeof setInterval> | null = null;
+
   private processing = false;
 
   constructor(
@@ -170,6 +174,16 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     @Inject(AdapterRegistryService) private readonly adapters: AdapterRegistryService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
   ) {}
+
+  private _resendDelegate?: DeliveryQueueResendDelegate;
+  private get resendDelegate(): DeliveryQueueResendDelegate {
+    return (this._resendDelegate ??= new DeliveryQueueResendDelegate(this as unknown as DeliveryQueueResendHost));
+  }
+
+  private _schedulingDelegate?: DeliveryQueueSchedulingDelegate;
+  private get schedulingDelegate(): DeliveryQueueSchedulingDelegate {
+    return (this._schedulingDelegate ??= new DeliveryQueueSchedulingDelegate(this as unknown as DeliveryQueueSchedulingHost));
+  }
 
   onModuleInit() {
     if (schedulersDisabled()) {
@@ -458,10 +472,7 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
   }
 
   private isResendReplayWindowOpen(firstAttemptAt: Date | string | null | undefined, now = new Date()): boolean {
-    if (!firstAttemptAt) return false;
-    const started = new Date(firstAttemptAt).getTime();
-    const age = now.getTime() - started;
-    return Number.isFinite(started) && age >= -60_000 && age <= RESEND_IDEMPOTENCY_WINDOW_MS;
+    return this.resendDelegate.isResendReplayWindowOpen(firstAttemptAt, now);
   }
 
   private async bindResendEffect(delivery: ResendDeliveryRuntime, payload: PublishPayload): Promise<{
@@ -470,62 +481,7 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     idempotencyKey: string;
     delivery: ResendDeliveryRuntime;
   }> {
-    const existingSnapshot = delivery.effectSnapshot;
-    const existingFingerprint = delivery.effectFingerprint as string | null | undefined;
-    const existingKey = delivery.providerIdempotencyKey as string | null | undefined;
-
-    if (existingSnapshot || existingFingerprint || existingKey) {
-      if (!existingSnapshot || !existingFingerprint || !existingKey) {
-        throw new Error('PARTIAL_EFFECT_BINDING');
-      }
-      const snapshot = parseResendEffectSnapshot(existingSnapshot);
-      const fingerprint = fingerprintResendEffect(snapshot);
-      if (
-        fingerprint !== existingFingerprint ||
-        snapshot.businessId !== delivery.businessId ||
-        snapshot.destinationId !== delivery.destinationId ||
-        snapshot.connectionId !== delivery.destination?.connection?.id
-      ) {
-        throw new Error('EFFECT_SNAPSHOT_MISMATCH');
-      }
-      return { snapshot, fingerprint, idempotencyKey: existingKey, delivery };
-    }
-
-    if ((delivery.retryCount ?? 0) > 0) {
-      throw new Error('LEGACY_RESEND_OUTCOME_AMBIGUOUS');
-    }
-
-    const from = resolveSystemEmailFrom();
-    if (!from) throw new Error('ESP_NOT_CONFIGURED');
-    const connectionId = delivery.destination.connection?.id;
-    if (!connectionId) throw new Error('NO_CONNECTION');
-
-    const snapshot = buildResendEffectSnapshot({
-      businessId: delivery.businessId,
-      destinationId: delivery.destinationId,
-      connectionId,
-      from,
-      payload,
-      fallbackRecipient: delivery.destination.platformId,
-    });
-    const fingerprint = fingerprintResendEffect(snapshot);
-    const idempotencyKey = resendProviderIdempotencyKey(delivery.id, fingerprint);
-
-    const updated = await this.prisma.client.outboundDelivery.update({
-      where: { id: delivery.id },
-      data: {
-        effectSnapshot: snapshot,
-        effectFingerprint: fingerprint,
-        providerIdempotencyKey: idempotencyKey,
-        providerOutcome: 'NOT_ATTEMPTED',
-        consequenceState: 'NOT_STARTED',
-      },
-    });
-
-    this.logger.debug(
-      `delivery.effect.bound deliveryId=${delivery.id} effectId=${delivery.id} fingerprint=${fingerprint.slice(0, 12)}`,
-    );
-    return { snapshot, fingerprint, idempotencyKey, delivery: { ...delivery, ...updated } as ResendDeliveryRuntime };
+    return this.resendDelegate.bindResendEffect(delivery, payload);
   }
 
   private async allocateResendAttempt(delivery: ResendDeliveryRuntime): Promise<{
@@ -533,42 +489,7 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     attemptNumber: number;
     providerFirstAttemptAt: Date;
   }> {
-    const now = new Date();
-    const attemptId = randomUUID();
-    const attemptNumber = (delivery.attemptSequence ?? 0) + 1;
-    const providerFirstAttemptAt = delivery.providerFirstAttemptAt
-      ? new Date(delivery.providerFirstAttemptAt)
-      : now;
-
-    await this.prisma.client.$transaction([
-      this.prisma.client.outboundDelivery.update({
-        where: { id: delivery.id },
-        data: {
-          attemptSequence: { increment: 1 },
-          currentAttemptId: attemptId,
-          attemptStartedAt: now,
-          attemptLeaseExpiresAt: new Date(now.getTime() + RESEND_ATTEMPT_LEASE_MS),
-          providerFirstAttemptAt,
-          providerOutcome: 'ATTEMPT_IN_FLIGHT',
-        },
-      }),
-      this.prisma.client.deliveryEvent.create({
-        data: {
-          deliveryId: delivery.id,
-          eventType: 'attempt_started',
-          statusBefore: 'Sending',
-          statusAfter: 'Sending',
-          attemptNumber,
-          attemptId,
-          resultData: { effectId: delivery.id },
-        },
-      }),
-    ]);
-
-    this.logger.debug(
-      `delivery.attempt.allocated deliveryId=${delivery.id} attemptId=${attemptId} attemptNumber=${attemptNumber}`,
-    );
-    return { attemptId, attemptNumber, providerFirstAttemptAt };
+    return this.resendDelegate.allocateResendAttempt(delivery);
   }
 
   private async executeResendDelivery(
@@ -576,174 +497,11 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     adapter: ChannelAdapter,
     payload: PublishPayload,
   ): Promise<void> {
-    if (delivery.providerOutcome === 'SUCCEEDED_CONFIRMED') {
-      await this.tryRepairResendConsequences(delivery);
-      return;
-    }
-
-    if (
-      delivery.providerOutcome === 'OUTCOME_UNKNOWN' &&
-      !this.isResendReplayWindowOpen(delivery.providerFirstAttemptAt)
-    ) {
-      await this.blockUnsafeUnknownReplay(delivery);
-      return;
-    }
-
-    let binding: {
-      snapshot: ResendEffectSnapshot;
-      fingerprint: string;
-      idempotencyKey: string;
-      delivery: ResendDeliveryRuntime;
-    };
-    try {
-      binding = await this.bindResendEffect(delivery, payload);
-      delivery = binding.delivery;
-    } catch (err) {
-      const code = err instanceof Error ? err.message : 'EFFECT_BINDING_FAILED';
-      if (
-        code === 'LEGACY_RESEND_OUTCOME_AMBIGUOUS' ||
-        code === 'PARTIAL_EFFECT_BINDING' ||
-        code === 'EFFECT_SNAPSHOT_MISMATCH'
-      ) {
-        await this.markResendBindingAmbiguous(delivery, code);
-      } else {
-        await this.markResendConfirmedFailure(
-          delivery,
-          undefined,
-          undefined,
-          code,
-          code === 'ESP_NOT_CONFIGURED'
-            ? 'System email sender is not configured.'
-            : 'Resend effect could not be safely bound.',
-          false,
-        );
-      }
-      return;
-    }
-
-    if (
-      delivery.providerOutcome === 'OUTCOME_UNKNOWN' &&
-      !this.isResendReplayWindowOpen(delivery.providerFirstAttemptAt)
-    ) {
-      await this.blockUnsafeUnknownReplay(delivery);
-      return;
-    }
-
-    const attempt = await this.allocateResendAttempt(delivery);
-    this.logger.debug(
-      `delivery.provider.dispatching deliveryId=${delivery.id} attemptId=${attempt.attemptId} provider=RESEND`,
-    );
-
-    let result: PublishResponse;
-    try {
-      result = await adapter.publish(
-        delivery.destination.connection,
-        delivery.destination,
-        payload,
-        {
-          effectId: delivery.id,
-          attemptId: attempt.attemptId,
-          effectFingerprint: binding.fingerprint,
-          providerIdempotencyKey: binding.idempotencyKey,
-          providerPayloadSnapshot: { ...binding.snapshot },
-        },
-      );
-    } catch (err) {
-      const normalized = adapter.normalizeError(err);
-      await this.markResendUnknownOutcome(delivery, attempt, normalized.code, normalized.message);
-      return;
-    }
-
-    if (result.success) {
-      const resultSnapshot = result.raw ?? undefined;
-      try {
-        await this.prisma.client.outboundDelivery.update({
-          where: { id: delivery.id },
-          data: {
-            status: 'Published',
-            sentAt: new Date(),
-            externalPostId: result.externalPostId,
-            externalUrl: result.externalUrl,
-            resultSnapshot,
-            errorCode: null,
-            errorMessage: null,
-            nextRetryAt: null,
-            providerOutcome: 'SUCCEEDED_CONFIRMED',
-            consequenceState: 'INCOMPLETE',
-            attemptLeaseExpiresAt: null,
-          },
-        });
-      } catch {
-        try {
-          await this.prisma.client.outboundDelivery.update({
-            where: { id: delivery.id },
-            data: {
-              status: 'Published',
-              externalPostId: result.externalPostId,
-              providerOutcome: 'SUCCEEDED_CONFIRMED',
-              consequenceState: 'INCOMPLETE',
-              attemptLeaseExpiresAt: null,
-            },
-          });
-        } catch {
-          this.logger.error(
-            `Provider success could not be persisted for delivery ${delivery.id}; leaving ATTEMPT_IN_FLIGHT for reconciliation`,
-          );
-          return;
-        }
-      }
-
-      this.logger.debug(
-        `delivery.provider.confirmed deliveryId=${delivery.id} attemptId=${attempt.attemptId} externalPostId=${result.externalPostId ?? ''}`,
-      );
-      await this.tryRepairResendConsequences({ id: delivery.id });
-      return;
-    }
-
-    if (result.outcomeCertainty === 'OUTCOME_UNKNOWN') {
-      await this.markResendUnknownOutcome(
-        delivery,
-        attempt,
-        result.errorCode ?? 'PROVIDER_OUTCOME_UNKNOWN',
-        result.errorMessage ?? 'Provider outcome could not be confirmed.',
-      );
-      return;
-    }
-
-    await this.markResendConfirmedFailure(
-      delivery,
-      attempt.attemptId,
-      attempt.attemptNumber,
-      result.errorCode ?? 'EMAIL_ERROR',
-      result.errorMessage ?? 'Resend rejected the send.',
-      result.isTransient ?? false,
-      result.raw,
-    );
+    return this.resendDelegate.executeResendDelivery(delivery, adapter, payload);
   }
 
   private async markResendBindingAmbiguous(delivery: ResendDeliveryRuntime, reason: string): Promise<void> {
-    await this.prisma.client.outboundDelivery.update({
-      where: { id: delivery.id },
-      data: {
-        status: 'Failed',
-        nextRetryAt: null,
-        errorCode: 'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED',
-        errorMessage: `Resend effect binding is ambiguous: ${reason}`,
-        providerOutcome: 'OUTCOME_UNKNOWN',
-        attemptLeaseExpiresAt: null,
-      },
-    });
-    await this.recordEvent(
-      delivery.id,
-      'outcome_unknown',
-      delivery.status ?? 'Sending',
-      'Failed',
-      delivery.attemptSequence,
-      'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED',
-      reason,
-      { providerOutcome: 'OUTCOME_UNKNOWN', bindingReason: reason },
-      delivery.currentAttemptId ?? undefined,
-    );
+    return this.resendDelegate.markResendBindingAmbiguous(delivery, reason);
   }
 
   private async markResendConfirmedFailure(
@@ -755,57 +513,7 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     isTransient: boolean,
     resultSnapshot?: Record<string, unknown>,
   ): Promise<void> {
-    const newRetryCount = (delivery.retryCount ?? 0) + (attemptId ? 1 : 0);
-    const mayRetry = isTransient && newRetryCount < delivery.maxRetries;
-    const nextRetryAt = mayRetry
-      ? new Date(Date.now() + BACKOFF_BASE_MS * Math.pow(2, delivery.retryCount ?? 0))
-      : null;
-    const statusAfter = mayRetry ? 'RetryPending' : 'Failed';
-
-    await this.prisma.client.outboundDelivery.update({
-      where: { id: delivery.id },
-      data: {
-        status: statusAfter,
-        retryCount: newRetryCount,
-        nextRetryAt,
-        errorCode,
-        errorMessage,
-        ...(resultSnapshot ? { resultSnapshot } : {}),
-        providerOutcome: 'FAILED_CONFIRMED',
-        consequenceState: 'NOT_STARTED',
-        attemptLeaseExpiresAt: null,
-      },
-    });
-
-    await this.recordEvent(
-      delivery.id,
-      mayRetry ? 'retry_scheduled' : 'failure',
-      'Sending',
-      statusAfter,
-      attemptNumber,
-      errorCode,
-      errorMessage,
-      { errorCode, errorMessage, ...(resultSnapshot ? { raw: resultSnapshot } : {}) },
-      attemptId,
-    );
-
-    if (!mayRetry) {
-      if (delivery.contactId) {
-        await this.updateCampaignContactStatus(delivery.contentId, delivery.contactId, 'BOUNCED');
-      }
-      this.emitDerivativeSafely('content.failed', {
-        deliveryId: delivery.id,
-        contentId: delivery.contentId,
-        businessId: delivery.businessId,
-        errorCode,
-      });
-      this.emitDerivativeSafely('delivery.failed', {
-        deliveryId: delivery.id,
-        contentId: delivery.contentId,
-        businessId: delivery.businessId,
-      });
-      await this.updateContentStatus(delivery.contentId);
-    }
+    return this.resendDelegate.markResendConfirmedFailure(delivery, attemptId, attemptNumber, errorCode, errorMessage, isTransient, resultSnapshot);
   }
 
   private async markResendUnknownOutcome(
@@ -814,71 +522,11 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     errorCode: string,
     errorMessage: string,
   ): Promise<void> {
-    const newRetryCount = (delivery.retryCount ?? 0) + 1;
-    const insideWindow = this.isResendReplayWindowOpen(attempt.providerFirstAttemptAt);
-    const mayReplay = insideWindow && newRetryCount < delivery.maxRetries;
-    const statusAfter = mayReplay ? 'RetryPending' : 'Failed';
-    const nextRetryAt = mayReplay
-      ? new Date(Date.now() + BACKOFF_BASE_MS * Math.pow(2, delivery.retryCount ?? 0))
-      : null;
-    const publicCode = mayReplay
-      ? errorCode
-      : 'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED';
-
-    await this.prisma.client.outboundDelivery.update({
-      where: { id: delivery.id },
-      data: {
-        status: statusAfter,
-        retryCount: newRetryCount,
-        nextRetryAt,
-        errorCode: publicCode,
-        errorMessage,
-        providerOutcome: 'OUTCOME_UNKNOWN',
-        consequenceState: 'NOT_STARTED',
-        attemptLeaseExpiresAt: null,
-      },
-    });
-
-    await this.recordEvent(
-      delivery.id,
-      mayReplay ? 'retry_scheduled_unknown' : 'outcome_unknown',
-      'Sending',
-      statusAfter,
-      attempt.attemptNumber,
-      publicCode,
-      errorMessage,
-      { providerOutcome: 'OUTCOME_UNKNOWN', safeReplayWindowOpen: insideWindow },
-      attempt.attemptId,
-    );
-
-    this.logger.warn(
-      `delivery.provider.outcome_unknown deliveryId=${delivery.id} attemptId=${attempt.attemptId} safeReplay=${mayReplay}`,
-    );
+    return this.resendDelegate.markResendUnknownOutcome(delivery, attempt, errorCode, errorMessage);
   }
 
   private async blockUnsafeUnknownReplay(delivery: ResendDeliveryRuntime): Promise<void> {
-    await this.prisma.client.outboundDelivery.update({
-      where: { id: delivery.id },
-      data: {
-        status: 'Failed',
-        nextRetryAt: null,
-        errorCode: 'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED',
-        errorMessage: 'Resend outcome is unknown and the 24-hour idempotency replay window is closed.',
-        providerOutcome: 'OUTCOME_UNKNOWN',
-        attemptLeaseExpiresAt: null,
-      },
-    });
-    await this.recordEvent(
-      delivery.id,
-      'retry_blocked_unknown',
-      delivery.status ?? 'Sending',
-      'Failed',
-      delivery.attemptSequence,
-      'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED',
-      'Provider outcome is unknown outside the safe replay window.',
-      { providerOutcome: 'OUTCOME_UNKNOWN', safeReplayWindowOpen: false },
-      delivery.currentAttemptId ?? undefined,
-    );
+    return this.resendDelegate.blockUnsafeUnknownReplay(delivery);
   }
 
   /**
@@ -895,121 +543,23 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     providerIdempotencyKey?: string | null;
     providerOutcome?: string | null;
   }): boolean {
-    return Boolean(
-      delivery.effectSnapshot ||
-        delivery.effectFingerprint ||
-        delivery.providerIdempotencyKey ||
-        delivery.providerOutcome,
-    );
+    return this.resendDelegate.isBoundToPlatformSend(delivery);
   }
 
   private async blockUnresolvedPlatformSend(delivery: ResendDeliveryRuntime): Promise<void> {
-    await this.prisma.client.outboundDelivery.update({
-      where: { id: delivery.id },
-      data: {
-        status: 'Failed',
-        nextRetryAt: null,
-        errorCode: 'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED',
-        errorMessage: PLATFORM_SEND_UNRESOLVED_MESSAGE,
-        providerOutcome: 'OUTCOME_UNKNOWN',
-        attemptLeaseExpiresAt: null,
-      },
-    });
-    await this.recordEvent(
-      delivery.id,
-      'retry_blocked_unknown',
-      delivery.status ?? 'Sending',
-      'Failed',
-      delivery.attemptSequence,
-      'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED',
-      PLATFORM_SEND_UNRESOLVED_MESSAGE,
-      { providerOutcome: 'OUTCOME_UNKNOWN', platformSenderClosed: true },
-      delivery.currentAttemptId ?? undefined,
-    );
+    return this.resendDelegate.blockUnresolvedPlatformSend(delivery);
   }
 
   private async tryRepairResendConsequences(delivery: { id: string }): Promise<void> {
-    try {
-      await this.repairResendConsequences(delivery);
-    } catch (err) {
-      this.logger.error(
-        `delivery.consequence.repair_failed deliveryId=${delivery.id}: ${(err as Error).message}`,
-      );
-      try {
-        await this.prisma.client.outboundDelivery.update({
-          where: { id: delivery.id },
-          data: { consequenceState: 'INCOMPLETE' },
-        });
-      } catch {
-        // Storage failure leaves the last durable provider truth untouched.
-      }
-    }
+    return this.resendDelegate.tryRepairResendConsequences(delivery);
   }
 
   private async repairResendConsequences(delivery: { id: string }): Promise<void> {
-    const current = await this.prisma.client.outboundDelivery.findUnique({
-      where: { id: delivery.id },
-    });
-    if (!current || current.providerOutcome !== 'SUCCEEDED_CONFIRMED') return;
-    if (current.consequenceState === 'COMPLETE') return;
-
-    const attemptId = current.currentAttemptId ?? undefined;
-    const attemptNumber = current.attemptSequence ?? undefined;
-    const existingSuccessEvent = await this.prisma.client.deliveryEvent.findFirst({
-      where: {
-        deliveryId: current.id,
-        eventType: 'success',
-        ...(attemptId ? { attemptId } : {}),
-      },
-      select: { id: true },
-    });
-    if (!existingSuccessEvent) {
-      await this.recordEvent(
-        current.id,
-        'success',
-        'Sending',
-        'Published',
-        attemptNumber,
-        undefined,
-        undefined,
-        (current.resultSnapshot as Record<string, unknown> | null) ?? undefined,
-        attemptId,
-      );
-    }
-
-    if (current.contactId && current.recipientEmail) {
-      await this.updateCampaignContactStatusStrict(current.contentId, current.contactId, 'SENT');
-    }
-    await this.updateContentStatus(current.contentId);
-    await this.prisma.client.outboundDelivery.update({
-      where: { id: current.id },
-      data: { consequenceState: 'COMPLETE' },
-    });
-
-    this.emitDerivativeSafely('content.published', {
-      deliveryId: current.id,
-      contentId: current.contentId,
-      businessId: current.businessId,
-      destinationId: current.destinationId,
-    });
-    this.emitDerivativeSafely('delivery.completed', {
-      deliveryId: current.id,
-      contentId: current.contentId,
-      businessId: current.businessId,
-    });
-    this.logger.debug(
-      `delivery.consequence.repair_completed deliveryId=${current.id} attemptId=${attemptId ?? ''}`,
-    );
+    return this.resendDelegate.repairResendConsequences(delivery);
   }
 
   private emitDerivativeSafely(event: string, payload: Record<string, unknown>): void {
-    try {
-      this.events.emit(event, payload);
-    } catch (err) {
-      this.logger.warn(
-        `Derivative event ${event} failed after canonical state was persisted: ${(err as Error).message}`,
-      );
-    }
+    return this.resendDelegate.emitDerivativeSafely(event, payload);
   }
 
   private async updateCampaignContactStatusStrict(
@@ -1017,102 +567,19 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     contactId: string,
     status: string,
   ): Promise<void> {
-    const contentMeta = (await this.prisma.client.outboundContent.findUnique({
-      where: { id: contentId },
-      select: { contentMeta: true },
-    }))?.contentMeta as Record<string, unknown> | null;
-    const campaignId = contentMeta?.campaignId as string | undefined;
-    if (!campaignId) return;
-
-    const updateData: Record<string, unknown> = { status };
-    if (status === 'SENT') updateData.sentAt = new Date();
-
-    const result = await this.prisma.client.emailCampaignContact.updateMany({
-      where: { campaignId, contactId },
-      data: updateData,
-    });
-    if (result.count === 0) {
-      throw new Error(`Campaign contact consequence missing for campaign=${campaignId} contact=${contactId}`);
-    }
+    return this.resendDelegate.updateCampaignContactStatusStrict(contentId, contactId, status);
   }
 
   private async processConsequenceRepairs(): Promise<void> {
-    const deliveries = await this.prisma.client.outboundDelivery.findMany({
-      where: {
-        providerOutcome: 'SUCCEEDED_CONFIRMED',
-        consequenceState: 'INCOMPLETE',
-      },
-      take: MAX_BATCH_SIZE,
-      orderBy: { updatedAt: 'asc' },
-    });
-    for (const delivery of deliveries) {
-      await this.tryRepairResendConsequences(delivery);
-    }
+    return this.resendDelegate.processConsequenceRepairs();
   }
 
   private async processStaleResendAttempts(): Promise<void> {
-    const now = new Date();
-    const stale = await this.prisma.client.outboundDelivery.findMany({
-      where: {
-        status: 'Sending',
-        providerOutcome: 'ATTEMPT_IN_FLIGHT',
-        attemptLeaseExpiresAt: { lte: now },
-      },
-      take: MAX_BATCH_SIZE,
-      orderBy: { attemptStartedAt: 'asc' },
-    });
-
-    for (const delivery of stale) {
-      const newRetryCount = (delivery.retryCount ?? 0) + 1;
-      const insideWindow = this.isResendReplayWindowOpen(delivery.providerFirstAttemptAt, now);
-      const mayReplay = insideWindow && newRetryCount < delivery.maxRetries;
-      const statusAfter = mayReplay ? 'RetryPending' : 'Failed';
-
-      const claimed = await this.prisma.client.outboundDelivery.updateMany({
-        where: {
-          id: delivery.id,
-          status: 'Sending',
-          providerOutcome: 'ATTEMPT_IN_FLIGHT',
-          currentAttemptId: delivery.currentAttemptId,
-        },
-        data: {
-          status: statusAfter,
-          retryCount: newRetryCount,
-          nextRetryAt: mayReplay ? now : null,
-          providerOutcome: 'OUTCOME_UNKNOWN',
-          errorCode: mayReplay
-            ? 'STALE_ATTEMPT_OUTCOME_UNKNOWN'
-            : 'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED',
-          errorMessage: 'Worker ownership expired before provider outcome was durably known.',
-          attemptLeaseExpiresAt: null,
-        },
-      });
-      if (claimed.count > 0) {
-        await this.recordEvent(
-          delivery.id,
-          mayReplay ? 'retry_scheduled_unknown' : 'outcome_unknown',
-          'Sending',
-          statusAfter,
-          delivery.attemptSequence,
-          mayReplay ? 'STALE_ATTEMPT_OUTCOME_UNKNOWN' : 'PROVIDER_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED',
-          'Worker ownership expired before provider outcome was durably known.',
-          { providerOutcome: 'OUTCOME_UNKNOWN', safeReplayWindowOpen: insideWindow },
-          delivery.currentAttemptId ?? undefined,
-        );
-      }
-    }
+    return this.resendDelegate.processStaleResendAttempts();
   }
 
   private async isResendManualRetrySafe(delivery: ResendDeliveryRuntime): Promise<boolean> {
-    const destination = delivery.destination;
-    if (!destination?.connection) return true;
-    const isEmailPlatform = destination.platform === 'EMAIL' || destination.platform === 'GOOGLE';
-    if (!isEmailPlatform) return true;
-    const adapter = this.adapters.resolveEmailFor(destination.connection);
-    // A delivery bound to a pre-D-82 platform send is judged by that send's
-    // outcome even though the platform sender is no longer resolved.
-    if (adapter?.provider !== 'RESEND' && !this.isBoundToPlatformSend(delivery)) return true;
-    return delivery.providerOutcome === 'FAILED_CONFIRMED';
+    return this.resendDelegate.isResendManualRetrySafe(delivery);
   }
 
   private async failDelivery(deliveryId: string, contentId: string, businessId: string, errorCode: string, errorMessage: string, statusBefore: string) {
@@ -1190,156 +657,18 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
    * sender and each messaging connection's binder (channelRecipients, modules/communications/channel-audience.ts).
    */
   async publishNow(businessId: string, contentId: string, destinationIds: string[], sender: ModuleLevelActor | null = null) {
-    const content = await this.prisma.client.outboundContent.findFirst({
-      where: { id: contentId, businessId, deletedAt: null },
-      include: { variants: true },
-    });
-    if (!content) throw new NotFoundException('Content not found');
-
-    if (destinationIds.length === 0) throw new BadRequestException('At least one destination is required');
-
-    const destinations = await this.prisma.client.channelDestination.findMany({
-      where: { id: { in: destinationIds }, businessId, isActive: true },
-      include: { connection: { select: { provider: true, healthState: true, accountEmail: true, providerMeta: true } } },
-    });
-
-    if (destinations.length === 0) throw new BadRequestException('No valid active destinations found');
-
-    const contentMeta = content.contentMeta as Record<string, unknown> | null;
-    const segmentTags = (contentMeta?.segmentTags as string[] | undefined) ?? [];
-    const hasMessagingDest = destinations.some(
-      d => d.connection.provider === 'EMAIL' || d.connection.provider === 'GOOGLE' || d.connection.provider === 'WHATSAPP',
-    );
-    const isAudienceSend = hasMessagingDest && (content.contentType === 'campaign_email' || content.contentType === 'whatsapp_message' || segmentTags.length > 0);
-
-    if (content.contentType === 'campaign_email') {
-      await this.validateEmailCampaignPreSend(content, destinations);
-    }
-
-    const deliveryData: Array<{
-      contentId: string; variantId: string | null; destinationId: string;
-      businessId: string; status: string; scheduledAt: Date;
-      contactId: string | null; recipientEmail: string | null; recipientPhone: string | null;
-    }> = [];
-
-    const recipients = isAudienceSend ? await this.expandRecipientsForDelivery(businessId, segmentTags) : [];
-    if (isAudienceSend && recipients.length === 0) {
-      throw new BadRequestException('No eligible recipients found. Check your audience segments and ensure contacts are not suppressed.');
-    }
-    // SWEEP-P0-FOLLOWUP (WH3-1): only the contacts every receiver may open (the sender and each sending account's binder).
-    const reachable = await channelRecipients(this.prisma, businessId, destinations.map((d) => d.connection), sender, recipients.map((r) => r.id));
-
-    if (isAudienceSend) {
-      for (const dest of destinations) {
-        const variant = content.variants.find(v => v.platform === dest.platform) || content.variants.find(v => v.platform === 'DEFAULT');
-        const isWhatsApp = dest.connection.provider === 'WHATSAPP';
-        const isEmail = dest.connection.provider === 'EMAIL' || dest.connection.provider === 'GOOGLE';
-
-        if (isEmail || isWhatsApp) {
-          for (const r of recipients) {
-            if (!reachable.has(r.id)) continue;
-            if (isEmail && !r.email) continue;
-            if (isWhatsApp && !r.phone) continue;
-            deliveryData.push({
-              contentId, variantId: variant?.id ?? null, destinationId: dest.id,
-              businessId, status: 'Queued', scheduledAt: new Date(),
-              contactId: r.id, recipientEmail: isEmail ? r.email : null, recipientPhone: isWhatsApp ? r.phone : null,
-            });
-          }
-        } else {
-          deliveryData.push({
-            contentId, variantId: variant?.id ?? null, destinationId: dest.id,
-            businessId, status: 'Queued', scheduledAt: new Date(),
-            contactId: null, recipientEmail: null, recipientPhone: null,
-          });
-        }
-      }
-    } else {
-      for (const dest of destinations) {
-        const variant = content.variants.find(v => v.platform === dest.platform) || content.variants.find(v => v.platform === 'DEFAULT');
-        deliveryData.push({
-          contentId, variantId: variant?.id ?? null, destinationId: dest.id,
-          businessId, status: 'Queued', scheduledAt: new Date(),
-          contactId: null, recipientEmail: null, recipientPhone: null,
-        });
-      }
-    }
-
-    if (deliveryData.length === 0) throw new BadRequestException('No eligible recipients found for this audience');
-
-    const deliveries = await this.prisma.client.outboundDelivery.createManyAndReturn({ data: deliveryData });
-
-    await this.prisma.client.outboundContent.update({
-      where: { id: contentId },
-      data: { status: 'Queued' },
-    });
-
-    for (const delivery of deliveries) {
-      await this.recordEvent(delivery.id, 'attempt', 'Queued', 'Queued', 0);
-    }
-
-    if (content.contentType === 'campaign_email') {
-      await this.ensureCampaignAndContacts(businessId, contentId, content, deliveryData);
-    }
-
-    setTimeout(() => this.tick(), 500);
-
-    return { queued: deliveries.length, deliveryIds: deliveries.map(d => d.id) };
+    return this.schedulingDelegate.publishNow(businessId, contentId, destinationIds, sender);
   }
 
   private async expandRecipientsForDelivery(businessId: string, segmentTags: string[]): Promise<Array<{ id: string; email: string | null; phone: string | null }>> {
-    const where: Record<string, unknown> = {
-      businessId, deletedAt: null,
-      doNotContact: { not: true },
-      marketingOptIn: { not: false },
-    };
-    if (segmentTags.length > 0) {
-      where.tags = { hasSome: segmentTags };
-    }
-
-    const contacts = await this.prisma.client.contact.findMany({
-      where,
-      select: { id: true, email: true, phone: true },
-      take: 10000,
-    });
-
-    return contacts.map(c => ({ id: c.id, email: c.email, phone: c.phone }));
+    return this.schedulingDelegate.expandRecipientsForDelivery(businessId, segmentTags);
   }
 
   private async validateEmailCampaignPreSend(
     content: { subject?: string | null; body?: string | null; contentMeta?: unknown },
     destinations: Array<{ id: string; connection: { provider: string; healthState?: string; accountEmail?: string | null } }>,
   ) {
-    const errors: string[] = [];
-
-    if (!content.subject || content.subject.trim().length === 0) {
-      errors.push('Email subject is required');
-    }
-
-    if (!content.body || content.body.trim().length === 0) {
-      errors.push('Email body is required');
-    }
-
-    const emailDestinations = destinations.filter(
-      d => d.connection.provider === 'EMAIL' || d.connection.provider === 'GOOGLE',
-    );
-    if (emailDestinations.length === 0) {
-      errors.push('At least one email-capable destination is required for email campaigns');
-    }
-
-    const unhealthySenders = emailDestinations.filter(d => d.connection.healthState && d.connection.healthState !== 'Connected');
-    if (unhealthySenders.length > 0) {
-      errors.push(`Sender connection is unhealthy (${unhealthySenders[0].connection.healthState}). Please reconnect in Studio.`);
-    }
-
-    const sendersWithoutEmail = emailDestinations.filter(d => !d.connection.accountEmail);
-    if (sendersWithoutEmail.length > 0 && emailDestinations.length === sendersWithoutEmail.length) {
-      errors.push('No sender email configured. Set up your sender identity in Content Studio.');
-    }
-
-    if (errors.length > 0) {
-      throw new BadRequestException(`Email campaign validation failed: ${errors.join('; ')}`);
-    }
+    return this.schedulingDelegate.validateEmailCampaignPreSend(content, destinations);
   }
 
   private async ensureCampaignAndContacts(
@@ -1348,381 +677,51 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     content: { subject?: string | null; body?: string | null; contentMeta?: unknown },
     deliveryData: Array<{ contactId: string | null; recipientEmail: string | null }>,
   ) {
-    try {
-      const existingMeta = content.contentMeta as Record<string, unknown> | null;
-      let campaignId = existingMeta?.campaignId as string | undefined;
-
-      if (!campaignId) {
-        const segmentTags = (existingMeta?.segmentTags as string[] | undefined) ?? [];
-        const campaign = await this.prisma.client.emailCampaign.create({
-          data: {
-            businessId,
-            name: content.subject || 'Email Campaign',
-            subject: content.subject || '',
-            body: content.body || '',
-            status: 'SENDING',
-            totalRecipients: deliveryData.filter(d => d.recipientEmail).length,
-            segmentFilter: segmentTags.length > 0 ? { tags: segmentTags } : undefined,
-          },
-        });
-        campaignId = campaign.id;
-
-        await this.prisma.client.outboundContent.update({
-          where: { id: contentId },
-          data: { contentMeta: { ...(existingMeta ?? {}), campaignId } },
-        });
-      }
-
-      const campaignContactData = deliveryData
-        .filter(d => d.contactId && d.recipientEmail)
-        .map(d => ({
-          campaignId: campaignId as string,
-          contactId: d.contactId as string,
-          email: d.recipientEmail as string,
-          businessId,
-          status: 'PENDING',
-        }));
-
-      if (campaignContactData.length > 0) {
-        await this.prisma.client.emailCampaignContact.createMany({
-          data: campaignContactData,
-          skipDuplicates: true,
-        });
-      }
-    } catch (err: any) {
-      this.logger.warn(`Failed to create campaign tracking: ${(err as Error).message}`);
-    }
+    return this.schedulingDelegate.ensureCampaignAndContacts(businessId, contentId, content, deliveryData);
   }
 
   async trackOpen(deliveryId: string) {
-    const delivery = await this.prisma.client.outboundDelivery.findUnique({
-      where: { id: deliveryId },
-      select: { contentId: true, contactId: true, businessId: true },
-    });
-    if (!delivery || !delivery.contactId) return;
-    await this.updateCampaignContactStatus(delivery.contentId, delivery.contactId, 'OPENED');
-    this.events.emit('delivery.opened', { deliveryId, contentId: delivery.contentId, businessId: delivery.businessId });
+    return this.schedulingDelegate.trackOpen(deliveryId);
   }
 
   async trackClick(deliveryId: string) {
-    const delivery = await this.prisma.client.outboundDelivery.findUnique({
-      where: { id: deliveryId },
-      select: { contentId: true, contactId: true, businessId: true },
-    });
-    if (!delivery || !delivery.contactId) return;
-    await this.updateCampaignContactStatus(delivery.contentId, delivery.contactId, 'CLICKED');
-    this.events.emit('delivery.clicked', { deliveryId, contentId: delivery.contentId, businessId: delivery.businessId });
+    return this.schedulingDelegate.trackClick(deliveryId);
   }
 
   private async updateCampaignContactStatus(contentId: string, contactId: string, status: string) {
-    try {
-      const contentMeta = (await this.prisma.client.outboundContent.findUnique({
-        where: { id: contentId },
-        select: { contentMeta: true },
-      }))?.contentMeta as Record<string, unknown> | null;
-
-      const campaignId = contentMeta?.campaignId as string | undefined;
-      if (!campaignId) return;
-
-      const updateData: Record<string, unknown> = { status };
-      if (status === 'SENT') updateData.sentAt = new Date();
-      if (status === 'OPENED') updateData.openedAt = new Date();
-      if (status === 'CLICKED') updateData.clickedAt = new Date();
-      if (status === 'BOUNCED') updateData.bouncedAt = new Date();
-
-      await this.prisma.client.emailCampaignContact.updateMany({
-        where: { campaignId, contactId },
-        data: updateData,
-      });
-    } catch (err: any) {
-      this.logger.warn(`Failed to update campaign contact status: ${(err as Error).message}`);
-    }
+    return this.schedulingDelegate.updateCampaignContactStatus(contentId, contactId, status);
   }
 
   // SWEEP-P0-FOLLOWUP (WH3-1): as publishNow, for a send at a later time.
   async schedule(businessId: string, contentId: string, destinationIds: string[], scheduledAt: string, timezone?: string, sender: ModuleLevelActor | null = null) {
-    const content = await this.prisma.client.outboundContent.findFirst({
-      where: { id: contentId, businessId, deletedAt: null },
-      include: { variants: true },
-    });
-    if (!content) throw new NotFoundException('Content not found');
-
-    const tz = timezone || content.timezone || DEFAULT_TIMEZONE;
-    const scheduleDate = resolveScheduledAtUtc(scheduledAt, tz);
-    if (scheduleDate <= new Date()) throw new BadRequestException('Scheduled date must be in the future');
-
-    const destinations = await this.prisma.client.channelDestination.findMany({
-      where: { id: { in: destinationIds }, businessId, isActive: true },
-      include: { connection: { select: { provider: true, healthState: true, accountEmail: true, providerMeta: true } } },
-    });
-    if (destinations.length === 0) throw new BadRequestException('No valid active destinations found');
-
-    const contentMeta = content.contentMeta as Record<string, unknown> | null;
-    const segmentTags = (contentMeta?.segmentTags as string[] | undefined) ?? [];
-    const hasMessagingDest = destinations.some(
-      d => d.connection.provider === 'EMAIL' || d.connection.provider === 'GOOGLE' || d.connection.provider === 'WHATSAPP',
-    );
-    const isAudienceSend = hasMessagingDest && (content.contentType === 'campaign_email' || content.contentType === 'whatsapp_message' || segmentTags.length > 0);
-
-    if (content.contentType === 'campaign_email') {
-      await this.validateEmailCampaignPreSend(content, destinations);
-    }
-
-    const deliveryData: Array<{
-      contentId: string; variantId: string | null; destinationId: string;
-      businessId: string; status: string; scheduledAt: Date;
-      contactId: string | null; recipientEmail: string | null; recipientPhone: string | null;
-    }> = [];
-
-    const recipients = isAudienceSend ? await this.expandRecipientsForDelivery(businessId, segmentTags) : [];
-    if (isAudienceSend && recipients.length === 0) {
-      throw new BadRequestException('No eligible recipients found. Check your audience segments and ensure contacts are not suppressed.');
-    }
-    // SWEEP-P0-FOLLOWUP (WH3-1): only the contacts every receiver may open (the sender and each sending account's binder).
-    const reachable = await channelRecipients(this.prisma, businessId, destinations.map((d) => d.connection), sender, recipients.map((r) => r.id));
-
-    if (isAudienceSend) {
-      for (const dest of destinations) {
-        const variant = content.variants.find(v => v.platform === dest.platform) || content.variants.find(v => v.platform === 'DEFAULT');
-        const isWhatsApp = dest.connection.provider === 'WHATSAPP';
-        const isEmail = dest.connection.provider === 'EMAIL' || dest.connection.provider === 'GOOGLE';
-
-        if (isEmail || isWhatsApp) {
-          for (const r of recipients) {
-            if (!reachable.has(r.id)) continue;
-            if (isEmail && !r.email) continue;
-            if (isWhatsApp && !r.phone) continue;
-            deliveryData.push({
-              contentId, variantId: variant?.id ?? null, destinationId: dest.id,
-              businessId, status: 'Scheduled', scheduledAt: scheduleDate,
-              contactId: r.id, recipientEmail: isEmail ? r.email : null, recipientPhone: isWhatsApp ? r.phone : null,
-            });
-          }
-        } else {
-          deliveryData.push({
-            contentId, variantId: variant?.id ?? null, destinationId: dest.id,
-            businessId, status: 'Scheduled', scheduledAt: scheduleDate,
-            contactId: null, recipientEmail: null, recipientPhone: null,
-          });
-        }
-      }
-    } else {
-      for (const dest of destinations) {
-        const variant = content.variants.find(v => v.platform === dest.platform) || content.variants.find(v => v.platform === 'DEFAULT');
-        deliveryData.push({
-          contentId, variantId: variant?.id ?? null, destinationId: dest.id,
-          businessId, status: 'Scheduled', scheduledAt: scheduleDate,
-          contactId: null, recipientEmail: null, recipientPhone: null,
-        });
-      }
-    }
-
-    if (deliveryData.length === 0) throw new BadRequestException('No eligible recipients found for this audience');
-
-    const deliveries = await this.prisma.client.outboundDelivery.createManyAndReturn({ data: deliveryData });
-
-    await this.prisma.client.outboundContent.update({
-      where: { id: contentId },
-      data: { status: 'Scheduled', scheduledAt: scheduleDate, timezone: tz },
-    });
-
-    if (content.contentType === 'campaign_email') {
-      await this.ensureCampaignAndContacts(businessId, contentId, content, deliveryData);
-    }
-
-    return { scheduled: deliveries.length, scheduledAt: scheduleDate.toISOString(), timezone: tz, deliveryIds: deliveries.map(d => d.id) };
+    return this.schedulingDelegate.schedule(businessId, contentId, destinationIds, scheduledAt, timezone, sender);
   }
 
   async reschedule(businessId: string, deliveryId: string, newScheduledAt: string, timezone?: string) {
-    const delivery = await this.prisma.client.outboundDelivery.findFirst({
-      where: { id: deliveryId, businessId, status: { in: ['Scheduled', 'Queued'] } },
-      include: { content: { select: { timezone: true } } },
-    });
-    if (!delivery) throw new NotFoundException('Pending delivery not found');
-
-    const contentRecord = delivery.content as { timezone?: string } | null;
-    const tz = timezone || contentRecord?.timezone || DEFAULT_TIMEZONE;
-    const newDate = resolveScheduledAtUtc(newScheduledAt, tz);
-    if (newDate <= new Date()) throw new BadRequestException('New scheduled date must be in the future');
-
-    const updated = await this.prisma.client.outboundDelivery.update({
-      where: { id: deliveryId },
-      data: { scheduledAt: newDate, status: 'Scheduled' },
-    });
-
-    await this.recordEvent(deliveryId, 'rescheduled', delivery.status, 'Scheduled', undefined, undefined, `Rescheduled to ${newDate.toISOString()} (${tz})`);
-
-    return updated;
+    return this.schedulingDelegate.reschedule(businessId, deliveryId, newScheduledAt, timezone);
   }
 
   async cancel(businessId: string, deliveryId: string) {
-    const delivery = await this.prisma.client.outboundDelivery.findFirst({
-      where: { id: deliveryId, businessId, status: { in: ['Scheduled', 'Queued', 'RetryPending'] } },
-    });
-    if (!delivery) throw new NotFoundException('Cancellable delivery not found');
-
-    const updated = await this.prisma.client.outboundDelivery.update({
-      where: { id: deliveryId },
-      data: { status: 'Cancelled' },
-    });
-
-    await this.recordEvent(deliveryId, 'cancelled', delivery.status, 'Cancelled');
-
-    await this.updateContentStatus(delivery.contentId);
-
-    return updated;
+    return this.schedulingDelegate.cancel(businessId, deliveryId);
   }
 
   async retry(businessId: string, deliveryId: string) {
-    const found = await this.prisma.client.outboundDelivery.findFirst({
-      where: { id: deliveryId, businessId, status: 'Failed' },
-      include: { destination: { include: { connection: true } } },
-    });
-    if (!found) throw new NotFoundException('Failed delivery not found');
-    // V1-71: the retry decision reads the account's token (resolveEmailFor): the decrypted one, as the send does.
-    const delivery = withDecryptedConnection(found);
-
-    if (!(await this.isResendManualRetrySafe(delivery))) {
-      throw new BadRequestException(
-        'This Resend delivery is not proven safe to resend. Reconcile the provider outcome or create a new effect.',
-      );
-    }
-
-    const updated = await this.prisma.client.outboundDelivery.update({
-      where: { id: deliveryId },
-      data: { status: 'Queued', scheduledAt: new Date(), errorCode: null, errorMessage: null, nextRetryAt: null },
-    });
-
-    await this.recordEvent(deliveryId, 'manual_retry', 'Failed', 'Queued');
-    setTimeout(() => this.tick(), 500);
-    return updated;
+    return this.schedulingDelegate.retry(businessId, deliveryId);
   }
 
   async getDeliverySummary(businessId: string, contentId: string) {
-    const content = await this.prisma.client.outboundContent.findFirst({
-      where: { id: contentId, businessId, deletedAt: null },
-      select: { id: true, status: true, contentType: true, subject: true, scheduledAt: true, publishedAt: true, timezone: true },
-    });
-    if (!content) throw new NotFoundException('Content not found');
-
-    const deliveries = await this.prisma.client.outboundDelivery.findMany({
-      where: { contentId },
-      include: { destination: true },
-    });
-
-    const totalDestinations = deliveries.length;
-    const published = deliveries.filter(d => d.status === 'Published').length;
-    const failed = deliveries.filter(d => d.status === 'Failed').length;
-    const pending = deliveries.filter(d => ['Queued', 'Scheduled', 'Sending', 'RetryPending'].includes(d.status)).length;
-    const cancelled = deliveries.filter(d => d.status === 'Cancelled').length;
-
-    const lastAttempt = deliveries.reduce<Date | null>((max, d) => {
-      const t = d.sentAt || d.updatedAt;
-      return !max || t > max ? t : max;
-    }, null);
-
-    return {
-      contentId: content.id,
-      contentStatus: content.status,
-      timezone: content.timezone,
-      totalDestinations,
-      published,
-      failed,
-      pending,
-      cancelled,
-      lastAttemptAt: lastAttempt?.toISOString() ?? null,
-      deliveries: deliveries.map(d => ({
-        id: d.id,
-        destinationId: d.destinationId,
-        platform: d.destination?.platform,
-        displayName: d.destination?.displayName,
-        status: d.status,
-        sentAt: d.sentAt?.toISOString() ?? null,
-        externalPostId: d.externalPostId,
-        errorCode: d.errorCode,
-        errorMessage: d.errorMessage,
-        retryCount: d.retryCount,
-      })),
-    };
+    return this.schedulingDelegate.getDeliverySummary(businessId, contentId);
   }
 
   async listDeliveries(businessId: string, opts?: { status?: string; channel?: string; contentId?: string; contentType?: string; dateFrom?: string; dateTo?: string; limit?: number; offset?: number }) {
-    const where: Record<string, unknown> = { businessId };
-    if (opts?.status) where.status = opts.status;
-    if (opts?.contentId) where.contentId = opts.contentId;
-    if (opts?.contentType) where.content = { ...(where.content as Record<string, unknown> || {}), contentType: opts.contentType };
-    if (opts?.dateFrom || opts?.dateTo) {
-      const createdAtFilter: Record<string, Date> = {};
-      if (opts?.dateFrom) createdAtFilter.gte = new Date(opts.dateFrom);
-      if (opts?.dateTo) createdAtFilter.lte = new Date(opts.dateTo);
-      where.createdAt = createdAtFilter;
-    }
-
-    const take = Math.min(opts?.limit || 50, 200);
-    const skip = opts?.offset || 0;
-
-    const includeRelations = {
-      destination: { select: { platform: true, displayName: true, label: true } },
-      content: { select: { id: true, subject: true, contentType: true, status: true } },
-    };
-
-    const fullWhere = opts?.channel
-      ? { ...where, destination: { ...(where.destination as Record<string, unknown> || {}), platform: opts.channel.toUpperCase() } }
-      : where;
-
-    const deliveries = await this.prisma.client.outboundDelivery.findMany({
-      where: fullWhere,
-      include: includeRelations,
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      take,
-      skip,
-    });
-
-    const total = await this.prisma.client.outboundDelivery.count({ where: fullWhere });
-
-    return { deliveries, total, limit: take, offset: skip };
+    return this.schedulingDelegate.listDeliveries(businessId, opts);
   }
 
   async getDeliveryEvents(businessId: string, deliveryId: string) {
-    const delivery = await this.prisma.client.outboundDelivery.findFirst({
-      where: { id: deliveryId, businessId },
-      select: { id: true },
-    });
-    if (!delivery) throw new NotFoundException('Delivery not found');
-
-    return this.prisma.client.deliveryEvent.findMany({
-      where: { deliveryId },
-      orderBy: { createdAt: 'desc' },
-    });
+    return this.schedulingDelegate.getDeliveryEvents(businessId, deliveryId);
   }
 
   async retryAllFailed(businessId: string, contentId: string) {
-    // V1-71: the retry decision reads each account's token (resolveEmailFor): the decrypted one, as the send does.
-    const failed = (
-      await this.prisma.client.outboundDelivery.findMany({
-        where: { businessId, contentId, status: 'Failed' },
-        include: { destination: { include: { connection: true } } },
-      })
-    ).map((delivery) => withDecryptedConnection(delivery));
-
-    if (failed.length === 0) return { retried: 0, blocked: 0 };
-
-    const safe: typeof failed = [];
-    for (const delivery of failed) {
-      if (await this.isResendManualRetrySafe(delivery)) safe.push(delivery);
-    }
-
-    if (safe.length > 0) {
-      await this.prisma.client.outboundDelivery.updateMany({
-        where: { id: { in: safe.map(f => f.id) }, status: 'Failed' },
-        data: { status: 'Queued', scheduledAt: new Date(), errorCode: null, errorMessage: null, nextRetryAt: null },
-      });
-      for (const f of safe) {
-        await this.recordEvent(f.id, 'manual_retry', 'Failed', 'Queued');
-      }
-      setTimeout(() => this.tick(), 500);
-    }
-
-    return { retried: safe.length, blocked: failed.length - safe.length };
+    return this.schedulingDelegate.retryAllFailed(businessId, contentId);
   }
 }
