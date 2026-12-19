@@ -10,7 +10,8 @@ import type { EvalSuiteResult } from './eval-harness.service';
  * test/cortex-audit-tenant.integration.test.ts; this file pins only allPass.)
  */
 const suite = (over: Partial<EvalSuiteResult>): EvalSuiteResult => ({
-  name: 's', description: '', passed: 1, failed: 0, notRun: 0, indeterminate: 0, errors: 0, total: 1, green: true, durationMs: 0,
+  name: 's', description: '', suiteVersion: '1.0.0', definitionHash: '0'.repeat(64), commit: 'unknown', ranAt: '2026-01-01T00:00:00.000Z',
+  passed: 1, failed: 0, notRun: 0, indeterminate: 0, errors: 0, total: 1, green: true, durationMs: 0,
   assertions: [{ name: 'a', status: 'PASS', passed: true, durationMs: 0 }],
   ...over,
 });
