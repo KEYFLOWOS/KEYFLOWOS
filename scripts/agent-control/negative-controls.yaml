@@ -4306,3 +4306,31 @@ negative_controls:
           if ($view.code -ne 0) { continue }
     proof_command: node --test --test-name-pattern="unreadable ledger issue" scripts/agent-control/tests/worker-ledger.spec.mjs
     timeout_ms: 240000
+
+  # ---- RR-EVAL-HARNESS-NO-VACUOUS: non-vacuous explanation-quality and planning-correctness checks
+
+  - id: NC-RR-EVAL-HARNESS-EXPLANATION-QUALITY
+    claim: >
+      EvalHarnessService's explanation-quality suite fails when evaluateAction
+      returns an empty ruleTrace instead of passing vacuously on length >= 0.
+    mutation:
+      file: apps/server/src/modules/key-cortex/eval-harness.service.ts
+      find: |-
+          explained: Array.isArray(trace) && trace.length > 0 && trace.every(isExplainedTraceEntry),
+      replace: |-
+          explained: Array.isArray(trace) && trace.length >= 0,
+    proof_command: node --test --test-name-pattern="explanation-quality" scripts/agent-control/tests/eval-harness-no-vacuous.spec.mjs
+    timeout_ms: 120000
+
+  - id: NC-RR-EVAL-HARNESS-PLANNING-CORRECTNESS
+    claim: >
+      EvalHarnessService's planning-correctness suite fails when the planner
+      returns one unrelated step instead of an invoice send capability.
+    mutation:
+      file: apps/server/src/modules/key-cortex/eval-harness.service.ts
+      find: |-
+          return { sendsInvoice: steps.some(isInvoiceSendStep) };
+      replace: |-
+          return { sendsInvoice: steps.length > 0 };
+    proof_command: node --test --test-name-pattern="planning-correctness" scripts/agent-control/tests/eval-harness-no-vacuous.spec.mjs
+    timeout_ms: 120000
