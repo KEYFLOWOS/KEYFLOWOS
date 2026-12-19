@@ -1,6 +1,4 @@
-import { API_BASE, getAuthHeaders } from "../api";
-import { namesNoBusiness, noBusinessSelected } from "../api/_defaults";
-import { apiGetSimple, type ApiResult, apiPost, apiGet, apiPostSimple, fetchWithAuthRetry, apiPut } from "./transport";
+import { apiGetSimple, type ApiResult, apiPost, apiGet, apiPostSimple, apiPut } from "./transport";
 
 // ---
 // AI BUSINESS OFFICE — Copilot, Governance, Approvals, Execution Logs
@@ -406,23 +404,6 @@ export async function executeAction(
 }
 
 /**
- * V1-31c (the V1-31b companion): execute one plan step the server holds, by
- * its ids. The body is exactly {planId, planStepId}: the server runs the step's
- * own tool with its stored arguments, so the caller never names a tool or sends
- * arguments.
- */
-export async function executePlanStep(
-  businessId: string,
-  planId: string,
-  planStepId: string,
-): Promise<ApiResult<ActionExecuteResponse> & { status?: number }> {
-  return apiPost<ActionExecuteResponse>({
-    path: `/actions/businesses/${encodeURIComponent(businessId)}/execute`,
-    body: { planId, planStepId },
-  });
-}
-
-/**
  * How a planned action ended: every stored step ran ('completed'); a step is
  * waiting for an approval or a confirmation ('queued'); governance blocked a
  * step ('blocked'); a request or a step failed ('failed'); or the planner needs
@@ -436,62 +417,6 @@ export interface PlannedActionResult {
   /** What each executed step answered, in order, up to the one that stopped the run. */
   results: ActionExecuteResponse[];
   reason?: string;
-}
-
-/**
- * V1-31c: act on a request in words. The plan route plans the request and
- * stores the plan (POST .../plan answers its steps with their ids); each stored
- * step is then executed by id, in order, stopping at the first one that did not
- * complete. Nothing here names a tool or carries tool arguments: the server
- * decides both, and runs only what it stored.
- *
- * A step with no tool (the planner's 'analyze' steps, toolName null) is the
- * planner's own reasoning, not an action: the execute route refuses it 400
- * ("This plan step has no action to execute"), so it is skipped here, as the
- * command entry does (V1-31c review CRR-1).
- */
-export async function runPlannedAction(businessId: string, input: string): Promise<PlannedActionResult> {
-  const planned = await planAction(businessId, input);
-  if (!planned.data) return { outcome: 'failed', results: [], reason: planned.error ?? undefined };
-  const plan = planned.data.plan;
-  if (planned.data.clarificationNeeded || !plan) return { outcome: 'clarify', results: [] };
-  const steps = [...(plan.steps ?? [])]
-    .filter((s) => typeof s.id === 'string' && s.id.length > 0 && typeof s.toolName === 'string' && s.toolName.length > 0)
-    .sort((a, b) => a.order - b.order);
-  if (steps.length === 0) return { outcome: 'failed', planId: plan.id, results: [], reason: 'The plan has no action to execute' };
-  const results: ActionExecuteResponse[] = [];
-  for (const step of steps) {
-    const res = await executePlanStep(businessId, plan.id, step.id);
-    if (!res.data) return { outcome: 'failed', planId: plan.id, results, reason: res.error ?? undefined };
-    results.push(res.data);
-    if (res.data.success) continue;
-    if (res.data.requiresApproval || res.data.requiresConfirmation) {
-      return { outcome: 'queued', planId: plan.id, results, reason: res.data.reason };
-    }
-    if (res.data.blocked) return { outcome: 'blocked', planId: plan.id, results, reason: res.data.reason };
-    return { outcome: 'failed', planId: plan.id, results, reason: res.data.error ?? res.data.reason };
-  }
-  return { outcome: 'completed', planId: plan.id, results };
-}
-
-/**
- * D-70 (2026-11-03): run an approved queued KEY action step from its queue item. The item carries
- * the stored planId and planStepId the server listed it with; exactly those ids go to the bound
- * execute route (V1-31b), which runs the stored step once. Nothing is planned again and no tool
- * name or argument is sent. An item without both ids is not run.
- *
- * D-72: the answer carries the HTTP status of a refusal, so the queue can tell a 403 (this member
- * may not run the step: the access message is shown and the action removed) from a failure that
- * may succeed when run again.
- */
-export async function runApprovedQueueItem(
-  businessId: string,
-  item: Pick<ActionQueueItem, 'type' | 'planId' | 'planStepId'>,
-): Promise<ApiResult<ActionExecuteResponse> & { status?: number }> {
-  if (item.type !== 'approved_step' || !item.planId || !item.planStepId) {
-    return { data: null, error: 'This queue item is not an approved step with stored ids' };
-  }
-  return executePlanStep(businessId, item.planId, item.planStepId);
 }
 
 export async function fetchActionQueue(businessId: string, status?: string, limit?: number): Promise<ApiResult<ActionQueueResponse>> {
@@ -585,33 +510,6 @@ export async function fetchAgentTriggers(businessId: string) {
   return apiGetSimple<Array<{ id: string; name: string; eventPattern: string; enabled: boolean; autoExecute: boolean; maxRiskTier: number; objective: string }>>(
     `/ai/businesses/${encodeURIComponent(businessId)}/agent/triggers`,
   );
-}
-
-/**
- * Enable or disable an autopilot reflex.
- *
- * The endpoint has existed since AgentController was registered; nothing in the
- * product called it, so rules seeded disabled could never be switched on.
- */
-export async function updateAgentTrigger(
-  businessId: string,
-  triggerId: string,
-  patch: Partial<{ enabled: boolean; autoExecute: boolean; maxRiskTier: number }>,
-) {
-  const url = `${API_BASE}/ai/businesses/${encodeURIComponent(businessId)}/agent/triggers/${encodeURIComponent(triggerId)}`;
-  // CR-R015d-1: an ApiResult helper answers "No business selected"; fetchWithAuthRetry would throw it.
-  if (namesNoBusiness(url)) return noBusinessSelected();
-  const res = await fetchWithAuthRetry(
-    url,
-    {
-      method: 'PUT',
-      headers: { ...await getAuthHeaders(), 'Content-Type': 'application/json' },
-      body: JSON.stringify(patch),
-    },
-  );
-  const data = await res.json().catch(() => null);
-  if (!res.ok) return { data: null, error: data?.message || 'Failed to update reflex' };
-  return { data, error: null };
 }
 
 export async function fetchDetectedPatterns(businessId: string) {

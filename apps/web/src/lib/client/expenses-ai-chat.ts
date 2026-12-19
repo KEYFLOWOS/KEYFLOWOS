@@ -381,10 +381,6 @@ export async function cancelRecurringInvoice(businessId: string, id: string): Pr
   );
 }
 
-export async function fetchRecurringGenerationHistory(businessId: string, id: string): Promise<ApiResult<RecurringGenerationEntry[]>> {
-  return apiGetSimple<RecurringGenerationEntry[]>(`/commerce/businesses/${encodeURIComponent(businessId)}/recurring-invoices/${id}/history`);
-}
-
 export interface PaymentFilters {
   status?: string;
   method?: string;
