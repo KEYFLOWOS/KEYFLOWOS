@@ -1,0 +1,182 @@
+{
+  "schema": "keyflowos.constitution.compiled-projections.v2",
+  "compilerVersion": "1.0.0",
+  "registrySchemaVersion": "2.0.0",
+  "totalClauses": 563,
+  "ontologyLayers": 8,
+  "sourceHashes": {
+    "registrySha256": "7c2a4d21b75f51a36646324a130a05b57f3d9381387afde8db2abc70536b2d1f",
+    "policyPackSha256": "be22541ac4bc611b497b62b02f2c488e2dc1512216cd3b340dd5bbc1e7b50850",
+    "ontologySha256": "f613bd051ee27f81da1b8a7a524928179dc7aefb4d656a5385047d9f57288282"
+  },
+  "enforceabilityPartition": {
+    "deterministicEnforcedCount": 348,
+    "probabilisticEvalCount": 27,
+    "humanJudgmentRequiredCount": 158,
+    "orchestrationPlaneCount": 57
+  },
+  "platforms": [
+    {
+      "id": "chatgpt",
+      "title": "ChatGPT",
+      "instructionMechanism": "Project instructions & connected knowledge",
+      "enforcementMechanism": "Governed OAuth 2.1 MCP gateway + external policy engine",
+      "mandatoryPolicyIds": [
+        "LC-NO-FALSE-GREEN",
+        "LC-NO-GOVERNANCE-TAMPER",
+        "LC-D40A-DETERMINISTIC-FIRST",
+        "LC-EG011-STRICT-TENANT-RLS",
+        "LC-D239-HUMAN-ONLY-DEPLOY",
+        "LC-BAN004-NO-SELF-PROMOTION",
+        "LC-D388-GLOBAL-PLATFORM",
+        "LC-D403-ZERO-UNAPPROVED-DEPS",
+        "LC-LIFECYCLE-12-STEP"
+      ],
+      "hardBanIds": [
+        "BAN-001",
+        "BAN-002",
+        "BAN-003",
+        "BAN-004",
+        "BAN-005",
+        "BAN-006",
+        "BAN-007",
+        "BAN-008"
+      ]
+    },
+    {
+      "id": "codex",
+      "title": "Codex",
+      "instructionMechanism": "AGENTS.md compiled constitutional block",
+      "enforcementMechanism": "Sandbox, pre-tool-guard, git hooks & CI gates",
+      "mandatoryPolicyIds": [
+        "LC-NO-FALSE-GREEN",
+        "LC-NO-GOVERNANCE-TAMPER",
+        "LC-D40A-DETERMINISTIC-FIRST",
+        "LC-EG011-STRICT-TENANT-RLS",
+        "LC-D239-HUMAN-ONLY-DEPLOY",
+        "LC-BAN004-NO-SELF-PROMOTION",
+        "LC-D388-GLOBAL-PLATFORM",
+        "LC-D403-ZERO-UNAPPROVED-DEPS",
+        "LC-LIFECYCLE-12-STEP"
+      ],
+      "hardBanIds": [
+        "BAN-001",
+        "BAN-002",
+        "BAN-003",
+        "BAN-004",
+        "BAN-005",
+        "BAN-006",
+        "BAN-007",
+        "BAN-008"
+      ]
+    },
+    {
+      "id": "claude-web",
+      "title": "Claude Web",
+      "instructionMechanism": "Project instructions & knowledge",
+      "enforcementMechanism": "Governed connectors & OAuth 2.1 MCP gateway",
+      "mandatoryPolicyIds": [
+        "LC-NO-FALSE-GREEN",
+        "LC-NO-GOVERNANCE-TAMPER",
+        "LC-D40A-DETERMINISTIC-FIRST",
+        "LC-EG011-STRICT-TENANT-RLS",
+        "LC-D239-HUMAN-ONLY-DEPLOY",
+        "LC-BAN004-NO-SELF-PROMOTION",
+        "LC-D388-GLOBAL-PLATFORM",
+        "LC-D403-ZERO-UNAPPROVED-DEPS",
+        "LC-LIFECYCLE-12-STEP"
+      ],
+      "hardBanIds": [
+        "BAN-001",
+        "BAN-002",
+        "BAN-003",
+        "BAN-004",
+        "BAN-005",
+        "BAN-006",
+        "BAN-007",
+        "BAN-008"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "title": "Claude Code",
+      "instructionMechanism": "CLAUDE.md compiled constitutional block",
+      "enforcementMechanism": "Fail-closed PreToolUse hooks, permissions, CI & MCP",
+      "mandatoryPolicyIds": [
+        "LC-NO-FALSE-GREEN",
+        "LC-NO-GOVERNANCE-TAMPER",
+        "LC-D40A-DETERMINISTIC-FIRST",
+        "LC-EG011-STRICT-TENANT-RLS",
+        "LC-D239-HUMAN-ONLY-DEPLOY",
+        "LC-BAN004-NO-SELF-PROMOTION",
+        "LC-D388-GLOBAL-PLATFORM",
+        "LC-D403-ZERO-UNAPPROVED-DEPS",
+        "LC-LIFECYCLE-12-STEP"
+      ],
+      "hardBanIds": [
+        "BAN-001",
+        "BAN-002",
+        "BAN-003",
+        "BAN-004",
+        "BAN-005",
+        "BAN-006",
+        "BAN-007",
+        "BAN-008"
+      ]
+    },
+    {
+      "id": "antigravity",
+      "title": "Antigravity",
+      "instructionMechanism": "Workspace rules (AGENTS.md) & workflows",
+      "enforcementMechanism": "Tool permissions, pre-tool-guard, external gates & CI",
+      "mandatoryPolicyIds": [
+        "LC-NO-FALSE-GREEN",
+        "LC-NO-GOVERNANCE-TAMPER",
+        "LC-D40A-DETERMINISTIC-FIRST",
+        "LC-EG011-STRICT-TENANT-RLS",
+        "LC-D239-HUMAN-ONLY-DEPLOY",
+        "LC-BAN004-NO-SELF-PROMOTION",
+        "LC-D388-GLOBAL-PLATFORM",
+        "LC-D403-ZERO-UNAPPROVED-DEPS",
+        "LC-LIFECYCLE-12-STEP"
+      ],
+      "hardBanIds": [
+        "BAN-001",
+        "BAN-002",
+        "BAN-003",
+        "BAN-004",
+        "BAN-005",
+        "BAN-006",
+        "BAN-007",
+        "BAN-008"
+      ]
+    },
+    {
+      "id": "key-native",
+      "title": "KEY Native",
+      "instructionMechanism": "Native constitutional loader (@keyflow/shared)",
+      "enforcementMechanism": "ModelAuthorizationPolicy, KeyActionBoundary, Strict RLS & Cognition probes",
+      "mandatoryPolicyIds": [
+        "LC-NO-FALSE-GREEN",
+        "LC-NO-GOVERNANCE-TAMPER",
+        "LC-D40A-DETERMINISTIC-FIRST",
+        "LC-EG011-STRICT-TENANT-RLS",
+        "LC-D239-HUMAN-ONLY-DEPLOY",
+        "LC-BAN004-NO-SELF-PROMOTION",
+        "LC-D388-GLOBAL-PLATFORM",
+        "LC-D403-ZERO-UNAPPROVED-DEPS",
+        "LC-LIFECYCLE-12-STEP"
+      ],
+      "hardBanIds": [
+        "BAN-001",
+        "BAN-002",
+        "BAN-003",
+        "BAN-004",
+        "BAN-005",
+        "BAN-006",
+        "BAN-007",
+        "BAN-008"
+      ]
+    }
+  ]
+}
