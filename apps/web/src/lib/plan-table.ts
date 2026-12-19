@@ -141,3 +141,148 @@ export const TRIAL_DAYS = 1;
 
 /** AI_OVERAGE_RATE_TTD / AI_OVERAGE_RATE_USD: the charge per AI credit used beyond the plan's allowance. */
 export const AI_OVERAGE_RATE: Record<"TTD" | "USD", number> = { TTD: 2.5, USD: 0.35 };
+
+/**
+ * AI-USAGE-LABELS (FU-L-086, RND-B T6): human-readable labels for every AI
+ * usage feature key recorded by the server (`AI_CREDIT_COSTS` plus
+ * `UNPRICED_ACKNOWLEDGED` in apps/server/src/modules/subscriptions/plans.ts).
+ * Pinned by lib/__tests__/plan-table-pin.test.ts ([PT-W17]) so new server
+ * feature keys cannot ship as raw snake_case identifiers in AI History.
+ */
+export const AI_FEATURE_LABELS: Record<string, string> = {
+  // Core priced features (AI_CREDIT_COSTS)
+  chat: "AI Chat",
+  briefing: "Daily Briefing",
+  forecast: "Cash Flow Forecast",
+  simulation: "What-If Simulator",
+  report_narrative: "Report Narratives",
+  seo_analysis: "SEO Analysis",
+  email_draft: "Email Drafts",
+  social_caption: "Caption Draft",
+  crm_analysis: "CRM Analysis",
+  contact_summary: "Contact Summary",
+  ai_lead_score: "Lead Scoring",
+  note_intelligence: "Note Insights",
+  churn_detection: "Churn Detection",
+  nl_search: "Natural-Language Search",
+  ai_tags: "Smart Tagging",
+  ai_prep_brief: "Meeting Prep Brief",
+  crm_command: "CRM Assistant Action",
+  campaign_intelligence: "Campaign Insights",
+  storefront_advisor: "Storefront Advisor",
+  onboarding_concierge: "Onboarding Guide",
+  flow_chat: "KEY Workspace Chat",
+  business_matching: "Business Matching",
+  intro_draft: "Introduction Draft",
+  need_match: "Need Matching",
+  relationship_insights: "Relationship Insights",
+  seo_content_brief: "SEO Content Brief",
+  seo_gap_analysis: "SEO Gap Analysis",
+  growth_insight: "Growth Insights",
+  intent_parse: "Intent Parsing",
+  document_extract: "Document Extraction",
+  conversation_handle: "Conversation Reply",
+  calendar_suggest: "Calendar Suggestion",
+  semantic_embedding: "Memory Indexing",
+  vision_extract: "Image Extraction",
+  vision_product: "Product Image Scan",
+  vision_contact: "Contact Card Scan",
+  audio_tts: "Voice Synthesis",
+  audio_stt: "Speech Transcription",
+  flow_chat_stream: "KEY Streaming Chat",
+  feedback_loop: "Feedback Analysis",
+  pattern_detect: "Pattern Detection",
+  profile_intel: "Profile Insights",
+  storefront_intel: "Storefront Insights",
+  calendar_insight: "Calendar Insights",
+  revenue_action: "Revenue Action Suggestion",
+  note_summarize: "Note Summary",
+  automation_generate: "Workflow Draft",
+  genome_extraction: "Business Profile Extraction",
+  genesis_idea_extraction: "Business Idea Extraction",
+  genome_chat: "Business Profile Chat",
+  call_script: "Call Script Draft",
+  financial_weekly_briefing: "Weekly Financial Briefing",
+  revenue_briefing: "Revenue Briefing",
+  momentum_recommendation: "Momentum Recommendation",
+  // Background cognition (exempt from customer allowance, priced for visibility)
+  "reflection-rank": "Reflection Ranking",
+  "reflection-outcome": "Outcome Reflection",
+  "intuition-semantic": "Semantic Recall",
+  "intuition-anomaly-explain": "Anomaly Explanation",
+  "dream-connections": "Insight Connections",
+  "synthesis-report": "Synthesis Report",
+  "dream-hypotheses": "Strategy Hypotheses",
+  "creativity-strategy": "Strategic Ideation",
+  "creativity-lateral": "Lateral Ideation",
+  "creativity-combination": "Combinatorial Ideation",
+  "creativity-inversion": "Inversion Ideation",
+  "creativity-analogy": "Analogy Ideation",
+  "creativity-constraint-removal": "Constraint-Removal Ideation",
+  "creativity-extreme-users": "Edge-Case Ideation",
+  "creativity-trend-riding": "Trend Ideation",
+  "creativity-problem-first": "Problem-First Ideation",
+  voice_realtime_session: "Realtime Voice Session",
+  // Legacy / unpriced-acknowledged keys
+  plan_decompose: "Plan Breakdown",
+  cash_flow_forecast: "Cash Flow Forecast",
+  business_model: "Business Model Review",
+  seo_score: "SEO Score",
+  simulate: "Scenario Simulation",
+  profile_interview: "Profile Interview",
+  contract_clause_extract: "Contract Clause Extraction",
+  strategic_dashboard: "Strategic Overview",
+  revenue_forecast: "Revenue Forecast",
+  profitability: "Profitability Analysis",
+  pricing_advisor: "Pricing Advisor",
+  seasonal_patterns: "Seasonal Patterns",
+  opportunities: "Opportunity Scan",
+  risks: "Risk Assessment",
+  weekly_plan: "Weekly Plan",
+  crm_insight: "CRM Insight",
+  crm_churn_risk: "Churn Risk Analysis",
+  crm_search: "CRM Search",
+  commerce_analyze: "Commerce Analysis",
+  ai_reminder: "Reminder Draft",
+  ai_pricing: "Pricing Suggestion",
+  schedule_optimizer: "Schedule Optimizer",
+  no_show_predictor: "No-Show Prediction",
+  campaign_content: "Campaign Content",
+  marketing_strategy: "Marketing Strategy",
+  draft_followup_message: "Follow-Up Message Draft",
+  draft_campaign_bundle: "Campaign Bundle Draft",
+  draft_payment_reminder: "Payment Reminder Draft",
+  draft_storefront_copy: "Storefront Copy Draft",
+  draft_project_update: "Project Update Draft",
+  key_flow_interpret: "Workflow Interpretation",
+  key_delegation_interpret: "Delegation Interpretation",
+  key_calendar_interpret: "Calendar Interpretation",
+  key_inbox_classify: "Inbox Classification",
+  key_inbox_intelligence: "Inbox Insights",
+  key_inbox_brief: "Inbox Brief",
+  calendar_action_intelligence: "Calendar Action Insights",
+  blueprint_onboarding: "Blueprint Onboarding",
+  emotion_detection: "Sentiment Detection",
+  reasoning_engine: "Reasoning Analysis",
+  flow_seo_remediation: "SEO Remediation",
+  flow_draft_ticket_reply: "Support Reply Draft",
+  crm_conversation_analyze: "Conversation Analysis",
+};
+
+const ACRONYMS = new Set(["ai", "crm", "seo", "tts", "stt", "nl", "key"]);
+
+/** Human-readable label for any server AI usage feature key; never returns raw snake_case. */
+export function formatAiFeatureLabel(feature: string): string {
+  const known = AI_FEATURE_LABELS[feature];
+  if (known) return known;
+  return feature
+    .split(/[_-]+/)
+    .filter(Boolean)
+    .map((word) => {
+      const low = word.toLowerCase();
+      if (ACRONYMS.has(low)) return low.toUpperCase();
+      return low.charAt(0).toUpperCase() + low.slice(1);
+    })
+    .join(" ");
+}
+

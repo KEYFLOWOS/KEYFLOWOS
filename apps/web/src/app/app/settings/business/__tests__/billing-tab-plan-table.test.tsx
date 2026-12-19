@@ -248,4 +248,25 @@ describe("billing tab AI History and upgrade cards (PLAN-TABLE web, round 2)", (
     expect(screen.getByText(`Overage: ${ttd} / ${usd} per extra credit beyond your plan limit.`)).toBeInTheDocument();
     expect(forbiddenPlanCopyIn(text)).toEqual([]);
   });
+
+  it("[PT-W19] AI-USAGE-LABELS (FU-L-086): recorded server feature keys render human labels instead of raw snake_case", async () => {
+    const dash = dashboardFor("FLOW");
+    dash.aiUsage.byFeature = [
+      { feature: "crm_analysis", calls: 2, credits: 6, cost: 0.012 },
+      { feature: "financial_weekly_briefing", calls: 1, credits: 2, cost: 0.004 },
+    ] as never;
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const { pathname } = new URL(url, "http://localhost");
+      if (pathname.endsWith(`/subscriptions/businesses/${BUSINESS}/billing-dashboard`)) return jsonResponse(200, dash);
+      return jsonResponse(404, { message: "Not stubbed" });
+    }));
+
+    const { container } = render(<BillingTab />);
+    await screen.findByText("CRM Analysis");
+    expect(screen.getByText("Weekly Financial Briefing")).toBeInTheDocument();
+    expect(container.textContent).not.toContain("crm_analysis");
+    expect(container.textContent).not.toContain("financial_weekly_briefing");
+    expect(forbiddenPlanCopyIn(container.textContent ?? "")).toEqual([]);
+  });
 });
