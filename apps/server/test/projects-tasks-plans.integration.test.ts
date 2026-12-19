@@ -210,6 +210,7 @@ beforeAll(async () => {
   const { EvidenceService } = await import('../src/modules/evidence/evidence.service');
   const { TaskAssignmentService } = await import('../src/modules/task-assignments/task-assignment.service');
   const { BusinessEventService } = await import('../src/modules/business-events/business-event.service');
+  const { BUSINESS_EVENT_PORT } = await import('../src/core/ports/platform-ports');
   const { AiUsageService } = await import('../src/modules/ai/ai-usage.service');
   const { BlueprintService } = await import('../src/modules/blueprint/blueprint.service');
   const { AiOversightService } = await import('../src/modules/ai/ai-oversight.service');
@@ -234,6 +235,7 @@ beforeAll(async () => {
       // Not called by the task, plan CRUD and materialize paths under test.
       { provide: TaskAssignmentService, useValue: {} },
       { provide: BusinessEventService, useValue: { emit: async () => undefined } },
+      { provide: BUSINESS_EVENT_PORT, useExisting: BusinessEventService },
       { provide: AiUsageService, useValue: {} },
       { provide: BlueprintService, useValue: {} },
       { provide: AiOversightService, useValue: {} },

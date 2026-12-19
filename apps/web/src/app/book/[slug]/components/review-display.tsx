@@ -111,14 +111,14 @@ export function ReviewSection({ slug, productId, productName, primaryColor }: Pr
       setSubmitted(true);
       setShowForm(false);
       setFormData({ customerName: "", customerEmail: "", rating: 0, reviewText: "", orderReference: "" });
-    } catch {}
+    } catch (__nfErr) { console.warn(`[review-display] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSubmitting(false);
   };
 
   const formatDate = (d: string) => {
     try {
       return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    } catch {
+    } catch (__nfErr) { console.warn(`[review-display] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return d;
     }
   };

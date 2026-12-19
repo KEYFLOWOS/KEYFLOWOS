@@ -47,7 +47,7 @@ export function SendMessageModal({ isOpen, onClose, businessId, targetBusiness, 
       } else {
         setDraftError("Couldn't generate a draft");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[send-message-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setDraftError("Couldn't generate a draft");
     }
     setDrafting(false);
@@ -83,7 +83,7 @@ export function SendMessageModal({ isOpen, onClose, businessId, targetBusiness, 
           setTimeout(() => { setSuccess(false); onClose(); setContent(""); setCollabTitle(""); onMessageSent?.(); }, 1200);
         }
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[send-message-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSending(false);
   }, [businessId, targetBusiness, mode, content, collabTitle, collabType, lastAiDraft, onClose, onMessageSent]);
 

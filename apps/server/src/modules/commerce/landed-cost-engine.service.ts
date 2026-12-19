@@ -62,8 +62,8 @@ export class LandedCostEngine {
 
     if (profile) {
       sourceCost = Number(profile.sourceCost);
-      shippingEstimate = profile.shippingEstimate;
-      dutiesEstimate = profile.dutiesEstimate;
+      shippingEstimate = Number(profile.shippingEstimate);
+      dutiesEstimate = Number(profile.dutiesEstimate);
       packagingCost = Number(profile.packagingCost);
       transactionCost = Number(profile.transactionCost);
     } else if (sourceLinks.length > 0) {

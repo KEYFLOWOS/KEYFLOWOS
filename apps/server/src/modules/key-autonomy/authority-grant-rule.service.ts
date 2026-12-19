@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
@@ -25,7 +27,7 @@ export class AuthorityGrantRuleService {
         },
       });
       return !!grant;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[authority-grant-rule.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }

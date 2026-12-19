@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Prisma } from '@prisma/client';
 import type { CanonicalModule } from '../../core/authority/module-vocabulary';
 import { webhookEventReads } from './webhook-events';
@@ -135,7 +137,7 @@ function asDelivered(data: unknown): unknown {
         return typeof value === 'bigint' ? value.toString() : value;
       }),
     );
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[webhook-payload] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return {};
   }
 }

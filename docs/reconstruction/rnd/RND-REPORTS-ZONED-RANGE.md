@@ -118,3 +118,11 @@ For F1: wait for the slug link with an auto-retrying locator before the read, ke
 ## 7. Owner question
 
 None. The plan already rules the date-only range (BUG-029); the lane split is D-408.
+
+## 8. Implementation record (V1-FU-REPORTS-ZONED-RANGE-SERVER)
+
+- **Implemented on branch `fix/v1-fu-reports-zoned-range-server`** (based on `origin/main@525e25376a`):
+  - `apps/server/src/modules/reports/reports.controller.ts`: `parseZonedRange` + `ReportsController.pickRange` now resolve date-only `from`/`to`/`startDate`/`endDate` in the business's configured timezone via `beginOfZonedDay` and `endOfZonedDay - 1 ms` (clamped at `9999-12-31T23:59:59.999Z`), reject impossible calendar dates (`2026-02-31`, `2026-02-30`) with `400 BadRequestException`, keep explicit ISO timestamps unchanged, and label CSV/PDF filenames with the requested calendar days (`fromLabel`/`toLabel`) across all five range endpoints (`pnl`, `cashflow`, `tax-summary`, `revenue-by`, `expense-by`).
+  - `apps/server/test/reports-zoned-range.integration.test.ts` (prefix `v66r_` registered in `apps/server/test/helpers/fixture-prefixes.json`): official 9-case (`RZR-01..RZR-09`) Postgres integration suite carried verbatim from `pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER@44e22b4d2`.
+  - `apps/server/src/modules/reports/reports.controller.spec.ts`: hermetic unit coverage across `America/Port_of_Spain`, `Asia/Kolkata`, explicit timestamps, `9999-12-31` clamp, impossible calendar dates, CSV requested-day filenames, and `asOf`.
+  - Follow-ups `FU-REPORTS-ASOF-ZONED` and `FU-EXPENSE-DATE-UTC-MIDNIGHT` remain separate per section 6.

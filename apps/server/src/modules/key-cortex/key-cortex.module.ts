@@ -137,6 +137,7 @@ import { KeyCortexOperationalSelfModelService } from './key-cortex-operational-s
 import { KeySelfModelDiscoveryService } from './self-model/key-self-model-discovery.service';
 import { KeySelfModelService } from './self-model/key-self-model.service';
 import { KeyGenesisSustainedLoopService } from './self-model/key-genesis-sustained-loop.service';
+import { LivingMemoryRuntimeService } from './self-model/living-memory-runtime.service';
 import { KeyGenesisCognitionController } from './self-model/key-genesis-cognition.controller';
 import { KeyCortexConsciousnessService } from './key-cortex-consciousness.service';
 import { KeyCortexMoodDetectionService } from './key-cortex-mood-detection.service';
@@ -352,6 +353,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeySelfModelDiscoveryService,
     KeySelfModelService,
     KeyGenesisSustainedLoopService,
+    LivingMemoryRuntimeService,
     KeyCortexConsciousnessService,
     KeyCortexSuggestionService,
     KeyCortexGenomeContextService,
@@ -756,6 +758,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeySelfModelDiscoveryService,
     KeySelfModelService,
     KeyGenesisSustainedLoopService,
+    LivingMemoryRuntimeService,
   ],
 })
 export class KeyCortexModule {}

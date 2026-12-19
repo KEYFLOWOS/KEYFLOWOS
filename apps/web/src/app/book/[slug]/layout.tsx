@@ -20,7 +20,7 @@ async function fetchBusiness(slug: string) {
     });
     if (fallback.ok) return await fallback.json();
     return null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[layout] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -35,7 +35,7 @@ async function fetchStorefrontConfig(slug: string) {
       return data?.storefront ?? data?.storefrontConfig ?? null;
     }
     return null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[layout] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }

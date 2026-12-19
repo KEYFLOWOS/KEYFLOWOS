@@ -1566,16 +1566,16 @@ model GenomeFinanceSnapshot {
   revenue            Decimal? @map("revenue") @db.Decimal(18, 4)
   grossProfit        Decimal? @map("gross_profit") @db.Decimal(18, 4)
   netProfit          Decimal? @map("net_profit") @db.Decimal(18, 4)
-  monthlyExpenses    Float? @map("monthly_expenses")
-  cashOnHand         Float? @map("cash_on_hand")
-  accountsReceivable Float? @map("accounts_receivable")
-  accountsPayable    Float? @map("accounts_payable")
+  monthlyExpenses    Decimal? @db.Decimal(18, 4) @map("monthly_expenses")
+  cashOnHand         Decimal? @db.Decimal(18, 4) @map("cash_on_hand")
+  accountsReceivable Decimal? @db.Decimal(18, 4) @map("accounts_receivable")
+  accountsPayable    Decimal? @db.Decimal(18, 4) @map("accounts_payable")
   taxReserve         Decimal? @map("tax_reserve") @db.Decimal(18, 4)
 
   grossMarginPercent Float? @map("gross_margin_percent")
   netMarginPercent   Float? @map("net_margin_percent")
   runwayMonths       Float? @map("runway_months")
-  averageTicket      Float? @map("average_ticket")
+  averageTicket      Decimal? @db.Decimal(18, 4) @map("average_ticket")
 
   healthScore  Float  @default(0) @map("health_score")
   cashFlowRisk String @default("UNKNOWN") @map("cash_flow_risk")
@@ -1835,7 +1835,7 @@ model GenomeGrowthChannel {
 
   monthlyBudget        Decimal? @map("monthly_budget") @db.Decimal(18, 4)
   currency             String @default("TTD")
-  targetCac            Float? @map("target_cac")
+  targetCac            Decimal? @db.Decimal(18, 4) @map("target_cac")
   targetConversionRate Float? @map("target_conversion_rate")
 
   assumptions Json     @default("{}")
@@ -1887,7 +1887,7 @@ model GenomeMarketingSnapshot {
 
   channelMix                  Json   @default("[]")
   leadVolumeEstimate          Float? @map("lead_volume_estimate")
-  blendedCac                  Float? @map("blended_cac")
+  blendedCac                  Decimal? @db.Decimal(18, 4) @map("blended_cac")
   contentConsistencyScore     Float  @default(0) @map("content_consistency_score")
   channelDiversificationScore Float  @default(0) @map("channel_diversification_score")
   funnelConversionEstimate    Float? @map("funnel_conversion_estimate")
@@ -2159,6 +2159,7 @@ model MessageIntake {
   @@unique([businessId, sourceChannel, externalId])
   @@index([businessId, status])
   @@index([businessId, contactId])
+  @@index([businessId, threadId])
   @@map("message_intakes")
 }
 
@@ -2449,6 +2450,7 @@ model PayrollItem {
 
   @@index([runId])
   @@index([businessId])
+  @@index([businessId, assignmentId])
   @@map("payroll_items")
 }
 
@@ -3666,6 +3668,8 @@ model Invoice {
   @@index([businessId, contactId])
   @@index([businessId, externalAccountingSource, externalAccountingId])
   @@index([businessId, recurringInvoiceId])
+  @@index([businessId, taxRateId])
+  @@index([businessId, campaignId])
   @@map("invoices")
 }
 
@@ -3760,6 +3764,7 @@ model PaymentLink {
 
   @@index([token])
   @@index([businessId])
+  @@index([businessId, invoiceId])
   @@map("payment_links")
 }
 
@@ -3895,6 +3900,7 @@ model Booking {
   @@index([businessId, staffId, startTime, endTime])
   @@index([businessId, contactId])
   @@index([businessId, orgUnitId])
+  @@index([businessId, serviceId])
   @@map("bookings")
 }
 
@@ -4471,6 +4477,8 @@ model TimeEntry {
   @@index([businessId, projectId])
   @@index([businessId, billable, billed])
   @@index([businessId, startTime])
+  @@index([businessId, taskId])
+  @@index([businessId, invoiceId])
   @@map("time_entries")
 }
 
@@ -4626,6 +4634,7 @@ model SupportTicket {
   @@index([businessId, status])
   @@index([contactId])
   @@index([orgUnitId])
+  @@index([businessId, assignedToId])
   @@map("support_tickets")
 }
 
@@ -4986,6 +4995,7 @@ model Expense {
   @@index([businessId, serviceId])
   @@index([businessId, status, dueDate])
   @@index([businessId, recurringExpenseId])
+  @@index([businessId, taxRateId])
   @@map("expenses")
 }
 
@@ -5207,6 +5217,7 @@ model RecurringInvoice {
 
   @@index([businessId, status])
   @@index([businessId, nextRunDate])
+  @@index([businessId, contactId])
   @@map("recurring_invoices")
 }
 
@@ -5755,6 +5766,7 @@ model MarketplaceListing {
 
   @@index([businessId])
   @@index([marketReach])
+  @@index([businessId, productId])
   @@map("marketplace_listings")
 }
 
@@ -5795,6 +5807,8 @@ model FulfillmentRoute {
 
   @@index([businessId])
   @@index([orderId])
+  @@index([businessId, listingId])
+  @@index([businessId, warehouseId])
   @@map("fulfillment_routes")
 }
 
@@ -6423,7 +6437,7 @@ model RevenueProfile {
   recurringPercent     Float?    @map("recurring_percent")
   seasonalVariation    Boolean?  @default(false) @map("seasonal_variation")
   peakMonths           String[]  @default([]) @map("peak_months")
-  averageOrderValue    Float?    @map("average_order_value")
+  averageOrderValue    Decimal?  @db.Decimal(18, 4) @map("average_order_value")
   revenueGrowthRate    Float?    @map("revenue_growth_rate")
   targetMonthlyRevenue Decimal?    @map("target_monthly_revenue") @db.Decimal(18, 4)
   breakEvenDate        DateTime? @map("break_even_date")
@@ -6440,13 +6454,13 @@ model RevenueProfile {
 model FinanceProfile {
   id                   String   @id @default(cuid())
   guidanceProfileId    String   @unique @map("guidance_profile_id")
-  startupCapital       Float?   @map("startup_capital")
-  currentCashReserve   Float?   @map("current_cash_reserve")
-  monthlyBurnRate      Float?   @map("monthly_burn_rate")
+  startupCapital       Decimal? @db.Decimal(18, 4) @map("startup_capital")
+  currentCashReserve   Decimal? @db.Decimal(18, 4) @map("current_cash_reserve")
+  monthlyBurnRate      Decimal? @db.Decimal(18, 4) @map("monthly_burn_rate")
   monthlyFixedCosts    Decimal?   @map("monthly_fixed_costs") @db.Decimal(18, 4)
   monthlyVariableCosts Decimal?   @map("monthly_variable_costs") @db.Decimal(18, 4)
-  debtTotal            Float?   @map("debt_total")
-  fundingRaised        Float?   @map("funding_raised")
+  debtTotal            Decimal? @db.Decimal(18, 4) @map("debt_total")
+  fundingRaised        Decimal? @db.Decimal(18, 4) @map("funding_raised")
   fundingSources       String[] @default([]) @map("funding_sources")
   profitMarginPercent  Float?   @map("profit_margin_percent")
   runwayMonths         Int?     @map("runway_months")
@@ -6840,8 +6854,8 @@ model PromoCode {
 
   code          String
   type          String    @default("PERCENT")
-  value         Float     @default(0)
-  minOrderValue Float?    @map("min_order_value")
+  value         Decimal   @default(0) @db.Decimal(18, 4)
+  minOrderValue Decimal?  @db.Decimal(18, 4) @map("min_order_value")
   maxUses       Int?      @map("max_uses")
   currentUses   Int       @default(0) @map("current_uses")
   validFrom     DateTime? @map("valid_from")
@@ -7437,8 +7451,8 @@ model ProductCostProfile {
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   sourceCost         Decimal   @default(0) @map("source_cost") @db.Decimal(18, 4)
-  shippingEstimate   Float   @default(0) @map("shipping_estimate")
-  dutiesEstimate     Float   @default(0) @map("duties_estimate")
+  shippingEstimate   Decimal @default(0) @db.Decimal(18, 4) @map("shipping_estimate")
+  dutiesEstimate     Decimal @default(0) @db.Decimal(18, 4) @map("duties_estimate")
   packagingCost      Decimal   @default(0) @map("packaging_cost") @db.Decimal(18, 4)
   transactionCost    Decimal   @default(0) @map("transaction_cost") @db.Decimal(18, 4)
   landedCostEstimate Decimal   @default(0) @map("landed_cost_estimate") @db.Decimal(18, 4)
@@ -7622,7 +7636,7 @@ model BusinessAutonomyProfile {
 
   // Daily safety limits (all autonomous executions are counted against these).
   maxDailyAutoActions Int   @default(10) @map("max_daily_auto_actions")
-  maxDailySpendTtd    Float @default(0) @map("max_daily_spend_ttd") // 0 = unlimited
+  maxDailySpendTtd    Decimal @default(0) @db.Decimal(18, 4) @map("max_daily_spend_ttd") // 0 = unlimited
 
   // Tier enforcement: tools with riskTier > maxTierWithoutApproval always require
   // explicit human approval before autonomous execution.
@@ -12802,7 +12816,7 @@ model Lead {
   source         String   @default("cortex_ai")
   notes          String?  @db.Text
   status         String   @default("new")
-  estimatedValue Float?   @map("estimated_value")
+  estimatedValue Decimal? @db.Decimal(18, 4) @map("estimated_value")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 

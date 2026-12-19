@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   Injectable,
   Logger,
@@ -811,7 +813,7 @@ export class KeyCortexReasoningService {
           timestamp: new Date(),
           service: 'KeyCortexReasoningService',
         });
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-reasoning.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         // Non-critical — event logging should not break the pipeline
       }
     }

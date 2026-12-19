@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, ForbiddenException, Injectable, Inject, Logger, Optional } from '@nestjs/common';
 import { isIP } from 'node:net';
 import * as webpush from 'web-push';
@@ -54,7 +56,7 @@ export function isAllowedPushEndpoint(endpoint: unknown): endpoint is string {
   let parsed: URL;
   try {
     parsed = new URL(endpoint);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[push-notification.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return false;
   }
 

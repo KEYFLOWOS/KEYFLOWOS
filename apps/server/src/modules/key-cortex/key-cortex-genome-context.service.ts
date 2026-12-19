@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { genomeContextForReader, genomeRecommendationsForReader } from './genome-context-for-reader';
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { RedisService } from '../../core/redis/redis.service';
@@ -232,7 +234,7 @@ export class KeyCortexGenomeContextService {
         try {
           v2Context =
             (await this.contextV2Service.getFullContext(businessId)) ?? {};
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-genome-context.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           // Non-critical
         }
       }
