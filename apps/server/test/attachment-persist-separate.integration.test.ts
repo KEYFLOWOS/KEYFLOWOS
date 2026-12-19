@@ -145,9 +145,12 @@ describe('FU-ATTACHMENT-PERSIST-SEPARATE (real Postgres flow_sessions)', () => {
     await orchestrator.chat(
       businessId,
       MEMBER_TEXT,
-      sessionId,
+      [],
+      undefined,
+      undefined,
       undefined,
       [{ type: 'document', url: 'https://files.example.test/vendor.pdf', name: 'vendor.pdf', mimeType: 'application/pdf' }],
+      sessionId,
       userId,
     );
 
@@ -211,7 +214,7 @@ describe('FU-ATTACHMENT-PERSIST-SEPARATE (real Postgres flow_sessions)', () => {
     expect(isValidFencedUntrusted('attachment', history[0].attachmentContext!)).toBe(true);
 
     // Follow-up turn replays the legacy row as a separate fenced user message before member words
-    await orchestrator.chat(businessId, 'What was the total?', legacySessionId, undefined, undefined, userId);
+    await orchestrator.chat(businessId, 'What was the total?', history, undefined, undefined, undefined, undefined, legacySessionId, userId);
     expect(observedGatewayCalls.length).toBeGreaterThanOrEqual(1);
     const replayMsgs = observedGatewayCalls[0].filter((m) => m.role === 'user');
     const fencedTurnIdx = replayMsgs.findIndex(

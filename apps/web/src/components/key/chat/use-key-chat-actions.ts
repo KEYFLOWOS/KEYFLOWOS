@@ -59,7 +59,7 @@ export function sanitizeRestoredUserMessage(m: Record<string, unknown>): {
     for (const match of sourceText.matchAll(ATTACHMENT_HEADER_NAME_RE)) {
       const name = match[1]?.trim();
       if (name) {
-        extracted.push({ id: `restored-${extracted.length}`, name, type: "file", size: 0 });
+        extracted.push({ id: `restored-${extracted.length}`, name, url: "", contentType: "application/octet-stream" });
       }
     }
     if (extracted.length > 0) attachments = extracted;
