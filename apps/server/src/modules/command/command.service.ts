@@ -5,6 +5,8 @@ import { TimelineService } from '../timeline/timeline.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { RealtimeService, resolveCommandSourceModules } from '../realtime/realtime.service';
 import { contactVisibilityFilter, resolveCrmAccess, type CrmAccess } from '../crm/crm-permissions.helper';
+import { memberModuleLevel } from '../../core/auth/member-module-level';
+import { projectCommandItemForMoneySight, type CommandItemMoneyLike } from './command-money-sight';
 import { CreateCommandItemDto } from './dto/create-command-item.dto';
 import { UpdateCommandItemDto } from './dto/update-command-item.dto';
 
@@ -302,6 +304,49 @@ export class CommandService {
   }
 
   /**
+   * FU-L-054 (D-394 / OQ-STATE-01): true when internal (no actorUserId) or
+   * when the calling member holds revenue:read (or SUPER_ADMIN). Fails closed
+   * to false when membership lookup cannot confirm revenue access.
+   */
+  private async canActorReadRevenue(businessId: string, actorUserId?: string): Promise<boolean> {
+    if (!actorUserId) return true;
+    const user = this.prisma.client.user?.findUnique
+      ? await this.prisma.client.user.findUnique({
+          where: { id: actorUserId },
+          select: { role: true },
+        })
+      : null;
+    if (user?.role === 'SUPER_ADMIN') return true;
+    if (!this.prisma.client.membership?.findUnique) return false;
+    const level = await memberModuleLevel(
+      this.prisma,
+      businessId,
+      { id: actorUserId, role: user?.role },
+      'revenue',
+    );
+    return level !== 'none';
+  }
+
+  private async projectItemForActor<T extends CommandItemMoneyLike>(
+    businessId: string,
+    item: T,
+    actorUserId?: string,
+  ): Promise<T> {
+    const canRead = await this.canActorReadRevenue(businessId, actorUserId);
+    return projectCommandItemForMoneySight(item, canRead);
+  }
+
+  private async projectItemsForActor<T extends CommandItemMoneyLike>(
+    businessId: string,
+    items: T[],
+    actorUserId?: string,
+  ): Promise<T[]> {
+    if (items.length === 0) return items;
+    const canRead = await this.canActorReadRevenue(businessId, actorUserId);
+    return canRead ? items : items.map((item) => projectCommandItemForMoneySight(item, false));
+  }
+
+  /**
    * With `actorUserId` (the HTTP routes), an item that names a contact the
    * member may not open is left out of the list and the total, whatever the
    * client's own ownerId/ownerType filters say (FOLLOW3-D10). When the member
@@ -347,7 +392,8 @@ export class CommandService {
           this.prisma.client.$queryRaw<Array<{ n: number }>>(Prisma.sql`
             SELECT count(*)::int AS n FROM command_items ci WHERE ${visible}`),
         ]);
-        return { items: await this.rowsInOrder(businessId, page.map((r) => r.id)), total: counted[0]?.n ?? 0 };
+        const rows = await this.rowsInOrder(businessId, page.map((r) => r.id));
+        return { items: await this.projectItemsForActor(businessId, rows, actorUserId), total: counted[0]?.n ?? 0 };
       }
     }
 
@@ -361,15 +407,15 @@ export class CommandService {
       this.prisma.client.commandItem.count({ where }),
     ]);
 
-    return { items, total };
+    return { items: await this.projectItemsForActor(businessId, items, actorUserId), total };
   }
 
   /**
-   * With `actorUserId`, an item that names a contact the member may not open
-   * answers exactly as an unknown id (FOLLOW3-D10). Every single-item mutation
-   * below reads its row through here first, so it refuses before it writes.
+   * Internal lookup enforcing tenant + contact visibility (FOLLOW3-D10),
+   * returning the raw DB row for internal mutation logic prior to money-sight
+   * response projection.
    */
-  async findOne(businessId: string, id: string, actorUserId?: string) {
+  private async findOneRaw(businessId: string, id: string, actorUserId?: string) {
     const item = await this.prisma.client.commandItem.findFirst({
       where: { id, businessId },
     });
@@ -377,6 +423,16 @@ export class CommandService {
       throw new NotFoundException('Command item not found');
     }
     return item;
+  }
+
+  /**
+   * With `actorUserId`, an item that names a contact the member may not open
+   * answers exactly as an unknown id (FOLLOW3-D10), and money-bearing items
+   * are projected money-free when the member lacks revenue:read (FU-L-054).
+   */
+  async findOne(businessId: string, id: string, actorUserId?: string) {
+    const item = await this.findOneRaw(businessId, id, actorUserId);
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   /**
@@ -417,13 +473,14 @@ export class CommandService {
    * what did it — a tool name, an invoice id, a short note.
    */
   async discharge(businessId: string, id: string, dischargeRef?: string, actorUserId?: string) {
-    const item = await this.findOne(businessId, id, actorUserId);
+    const item = await this.findOneRaw(businessId, id, actorUserId);
 
     if (item.kind !== 'OBLIGATION') {
+      const safe = await this.projectItemForActor(businessId, item, actorUserId);
       // Refusing rather than quietly succeeding. Discharging a SUGGESTION would
       // record that the business met a commitment it never had.
       throw new BadRequestException(
-        `"${item.title}" is a suggestion, not an obligation — there is nothing to discharge. Complete or dismiss it instead.`,
+        `"${safe.title}" is a suggestion, not an obligation — there is nothing to discharge. Complete or dismiss it instead.`,
       );
     }
 
@@ -431,7 +488,8 @@ export class CommandService {
     // discharge is more useful than throwing at a caller who cannot tell the
     // difference between "already done" and "failed".
     if (item.dischargedAt) {
-      return { ...item, alreadyDischarged: true };
+      const projected = await this.projectItemForActor(businessId, item, actorUserId);
+      return { ...projected, alreadyDischarged: true };
     }
 
     const now = new Date();
@@ -452,7 +510,8 @@ export class CommandService {
       requiredModules: commandRequiredModules(updated),
     });
 
-    return { ...updated, alreadyDischarged: false };
+    const projected = await this.projectItemForActor(businessId, updated, actorUserId);
+    return { ...projected, alreadyDischarged: false };
   }
 
   async findDue(
@@ -505,12 +564,13 @@ export class CommandService {
       take,
     });
 
-    const overdue = items.filter((i) => i.dueAt !== null && i.dueAt < now);
+    const projectedItems = await this.projectItemsForActor(businessId, items, actorUserId);
+    const overdue = projectedItems.filter((i) => i.dueAt !== null && i.dueAt < now);
     return {
       window: { from: now.toISOString(), to: until.toISOString(), days: windowDays },
-      total: items.length,
+      total: projectedItems.length,
       overdueCount: overdue.length,
-      items: items.map((i) => ({
+      items: projectedItems.map((i) => ({
         ...i,
         overdue: i.dueAt !== null && i.dueAt < now,
         daysUntilDue:
@@ -522,7 +582,7 @@ export class CommandService {
   }
 
   async update(businessId: string, id: string, dto: UpdateCommandItemDto, actorUserId?: string) {
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     const effectiveOwnerType = dto.ownerType ?? existing.ownerType;
     if ((dto.ownerType !== undefined || dto.ownerId !== undefined) && isContactType(effectiveOwnerType)) {
       const effectiveOwnerId = dto.ownerId !== undefined ? dto.ownerId : existing.ownerId;
@@ -561,11 +621,11 @@ export class CommandService {
       actorId: actorUserId,
       data: { changedFields: Object.keys(dto) },
     });
-    return item;
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   async dismiss(businessId: string, id: string, actorUserId?: string) {
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     const item = await this.prisma.client.commandItem.update({
       where: { id },
       data: { status: 'DISMISSED', dismissedAt: new Date() },
@@ -582,14 +642,14 @@ export class CommandService {
       actorId: actorUserId,
       data: { previousStatus: existing.status },
     });
-    return item;
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   async snooze(businessId: string, id: string, until: Date, actorUserId?: string) {
     if (until.getTime() <= Date.now()) {
       throw new BadRequestException('Snooze until date must be in the future');
     }
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     const item = await this.prisma.client.commandItem.update({
       where: { id },
       data: { status: 'SNOOZED', snoozedUntil: until },
@@ -606,11 +666,11 @@ export class CommandService {
       actorId: actorUserId,
       data: { until: until.toISOString(), previousStatus: existing.status },
     });
-    return item;
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   async complete(businessId: string, id: string, actorUserId?: string) {
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     const item = await this.prisma.client.commandItem.update({
       where: { id },
       data: { status: 'COMPLETED', completedAt: new Date() },
@@ -633,11 +693,11 @@ export class CommandService {
       payload: { id: item.id, title: channelTitle(existing) },
       requiredModules: commandRequiredModules(existing),
     });
-    return item;
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   async assign(businessId: string, id: string, ownerType: string, ownerId: string, actorUserId?: string) {
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     if (isContactType(ownerType)) {
       await this.assertContactInBusiness(businessId, ownerId, actorUserId);
     }
@@ -663,11 +723,11 @@ export class CommandService {
       payload: { id: item.id, title: channelTitle(existing, item), ownerType, ownerId },
       requiredModules: [...new Set([...commandRequiredModules(existing), ...commandRequiredModules(item)])],
     });
-    return item;
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   async reopen(businessId: string, id: string, actorUserId?: string) {
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     const item = await this.prisma.client.commandItem.update({
       where: { id },
       data: { status: 'OPEN', completedAt: null, dismissedAt: null, snoozedUntil: null },
@@ -684,11 +744,11 @@ export class CommandService {
       actorId: actorUserId,
       data: { previousStatus: existing.status },
     });
-    return item;
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   async approve(businessId: string, id: string, actorUserId?: string) {
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     const item = await this.prisma.client.commandItem.update({
       where: { id },
       data: { status: 'EXECUTED', completedAt: new Date() },
@@ -705,11 +765,11 @@ export class CommandService {
       actorId: actorUserId,
       data: { previousStatus: existing.status },
     });
-    return item;
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   async execute(businessId: string, id: string, result?: Record<string, unknown>, actorUserId?: string) {
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     const item = await this.prisma.client.commandItem.update({
       where: { id },
       data: {
@@ -730,11 +790,11 @@ export class CommandService {
       actorId: actorUserId,
       data: { result },
     });
-    return item;
+    return this.projectItemForActor(businessId, item, actorUserId);
   }
 
   async delete(businessId: string, id: string, actorUserId?: string) {
-    const existing = await this.findOne(businessId, id, actorUserId);
+    const existing = await this.findOneRaw(businessId, id, actorUserId);
     await this.prisma.client.commandItem.delete({ where: { id } });
     await this.timeline.recordEvent({
       businessId,
@@ -747,7 +807,7 @@ export class CommandService {
       actorType: 'USER',
       actorId: actorUserId,
     });
-    return existing;
+    return this.projectItemForActor(businessId, existing, actorUserId);
   }
 
   async bulkComplete(businessId: string, ids: string[], actorUserId?: string) {

@@ -18,6 +18,7 @@ interface CommandSeed {
   requiresApproval: boolean;
   executableByKey: boolean;
   executionTool?: string;
+  executionPayload?: Record<string, string>;
   recommendedBy: string;
   dueAt?: Date;
 }
@@ -90,6 +91,10 @@ export class CommandGeneratorService {
         requiresApproval: false,
         executableByKey: true,
         executionTool: 'finance.queueInvoiceReminders',
+        executionPayload: {
+          moneyFreeTitle: `Follow up overdue invoice ${inv.invoiceNumber ?? ''}`.trim(),
+          moneyFreeDescription: 'An invoice is overdue and needs follow-up.',
+        },
         recommendedBy: 'SYSTEM',
         dueAt: inv.dueDate ?? undefined,
       });
@@ -129,6 +134,10 @@ export class CommandGeneratorService {
         requiresApproval: false,
         executableByKey: true,
         executionTool: 'sales.draftQuoteFollowUps',
+        executionPayload: {
+          moneyFreeTitle: `Follow up quote ${q.quoteNumber ?? ''}`.trim(),
+          moneyFreeDescription: `Quote sent ${q.sentAt?.toISOString().slice(0, 10) ?? 'earlier'} has not been responded to.`,
+        },
         recommendedBy: 'SYSTEM',
       });
     }
@@ -160,6 +169,10 @@ export class CommandGeneratorService {
         requiresApproval: false,
         executableByKey: true,
         executionTool: 'finance.categorizeExpenseDraft',
+        executionPayload: {
+          moneyFreeTitle: 'Categorise expense',
+          moneyFreeDescription: `${e.vendor ?? 'Unknown vendor'} · ${e.date?.toISOString().slice(0, 10) ?? 'undated'}`,
+        },
         recommendedBy: 'SYSTEM',
       });
     }
