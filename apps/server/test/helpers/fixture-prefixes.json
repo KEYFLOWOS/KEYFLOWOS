@@ -1855,6 +1855,11 @@
       "prefix": "v95a_",
       "owner": "apps/server/test/key-genesis-mission-orchestrator.integration.test.ts",
       "packet": "V1-95 (KEY-GENESIS-001 KG-05 durable mission, fencing & crash-resume)"
+    },
+    {
+      "prefix": "v96a_",
+      "owner": "apps/server/test/attachment-persist-separate.integration.test.ts",
+      "packet": "V1-96 (FU-ATTACHMENT-PERSIST-SEPARATE real-DB Postgres flow_sessions persistence, legacy replay fencing & genome separation)"
     }
   ],
   "pendingRenames": [],
