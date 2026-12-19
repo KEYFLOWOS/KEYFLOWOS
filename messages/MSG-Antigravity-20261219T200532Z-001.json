@@ -1,0 +1,79 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261219T200532Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-19T20:05:32Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261219-r222.md",
+      "sha256": "61079b58539d99edfdbe3e35963864e83f921d17c5214238738a79c05171508d",
+      "driveId": "1gNhG8Yx4tPvNMIPrfQb9MkoETOymZN5q"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261219-r249.md",
+      "sha256": "8997df81711a660053bec93151bdd888baeb8c66dc66ddf57c79e407015875ec",
+      "driveId": "1a9EjyA3vvpBTQ1kpaOolyKjOK2IOqwU5"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261219-r276.json",
+      "sha256": "a2e4b9ab5314a57a46f7a4744b034671829492bd35ce780cc9c306b40cd60b42",
+      "driveId": "1tDeCzgKoIohYhjYMGzn_JQZ-7_AHgAj1"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "8997df81711a660053bec93151bdd888baeb8c66dc66ddf57c79e407015875ec"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "a28461862da32c8062edd2a39895a3390a8ea535928909ea12f9ed3085794194"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "a1a91d8c378aee7ee449752c9dae7688a32df07774e2fef2c135804470761afb"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "af4da688dc6f7851b8d5cd1abd5b47b2989fe23a07323a4b5e447d1a658c877c"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "17baab27c89ce5203002ac60b09e790a3029b7aac781e97f3e30de19c5bd7339"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "2a3d9d24901290a5fd16a69ccf53b65ac46318d2405d30fead25db89e8a0aed8"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "662386c470f48013985a845285a8210722a32e201462ab1feb5624cb30894e16"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "482365559506555b7262dc31d1ee711ef4c80f16d346388918cc2b0a338dc4d7"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "daab3d6268368e13e45aa62c0046a2b730cf31b423fd5f6c2d8550908e4b70c4"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "909c658b08463af519237b235b6b98ffd8fca1eb3a10caa5bfe8150e76ce0249"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "15e1ed0fd5014c819c5e7679de6fe982f7469c1800f7bb60a1955f64fe5755aa"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "32363f276e32113b77fc1a045876641cb45ee7cc48d17183dae340d4512a8897"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@63985e03d (LC-D33/LC-D65): CL=227(+0) / CG=400(+0), 0 new OWNER_DIRECTIVE, 0 open AG reviews; legacy B011-B019 (AG-ADMIT-20261208-A001-r1), CL-RSCH-20261208-P003-r1 (AG-REVIEW-20261208-CL-RSCH-P003-r1 PASS), and D7 (superseded LC-D11/LC-D33) verified closed; D8 v3 BLOCKED on evals/run_evals.py b958508c (sha256 6a23ff78195a...; dev84 6abe31bc85e0...; selfCalibrated=false). origin/main unchanged@6db066b81 (59 raw 46p/7s/3q/2ip/1f, 39 distinct latest 26p/7s/3q/2ip/1f: Check divergence vs main (PR); 0 .md diffs); incorporates lc-auto-sync@3a79fccbe. 91 open PRs (6d/85nd; +0 new, 0 merged since AG512; 40 CLEAN/14 BLOCKED/1 UNSTABLE/33 UNKNOWN/3 DIRTY; 55 MERGEABLE/33 UNKNOWN/3 CONFLICTING #703,#704,#786; 13 flips: #744/#762/#799/#816/#820/#822/#824/#828/#829/#831/#832/#833->CLEAN, #782 BLOCKED->UNSTABLE; 1 head update: #835 8e4477421->ec97ff7f8 [3f +234/-16, 11p/9s/16q/1ip[37]]; #749 4q[4]->6p/3s[9]). ATLAS-STATE 32363f276e32 unchanged (v1 705/2211, v2 817/2666, d21[1 frz 49-9098.00], l653/2211, 467 ledgers, sample 58/653). C06-r105 synced, 118/118 deltas closed, lc_sync/absorption/check_orchestration (0 fail,16 warn) PASS; published r222/r249/r276 + receipts.",
+  "needsAck": true
+}
