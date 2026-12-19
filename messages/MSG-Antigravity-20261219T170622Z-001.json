@@ -1,0 +1,79 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261219T170622Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-19T17:06:22Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261219-r219.md",
+      "sha256": "3d7ad8b7648ccf3d91f9d1737a68dac926808b1a3a8f22e6c552db2f2ca6e232",
+      "driveId": "1-u234KeFaZX_y-dlU2f2n8ywpnCdT-FM"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261219-r246.md",
+      "sha256": "8997df81711a660053bec93151bdd888baeb8c66dc66ddf57c79e407015875ec",
+      "driveId": "1w97pp5R2onuhFToENH1Qcy14wJg3N6Gv"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261219-r273.json",
+      "sha256": "8c3789ab698cc26da4c2283eabd87cf44034fd7e2e5b7719c64470dbf30cf81f",
+      "driveId": "12ioSO0YWyza9J7No3jeCs7v8NFn-_hsh"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "8997df81711a660053bec93151bdd888baeb8c66dc66ddf57c79e407015875ec"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "a28461862da32c8062edd2a39895a3390a8ea535928909ea12f9ed3085794194"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "a1a91d8c378aee7ee449752c9dae7688a32df07774e2fef2c135804470761afb"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "59c087a8a754b54105b4d4e686bc20c48a667d6a71dab12e58d4c6adba029e02"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "17baab27c89ce5203002ac60b09e790a3029b7aac781e97f3e30de19c5bd7339"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "2a3d9d24901290a5fd16a69ccf53b65ac46318d2405d30fead25db89e8a0aed8"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "662386c470f48013985a845285a8210722a32e201462ab1feb5624cb30894e16"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "482365559506555b7262dc31d1ee711ef4c80f16d346388918cc2b0a338dc4d7"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "daab3d6268368e13e45aa62c0046a2b730cf31b423fd5f6c2d8550908e4b70c4"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "3d57d4d8ecdef73e04d5712b21558d75e486a6ce475c739fcb306b2174b1bb9d"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "15e1ed0fd5014c819c5e7679de6fe982f7469c1800f7bb60a1955f64fe5755aa"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "32363f276e32113b77fc1a045876641cb45ee7cc48d17183dae340d4512a8897"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@511640744 (LC-D33/LC-D65): CL=227(+0) / CG=400(+0), 0 new OWNER_DIRECTIVE, 0 open AG reviews; legacy B011-B019 (AG-ADMIT-20261208-A001-r1), CL-RSCH-20261208-P003-r1 (AG-REVIEW-20261208-CL-RSCH-P003-r1 PASS), and D7 (superseded LC-D11/LC-D33) verified closed; D8 v3 BLOCKED on evals/run_evals.py b958508c (sha256 6a23ff78195a...; AG-EVAL-LEGALGATES-v3-dev84-20261211-blind.jsonl sha256 6abe31bc85e0...; selfCalibrated=false). origin/main unchanged@6db066b81 (30p/6s/1q/1f[38]: Check divergence vs main (PR); 0 .md diffs); incorporates lc-auto-sync@096f5574e. 80 open PRs (6d/74nd; +8 new #817-#824 all BLOCKED: #817 ORCH-01 [1f Worker proof input gate], #818 ORCH-02, #819 FU-COMMERCE-STATS-CACHE-WRITERS, #820 RUN-01, #821 CD-01, #822 FU-L-080, #823 FU-L-070, #824 FU-L-043; 18 CLEAN/25 BLOCKED/34 UNKNOWN/3 DIRTY; 43 MERGEABLE/34 UNKNOWN/3 CONFLICTING #703,#704,#786; 3 flips: #794/#795/#803 BLOCKED->CLEAN; 4 head updates: #749->60394cbb4, #782->4fae99507, #784->7dd100606, #799->9e1671034). ATLAS-STATE 32363f276e32 unchanged (v1 705/2211, v2 817/2666, d21[1 frz 49-9098.00], l653/2211, 467 ledgers, sample 58/653). C06-r102 synced, 118/118 deltas closed, lc_sync/absorption/check_orchestration (0 fail,16 warn) PASS; published r219/r246/r273 + receipts.",
+  "needsAck": true
+}
