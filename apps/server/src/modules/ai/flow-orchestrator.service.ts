@@ -69,7 +69,7 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
-import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service';
+import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service'; import { appendPromptCanary, containsPromptCanary, makePromptCanary, PROMPT_CANARY_REFUSAL_REASON, PROMPT_LEAK_EVENT_TYPE, stripPromptCanary, type PromptCanary } from './prompt-canary';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -2581,9 +2581,9 @@ export class FlowOrchestratorService implements OnModuleInit {
     assistantPendingConfirmations: PendingConfirmation[] | undefined,
     usage: { promptTokens: number; completionTokens: number; totalTokens: number; creditsUsed: number },
     /** Owner of the conversation, so the session it persists is private to them. */
-    userId?: string, variantKey?: string,
+    userId?: string, variantKey?: string, turnCanary?: PromptCanary,
   ): AsyncGenerator<FlowStreamChunk> {
-    const sessionMessages: FlowMessage[] = [...conversationHistory];
+    const cleanAssistantContent = turnCanary && containsPromptCanary(assistantContent, turnCanary) ? (void this.recordPromptLeakEvent(businessId, turnCanary, 'reply'), stripPromptCanary(assistantContent, turnCanary)) : assistantContent; const sessionMessages: FlowMessage[] = [...conversationHistory];
     if (message.trim() || attachments?.length) {
       sessionMessages.push({
         role: 'user',
@@ -2595,7 +2595,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     }
     sessionMessages.push({
       role: 'assistant',
-      content: assistantContent,
+      content: cleanAssistantContent,
       toolCalls: assistantToolCalls,
       toolResults: assistantToolResults,
       pendingConfirmations: assistantPendingConfirmations,
@@ -2753,7 +2753,7 @@ export class FlowOrchestratorService implements OnModuleInit {
 
     // Enrich message with any uploaded document/PDF/image context so role detection
     // and the LLM prompt both see the attachment contents.
-    const effectiveSessionId = sessionId || randomUUID();
+    const effectiveSessionId = sessionId || randomUUID(); const turnCanary = makePromptCanary();
     // RR-UNTRUSTED-CONTENT-FENCE: the extraction is text a third party wrote. It is fenced, and it
     // reaches the model as a message of its own beside the member's, never inside it.
     const truncatedFiles: number[] = [];
@@ -2861,7 +2861,7 @@ ${triage.standingContext}`;
     systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; }
 
     const messages: GatewayMessage[] = [
-      { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
+      { role: 'system', content: appendPromptCanary(withEvidenceDiscipline(systemPrompt), turnCanary) },
     ];
 
     for (const msg of conversationHistory) {
@@ -3104,7 +3104,7 @@ ${triage.standingContext}`;
             sourceId: tc.id,
             sessionId: effectiveSessionId, toolSight,
             ...(envelope && !userId ? { staffBridge: true } : {}),
-          }, tc.name, server));
+          }, tc.name, server), turnCanary);
         }),
       );
 
@@ -3244,7 +3244,7 @@ ${triage.standingContext}`;
       attachments,
       timestamp: new Date(),
     };
-    const assistantMessage: FlowMessage = {
+    if (containsPromptCanary(result.reply, turnCanary)) { await this.recordPromptLeakEvent(businessId, turnCanary, 'reply'); result.reply = stripPromptCanary(result.reply, turnCanary); } const assistantMessage: FlowMessage = {
       role: 'assistant',
       content: result.reply,
       toolCalls: result.toolCalls,
@@ -3394,8 +3394,8 @@ ${triage.standingContext}`;
     // told. Graded by the thalamus so a greeting pays nothing for it.
     let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } }
 
-    const messages: GatewayMessage[] = [
-      { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
+    const turnCanary = makePromptCanary(); const messages: GatewayMessage[] = [
+      { role: 'system', content: appendPromptCanary(withEvidenceDiscipline(systemPrompt), turnCanary) },
     ];
 
     for (const msg of conversationHistory) {
@@ -3611,7 +3611,7 @@ ${triage.standingContext}`;
           undefined,
           undefined,
           usage,
-          userId, activeVariantKey,
+          userId, activeVariantKey, turnCanary,
         );
         return;
       }
@@ -3662,7 +3662,7 @@ ${triage.standingContext}`;
             crew,
             sourceId: tc.id,
             sessionId: effectiveSessionId, toolSight,
-          });
+          }, turnCanary);
         }),
       );
 
@@ -3686,7 +3686,7 @@ ${triage.standingContext}`;
           refusedOnly.length ? refusedOnly : undefined,
           undefined,
           usage,
-          userId,
+          userId, undefined, turnCanary,
         );
         return;
       }
@@ -3725,7 +3725,7 @@ ${triage.standingContext}`;
           refusedOnly.length ? refusedOnly : undefined,
           undefined,
           usage,
-          userId,
+          userId, undefined, turnCanary,
         );
         return;
       }
@@ -3757,7 +3757,7 @@ ${triage.standingContext}`;
           refusedOnly.length ? refusedOnly : undefined,
           pendingConfirmations,
           usage,
-          userId,
+          userId, undefined, turnCanary,
         );
         return;
       }
@@ -3860,7 +3860,7 @@ ${triage.standingContext}`;
         toolResults,
         undefined,
         usage,
-        userId, activeVariantKey,
+        userId, activeVariantKey, turnCanary,
       );
     } catch (error: any) {
       this.logger.error(`Flow stream chat error: ${(error as Error).message}`);
@@ -3904,9 +3904,9 @@ ${triage.standingContext}`;
     businessId: string,
     tc: FlowToolCall,
     legacy: GovernanceDecision,
-    ctx: KeyDispatchAction,
+    ctx: KeyDispatchAction, turnCanary?: PromptCanary,
   ): Promise<GovernedToolCall> {
-    const boundary = this.getActionBoundary();
+    if (turnCanary && containsPromptCanary(tc.arguments, turnCanary)) { await this.recordPromptLeakEvent(businessId, turnCanary, 'tool_call', tc.name); return { tc, decision: { tier: legacy.tier, allowed: false, requiresQuickConfirm: false, requiresFormalApproval: false, requiresAdminApproval: false, reason: PROMPT_CANARY_REFUSAL_REASON } }; } const boundary = this.getActionBoundary();
     if (!legacy.allowed) return { tc, decision: legacy };
     // V1-84 (FOLLOW3-D16, owner ruling D-40): a call the member's operations scope does not reach is
     // neither proposed for confirmation nor filed for approval. It goes to the executor, which
@@ -9290,6 +9290,42 @@ ${triage.standingContext}`;
     } catch (err) {
       this.logger.debug(
         `[doNotSay] check skipped: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
+  /**
+   * RR-KEY-PROMPT-CANARY: record a `key.prompt_leak_detected` BusinessEvent
+   * scoped to `businessId` carrying ONLY the turn id, channel, and optional
+   * tool name — never tool arguments, prompt text, or reply content.
+   */
+  private async recordPromptLeakEvent(
+    businessId: string,
+    canary: PromptCanary,
+    channel: 'tool_call' | 'reply',
+    toolName?: string,
+  ): Promise<void> {
+    try {
+      await this.prisma?.client?.businessEvent?.create?.({
+        data: {
+          businessId,
+          eventType: PROMPT_LEAK_EVENT_TYPE,
+          subjectType: 'flow_turn',
+          subjectId: canary.turnId,
+          actorType: 'ai',
+          actorId: 'key',
+          action: 'block',
+          source: 'ai',
+          metadata: {
+            turnId: canary.turnId,
+            channel,
+            ...(toolName ? { toolName } : {}),
+          },
+        },
+      });
+    } catch (err) {
+      this.logger.warn(
+        `[promptCanary] failed to persist leak event for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
   }
