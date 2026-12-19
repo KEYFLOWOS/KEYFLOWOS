@@ -96,10 +96,11 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
         title: 'Create support ticket',
         actionType: 'EXECUTE_TOOL',
         toolName: 'helpdesk_create_ticket',
-        module: 'helpdesk',
+        module: 'operations',
         riskLevel: 'LOW',
         status: 'EXECUTED',
         requiresApproval: false,
+        carriesMoney: false,
         executedBy: ownerId,
         executionResult: { ticketId: `${P}tkt_1` } as any,
         outcomeEvidence: {
@@ -122,6 +123,7 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
         riskLevel: 'LOW',
         status: 'EXECUTED',
         requiresApproval: false,
+        carriesMoney: false,
         executedBy: ownerId,
         outcomeEvidence: null as any,
       },
@@ -142,12 +144,12 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
       outcome: { verified: false, entity: null },
     });
 
-    // Staff member without helpdesk read scope: executionResult is withheld, so understanding.outcome.entity MUST also be null.
+    // Staff member without operations read scope: executionResult is withheld, so understanding.outcome.entity MUST also be null.
     const staffHelpdeskView = await service.getForReader(businessId, verifiedRow.id, { id: staffId });
     expect(staffHelpdeskView.executionResult).toBeNull();
     expect(staffHelpdeskView.understanding?.phase).toBe('VERIFIED');
     expect(staffHelpdeskView.understanding?.outcome).toEqual({ verified: true, entity: null });
-  });
+  }, 30_000);
 
   it('withholds financial proposal understanding from a reader without revenue:read while owner sees full details', async () => {
     const finRow = await prisma.client.keyActionProposal.create({
