@@ -5,7 +5,7 @@
 #   - Enables `require_code_owner_review: true`
 #   - Sets `required_approving_review_count: 1`
 #   - Enables `dismiss_stale_reviews_on_push: true`
-#   - Adds `Constitutional Governance Gate` and `Agent Constitutional Compliance`
+#   - Adds `Constitutional Governance Gate` and `Agent Compliance & Formal Proofs`
 #     to `required_status_checks` alongside the existing 7 required checks.
 #
 # Safety: defaults to --dry-run. Only applies when explicitly passed --apply by the owner.
@@ -57,7 +57,7 @@ PAYLOAD="$(cat <<'JSON'
           { "context": "Native DAST evaluator spec", "integration_id": 15368 },
           { "context": "Threshold resolver tests", "integration_id": 15368 },
           { "context": "Constitutional Governance Gate", "integration_id": 15368 },
-          { "context": "Agent Constitutional Compliance", "integration_id": 15368 }
+          { "context": "Agent Compliance & Formal Proofs", "integration_id": 15368 }
         ]
       }
     },
