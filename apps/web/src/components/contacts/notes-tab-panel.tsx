@@ -355,7 +355,7 @@ export function NotesTabPanel({ contact, notes, onAddNote, onAddTask, onDeleteNo
                       </div>
                       <p className="text-sm whitespace-pre-wrap leading-relaxed">{note.body}</p>
                     </div>
-                    <div className="flex items-center gap-0.5 px-2 py-1.5 border-t border-border/30 opacity-0 group-hover:opacity-100 transition-opacity bg-muted/20">
+                    <div className="flex items-center gap-0.5 px-2 py-1.5 border-t border-border/30 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity bg-muted/20">
                       {onUpdateNote && (
                         <button onClick={() => startEditNote(note)} className="p-1.5 rounded-md hover:bg-muted transition-colors" title="Edit note">
                           <Pencil className="w-3.5 h-3.5 text-muted-foreground" />

@@ -611,7 +611,7 @@ export function TimelineTabPanel({
           {entry.value != null && entry.value > 0 && !entry.description?.includes("TTD") && (
             <p className="text-[11px] font-medium mt-0.5" style={{ color: entry.iconColor }}>{formatAmount(entry.value, entry.currency)}</p>
           )}
-          <div className="flex items-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="flex items-center gap-0.5 mt-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
             <button onClick={() => handleCopy(entry.id, fullText)} className="p-1 rounded-md hover:bg-muted transition-colors" title="Copy">
               {copiedId === entry.id ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-muted-foreground" />}
             </button>

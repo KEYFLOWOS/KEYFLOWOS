@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-slate-950 to-slate-900 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <div className="rounded-3xl border border-border/70 bg-slate-950/80 backdrop-blur-xl p-8 shadow-2xl">
+        <div className="rounded-3xl border border-border/70 bg-background/80 backdrop-blur-xl p-8 shadow-2xl">
           <div className="flex flex-col items-center mb-8">
             <div className="h-16 w-16 rounded-3xl bg-primary/20 flex items-center justify-center shadow-glow-primary mb-4">
               <Shield className="w-8 h-8 text-primary" />
@@ -83,7 +83,7 @@ export default function AdminLoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
                 required
-                className="w-full rounded-xl border border-border/70 bg-slate-900/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                className="w-full rounded-xl border border-border/70 bg-card/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
               />
             </div>
 
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full rounded-xl border border-border/70 bg-slate-900/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all pr-12"
+                  className="w-full rounded-xl border border-border/70 bg-card/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all pr-12"
                 />
                 <button
                   type="button"

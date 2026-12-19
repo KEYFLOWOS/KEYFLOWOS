@@ -301,7 +301,7 @@ function CategoryCard({
   };
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-slate-950/70 overflow-hidden">
+    <div className="rounded-2xl border border-border/70 bg-background/70 overflow-hidden">
       <div className="flex items-center justify-between px-5 py-4">
         <button
           className="flex items-center gap-3 flex-1 text-left hover:opacity-80 transition-opacity"
@@ -473,7 +473,7 @@ export default function AdminSystem() {
           className={cn(
             "flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all",
             loading
-              ? "border-border/40 bg-slate-900/40 text-muted-foreground cursor-not-allowed"
+              ? "border-border/40 bg-card/40 text-muted-foreground cursor-not-allowed"
               : "border-primary/50 bg-primary/10 text-primary hover:bg-primary/20 hover:border-primary/70",
           )}
         >
@@ -483,7 +483,7 @@ export default function AdminSystem() {
       </div>
 
       {release && (
-        <div className="rounded-xl border border-border/60 bg-slate-950/50 px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+        <div className="rounded-xl border border-border/60 bg-background/50 px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
           <div className="flex items-center gap-2 text-muted-foreground">
             <Tag className="w-3.5 h-3.5 text-primary/80" />
             <span className="uppercase tracking-wider">Release</span>
@@ -495,7 +495,7 @@ export default function AdminSystem() {
                 "font-mono px-1.5 py-0.5 rounded border",
                 release.webCommit === "unknown"
                   ? "border-amber-400/40 bg-amber-500/10 text-amber-300"
-                  : "border-border/60 bg-slate-900/60 text-foreground",
+                  : "border-border/60 bg-card/60 text-foreground",
               )}
               title={release.webCommit}
             >
@@ -512,7 +512,7 @@ export default function AdminSystem() {
                 "font-mono px-1.5 py-0.5 rounded border",
                 release.apiCommit === "unknown"
                   ? "border-amber-400/40 bg-amber-500/10 text-amber-300"
-                  : "border-border/60 bg-slate-900/60 text-foreground",
+                  : "border-border/60 bg-card/60 text-foreground",
               )}
               title={release.apiCommit}
             >
@@ -541,8 +541,8 @@ export default function AdminSystem() {
       )}
 
       {!report && !loading && !error && (
-        <div className="rounded-2xl border border-border/60 bg-slate-950/60 p-10 flex flex-col items-center justify-center text-center gap-4">
-          <div className="rounded-2xl border border-border/60 bg-slate-900/60 p-4">
+        <div className="rounded-2xl border border-border/60 bg-background/60 p-10 flex flex-col items-center justify-center text-center gap-4">
+          <div className="rounded-2xl border border-border/60 bg-card/60 p-4">
             <Activity className="w-8 h-8 text-muted-foreground" />
           </div>
           <div>

@@ -226,7 +226,7 @@ function StatusCard({ card, onAction }: { card: QuickCard; onAction?: (mode: str
           </div>
           <span className="text-caption text-muted-foreground leading-tight block mt-0.5">{card.detail}</span>
           {card.action && card.status !== "good" && (
-            <span className={cn("text-caption font-medium mt-1 block opacity-0 group-hover:opacity-100 transition-opacity", style.text)}>
+            <span className={cn("text-caption font-medium mt-1 block opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity", style.text)}>
               {card.action}
             </span>
           )}

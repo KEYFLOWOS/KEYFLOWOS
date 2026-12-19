@@ -163,7 +163,7 @@ function ShareIntakeContent() {
         <button
           type="button"
           data-testid="intake-route-contact"
-          onClick={() => router.push("/app/crm/contacts?new=1")}
+          onClick={() => router.push("/app/crm/contacts?action=new")}
           className="min-h-[48px] flex items-center justify-between gap-2 rounded-xl border border-border bg-card hover:bg-muted/60 px-3.5 py-2.5 text-xs font-semibold transition-colors"
         >
           <span className="inline-flex items-center gap-2">
