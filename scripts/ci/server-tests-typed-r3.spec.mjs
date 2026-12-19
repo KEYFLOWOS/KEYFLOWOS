@@ -109,7 +109,7 @@ export function validateWorkflowTypecheckTestsR3(yamlText) {
     return errors;
   }
 
-  // 2. Locate `lint-and-typecheck:` under `jobs:` (comment-safe).
+  // 2. Locate `typecheck-server-tests:` under `jobs:` (comment-safe).
   let jobIndent = -1;
   let jobStartIdx = -1;
   let jobEndIdx = lines.length;
@@ -130,17 +130,17 @@ export function validateWorkflowTypecheckTestsR3(yamlText) {
       if (jobStartIdx >= 0 && jobEndIdx === lines.length) {
         jobEndIdx = idx;
       }
-      if (/^lint-and-typecheck:\s*$/.test(code)) {
+      if (/^typecheck-server-tests:\s*$/.test(code)) {
         jobStartIdx = idx;
         jobCount++;
-      } else if (/^lint-and-typecheck:\s+\S/.test(code)) {
-        errors.push(`Unexpected inline value on lint-and-typecheck: header (line ${idx + 1})`);
+      } else if (/^typecheck-server-tests:\s+\S/.test(code)) {
+        errors.push(`Unexpected inline value on typecheck-server-tests: header (line ${idx + 1})`);
       }
     }
   }
 
   if (jobCount !== 1 || jobStartIdx < 0) {
-    errors.push(`Expected exactly 1 lint-and-typecheck job, found ${jobCount}`);
+    errors.push(`Expected exactly 1 typecheck-server-tests job, found ${jobCount}`);
     return errors;
   }
 
@@ -388,7 +388,7 @@ test('P290b-4c R3-4: trailing YAML comments on jobs:/lint-and-typecheck:/steps: 
 
   const variants = [
     yaml.replace(/^jobs:\s*$/m, 'jobs: # ok'),
-    yaml.replace(/^  lint-and-typecheck:\s*$/m, '  lint-and-typecheck: # ok'),
+    yaml.replace(/^  typecheck-server-tests:\s*$/m, '  typecheck-server-tests: # ok'),
     yaml.replace(/^    steps:\s*$/m, '    steps: # ok'),
   ];
 
@@ -408,8 +408,8 @@ test('P290b-4c R3-4: trailing YAML comments on jobs:/lint-and-typecheck:/steps: 
 
 test('P290b-4c R3-5: rejects job-level env:, defaults:, if:, and workflow-level env.NODE_OPTIONS / defaults:', () => {
   const yaml = fs.readFileSync(WORKFLOW_PATH, 'utf8');
-  const jobHead = '  lint-and-typecheck:\n    name: Type Check';
-  assert.ok(yaml.includes(jobHead), 'ci-cd.yml must contain lint-and-typecheck header');
+  const jobHead = '  typecheck-server-tests:\n    name: Type Check Server Tests';
+  assert.ok(yaml.includes(jobHead), 'ci-cd.yml must contain typecheck-server-tests header');
 
   // Job-level env on lint-and-typecheck
   const jobEnv = yaml.replace(

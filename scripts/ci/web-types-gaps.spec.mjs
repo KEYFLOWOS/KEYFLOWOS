@@ -290,20 +290,27 @@ export function validateWebEslintConfig(rawSrc) {
 }
 
 export function validateCiWorkflow(yml) {
-  const typecheckJob = stripYamlCommentsAndUnfold(extractJobBlock(yml, 'lint-and-typecheck'));
+  const lintAndTypecheckJob = stripYamlCommentsAndUnfold(extractJobBlock(yml, 'lint-and-typecheck'));
   assert.doesNotMatch(
-    typecheckJob,
+    lintAndTypecheckJob,
     /^\s*(?:-\s+)?continue-on-error\s*:\s*true\b/m,
     'Type Check job must not use continue-on-error: true',
   );
   assert.match(
-    typecheckJob,
+    lintAndTypecheckJob,
     /scripts\/ci\/web-types-gaps\.spec\.mjs/,
     'Type Check job must run scripts/ci/web-types-gaps.spec.mjs in "Check every script spec runs in CI"',
   );
 
+  const typecheckJob = stripYamlCommentsAndUnfold(extractJobBlock(yml, 'typecheck-web'));
+  assert.doesNotMatch(
+    typecheckJob,
+    /^\s*(?:-\s+)?continue-on-error\s*:\s*true\b/m,
+    'Type Check Web job must not use continue-on-error: true',
+  );
+
   const typegenMatch = typecheckJob.match(/pnpm\s+--filter\s+web\s+exec\s+next\s+typegen[^\n]*/);
-  assert.ok(typegenMatch, 'Type Check job must run `next typegen` before `tsc --noEmit`');
+  assert.ok(typegenMatch, 'Type Check Web job must run `next typegen` before `tsc --noEmit`');
   assert.doesNotMatch(
     typegenMatch[0],
     FAILURE_MASK_RE,
@@ -313,7 +320,7 @@ export function validateCiWorkflow(yml) {
   const typesGuardMatch = typecheckJob.match(/[^\n]*apps\/web\/\.next\/types[^\n]*/);
   assert.ok(
     typesGuardMatch,
-    'Type Check job must verify apps/web/.next/types was emitted before running tsc --noEmit',
+    'Type Check Web job must verify apps/web/.next/types was emitted before running tsc --noEmit',
   );
   assert.doesNotMatch(
     typesGuardMatch[0],
@@ -322,7 +329,7 @@ export function validateCiWorkflow(yml) {
   );
 
   const tscMatch = typecheckJob.match(/cd\s+apps\/web\s+&&\s+npx\s+tsc\s+--noEmit[^\n]*/);
-  assert.ok(tscMatch, 'Type Check job must run `tsc --noEmit` in apps/web');
+  assert.ok(tscMatch, 'Type Check Web job must run `tsc --noEmit` in apps/web');
   assert.doesNotMatch(
     tscMatch[0],
     FAILURE_MASK_RE,
@@ -331,7 +338,7 @@ export function validateCiWorkflow(yml) {
 
   assert.ok(
     typegenMatch.index < typesGuardMatch.index && typesGuardMatch.index < tscMatch.index,
-    'Type Check job must run next typegen -> apps/web/.next/types guard -> web tsc --noEmit in strict order',
+    'Type Check Web job must run next typegen -> apps/web/.next/types guard -> web tsc --noEmit in strict order',
   );
 
   const lintJob = stripYamlCommentsAndUnfold(extractJobBlock(yml, 'lint'));
@@ -493,6 +500,8 @@ jobs:
   lint-and-typecheck:
     steps:
       - run: node --test scripts/ci/web-types-gaps.spec.mjs
+  typecheck-web:
+    steps:
       - run: |
           pnpm --filter web exec next typegen
           test -d apps/web/.next/types \\
@@ -525,6 +534,8 @@ jobs:
   lint-and-typecheck:
     steps:
       - run: node --test scripts/ci/web-types-gaps.spec.mjs
+  typecheck-web:
+    steps:
       - run: cd apps/web && npx tsc --noEmit
       - run: |
           pnpm --filter web exec next typegen
