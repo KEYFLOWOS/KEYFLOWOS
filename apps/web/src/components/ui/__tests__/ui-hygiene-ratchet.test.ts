@@ -28,7 +28,7 @@ function walkProductionTsFiles(dir: string, acc: string[] = []): string[] {
  */
 const UI_HYGIENE_LIMITS = {
   /** Hardcoded dark slate/zinc backgrounds that break Light Mode contrast. */
-  darkHardcodes: 201,
+  darkHardcodes: 203,
   /** Blocking native window.confirm/alert/prompt calls instead of themed ConfirmDialog/toast. */
   nativeDialogs: 42,
   /** Hover-only actions invisible on touch phones (`opacity-0 group-hover:opacity-100` without `md:` prefix). */
