@@ -121,3 +121,66 @@ test('NX-07: the committed ledger is valid against the committed plans', () => {
   const known = new Set([...v1.packets.map((p) => p.id), ...pp.packets.map((p) => p.id)]);
   assert.deepEqual(validateLedger(read(LEDGER_PATH), { knownIds: known }), []);
 });
+
+test('NX-11 (FU-PLAN-EXTERNAL-ID-EVIDENCE): done external_ids must cite commit SHAs present on main when isOnMain is supplied', async () => {
+  const mod = await import('../next.mjs');
+  const onMain = new Set(['abcdef123', '123456789']);
+  const isOnMain = (sha) => onMain.has(sha);
+
+  assert.deepEqual(
+    mod.externalIdErrors(
+      { packets: [], external_ids: { OK: { status: 'done', evidence: ['abcdef123 (PR #1)'] } } },
+      { isOnMain },
+    ),
+    [],
+  );
+
+  const badSha = mod.externalIdErrors(
+    { packets: [], external_ids: { BAD: { status: 'done', evidence: ['deadbeef0 (PR #999)'] } } },
+    { isOnMain },
+  );
+  assert.ok(badSha.some((e) => e.includes('BAD') && e.includes('deadbeef0')), `expected bad sha error, got ${JSON.stringify(badSha)}`);
+
+  const noSha = mod.externalIdErrors(
+    { packets: [], external_ids: { NOSHA: { status: 'done', evidence: ['merged yesterday'] } } },
+    { isOnMain },
+  );
+  assert.ok(noSha.some((e) => e.includes('NOSHA') && /commit sha/i.test(e)), `expected missing sha error, got ${JSON.stringify(noSha)}`);
+
+  // Real repo committed PROGRAMME-PLAN-001.json passes against origin/main.
+  const pp = JSON.parse(readFileSync(join(root, 'docs/reconstruction/PROGRAMME-PLAN-001.json'), 'utf8'));
+  const checker = mod.createMainAncestorChecker(root);
+  assert.deepEqual(mod.externalIdErrors(pp, { isOnMain: checker }), []);
+});
+
+test('NX-12 (FU-PLAN-EXTERNAL-ID-EVIDENCE): buildNext treats an open external_id in blocked_by as blocking, and a done one as unblocking', () => {
+  const l = ledger();
+  l.in_flight.push({
+    id: 'WAIT-EXT',
+    priority: 'P0',
+    party: 'antigravity',
+    waiting_on: 'antigravity',
+    stage: 'claimed',
+    next_action: 'proceed after IA-012',
+    blocked_by: ['EXT-OPEN'],
+    since: '2026-12-02',
+  });
+  const pWithOpen = {
+    ...plan,
+    external_ids: { 'EXT-OPEN': { status: 'open', what: 'open dep' } },
+  };
+  const blocked = buildNext({ ledger: l, v1Status, plan: pWithOpen });
+  assert.ok(!blocked.actions.antigravity.now.some((x) => x.id === 'WAIT-EXT'), 'open external_id must keep item out of now');
+  assert.deepEqual(
+    blocked.actions.antigravity.blocked.find((x) => x.id === 'WAIT-EXT'),
+    { id: 'WAIT-EXT', blocked_by: ['EXT-OPEN'] },
+  );
+
+  const pWithDone = {
+    ...plan,
+    external_ids: { 'EXT-OPEN': { status: 'done', evidence: ['abcdef123'], what: 'done dep' } },
+  };
+  const unblocked = buildNext({ ledger: l, v1Status, plan: pWithDone });
+  assert.ok(unblocked.actions.antigravity.now.some((x) => x.id === 'WAIT-EXT'), 'done external_id must unblock item');
+  assert.equal(unblocked.actions.antigravity.blocked.find((x) => x.id === 'WAIT-EXT'), undefined);
+});
