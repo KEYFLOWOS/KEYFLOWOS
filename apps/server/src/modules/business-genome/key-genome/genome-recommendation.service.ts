@@ -143,7 +143,6 @@ export class GenomeRecommendationService {
     private readonly experimentService: GenomeExperimentService,
     private readonly memory: GenomeMemoryService,
     private readonly outcomeLearning: OutcomeLearningService,
-    @Inject(forwardRef(() => GenomeRecommendationOutcomeService))
     @Inject(forwardRef(() => GenomeRecommendationOutcomeService)) private readonly outcomeService: GenomeRecommendationOutcomeService,
   ) {}
 

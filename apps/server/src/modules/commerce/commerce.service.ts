@@ -1773,13 +1773,13 @@ export class CommerceService {
    */
   async isBareIdAccessOpen(invoiceId: string, viewer?: { id?: string; role?: string } | null): Promise<boolean> {
     if (!viewer?.id) return false;
-    if (viewer.role === 'SUPER_ADMIN') return true;
     if (typeof invoiceId !== 'string' || invoiceId.length === 0) return false;
     const invoice = await this.prisma.client.invoice.findUnique({
       where: { id: invoiceId },
-      select: { businessId: true },
+      select: { businessId: true, deletedAt: true },
     });
-    if (!invoice) return false;
+    if (!invoice || invoice.deletedAt != null) return false;
+    if (viewer.role === 'SUPER_ADMIN') return true;
     return this.viewerMayReadRevenueOf(invoice.businessId, viewer);
   }
 

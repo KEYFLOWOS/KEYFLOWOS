@@ -11,7 +11,7 @@ function MetricCard({ label, value, icon: Icon, color }: { label: string; value:
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-2xl border border-border/70 bg-slate-950/70 p-4 shadow-soft-elevated"
+      className="rounded-2xl border border-border/70 bg-background/70 p-4 shadow-soft-elevated"
     >
       <div className="flex items-center justify-between">
         <div className="text-xs text-muted-foreground uppercase tracking-[0.12em]">{label}</div>
@@ -98,7 +98,7 @@ export default function AdminHome() {
       {loading ? (
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-24 rounded-2xl border border-border/70 bg-slate-950/70 animate-pulse" />
+            <div key={i} className="h-24 rounded-2xl border border-border/70 bg-background/70 animate-pulse" />
           ))}
         </div>
       ) : (
@@ -111,7 +111,7 @@ export default function AdminHome() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Activation Funnel */}
-        <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5">
+        <div className="rounded-2xl border border-border/70 bg-background/70 p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-semibold">Activation Funnel (30d)</h3>
@@ -133,14 +133,14 @@ export default function AdminHome() {
               <FunnelBar label="Integrations connected" value={funnel.milestones.integrationConnected} max={funnelMax} />
             </div>
           ) : (
-            <div className="h-48 rounded-xl border border-border/60 bg-slate-900/50 flex items-center justify-center text-xs text-muted-foreground">
+            <div className="h-48 rounded-xl border border-border/60 bg-card/50 flex items-center justify-center text-xs text-muted-foreground">
               No funnel data yet
             </div>
           )}
         </div>
 
         {/* Integration Health */}
-        <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5 space-y-4">
+        <div className="rounded-2xl border border-border/70 bg-background/70 p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold">Integration Health</h3>
@@ -152,15 +152,15 @@ export default function AdminHome() {
           {health ? (
             <>
               <div className="grid grid-cols-3 gap-2">
-                <div className="rounded-xl border border-border/60 bg-slate-900/70 p-3 text-center">
+                <div className="rounded-xl border border-border/60 bg-card/70 p-3 text-center">
                   <div className="text-lg font-semibold text-emerald-400">{health.healthy}</div>
                   <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Healthy</div>
                 </div>
-                <div className="rounded-xl border border-border/60 bg-slate-900/70 p-3 text-center">
+                <div className="rounded-xl border border-border/60 bg-card/70 p-3 text-center">
                   <div className="text-lg font-semibold text-amber-400">{health.needsAttention}</div>
                   <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Attention</div>
                 </div>
-                <div className="rounded-xl border border-border/60 bg-slate-900/70 p-3 text-center">
+                <div className="rounded-xl border border-border/60 bg-card/70 p-3 text-center">
                   <div className="text-lg font-semibold text-blue-400">{health.totalProviders}</div>
                   <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Providers</div>
                 </div>
@@ -172,7 +172,7 @@ export default function AdminHome() {
                   <p className="text-xs text-muted-foreground">No sync runs yet</p>
                 ) : (
                   health.recentSyncs.slice(0, 5).map((s) => (
-                    <div key={s.id} className="flex items-center justify-between text-xs rounded-lg border border-border/40 bg-slate-900/50 px-3 py-2">
+                    <div key={s.id} className="flex items-center justify-between text-xs rounded-lg border border-border/40 bg-card/50 px-3 py-2">
                       <div className="flex items-center gap-2">
                         <span className={`w-2 h-2 rounded-full ${s.status === 'SUCCESS' ? 'bg-emerald-400' : s.status === 'FAILED' ? 'bg-red-400' : 'bg-amber-400'}`} />
                         <span className="font-medium">{s.providerKey}</span>
@@ -187,7 +187,7 @@ export default function AdminHome() {
               </div>
             </>
           ) : (
-            <div className="h-48 rounded-xl border border-border/60 bg-slate-900/50 flex items-center justify-center text-xs text-muted-foreground">
+            <div className="h-48 rounded-xl border border-border/60 bg-card/50 flex items-center justify-center text-xs text-muted-foreground">
               No integration data yet
             </div>
           )}

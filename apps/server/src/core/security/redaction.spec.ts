@@ -514,6 +514,18 @@ describe('redactSensitiveText and deepRedact on string values (RR-REDACTION-BY-C
       expect(redactSensitiveText('github_pat_' + '11ABCDEFG0' + '_abcdefghijklmnopqrstuvwxyz0123456789ABCDEF')).toBe('<secret>');
     });
 
+    it('FU-L-057 (D-394 OQ-STATE-25): redacts sk_live_, xoxp-, and AIza provider keys assembled at runtime (D-24)', () => {
+      const stripeLive = ['sk', 'live', '51AbCdEfGhIjKlMnOpQrStUvWxYz012345'].join('_');
+      const slackUser = ['xoxp', '1234567890', '0987654321', 'AbCdEfGhIjKlMnOpQrSt'].join('-');
+      const googleApi = ['AI', 'za', 'SyAbCdEfGhIjKlMnOpQrStUvWxYz0123456'].join('');
+      expect(redactSensitiveText(`stripe=${stripeLive}`)).toBe('stripe=<secret>');
+      expect(redactSensitiveText(`slack=${slackUser}`)).toBe('slack=<secret>');
+      expect(redactSensitiveText(`google=${googleApi}`)).toBe('google=<secret>');
+      expect(deepRedact({ message: `leaked ${stripeLive} and ${slackUser} and ${googleApi}` })).toEqual({
+        message: 'leaked <secret> and <secret> and <secret>',
+      });
+    });
+
     it('owner question 1 default: a field whose key ends in Id or _id is an identifier, not a card; secrets in it are still redacted', () => {
       const out = deepRedact({
         externalPostId: '4111111111111111',

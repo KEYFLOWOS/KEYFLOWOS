@@ -13,8 +13,6 @@ import {
   BadRequestException,
   NotFoundException,
 } from '@nestjs/common';
-import { spawn } from 'child_process';
-import { runInNewContext } from 'vm';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
 import { AiUsageService } from '../ai/ai-usage.service';
@@ -37,7 +35,6 @@ import {
 
 const DEFAULT_TIMEOUT_MS = 30000;
 const DEFAULT_MEMORY_LIMIT_MB = 128;
-const JS_MAX_OUTPUT_LENGTH = 100_000;
 const SQL_MAX_ROWS = 10_000;
 const CODE_GENERATION_FEATURE = 'sandbox_code_generation';
 const CODE_EXPLANATION_FEATURE = 'sandbox_code_explanation';
@@ -749,224 +746,37 @@ export class KeyCortexSandboxService {
   // ══════════════════════════════════════════════════════════
 
   private async executeJavaScript(
-    code: string,
-    variables: Record<string, unknown>,
-    timeoutMs: number,
+    _code: string,
+    _variables: Record<string, unknown>,
+    _timeoutMs: number,
     _memoryLimitMb: number,
   ): Promise<Pick<SandboxExecutionResult, 'success' | 'output' | 'error' | 'errorType'>> {
-    const logs: string[] = [];
-    const errors: string[] = [];
-
-    // Create a sandboxed context with only safe globals
-    const sandbox = {
-      console: {
-        log: (...args: unknown[]) => {
-          const line = args.map(a => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ');
-          logs.push(line);
-        },
-        error: (...args: unknown[]) => {
-          const line = args.map(a => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ');
-          errors.push(line);
-        },
-        warn: (...args: unknown[]) => {
-          const line = args.map(a => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ');
-          logs.push(`[WARN] ${line}`);
-        },
-        info: (...args: unknown[]) => {
-          const line = args.map(a => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ');
-          logs.push(`[INFO] ${line}`);
-        },
-      },
-      Math,
-      Date,
-      JSON,
-      Array,
-      Object,
-      String,
-      Number,
-      Boolean,
-      RegExp,
-      Error,
-      // DENY: require, process, fs, http, child_process, etc.
-      // Inject user-provided variables
-      ...variables,
+    // Node's `vm.runInNewContext` is NOT a security boundary and exposes host
+    // realm intrinsics (RCE via constructor chain). Fail closed in all
+    // environments until an isolated microVM/WASM worker is provisioned.
+    return {
+      success: false,
+      error: 'JavaScript sandbox execution is disabled for security isolation.',
+      errorType: 'security',
     };
-
-    try {
-      // Wrap code to capture return value and handle async
-      const wrappedCode = `
-        (async function() {
-          "use strict";
-          ${code}
-        })()
-      `;
-
-      const result = runInNewContext(wrappedCode, sandbox, {
-        timeout: Math.min(timeoutMs, 10000),
-        displayErrors: true,
-        breakOnSigint: true,
-      });
-
-      // Handle async results
-      let output: string;
-      if (result && typeof result.then === 'function') {
-        const asyncResult = await Promise.race([
-          result,
-          new Promise<never>((_, reject) =>
-            setTimeout(() => reject(new Error('Async execution timeout')), timeoutMs),
-          ),
-        ]);
-        output = asyncResult !== undefined ? String(asyncResult) : logs.join('\n');
-      } else {
-        output = result !== undefined ? String(result) : logs.join('\n');
-      }
-
-      // Cap output length
-      if (output.length > JS_MAX_OUTPUT_LENGTH) {
-        output = output.substring(0, JS_MAX_OUTPUT_LENGTH) +
-          `\n... [output truncated at ${JS_MAX_OUTPUT_LENGTH} chars]`;
-      }
-
-      if (errors.length > 0) {
-        return {
-          success: false,
-          output: logs.join('\n') || undefined,
-          error: errors.join('\n'),
-          errorType: 'runtime',
-        };
-      }
-
-      return {
-        success: true,
-        output: output || '(no output)',
-      };
-    } catch (error: any) {
-      const msg = (error as Error).message;
-      if (msg.includes('Script execution timed out')) {
-        return { success: false, error: 'Execution timed out', errorType: 'timeout' };
-      }
-      return { success: false, error: msg, errorType: 'runtime' };
-    }
   }
 
   // ══════════════════════════════════════════════════════════
-  // Python Execution (Child Process)
+  // Python Execution (Disabled — Fail Closed)
   // ══════════════════════════════════════════════════════════
 
   private async executePython(
-    code: string,
-    timeoutMs: number,
+    _code: string,
+    _timeoutMs: number,
     _memoryLimitMb: number,
   ): Promise<Pick<SandboxExecutionResult, 'success' | 'output' | 'error' | 'errorType'>> {
-    // Python execution is disabled outside of development until it can run in a
-    // hardened container / firecracker-style worker with filesystem, network,
-    // and resource isolation.
-    if (process.env.NODE_ENV === 'production') {
-      return {
-        success: false,
-        error: 'Python sandbox execution is disabled in production.',
-        errorType: 'security',
-      };
-    }
-
-    return new Promise((resolve) => {
-      const timeout = setTimeout(() => {
-        child.kill('SIGKILL');
-        resolve({ success: false, error: 'Execution timed out', errorType: 'timeout' });
-      }, timeoutMs);
-
-      // Wrap user code with output capture and restricted imports
-      const wrappedCode = [
-        'import sys',
-        'import json',
-        'import math',
-        'import datetime',
-        'import re',
-        'import collections',
-        'import itertools',
-        'import statistics',
-        'import random',
-        'import string',
-        'import hashlib',
-        '',
-        '# Restricted builtins',
-        '_original_import = __builtins__.__import__ if hasattr(__builtins__, "__import__") else __builtins__["__import__"]',
-        '',
-        'def _safe_import(name, *args, **kwargs):',
-        '    blocked = {"os", "sys", "subprocess", "socket", "urllib", "requests",',
-        '               "ftplib", "smtplib", "http", "webbrowser", "ctypes", "mmap",',
-        '               "multiprocessing", "threading", "platform", "pwd", "grp",',
-        '               "shutil", "pathlib", "tempfile", "glob", "pickle"}',
-        '    if name.split(".")[0] in blocked:',
-        '        raise ImportError(f"Module \'{name}\' is not allowed in the sandbox")',
-        '    return _original_import(name, *args, **kwargs)',
-        '',
-        '__builtins__["__import__"] = _safe_import',
-        '',
-        'class _RestrictedExecution:',
-        '    def run(self):',
-        '        try:',
-        ...code.split('\n').map(line => '            ' + line),
-        '        except Exception as e:',
-        '            print(f"ERROR: {type(e).__name__}: {e}", file=sys.stderr)',
-        '            sys.exit(1)',
-        '',
-        '_restricted = _RestrictedExecution()',
-        '_restricted.run()',
-      ].join('\n');
-
-      const child = spawn('python3', ['-c', wrappedCode], {
-        timeout: Math.min(timeoutMs, 10000),
-        killSignal: 'SIGKILL',
-        env: { PYTHONDONTWRITEBYTECODE: '1', PATH: '/usr/bin:/bin' },
-      });
-
-      let stdout = '';
-      let stderr = '';
-
-      child.stdout.on('data', (data: Buffer) => {
-        stdout += data.toString();
-        // Kill if output exceeds 100KB
-        if (stdout.length > 100_000) {
-          child.kill('SIGKILL');
-          stdout = stdout.substring(0, 100_000) + '\n[output truncated]';
-        }
-      });
-
-      child.stderr.on('data', (data: Buffer) => {
-        stderr += data.toString();
-      });
-
-      child.on('error', (err: Error) => {
-        clearTimeout(timeout);
-        resolve({
-          success: false,
-          error: `Failed to start Python: ${err.message}`,
-          errorType: 'runtime',
-        });
-      });
-
-      child.on('close', (exitCode: number | null) => {
-        clearTimeout(timeout);
-
-        // Trim stdout to cap
-        if (stdout.length > JS_MAX_OUTPUT_LENGTH) {
-          stdout = stdout.substring(0, JS_MAX_OUTPUT_LENGTH) +
-            `\n... [output truncated at ${JS_MAX_OUTPUT_LENGTH} chars]`;
-        }
-
-        if (exitCode === 0) {
-          resolve({ success: true, output: stdout || '(no output)' });
-        } else {
-          resolve({
-            success: false,
-            output: stdout || undefined,
-            error: stderr || `Process exited with code ${exitCode}`,
-            errorType: 'runtime',
-          });
-        }
-      });
-    });
+    // Spawning host python3 with a __builtins__ denylist is trivially escapable.
+    // Fail closed in all environments until an isolated microVM/container worker exists.
+    return {
+      success: false,
+      error: 'Python sandbox execution is disabled for security isolation.',
+      errorType: 'security',
+    };
   }
 
   // ══════════════════════════════════════════════════════════
@@ -1109,13 +919,26 @@ export class KeyCortexSandboxService {
   private validateSyntax(code: string, language: SandboxLanguage): boolean {
     switch (language) {
       case 'javascript': {
-        try {
-          // eslint-disable-next-line no-new-func
-          new Function(code);
-          return true;
-        } catch {
-          return false;
+        // Static delimiter balance check — never invoke `new Function()` on untrusted code.
+        const stack: string[] = [];
+        const pairs: Record<string, string> = { ')': '(', '}': '{', ']': '[' };
+        let quote: string | null = null;
+        for (let i = 0; i < code.length; i++) {
+          const ch = code[i];
+          if (quote) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === quote) quote = null;
+            continue;
+          }
+          if (ch === "'" || ch === '"' || ch === '`') {
+            quote = ch;
+          } else if (ch === '(' || ch === '{' || ch === '[') {
+            stack.push(ch);
+          } else if (ch === ')' || ch === '}' || ch === ']') {
+            if (stack.pop() !== pairs[ch]) return false;
+          }
         }
+        return quote === null && stack.length === 0;
       }
       case 'sql': {
         // Basic SQL validation: check for balanced parentheses and quotes
