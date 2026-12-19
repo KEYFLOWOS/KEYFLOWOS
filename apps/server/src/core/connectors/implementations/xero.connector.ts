@@ -48,17 +48,24 @@ export class XeroConnector implements IConnector {
     const tenantName =
       (await this.credentials.readCredential(businessId, CONNECTOR_TYPE, 'tenantName', 'xeroTenantName')) ||
       (await this.credentials.readCredential(businessId, CONNECTOR_TYPE, 'tenantId'));
-    const hasToken = !!(accessToken || process.env.XERO_TEST_TOKEN);
+    const hasOwnToken = Boolean(accessToken?.trim());
+    const hasPlatformToken = Boolean(process.env.XERO_TEST_TOKEN?.trim());
     const stored = await this.getConnectorStatus(businessId);
+    const credentialSource: ConnectorHealth['credentialSource'] = hasOwnToken
+      ? 'business'
+      : hasPlatformToken
+        ? 'platform'
+        : 'none';
     return {
-      status: hasToken ? 'connected' : 'disconnected',
+      status: hasOwnToken ? 'connected' : 'disconnected',
+      credentialSource,
       lastSyncAt: stored?.lastSyncAt ?? null,
       lastErrorAt: stored?.lastErrorAt ?? null,
       lastError: stored?.lastError ?? null,
       errorCount: stored?.errorCount ?? 0,
       syncCount: stored?.syncCount ?? 0,
       connectedAt: stored?.connectedAt ?? null,
-      connectedAccount: hasToken ? (stored?.connectedAccount ?? tenantName ?? 'Xero Tenant') : null,
+      connectedAccount: hasOwnToken ? (stored?.connectedAccount ?? tenantName ?? 'Xero Tenant') : null,
     };
   }
 
