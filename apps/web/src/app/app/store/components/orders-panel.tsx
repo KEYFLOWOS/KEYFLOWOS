@@ -603,21 +603,21 @@ export function OrdersPanel() {
               className="w-full rounded-xl p-3.5 flex items-center gap-3 text-left transition-all hover:scale-[1.005] hover:border-[hsl(var(--kf-accent1)_/_0.3)]"
               style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}
             >
-              <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "hsl(var(--kf-accent1)/0.08)" }}>
+              <span className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "hsl(var(--kf-accent1)/0.08)" }}>
                 <Package className="w-4 h-4" style={{ color: "hsl(var(--kf-accent1))" }} />
-              </div>
+              </span>
               <span className="block flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-0.5">
+                <span className="flex items-center gap-2 mb-0.5">
                   <span className="text-xs font-bold">{order.ref}</span>
                   <StatusBadge status={order.status} variant="filled" size="sm" />
-                </div>
-                <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                </span>
+                <span className="flex items-center gap-2 text-[11px] text-muted-foreground">
                   <span>{order.customerName}</span>
                   <span>·</span>
                   <span>{order.items.length} item{order.items.length !== 1 ? "s" : ""}</span>
                   <span>·</span>
                   <span>{new Date(order.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
-                </div>
+                </span>
                 {/* SALES-ORDERS-TAB (journey G7): the row names what was ordered, not only how many lines. */}
                 {order.items.length > 0 && (
                   <span className="block text-[11px] text-muted-foreground truncate">
@@ -626,10 +626,10 @@ export function OrdersPanel() {
                 )}
               </span>
               {order.total != null && (
-                <div className="text-right flex-shrink-0">
-                  <p className="text-sm font-bold">{formatCurrency(order.total, order.currency)}</p>
-                  <p className="text-[10px] text-muted-foreground">{order.paymentMethod}</p>
-                </div>
+                <span className="block text-right flex-shrink-0">
+                  <span className="block text-sm font-bold">{formatCurrency(order.total, order.currency)}</span>
+                  <span className="block text-[10px] text-muted-foreground">{order.paymentMethod}</span>
+                </span>
               )}
               <ChevronRight className="w-4 h-4 text-muted-foreground/30 flex-shrink-0" />
             </motion.button>

@@ -231,4 +231,19 @@ describe("OrdersPanel — FU-SOT-FAILED-READ-EMPTY-LIST, FU-SOT-STALE-ROWS-ON-SW
     expect(screen.queryByRole("button", { name: /Issue Refund/i })).toBeNull();
     expect(screen.queryByRole("button", { name: /Complete offline/i })).toBeNull();
   });
+
+  it("SOT-04 (FU-SOT-ROW-MARKUP-NESTING): order row button contains only phrasing markup (no nested div or p elements)", async () => {
+    apiGet.mockImplementation(async (path: string) => {
+      if (path.includes("/my-access")) {
+        return { data: { modules: { storefront: "write", revenue: "write" } }, error: null };
+      }
+      return ordersPage([orderFixture("ord_m1", "ORD-MARKUP-1")]);
+    });
+
+    render(<OrdersPanel />);
+    const refEl = await screen.findByText("ORD-MARKUP-1");
+    const rowButton = refEl.closest("button");
+    expect(rowButton).not.toBeNull();
+    expect(rowButton!.querySelectorAll("div, p, section, article, ul, ol, li").length).toBe(0);
+  });
 });
