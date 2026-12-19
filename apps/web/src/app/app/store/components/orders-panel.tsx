@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
+import { apiGet } from "@/lib/api";
+import { memberModuleLevelsOf, type ModuleLevels } from "@/lib/nav-config";
 import { getStoredBusinessId } from "@/lib/workspace";
 import {
   fetchStoreOrders,
@@ -158,15 +160,19 @@ function OrderDetailSheet({
   onClose,
   onStatusUpdate,
   onCompleteOffline,
+  canUpdateStatus,
+  canWriteMoney,
 }: {
   order: Order;
   onClose: () => void;
   onStatusUpdate: (orderId: string, newStatus: OrderStatus) => void;
   onCompleteOffline: (orderId: string) => void;
+  canUpdateStatus: boolean;
+  canWriteMoney: boolean;
 }) {
-  // A row served without money (no revenue read) offers no payment action: nothing is derived from payment
-  // fields it should not carry (SALES-ORDERS-TAB review N1). The server refuses the action as well.
-  const offlinePayable = !order.moneyWithheld && canCompleteOffline({
+  // A row served without money (no revenue read) or a member without revenue write offers no
+  // payment action (FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE, SALES-ORDERS-TAB review N1).
+  const offlinePayable = canWriteMoney && !order.moneyWithheld && canCompleteOffline({
     status: order.apiStatus,
     type: order.type,
     paymentStatus: order.paymentStatus,
@@ -261,7 +267,7 @@ function OrderDetailSheet({
           </div>
         </div>
 
-        {nextStatus && order.status !== "cancelled" && order.status !== "refunded" && (
+        {canUpdateStatus && nextStatus && order.status !== "cancelled" && order.status !== "refunded" && (
           <div className="flex gap-2">
             <button
               onClick={() => onStatusUpdate(order.id, nextStatus)}
@@ -281,7 +287,7 @@ function OrderDetailSheet({
             )}
           </div>
         )}
-        {order.status === "delivered" && (
+        {canWriteMoney && !order.moneyWithheld && order.status === "delivered" && (
           <button
             onClick={() => onStatusUpdate(order.id, "refunded")}
             className="w-full text-sm font-medium px-4 py-2.5 rounded-lg transition-colors min-h-[44px] border"
@@ -295,37 +301,108 @@ function OrderDetailSheet({
   );
 }
 
+const BUSINESS_CHANGED_EVENT = "kf:business-changed";
+
 export function OrdersPanel() {
+  const [businessId, setBusinessId] = useState<string>(() => getStoredBusinessId() ?? "");
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [memberLevels, setMemberLevels] = useState<ModuleLevels>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<OrderStatus | "all">("all");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [serverSearch, setServerSearch] = useState<{ q: string; orders: Order[] } | null>(null);
   const [showFilters, setShowFilters] = useState(false);
 
-  const businessId = getStoredBusinessId() ?? "";
+  const activeBizRef = useRef(businessId);
+  const loadSeqRef = useRef(0);
+
+  // FU-SOT-STALE-ROWS-ON-SWITCH: follow business switches (same-tab or another browser tab),
+  // clear the previous business's rows and open detail sheet immediately, and drop late answers.
+  useEffect(() => {
+    const syncBusiness = () => {
+      const next = getStoredBusinessId() ?? "";
+      if (next !== activeBizRef.current) {
+        activeBizRef.current = next;
+        loadSeqRef.current += 1;
+        setBusinessId(next);
+        setOrders([]);
+        setSelectedOrder(null);
+        setServerSearch(null);
+        setLoadError(null);
+        setMemberLevels(null);
+        setLoading(Boolean(next));
+      }
+    };
+    window.addEventListener(BUSINESS_CHANGED_EVENT, syncBusiness);
+    window.addEventListener("storage", syncBusiness);
+    return () => {
+      window.removeEventListener(BUSINESS_CHANGED_EVENT, syncBusiness);
+      window.removeEventListener("storage", syncBusiness);
+    };
+  }, []);
 
   /**
    * The latest 100 orders; the status and date filters run over them here. A
    * text search asks the server (below), so it reaches every order.
    */
   const load = useCallback(async () => {
-    if (!businessId) {
+    const bid = businessId;
+    const seq = ++loadSeqRef.current;
+    activeBizRef.current = bid;
+    if (!bid) {
+      setOrders([]);
+      setLoadError(null);
       setLoading(false);
       return;
     }
-    const { data, error } = await fetchStoreOrders(businessId, { pageSize: 100 });
-    if (error) toast.error(error);
+    setLoading(true);
+    setLoadError(null);
+    const { data, error } = await fetchStoreOrders(bid, { pageSize: 100 });
+    if (seq !== loadSeqRef.current || activeBizRef.current !== bid) return;
+    if (error) {
+      toast.error(error);
+      setLoadError(error);
+      setOrders([]);
+      setLoading(false);
+      return;
+    }
+    setLoadError(null);
     setOrders((data?.data ?? []).map(fromApi));
     setLoading(false);
   }, [businessId]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() sets loading false on its early return, before any await
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() resets state synchronously before awaiting
     void load();
   }, [load]);
+
+  // FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE: read the signed-in member's module levels for this
+  // business so write actions are offered only when permitted. Unknown (null) hides nothing
+  // and the server enforces on click.
+  useEffect(() => {
+    if (!businessId) return;
+    const bid = businessId;
+    let cancelled = false;
+    void apiGet(`/identity/businesses/${encodeURIComponent(bid)}/my-access`)
+      .then((res) => (res && !res.error ? memberModuleLevelsOf(res.data) : null))
+      .catch(() => null)
+      .then((levels) => {
+        if (cancelled || activeBizRef.current !== bid) return;
+        setMemberLevels(levels);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
+
+  const canUpdateStatus =
+    memberLevels === null || memberLevels.storefront === "write" || memberLevels.storefront === "admin";
+  const canWriteMoney =
+    memberLevels === null || memberLevels.revenue === "write" || memberLevels.revenue === "admin";
 
   /**
    * G6PUB-R3-STORE-ORDER-DOORS (recheck G6PUB-RC2-3): a search asks the server
@@ -334,15 +411,15 @@ export function OrdersPanel() {
    * there can be completed offline. Debounced; the latest answer for the
    * current text wins. Until it answers, the loaded orders are filtered here.
    */
-  const [serverSearch, setServerSearch] = useState<{ q: string; orders: Order[] } | null>(null);
   const query = search.trim();
   useEffect(() => {
     if (!query || !businessId) return;
+    const bid = businessId;
     let cancelled = false;
     const timer = setTimeout(() => {
-      fetchStoreOrders(businessId, { search: query, pageSize: 100 })
+      fetchStoreOrders(bid, { search: query, pageSize: 100 })
         .then(({ data, error }) => {
-          if (cancelled) return;
+          if (cancelled || activeBizRef.current !== bid) return;
           if (error) {
             toast.error(error);
             return;
@@ -486,10 +563,24 @@ export function OrdersPanel() {
 
       {orders.some((o) => o.moneyWithheld) && <MoneyWithheldNote />}
 
-      <div className="space-y-2" role={!loading && filtered.length > 0 ? "list" : undefined}>
+      <div className="space-y-2" role={!loading && !loadError && filtered.length > 0 ? "list" : undefined}>
         {loading ? (
           <div className="rounded-xl p-8 text-center" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
             <p className="text-sm text-muted-foreground">Loading orders…</p>
+          </div>
+        ) : loadError ? (
+          <div role="alert" className="rounded-xl p-8 text-center space-y-2" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-error)/0.4)" }}>
+            <XCircle className="w-8 h-8 mx-auto" style={{ color: "hsl(var(--kf-error))" }} />
+            <p className="text-sm font-medium">Could not load orders</p>
+            <p className="text-xs text-muted-foreground">{loadError}</p>
+            <button
+              type="button"
+              onClick={() => void load()}
+              className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium min-h-[36px]"
+              style={{ background: "hsl(var(--kf-accent1))", color: "hsl(var(--kf-accent1-foreground, 0 0% 100%))" }}
+            >
+              Retry
+            </button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="rounded-xl p-8 text-center" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
@@ -553,6 +644,8 @@ export function OrdersPanel() {
           onClose={() => setSelectedOrder(null)}
           onStatusUpdate={handleStatusUpdate}
           onCompleteOffline={handleCompleteOffline}
+          canUpdateStatus={canUpdateStatus}
+          canWriteMoney={canWriteMoney}
         />
       )}
     </motion.div>
