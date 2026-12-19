@@ -21,12 +21,13 @@ export const STOCK_TRACKED_WHOLE_UNITS_MESSAGE = 'Stock-tracked products must be
 
 /**
  * The largest amount a line price, an invoice subtotal or an invoice total may
- * carry. Invoice amounts are Float columns, ledger rows are numeric(18,4), and
- * exact integer-cents arithmetic (money.ts toCents) stays exact in IEEE-754
- * doubles up to Math.floor(Number.MAX_SAFE_INTEGER) / 100 = 90,071,992,547,409.91
- * (SERVER-CENTS-SWEEP X1 / D-13). Larger or non-finite amounts are refused 400.
+ * carry. Invoice amounts are Float columns, but the ledger rows an issued
+ * invoice posts (financial_transactions.amount, ledger_entries.debit/credit)
+ * are numeric(18,4), so 14 integer digits. A larger amount cannot be posted,
+ * and a non-finite one (10 x 1e308 overflows to Infinity) is refused by Prisma
+ * as a 500. Both are refused as a 400 instead.
  */
-export const MAX_DOCUMENT_AMOUNT = 90_071_992_547_409.91;
+export const MAX_DOCUMENT_AMOUNT = 99_999_999_999_999;
 
 /** Exact decimal-place count of a finite JS number from its shortest decimal representation. */
 function decimalPlacesOf(value: number): number {

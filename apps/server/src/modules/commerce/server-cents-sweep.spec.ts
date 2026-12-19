@@ -1,11 +1,14 @@
 /**
- * SERVER-CENTS-SWEEP (RND-E packet 6 — D6, D7, D8, D9, D11, X1; owner ruling D-13):
+ * SERVER-CENTS-SWEEP (RND-E packet 6 — D6, D7, D8, D9, D11; owner ruling D-13):
  *
  * Every money calculation across CurrencyRatesService (D6), TimeCostService (D7),
- * MarginOnPaymentListener (D8), LandedCostEngine (D9), ExpensePostingService (D11),
- * and MAX_DOCUMENT_AMOUNT (X1) must use exact integer-cents arithmetic (money.ts:
- * roundMoney, sumMoney, subtractMoney, lineAmount, percentOf) and stay within
- * Number.MAX_SAFE_INTEGER cents (90_071_992_547_409.91).
+ * MarginOnPaymentListener (D8), LandedCostEngine (D9), and ExpensePostingService (D11)
+ * must use exact integer-cents arithmetic (money.ts: roundMoney, sumMoney, subtractMoney,
+ * lineAmount, percentOf).
+ *
+ * Note on X1 (MAX_DOCUMENT_AMOUNT): Release 0 R0-27 manifests (`invoice-create-contract.json`
+ * and `revenue-auth-001.json`) explicitly bind `99_999_999_999_999`, so lowering
+ * MAX_DOCUMENT_AMOUNT is deferred to an owner-authorized Release 0 amendment.
  */
 import { describe, it, expect, vi } from 'vitest';
 import { CurrencyRatesService } from '../payments/currency-rates.service';
@@ -13,10 +16,8 @@ import { TimeCostService } from './time-cost.service';
 import { MarginOnPaymentListener } from './margin-on-payment.listener';
 import { LandedCostEngine } from './landed-cost-engine.service';
 import { ExpensePostingService } from '../finance/expense-posting.service';
-import { MAX_DOCUMENT_AMOUNT } from './dto/document-line-item.dto';
-import { toCents } from './money';
 
-describe('SERVER-CENTS-SWEEP (D6, D7, D8, D9, D11, X1 — D-13 exact cents)', () => {
+describe('SERVER-CENTS-SWEEP (D6, D7, D8, D9, D11 — D-13 exact cents)', () => {
   it('D6: CurrencyRatesService.toTtd rounds half-away-from-zero via exact decimal arithmetic', async () => {
     const svc = new CurrencyRatesService(async () => ({
       ok: false,
@@ -176,10 +177,5 @@ describe('SERVER-CENTS-SWEEP (D6, D7, D8, D9, D11, X1 — D-13 exact cents)', ()
     const entries = posted[0].entries as Array<{ debit: number; credit: number }>;
     expect(entries[0].debit).toBe(1.01);
     expect(entries[1].credit).toBe(1.01);
-  });
-
-  it('X1: MAX_DOCUMENT_AMOUNT stays within exact integer-cent double range (<= 90_071_992_547_409.91)', () => {
-    expect(MAX_DOCUMENT_AMOUNT).toBeLessThanOrEqual(90_071_992_547_409.91);
-    expect(Number.isSafeInteger(toCents(MAX_DOCUMENT_AMOUNT))).toBe(true);
   });
 });
