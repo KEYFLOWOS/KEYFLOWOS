@@ -124,13 +124,21 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-  async enqueuePlanSteps(planId: string, businessId: string): Promise<void> {
+  async enqueuePlanSteps(planId: string, callerBusinessId?: string): Promise<void> {
     const plan = await this.prisma.client.aiPlan.findUnique({
       where: { id: planId },
       include: { steps: { orderBy: { order: 'asc' } } },
     });
 
-    if (!plan) return;
+    if (!plan || !plan.businessId) return;
+    // FU-GUARD-ENQUEUE-PLAN-BUSINESS: bind authoritatively to plan.businessId rather than caller input.
+    if (callerBusinessId && callerBusinessId !== plan.businessId) {
+      this.logger.warn(
+        `Refusing enqueuePlanSteps for plan ${planId}: caller business ${callerBusinessId} !== plan business ${plan.businessId}`,
+      );
+      throw new ForbiddenException('Plan does not belong to the requested business');
+    }
+    const businessId = plan.businessId;
     if (plan.status !== 'approved' && plan.status !== 'executing') return;
 
     if (plan.status === 'approved') {
@@ -344,12 +352,14 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
    * After steps complete, re-evaluate the plan to find steps whose
    * dependencies are now satisfied and enqueue them immediately.
    */
-  private async enqueueUnblockedSteps(planId: string, businessId: string): Promise<void> {
+  private async enqueueUnblockedSteps(planId: string, callerBusinessId?: string): Promise<void> {
     const plan = await this.prisma.client.aiPlan.findUnique({
       where: { id: planId },
       include: { steps: { orderBy: { order: 'asc' } } },
     });
-    if (!plan || plan.status !== 'executing') return;
+    if (!plan || !plan.businessId || plan.status !== 'executing') return;
+    if (callerBusinessId && callerBusinessId !== plan.businessId) return;
+    const businessId = plan.businessId;
 
     const steps = plan.steps as unknown as StepNode[];
     const completedSteps = steps.filter((s) => s.status === 'completed').map((s) => s.id);
