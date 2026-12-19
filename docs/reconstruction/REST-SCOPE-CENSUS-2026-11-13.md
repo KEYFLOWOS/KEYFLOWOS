@@ -1291,8 +1291,10 @@ ModuleScopeGuard at class level).
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
+| `ChangeOrderController.approve` | POST | `/change-orders/businesses/:businessId/:id/approve` | applied | `projects:write` (RR-CHANGE-ORDER-APPROVE-COMMAND, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module) |
 | `ChangeOrderController.create` | POST | `/change-orders/businesses/:businessId` | applied | `projects:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: projects write) |
 | `ChangeOrderController.delete` | DELETE | `/change-orders/businesses/:businessId/:id` | applied | `projects:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: projects write) |
+| `ChangeOrderController.reject` | POST | `/change-orders/businesses/:businessId/:id/reject` | applied | `projects:write` (RR-CHANGE-ORDER-APPROVE-COMMAND, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module) |
 | `ChangeOrderController.update` | PATCH | `/change-orders/businesses/:businessId/:id` | applied | `projects:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: projects write) |
 
 ### CommerceInsightsController (`commerce/commerce-insights.controller.ts`)
