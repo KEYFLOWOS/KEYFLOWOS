@@ -82,11 +82,7 @@ const MAX_MESSAGE = 300;
 const MAX_CORRELATION_ID = 128;
 
 function resolveReleaseSha(): string {
-  const fromEnv =
-    process.env.GIT_COMMIT ||
-    process.env.SOURCE_COMMIT ||
-    process.env.RENDER_GIT_COMMIT ||
-    process.env.RAILWAY_GIT_COMMIT_SHA;
+  const fromEnv = process.env.GIT_COMMIT;
   if (fromEnv && fromEnv.trim()) return fromEnv.trim().slice(0, 64);
 
   let dir = process.cwd();
@@ -109,8 +105,6 @@ function resolveReleaseSha(): string {
 }
 
 function resolveReplicaId(): string {
-  const fromEnv = process.env.REPLICA_ID || process.env.POD_NAME || process.env.HOSTNAME;
-  if (fromEnv && fromEnv.trim()) return fromEnv.trim().slice(0, 128);
   try {
     const host = os.hostname();
     if (host && host.trim()) return `${host.trim()}:${process.pid}`.slice(0, 128);
