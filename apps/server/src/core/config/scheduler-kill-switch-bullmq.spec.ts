@@ -32,7 +32,10 @@ import { CronSchedulerService } from '../../modules/ai/cron-scheduler.service';
 import { QueueService } from '../../modules/ai/queue.service';
 import { TemporalFlowMemoryQueueService } from '../../modules/temporal-flow/temporal-flow-memory.queue.service';
 
-const bull = vi.hoisted(() => ({ prefix: `v124b-${process.pid}-${Date.now().toString(36)}` }));
+const bull = vi.hoisted(() => {
+  vi.resetModules();
+  return { prefix: `v124b-${process.pid}-${Date.now().toString(36)}` };
+});
 
 vi.mock('bullmq', async (importOriginal) => {
   const actual: any = await importOriginal();
@@ -84,16 +87,20 @@ const rejectionText = (r: unknown) => (r instanceof Error ? (r.stack ?? r.messag
 // (vitest's default sequence.hooks 'stack' runs after-hooks in reverse): after
 // each describe's cleanQueue and the quit() of every connection below.
 afterAll(async () => {
-  // One turn of the event loop, so a rejection the teardown above left
-  // pending is delivered before the count.
-  await new Promise((r) => setImmediate(r));
-  process.off('unhandledRejection', recordUnhandledRejection);
-  const closed = unhandledRejections.filter((r) => /Connection is closed/.test(r instanceof Error ? r.message : String(r)));
-  expect(closed.map(rejectionText), "unhandled 'Connection is closed' rejections while this file ran (FOLLOW3-C3)").toEqual([]);
-  expect(
-    unhandledRejections.filter((r) => !closed.includes(r)).map(rejectionText),
-    'other unhandled rejections while this file ran (recorded here, so vitest did not report them)',
-  ).toEqual([]);
+  try {
+    // One turn of the event loop, so a rejection the teardown above left
+    // pending is delivered before the count.
+    await new Promise((r) => setImmediate(r));
+    process.off('unhandledRejection', recordUnhandledRejection);
+    const closed = unhandledRejections.filter((r) => /Connection is closed/.test(r instanceof Error ? r.message : String(r)));
+    expect(closed.map(rejectionText), "unhandled 'Connection is closed' rejections while this file ran (FOLLOW3-C3)").toEqual([]);
+    expect(
+      unhandledRejections.filter((r) => !closed.includes(r)).map(rejectionText),
+      'other unhandled rejections while this file ran (recorded here, so vitest did not report them)',
+    ).toEqual([]);
+  } finally {
+    vi.resetModules();
+  }
 });
 
 // ---------------------------------------------------------------------------
