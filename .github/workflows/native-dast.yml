@@ -28,8 +28,8 @@ on:
   workflow_dispatch: {}
 
 concurrency:
-  group: native-dast-${{ github.ref }}
-  cancel-in-progress: true
+  group: native-dast-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
 
 permissions:
   contents: read
