@@ -11,7 +11,7 @@ const REPO_ROOT = path.resolve(__dirname, '../../../../..');
 const SERVER_SRC_DIR = path.join(REPO_ROOT, 'apps/server/src');
 const AI_USAGE_REL_PATH = 'apps/server/src/modules/ai/ai-usage.service.ts';
 
-const EXEMPT_FILES = new Set([
+const GATEWAY_OWN_FILES = new Set([
   AI_USAGE_REL_PATH,
   'apps/server/src/modules/ai/model-gateway.service.ts',
 ]);
@@ -328,7 +328,7 @@ describe('FU-KEY-DIRECT-GATEWAY-METERING-A: ModelGatewayService direct-caller AS
     const actual: GatewayDirectCallerEntry[] = [];
     for (const fullPath of walkSourceFiles(SERVER_SRC_DIR)) {
       const relFile = toRepoRelative(fullPath);
-      if (EXEMPT_FILES.has(relFile)) continue;
+      if (GATEWAY_OWN_FILES.has(relFile)) continue;
       const source = fs.readFileSync(fullPath, 'utf8');
       if (!source.includes('ModelGatewayService')) continue;
       actual.push(...scanGatewayDirectCallers(source, relFile));

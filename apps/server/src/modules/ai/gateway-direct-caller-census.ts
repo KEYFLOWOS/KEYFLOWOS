@@ -1,5 +1,5 @@
 /**
- * Shrink-only census of non-test server source files that invoke
+ * Zero-bypass invariant census of non-test server source files that invoke
  * `ModelGatewayService.complete()` or `ModelGatewayService.streamComplete()`
  * directly outside `AiUsageService` (`ai-usage.service.ts`).
  *
