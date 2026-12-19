@@ -193,6 +193,7 @@ COPY --from=builder /app/patches ./patches
 RUN pnpm install --frozen-lockfile --prod --filter web... --ignore-scripts
 COPY --from=builder /app/apps/web/.next ./apps/web/.next
 COPY --from=builder /app/apps/web/public ./apps/web/public
+COPY --from=builder /app/scripts/stamp-sw-cache.mjs ./scripts/stamp-sw-cache.mjs
 COPY --from=builder /app/apps/web/next.config.ts ./apps/web/
 # next.config.ts imports ./src/lib/env at load time
 COPY --from=builder /app/apps/web/src/lib/env.ts ./apps/web/src/lib/env.ts
@@ -202,6 +203,7 @@ COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 # actually reads, since /api/healthz is served by the web app.
 ARG GIT_COMMIT=unknown
 ENV GIT_COMMIT=${GIT_COMMIT}
+RUN node scripts/stamp-sw-cache.mjs --file apps/web/public/sw.js --commit "${GIT_COMMIT}"
 RUN chown -R node:node /app
 USER node
 EXPOSE 5000
