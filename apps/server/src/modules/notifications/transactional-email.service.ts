@@ -4,42 +4,10 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { DurableOutboxService } from '../../core/deterministic/durable-outbox.service';
 import { GMAIL_PORT, GmailPort } from '../../core/ports/commerce-structure-ports';
-import { appUrl } from '../../core/config/runtime-urls';
-import {
-  TemplateContext,
-  bookingConfirmedTemplate,
-  bookingReminderTemplate,
-  bookingRescheduledTemplate,
-  bookingCancelledTemplate,
-  bookingCreatedTemplate,
-  bookingCompletedTemplate,
-  bookingNoShowTemplate,
-  invoiceSentTemplate,
-  invoiceOverdueTemplate,
-  invoiceDueSoonTemplate,
-  paymentReceiptTemplate,
-  paymentFailedTemplate,
-  orderConfirmedTemplate,
-  orderShippedTemplate,
-  orderDeliveredTemplate,
-  orderRefundedTemplate,
-  orderCancelledTemplate,
-  sellerNewOrderTemplate,
-  sellerLowStockTemplate,
-  documentGeneratedTemplate,
-  reviewRequestTemplate,
-  preorderDelayNoticeTemplate,
-  reorderPromptTemplate,
-  quoteViewedOwnerTemplate,
-  quoteAcceptedOwnerTemplate,
-  quoteRejectedOwnerTemplate,
-  quoteAcceptedCustomerTemplate,
-  quoteRejectedCustomerTemplate,
-  quoteSentTemplate,
-} from './email-templates';
+import { TemplateContext } from './email-templates';
 import { schedulersDisabled } from '../../core/config/env';
-// W4-HOUSEKEEPING (9B-D2): the one address redactor, shared with SystemEmailService.
 import { redactAddresses } from '../../core/security/redaction';
+import { TransactionalEmailDeliveryDelegate, type TransactionalEmailDeliveryHost } from './delegates/transactional-email-delivery.delegate';
 
 export type NotificationType =
   | 'booking_confirmed'
@@ -111,7 +79,7 @@ export interface NotificationPreferences {
   owner_alert_claims?: boolean;
 }
 
-const DEFAULT_PREFERENCES: NotificationPreferences = {
+export const DEFAULT_PREFERENCES: NotificationPreferences = {
   booking_confirmed: true,
   booking_reminder: true,
   booking_rescheduled: true,
@@ -164,7 +132,7 @@ const OWNER_NOTIFICATION_TYPES = new Set<NotificationType>([
  * since FOLLOW3-C2; a send with no contact (an owner or seller notice, or a
  * queued row without one) names no recipient at all.
  */
-function recipientForLog(contactId?: string | null): string {
+export function recipientForLog(contactId?: string | null): string {
   return contactId ? `contact ${contactId}` : 'a recipient with no contact';
 }
 
@@ -180,7 +148,7 @@ function recipientForLog(contactId?: string | null): string {
  * message need not be a string, and a log line must never turn a failed send
  * into a TypeError that skips its FAILED result and notification row.
  */
-function redactForLog(text: unknown, subject?: string): string {
+export function redactForLog(text: unknown, subject?: string): string {
   const asText = typeof text === 'string' ? text : String(text);
   const withoutSubject = subject ? asText.split(subject).join('<subject>') : asText;
   return redactAddresses(withoutSubject);
@@ -198,7 +166,9 @@ function errorClassForLog(err: unknown): string {
 }
 
 const QUEUE_DRAIN_INTERVAL_MS = 5 * 60 * 1000;
+
 const QUEUE_DRAIN_BATCH_SIZE = 20;
+
 const QUEUE_MAX_AGE_HOURS = 48;
 
 /**
@@ -211,6 +181,7 @@ const QUEUE_MAX_AGE_HOURS = 48;
  * not).
  */
 const DEDUPE_CLAIM_PREFIX = 'transactional-email.dedupe:';
+
 /**
  * A claim older than this belongs to a send that died between its claim and its
  * release (a crash or a lost connection): it is taken over by a compare-and-set
@@ -218,6 +189,7 @@ const DEDUPE_CLAIM_PREFIX = 'transactional-email.dedupe:';
  * finishes well inside it.
  */
 const DEDUPE_CLAIM_STALE_MS = 15 * 60 * 1000;
+
 /**
  * W3-D17b-REVIEW-SOLICIT-DEDUPE repair (SEC-D17b-1, CR-D17b-2): how long a keyed
  * send that meets a live claim waits for the holder's outcome, re-reading every
@@ -225,6 +197,7 @@ const DEDUPE_CLAIM_STALE_MS = 15 * 60 * 1000;
  * normally finishes well inside it.
  */
 const DEDUPE_CLAIM_WAIT_MS = 30 * 1000;
+
 const DEDUPE_CLAIM_POLL_MS = 200;
 
 export interface TransactionalSendParams {
@@ -237,19 +210,22 @@ export interface TransactionalSendParams {
   dedupeKey?: string;
 }
 
-type TransactionalSendResult = { status: 'SENT' | 'FAILED' | 'QUEUED'; messageId?: string };
+export type TransactionalSendResult = { status: 'SENT' | 'FAILED' | 'QUEUED'; messageId?: string };
 
-type BusinessContext = TemplateContext & { id: string; preferences: NotificationPreferences };
+export type BusinessContext = TemplateContext & { id: string; preferences: NotificationPreferences };
 
 @Injectable()
 export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(TransactionalEmailService.name);
+
   private drainInterval: ReturnType<typeof setInterval> | null = null;
+
   /**
    * The bound a keyed send waits on a live dedupe claim (SEC-D17b-1). An
    * instance field so the real-DB suite can shorten it to exercise the bound.
    */
   private dedupeClaimWaitMs = DEDUPE_CLAIM_WAIT_MS;
+
   private static readonly OUTBOX_AGGREGATE_TYPE = 'transactional_email';
 
   constructor(
@@ -265,6 +241,11 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
         throw new Error(`Transactional email outbox delivery failed (${params.type})`);
       }
     });
+  }
+
+  private _deliveryDelegate?: TransactionalEmailDeliveryDelegate;
+  private get deliveryDelegate(): TransactionalEmailDeliveryDelegate {
+    return (this._deliveryDelegate ??= new TransactionalEmailDeliveryDelegate(this as unknown as TransactionalEmailDeliveryHost));
   }
 
   onModuleInit() {
@@ -316,40 +297,7 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
   }
 
   private async getBusinessContext(businessId: string): Promise<TemplateContext & { id: string; preferences: NotificationPreferences } | null> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        phone: true,
-        address: true,
-        city: true,
-        country: true,
-        primaryColor: true,
-        secondaryColor: true,
-        notificationPreferences: true,
-        gmailRefreshToken: true,
-      },
-    });
-    if (!business) return null;
-
-    const prefs = (business.notificationPreferences as NotificationPreferences) ?? {};
-    const mergedPrefs = { ...DEFAULT_PREFERENCES, ...prefs };
-
-    const addressParts = [business.address, business.city, business.country].filter(Boolean);
-
-    return {
-      id: business.id,
-      businessName: business.name,
-      businessEmail: business.email ?? undefined,
-      businessPhone: business.phone ?? undefined,
-      businessAddress: addressParts.length > 0 ? addressParts.join(', ') : undefined,
-      primaryColor: business.primaryColor ?? undefined,
-      secondaryColor: business.secondaryColor ?? undefined,
-      customerName: '',
-      preferences: mergedPrefs,
-    };
+    return this.deliveryDelegate.getBusinessContext(businessId);
   }
 
   private isEnabled(preferences: NotificationPreferences, type: NotificationType): boolean {
@@ -372,49 +320,7 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
     templateData: Record<string, any>,
     contactId?: string,
   ): Promise<boolean> {
-    if (!recipientEmail) return false;
-    if (templateData.referUrl) return false;
-
-    const normalizedEmail = recipientEmail.toLowerCase();
-    const markerKey = `referral-invite-${businessId}-${normalizedEmail}`;
-
-    try {
-      const existingMarker = await this.prisma.client.customerNotificationLog.findFirst({
-        where: { businessId, messageId: markerKey },
-        select: { id: true },
-      });
-      if (existingMarker) return false;
-
-      const existingByType = await this.prisma.client.customerNotificationLog.findFirst({
-        where: {
-          businessId,
-          type: 'referral_invite',
-          recipientEmail: { equals: recipientEmail, mode: 'insensitive' },
-        },
-        select: { id: true },
-      });
-      if (existingByType) return false;
-
-      const business = await this.prisma.client.business.findUnique({
-        where: { id: businessId },
-        select: { slug: true },
-      });
-      const slug = business?.slug?.trim();
-      if (!slug) return false;
-
-      const base = appUrl();
-      if (!base) return false;
-
-      const url = `${base}/me/refer?slug=${encodeURIComponent(slug)}&email=${encodeURIComponent(normalizedEmail)}`;
-      templateData.referUrl = url;
-      return true;
-    } catch (err: any) {
-      // SEC-C2-1: the contact by id; a lookup error that quotes the marker key is redacted.
-      this.logger.warn(
-        `Referral CTA injection skipped for ${recipientForLog(contactId)} in business ${businessId}: ${redactForLog(String((err as Error)?.message ?? err))}`,
-      );
-      return false;
-    }
+    return this.deliveryDelegate.maybeAttachReferralInvite(businessId, recipientEmail, templateData, contactId);
   }
 
   private async logNotification(params: {
@@ -680,429 +586,7 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
 
   /** The send itself, once it may go (business found, type enabled, contact may be contacted, not a duplicate). */
   private async deliver(params: TransactionalSendParams, ctx: BusinessContext): Promise<TransactionalSendResult> {
-    const gmailStatus = await this.gmail.getGmailStatus(params.businessId);
-    if (!gmailStatus.connected) {
-      this.logger.debug(`Gmail not connected for business ${params.businessId}, queuing notification`);
-      await this.logNotification({
-        businessId: params.businessId,
-        contactId: params.contactId,
-        type: params.type,
-        recipientEmail: params.recipientEmail,
-        recipientName: params.recipientName,
-        subject: `Queued: ${params.type}`,
-        status: 'QUEUED',
-        messageId: params.dedupeKey,
-        templateData: params.templateData as Record<string, unknown>,
-      });
-      return { status: 'QUEUED' };
-    }
-
-    const baseCtx: TemplateContext = {
-      ...ctx,
-      customerName: params.recipientName,
-    };
-    const data = params.templateData;
-
-    let referralAttached = false;
-    if (params.type === 'booking_confirmed' || params.type === 'order_confirmed') {
-      referralAttached = await this.maybeAttachReferralInvite(
-        params.businessId,
-        params.recipientEmail,
-        data,
-        params.contactId,
-      );
-    }
-
-    let rendered: { subject: string; html: string };
-    try {
-      switch (params.type) {
-        case 'booking_confirmed':
-          rendered = bookingConfirmedTemplate({
-            ...baseCtx,
-            serviceName: data.serviceName,
-            startTime: data.startTime,
-            endTime: data.endTime,
-            staffName: data.staffName,
-            bookingId: data.bookingId,
-            location: data.location,
-            locationPlaceId: data.locationPlaceId,
-            locationLatLng: data.locationLatLng,
-            referUrl: data.referUrl,
-          });
-          break;
-        case 'booking_reminder':
-          rendered = bookingReminderTemplate({
-            ...baseCtx,
-            serviceName: data.serviceName,
-            startTime: data.startTime,
-            endTime: data.endTime,
-            staffName: data.staffName,
-            bookingId: data.bookingId,
-            location: data.location,
-            locationPlaceId: data.locationPlaceId,
-            locationLatLng: data.locationLatLng,
-          });
-          break;
-        case 'booking_rescheduled':
-          rendered = bookingRescheduledTemplate({
-            ...baseCtx,
-            serviceName: data.serviceName,
-            newStartTime: data.newStartTime,
-            newEndTime: data.newEndTime,
-            previousStartTime: data.previousStartTime,
-            staffName: data.staffName,
-            location: data.location,
-            locationPlaceId: data.locationPlaceId,
-            locationLatLng: data.locationLatLng,
-          });
-          break;
-        case 'booking_cancelled':
-          rendered = bookingCancelledTemplate({
-            ...baseCtx,
-            serviceName: data.serviceName,
-            startTime: data.startTime,
-          });
-          break;
-        case 'booking_created':
-          rendered = bookingCreatedTemplate({
-            ...baseCtx,
-            serviceName: data.serviceName,
-            startTime: data.startTime,
-            endTime: data.endTime,
-            staffName: data.staffName,
-            bookingId: data.bookingId,
-            location: data.location,
-            businessUrl: data.businessUrl,
-          });
-          break;
-        case 'invoice_sent':
-          rendered = invoiceSentTemplate({
-            ...baseCtx,
-            invoiceNumber: data.invoiceNumber,
-            total: data.total,
-            currency: data.currency,
-            dueDate: data.dueDate,
-            invoiceUrl: data.invoiceUrl,
-            items: data.items,
-          });
-          break;
-        case 'invoice_overdue':
-          rendered = invoiceOverdueTemplate({
-            ...baseCtx,
-            invoiceNumber: data.invoiceNumber,
-            total: data.total,
-            currency: data.currency,
-            dueDate: data.dueDate,
-            invoiceUrl: data.invoiceUrl,
-            daysOverdue: data.daysOverdue,
-          });
-          break;
-        case 'payment_receipt':
-          rendered = paymentReceiptTemplate({
-            ...baseCtx,
-            invoiceNumber: data.invoiceNumber,
-            total: data.total,
-            currency: data.currency,
-            paidAt: data.paidAt,
-            invoiceUrl: data.invoiceUrl,
-          });
-          break;
-        case 'order_confirmed':
-          rendered = orderConfirmedTemplate({
-            ...baseCtx,
-            orderNumber: data.orderNumber,
-            items: data.items,
-            subtotal: data.subtotal,
-            shippingFee: data.shippingFee,
-            total: data.total,
-            currency: data.currency,
-            estimatedDelivery: data.estimatedDelivery,
-            orderStatusUrl: data.orderStatusUrl,
-            referUrl: data.referUrl,
-          });
-          break;
-        case 'order_shipped':
-          rendered = orderShippedTemplate({
-            ...baseCtx,
-            orderNumber: data.orderNumber,
-            carrier: data.carrier,
-            trackingNumber: data.trackingNumber,
-            trackingUrl: data.trackingUrl,
-            estimatedDelivery: data.estimatedDelivery,
-            orderStatusUrl: data.orderStatusUrl,
-          });
-          break;
-        case 'order_delivered':
-          rendered = orderDeliveredTemplate({
-            ...baseCtx,
-            orderNumber: data.orderNumber,
-            deliveredAt: data.deliveredAt,
-            orderStatusUrl: data.orderStatusUrl,
-          });
-          break;
-        case 'order_refunded':
-          rendered = orderRefundedTemplate({
-            ...baseCtx,
-            orderNumber: data.orderNumber,
-            refundAmount: data.refundAmount,
-            currency: data.currency,
-            reason: data.reason,
-            orderStatusUrl: data.orderStatusUrl,
-          });
-          break;
-        case 'order_cancelled':
-          rendered = orderCancelledTemplate({
-            ...baseCtx,
-            orderNumber: data.orderNumber,
-            reason: data.reason,
-            orderStatusUrl: data.orderStatusUrl,
-          });
-          break;
-        case 'seller_new_order':
-          rendered = sellerNewOrderTemplate({
-            ...baseCtx,
-            orderNumber: data.orderNumber,
-            customerName: data.customerName,
-            itemCount: data.itemCount,
-            total: data.total,
-            currency: data.currency,
-          });
-          break;
-        case 'seller_low_stock':
-          rendered = sellerLowStockTemplate({
-            ...baseCtx,
-            productName: data.productName,
-            currentStock: data.currentStock,
-            reorderLevel: data.reorderLevel,
-          });
-          break;
-        case 'document_generated':
-          rendered = documentGeneratedTemplate({
-            ...baseCtx,
-            documentTitle: data.documentTitle,
-            documentTypeName: data.documentTypeName,
-            categoryName: data.categoryName,
-            riskTier: data.riskTier,
-            documentId: data.documentId,
-            version: data.version,
-            sections: data.sections,
-            documentUrl: data.documentUrl,
-          });
-          break;
-        case 'review_request':
-          rendered = reviewRequestTemplate({
-            ...baseCtx,
-            orderNumber: data.orderNumber,
-            productNames: data.productNames,
-          });
-          break;
-        case 'preorder_delay_notice':
-          rendered = preorderDelayNoticeTemplate({
-            ...baseCtx,
-            productName: data.productName,
-            originalExpectedDate: data.originalExpectedDate,
-            newExpectedDate: data.newExpectedDate,
-            reason: data.reason,
-          });
-          break;
-        case 'reorder_prompt':
-          rendered = reorderPromptTemplate({
-            ...baseCtx,
-            orderNumber: data.orderNumber,
-            productNames: data.productNames,
-            daysSincePurchase: data.daysSincePurchase,
-          });
-          break;
-        case 'quote_viewed_owner':
-          rendered = quoteViewedOwnerTemplate({
-            ...baseCtx,
-            quoteNumber: data.quoteNumber,
-            contactDisplayName: data.contactDisplayName,
-            total: data.total,
-            currency: data.currency,
-            viewedAt: data.viewedAt,
-            quoteUrl: data.quoteUrl,
-          });
-          break;
-        case 'quote_accepted_owner':
-          rendered = quoteAcceptedOwnerTemplate({
-            ...baseCtx,
-            quoteNumber: data.quoteNumber,
-            contactDisplayName: data.contactDisplayName,
-            total: data.total,
-            currency: data.currency,
-            acceptedAt: data.acceptedAt,
-            quoteUrl: data.quoteUrl,
-          });
-          break;
-        case 'quote_rejected_owner':
-          rendered = quoteRejectedOwnerTemplate({
-            ...baseCtx,
-            quoteNumber: data.quoteNumber,
-            contactDisplayName: data.contactDisplayName,
-            total: data.total,
-            currency: data.currency,
-            rejectedAt: data.rejectedAt,
-            reason: data.reason,
-            quoteUrl: data.quoteUrl,
-          });
-          break;
-        case 'quote_accepted_customer':
-          rendered = quoteAcceptedCustomerTemplate({
-            ...baseCtx,
-            quoteNumber: data.quoteNumber,
-            total: data.total,
-            currency: data.currency,
-            acceptedAt: data.acceptedAt,
-            quoteUrl: data.quoteUrl,
-          });
-          break;
-        case 'quote_rejected_customer':
-          rendered = quoteRejectedCustomerTemplate({
-            ...baseCtx,
-            quoteNumber: data.quoteNumber,
-            total: data.total,
-            currency: data.currency,
-            rejectedAt: data.rejectedAt,
-            reason: data.reason,
-            quoteUrl: data.quoteUrl,
-          });
-          break;
-        case 'quote_sent':
-          rendered = quoteSentTemplate({
-            ...baseCtx,
-            quoteNumber: data.quoteNumber,
-            total: data.total,
-            currency: data.currency,
-            items: data.items,
-            quoteUrl: data.quoteUrl,
-            expiryDate: data.expiryDate,
-          });
-          break;
-        case 'booking_completed':
-          rendered = bookingCompletedTemplate({
-            ...baseCtx,
-            serviceName: data.serviceName,
-            startTime: data.startTime,
-            staffName: data.staffName,
-            bookingId: data.bookingId,
-          });
-          break;
-        case 'booking_no_show':
-          rendered = bookingNoShowTemplate({
-            ...baseCtx,
-            serviceName: data.serviceName,
-            startTime: data.startTime,
-            staffName: data.staffName,
-            bookingId: data.bookingId,
-            rescheduleUrl: data.rescheduleUrl,
-          });
-          break;
-        case 'payment_failed':
-          rendered = paymentFailedTemplate({
-            ...baseCtx,
-            invoiceNumber: data.invoiceNumber,
-            total: data.total,
-            currency: data.currency,
-            retryUrl: data.retryUrl,
-            errorMessage: data.errorMessage,
-          });
-          break;
-        case 'invoice_due_soon':
-          rendered = invoiceDueSoonTemplate({
-            ...baseCtx,
-            invoiceNumber: data.invoiceNumber,
-            total: data.total,
-            currency: data.currency,
-            dueDate: data.dueDate,
-            invoiceUrl: data.invoiceUrl,
-          });
-          break;
-        default:
-          this.logger.warn(`Unknown notification type: ${params.type}`);
-          return { status: 'FAILED' };
-      }
-    } catch (err: any) {
-      this.logger.error(
-        `Template rendering failed for ${params.type} to ${recipientForLog(params.contactId)}: ${redactForLog(String((err as Error)?.message ?? err))}`,
-      );
-      await this.logNotification({
-        businessId: params.businessId,
-        contactId: params.contactId,
-        type: params.type,
-        recipientEmail: params.recipientEmail,
-        recipientName: params.recipientName,
-        subject: `Failed: ${params.type}`,
-        status: 'FAILED',
-        error: (err as Error).message,
-      });
-      return { status: 'FAILED' };
-    }
-
-    const MAX_RETRIES = 3;
-    let lastError: Error | null = null;
-    for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-      try {
-        const result = await this.gmail.sendEmail({
-          businessId: params.businessId,
-          to: params.recipientEmail,
-          subject: rendered.subject,
-          htmlBody: rendered.html,
-        });
-
-        await this.logNotification({
-          businessId: params.businessId,
-          contactId: params.contactId,
-          type: params.type,
-          recipientEmail: params.recipientEmail,
-          recipientName: params.recipientName,
-          subject: rendered.subject,
-          status: 'SENT',
-          messageId: params.dedupeKey ?? result.messageId,
-        });
-
-        if (referralAttached) {
-          await this.logNotification({
-            businessId: params.businessId,
-            contactId: params.contactId,
-            type: 'referral_invite' as NotificationType,
-            recipientEmail: params.recipientEmail,
-            recipientName: params.recipientName,
-            subject: `Referral CTA included in ${params.type}`,
-            status: 'SENT',
-            messageId: `referral-invite-${params.businessId}-${params.recipientEmail.toLowerCase()}`,
-            templateData: { sourceType: params.type, referUrl: data.referUrl },
-          });
-        }
-
-        // SEC-C2-1: the contact by id, never the address (IA-044, CF-029).
-        this.logger.log(`Sent ${params.type} to ${recipientForLog(params.contactId)} for business ${params.businessId}`);
-        return { status: 'SENT', messageId: result.messageId };
-      } catch (err: any) {
-        lastError = err as Error;
-        this.logger.warn(
-          `Attempt ${attempt}/${MAX_RETRIES} failed for ${params.type} to ${recipientForLog(params.contactId)}: ${redactForLog(String(lastError?.message ?? err), rendered.subject)}`,
-        );
-        if (attempt < MAX_RETRIES) {
-          await new Promise((r) => setTimeout(r, attempt * 1000));
-        }
-      }
-    }
-
-    this.logger.error(
-      `All ${MAX_RETRIES} attempts failed for ${params.type} to ${recipientForLog(params.contactId)}: ${redactForLog(String(lastError?.message ?? 'unknown error'), rendered.subject)}`,
-    );
-    await this.logNotification({
-      businessId: params.businessId,
-      contactId: params.contactId,
-      type: params.type,
-      recipientEmail: params.recipientEmail,
-      recipientName: params.recipientName,
-      subject: rendered.subject,
-      status: 'FAILED',
-      error: lastError?.message ?? 'Unknown error after retries',
-    });
-    return { status: 'FAILED' };
+    return this.deliveryDelegate.deliver(params, ctx);
   }
 
   async getPreferences(businessId: string): Promise<NotificationPreferences> {
