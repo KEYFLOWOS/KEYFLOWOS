@@ -1,0 +1,35 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-19T14:04:10Z",
+  "repoMainCommit": "c40b8b3f8f323527ba4a2cc1d0c482cccbe01506",
+  "notes": "Absorbed 1 updated origin/main markdown file from PR #756 (2690a546c, merged 2026-12-19T13:38:09Z, fix(reports): V1-FU-REPORTS-ZONED-RANGE-SERVER — business-timezone date-only report ranges [BUG-029]): docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (DELTA-00118, 10,344 B, supersedes LIB-01208 -> C06.29 C06-r99, adding §8 Implementation record for parseZonedRange, pickRange, v66r_ integration suite, and unit coverage; FU-REPORTS-ASOF-ZONED & FU-EXPENSE-DATE-UTC-MIDNIGHT remain separate). Also synthesized 4 non-.md merged PRs into C05-r53 and C06-r99: PR #759 (ff92130b7, CI-STANDARDS-01), PR #760 (4bbe1cf14, CI-SPEED-01), PR #719 (e64d6e2c0, Wave 3B 19 Float->Decimal(18,4) + 14 composite tenant-scoped FK indexes), and PR #739 (c40b8b3f8, Wave 10E hexagonal platform ports BUSINESS_EVENT/TRANSACTIONAL_EMAIL/KEY_INBOX). Note: tools/lc_sync.py scan_repo_main_md_drift returned rc=128 silently on shallow clone missing 7e14a152; drift was checked directly via git diff 27f0525e0..c40b8b3f8 -- '*.md'. privacyClean=true.",
+  "verifiedCount": 1,
+  "entries": [
+    {
+      "deltaId": "DELTA-00118",
+      "path": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
+      "prNumber": 756,
+      "mergeCommit": "2690a546c9767245933e80de6fe36d8c9e1c558c",
+      "format": "md",
+      "sha256": "5bcf026d5ce7f57a0e080bdeaf11eedb8e54d0b0527ad2cfa7fe53073372e3b",
+      "bytes": 10344,
+      "supersedes": "LIB-01208",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r99",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    }
+  ],
+  "reconciledDiscrepancies": [
+    "Shallow clone lacks LC-LIBRARY-v1 repoMain 7e14a152ba962119d680dd76f0050be0c6bda5bf, so lc_sync.py scan reported added=0, modified=0; direct git diff 27f0525e0..c40b8b3f8 -- '*.md' detected docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md and ingested it as DELTA-00118.",
+    "Diff 27f0525e0..c40b8b3f8 introduces 2 bare '} catch {' blocks in test files (apps/server/test/reports-zoned-range.integration.test.ts cleanup helper and scripts/agent-memory/tests/founder-standards-guard.spec.mjs) and 0 forwardRef() deltas.",
+    "PR #739 merge head da96394c7 retains 2 check-run failures: 'Check divergence vs main (PR)' and 'Check branch vs origin/main' (29 pass / 8 skip / 2 fail of 39 runs); PRs #759, #760, #756, #719, #757, #743 all settled with 0 failures."
+  ],
+  "confirmed": true
+}
