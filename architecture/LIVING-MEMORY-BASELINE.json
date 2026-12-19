@@ -1,11 +1,11 @@
 {
   "schemaVersion": "keyflow.living-memory-baseline.v1",
-  "lockedAtUtc": "2026-12-18T01:57:31.890Z",
+  "lockedAtUtc": "2026-12-19T21:10:23.856Z",
   "minTotalArtifacts": 2214,
   "minConstitutionClauses": 529,
   "minRdArtefacts": 130,
   "minMarkdownDocuments": 917,
   "minPacketsAndPrs": 467,
-  "minEnforcedE3Plus": 630,
-  "maxPaperGreenViolations": 14
+  "minEnforcedE3Plus": 669,
+  "maxPaperGreenViolations": 0
 }

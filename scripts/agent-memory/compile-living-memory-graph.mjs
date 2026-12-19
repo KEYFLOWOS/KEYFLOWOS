@@ -122,11 +122,23 @@ function buildRuntimeCallerIndex(rootDir) {
     })
     .join('\n');
 
+  const ciSpecFiles = walkFiles(path.join(rootDir, 'scripts', 'ci'), (f) => /\.spec\.(mjs|js|ts)$/.test(f));
+  const ciSpecText = ciSpecFiles
+    .map((f) => {
+      try {
+        return fs.readFileSync(f, 'utf8');
+      } catch {
+        return '';
+      }
+    })
+    .join('\n');
+
   return {
     scannedRuntimeSourceFiles: runtimeFiles.length,
     callersByStem,
     testsByStem,
     ciWorkflowText,
+    ciSpecText,
   };
 }
 
@@ -164,7 +176,10 @@ function evaluateCodePaths(rootDir, rawPaths, index) {
     const isCi =
       rel.startsWith('.github/workflows/') ||
       rel.startsWith('scripts/ci/') ||
-      rel.startsWith('scripts/agent-memory/tests/');
+      rel.startsWith('scripts/agent-memory/tests/') ||
+      rel.startsWith('scripts/agent-control/') ||
+      rel.startsWith('scripts/rd/') ||
+      (rel.startsWith('scripts/') && rel.endsWith('.sql'));
     const isTest = TEST_FILE_RE.test(rel);
     const isRuntimeAppOrPkg =
       (rel.startsWith('apps/') || rel.startsWith('packages/')) &&
@@ -178,6 +193,14 @@ function evaluateCodePaths(rootDir, rawPaths, index) {
     }
     if (isTest) {
       testFiles.add(rel);
+      continue;
+    }
+    if (
+      (rel.startsWith('architecture/') || rel === 'AGENTS.md' || rel === 'CLAUDE.md') &&
+      index.ciSpecText &&
+      index.ciSpecText.includes(rel)
+    ) {
+      ciGateFiles.add(rel);
       continue;
     }
     if (isRuntimeAppOrPkg) {
