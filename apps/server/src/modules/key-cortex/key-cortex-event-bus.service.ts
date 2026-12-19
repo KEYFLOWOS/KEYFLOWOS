@@ -48,18 +48,30 @@ export interface EventBusBackpressureStats {
   queuedPersists: number;
   maxInFlightPersists: number;
   maxQueuedPersists: number;
+  highWaterMark: number;
   droppedPersists: number;
   saturated: boolean;
 }
 
 interface PendingPersistTask {
   priority: 'critical' | 'high' | 'normal' | 'low';
+  businessId: string;
   run: () => Promise<void>;
   label: string;
 }
 
-export const CORTEX_BUS_MAX_INFLIGHT_PERSISTS = 16;
-export const CORTEX_BUS_MAX_QUEUED_PERSISTS = 512;
+/** RR-CORTEX-BUS-BACKPRESSURE: default bounded writer concurrency per process. */
+export const CORTEX_BUS_MAX_INFLIGHT_PERSISTS = 8;
+/** Default high-water mark for throttled `bus.saturated` warnings (queue depth). */
+export const CORTEX_BUS_HIGH_WATER_MARK = 1000;
+/** Default per-business throttle window for `bus.saturated` warnings (1 minute). */
+export const CORTEX_BUS_SATURATION_WINDOW_MS = 60_000;
+/**
+ * Default hard queue cap is unbounded (nothing is dropped in the safe first slice;
+ * explicit finite caps configured via `configureBackpressure` continue to shed
+ * low/normal tasks while preserving high/critical events).
+ */
+export const CORTEX_BUS_MAX_QUEUED_PERSISTS = Number.POSITIVE_INFINITY;
 
 @Injectable()
 export class KeyCortexEventBusService {
@@ -69,8 +81,11 @@ export class KeyCortexEventBusService {
   private inFlightPersists = 0;
   private droppedPersists = 0;
   private readonly persistQueue: PendingPersistTask[] = [];
+  private readonly lastSaturatedLogByBusiness = new Map<string, number>();
   private maxInFlightPersists = CORTEX_BUS_MAX_INFLIGHT_PERSISTS;
   private maxQueuedPersists = CORTEX_BUS_MAX_QUEUED_PERSISTS;
+  private highWaterMark = CORTEX_BUS_HIGH_WATER_MARK;
+  private saturationWindowMs = CORTEX_BUS_SATURATION_WINDOW_MS;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -80,30 +95,48 @@ export class KeyCortexEventBusService {
   ) {}
 
   /** Configure bounded backpressure limits (primarily for tests/tuning). */
-  configureBackpressure(limits: { maxInFlightPersists?: number; maxQueuedPersists?: number }): void {
+  configureBackpressure(limits: {
+    maxInFlightPersists?: number;
+    maxQueuedPersists?: number;
+    highWaterMark?: number;
+    saturationWindowMs?: number;
+  }): void {
     if (typeof limits.maxInFlightPersists === 'number' && limits.maxInFlightPersists >= 1) {
       this.maxInFlightPersists = Math.trunc(limits.maxInFlightPersists);
     }
     if (typeof limits.maxQueuedPersists === 'number' && limits.maxQueuedPersists >= 1) {
-      this.maxQueuedPersists = Math.trunc(limits.maxQueuedPersists);
+      this.maxQueuedPersists = Number.isFinite(limits.maxQueuedPersists)
+        ? Math.trunc(limits.maxQueuedPersists)
+        : Number.POSITIVE_INFINITY;
+    }
+    if (typeof limits.highWaterMark === 'number' && limits.highWaterMark >= 1) {
+      this.highWaterMark = Math.trunc(limits.highWaterMark);
+    }
+    if (typeof limits.saturationWindowMs === 'number' && limits.saturationWindowMs >= 0) {
+      this.saturationWindowMs = Math.trunc(limits.saturationWindowMs);
     }
   }
 
   getBackpressureStats(): EventBusBackpressureStats {
+    const threshold = Math.min(this.highWaterMark, this.maxQueuedPersists);
     return {
       inFlightPersists: this.inFlightPersists,
       queuedPersists: this.persistQueue.length,
       maxInFlightPersists: this.maxInFlightPersists,
       maxQueuedPersists: this.maxQueuedPersists,
+      highWaterMark: this.highWaterMark,
       droppedPersists: this.droppedPersists,
-      saturated: this.persistQueue.length >= this.maxQueuedPersists,
+      saturated: this.persistQueue.length >= threshold,
     };
   }
 
   /**
-   * Enqueue a non-blocking persistence task under bounded concurrency.
-   * When the queue reaches capacity, shed low/normal tasks first while
-   * preserving high/critical events so bursts never exhaust DB connections.
+   * Enqueue a non-blocking persistence task under bounded FIFO concurrency.
+   * By default nothing is dropped: when the queue reaches `highWaterMark`, the
+   * bus emits at most one `bus.saturated` warning per business per minute and
+   * keeps queuing in FIFO order. If an explicit finite `maxQueuedPersists` cap
+   * is configured, shed low/normal tasks first while preserving high/critical
+   * events so bursts never exhaust DB connections.
    */
   private enqueuePersist(task: PendingPersistTask): boolean {
     if (this.inFlightPersists < this.maxInFlightPersists) {
@@ -119,6 +152,7 @@ export class KeyCortexEventBusService {
           this.persistQueue.splice(dropIdx, 1);
           this.droppedPersists++;
           this.persistQueue.push(task);
+          this.maybeWarnSaturated(task.businessId);
           return true;
         }
       }
@@ -129,7 +163,27 @@ export class KeyCortexEventBusService {
       return false;
     }
     this.persistQueue.push(task);
+    this.maybeWarnSaturated(task.businessId);
     return true;
+  }
+
+  private maybeWarnSaturated(businessId: string): void {
+    if (this.persistQueue.length < this.highWaterMark) return;
+    const now = Date.now();
+    const last = this.lastSaturatedLogByBusiness.get(businessId);
+    if (last !== undefined && now - last < this.saturationWindowMs) return;
+
+    if (this.lastSaturatedLogByBusiness.size > 1000) {
+      for (const [biz, ts] of this.lastSaturatedLogByBusiness) {
+        if (now - ts >= this.saturationWindowMs) {
+          this.lastSaturatedLogByBusiness.delete(biz);
+        }
+      }
+    }
+    this.lastSaturatedLogByBusiness.set(businessId, now);
+    this.logger.warn(
+      `[bus] bus.saturated businessId=${businessId} queueDepth=${this.persistQueue.length} inFlight=${this.inFlightPersists}`,
+    );
   }
 
   private runPersistTask(task: PendingPersistTask): void {
@@ -264,6 +318,7 @@ export class KeyCortexEventBusService {
     // Persist to audit ledger under bounded concurrency (CORTEX-BUS-BACKPRESSURE)
     this.enqueuePersist({
       priority,
+      businessId: normalized.businessId,
       label: `Audit persist (${normalized.type})`,
       run: () => this.persistAudit(normalized),
     });
@@ -273,6 +328,7 @@ export class KeyCortexEventBusService {
     // perception must never fail the perception.
     this.enqueuePersist({
       priority,
+      businessId: normalized.businessId,
       label: `Cognitive persist (${normalized.type})`,
       run: () => this.persistCognitive(normalized),
     });
