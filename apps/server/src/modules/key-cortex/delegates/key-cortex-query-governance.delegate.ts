@@ -365,6 +365,14 @@ export class KeyCortexQueryGovernanceDelegate {
     return `${subject} — ${genomeContext.signals.length} active signals, ${genomeContext.recommendations.length} recommendations available...`;
   }
 
+  /**
+   * W10-CORTEX-CHAT-SCOPE: the member a chat turn acts for, as CortexMemberAuthorityGuard loads it
+   * for POST cortex/execute: a platform SUPER_ADMIN (its User role) keeps the bypass, a member only
+   * of the businesses it holds a membership in (D-46); anyone else is its membership's role and
+   * scopes, the explicit scope map (a stored JSON array names no module) or else the role's defaults
+   * (as ModuleScopeGuard computes them: memberScopeMap), or null when it holds no membership. The
+   * chat routes run no such guard, so it is read here.
+   */
   async memberAuthority(businessId: string, userId: string | undefined): Promise<CortexMemberAuthority | null> {
     if (!userId) return null;
     const [user, membership] = await Promise.all([
@@ -560,29 +568,6 @@ export class KeyCortexQueryGovernanceDelegate {
     }
 
     return settled;
-  }
-
-  /**
-   * A verdict is usable only when it is an object that states every field the
-   * execution decision reads: a boolean `allowed`, a boolean `requiresApproval`
-   * and a recognized `tier`. Anything else (nothing returned, a string, a
-   * truthy non-boolean, an `allowed` with the approval semantics left out) is
-   * not an answer from the authority and must not be read as one: an omitted
-   * `requiresApproval` or `tier` is not a statement that no approval is needed.
-   */
-  isUsableAutonomyVerdict(verdict: unknown): boolean {
-    if (typeof verdict !== 'object' || verdict === null) {
-      return false;
-    }
-    const { allowed, requiresApproval, tier } = verdict as Record<
-      string,
-      unknown
-    >;
-    return (
-      typeof allowed === 'boolean' &&
-      typeof requiresApproval === 'boolean' &&
-      (tier === 'manual' || tier === 'supervised' || tier === 'full')
-    );
   }
 
   // ── Safety helpers ────────────────────────────────────────
