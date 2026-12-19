@@ -301,7 +301,7 @@ export class LedgerBalanceService {
       page?: number;
       pageSize?: number;
     } = {},
-  ): Promise<{ rows: GeneralLedgerRow[]; total: number; page: number; pageSize: number }> {
+  ): Promise<{ rows: GeneralLedgerRow[]; total: number; page: number; pageSize: number; timezone: string }> {
     const rawPage = opts.page ?? 1;
     if (!Number.isInteger(rawPage) || rawPage < 1 || rawPage > MAX_GENERAL_LEDGER_PAGE) {
       throw new BadRequestException('Invalid page');
@@ -325,26 +325,25 @@ export class LedgerBalanceService {
     const page = rawPage;
     const pageSize = rawPageSize;
 
+    const business = await this.prisma.client.business.findUnique({
+      where: { id: businessId },
+      select: { timezone: true },
+    });
+    const timezone = knownTimeZone(business?.timezone);
+
     const where: Prisma.LedgerEntryWhereInput = { businessId };
     if (opts.accountId) where.accountId = opts.accountId;
     if (opts.from || opts.fromDay !== undefined || opts.to || opts.toDay !== undefined) {
       const date: Prisma.DateTimeFilter = {};
-      const business =
-        opts.fromDay !== undefined || opts.toDay !== undefined
-          ? await this.prisma.client.business.findUnique({
-              where: { id: businessId },
-              select: { timezone: true },
-            })
-          : null;
 
       if (opts.fromDay !== undefined) {
-        date.gte = beginOfZonedDay(opts.fromDay, business?.timezone);
+        date.gte = beginOfZonedDay(opts.fromDay, timezone);
       } else if (opts.from) {
         date.gte = opts.from;
       }
 
       if (opts.toDay !== undefined) {
-        const end = endOfZonedDay(opts.toDay, business?.timezone);
+        const end = endOfZonedDay(opts.toDay, timezone);
         // Review N-1: the end of the last days of year 9999 is an instant in
         // year 10000, which the database cannot hold: nothing is dated past
         // the last instant it can, so the range ends there.
@@ -436,6 +435,6 @@ export class LedgerBalanceService {
       };
     });
 
-    return { rows, total, page, pageSize };
+    return { rows, total, page, pageSize, timezone };
   }
 }
