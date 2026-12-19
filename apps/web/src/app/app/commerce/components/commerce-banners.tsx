@@ -80,7 +80,7 @@ export function CommerceBanners({
   if (showCrossModuleBanner) {
     return (
       <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-border/60 bg-card/60 backdrop-blur-sm">
-        <button
+        <button aria-label={returnLabel}
           onClick={onNavigateBack}
           className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0 group"
           title={returnLabel}

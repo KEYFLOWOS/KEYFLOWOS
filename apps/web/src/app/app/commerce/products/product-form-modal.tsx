@@ -125,7 +125,7 @@ function CompletionRing({ percent }: { percent: number }) {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
-          className={`${color} transition-all duration-500 ease-out`}
+          className={`${color} transition-colors duration-500 ease-out`}
         />
       </svg>
       <span className="absolute text-[10px] font-bold text-muted-foreground">
@@ -392,13 +392,13 @@ export const ProductFormModal = React.memo(function ProductFormModal({
   const priceValid = touched.has("price") && !fieldErrors.price && parseFloat(productForm.price) > 0;
 
   const inputClass =
-    "w-full rounded-xl border border-border/50 bg-white/[0.03] px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/30 focus:border-[hsl(var(--kf-accent1))]/50 placeholder:text-muted-foreground/50 transition-all";
+    "w-full rounded-xl border border-border/50 bg-white/[0.03] px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/30 focus:border-[hsl(var(--kf-accent1))]/50 placeholder:text-muted-foreground/50 transition-colors";
 
   const inputErrorClass =
-    "w-full rounded-xl border border-red-500/50 bg-red-500/[0.03] px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500/50 placeholder:text-muted-foreground/50 transition-all";
+    "w-full rounded-xl border border-red-500/50 bg-red-500/[0.03] px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500/50 placeholder:text-muted-foreground/50 transition-colors";
 
   const inputSuccessClass =
-    "w-full rounded-xl border border-emerald-500/30 bg-white/[0.03] px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/40 placeholder:text-muted-foreground/50 transition-all";
+    "w-full rounded-xl border border-emerald-500/30 bg-white/[0.03] px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/40 placeholder:text-muted-foreground/50 transition-colors";
 
   const getInputClass = (field: "name" | "price") => {
     if (touched.has(field) && fieldErrors[field]) return inputErrorClass;
@@ -564,7 +564,7 @@ export const ProductFormModal = React.memo(function ProductFormModal({
                             onClick={() =>
                               setProductForm((f) => ({ ...f, category: cat.value }))
                             }
-                            className={`relative flex flex-col items-center gap-1.5 p-3 rounded-xl border transition-all text-center ${
+                            className={`relative flex flex-col items-center gap-1.5 p-3 rounded-xl border transition-colors text-center ${
                               selected
                                 ? `bg-gradient-to-b ${cat.color} ring-1 ring-white/10`
                                 : "border-border/40 bg-white/[0.02] hover:bg-white/[0.04] hover:border-border/60 text-muted-foreground"

@@ -21,7 +21,7 @@ export function ReachBadge({ reach }: { reach: string }) {
     INTERNATIONAL: "bg-purple-500/20 text-purple-400 border-purple-500/30",
   };
   return (
-    <span className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${colors[reach] || "bg-white/10 text-white/60 border-white/20"}`}>
+    <span className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${colors[reach] || "bg-muted/60 text-muted-foreground border-border"}`}>
       {reach}
     </span>
   );
@@ -61,8 +61,8 @@ export function StatusBadge({ status }: { status: string }) {
 export function EmptyState({ icon: Icon, title, description }: { icon: React.ElementType; title: string; description: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-      <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
-        <Icon className="w-8 h-8 text-white/30" />
+      <div className="w-16 h-16 rounded-2xl bg-muted/40 border border-border flex items-center justify-center mb-4">
+        <Icon className="w-8 h-8 text-muted-foreground" />
       </div>
       <h3 className="text-sm font-semibold mb-1">{title}</h3>
       <p className="text-xs text-muted-foreground max-w-xs">{description}</p>
@@ -87,11 +87,11 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative bg-[#0a0a0f]/95 border border-white/10 rounded-2xl backdrop-blur-xl w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-2xl"
+          className="relative bg-[#0a0a0f]/95 border border-border rounded-2xl backdrop-blur-xl w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-2xl"
         >
-          <div className="flex items-center justify-between p-4 border-b border-white/10">
+          <div className="flex items-center justify-between p-4 border-b border-border">
             <h2 className="text-sm font-semibold">{title}</h2>
-            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+            <button aria-label="Close" onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted/60 transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -111,8 +111,8 @@ export function FormField({ label, children }: { label: string; children: React.
   );
 }
 
-export const inputClass = "w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors placeholder:text-white/20";
-export const selectClass = "w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors appearance-none";
+export const inputClass = "w-full bg-muted/40 border border-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors placeholder:text-muted-foreground";
+export const selectClass = "w-full bg-muted/40 border border-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors appearance-none";
 
 export function usePagination<T>(items: T[], defaultPageSize = 20) {
   const [page, setPage] = useState(1);
@@ -131,7 +131,7 @@ export function PaginationBar({ page, pageSize, totalPages, setPage, setPageSize
     <div className="flex items-center justify-between px-4 py-3 border-t border-border/30">
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <span>Rows per page:</span>
-        <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }} className="bg-white/5 border border-border/40 rounded px-2 py-1 text-sm">
+        <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }} className="bg-muted/40 border border-border/40 rounded px-2 py-1 text-sm">
           <option value={10}>10</option>
           <option value={20}>20</option>
           <option value={50}>50</option>
@@ -139,8 +139,8 @@ export function PaginationBar({ page, pageSize, totalPages, setPage, setPageSize
       </div>
       <div className="flex items-center gap-3 text-sm">
         <span className="text-muted-foreground">Page {page} of {totalPages}</span>
-        <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1 rounded bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-sm">Previous</button>
-        <button disabled={page >= totalPages} onClick={() => setPage(p => p + 1)} className="px-3 py-1 rounded bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-sm">Next</button>
+        <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1 rounded bg-muted/40 hover:bg-muted/60 disabled:opacity-30 disabled:cursor-not-allowed text-sm">Previous</button>
+        <button disabled={page >= totalPages} onClick={() => setPage(p => p + 1)} className="px-3 py-1 rounded bg-muted/40 hover:bg-muted/60 disabled:opacity-30 disabled:cursor-not-allowed text-sm">Next</button>
       </div>
     </div>
   );

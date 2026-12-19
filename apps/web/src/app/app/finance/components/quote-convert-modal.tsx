@@ -96,7 +96,7 @@ function QuoteConvertDialog({ quote, onClose, onSubmit, loading }: QuoteConvertM
                 <ArrowRightLeft className="w-4 h-4 text-violet-400" />
                 <h3 className="text-sm font-semibold text-foreground">Convert to Invoice</h3>
               </div>
-              <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors">
+              <button aria-label="Close" onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors">
                 <X className="w-4 h-4 text-muted-foreground" />
               </button>
             </div>

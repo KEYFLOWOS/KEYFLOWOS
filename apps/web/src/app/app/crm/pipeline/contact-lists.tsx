@@ -438,7 +438,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
                 <button
                   key={c}
                   onClick={() => setFormColor(c)}
-                  className={`w-5 h-5 rounded-full transition-all ${formColor === c ? "ring-2 ring-offset-2 ring-offset-background" : ""}`}
+                  className={`w-5 h-5 rounded-full transition-colors ${formColor === c ? "ring-2 ring-offset-2 ring-offset-background" : ""}`}
                   style={{ backgroundColor: c, outlineColor: c }}
                   aria-label={`Color ${c}`}
                   aria-pressed={formColor === c}
@@ -449,7 +449,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
             <div className="flex gap-2" role="group" aria-label="List type">
               <button
                 onClick={() => setFormType("MANUAL")}
-                className={`flex-1 text-xs py-2 rounded-lg border transition-all ${formType === "MANUAL" ? "border-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/10 text-foreground" : "border-border text-muted-foreground"}`}
+                className={`flex-1 text-xs py-2 rounded-lg border transition-colors ${formType === "MANUAL" ? "border-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/10 text-foreground" : "border-border text-muted-foreground"}`}
                 aria-pressed={formType === "MANUAL"}
               >
                 <Users className="w-3.5 h-3.5 mx-auto mb-1" />
@@ -457,7 +457,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
               </button>
               <button
                 onClick={() => setFormType("SMART")}
-                className={`flex-1 text-xs py-2 rounded-lg border transition-all ${formType === "SMART" ? "border-[hsl(var(--kf-accent2))] bg-[hsl(var(--kf-accent2))]/10 text-foreground" : "border-border text-muted-foreground"}`}
+                className={`flex-1 text-xs py-2 rounded-lg border transition-colors ${formType === "SMART" ? "border-[hsl(var(--kf-accent2))] bg-[hsl(var(--kf-accent2))]/10 text-foreground" : "border-border text-muted-foreground"}`}
                 aria-pressed={formType === "SMART"}
               >
                 <Zap className="w-3.5 h-3.5 mx-auto mb-1" />
@@ -478,7 +478,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
                       <button
                         key={s}
                         onClick={() => setFormFilterStatus((prev) => prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s])}
-                        className={`px-2 py-1 min-h-[44px] text-xs rounded-md border transition-all ${formFilterStatus.includes(s) ? "border-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/10" : "border-border"}`}
+                        className={`px-2 py-1 min-h-[44px] text-xs rounded-md border transition-colors ${formFilterStatus.includes(s) ? "border-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/10" : "border-border"}`}
                         aria-pressed={formFilterStatus.includes(s)}
                       >
                         {s}
@@ -606,7 +606,7 @@ export function ContactLists({ businessId, onSelectList, activeListId, onListsLo
             return (
               <div
                 key={list.id}
-                className={`kf-card p-3 transition-all hover:border-[hsl(var(--kf-accent1))]/30 ${activeListId === list.id ? "border-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/5" : ""}`}
+                className={`kf-card p-3 transition-colors hover:border-[hsl(var(--kf-accent1))]/30 ${activeListId === list.id ? "border-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/5" : ""}`}
                 role="listitem"
               >
                 <div className="flex items-center gap-3">

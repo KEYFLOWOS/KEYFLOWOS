@@ -76,7 +76,7 @@ export default function Home() {
               Log in
             </Link>
             <Link href="/auth/signup"
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all">
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors">
               Start Free
             </Link>
           </div>
@@ -113,12 +113,12 @@ export default function Home() {
           <motion.div variants={fadeUp} transition={{ duration: 0.5 }}
             className="flex flex-col sm:flex-row gap-3 justify-center items-center">
             <Link href="/auth/signup"
-              className="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 font-semibold text-base transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20">
+              className="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 font-semibold text-base transition-colors flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20">
               Get Started Free
               <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
             <Link href="/pricing"
-              className="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.08] font-semibold text-base transition-all flex items-center justify-center gap-2">
+              className="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.08] font-semibold text-base transition-colors flex items-center justify-center gap-2">
               <Play className="w-4 h-4 text-[hsl(24_95%_53%)]" />
               See pricing
             </Link>
@@ -174,7 +174,7 @@ export default function Home() {
                 key={title}
                 variants={fadeUp}
                 transition={{ duration: 0.4 }}
-                className="group p-5 sm:p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/[0.1] transition-all cursor-default"
+                className="group p-5 sm:p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/[0.1] transition-colors cursor-default"
               >
                 <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-4`}>
                   <Icon className={`w-5 h-5 ${iconColor}`} />
@@ -227,7 +227,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-8">
               <Link href="/auth/signup"
-                className="group w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 font-semibold text-base transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20">
+                className="group w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 font-semibold text-base transition-colors flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20">
                 Start Free — No Credit Card
                 <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-0.5 transition-transform" />
               </Link>

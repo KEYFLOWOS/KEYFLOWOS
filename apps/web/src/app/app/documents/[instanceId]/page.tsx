@@ -911,7 +911,7 @@ export default function DocumentDetailPage() {
             <option value="APPROVED">Approved</option>
             <option value="ARCHIVED">Archived</option>
           </select>
-          <button
+          <button aria-label="Delete document"
             type="button"
             onClick={handleDelete}
             className="p-2 rounded-lg hover:bg-[hsl(var(--kf-error))]/10 text-[hsl(var(--kf-error))] min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors"

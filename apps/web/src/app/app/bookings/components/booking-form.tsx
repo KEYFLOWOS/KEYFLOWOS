@@ -317,7 +317,7 @@ export default function BookingForm({
                     aria-label={day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
                     onClick={() => !isPast && handleDateSelect(day)}
                     disabled={isPast}
-                    className={`flex flex-col items-center py-2 px-1 rounded-lg transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--kf-accent1)/0.6)] ${
+                    className={`flex flex-col items-center py-2 px-1 rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--kf-accent1)/0.6)] ${
                       isSelected
                         ? "ring-1 ring-[hsl(var(--kf-accent1)/0.5)] text-foreground"
                         : isToday
@@ -361,7 +361,7 @@ export default function BookingForm({
                     aria-label={`${slot.label} ${slot.period}`}
                     data-time={slot.value}
                     onClick={() => handleTimeSelect(slot.value)}
-                    className={`flex-shrink-0 px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all whitespace-nowrap border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--kf-accent1)/0.6)] ${
+                    className={`flex-shrink-0 px-2 py-1.5 rounded-lg text-[11px] font-medium transition-colors whitespace-nowrap border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--kf-accent1)/0.6)] ${
                       isSelected
                         ? "text-foreground border-[hsl(var(--kf-accent1)/0.5)] ring-1 ring-[hsl(var(--kf-accent1)/0.3)]"
                         : "text-muted-foreground border-border/40 hover:border-border/70 hover:text-foreground hover:bg-muted/30"
@@ -391,7 +391,7 @@ export default function BookingForm({
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => setBookingServiceId(s.id)}
-                        className={`w-full text-left flex items-center justify-between px-3 py-2 rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--kf-accent1)/0.6)] ${
+                        className={`w-full text-left flex items-center justify-between px-3 py-2 rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--kf-accent1)/0.6)] ${
                           isSelected
                             ? "border-[hsl(var(--kf-accent1)/0.5)] ring-1 ring-[hsl(var(--kf-accent1)/0.3)]"
                             : "border-border/40 hover:border-border/70 hover:bg-muted/30"
@@ -440,7 +440,7 @@ export default function BookingForm({
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => setBookingStaffId(s.id)}
-                        className={`w-full text-left flex items-center gap-2 px-3 py-2 rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--kf-accent1)/0.6)] ${
+                        className={`w-full text-left flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--kf-accent1)/0.6)] ${
                           isSelected
                             ? "border-[hsl(var(--kf-accent1)/0.5)] ring-1 ring-[hsl(var(--kf-accent1)/0.3)]"
                             : "border-border/40 hover:border-border/70 hover:bg-muted/30"

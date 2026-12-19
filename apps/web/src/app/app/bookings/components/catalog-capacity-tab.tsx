@@ -1037,7 +1037,7 @@ export default function CatalogCapacityTab({
               key={t.key}
               onClick={() => setSetupTab(t.key)}
               aria-label={t.count !== undefined ? `${t.label} (${t.count})` : t.label}
-              className="flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all min-h-[36px]"
+              className="flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors min-h-[36px]"
               style={{
                 background: setupTab === t.key ? "hsl(var(--kf-accent1) / 0.1)" : "transparent",
                 color: setupTab === t.key ? "hsl(var(--kf-accent1))" : "hsl(var(--muted-foreground))",
@@ -1124,7 +1124,7 @@ export default function CatalogCapacityTab({
                   <article
                     key={service.id}
                     aria-labelledby={`service-card-${service.id}`}
-                    className="kf-card p-3 space-y-2 hover:ring-1 hover:ring-[hsl(var(--kf-accent1)/0.2)] transition-all"
+                    className="kf-card p-3 space-y-2 hover:ring-1 hover:ring-[hsl(var(--kf-accent1)/0.2)] transition-colors"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
@@ -1296,7 +1296,7 @@ export default function CatalogCapacityTab({
                 return (
                   <div
                     key={s.id}
-                    className="kf-card p-3 group hover:ring-1 hover:ring-[hsl(var(--kf-accent2)/0.2)] transition-all"
+                    className="kf-card p-3 group hover:ring-1 hover:ring-[hsl(var(--kf-accent2)/0.2)] transition-colors"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -1333,7 +1333,7 @@ export default function CatalogCapacityTab({
                       </div>
                       <button
                         onClick={() => onDeleteStaff(s.id)}
-                        className="p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-all shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center"
+                        className="p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-colors shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center"
                         style={{ color: "hsl(var(--kf-error) / 0.7)" }}
                         title={`Remove ${s.name}`}
                       >

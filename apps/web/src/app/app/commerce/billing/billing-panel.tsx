@@ -108,7 +108,7 @@ function SavedViewsRail({
             <button
               key={view.key}
               onClick={() => onViewChange(view.key)}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 text-[12px] font-medium rounded-lg transition-all ${
+              className={`w-full flex items-center gap-2.5 px-3 py-2 text-[12px] font-medium rounded-lg transition-colors ${
                 isActive
                   ? "bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] border border-[hsl(var(--kf-accent1))]/20"
                   : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground border border-transparent"
@@ -297,7 +297,7 @@ export function BillingPanel({
         {onAiForecast && (
           <button
             onClick={onAiForecast}
-            className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-purple-500/30 bg-purple-500/[0.06] hover:bg-purple-500/10 text-sm transition-all duration-200 shrink-0"
+            className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-purple-500/30 bg-purple-500/[0.06] hover:bg-purple-500/10 text-sm transition-colors duration-200 shrink-0"
             title="AI Cash Flow Forecast"
           >
             <Sparkles className="w-3 h-3 text-purple-400 shrink-0" />
@@ -312,7 +312,7 @@ export function BillingPanel({
             pushContext({ taskIntent: "connect-email", workspace: "Revenue" });
             router.push("/app/key-connect");
           }}
-          className={`ml-auto inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-sm transition-all duration-200 shrink-0 ${
+          className={`ml-auto inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-sm transition-colors duration-200 shrink-0 ${
             gmailStatus?.connected
               ? "border-green-500/30 bg-green-500/[0.06]"
               : "border-amber-500/30 bg-amber-500/[0.06] hover:bg-amber-500/10 cursor-pointer"
@@ -352,7 +352,7 @@ export function BillingPanel({
                 <button
                   key={seg.key}
                   onClick={() => handleSegmentChange(seg.key)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                     segment === seg.key
                       ? "bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] border border-[hsl(var(--kf-accent1))]/20"
                       : "text-muted-foreground hover:bg-white/[0.04] border border-transparent"

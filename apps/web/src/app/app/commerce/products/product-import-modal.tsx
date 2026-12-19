@@ -384,7 +384,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
                       <div key={i} className="flex items-center gap-3 p-2.5">
                         <button
                           onClick={() => toggleItem(i)}
-                          className={`w-5 h-5 rounded-md border flex items-center justify-center flex-shrink-0 transition-all ${
+                          className={`w-5 h-5 rounded-md border flex items-center justify-center flex-shrink-0 transition-colors ${
                             selected.has(i)
                               ? "bg-[hsl(var(--kf-accent1))] border-[hsl(var(--kf-accent1))]"
                               : "border-border hover:border-[hsl(var(--kf-accent1))]/50"
@@ -398,7 +398,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
                             <input
                               value={item.name || ""}
                               onChange={e => updateExtractedItem(i, { name: e.target.value })}
-                              className="w-full px-2 py-1.5 rounded-lg bg-white/5 border border-border text-sm focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50"
+                              className="w-full px-2 py-1.5 rounded-lg bg-muted/40 border border-border text-sm focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50"
                               placeholder="Product name"
                               autoFocus
                             />
@@ -407,13 +407,13 @@ export const ProductImportModal = React.memo(function ProductImportModal({
                                 type="number"
                                 value={item.price ?? ""}
                                 onChange={e => updateExtractedItem(i, { price: parseFloat(e.target.value) || 0 })}
-                                className="w-24 px-2 py-1.5 rounded-lg bg-white/5 border border-border text-sm focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50"
+                                className="w-24 px-2 py-1.5 rounded-lg bg-muted/40 border border-border text-sm focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50"
                                 placeholder="Price"
                               />
                               <select
                                 value={item.category || "PRODUCT"}
                                 onChange={e => updateExtractedItem(i, { category: e.target.value as "SERVICE" | "PACKAGE" | "PRODUCT" })}
-                                className="flex-1 px-2 py-1.5 rounded-lg bg-white/5 border border-border text-sm focus:outline-none"
+                                className="flex-1 px-2 py-1.5 rounded-lg bg-muted/40 border border-border text-sm focus:outline-none"
                               >
                                 <option value="SERVICE">Service</option>
                                 <option value="PRODUCT">Product</option>
@@ -423,7 +423,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
                             <input
                               value={item.description || ""}
                               onChange={e => updateExtractedItem(i, { description: e.target.value })}
-                              className="w-full px-2 py-1.5 rounded-lg bg-white/5 border border-border text-sm focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50"
+                              className="w-full px-2 py-1.5 rounded-lg bg-muted/40 border border-border text-sm focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50"
                               placeholder="Description (optional)"
                             />
                             <button
@@ -508,7 +508,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
                     <button
                       key={key}
                       onClick={() => handleModeSelect(key)}
-                      className="flex items-center gap-3 p-3 rounded-xl border border-border hover:border-[hsl(var(--kf-accent1))]/30 hover:bg-muted/30 transition-all text-left group"
+                      className="flex items-center gap-3 p-3 rounded-xl border border-border hover:border-[hsl(var(--kf-accent1))]/30 hover:bg-muted/30 transition-colors text-left group"
                     >
                       <div
                         className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105"
@@ -560,14 +560,14 @@ export const ProductImportModal = React.memo(function ProductImportModal({
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={() => cameraInputRef.current?.click()}
-                        className="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-dashed border-purple-500/30 hover:border-purple-500/60 hover:bg-purple-500/5 transition-all"
+                        className="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-dashed border-purple-500/30 hover:border-purple-500/60 hover:bg-purple-500/5 transition-colors"
                       >
                         <Camera className="w-6 h-6 text-purple-500" />
                         <span className="text-xs font-medium">Take Photo</span>
                       </button>
                       <button
                         onClick={() => galleryInputRef.current?.click()}
-                        className="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-dashed border-purple-500/30 hover:border-purple-500/60 hover:bg-purple-500/5 transition-all"
+                        className="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-dashed border-purple-500/30 hover:border-purple-500/60 hover:bg-purple-500/5 transition-colors"
                       >
                         <ImageIcon className="w-6 h-6 text-purple-500" />
                         <span className="text-xs font-medium">From Gallery</span>
@@ -613,7 +613,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
                         alt="Scan preview"
                         className="w-full max-h-48 object-contain bg-black/20"
                       />
-                      <button
+                      <button aria-label="Close"
                         onClick={clearScan}
                         className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 text-white hover:bg-black/80"
                       >
@@ -691,7 +691,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
-                    className={`relative flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed cursor-pointer transition-all ${
+                    className={`relative flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed cursor-pointer transition-colors ${
                       isDragging
                         ? "border-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/10"
                         : file

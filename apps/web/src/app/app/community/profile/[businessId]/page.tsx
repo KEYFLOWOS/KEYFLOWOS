@@ -128,7 +128,7 @@ function ReputationMeter({ score }: { score: number }) {
       </div>
       <div className="h-2 bg-muted/30 rounded-full overflow-hidden">
         <div
-          className={`h-full rounded-full bg-gradient-to-r ${color} transition-all duration-700`}
+          className={`h-full rounded-full bg-gradient-to-r ${color} transition-colors duration-700`}
           style={{ width: `${score}%` }}
         />
       </div>
@@ -475,13 +475,13 @@ export default function PublicProfilePage() {
                   {connectionStatus.following ? <UserCheck className="w-3.5 h-3.5" /> : <UserPlus className="w-3.5 h-3.5" />}
                   {connectionStatus.following ? "Following" : "Follow"}
                 </button>
-                <button
+                <button aria-label={saved ? "Remove from shortlist" : "Save to shortlist"}
                   onClick={toggleSave}
                   disabled={savingBookmark}
                   className={`p-2 rounded-xl transition-colors ${
                     saved
                       ? "bg-amber-500/20 text-amber-400"
-                      : "bg-white/5 text-muted-foreground hover:bg-white/10"
+                      : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
                   }`}
                   title={saved ? "Remove from shortlist" : "Save to shortlist"}
                 >
@@ -494,12 +494,12 @@ export default function PublicProfilePage() {
           <div className="flex items-center gap-2 flex-wrap">
             <CapacityBadge capacity={profile.currentCapacity} accepting={profile.acceptingWork} />
             {profile.leadTime && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-muted-foreground text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted/60 text-muted-foreground text-xs">
                 <Clock className="w-3.5 h-3.5" /> {profile.leadTime}
               </span>
             )}
             {profile.budgetFit && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-muted-foreground text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted/60 text-muted-foreground text-xs">
                 <DollarSign className="w-3.5 h-3.5" /> {profile.budgetFit}
               </span>
             )}
@@ -572,14 +572,14 @@ export default function PublicProfilePage() {
               </button>
               <button
                 onClick={() => router.push(`/book/${profile.slug}?action=quote`)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-muted-foreground text-sm font-medium transition-colors border border-white/10"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-muted/40 hover:bg-muted/60 text-muted-foreground text-sm font-medium transition-colors border border-border"
               >
                 <Send className="w-4 h-4" />
                 Request Quote
               </button>
               <button
                 onClick={() => router.push(`/app/community?message=${profile.id}`)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-muted-foreground text-sm font-medium transition-colors border border-white/10"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-muted/40 hover:bg-muted/60 text-muted-foreground text-sm font-medium transition-colors border border-border"
               >
                 <MessageSquare className="w-4 h-4" />
                 Send Message
@@ -648,19 +648,19 @@ export default function PublicProfilePage() {
             (trustSignals.responseTimeHours ?? 0) > 0 ||
             (trustSignals.referralsConverted ?? 0) > 0) && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-border/20">
-              <div className="text-center p-2 rounded-lg bg-white/5">
+              <div className="text-center p-2 rounded-lg bg-muted/40">
                 <div className="text-base font-bold">{trustSignals.totalCompleted ?? 0}</div>
                 <div className="text-[10px] text-muted-foreground">Projects done</div>
               </div>
-              <div className="text-center p-2 rounded-lg bg-white/5">
+              <div className="text-center p-2 rounded-lg bg-muted/40">
                 <div className="text-base font-bold">{Math.round((trustSignals.onTimeRate ?? 0) * 100)}%</div>
                 <div className="text-[10px] text-muted-foreground">On-time</div>
               </div>
-              <div className="text-center p-2 rounded-lg bg-white/5">
+              <div className="text-center p-2 rounded-lg bg-muted/40">
                 <div className="text-base font-bold">{Math.round((trustSignals.repeatClientRate ?? 0) * 100)}%</div>
                 <div className="text-[10px] text-muted-foreground">Repeat clients</div>
               </div>
-              <div className="text-center p-2 rounded-lg bg-white/5">
+              <div className="text-center p-2 rounded-lg bg-muted/40">
                 <div className="text-base font-bold">{trustSignals.referralsConverted ?? 0}</div>
                 <div className="text-[10px] text-muted-foreground">Referrals won</div>
               </div>
@@ -702,7 +702,7 @@ export default function PublicProfilePage() {
           <div className="text-xs text-muted-foreground mt-1">Profile Complete</div>
           <div className="h-1.5 bg-muted/30 rounded-full mt-2 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[hsl(var(--kf-accent1))] to-[hsl(var(--kf-accent2))] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[hsl(var(--kf-accent1))] to-[hsl(var(--kf-accent2))] transition-colors duration-500"
               style={{ width: `${profile.profileCompleteness}%` }}
             />
           </div>
@@ -717,7 +717,7 @@ export default function PublicProfilePage() {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {profile.services?.map((service) => (
-              <div key={service.id} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+              <div key={service.id} className="flex items-center gap-3 p-3 rounded-xl bg-muted/40 border border-border">
                 <div className="w-10 h-10 rounded-lg bg-[hsl(var(--kf-accent1))]/10 flex items-center justify-center flex-shrink-0">
                   <Briefcase className="w-5 h-5 text-[hsl(var(--kf-accent1))]" />
                 </div>
@@ -731,7 +731,7 @@ export default function PublicProfilePage() {
               </div>
             ))}
             {profile.products?.map((product) => (
-              <div key={product.id} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+              <div key={product.id} className="flex items-center gap-3 p-3 rounded-xl bg-muted/40 border border-border">
                 <div className="w-10 h-10 rounded-lg bg-[hsl(var(--kf-accent2))]/10 flex items-center justify-center flex-shrink-0 overflow-hidden">
                   {product.imageUrl ? (
                     <Image src={product.imageUrl.startsWith("http") ? product.imageUrl : `${API_BASE}${product.imageUrl}`} alt={product.name} className="w-full h-full object-cover"  fill sizes="(max-width: 768px) 100vw, 50vw" unoptimized />
@@ -785,7 +785,7 @@ export default function PublicProfilePage() {
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border transition-colors ${
                     endorseCount > 0
                       ? "bg-amber-500/10 text-amber-300 border-amber-500/20"
-                      : "bg-white/10 text-muted-foreground border-white/5"
+                      : "bg-muted/60 text-muted-foreground border-border"
                   }`}>
                     {skill}
                     {endorseCount > 0 && (
@@ -798,10 +798,10 @@ export default function PublicProfilePage() {
                     <button
                       onClick={() => handleEndorse(skill)}
                       disabled={endorsingSkill === skill}
-                      className={`absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] transition-all opacity-0 group-hover:opacity-100 ${
+                      className={`absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] transition-colors opacity-0 group-hover:opacity-100 ${
                         isEndorsed
                           ? "bg-amber-500 text-white"
-                          : "bg-white/20 text-muted-foreground hover:bg-white/30"
+                          : "bg-muted/60 text-muted-foreground hover:bg-white/30"
                       }`}
                       title={isEndorsed ? "Remove endorsement" : "Endorse this skill"}
                     >
@@ -832,7 +832,7 @@ export default function PublicProfilePage() {
                   : `${API_BASE}${endorsement.fromBusiness.logoUrl}`
                 : null;
               return (
-                <div key={endorsement.id} className="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                <div key={endorsement.id} className="flex items-start gap-3 p-3 rounded-xl bg-muted/40 border border-border">
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[hsl(var(--kf-accent1))] to-[hsl(var(--kf-accent2))] flex items-center justify-center text-white text-xs font-bold overflow-hidden flex-shrink-0">
                     {eLogo ? (
                       <Image src={eLogo} alt={endorsement.fromBusiness.name} className="w-full h-full object-cover"  fill sizes="(max-width: 768px) 100vw, 50vw" unoptimized />
@@ -863,7 +863,7 @@ export default function PublicProfilePage() {
                         setEditingEndorsement({ skill: endorsement.skill, toBusinessId: businessId });
                         setEditMessage(endorsement.message || myEndorsementMessages[endorsement.skill] || "");
                       }}
-                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+                      className="p-1.5 rounded-lg bg-muted/40 hover:bg-muted/60 text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
                       title="Edit testimonial"
                     >
                       <Pencil className="w-3.5 h-3.5" />
@@ -903,7 +903,7 @@ export default function PublicProfilePage() {
                 <Pencil className="w-4 h-4" style={{ color: "hsl(var(--kf-accent1))" }} />
                 Edit Testimonial
               </h3>
-              <button onClick={() => setEditingEndorsement(null)} className="p-1 rounded-lg hover:bg-white/10 transition-colors">
+              <button onClick={() => setEditingEndorsement(null)} className="p-1 rounded-lg hover:bg-muted/60 transition-colors">
                 <X className="w-4 h-4 text-muted-foreground" />
               </button>
             </div>
@@ -915,12 +915,12 @@ export default function PublicProfilePage() {
               onChange={e => setEditMessage(e.target.value)}
               placeholder="Write your testimonial..."
               rows={4}
-              className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50 resize-none"
+              className="w-full px-3 py-2 rounded-xl bg-muted/40 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50 resize-none"
             />
             <div className="flex items-center justify-end gap-2">
               <button
                 onClick={() => setEditingEndorsement(null)}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:bg-white/5 transition-colors"
+                className="px-4 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:bg-muted/60 transition-colors"
               >
                 Cancel
               </button>
@@ -965,9 +965,9 @@ export default function PublicProfilePage() {
                 <ThumbsUp className="w-4 h-4" style={{ color: "hsl(var(--kf-accent1))" }} />
                 Endorse Skill
               </h3>
-              <button
+              <button aria-label="Close"
                 onClick={closeEndorseModal}
-                className="p-1 rounded-lg hover:bg-white/10 transition-colors"
+                className="p-1 rounded-lg hover:bg-muted/60 transition-colors"
               >
                 <X className="w-4 h-4 text-muted-foreground" />
               </button>
@@ -992,7 +992,7 @@ export default function PublicProfilePage() {
                 placeholder="Share your experience working with them on this skill..."
                 maxLength={500}
                 rows={3}
-                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/50 resize-none"
+                className="w-full px-3 py-2 rounded-xl bg-muted/40 border border-border text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/50 resize-none"
               />
               <p className="text-[10px] text-muted-foreground text-right">{endorseMessage.length}/500</p>
             </div>
@@ -1004,7 +1004,7 @@ export default function PublicProfilePage() {
             <div className="flex items-center gap-2 pt-1">
               <button
                 onClick={closeEndorseModal}
-                className="flex-1 px-4 py-2.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-muted-foreground transition-colors border border-white/10"
+                className="flex-1 px-4 py-2.5 rounded-xl text-xs font-medium bg-muted/40 hover:bg-muted/60 text-muted-foreground transition-colors border border-border"
               >
                 Cancel
               </button>
@@ -1045,7 +1045,7 @@ export default function PublicProfilePage() {
               {post.tags?.length > 0 && (
                 <div className="flex gap-1">
                   {post.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="px-1.5 py-0.5 rounded text-[9px] bg-white/10 text-muted-foreground flex items-center gap-0.5">
+                    <span key={tag} className="px-1.5 py-0.5 rounded text-[9px] bg-muted/60 text-muted-foreground flex items-center gap-0.5">
                       <Tag className="w-2 h-2" />{tag}
                     </span>
                   ))}
@@ -1168,7 +1168,7 @@ function ProfileReviewsSection({ businessId }: { businessId: string }) {
             : null;
           const reviewerInitials = r.reviewerBusiness?.name?.[0]?.toUpperCase() ?? "?";
           return (
-            <div key={r.id} className="flex gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
+            <div key={r.id} className="flex gap-3 p-3 rounded-lg bg-muted/40 border border-border">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[hsl(var(--kf-accent1))] to-[hsl(var(--kf-accent2))] flex items-center justify-center text-white text-sm font-bold overflow-hidden flex-shrink-0">
                 {reviewerLogo ? (
                   <Image src={reviewerLogo} alt={r.reviewerBusiness?.name ?? "reviewer"} className="w-full h-full object-cover"  fill sizes="(max-width: 768px) 100vw, 50vw" unoptimized />

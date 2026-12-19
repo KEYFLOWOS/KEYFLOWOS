@@ -165,7 +165,7 @@ export function PlaybookEditor({ open, onClose, onSaved, template, editingPlaybo
                 <Workflow className="w-4 h-4" style={{ color: "hsl(var(--kf-accent1))" }} />
                 {isEditing ? `Edit: ${editingPlaybook!.name}` : template ? `Create from: ${template.name}` : "New Flow"}
               </h3>
-              <button
+              <button aria-label="Close"
                 onClick={onClose}
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
               >

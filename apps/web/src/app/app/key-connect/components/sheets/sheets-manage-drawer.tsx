@@ -339,7 +339,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
+      <div className="bg-muted/40 border border-border rounded-2xl p-5">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
             <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
@@ -372,7 +372,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
 
             {sheetStatus?.linkedSheetId ? (
               <div className="space-y-3">
-                <div className="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/10">
+                <div className="flex items-center gap-3 p-3 bg-muted/40 rounded-xl border border-border">
                   <FileSpreadsheet className="w-4 h-4 text-emerald-400 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium">{sheetStatus.linkedSheetName || "Linked Sheet"}</p>
@@ -382,7 +382,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                     href={`https://docs.google.com/spreadsheets/d/${sheetStatus.linkedSheetId}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg hover:bg-muted/60 text-muted-foreground hover:text-white transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -406,7 +406,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                   <button
                     onClick={handlePullFromSheet}
                     disabled={sheetLoading}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-muted-foreground hover:text-white transition-colors disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-muted/40 border border-border text-muted-foreground hover:text-white transition-colors disabled:opacity-50"
                   >
                     {sheetLoading && sheetAction === "pull" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                     Pull from Sheet
@@ -434,7 +434,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                   </button>
                   <button
                     onClick={() => setShowLinkInput(!showLinkInput)}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-muted-foreground hover:text-white transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-muted/40 border border-border text-muted-foreground hover:text-white transition-colors"
                   >
                     <Link className="w-3.5 h-3.5" />
                     Link Existing Sheet
@@ -443,7 +443,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                 {showLinkInput && (
                   <div className="flex gap-2">
                     <input
-                      className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder:text-muted-foreground focus:outline-none focus:border-orange-500/40"
+                      className="flex-1 bg-muted/40 border border-border rounded-xl px-3 py-2 text-xs text-white placeholder:text-muted-foreground focus:outline-none focus:border-orange-500/40"
                       placeholder="Paste Google Sheets URL..."
                       value={linkUrl}
                       onChange={(e) => setLinkUrl(e.target.value)}
@@ -463,8 +463,8 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
       </div>
 
       {sheetDiff && (
-        <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between flex-wrap gap-2">
+        <div className="bg-muted/40 border border-border rounded-2xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-border flex items-center justify-between flex-wrap gap-2">
             <div>
               <h3 className="text-sm font-semibold flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-blue-400" />
@@ -481,7 +481,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                   (sheetDiff.conflicts || []).forEach((_, i) => { all[i] = "system"; });
                   setConflictResolutions(all);
                 }}
-                className="text-[10px] px-2 py-1 rounded-lg bg-white/5 text-muted-foreground hover:text-white transition-colors"
+                className="text-[10px] px-2 py-1 rounded-lg bg-muted/40 text-muted-foreground hover:text-white transition-colors"
               >
                 Keep All System
               </button>
@@ -491,7 +491,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                   (sheetDiff.conflicts || []).forEach((_, i) => { all[i] = "sheet"; });
                   setConflictResolutions(all);
                 }}
-                className="text-[10px] px-2 py-1 rounded-lg bg-white/5 text-muted-foreground hover:text-white transition-colors"
+                className="text-[10px] px-2 py-1 rounded-lg bg-muted/40 text-muted-foreground hover:text-white transition-colors"
               >
                 Accept All Sheet
               </button>
@@ -512,7 +512,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
               Sheet and system are in sync — no differences found
             </div>
           ) : (
-            <div className="divide-y divide-white/5 max-h-80 overflow-y-auto">
+            <div className="divide-y divide-border max-h-80 overflow-y-auto">
               {(sheetDiff.conflicts || []).map((conflict: InventorySheetDiffConflict, i: number) => {
                 const resolution = conflictResolutions[i] ?? "sheet";
                 return (
@@ -538,13 +538,13 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                       <div className="flex gap-1.5">
                         <button
                           onClick={() => setConflictResolutions((r) => ({ ...r, [i]: "system" }))}
-                          className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-colors ${resolution === "system" ? "bg-blue-500/30 text-blue-400 border border-blue-500/40" : "bg-white/5 text-muted-foreground hover:bg-white/10"}`}
+                          className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-colors ${resolution === "system" ? "bg-blue-500/30 text-blue-400 border border-blue-500/40" : "bg-muted/40 text-muted-foreground hover:bg-muted/60"}`}
                         >
                           Keep System
                         </button>
                         <button
                           onClick={() => setConflictResolutions((r) => ({ ...r, [i]: "sheet" }))}
-                          className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-colors ${resolution === "sheet" ? "bg-emerald-500/30 text-emerald-400 border border-emerald-500/40" : "bg-white/5 text-muted-foreground hover:bg-white/10"}`}
+                          className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-colors ${resolution === "sheet" ? "bg-emerald-500/30 text-emerald-400 border border-emerald-500/40" : "bg-muted/40 text-muted-foreground hover:bg-muted/60"}`}
                         >
                           Accept Sheet
                         </button>
@@ -559,8 +559,8 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
       )}
 
       {pullPreview && !sheetDiff && (
-        <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
+        <div className="bg-muted/40 border border-border rounded-2xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-border flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold">Sheet Data Preview</h3>
               <p className="text-[10px] text-muted-foreground mt-0.5">{pullPreview.rows?.length ?? 0} rows from Google Sheet — review before applying</p>
@@ -580,15 +580,15 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
           <div className="overflow-x-auto max-h-60">
             <table className="w-full text-[10px]">
               <thead>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-border">
                   {(pullPreview.headers || []).map((h: string, i: number) => (
                     <th key={i} className="px-3 py-2 text-left text-muted-foreground font-medium whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-border">
                 {(pullPreview.rows || []).slice(0, 15).map((row, i) => (
-                  <tr key={i} className="hover:bg-white/3">
+                  <tr key={i} className="hover:bg-muted/40">
                     {(pullPreview.headers || []).map((h: string, j: number) => (
                       <td key={j} className="px-3 py-2 text-muted-foreground whitespace-nowrap">{row[h] || "—"}</td>
                     ))}
@@ -598,14 +598,14 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
             </table>
           </div>
           {(pullPreview.rows?.length ?? 0) > 15 && (
-            <div className="px-4 py-2 border-t border-white/5 text-[10px] text-muted-foreground">
+            <div className="px-4 py-2 border-t border-border text-[10px] text-muted-foreground">
               Showing 15 of {pullPreview.rows?.length ?? 0} rows — all rows will be applied
             </div>
           )}
         </div>
       )}
 
-      <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
+      <div className="bg-muted/40 border border-border rounded-2xl p-5">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
             <Download className="w-5 h-5 text-blue-400" />
@@ -626,12 +626,12 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
           </button>
           <button
             onClick={handleDownloadTemplate}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-muted-foreground hover:text-white transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-muted/40 border border-border text-muted-foreground hover:text-white transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             Download Template
           </button>
-          <label className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-muted-foreground hover:text-white transition-colors cursor-pointer">
+          <label className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-muted/40 border border-border text-muted-foreground hover:text-white transition-colors cursor-pointer">
             {xlsxImporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileUp className="w-3.5 h-3.5" />}
             Import Excel
             <input type="file" accept=".xlsx,.xls" className="hidden" ref={fileInputRef} onChange={handleXlsxImport} />
@@ -639,13 +639,13 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
         </div>
 
         {xlsxWizard && (
-          <div className="mt-4 border border-white/10 rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
+          <div className="mt-4 border border-border rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold">Column Mapping</p>
                 <p className="text-[10px] text-muted-foreground mt-0.5">Map your spreadsheet columns to the expected fields</p>
               </div>
-              <button onClick={() => setXlsxWizard(null)} className="p-1 rounded hover:bg-white/10 text-muted-foreground"><X className="w-3.5 h-3.5" /></button>
+              <button onClick={() => setXlsxWizard(null)} className="p-1 rounded hover:bg-muted/60 text-muted-foreground"><X className="w-3.5 h-3.5" /></button>
             </div>
             <div className="p-4 space-y-2">
               {EXPECTED_COLUMNS.map((col: string) => (
@@ -655,7 +655,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                   <select
                     value={xlsxWizard.columnMap[col] || ""}
                     onChange={(e) => setXlsxWizard((w) => (w ? ({ ...w, columnMap: { ...w.columnMap, [col]: e.target.value } }) : w))}
-                    className="flex-1 text-[11px] bg-white/5 border border-white/10 rounded-lg px-2 py-1.5 text-white focus:outline-none focus:border-orange-500/50"
+                    className="flex-1 text-[11px] bg-muted/40 border border-border rounded-lg px-2 py-1.5 text-white focus:outline-none focus:border-orange-500/50"
                   >
                     <option value="">— not mapped —</option>
                     {xlsxWizard.headers.map((h: string) => (
@@ -667,16 +667,16 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
               ))}
             </div>
             {xlsxWizard.previewRows.length > 0 && (
-              <div className="border-t border-white/5 overflow-x-auto max-h-32">
+              <div className="border-t border-border overflow-x-auto max-h-32">
                 <table className="w-full text-[10px]">
                   <thead>
-                    <tr className="border-b border-white/5">
+                    <tr className="border-b border-border">
                       {xlsxWizard.headers.map((h: string, i: number) => (
                         <th key={i} className="px-2 py-1.5 text-left text-muted-foreground whitespace-nowrap">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-border">
                     {xlsxWizard.previewRows.map((row: string[], i: number) => (
                       <tr key={i}>
                         {xlsxWizard.headers.map((_: string, j: number) => (
@@ -688,7 +688,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
                 </table>
               </div>
             )}
-            <div className="px-4 py-3 border-t border-white/5 flex items-center justify-between gap-3">
+            <div className="px-4 py-3 border-t border-border flex items-center justify-between gap-3">
               <p className="text-[10px] text-muted-foreground">File: <strong>{xlsxWizard.file.name}</strong></p>
               <button
                 onClick={handleApplyXlsxMapping}
@@ -713,7 +713,7 @@ export function SheetsManageDrawer({ businessId }: { businessId: string }) {
           </div>
         )}
 
-        <div className="mt-3 p-3 rounded-xl bg-white/3 border border-white/5">
+        <div className="mt-3 p-3 rounded-xl bg-muted/40 border border-border">
           <p className="text-[10px] text-muted-foreground font-medium mb-1">Expected Columns</p>
           <p className="text-[10px] text-muted-foreground">SKU, Product Name, Warehouse, Quantity On Hand, Reserved, Reorder Level, Cost Per Unit, Currency</p>
         </div>

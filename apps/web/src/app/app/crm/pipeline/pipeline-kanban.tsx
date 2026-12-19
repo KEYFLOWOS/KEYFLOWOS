@@ -450,7 +450,7 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
             >
               <div className="flex items-center justify-between px-4 py-3 border-b border-border/30">
                 <h3 className="text-sm font-semibold">Contact Details</h3>
-                <button
+                <button aria-label="Close"
                   onClick={handleCloseModal}
                   className="p-1.5 rounded-lg hover:bg-white/[0.06] text-muted-foreground/60 hover:text-muted-foreground transition-colors"
                 >
