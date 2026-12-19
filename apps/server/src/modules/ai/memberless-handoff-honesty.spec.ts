@@ -399,3 +399,56 @@ describe('KTDH-HANDOFF review S-1, S-2, S-3: the promise detector and the edit s
     expect(promisesHumanFollowUp('The system admin will call you.')).toBe(true);
   });
 });
+
+describe('FU-KTDH-DETECTOR-RESIDUALS: English phrasings, Spanish/French promises, S-4 bound, and non-string reply guard', () => {
+  it.each([
+    "We'll give you a call.",
+    "We'll give you a ring shortly.",
+    "We'll drop you a line.",
+    'We will be in contact soon.',
+    'Someone will be with you shortly.',
+    'A human will take over.',
+    'Expect to hear from us soon.',
+    "We'll call.",
+  ])('detects residual English promise: %s', (sentence) => {
+    expect(promisesHumanFollowUp(sentence)).toBe(true);
+  });
+
+  it.each([
+    'Te contactaremos pronto.',
+    'Nos pondremos en contacto contigo mañana.',
+    'Te llamaremos en breve.',
+    'Alguien de nuestro equipo te llamará pronto.',
+    'Nous vous rappellerons bientôt.',
+    'Nous vous contacterons sous peu.',
+    "Quelqu'un de notre équipe vous contactera.",
+  ])('detects non-English (Spanish/French) follow-up promise: %s', (sentence) => {
+    expect(promisesHumanFollowUp(sentence)).toBe(true);
+  });
+
+  it('control: honest Spanish and French confirmations without a human follow-up promise stay untouched', () => {
+    expect(promisesHumanFollowUp('Su cita está confirmada para el martes a las 3pm.')).toBe(false);
+    expect(promisesHumanFollowUp('Votre rendez-vous est confirmé pour mardi à 15h.')).toBe(false);
+  });
+
+  it('S-4: bounded automated-sender lookahead stays linear on a 50k-character tail after Expect a reply', () => {
+    const tail = 'a'.repeat(50_000);
+    const started = performance.now();
+    expect(promisesHumanFollowUp(`Expect a reply ${tail}`)).toBe(true);
+    const elapsed = performance.now() - started;
+    expect(elapsed, `S-4 detector took ${elapsed.toFixed(0)} ms`).toBeLessThan(1000);
+    expect(promisesHumanFollowUp('Expect a reply from our automated system within a minute.')).toBe(false);
+  });
+
+  it('guards withoutFollowUpPromises and honestReply against non-string model output (fails safe)', async () => {
+    const fallback = `Thank you for your message. ${inboundNoHandoffNextStep(ROUTE)}`;
+    expect(withoutFollowUpPromises(null as unknown as string, ROUTE)).toBe(fallback);
+    expect(withoutFollowUpPromises(undefined as unknown as string, ROUTE)).toBe(fallback);
+    expect(withoutFollowUpPromises({ bad: true } as unknown as string, ROUTE)).toBe(fallback);
+
+    const { svc } = inboundService(V1_SIGHT, ROUTE);
+    withModelAnswer(svc, null as unknown as string);
+    const res = await svc.handleInboundMessage(inbound);
+    expect(res.reply).toBe(fallback);
+  });
+});
