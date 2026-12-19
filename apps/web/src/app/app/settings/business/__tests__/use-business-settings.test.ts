@@ -1,5 +1,38 @@
 import { describe, expect, it } from "vitest";
-import { buildBusinessPatchPayload, businessToForm, type FormState } from "../use-business-settings";
+import { buildBusinessPatchPayload, businessToForm, type Business, type FormState } from "../use-business-settings";
+
+function makeBusiness(overrides: Partial<Business> = {}): Business {
+  return {
+    id: "biz_1",
+    name: "Acme Trading",
+    slug: "acme",
+    timezone: "America/Port_of_Spain",
+    currency: "TTD",
+    logoUrl: null,
+    address: null,
+    phone: null,
+    email: null,
+    website: null,
+    facebook: null,
+    instagram: null,
+    twitter: null,
+    linkedin: null,
+    tiktok: null,
+    youtube: null,
+    whatsapp: null,
+    primaryColor: null,
+    secondaryColor: null,
+    defaultTaxRate: null,
+    vatNumber: null,
+    invoiceTemplate: null,
+    quoteTemplate: null,
+    tagline: null,
+    description: null,
+    city: null,
+    country: null,
+    ...overrides,
+  };
+}
 
 function makeForm(overrides: Partial<FormState> = {}): FormState {
   return {
@@ -35,21 +68,14 @@ function makeForm(overrides: Partial<FormState> = {}): FormState {
 
 describe("businessToForm (TAX-DEFAULT-OFF-WEB)", () => {
   it("leaves defaultTaxRate blank when the business has defaultTaxRate null instead of defaulting to 12.5", () => {
-    const form = businessToForm({
-      id: "biz_1",
-      name: "Acme Trading",
-      slug: "acme",
-      timezone: "America/Port_of_Spain",
-      currency: "TTD",
-      defaultTaxRate: null,
-    });
+    const form = businessToForm(makeBusiness({ defaultTaxRate: null }));
     expect(form.defaultTaxRate).toBe("");
   });
 
   it("preserves explicit defaultTaxRate values including 0 and 15", () => {
-    expect(businessToForm({ id: "biz_1", name: "Zero Tax", defaultTaxRate: 0 }).defaultTaxRate).toBe("0");
-    expect(businessToForm({ id: "biz_1", name: "Custom Tax", defaultTaxRate: 15 }).defaultTaxRate).toBe("15");
-    expect(businessToForm({ id: "biz_1", name: "TT VAT", defaultTaxRate: 12.5 }).defaultTaxRate).toBe("12.5");
+    expect(businessToForm(makeBusiness({ name: "Zero Tax", defaultTaxRate: 0 })).defaultTaxRate).toBe("0");
+    expect(businessToForm(makeBusiness({ name: "Custom Tax", defaultTaxRate: 15 })).defaultTaxRate).toBe("15");
+    expect(businessToForm(makeBusiness({ name: "TT VAT", defaultTaxRate: 12.5 })).defaultTaxRate).toBe("12.5");
   });
 });
 
