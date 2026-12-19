@@ -988,6 +988,8 @@ ModuleScopeGuard at class level).
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
 | `AdminBusinessController.gdprDelete` | POST | `/api/admin/businesses/:businessId/gdpr-delete` | exempt-guard | guard:AdminGuard (platform admin, not a business member route) |
+| `AdminBusinessController.gdprDeleteConfirm` | POST | `/api/admin/businesses/:businessId/gdpr-delete/:requestId/confirm` | exempt-guard | guard:AdminGuard (platform admin, not a business member route; RR-ERASE-BUSINESS-TWO-STEP) |
+| `AdminBusinessController.gdprDeleteCancel` | POST | `/api/admin/businesses/:businessId/gdpr-delete/:requestId/cancel` | exempt-guard | guard:AdminGuard (platform admin, not a business member route; RR-ERASE-BUSINESS-TWO-STEP) |
 
 ### AgentController (`ai/agent.controller.ts`)
 

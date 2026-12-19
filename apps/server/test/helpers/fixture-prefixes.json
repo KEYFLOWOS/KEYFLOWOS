@@ -1357,6 +1357,11 @@
       "packet": "V1-72 (RR-RETENTION-EXPIRED-EXPORTS)"
     },
     {
+      "prefix": "v72y_",
+      "owner": "apps/server/test/gdpr-erasure-two-step.integration.test.ts",
+      "packet": "V1-72 (RR-ERASE-BUSINESS-TWO-STEP)"
+    },
+    {
       "prefix": "v71w_",
       "owner": "apps/server/test/temporal-flow-inbox-scope.integration.test.ts",
       "packet": "V1-71 (FU-TEMPORAL-FLOW-INBOX-SCOPE)"
