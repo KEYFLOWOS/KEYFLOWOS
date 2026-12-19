@@ -59,23 +59,18 @@ import {
   ConsciousProcessLog,
   EmotionalState,
   KeyEmotionalResponse,
-  ReasoningMode,
-  ReasoningChain,
   MultiModalReasoningResult,
   WeakSignal,
   ConfidenceReport,
   EthicalEvaluation,
   TemporalAnalysis,
-  ReflectionInsight,
-  SelfModel,
   CortexPersona,
   CortexMessage as ConsciousCortexMessage,
 } from './key-cortex-consciousness.types';
 
 // ── Cortex core types ─────────────────────────────────────────────────────────
-import { CortexSession, CortexMessage } from './key-cortex.types';
+import { CortexSession } from './key-cortex.types';
 
-import { BusinessEventType } from '@prisma/client';
 import {
   CANONICAL_MODULES,
   LEVEL_RANK,
@@ -91,9 +86,8 @@ import {
   KeyCortexEndocrineService,
   type EndocrineSignal,
 } from './key-cortex-endocrine.service';
-import { EVENT_MODULES } from './key-cortex-prompt-context.service';
-import { isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
-import { genomeRecommendationsForReader } from './genome-context-for-reader';
+import { ConsciousnessSynthesisDelegate } from './consciousness/consciousness-synthesis.delegate';
+import { ConsciousnessSnapshotDelegate } from './consciousness/consciousness-snapshot.delegate';
 
 /**
  * MEM-SALIENCE-SIGHT (acceptance review MINOR-1; D-234, fail closed): the modules a reader needs to be told a conscious-
@@ -101,7 +95,6 @@ import { genomeRecommendationsForReader } from './genome-context-for-reader';
  * included; the ethics flag and the calibration of an answer built from that context): every module, so only a reader
  * who sees every module is told it, as it was before. The body malaise (organ health) names none: it is business-wide.
  */
-const WHOLE_CONTEXT_MODULES = EVENT_MODULES;
 
 /**
  * One completed step of the consciousness pipeline, emitted as it finishes.
@@ -242,6 +235,8 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
 
   /** Consciousness process logs (ring buffer, last 100 per business) */
   private processLogBuffer = new Map<string, ConsciousProcessLog[]>();
+  private _synthesisDelegate?: ConsciousnessSynthesisDelegate;
+  private _snapshotDelegate?: ConsciousnessSnapshotDelegate;
 
   constructor(
     // ── LAYER 1: Emotional Intelligence ────────────────────────
@@ -272,7 +267,9 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
     // after the insertion point.
     @Inject(forwardRef(() => KeyCortexInteroceptionService)) private readonly interoception: KeyCortexInteroceptionService,
     private readonly endocrine: KeyCortexEndocrineService,
-  ) {}
+  ) {
+
+  }
 
   onModuleInit() {
     this.logger.log(
@@ -362,7 +359,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
           `[Consciousness] Pipeline WITHHELD for business=${session.businessId}: ` +
             'the person asking may not read the full KEY context (D-129, D-140)',
         );
-        return this.createWithheldResponse(query, session);
+        return this.synthesisDelegate.createWithheldResponse(query, session);
       }
 
       // ═══════════════════════════════════════════════════════════
@@ -523,7 +520,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
             session.businessId,
           ),
         () =>
-          this.uncalibratedConfidence(
+          this.synthesisDelegate.uncalibratedConfidence(
             reasoningResult.bestChain.conclusion,
             reasoningResult.bestChain.confidence,
           ),
@@ -706,7 +703,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
         cost: response.meta.cost,
         createdAt: new Date(),
       };
-      this.bufferProcessLog(session.businessId, processLog);
+      this.snapshotDelegate.bufferProcessLog(session.businessId, processLog);
 
       // ═══════════════════════════════════════════════════════════
       // STEP 11: Update Self-Model
@@ -732,7 +729,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
       // ═══════════════════════════════════════════════════════════
       this.endocrine.release(
         session.businessId,
-        this.deriveEndocrineSignals(
+        this.synthesisDelegate.deriveEndocrineSignals(
           bodyState,
           ethicalEvaluation.permitted,
           reasoningResult.bestChain.confidence,
@@ -766,7 +763,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
         () => null,
       );
       if (selfModel) {
-        await this.updateSnapshotCache(session.businessId, {
+        await this.snapshotDelegate.updateSnapshotCache(session.businessId, {
           mindState,
           emotionalState,
           reasoningMode: reasoningResult.bestChain.mode,
@@ -794,7 +791,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
       );
 
       // Graceful degradation: return a basic response
-      return this.createFallbackResponse(query, session, errMsg);
+      return this.synthesisDelegate.createFallbackResponse(query, session, errMsg);
     }
   }
 
@@ -830,170 +827,13 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
       return fallback();
     }
   }
-
-  /**
-   * The confidence report for an answer whose confidence could not be checked
-   * against KEY's track record: the reasoning's own estimate, bounded as
-   * calibrateConfidence bounds it, saying so in its reasoning and caveats.
-   */
-  private uncalibratedConfidence(
-    statement: string,
-    rawConfidence: number,
-  ): ConfidenceReport {
-    return {
-      statement,
-      confidence:
-        Math.round(Math.max(0.05, Math.min(0.99, rawConfidence)) * 100) / 100,
-      reasoning:
-        "the reasoning's own estimate; I could not check it against my track record this time",
-      supportingEvidence: [],
-      caveats: ['This confidence is not calibrated against my track record.'],
-      historicalAccuracy: 0.5,
-    };
-  }
-
-  /**
-   * Derive endocrine signals from what this pass through the pipeline observed.
-   *
-   * Every signal carries its evidence, because the endocrine service refuses
-   * unexplained pushes — a disposition KEY cannot justify is one it should not
-   * hold.
-   *
-   * Note what is deliberately NOT here: nothing derived from the user's tone or
-   * the emotional state of the conversation. A frustrated user is not evidence
-   * that the business is at risk, and letting mood drive standing disposition
-   * is precisely how a system stops being evidence-based.
-   */
-  private deriveEndocrineSignals(
-    body: BodyState,
-    permitted: boolean,
-    rawConfidence: number,
-    calibratedConfidence: number,
-    weakSignalCount: number,
-  ): EndocrineSignal[] {
-    const signals: EndocrineSignal[] = [];
-
-    if (body.unreachableCount > 0 || body.integrity < 1) {
-      const impaired = body.readings.filter((r) => r.unreachable || !r.healthy);
-      signals.push({
-        hormone: 'malaise',
-        // Scaled by how much of the body is affected, so one flaky organ does
-        // not read the same as half the system being down.
-        magnitude: (1 - body.integrity) * 0.5,
-        reason: `${impaired.length}/${body.totalCount} subsystems impaired (${impaired
-          .map((r) => r.organName)
-          .slice(0, 3)
-          .join(', ')})`,
-      });
-    }
-
-    if (!permitted) {
-      signals.push({
-        hormone: 'cortisol',
-        magnitude: 0.2,
-        reason: 'ethical review flagged a recommendation in this session',
-        modules: WHOLE_CONTEXT_MODULES,
-      });
-    }
-
-    // Metacognition marking the answer down is KEY catching its own
-    // overconfidence. Sustained across queries, that warrants more hedging.
-    const overconfidence = rawConfidence - calibratedConfidence;
-    if (overconfidence > 0.15) {
-      signals.push({
-        hormone: 'humility',
-        magnitude: Math.min(overconfidence, 0.3),
-        reason:
-          `calibration reduced confidence by ` +
-          `${Math.round(overconfidence * 100)} points on this query`,
-        modules: WHOLE_CONTEXT_MODULES,
-      });
-    }
-
-    // Weak signals are early warnings by definition. Several at once is the
-    // intuition layer noticing something before it is nameable.
-    if (weakSignalCount >= 3) {
-      signals.push({
-        hormone: 'cortisol',
-        magnitude: Math.min(weakSignalCount * 0.05, 0.25),
-        reason: `${weakSignalCount} concurrent weak signals detected`,
-        modules: WHOLE_CONTEXT_MODULES,
-      });
-    }
-
-    return signals;
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  MIND STATE DETERMINATION
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Determine KEY's mind state based on session activity and user emotion.
-   *
-   * The mind state influences which cognitive modes are prioritized:
-   *   - 'active':   Normal operation, all layers engaged
-   *   - 'alert':    User is stressed/urgent → focus on accuracy + speed
-   *   - 'reflecting': Idle for 30min → background processing mode
-   *   - 'dreaming': Night time (3AM) → creative cross-connection mode
-   *   - 'learning': Educational questions → explanatory mode
-   */
   determineMindState(
     session: CortexSession,
     emotion: EmotionalState,
   ): MindState {
-    const now = new Date();
-    const hour = now.getHours();
-    const lastMessageTime = session.lastAccessedAt
-      ? new Date(session.lastAccessedAt).getTime()
-      : Date.now();
-    const idleMinutes = (Date.now() - lastMessageTime) / (1000 * 60);
-
-    // Check for educational/learning context
-    const lastUserMessage = session.messages
-      .filter((m) => m.role === 'user')
-      .pop();
-    const isEducational = lastUserMessage
-      ? this.isEducationalQuery(lastUserMessage.content ?? '')
-      : false;
-
-    // Priority-ordered mind state determination
-    if (isEducational) {
-      return 'learning';
-    }
-
-    if (emotion.primary === 'stressed' || emotion.primary === 'urgent') {
-      return 'alert';
-    }
-
-    if (emotion.primary === 'anxious' && emotion.intensity > 0.7) {
-      return 'alert';
-    }
-
-    if (idleMinutes > 30) {
-      return 'reflecting';
-    }
-
-    if (hour >= 2 && hour <= 5) {
-      return 'dreaming';
-    }
-
-    // Default: active conscious processing
-    return 'active';
+    return this.synthesisDelegate.determineMindState(session, emotion);
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  //  RESPONSE SYNTHESIS
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Synthesize the final conscious response from all layer outputs.
-   *
-   * Weaves together the main answer (reasoning), emotional tone
-   * (emotion layer), ethical note (ethics), temporal context,
-   * weak signals (intuition), and calibrated confidence (metacognition)
-   * into a single coherent, transparent response.
-   */
   synthesizeConsciousResponse(
     reasoning: MultiModalReasoningResult,
     emotion: EmotionalState,
@@ -1003,111 +843,16 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
     calibratedConfidence: ConfidenceReport,
     emotionalResponse: KeyEmotionalResponse,
   ): ConsciousResponse {
-    const synthesisStart = Date.now();
-    const sections: string[] = [];
-
-    // ── Main answer from the best reasoning chain ────────────────
-    sections.push(reasoning.bestChain.conclusion);
-
-    // ── Multi-modal reasoning summary ────────────────────────────
-    if (reasoning.chains.length > 1) {
-      sections.push('');
-      sections.push('**My thinking process:**');
-      for (const chain of reasoning.chains) {
-        const modeEmoji = this.modeEmoji(chain.mode);
-        sections.push(
-          `${modeEmoji} **${this.capitalize(chain.mode)}** (${Math.round(chain.confidence * 100)}%): ${chain.conclusion.substring(0, 120)}`,
-        );
-      }
-      if (reasoning.disagreements.length > 0) {
-        sections.push('');
-        sections.push('**Where my thinking diverged:**');
-        reasoning.disagreements.forEach((d) => sections.push(`• ${d}`));
-      }
-    }
-
-    // ── Emotional tone calibration ───────────────────────────────
-    if (emotionalResponse.comfortMessage) {
-      sections.push('');
-      sections.push(emotionalResponse.comfortMessage);
-    }
-
-    // ── Ethical considerations ───────────────────────────────────
-    if (ethical.explanation) {
-      sections.push('');
-      sections.push('**Ethical considerations:**');
-      sections.push(ethical.explanation);
-
-      if (ethical.alternativeActions && ethical.alternativeActions.length > 0) {
-        sections.push('');
-        sections.push('**Alternatives I considered:**');
-        ethical.alternativeActions.forEach((a) => sections.push(`• ${a}`));
-      }
-    }
-
-    // ── Temporal context (if relevant) ──────────────────────────
-    const relevantTemporal = this.filterRelevantTemporal(temporal, reasoning);
-    if (relevantTemporal) {
-      sections.push('');
-      sections.push('**Temporal context:**');
-      sections.push(relevantTemporal);
-    }
-
-    // ── Weak signals (if relevant and high-impact) ──────────────
-    const relevantSignals = signals.filter(
-      (s) => s.potentialImpact === 'high' || s.potentialImpact === 'critical',
-    );
-    if (relevantSignals.length > 0) {
-      sections.push('');
-      sections.push('**Pattern signals I am monitoring:**');
-      for (const signal of relevantSignals.slice(0, 3)) {
-        sections.push(
-          `• ${signal.description} (${signal.trend}, ${signal.potentialImpact} impact)`,
-        );
-      }
-    }
-
-    // ── Calibrated confidence statement ──────────────────────────
-    sections.push('');
-    sections.push(
-      `**My confidence:** ${Math.round(calibratedConfidence.confidence * 100)}% — ${calibratedConfidence.reasoning}`,
-    );
-
-    if (calibratedConfidence.caveats.length > 0) {
-      sections.push('');
-      sections.push('**Caveats:**');
-      calibratedConfidence.caveats.forEach((c) => sections.push(`• ${c}`));
-    }
-
-    // ── Build actions list from reasoning ────────────────────────
-    const actions = this.extractActionsFromReasoning(reasoning);
-
-    // ── Build meta information ───────────────────────────────────
-    const totalTimeMs = Date.now() - synthesisStart + reasoning.reasoningTimeMs;
-    const text = sections.join('\n');
-
-    const response: ConsciousResponse = {
-      text,
-      emotion: emotionalResponse,
+    return this.synthesisDelegate.synthesizeConsciousResponse(
       reasoning,
-      confidence: calibratedConfidence,
+      emotion,
       ethical,
-      temporalContext: temporal,
-      actions,
-      meta: {
-        reasoningTimeMs: totalTimeMs,
-        modelsUsed: reasoning.chains.map((c) => c.mode),
-        tokensUsed: this.estimateTokens(text),
-        cost: this.estimateCost(reasoning.chains.length),
-      },
-    };
-
-    return response;
+      temporal,
+      signals,
+      calibratedConfidence,
+      emotionalResponse,
+    );
   }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  CONSCIOUSNESS SNAPSHOT
-  // ═══════════════════════════════════════════════════════════════
 
   /**
    * Capture the current state of ALL 8 layers for a business.
@@ -1119,302 +864,60 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
   async getConsciousnessSnapshot(
     businessId: string,
   ): Promise<ConsciousnessSnapshot> {
-    const cached = this.snapshotCache.get(businessId);
-    if (cached && Date.now() - cached.timestamp.getTime() < 30000) {
-      // Cache valid for 30 seconds
-      return cached;
-    }
-
-    this.logger.debug(
-      `[Consciousness] Building fresh snapshot for ${businessId}`,
-    );
-
-    // Gather state from all layers in parallel
-    const [emotionalState, selfModel, temporalContext] = await Promise.all([
-      // Emotion: detect from recent activity
-      this.detectCurrentEmotion(businessId),
-      // Metacognition: full self-model
-      this.metacognition.buildSelfModel(businessId),
-      // Temporal: current context
-      this.temporal.getTemporalContext(businessId),
-    ]);
-
-    // Determine current mind state
-    const mindState: MindState =
-      cached?.mindState ??
-      (await this.inferMindStateFromActivity(businessId));
-
-    // Get recent insights from reflection
-    const recentInsights: ReflectionInsight[] = [];
-    try {
-      const lastReflection =
-        await this.reflection.getLastReflectionSession(businessId);
-      if (lastReflection) {
-        recentInsights.push(...lastReflection.insights.slice(0, 5));
-      }
-    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      // Reflection service may not have data yet
-    }
-
-    // Get active goals
-    const activeGoals = await this.getActiveGoals(businessId);
-
-    const snapshot: ConsciousnessSnapshot = {
-      mindState,
-      emotionalState,
-      reasoningMode: this.selectDominantReasoningMode(selfModel),
-      metacognition: selfModel,
-      recentInsights,
-      activeGoals,
-      awareness: {
-        businessHealth: await this.computeBusinessHealth(businessId),
-        userMood: emotionalState.primary,
-        pendingTasks: await this.countPendingTasks(businessId),
-        unreadAlerts: await this.countUnreadAlerts(businessId),
-        genomeStage: await this.getGenomeStage(businessId),
-      },
-      timestamp: new Date(),
-    };
-
-    this.snapshotCache.set(businessId, snapshot);
-    return snapshot;
+    return this.snapshotDelegate.getConsciousnessSnapshot(businessId);
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  //  ACTIVE GOALS
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Get KEY's current active goals for a business.
-   *
-   * Goals are derived from three sources:
-   *   1. Genome recommendations (highest priority)
-   *   2. Explicit user requests
-   *   3. Proactive triggers (anomalies, opportunities)
-   */
-  // FU-KEY-GENOME-READS-RESIDUAL (D-235): the goals a reader may see: no finance or sales recommendation, no money
-  // request, no weak signal that states money for a reader without revenue read; no reader given fails closed. Cached
-  // per reader sight, so one reader's goals are never served to another.
   async getActiveGoals(businessId: string, readsRevenue = false): Promise<string[]> {
-    const cacheKey = readsRevenue ? businessId : `${businessId}:noRevenue`;
-    const cached = this.activeGoalsCache.get(cacheKey);
-    if (cached) return cached;
-    const hidden = (text: unknown) => !readsRevenue && typeof text === 'string' && (proposalTextStatesMoney(text) || isMoneyLabel(text));
-
-    const goals: string[] = [];
-
-    // ── 1. Genome-derived goals ─────────────────────────────────
-    try {
-      // getGenomeState does not exist; ranked recommendations are their own API.
-      // Round 2 (correctness minor 2): a reader without revenue read is read with headroom before five are taken.
-      const genomeState = await this.genomeBridge.getRankedRecommendations(businessId, readsRevenue ? undefined : 50);
-      if (genomeState) {
-        // Round 4 (security NIT-2): projected and ordered as the reader's recommendations are (genomeRecommendationsForReader),
-        // not in the money-weighted rank.
-        const visible = readsRevenue
-          ? genomeState
-          : genomeRecommendationsForReader(genomeState.map((rec: any) => ({ ...rec, category: rec?.domain ?? rec?.category ?? null })), false);
-        for (const rec of visible.slice(0, 5)) {
-          const r = rec as unknown as { title?: string; recommendation?: string };
-          const label = typeof rec === 'string' ? rec : r.title ?? r.recommendation ?? 'Genome recommendation';
-          if (!hidden(label)) goals.push(`[Genome] ${label}`);
-        }
-      }
-    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      // Genome bridge may not be available
-    }
-
-    // ── 2. Recent user-requested actions ────────────────────────
-    const userEvents = await this.eventService.getEvents(businessId, {
-      type: BusinessEventType.RECOMMENDATION_OFFERED,
-      limit: 20,
-    });
-    const userRequests = userEvents
-      .filter((e) => {
-        const payload = e.metadata as Record<string, unknown>;
-        return (payload.acted as boolean) === false && !hidden(payload.recommendation); // pending, and visible (D-235)
-      })
-      .map((e) => {
-        const payload = e.metadata as Record<string, unknown>;
-        return `[User] ${(payload.recommendation as string) ?? 'Pending request'}`;
-      });
-    goals.push(...userRequests.slice(0, 3));
-
-    // ── 3. Proactive triggers ───────────────────────────────────
-    try {
-      const weakSignals = await this.intuition.detectWeakSignals(businessId);
-      const highImpactSignals = weakSignals.filter(
-        // Round 3 (security MINOR-3): judged by its sources too (revenue_data ...), as awareness judges every value.
-        (s) =>
-          (s.potentialImpact === 'high' || s.potentialImpact === 'critical') &&
-          !hidden(s.description) &&
-          !hidden(s.recommendedInvestigation) &&
-          !((s as { sources?: unknown }).sources instanceof Array && ((s as { sources?: unknown[] }).sources ?? []).some((src) => hidden(src))),
-      );
-      for (const signal of highImpactSignals.slice(0, 3)) {
-        goals.push(
-          `[Proactive] Investigate: ${signal.description} (${signal.recommendedInvestigation})`,
-        );
-      }
-    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      // Intuition service may not have data yet
-    }
-
-    // Deduplicate and store
-    const uniqueGoals = [...new Set(goals)].slice(0, 15);
-    this.activeGoalsCache.set(cacheKey, uniqueGoals);
-
-    return uniqueGoals;
+    return this.snapshotDelegate.getActiveGoals(businessId, readsRevenue);
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  //  PROCESS LOGGING
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Log the full conscious process to BusinessEvent.
-   *
-   * Every conscious process is logged for transparency and so KEY
-   * can reflect on its own cognitive patterns over time.
-   */
   async logConsciousProcess(
     businessId: string,
     response: ConsciousResponse,
   ): Promise<void> {
-    await this.eventService.logEvent({
-      businessId,
-      type: BusinessEventType.DECISION_MADE,
-      module: 'key_cortex',
-      source: 'consciousness_orchestrator',
-      action: 'conscious_process_complete',
-      payload: {
-        layersUsed: [
-          'L1_emotion',
-          'L2_reasoning',
-          'L4_intuition',
-          'L5_metacognition',
-          'L7_ethics',
-          'L8_temporal',
-        ],
-        confidence: response.confidence.confidence,
-        ethicalPermitted: response.ethical.permitted,
-        reasoningMode: response.reasoning.bestChain.mode,
-        reasoningTimeMs: response.meta.reasoningTimeMs,
-        tokensUsed: response.meta.tokensUsed,
-        cost: response.meta.cost,
-        actionCount: response.actions.length,
-        requiresApproval: response.actions.some((a) => a.requiresApproval),
-      },
-      genomeSignal: true,
-    });
+    return this.snapshotDelegate.logConsciousProcess(businessId, response);
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  //  PRIVATE HELPERS — Mind State
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Check if a query is educational in nature.
-   */
-  private isEducationalQuery(query: string): boolean {
-    const eduPatterns = [
-      /how (do|does|can|should) (i|we|you)/i,
-      /what (is|are|does) \w+ mean/i,
-      /explain/i,
-      /teach me/i,
-      /why (is|are|do|does)/i,
-      /what (if|would|happens)/i,
-      /help me understand/i,
-      /what (is|are) the (difference|benefits|steps)/i,
-    ];
-    return eduPatterns.some((p) => p.test(query));
+  private get synthesisDelegate(): ConsciousnessSynthesisDelegate {
+    return (this._synthesisDelegate ??= new ConsciousnessSynthesisDelegate(
+      this.logger ?? new Logger(KeyCortexConsciousnessService.name),
+      DELIBERATION_WITHHELD_TEXT,
+      (temporal, reasoning) => this.filterRelevantTemporal(temporal, reasoning),
+    ));
   }
 
-  /**
-   * Infer mind state from recent activity patterns.
-   */
-  private async inferMindStateFromActivity(
-    businessId: string,
-  ): Promise<MindState> {
-    const hour = new Date().getHours();
-
-    if (hour >= 2 && hour <= 5) return 'dreaming';
-
-    const recentEvents = await this.eventService.getEvents(businessId, {
-      limit: 10,
-    });
-
-    if (recentEvents.length === 0) return 'reflecting';
-
-    const lastEventTime = recentEvents[0]?.createdAt;
-    if (lastEventTime) {
-      const idleMinutes =
-        (Date.now() - new Date(lastEventTime).getTime()) / (1000 * 60);
-      if (idleMinutes > 30) return 'reflecting';
-    }
-
-    // Check for stress signals
-    const stressEvents = recentEvents.filter((e) => {
-      const payload = e.metadata as Record<string, unknown>;
-      return (
-        (payload.severity as string) === 'high' ||
-        (payload.severity as string) === 'critical'
-      );
-    });
-    if (stressEvents.length > 0) return 'alert';
-
-    return 'active';
+  private get snapshotDelegate(): ConsciousnessSnapshotDelegate {
+    return (this._snapshotDelegate ??= new ConsciousnessSnapshotDelegate(
+      this.eventService,
+      this.metacognition,
+      this.genomeBridge,
+      this.temporal,
+      this.reflection,
+      this.intuition,
+      this.prisma,
+      (this.snapshotCache ??= new Map()),
+      (this.activeGoalsCache ??= new Map()),
+      (this.processLogBuffer ??= new Map()),
+      this.logger ?? new Logger(KeyCortexConsciousnessService.name),
+    ));
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  //  PRIVATE HELPERS — Response Synthesis
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Extract actionable items from reasoning chains.
-   */
-  private extractActionsFromReasoning(
-    reasoning: MultiModalReasoningResult,
-  ): Array<{ command: string; requiresApproval: boolean }> {
-    const actions: Array<{ command: string; requiresApproval: boolean }> = [];
-
-    for (const chain of reasoning.chains) {
-      for (const step of chain.steps) {
-        // Look for actionable language in reasoning steps
-        const actionPatterns = [
-          /(create|schedule|send|update|delete|generate|execute)\s+\w+/i,
-          /(recommend|suggest)s?\s+(to\s+)?\w+/i,
-          /(should|need to|must)\s+\w+/i,
-        ];
-
-        for (const pattern of actionPatterns) {
-          const match = step.thought.match(pattern);
-          if (match) {
-            const command = match[0];
-            const requiresApproval =
-              chain.mode === 'strategic' ||
-              chain.mode === 'counterfactual' ||
-              step.thought.toLowerCase().includes('approval') ||
-              step.thought.toLowerCase().includes('confirm');
-
-            actions.push({ command, requiresApproval });
-          }
-        }
-      }
-    }
-
-    // Deduplicate by command text
-    const seen = new Set<string>();
-    return actions.filter((a) => {
-      if (seen.has(a.command)) return false;
-      seen.add(a.command);
-      return true;
-    });
+  private deriveEndocrineSignals(
+    body: BodyState,
+    ethicalFlag: boolean,
+    calibratedConfidence: number,
+    uncalibratedConfidence: number,
+    weakSignalCount: number,
+  ): EndocrineSignal[] {
+    return this.synthesisDelegate.deriveEndocrineSignals(
+      body,
+      ethicalFlag,
+      calibratedConfidence,
+      uncalibratedConfidence,
+      weakSignalCount,
+    );
   }
 
-  /**
-   * Filter temporal context to only show relevant information.
-   */
   private filterRelevantTemporal(
     temporal: TemporalAnalysis,
     reasoning: MultiModalReasoningResult,
@@ -1477,400 +980,5 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
     }
 
     return relevantParts.length > 0 ? relevantParts.join('; ') : null;
-  }
-
-  /**
-   * Create a fallback response when the pipeline fails.
-   */
-  private createFallbackResponse(
-    query: string,
-    session: CortexSession,
-    errorMessage: string,
-  ): ConsciousResponse {
-    this.logger.warn(
-      `[Consciousness] Creating fallback response due to pipeline error`,
-    );
-
-    const safeMessage =
-      `I encountered an issue while processing your request about "${query.substring(0, 40)}...". ` +
-      `I'm operating in a simplified mode right now, but I'm still here to help. ` +
-      `Could you try rephrasing your question?`;
-
-    return {
-      text: safeMessage,
-      emotion: {
-        adaptPersona: false,
-        suggestedPersona: session.persona,
-        toneAdjustment: {
-          speed: 'normal',
-          detail: 'normal',
-          empathy: 0.8,
-          urgency: 0.3,
-        },
-        shouldProactivelyHelp: false,
-        comfortMessage:
-          "Don't worry — even when I'm having trouble, I'll do my best to help you.",
-      },
-      reasoning: {
-        chains: [],
-        bestChain: {
-          mode: 'analytical',
-          steps: [
-            {
-              number: 1,
-              thought: 'Pipeline encountered an error, falling back to safe mode',
-              evidence: [],
-              confidence: 0.5,
-            },
-          ],
-          confidence: 0.5,
-          conclusion: safeMessage,
-          supportingEvidence: [],
-          counterArguments: [],
-          timeMs: 0,
-        },
-        consensus: 'Pipeline error — fallback mode activated',
-        disagreements: [],
-        overallConfidence: 0.5,
-        reasoningTimeMs: 0,
-      },
-      confidence: {
-        statement: query,
-        confidence: 0.5,
-        reasoning: 'Pipeline error — confidence is neutral due to fallback mode',
-        supportingEvidence: [],
-        caveats: [
-          'Operating in fallback mode due to processing error',
-          errorMessage,
-        ],
-        historicalAccuracy: 0.5,
-      },
-      ethical: {
-        action: 'fallback_response',
-        permitted: true,
-        confidence: 1.0,
-        principles: [
-          {
-            principle: 'safety',
-            score: 1.0,
-            explanation: 'Fallback mode prevents harmful incorrect outputs',
-          },
-          {
-            principle: 'transparency',
-            score: 1.0,
-            explanation: 'User is informed about the processing issue',
-          },
-        ],
-        stakeholders: [
-          {
-            stakeholder: 'user',
-            impact: 'neutral',
-            explanation: 'User receives a safe but limited response',
-          },
-        ],
-        explanation:
-          'Fallback mode is ethically sound — it prioritizes user safety over completeness.',
-      },
-      actions: [],
-      meta: {
-        reasoningTimeMs: 0,
-        modelsUsed: ['fallback'],
-        tokensUsed: 0,
-        cost: 0,
-      },
-    };
-  }
-
-  /**
-   * The answer for a person who may not read the full KEY context
-   * (mayReadFullKeyContext): no step ran, so it carries no reasoning, no
-   * figure and no proposed action, and `withheld` tells the caller so.
-   */
-  private createWithheldResponse(query: string, session: CortexSession): ConsciousResponse {
-    const text = DELIBERATION_WITHHELD_TEXT;
-    return {
-      text,
-      withheld: true,
-      emotion: {
-        adaptPersona: false,
-        suggestedPersona: session.persona,
-        toneAdjustment: { speed: 'normal', detail: 'normal', empathy: 0.5, urgency: 0 },
-        shouldProactivelyHelp: false,
-      },
-      reasoning: {
-        chains: [],
-        bestChain: {
-          mode: 'analytical',
-          steps: [],
-          confidence: 0,
-          conclusion: text,
-          supportingEvidence: [],
-          counterArguments: [],
-          timeMs: 0,
-        },
-        consensus: 'Not reasoned: the full KEY context is the business owner\'s',
-        disagreements: [],
-        overallConfidence: 0,
-        reasoningTimeMs: 0,
-      },
-      confidence: {
-        statement: query,
-        confidence: 0,
-        reasoning: 'No answer was reasoned',
-        supportingEvidence: [],
-        caveats: [],
-        historicalAccuracy: 0.5,
-      },
-      ethical: {
-        action: 'withhold_full_context',
-        permitted: true,
-        confidence: 1,
-        principles: [
-          {
-            principle: 'data_privacy',
-            score: 1,
-            explanation: 'The full KEY context is served to the business owner only (D-129)',
-          },
-        ],
-        stakeholders: [],
-        explanation: 'The answer is withheld from a person who may not read the full KEY context.',
-      },
-      actions: [],
-      meta: { reasoningTimeMs: 0, modelsUsed: [], tokensUsed: 0, cost: 0 },
-    };
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  PRIVATE HELPERS — Snapshot
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Detect current emotional state from recent business activity.
-   */
-  private async detectCurrentEmotion(
-    businessId: string,
-  ): Promise<EmotionalState> {
-    try {
-      // Get recent events to infer business "mood"
-      const recentEvents = await this.eventService.getEvents(businessId, {
-        limit: 20,
-      });
-
-      if (recentEvents.length === 0) {
-        return {
-          primary: 'calm',
-          intensity: 0.3,
-          confidence: 0.5,
-          triggers: ['no recent activity'],
-          trend: 'stable',
-        };
-      }
-
-      // Count event types to infer state
-      const alertCount = recentEvents.filter(
-        (e) => e.eventType === BusinessEventType.ALERT_TRIGGERED,
-      ).length;
-      const autonomyCount = recentEvents.filter(
-        (e) => e.eventType === BusinessEventType.AUTONOMY_EXERCISED,
-      ).length;
-      const genomeCount = recentEvents.filter(
-        (e) => e.eventType === BusinessEventType.GENOME_EVOLUTION,
-      ).length;
-
-      if (alertCount >= 3) {
-        return {
-          primary: 'stressed',
-          intensity: 0.6 + Math.min(alertCount * 0.1, 0.3),
-          confidence: 0.7,
-          triggers: [`${alertCount} recent alerts`],
-          trend: alertCount > 5 ? 'declining' : 'stable',
-        };
-      }
-
-      if (autonomyCount >= 2 && genomeCount >= 1) {
-        return {
-          primary: 'excited',
-          intensity: 0.5,
-          confidence: 0.6,
-          triggers: ['autonomous actions executing', 'genome evolving'],
-          trend: 'improving',
-        };
-      }
-
-      return {
-        primary: 'calm',
-        intensity: 0.4,
-        confidence: 0.8,
-        triggers: ['normal business activity'],
-        trend: 'stable',
-      };
-    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return {
-        primary: 'calm',
-        intensity: 0.3,
-        confidence: 0.5,
-        triggers: ['unable to determine'],
-        trend: 'stable',
-      };
-    }
-  }
-
-  /**
-   * Select the dominant reasoning mode from the self-model.
-   */
-  private selectDominantReasoningMode(selfModel: SelfModel): ReasoningMode {
-    // Find the capability with highest proficiency
-    const reasoningCaps = selfModel.capabilities.filter((c) =>
-      [
-        'analytical',
-        'creative',
-        'critical',
-        'strategic',
-        'analogical',
-        'counterfactual',
-        'probabilistic',
-      ].includes(c.name),
-    );
-
-    if (reasoningCaps.length === 0) return 'analytical';
-
-    const best = reasoningCaps.reduce((a, b) =>
-      a.proficiency > b.proficiency ? a : b,
-    );
-    return best.name as ReasoningMode;
-  }
-
-  /**
-   * Compute overall business health score (0-100).
-   */
-  private async computeBusinessHealth(businessId: string): Promise<number> {
-    try {
-      const selfModel = await this.metacognition.buildSelfModel(businessId);
-      // Composite: weighted average of accuracy metrics
-      const health =
-        selfModel.recommendationAccuracy * 0.3 +
-        selfModel.actionSuccessRate * 0.3 +
-        selfModel.userApprovalRate * 0.2 +
-        selfModel.predictionAccuracy * 0.2;
-      return Math.round(health * 100);
-    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return 50; // neutral default
-    }
-  }
-
-  /**
-   * Count pending tasks for a business.
-   */
-  private async countPendingTasks(businessId: string): Promise<number> {
-    try {
-      const pendingEvents = await this.eventService.getEvents(businessId, {
-        type: BusinessEventType.ACTION_EXECUTED,
-        limit: 50,
-      });
-      return pendingEvents.filter((e) => {
-        const payload = e.metadata as Record<string, unknown>;
-        return payload.result === 'pending';
-      }).length;
-    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return 0;
-    }
-  }
-
-  /**
-   * Count unread alerts for a business.
-   */
-  private async countUnreadAlerts(businessId: string): Promise<number> {
-    try {
-      const alerts = await this.eventService.getEvents(businessId, {
-        type: BusinessEventType.ALERT_TRIGGERED,
-        limit: 50,
-      });
-      return alerts.filter((e) => {
-        const payload = e.metadata as Record<string, unknown>;
-        return (payload.read as boolean) !== true;
-      }).length;
-    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return 0;
-    }
-  }
-
-  /**
-   * Get the current genome stage for a business.
-   */
-  private async getGenomeStage(businessId: string): Promise<string> {
-    try {
-      // getGenomeState does not exist; getGenomeIntelligence carries `stage`.
-      const genomeState = await this.genomeBridge.getGenomeIntelligence(businessId);
-      return (genomeState?.stage as string) ?? 'initializing';
-    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return 'unknown';
-    }
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  PRIVATE HELPERS — Caching
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Update the snapshot cache for a business.
-   */
-  private async updateSnapshotCache(
-    businessId: string,
-    partial: Partial<ConsciousnessSnapshot>,
-  ): Promise<void> {
-    const existing = this.snapshotCache.get(businessId);
-    const updated: ConsciousnessSnapshot = {
-      ...existing,
-      ...partial,
-      timestamp: new Date(),
-    } as ConsciousnessSnapshot;
-    this.snapshotCache.set(businessId, updated);
-  }
-
-  /**
-   * Buffer a process log for a business (ring buffer, last 100).
-   */
-  private bufferProcessLog(
-    businessId: string,
-    log: ConsciousProcessLog,
-  ): void {
-    const existing = this.processLogBuffer.get(businessId) ?? [];
-    existing.push(log);
-    if (existing.length > 100) existing.shift();
-    this.processLogBuffer.set(businessId, existing);
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  //  PRIVATE HELPERS — Utilities
-  // ═══════════════════════════════════════════════════════════════
-
-  /** Emoji indicators for each reasoning mode */
-  private modeEmoji(mode: ReasoningMode): string {
-    const map: Record<ReasoningMode, string> = {
-      analytical: '🔬',
-      creative: '💡',
-      critical: '🔍',
-      strategic: '♟️',
-      analogical: '🔗',
-      counterfactual: '🔄',
-      probabilistic: '📊',
-    };
-    return map[mode] ?? '🧠';
-  }
-
-  /** Capitalize first letter */
-  private capitalize(s: string): string {
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  }
-
-  /** Rough token estimation (4 chars ≈ 1 token) */
-  private estimateTokens(text: string): number {
-    return Math.ceil(text.length / 4);
-  }
-
-  /** Rough cost estimation based on model chain count */
-  private estimateCost(chainCount: number): number {
-    // Approximate: $0.002 per 1K tokens, each chain ~500 tokens
-    return Math.round(chainCount * 500 * 0.002 * 100) / 100;
   }
 }
