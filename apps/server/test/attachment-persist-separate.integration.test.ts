@@ -24,6 +24,7 @@ import { PrismaService } from '../src/core/prisma/prisma.service';
 import { FlowOrchestratorService, type FlowMessage } from '../src/modules/ai/flow-orchestrator.service';
 import { KeyActionBoundaryService } from '../src/modules/key-autonomy/action-boundary/key-action-boundary.service';
 import { containsUntrustedBlock, isValidFencedUntrusted } from '../src/modules/ai/untrusted-content';
+import { sqlLikePrefix } from './helpers/sql-like';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -40,6 +41,14 @@ describe('FU-ATTACHMENT-PERSIST-SEPARATE (real Postgres flow_sessions)', () => {
   const ts = Date.now();
   const userId = `${P}owner_${ts}`;
   const businessId = `${P}biz_${ts}`;
+
+  async function cleanup() {
+    await prisma.client.$executeRawUnsafe(`DELETE FROM flow_sessions WHERE business_id LIKE ${sqlLikePrefix(P)}`);
+    await prisma.client.$executeRawUnsafe(`DELETE FROM idempotency_keys WHERE business_id LIKE ${sqlLikePrefix(P)}`);
+    await prisma.client.$executeRawUnsafe(`DELETE FROM memberships WHERE business_id LIKE ${sqlLikePrefix(P)}`);
+    await prisma.client.$executeRawUnsafe(`DELETE FROM businesses WHERE id LIKE ${sqlLikePrefix(P)}`);
+    await prisma.client.$executeRawUnsafe(`DELETE FROM users WHERE id LIKE ${sqlLikePrefix(P)}`);
+  }
 
   const extractFromDocument = vi.fn(async () => ({
     documentType: 'invoice',
@@ -62,6 +71,7 @@ describe('FU-ATTACHMENT-PERSIST-SEPARATE (real Postgres flow_sessions)', () => {
 
   beforeAll(async () => {
     await prisma.client.$connect();
+    await cleanup();
     await prisma.client.user.create({
       data: {
         id: userId,
@@ -129,11 +139,7 @@ describe('FU-ATTACHMENT-PERSIST-SEPARATE (real Postgres flow_sessions)', () => {
   });
 
   afterAll(async () => {
-    await prisma.client.flowSession.deleteMany({ where: { businessId } });
-    await prisma.client.idempotencyKey.deleteMany({ where: { businessId } });
-    await prisma.client.membership.deleteMany({ where: { businessId } });
-    await prisma.client.business.deleteMany({ where: { id: businessId } });
-    await prisma.client.user.deleteMany({ where: { id: userId } });
+    await cleanup();
     await prisma.client.$disconnect();
   });
 
