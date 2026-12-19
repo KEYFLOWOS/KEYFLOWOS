@@ -148,6 +148,7 @@ export function buildNext({ ledger, v1Status, plan }) {
   const lanes = ledger._about?.lane_to_party ?? {};
   const wip = ledger._about?.wip_limits ?? {};
   const open = (ledger.in_flight ?? []).filter((it) => !CLOSED_STAGES.has(it.stage));
+  const closed = (ledger.in_flight ?? []).filter((it) => CLOSED_STAGES.has(it.stage));
   const openIds = new Set(open.map((it) => it.id));
   // FU-PLAN-EXTERNAL-ID-EVIDENCE: an open external_id in blocked_by blocks the item until marked done.
   const openExternalIds = new Set(
@@ -157,6 +158,7 @@ export function buildNext({ ledger, v1Status, plan }) {
   );
   const blockingIds = new Set([...openIds, ...openExternalIds]);
   const takenIds = new Set(open.flatMap((it) => [it.id, ...(it.aliases ?? [])]));
+  const closedLedgerIds = new Set(closed.flatMap((it) => [it.id, ...(it.aliases ?? [])]));
   const isBlocked = (it) => (it.blocked_by ?? []).some((b) => blockingIds.has(b));
   const order = (a, b) => rank(a.priority) - rank(b.priority) || (a.since ?? '').localeCompare(b.since ?? '') || byId(a, b);
 
@@ -187,6 +189,8 @@ export function buildNext({ ledger, v1Status, plan }) {
   const done = (id) => v1Done.has(id) || planDone.has(id) || external[id]?.status === 'done';
   const candidates = [];
   for (const r of v1Status.ready ?? []) {
+    // FU-NEXT-MERGED-UNCOUNTED-READY: do not re-offer a v1 ready packet already named by a closed ledger row.
+    if (closedLedgerIds.has(r.id)) continue;
     candidates.push({ id: r.id, source: 'v1', lane: r.lane, priority: r.priority, k1: TRACK_RANK[r.track] ?? 2, k2: -(r.unblocks ?? 0), k3: r.step ?? 0 });
   }
   // D-398: a follow-up is offered for building only once its R&D is done.

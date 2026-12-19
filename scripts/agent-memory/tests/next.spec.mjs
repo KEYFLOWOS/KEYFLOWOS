@@ -184,3 +184,46 @@ test('NX-12 (FU-PLAN-EXTERNAL-ID-EVIDENCE): buildNext treats an open external_id
   assert.ok(unblocked.actions.antigravity.now.some((x) => x.id === 'WAIT-EXT'), 'done external_id must unblock item');
   assert.equal(unblocked.actions.antigravity.blocked.find((x) => x.id === 'WAIT-EXT'), undefined);
 });
+
+test('NX-13 (FU-NEXT-MERGED-UNCOUNTED-READY): a v1 ready packet already named by a closed ledger row (id or alias) is not offered in pull', () => {
+  const l = ledger();
+  l.in_flight.push(
+    {
+      id: 'SWEEP-RERUN-S2',
+      title: 'already merged sweep',
+      lane: 'gate',
+      priority: 'P1',
+      party: 'claude',
+      waiting_on: 'claude',
+      stage: 'merged',
+      next_action: 'done',
+      since: '2026-12-06',
+    },
+    {
+      id: 'WAVE-ALIAS-PARENT',
+      aliases: ['V1-ALIASED-DONE'],
+      title: 'merged parent naming an aliased v1 packet',
+      lane: 'server',
+      priority: 'P1',
+      party: 'antigravity',
+      waiting_on: 'antigravity',
+      stage: 'deployed',
+      next_action: 'done',
+      since: '2026-12-06',
+    },
+  );
+  const v1 = {
+    ...v1Status,
+    ready: [
+      ...(v1Status.ready ?? []),
+      { id: 'SWEEP-RERUN-S2', lane: 'gate', priority: 'P0', track: 'launch', unblocks: 5, step: 1 },
+      { id: 'V1-ALIASED-DONE', lane: 'server', priority: 'P0', track: 'launch', unblocks: 5, step: 1 },
+      { id: 'V1-STILL-OPEN', lane: 'server', priority: 'P0', track: 'launch', unblocks: 5, step: 1 },
+    ],
+  };
+  const n = buildNext({ ledger: l, v1Status: v1, plan });
+  const allPulled = Object.values(n.pull).flat().map((x) => x.id);
+  assert.ok(!allPulled.includes('SWEEP-RERUN-S2'), 'merged v1 packet must not be re-offered in pull');
+  assert.ok(!allPulled.includes('V1-ALIASED-DONE'), 'v1 packet aliased by a deployed ledger row must not be re-offered');
+  assert.ok(allPulled.includes('V1-STILL-OPEN'), 'genuinely open v1 ready packet must still be offered');
+});
