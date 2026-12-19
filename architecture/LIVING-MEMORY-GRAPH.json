@@ -1,8 +1,8 @@
 {
   "schemaVersion": "keyflow.living-memory-graph.v1",
-  "generatedAtUtc": "2026-12-18T01:57:31.890Z",
-  "scannedRuntimeSourceFiles": 3333,
-  "graphHash": "5a2f39874aaa4ca567953185c6672e30c5168033012a9702f25a6e668c58ce4c",
+  "generatedAtUtc": "2026-12-19T21:10:23.856Z",
+  "scannedRuntimeSourceFiles": 3437,
+  "graphHash": "34e76aef344e518088affdcbda71b4f27ee307249f3f4c907e756af48df42af0",
   "totals": {
     "totalArtifacts": 2214,
     "bySourceClass": {
@@ -14,47 +14,19 @@
       "RUNTIME_CODE_ENFORCEMENT": 0
     },
     "byGrade": {
-      "E0_UNBOUND_OBLIGATION": 1521,
-      "E1_DOCS_OR_TEST_ONLY": 52,
-      "E2_CODED_UNWIRED": 11,
-      "E3_RUNTIME_WIRED": 115,
-      "E4_RUNTIME_AND_TESTED": 458,
-      "E5_CI_GATED_END_TO_END": 57
+      "E0_UNBOUND_OBLIGATION": 1504,
+      "E1_DOCS_OR_TEST_ONLY": 33,
+      "E2_CODED_UNWIRED": 8,
+      "E3_RUNTIME_WIRED": 146,
+      "E4_RUNTIME_AND_TESTED": 455,
+      "E5_CI_GATED_END_TO_END": 68
     },
-    "enforcedE3Plus": 630,
-    "openObligationsE0ToE2": 417,
-    "paperGreenViolations": 14
+    "enforcedE3Plus": 669,
+    "openObligationsE0ToE2": 401,
+    "paperGreenViolations": 0
   },
-  "paperGreenViolationIds": [
-    "CONST:RULE-C06-LC-021",
-    "CONST:RULE-D-124",
-    "CONST:RULE-D-187",
-    "CONST:RULE-D-208",
-    "CONST:RULE-D-213",
-    "CONST:RULE-D-228",
-    "CONST:RULE-D-274",
-    "CONST:RULE-D-293",
-    "CONST:RULE-D-302",
-    "CONST:RULE-D-382",
-    "CONST:RULE-D-61",
-    "CONST:RULE-D-62",
-    "CONST:RULE-KF-DEC-019",
-    "RD_ML:ML-12"
-  ],
+  "paperGreenViolationIds": [],
   "openObligationSampleIds": [
-    "CONST:RULE-C06-LC-021",
-    "CONST:RULE-D-124",
-    "CONST:RULE-D-187",
-    "CONST:RULE-D-208",
-    "CONST:RULE-D-213",
-    "CONST:RULE-D-228",
-    "CONST:RULE-D-274",
-    "CONST:RULE-D-293",
-    "CONST:RULE-D-302",
-    "CONST:RULE-D-382",
-    "CONST:RULE-D-61",
-    "CONST:RULE-D-62",
-    "CONST:RULE-KF-DEC-019",
     "PKT:AUTH-RESET-JOURNEY",
     "PKT:BOOKING-DEPOSIT-ISSUED",
     "PKT:CANON-TRUTH-LABEL-LINT",
@@ -91,7 +63,20 @@
     "PKT:FU-CHILD-BRIEF-AGENT-CONTROL",
     "PKT:FU-CI-GATE-HARDEN-3",
     "PKT:FU-CI-MERGE-QUEUE-STATUS",
-    "PKT:FU-CI-WIN-HOURLY-SILENT-EXIT"
+    "PKT:FU-CI-WIN-HOURLY-SILENT-EXIT",
+    "PKT:FU-CLAIM-LOOP-CHECK-REDO",
+    "PKT:FU-CLW-DISMISS-NETWORK-COPY",
+    "PKT:FU-CLW-GATEWAY-5XX-UNKNOWN",
+    "PKT:FU-CLW-UNKNOWN-REREAD-PAYMENTS",
+    "PKT:FU-COMMERCE-HEALTH-ROUTE-AUTH",
+    "PKT:FU-COMMERCE-STATS-CACHE-WRITERS",
+    "PKT:FU-CONTACT-BIRTHDAY-FIELD",
+    "PKT:FU-CONTACT-EDIT-DOOR",
+    "PKT:FU-CONTACT-PANEL-PRUNE-DELETE",
+    "PKT:FU-CONTACT-SCHEMA-PRICING-TIER",
+    "PKT:FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
+    "PKT:FU-D256-CITATION",
+    "PKT:FU-D7-CENSUS-AND-PROFIT-LABEL"
   ],
   "artifacts": [
     {
@@ -1387,7 +1372,6 @@
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [
-          "apps/server/test/helpers/fixture-prefixes.json",
           "scripts/ci/tenant-hardcode-census.spec.mjs"
         ],
         "ciGateFiles": [
@@ -1414,6 +1398,7 @@
           "scripts/ci/agent-control-wave.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/tests/proof-mutation-cleanup.spec.mjs",
           "scripts/agent-memory/tests/next.spec.mjs",
           "scripts/ci/agent-control-wave.spec.mjs"
         ],
@@ -1482,7 +1467,7 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -1490,7 +1475,10 @@
         "testFiles": [
           "scripts/agent-control/tests/control-room-routing.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/control-room.json",
+          "scripts/agent-control/tests/control-room-routing.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -1580,7 +1568,7 @@
           "apps/server/src/modules/key-inbox/key-inbox.controller.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 82
+        "totalLiveCallers": 81
       }
     },
     {
@@ -1602,12 +1590,12 @@
         "testFiles": [
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/modules/key-autonomy/action-boundary/key-safe-mode.spec.ts",
           "apps/server/src/modules/livekit/livekit.service.spec.ts",
           "apps/server/src/modules/site/presence/presence-zod4-p305d.spec.ts",
-          "apps/server/test/optional-services-fail-visibly.integration.test.ts",
-          "apps/web/src/lib/__tests__/env-zod4-p305d.test.ts"
+          "apps/server/test/optional-services-fail-visibly.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 92
@@ -1818,7 +1806,7 @@
           "apps/server/src/modules/commerce/bare-id-token-only.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 32
+        "totalLiveCallers": 31
       }
     },
     {
@@ -1856,7 +1844,7 @@
           "apps/server/src/modules/ai/deliberation-escalation.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 51
+        "totalLiveCallers": 50
       }
     },
     {
@@ -1894,7 +1882,7 @@
           "apps/server/src/modules/commerce/bare-id-token-only.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 90
+        "totalLiveCallers": 89
       }
     },
     {
@@ -1993,11 +1981,10 @@
           "apps/server/src/modules/commerce/margin-on-payment.listener.ts",
           "apps/server/src/modules/conversion/referral-reward.service.ts",
           "apps/server/src/modules/conversion/review-solicitation.service.ts",
-          "apps/server/src/modules/crm/crm-network.service.ts"
-        ],
-        "unwiredRuntimeFiles": [
+          "apps/server/src/modules/crm/crm-network.service.ts",
           "apps/server/src/modules/key-cortex/memory-path-registry.ts"
         ],
+        "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/modules/commerce/money-state-writer-inventory.spec.ts",
           "apps/server/src/modules/key-cortex/memory-path-census.spec.ts",
@@ -2009,7 +1996,7 @@
           "apps/server/test/contact-phone-e164.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 6
+        "totalLiveCallers": 8
       }
     },
     {
@@ -2376,16 +2363,16 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/prisma/transaction-conflict.spec.ts",
+          "apps/server/src/modules/marketplace/fulfillment-routing-modularity.spec.ts",
           "apps/server/src/modules/marketplace/order-transitions-r1.spec.ts",
           "apps/server/src/modules/marketplace/settle-no-stock-r1.spec.ts",
           "apps/server/test/books-write-scope.integration.test.ts",
           "apps/server/test/census-marketplace.integration.test.ts",
           "apps/server/test/contact-reads-noncrm-visibility.integration.test.ts",
-          "apps/server/test/inventory-summary-skus.integration.test.ts",
-          "apps/server/test/invoice-status-events.integration.test.ts"
+          "apps/server/test/inventory-summary-skus.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 17
+        "totalLiveCallers": 20
       }
     },
     {
@@ -2492,7 +2479,7 @@
           "apps/server/test/timeline-scope.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 25
+        "totalLiveCallers": 26
       }
     },
     {
@@ -2596,7 +2583,7 @@
           "apps/server/test/data-cleanup-scripts.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 23
+        "totalLiveCallers": 24
       }
     },
     {
@@ -2776,21 +2763,28 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E2_CODED_UNWIRED",
+      "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
         "runtimeFiles": [
-          "apps/server/src/core/config/approval-model-registry.ts"
+          "apps/server/src/core/config/approval-model-registry.ts",
+          "apps/server/src/modules/key-cortex/key-idempotency.service.ts"
         ],
-        "wiredRuntimeFiles": [],
+        "wiredRuntimeFiles": [
+          "apps/server/src/modules/key-cortex/key-idempotency.service.ts"
+        ],
         "unwiredRuntimeFiles": [
           "apps/server/src/core/config/approval-model-registry.ts"
         ],
         "testFiles": [
           "apps/server/src/core/config/approval-model-census.spec.ts",
-          "apps/server/src/core/tenant/background-tenancy-census.spec.ts"
+          "apps/server/src/core/tenant/background-tenancy-census.spec.ts",
+          "apps/server/src/modules/ai/action-dispatcher-claim-r1.spec.ts",
+          "apps/server/src/modules/key-cortex/key-idempotency.service.spec.ts",
+          "apps/server/test/key-dispatch-claim.integration.test.ts",
+          "apps/server/test/key-idempotency-claim.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 0
+        "totalLiveCallers": 3
       }
     },
     {
@@ -2867,7 +2861,7 @@
           "apps/server/test/books-write-scope.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 20
+        "totalLiveCallers": 21
       }
     },
     {
@@ -3198,7 +3192,7 @@
           "apps/server/src/modules/ai/cortex-tool-bridge.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 55
+        "totalLiveCallers": 54
       }
     },
     {
@@ -3264,12 +3258,12 @@
         "testFiles": [
           "apps/server/src/core/inventory/purchase-order-lines.spec.ts",
           "apps/server/src/modules/ai/key-tool-domain-hide.spec.ts",
+          "apps/server/src/modules/marketplace/fulfillment-routing-modularity.spec.ts",
           "apps/server/src/modules/marketplace/order-public-status.spec.ts",
           "apps/server/src/modules/marketplace/order-transitions-r1.spec.ts",
           "apps/server/src/modules/marketplace/settle-no-stock-r1.spec.ts",
           "apps/server/src/modules/payments/getting-paid-checkout.spec.ts",
-          "apps/server/src/modules/site/store-order-money-scope.spec.ts",
-          "apps/server/src/modules/site/store-order-public-order-email.spec.ts"
+          "apps/server/src/modules/site/store-order-money-scope.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 17
@@ -3306,8 +3300,8 @@
           "apps/server/src/modules/catalog/store-add-idempotent-r1.spec.ts",
           "apps/server/src/modules/commerce/inventory-mode-agreement.spec.ts",
           "apps/server/src/modules/key-cortex/adapters/bookings-adapter.service.spec.ts",
-          "apps/server/src/modules/marketplace/order-transitions-r1.spec.ts",
-          "apps/server/src/modules/marketplace/settle-no-stock-r1.spec.ts"
+          "apps/server/src/modules/marketplace/fulfillment-routing-modularity.spec.ts",
+          "apps/server/src/modules/marketplace/order-transitions-r1.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 38
@@ -3374,10 +3368,10 @@
           "apps/server/src/modules/finance/books-write-scope.spec.ts",
           "apps/server/src/modules/marketplace/order-public-status.spec.ts",
           "apps/server/src/modules/marketplace/order-transitions-r1.spec.ts",
+          "apps/server/src/modules/marketplace/purchase-order-scope.spec.ts",
           "apps/server/test/books-write-scope.integration.test.ts",
           "apps/server/test/business-meta-writers.integration.test.ts",
-          "apps/server/test/census-marketplace.integration.test.ts",
-          "apps/server/test/contact-reads-noncrm-visibility.integration.test.ts"
+          "apps/server/test/census-marketplace.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 5
@@ -3490,6 +3484,7 @@
           "apps/server/src/modules/ai/flow-chat-tool-action.spec.ts"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/lib/state.mjs",
           "scripts/agent-memory/tests/lib.spec.mjs"
         ],
         "totalLiveCallers": 11
@@ -3809,7 +3804,7 @@
           "apps/server/src/modules/ai/cortex-tool-bridge.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 93
+        "totalLiveCallers": 94
       }
     },
     {
@@ -3991,12 +3986,12 @@
         "testFiles": [
           "apps/server/src/modules/capabilities/runtime-defects-and-t3-wiring.spec.ts",
           "apps/server/src/modules/finance/books-write-scope.spec.ts",
+          "apps/server/src/modules/marketplace/purchase-order-scope.spec.ts",
           "apps/server/test/books-write-scope.integration.test.ts",
           "apps/server/test/census-marketplace.integration.test.ts",
           "apps/server/test/contact-reads-noncrm-visibility.integration.test.ts",
           "apps/server/test/inventory-summary-skus.integration.test.ts",
-          "apps/server/test/job-runner-claims.integration.test.ts",
-          "apps/server/test/marketplace-routing-concurrency.integration.test.ts"
+          "apps/server/test/job-runner-claims.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 24
@@ -4189,11 +4184,11 @@
           "apps/server/src/modules/bookings/bookings.controller.spec.ts",
           "apps/server/src/modules/capabilities/runtime-defects-and-t3-wiring.spec.ts",
           "apps/server/src/modules/finance/books-write-scope.spec.ts",
+          "apps/server/src/modules/marketplace/purchase-order-scope.spec.ts",
           "apps/server/src/modules/subscriptions/plan-limit-boolean-entitlements.spec.ts",
           "apps/server/src/modules/subscriptions/subscriptions-d335.spec.ts",
           "apps/server/src/modules/subscriptions/subscriptions-plan-validation.spec.ts",
-          "apps/server/src/modules/subscriptions/subscriptions.controller.spec.ts",
-          "apps/server/test/accrual-revenue-splits.integration.test.ts"
+          "apps/server/src/modules/subscriptions/subscriptions.controller.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 25
@@ -4329,11 +4324,11 @@
           "apps/server/src/modules/capabilities/runtime-defects-and-t3-wiring.spec.ts",
           "apps/server/src/modules/commerce/recurring-invoice-history.spec.ts",
           "apps/server/src/modules/finance/books-write-scope.spec.ts",
+          "apps/server/src/modules/marketplace/purchase-order-scope.spec.ts",
           "apps/server/test/books-write-scope.integration.test.ts",
           "apps/server/test/census-marketplace.integration.test.ts",
           "apps/server/test/commerce-contact-bind-visibility.integration.test.ts",
-          "apps/server/test/commerce-currency.integration.test.ts",
-          "apps/server/test/commerce-document-numbering.integration.test.ts"
+          "apps/server/test/commerce-currency.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 9
@@ -4405,7 +4400,7 @@
           "apps/server/src/modules/key-cortex/key-cortex-compensation.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 37
+        "totalLiveCallers": 36
       }
     },
     {
@@ -4439,7 +4434,7 @@
           "apps/server/src/modules/finance/finance-coa-lock-timeout.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 660
+        "totalLiveCallers": 661
       }
     },
     {
@@ -4465,17 +4460,17 @@
         ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
+          "apps/server/src/core/finance/financial-precision-hardening.spec.ts",
           "apps/server/src/modules/expenses/expense-receipt-read-r2.spec.ts",
           "apps/server/src/modules/expenses/expenses-date-bounds-r1.spec.ts",
           "apps/server/src/modules/expenses/expenses-date-bounds.spec.ts",
           "apps/server/src/modules/finance/expense-posting.service.spec.ts",
           "apps/server/src/modules/key-cortex/adapters/finance-adapter.service.spec.ts",
           "apps/server/test/bill-pay-account.integration.test.ts",
-          "apps/server/test/books-read-doors.integration.test.ts",
-          "apps/server/test/cash-position.integration.test.ts"
+          "apps/server/test/books-read-doors.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 31
+        "totalLiveCallers": 32
       }
     },
     {
@@ -4511,7 +4506,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 679
+        "totalLiveCallers": 680
       }
     },
     {
@@ -4543,11 +4538,11 @@
           "apps/server/src/core/config/approval-model-census.spec.ts",
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/core/deterministic/step2-runtime-wiring.spec.ts",
           "apps/server/src/core/scheduling/cron-occurrence-census.spec.ts",
-          "apps/server/src/core/scheduling/occurrence-claim.spec.ts",
-          "apps/server/src/core/tenant/background-tenancy-census.spec.ts"
+          "apps/server/src/core/scheduling/occurrence-claim.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 121
@@ -4572,14 +4567,14 @@
         ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
+          "apps/server/src/core/finance/financial-precision-hardening.spec.ts",
           "apps/server/src/modules/expenses/expense-receipt-read-r2.spec.ts",
           "apps/server/src/modules/expenses/expenses-date-bounds-r1.spec.ts",
           "apps/server/src/modules/expenses/expenses-date-bounds.spec.ts",
           "apps/server/src/modules/finance/expense-posting.service.spec.ts",
           "apps/server/src/modules/key-cortex/adapters/finance-adapter.service.spec.ts",
           "apps/server/test/bill-pay-account.integration.test.ts",
-          "apps/server/test/books-read-doors.integration.test.ts",
-          "apps/server/test/cash-position.integration.test.ts"
+          "apps/server/test/books-read-doors.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 17
@@ -4683,12 +4678,12 @@
         "testFiles": [
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/modules/key-autonomy/action-boundary/key-safe-mode.spec.ts",
           "apps/server/src/modules/livekit/livekit.service.spec.ts",
           "apps/server/src/modules/site/presence/presence-zod4-p305d.spec.ts",
-          "apps/server/test/token-encryption-key-census.integration.test.ts",
-          "apps/web/src/lib/__tests__/env-zod4-p305d.test.ts"
+          "apps/server/test/token-encryption-key-census.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 92
@@ -5060,18 +5055,27 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
-        "runtimeFiles": [],
-        "wiredRuntimeFiles": [],
+        "runtimeFiles": [
+          "apps/web/src/app/page.tsx"
+        ],
+        "wiredRuntimeFiles": [
+          "apps/web/src/app/page.tsx"
+        ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
+          "apps/web/e2e/auth-helpers.spec.ts",
           "apps/web/e2e/sweep-public-site.spec.ts",
-          "apps/web/src/app/__tests__/homepage-approved-copy.ts",
-          "apps/web/src/app/__tests__/homepage-true-only.test.tsx"
+          "apps/web/src/__tests__/marketing-redirect-gate.test.ts",
+          "apps/web/src/__tests__/server-page-params.census.test.ts",
+          "apps/web/src/app/__tests__/homepage-true-only.test.tsx",
+          "apps/web/src/app/__tests__/public-links-book-slug.test.tsx",
+          "apps/web/src/app/admin/__tests__/admin-layout-login-exempt.test.tsx",
+          "apps/web/src/app/admin/cognition/__tests__/cognition-centre.test.tsx"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 0
+        "totalLiveCallers": 10
       }
     },
     {
@@ -5377,13 +5381,13 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/modules/ai/key-tool-domain-hide.spec.ts",
+          "apps/server/src/modules/marketplace/fulfillment-routing-modularity.spec.ts",
           "apps/server/src/modules/marketplace/order-public-status.spec.ts",
           "apps/server/src/modules/marketplace/order-transitions-r1.spec.ts",
           "apps/server/src/modules/marketplace/settle-no-stock-r1.spec.ts",
           "apps/server/src/modules/payments/getting-paid-checkout.spec.ts",
           "apps/server/src/modules/site/store-order-money-scope.spec.ts",
-          "apps/server/src/modules/site/store-order-public-order-email.spec.ts",
-          "apps/server/src/modules/site/store-order.service.spec.ts"
+          "apps/server/src/modules/site/store-order-public-order-email.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 15
@@ -5408,14 +5412,14 @@
         ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
+          "apps/server/src/modules/marketplace/fulfillment-routing-modularity.spec.ts",
           "apps/server/src/modules/marketplace/order-transitions-r1.spec.ts",
           "apps/server/src/modules/marketplace/settle-no-stock-r1.spec.ts",
           "apps/server/src/modules/payments/getting-paid-checkout.spec.ts",
           "apps/server/src/modules/site/store-order-money-scope.spec.ts",
           "apps/server/src/modules/site/store-order-public-order-email.spec.ts",
           "apps/server/src/modules/site/store-order.service.spec.ts",
-          "apps/server/test/books-write-scope.integration.test.ts",
-          "apps/server/test/census-v1-b.integration.test.ts"
+          "apps/server/test/books-write-scope.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 11
@@ -5658,21 +5662,30 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E2_CODED_UNWIRED",
+      "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
         "runtimeFiles": [
-          "apps/server/src/modules/key-cortex/cognitive-runtime-registry.ts"
+          "apps/server/src/modules/key-cortex/cognitive-runtime-registry.ts",
+          "apps/server/src/modules/key-cortex/key-cortex-consciousness.service.ts"
         ],
-        "wiredRuntimeFiles": [],
+        "wiredRuntimeFiles": [
+          "apps/server/src/modules/key-cortex/key-cortex-consciousness.service.ts"
+        ],
         "unwiredRuntimeFiles": [
           "apps/server/src/modules/key-cortex/cognitive-runtime-registry.ts"
         ],
         "testFiles": [
+          "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts",
+          "apps/server/src/modules/key-cortex/__tests__/genome-reads-residual-round4.spec.ts",
+          "apps/server/src/modules/key-cortex/__tests__/genome-reads-residual.spec.ts",
           "apps/server/src/modules/key-cortex/action-intent.spec.ts",
-          "apps/server/src/modules/key-cortex/cognitive-runtime-census.spec.ts"
+          "apps/server/src/modules/key-cortex/cognitive-runtime-census.spec.ts",
+          "apps/server/src/modules/key-cortex/key-cortex-salience-sight-conscious.spec.ts",
+          "apps/server/test/ai-direct-provider-503.integration.test.ts",
+          "apps/server/test/autonomy-profile-authority.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 0
+        "totalLiveCallers": 3
       }
     },
     {
@@ -5824,17 +5837,27 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
-        "runtimeFiles": [],
-        "wiredRuntimeFiles": [],
+        "runtimeFiles": [
+          "apps/web/src/components/providers.tsx"
+        ],
+        "wiredRuntimeFiles": [
+          "apps/web/src/components/providers.tsx"
+        ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts",
-          "apps/web/src/hooks/__tests__/use-app-layout-logout-toasts.test.tsx"
+          "apps/web/src/components/__tests__/command-palette-open.test.tsx",
+          "apps/web/src/components/__tests__/key-ctrlj-owner.test.tsx",
+          "apps/web/src/components/__tests__/overlay-stacking.test.tsx",
+          "apps/web/src/components/key/__tests__/key-agent-ptt-security-r3.test.tsx",
+          "apps/web/src/components/key/__tests__/key-agent-ptt-security.test.tsx",
+          "apps/web/src/components/key/__tests__/key-agent-ptt-space.test.tsx",
+          "apps/web/src/components/key/__tests__/key-shell-smoke-repair.test.tsx"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 0
+        "totalLiveCallers": 1
       }
     },
     {
@@ -6018,6 +6041,9 @@
           "scripts/security/tests/secret-scan-contract.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/lib/events.mjs",
+          "scripts/agent-control/lib/stale-gates.mjs",
+          "scripts/agent-control/tests/workflow-integrity.spec.mjs",
           "scripts/ci/gate-ledger-census.spec.mjs",
           "scripts/ci/runtime-pin.spec.mjs"
         ],
@@ -6044,11 +6070,10 @@
           "apps/server/src/modules/key-cortex/key-cortex-event.service.ts",
           "apps/server/src/modules/key-cortex/key-cortex-genome-bridge.service.ts",
           "apps/server/src/modules/key-cortex/key-cortex-metacognition.service.ts",
+          "apps/server/src/modules/key-cortex/memory-path-registry.ts",
           "apps/server/src/modules/key-cortex/unified-memory-retrieval.service.ts"
         ],
-        "unwiredRuntimeFiles": [
-          "apps/server/src/modules/key-cortex/memory-path-registry.ts"
-        ],
+        "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/deterministic/p1-memory-e07-unification.spec.ts",
           "apps/server/src/modules/key-cortex/__tests__/genome-context-for-reader.spec.ts",
@@ -6060,7 +6085,7 @@
           "apps/server/src/modules/key-cortex/__tests__/key-cortex-query-pipeline.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 31
+        "totalLiveCallers": 33
       }
     },
     {
@@ -6288,17 +6313,29 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
-        "runtimeFiles": [],
-        "wiredRuntimeFiles": [],
+        "runtimeFiles": [
+          "apps/web/src/app/app/command-center/today/today-blocks.tsx",
+          "apps/web/src/app/app/commerce/invoices/[id]/page.tsx"
+        ],
+        "wiredRuntimeFiles": [
+          "apps/web/src/app/app/command-center/today/today-blocks.tsx",
+          "apps/web/src/app/app/commerce/invoices/[id]/page.tsx"
+        ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts",
-          "apps/web/e2e/journeys/i-today.spec.ts"
+          "apps/web/e2e/auth-helpers.spec.ts",
+          "apps/web/e2e/journeys/i-today.spec.ts",
+          "apps/web/src/__tests__/marketing-redirect-gate.test.ts",
+          "apps/web/src/__tests__/server-page-params.census.test.ts",
+          "apps/web/src/app/__tests__/homepage-true-only.test.tsx",
+          "apps/web/src/app/__tests__/public-links-book-slug.test.tsx",
+          "apps/web/src/app/admin/__tests__/admin-layout-login-exempt.test.tsx"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 0
+        "totalLiveCallers": 11
       }
     },
     {
@@ -6602,7 +6639,7 @@
           "apps/server/src/modules/business-genome/key-genome/execution-status-proposal-sight.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 10
+        "totalLiveCallers": 9
       }
     },
     {
@@ -6887,7 +6924,7 @@
           "apps/server/src/modules/key-cortex/adapters/commerce-adapter.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 70
+        "totalLiveCallers": 69
       }
     },
     {
@@ -6925,7 +6962,7 @@
           "apps/server/src/modules/key-inbox/key-inbox.controller.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 82
+        "totalLiveCallers": 81
       }
     },
     {
@@ -6963,7 +7000,7 @@
           "apps/server/src/modules/commerce/system-actor-authority.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 64
+        "totalLiveCallers": 63
       }
     },
     {
@@ -6991,12 +7028,12 @@
         "testFiles": [
           "apps/server/src/modules/ai/legacy-promoted-tools.helper.spec.ts",
           "apps/server/src/modules/reports/ledger-reporting.service.spec.ts",
+          "apps/server/src/modules/reports/reports.controller.spec.ts",
+          "apps/server/src/modules/reports/reports.service.spec.ts",
           "apps/server/test/ai-direct-provider-503.integration.test.ts",
           "apps/server/test/autonomy-profile-authority.integration.test.ts",
           "apps/server/test/bank-token-encryption.integration.test.ts",
-          "apps/server/test/books-read-doors.integration.test.ts",
-          "apps/server/test/books-read-scope.integration.test.ts",
-          "apps/server/test/books-write-scope.integration.test.ts"
+          "apps/server/test/books-read-doors.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 18
@@ -7067,23 +7104,22 @@
         ],
         "wiredRuntimeFiles": [
           "apps/server/src/modules/key-cortex/memory-class-read-projection.ts",
-          "apps/server/src/modules/key-cortex/memory-eval-suite.ts"
-        ],
-        "unwiredRuntimeFiles": [
+          "apps/server/src/modules/key-cortex/memory-eval-suite.ts",
           "apps/server/src/modules/key-cortex/memory-path-registry.ts"
         ],
+        "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/deterministic/wave4b-d12-chaos-and-d09-fault.spec.ts",
           "apps/server/src/modules/key-cortex/__tests__/cognitive-event-projection.spec.ts",
+          "apps/server/src/modules/key-cortex/dm05-registries-modularity.spec.ts",
           "apps/server/src/modules/key-cortex/memory-class-read-r1.spec.ts",
           "apps/server/src/modules/key-cortex/memory-eval-suite-hardening.spec.ts",
           "apps/server/src/modules/key-cortex/memory-eval-suite.spec.ts",
           "apps/server/src/modules/key-cortex/memory-path-census.spec.ts",
-          "apps/server/src/modules/key-cortex/wave3c-ground-truth-telemetry.spec.ts",
-          "apps/server/src/modules/realtime/sse-scope-isolation.spec.ts"
+          "apps/server/src/modules/key-cortex/wave3c-ground-truth-telemetry.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 32
+        "totalLiveCallers": 34
       }
     },
     {
@@ -7106,13 +7142,13 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/modules/reports/ledger-reporting.service.spec.ts",
+          "apps/server/src/modules/reports/reports.controller.spec.ts",
+          "apps/server/src/modules/reports/reports.service.spec.ts",
           "apps/server/test/bank-token-encryption.integration.test.ts",
           "apps/server/test/books-read-doors.integration.test.ts",
           "apps/server/test/books-read-scope.integration.test.ts",
           "apps/server/test/books-write-scope.integration.test.ts",
-          "apps/server/test/cash-position.integration.test.ts",
-          "apps/server/test/census-open-writes.integration.test.ts",
-          "apps/server/test/coa-seeder-input.integration.test.ts"
+          "apps/server/test/cash-position.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 8
@@ -7153,7 +7189,7 @@
           "apps/server/src/modules/commerce/bare-id-token-only.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 61
+        "totalLiveCallers": 60
       }
     },
     {
@@ -7636,7 +7672,7 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/modules/ai/code-executor.service.ts"
@@ -7651,7 +7687,9 @@
           "apps/server/test/key-chat-ops-scope.integration.test.ts",
           "scripts/agent-control/tests/autopilot-workflow.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/tests/autopilot-workflow.spec.mjs"
+        ],
         "totalLiveCallers": 3
       }
     },
@@ -7662,7 +7700,7 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -7674,7 +7712,9 @@
           "apps/web/e2e/sweep-team.spec.ts",
           "apps/web/e2e/sweep-timeline-channels.spec.ts"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/proof-mutation.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -7852,7 +7892,7 @@
           "apps/server/src/modules/commerce/invoice-workflow.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 55
+        "totalLiveCallers": 54
       }
     },
     {
@@ -8275,17 +8315,29 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
-        "runtimeFiles": [],
-        "wiredRuntimeFiles": [],
+        "runtimeFiles": [
+          "apps/web/src/app/app/crm/contacts/[contactId]/layout.tsx",
+          "apps/web/src/lib/status-labels.ts"
+        ],
+        "wiredRuntimeFiles": [
+          "apps/web/src/app/app/crm/contacts/[contactId]/layout.tsx",
+          "apps/web/src/lib/status-labels.ts"
+        ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts",
-          "apps/web/src/app/app/crm/contacts/[contactId]/__tests__/contact-header-plain-status.test.tsx"
+          "apps/web/src/__tests__/marketing-redirect-gate.test.ts",
+          "apps/web/src/app/__tests__/homepage-true-only.test.tsx",
+          "apps/web/src/app/admin/__tests__/admin-layout-d290.test.tsx",
+          "apps/web/src/app/admin/__tests__/admin-layout-login-exempt.test.tsx",
+          "apps/web/src/app/admin/__tests__/admin-own-identity.test.tsx",
+          "apps/web/src/app/app/calendar/__tests__/ui-copy.test.tsx",
+          "apps/web/src/app/app/crm/contacts/[contactId]/__tests__/contact-denial-states.test.tsx"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 0
+        "totalLiveCallers": 11
       }
     },
     {
@@ -8459,14 +8511,14 @@
         ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
+          "apps/server/src/core/finance/financial-precision-hardening.spec.ts",
           "apps/server/src/modules/expenses/expense-receipt-read-r2.spec.ts",
           "apps/server/src/modules/expenses/expenses-date-bounds-r1.spec.ts",
           "apps/server/src/modules/expenses/expenses-date-bounds.spec.ts",
           "apps/server/src/modules/key-cortex/adapters/finance-adapter.service.spec.ts",
           "apps/server/test/bill-pay-account.integration.test.ts",
           "apps/server/test/books-read-doors.integration.test.ts",
-          "apps/server/test/cash-position.integration.test.ts",
-          "apps/server/test/commerce-currency.integration.test.ts"
+          "apps/server/test/cash-position.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 7
@@ -8543,17 +8595,26 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
-        "runtimeFiles": [],
-        "wiredRuntimeFiles": [],
+        "runtimeFiles": [
+          "apps/web/src/app/app/commerce/products/product-form-modal.tsx",
+          "apps/web/src/app/app/commerce/products/products-panel.tsx"
+        ],
+        "wiredRuntimeFiles": [
+          "apps/web/src/app/app/commerce/products/product-form-modal.tsx",
+          "apps/web/src/app/app/commerce/products/products-panel.tsx"
+        ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts",
-          "apps/web/e2e/journeys/b-catalog.spec.ts"
+          "apps/web/e2e/journeys/b-catalog.spec.ts",
+          "apps/web/src/app/app/commerce/products/__tests__/product-form-focus.test.tsx",
+          "apps/web/src/components/ui/__tests__/overlay-stack-app-overlays-r2.test.tsx",
+          "apps/web/src/components/ui/__tests__/overlay-stack-app-overlays.test.tsx"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 0
+        "totalLiveCallers": 2
       }
     },
     {
@@ -8779,7 +8840,7 @@
           "apps/server/test/timeline-scope.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 25
+        "totalLiveCallers": 26
       }
     },
     {
@@ -9096,7 +9157,7 @@
           "apps/server/src/modules/payments/getting-paid-checkout.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 22
+        "totalLiveCallers": 21
       }
     },
     {
@@ -9706,11 +9767,10 @@
           "apps/server/src/modules/key-cortex/memory-path-registry.ts"
         ],
         "wiredRuntimeFiles": [
-          "apps/server/src/modules/key-cortex/memory-consolidation.service.ts"
-        ],
-        "unwiredRuntimeFiles": [
+          "apps/server/src/modules/key-cortex/memory-consolidation.service.ts",
           "apps/server/src/modules/key-cortex/memory-path-registry.ts"
         ],
+        "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/deterministic/p1-memory-e07-unification.spec.ts",
           "apps/server/src/modules/ai/semantic-memory-temporal-dedup.spec.ts",
@@ -9722,7 +9782,7 @@
           "apps/server/test/key-cortex-action-audit.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 1
+        "totalLiveCallers": 3
       }
     },
     {
@@ -10357,7 +10417,7 @@
           "apps/server/src/modules/commerce/system-actor-authority.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 31
+        "totalLiveCallers": 30
       }
     },
     {
@@ -10393,7 +10453,7 @@
           "apps/server/test/inventory-summary-skus.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 19
+        "totalLiveCallers": 20
       }
     },
     {
@@ -10469,7 +10529,7 @@
           "apps/server/src/modules/community/community-relationship-start.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 14
+        "totalLiveCallers": 13
       }
     },
     {
@@ -10524,7 +10584,7 @@
           "apps/server/src/modules/commerce/invoice-status-contract.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 56
+        "totalLiveCallers": 55
       }
     },
     {
@@ -10582,18 +10642,21 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
-        "runtimeFiles": [],
-        "wiredRuntimeFiles": [],
+        "runtimeFiles": [
+          "apps/server/src/modules/payments/payments-ops.controller.ts"
+        ],
+        "wiredRuntimeFiles": [
+          "apps/server/src/modules/payments/payments-ops.controller.ts"
+        ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
-          "apps/server/src/core/config/rest-scope-census.spec.ts",
           "apps/server/src/core/deterministic/constitution-wave5b-partial-closure.spec.ts",
           "apps/server/test/stripe-ops-tenancy.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 0
+        "totalLiveCallers": 1
       }
     },
     {
@@ -10942,6 +11005,7 @@
           "scripts/ci/agent-control-wave.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/tests/proof-mutation-cleanup.spec.mjs",
           "scripts/agent-memory/tests/next.spec.mjs",
           "scripts/ci/agent-control-wave.spec.mjs"
         ],
@@ -11110,7 +11174,7 @@
           "apps/server/src/modules/commerce/system-actor-authority.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 67
+        "totalLiveCallers": 66
       }
     },
     {
@@ -11352,7 +11416,7 @@
           "apps/server/src/modules/key-cortex/key-cortex-compensation.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 29
+        "totalLiveCallers": 28
       }
     },
     {
@@ -11488,7 +11552,7 @@
           "apps/server/src/modules/commerce/system-actor-authority.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 31
+        "totalLiveCallers": 30
       }
     },
     {
@@ -11518,7 +11582,7 @@
           "apps/server/src/modules/payments/getting-paid-checkout.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 22
+        "totalLiveCallers": 21
       }
     },
     {
@@ -11528,7 +11592,7 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -11539,7 +11603,15 @@
           "scripts/agent-control/tests/worker.spec.mjs",
           "scripts/agent-control/tests/workflow-integrity.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/auto-merge-admitted.mjs",
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/events.mjs",
+          "scripts/agent-control/tests/admission.spec.mjs",
+          "scripts/agent-control/tests/worker-ledger.spec.mjs",
+          "scripts/agent-control/tests/worker.spec.mjs",
+          "scripts/agent-control/tests/workflow-integrity.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -11550,7 +11622,7 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -11558,7 +11630,9 @@
         "testFiles": [
           "apps/server/test/schema-sync-path.integration.test.ts"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/assert-contact-identity-uniques.sql"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -11635,7 +11709,7 @@
           "apps/server/src/modules/ai/do-not-say-enforcement.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 43
+        "totalLiveCallers": 42
       }
     },
     {
@@ -11707,7 +11781,7 @@
           "apps/server/src/modules/payments/getting-paid-checkout.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 25
+        "totalLiveCallers": 24
       }
     },
     {
@@ -11733,17 +11807,17 @@
         ],
         "unwiredRuntimeFiles": [],
         "testFiles": [
+          "apps/server/src/core/finance/financial-precision-hardening.spec.ts",
           "apps/server/src/modules/expenses/expense-receipt-read-r2.spec.ts",
           "apps/server/src/modules/expenses/expenses-date-bounds-r1.spec.ts",
           "apps/server/src/modules/expenses/expenses-date-bounds.spec.ts",
           "apps/server/src/modules/key-cortex/adapters/finance-adapter.service.spec.ts",
           "apps/server/test/bill-pay-account.integration.test.ts",
           "apps/server/test/books-read-doors.integration.test.ts",
-          "apps/server/test/cash-position.integration.test.ts",
-          "apps/server/test/commerce-currency.integration.test.ts"
+          "apps/server/test/cash-position.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 33
+        "totalLiveCallers": 34
       }
     },
     {
@@ -11850,7 +11924,7 @@
           "apps/server/src/modules/ai/graph-action-scope-array.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 675
+        "totalLiveCallers": 676
       }
     },
     {
@@ -11922,7 +11996,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 668
+        "totalLiveCallers": 669
       }
     },
     {
@@ -12036,7 +12110,7 @@
           "apps/server/src/modules/commerce/invoice-workflow.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 87
+        "totalLiveCallers": 86
       }
     },
     {
@@ -12098,10 +12172,10 @@
           "apps/server/src/modules/finance/books-write-scope.spec.ts",
           "apps/server/src/modules/marketplace/order-public-status.spec.ts",
           "apps/server/src/modules/marketplace/order-transitions-r1.spec.ts",
+          "apps/server/src/modules/marketplace/purchase-order-scope.spec.ts",
           "apps/server/src/modules/payments/getting-paid-checkout.spec.ts",
           "apps/server/src/modules/site/store-order-money-scope.spec.ts",
-          "apps/server/src/modules/site/store-order-public-order-email.spec.ts",
-          "apps/server/src/modules/site/store-order.service.spec.ts"
+          "apps/server/src/modules/site/store-order-public-order-email.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 12
@@ -12142,7 +12216,7 @@
           "apps/server/src/modules/commerce/invoice-workflow.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 58
+        "totalLiveCallers": 57
       }
     },
     {
@@ -12517,7 +12591,7 @@
           "apps/server/src/modules/payments/getting-paid-checkout.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 22
+        "totalLiveCallers": 21
       }
     },
     {
@@ -12555,7 +12629,7 @@
           "apps/server/src/modules/ai/do-not-say-enforcement.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 50
+        "totalLiveCallers": 49
       }
     },
     {
@@ -12587,7 +12661,7 @@
           "apps/server/src/modules/commerce/system-actor-authority.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 29
+        "totalLiveCallers": 28
       }
     },
     {
@@ -13265,19 +13339,12 @@
       "sourcePath": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E2_CODED_UNWIRED",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
-        "runtimeFiles": [
-          "apps/server/src/modules/key-cortex/memory-path-registry.ts"
-        ],
+        "runtimeFiles": [],
         "wiredRuntimeFiles": [],
-        "unwiredRuntimeFiles": [
-          "apps/server/src/modules/key-cortex/memory-path-registry.ts"
-        ],
+        "unwiredRuntimeFiles": [],
         "testFiles": [
-          "apps/server/src/modules/key-cortex/memory-path-census.spec.ts",
-          "apps/server/test/memory-class-columns.integration.test.ts",
-          "apps/server/test/memory-eval-leak.integration.test.ts",
           "scripts/ci/constitution-architectural-bounds.spec.mjs"
         ],
         "ciGateFiles": [
@@ -14493,7 +14560,7 @@
           "apps/server/src/core/auth/supabase-auth.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 2274
+        "totalLiveCallers": 2283
       }
     },
     {
@@ -14569,7 +14636,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "KEYFLOWOS — Canonical ICM L0/L1 Front Door (`architecture/CANONICAL-STATE.md`)",
       "sourcePath": "architecture/CANONICAL-STATE.md",
-      "contentSha256": "ae150d440cd1eaa143d86844e6f2ce8c4cc744169e3c08341fb8274daca46702",
+      "contentSha256": "2fbe991ded607ef64650b29ae3c15773623caee86562e1264ca59080249c4331",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E3_RUNTIME_WIRED",
       "binding": {
@@ -14582,6 +14649,7 @@
           "scripts/ci/rd-atlas-integrity.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/control-room.json",
           "scripts/ci/audit-enforcement-truth.mjs",
           "scripts/ci/cca-enforcement.spec.mjs",
           "scripts/ci/constitution-371-enforcement.spec.mjs",
@@ -14688,7 +14756,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 658
+        "totalLiveCallers": 659
       }
     },
     {
@@ -14735,9 +14803,15 @@
         ],
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml",
-          "scripts/ci/runtime-pin.spec.mjs"
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/authority-effects.mjs",
+          "scripts/agent-control/lib/control-envelope.mjs",
+          "scripts/agent-control/lib/events.mjs",
+          "scripts/agent-control/lib/merge-grant.mjs",
+          "scripts/agent-control/lib/reconcile.mjs",
+          "scripts/agent-control/lib/truth.mjs"
         ],
-        "totalLiveCallers": 2517
+        "totalLiveCallers": 2526
       }
     },
     {
@@ -14828,7 +14902,7 @@
       "sourcePath": "architecture/migration-plan.md",
       "contentSha256": "4a40fdfaa81d6d84f491278a060a706344fdafed7f808595d46c17ceb4a12de0",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/web/src/lib/client.ts",
@@ -14854,8 +14928,13 @@
           "apps/server/src/modules/finance/finance-coa-lock-timeout.spec.ts",
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
-        "ciGateFiles": [],
-        "totalLiveCallers": 1314
+        "ciGateFiles": [
+          "scripts/agent-control/lib/authority-effects.mjs",
+          "scripts/agent-control/lib/platform-dag.mjs",
+          "scripts/agent-control/tests/platform-dag.spec.mjs",
+          "scripts/agent-control/validate-platform-dag.mjs"
+        ],
+        "totalLiveCallers": 1316
       }
     },
     {
@@ -16690,7 +16769,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 656
+        "totalLiveCallers": 657
       }
     },
     {
@@ -16836,7 +16915,7 @@
           "apps/server/src/modules/finance/finance-coa-lock-timeout.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 658
+        "totalLiveCallers": 659
       }
     },
     {
@@ -16868,11 +16947,11 @@
           "apps/server/src/core/prisma/nested-encrypted-reads.spec.ts",
           "apps/server/src/core/prisma/tenant-model-list.spec.ts",
           "apps/server/src/modules/ai/ai-usage.service.spec.ts",
-          "apps/server/src/modules/ai/flow-dispatcher-tenant.spec.ts",
-          "apps/server/src/modules/ai/handler-coverage-ratchet.spec.ts"
+          "apps/server/src/modules/ai/capability-map/capability-map-modularity.spec.ts",
+          "apps/server/src/modules/ai/flow-dispatcher-tenant.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 663
+        "totalLiveCallers": 664
       }
     },
     {
@@ -16918,7 +16997,7 @@
         "ciGateFiles": [
           "scripts/ci/cca-enforcement.spec.mjs"
         ],
-        "totalLiveCallers": 101
+        "totalLiveCallers": 100
       }
     },
     {
@@ -17054,7 +17133,7 @@
           ".github/workflows/ci-cd.yml",
           "scripts/ci/runtime-pin.spec.mjs"
         ],
-        "totalLiveCallers": 3204
+        "totalLiveCallers": 3214
       }
     },
     {
@@ -17102,7 +17181,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 1441
+        "totalLiveCallers": 1449
       }
     },
     {
@@ -17153,7 +17232,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 663
+        "totalLiveCallers": 664
       }
     },
     {
@@ -17183,7 +17262,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 657
+        "totalLiveCallers": 658
       }
     },
     {
@@ -17229,7 +17308,7 @@
           "apps/server/src/core/auth/supabase-auth.service.provider.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 1357
+        "totalLiveCallers": 1364
       }
     },
     {
@@ -17264,12 +17343,12 @@
         "testFiles": [
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/modules/ai/ai-usage.service.spec.ts",
           "apps/server/src/modules/ai/anthropic-tool-parity-r2.spec.ts",
           "apps/server/src/modules/ai/anthropic-tool-parity.spec.ts",
-          "apps/server/src/modules/ai/contract-violation-state.spec.ts",
-          "apps/server/src/modules/ai/flow-orchestrator-stream-error.spec.ts"
+          "apps/server/src/modules/ai/contract-violation-state.spec.ts"
         ],
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml",
@@ -17338,7 +17417,7 @@
           "apps/server/src/modules/ai/u05-r1-adversarial-acceptance.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 103
+        "totalLiveCallers": 98
       }
     },
     {
@@ -17625,7 +17704,7 @@
           "apps/server/src/modules/finance/books-read-scope.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 123
+        "totalLiveCallers": 124
       }
     },
     {
@@ -17676,7 +17755,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 1791
+        "totalLiveCallers": 1798
       }
     },
     {
@@ -17726,7 +17805,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 628
+        "totalLiveCallers": 634
       }
     },
     {
@@ -17778,7 +17857,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 321
+        "totalLiveCallers": 327
       }
     },
     {
@@ -17827,7 +17906,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 347
+        "totalLiveCallers": 353
       }
     },
     {
@@ -17871,7 +17950,7 @@
           "apps/server/src/modules/ai/ai-message-sender.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 202
+        "totalLiveCallers": 201
       }
     },
     {
@@ -17915,7 +17994,7 @@
           "apps/server/src/modules/ai/v1-tool-allowlist.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 177
+        "totalLiveCallers": 176
       }
     },
     {
@@ -18030,7 +18109,7 @@
           "apps/server/src/modules/commerce/d46-write-routes.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 686
+        "totalLiveCallers": 687
       }
     },
     {
@@ -18075,7 +18154,7 @@
           "apps/server/src/modules/commerce/system-actor-authority.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 32
+        "totalLiveCallers": 31
       }
     },
     {
@@ -18107,7 +18186,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 657
+        "totalLiveCallers": 658
       }
     },
     {
@@ -18155,7 +18234,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 293
+        "totalLiveCallers": 300
       }
     },
     {
@@ -18248,7 +18327,7 @@
           ".github/workflows/ci-cd.yml",
           "scripts/ci/runtime-pin.spec.mjs"
         ],
-        "totalLiveCallers": 1036
+        "totalLiveCallers": 1033
       }
     },
     {
@@ -18375,12 +18454,12 @@
           "apps/server/src/core/deterministic/wave3a-live-wiring.spec.ts",
           "apps/server/src/core/deterministic/wave4b-d12-chaos-and-d09-fault.spec.ts",
           "apps/server/src/core/event-bus/event-wiring.spec.ts",
-          "apps/server/src/modules/ai/action-dispatcher-no-blind-retry.spec.ts",
-          "apps/server/src/modules/ai/asset-tools.spec.ts",
-          "apps/server/src/modules/ai/attachment-persist-separate.spec.ts"
+          "apps/server/src/core/finance/financial-precision-hardening.spec.ts",
+          "apps/server/src/core/security/server-security-hardening.spec.ts",
+          "apps/server/src/modules/ai/action-dispatcher-no-blind-retry.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 523
+        "totalLiveCallers": 531
       }
     },
     {
@@ -18513,7 +18592,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 714
+        "totalLiveCallers": 715
       }
     },
     {
@@ -18581,7 +18660,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 656
+        "totalLiveCallers": 657
       }
     },
     {
@@ -18698,6 +18777,7 @@
           "apps/web/next.config.ts",
           "apps/web/playwright.config.ts",
           "apps/web/src/app/global-error.ts",
+          "apps/web/src/app/global-error.tsx",
           "apps/web/src/app/robots.ts"
         ],
         "testFiles": [
@@ -18713,7 +18793,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 1048
+        "totalLiveCallers": 1056
       }
     },
     {
@@ -18723,13 +18803,22 @@
       "sourcePath": "docs/development/AGENT_AUTOPILOT_OPERATIONS.md",
       "contentSha256": "202e3ca9f864e736ac0eaba4a2c063fac7e3a8b3613df5e0f3e4ff5371dba770",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/audit-merge-records.mjs",
+          "scripts/agent-control/negative-controls.yaml",
+          "scripts/agent-control/proof-mutation.mjs",
+          "scripts/agent-control/record-auto-merge.mjs",
+          "scripts/agent-control/stale-gates.mjs",
+          "scripts/agent-control/status.mjs",
+          "scripts/agent-control/validate-dag.mjs",
+          "scripts/agent-control/worker-status.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -18740,13 +18829,22 @@
       "sourcePath": "docs/development/AGENT_AUTOPILOT.md",
       "contentSha256": "de08de40d047d2c4ab65560aa4da9fceec8c95fe1c44266629e59456619a6ba4",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/auto-merge-admitted.mjs",
+          "scripts/agent-control/lib/control-envelope.mjs",
+          "scripts/agent-control/list-open-impl-prs.mjs",
+          "scripts/agent-control/normalize-event.mjs",
+          "scripts/agent-control/orchestrate.mjs",
+          "scripts/agent-control/proof-mutation.mjs",
+          "scripts/agent-control/select-directive.mjs",
+          "scripts/agent-control/status.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -18766,7 +18864,14 @@
           "scripts/agent-control/tests/platform-dag.spec.mjs"
         ],
         "ciGateFiles": [
-          "scripts/ci/verify-agent-control-wave.mjs"
+          "scripts/agent-control/auto-merge-admitted.mjs",
+          "scripts/agent-control/control-room.json",
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/control-envelope.mjs",
+          "scripts/agent-control/lib/merge-grant.mjs",
+          "scripts/agent-control/lib/reconcile.mjs",
+          "scripts/agent-control/lib/semantic-review.mjs",
+          "scripts/agent-control/tests/platform-dag.spec.mjs"
         ],
         "totalLiveCallers": 0
       }
@@ -18926,6 +19031,8 @@
           "scripts/agent-memory/tests/lib.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/control-room.json",
+          "scripts/agent-control/tests/control-room-routing.spec.mjs",
           "scripts/agent-memory/tests/lib.spec.mjs"
         ],
         "totalLiveCallers": 0
@@ -18976,13 +19083,15 @@
       "sourcePath": "docs/development/agent-memory/WORKFLOW-IMPROVEMENTS.md",
       "contentSha256": "60a9bba8c34cca12a7e3c8e57f134d80a82d2501bed7f2001cfdb86cdfffb16b",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/proof-mutation.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -18993,13 +19102,15 @@
       "sourcePath": "docs/development/CONTROL-PLANE-RECOVERY-EVIDENCE-2026-11-06.md",
       "contentSha256": "098a2c3542d0ab5ce1b0792a2700321911f6a3b0d81b7b0f53671fb452f5fcfa",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/authority-effects.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -19082,7 +19193,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 747
+        "totalLiveCallers": 748
       }
     },
     {
@@ -19146,7 +19257,7 @@
           "apps/server/src/modules/ai/ai-usage.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 1219
+        "totalLiveCallers": 1227
       }
     },
     {
@@ -19262,13 +19373,18 @@
       "sourcePath": "docs/development/KEYFLOWOS_INTEGRATED_EXECUTION_RECOVERY_PROGRAMME.md",
       "contentSha256": "ace9f5536cb060028d7d64796bf0e3202c2b26d9d6bd9e6298419ec48c278e75",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/merge-grant.mjs",
+          "scripts/agent-control/lib/semantic-review.mjs",
+          "scripts/agent-control/status.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -19279,13 +19395,16 @@
       "sourcePath": "docs/development/KEYFLOWOS_PLATFORM_CONVERGENCE_PROGRAMME.md",
       "contentSha256": "70d9d44f83eb6a089aed226512477c25bf9d655c186b738dd92e44b2dbb9fd15",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/platform-dag.mjs",
+          "scripts/agent-control/validate-platform-dag.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -19334,7 +19453,7 @@
       "sourcePath": "docs/development/MULTI_AI_REVIEW_ARCHITECTURE.md",
       "contentSha256": "fe9ddb0f3fd3ce9b12d273407694b3e85639ec55c54ff78c813e90e437e74e60",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "packages/db/src/client.ts"
@@ -19353,8 +19472,12 @@
           "apps/server/src/modules/finance/finance-coa-lock-timeout.spec.ts",
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
-        "ciGateFiles": [],
-        "totalLiveCallers": 656
+        "ciGateFiles": [
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/control-envelope.mjs",
+          "scripts/agent-control/lib/merge-grant.mjs"
+        ],
+        "totalLiveCallers": 657
       }
     },
     {
@@ -19430,7 +19553,7 @@
           "apps/server/test/crm-search-tags-phone.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 34
+        "totalLiveCallers": 35
       }
     },
     {
@@ -19520,7 +19643,7 @@
       "sourcePath": "docs/development/PROGRAMME-APPRAISAL-2026-10-21.md",
       "contentSha256": "e7b75af7619e9d3849673a1dfcdb7a9d811fe1cb6fb90ded71efc9d4c4586796",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/modules/ai/model-gateway.service.ts",
@@ -19541,7 +19664,9 @@
           "apps/server/src/modules/ai/flow-orchestrator-stream-error.spec.ts",
           "apps/server/src/modules/ai/flow-orchestrator-stream-tool-turn-r1.spec.ts"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/merge-grant.mjs"
+        ],
         "totalLiveCallers": 27
       }
     },
@@ -19552,13 +19677,18 @@
       "sourcePath": "docs/development/proposals/WORKER-OWNERSHIP-HARDENING-PROPOSAL-001.md",
       "contentSha256": "49c4d0af1fc7320d908c83d832bc05c09635a57dc08466055261b90ff2ce0ba6",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/authority-effects.mjs",
+          "scripts/agent-control/lib/control-envelope.mjs",
+          "scripts/agent-control/select-directive.mjs",
+          "scripts/agent-control/status.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -19648,6 +19778,7 @@
         "testFiles": [
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/modules/key-autonomy/action-boundary/key-safe-mode.spec.ts",
           "apps/server/src/modules/livekit/livekit.service.spec.ts",
@@ -19701,7 +19832,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "Freelancer Hardening Roadmap",
       "sourcePath": "docs/FREELANCER_HARDENING_ROADMAP.md",
-      "contentSha256": "4d459dfc3f3db3cc5707500738910e88574a0695c139d1c42c188524608f1989",
+      "contentSha256": "438fdf2f27158ba3f959f2b984b0f828dabe829f15bb8e4d2cef2979dad78e8a",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E0_UNBOUND_OBLIGATION",
       "binding": {
@@ -19754,13 +19885,15 @@
       "sourcePath": "docs/intelligence/00-START-HERE.md",
       "contentSha256": "ddf09ec1cbd8f7afd59a2768b3125712abb7bfc4c296735616a4da4e5f13207a",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/status.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -22721,13 +22854,15 @@
       "sourcePath": "docs/intelligence/CANONICAL-SOURCE.md",
       "contentSha256": "f61e91d51dd2e79375195d4a04a9bc7a4a7d3f18f86d67d6ed9e87090e4ef8ba",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/status.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -24120,7 +24255,7 @@
           "apps/server/src/core/config/server-runtime-deps-p303.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 889
+        "totalLiveCallers": 890
       }
     },
     {
@@ -24690,7 +24825,7 @@
           "apps/server/src/modules/ai/flow-chat-semantic-memory-optional.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 129
+        "totalLiveCallers": 124
       }
     },
     {
@@ -25081,6 +25216,7 @@
         "testFiles": [
           "apps/server/src/core/config/gate-vacuity.spec.ts",
           "apps/server/src/core/growthbook/growthbook.service.spec.ts",
+          "apps/server/src/modules/ai/capability-map/capability-map-modularity.spec.ts",
           "apps/server/test/app-module-boots.integration.test.ts"
         ],
         "ciGateFiles": [],
@@ -25444,7 +25580,7 @@
           "apps/server/src/modules/evidence/evidence.controller.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 683
+        "totalLiveCallers": 684
       }
     },
     {
@@ -25491,7 +25627,7 @@
           ".github/workflows/ci-cd.yml",
           "scripts/ci/runtime-pin.spec.mjs"
         ],
-        "totalLiveCallers": 876
+        "totalLiveCallers": 877
       }
     },
     {
@@ -25621,13 +25757,17 @@
       "sourcePath": "docs/intelligence/investigations/PR120-CONTROL-RECOVERY-RESEARCH-2026-10-05.md",
       "contentSha256": "abdbe4fb904e6e2d27cb76f8ad25c830ffe261c321ac6513a4ef890bda7eb5c3",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/authority-effects.mjs",
+          "scripts/agent-control/lib/control-envelope.mjs",
+          "scripts/agent-control/lib/orchestrator.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -26380,7 +26520,7 @@
           "apps/server/src/modules/bookings/bookings.controller.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 76
+        "totalLiveCallers": 75
       }
     },
     {
@@ -27093,7 +27233,7 @@
       "sourcePath": "docs/intelligence/packages/KF-EXEC-TIME-001/ADMISSION-PREPARATION.md",
       "contentSha256": "dc9f35e785f60bdabd1374da7402ab74c2dd4ed5dfb09edc33e9c2c383b81366",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/modules/flow/cross-module-agent.service.ts",
@@ -27114,7 +27254,10 @@
           "apps/server/test/quote-chain-finish.integration.test.ts",
           "apps/server/test/timeline-scope.integration.test.ts"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/authority-effects.mjs",
+          "scripts/agent-control/status.mjs"
+        ],
         "totalLiveCallers": 3
       }
     },
@@ -27312,13 +27455,15 @@
       "sourcePath": "docs/intelligence/reconciliation/garrytan-gstack-reconciliation-002.md",
       "contentSha256": "7033a9800123da92155b3d4ac197c12965c4c4da041c75ab3558885009827430",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/negative-controls.yaml"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -27346,7 +27491,7 @@
       "sourcePath": "docs/intelligence/research/BOOK-GENAI-IMPLEMENTATION-READINESS.md",
       "contentSha256": "85cf1fe4b991b83e8a7debb15f7bea01f9f104498b72775a811ec0d923e4a21b",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/modules/key-cortex/cognitive-triage.service.ts"
@@ -27361,7 +27506,9 @@
           "apps/server/src/modules/key-cortex/key-cortex-salience-sight.spec.ts",
           "apps/server/src/modules/key-cortex/lc-d56-reflex-korsakoff.spec.ts"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/research/compile-context.mjs"
+        ],
         "totalLiveCallers": 2
       }
     },
@@ -28136,7 +28283,7 @@
           "apps/server/src/modules/ai/flow-orchestrator-stream-error.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 62
+        "totalLiveCallers": 58
       }
     },
     {
@@ -28238,23 +28385,22 @@
           "apps/server/src/modules/key-cortex/memory-path-registry.ts"
         ],
         "wiredRuntimeFiles": [
-          "apps/server/src/modules/key-cortex/memory-eval-suite.ts"
-        ],
-        "unwiredRuntimeFiles": [
+          "apps/server/src/modules/key-cortex/memory-eval-suite.ts",
           "apps/server/src/modules/key-cortex/memory-path-registry.ts"
         ],
+        "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/deterministic/wave4b-d12-chaos-and-d09-fault.spec.ts",
+          "apps/server/src/modules/key-cortex/dm05-registries-modularity.spec.ts",
           "apps/server/src/modules/key-cortex/memory-eval-suite-hardening.spec.ts",
           "apps/server/src/modules/key-cortex/memory-eval-suite.spec.ts",
           "apps/server/src/modules/key-cortex/memory-path-census.spec.ts",
           "apps/server/src/modules/key-cortex/wave3c-ground-truth-telemetry.spec.ts",
           "apps/server/test/helpers/fixture-prefixes.json",
-          "apps/server/test/memory-class-columns.integration.test.ts",
-          "apps/server/test/memory-eval-leak.integration.test.ts"
+          "apps/server/test/memory-class-columns.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 4
+        "totalLiveCallers": 6
       }
     },
     {
@@ -28325,7 +28471,9 @@
         ],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/research/compile-context.mjs"
+        ],
         "totalLiveCallers": 1
       }
     },
@@ -28624,13 +28772,17 @@
       "sourcePath": "docs/intelligence/research/traces/CONTEXT-COMPILER-LIVE-TRACE-001.md",
       "contentSha256": "7f5de79e0e0a9e669616be4afa9dff85e4c61126b8743ec29eba18a835539646",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/build-worker-context.mjs",
+          "scripts/agent-control/lib/context-bundle.mjs",
+          "scripts/agent-control/research/compile-context.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -28658,13 +28810,18 @@
       "sourcePath": "docs/intelligence/research/traces/DEVELOPMENT-SPEED-TRACE-002-BEHAVIORAL-HOTSPOTS.md",
       "contentSha256": "1d191eb9af6a862862817d0291904eea336f5d72c6dfd27758ceac948d45367a",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/events.mjs",
+          "scripts/agent-control/lib/state.mjs",
+          "scripts/agent-control/orchestrate.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -28692,13 +28849,15 @@
       "sourcePath": "docs/intelligence/research/traces/DEVELOPMENT-SPEED-TRACE-003-PROOF-FUNNEL.md",
       "contentSha256": "ddb210d54ff95d3a2e186af9590a687084235431836bbd4d03ad368830bf2ea5",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/negative-controls.yaml"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -28760,13 +28919,16 @@
       "sourcePath": "docs/intelligence/research/traces/DEVELOPMENT-SPEED-TRACE-004D-CONTEXT-COMPILER-PROTOTYPE-SPEC.md",
       "contentSha256": "7a0c0645024bcc51850d229f783a776931716458aebd0195f6116d02b5c3a472",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/yaml.mjs",
+          "scripts/agent-control/research/compile-context.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -28777,7 +28939,7 @@
       "sourcePath": "docs/intelligence/research/traces/DEVELOPMENT-SPEED-TRACE-004E-CONTEXT-COMPILER-EXECUTION-PROOF.md",
       "contentSha256": "3980737f2cb5f28a2d16b2d3d5f156bfe73b102a70079f0e03f252e384e47c33",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -28785,7 +28947,10 @@
         "testFiles": [
           "scripts/agent-control/research/tests/compile-context.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/yaml.mjs",
+          "scripts/agent-control/research/tests/compile-context.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -28896,7 +29061,7 @@
       "sourcePath": "docs/intelligence/sessions/2026-10-17-correction-candidates-and-admission/f9/independent-review.md",
       "contentSha256": "287143edbb5d786ea04dae3961bdcec609d777da3bcd69a64ee9cde468b053bb",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -28905,7 +29070,12 @@
           "scripts/agent-control/tests/helpers/synthetic-github.mjs",
           "scripts/agent-control/tests/merge-cli.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/authority-effects.mjs",
+          "scripts/agent-control/lib/merge-grant.mjs",
+          "scripts/agent-control/tests/helpers/synthetic-github.mjs",
+          "scripts/agent-control/tests/merge-cli.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -29014,7 +29184,7 @@
       "sourcePath": "docs/intelligence/sessions/2026-10-17-correction-candidates-and-admission/pr155/README.md",
       "contentSha256": "207b764ed339be8ec0ea638ade90f310502d1baa0775023e9cfe6e69700c86d6",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -29023,7 +29193,10 @@
           "scripts/agent-control/tests/return-evidence.spec.mjs",
           "scripts/agent-control/tests/semantic-review.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/tests/return-evidence.spec.mjs",
+          "scripts/agent-control/tests/semantic-review.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -29051,7 +29224,7 @@
       "sourcePath": "docs/intelligence/sessions/2026-10-17-f9-review-and-proof-closeout/f9/README.md",
       "contentSha256": "dfab9a46b352deed0eda756b46f8eadfb7231e8328b36ca72e39c02c59bd63ad",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -29059,7 +29232,10 @@
         "testFiles": [
           "scripts/agent-control/tests/helpers/synthetic-github.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/merge-grant.mjs",
+          "scripts/agent-control/tests/helpers/synthetic-github.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -29238,7 +29414,7 @@
           "apps/server/src/modules/ai/ai-oversight-fails-closed.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 258
+        "totalLiveCallers": 257
       }
     },
     {
@@ -29305,7 +29481,7 @@
       "sourcePath": "docs/intelligence/sessions/2026-10-17-p0-safety-review/README.md",
       "contentSha256": "b355a96dfb90ae389f00e642dce7d2990da0056dafd726b215699cfb95d1b997",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/core/auth/business.guard.ts",
@@ -29338,8 +29514,14 @@
           "apps/server/src/modules/ai/ai-approvals.service.spec.ts",
           "apps/server/src/modules/ai/ai-oversight-fails-closed.spec.ts"
         ],
-        "ciGateFiles": [],
-        "totalLiveCallers": 283
+        "ciGateFiles": [
+          "scripts/agent-control/auto-merge-admitted.mjs",
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/authority-effects.mjs",
+          "scripts/agent-control/lib/control-envelope.mjs",
+          "scripts/agent-control/select-directive.mjs"
+        ],
+        "totalLiveCallers": 282
       }
     },
     {
@@ -29515,7 +29697,7 @@
       "sourcePath": "docs/intelligence/sessions/2026-10-17-worker-review-followthrough/reviews/pr169-pr175-review.md",
       "contentSha256": "bc9167129b5698771d2aa3a8376598932b2660e845399f2831afec291b8155e2",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -29523,7 +29705,9 @@
         "testFiles": [
           "scripts/agent-control/tests/windows/worker-lock.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/tests/windows/worker-lock.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -29701,7 +29885,7 @@
           "apps/server/src/modules/blueprint/blueprint.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 237
+        "totalLiveCallers": 235
       }
     },
     {
@@ -30041,7 +30225,7 @@
           "apps/server/test/ops-scope-command-procurement.integration.test.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 74
+        "totalLiveCallers": 72
       }
     },
     {
@@ -30294,7 +30478,7 @@
           "apps/server/src/modules/business-genome/key-genome/department-readiness.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 235
+        "totalLiveCallers": 234
       }
     },
     {
@@ -30342,7 +30526,6 @@
       "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
         "runtimeFiles": [
-          "apps/server/src/modules/ai/key-planner.service.ts",
           "apps/server/src/modules/ai/model-gateway.service.ts",
           "apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts",
           "apps/server/src/modules/key-autonomy/autonomy-level.service.ts",
@@ -30360,9 +30543,7 @@
           "apps/server/src/modules/key-cortex/memory-eval-suite.ts",
           "packages/db/prisma/schema.prisma"
         ],
-        "unwiredRuntimeFiles": [
-          "apps/server/src/modules/ai/key-planner.service.ts"
-        ],
+        "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/core/deterministic/p0-enforcement-hardening.spec.ts",
@@ -30452,7 +30633,7 @@
           "apps/server/src/modules/ai/core-25-smb-tools-and-embedding-metering.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 761
+        "totalLiveCallers": 762
       }
     },
     {
@@ -30590,7 +30771,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 127
+        "totalLiveCallers": 126
       }
     },
     {
@@ -30640,7 +30821,7 @@
           ".github/workflows/ci-cd.yml",
           "scripts/ci/runtime-pin.spec.mjs"
         ],
-        "totalLiveCallers": 3138
+        "totalLiveCallers": 3144
       }
     },
     {
@@ -31419,7 +31600,7 @@
           "apps/server/src/modules/catalog/store-add-idempotent-r1.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 92
+        "totalLiveCallers": 91
       }
     },
     {
@@ -31546,7 +31727,7 @@
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml"
         ],
-        "totalLiveCallers": 71
+        "totalLiveCallers": 70
       }
     },
     {
@@ -31643,7 +31824,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "KEYFlowOS Production Readiness Checklist",
       "sourcePath": "docs/PRODUCTION_READINESS.md",
-      "contentSha256": "b55fd1b4204c4e7e5e02c2a0d26ad5dc4c620cb21c4acc2969897ae887b82c11",
+      "contentSha256": "d90eb53e83dce46345c8278d936eb75894912e50bc8c593aeae9eb1acdb40328",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E0_UNBOUND_OBLIGATION",
       "binding": {
@@ -31730,7 +31911,7 @@
           "apps/server/src/modules/business-genome/key-genome/genome-marketing-growth-classifier.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 1400
+        "totalLiveCallers": 1401
       }
     },
     {
@@ -31774,7 +31955,7 @@
           "apps/server/src/core/connectors/connector-sync-scheduler.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 157
+        "totalLiveCallers": 156
       }
     },
     {
@@ -31833,7 +32014,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "V1 board (generated from the ledger)",
       "sourcePath": "docs/reconstruction/handoff/BOARD.md",
-      "contentSha256": "643d08f9f3cd8162ece13e9b538ca000336add5a2df2499694a3b93f385c9f58",
+      "contentSha256": "3cbf204a97bb44ddd3d6b584485904e8fb45b98f5295957de1bfa207dfb052a2",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
@@ -31863,6 +32044,9 @@
           "apps/server/src/modules/key-cortex/key-cortex-organ-tool-authority.spec.ts"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/control-room.json",
+          "scripts/agent-control/tests/authority-effects.spec.mjs",
+          "scripts/agent-control/tests/autopilot-workflow.spec.mjs",
           "scripts/ci/journey-sleep-ratchet.spec.mjs"
         ],
         "totalLiveCallers": 32
@@ -31894,7 +32078,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "KEYFLOWOS master timeline (generated)",
       "sourcePath": "docs/reconstruction/handoff/MASTER-TIMELINE.md",
-      "contentSha256": "bfa121aca535edb8b49953100c708c46843294b6f695d9fac3341945f65c7d6b",
+      "contentSha256": "b303a0b7b8f95236142eb4d47260b88411308a2c8d1703e37a668de89086b93b",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
@@ -31914,6 +32098,7 @@
           "scripts/ci/journey-sleep-ratchet.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/tests/authority-effects.spec.mjs",
           "scripts/ci/journey-sleep-ratchet.spec.mjs"
         ],
         "totalLiveCallers": 3
@@ -31924,7 +32109,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "Next actions (generated)",
       "sourcePath": "docs/reconstruction/handoff/NEXT.md",
-      "contentSha256": "cb1d3307a3c03f61d2ed498ebdfe10848ebc1e28c14370dcdc7ff7f0887cd48d",
+      "contentSha256": "df903e9d6ee48dc2d7ad8911f0d4ec83408c1d313e9c5fc6cd77c61948a2f5e4",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
@@ -31937,10 +32122,12 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/modules/reports/money-reports-key-parity.spec.ts",
+          "apps/server/src/modules/reports/reports.controller.spec.ts",
           "apps/server/test/commerce-currency.integration.test.ts",
           "apps/server/test/ledger-currency-normalize.integration.test.ts",
           "apps/server/test/money-reports.integration.test.ts",
-          "apps/server/test/money-totals-partial-payments.integration.test.ts"
+          "apps/server/test/money-totals-partial-payments.integration.test.ts",
+          "apps/server/test/reports-zoned-range.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 1
@@ -31953,13 +32140,15 @@
       "sourcePath": "docs/reconstruction/handoff/ORCHESTRATOR-STATE.md",
       "contentSha256": "3bedd350438a44976e08d5a08c599201c219f823e27f3ad71a9b4dfac1c0b8c1",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/control-room.json"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -31968,7 +32157,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "KEYFLOWOS packet map: every packet by where it lands in the app and the code (generated)",
       "sourcePath": "docs/reconstruction/handoff/PACKET-MAP.md",
-      "contentSha256": "08e3afe46587bbd77c16c931f2d60101780404339e5a57a965901b551a2b59be",
+      "contentSha256": "0138eecfede87500ccd406d540f36f2622388e2b4b54eeabc8bf4837c5c47df4",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
@@ -31989,6 +32178,8 @@
           "scripts/ci/journey-sleep-ratchet.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/tests/authority-effects.spec.mjs",
+          "scripts/agent-control/tests/autopilot-workflow.spec.mjs",
           "scripts/ci/journey-sleep-ratchet.spec.mjs"
         ],
         "totalLiveCallers": 3
@@ -31999,7 +32190,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "Programme status (generated)",
       "sourcePath": "docs/reconstruction/handoff/PROGRAMME-STATUS.md",
-      "contentSha256": "d194687e56bd81b47e3ab6223da71c3ec019fe27dabd3c2de7653376517412ef",
+      "contentSha256": "8128f70ddcc39528f354c55f6f0ef39acb8f76d8c3413371cb143994607a17a7",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E0_UNBOUND_OBLIGATION",
       "binding": {
@@ -32016,7 +32207,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "KEYFLOWOS and KEY: roadmap (generated)",
       "sourcePath": "docs/reconstruction/handoff/ROADMAP.md",
-      "contentSha256": "1494fcf9db2c479a8af0cce390cd99571b93780060637a457a441f54f7d5b80f",
+      "contentSha256": "b7bea3135dd4f37884b720fb8a54a3dfb8296acb7f143ad4b9a0b79826c22363",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E0_UNBOUND_OBLIGATION",
       "binding": {
@@ -32033,7 +32224,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "V1 status (generated)",
       "sourcePath": "docs/reconstruction/handoff/V1-STATUS.md",
-      "contentSha256": "36b7722487652b45b345e91e0595562938f01c05a1ee2e436b48158bafdecbb3",
+      "contentSha256": "9f8c128715882fc573c724156cae02cbba0a3af938236770e9462607d41765b2",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E0_UNBOUND_OBLIGATION",
       "binding": {
@@ -32129,7 +32320,7 @@
       "sourcePath": "docs/reconstruction/product/evidence/RELEASE0-TRUST-CENSUS-001.md",
       "contentSha256": "1f44e221a0dbf88b185dec602f049a8f73515797430557f138e746daf23115ab",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/core/filters/http-exception.filter.ts",
@@ -32156,8 +32347,14 @@
           "apps/server/src/core/crypto/token-crypto.spec.ts",
           "apps/server/src/core/deterministic/wave4c-outbox-email-whatsapp.spec.ts"
         ],
-        "ciGateFiles": [],
-        "totalLiveCallers": 37
+        "ciGateFiles": [
+          "scripts/agent-control/auto-merge-admitted.mjs",
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/events.mjs",
+          "scripts/agent-control/tests/admission.spec.mjs",
+          "scripts/agent-control/tests/workflow-integrity.spec.mjs"
+        ],
+        "totalLiveCallers": 38
       }
     },
     {
@@ -32191,7 +32388,7 @@
           "apps/server/src/modules/finance/finance-coa-lock-timeout.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 658
+        "totalLiveCallers": 659
       }
     },
     {
@@ -32286,7 +32483,7 @@
           "apps/server/src/modules/crm/crm-conversation-stream-visibility.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 804
+        "totalLiveCallers": 806
       }
     },
     {
@@ -32324,7 +32521,7 @@
           "apps/server/src/modules/commerce/invoice-workflow.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 60
+        "totalLiveCallers": 59
       }
     },
     {
@@ -32364,7 +32561,7 @@
           "apps/server/src/modules/commerce/invoice-workflow.service.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 61
+        "totalLiveCallers": 60
       }
     },
     {
@@ -32534,12 +32731,12 @@
         "testFiles": [
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/rest-scope-census.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/core/config/v1-modules-store.spec.ts",
           "apps/server/src/modules/key-autonomy/action-boundary/key-safe-mode.spec.ts",
-          "apps/server/src/modules/livekit/livekit.service.spec.ts",
-          "apps/server/src/modules/site/presence/presence-zod4-p305d.spec.ts"
+          "apps/server/src/modules/livekit/livekit.service.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 104
@@ -32632,12 +32829,12 @@
         "testFiles": [
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/rest-scope-census.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/core/config/v1-modules-store.spec.ts",
           "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts",
-          "apps/server/src/core/deterministic/phase4-live-wiring.spec.ts",
-          "apps/server/src/core/deterministic/wave3a-live-wiring.spec.ts"
+          "apps/server/src/core/deterministic/phase4-live-wiring.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 329
@@ -32677,7 +32874,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 662
+        "totalLiveCallers": 663
       }
     },
     {
@@ -32842,13 +33039,18 @@
           "apps/server/src/core/auth/public-surface.spec.ts",
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
-          "apps/server/src/core/config/scheduler-kill-switch.spec.ts"
+          "apps/server/src/core/config/process-role.spec.ts"
         ],
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml",
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/yaml.mjs",
+          "scripts/agent-control/negative-controls.yaml",
+          "scripts/agent-control/proof-mutation.mjs",
+          "scripts/agent-control/research/compile-context.mjs",
           "scripts/agent-memory/tests/lib.spec.mjs"
         ],
-        "totalLiveCallers": 2124
+        "totalLiveCallers": 2133
       }
     },
     {
@@ -32875,7 +33077,7 @@
       "sourcePath": "docs/reconstruction/research-recommendations/worker-notes/notes-A-genai.md",
       "contentSha256": "b9c99a2894eb004735cdd296a7a124b76827ca695a7fd57e50e462bad0c8ed70",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/core/connectors/connector-registry.service.ts",
@@ -32908,8 +33110,12 @@
           "apps/server/src/core/deterministic/p0-enforcement-hardening.spec.ts",
           "apps/server/src/core/deterministic/step2-runtime-wiring.spec.ts"
         ],
-        "ciGateFiles": [],
-        "totalLiveCallers": 204
+        "ciGateFiles": [
+          "scripts/agent-control/negative-controls.yaml",
+          "scripts/agent-control/proof-mutation.mjs",
+          "scripts/agent-control/research/compile-context.mjs"
+        ],
+        "totalLiveCallers": 199
       }
     },
     {
@@ -32919,7 +33125,7 @@
       "sourcePath": "docs/reconstruction/research-recommendations/worker-notes/notes-B-books-genome.md",
       "contentSha256": "f8739d73ec6bbe0ac78ff1647c6404cbdc7f3822efbb402918047b1925ff0425",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/core/config/env.ts",
@@ -32945,14 +33151,19 @@
         "testFiles": [
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/core/deterministic/step2-runtime-wiring.spec.ts",
           "apps/server/src/modules/ai/action-dispatcher-no-blind-retry.spec.ts",
           "apps/server/src/modules/ai/asset-tools.spec.ts",
-          "apps/server/src/modules/ai/attachment-persist-separate.spec.ts",
-          "apps/server/src/modules/ai/contracts-reports-goals-tools.spec.ts"
+          "apps/server/src/modules/ai/attachment-persist-separate.spec.ts"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/admission.mjs",
+          "scripts/agent-control/lib/return-evidence.mjs",
+          "scripts/agent-control/negative-controls.yaml",
+          "scripts/agent-control/research/compile-context.mjs"
+        ],
         "totalLiveCallers": 154
       }
     },
@@ -33000,7 +33211,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 1559
+        "totalLiveCallers": 1568
       }
     },
     {
@@ -33010,7 +33221,7 @@
       "sourcePath": "docs/reconstruction/research-recommendations/worker-notes/notes-D-github.md",
       "contentSha256": "b886aa25d8f8f35ba04c533d2cb91d7468699ec364b375ec31ac69c55c3bc353",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E4_RUNTIME_AND_TESTED",
+      "grade": "E5_CI_GATED_END_TO_END",
       "binding": {
         "runtimeFiles": [
           "apps/server/src/core/config/env.ts",
@@ -33036,15 +33247,17 @@
         "testFiles": [
           "apps/server/src/core/config/env.guard.spec.ts",
           "apps/server/src/core/config/env.spec.ts",
+          "apps/server/src/core/config/process-role.spec.ts",
           "apps/server/src/core/config/scheduler-kill-switch.spec.ts",
           "apps/server/src/core/config/unit-network-guard.spec.ts",
           "apps/server/src/core/config/unreachable-provider.spec.ts",
           "apps/server/src/core/connectors/connector-stack-census.spec.ts",
-          "apps/server/src/core/connectors/implementations/whatsapp.connector.spec.ts",
-          "apps/server/src/core/deterministic/p0-enforcement-hardening.spec.ts"
+          "apps/server/src/core/connectors/implementations/whatsapp.connector.spec.ts"
         ],
-        "ciGateFiles": [],
-        "totalLiveCallers": 297
+        "ciGateFiles": [
+          "scripts/agent-control/research/compile-context.mjs"
+        ],
+        "totalLiveCallers": 293
       }
     },
     {
@@ -33069,7 +33282,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "REST Read-Side Scope Census (SWP-READ-SCOPE-CENSUS)",
       "sourcePath": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
-      "contentSha256": "3ba41d5dc9f5478f32c53dbbeb21b6c0778c485ed3d0e7c7679b9b6c81c51002",
+      "contentSha256": "b6c4ab47cd94b5c4c8e0e0de4d758d2a879fcc5b8ed5b1edb305383fc8493676",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E1_DOCS_OR_TEST_ONLY",
       "binding": {
@@ -33088,7 +33301,7 @@
       "sourceClass": "MARKDOWN_DOCUMENT",
       "title": "REST scope census — 2026-11-13 (SWEEP-P0-SCOPES)",
       "sourcePath": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
-      "contentSha256": "87e02150d33b6fd4d91c0c7237e9688ed42f1a8299eaa210840232d9f5ccc1fe",
+      "contentSha256": "b81562971d1bf8d8a47b049fb54bb349ff7e1d6cc3044f929b48bb16ebc6aca7",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
@@ -33289,7 +33502,7 @@
       "sourcePath": "docs/SCHEMA_DEPLOYMENT.md",
       "contentSha256": "dcde8024a0cb025574bf79cbdc01a62297a4ad870a3ba0276b9b188ba383867f",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -33297,7 +33510,9 @@
         "testFiles": [
           "apps/server/test/schema-sync-path.integration.test.ts"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/assert-contact-identity-uniques.sql"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -33308,7 +33523,7 @@
       "sourcePath": "docs/SECURITY_DAST_SETUP.md",
       "contentSha256": "729b0517e1380888d2557ac0cefd546e8e3fb4c18f5951f5f0dbc96f312ab6ec",
       "claimStatus": "ARCHIVED_CONTEXT",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -33317,7 +33532,10 @@
           "scripts/agent-control/tests/workflow-integrity.spec.mjs",
           "scripts/security/tests/native-dast.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/lib/events.mjs",
+          "scripts/agent-control/tests/workflow-integrity.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -33725,7 +33943,7 @@
           ".github/workflows/ci-cd.yml",
           "scripts/ci/runtime-pin.spec.mjs"
         ],
-        "totalLiveCallers": 2611
+        "totalLiveCallers": 2604
       }
     },
     {
@@ -33770,11 +33988,11 @@
           "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts",
           "apps/server/src/core/deterministic/p1-memory-e07-unification.spec.ts",
           "apps/server/src/core/deterministic/wave3a-live-wiring.spec.ts",
-          "apps/server/src/modules/ai/action-dispatcher-claim-r1.spec.ts",
-          "apps/server/src/modules/ai/ai-usage.service.spec.ts"
+          "apps/server/src/core/security/server-security-hardening.spec.ts",
+          "apps/server/src/modules/ai/action-dispatcher-claim-r1.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 518
+        "totalLiveCallers": 525
       }
     },
     {
@@ -33807,9 +34025,6 @@
           "apps/server/src/modules/ai/ai-approvals.controller.ts"
         ],
         "unwiredRuntimeFiles": [
-          "apps/server/src/modules/ai/key-auditor.service.ts",
-          "apps/server/src/modules/ai/key-monitor.service.ts",
-          "apps/server/src/modules/ai/key-planner.service.ts",
           "apps/web/scripts/check-tool-routes.ts",
           "apps/web/src/app/app/control-tower/hooks/use-control-tower-ai-hub.ts"
         ],
@@ -33824,7 +34039,7 @@
           "apps/server/src/core/deterministic/step2-runtime-wiring.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 473
+        "totalLiveCallers": 477
       }
     },
     {
@@ -33871,13 +34086,13 @@
           "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts",
           "apps/server/src/core/guards/rate-limit.guard.spec.ts",
           "apps/server/src/core/prisma/nested-encrypted-reads.spec.ts",
-          "apps/server/src/core/tenant/tenant-context.spec.ts"
+          "apps/server/src/core/security/server-security-hardening.spec.ts"
         ],
         "ciGateFiles": [
           ".github/workflows/ci-cd.yml",
           "scripts/ci/runtime-pin.spec.mjs"
         ],
-        "totalLiveCallers": 1446
+        "totalLiveCallers": 1429
       }
     },
     {
@@ -33928,7 +34143,7 @@
           ".github/workflows/ci-cd.yml",
           "scripts/ci/runtime-pin.spec.mjs"
         ],
-        "totalLiveCallers": 580
+        "totalLiveCallers": 573
       }
     },
     {
@@ -33966,13 +34181,13 @@
           "apps/server/src/core/deterministic/step2-runtime-wiring.spec.ts",
           "apps/server/src/core/deterministic/wave3a-live-wiring.spec.ts",
           "apps/server/src/core/deterministic/wave4b-d12-chaos-and-d09-fault.spec.ts",
+          "apps/server/src/core/finance/financial-precision-hardening.spec.ts",
           "apps/server/src/core/guards/public-rate-limit.guard.spec.ts",
           "apps/server/src/core/observability/security-signals.spec.ts",
-          "apps/server/src/core/scheduling/occurrence-claim.spec.ts",
-          "apps/server/src/core/tenant/tenant-context.spec.ts"
+          "apps/server/src/core/scheduling/occurrence-claim.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 357
+        "totalLiveCallers": 356
       }
     },
     {
@@ -40172,7 +40387,7 @@
       "sourcePath": "docs/reconstruction/WORK-LEDGER.json",
       "contentSha256": null,
       "claimStatus": "OBLIGATION_OPEN",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -40180,7 +40395,9 @@
         "testFiles": [
           "scripts/agent-control/tests/autopilot-workflow.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/tests/autopilot-workflow.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -40191,7 +40408,7 @@
       "sourcePath": "docs/reconstruction/WORK-LEDGER.json",
       "contentSha256": null,
       "claimStatus": "OBLIGATION_OPEN",
-      "grade": "E1_DOCS_OR_TEST_ONLY",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
@@ -40199,7 +40416,9 @@
         "testFiles": [
           "scripts/agent-control/tests/authority-effects.spec.mjs"
         ],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "scripts/agent-control/tests/authority-effects.spec.mjs"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -41577,10 +41796,12 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/modules/reports/money-reports-key-parity.spec.ts",
+          "apps/server/src/modules/reports/reports.controller.spec.ts",
           "apps/server/test/commerce-currency.integration.test.ts",
           "apps/server/test/ledger-currency-normalize.integration.test.ts",
           "apps/server/test/money-reports.integration.test.ts",
-          "apps/server/test/money-totals-partial-payments.integration.test.ts"
+          "apps/server/test/money-totals-partial-payments.integration.test.ts",
+          "apps/server/test/reports-zoned-range.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 1
@@ -42471,13 +42692,17 @@
       "sourcePath": "architecture/rd-atlas/MULTI-LENS-RD-CORPUS.json",
       "contentSha256": null,
       "claimStatus": "ENFORCED",
-      "grade": "E0_UNBOUND_OBLIGATION",
+      "grade": "E3_RUNTIME_WIRED",
       "binding": {
         "runtimeFiles": [],
         "wiredRuntimeFiles": [],
         "unwiredRuntimeFiles": [],
         "testFiles": [],
-        "ciGateFiles": [],
+        "ciGateFiles": [
+          "AGENTS.md",
+          "CLAUDE.md",
+          "architecture/CANONICAL-STATE.md"
+        ],
         "totalLiveCallers": 0
       }
     },
@@ -42495,6 +42720,7 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [],
         "ciGateFiles": [
+          "architecture/ENFORCEMENT-AND-RD-LEDGER.json",
           "scripts/ci/audit-enforcement-truth.mjs"
         ],
         "totalLiveCallers": 0
@@ -44054,13 +44280,13 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/modules/finance/books-write-scope.spec.ts",
+          "apps/server/src/modules/marketplace/purchase-order-scope.spec.ts",
           "apps/server/test/books-write-scope.integration.test.ts",
           "apps/server/test/census-marketplace.integration.test.ts",
           "apps/server/test/census-v1-a.integration.test.ts",
           "apps/server/test/contact-reads-noncrm-visibility.integration.test.ts",
           "apps/server/test/inventory-summary-skus.integration.test.ts",
-          "apps/server/test/job-runner-claims.integration.test.ts",
-          "apps/server/test/marketplace-routing-concurrency.integration.test.ts"
+          "apps/server/test/job-runner-claims.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 3
@@ -44117,6 +44343,7 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [],
         "ciGateFiles": [
+          "scripts/agent-control/negative-controls.yaml",
           "scripts/ci/playwright-spec-census.mjs",
           "scripts/ci/playwright-spec-exemptions.json"
         ],
@@ -44142,6 +44369,9 @@
           "scripts/ci/worker-proof-workflow.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/proof-supervisor.mjs",
+          "scripts/agent-control/tests/child-bounds.spec.mjs",
+          "scripts/agent-control/tests/windows/worker-lock.spec.mjs",
           "scripts/ci/journey-sleep-ratchet.spec.mjs",
           "scripts/ci/worker-proof-workflow.spec.mjs"
         ],
@@ -44175,7 +44405,7 @@
           "apps/web/src/app/app/calendar/__tests__/calendar-truth.test.tsx"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 232
+        "totalLiveCallers": 239
       }
     },
     {
@@ -44216,7 +44446,7 @@
           "scripts/agent-memory/tests/journey-step-census.spec.mjs",
           "scripts/ci/playwright-spec-census.mjs"
         ],
-        "totalLiveCallers": 659
+        "totalLiveCallers": 660
       }
     },
     {
@@ -44241,13 +44471,13 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/core/config/unused-model-census.spec.ts",
+          "apps/server/src/core/verification/deterministic-dst-and-pbt.spec.ts",
           "apps/server/src/modules/ai/handler-coverage-ratchet.spec.ts",
           "apps/server/src/modules/commerce/balance-arithmetic.spec.ts",
           "apps/server/src/modules/commerce/money.spec.ts",
           "apps/web/src/app/app/bookings/components/__tests__/catalog-capacity-tab-deposit-money.test.tsx",
           "apps/web/src/app/app/commerce/recurring/__tests__/recurring-panel-money.test.tsx",
-          "apps/web/src/lib/__tests__/credential-storage-census.spec.ts",
-          "apps/web/src/lib/finance/__tests__/document-amounts.test.ts"
+          "apps/web/src/lib/__tests__/credential-storage-census.spec.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 47
@@ -44381,6 +44611,7 @@
           "apps/web/src/app/app/crm/contacts/[contactId]/__tests__/contact-denial-states.test.tsx"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/lib/events.mjs",
           "scripts/ci/open-main-red-issue.mjs",
           "scripts/ci/playwright-spec-census.mjs"
         ],
@@ -44437,7 +44668,7 @@
           "apps/server/src/modules/finance/posting.service.integration.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 658
+        "totalLiveCallers": 659
       }
     },
     {
@@ -44594,8 +44825,14 @@
           "scripts/agent-memory/tests/lib.spec.mjs"
         ],
         "ciGateFiles": [
-          "scripts/agent-memory/tests/lib.spec.mjs",
-          "scripts/ci/verify-agent-control-wave.mjs"
+          "scripts/agent-control/audit-merge-records.mjs",
+          "scripts/agent-control/auto-merge-admitted.mjs",
+          "scripts/agent-control/control-room.json",
+          "scripts/agent-control/lib/control-room.mjs",
+          "scripts/agent-control/lib/events.mjs",
+          "scripts/agent-control/lib/merge-grant.mjs",
+          "scripts/agent-control/lib/merge-record.mjs",
+          "scripts/agent-control/lib/platform-dag.mjs"
         ],
         "totalLiveCallers": 0
       }
@@ -44618,6 +44855,11 @@
           "scripts/agent-control/tests/windows/worker-lock.spec.mjs"
         ],
         "ciGateFiles": [
+          "scripts/agent-control/proof-mutation.mjs",
+          "scripts/agent-control/proof-supervisor.mjs",
+          "scripts/agent-control/tests/proof-mutation-cleanup.spec.mjs",
+          "scripts/agent-control/tests/proof-mutation.spec.mjs",
+          "scripts/agent-control/tests/windows/worker-lock.spec.mjs",
           "scripts/ci/worker-proof-shard.mjs"
         ],
         "totalLiveCallers": 0
@@ -44837,7 +45079,7 @@
       "sourceClass": "RD_ARTEFACT",
       "title": "RND-REPORTS-ZONED-RANGE: report ranges read as UTC days (journey H1), and a one-read share link (journey F1)",
       "sourcePath": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
-      "contentSha256": "f6d56f783f3f77107d75a5596f8e49a4b4d0f22d9d271fb89979e33b381691a6",
+      "contentSha256": "5bcf026d5ce7f57a00e080bdeaf11eedb8e54d0b0527ad2cfa7fe53073372e3b",
       "claimStatus": "ARCHIVED_CONTEXT",
       "grade": "E4_RUNTIME_AND_TESTED",
       "binding": {
@@ -44850,11 +45092,13 @@
         "unwiredRuntimeFiles": [],
         "testFiles": [
           "apps/server/src/modules/reports/money-reports-key-parity.spec.ts",
+          "apps/server/src/modules/reports/reports.controller.spec.ts",
           "apps/server/test/commerce-currency.integration.test.ts",
+          "apps/server/test/helpers/fixture-prefixes.json",
           "apps/server/test/ledger-currency-normalize.integration.test.ts",
           "apps/server/test/money-reports.integration.test.ts",
           "apps/server/test/money-totals-partial-payments.integration.test.ts",
-          "apps/web/e2e/journeys/f-bookings.spec.ts"
+          "apps/server/test/reports-zoned-range.integration.test.ts"
         ],
         "ciGateFiles": [],
         "totalLiveCallers": 1
@@ -44893,7 +45137,7 @@
           "apps/server/src/modules/finance/finance-coa-lock-timeout.spec.ts"
         ],
         "ciGateFiles": [],
-        "totalLiveCallers": 693
+        "totalLiveCallers": 694
       }
     },
     {
