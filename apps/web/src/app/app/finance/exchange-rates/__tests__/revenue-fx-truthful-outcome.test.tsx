@@ -90,7 +90,7 @@ vi.mock("@/lib/client", async (importOriginal) => {
 import ExchangeRatesPage from "../page";
 import { RevenueActionsTab } from "@/app/app/commerce/components/revenue-actions-tab";
 
-const SAMPLE_RATE = {
+const FX_RATE_FIXTURE = {
   id: "fx_1",
   fromCurrency: "USD",
   toCurrency: "TTD",
@@ -99,7 +99,7 @@ const SAMPLE_RATE = {
   source: "manual",
 };
 
-const SAMPLE_ACTION = {
+const REVENUE_ACTION_FIXTURE = {
   id: "ra_1",
   businessId: "biz_fx_t1",
   type: "OVERDUE_INVOICE" as const,
@@ -119,10 +119,10 @@ describe("RND-B T1 Revenue Actions & Exchange Rates truthful mutation outcomes",
     toast.success.mockReset();
     toast.error.mockReset();
     toast.warning.mockReset();
-    fetchExchangeRates.mockReset().mockResolvedValue({ data: { items: [SAMPLE_RATE] }, error: null });
+    fetchExchangeRates.mockReset().mockResolvedValue({ data: { items: [FX_RATE_FIXTURE] }, error: null });
     createExchangeRate.mockReset();
     deleteExchangeRate.mockReset();
-    fetchRevenueActions.mockReset().mockResolvedValue({ data: { items: [SAMPLE_ACTION] }, error: null });
+    fetchRevenueActions.mockReset().mockResolvedValue({ data: { items: [REVENUE_ACTION_FIXTURE] }, error: null });
     completeRevenueAction.mockReset();
     dismissRevenueAction.mockReset();
     snoozeRevenueAction.mockReset();
