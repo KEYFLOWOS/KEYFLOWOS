@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
-import { User, Copy, Check, RotateCcw, Sparkles, Flag } from "lucide-react";
+import { User, Copy, Check, RotateCcw, Sparkles, Flag, Paperclip } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { KeyMessageVoice } from "./use-key-voice-queue";
 import type { KeyChatMessage } from "./types";
@@ -37,6 +37,12 @@ export function KeyMessageBubble({
   const [copied, setCopied] = useState(false);
   const isUser = message.role === "user";
   const isAssistant = message.role === "assistant";
+  const attachmentChips =
+    isUser && message.attachments && message.attachments.length > 0
+      ? message.attachments.map((att, idx) => ({ key: att.id || `att-${idx}`, label: att.name || "Attachment" }))
+      : isUser && message.hasAttachmentContext
+        ? [{ key: "attachment-context", label: "Attachment" }]
+        : [];
 
   const handleCopy = useCallback(() => {
     if (!message.content) return;
@@ -79,6 +85,20 @@ export function KeyMessageBubble({
                 : "rounded-tl-sm bg-card border-border shadow-sm",
             )}
           >
+            {attachmentChips.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-1.5" data-testid="message-attachment-chips">
+                {attachmentChips.map((chip) => (
+                  <span
+                    key={chip.key}
+                    data-testid="message-attachment-chip"
+                    className="inline-flex items-center gap-1 rounded-full bg-primary-foreground/15 px-2 py-0.5 text-xs font-medium"
+                  >
+                    <Paperclip className="w-3 h-3 shrink-0" />
+                    <span className="truncate max-w-[180px]">{chip.label}</span>
+                  </span>
+                ))}
+              </div>
+            )}
             {children ?? message.content}
             {isStreaming && (
               <span className="inline-block w-1.5 h-4 ml-0.5 align-middle bg-current opacity-60 animate-pulse" />
