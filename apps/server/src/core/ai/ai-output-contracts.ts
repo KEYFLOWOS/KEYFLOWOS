@@ -1,20 +1,23 @@
 import { HttpException, HttpStatus } from '@nestjs/common';
+import {
+  IntentParseSchema,
+  INTENT_PARSE_MODULES,
+  INTENT_PARSE_URGENCIES,
+  validateIntentParseContract,
+  zodToToolParameters,
+  type IntentParseContract,
+  type IntentParseModule,
+} from './contracts/intent-parse.contract';
 
-export interface IntentParseContract {
-  objective: string;
-  urgency: 'low' | 'normal' | 'high' | 'critical';
-  scope: string[];
-  modules: string[];
-  missingInfo: string[];
-  actionCandidates: Array<{
-    toolName: string;
-    description: string;
-    confidence: number;
-    riskTier: number;
-  }>;
-  clarificationNeeded: boolean;
-  clarificationQuestion?: string;
-}
+export {
+  IntentParseSchema,
+  INTENT_PARSE_MODULES,
+  INTENT_PARSE_URGENCIES,
+  validateIntentParseContract,
+  zodToToolParameters,
+  type IntentParseContract,
+  type IntentParseModule,
+};
 
 export interface WorkflowPlanContract {
   steps: Array<{
@@ -311,14 +314,7 @@ export function validateOutputContract(
 
   switch (contractType) {
     case 'intent_parse':
-      errors.push(...validateRequiredFields(obj, ['objective', 'urgency', 'modules']));
-      errors.push(...validateArrayField(obj, 'scope'));
-      errors.push(...validateArrayField(obj, 'modules'));
-      errors.push(...validateArrayField(obj, 'actionCandidates'));
-      if (obj.urgency && !['low', 'normal', 'high', 'critical'].includes(obj.urgency as string)) {
-        errors.push('Invalid urgency value');
-      }
-      break;
+      return validateIntentParseContract(data);
 
     case 'workflow_plan':
       errors.push(...validateRequiredFields(obj, ['steps']));
