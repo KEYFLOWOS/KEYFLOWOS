@@ -106,7 +106,7 @@ export function CommerceInventoryTab({
             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors capitalize ${
               mode === m
                 ? "bg-orange-500/15 text-orange-400 border border-orange-500/25"
-                : "text-muted-foreground hover:text-white hover:bg-white/5"
+                : "text-muted-foreground hover:text-white hover:bg-muted/60"
             }`}
           >
             {m === "warehouses" ? <Building2 className="w-3.5 h-3.5" /> : <Layers className="w-3.5 h-3.5" />}
@@ -116,7 +116,7 @@ export function CommerceInventoryTab({
         <div className="ml-auto flex items-center gap-1.5">
           <button
             onClick={onCreateWarehouse}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-muted-foreground hover:text-white hover:bg-white/10 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-muted/40 border border-border text-muted-foreground hover:text-white hover:bg-muted/60 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Warehouse
@@ -142,12 +142,12 @@ export function CommerceInventoryTab({
                 key={wh.id}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden"
+                className="bg-muted/40 border border-border rounded-2xl overflow-hidden"
               >
                 <div className="p-4 flex items-center justify-between">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                      <Building2 className="w-5 h-5 text-white/40" />
+                    <div className="w-10 h-10 rounded-xl bg-muted/40 border border-border flex items-center justify-center shrink-0">
+                      <Building2 className="w-5 h-5 text-muted-foreground" />
                     </div>
                     <div>
                       <p className="text-sm font-semibold">{wh.name}</p>
@@ -164,7 +164,7 @@ export function CommerceInventoryTab({
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => onEditWarehouse(wh)}
-                      className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                      className="p-1.5 rounded-lg hover:bg-muted/60 text-muted-foreground hover:text-white transition-colors"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
@@ -178,11 +178,11 @@ export function CommerceInventoryTab({
                 </div>
 
                 {whInventory.length > 0 && (
-                  <div className="border-t border-white/5">
+                  <div className="border-t border-border">
                     <div className="px-4 py-2 text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
                       Inventory
                     </div>
-                    <div className="divide-y divide-white/5">
+                    <div className="divide-y divide-border">
                       {whInventory.map((inv) => {
                         const product = inv.productId ? productsById[inv.productId] : undefined;
                         const isLow = inv.reorderLevel != null && inv.quantity <= inv.reorderLevel;
@@ -216,14 +216,14 @@ export function CommerceInventoryTab({
             <EmptyState icon={Layers} title="No Stock Records" description="Add stock records to track inventory levels across warehouses." />
           ) : (
             <>
-              <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                <div className="grid grid-cols-5 px-4 py-2.5 text-[10px] uppercase tracking-wider text-muted-foreground font-medium border-b border-white/5">
+              <div className="bg-muted/40 border border-border rounded-2xl overflow-hidden">
+                <div className="grid grid-cols-5 px-4 py-2.5 text-[10px] uppercase tracking-wider text-muted-foreground font-medium border-b border-border">
                   <span className="col-span-2">Product</span>
                   <span>Warehouse</span>
                   <span className="text-right">Qty</span>
                   <span className="text-right">Status</span>
                 </div>
-                <div className="divide-y divide-white/5">
+                <div className="divide-y divide-border">
                   {paginated.map((inv) => {
                     const product = inv.productId ? productsById[inv.productId] : undefined;
                     const warehouse = warehouses.find((w) => w.id === inv.warehouseId);

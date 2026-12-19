@@ -67,12 +67,12 @@ function OrderPipeline({ status }: { status: string }) {
             <div className="relative flex flex-col items-center">
               <div
                 className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                  idx <= currentIdx ? "bg-orange-500" : "bg-white/15"
+                  idx <= currentIdx ? "bg-orange-500" : "bg-muted/60"
                 }`}
               />
             </div>
             {idx < steps.length - 1 && (
-              <div className={`flex-1 h-0.5 mx-1 ${idx < currentIdx ? "bg-orange-500/60" : "bg-white/10"}`} />
+              <div className={`flex-1 h-0.5 mx-1 ${idx < currentIdx ? "bg-orange-500/60" : "bg-muted/60"}`} />
             )}
           </div>
         ))}
@@ -136,14 +136,14 @@ export function CommerceOrdersTab({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors placeholder:text-white/20"
+            className="w-full bg-muted/40 border border-border rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors placeholder:text-muted-foreground"
             placeholder="Search orders..."
           />
         </div>
         <select
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
-          className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-orange-500/50 appearance-none"
+          className="bg-muted/40 border border-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-orange-500/50 appearance-none"
         >
           <option value="all">All Statuses</option>
           {ORDER_STATUSES.map((s) => (
@@ -163,13 +163,13 @@ export function CommerceOrdersTab({
               key={order.id}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden"
+              className="bg-muted/40 border border-border rounded-2xl overflow-hidden"
             >
               <div className="p-4">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="flex items-start gap-3 min-w-0 flex-1">
-                    <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                      <ShoppingCart className="w-4 h-4 text-white/40" />
+                    <div className="w-9 h-9 rounded-xl bg-muted/40 border border-border flex items-center justify-center shrink-0">
+                      <ShoppingCart className="w-4 h-4 text-muted-foreground" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -198,7 +198,7 @@ export function CommerceOrdersTab({
                       <select
                         value={order.status || "PENDING"}
                         onChange={(e) => onStatusUpdate(order.id, e.target.value)}
-                        className="text-[10px] bg-white/5 border border-white/10 rounded-lg px-2 py-1 focus:outline-none focus:border-orange-500/50"
+                        className="text-[10px] bg-muted/40 border border-border rounded-lg px-2 py-1 focus:outline-none focus:border-orange-500/50"
                       >
                         {ORDER_STATUSES.map((s) => (
                           <option key={s} value={s}>{s}</option>
@@ -206,7 +206,7 @@ export function CommerceOrdersTab({
                       </select>
                       <button
                         onClick={() => setExpanded(isExpanded ? null : order.id)}
-                        className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                        className="p-1.5 rounded-lg hover:bg-muted/60 text-muted-foreground hover:text-white transition-colors"
                       >
                         {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </button>
@@ -221,7 +221,7 @@ export function CommerceOrdersTab({
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    className="border-t border-white/5 overflow-hidden"
+                    className="border-t border-border overflow-hidden"
                   >
                     <div className="px-4 py-3 space-y-3">
                       {order.shippingAddress && (
@@ -251,7 +251,7 @@ export function CommerceOrdersTab({
                           </p>
                           <div className="space-y-1.5">
                             {shipments.map((s) => (
-                              <div key={s.id} className="flex items-center justify-between text-xs bg-white/3 rounded-xl px-3 py-2" style={{ background: "rgba(255,255,255,0.03)" }}>
+                              <div key={s.id} className="flex items-center justify-between text-xs bg-muted/40 rounded-xl px-3 py-2" style={{ background: "rgba(255,255,255,0.03)" }}>
                                 <span className="text-muted-foreground">{s.carrier || "Carrier"} — {s.trackingNumber || "No tracking"}</span>
                                 <StatusBadge status={s.status || "PREPARING"} />
                               </div>
