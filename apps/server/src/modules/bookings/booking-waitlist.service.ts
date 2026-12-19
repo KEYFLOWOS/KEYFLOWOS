@@ -2,6 +2,7 @@ import { BadRequestException, Inject, Injectable, Logger, NotFoundException } fr
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { getTenantContext } from '../../core/tenant/tenant-context';
+import { assertBookingStaffCredentialed } from './booking-credential-gate';
 
 type PrismaClientLike = PrismaService['client'];
 type PrismaTx = Parameters<Parameters<PrismaClientLike['$transaction']>[0]>[0];
@@ -39,6 +40,13 @@ export interface BookingSlotClaim {
   bufferMins?: number | null;
   /** The booking being moved or reinstated, which does not block itself. */
   excludeBookingId?: string;
+  /**
+   * ATLAS-E3 (LC-D57d E3): Service.requiredQualificationCodes as the caller read it. A required
+   * key, so no writer builds a claim without saying what the service requires; empty = no gate.
+   */
+  requiredCredentialCodes: readonly string[] | null | undefined;
+  /** Business.timezone, the zone the credential gate reads the booking's day in. */
+  timeZone?: string | null;
 }
 
 /** Whether a booking in `status` holds its slot (CANCELLED and NO_SHOW give it back). */
@@ -84,7 +92,10 @@ export function assertBookingWindowMovesForward(start: Date, end: Date): void {
  * granted. Like BookingsService's, it does not judge the window itself: the
  * callers that choose one check it first (assertBookingWindowMovesForward).
  */
-export async function assertBookingSlotFree(db: Pick<PrismaTx, 'booking'>, slot: BookingSlotClaim): Promise<void> {
+export async function assertBookingSlotFree(
+  db: Pick<PrismaTx, 'booking' | 'staffCredential'>,
+  slot: BookingSlotClaim,
+): Promise<void> {
   const bufferMins = slot.bufferMins ?? 0;
   const bufferMs = bufferMins * 60000;
 
@@ -110,6 +121,10 @@ export async function assertBookingSlotFree(db: Pick<PrismaTx, 'booking'>, slot:
         : 'That time slot has already been booked. Please choose another.',
     );
   }
+
+  // ATLAS-E3: a write that takes a slot also takes the staff member's time for a service that may
+  // require credentials; the same gate BookingsService.assertSlotFree applies.
+  await assertBookingStaffCredentialed(db, slot, async () => slot.timeZone);
 }
 
 /** BookingsService.claimSlot: lock the calendar, check the slot again, write. */
@@ -400,7 +415,7 @@ export class BookingWaitlistService {
       include: {
         business: { select: { id: true, timezone: true } },
         contact: { select: { id: true, firstName: true, lastName: true } },
-        service: { select: { id: true, name: true, duration: true, bufferMins: true } },
+        service: { select: { id: true, name: true, duration: true, bufferMins: true, requiredQualificationCodes: true } },
         preferredStaff: { select: { id: true, name: true } },
       },
     });
@@ -432,6 +447,8 @@ export class BookingWaitlistService {
         start: startTime,
         end: endTime,
         bufferMins: entry.service?.bufferMins,
+        requiredCredentialCodes: entry.service?.requiredQualificationCodes,
+        timeZone: entry.business?.timezone,
       },
       async (tx) => {
         const created = await tx.booking.create({
@@ -533,7 +550,10 @@ export class BookingWaitlistService {
   async convertWaitlistEntry(businessId: string, entryId: string) {
     const entry = await this.prisma.client.bookingWaitlistEntry.findFirst({
       where: { id: entryId, businessId, deletedAt: null },
-      include: { offeredBooking: true },
+      include: {
+        offeredBooking: { include: { service: { select: { requiredQualificationCodes: true } } } },
+        business: { select: { timezone: true } },
+      },
     });
 
     if (!entry) throw new NotFoundException('Waitlist entry not found');
@@ -576,6 +596,21 @@ export class BookingWaitlistService {
         where: { id: placeholderId, businessId },
         select: { status: true, startTime: true, endTime: true, serviceId: true, staffId: true, deletedAt: true },
       });
+      // ATLAS-E3: confirming the placeholder makes it the customer's appointment, so the staff
+      // member must hold the service's credentials now (one may have lapsed since the offer),
+      // whether or not the placeholder still holds its slot.
+      if (current && !current.deletedAt) {
+        await assertBookingStaffCredentialed(
+          tx,
+          {
+            businessId: resource.businessId,
+            staffId: current.staffId,
+            start: current.startTime,
+            requiredCredentialCodes: offered.service?.requiredQualificationCodes,
+          },
+          async () => entry.business?.timezone,
+        );
+      }
       if (current && !current.deletedAt && !bookingHoldsSlot(current.status)) {
         const service = await tx.service.findUnique({
           where: { id: current.serviceId },
@@ -589,6 +624,8 @@ export class BookingWaitlistService {
           end: current.endTime,
           bufferMins: service?.bufferMins,
           excludeBookingId: placeholderId,
+          // Judged just above, for every convert.
+          requiredCredentialCodes: [],
         });
       }
       const confirmedBookingRow = await tx.booking.update({

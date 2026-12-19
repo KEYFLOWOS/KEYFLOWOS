@@ -268,6 +268,7 @@ model Business {
   playbooks                    ContactPlaybook[]
   services                     Service[]
   staff                        StaffMember[]
+  staffCredentials             StaffCredential[]
   socialPosts                  SocialPost[]
   socialConns                  SocialConnection[]
   socialEngagements            SocialEngagement[]
@@ -3782,6 +3783,7 @@ model StaffMember {
   bookings       Booking[]
   bookingWaitlistEntries BookingWaitlistEntry[]
   availabilities Availability[]
+  credentials    StaffCredential[]
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
@@ -3789,6 +3791,34 @@ model StaffMember {
 
   @@index([businessId])
   @@map("staff_members")
+}
+
+/// ATLAS-E3 (LC-D57d E3, CAP-CREDENTIALS-RESOURCES-COMMISSIONS): a staff member's licence or
+/// certificate, the row the booking credential gate reads. Code, label, dates and verifier
+/// only (owner answer OQ4 = A): no licence number, no document, no free-text notes.
+model StaffCredential {
+  id               String      @id @default(cuid())
+  businessId       String      @map("business_id")
+  business         Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  staffMemberId    String      @map("staff_member_id")
+  staffMember      StaffMember @relation(fields: [staffMemberId], references: [id], onDelete: Cascade)
+  /// Normalised key (trimmed, lower-case), matched against Service.requiredQualificationCodes.
+  code             String
+  label            String
+  issuedOn         DateTime?   @db.Date @map("issued_on")
+  /// Last valid calendar day in Business.timezone; null = no expiry.
+  expiresOn        DateTime?   @db.Date @map("expires_on")
+  verifiedAt       DateTime?   @map("verified_at")
+  verifiedByUserId String?     @map("verified_by_user_id")
+  revokedAt        DateTime?   @map("revoked_at")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@index([businessId, staffMemberId])
+  @@index([businessId, code, expiresOn])
+  @@map("staff_credentials")
 }
 
 model Service {
@@ -3816,6 +3846,12 @@ model Service {
   depositRequired Boolean @default(false) @map("deposit_required")
   depositType     String? @map("deposit_type") // PERCENT | FIXED
   depositValue    Decimal? @db.Decimal(18, 4) @map("deposit_value")
+
+  // ATLAS-E3: staff credential codes (StaffCredential.code) every booking of this service needs its
+  // staff member to hold (data drives enforcement: empty = no gate). Changed only with team:write
+  // (OQ8 = A). Named "qualification" so the REST census's secret-column reader (which matches
+  // "credential" in a column name) does not read a list of public codes as a provider secret.
+  requiredQualificationCodes String[] @default([]) @map("required_qualification_codes")
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")

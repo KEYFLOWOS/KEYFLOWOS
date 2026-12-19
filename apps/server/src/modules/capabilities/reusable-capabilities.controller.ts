@@ -15,6 +15,7 @@ import {
 } from '@nestjs/common';
 import {
   allocateLotsFefo,
+  CommissionInputError,
   computeCommissionSplit,
   computeSplitPayerAllocation,
   convertUom,
@@ -35,6 +36,8 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { isBusinessOwnerMember, type OwnerActor } from '../../core/auth/business-owner';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
+import { LEVEL_RANK } from '../../core/authority/module-vocabulary';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -79,12 +82,13 @@ function parseDateOrNow(iso?: string): Date {
  * Reusable Horizontal Capability API (LC-D57 / D-388).
  *
  * Exposes all 6 zero-dependency deterministic horizontal engines across all
- * business workspaces without vertical code silos or tenant hardcoding:
+ * business workspaces without vertical code silos or tenant hardcoding
+ * (numbered as LC-D57d numbers them):
  *   - E1: Non-PHI Compliance Boundary
- *   - E2: FEFO Lot Allocation, Expiry Alerts & Multi-Hop UOM Conversion
- *   - E3: Recall, Preventive Maintenance, Calibration, Rebooking & Dues Cadences
- *   - E4: Credential-Gated Constraint Dispatch & Exact Minor-Unit Commission Splits
- *   - E5: Exact Minor-Unit Split-Payer Allocation & Association Dues / CE Standing
+ *   - E2: Recall, Preventive Maintenance, Calibration, Rebooking & Dues Cadences
+ *   - E3: Credential-Gated Constraint Dispatch & Exact Minor-Unit Commission Splits
+ *   - E4: Exact Minor-Unit Split-Payer Allocation & Association Dues / CE Standing
+ *   - E5: FEFO Lot Allocation, Expiry Alerts & Multi-Hop UOM Conversion
  *   - E6: Declarative D-388 Industry Archetype Pack Discovery & Activation
  */
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, RateLimitGuard)
@@ -253,13 +257,19 @@ export class ReusableCapabilitiesController {
   @RequireModuleScope('revenue', 'read')
   @RateLimit(60, 60_000)
   calculateCommission(@Body() dto: CalculateCommissionDto) {
-    return computeCommissionSplit({
-      grossAmountMinor: dto.grossAmountMinor,
-      deductionMinor: dto.deductionMinor,
-      flatRateBps: dto.flatRateBps,
-      tiers: dto.tiers,
-      priorPeriodNetMinor: dto.priorPeriodNetMinor,
-    });
+    try {
+      return computeCommissionSplit({
+        grossAmountMinor: dto.grossAmountMinor,
+        deductionMinor: dto.deductionMinor,
+        flatRateBps: dto.flatRateBps,
+        tiers: dto.tiers,
+        priorPeriodNetMinor: dto.priorPeriodNetMinor,
+      });
+    } catch (err) {
+      // ATLAS-E3 EC5: the engine refuses non-integer amounts and out-of-range rates instead of truncating.
+      if (err instanceof CommissionInputError) throw new BadRequestException(err.message);
+      throw err;
+    }
   }
 
   @Post('billing/split-payer')
@@ -291,8 +301,16 @@ export class ReusableCapabilitiesController {
   @Get('state')
   @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
-  getWorkspaceState(@Param('businessId') businessId: string) {
-    return this.store.getDashboardSummary(businessId);
+  async getWorkspaceState(@Param('businessId') businessId: string, @Req() req?: { user?: ModuleLevelActor }) {
+    const summary = await this.store.getDashboardSummary(businessId);
+    // ATLAS-E3 (G6, AC10): operations:read admits STAFF, but staff credential records and
+    // commission defaults are team data; a member without team:read gets the state without them.
+    const teamLevel = await memberModuleLevel(this.prisma, businessId, req?.user, 'team');
+    if (LEVEL_RANK[teamLevel] >= LEVEL_RANK.read) return summary;
+    const state: Partial<typeof summary.state> = { ...summary.state };
+    delete state.staffCredentials;
+    delete state.commissionDefaults;
+    return { ...summary, state };
   }
 
   @Post('intake/filter-fields')
