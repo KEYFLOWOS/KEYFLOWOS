@@ -1,9 +1,9 @@
-import { Logger as __KfNfLogger } from '@nestjs/common';
+import { Logger as __KfNfLogger, Optional } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AutopilotService } from '../autopilot/autopilot.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 
 interface ContactMomentumData {
   contactId: string;
@@ -38,7 +38,7 @@ export class ClientMomentumService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(forwardRef(() => AutopilotService)) private readonly autopilotService: AutopilotService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
   ) {}
 
   private get db() {
@@ -483,7 +483,7 @@ export class ClientMomentumService {
 
   private async enrichRecommendationWithAi(rec: MomentumRecommendationInput, contactName: string): Promise<void> {
     try {
-      const result = await this.aiUsage.callAi({
+      const result = await this.aiUsage!.callAi({
         businessId: rec.businessId,
         feature: 'momentum_recommendation',
         model: 'gpt-4o-mini',

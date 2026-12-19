@@ -4,7 +4,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { ActivityService } from './activity.service';
 import { CrmService } from '../crm/crm.service';
 import { GmailService } from '../commerce/gmail.service';
-import { TransactionalEmailService } from '../notifications/transactional-email.service';
+import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailDispatchPort } from '../../core/ports/transactional-email-dispatch.port';
 import {
   QuoteSentPayload,
   QuoteConvertedPayload,
@@ -230,7 +230,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     @Inject(ActivityService) private readonly activity: ActivityService,
     @Inject(CrmService) private readonly crm: CrmService,
     @Optional() @Inject(GmailService) private readonly gmail: GmailService | null,
-    @Inject(TransactionalEmailService) private readonly emailService: TransactionalEmailService,
+    @Optional() @Inject(TRANSACTIONAL_EMAIL_PORT) private readonly emailService: TransactionalEmailDispatchPort | undefined,
   ) {
     this.logger.log('CrossModuleAgentService initialized');
     this.startJobPoller();
@@ -343,7 +343,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     if (p.customerEmail) {
       const productNames = p.productNames ?? [];
 
-      await this.emailService.send({
+      await this.emailService?.send({
         businessId,
         type: 'review_request',
         recipientEmail: p.customerEmail,
@@ -397,7 +397,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
         daysSincePurchase = Math.round((Date.now() - delivered.getTime()) / (1000 * 60 * 60 * 24));
       }
 
-      await this.emailService.send({
+      await this.emailService?.send({
         businessId,
         type: 'reorder_prompt',
         recipientEmail: p.customerEmail,
