@@ -36,8 +36,17 @@ export const ACCOUNTANT_SEND_FAILED = "Nothing was sent: the export could not be
 
 /** What the box says when the workspace has no mail sender (R1, review A L2). */
 export const ACCOUNTANT_NO_MAIL_SENDER = "Nothing was sent: email isn't set up for this workspace yet.";
-/** A 503 from the service in front of the API (this route sends none itself). */
-export const ACCOUNTANT_SERVICE_UNAVAILABLE = "Nothing was sent: the email service didn't answer. Try again in a few minutes.";
+/**
+ * FU-L-012 (ACCOUNTANT-BOX-HONEST, RND-B packet 6): a 503 from a proxy/gateway
+ * can arrive after upstream delivery started, so never claim "Nothing was sent"
+ * and never mention an internal "email service".
+ */
+export const ACCOUNTANT_SERVICE_UNAVAILABLE =
+  "We couldn't confirm the send because KEYFLOWOS didn't answer. Check with your accountant before sending again.";
+/** Bounded wait timeout when the request never answers (never claims "nothing was sent"). */
+export const ACCOUNTANT_SEND_UNCONFIRMED =
+  "We couldn't confirm the send. Check with your accountant before sending again.";
+export const ACCOUNTANT_SEND_TIMEOUT_MS = 30_000;
 
 type SendAnswer = { error?: string | null; status?: number } | null | undefined;
 
@@ -54,8 +63,8 @@ export function accountantSendRefusal(res: SendAnswer): string | null {
   // R1 (review A, L2): no mail sender (the server's 400 'Email sender is not configured…') is said in plain words; the
   // server's operator text (which names its environment variables) is not shown.
   if (res.status === 400 && /email sender is not configured/i.test(res.error)) return ACCOUNTANT_NO_MAIL_SENDER;
-  // R2 (sweep S2 review, MINOR): this route answers no sender with a 400 and a mail failure with a 500, so a 503 is the
-  // service in front of it; said as that, with no claimed cause and no server text.
+  // FU-L-012: a 503 is from the proxy/gateway in front of the API (which may have already dispatched the upstream request),
+  // so it says the send could not be confirmed, with no "email service" mention and no raw server text.
   if (res.status === 503) return ACCOUNTANT_SERVICE_UNAVAILABLE;
   return `Nothing was sent. ${res.error}`;
 }
@@ -74,7 +83,7 @@ export function accountantSendRefusal(res: SendAnswer): string | null {
  * closes it (Escape, Cancel, the X, the backdrop) and its fields and buttons are disabled.
  */
 export function SendAccountantExportModal({
-  businessId, start, end, defaultEmail, mayRemember, onClose, onSavedDefault,
+  businessId, start, end, defaultEmail, mayRemember, onClose, onSavedDefault, timeoutMs = ACCOUNTANT_SEND_TIMEOUT_MS,
 }: {
   businessId: string;
   start: string;
@@ -83,6 +92,7 @@ export function SendAccountantExportModal({
   mayRemember?: boolean;
   onClose: () => void;
   onSavedDefault: (v: string | null) => void;
+  timeoutMs?: number;
 }) {
   const offerRemember = mayRemember !== false;
   const [to, setTo] = useState(defaultEmail ?? "");
@@ -93,6 +103,9 @@ export function SendAccountantExportModal({
   // Review FSS-CR-3: the saveRecipient was refused, so the box offers the same send without saving.
   const [offerUnsaved, setOfferUnsaved] = useState(false);
   const inFlight = useRef(false);
+  const requestSeqRef = useRef(0);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mountedRef = useRef(true);
   const titleId = useId();
   const periodId = useId();
 
@@ -104,12 +117,36 @@ export function SendAccountantExportModal({
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      requestSeqRef.current += 1;
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+    };
+  }, []);
   /** Closes the box, unless a send is in flight. */
   const close = () => {
     if (!inFlight.current) onCloseRef.current();
   };
   const dialogRef = useRef<HTMLDivElement>(null);
   const recipientRef = useRef<HTMLInputElement>(null);
+  const sendButtonRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef(false);
+  const focusSendButton = () => {
+    restoreFocusRef.current = true;
+  };
+  useEffect(() => {
+    // Move focus back to the Send button once React commits disabled=false (FU-L-012)
+    // so focus is never stranded on the dialog container after a refusal or timeout.
+    if (!sending && restoreFocusRef.current) {
+      restoreFocusRef.current = false;
+      sendButtonRef.current?.focus();
+    }
+  }, [sending]);
   // R2 (sweep S2, P308 census): Escape is the shared overlay stack's, with stopPropagation, so while the box is the
   // topmost layer the stack marks the Escape handled and stops it before closing the box (synchronously, so the app's
   // window Escape shortcuts never see it); R1's own capture-phase listener is gone, the census allows none.
@@ -150,28 +187,55 @@ export function SendAccountantExportModal({
       toast.error("Recipient email is required");
       return;
     }
+    const seq = ++requestSeqRef.current;
     inFlight.current = true;
     setSending(true);
     // R1 (review A, L1): the control pressed is about to be disabled; focus stays in the box, on the box itself.
     dialogRef.current?.focus();
     setRefusal(null);
     setOfferUnsaved(false);
-    let r: Awaited<ReturnType<typeof sendAccountantExportEmail>>;
+
+    const TIMED_OUT = Symbol("accountant_send_timeout");
+    const timeoutPromise = new Promise<typeof TIMED_OUT>((resolve) => {
+      timeoutRef.current = setTimeout(() => resolve(TIMED_OUT), timeoutMs);
+    });
+
+    let r: Awaited<ReturnType<typeof sendAccountantExportEmail>> | typeof TIMED_OUT;
     try {
-      r = await sendAccountantExportEmail(businessId, {
-        start, end,
-        to: to.trim(),
-        message: message.trim() || null,
-        saveRecipient,
-      });
-    } catch (__nfErr) { console.warn(`[send-accountant-export-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      r = await Promise.race([
+        sendAccountantExportEmail(businessId, {
+          start, end,
+          to: to.trim(),
+          message: message.trim() || null,
+          saveRecipient,
+        }),
+        timeoutPromise,
+      ]);
+    } catch (__nfErr) {
+      if (!mountedRef.current || seq !== requestSeqRef.current) return;
+      console.warn(`[send-accountant-export-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // R1 (review B): a send that throws (the request never answered) is said, and the box stays usable.
       setRefusal(ACCOUNTANT_SEND_FAILED);
       toast.error(ACCOUNTANT_SEND_FAILED);
+      focusSendButton();
       return;
     } finally {
-      inFlight.current = false;
-      setSending(false);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+      if (seq === requestSeqRef.current) {
+        inFlight.current = false;
+        if (mountedRef.current) setSending(false);
+      }
+    }
+    if (!mountedRef.current || seq !== requestSeqRef.current) return;
+    if (r === TIMED_OUT) {
+      requestSeqRef.current += 1;
+      setRefusal(ACCOUNTANT_SEND_UNCONFIRMED);
+      toast.error(ACCOUNTANT_SEND_UNCONFIRMED);
+      focusSendButton();
+      return;
     }
     const refused = accountantSendRefusal(r);
     if (refused) {
@@ -183,6 +247,7 @@ export function SendAccountantExportModal({
         setOfferUnsaved(true);
       }
       toast.error(refused);
+      focusSendButton();
       return;
     }
     toast.success(`Sent to ${r.data?.to ?? to.trim()}`);
@@ -283,6 +348,7 @@ export function SendAccountantExportModal({
             Cancel
           </button>
           <button
+            ref={sendButtonRef}
             type="button"
             onClick={() => submit(offerRemember && saveDefault)}
             disabled={sending || !to.trim()}
