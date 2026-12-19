@@ -1,6 +1,6 @@
 import { logNonFatalError } from '../../../core/observability/non-fatal-error';
 import { BadRequestException } from '@nestjs/common';
-import { createHash, timingSafeEqual } from 'crypto';
+import { timingSafeEqual } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { securitySignals } from '../../../core/observability/security-signals';
 import { normalizeCurrency } from '../../finance/posting.service';
@@ -12,76 +12,6 @@ export type WipayPaymentsHost = PaymentsHost;
 
 export class WipayPaymentsDelegate {
   constructor(private readonly host: WipayPaymentsHost) {}
-
-  async createWipayCheckout(invoiceId: string, returnUrl: string): Promise<{ redirectUrl: string }> {
-    const invoice = await this.host.prisma.client.invoice.findUnique({
-      where: { id: invoiceId },
-      include: {
-        contact: { select: { firstName: true, lastName: true, email: true, phone: true } },
-        business: { select: { id: true, metaData: true } },
-      },
-    });
-
-    if (!invoice) throw new Error('Invoice not found');
-    this.host.assertInvoicePayable(invoice.status, invoiceId);
-    WipayPaymentsDelegate.assertWipayCurrency(invoice.currency, 'invoice');
-    WipayPaymentsDelegate.assertWipayReturnUrl(returnUrl);
-    // W5-CREDIT-AWARE-PAY (CR-V44-1; D-13): the remainder net of payments and APPLIED credit notes,
-    // the amount handleWipayCallback verifies WiPay's proof against.
-    const due = await this.host.checkoutAmountOf(invoice);
-
-    const { apiUrl, environment, developerId, accountNumber } = WipayPaymentsDelegate.wipayCheckoutTarget(invoice.business.metaData);
-
-    const contactName = invoice.contact
-      ? `${invoice.contact.firstName || ''} ${invoice.contact.lastName || ''}`.trim()
-      : 'Customer';
-    const contactEmail = invoice.contact?.email || 'customer@example.com';
-    const contactPhone = invoice.contact?.phone || '0000000000';
-
-    const params = new URLSearchParams();
-    params.append('total', due.toFixed(2));
-    params.append('phone', contactPhone);
-    params.append('email', contactEmail);
-    params.append('name', contactName);
-    params.append('order_id', invoiceId);
-    params.append('return_url', returnUrl);
-    params.append('developer_id', developerId);
-    params.append('environment', environment);
-    if (accountNumber) {
-      params.append('account_number', accountNumber);
-    }
-
-    // W5-CREDIT-AWARE-PAY review (SEC-CAP-1, CR-CAP-1; D-19): the amount asked is kept before WiPay is
-    // called (a failed write starts no checkout), so the callback verifies against what was asked.
-    await this.host.keepWipayRequestedAmount(invoice, due);
-
-    const response = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: params.toString(),
-      redirect: 'manual',
-    });
-
-    const locationHeader = response.headers.get('location');
-    if (locationHeader) {
-      return { redirectUrl: locationHeader };
-    }
-
-    const body = await response.text();
-
-    const urlMatch = body.match(/https?:\/\/[^\s"'<>]+/);
-    if (urlMatch) {
-      return { redirectUrl: urlMatch[0] };
-    }
-
-    if (response.ok) {
-      // The request's own parameters (TG-16b). Review V05-SEC-1: they carry no secret any more (wipayCheckoutTarget).
-      return { redirectUrl: `${apiUrl}?${params.toString()}` };
-    }
-
-    this.host.logger.error(`WiPay checkout creation failed: ${response.status} - ${body}`);
-    throw new Error('Failed to create WiPay checkout');
-  }
 
   /**
    * W5-CREDIT-AWARE-PAY review (SEC-CAP-1, SEC-CAP-2, CR-CAP-1; D-13, D-19):
@@ -105,19 +35,6 @@ export class WipayPaymentsDelegate {
       ],
       skipDuplicates: true,
     });
-  }
-
-  /**
-   * V1-05-PUB-PROVIDER-CALLBACKS (M35; owner ruling D-19) — WiPay's response
-   * hash as WiPay's Transaction Response documentation defines it
-   * (docs.wipayfinancial.com/payments-api/transaction-response; WiPay API
-   * Documentation, wipaycaribbean.com/WiPay-API-Documentation.pdf): the MD5 of
-   * transaction_id, the ORIGINAL total this server sent in the payment request
-   * (two decimals; not the customer-facing total of the response) and the
-   * merchant's API key, concatenated in that order with no separator.
-   */
-  static wipayResponseHash(transactionId: string, originalTotal: number, apiKey: string): string {
-    return createHash('md5').update(`${transactionId}${originalTotal.toFixed(2)}${apiKey}`).digest('hex');
   }
 
   /**
@@ -272,14 +189,14 @@ export class WipayPaymentsDelegate {
   }
 
   /** Whether `hash` is WiPay's keyed response hash for this transaction (constant-time compare). */
-  static wipayProofVerifies(
+  wipayProofVerifies(
     apiKey: string | null,
     transactionId: string | undefined,
     originalTotal: number,
     hash: unknown,
   ): boolean {
     if (!apiKey || !transactionId || typeof hash !== 'string' || !Number.isFinite(originalTotal)) return false;
-    const expected = Buffer.from(WipayPaymentsDelegate.wipayResponseHash(transactionId, originalTotal, apiKey), 'utf8');
+    const expected = Buffer.from(this.host.computeWipayResponseHash(transactionId, originalTotal, apiKey), 'utf8');
     const given = Buffer.from(hash.trim().toLowerCase(), 'utf8');
     return given.length === expected.length && timingSafeEqual(given, expected);
   }
@@ -364,7 +281,7 @@ export class WipayPaymentsDelegate {
     // as kept when it asked (review SEC-CAP-1..3, CR-CAP-1: wipayRequestedInvoiceTotals), or the whole
     // total a checkout made before it asked for.
     const requestedTotals = invoice ? await this.host.wipayRequestedInvoiceTotals(invoice) : [Number(order!.total)];
-    const requestedTotal = requestedTotals.find((t) => WipayPaymentsDelegate.wipayProofVerifies(apiKey, transaction_id, t, hash));
+    const requestedTotal = requestedTotals.find((t) => this.wipayProofVerifies(apiKey, transaction_id, t, hash));
     if (requestedTotal === undefined) {
       // W10-WIPAY-KEY review SEC-W10WK-2 / WK-CR-1 (the D-105 deploy transition): a business with no WiPay key of
       // its own checked out into the platform's WiPay account until D-105. A success the platform key proves for
@@ -372,7 +289,7 @@ export class WipayPaymentsDelegate {
       // and is kept refused and told (refuseWipayPlatformAccount) instead of a 400 that records nothing.
       const platformKey = apiKey ? null : platformWipayKeyForTransition();
       const platformTotal = platformKey
-        ? requestedTotals.find((t) => WipayPaymentsDelegate.wipayProofVerifies(platformKey, transaction_id, t, hash))
+        ? requestedTotals.find((t) => this.wipayProofVerifies(platformKey, transaction_id, t, hash))
         : undefined;
       if (platformTotal !== undefined) {
         return this.host.refuseWipayPlatformAccount({
