@@ -130,7 +130,7 @@ export function CommerceListingsTab({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors placeholder:text-white/20"
+            className="w-full bg-muted/40 border border-border rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors placeholder:text-muted-foreground"
             placeholder="Search listings..."
           />
         </div>
@@ -138,7 +138,7 @@ export function CommerceListingsTab({
           <select
             value={filterStrategy}
             onChange={(e) => setFilterStrategy(e.target.value)}
-            className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-orange-500/50 appearance-none"
+            className="bg-muted/40 border border-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-orange-500/50 appearance-none"
           >
             <option value="all">All Strategies</option>
             {FULFILLMENT_STRATEGIES.map((s) => (
@@ -181,14 +181,14 @@ export function CommerceListingsTab({
               key={l.id}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`bg-white/5 border rounded-2xl p-4 transition-colors ${
-                isActive ? "border-white/10" : "border-white/5 opacity-70"
+              className={`bg-muted/40 border rounded-2xl p-4 transition-colors ${
+                isActive ? "border-border" : "border-border opacity-70"
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0 flex-1">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                    <Tag className="w-4 h-4 text-white/40" />
+                  <div className="w-9 h-9 rounded-xl bg-muted/40 border border-border flex items-center justify-center shrink-0">
+                    <Tag className="w-4 h-4 text-muted-foreground" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -196,7 +196,7 @@ export function CommerceListingsTab({
                         {l.title || product?.name || "Listing"}
                       </p>
                       {l.marketReach && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-muted-foreground">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted/40 border border-border text-muted-foreground">
                           {l.marketReach}
                         </span>
                       )}
@@ -233,7 +233,7 @@ export function CommerceListingsTab({
                     className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-colors ${
                       isActive
                         ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20"
-                        : "bg-white/5 text-muted-foreground border border-white/10 hover:bg-white/10"
+                        : "bg-muted/40 text-muted-foreground border border-border hover:bg-muted/60"
                     }`}
                     title={isActive ? "Deactivate" : "Activate"}
                   >
@@ -242,7 +242,7 @@ export function CommerceListingsTab({
                   </button>
                   <button
                     onClick={() => onEdit(l)}
-                    className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg hover:bg-muted/60 text-muted-foreground hover:text-white transition-colors"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>

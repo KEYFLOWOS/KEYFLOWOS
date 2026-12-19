@@ -131,7 +131,7 @@ const TREND_ICONS: Record<string, React.ElementType> = {
 const TREND_COLORS: Record<string, string> = {
   improving: "text-emerald-400",
   declining: "text-red-400",
-  stable: "text-slate-400",
+  stable: "text-muted-foreground",
 };
 
 function SeoPage() {
@@ -357,7 +357,7 @@ function SeoPage() {
   ];
 
   const subtitle = dashboard ? (
-    <span className="text-sm text-slate-400">
+    <span className="text-sm text-muted-foreground">
       SEO score <span className={dashboard.score >= 70 ? "text-emerald-400" : dashboard.score >= 40 ? "text-yellow-400" : "text-red-400"}>{dashboard.score}/100</span>
       {dashboard.overview.criticalIssues > 0 && <> · <span className="text-red-400">{dashboard.overview.criticalIssues} critical</span></>}
     </span>
@@ -381,7 +381,7 @@ function SeoPage() {
       iconColor="text-purple-400"
     >
       {loading && !dashboard ? (
-        <div className="flex items-center justify-center py-24 text-slate-400">Loading SEO data…</div>
+        <div className="flex items-center justify-center py-24 text-muted-foreground">Loading SEO data…</div>
       ) : (
         <>
           {activeTab === "overview" && <OverviewTab dashboard={dashboard} />}
@@ -441,8 +441,8 @@ function SeoPage() {
 
 function MetricCard({ label, value, hint, color }: { label: string; value: string | number; hint?: string; color?: string }) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
-      <div className="text-xs text-slate-400 uppercase tracking-wide">{label}</div>
+    <div className="rounded-2xl border border-border bg-card/50 p-4">
+      <div className="text-xs text-muted-foreground uppercase tracking-wide">{label}</div>
       <div className={`mt-2 text-2xl font-semibold ${color ?? "text-white"}`}>{value}</div>
       {hint && <div className="mt-1 text-xs text-slate-500">{hint}</div>}
     </div>
@@ -450,7 +450,7 @@ function MetricCard({ label, value, hint, color }: { label: string; value: strin
 }
 
 function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
-  if (!dashboard) return <div className="text-slate-400">No data yet. Sync your pages to get started.</div>;
+  if (!dashboard) return <div className="text-muted-foreground">No data yet. Sync your pages to get started.</div>;
   const { overview, traffic, topPages, topKeywords, recentIssues } = dashboard;
 
   return (
@@ -470,7 +470,7 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
+        <div className="rounded-2xl border border-border bg-card/50 p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2"><FileText className="h-4 w-4" /> Top Pages</h3>
           {topPages.length === 0 ? <div className="text-sm text-slate-500">No page data yet.</div> : (
             <div className="space-y-2">
@@ -490,7 +490,7 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
+        <div className="rounded-2xl border border-border bg-card/50 p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2"><TrendingUp className="h-4 w-4" /> Top Keywords</h3>
           {topKeywords.length === 0 ? <div className="text-sm text-slate-500">No keywords tracked yet.</div> : (
             <div className="space-y-2">
@@ -500,7 +500,7 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
                   <div key={k.id} className="flex items-center justify-between gap-2 text-sm">
                     <div className="truncate flex-1 text-slate-200">{k.keyword}</div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-slate-400">#{k.currentPosition?.toFixed(0) ?? "—"}</span>
+                      <span className="text-muted-foreground">#{k.currentPosition?.toFixed(0) ?? "—"}</span>
                       <TrendIcon className={`h-4 w-4 ${TREND_COLORS[k.trend]}`} />
                     </div>
                   </div>
@@ -512,7 +512,7 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
       </div>
 
       {recentIssues.length > 0 && (
-        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
+        <div className="rounded-2xl border border-border bg-card/50 p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2"><AlertTriangle className="h-4 w-4" /> Recent Issues</h3>
           <div className="space-y-2">
             {recentIssues.slice(0, 5).map(issue => (
@@ -534,11 +534,11 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
 }
 
 function PagesTab({ pages }: { pages: SeoPage[] }) {
-  if (pages.length === 0) return <div className="text-slate-400 py-12 text-center">No pages yet. Sync your pages to get started.</div>;
+  if (pages.length === 0) return <div className="text-muted-foreground py-12 text-center">No pages yet. Sync your pages to get started.</div>;
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-card/50">
+    <div className="overflow-x-auto rounded-2xl border border-border bg-card/50">
       <table className="w-full text-sm">
-        <thead className="bg-card/80 text-slate-400 text-xs uppercase">
+        <thead className="bg-card/80 text-muted-foreground text-xs uppercase">
           <tr>
             <th className="text-left px-4 py-3">Page</th>
             <th className="text-left px-4 py-3">Type</th>
@@ -553,20 +553,20 @@ function PagesTab({ pages }: { pages: SeoPage[] }) {
         </thead>
         <tbody>
           {pages.map(p => (
-            <tr key={p.id} className="border-t border-slate-800 hover:bg-card/30">
+            <tr key={p.id} className="border-t border-border hover:bg-card/30">
               <td className="px-4 py-3">
                 <div className="text-slate-200 truncate max-w-md">{p.title || p.path}</div>
                 <div className="text-xs text-slate-500 truncate max-w-md">{p.path}</div>
               </td>
-              <td className="px-4 py-3 text-slate-400 text-xs">{p.pageType}</td>
+              <td className="px-4 py-3 text-muted-foreground text-xs">{p.pageType}</td>
               <td className="px-4 py-3 text-right text-emerald-400">{p.clicks}</td>
-              <td className="px-4 py-3 text-right text-slate-300">{p.impressions}</td>
-              <td className="px-4 py-3 text-right text-slate-300">{(p.ctr * 100).toFixed(1)}%</td>
-              <td className="px-4 py-3 text-right text-slate-300">{p.avgPosition?.toFixed(1) || "—"}</td>
-              <td className="px-4 py-3 text-right text-slate-300">{p.conversions}</td>
+              <td className="px-4 py-3 text-right text-muted-foreground">{p.impressions}</td>
+              <td className="px-4 py-3 text-right text-muted-foreground">{(p.ctr * 100).toFixed(1)}%</td>
+              <td className="px-4 py-3 text-right text-muted-foreground">{p.avgPosition?.toFixed(1) || "—"}</td>
+              <td className="px-4 py-3 text-right text-muted-foreground">{p.conversions}</td>
               <td className="px-4 py-3 text-right text-emerald-400">TT${(p.revenue ?? 0).toLocaleString()}</td>
               <td className="px-4 py-3">
-                <span className={`text-xs px-2 py-1 rounded ${p.indexingStatus === "indexed" ? "bg-emerald-500/10 text-emerald-400" : "bg-slate-700/50 text-slate-400"}`}>
+                <span className={`text-xs px-2 py-1 rounded ${p.indexingStatus === "indexed" ? "bg-emerald-500/10 text-emerald-400" : "bg-muted/50 text-muted-foreground"}`}>
                   {p.indexingStatus}
                 </span>
               </td>
@@ -601,14 +601,14 @@ function KeywordsTab({
       </div>
 
       {showAdd && (
-        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4 flex items-center gap-2">
+        <div className="rounded-2xl border border-border bg-card/50 p-4 flex items-center gap-2">
           <input
             type="text"
             placeholder="e.g., trinidad wedding photographer"
             value={newKeyword}
             onChange={(e) => setNewKeyword(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && onAdd()}
-            className="flex-1 px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
+            className="flex-1 px-3 py-2 rounded-lg bg-card border border-border text-sm text-slate-200"
           />
           <button onClick={onAdd} className="px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 text-sm hover:bg-purple-500/30">
             Add
@@ -617,11 +617,11 @@ function KeywordsTab({
       )}
 
       {keywords.length === 0 ? (
-        <div className="text-slate-400 py-12 text-center">No keywords tracked yet.</div>
+        <div className="text-muted-foreground py-12 text-center">No keywords tracked yet.</div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-card/50">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-card/50">
           <table className="w-full text-sm">
-            <thead className="bg-card/80 text-slate-400 text-xs uppercase">
+            <thead className="bg-card/80 text-muted-foreground text-xs uppercase">
               <tr>
                 <th className="text-left px-4 py-3">Keyword</th>
                 <th className="text-right px-4 py-3">Position</th>
@@ -637,15 +637,15 @@ function KeywordsTab({
               {keywords.map(k => {
                 const TrendIcon = TREND_ICONS[k.trend] ?? Minus;
                 return (
-                  <tr key={k.id} className="border-t border-slate-800 hover:bg-card/30">
+                  <tr key={k.id} className="border-t border-border hover:bg-card/30">
                     <td className="px-4 py-3 text-slate-200">{k.keyword}{k.isPrimary && <span className="ml-2 text-xs text-purple-400">primary</span>}</td>
-                    <td className="px-4 py-3 text-right text-slate-300">{k.currentPosition?.toFixed(1) || "—"}</td>
-                    <td className={`px-4 py-3 text-right ${k.positionChange > 0 ? "text-emerald-400" : k.positionChange < 0 ? "text-red-400" : "text-slate-400"}`}>
+                    <td className="px-4 py-3 text-right text-muted-foreground">{k.currentPosition?.toFixed(1) || "—"}</td>
+                    <td className={`px-4 py-3 text-right ${k.positionChange > 0 ? "text-emerald-400" : k.positionChange < 0 ? "text-red-400" : "text-muted-foreground"}`}>
                       {k.positionChange > 0 ? "+" : ""}{k.positionChange.toFixed(1) || "0"}
                     </td>
                     <td className="px-4 py-3 text-center"><TrendIcon className={`h-4 w-4 mx-auto ${TREND_COLORS[k.trend]}`} /></td>
                     <td className="px-4 py-3 text-right text-emerald-400">{k.clicks}</td>
-                    <td className="px-4 py-3 text-right text-slate-300">{(k.ctr * 100).toFixed(1)}%</td>
+                    <td className="px-4 py-3 text-right text-muted-foreground">{(k.ctr * 100).toFixed(1)}%</td>
                     <td className="px-4 py-3 text-xs text-slate-500 truncate max-w-xs">{k.page?.path ?? "—"}</td>
                     <td className="px-4 py-3 text-right">
                       <button onClick={() => onRemove(k.id)} className="text-xs text-red-400 hover:text-red-300">Remove</button>
@@ -684,7 +684,7 @@ function IssuesTab({
       ) : (
         <div className="space-y-2">
           {issues.map(issue => (
-            <div key={issue.id} className="rounded-2xl border border-slate-800 bg-card/50 p-4">
+            <div key={issue.id} className="rounded-2xl border border-border bg-card/50 p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
@@ -692,7 +692,7 @@ function IssuesTab({
                     <span className="text-xs text-slate-500">{issue.category}</span>
                   </div>
                   <div className="text-slate-200 font-medium">{issue.title}</div>
-                  {issue.description && <div className="text-sm text-slate-400 mt-1">{issue.description}</div>}
+                  {issue.description && <div className="text-sm text-muted-foreground mt-1">{issue.description}</div>}
                   {issue.recommendation && (
                     <div className="text-sm text-purple-300 mt-2 flex items-start gap-2">
                       <Sparkles className="h-4 w-4 mt-0.5 shrink-0" />
@@ -736,14 +736,14 @@ function BriefsTab({
       </div>
 
       {show && (
-        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4 flex items-center gap-2">
+        <div className="rounded-2xl border border-border bg-card/50 p-4 flex items-center gap-2">
           <input
             type="text"
             placeholder="Target keyword"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && !generating && onGenerate()}
-            className="flex-1 px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
+            className="flex-1 px-3 py-2 rounded-lg bg-card border border-border text-sm text-slate-200"
             disabled={generating}
           />
           <button
@@ -757,41 +757,41 @@ function BriefsTab({
       )}
 
       {briefs.length === 0 ? (
-        <div className="text-slate-400 py-12 text-center">No content briefs yet. Generate one from a target keyword.</div>
+        <div className="text-muted-foreground py-12 text-center">No content briefs yet. Generate one from a target keyword.</div>
       ) : (
         <div className="space-y-3">
           {briefs.map(b => (
-            <div key={b.id} className="rounded-2xl border border-slate-800 bg-card/50 p-4">
+            <div key={b.id} className="rounded-2xl border border-border bg-card/50 p-4">
               <div className="flex items-start justify-between gap-3 mb-2">
                 <div className="flex-1 min-w-0">
                   <div className="text-slate-200 font-medium">{b.title}</div>
                   <div className="text-sm text-purple-300 mt-1">Target: {b.targetKeyword}</div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className={`px-2 py-0.5 rounded text-xs uppercase ${b.priority === "high" ? "bg-red-500/10 text-red-400" : b.priority === "medium" ? "bg-yellow-500/10 text-yellow-400" : "bg-slate-700/30 text-slate-400"}`}>
+                  <span className={`px-2 py-0.5 rounded text-xs uppercase ${b.priority === "high" ? "bg-red-500/10 text-red-400" : b.priority === "medium" ? "bg-yellow-500/10 text-yellow-400" : "bg-muted/30 text-muted-foreground"}`}>
                     {b.priority}
                   </span>
-                  <span className={`px-2 py-0.5 rounded text-xs uppercase ${b.status === "approved" ? "bg-emerald-500/10 text-emerald-400" : "bg-slate-700/30 text-slate-400"}`}>
+                  <span className={`px-2 py-0.5 rounded text-xs uppercase ${b.status === "approved" ? "bg-emerald-500/10 text-emerald-400" : "bg-muted/30 text-muted-foreground"}`}>
                     {b.status}
                   </span>
                 </div>
               </div>
               {b.suggestedMetaTitle && (
-                <div className="text-xs text-slate-500 mt-1"><span className="text-slate-400">Meta title:</span> {b.suggestedMetaTitle}</div>
+                <div className="text-xs text-slate-500 mt-1"><span className="text-muted-foreground">Meta title:</span> {b.suggestedMetaTitle}</div>
               )}
               {b.suggestedMetaDescription && (
-                <div className="text-xs text-slate-500 mt-1"><span className="text-slate-400">Meta desc:</span> {b.suggestedMetaDescription}</div>
+                <div className="text-xs text-slate-500 mt-1"><span className="text-muted-foreground">Meta desc:</span> {b.suggestedMetaDescription}</div>
               )}
               {b.recommendedWordCount && (
                 <div className="text-xs text-slate-500 mt-1">Recommended: {b.recommendedWordCount} words · {b.searchIntent} intent</div>
               )}
               {Array.isArray(b.outline) && b.outline.length > 0 && (
                 <details className="mt-3 text-sm">
-                  <summary className="cursor-pointer text-slate-300 hover:text-white">View outline ({b.outline.length} sections)</summary>
+                  <summary className="cursor-pointer text-muted-foreground hover:text-white">View outline ({b.outline.length} sections)</summary>
                   <ul className="mt-2 space-y-1 pl-4">
                     {b.outline.map((s, i) => (
-                      <li key={i} className="text-slate-400">
-                        <span className="text-slate-300">{s.heading}</span>
+                      <li key={i} className="text-muted-foreground">
+                        <span className="text-muted-foreground">{s.heading}</span>
                         {Array.isArray(s.talkingPoints) && s.talkingPoints.length > 0 && (
                           <ul className="ml-4 mt-1 list-disc text-xs text-slate-500">
                             {s.talkingPoints.map((p: string, j: number) => <li key={j}>{p}</li>)}
@@ -811,7 +811,7 @@ function BriefsTab({
 }
 
 function RevenueTab({ revenue }: { revenue: RevenueAttribution | null }) {
-  if (!revenue) return <div className="text-slate-400">No revenue data yet.</div>;
+  if (!revenue) return <div className="text-muted-foreground">No revenue data yet.</div>;
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -821,14 +821,14 @@ function RevenueTab({ revenue }: { revenue: RevenueAttribution | null }) {
         <MetricCard label="Total Revenue" value={`TT$${revenue.totalRevenue.toLocaleString()}`} color="text-emerald-400" />
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
+      <div className="rounded-2xl border border-border bg-card/50 p-4">
         <h3 className="text-sm font-semibold mb-3 flex items-center gap-2"><DollarSign className="h-4 w-4 text-emerald-400" /> Top Revenue Pages</h3>
         {revenue.topRevenuePages.length === 0 ? (
           <div className="text-slate-500 text-sm">No converting pages yet. Connect GA4 and import data.</div>
         ) : (
           <div className="space-y-2">
             {revenue.topRevenuePages.map(p => (
-              <div key={p.id} className="flex items-center justify-between gap-3 py-2 border-b border-slate-800 last:border-0">
+              <div key={p.id} className="flex items-center justify-between gap-3 py-2 border-b border-border last:border-0">
                 <div className="flex-1 min-w-0">
                   <div className="text-sm text-slate-200 truncate">{p.title || p.path}</div>
                   <div className="text-xs text-slate-500 truncate">{p.path}</div>
@@ -879,7 +879,7 @@ function ConnectorsTab({
 }: ConnectorsTabProps) {
   return (
     <div className="grid md:grid-cols-2 gap-4">
-      <div className="rounded-2xl border border-slate-800 bg-card/50 p-5">
+      <div className="rounded-2xl border border-border bg-card/50 p-5">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Search className="h-5 w-5 text-blue-400" />
@@ -887,11 +887,11 @@ function ConnectorsTab({
           </div>
           {gscStatus?.connected && <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Connected</span>}
         </div>
-        <p className="text-sm text-slate-400 mb-4">Pull search queries, impressions, clicks, and ranking positions from Google Search Console.</p>
+        <p className="text-sm text-muted-foreground mb-4">Pull search queries, impressions, clicks, and ranking positions from Google Search Console.</p>
 
         {gscStatus?.connected ? (
           <div className="space-y-2">
-            <div className="text-xs text-slate-500">Site: <span className="text-slate-300">{gscStatus.siteUrl}</span></div>
+            <div className="text-xs text-slate-500">Site: <span className="text-muted-foreground">{gscStatus.siteUrl}</span></div>
             {gscStatus.lastSync && <div className="text-xs text-slate-500">Last sync: {new Date(gscStatus.lastSync).toLocaleString()}</div>}
             <button
               onClick={onSyncGsc}
@@ -914,18 +914,18 @@ function ConnectorsTab({
                   placeholder="Site URL (e.g. https://example.com)"
                   value={gscSiteUrl}
                   onChange={(e) => setGscSiteUrl(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
+                  className="w-full px-3 py-2 rounded-lg bg-card border border-border text-sm text-slate-200"
                 />
                 <input
                   type="password"
                   placeholder="OAuth access token (optional)"
                   value={gscToken}
                   onChange={(e) => setGscToken(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
+                  className="w-full px-3 py-2 rounded-lg bg-card border border-border text-sm text-slate-200"
                 />
                 <div className="flex gap-2">
                   <button onClick={onConnectGsc} className="flex-1 px-3 py-2 rounded-lg bg-blue-500/20 border border-blue-500/40 text-blue-300 text-sm">Save</button>
-                  <button onClick={() => setShowGsc(false)} className="px-3 py-2 rounded-lg border border-slate-700 text-slate-400 text-sm">Cancel</button>
+                  <button onClick={() => setShowGsc(false)} className="px-3 py-2 rounded-lg border border-border text-muted-foreground text-sm">Cancel</button>
                 </div>
                 <div className="text-xs text-slate-500">Manual token connection for now. OAuth flow comes in Phase 10.</div>
               </>
@@ -934,18 +934,18 @@ function ConnectorsTab({
         )}
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-card/50 p-5">
+      <div className="rounded-2xl border border-border bg-card/50 p-5">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <BarChartIcon /> <h3 className="text-base font-semibold text-slate-100">Google Analytics 4</h3>
           </div>
           {ga4Status?.connected && <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Connected</span>}
         </div>
-        <p className="text-sm text-slate-400 mb-4">Pull organic traffic, sessions, conversions, and revenue per page from GA4.</p>
+        <p className="text-sm text-muted-foreground mb-4">Pull organic traffic, sessions, conversions, and revenue per page from GA4.</p>
 
         {ga4Status?.connected ? (
           <div className="space-y-2">
-            <div className="text-xs text-slate-500">Property ID: <span className="text-slate-300">{ga4Status.propertyId}</span></div>
+            <div className="text-xs text-slate-500">Property ID: <span className="text-muted-foreground">{ga4Status.propertyId}</span></div>
             {ga4Status.lastSync && <div className="text-xs text-slate-500">Last sync: {new Date(ga4Status.lastSync).toLocaleString()}</div>}
             <button
               onClick={onSyncGa4}
@@ -968,18 +968,18 @@ function ConnectorsTab({
                   placeholder="GA4 Property ID (numeric)"
                   value={ga4PropertyId}
                   onChange={(e) => setGa4PropertyId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
+                  className="w-full px-3 py-2 rounded-lg bg-card border border-border text-sm text-slate-200"
                 />
                 <input
                   type="password"
                   placeholder="OAuth access token (optional)"
                   value={ga4Token}
                   onChange={(e) => setGa4Token(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
+                  className="w-full px-3 py-2 rounded-lg bg-card border border-border text-sm text-slate-200"
                 />
                 <div className="flex gap-2">
                   <button onClick={onConnectGa4} className="flex-1 px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-sm">Save</button>
-                  <button onClick={() => setShowGa4(false)} className="px-3 py-2 rounded-lg border border-slate-700 text-slate-400 text-sm">Cancel</button>
+                  <button onClick={() => setShowGa4(false)} className="px-3 py-2 rounded-lg border border-border text-muted-foreground text-sm">Cancel</button>
                 </div>
                 <div className="text-xs text-slate-500">Manual token connection for now. OAuth flow comes in Phase 10.</div>
               </>

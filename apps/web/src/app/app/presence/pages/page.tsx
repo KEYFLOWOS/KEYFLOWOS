@@ -208,7 +208,7 @@ export default function PresencePage() {
 
   const isPublished = !!(publishedAt && !unpublishedAt);
   const stateLabel = isPublished ? "Published" : (draftStatus === "PREVIEW" ? "Preview" : "Draft");
-  const stateColor = isPublished ? "text-emerald-500" : (draftStatus === "PREVIEW" ? "text-amber-500" : "text-slate-400");
+  const stateColor = isPublished ? "text-emerald-500" : (draftStatus === "PREVIEW" ? "text-amber-500" : "text-muted-foreground");
 
   if (loading || !payload) {
     return (
@@ -332,7 +332,7 @@ export default function PresencePage() {
           </div>
           <div className="flex justify-center">
             <div
-              className="bg-white rounded-lg overflow-hidden border border-border/40 transition-all"
+              className="bg-white rounded-lg overflow-hidden border border-border/40 transition-colors"
               style={{ width: viewport === "mobile" ? 390 : "100%", maxWidth: viewport === "mobile" ? 390 : 1200, height: 720 }}
             >
               {previewUrl ? (
@@ -403,7 +403,7 @@ function SectionsPanel({
           <div
             key={sec.id}
             className={`group flex items-center gap-1.5 p-2 rounded-lg cursor-pointer transition-colors ${
-              isActive ? "bg-orange-500/10 border border-orange-500/30" : "hover:bg-slate-800/40 border border-transparent"
+              isActive ? "bg-orange-500/10 border border-orange-500/30" : "hover:bg-muted/70 border border-transparent"
             }`}
             onClick={() => setActiveSectionId(sec.id)}
           >
@@ -412,19 +412,19 @@ function SectionsPanel({
               <div className="text-[11px] text-muted-foreground truncate">{meta.description}</div>
             </div>
             <button
-              className="p-1 rounded hover:bg-slate-700/50"
+              className="p-1 rounded hover:bg-muted/70"
               onClick={(e) => { e.stopPropagation(); moveSection(idx, -1); }}
               disabled={idx === 0}
               aria-label="Move up"
             ><ArrowUp className="w-3 h-3" /></button>
             <button
-              className="p-1 rounded hover:bg-slate-700/50"
+              className="p-1 rounded hover:bg-muted/70"
               onClick={(e) => { e.stopPropagation(); moveSection(idx, 1); }}
               disabled={idx === payload.sections.length - 1}
               aria-label="Move down"
             ><ArrowDown className="w-3 h-3" /></button>
             <button
-              className="p-1 rounded hover:bg-slate-700/50"
+              className="p-1 rounded hover:bg-muted/70"
               onClick={(e) => { e.stopPropagation(); toggleSection(idx); }}
               aria-label={sec.visible ? "Hide" : "Show"}
             >{sec.visible ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3 text-muted-foreground" />}</button>
@@ -564,7 +564,7 @@ function ListEditor({ label, items, onChange, placeholder }: { label: string; it
           </div>
         ))}
         <button
-          className="text-[11px] px-2 py-1 rounded-md bg-slate-800/40 hover:bg-slate-800/70"
+          className="text-[11px] px-2 py-1 rounded-md bg-muted/40 hover:bg-muted/70"
           onClick={() => onChange([...items, ""])}
         ><Plus className="w-3 h-3 inline mr-1" /> Add</button>
       </div>
@@ -597,7 +597,7 @@ function FaqEditor({ entries, onChange }: { entries: { question: string; answer:
         </div>
       ))}
       <button
-        className="text-[11px] px-2 py-1 rounded-md bg-slate-800/40 hover:bg-slate-800/70"
+        className="text-[11px] px-2 py-1 rounded-md bg-muted/40 hover:bg-muted/70"
         onClick={() => onChange([...entries, { question: "", answer: "" }])}
       ><Plus className="w-3 h-3 inline mr-1" /> Add FAQ</button>
     </div>

@@ -166,7 +166,7 @@ function KpiCard({
   sub: string;
 }) {
   return (
-    <div className="rounded-lg border border-border/40 bg-slate-900/40 p-2.5">
+    <div className="rounded-lg border border-border/40 bg-card/40 p-2.5">
       <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-muted-foreground">
         <Icon className="w-3 h-3" /> {label}
       </div>
@@ -188,7 +188,7 @@ function FunnelCard({ funnel }: { funnel: PresenceTodayStats["funnel"] }) {
   const max = Math.max(...steps.map((s) => s.value), 1);
 
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-4">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-4">
       <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3">Conversion funnel</div>
       <div className="space-y-2">
         {steps.map((step, i) => {
@@ -204,7 +204,7 @@ function FunnelCard({ funnel }: { funnel: PresenceTodayStats["funnel"] }) {
                   {i > 0 && <span className="text-muted-foreground ml-1">({rate}%)</span>}
                 </span>
               </div>
-              <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div className="h-2 rounded-full bg-muted overflow-hidden">
                 <div
                   className={cn("h-full rounded-full", i === 0 ? "bg-sky-500" : i === 1 ? "bg-indigo-500" : i === 2 ? "bg-violet-500" : i === 3 ? "bg-emerald-500" : "bg-teal-500")}
                   style={{ width: `${pct}%` }}
@@ -220,7 +220,7 @@ function FunnelCard({ funnel }: { funnel: PresenceTodayStats["funnel"] }) {
 
 function SourcesCard({ sources, totalViews }: { sources: { source: string; count: number }[]; totalViews: number }) {
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-4">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-4">
       <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3">Top traffic sources</div>
       {sources.length === 0 ? (
         <div className="text-xs text-muted-foreground">No source data yet today.</div>
@@ -234,7 +234,7 @@ function SourcesCard({ sources, totalViews }: { sources: { source: string; count
                   <span className="text-muted-foreground truncate">{s.source}</span>
                   <span className="font-medium tabular-nums">{s.count} <span className="text-muted-foreground">({pct}%)</span></span>
                 </div>
-                <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div className="h-1.5 rounded-full bg-muted overflow-hidden">
                   <div className="h-full rounded-full bg-orange-500" style={{ width: `${pct}%` }} />
                 </div>
               </div>
@@ -273,7 +273,7 @@ function RecentEventsCard({
   }, [events, orders, bookings]);
 
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-4">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-4">
       <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3">Recent activity</div>
       <div className="space-y-1 max-h-[28rem] overflow-y-auto pr-1">
         {merged.length === 0 && <div className="text-xs text-muted-foreground">No activity yet today.</div>}
@@ -281,9 +281,9 @@ function RecentEventsCard({
           if (item.kind === "event") {
             const e = item.data;
             return (
-              <div key={`ev-${i}`} className="flex items-center justify-between text-xs px-2 py-1.5 rounded-md bg-slate-950/40 border border-border/20">
+              <div key={`ev-${i}`} className="flex items-center justify-between text-xs px-2 py-1.5 rounded-md bg-background border border-border/20">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="inline-flex items-center justify-center rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] text-muted-foreground">{e.type}</span>
+                  <span className="inline-flex items-center justify-center rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">{e.type}</span>
                   <span className="text-muted-foreground truncate">{e.visitorId.slice(0, 12)}…</span>
                 </div>
                 <span className="text-muted-foreground tabular-nums shrink-0">{new Date(e.ts).toLocaleTimeString()}</span>
