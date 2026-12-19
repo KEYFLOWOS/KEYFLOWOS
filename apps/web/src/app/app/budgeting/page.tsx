@@ -141,7 +141,7 @@ export default function BudgetingOverviewPage() {
         <div className="flex flex-wrap items-center gap-2 mb-5">
           <button className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-card text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
             <Calendar className="w-4 h-4" />
-            May 2026
+            {new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}
           </button>
           <button className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-card text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
             <SlidersHorizontal className="w-4 h-4" />
@@ -219,22 +219,36 @@ export default function BudgetingOverviewPage() {
               <h3 className="text-sm font-semibold text-foreground mb-1">Budget performance</h3>
               <p className="text-xs text-muted-foreground mb-4">Actual + committed + forecast by department.</p>
 
-              {/* Simple bar chart */}
-              <div className="flex items-end gap-3 h-32 mb-6 px-2">
-                {["Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((month, i) => {
-                  const h = [45, 52, 48, 60, 58, 72][i];
-                  const isCurrent = month === "May";
-                  return (
-                    <div key={month} className="flex-1 flex flex-col items-center gap-1.5">
-                      <div
-                        className={cn("w-full rounded-t-md transition-all", isCurrent ? "bg-[hsl(var(--kf-accent1))]" : "bg-blue-500")}
-                        style={{ height: `${h}%` }}
-                      />
-                      <span className="text-[10px] text-muted-foreground">{month}</span>
-                    </div>
-                  );
-                })}
-              </div>
+              {/* FU-WEB-MONEY-HONESTY (D-392): render real category budget utilization from fetched budgets */}
+              {budgets.length > 0 ? (
+                <div className="flex items-end gap-3 h-32 mb-6 px-2">
+                  {budgets.slice(0, 6).map((b) => {
+                    const pct = Math.max(4, Math.min(100, Math.round(b.percentUsed)));
+                    const label = b.category?.name || "Uncategorized";
+                    return (
+                      <div key={b.id} className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
+                        <div
+                          className={cn(
+                            "w-full rounded-t-md transition-all",
+                            b.isOverBudget
+                              ? "bg-rose-500"
+                              : b.isNearAlert
+                                ? "bg-amber-500"
+                                : "bg-[hsl(var(--kf-accent1))]",
+                          )}
+                          style={{ height: `${pct}%` }}
+                          title={`${label}: ${Math.round(b.percentUsed)}% used (${formatCurrency(b.spent)} / ${formatCurrency(b.amount)})`}
+                        />
+                        <span className="text-[10px] text-muted-foreground truncate max-w-full">{label}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-xs text-muted-foreground mb-6 px-2 py-4 rounded-lg border border-dashed border-border text-center">
+                  No category budgets recorded yet. Create a budget to track utilization.
+                </p>
+              )}
 
               {/* Table */}
               {loading ? (
