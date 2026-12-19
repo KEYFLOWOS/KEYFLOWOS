@@ -94,11 +94,15 @@ export default function CallTaskDetailPage() {
     if (!businessId || !call) return;
     setActionLoading("complete");
     try {
-      await completeCallTask(businessId, id, {
+      const res = await completeCallTask(businessId, id, {
         outcome,
         duration: duration ? Number(duration) * 60 : undefined,
         notes: notes || undefined,
       });
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Call logged");
       setShowComplete(false);
       setOutcome("reached");
@@ -117,11 +121,16 @@ export default function CallTaskDetailPage() {
     if (!confirm("Delete this call task?")) return;
     setActionLoading("delete");
     try {
-      await deleteCallTask(businessId, id);
+      const res = await deleteCallTask(businessId, id);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Call task deleted");
       router.push("/app/call-tasks");
     } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete");
+    } finally {
       setActionLoading(null);
     }
   };
@@ -197,7 +206,7 @@ export default function CallTaskDetailPage() {
                 </div>
                 <div>
                   <span className="text-muted-foreground">Caller</span>
-                  <p className="font-medium font-mono">{call.callerId.slice(0, 8)}</p>
+                  <p className="font-medium font-mono">{call.callerId ? call.callerId.slice(0, 8) : "—"}</p>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Scheduled</span>
