@@ -197,7 +197,7 @@ function DestinationCard({ dest, onToggle }: { dest: ChannelDestination; onToggl
   };
 
   return (
-    <div className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border transition-all ${
+    <div className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border transition-colors ${
       dest.isActive ? "border-border/30 bg-muted/5" : "border-border/20 bg-muted/5 opacity-60"
     }`}>
       {dest.avatarUrl ? (
@@ -234,7 +234,7 @@ function DestinationCard({ dest, onToggle }: { dest: ChannelDestination; onToggl
           </div>
         )}
       </div>
-      <button
+      <button aria-label={dest.isActive ? "Deactivate" : "Activate"}
         onClick={handleToggle}
         disabled={toggling}
         className={`p-1.5 rounded-md transition-colors ${
@@ -488,7 +488,7 @@ function ConnectNewChannel({ businessId, oauthAvailability, onConnected }: {
     <div>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-border/50 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-[hsl(var(--kf-accent1))]/30 hover:bg-[hsl(var(--kf-accent1))]/5 transition-all w-full"
+        className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-border/50 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-[hsl(var(--kf-accent1))]/30 hover:bg-[hsl(var(--kf-accent1))]/5 transition-colors w-full"
       >
         <Plus className="w-4 h-4" />
         Connect New Channel
@@ -511,7 +511,7 @@ function ConnectNewChannel({ businessId, oauthAvailability, onConnected }: {
                     key={ch.key}
                     onClick={() => handleConnect(ch.key)}
                     disabled={!isAvailable || connecting === ch.key}
-                    className={`w-full flex items-center gap-3 p-3 rounded-xl border transition-all text-left ${
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl border transition-colors text-left ${
                       isAvailable
                         ? "border-border/30 hover:bg-muted/10 hover:border-[hsl(var(--kf-accent1))]/20"
                         : "border-border/20 opacity-50 cursor-not-allowed"
@@ -730,7 +730,7 @@ function SocialConnectionsSection({ socialConnections, businessId, onRefresh }: 
           const ProvIcon = provMeta.icon;
           const isExpired = conn.status === "EXPIRED" || conn.status === "ERROR";
           return (
-            <div key={conn.id} className={`flex items-center gap-3 p-2.5 rounded-lg border transition-all ${
+            <div key={conn.id} className={`flex items-center gap-3 p-2.5 rounded-lg border transition-colors ${
               isExpired ? "border-red-500/20 bg-red-500/5" : "border-border/30 bg-muted/5"
             }`}>
               <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${provMeta.color}15` }}>

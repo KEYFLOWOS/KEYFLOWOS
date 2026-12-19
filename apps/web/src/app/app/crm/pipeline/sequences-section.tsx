@@ -379,28 +379,28 @@ const SequenceCard = React.memo(function SequenceCard({
         </span>
 
         <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-          <button
+          <button aria-label="Enroll contacts"
             onClick={onEnroll}
             className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors"
             title="Enroll contacts"
           >
             <UserPlus className="w-3.5 h-3.5 text-muted-foreground/60" />
           </button>
-          <button
+          <button aria-label="Edit sequence"
             onClick={onEdit}
             className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors"
             title="Edit sequence"
           >
             <Pencil className="w-3.5 h-3.5 text-muted-foreground/60" />
           </button>
-          <button
+          <button aria-label="Duplicate sequence"
             onClick={onDuplicate}
             className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors"
             title="Duplicate sequence"
           >
             <Copy className="w-3.5 h-3.5 text-muted-foreground/60" />
           </button>
-          <button
+          <button aria-label="Delete sequence"
             onClick={onDelete}
             className="p-1.5 rounded-lg hover:bg-red-500/10 transition-colors"
             title="Delete sequence"
@@ -461,7 +461,7 @@ const SequenceDetailPanel = React.memo(function SequenceDetailPanel({
       <div className="flex items-center gap-2">
         <GitBranch className="w-4 h-4 text-purple-400" />
         <span className="text-sm font-semibold flex-1">{detail.name}</span>
-        <button onClick={onClose} className="p-1 rounded-lg hover:bg-white/[0.05]">
+        <button aria-label="Close" onClick={onClose} className="p-1 rounded-lg hover:bg-white/[0.05]">
           <X className="w-3.5 h-3.5 text-muted-foreground/50" />
         </button>
       </div>
@@ -653,7 +653,7 @@ function SequenceBuilder({
           <h2 className="text-base font-semibold flex-1">
             {mode === "edit" ? "Edit Sequence" : "Create Sequence"}
           </h2>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/[0.05]">
+          <button aria-label="Close" onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/[0.05]">
             <X className="w-4 h-4 text-muted-foreground/50" />
           </button>
         </div>
@@ -872,7 +872,7 @@ function EnrollContactPicker({
         <div className="flex items-center gap-3 p-4 border-b border-border/30">
           <UserPlus className="w-4 h-4 text-purple-400" />
           <h3 className="text-sm font-semibold flex-1">Enroll Contacts</h3>
-          <button onClick={onClose} className="p-1 rounded-lg hover:bg-white/[0.05]">
+          <button aria-label="Close" onClick={onClose} className="p-1 rounded-lg hover:bg-white/[0.05]">
             <X className="w-4 h-4 text-muted-foreground/50" />
           </button>
         </div>

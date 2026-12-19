@@ -324,7 +324,7 @@ export function BlueprintOnboardingChat({
               />
             </div>
           </div>
-          <button
+          <button aria-label="Start over"
             onClick={handleReset}
             disabled={loading}
             className="p-2 rounded-lg hover:bg-muted transition-colors"

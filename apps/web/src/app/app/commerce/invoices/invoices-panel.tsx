@@ -861,7 +861,7 @@ export default function InvoicesPanel({
               placeholder="Search invoices..."
               value={invoiceSearch}
               onChange={(e) => setInvoiceSearch(e.target.value)}
-              className="w-full pl-9 pr-8 min-h-[44px] text-sm bg-white/[0.03] border border-border/40 rounded-lg focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-all"
+              className="w-full pl-9 pr-8 min-h-[44px] text-sm bg-white/[0.03] border border-border/40 rounded-lg focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-colors"
               aria-label="Search invoices"
             />
             {invoiceSearch && (
@@ -890,7 +890,7 @@ export default function InvoicesPanel({
           </div>
           <button
             onClick={() => setShowInvoiceBuilder(true)}
-            className="inline-flex items-center gap-1.5 px-3 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-all shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-colors shrink-0"
             aria-label="New Invoice"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -907,7 +907,7 @@ export default function InvoicesPanel({
               <button
                 key={f.value}
                 onClick={() => setInvoiceStatusFilter(f.value)}
-                className={`px-2.5 min-h-[44px] text-[11px] rounded-md transition-all inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
+                className={`px-2.5 min-h-[44px] text-[11px] rounded-md transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
                   isActive
                     ? "bg-white/[0.08] border border-border/60 text-foreground"
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -927,7 +927,7 @@ export default function InvoicesPanel({
             <select
               value={INVOICE_STATUS_FILTERS.slice(4).some((f) => f.value === invoiceStatusFilter) ? invoiceStatusFilter : ""}
               onChange={(e) => { if (e.target.value) setInvoiceStatusFilter(e.target.value); }}
-              className={`appearance-none px-2 min-h-[44px] text-[11px] rounded-md font-medium shrink-0 cursor-pointer transition-all focus:outline-none ${
+              className={`appearance-none px-2 min-h-[44px] text-[11px] rounded-md font-medium shrink-0 cursor-pointer transition-colors focus:outline-none ${
                 INVOICE_STATUS_FILTERS.slice(4).some((f) => f.value === invoiceStatusFilter)
                   ? "bg-white/[0.08] border border-border/60 text-foreground"
                   : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -1093,7 +1093,7 @@ export default function InvoicesPanel({
                     <button
                       onClick={handleSmartAction}
                       disabled={!!actionLoading[inv.id]}
-                      className={`inline-flex items-center gap-1 px-2.5 min-w-[44px] min-h-[44px] justify-center rounded-lg text-[11px] font-medium transition-all disabled:opacity-50 ${smartCTA.bgColor} ${smartCTA.color} ${smartCTA.hoverBgColor}`}
+                      className={`inline-flex items-center gap-1 px-2.5 min-w-[44px] min-h-[44px] justify-center rounded-lg text-[11px] font-medium transition-colors disabled:opacity-50 ${smartCTA.bgColor} ${smartCTA.color} ${smartCTA.hoverBgColor}`}
                     >
                       {actionLoading[inv.id] ? (
                         <Loader2 className="w-3 h-3 animate-spin" />
@@ -1190,7 +1190,7 @@ export default function InvoicesPanel({
                       <span className="text-[9px] text-muted-foreground/50">{paymentPercent}%</span>
                     </div>
                     <div className="h-1 w-full rounded-full bg-border/30 overflow-hidden">
-                      <div className="h-full rounded-full bg-amber-400 transition-all duration-300" style={{ width: `${paymentPercent}%` }} />
+                      <div className="h-full rounded-full bg-amber-400 transition-colors duration-300" style={{ width: `${paymentPercent}%` }} />
                     </div>
                   </div>
                 )}
@@ -1426,7 +1426,7 @@ export default function InvoicesPanel({
                       <span className="text-sm font-bold text-amber-400">{figures ? formatAmount(figures.remaining, paymentModal.invoice.currency) : "…"}</span>
                     </div>
                     <div className="h-1.5 w-full rounded-full bg-border/30 overflow-hidden">
-                      <div className="h-full rounded-full bg-emerald-400 transition-all duration-300" style={{ width: `${pct}%` }} />
+                      <div className="h-full rounded-full bg-emerald-400 transition-colors duration-300" style={{ width: `${pct}%` }} />
                     </div>
                   </>
                 );
