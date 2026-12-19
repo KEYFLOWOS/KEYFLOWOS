@@ -6,7 +6,7 @@ import {
   structuredPayloadCarriesMoney,
   structuralTextCarriesMoney,
 } from '../../key-autonomy/proposal-money-tag';
-import { keyOrganToolAuthority } from '../../key-cortex/key-cortex-organ-tool-authority';
+import { keyOrganToolAuthority } from '../../../core/authority/key-cortex-organ-tool-authority';
 import type { GenomeRecommendationService } from './genome-recommendation.service';
 import type { GenomeSignalService } from './genome-signal.service';
 import type { ListGenomeRecommendationsQuery, ListGenomeSignalsQuery } from './key-genome.types';
