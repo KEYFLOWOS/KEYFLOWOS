@@ -14,9 +14,9 @@ import { FinancialAccountSeederService } from './financial-account-seeder.servic
 import { D13_CURRENCIES, normalizeCurrency } from './posting.service';
 import { ReceivablesService } from './receivables.service';
 import { CASH_NET_PAYMENT_WHERE } from '../commerce/invoice-workflow.service';
-import { roundMoney, sumMoney } from '../commerce/money';
+import { roundMoney, sumMoney } from '../../core/commerce/money';
 import { REVENUE_ACTION_SCAN_LIMIT, servedRevenueActions } from '../commerce/revenue-action.controller';
-import { visibilityClause } from '../crm/crm-permissions.helper';
+import { visibilityClause } from '../../core/crm/crm-permissions.helper';
 import type { TimelineViewer } from '../timeline/timeline-visibility';
 
 /**
