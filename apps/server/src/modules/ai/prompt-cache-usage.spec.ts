@@ -208,7 +208,12 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
     });
 
     const { svc } = makeGateway({ openai: { chat: { completions: { create } } } });
-    const req: GatewayRequest = { businessId: 'b1', taskCategory: 'general', messages: [{ role: 'user', content: 'hi' }] };
+    const req: GatewayRequest = {
+      businessId: 'b1',
+      operationId: 'chat',
+      taskCategory: 'general',
+      messages: [{ role: 'user', content: 'hi' }],
+    };
 
     // Full-price baseline for 2000 gpt-4o tokens is $0.0050.
     // With 1500 cached @ $0.00125/1k ($0.001875) + 500 uncached @ $0.0025/1k ($0.00125) = $0.003125 -> $0.0031.
@@ -235,7 +240,12 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
     const costSvc = new LLMCostService({ client: { lLMProviderCost: { create: createRow } } } as any);
     const { svc } = makeGateway({ llmCost: costSvc });
 
-    const req: GatewayRequest = { businessId: 'biz_cache', taskCategory: 'general', messages: [] };
+    const req: GatewayRequest = {
+      businessId: 'biz_cache',
+      operationId: 'chat',
+      taskCategory: 'general',
+      messages: [],
+    };
     await (svc as any).recordCostFromResponse(req, {
       content: 'ok',
       provider: 'openai',
