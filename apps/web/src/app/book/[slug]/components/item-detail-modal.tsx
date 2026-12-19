@@ -82,7 +82,7 @@ export function ItemDetailModal({
         className="relative w-full sm:max-w-2xl max-h-[95vh] sm:max-h-[90vh] bg-white sm:rounded-2xl overflow-y-auto border border-gray-200 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
+        <button aria-label="Close"
           onClick={onClose}
           className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-gray-200/80 backdrop-blur text-gray-600 hover:text-gray-900 transition-colors"
         >
@@ -126,9 +126,9 @@ export function ItemDetailModal({
                for the owner); the product verifies neither. */}
             <div />
             {onToggleWishlist && (
-              <button
+              <button aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
                 onClick={onToggleWishlist}
-                className="w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-110"
+                className="w-10 h-10 rounded-xl flex items-center justify-center transition-colors hover:scale-110"
                 style={{
                   backgroundColor: isWishlisted ? `${primaryColor}15` : "rgba(0,0,0,0.04)",
                 }}
@@ -160,7 +160,7 @@ export function ItemDetailModal({
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 transition-all min-h-[44px]"
+                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 transition-colors min-h-[44px]"
               >
                 <MessageCircle className="w-4 h-4" />
                 Ask about this
@@ -170,7 +170,7 @@ export function ItemDetailModal({
             {isInCart ? (
               <button
                 onClick={() => removeFromCart(item.id, item.itemType)}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium transition-all text-emerald-400 bg-emerald-400/10 hover:bg-red-400/10 hover:text-red-400 min-h-[44px]"
+                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium transition-colors text-emerald-400 bg-emerald-400/10 hover:bg-red-400/10 hover:text-red-400 min-h-[44px]"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 In Cart — Remove
@@ -178,7 +178,7 @@ export function ItemDetailModal({
             ) : item.notForSale ? null : (
               <button
                 onClick={() => addToCart(item)}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium transition-all hover:scale-[1.02] min-h-[44px]"
+                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium transition-colors hover:scale-[1.02] min-h-[44px]"
                 style={{ backgroundColor: `${primaryColor}20`, color: primaryColor }}
               >
                 <Plus className="w-4 h-4" />
@@ -212,7 +212,7 @@ export function ItemDetailModal({
                     <button
                       key={`${ri.id}_${ri.itemType}`}
                       onClick={() => onSelectItem(ri)}
-                      className="flex-shrink-0 w-36 rounded-xl border border-gray-200 bg-gray-50 hover:border-gray-300 hover:bg-gray-100 transition-all overflow-hidden text-left"
+                      className="flex-shrink-0 w-36 rounded-xl border border-gray-200 bg-gray-50 hover:border-gray-300 hover:bg-gray-100 transition-colors overflow-hidden text-left"
                     >
                       {ri.imageUrl ? (
                         <div className="w-full h-20 overflow-hidden">

@@ -301,7 +301,7 @@ export function OverviewTab({
           </div>
           <div className="w-full h-2 rounded-full overflow-hidden" style={{ background: "hsl(var(--kf-muted) / 0.2)" }}>
             <div
-              className="h-full rounded-full transition-all duration-700"
+              className="h-full rounded-full transition-colors duration-700"
               style={{ width: `${foundationPct}%`, background: `hsl(${foundationColor})` }}
             />
           </div>
@@ -340,7 +340,7 @@ export function OverviewTab({
           </div>
           <div className="w-full h-2 rounded-full overflow-hidden" style={{ background: "hsl(var(--kf-muted) / 0.2)" }}>
             <div
-              className="h-full rounded-full transition-all duration-700"
+              className="h-full rounded-full transition-colors duration-700"
               style={{ width: `${overallIntelligenceScore}%`, background: `hsl(${intelligenceColor})` }}
             />
           </div>
@@ -446,7 +446,7 @@ export function OverviewTab({
                 <div className="flex items-center gap-2">
                   <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "hsl(var(--kf-muted) / 0.15)" }}>
                     <div
-                      className="h-full rounded-full transition-all duration-500"
+                      className="h-full rounded-full transition-colors duration-500"
                       style={{
                         width: `${pct}%`,
                         background: isComplete ? "hsl(var(--kf-success))" : `hsl(var(${mod.color}))`,
@@ -498,7 +498,7 @@ export function OverviewTab({
                     </div>
                     <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ background: "hsl(var(--kf-muted) / 0.15)" }}>
                       <div
-                        className="h-full rounded-full transition-all duration-500"
+                        className="h-full rounded-full transition-colors duration-500"
                         style={{
                           width: `${tier.score}%`,
                           background: isComplete ? "hsl(var(--kf-success))" : "hsl(var(--kf-accent2))",

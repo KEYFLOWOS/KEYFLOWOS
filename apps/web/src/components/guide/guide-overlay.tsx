@@ -14,22 +14,22 @@ function Spotlight({ rect }: { rect: DOMRect | null }) {
     <>
       {/* Top shade */}
       <div
-        className="fixed inset-x-0 top-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-all duration-500"
+        className="fixed inset-x-0 top-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-colors duration-500"
         style={{ height: Math.max(0, rect.top - padding) }}
       />
       {/* Bottom shade */}
       <div
-        className="fixed inset-x-0 bottom-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-all duration-500"
+        className="fixed inset-x-0 bottom-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-colors duration-500"
         style={{ top: rect.bottom + padding }}
       />
       {/* Left shade */}
       <div
-        className="fixed left-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-all duration-500"
+        className="fixed left-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-colors duration-500"
         style={{ top: Math.max(0, rect.top - padding), height: rect.height + padding * 2, width: Math.max(0, rect.left - padding) }}
       />
       {/* Right shade */}
       <div
-        className="fixed right-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-all duration-500"
+        className="fixed right-0 bg-black/60 backdrop-blur-sm z-[var(--kf-z-tour)] transition-colors duration-500"
         style={{ top: Math.max(0, rect.top - padding), height: rect.height + padding * 2, width: `calc(100% - ${rect.right + padding}px)` }}
       />
       {/* Highlight ring */}
@@ -93,7 +93,7 @@ function GuideTooltip({
             </div>
             <span className="text-xs font-semibold text-foreground/80">KEY Guide</span>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={onEnd}
             className="w-6 h-6 rounded-md hover:bg-muted/50 flex items-center justify-center text-muted-foreground/50 hover:text-foreground/70 transition-colors"
           >
@@ -113,7 +113,7 @@ function GuideTooltip({
             {Array.from({ length: total }).map((_, i) => (
               <div
                 key={i}
-                className={`h-1 rounded-full transition-all duration-300 ${
+                className={`h-1 rounded-full transition-colors duration-300 ${
                   i === index ? "w-4 bg-[hsl(var(--kf-accent1))]" : i < index ? "w-1.5 bg-[hsl(var(--kf-accent1))]/40" : "w-1.5 bg-muted-foreground/15"
                 }`}
               />

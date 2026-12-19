@@ -353,7 +353,7 @@ export function TasksTabPanel({ contact, tasks, onAddTask, onAddNote, onComplete
                           </button>
                         ))}
                       </div>
-                      <button onClick={cancelEditTask} className="p-1 rounded-md hover:bg-muted transition-colors" title="Cancel editing">
+                      <button aria-label="Cancel editing" onClick={cancelEditTask} className="p-1 rounded-md hover:bg-muted transition-colors" title="Cancel editing">
                         <X className="w-4 h-4 text-muted-foreground" />
                       </button>
                     </div>

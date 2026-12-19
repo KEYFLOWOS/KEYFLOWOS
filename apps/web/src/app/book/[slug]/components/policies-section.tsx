@@ -22,7 +22,7 @@ function PolicyModal({ policy, onClose }: { policy: PolicyPage; onClose: () => v
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
           <h2 className="text-lg font-semibold text-gray-900">{policy.title}</h2>
-          <button
+          <button aria-label="Close"
             onClick={onClose}
             className="w-8 h-8 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:text-gray-900 hover:bg-gray-200/50 transition-colors"
           >

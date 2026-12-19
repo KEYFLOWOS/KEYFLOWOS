@@ -166,7 +166,7 @@ function PropertiesHeader({
           {typeLabel} Configuration
         </p>
       </div>
-      <button
+      <button aria-label="Close"
         onClick={onClose}
         className="w-7 h-7 rounded-lg flex items-center justify-center text-[#5F6368] hover:text-[#E8EAED] hover:bg-[#2A2D31] transition-colors"
       >

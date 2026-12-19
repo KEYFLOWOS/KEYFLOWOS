@@ -555,7 +555,7 @@ export function ContactDetailStats({ contact, events, onQuickAction, businessId 
           </div>
           <div>
             {(contact.meta?.bookingCount ?? 0) > 0 ? (
-              <button
+              <button aria-label="View bookings for this contact"
                 onClick={goBookings}
                 className="text-lg font-semibold hover:underline cursor-pointer"
                 title="View bookings for this contact"

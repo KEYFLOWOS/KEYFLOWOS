@@ -275,7 +275,7 @@ export default function ProductDetailPage() {
           <p className="text-sm text-gray-500">{error || "Product could not be found."}</p>
           <button
             onClick={() => router.push(`/book/${slug}`)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all min-h-[44px]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-colors min-h-[44px]"
             style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
           >
             <ArrowLeft className="w-4 h-4" /> Back to Store
@@ -333,7 +333,7 @@ export default function ProductDetailPage() {
           <div className="relative rounded-2xl overflow-hidden group">
             {item.imageUrl ? (
               <div
-                className={`relative cursor-zoom-in transition-all duration-300 ${imageZoomed ? "scale-150" : ""}`}
+                className={`relative cursor-zoom-in transition-colors duration-300 ${imageZoomed ? "scale-150" : ""}`}
                 onClick={() => setImageZoomed((z) => !z)}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- user-supplied URL with unknown host (cannot pre-configure remotePatterns) */}
@@ -468,7 +468,7 @@ export default function ProductDetailPage() {
               {isInCart ? (
                 <button
                   onClick={() => removeFromCart(item.id, item.itemType)}
-                  className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-all text-emerald-400 bg-emerald-400/10 border border-emerald-500/20 hover:bg-red-400/10 hover:text-red-400 hover:border-red-500/20"
+                  className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-colors text-emerald-400 bg-emerald-400/10 border border-emerald-500/20 hover:bg-red-400/10 hover:text-red-400 hover:border-red-500/20"
                 >
                   <CheckCircle2 className="w-5 h-5" />
                   In Cart — Remove
@@ -484,7 +484,7 @@ export default function ProductDetailPage() {
               ) : (
                 <button
                   onClick={() => addToCart(item, quantity)}
-                  className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"
+                  className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-colors hover:scale-[1.02] active:scale-[0.98] shadow-lg"
                   style={{ backgroundColor: `${primaryColor}25`, color: primaryColor, border: `1px solid ${primaryColor}35` }}
                 >
                   <ShoppingBag className="w-5 h-5" />
@@ -498,7 +498,7 @@ export default function ProductDetailPage() {
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-medium bg-emerald-600/15 text-emerald-400 hover:bg-emerald-600/25 transition-all min-h-[44px] border border-emerald-500/20"
+                  className="flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-medium bg-emerald-600/15 text-emerald-400 hover:bg-emerald-600/25 transition-colors min-h-[44px] border border-emerald-500/20"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Ask about this on WhatsApp
@@ -526,7 +526,7 @@ export default function ProductDetailPage() {
                   <button
                     key={ri.id}
                     onClick={() => router.push(`/book/${slug}/product/${ri.id}`)}
-                    className="rounded-2xl border border-gray-200 bg-gray-50 hover:bg-gray-100 hover:border-gray-300 transition-all overflow-hidden text-left group"
+                    className="rounded-2xl border border-gray-200 bg-gray-50 hover:bg-gray-100 hover:border-gray-300 transition-colors overflow-hidden text-left group"
                   >
                     {ri.imageUrl ? (
                       <div className="w-full h-28 overflow-hidden">
@@ -572,7 +572,7 @@ export default function ProductDetailPage() {
         {isInCart ? (
           <button
             onClick={() => removeFromCart(item.id, item.itemType)}
-            className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-all text-emerald-400 bg-emerald-400/10 border border-emerald-500/20"
+            className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-colors text-emerald-400 bg-emerald-400/10 border border-emerald-500/20"
           >
             <CheckCircle2 className="w-5 h-5" />
             In Cart — Tap to Remove
@@ -588,7 +588,7 @@ export default function ProductDetailPage() {
         ) : (
           <button
             onClick={() => addToCart(item, quantity)}
-            className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-all shadow-lg active:scale-[0.98]"
+            className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-colors shadow-lg active:scale-[0.98]"
             style={{ backgroundColor: primaryColor, color: "white" }}
           >
             <ShoppingBag className="w-5 h-5" />

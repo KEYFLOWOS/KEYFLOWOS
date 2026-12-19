@@ -139,14 +139,14 @@ export function CartDrawer({
           aria-label={`Open cart with ${cartCount} items`}
         >
           <span
-            className="absolute inset-0 rounded-full opacity-30 blur-xl transition-all duration-500"
+            className="absolute inset-0 rounded-full opacity-30 blur-xl transition-colors duration-500"
             style={{
               backgroundColor: primaryColor,
               transform: fabPulse ? "scale(1.8)" : "scale(1)",
             }}
           />
           <span
-            className="relative w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-active:scale-95"
+            className="relative w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-colors duration-300 group-hover:scale-110 group-active:scale-95"
             style={{ backgroundColor: primaryColor, boxShadow: `0 8px 32px ${primaryColor}50` }}
           >
             <ShoppingCart className="w-6 h-6 text-foreground transition-transform duration-300 group-hover:rotate-[-8deg]" />
@@ -206,9 +206,9 @@ export function CartDrawer({
                   </p>
                 </div>
               </div>
-              <button
+              <button aria-label="Close"
                 onClick={onClose}
-                className="w-8 h-8 rounded-xl bg-muted hover:bg-muted/80 flex items-center justify-center transition-all duration-200 hover:rotate-90"
+                className="w-8 h-8 rounded-xl bg-muted hover:bg-muted/80 flex items-center justify-center transition-colors duration-200 hover:rotate-90"
               >
                 <X className="w-4 h-4 text-muted-foreground" />
               </button>
@@ -228,7 +228,7 @@ export function CartDrawer({
                 </div>
                 <button
                   onClick={onClose}
-                  className="px-6 py-3 rounded-xl text-sm font-medium text-foreground transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] min-h-[44px]"
+                  className="px-6 py-3 rounded-xl text-sm font-medium text-foreground transition-colors duration-300 hover:scale-[1.02] active:scale-[0.98] min-h-[44px]"
                   style={{ backgroundColor: primaryColor }}
                 >
                   Browse Products
@@ -302,13 +302,13 @@ export function CartDrawer({
                           }}
                           onKeyDown={(e) => { if (e.key === "Enter") handleApplyPromo(); }}
                           placeholder="Promo code"
-                          className="flex-1 rounded-xl border border-border/50 bg-background/50 px-3 py-2.5 text-xs text-gray-900 placeholder:text-muted-foreground/40 focus:outline-none transition-all duration-200"
+                          className="flex-1 rounded-xl border border-border/50 bg-background/50 px-3 py-2.5 text-xs text-gray-900 placeholder:text-muted-foreground/40 focus:outline-none transition-colors duration-200"
                           style={{ borderColor: promoError ? "rgba(239,68,68,0.4)" : undefined }}
                         />
                         <button
                           onClick={handleApplyPromo}
                           disabled={promoLoading || !promoInput.trim()}
-                          className="px-4 py-2.5 rounded-xl text-xs font-medium text-foreground transition-all duration-200 disabled:opacity-30 min-h-[44px]"
+                          className="px-4 py-2.5 rounded-xl text-xs font-medium text-foreground transition-colors duration-200 disabled:opacity-30 min-h-[44px]"
                           style={{ backgroundColor: primaryColor }}
                         >
                           {promoLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Apply"}
@@ -353,7 +353,7 @@ export function CartDrawer({
 
                   <button
                     onClick={onCheckout}
-                    className="relative w-full py-3.5 rounded-2xl text-foreground font-semibold text-sm transition-all duration-300 hover:scale-[1.015] active:scale-[0.98] overflow-hidden group min-h-[44px]"
+                    className="relative w-full py-3.5 rounded-2xl text-foreground font-semibold text-sm transition-colors duration-300 hover:scale-[1.015] active:scale-[0.98] overflow-hidden group min-h-[44px]"
                     style={{ backgroundColor: primaryColor, boxShadow: `0 8px 32px ${primaryColor}35` }}
                   >
                     <span
@@ -370,7 +370,7 @@ export function CartDrawer({
 
                   <button
                     onClick={onClose}
-                    className="w-full py-2.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-200 min-h-[44px]"
+                    className="w-full py-2.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors duration-200 min-h-[44px]"
                   >
                     Continue Shopping
                   </button>
@@ -419,7 +419,7 @@ export function CartDrawer({
     return (
       <div
         key={key}
-        className="group rounded-2xl border border-border/40 p-3.5 transition-all duration-250"
+        className="group rounded-2xl border border-border/40 p-3.5 transition-colors duration-250"
         style={{
           background: "hsl(var(--muted) / 0.2)",
           opacity: isRemoving ? 0 : 1,
@@ -466,7 +466,7 @@ export function CartDrawer({
 
           <button
             onClick={() => handleRemove(item.id, item.itemType)}
-            className="p-1.5 rounded-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-red-500/10 transition-all duration-200 text-muted-foreground/50 hover:text-red-400 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="p-1.5 rounded-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-red-500/10 transition-colors duration-200 text-muted-foreground/50 hover:text-red-400 min-h-[44px] min-w-[44px] flex items-center justify-center"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -480,7 +480,7 @@ export function CartDrawer({
               <button
                 onClick={() => onUpdateQuantity(item.id, item.itemType, -1)}
                 aria-label={`Decrease quantity of ${item.name}`}
-                className="w-8 h-8 min-h-[44px] min-w-[44px] rounded-lg bg-muted hover:bg-muted/80 flex items-center justify-center transition-all duration-200 active:scale-90"
+                className="w-8 h-8 min-h-[44px] min-w-[44px] rounded-lg bg-muted hover:bg-muted/80 flex items-center justify-center transition-colors duration-200 active:scale-90"
               >
                 <Minus className="w-3 h-3 text-muted-foreground" />
               </button>
@@ -491,7 +491,7 @@ export function CartDrawer({
                 onClick={() => onUpdateQuantity(item.id, item.itemType, 1)}
                 disabled={atStock}
                 aria-label={`Increase quantity of ${item.name}`}
-                className="w-8 h-8 min-h-[44px] min-w-[44px] rounded-lg bg-muted hover:bg-muted/80 flex items-center justify-center transition-all duration-200 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-8 h-8 min-h-[44px] min-w-[44px] rounded-lg bg-muted hover:bg-muted/80 flex items-center justify-center transition-colors duration-200 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Plus className="w-3 h-3 text-muted-foreground" />
               </button>
