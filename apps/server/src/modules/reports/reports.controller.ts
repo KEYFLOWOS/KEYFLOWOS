@@ -108,6 +108,42 @@ export function parseZonedRange(
   return { from, to, fromLabel, toLabel };
 }
 
+export interface ParsedZonedAsOf {
+  date: Date;
+  label: string;
+}
+
+/**
+ * FU-REPORTS-ASOF-ZONED (RND-REPORTS-ZONED-RANGE):
+ * Resolve a date-only `asOf` (or `to` alias) to the last millisecond of that
+ * calendar day in the business's configured timezone (`endOfZonedDay - 1 ms`,
+ * clamped to `9999-12-31T23:59:59.999Z`), rejecting impossible calendar dates
+ * (`2026-02-31`) with `400 BadRequestException` while keeping explicit ISO
+ * timestamps verbatim and preserving the requested day for CSV/PDF filenames.
+ */
+export function parseZonedAsOf(
+  asOf?: string,
+  timeZone?: string | null,
+): ParsedZonedAsOf {
+  const raw = asOf?.trim();
+  if (!raw) {
+    const now = new Date();
+    return { date: now, label: now.toISOString().slice(0, 10) };
+  }
+  if (looksDateOnly(raw)) {
+    const nextDayStart = endOfZonedDay(raw, timeZone);
+    return {
+      date: new Date(Math.min(MAX_POSTGRES_INSTANT_MS, nextDayStart.getTime() - 1)),
+      label: raw,
+    };
+  }
+  const date = new Date(raw);
+  if (Number.isNaN(date.getTime())) {
+    throw new BadRequestException('Invalid asOf');
+  }
+  return { date, label: date.toISOString().slice(0, 10) };
+}
+
 function parseBasis(v?: string): ReportBasis {
   return v === 'cash' ? 'cash' : 'accrual';
 }
@@ -133,6 +169,17 @@ export class ReportsController {
     @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,
   ) {}
 
+  private async resolveBusinessTimezone(businessId: string): Promise<string> {
+    if (this.prisma?.client?.business) {
+      const business = await this.prisma.client.business.findUnique({
+        where: { id: businessId },
+        select: { timezone: true },
+      });
+      return business?.timezone ?? DEFAULT_BUSINESS_TIMEZONE;
+    }
+    return DEFAULT_BUSINESS_TIMEZONE;
+  }
+
   /**
    * Accept either `startDate`/`endDate` (legacy) or `from`/`to` (FIN4 spec),
    * resolving date-only bounds in the business's configured timezone.
@@ -148,15 +195,26 @@ export class ReportsController {
     const rawEnd = (end ?? to)?.trim();
     let timeZone: string | null | undefined = DEFAULT_BUSINESS_TIMEZONE;
     if ((rawStart && looksDateOnly(rawStart)) || (rawEnd && looksDateOnly(rawEnd))) {
-      if (this.prisma?.client?.business) {
-        const business = await this.prisma.client.business.findUnique({
-          where: { id: businessId },
-          select: { timezone: true },
-        });
-        timeZone = business?.timezone ?? DEFAULT_BUSINESS_TIMEZONE;
-      }
+      timeZone = await this.resolveBusinessTimezone(businessId);
     }
     return parseZonedRange(rawStart, rawEnd, timeZone);
+  }
+
+  /**
+   * Resolve `asOf` (or legacy `to` alias) to the end of that calendar day in
+   * the business's configured timezone when supplied as `YYYY-MM-DD`.
+   */
+  private async pickAsOfDate(
+    businessId: string,
+    asOf?: string,
+    to?: string,
+  ): Promise<ParsedZonedAsOf> {
+    const raw = pickAsOf(asOf, to)?.trim();
+    let timeZone: string | null | undefined = DEFAULT_BUSINESS_TIMEZONE;
+    if (raw && looksDateOnly(raw)) {
+      timeZone = await this.resolveBusinessTimezone(businessId);
+    }
+    return parseZonedAsOf(raw, timeZone);
   }
 
   // ---------- Legacy AI report (frontend back-compat) ----------
@@ -223,12 +281,10 @@ export class ReportsController {
     @Query('format') format?: string,
     @Res({ passthrough: true }) res?: Response,
   ) {
-    const dateStr = pickAsOf(asOf, toQ);
-    const date = dateStr ? parseInclusiveEndDate(dateStr) : new Date();
-    if (Number.isNaN(date.getTime())) throw new BadRequestException('Invalid asOf');
+    const { date, label } = await this.pickAsOfDate(businessId, asOf, toQ);
     const r = await this.ledger.getBalanceSheet(businessId, date);
-    if (format === 'csv') return sendCsv(res!, `balance-sheet-${date.toISOString().slice(0, 10)}`, balanceSheetToCsv(r));
-    if (format === 'pdf') return sendPdf(res!, `balance-sheet-${date.toISOString().slice(0, 10)}`, await balanceSheetToPdf(r));
+    if (format === 'csv') return sendCsv(res!, `balance-sheet-${label}`, balanceSheetToCsv(r));
+    if (format === 'pdf') return sendPdf(res!, `balance-sheet-${label}`, await balanceSheetToPdf(r));
     return r;
   }
 
@@ -259,12 +315,10 @@ export class ReportsController {
     @Query('format') format?: string,
     @Res({ passthrough: true }) res?: Response,
   ) {
-    const dateStr = pickAsOf(asOf, toQ);
-    const date = dateStr ? parseInclusiveEndDate(dateStr) : new Date();
-    if (Number.isNaN(date.getTime())) throw new BadRequestException('Invalid asOf');
+    const { date, label } = await this.pickAsOfDate(businessId, asOf, toQ);
     const r = await this.ledger.getArAging(businessId, date);
-    if (format === 'csv') return sendCsv(res!, `ar-aging-${date.toISOString().slice(0, 10)}`, arAgingToCsv(r));
-    if (format === 'pdf') return sendPdf(res!, `ar-aging-${date.toISOString().slice(0, 10)}`, await arAgingToPdf(r));
+    if (format === 'csv') return sendCsv(res!, `ar-aging-${label}`, arAgingToCsv(r));
+    if (format === 'pdf') return sendPdf(res!, `ar-aging-${label}`, await arAgingToPdf(r));
     return r;
   }
 
@@ -276,12 +330,10 @@ export class ReportsController {
     @Query('format') format?: string,
     @Res({ passthrough: true }) res?: Response,
   ) {
-    const dateStr = pickAsOf(asOf, toQ);
-    const date = dateStr ? parseInclusiveEndDate(dateStr) : new Date();
-    if (Number.isNaN(date.getTime())) throw new BadRequestException('Invalid asOf');
+    const { date, label } = await this.pickAsOfDate(businessId, asOf, toQ);
     const r = await this.ledger.getApAging(businessId, date);
-    if (format === 'csv') return sendCsv(res!, `ap-aging-${date.toISOString().slice(0, 10)}`, apAgingToCsv(r));
-    if (format === 'pdf') return sendPdf(res!, `ap-aging-${date.toISOString().slice(0, 10)}`, await apAgingToPdf(r));
+    if (format === 'csv') return sendCsv(res!, `ap-aging-${label}`, apAgingToCsv(r));
+    if (format === 'pdf') return sendPdf(res!, `ap-aging-${label}`, await apAgingToPdf(r));
     return r;
   }
 

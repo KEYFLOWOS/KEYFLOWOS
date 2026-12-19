@@ -290,4 +290,27 @@ describe('V1-FU-E2E-H1-F1-REGRESSION: a date-only report range is the business-z
     expect(res.body).not.toHaveProperty('netProfit');
     expect(res.body).not.toHaveProperty('revenue');
   });
+
+  it('RZR-10 FU-REPORTS-ASOF-ZONED: balance-sheet asOf=2026-12-04 uses the business timezone (includes Port of Spain evening sale, excludes Kolkata Dec 5 sale)', async () => {
+    const bsP = await get('balance-sheet', ID.bizP, { asOf: '2026-12-04' }, ID.ownerP);
+    expect(bsP.status, JSON.stringify(bsP.body)).toBe(200);
+    // Nov 30 (+70) - Dec 4 expense (-150) + Dec 4 20:12 AST sale (+500) = 420; Dec 5 (+30) excluded.
+    expect(bsP.body.asOf).toBe('2026-12-05T03:59:59.999Z');
+    expect(bsP.body.assets?.total).toBe(420);
+
+    const bsK = await get('balance-sheet', ID.bizK, { asOf: '2026-12-04' }, ID.ownerK);
+    expect(bsK.status, JSON.stringify(bsK.body)).toBe(200);
+    // Dec 4 IST (+40) included; Dec 5 00:30 IST (2026-12-04T19:00:00Z, +60) excluded.
+    expect(bsK.body.asOf).toBe('2026-12-04T18:29:59.999Z');
+    expect(bsK.body.assets?.total).toBe(40);
+  });
+
+  it('RZR-11 FU-REPORTS-ASOF-ZONED: balance-sheet, ar-aging, and ap-aging refuse impossible asOf dates with 400 and accept asOf=9999-12-31', async () => {
+    for (const route of ['balance-sheet', 'ar-aging', 'ap-aging']) {
+      const bad = await get(route, ID.bizP, { asOf: '2026-02-31' }, ID.ownerP);
+      expect(bad.status, `${route} 2026-02-31`).toBe(400);
+      const maxOk = await get(route, ID.bizP, { asOf: '9999-12-31' }, ID.ownerP);
+      expect(maxOk.status, `${route} 9999-12-31`).toBe(200);
+    }
+  });
 });
