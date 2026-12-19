@@ -12,6 +12,8 @@ Canonical repository home for the **Computational Intelligence R&D Master Specif
 | `data-catalog.json` | 30 data acquisition categories (`D01`–`D30`) with provenance, licensing discipline, and explicit acquisition status. |
 | `research-taxonomy.json` | 50-division R&D screening universe (`R-01`–`R-50`) mapped to `E01–E10` bindings and acceptance challenges. |
 | `MULTI-LENS-RD-CORPUS.json` | 20 multi-lens R&D principles (`ML-01`–`ML-20`) spanning Biology/Medicine, Physics & 20-SWE Architectural Genome, ICM (`arXiv:2603.16021`), and Economics/Governance, each graded on the 9-tier evidence ladder (`T0`–`T8`). |
+| `RD-DOSSIER-SCHEMA.json` | Canonical 10-rule machine-enforced contract (`RD-GATE-01`) governing every admitted R&D dossier (`architecture/rd-atlas/dossiers/*.json`). |
+| `dossiers/*.json` | Mechanically validated R&D dossiers passing all 10 `RD-GATE-01` criteria (`node scripts/rd/validate-rd-dossier.mjs`). |
 | `../ENFORCEMENT-AND-RD-LEDGER.json` | Unified master ledger combining live-caller Constitution 529 truth, CI ratchet debt, unwired modules, R&D corpus, Critical Scorecard, and parallel PR lanes. |
 | `../CANONICAL-STATE.md` | Single ICM `L0/L1` Front Door read first by every agent/chat (`node scripts/ci/audit-enforcement-truth.mjs`). |
 
@@ -20,3 +22,4 @@ Canonical repository home for the **Computational Intelligence R&D Master Specif
 - Extending `architecture/cca/` (`E01–E10`) — **never** creating a second execution plane.
 - Records in these registries represent research seeds and engineering specifications, **not** operational certification.
 - Every production remediation packet (`U03 → U01 → U05 → U04 → U06 → U07`) requires exact-head implementation, negative/bypass controls, and `LC-D42` CI + Merge Queue admission.
+- **Mechanical R&D Gate (`RD-GATE-01`):** Run `node scripts/rd/validate-rd-dossier.mjs` (enforced on every PR by `scripts/agent-memory/tests/rd-process-enforcement.spec.mjs`) to verify all 10 R&D criteria, `>= T4` review-depth and live-caller locks, and evaluator separation.
