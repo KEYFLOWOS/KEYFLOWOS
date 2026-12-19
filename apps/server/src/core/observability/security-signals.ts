@@ -13,6 +13,8 @@
  *   - Stores zero tenant IDs, user IDs, IPs, emails, headers, payloads, or tokens.
  *   - Strictly observational: never alters any allow/deny outcome.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 export type SecuritySignalType =
   | 'bearer_verification_failed'
@@ -144,7 +146,7 @@ export class SecuritySignals {
           this.hourlyBuckets.delete(sortedHours[i]);
         }
       }
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[security-signals] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       // SecuritySignals must never throw or disrupt auth/guard/webhook control flow.
     }
   }

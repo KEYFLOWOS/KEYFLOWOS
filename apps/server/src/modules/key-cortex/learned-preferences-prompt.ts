@@ -6,6 +6,8 @@
  * formats a bounded `=== LEARNED BUSINESS PREFERENCES ===` block for live KEY
  * system prompts (both Cortex pipeline and Flow chat orchestrator).
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { selectThompsonVariant } from './implicit-signal-learning';
 
@@ -89,7 +91,7 @@ export async function loadLearnedPreferencesBlock(
       },
     });
     return formatLearnedPreferencesBlock(rows);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[learned-preferences-prompt] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return '';
   }
 }
@@ -117,7 +119,7 @@ export async function selectActivePromptVariantForBusiness(
       variantKey: chosen.variantKey,
       promptTemplate: chosen.promptTemplate,
     };
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[learned-preferences-prompt] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return null;
   }
 }

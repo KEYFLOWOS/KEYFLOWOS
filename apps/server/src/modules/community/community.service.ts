@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -1254,7 +1256,7 @@ export class CommunityService {
           fromBusinessId_toBusinessId_type: { fromBusinessId, toBusinessId, type },
         },
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[community.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }
@@ -1360,7 +1362,7 @@ export class CommunityService {
           fromBusinessId_toBusinessId_skill: { fromBusinessId, toBusinessId, skill },
         },
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[community.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }

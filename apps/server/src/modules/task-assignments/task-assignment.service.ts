@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -436,7 +438,7 @@ export class TaskAssignmentService {
         return (await this.prisma.client.autopilotTask.findMany({ where, select })).map((t) => t.id);
       }
       return [];
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[task-assignment.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
   }
@@ -671,7 +673,7 @@ export class TaskAssignmentService {
         return task?.businessId ?? null;
       }
       return null;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[task-assignment.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }
