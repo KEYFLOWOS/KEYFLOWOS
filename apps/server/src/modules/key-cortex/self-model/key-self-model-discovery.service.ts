@@ -22,6 +22,7 @@ import {
 } from '@keyflow/shared';
 import { DeterministicRuntimeService } from '../../../core/deterministic/phase-b-runtime.service';
 import { CapabilityContractService } from '../../capabilities/capability-contract.service';
+import { ConstitutionalRuntimeProbeService } from './constitutional-runtime-probe.service';
 
 export interface DiscoveryOptions {
   scope?: SelfModelScope;
@@ -63,7 +64,7 @@ function resolveRepoRoot(explicitRoot?: string): string {
 function resolveActiveCommitSha(explicitSha?: string): string {
   const fromArg = (explicitSha ?? '').trim();
   if (fromArg) return fromArg;
-  const fromEnv = (process.env.NEXT_PUBLIC_GIT_SHA ?? '').trim();
+  const fromEnv = (process.env.GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_GIT_SHA ?? '').trim();
   return fromEnv || 'unknown-local-head';
 }
 
@@ -71,8 +72,8 @@ function resolveActiveCommitSha(explicitSha?: string): string {
  * Deterministic Auto-Discovery Service for KEY's Persistent Self-Model (KG-02 / KG-03).
  *
  * Consolidates existing semantic owners (NestJS module layout, CapabilityContractService,
- * CCA E01-E10 registry, CONSTITUTION-EVIDENCE-REGISTRY 529 clauses, and E09 Homeostasis)
- * without duplicating infrastructure or calling any LLM.
+ * CCA E01-E10 registry, CONSTITUTION-EVIDENCE-REGISTRY 563 clauses, live cryptographically
+ * signed runtime probes, and E09 Homeostasis) without duplicating infrastructure or calling any LLM.
  *
  * D-141 Honest Degradation: any facet whose source cannot be read reports
  * `{ status: 'unavailable', error }` — never fabricated healthy defaults.
@@ -88,6 +89,9 @@ export class KeySelfModelDiscoveryService {
     @Optional()
     @Inject(DeterministicRuntimeService)
     private readonly deterministicRuntime?: DeterministicRuntimeService,
+    @Optional()
+    @Inject(ConstitutionalRuntimeProbeService)
+    private readonly runtimeProbeService?: ConstitutionalRuntimeProbeService,
   ) {}
 
   discoverConstitutionalMatrix(options?: {
@@ -114,14 +118,27 @@ export class KeySelfModelDiscoveryService {
     const clauses = raw.clauses ?? raw.entries ?? [];
     const activeCommitSha = resolveActiveCommitSha(options?.commitSha);
 
-    return bindConstitutionalEvidence(clauses, {
+    const liveProbeSuite =
+      !options?.runtimeProbes && this.runtimeProbeService
+        ? this.runtimeProbeService.runLiveProbes(activeCommitSha, clauses, repoRoot)
+        : null;
+
+    const summary = bindConstitutionalEvidence(clauses, {
       activeCommitSha,
       deployedCommitSha: options?.deployedCommitSha ?? null,
       ciVerdictCommitSha: options?.ciVerdictCommitSha ?? null,
       ciGreen: Boolean(options?.ciGreen),
-      runtimeProbes: options?.runtimeProbes ?? {},
-      measuredAt: nowIso,
+      signingKey: liveProbeSuite ? this.runtimeProbeService?.getSigningKey() : undefined,
+      compiledManifestVerified: liveProbeSuite?.compiledManifestVerified ?? false,
+      runtimeProbes: options?.runtimeProbes ?? liveProbeSuite?.clauseProbeMap ?? {},
+      measuredAt: liveProbeSuite?.measuredAt ?? nowIso,
     });
+
+    if (liveProbeSuite) {
+      summary.runtimeProbeReceipts = liveProbeSuite.probeReceipts;
+    }
+
+    return summary;
   }
 
   async discover(options: DiscoveryOptions): Promise<DiscoveryOutput> {

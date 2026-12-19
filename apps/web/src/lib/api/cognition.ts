@@ -87,6 +87,44 @@ export interface CognitionEpistemicResponse {
   claims: CognitionEpistemicClaim[];
 }
 
+export interface CognitionMechanismCoverage {
+  totalClauses: number;
+  enforceableTotal: number;
+  fullyVerifiedCount: number;
+  partiallyEnforcedCount: number;
+  humanJudgmentOrDirectiveCount: number;
+  deferredOrSupersededCount: number;
+  missingImplementationCount: number;
+  ciLiveVerdictVerified: boolean;
+  mechanisms: {
+    formalSpecificationPct: number;
+    codeImplementationPct: number;
+    ciVerificationPct: number;
+    runtimeEnforcementPct: number;
+    agentCompliancePct: number;
+    independentEvidencePct: number;
+  };
+  proofDepthBreakdown: {
+    P5_LIVE_PROBE: number;
+    P4_INTEGRATION_DB: number;
+    P3_BEHAVIORAL_UNIT: number;
+    P2_STRUCTURAL_AST: number;
+    P1_PRESENCE: number;
+    NON_CODE: number;
+  };
+  antiFalseGreenNote: string;
+}
+
+export interface CognitionRuntimeProbeItem {
+  probeId: string;
+  status: "PASS" | "FAIL";
+  commitSha: string;
+  measuredAt: string;
+  signatureVerified: boolean;
+  detail: string;
+  coveredRuleCount: number;
+}
+
 export interface CognitionConstitutionResponse {
   totalClauses: number;
   activeCommitSha: string;
@@ -98,6 +136,8 @@ export interface CognitionConstitutionResponse {
   >;
   driftedRuleIds: string[];
   unverifiedRuntimeRuleIds: string[];
+  mechanismCoverage?: CognitionMechanismCoverage;
+  runtimeProbeReceipts?: CognitionRuntimeProbeItem[];
 }
 
 export interface CognitionFetchResult<T> {

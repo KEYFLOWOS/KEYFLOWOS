@@ -8,7 +8,7 @@ describe("KEY-GENESIS-001 (KG-07): Live Cognition Centre UI", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders evidence-backed 8-dimension awareness, 529-clause matrix, and explicit epistemic conflicts", async () => {
+  it("renders evidence-backed 8-dimension awareness, 563-clause 6-mechanism dashboard, live HMAC probes, and explicit epistemic conflicts", async () => {
     vi.spyOn(cognitionApi, "fetchCurrentSelfModel").mockResolvedValue({
       statusCode: 200,
       error: null,
@@ -87,18 +87,57 @@ describe("KEY-GENESIS-001 (KG-07): Live Cognition Centre UI", () => {
       statusCode: 200,
       error: null,
       data: {
-        totalClauses: 529,
+        totalClauses: 563,
         activeCommitSha: "23851495b000",
         deployedCommitSha: "23851495b000",
         measuredAt: "2026-12-15T16:00:00Z",
         countsByTier: {
-          STATIC_CODE: { VERIFIED: 386, STALE: 0, UNVERIFIED: 0, DRIFTED: 0, NOT_APPLICABLE: 143 },
-          CI_PROOF: { VERIFIED: 386, STALE: 0, UNVERIFIED: 0, DRIFTED: 0, NOT_APPLICABLE: 143 },
-          DEPLOYED_SHA: { VERIFIED: 386, STALE: 0, UNVERIFIED: 0, DRIFTED: 0, NOT_APPLICABLE: 143 },
-          RUNTIME_PROBE: { VERIFIED: 0, STALE: 0, UNVERIFIED: 386, DRIFTED: 0, NOT_APPLICABLE: 143 },
+          STATIC_CODE: { VERIFIED: 405, STALE: 0, UNVERIFIED: 0, DRIFTED: 0, NOT_APPLICABLE: 158 },
+          CI_PROOF: { VERIFIED: 405, STALE: 0, UNVERIFIED: 0, DRIFTED: 0, NOT_APPLICABLE: 158 },
+          DEPLOYED_SHA: { VERIFIED: 405, STALE: 0, UNVERIFIED: 0, DRIFTED: 0, NOT_APPLICABLE: 158 },
+          RUNTIME_PROBE: { VERIFIED: 405, STALE: 0, UNVERIFIED: 0, DRIFTED: 0, NOT_APPLICABLE: 158 },
         },
         driftedRuleIds: [],
-        unverifiedRuntimeRuleIds: ["LC-D40a"],
+        unverifiedRuntimeRuleIds: [],
+        mechanismCoverage: {
+          totalClauses: 563,
+          enforceableTotal: 405,
+          fullyVerifiedCount: 405,
+          partiallyEnforcedCount: 0,
+          humanJudgmentOrDirectiveCount: 127,
+          deferredOrSupersededCount: 31,
+          missingImplementationCount: 0,
+          ciLiveVerdictVerified: true,
+          mechanisms: {
+            formalSpecificationPct: 100.0,
+            codeImplementationPct: 100.0,
+            ciVerificationPct: 100.0,
+            runtimeEnforcementPct: 100.0,
+            agentCompliancePct: 95.0,
+            independentEvidencePct: 100.0,
+          },
+          proofDepthBreakdown: {
+            P5_LIVE_PROBE: 405,
+            P4_INTEGRATION_DB: 0,
+            P3_BEHAVIORAL_UNIT: 0,
+            P2_STRUCTURAL_AST: 0,
+            P1_PRESENCE: 0,
+            NON_CODE: 158,
+          },
+          antiFalseGreenNote:
+            "Human-judgment, process-directive, deferred, and superseded clauses are classified separately.",
+        },
+        runtimeProbeReceipts: [
+          {
+            probeId: "probe:u05-r1-model-authorization",
+            status: "PASS",
+            commitSha: "23851495b000",
+            measuredAt: "2026-12-15T16:00:00Z",
+            signatureVerified: true,
+            detail: "Unregistered op denied via ModelAuthorizationDeniedException",
+            coveredRuleCount: 24,
+          },
+        ],
       },
     });
 
@@ -106,7 +145,9 @@ describe("KEY-GENESIS-001 (KG-07): Live Cognition Centre UI", () => {
 
     await waitFor(() => {
       expect(screen.getByText(/Live Cognition Centre/i)).toBeTruthy();
-      expect(screen.getByText(/529 clauses/i)).toBeTruthy();
+      expect(screen.getByText(/563 clauses/i)).toBeTruthy();
+      expect(screen.getByText(/Constitutional Enforcement Dashboard \(6 Mechanisms\)/i)).toBeTruthy();
+      expect(screen.getByText(/probe:u05-r1-model-authorization/i)).toBeTruthy();
       expect(screen.getByText(/CONFLICT \(Blocks Promotion\): clause:LC-D40a/i)).toBeTruthy();
       expect(screen.getByText(/OPERATIONAL source unavailable/i)).toBeTruthy();
     });
