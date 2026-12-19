@@ -1,15 +1,15 @@
 import * as mammoth from 'mammoth';
 import { BadRequestException, Logger } from '@nestjs/common';
-import sanitizeHtml from 'sanitize-html';
 import { GoogleDriveConnector } from '../../../core/connectors/implementations/google-drive.connector';
 import { providerFailure, readProviderFailureBody } from '../../../core/connectors/provider-failure';
-import { DOCX_MIME, GDOC_MIME, RICH_HTML_SANITIZE_OPTIONS, type DriveFile } from '../google-drive.service';
+import { DOCX_MIME, GDOC_MIME, type DriveFile } from '../google-drive.service';
 
 export interface GoogleDriveDocumentsHost {
   getValidAccessToken(businessId: string): Promise<string>;
   readonly logger: Logger;
   readonly driveConnector?: GoogleDriveConnector;
   sanitizeDriveFileId(fileId: string): string;
+  sanitizeRichHtml(html: string): string;
   getFile(businessId: string, fileId: string): Promise<DriveFile>;
 }
 
@@ -210,7 +210,7 @@ export class GoogleDriveDocumentsDelegate {
       .map((s) => {
         const isHtml = s.contentFormat === 'HTML';
         const body = isHtml
-          ? `<div style="line-height:1.7;color:#444;">${this.sanitizeRichHtml(s.content)}</div>`
+          ? `<div style="line-height:1.7;color:#444;">${this.host.sanitizeRichHtml(s.content)}</div>`
           : `<div style="white-space:pre-wrap;line-height:1.7;color:#444;">${this.escapeHtml(s.content)}</div>`;
         return `<h2 style="color:#333;border-bottom:1px solid #e5e5e5;padding-bottom:8px;margin-top:28px;">${this.escapeHtml(s.sectionName)}</h2>\n${body}`;
       })
@@ -231,10 +231,6 @@ export class GoogleDriveDocumentsDelegate {
   </div>
 </body>
 </html>`;
-  }
-
-  sanitizeRichHtml(html: string): string {
-    return sanitizeHtml(html || '', RICH_HTML_SANITIZE_OPTIONS);
   }
 
   escapeHtml(str: string): string {

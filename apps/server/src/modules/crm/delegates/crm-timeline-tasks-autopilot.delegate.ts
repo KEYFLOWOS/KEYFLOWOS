@@ -38,34 +38,6 @@ export class CrmTimelineTasksAutopilotDelegate {
    * never the stored row (notesInternal, custom fields, the stored money fields
    * withoutStoredMoney withholds).
    */
-  async listContactTasks(input: {
-    businessId: string;
-    contactId?: string;
-    status?: string;
-    dueBefore?: Date;
-    visibility?: Prisma.ContactWhereInput | null;
-  }) {
-    const where: any = {
-      businessId: input.businessId,
-      contact: { ...contactWhereBase(input.businessId), ...(input.visibility ? { AND: [input.visibility] } : {}) },
-    };
-    if (input.contactId) {
-      await this.host.assertContact(input.businessId, input.contactId);
-      where.contactId = input.contactId;
-    }
-    if (input.status) where.status = input.status;
-    if (input.dueBefore) where.dueDate = { lte: input.dueBefore };
-    // By due date (undated last), then the newest first. Two sort fields are an
-    // array, one object each: an object with both answered 500, so a customer's
-    // Tasks tab said 'No tasks yet' right after 'Task added' (sweep BUG-036).
-    return this.host.prisma.client.contactTask.findMany({
-      where,
-      orderBy: [{ dueDate: 'asc' }, { createdAt: 'desc' }],
-      include: { contact: { select: CONTACT_TASK_SUMMARY_SELECT } },
-      take: 100,
-    });
-  }
-
   async addTask(
     input: {
       businessId: string;

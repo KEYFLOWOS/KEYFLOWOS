@@ -766,7 +766,7 @@ export class GoogleDriveService {
   }
 
   private sanitizeRichHtml(html: string): string {
-    return this.documentsDelegate.sanitizeRichHtml(html);
+    return sanitizeHtml(html || '', RICH_HTML_SANITIZE_OPTIONS);
   }
 
   private escapeHtml(str: string): string {

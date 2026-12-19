@@ -10,7 +10,8 @@ import { EvidenceService } from '../evidence/evidence.service';
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
 import { ContactAuditService, type ContactAuditActor, type ContactAuditContext } from './privacy/contact-audit.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
-import { CONTACT_EVENTS_DEFAULT_LIMIT, CONTACT_EVENTS_MAX_LIMIT, encodeContactEventCursor, decodeContactEventCursor, contactEventCopyCategory, contactEventActivityRow, TIMELINE_EVENTS, EVENT_SCAN_BATCH, formatNoteEventPreview, isPlainRecord, type TimelineEntry } from './crm-timeline.helpers';
+import { contactWhereBase } from './crm.helpers';
+import { CONTACT_EVENTS_DEFAULT_LIMIT, CONTACT_EVENTS_MAX_LIMIT, CONTACT_TASK_SUMMARY_SELECT, encodeContactEventCursor, decodeContactEventCursor, contactEventCopyCategory, contactEventActivityRow, TIMELINE_EVENTS, EVENT_SCAN_BATCH, formatNoteEventPreview, isPlainRecord, type TimelineEntry } from './crm-timeline.helpers';
 import { CrmTimelineTasksAutopilotDelegate, type CrmTimelineTasksAutopilotHost } from './delegates/crm-timeline-tasks-autopilot.delegate';
 
 export { CONTACT_EVENTS_DEFAULT_LIMIT, CONTACT_EVENTS_MAX_LIMIT, encodeContactEventCursor, decodeContactEventCursor, formatNoteEventPreview } from './crm-timeline.helpers';
@@ -370,7 +371,25 @@ export class CrmTimelineService {
     dueBefore?: Date;
     visibility?: Prisma.ContactWhereInput | null;
   }) {
-    return this.tasksAutopilotDelegate.listContactTasks(input);
+    const where: any = {
+      businessId: input.businessId,
+      contact: { ...contactWhereBase(input.businessId), ...(input.visibility ? { AND: [input.visibility] } : {}) },
+    };
+    if (input.contactId) {
+      await this.assertContact(input.businessId, input.contactId);
+      where.contactId = input.contactId;
+    }
+    if (input.status) where.status = input.status;
+    if (input.dueBefore) where.dueDate = { lte: input.dueBefore };
+    // By due date (undated last), then the newest first. Two sort fields are an
+    // array, one object each: an object with both answered 500, so a customer's
+    // Tasks tab said 'No tasks yet' right after 'Task added' (sweep BUG-036).
+    return this.prisma.client.contactTask.findMany({
+      where,
+      orderBy: [{ dueDate: 'asc' }, { createdAt: 'desc' }],
+      include: { contact: { select: CONTACT_TASK_SUMMARY_SELECT } },
+      take: 100,
+    });
   }
 
   async addNote(
