@@ -70,6 +70,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -358,21 +359,24 @@ done
 printf 'gh stub: no route for %s\\n' "$target" >&2
 exit 1
 `;
-const STUB_CURL = `#!/usr/bin/env bash
+const STUB_CURL = `#!/bin/sh
 printf '%s\\n' "$*" >> "$STUB_DIR/curl.log"
 [ "\${CURL_STUB_FAIL:-0}" = "1" ] && { printf 'curl: (7) Failed to connect\\n' >&2; exit 7; }
 # After CURL_STUB_LATE_AFTER calls, answer CURL_STUB_LATE_BODY instead.
-calls="$(wc -l < "$STUB_DIR/curl.log")"
+calls=0
+[ -f "$STUB_DIR/curl.count" ] && read -r calls < "$STUB_DIR/curl.count"
+calls=$((calls + 1))
+printf '%s\\n' "$calls" > "$STUB_DIR/curl.count"
 if [ -n "\${CURL_STUB_LATE_AFTER:-}" ] && [ "$calls" -gt "$CURL_STUB_LATE_AFTER" ]; then
   printf '%s' "\${CURL_STUB_LATE_BODY:-}"
 else
   printf '%s' "\${CURL_STUB_BODY:-}"
 fi
 `;
-const STUB_SLEEP = `#!/usr/bin/env bash
+const STUB_SLEEP = `#!/bin/sh
 printf '%s\\n' "$*" >> "$STUB_DIR/sleep.log"
 `;
-const STUB_SSH = `#!/usr/bin/env bash
+const STUB_SSH = `#!/bin/sh
 : > "$STUB_DIR/ssh.argv"
 for a in "$@"; do printf '%s\\n' "$a" >> "$STUB_DIR/ssh.argv"; done
 [ -n "\${SSH_STUB_OUT:-}" ] && printf '%s\\n' "$SSH_STUB_OUT"
@@ -1256,7 +1260,13 @@ function violations(source, { first = false } = {}) {
   } catch {
     return ['parse'];
   }
-  const ordered = first ? [...CASES.filter((c) => !RUNS_SCRIPTS.has(c.id)), ...CASES.filter((c) => RUNS_SCRIPTS.has(c.id))] : CASES;
+  const ordered = first
+    ? [
+        ...CASES.filter((c) => !RUNS_SCRIPTS.has(c.id)),
+        ...CASES.filter((c) => RUNS_SCRIPTS.has(c.id) && c.id !== 'DPA-17'),
+        ...CASES.filter((c) => c.id === 'DPA-17'),
+      ]
+    : CASES;
   const failed = [];
   for (const c of ordered) {
     try {
@@ -1271,23 +1281,76 @@ function violations(source, { first = false } = {}) {
 
 // ---------------------------------------------------------------------------
 
-describe('V1-FU-DEPLOY-ON-APPROVAL: deploy-production.yml contract', () => {
-  for (const c of CASES) {
-    it(`[${c.id}] ${c.title}`, () => c.fn(loadWorkflow()));
+if (!isMainThread && workerData?.kind === 'dpa-m-worker') {
+  const { source, indices } = workerData;
+  const results = [];
+  for (const idx of indices) {
+    const [name, mutate] = MUTATIONS[idx];
+    const mutated = mutate(source);
+    const unchanged = mutated === source;
+    const caught = unchanged ? [] : violations(mutated, { first: true });
+    results.push({ idx, name, unchanged, firstCaught: caught[0] ?? null });
   }
+  parentPort.postMessage(results);
+}
 
-  it('[DPA-M] every listed weakening of the workflow fails the contract', () => {
-    const { source } = loadWorkflow();
-    assert.deepEqual(violations(source), [], 'control: the workflow as written fails no case');
-    assert.ok(MUTATIONS.length >= 100, 'control: the table is not empty');
-    const survived = [];
-    for (const [name, mutate] of MUTATIONS) {
-      const mutated = mutate(source);
-      assert.notEqual(mutated, source, `mutation '${name}' changed nothing`);
-      const caught = violations(mutated, { first: true });
-      if (process.env.DPA_MUTATION_REPORT === '1') console.log(`mutation ${name} => ${caught[0] ?? 'SURVIVED'}`);
-      if (caught.length === 0) survived.push(name);
+if (isMainThread) {
+  describe('V1-FU-DEPLOY-ON-APPROVAL: deploy-production.yml contract', () => {
+    for (const c of CASES) {
+      it(`[${c.id}] ${c.title}`, () => c.fn(loadWorkflow()));
     }
-    assert.deepEqual(survived, [], 'these weakenings pass every case');
+
+    it('[DPA-M] every listed weakening of the workflow fails the contract', async () => {
+      const { source } = loadWorkflow();
+      assert.deepEqual(violations(source), [], 'control: the workflow as written fails no case');
+      assert.ok(MUTATIONS.length >= 100, 'control: the table is not empty');
+
+      // Distribute all MUTATIONS indices round-robin across worker threads so
+      // slow verify-script mutations spread evenly across available CPU cores.
+      const cpuCount = typeof os.availableParallelism === 'function' ? os.availableParallelism() : 4;
+      const workerCount = Math.max(1, Math.min(cpuCount, 6, MUTATIONS.length));
+      const buckets = Array.from({ length: workerCount }, () => []);
+      for (let i = 0; i < MUTATIONS.length; i += 1) {
+        buckets[i % workerCount].push(i);
+      }
+
+      const selfUrl = new URL(import.meta.url);
+      const workerResults = await Promise.all(
+        buckets.map(
+          (indices) =>
+            new Promise((resolve, reject) => {
+              const w = new Worker(selfUrl, {
+                workerData: { kind: 'dpa-m-worker', source, indices },
+              });
+              let payload = null;
+              w.on('message', (msg) => {
+                payload = msg;
+              });
+              w.on('error', reject);
+              w.on('exit', (code) => {
+                if (code !== 0) reject(new Error(`dpa-m worker exited with code ${code}`));
+                else if (!Array.isArray(payload)) reject(new Error('dpa-m worker returned no results'));
+                else resolve(payload);
+              });
+            }),
+        ),
+      );
+
+      const flat = workerResults.flat().sort((a, b) => a.idx - b.idx);
+      assert.equal(flat.length, MUTATIONS.length, 'control: every mutation must be accounted for');
+      const seen = new Set();
+      const survived = [];
+      for (const r of flat) {
+        assert.ok(!seen.has(r.idx), `control: duplicate mutation index ${r.idx}`);
+        seen.add(r.idx);
+        assert.equal(r.unchanged, false, `mutation '${r.name}' changed nothing`);
+        if (process.env.DPA_MUTATION_REPORT === '1') {
+          console.log(`mutation ${r.name} => ${r.firstCaught ?? 'SURVIVED'}`);
+        }
+        if (r.firstCaught === null) survived.push(r.name);
+      }
+      assert.equal(seen.size, MUTATIONS.length, 'control: every mutation index 0..N-1 executed');
+      assert.deepEqual(survived, [], 'these weakenings pass every case');
+    });
   });
-});
+}

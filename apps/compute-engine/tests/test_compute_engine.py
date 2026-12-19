@@ -128,5 +128,84 @@ class TestComputeEngineSolvers(unittest.TestCase):
         self.assertTrue(sim.bottleneck_detected)
 
 
+class TestComputeEngineHttpApi(unittest.TestCase):
+    """Exercises FastAPI routes & native OR-Tools/SimPy solvers when installed (gated in CI with REQUIRE_NATIVE_SOLVERS=1)."""
+
+    def test_native_solvers_when_required(self):
+        require_native = os.environ.get("REQUIRE_NATIVE_SOLVERS") == "1"
+        from solvers import HAS_ORTOOLS, HAS_SIMPY
+
+        if require_native:
+            self.assertTrue(HAS_ORTOOLS, "REQUIRE_NATIVE_SOLVERS=1: ortools must be installed and active")
+            self.assertTrue(HAS_SIMPY, "REQUIRE_NATIVE_SOLVERS=1: simpy must be installed and active")
+
+    def test_fastapi_endpoints_and_negative_controls(self):
+        require_native = os.environ.get("REQUIRE_NATIVE_SOLVERS") == "1"
+        try:
+            from fastapi import HTTPException
+            from main import (
+                QueueSimRequest,
+                RosterRequest,
+                ShiftDto,
+                StopDto,
+                VrptwRequest,
+                WorkerDto,
+                health,
+                optimize_roster,
+                optimize_vrptw,
+                simulate_queue,
+            )
+        except ImportError:
+            if require_native:
+                self.fail("REQUIRE_NATIVE_SOLVERS=1: fastapi/pydantic must be installed")
+            return
+
+        h = health()
+        self.assertEqual(h["status"], "ok")
+        if require_native:
+            self.assertEqual(h["engines"]["E04_roster_vrp"], "ortools_cpsat")
+            self.assertEqual(h["engines"]["E06_discrete_event"], "simpy")
+
+        roster_out = optimize_roster(
+            RosterRequest(
+                workers=[
+                    WorkerDto(id="w1", skills=["triage"], max_shifts=1, hourly_cost=50),
+                ],
+                shifts=[
+                    ShiftDto(id="s1", required_skill="triage", required_count=1, slot_group="am"),
+                ],
+            )
+        )
+        self.assertEqual(roster_out["status"], "OPTIMAL")
+        self.assertEqual(roster_out["total_cost"], 50)
+
+        # Negative control: mismatched travel_matrix dimensions must return HTTP 400
+        with self.assertRaises(HTTPException) as ctx:
+            optimize_vrptw(
+                VrptwRequest(
+                    stops=[StopDto(id="a", demand=1, window_start=0, window_end=20)],
+                    travel_matrix=[[0]],
+                    vehicle_count=1,
+                    vehicle_capacity=5,
+                )
+            )
+        self.assertEqual(ctx.exception.status_code, 400)
+
+        sim_out = simulate_queue(
+            QueueSimRequest(
+                horizon_minutes=120.0,
+                servers=2,
+                arrival_rate_per_hour=10.0,
+                mean_service_minutes=10.0,
+                max_wait_patience_minutes=30.0,
+                seed=42,
+            )
+        )
+        self.assertEqual(
+            sim_out["arrivals"],
+            sim_out["served"] + sim_out["abandoned"] + sim_out["in_queue"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
