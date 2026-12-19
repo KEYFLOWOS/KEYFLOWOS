@@ -445,6 +445,12 @@ model Business {
   businessGoals             BusinessGoal[]
   projectPlans              ProjectPlan[]
 
+  // ATLAS-E4 (CAP-SPLIT-PAYER-AND-DUES part B): association membership register
+  membershipPlans    MembershipPlan[]
+  associationMembers AssociationMember[]
+  committees         Committee[]
+  committeeSeats     CommitteeSeat[]
+
   // Keyflow Command notes (polymorphic notes attached to any module item)
   keyflowNotes KeyflowNote[]
 
@@ -2604,6 +2610,7 @@ model Contact {
   financialTransactions   FinancialTransaction[]
   insightSnapshot         ContactInsightSnapshot?
   supportTickets          SupportTicket[]
+  associationMembers      AssociationMember[] // ATLAS-E4 part B
 
   createdAt         DateTime  @default(now()) @map("created_at")
   leadScore         Int?      @map("lead_score")
@@ -5168,6 +5175,112 @@ model ExpenseBudget {
   @@unique([businessId, categoryId, month, year])
   @@index([businessId, month, year])
   @@map("expense_budgets")
+}
+
+// ---
+// ATLAS-E4 (LC-D57d E4, CAP-SPLIT-PAYER-AND-DUES part B): association membership register.
+// Members are Contacts; dues are integer minor units (BigInt) in the plan currency; calendar
+// dates are @db.Date read in Business.timezone. No clinical field (LC-D57c): free text is
+// scanned by the Non-PHI guard before it is written.
+// ---
+model MembershipPlan {
+  id                        String   @id @default(cuid())
+  businessId                String   @map("business_id")
+  business                  Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  /// Tier code, unique per business (e.g. FELLOW, ASSOCIATE).
+  tierCode                  String   @map("tier_code")
+  name                      String
+  /// Dues per period in integer minor units of `currency`.
+  duesAmountMinor           BigInt   @map("dues_amount_minor")
+  currency                  String
+  /// ANNUAL | QUARTERLY | MONTHLY (RecurringInvoice.frequency ANNUALLY / QUARTERLY / MONTHLY).
+  period                    String
+  graceDays                 Int      @default(30) @map("grace_days")
+  votingEligible            Boolean  @default(true) @map("voting_eligible")
+  creditsRequiredHundredths Int?     @map("credits_required_hundredths")
+  cycleMonths               Int?     @map("cycle_months")
+  /// { category: hundredths } minimums per CE cycle.
+  categoryMinimums          Json?    @map("category_minimums")
+  active                    Boolean  @default(true)
+
+  members AssociationMember[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@unique([businessId, tierCode])
+  @@index([businessId])
+  @@map("membership_plans")
+}
+
+model AssociationMember {
+  id               String         @id @default(cuid())
+  businessId       String         @map("business_id")
+  business         Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  contactId        String         @map("contact_id")
+  contact          Contact        @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  planId           String         @map("plan_id")
+  plan             MembershipPlan @relation(fields: [planId], references: [id], onDelete: Restrict)
+  memberNumber     String?        @map("member_number")
+  joinedOn         DateTime       @db.Date @map("joined_on")
+  /// Last paid calendar day in Business.timezone; null = never paid (LAPSED).
+  paidThrough      DateTime?      @db.Date @map("paid_through")
+  suspendedAt      DateTime?      @map("suspended_at")
+  suspensionReason String?        @map("suspension_reason")
+  cycleStartOn     DateTime?      @db.Date @map("cycle_start_on")
+
+  seats CommitteeSeat[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@unique([businessId, contactId])
+  @@unique([businessId, memberNumber])
+  @@index([businessId, planId])
+  @@map("association_members")
+}
+
+model Committee {
+  id          String   @id @default(cuid())
+  businessId  String   @map("business_id")
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  active      Boolean  @default(true)
+
+  seats CommitteeSeat[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@index([businessId])
+  @@map("committees")
+}
+
+model CommitteeSeat {
+  id          String            @id @default(cuid())
+  businessId  String            @map("business_id")
+  business    Business          @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  committeeId String            @map("committee_id")
+  committee   Committee         @relation(fields: [committeeId], references: [id], onDelete: Cascade)
+  memberId    String            @map("member_id")
+  member      AssociationMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  /// CHAIR | VICE_CHAIR | SECRETARY | MEMBER
+  role        String
+  votingSeat  Boolean           @default(false) @map("voting_seat")
+  fromOn      DateTime          @db.Date @map("from_on")
+  toOn        DateTime?         @db.Date @map("to_on")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@index([businessId, committeeId])
+  @@index([businessId, memberId])
+  @@map("committee_seats")
 }
 
 // ---

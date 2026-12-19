@@ -139,7 +139,7 @@ describe('LC-D57 Stage 2B: ReusableCapabilitiesController & live CRM Non-PHI enf
     expect(split.primaryShareMinor).toBe(40_000);
     expect(split.secondaryShareMinor).toBe(10_000);
 
-    const assoc = ctrl.associationStanding({
+    const assoc = await ctrl.associationStanding({
       asOfIso: '2026-12-14T00:00:00Z',
       member: { memberId: 'm1', tierCode: 'ACTIVE', duesPaidThrough: '2027-01-01T00:00:00Z' },
       includeContinuingEd: true,

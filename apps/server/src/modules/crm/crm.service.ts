@@ -2388,6 +2388,24 @@ export class CrmService {
       await repointByIds('journeyTouchpoints',
         () => tx.journeyTouchpoint.findMany({ where: { businessId: input.businessId, contactId: input.duplicateId }, select: { id: true } }),
         (ids) => tx.journeyTouchpoint.updateMany({ where: { id: { in: ids } }, data: { contactId: input.primaryId } }));
+      // ATLAS-E4 (PR 709 review): an association membership moves with the person. A contact is a
+      // member once per business (unique), so merging two members is refused: end one first.
+      const dupAssocMembers = await tx.associationMember.findMany({
+        where: { businessId: input.businessId, contactId: input.duplicateId },
+        select: { id: true },
+      });
+      if (dupAssocMembers.length > 0) {
+        const primaryAssocMember = await tx.associationMember.findFirst({
+          where: { businessId: input.businessId, contactId: input.primaryId },
+          select: { id: true },
+        });
+        if (primaryAssocMember) {
+          throw new ConflictException('Both contacts are association members; remove one membership before merging');
+        }
+      }
+      await repointByIds('associationMembers',
+        async () => dupAssocMembers,
+        (ids) => tx.associationMember.updateMany({ where: { id: { in: ids } }, data: { contactId: input.primaryId } }));
 
       // Custom field values: unique on (contactId, definitionId). Repoint only when
       // primary doesn't already have a value for that definition.
@@ -2737,6 +2755,7 @@ export class CrmService {
         ['whatsappContacts', (ids) => tx.whatsAppContact.updateMany({ where: { id: { in: ids } }, data: { contactId: op.duplicateId } })],
         ['importRecords', (ids) => tx.contactImportContact.updateMany({ where: { id: { in: ids } }, data: { contactId: op.duplicateId } })],
         ['journeyTouchpoints', (ids) => tx.journeyTouchpoint.updateMany({ where: { id: { in: ids } }, data: { contactId: op.duplicateId } })],
+        ['associationMembers', (ids) => tx.associationMember.updateMany({ where: { id: { in: ids } }, data: { contactId: op.duplicateId } })],
         ['listMembers', (ids) => tx.contactListMember.updateMany({ where: { id: { in: ids } }, data: { contactId: op.duplicateId } })],
       ];
       for (const [label, fn] of movePairs) {

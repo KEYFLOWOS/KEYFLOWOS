@@ -1,12 +1,17 @@
+import { Type } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
   IsIn,
+  IsInt,
   IsNumber,
   IsObject,
   IsOptional,
   IsString,
+  Max,
+  MaxLength,
   Min,
+  ValidateNested,
 } from 'class-validator';
 import type {
   AssociationMemberRecord,
@@ -136,13 +141,72 @@ export class CalculateCommissionDto {
   priorPeriodNetMinor?: number;
 }
 
-export class SplitPayerDto {
-  @IsNumber()
+/**
+ * ATLAS-E4 (packet E4-r2 AC-2): the split-payer rule, validated field by field. Every amount is an
+ * integer in minor units and the coverage an integer in basis points, so a fractional, NaN or
+ * string value is refused 400 here rather than truncated by the engine.
+ */
+export class SplitPayerRuleDto implements SplitPayerRule {
+  @IsString()
+  @MaxLength(120)
+  primaryPayerId!: string;
+
+  @IsString()
+  @MaxLength(200)
+  primaryPayerLabel!: string;
+
+  @IsString()
+  @MaxLength(120)
+  secondaryPayerId!: string;
+
+  @IsString()
+  @MaxLength(200)
+  secondaryPayerLabel!: string;
+
+  @IsInt()
   @Min(0)
+  @Max(10_000)
+  primaryCoverageBps!: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
+  deductibleRemainingMinor?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
+  copayFixedMinor?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
+  primaryCapMinor?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
+  periodCapRemainingMinor?: number | null;
+
+  @IsOptional()
+  @IsIn(['PRIMARY', 'SECONDARY'])
+  remainderTo?: 'PRIMARY' | 'SECONDARY';
+}
+
+export class SplitPayerDto {
+  @IsInt()
+  @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
   totalMinor!: number;
 
   @IsObject()
-  rule!: SplitPayerRule;
+  @ValidateNested()
+  @Type(() => SplitPayerRuleDto)
+  rule!: SplitPayerRuleDto;
 }
 
 export class AssociationStandingDto {
@@ -150,7 +214,7 @@ export class AssociationStandingDto {
   member!: AssociationMemberRecord;
 
   @IsOptional()
-  @IsNumber()
+  @IsInt()
   @Min(0)
   graceDays?: number;
 

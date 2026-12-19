@@ -452,6 +452,11 @@ export const BUSINESS_ID_MODELS = new Set([
   // Added in the same commit as the ProductTierPrice model so the tenant
   // interceptor scopes every read and write by default from day one.
   'ProductTierPrice',
+
+  // ── ATLAS-E4 (LC-D57d E4 part B), 2026-12-18 ─────────────────────────────
+  // Added in the same commit as the membership register models; every call
+  // site names businessId in its own where, so scoping only re-states it.
+  'MembershipPlan', 'AssociationMember', 'Committee', 'CommitteeSeat',
 ]);
 
 /**

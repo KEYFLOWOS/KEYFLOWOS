@@ -10,6 +10,7 @@ import {
   listIndustryArchetypePacks,
   scanLotExpiryAlerts,
   solveDispatchSchedule,
+  SplitPayerDuesInputError,
   summarizeContinuingEducation,
   type AssociationMemberRecord,
   type CadenceRule,
@@ -27,6 +28,20 @@ import { isBusinessOwnerMember, type OwnerActor } from '../../core/auth/business
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
+import { businessTimeZone } from './membership.service';
+
+/**
+ * ATLAS-E4 (PR 709 review): the split-payer / dues engine refuses bad input with a typed error;
+ * KEY gets a refusal it can read ({ error: { code, message } }) instead of an exception.
+ */
+function toolInputRefusal<T>(run: () => T): T | { error: { code: string; message: string } } {
+  try {
+    return run();
+  } catch (err) {
+    if (err instanceof SplitPayerDuesInputError) return { error: { code: err.code, message: err.message } };
+    throw err;
+  }
+}
 
 export type CapabilityAiToolName =
   | 'cap_workspace_state_summary'
@@ -254,25 +269,28 @@ export class CapabilityAiToolsService {
         return computeCommissionSplit(args as unknown as CommissionSplitInput);
 
       case 'cap_split_payer_calculate':
-        return computeSplitPayerAllocation(
-          Number(args.totalMinor ?? 0),
-          args.rule as SplitPayerRule,
+        return toolInputRefusal(() =>
+          computeSplitPayerAllocation(Number(args.totalMinor ?? 0), args.rule as SplitPayerRule),
         );
 
       case 'cap_association_standing': {
         const member = args.member as AssociationMemberRecord;
-        const standing = evaluateMembershipStanding(member, asOf, Number(args.graceDays ?? 30));
-        const continuingEducation =
-          args.includeContinuingEd && args.cycleStartIso && args.cycleEndIso
-            ? summarizeContinuingEducation(
-                member.memberId,
-                (args.continuingEdRecords as ContinuingEdRecord[]) ?? [],
-                new Date(String(args.cycleStartIso)),
-                new Date(String(args.cycleEndIso)),
-                Number(args.requiredCredits ?? 0),
-              )
-            : null;
-        return { standing, continuingEducation };
+        // ATLAS-E4 (AC-8, PR 709 review): standing on the business's calendar date.
+        const timeZone = await businessTimeZone(this.prisma, businessId);
+        return toolInputRefusal(() => {
+          const standing = evaluateMembershipStanding(member, asOf, Number(args.graceDays ?? 30), { timeZone });
+          const continuingEducation =
+            args.includeContinuingEd && args.cycleStartIso && args.cycleEndIso
+              ? summarizeContinuingEducation(
+                  member.memberId,
+                  (args.continuingEdRecords as ContinuingEdRecord[]) ?? [],
+                  new Date(String(args.cycleStartIso)),
+                  new Date(String(args.cycleEndIso)),
+                  Number(args.requiredCredits ?? 0),
+                )
+              : null;
+          return { standing, continuingEducation };
+        });
       }
     }
   }
