@@ -6,6 +6,7 @@
  */
 
 import { canonicalJsonFingerprint } from '../deterministic/saga-outbox';
+import { verifySignedIndependentReviewReceipt } from '../governance/evidence-validator';
 import type {
   CalibrationMetrics,
   CalibrationObservation,
@@ -214,19 +215,36 @@ export function computeCalibrationMetrics(
   };
 }
 
+export interface ReviewVerificationOptions {
+  signingKey?: string;
+  requireSignature?: boolean;
+  maxAgeMs?: number;
+  nowIso?: string;
+}
+
 export interface ReviewVerificationResult {
   valid: boolean;
   reasons: string[];
 }
 
 /**
- * Independent Review Monotonicity Gate (GEN-INV-02 / RD-024):
+ * Independent Review Monotonicity Gate (GEN-INV-02 / RD-024 / LC-NO-FALSE-GREEN):
  * Refuses self-review, unconfirmed verdicts, non-green CI, or commit SHA mismatch.
+ * When `options.requireSignature` or `options.signingKey` is supplied, also enforces
+ * RFC 2104 HMAC-SHA256 cryptographic signature and receipt freshness.
  */
 export function verifyIndependentReviewReceipt(
   receipt: IndependentReviewReceipt | null | undefined,
   expectedCommitSha: string,
+  options?: ReviewVerificationOptions,
 ): ReviewVerificationResult {
+  if (options?.requireSignature || options?.signingKey) {
+    return verifySignedIndependentReviewReceipt(receipt, expectedCommitSha, {
+      signingKey: options.signingKey ?? '',
+      maxAgeMs: options.maxAgeMs,
+      nowIso: options.nowIso,
+    });
+  }
   const reasons: string[] = [];
   if (!receipt) {
     return { valid: false, reasons: ['missing_independent_review_receipt'] };

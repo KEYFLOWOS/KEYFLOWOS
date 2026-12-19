@@ -12,30 +12,20 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { IsBoolean, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsIn, IsOptional, IsString } from 'class-validator';
 import type { Request } from 'express';
 import type { IndependentReviewReceipt, SelfModelStateKind } from '@keyflow/shared';
 import { AuthGuard } from '../../../core/auth/auth.guard';
 import { AdminGuard, isAdminSignIn, type AdminRequestLike } from '../../../core/auth/admin.guard';
 import { KeySelfModelService } from './key-self-model.service';
 import { KeyGenesisSustainedLoopService } from './key-genesis-sustained-loop.service';
+import { ConstitutionalRuntimeProbeService } from './constitutional-runtime-probe.service';
+import { ConstitutionalAuditListenerService } from './constitutional-audit-listener.service';
 
 export class DiscoverSelfModelDto {
   @IsOptional()
   @IsString()
   commitSha?: string;
-
-  @IsOptional()
-  @IsString()
-  deployedCommitSha?: string;
-
-  @IsOptional()
-  @IsString()
-  ciVerdictCommitSha?: string;
-
-  @IsOptional()
-  @IsBoolean()
-  ciGreen?: boolean;
 }
 
 export class PromoteSelfModelProposalDto {
@@ -51,7 +41,7 @@ export class PromoteSelfModelProposalDto {
   @IsString()
   commitSha!: string;
 
-  @IsString()
+  @IsIn(['CONFIRMED', 'CHANGES_REQUESTED', 'REJECTED'])
   verdict!: 'CONFIRMED' | 'CHANGES_REQUESTED' | 'REJECTED';
 
   @IsString()
@@ -62,6 +52,41 @@ export class PromoteSelfModelProposalDto {
 
   @IsBoolean()
   ciGreen!: boolean;
+
+  @IsOptional()
+  @IsIn(['HMAC_SHA256', 'GITHUB_API', 'UNSIGNED'])
+  attestationMethod?: 'HMAC_SHA256' | 'GITHUB_API' | 'UNSIGNED';
+
+  @IsOptional()
+  @IsString()
+  signature?: string;
+}
+
+function resolveTrustedServerCommitContext(explicitCommitSha?: string): {
+  commitSha?: string;
+  deployedCommitSha: string | null;
+  ciVerdictCommitSha: string | null;
+  ciGreen: boolean;
+} {
+  const serverCommit = (
+    process.env.GIT_COMMIT_SHA ??
+    process.env.NEXT_PUBLIC_GIT_SHA ??
+    explicitCommitSha ??
+    ''
+  ).trim();
+  const deployedCommitSha = (
+    process.env.VERIFIED_DEPLOYED_COMMIT_SHA ??
+    process.env.DEPLOYED_COMMIT_SHA ??
+    ''
+  ).trim() || null;
+  const ciVerdictCommitSha = (process.env.VERIFIED_CI_COMMIT_SHA ?? '').trim() || null;
+  const ciGreen = process.env.VERIFIED_CI_GREEN === 'true' && Boolean(ciVerdictCommitSha);
+  return {
+    commitSha: serverCommit || undefined,
+    deployedCommitSha,
+    ciVerdictCommitSha,
+    ciGreen,
+  };
 }
 
 // Keep UseGuards strictly below Controller for public-surface.spec.ts and D-291.
@@ -73,6 +98,12 @@ export class KeyGenesisCognitionController {
     @Optional()
     @Inject(KeyGenesisSustainedLoopService)
     private readonly sustainedLoop?: KeyGenesisSustainedLoopService,
+    @Optional()
+    @Inject(ConstitutionalRuntimeProbeService)
+    private readonly runtimeProbes?: ConstitutionalRuntimeProbeService,
+    @Optional()
+    @Inject(ConstitutionalAuditListenerService)
+    private readonly auditListener?: ConstitutionalAuditListenerService,
   ) {}
 
   private assertSuperAdmin(req: Request): string {
@@ -156,32 +187,57 @@ export class KeyGenesisCognitionController {
     };
   }
 
+  /**
+   * LC-NO-FALSE-GREEN: Never trusts caller-supplied ?ciGreen=true, ?deployedCommitSha,
+   * or ?ciVerdictCommitSha query parameters. All commit SHAs, CI attestation, and live
+   * cryptographically signed runtime probes are derived strictly server-side.
+   */
   @Get('constitution')
-  async getConstitution(
-    @Req() req: Request,
-    @Query('commitSha') commitSha?: string,
-    @Query('deployedCommitSha') deployedCommitSha?: string,
-    @Query('ciVerdictCommitSha') ciVerdictCommitSha?: string,
-    @Query('ciGreen') ciGreenRaw?: string,
-  ) {
+  async getConstitution(@Req() req: Request) {
     this.assertSuperAdmin(req);
+    const trusted = resolveTrustedServerCommitContext();
     return this.selfModel.getConstitutionalMatrix({
-      commitSha,
-      deployedCommitSha: deployedCommitSha ?? null,
-      ciVerdictCommitSha: ciVerdictCommitSha ?? null,
-      ciGreen: ciGreenRaw === 'true',
+      commitSha: trusted.commitSha,
+      deployedCommitSha: trusted.deployedCommitSha,
+      ciVerdictCommitSha: trusted.ciVerdictCommitSha,
+      ciGreen: trusted.ciGreen,
     });
+  }
+
+  /**
+   * Returns live cryptographically signed constitutional runtime probes + hash-chained
+   * governance audit listener telemetry.
+   */
+  @Get('runtime-probes')
+  async getRuntimeProbes(@Req() req: Request) {
+    this.assertSuperAdmin(req);
+    const trusted = resolveTrustedServerCommitContext();
+    const matrix = this.selfModel.getConstitutionalMatrix({
+      commitSha: trusted.commitSha,
+      deployedCommitSha: trusted.deployedCommitSha,
+      ciVerdictCommitSha: trusted.ciVerdictCommitSha,
+      ciGreen: trusted.ciGreen,
+    });
+    return {
+      activeCommitSha: matrix.activeCommitSha,
+      measuredAt: matrix.measuredAt,
+      signingKeySource: this.runtimeProbes?.getSigningKeySource() ?? 'UNAVAILABLE',
+      probeReceipts: matrix.runtimeProbeReceipts ?? [],
+      mechanismCoverage: matrix.mechanismCoverage ?? null,
+      governanceAudit: this.auditListener ? this.auditListener.getAuditSummary() : null,
+    };
   }
 
   @Post('self-model/discover')
   async discover(@Req() req: Request, @Body() body: DiscoverSelfModelDto) {
     const actorId = this.assertSuperAdmin(req);
+    const trusted = resolveTrustedServerCommitContext(body?.commitSha);
     return this.selfModel.discoverAndPersist({
       scope: 'PLATFORM',
-      commitSha: body?.commitSha,
-      deployedCommitSha: body?.deployedCommitSha ?? null,
-      ciVerdictCommitSha: body?.ciVerdictCommitSha ?? null,
-      ciGreen: body?.ciGreen ?? false,
+      commitSha: trusted.commitSha,
+      deployedCommitSha: trusted.deployedCommitSha,
+      ciVerdictCommitSha: trusted.ciVerdictCommitSha,
+      ciGreen: trusted.ciGreen,
       createdBy: actorId,
     });
   }
@@ -202,7 +258,11 @@ export class KeyGenesisCognitionController {
       reviewedAt: body.reviewedAt,
       evidenceUri: body.evidenceUri,
       ciGreen: body.ciGreen,
+      attestationMethod: body.attestationMethod,
+      signature: body.signature,
     };
-    return this.selfModel.promoteVerifiedProposal(proposalId, receipt);
+    return this.selfModel.promoteVerifiedProposal(proposalId, receipt, {
+      requireSignature: true,
+    });
   }
 }

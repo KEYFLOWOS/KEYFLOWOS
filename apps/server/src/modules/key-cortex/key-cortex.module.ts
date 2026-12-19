@@ -138,6 +138,8 @@ import { KeySelfModelDiscoveryService } from './self-model/key-self-model-discov
 import { KeySelfModelService } from './self-model/key-self-model.service';
 import { KeyGenesisSustainedLoopService } from './self-model/key-genesis-sustained-loop.service';
 import { KeyGenesisCognitionController } from './self-model/key-genesis-cognition.controller';
+import { ConstitutionalAuditListenerService } from './self-model/constitutional-audit-listener.service';
+import { ConstitutionalRuntimeProbeService } from './self-model/constitutional-runtime-probe.service';
 import { KeyCortexConsciousnessService } from './key-cortex-consciousness.service';
 import { KeyCortexMoodDetectionService } from './key-cortex-mood-detection.service';
 import { KeyCortexSuggestionService } from './key-cortex-suggestion.service';
@@ -352,6 +354,8 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeySelfModelDiscoveryService,
     KeySelfModelService,
     KeyGenesisSustainedLoopService,
+    ConstitutionalAuditListenerService,
+    ConstitutionalRuntimeProbeService,
     KeyCortexConsciousnessService,
     KeyCortexSuggestionService,
     KeyCortexGenomeContextService,
@@ -756,6 +760,8 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeySelfModelDiscoveryService,
     KeySelfModelService,
     KeyGenesisSustainedLoopService,
+    ConstitutionalAuditListenerService,
+    ConstitutionalRuntimeProbeService,
   ],
 })
 export class KeyCortexModule {}
