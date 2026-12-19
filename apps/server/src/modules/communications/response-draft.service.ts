@@ -1,6 +1,6 @@
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiMessageSenderService } from '../ai/ai-message-sender.service';
+import { AI_MESSAGE_SENDER_PORT, type AiMessageSenderPort } from '../../core/ports/ai-governance-and-messaging.port';
 
 export interface DraftOptions {
   channel: 'email' | 'sms' | 'whatsapp' | 'call' | 'form';
@@ -26,7 +26,7 @@ export class ResponseDraftService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiMessageSenderService) private readonly sender: AiMessageSenderService,
+    @Inject(AI_MESSAGE_SENDER_PORT) private readonly sender: AiMessageSenderPort,
   ) {}
 
   async createDraft(
