@@ -75,17 +75,34 @@ export function DealsBoardView({ businessId, deals, stages, reasons, onChanged }
     // bulk-move-stage endpoint also handles single moves; but use single endpoint for clarity
     if (selected.has(id) && selected.size > 1) {
       try {
-        await bulkMoveDealStage(Array.from(selected), stageId, businessId);
-        setSelected(new Set());
-        toast.success(`Moved ${selected.size} deals`);
+        const res = await bulkMoveDealStage(Array.from(selected), stageId, businessId);
+        if (res.error) {
+          toast.error(res.error);
+          return;
+        }
+        const moved = res.data?.moved ?? selected.size;
+        const failed = res.data?.failed ?? 0;
+        if (failed > 0) {
+          const firstErr = res.data?.results?.find((r) => !r.ok)?.error;
+          toast.error(firstErr ? `Moved ${moved}, ${failed} failed: ${firstErr}` : `Moved ${moved}, ${failed} failed`);
+        } else {
+          setSelected(new Set());
+          toast.success(`Moved ${moved} deals`);
+        }
       } catch (__nfErr) { console.warn(`[deals-board-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Bulk move failed");
+        return;
       }
     } else {
       try {
-        await moveDealStage(id, stageId, businessId);
+        const res = await moveDealStage(id, stageId, businessId);
+        if (res.error) {
+          toast.error(res.error);
+          return;
+        }
       } catch (__nfErr) { console.warn(`[deals-board-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Move failed");
+        return;
       }
     }
     await onChanged();
@@ -97,7 +114,11 @@ export function DealsBoardView({ businessId, deals, stages, reasons, onChanged }
     const parsed = trimmed === "" ? null : Number(trimmed);
     if (parsed != null && !Number.isFinite(parsed)) return;
     try {
-      await updateDeal(dealId, { value: parsed }, businessId);
+      const res = await updateDeal(dealId, { value: parsed }, businessId);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       await onChanged();
     } catch (__nfErr) { console.warn(`[deals-board-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update value");
@@ -108,7 +129,11 @@ export function DealsBoardView({ businessId, deals, stages, reasons, onChanged }
     setEditingOwner(null);
     const trimmed = raw.trim();
     try {
-      await updateDeal(dealId, { ownerUserId: trimmed === "" ? null : trimmed }, businessId);
+      const res = await updateDeal(dealId, { ownerUserId: trimmed === "" ? null : trimmed }, businessId);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       await onChanged();
     } catch (__nfErr) { console.warn(`[deals-board-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update owner");
@@ -121,14 +146,17 @@ export function DealsBoardView({ businessId, deals, stages, reasons, onChanged }
   const submitReason = async ({ reasonId, reasonNotes }: { reasonId: string | null; reasonNotes: string }) => {
     if (!reasonModal.dealId) return;
     try {
-      if (reasonModal.kind === "WON") {
-        await winDeal(reasonModal.dealId, { reasonId, reasonNotes }, businessId);
-      } else {
-        await loseDeal(reasonModal.dealId, { reasonId, reasonNotes }, businessId);
+      const res = reasonModal.kind === "WON"
+        ? await winDeal(reasonModal.dealId, { reasonId, reasonNotes }, businessId)
+        : await loseDeal(reasonModal.dealId, { reasonId, reasonNotes }, businessId);
+      if (res.error) {
+        toast.error(res.error);
+        return;
       }
-    } finally {
       setReasonModal({ open: false, kind: "WON", dealId: null });
       await onChanged();
+    } catch (__nfErr) {
+      toast.error(__nfErr instanceof Error ? __nfErr.message : "Failed to update deal status");
     }
   };
 

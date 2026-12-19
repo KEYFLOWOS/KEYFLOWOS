@@ -55,12 +55,16 @@ export function AddDealModal({ open, businessId, stageId, stageName, onCancel, o
     setBusy(true); setError(null);
     try {
       const numValue = value ? Number(value) : undefined;
-      await createDeal({
+      const res = await createDeal({
         title: title.trim(),
         contactId,
         value: Number.isFinite(numValue) ? numValue : undefined,
         stageId: stageId ?? undefined,
       }, businessId);
+      if (res.error) {
+        setError(res.error);
+        return;
+      }
       await onCreated();
     } catch (e) {
       setError((e as Error).message || "Failed to create deal");
