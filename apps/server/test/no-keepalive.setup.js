@@ -1,6 +1,6 @@
 import http from 'node:http';
 import https from 'node:https';
-import { afterAll } from 'vitest';
+import { afterAll, afterEach, vi } from 'vitest';
 import supertest from 'supertest';
 
 /**
@@ -50,6 +50,11 @@ if (TestCtor?.prototype?.serverAddress && !TestCtor.prototype.__kfPersistentBind
   };
   TestCtor.prototype.__kfPersistentBindPatched = true;
 }
+
+// TEST-FAKE-TIMERS-RESET (FU-L-007): restore real timers after every test in default shards too.
+afterEach(() => {
+  if (vi.isFakeTimers()) vi.useRealTimers();
+});
 
 afterAll(async () => {
   const closing = [];
