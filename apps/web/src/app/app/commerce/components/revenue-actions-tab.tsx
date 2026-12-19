@@ -154,6 +154,17 @@ export function RevenueActionsTab({
   const completeLocally = (id: string) =>
     setItems((prev) => (prev ?? []).filter((a) => a.id !== id));
 
+  const completeAfterExecute = async (actionId: string, primaryDoneLabel: string) => {
+    if (!businessId) return;
+    const done = await completeRevenueAction(businessId, actionId);
+    if (done.error) {
+      toast.error(`${primaryDoneLabel}, but could not mark action complete: ${done.error}`);
+      return;
+    }
+    completeLocally(actionId);
+    toast.success(primaryDoneLabel);
+  };
+
   // Direct one-click execute action per action type (e.g. send reminder,
   // convert quote, send receipt). Marks the action complete on success.
   const executeFor = (a: RevenueAction): { label: string; run: () => Promise<void> } | null => {
@@ -164,9 +175,7 @@ export function RevenueActionsTab({
         run: async () => {
           const res = await sendInvoiceReminder(businessId, a.relatedId!, {});
           if (res.error) { toast.error(res.error); return; }
-          await completeRevenueAction(businessId, a.id);
-          completeLocally(a.id);
-          toast.success(res.data?.delivered ? "Reminder sent" : "Reminder queued");
+          await completeAfterExecute(a.id, res.data?.delivered ? "Reminder sent" : "Reminder queued");
         },
       };
     }
@@ -176,9 +185,7 @@ export function RevenueActionsTab({
         run: async () => {
           const res = await sendStaleQuoteFollowUp({ businessId, quoteId: a.relatedId! });
           if (res.error) { toast.error(res.error); return; }
-          await completeRevenueAction(businessId, a.id);
-          completeLocally(a.id);
-          toast.success("Follow-up logged");
+          await completeAfterExecute(a.id, "Follow-up logged");
         },
       };
     }
@@ -188,9 +195,7 @@ export function RevenueActionsTab({
         run: async () => {
           const res = await convertQuoteToInvoice({ businessId, quoteId: a.relatedId! });
           if (res.error) { toast.error(res.error); return; }
-          await completeRevenueAction(businessId, a.id);
-          completeLocally(a.id);
-          toast.success("Invoice created from quote");
+          await completeAfterExecute(a.id, "Invoice created from quote");
           if (res.data && onOpenInvoice) onOpenInvoice(res.data.id);
         },
       };
@@ -201,9 +206,7 @@ export function RevenueActionsTab({
         run: async () => {
           const res = await resendInvoiceReceipt(businessId, a.relatedId!, {});
           if (res.error) { toast.error(res.error); return; }
-          await completeRevenueAction(businessId, a.id);
-          completeLocally(a.id);
-          toast.success("Receipt sent");
+          await completeAfterExecute(a.id, "Receipt sent");
         },
       };
     }
@@ -243,8 +246,14 @@ export function RevenueActionsTab({
     setReconciling(true);
     try {
       const res = await reconcileRevenueActions(businessId);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       if (res.data) toast.success(`Scan complete — ${res.data.created} new action${res.data.created === 1 ? "" : "s"}`);
       await load();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Scan failed");
     } finally { setReconciling(false); }
   };
 
