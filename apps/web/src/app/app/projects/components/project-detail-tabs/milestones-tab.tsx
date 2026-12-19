@@ -174,7 +174,7 @@ export function MilestonesTab({ milestones, onAdd, onToggle, onDelete }: Milesto
               <button
                 onClick={() => handleDelete(ms.id)}
                 disabled={working === ms.id}
-                className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-red-400 transition-opacity shrink-0 disabled:opacity-50"
+                className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 text-muted-foreground hover:text-red-400 transition-opacity shrink-0 disabled:opacity-50"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>

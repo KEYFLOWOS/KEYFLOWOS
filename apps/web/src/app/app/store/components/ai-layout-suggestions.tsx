@@ -92,7 +92,7 @@ export function AiLayoutSuggestions({
               <p className="text-xs font-medium">{s.title}</p>
               <p className="text-[11px] text-muted-foreground mt-0.5">{s.description}</p>
             </div>
-            <div className="flex items-center gap-1 text-[10px] text-primary shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="flex items-center gap-1 text-[10px] text-primary shrink-0 mt-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
               {s.action}
               <ArrowRight className="w-3 h-3" />
             </div>

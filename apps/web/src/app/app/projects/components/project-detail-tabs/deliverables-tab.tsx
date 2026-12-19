@@ -127,7 +127,7 @@ export function DeliverablesTab({ deliverables, onDeliverablesChange }: Delivera
             )}
             <button
               onClick={() => handleDelete(d.id)}
-              className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-red-400 transition-opacity shrink-0"
+              className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 text-muted-foreground hover:text-red-400 transition-opacity shrink-0"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>

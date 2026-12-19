@@ -118,7 +118,7 @@ function EventCard({
       <div
         {...attributes}
         {...listeners}
-        className="mt-0.5 cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
+        className="mt-0.5 cursor-grab active:cursor-grabbing opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
       >
         <GripVertical className="w-4 h-4 text-muted-foreground" />
       </div>
