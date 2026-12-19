@@ -237,9 +237,15 @@ function onTypedDate(now: Date, typedYear: string, month: number, day: number): 
  * a date).
  */
 function readDate(text: string, now: Date): Date | null {
-  const found: Array<{ at: number; date: Date | null }> = [];
-  const each = (re: RegExp, read: (m: RegExpExecArray) => Date | null) => {
-    for (const m of text.matchAll(new RegExp(re.source, "g"))) found.push({ at: m.index ?? 0, date: read(m as RegExpExecArray) });
+  const found: Array<{ at: number; date: Date | null; isNextWeekday?: boolean }> = [];
+  const each = (re: RegExp, read: (m: RegExpExecArray) => Date | null, isNext?: (m: RegExpExecArray) => boolean) => {
+    for (const m of text.matchAll(new RegExp(re.source, "g"))) {
+      found.push({
+        at: m.index ?? 0,
+        date: read(m as RegExpExecArray),
+        isNextWeekday: isNext ? isNext(m as RegExpExecArray) : false,
+      });
+    }
   };
   each(/\btoday\b/, () => addDays(now, 0));
   each(/\btomorrow\b/, () => addDays(now, 1));
@@ -262,15 +268,32 @@ function readDate(text: string, now: Date): Date | null {
     if (m[3] === undefined) return upcoming(now, month, day);
     return onTypedDate(now, m[3], month, day);
   });
-  each(/\b(?:next\s+)?([a-z]+)\b/, (m) => {
-    const hit = WEEKDAYS.find(([re]) => re.test(m[1]));
-    if (!hit) return null;
-    // The coming one; the same weekday as today means next week's.
-    return addDays(now, (hit[1] - now.getDay() + 7) % 7 || 7);
-  });
+  each(
+    /\b(next\s+)?([a-z]+)\b/,
+    (m) => {
+      const hit = WEEKDAYS.find(([re]) => re.test(m[2]));
+      if (!hit) return null;
+      // The coming one (owner ruling D-409, OQ-KPB-NEXT-DAY); the same weekday as today means next week's.
+      return addDays(now, (hit[1] - now.getDay() + 7) % 7 || 7);
+    },
+    (m) => Boolean(m[1]),
+  );
   const negated = (at: number) => REFUSED_BEFORE.test(text.slice(Math.max(0, at - 40), at));
-  const first = found.filter((f) => f.date && !negated(f.at)).sort((x, y) => x.at - y.at)[0];
-  return first?.date ?? null;
+  const ordered = found.filter((f): f is { at: number; date: Date; isNextWeekday?: boolean } => f.date !== null).sort((x, y) => x.at - y.at);
+  const refusedYmds = new Set<string>();
+  for (const entry of ordered) {
+    if (negated(entry.at)) {
+      refusedYmds.add(ymd(entry.date));
+      continue;
+    }
+    // FU-KPB-NEXT-DAY (D-409): when an earlier refusal ruled out the coming occurrence ("not this friday, next friday"),
+    // "next <day>" advances one week past the refused date instead of returning the refused day.
+    if (entry.isNextWeekday && refusedYmds.has(ymd(entry.date))) {
+      return addDays(entry.date, 7);
+    }
+    return entry.date;
+  }
+  return null;
 }
 
 /* ------------------------------------------------------------------ */

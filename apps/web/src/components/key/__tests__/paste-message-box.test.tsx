@@ -742,6 +742,23 @@ describe("minors: a refused date is skipped also when a word stands between the 
   });
 });
 
+describe("FU-KPB-NEXT-DAY (D-409 / OQ-KPB-NEXT-DAY): 'next <day>' advances past a refused coming day", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
+  it.each([
+    // D-409: bare "next friday" on a Wednesday is the coming Friday (2 days).
+    ["next friday at 3pm", "2026-12-04"],
+    // When "this friday" (or that exact coming date) was refused earlier in the message, "next friday" jumps +7 days.
+    ["not this friday, next friday", "2026-12-11"],
+    ["can't do this friday, next friday works", "2026-12-11"],
+    ["cannot make friday, next friday instead", "2026-12-11"],
+    ["not tomorrow, next thursday", "2026-12-10"],
+    // Refusing a different day does not shift "next friday".
+    ["not this saturday, next friday", "2026-12-04"],
+  ])("%s", (text, date) => {
+    expect(readBookingWhen(text, wed).date).toBe(date);
+  });
+});
+
 describe("OQ-KPB-02 (D-404): a bare clock time reads as PM when that falls within business hours", () => {
   const wed = new Date(2026, 11, 2, 10, 0, 0); // Wednesday 2 December 2026
   const time = (text: string, hours?: unknown) => readBookingWhen(text, wed, hours).time;
