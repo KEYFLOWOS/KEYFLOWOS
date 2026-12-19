@@ -357,8 +357,8 @@ export function speechModelsDisabled(): boolean {
  * (fail-closed SAFE_MODE_ACTIVE) while keeping authentication, read APIs,
  * diagnostics, and audit surfaces online.
  */
-export function keySafeModeActive(): boolean {
-  return envFlagOn(process.env.KEY_SAFE_MODE);
+export function keySafeModeActive(env: Record<string, string | undefined> = process.env): boolean {
+  return envFlagOn(env.KEY_SAFE_MODE);
 }
 
 /**
