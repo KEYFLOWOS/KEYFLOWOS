@@ -1,3 +1,4 @@
+import { AI_USAGE_PORT } from '../src/core/ports/ai-usage.port';
 /**
  * P87 — V1-66 (SWP-CENSUS-V1-A, P0 launch-track, Journeys B/F/J):
  *
@@ -359,6 +360,7 @@ beforeAll(async () => {
       { provide: CalendarConflictService, useValue: makeRecorder('CalendarConflictService') },
       { provide: CalendarInsightService, useValue: makeRecorder('CalendarInsightService') },
       { provide: AiUsageService, useValue: makeRecorder('AiUsageService') },
+      { provide: AI_USAGE_PORT, useValue: makeRecorder('AiUsageService') },
       { provide: GoogleCalendarTemporalSyncService, useValue: makeRecorder('GoogleCalendarTemporalSyncService') },
       { provide: DocumentTemplateService, useValue: makeRecorder('DocumentTemplateService') },
       { provide: LandedCostEngine, useValue: makeRecorder('LandedCostEngine') },

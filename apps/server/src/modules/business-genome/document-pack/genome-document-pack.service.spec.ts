@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { Test } from '@nestjs/testing';
 import { GenomeDocumentPackService } from './genome-document-pack.service';
-import { BusinessIntelligenceService } from '../../intelligence/business-intelligence.service';
+import { BUSINESS_INTELLIGENCE_PORT } from '../../../core/ports/business-intelligence.port';
 import { ConstitutionVersionService } from '../constitution-version.service';
 import { BlueprintService } from '../../blueprint/blueprint.service';
 import type { BusinessExecutiveBrief } from '../../intelligence/business-intelligence.types';
@@ -135,7 +135,7 @@ describe('GenomeDocumentPackService', () => {
       providers: [
         GenomeDocumentPackService,
         {
-          provide: BusinessIntelligenceService,
+          provide: BUSINESS_INTELLIGENCE_PORT,
           useValue: {
             generateExecutiveBrief: async () => mockBrief,
           },

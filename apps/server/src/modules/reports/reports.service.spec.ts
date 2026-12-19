@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { ReportsService } from './reports.service';
 import type { PrismaService } from '../../core/prisma/prisma.service';
-import type { AiUsageService } from '../ai/ai-usage.service';
+import type { AiUsagePort } from '../../core/ports/ai-usage.port';
 import type { LedgerReportingService } from './ledger-reporting.service';
 
 describe('ReportsService (Audit Finding 5 — zero silent 1,000-row truncation)', () => {
@@ -95,7 +95,7 @@ describe('ReportsService (Audit Finding 5 — zero silent 1,000-row truncation)'
 
     const aiUsage = {
       callAi: vi.fn(async () => ({ content: 'Executive summary' })),
-    } as unknown as AiUsageService;
+    } as unknown as AiUsagePort;
 
     const svc = new ReportsService({ client: prismaClient } as unknown as PrismaService, aiUsage, ledger);
     const report = await svc.generateReport('biz_scale', 'executive', '2026-12-01', '2026-12-31', false);

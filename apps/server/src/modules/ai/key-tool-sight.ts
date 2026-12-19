@@ -37,7 +37,7 @@ const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { v1ModuleSight, type V1HiddenModule, type V1ModuleSightLevel } from '@keyflow/shared';
 import { readBusinessSettings } from '../../core/prisma/business-meta';
 import type { PrismaService } from '../../core/prisma/prisma.service';
-import { LegacyModulesService } from '../identity/legacy-modules.service';
+import { LegacyModulesService } from '../../core/identity/legacy-modules.service';
 import {
   v1HiddenModuleForTool,
   v1ToolArgumentRefusalReason,
