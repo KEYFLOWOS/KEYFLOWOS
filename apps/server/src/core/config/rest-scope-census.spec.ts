@@ -572,7 +572,7 @@ const SETTINGS_ADMIN_ARGS = /['"]settings['"]\s*,\s*['"]admin['"]/;
 const CREDENTIAL_CHECKS: Record<string, CheckRule> = {
   assertMemberModuleLevel: { decl: ['fn:assertMemberModuleLevel@core/auth/member-module-level.ts'], args: SETTINGS_ADMIN_ARGS, biz: 1, actor: 2, why: 'settings admin, read as ModuleScopeGuard reads it' },
   assertConnectorSettingsAdmin: { decl: ['ConnectorController.assertConnectorSettingsAdmin'], biz: 0, actor: 2, why: 'settings admin; gmail and the Google Suite connections answer their owner rules (D-11, D-99)' },
-  assertConnectorBindingAuthority: { decl: ['ConnectorController.assertConnectorBindingAuthority'], biz: 0, actor: 2, why: 'settings admin, or the Gmail (D-11, D-42) and Google Suite (D-99) owner rules for those connections, for a route that starts or resumes a binding' },
+  assertConnectorBindingAuthority: { decl: ['ConnectorController.assertConnectorBindingAuthority'], biz: 0, actor: 2, why: 'D-181 (A1) settings admin for non-connected binding starts (already-connected status reads stay open to every member per D-181 A1 / R0-CMF6-K04), with Gmail (D-11, D-42) and Google Suite (D-99) owner rules answered first' },
   assertGoogleConnectOwner: { decl: ['fn:assertGoogleConnectOwner@core/connectors/google-suite.controller.ts'], biz: 1, actor: 2, why: 'D-99: every Google connection is the owner\'s' },
   assertConnectAuthority: { decl: ['GmailService.assertConnectAuthority'], biz: 0, actor: 1, why: 'D-11, D-42: the business mailbox is the owner\'s (GMAIL_OWNER_ONLY)' },
   connectStanding: { decl: ['GmailService.connectStanding'], biz: 0, actor: 1, why: 'D-11, D-42: the Gmail owner rule assertConnectAuthority runs, answering the standing for the audit row' },
