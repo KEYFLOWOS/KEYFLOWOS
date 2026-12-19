@@ -1,7 +1,8 @@
-import { Inject, Injectable, NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
+import { Inject, Injectable, Optional, NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
+import { CommerceStatsService } from '../commerce/commerce-stats.service';
 import { InvoiceWorkflowService } from '../commerce/invoice-workflow.service';
 import { PostingService, buildExternalRef, type PostingInput } from './posting.service';
 import { isStockTracked, ownStockRows } from '../../core/inventory/inventory-mode';
@@ -62,6 +63,7 @@ export class CreditNoteService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(PostingService) private readonly posting: PostingService,
     @Inject(InvoiceWorkflowService) private readonly workflow: InvoiceWorkflowService,
+    @Optional() @Inject(CommerceStatsService) private readonly commerceStats?: CommerceStatsService,
   ) {}
 
   /**
@@ -247,7 +249,7 @@ export class CreditNoteService {
     const cn = await this.get(businessId, id);
     if (cn.status !== 'DRAFT') throw new BadRequestException('Credit note already applied or voided');
 
-    return this.prisma.client.$transaction(async (t) => {
+    const result = await this.prisma.client.$transaction(async (t) => {
       const tx = t as unknown as Prisma.TransactionClient;
       // V1-44b (SEC-V44-6): only this business's invoice is locked (the lookup below refuses any other).
       await tx.$queryRaw`SELECT id FROM invoices WHERE id = ${cn.invoiceId} AND business_id = ${businessId} FOR NO KEY UPDATE`;
@@ -353,6 +355,8 @@ export class CreditNoteService {
       });
       return { creditNote, transactionId: postingResult.transactionId };
     });
+    this.commerceStats?.invalidateCache(businessId);
+    return result;
   }
 
   /**
@@ -371,7 +375,7 @@ export class CreditNoteService {
     const cn = await this.get(businessId, id);
     if (cn.status === 'VOID') throw new BadRequestException('Already voided');
 
-    return this.prisma.client.$transaction(async (t) => {
+    const result = await this.prisma.client.$transaction(async (t) => {
       const tx = t as unknown as Prisma.TransactionClient;
       // V1-44b (SEC-V44-6): the note's invoice must be this business's own.
       // The schema does not tie credit_notes.business_id to the invoice's, and
@@ -424,6 +428,10 @@ export class CreditNoteService {
 
       return tx.creditNote.findFirst({ where: { id: cn.id, businessId } });
     });
+    if (cn.status === 'APPLIED') {
+      this.commerceStats?.invalidateCache(businessId);
+    }
+    return result;
   }
 
   /**
