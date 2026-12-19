@@ -8,7 +8,7 @@ import { apiGet, apiPost } from "@/lib/api";
 import { fetchAiUsageHistory, type AiUsageHistoryResponse } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { PlanComparison as PlanComparisonGrid } from "./plan-comparison";
-import { PLAN_TABLE, AI_FAIR_USE_LABEL, AI_OVERAGE_RATE, TRIAL_DAYS, type PlanTier } from "@/lib/plan-table";
+import { PLAN_TABLE, AI_FAIR_USE_LABEL, AI_OVERAGE_RATE, TRIAL_DAYS, formatAiFeatureLabel, type PlanTier } from "@/lib/plan-table";
 import {
   Crown,
   Zap,
@@ -143,21 +143,6 @@ const planName = (planId: string): string => PLAN_TABLE[planId as PlanTier]?.nam
 /** A resource's cap as shown: its number, "Fair use" for uncapped KEY credits, or the infinity sign. */
 const limitText = (r: { key: string; limit: number; isUnlimited: boolean }): string =>
   r.isUnlimited ? (r.key === "ai_credits" ? AI_FAIR_USE_LABEL : "∞") : String(r.limit);
-
-/**
- * Names for AI usage the server has recorded (this month's breakdown, the activity log). Read only for rows that
- * exist; the tab lists no AI action for sale while KEY is off for v1 (D-384, D-389). Social captions are a dormant
- * social feature, so a recorded one shows under its raw key.
- */
-const featureLabels: Record<string, string> = {
-  chat: "AI Chat",
-  briefing: "Daily Briefing",
-  forecast: "Cash Flow Forecast",
-  simulation: "What-If Simulator",
-  report_narrative: "Report AI Narratives",
-  seo_analysis: "SEO Analysis",
-  email_draft: "Email Drafts",
-};
 
 const categoryIcons: Record<string, typeof Users> = {
   crm: Users,
@@ -613,7 +598,7 @@ export function BillingTab() {
                   <div className="grid grid-cols-2 gap-1.5 mt-2">
                     {dashboard.aiUsage.byFeature.map((f) => (
                       <div key={f.feature} className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/30 border border-border/20">
-                        <span className="text-[11px]">{featureLabels[f.feature] || f.feature}</span>
+                        <span className="text-[11px]">{formatAiFeatureLabel(f.feature)}</span>
                         <span className="text-[11px] font-semibold">{f.credits} cr</span>
                       </div>
                     ))}
@@ -1032,7 +1017,7 @@ export function BillingTab() {
                         <div key={f.feature} className="flex items-center justify-between px-3 py-2 rounded-lg bg-muted/10 border border-border/20">
                           <div className="flex items-center gap-2">
                             <Brain className="w-3 h-3 text-violet-400" />
-                            <span className="text-xs">{featureLabels[f.feature] || f.feature}</span>
+                            <span className="text-xs">{formatAiFeatureLabel(f.feature)}</span>
                           </div>
                           <div className="flex items-center gap-3 text-xs">
                             <span className="text-muted-foreground">{f.calls}x calls</span>
@@ -1054,7 +1039,7 @@ export function BillingTab() {
                         <div key={log.id} className="flex items-center justify-between px-3 py-2 rounded-lg bg-muted/10 text-xs">
                           <div className="flex items-center gap-2">
                             <Brain className="w-3 h-3 text-violet-400" />
-                            <span>{featureLabels[log.feature] || log.feature}</span>
+                            <span>{formatAiFeatureLabel(log.feature)}</span>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="text-muted-foreground">{log.totalTokens} tok</span>
