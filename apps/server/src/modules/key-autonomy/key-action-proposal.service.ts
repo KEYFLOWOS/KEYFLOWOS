@@ -52,6 +52,7 @@ import type {
   ListKeyActionProposalsQuery,
 } from './key-action-proposal.types';
 import { KEY_ACTION_PROPOSAL_STATUSES } from './key-action-proposal.types';
+import { projectActionUnderstanding } from './action-understanding.projection';
 
 type ProposalDb = PrismaService['client'];
 type ProposalTx = Parameters<Extract<Parameters<ProposalDb['$transaction']>[0], (...args: never[]) => unknown>>[0];
@@ -664,6 +665,25 @@ export class KeyActionProposalService {
    *   projected for the reader's module read rights (or run membership when the
    *   proposal's module is unclassified).
    */
+  private attachReaderUnderstanding<T extends KeyActionProposalData>(
+    original: KeyActionProposalData,
+    projected: T,
+    access: ProposalReaderAccess,
+  ): T {
+    if (original.understanding === undefined) return projected;
+    const executionResultWithheld =
+      original.executionResult !== null &&
+      original.executionResult !== undefined &&
+      projected.executionResult === null;
+    return {
+      ...projected,
+      understanding: projectActionUnderstanding(projected, {
+        withholdOutcomeEntity: executionResultWithheld,
+        redactMoneyText: !access.readsRevenue,
+      }),
+    };
+  }
+
   async listForReader(businessId: string, query: ListKeyActionProposalsQuery, reader: GenomeReader | null): Promise<KeyActionProposalData[]> {
     const [rows, access, graphActionReq] = await Promise.all([
       this.list(businessId, query),
@@ -671,13 +691,17 @@ export class KeyActionProposalService {
       loadGraphActionRequirement(),
     ]);
     if (access.readsRevenue) {
-      return rows.map((row) => projectExecutionResultForReader(row, access, false, graphActionReq));
+      return rows.map((row) =>
+        this.attachReaderUnderstanding(row, projectExecutionResultForReader(row, access, false, graphActionReq), access),
+      );
     }
     // One query for the recommendations the rows were bridged from (round-4 correctness minor 5).
     const financial = await financialProposalsWithProvenance(this.prisma, businessId, rows as unknown as ProposalFields[]);
     const visible = rows.filter((_row, i) => !financial[i]).map((row) => nonFinancialProposalForReader(row));
     const refsFin = await executionResultsReferenceFinanceGenome(this.prisma, businessId, visible);
-    return visible.map((row, i) => projectExecutionResultForReader(row, access, refsFin[i], graphActionReq));
+    return visible.map((row, i) =>
+      this.attachReaderUnderstanding(row, projectExecutionResultForReader(row, access, refsFin[i], graphActionReq), access),
+    );
   }
 
   /**
@@ -692,12 +716,20 @@ export class KeyActionProposalService {
       loadGraphActionRequirement(),
     ]);
     if (access.readsRevenue) {
-      return projectExecutionResultForReader(proposal, access, false, graphActionReq);
+      return this.attachReaderUnderstanding(
+        proposal,
+        projectExecutionResultForReader(proposal, access, false, graphActionReq),
+        access,
+      );
     }
     if (await this.isFinancial(businessId, proposal)) throw new NotFoundException('Action proposal not found');
     const safe = nonFinancialProposalForReader(proposal);
     const [refsFin] = await executionResultsReferenceFinanceGenome(this.prisma, businessId, [safe]);
-    return projectExecutionResultForReader(safe, access, refsFin, graphActionReq);
+    return this.attachReaderUnderstanding(
+      proposal,
+      projectExecutionResultForReader(safe, access, refsFin, graphActionReq),
+      access,
+    );
   }
 
   /**
@@ -724,14 +756,19 @@ export class KeyActionProposalService {
     }
     const base = access.readsRevenue ? proposal : nonFinancialProposalForReader(proposal);
     if (!graphActionReq) {
-      return access.isSuperAdmin || access.isUnscopedOwner
+      const fallback = access.isSuperAdmin || access.isUnscopedOwner
         ? base
         : { ...base, executionResult: null };
+      return this.attachReaderUnderstanding(proposal, fallback, access);
     }
     const [refsFin] = access.readsRevenue
       ? [false]
       : await executionResultsReferenceFinanceGenome(this.prisma, businessId, [base]).catch(() => [true]);
-    return projectExecutionResultForReader(base, access, refsFin, graphActionReq);
+    return this.attachReaderUnderstanding(
+      proposal,
+      projectExecutionResultForReader(base, access, refsFin, graphActionReq),
+      access,
+    );
   }
 
   /** D-238: whether a proposal of `businessId` is financial, by its own fields or the recommendation it was bridged from. */
@@ -1374,6 +1411,13 @@ export class KeyActionProposalService {
       executedFor: row.executedFor ?? null,
       outcomeEvidence: (row.outcomeEvidence ?? null) as Record<string, unknown> | null,
       carriesMoney: typeof row.carriesMoney === 'boolean' ? row.carriesMoney : null,
+      understanding: projectActionUnderstanding({
+        status: row.status,
+        requiresApproval: row.requiresApproval,
+        controlRequirement: (row.controlRequirement ?? null) as Record<string, unknown> | null,
+        failureReason: row.failureReason ?? null,
+        outcomeEvidence: (row.outcomeEvidence ?? null) as Record<string, unknown> | null,
+      }),
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
     };
