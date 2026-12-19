@@ -163,4 +163,11 @@ describe("FU-L-047 (next-public-env-census): NEXT_PUBLIC_* parity with turbo.jso
     expect(missingTurbo, "NEXT_PUBLIC_* vars missing from turbo.json tasks['web#build'].env").toEqual([]);
     expect(missingExample, "NEXT_PUBLIC_* vars missing from .env.example").toEqual([]);
   });
+
+  it("FU-TURBO-DB-GENERATE-CACHE: turbo.json tasks['db:generate'] disables caching so fresh worktrees never replay an empty cache hit", () => {
+    const turbo = JSON.parse(fs.readFileSync(TURBO_JSON_PATH, "utf8")) as {
+      tasks?: Record<string, { cache?: boolean }>;
+    };
+    expect(turbo.tasks?.["db:generate"]?.cache).toBe(false);
+  });
 });
