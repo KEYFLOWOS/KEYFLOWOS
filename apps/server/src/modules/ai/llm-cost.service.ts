@@ -48,27 +48,14 @@ export interface RecordCostInput {
  * rate is tiny but real, and listing them is what stops them silently
  * rejoining the zero bucket. Input-only models have output 0 by nature.
  */
-export interface ModelTokenRates {
-  input: number;
-  output: number;
-  /** USD per 1,000 cached prompt input tokens (cache hit). Defaults to `input` when provider has no discount. */
-  cachedInput?: number;
-  /** USD per 1,000 cache-creation prompt input tokens (cache write). Defaults to `input` when provider has no surcharge. */
-  cacheWrite?: number;
-}
-
-export const TOKEN_COST_PER_1K: Record<string, ModelTokenRates> = {
+export const TOKEN_COST_PER_1K: Record<string, { input: number; output: number }> = {
   // Chat / reasoning: the routing table's primaries and fallbacks.
-  // Cached input rates per provider prompt-caching schedules (RR-PROMPT-CACHE-PREFIX):
-  //   OpenAI: 50% of input, no write surcharge.
-  //   Anthropic: 10% of input on cache read, 125% of input on 5m ephemeral cache write.
-  //   Gemini: 25% of input on cache read.
-  'gpt-4o': { input: 0.0025, output: 0.010, cachedInput: 0.00125, cacheWrite: 0.0025 },
-  'gpt-4o-mini': { input: 0.00015, output: 0.0006, cachedInput: 0.000075, cacheWrite: 0.00015 },
-  'claude-3-5-sonnet-20241022': { input: 0.003, output: 0.015, cachedInput: 0.0003, cacheWrite: 0.00375 },
-  'claude-3-5-haiku-20241022': { input: 0.0008, output: 0.004, cachedInput: 0.00008, cacheWrite: 0.001 },
-  'gemini-2.0-flash': { input: 0.0001, output: 0.0004, cachedInput: 0.000025, cacheWrite: 0.0001 },
-  'gemini-2.5-pro': { input: 0.00125, output: 0.010, cachedInput: 0.0003125, cacheWrite: 0.00125 },
+  'gpt-4o': { input: 0.0025, output: 0.010 },
+  'gpt-4o-mini': { input: 0.00015, output: 0.0006 },
+  'claude-3-5-sonnet-20241022': { input: 0.003, output: 0.015 },
+  'claude-3-5-haiku-20241022': { input: 0.0008, output: 0.004 },
+  'gemini-2.0-flash': { input: 0.0001, output: 0.0004 },
+  'gemini-2.5-pro': { input: 0.00125, output: 0.010 },
   'grok-2': { input: 0.005, output: 0.015 },
   'grok-2-mini': { input: 0.001, output: 0.005 },
   'moonshot-v1-8k': { input: 0.003, output: 0.003 },
@@ -90,6 +77,22 @@ export const TOKEN_COST_PER_1K: Record<string, ModelTokenRates> = {
   'whisper-1': { input: 0.006, output: 0 },
 };
 
+/**
+ * USD per 1,000 cached prompt input tokens (cache hit & cache write), per
+ * provider prompt-caching schedules (RR-PROMPT-CACHE-PREFIX):
+ *   OpenAI: 50% of input on cache read, no write surcharge.
+ *   Anthropic: 10% of input on cache read, 125% of input on 5m ephemeral cache write.
+ *   Gemini: 25% of input on cache read.
+ */
+export const CACHED_TOKEN_COST_PER_1K: Record<string, { cachedInput: number; cacheWrite: number }> = {
+  'gpt-4o': { cachedInput: 0.00125, cacheWrite: 0.0025 },
+  'gpt-4o-mini': { cachedInput: 0.000075, cacheWrite: 0.00015 },
+  'claude-3-5-sonnet-20241022': { cachedInput: 0.0003, cacheWrite: 0.00375 },
+  'claude-3-5-haiku-20241022': { cachedInput: 0.00008, cacheWrite: 0.001 },
+  'gemini-2.0-flash': { cachedInput: 0.000025, cacheWrite: 0.0001 },
+  'gemini-2.5-pro': { cachedInput: 0.0003125, cacheWrite: 0.00125 },
+};
+
 /** The model an unpriced call is billed as: the most expensive common chat model, so the estimate overstates. */
 export const UNPRICED_FALLBACK_MODEL = 'gpt-4o';
 
@@ -109,39 +112,27 @@ const logger = new Logger('ModelPricing');
  * `priced`; any other is billed at UNPRICED_FALLBACK_MODEL's rate with
  * `priced: false`, and the gap is logged once per model.
  */
-export function priceFor(model: string): {
+export interface ResolvedTokenPrice {
   input: number;
   output: number;
   cachedInput: number;
   cacheWrite: number;
   priced: boolean;
-} {
-  // Own keys only: a model named like an Object.prototype member is not a price.
+}
+
+function cachedRatesFor(model: string, baseInput: number) {
+  const c = Object.hasOwn(CACHED_TOKEN_COST_PER_1K, model) ? CACHED_TOKEN_COST_PER_1K[model] : undefined;
+  return { cachedInput: c?.cachedInput ?? baseInput, cacheWrite: c?.cacheWrite ?? baseInput };
+}
+
+export function priceFor(model: string): ResolvedTokenPrice {
   const known = Object.hasOwn(TOKEN_COST_PER_1K, model) ? TOKEN_COST_PER_1K[model] : undefined;
-  if (known) {
-    return {
-      input: known.input,
-      output: known.output,
-      cachedInput: known.cachedInput ?? known.input,
-      cacheWrite: known.cacheWrite ?? known.input,
-      priced: true,
-    };
-  }
+  if (known) return { ...known, ...cachedRatesFor(model, known.input), priced: true };
   if (!unpricedModelsWarned.has(model)) {
     unpricedModelsWarned.add(model);
-    logger.warn(
-      `No token price for model "${model}": billing it at the ${UNPRICED_FALLBACK_MODEL} rate and marking its rows ` +
-        `costStatus 'unpriced_estimate'. Add it to TOKEN_COST_PER_1K in llm-cost.service.ts.`,
-    );
+    logger.warn(`No token price for "${model}": billing at ${UNPRICED_FALLBACK_MODEL} rate.`);
   }
-  const fallback = TOKEN_COST_PER_1K['gpt-4o'];
-  return {
-    input: fallback.input,
-    output: fallback.output,
-    cachedInput: fallback.cachedInput ?? fallback.input,
-    cacheWrite: fallback.cacheWrite ?? fallback.input,
-    priced: false,
-  };
+  return { ...TOKEN_COST_PER_1K['gpt-4o'], ...CACHED_TOKEN_COST_PER_1K['gpt-4o'], priced: false };
 }
 
 /**
