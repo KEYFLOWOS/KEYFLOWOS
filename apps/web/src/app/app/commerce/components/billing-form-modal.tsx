@@ -460,7 +460,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-4 py-2.5 text-sm font-medium rounded-xl border border-border/50 bg-white/[0.03] hover:bg-white/[0.06] text-muted-foreground hover:text-foreground transition-all"
+                className="px-4 py-2.5 text-sm font-medium rounded-xl border border-border/50 bg-white/[0.03] hover:bg-white/[0.06] text-muted-foreground hover:text-foreground transition-colors"
               >
                 Cancel
               </button>
@@ -468,7 +468,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                 type="button"
                 onClick={() => setShowPreview(true)}
                 disabled={!hasContentForPreview}
-                className="px-4 py-2.5 text-sm font-medium rounded-xl border border-border/50 bg-white/[0.03] hover:bg-white/[0.06] text-muted-foreground hover:text-foreground transition-all disabled:opacity-40 inline-flex items-center gap-1.5"
+                className="px-4 py-2.5 text-sm font-medium rounded-xl border border-border/50 bg-white/[0.03] hover:bg-white/[0.06] text-muted-foreground hover:text-foreground transition-colors disabled:opacity-40 inline-flex items-center gap-1.5"
               >
                 <Eye className="w-3.5 h-3.5" />
                 Preview
@@ -477,7 +477,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                 type="button"
                 onClick={onSubmit}
                 disabled={saving}
-                className="px-5 py-2.5 text-sm font-semibold rounded-xl text-white transition-all flex items-center gap-2 disabled:opacity-50"
+                className="px-5 py-2.5 text-sm font-semibold rounded-xl text-white transition-colors flex items-center gap-2 disabled:opacity-50"
                 style={{ backgroundColor: theme.accent }}
               >
                 {saving ? (
@@ -638,7 +638,7 @@ export const BillingFormModal = React.memo(function BillingFormModal({
                 <button
                   key={tid}
                   onClick={() => setPreviewTemplate(tid)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors ${
                     previewTemplate === tid
                       ? "bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] border border-[hsl(var(--kf-accent1))]/30"
                       : "text-muted-foreground hover:text-foreground border border-transparent hover:border-border/40"

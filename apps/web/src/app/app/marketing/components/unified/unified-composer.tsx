@@ -851,7 +851,7 @@ export function UnifiedComposer({
                   strokeLinecap="round"
                   strokeDasharray={`${(readinessScore / 100) * 62.83} 62.83`}
                   transform="rotate(-90 12 12)"
-                  className="transition-all duration-700"
+                  className="transition-colors duration-700"
                 />
                 <defs>
                   <linearGradient id="readinessGrad" x1="0" y1="0" x2="1" y2="1">
@@ -865,7 +865,7 @@ export function UnifiedComposer({
               </svg>
               <span className="text-[9px] text-muted-foreground">Ready</span>
             </div>
-            <div className="absolute right-0 top-full mt-1 z-50 w-56 rounded-xl border border-border/30 bg-card shadow-xl p-3 space-y-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <div className="absolute right-0 top-full mt-1 z-50 w-56 rounded-xl border border-border/30 bg-card shadow-xl p-3 space-y-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-colors duration-200">
               <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/50 mb-2">Content Readiness</div>
               {(() => {
                 const hasEmailDest = selectedDestinations.some(d => { const p = d.platform.toUpperCase(); return p === "EMAIL" || p === "GOOGLE"; });
@@ -913,7 +913,7 @@ export function UnifiedComposer({
                       <button
                         key={opt.key}
                         onClick={() => setContentType(opt.key)}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                           contentType === opt.key
                             ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))] shadow-sm"
                             : "text-muted-foreground hover:text-foreground"
@@ -1352,7 +1352,7 @@ export function UnifiedComposer({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setScheduleMode("now")}
-                      className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                         scheduleMode === "now"
                           ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))] border border-[hsl(var(--kf-accent1))]/30"
                           : "border border-border/30 text-muted-foreground hover:text-foreground"
@@ -1362,7 +1362,7 @@ export function UnifiedComposer({
                     </button>
                     <button
                       onClick={() => setScheduleMode("later")}
-                      className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                         scheduleMode === "later"
                           ? "bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))] border border-[hsl(var(--kf-accent2))]/30"
                           : "border border-border/30 text-muted-foreground hover:text-foreground"

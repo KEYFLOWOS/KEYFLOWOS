@@ -210,7 +210,7 @@ function PublishModal({ businessId, onClose, onPublished }: { businessId: string
       <div className="kf-card rounded-2xl border border-border/30 w-full max-w-lg max-h-[85vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between p-4 border-b border-border/30">
           <h2 className="text-sm font-semibold">Publish Resource</h2>
-          <button onClick={onClose} className="p-1 rounded hover:bg-muted/30"><X className="w-4 h-4" /></button>
+          <button aria-label="Close" onClick={onClose} className="p-1 rounded hover:bg-muted/30"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Resource name" className="w-full px-3 py-2 rounded-lg bg-muted/20 border border-border/30 text-sm" />

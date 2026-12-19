@@ -96,7 +96,7 @@ export function PWAInstallPrompt() {
         />
 
         <div className="relative p-4">
-          <button
+          <button aria-label="Close"
             onClick={handleDismiss}
             className="absolute top-3 right-3 w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center transition-colors"
           >

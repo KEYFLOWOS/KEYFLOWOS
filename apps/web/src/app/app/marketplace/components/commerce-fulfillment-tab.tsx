@@ -49,7 +49,7 @@ function ShipmentTracker({ shipment }: { shipment: ShipmentExt }) {
     <motion.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3"
+      className="bg-muted/40 border border-border rounded-2xl p-4 space-y-3"
     >
       {isDelayed && (
         <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[11px]">
@@ -80,7 +80,7 @@ function ShipmentTracker({ shipment }: { shipment: ShipmentExt }) {
         <div className="flex items-center gap-0.5">
           {timeline.map((step, idx) => (
             <div key={step} className="flex items-center flex-1">
-              <div className={`flex-1 h-1.5 rounded-full ${idx <= currentIdx ? "bg-cyan-500" : "bg-white/10"}`} />
+              <div className={`flex-1 h-1.5 rounded-full ${idx <= currentIdx ? "bg-cyan-500" : "bg-muted/60"}`} />
             </div>
           ))}
         </div>
@@ -100,7 +100,7 @@ function RouteCard({ route }: { route: RouteLike }) {
     <motion.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`bg-white/5 border rounded-2xl p-4 ${isRisky ? "border-amber-500/20" : "border-white/10"}`}
+      className={`bg-muted/40 border rounded-2xl p-4 ${isRisky ? "border-amber-500/20" : "border-border"}`}
     >
       {isRisky && (
         <div className="flex items-center gap-2 mb-3 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[11px]">
@@ -188,13 +188,13 @@ export function CommerceFulfillmentTab({
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
                 isActive
                   ? "bg-orange-500/15 text-orange-400 border border-orange-500/25"
-                  : "text-muted-foreground hover:text-white hover:bg-white/5"
+                  : "text-muted-foreground hover:text-white hover:bg-muted/60"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
               {t.label}
               {t.count != null && t.count > 0 && (
-                <span className="text-[9px] px-1.5 rounded-full bg-white/10">{t.count}</span>
+                <span className="text-[9px] px-1.5 rounded-full bg-muted/60">{t.count}</span>
               )}
             </button>
           );
@@ -221,7 +221,7 @@ export function CommerceFulfillmentTab({
                   <ShipmentTracker shipment={s} />
                   <button
                     onClick={() => onEditShipment(s)}
-                    className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                    className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-muted/60 text-muted-foreground hover:text-white transition-colors"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
@@ -254,7 +254,7 @@ export function CommerceFulfillmentTab({
                     key={po.id}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white/5 border border-white/10 rounded-2xl p-4"
+                    className="bg-muted/40 border border-border rounded-2xl p-4"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-1">
@@ -285,7 +285,7 @@ export function CommerceFulfillmentTab({
                         )}
                         <button
                           onClick={() => onEditPO(po)}
-                          className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-muted/60 text-muted-foreground hover:text-white transition-colors"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>

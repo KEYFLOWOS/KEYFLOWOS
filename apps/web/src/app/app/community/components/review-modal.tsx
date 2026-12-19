@@ -132,7 +132,7 @@ export function ReviewModal({
                     </p>
                   </div>
                 </div>
-                <button
+                <button aria-label="Close"
                   onClick={onClose}
                   className="p-1.5 rounded-full hover:bg-muted/50 transition-colors"
                 >

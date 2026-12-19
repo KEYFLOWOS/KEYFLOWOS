@@ -32,7 +32,7 @@ export function WishlistDrawer({ open, onClose, items, onRemove, onAddToCart, pr
               <p className="text-xs text-gray-400">{items.length} saved item{items.length !== 1 ? "s" : ""}</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-200/50 transition-colors">
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-200/50 transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>

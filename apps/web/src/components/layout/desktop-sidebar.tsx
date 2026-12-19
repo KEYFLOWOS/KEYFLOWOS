@@ -151,7 +151,7 @@ function DrawerSection({
               key={item.href + item.label}
               href={item.href}
               className={cn(
-                "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-all relative group",
+                "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-colors relative group",
                 active
                   ? "bg-gradient-to-r from-[hsl(var(--kf-accent1))]/8 to-[hsl(var(--kf-accent2))]/4 text-foreground font-medium"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
@@ -232,7 +232,7 @@ function MeDrawer({
                 key={item.href + item.label}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-all relative",
+                  "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-colors relative",
                   active
                     ? "bg-gradient-to-r from-[hsl(var(--kf-accent1))]/8 to-[hsl(var(--kf-accent2))]/4 text-foreground font-medium"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
@@ -343,7 +343,7 @@ export function DesktopSidebar({
               key={hub.id}
               href={hub.href}
               className={cn(
-                "w-14 min-h-[48px] py-1 rounded-xl flex flex-col items-center justify-center transition-all relative group focus-ring",
+                "w-14 min-h-[48px] py-1 rounded-xl flex flex-col items-center justify-center transition-colors relative group focus-ring",
                 isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-muted/40",
               )}
               aria-label={hub.label}
@@ -374,7 +374,7 @@ export function DesktopSidebar({
               type="button"
               onClick={() => setDrawerSurface((prev) => (prev === surface ? null : surface))}
               className={cn(
-                "w-14 min-h-[44px] py-1 rounded-xl flex flex-col items-center justify-center transition-all relative group focus-ring",
+                "w-14 min-h-[44px] py-1 rounded-xl flex flex-col items-center justify-center transition-colors relative group focus-ring",
                 open
                   ? "text-foreground bg-gradient-to-br from-muted/60 to-muted/30 shadow-inner"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/40",
@@ -397,7 +397,7 @@ export function DesktopSidebar({
           {isAdminUser && (
             <Link
               href="/admin"
-              className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all relative group"
+              className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors relative group"
               title="Owner Console"
             >
               <Shield className="w-[18px] h-[18px] transition-transform group-hover:scale-110" />
@@ -503,7 +503,7 @@ export function DesktopSidebar({
                                     key={item.href + item.label}
                                     href={item.href}
                                     className={cn(
-                                      "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-all opacity-70 hover:opacity-100",
+                                      "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-colors opacity-70 hover:opacity-100",
                                       active
                                         ? "bg-gradient-to-r from-[hsl(var(--kf-accent1))]/8 to-[hsl(var(--kf-accent2))]/4 text-foreground font-medium opacity-100"
                                         : "text-muted-foreground hover:text-foreground hover:bg-muted/40"

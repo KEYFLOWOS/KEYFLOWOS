@@ -181,7 +181,7 @@ export function ContactPickerDrawer({ isOpen, onClose }: ContactPickerDrawerProp
                 </p>
               </div>
             </div>
-            <button onClick={onClose} className="p-2 hover:bg-muted rounded-lg transition-colors">
+            <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-muted rounded-lg transition-colors">
               <X className="w-5 h-5 text-muted-foreground" />
             </button>
           </div>

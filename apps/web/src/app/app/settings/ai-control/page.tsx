@@ -235,7 +235,7 @@ export default function AiControlCenterPage() {
             aria-selected={activeTab === t.id}
             aria-controls={`panel-${t.id}`}
             onClick={() => setActiveTab(t.id)}
-            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all border-b-2 ${
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === t.id
                 ? "border-[hsl(var(--kf-accent1))] text-foreground/90"
                 : "border-transparent text-muted-foreground/50 hover:text-foreground/70"
@@ -259,7 +259,7 @@ export default function AiControlCenterPage() {
                     key={mode.id}
                     onClick={() => handleModeChange(mode.id)}
                     disabled={saving}
-                    className={`flex items-start gap-3 p-4 rounded-xl border transition-all text-left ${
+                    className={`flex items-start gap-3 p-4 rounded-xl border transition-colors text-left ${
                       isActive
                         ? `${mode.border} ${mode.bg}`
                         : "border-border/30 bg-card/30 hover:bg-card/50 hover:border-border/50"
@@ -292,7 +292,7 @@ export default function AiControlCenterPage() {
               <button
                 onClick={handlePauseKey}
                 disabled={saving}
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-xs text-red-400 hover:bg-red-500/15 transition-all disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-xs text-red-400 hover:bg-red-500/15 transition-colors disabled:opacity-50"
               >
                 <Lock className="w-3.5 h-3.5" />
                 Pause KEY — Stop all autonomous execution
@@ -323,7 +323,7 @@ export default function AiControlCenterPage() {
                     key={tier}
                     onClick={() => handleMaxTierChange(tier)}
                     disabled={saving}
-                    className={`flex-1 flex flex-col items-center gap-1 p-3 rounded-xl border transition-all disabled:opacity-50 ${
+                    className={`flex-1 flex flex-col items-center gap-1 p-3 rounded-xl border transition-colors disabled:opacity-50 ${
                       isActive ? tierColors[tier] : "border-border/30 bg-card/30 text-muted-foreground/50 hover:bg-card/50"
                     }`}
                   >

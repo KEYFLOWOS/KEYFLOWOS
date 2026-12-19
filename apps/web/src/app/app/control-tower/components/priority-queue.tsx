@@ -341,7 +341,7 @@ export function PriorityQueue({
                 layout
               >
                 <div
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all group cursor-pointer hover:scale-[1.005]"
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors group cursor-pointer hover:scale-[1.005]"
                   style={{
                     background: cfg.bg,
                     border: isPinned ? `1px solid ${cfg.color}40` : `1px solid ${cfg.color}15`,
@@ -384,7 +384,7 @@ export function PriorityQueue({
                       <button
                         onClick={(e) => handleExecuteAction(p, primaryAction, e)}
                         disabled={executingAction === `${p.id}-${primaryAction.key}`}
-                        className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg text-[9px] font-semibold transition-all hover:opacity-80 min-h-[24px]"
+                        className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg text-[9px] font-semibold transition-colors hover:opacity-80 min-h-[24px]"
                         style={{ background: `${cfg.color}15`, color: cfg.color }}
                         title={primaryAction.label}
                       >
@@ -507,7 +507,7 @@ export function PriorityQueue({
                                 key={action.key}
                                 onClick={(e) => handleExecuteAction(p, action, e)}
                                 disabled={isExec}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-all hover:opacity-80 min-h-[28px]"
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-colors hover:opacity-80 min-h-[28px]"
                                 style={{ background: btnBg, color: btnColor }}
                               >
                                 {isExec ? <Loader2 className="w-3 h-3 animate-spin" /> : <ActionBtnIcon className="w-3 h-3" />}
@@ -517,7 +517,7 @@ export function PriorityQueue({
                           })}
                           <button
                             onClick={(e) => { e.stopPropagation(); handleSnooze(p.id, e); }}
-                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-all hover:opacity-80 min-h-[28px]"
+                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-colors hover:opacity-80 min-h-[28px]"
                             style={{ background: "hsl(var(--kf-muted) / 0.1)", color: "hsl(var(--kf-muted-foreground))" }}
                           >
                             <Clock className="w-3 h-3" />
@@ -525,7 +525,7 @@ export function PriorityQueue({
                           </button>
                           <button
                             onClick={(e) => { e.stopPropagation(); setDismissPrompt(showDismissPrompt ? null : p.id); }}
-                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-all hover:opacity-80 min-h-[28px]"
+                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-colors hover:opacity-80 min-h-[28px]"
                             style={{ background: "hsl(var(--kf-muted) / 0.1)", color: "hsl(var(--kf-muted-foreground) / 0.7)" }}
                           >
                             <EyeOff className="w-3 h-3" />
@@ -553,7 +553,7 @@ export function PriorityQueue({
                                     <button
                                       key={reason}
                                       onClick={(e) => { e.stopPropagation(); handleDismiss(p.id, reason); }}
-                                      className="px-2.5 py-1 rounded-lg text-[10px] font-medium transition-all hover:opacity-80 min-h-[24px]"
+                                      className="px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors hover:opacity-80 min-h-[24px]"
                                       style={{ background: "hsl(var(--kf-muted) / 0.12)", color: "hsl(var(--kf-foreground) / 0.7)" }}
                                     >
                                       {reason}

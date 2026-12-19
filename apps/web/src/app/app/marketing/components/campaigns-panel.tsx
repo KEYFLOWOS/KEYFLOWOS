@@ -405,8 +405,8 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
                 key={pill.key}
                 onClick={() => setStatusFilter(pill.key)}
                 className={statusFilter === pill.key
-                  ? "text-[10px] px-2.5 py-1 rounded-lg font-medium transition-all bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]"
-                  : "text-[10px] px-2.5 py-1 rounded-lg font-medium transition-all text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                  ? "text-[10px] px-2.5 py-1 rounded-lg font-medium transition-colors bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]"
+                  : "text-[10px] px-2.5 py-1 rounded-lg font-medium transition-colors text-muted-foreground hover:text-foreground hover:bg-muted/40"
                 }
               >
                 {pill.label}
@@ -653,7 +653,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
                       <button
                         key={opt.key}
                         onClick={() => setCampaignForm(p => ({ ...p, segmentType: opt.key }))}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                           campaignForm.segmentType === opt.key
                             ? "bg-muted text-foreground border border-border/60"
                             : "text-muted-foreground hover:text-foreground bg-muted/30 border border-transparent"
@@ -669,7 +669,7 @@ export const CampaignsPanel = React.memo(function CampaignsPanel({
                         <button
                           key={tag}
                           onClick={() => toggleTag(tag)}
-                          className={`px-2.5 py-1 rounded-full text-xs transition-all ${
+                          className={`px-2.5 py-1 rounded-full text-xs transition-colors ${
                             campaignForm.tags.includes(tag)
                               ? "bg-[hsl(var(--kf-accent1))]/20 text-[hsl(var(--kf-accent1))] border border-[hsl(var(--kf-accent1))]/40"
                               : "bg-muted/30 text-muted-foreground border border-border/40 hover:bg-muted/50"
