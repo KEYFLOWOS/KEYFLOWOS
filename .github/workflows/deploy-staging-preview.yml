@@ -57,7 +57,7 @@ jobs:
           node-version: '22.23.4'
 
       - name: Verify D-239/D-240 staging air-gap contract
-        run: node --test scripts/agent-control/tests/cd-01-staging-airgap.spec.mjs
+        run: node --test scripts/agent-memory/tests/cd-01-staging-airgap.spec.mjs
 
       - name: Trigger staging preview & verify health with hysteresis (3 consecutive 200s)
         env:
