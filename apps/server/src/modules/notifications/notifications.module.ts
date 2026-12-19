@@ -1,4 +1,5 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Global, Module, forwardRef } from '@nestjs/common';
+import { TRANSACTIONAL_EMAIL_PORT } from '../../core/ports/platform-ports';
 import { NotificationsController } from './notifications.controller';
 import { NotificationsService } from './notifications.service';
 import { TransactionalEmailService } from './transactional-email.service';
@@ -16,6 +17,7 @@ import { PushNotificationModule } from '../push-notifications/push-notification.
 // module inside the deferred forwardRef callback.
 import type { CommerceModule as CommerceModuleType } from '../commerce/commerce.module';
 
+@Global()
 @Module({
   imports: [
     PushNotificationModule,
@@ -25,7 +27,14 @@ import type { CommerceModule as CommerceModuleType } from '../commerce/commerce.
     ),
   ],
   controllers: [NotificationsController],
-  providers: [NotificationsService, TransactionalEmailService, SystemEmailService, NotificationsRevenueListener, OwnerAlertsListener],
-  exports: [NotificationsService, TransactionalEmailService, SystemEmailService],
+  providers: [
+    NotificationsService,
+    TransactionalEmailService,
+    { provide: TRANSACTIONAL_EMAIL_PORT, useExisting: TransactionalEmailService },
+    SystemEmailService,
+    NotificationsRevenueListener,
+    OwnerAlertsListener,
+  ],
+  exports: [NotificationsService, TransactionalEmailService, TRANSACTIONAL_EMAIL_PORT, SystemEmailService],
 })
 export class NotificationsModule {}

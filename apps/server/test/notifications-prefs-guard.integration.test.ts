@@ -97,6 +97,7 @@ beforeAll(async () => {
   const { NotificationsService } = await import('../src/modules/notifications/notifications.service');
   const { TransactionalEmailService } = await import('../src/modules/notifications/transactional-email.service');
   const { GmailService } = await import('../src/modules/commerce/gmail.service');
+  const { GMAIL_PORT } = await import('../src/core/ports/commerce-structure-ports');
 
   const mod = await Test.createTestingModule({
     controllers: [NotificationsController],
@@ -108,6 +109,7 @@ beforeAll(async () => {
       NotificationsService,
       TransactionalEmailService,
       { provide: GmailService, useValue: { getGmailStatus: async () => ({ connected: false }) } },
+      { provide: GMAIL_PORT, useExisting: GmailService },
     ],
   }).compile();
 

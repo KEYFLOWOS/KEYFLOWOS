@@ -700,14 +700,15 @@ export class StoreOrderService {
 
     if (promoCode) {
       const promo = await this.promoCodeService.validate(businessId, promoCode, subtotal);
-      const result = this.promoCodeService.apply(promo, subtotal);
+      const promoValue = Number(promo.value);
+      const result = this.promoCodeService.apply({ type: promo.type, value: promoValue }, subtotal);
       discountAmount = result.discount;
       freeShipping = result.freeShipping;
       promoDetails = {
         id: promo.id,
         code: promo.code,
         type: promo.type,
-        value: promo.value,
+        value: promoValue,
         discount: discountAmount,
         freeShipping,
       };

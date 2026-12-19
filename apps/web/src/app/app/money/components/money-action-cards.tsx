@@ -70,7 +70,7 @@ export function MoneyActionCards({
         toast.warning(parts.join(" "));
         if (refused) showRefusal(refused, { what: "send invoice reminders" });
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[money-action-cards] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to send reminders");
     } finally {
       setLoadingId(null);
@@ -88,7 +88,7 @@ export function MoneyActionCards({
         stale.slice(0, 3).map((q) => sendStaleQuoteFollowUp({ quoteId: q.id, businessId }))
       );
       toast.success(`Follow-ups sent for ${Math.min(stale.length, 3)} quotes`);
-    } catch {
+    } catch (__nfErr) { console.warn(`[money-action-cards] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to send follow-ups");
     } finally {
       setLoadingId(null);

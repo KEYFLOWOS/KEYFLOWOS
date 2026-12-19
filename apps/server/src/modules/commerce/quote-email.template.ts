@@ -1,4 +1,5 @@
 import { emailLineTotal, emailMoneyDigits, type DocumentEmailItem } from './invoice-email.template';
+import { escapeHtml, escapeHtmlWithBreaks, safeCssColor, safeHttpUrl } from '../../core/security/html-escape';
 
 interface QuoteEmailData {
   businessName: string;
@@ -28,7 +29,7 @@ interface QuoteEmailData {
 }
 
 export function buildQuoteEmailHtml(data: QuoteEmailData): string {
-  const primaryColor = data.primaryColor || '#F97316';
+  const primaryColor = safeCssColor(data.primaryColor, '#F97316');
   const currencySymbol = data.currency === 'TTD' ? 'TT$' : '$';
 
   // FOLLOW3-B5-EMAIL-LINE-TOTALS (D-13): every amount is printed in cents,
@@ -38,51 +39,60 @@ export function buildQuoteEmailHtml(data: QuoteEmailData): string {
     return `${currencySymbol}${emailMoneyDigits(amount)}`;
   };
 
+  const safeBusinessName = escapeHtml(data.businessName);
+  const safeContactName = escapeHtml(data.contactName);
+  const safeQuoteNumber = escapeHtml(data.quoteNumber);
+  const safeQuoteDate = escapeHtml(data.quoteDate);
+  const safeExpiryDate = data.expiryDate ? escapeHtml(data.expiryDate) : null;
+  const safeLogoUrl = safeHttpUrl(data.businessLogo);
+  const safeQuoteUrl = safeHttpUrl(data.quoteUrl);
+  const safeWebsiteUrl = safeHttpUrl(data.businessWebsite);
+
   const itemsHtml = data.items.map(item => `
     <tr>
-      <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">${item.description}</td>
-      <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${item.quantity}</td>
-      <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">${formatCurrency(item.unitPrice)}</td>
-      <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">${formatCurrency(emailLineTotal(item))}</td>
+      <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">${escapeHtml(item.description)}</td>
+      <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${escapeHtml(item.quantity)}</td>
+      <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">${escapeHtml(formatCurrency(item.unitPrice))}</td>
+      <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">${escapeHtml(formatCurrency(emailLineTotal(item)))}</td>
     </tr>
   `).join('');
 
   const taxHtml = data.taxRate && data.taxAmount ? `
     <tr>
-      <td colspan="3" style="padding: 8px 12px; text-align: right; color: #6b7280;">Tax (${data.taxRate}%)</td>
-      <td style="padding: 8px 12px; text-align: right;">${formatCurrency(data.taxAmount)}</td>
+      <td colspan="3" style="padding: 8px 12px; text-align: right; color: #6b7280;">Tax (${escapeHtml(data.taxRate)}%)</td>
+      <td style="padding: 8px 12px; text-align: right;">${escapeHtml(formatCurrency(data.taxAmount))}</td>
     </tr>
   ` : '';
 
   const discountHtml = data.discountAmount && data.discountAmount > 0 ? `
     <tr>
       <td colspan="3" style="padding: 8px 12px; text-align: right; color: #6b7280;">
-        Discount ${data.discountType === 'PERCENT' ? `(${data.discountValue}%)` : ''}
+        Discount ${data.discountType === 'PERCENT' ? `(${escapeHtml(data.discountValue)}%)` : ''}
       </td>
-      <td style="padding: 8px 12px; text-align: right; color: #16a34a;">-${formatCurrency(data.discountAmount)}</td>
+      <td style="padding: 8px 12px; text-align: right; color: #16a34a;">-${escapeHtml(formatCurrency(data.discountAmount))}</td>
     </tr>
   ` : '';
 
   const notesHtml = data.notes ? `
     <div style="margin-top: 24px; padding: 16px; background-color: #fef3c7; border-radius: 8px;">
       <p style="margin: 0; font-weight: 600; color: #92400e;">Notes:</p>
-      <p style="margin: 8px 0 0 0; color: #78350f;">${data.notes.replace(/\n/g, '<br>')}</p>
+      <p style="margin: 8px 0 0 0; color: #78350f;">${escapeHtmlWithBreaks(data.notes)}</p>
     </div>
   ` : '';
 
   const customMessageHtml = data.customMessage ? `
     <div style="margin: 24px 0; padding: 16px; background-color: #f3f4f6; border-left: 4px solid ${primaryColor}; border-radius: 4px;">
-      <p style="margin: 0; color: #374151; white-space: pre-wrap;">${data.customMessage.replace(/\n/g, '<br>')}</p>
+      <p style="margin: 0; color: #374151; white-space: pre-wrap;">${escapeHtmlWithBreaks(data.customMessage)}</p>
     </div>
   ` : '';
 
-  const logoHtml = data.businessLogo ? `
-    <img src="${data.businessLogo}" alt="${data.businessName}" style="max-width: 150px; max-height: 60px; margin-bottom: 16px;" />
+  const logoHtml = safeLogoUrl ? `
+    <img src="${safeLogoUrl}" alt="${safeBusinessName}" style="max-width: 150px; max-height: 60px; margin-bottom: 16px;" />
   ` : '';
 
-  const viewQuoteButton = data.quoteUrl ? `
+  const viewQuoteButton = safeQuoteUrl ? `
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.quoteUrl}" style="display: inline-block; padding: 14px 32px; background-color: ${primaryColor}; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
+      <a href="${safeQuoteUrl}" style="display: inline-block; padding: 14px 32px; background-color: ${primaryColor}; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
         View Quote Online
       </a>
     </div>
@@ -94,7 +104,7 @@ export function buildQuoteEmailHtml(data: QuoteEmailData): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quote from ${data.businessName}</title>
+  <title>Quote from ${safeBusinessName}</title>
 </head>
 <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background-color: #f9fafb;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f9fafb; padding: 40px 20px;">
@@ -105,10 +115,10 @@ export function buildQuoteEmailHtml(data: QuoteEmailData): string {
           <tr>
             <td style="padding: 32px; border-bottom: 1px solid #e5e7eb;">
               ${logoHtml}
-              <h1 style="margin: 0 0 8px 0; font-size: 24px; color: #111827;">${data.businessName}</h1>
-              ${data.businessAddress ? `<p style="margin: 0; color: #6b7280; font-size: 14px;">${data.businessAddress}</p>` : ''}
-              ${data.businessPhone ? `<p style="margin: 4px 0 0 0; color: #6b7280; font-size: 14px;">Phone: ${data.businessPhone}</p>` : ''}
-              ${data.businessEmail ? `<p style="margin: 4px 0 0 0; color: #6b7280; font-size: 14px;">Email: ${data.businessEmail}</p>` : ''}
+              <h1 style="margin: 0 0 8px 0; font-size: 24px; color: #111827;">${safeBusinessName}</h1>
+              ${data.businessAddress ? `<p style="margin: 0; color: #6b7280; font-size: 14px;">${escapeHtml(data.businessAddress)}</p>` : ''}
+              ${data.businessPhone ? `<p style="margin: 4px 0 0 0; color: #6b7280; font-size: 14px;">Phone: ${escapeHtml(data.businessPhone)}</p>` : ''}
+              ${data.businessEmail ? `<p style="margin: 4px 0 0 0; color: #6b7280; font-size: 14px;">Email: ${escapeHtml(data.businessEmail)}</p>` : ''}
             </td>
           </tr>
 
@@ -118,15 +128,15 @@ export function buildQuoteEmailHtml(data: QuoteEmailData): string {
               <div style="display: flex; justify-content: space-between; margin-bottom: 24px;">
                 <div>
                   <h2 style="margin: 0 0 16px 0; font-size: 28px; color: ${primaryColor};">QUOTE</h2>
-                  <p style="margin: 0; color: #374151;"><strong>Quote #:</strong> ${data.quoteNumber}</p>
-                  <p style="margin: 4px 0 0 0; color: #374151;"><strong>Date:</strong> ${data.quoteDate}</p>
-                  ${data.expiryDate ? `<p style="margin: 4px 0 0 0; color: #374151;"><strong>Valid Until:</strong> ${data.expiryDate}</p>` : ''}
+                  <p style="margin: 0; color: #374151;"><strong>Quote #:</strong> ${safeQuoteNumber}</p>
+                  <p style="margin: 4px 0 0 0; color: #374151;"><strong>Date:</strong> ${safeQuoteDate}</p>
+                  ${safeExpiryDate ? `<p style="margin: 4px 0 0 0; color: #374151;"><strong>Valid Until:</strong> ${safeExpiryDate}</p>` : ''}
                 </div>
               </div>
 
               <div style="margin-bottom: 24px; padding: 16px; background-color: #f9fafb; border-radius: 8px;">
                 <p style="margin: 0; font-weight: 600; color: #374151;">Quote For:</p>
-                <p style="margin: 8px 0 0 0; color: #111827; font-size: 18px;">${data.contactName}</p>
+                <p style="margin: 8px 0 0 0; color: #111827; font-size: 18px;">${safeContactName}</p>
               </div>
 
               ${customMessageHtml}
@@ -147,13 +157,13 @@ export function buildQuoteEmailHtml(data: QuoteEmailData): string {
                 <tfoot>
                   <tr>
                     <td colspan="3" style="padding: 8px 12px; text-align: right; color: #6b7280;">Subtotal</td>
-                    <td style="padding: 8px 12px; text-align: right;">${formatCurrency(data.subtotal)}</td>
+                    <td style="padding: 8px 12px; text-align: right;">${escapeHtml(formatCurrency(data.subtotal))}</td>
                   </tr>
                   ${taxHtml}
                   ${discountHtml}
                   <tr style="background-color: #f9fafb;">
                     <td colspan="3" style="padding: 12px; text-align: right; font-weight: 700; font-size: 18px;">Total</td>
-                    <td style="padding: 12px; text-align: right; font-weight: 700; font-size: 18px; color: ${primaryColor};">${formatCurrency(data.total)}</td>
+                    <td style="padding: 12px; text-align: right; font-weight: 700; font-size: 18px; color: ${primaryColor};">${escapeHtml(formatCurrency(data.total))}</td>
                   </tr>
                 </tfoot>
               </table>
@@ -170,7 +180,7 @@ export function buildQuoteEmailHtml(data: QuoteEmailData): string {
               <p style="margin: 0; color: #6b7280; font-size: 14px;">
                 Thank you for your business!
               </p>
-              ${data.businessWebsite ? `<p style="margin: 8px 0 0 0; color: #6b7280; font-size: 12px;"><a href="${data.businessWebsite}" style="color: ${primaryColor};">${data.businessWebsite}</a></p>` : ''}
+              ${safeWebsiteUrl ? `<p style="margin: 8px 0 0 0; color: #6b7280; font-size: 12px;"><a href="${safeWebsiteUrl}" style="color: ${primaryColor};">${safeWebsiteUrl}</a></p>` : ''}
               <p style="margin: 16px 0 0 0; color: #9ca3af; font-size: 12px;">
                 Powered by KeyFlowOS
               </p>

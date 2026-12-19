@@ -135,14 +135,14 @@ function DraftPreview({ draft, onSendWhatsApp, onMarkDone, onCopy, sending }: {
           <button
             onClick={onSendWhatsApp}
             disabled={sending}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-semibold rounded-lg bg-green-500/15 text-green-400 hover:bg-green-500/25 border border-green-500/20 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-semibold rounded-lg bg-green-500/15 text-green-400 hover:bg-green-500/25 border border-green-500/20 transition-colors disabled:opacity-50"
           >
             {sending ? <Loader2 className="w-3 h-3 animate-spin" /> : <Phone className="w-3 h-3" />}
             Open WhatsApp
           </button>
           <button
             onClick={onCopy}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-semibold rounded-lg hover:bg-white/[0.06] text-muted-foreground/60 transition-all"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-semibold rounded-lg hover:bg-white/[0.06] text-muted-foreground/60 transition-colors"
           >
             <Copy className="w-3 h-3" />
             Copy
@@ -150,7 +150,7 @@ function DraftPreview({ draft, onSendWhatsApp, onMarkDone, onCopy, sending }: {
           <button
             onClick={onMarkDone}
             disabled={sending}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-semibold rounded-lg bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))] hover:bg-[hsl(var(--kf-accent2))]/25 border border-[hsl(var(--kf-accent2))]/20 transition-all disabled:opacity-50 ml-auto"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-semibold rounded-lg bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))] hover:bg-[hsl(var(--kf-accent2))]/25 border border-[hsl(var(--kf-accent2))]/20 transition-colors disabled:opacity-50 ml-auto"
           >
             <CheckCircle2 className="w-3 h-3" />
             Mark Done
@@ -236,7 +236,7 @@ const ApprovalCard = React.memo(function ApprovalCard({
     <motion.div
       variants={stagger.item}
       layout
-      className="rounded-xl border border-amber-500/20 bg-amber-500/[0.04] hover:bg-amber-500/[0.06] transition-all p-3"
+      className="rounded-xl border border-amber-500/20 bg-amber-500/[0.04] hover:bg-amber-500/[0.06] transition-colors p-3"
     >
       <div className="flex items-start gap-3">
         <div className="p-2 rounded-lg bg-amber-500/10 shrink-0">
@@ -260,7 +260,7 @@ const ApprovalCard = React.memo(function ApprovalCard({
           <button
             onClick={handleGenerateDraft}
             disabled={isLoadingDraft}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-[hsl(var(--kf-accent2))]/10 text-[hsl(var(--kf-accent2))] hover:bg-[hsl(var(--kf-accent2))]/20 border border-[hsl(var(--kf-accent2))]/20 transition-all disabled:opacity-50"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-[hsl(var(--kf-accent2))]/10 text-[hsl(var(--kf-accent2))] hover:bg-[hsl(var(--kf-accent2))]/20 border border-[hsl(var(--kf-accent2))]/20 transition-colors disabled:opacity-50"
           >
             {isLoadingDraft ? (
               <Loader2 className="w-3 h-3 animate-spin" />
@@ -443,7 +443,7 @@ export const AutopilotActions = React.memo(function AutopilotActions({
           <div className="flex items-center gap-1">
             <button
               onClick={onTogglePause}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-semibold rounded-lg transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-semibold rounded-lg transition-colors ${
                 isPaused
                   ? "bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))] hover:bg-[hsl(var(--kf-accent2))]/25"
                   : "bg-muted/50 text-muted-foreground hover:bg-muted"
@@ -454,7 +454,7 @@ export const AutopilotActions = React.memo(function AutopilotActions({
             </button>
             <button
               onClick={onOpenSettings}
-              className="p-1.5 rounded-lg text-muted-foreground/50 hover:text-muted-foreground hover:bg-white/[0.03] transition-all"
+              className="p-1.5 rounded-lg text-muted-foreground/50 hover:text-muted-foreground hover:bg-white/[0.03] transition-colors"
               aria-label="Autopilot settings"
             >
               <Settings className="w-3.5 h-3.5" />

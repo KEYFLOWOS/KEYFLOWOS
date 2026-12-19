@@ -192,7 +192,7 @@ function DatabaseBulkBarInner({
               <button
                 onClick={toggleStatusAction}
                 disabled={bulkActing}
-                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-all disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-colors disabled:opacity-40"
                 aria-label="Change status of selected contacts"
                 aria-haspopup="listbox"
                 aria-expanded={activeBulkAction === "status"}
@@ -231,7 +231,7 @@ function DatabaseBulkBarInner({
               <button
                 onClick={toggleTagsAction}
                 disabled={bulkActing}
-                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-all disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-colors disabled:opacity-40"
                 aria-label="Add tags to selected contacts"
                 aria-haspopup="true"
                 aria-expanded={activeBulkAction === "tags"}
@@ -259,7 +259,7 @@ function DatabaseBulkBarInner({
                   <button
                     onClick={handleApplyTags}
                     disabled={bulkActing || !bulkTagInput.trim()}
-                    className="w-full px-3 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-all disabled:opacity-40"
+                    className="w-full px-3 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-colors disabled:opacity-40"
                   >
                     Apply Tags
                   </button>
@@ -271,7 +271,7 @@ function DatabaseBulkBarInner({
               <button
                 onClick={toggleAddToListAction}
                 disabled={bulkActing}
-                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-all disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-colors disabled:opacity-40"
                 aria-label="Add selected contacts to a list"
                 aria-haspopup="listbox"
                 aria-expanded={activeBulkAction === "addToList"}
@@ -321,7 +321,7 @@ function DatabaseBulkBarInner({
               <button
                 onClick={toggleRelationshipTypeAction}
                 disabled={bulkActing}
-                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-all disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-colors disabled:opacity-40"
                 aria-label="Set relationship type for selected contacts"
                 aria-haspopup="listbox"
                 aria-expanded={activeBulkAction === "relationshipType"}
@@ -369,7 +369,7 @@ function DatabaseBulkBarInner({
               <button
                 onClick={togglePriorityAction}
                 disabled={bulkActing}
-                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-all disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-muted/10 hover:bg-muted/20 transition-colors disabled:opacity-40"
                 aria-label="Set priority for selected contacts"
                 aria-haspopup="listbox"
                 aria-expanded={activeBulkAction === "priority"}
@@ -416,7 +416,7 @@ function DatabaseBulkBarInner({
             <button
               onClick={() => onBulkToggleFavorite(true)}
               disabled={bulkActing}
-              className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-yellow-500/30 bg-yellow-500/[0.08] text-yellow-300 hover:bg-yellow-500/15 transition-all disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-yellow-500/30 bg-yellow-500/[0.08] text-yellow-300 hover:bg-yellow-500/15 transition-colors disabled:opacity-40"
               aria-label={`Toggle favorite for ${selectedCount} selected contacts`}
               title="Mark as favorite (right-click to unfavorite)"
               onContextMenu={(e) => { e.preventDefault(); onBulkToggleFavorite(false); }}
@@ -430,7 +430,7 @@ function DatabaseBulkBarInner({
                 <button
                   onClick={toggleReassignAction}
                   disabled={bulkActing}
-                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-[hsl(var(--kf-accent1))]/30 bg-[hsl(var(--kf-accent1))]/[0.08] text-[hsl(var(--kf-accent1))] hover:bg-[hsl(var(--kf-accent1))]/15 transition-all disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-[hsl(var(--kf-accent1))]/30 bg-[hsl(var(--kf-accent1))]/[0.08] text-[hsl(var(--kf-accent1))] hover:bg-[hsl(var(--kf-accent1))]/15 transition-colors disabled:opacity-40"
                   aria-label="Reassign owner of selected contacts"
                   aria-haspopup="listbox"
                   aria-expanded={activeBulkAction === "reassign"}
@@ -484,7 +484,7 @@ function DatabaseBulkBarInner({
                 <button
                   onClick={() => onSetBulkAction(activeBulkAction === "enrollSequence" ? null : "enrollSequence")}
                   disabled={bulkActing}
-                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-[hsl(var(--kf-accent1))]/30 bg-[hsl(var(--kf-accent1))]/[0.08] text-[hsl(var(--kf-accent1))] hover:bg-[hsl(var(--kf-accent1))]/15 transition-all disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-[hsl(var(--kf-accent1))]/30 bg-[hsl(var(--kf-accent1))]/[0.08] text-[hsl(var(--kf-accent1))] hover:bg-[hsl(var(--kf-accent1))]/15 transition-colors disabled:opacity-40"
                   aria-label="Enroll selected contacts in a sequence"
                   aria-haspopup="listbox"
                   aria-expanded={activeBulkAction === "enrollSequence"}
@@ -532,7 +532,7 @@ function DatabaseBulkBarInner({
             <button
               onClick={() => onBulkArchive(true)}
               disabled={bulkActing}
-              className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-slate-500/30 bg-slate-500/[0.08] text-slate-300 hover:bg-slate-500/15 transition-all disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-slate-500/30 bg-slate-500/[0.08] text-slate-300 hover:bg-slate-500/15 transition-colors disabled:opacity-40"
               aria-label={`Archive ${selectedCount} selected contacts`}
               title="Archive (right-click to unarchive)"
               onContextMenu={(e) => { e.preventDefault(); onBulkArchive(false); }}
@@ -544,7 +544,7 @@ function DatabaseBulkBarInner({
             <button
               onClick={() => setShowDeleteConfirm(true)}
               disabled={bulkActing}
-              className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-[hsl(var(--kf-error))]/30 bg-[hsl(var(--kf-error))]/[0.08] text-[hsl(var(--kf-error))]/80 hover:bg-[hsl(var(--kf-error))]/15 hover:text-[hsl(var(--kf-error))] transition-all disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-[hsl(var(--kf-error))]/30 bg-[hsl(var(--kf-error))]/[0.08] text-[hsl(var(--kf-error))]/80 hover:bg-[hsl(var(--kf-error))]/15 hover:text-[hsl(var(--kf-error))] transition-colors disabled:opacity-40"
               aria-label={`Delete ${selectedCount} selected contacts`}
             >
               <Trash2 className="w-3 h-3" />

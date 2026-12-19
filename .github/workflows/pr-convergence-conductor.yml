@@ -14,13 +14,12 @@ on:
       - labeled
       - unlabeled
       - ready_for_review
+  # Trigger on the primary gating pipeline only (not all 5 sibling workflows per push)
+  # to avoid queuing 5x redundant sweeps behind the single-writer concurrency lock.
+  # push:main, pull_request label/ready events, and the 15-minute cron remain active.
   workflow_run:
     workflows:
       - "CI/CD Pipeline"
-      - "Agent Control Gate"
-      - "Branch divergence"
-      - "DAST (Native)"
-      - "Agent Control Worker Proof"
     types:
       - completed
   schedule:

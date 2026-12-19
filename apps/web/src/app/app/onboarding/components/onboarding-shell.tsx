@@ -21,7 +21,7 @@ export function OnboardingShell({ step, children, onStepClick }: OnboardingShell
       </div>
 
       {/* Header */}
-      <header className="relative z-10 border-b border-border/40 bg-background/80 backdrop-blur-xl">
+      <header className="relative z-10 border-b border-border/40 bg-background/80 backdrop-blur-xl pt-safe">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-[hsl(var(--kf-accent1))] to-[hsl(var(--kf-accent2))]">
@@ -34,7 +34,7 @@ export function OnboardingShell({ step, children, onStepClick }: OnboardingShell
       </header>
 
       {/* Main content */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
         <motion.div
           key={step}
           initial={{ opacity: 0, y: 16 }}
@@ -44,7 +44,7 @@ export function OnboardingShell({ step, children, onStepClick }: OnboardingShell
         >
           {children}
         </motion.div>
-      </main>
+      </div>
     </div>
   );
 }

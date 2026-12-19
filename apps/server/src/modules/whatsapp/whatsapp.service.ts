@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, Inject, OnModuleInit, Optional, forwardRef } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, Inject, OnModuleInit, Optional } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -12,7 +12,7 @@ import { encryptToken, decryptToken, isTokenEncrypted } from '../../core/crypto/
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { KEY_INBOX_CHANNELS } from '../key-inbox/key-inbox.constants';
 import type { ResolvedEntity } from '../../core/connectors/entity-resolution.service';
-import { StaffChatBridgeService } from '../structure/staff-chat-bridge.service';
+import { STAFF_CHAT_BRIDGE_PORT, StaffChatBridgePort } from '../../core/ports/commerce-structure-ports';
 import { schedulersDisabled } from '../../core/config/env';
 import {
   evaluateOutboundContactEligibility,
@@ -195,7 +195,7 @@ export class WhatsAppService implements OnModuleInit {
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
     @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
-    @Inject(forwardRef(() => StaffChatBridgeService)) private readonly staffChat: StaffChatBridgeService,
+    @Optional() @Inject(STAFF_CHAT_BRIDGE_PORT) private readonly staffChat?: StaffChatBridgePort,
     @Optional() @Inject(DurableOutboxService) private readonly outbox?: DurableOutboxService,
   ) {}
 
@@ -213,7 +213,7 @@ export class WhatsAppService implements OnModuleInit {
   async receiveInbound(businessId: string, payload: WhatsAppInboundPayload) {
     // Staff members (full account or contact-only) can talk to KEY directly
     // over WhatsApp — check that before treating this as a customer inquiry.
-    if (payload.body?.trim()) {
+    if (payload.body?.trim() && this.staffChat) {
       const staffResult = await this.staffChat.routeInboundMessage(businessId, payload.from, payload.body, 'whatsapp', payload.externalId);
       if (staffResult.handled) {
         if (staffResult.reply) {

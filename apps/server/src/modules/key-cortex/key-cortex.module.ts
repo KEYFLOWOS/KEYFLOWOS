@@ -137,6 +137,7 @@ import { KeyCortexOperationalSelfModelService } from './key-cortex-operational-s
 import { KeySelfModelDiscoveryService } from './self-model/key-self-model-discovery.service';
 import { KeySelfModelService } from './self-model/key-self-model.service';
 import { KeyGenesisSustainedLoopService } from './self-model/key-genesis-sustained-loop.service';
+import { LivingMemoryRuntimeService } from './self-model/living-memory-runtime.service';
 import { KeyGenesisCognitionController } from './self-model/key-genesis-cognition.controller';
 import { KeyCortexConsciousnessService } from './key-cortex-consciousness.service';
 import { KeyCortexMoodDetectionService } from './key-cortex-mood-detection.service';
@@ -228,10 +229,8 @@ import { ActivityLogService } from '../activity/activity.service';
 import { FinanceModule } from '../finance/finance.module';
 import { ExpensesModule } from '../expenses/expenses.module';
 import { ReportsModule } from '../reports/reports.module';
-import { AnalyticsModule } from '../analytics/analytics.module';
 import { IntelligenceModule } from '../intelligence/intelligence.module';
 import { GrowthIntelligenceModule } from '../growth-intelligence/growth-intelligence.module';
-import { BusinessCommandCenterModule } from '../business-command-center/business-command-center.module';
 import { IdentityModule } from '../identity/identity.module';
 import { CommandModule } from '../command/command.module';
 import { IntegrationHubModule } from '../integration-hub/integration-hub.module';
@@ -294,10 +293,8 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     forwardRef(() => FinanceModule),
     forwardRef(() => ExpensesModule),
     forwardRef(() => ReportsModule),
-    forwardRef(() => AnalyticsModule),
     forwardRef(() => IntelligenceModule),
     forwardRef(() => GrowthIntelligenceModule),
-    forwardRef(() => BusinessCommandCenterModule),
     forwardRef(() => IdentityModule),
     forwardRef(() => IntegrationHubModule),
     forwardRef(() => CommandModule),
@@ -352,6 +349,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeySelfModelDiscoveryService,
     KeySelfModelService,
     KeyGenesisSustainedLoopService,
+    LivingMemoryRuntimeService,
     KeyCortexConsciousnessService,
     KeyCortexSuggestionService,
     KeyCortexGenomeContextService,
@@ -756,6 +754,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeySelfModelDiscoveryService,
     KeySelfModelService,
     KeyGenesisSustainedLoopService,
+    LivingMemoryRuntimeService,
   ],
 })
 export class KeyCortexModule {}

@@ -285,7 +285,7 @@ export function ReadinessChecklist({
                       {!done && (
                         <div className="flex items-center gap-1 flex-shrink-0 mt-1">
                           <span
-                            className="text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="text-[10px] font-medium opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                             style={{ color: "hsl(var(--kf-accent1))" }}
                           >
                             {step.action}

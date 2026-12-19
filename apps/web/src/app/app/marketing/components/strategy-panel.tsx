@@ -147,7 +147,7 @@ export function StrategyPanel({ businessId, isOpen, onClose }: StrategyPanelProp
             monthlyRevenue: prev.monthlyRevenue || ((s.totalRevenue ?? 0) > 0 ? `${s.currency} ${((s.totalRevenue ?? 0) / 12).toFixed(0)}/mo (est.)` : ""),
           }));
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[strategy-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // silent
       }
     })();
@@ -263,7 +263,7 @@ export function StrategyPanel({ businessId, isOpen, onClose }: StrategyPanelProp
       moduleEvents.emit("marketing:strategy_generated", "marketing", { generatedAt, industry: metrics.industry });
       setExpandedSections(new Set([0, 1]));
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
-    } catch {
+    } catch (__nfErr) { console.warn(`[strategy-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to generate strategy");
     } finally {
       setGenerating(false);

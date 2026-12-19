@@ -14,6 +14,8 @@
  * for, refused when any is not public or none comes back). The addresses it answers are the only
  * ones a delivery may connect to (PinnedDispatcher), so a second DNS answer is never used.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { isIP } from 'node:net';
 import {
   CheckedAddress,
@@ -44,7 +46,7 @@ export async function checkWebhookUrl(raw: unknown): Promise<{ url: URL; target:
   let url: URL;
   try {
     url = new URL(raw.trim());
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[webhook-url] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     throw new WebhookUrlRefusedError('A valid URL starting with http:// or https:// is required');
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {

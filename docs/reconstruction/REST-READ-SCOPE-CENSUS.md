@@ -28,13 +28,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 - Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **345** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **571** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (571 membership-only GET + 5 membership-only SSE + 30 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **346** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **570** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **606** (570 membership-only GET + 5 membership-only SSE + 31 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 25 |
+| applied | 26 |
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -43,7 +43,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 413 |
+| open | 412 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -904,7 +904,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyCortexController.streamChat` | SSE | `/api/v1/cortex/chat/stream` | open | follow-up: `ai:read` (KEY cortex chat SSE stream; per-session ownership enforced via `check:ownSessionId`) |
 | `KeyCortexController.streamEvents` | SSE | `/api/v1/cortex/stream` | open | follow-up: `ai:read` (KEY cortex SSE event stream; authenticated caller scoped via `check:requestActorId`) |
 
-### `modules/key-cortex/self-model/key-genesis-cognition.controller.ts` (5)
+### `modules/key-cortex/self-model/key-genesis-cognition.controller.ts` (7)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
@@ -913,6 +913,8 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyGenesisCognitionController.getCurrent` | GET | `/api/cognition/self-model/current` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
 | `KeyGenesisCognitionController.getEpistemic` | GET | `/api/cognition/self-model/epistemic` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
 | `KeyGenesisCognitionController.getHistory` | GET | `/api/cognition/self-model/history` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
+| `KeyGenesisCognitionController.getLivingMemory` | GET | `/api/cognition/living-memory` | exempt-admin | guard:AdminGuard (platform super-admin living memory-to-code enforcement read, not a business member route) |
+| `KeyGenesisCognitionController.getLivingMemoryObligations` | GET | `/api/cognition/living-memory/obligations` | exempt-admin | guard:AdminGuard (platform super-admin living memory open obligations read, not a business member route) |
 
 ### `modules/keyflow-command/keyflow-command.controller.ts` (2)
 
@@ -980,7 +982,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `MarketplaceController.getOrderCrossLinks` | GET | `/marketplace/businesses/:businessId/orders/:orderId/cross-links` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getOrders` | GET | `/marketplace/businesses/:businessId/orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getPreOrders` | GET | `/marketplace/businesses/:businessId/pre-orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
-| `MarketplaceController.getPurchaseOrders` | GET | `/marketplace/businesses/:businessId/purchase-orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
+| `MarketplaceController.getPurchaseOrders` | GET | `/marketplace/businesses/:businessId/purchase-orders` | applied | `expenses:read` — FU-L-042 (`FU-PURCHASE-ORDER-SCOPE`, D-146): enforced via `@RequireModuleScope('expenses', 'read')` + `ModuleScopeGuard` |
 | `MarketplaceController.getShipments` | GET | `/marketplace/businesses/:businessId/shipments` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getShippingZones` | GET | `/marketplace/businesses/:businessId/shipping-zones` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getWarehouses` | GET | `/marketplace/businesses/:businessId/warehouses` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |

@@ -13,6 +13,7 @@ import {
   type DealStage,
   type WonLostReason,
 } from "@/lib/client";
+import { useConfirmDialog } from "@/components/ui/use-confirm-dialog";
 import { ReasonPickerModal } from "./reason-picker-modal";
 import { fmtMoney, healthColor, statusClass } from "./deals-shared";
 
@@ -38,6 +39,7 @@ function HealthBar({ score }: { score: number | null | undefined }) {
 }
 
 export function DealsListView({ businessId, loading, deals, stages, reasons, onChanged }: Props) {
+  const { confirm: confirmAction, confirmDialog } = useConfirmDialog();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkBusy, setBulkBusy] = useState(false);
   const [reasonModal, setReasonModal] = useState<{ open: boolean; kind: "WON" | "LOST"; dealId: string | null }>({
@@ -84,7 +86,13 @@ export function DealsListView({ businessId, loading, deals, stages, reasons, onC
   };
 
   const onDelete = async (id: string) => {
-    if (!window.confirm("Delete this deal?")) return;
+    const ok = await confirmAction({
+      title: "Delete deal?",
+      message: "This will remove the deal from your pipeline.",
+      confirmLabel: "Delete",
+      variant: "danger",
+    });
+    if (!ok) return;
     await deleteDeal(id, businessId);
     await onChanged();
   };
@@ -202,6 +210,7 @@ export function DealsListView({ businessId, loading, deals, stages, reasons, onC
         onCancel={() => setReasonModal({ open: false, kind: "WON", dealId: null })}
         onSubmit={submitReason}
       />
+      {confirmDialog}
     </div>
   );
 }

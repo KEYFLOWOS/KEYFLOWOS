@@ -1,4 +1,4 @@
-import { Inject, Injectable, NotFoundException, BadRequestException, ConflictException, ForbiddenException, forwardRef } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException, BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
@@ -61,7 +61,7 @@ export class CreditNoteService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(PostingService) private readonly posting: PostingService,
-    @Inject(forwardRef(() => InvoiceWorkflowService)) private readonly workflow: InvoiceWorkflowService,
+    @Inject(InvoiceWorkflowService) private readonly workflow: InvoiceWorkflowService,
   ) {}
 
   /**

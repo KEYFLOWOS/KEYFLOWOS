@@ -179,7 +179,7 @@ export default function InvoiceDetailPage() {
         setInvoice(data);
         const tl = await getInvoiceTimeline(businessId, invoiceId);
         if (tl.data && mountedRef.current) setTimeline(tl.data.entries);
-      } catch { setError("Failed to load"); }
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); setError("Failed to load"); }
       finally { if (mountedRef.current) setLoading(false); }
     };
     void load();
@@ -604,7 +604,7 @@ export default function InvoiceDetailPage() {
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL?.(url), 30_000);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Could not make the PDF of this invoice");
     }
   });
