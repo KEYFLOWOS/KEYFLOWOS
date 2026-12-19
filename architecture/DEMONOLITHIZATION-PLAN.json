@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "programmeId": "KEYFLOWOS-DEMONOLITHIZATION-100",
+  "pinnedBaselineCommit": "525e25376",
+  "updatedAt": "2026-12-18",
+  "objective": "Systematically eliminate 100% of extreme code-file (>2,000L), medium (>1,000L), database schema (13,031L), circular module SCC (58 modules / 219 forwardRefs), and single-process runtime monoliths across KEYFLOWOS using peer-reviewed software architecture methods with zero merge-queue collisions and bit-for-bit characterization proofs.",
+  "researchFoundation": [
+    { "id": "ARCH-RES-01", "work": "Parnas (1972) — On the Criteria To Be Used in Decomposing Systems into Modules (CACM)" },
+    { "id": "ARCH-RES-02", "work": "Tarjan (1972) — Depth-First Search and Linear Graph Algorithms (SCC Detection)" },
+    { "id": "ARCH-RES-03", "work": "Lakos (1996, 2019) — Large-Scale C++ Software Design (Levelization & CCD/NCCD)" },
+    { "id": "ARCH-RES-04", "work": "Baldwin & Clark (2000) — Design Rules, Vol. 1: The Power of Modularity (MIT Press)" },
+    { "id": "ARCH-RES-05", "work": "Evans (2003) — Domain-Driven Design (Bounded Contexts & Aggregate Cohesion)" },
+    { "id": "ARCH-RES-06", "work": "Feathers (2004) — Working Effectively with Legacy Code (Characterization Tests & Seam Model)" },
+    { "id": "ARCH-RES-07", "work": "Wiggins (2011) — The Twelve-Factor App (Factors VI Stateless Processes & VIII Concurrency)" },
+    { "id": "ARCH-RES-08", "work": "Martin (2017) — Clean Architecture (Common Closure Principle & Acyclic Dependencies Principle)" },
+    { "id": "ARCH-RES-09", "work": "Fowler (2018) — Refactoring, 2nd ed. (Extract Class / Facade / Strangler Fig)" },
+    { "id": "ARCH-RES-10", "work": "Nygard (2018) — Release It!, 2nd ed. (Bulkhead Isolation)" },
+    { "id": "ARCH-RES-11", "work": "Ford, Richards, Sadalage, & Dehghani (2021) — Building Evolutionary Architectures (CI Fitness Functions)" }
+  ],
+  "baselineCountsOnMain525e25376": {
+    "serverFilesOver1000Lines": 98,
+    "serverFilesOver2000Lines": 22,
+    "webFilesOver1000Lines": 37,
+    "webFilesOver2000Lines": 3,
+    "prismaSchemaLines": 13031,
+    "nestjsMaxSccSize": 58,
+    "nestjsForwardRefCount": 219,
+    "trackedUserJourneys": { "named": 12, "launchTrack": 9, "followOnTrack": 3, "totalSteps": 134 }
+  },
+  "prerequisiteCheckCommand": "gh pr list --state open --limit 100 --json number,title,files",
+  "waves": [
+    {
+      "id": "DM-01",
+      "status": "OPEN_PR",
+      "pr": 740,
+      "branch": "refactor/dm01-capability-map-bounded-contexts",
+      "researchRefs": ["ARCH-RES-01", "ARCH-RES-04", "ARCH-RES-05", "ARCH-RES-06"],
+      "prerequisitePrs": [],
+      "targets": [
+        {
+          "path": "apps/server/src/modules/ai/capability-map/capability-map.seed.ts",
+          "beforeLines": 4766,
+          "afterLines": 25,
+          "strategy": "12 bounded-context domain modules under domains/*.domain.ts + generator update + EG-026 parser support",
+          "characterizationProof": "SHA-256 fe45f881c3d2dd558ee4c02d3f8e4c8e123e209cd0b0d8ce2ae61bc6c595a6a7"
+        }
+      ]
+    },
+    {
+      "id": "DM-02",
+      "status": "OPEN_PR",
+      "pr": 742,
+      "branch": "refactor/dm02-process-role-bulkhead",
+      "researchRefs": ["ARCH-RES-07", "ARCH-RES-10"],
+      "prerequisitePrs": [],
+      "targets": [
+        {
+          "path": "apps/server/src/core/config/process-role.ts",
+          "strategy": "Twelve-Factor Process Bulkhead (KEYFLOW_PROCESS_ROLE=all|api|worker) wired into env.ts schedulersDisabled() and main.ts headless ApplicationContext",
+          "characterizationProof": "process-role.spec.ts + scheduler-kill-switch.spec.ts (47/47) + env-documented.spec.ts (4/4)"
+        }
+      ]
+    },
+    {
+      "id": "DM-03",
+      "status": "OPEN_PR",
+      "pr": 743,
+      "branch": "refactor/dm03-genome-and-fulfillment-delegates",
+      "researchRefs": ["ARCH-RES-01", "ARCH-RES-04", "ARCH-RES-05", "ARCH-RES-06", "ARCH-RES-08", "ARCH-RES-09"],
+      "prerequisitePrs": [],
+      "targets": [
+        {
+          "path": "apps/web/src/lib/api/business-genome.ts",
+          "beforeLines": 2393,
+          "afterLines": 17,
+          "strategy": "9 acyclic bounded-context modules under business-genome/*.ts; withheld response types consolidated in core-types.ts to keep web.genome_withheld_allowlist at 8 -> 8",
+          "characterizationProof": "234/234 exact export parity + business-scope.spec.ts (826 helpers) + genome-withheld-census.test.ts"
+        },
+        {
+          "path": "apps/server/src/modules/marketplace/fulfillment-routing.service.ts",
+          "beforeLines": 2101,
+          "afterLines": 978,
+          "strategy": "Extracted fulfillment-routing.domain.ts, fulfillment-execution.delegate.ts, fulfillment-po-inventory.delegate.ts behind unchanged DI facade",
+          "characterizationProof": "fulfillment-routing-modularity.spec.ts + marketplace specs (14/14)"
+        }
+      ]
+    },
+    {
+      "id": "DM-04",
+      "status": "OPEN_PR",
+      "pr": 744,
+      "branch": "feat/dm04-monolith-fitness-ratchet",
+      "researchRefs": ["ARCH-RES-11"],
+      "prerequisitePrs": [],
+      "targets": [
+        {
+          "path": "scripts/agent-memory/tests/monolith-fitness-ratchet.spec.mjs",
+          "strategy": "Auto-gated pre-install CI evolutionary monolith fitness function + architecture/MONOLITH-FITNESS-BASELINE.json + 4 monotonic arch.monolith_* ledgers in scripts/os/ledger-sizes.mjs",
+          "characterizationProof": "Negative controls + gate-ledger-census + gate-ledger-monotonic + spec-suite-level-work"
+        }
+      ]
+    },
+    {
+      "id": "DM-05",
+      "status": "OPEN_PR",
+      "pr": 745,
+      "branch": "refactor/dm05-registries-and-eval-monoliths",
+      "researchRefs": ["ARCH-RES-01", "ARCH-RES-04", "ARCH-RES-05", "ARCH-RES-06"],
+      "prerequisitePrs": [],
+      "targets": [
+        {
+          "path": "apps/server/src/modules/key-cortex/key-cortex-capability-registry.service.ts",
+          "beforeLines": 2470,
+          "afterLines": 72,
+          "strategy": "6 bounded-context modules under capabilities/*.capabilities.ts + canonical-order composer",
+          "characterizationProof": "SHA-256 7f57d884be7d23841c488ca3fe03d19de5b9d1c7f4fb7ecea14a189d9a5eb4de (18 modules)"
+        },
+        {
+          "path": "apps/server/src/modules/key-connector/providers/provider-registry.service.ts",
+          "beforeLines": 1564,
+          "afterLines": 114,
+          "strategy": "External (16) & internal (19) provider catalogs under catalog/*.catalog.ts",
+          "characterizationProof": "SHA-256 0e323149da0b2b12a68bd6c07c2eb2921ed7f773360b3daea3f7d1cb08d43a5f (35 providers)"
+        },
+        {
+          "path": "apps/server/src/modules/key-cortex/memory-eval-suite.ts",
+          "beforeLines": 1483,
+          "afterLines": 381,
+          "strategy": "Extracted memory-eval-types.ts, memory-eval-fixtures.ts, memory-eval-questions.ts with 100% re-exports",
+          "characterizationProof": "Definition hash 25a423ba... + full SHA-256 c62ec971... (9 Vitest suites 115/115)"
+        }
+      ]
+    },
+    {
+      "id": "DM-06",
+      "status": "OPEN_PR",
+      "pr": 746,
+      "branch": "refactor/dm06-themes-emails-and-warranty-monoliths",
+      "researchRefs": ["ARCH-RES-01", "ARCH-RES-04", "ARCH-RES-05", "ARCH-RES-06", "ARCH-RES-09"],
+      "prerequisitePrs": [],
+      "targets": [
+        {
+          "path": "apps/web/src/lib/storefront-themes.ts",
+          "beforeLines": 1217,
+          "afterLines": 15,
+          "strategy": "5 acyclic modules under storefront-themes/*.ts (models/palettes, types, core styles, legacy styles, helpers)",
+          "characterizationProof": "SHA-256 4ef0d259f47ef31a693e4305cecf79691cd1e54b56f6fe8f41b5b7f2bf199e7b (all 14 themes)"
+        },
+        {
+          "path": "apps/server/src/modules/notifications/email-templates.ts",
+          "beforeLines": 1149,
+          "afterLines": 12,
+          "strategy": "5 bounded domain template modules under templates/*.ts (layout, booking, billing-and-quotes, commerce-and-orders, account-and-alerts)",
+          "characterizationProof": "SHA-256 427d3e7293dbb77d9e9c981044ca3f5d3b67b40cba7ed12ae06292ae8030fafc (31/31 exports)"
+        },
+        {
+          "path": "apps/server/src/modules/continental-ops/serial-warranty.service.ts",
+          "beforeLines": 1342,
+          "afterLines": 636,
+          "strategy": "Extracted serial-warranty.domain.ts + import-sla.delegate.ts (ImportSlaDelegate) behind unchanged DI facade",
+          "characterizationProof": "serial-warranty.spec.ts + beta-ops-three-tenant-e2e.spec.ts + dm06-modularity.spec.ts (9/9)"
+        }
+      ]
+    },
+    {
+      "id": "DM-07",
+      "status": "QUEUED_AWAITING_PREREQUISITE_MERGES",
+      "researchRefs": ["ARCH-RES-01", "ARCH-RES-04", "ARCH-RES-05", "ARCH-RES-06", "ARCH-RES-08"],
+      "prerequisitePrs": [729, 731],
+      "unlockCondition": "PR #729 (Wave 9E silent catches in client.ts & inventory-command-center.tsx) and PR #731 (Wave 9G business-builder-card.tsx) merged to main.",
+      "targets": [
+        {
+          "path": "apps/web/src/lib/client.ts",
+          "currentLines": 15873,
+          "targetMaxLines": 120,
+          "strategy": "Decompose into ~18 domain API client modules under apps/web/src/lib/client/*.api.ts (crm, commerce, bookings, marketplace, finance, expenses, marketing, social, projects, automations, site, portal, identity, settings, ai, reports, communications, core-helpers) with 100% barrel re-exports from client.ts",
+          "requiredProofs": ["100% export parity diff vs main", "apps/web/src/lib/api/business-scope.spec.ts (all 826 helpers)", "apps/web tsc --noEmit", "gate-ledger-monotonic.mjs"]
+        },
+        {
+          "path": "apps/web/src/app/app/marketplace/components/inventory-command-center.tsx",
+          "currentLines": 2144,
+          "targetMaxLines": 450,
+          "strategy": "Extract bounded tab panels (stock-table, warehouse-transfers, po-receipts, alerts-drawer) and state hook"
+        },
+        {
+          "path": "apps/web/src/app/app/profile/components/business-builder-card.tsx",
+          "currentLines": 1913,
+          "targetMaxLines": 450,
+          "strategy": "Extract step panels and validation helpers into business-builder/ subdirectory"
+        }
+      ]
+    },
+    {
+      "id": "DM-08",
+      "status": "QUEUED_AWAITING_PREREQUISITE_MERGES",
+      "researchRefs": ["ARCH-RES-01", "ARCH-RES-04", "ARCH-RES-05", "ARCH-RES-06", "ARCH-RES-09"],
+      "prerequisitePrs": [700, 701, 703, 704, 706, 709, 715, 719, 722, 725, 728],
+      "unlockCondition": "Active domain/audit PRs touching commerce, payments, crm, marketplace, store-order, bookings, and identity services merged to main.",
+      "targets": [
+        {
+          "path": "apps/server/src/modules/commerce/commerce.service.ts",
+          "currentLines": 7137,
+          "targetMaxLines": 950,
+          "strategy": "Fowler Extract Class delegates behind unchanged CommerceService DI facade: commerce-products.delegate.ts, commerce-quotes.delegate.ts, commerce-invoices.delegate.ts, commerce-recurring.delegate.ts, commerce-credits-and-links.delegate.ts"
+        },
+        {
+          "path": "apps/server/src/modules/payments/payments.service.ts",
+          "currentLines": 4512,
+          "targetMaxLines": 950,
+          "strategy": "Extract provider-specific settlement & webhook delegates (stripe, paypal, wipay, manual/refunds) behind PaymentsService facade"
+        },
+        {
+          "path": "apps/server/src/modules/crm/crm.service.ts",
+          "currentLines": 3459,
+          "targetMaxLines": 950,
+          "strategy": "Extract contact-crud, contact-merge-dedupe, contact-import-export, and contact-lifecycle delegates behind CrmService facade"
+        },
+        {
+          "path": "apps/server/src/modules/marketplace/marketplace.service.ts",
+          "currentLines": 3409,
+          "targetMaxLines": 950,
+          "strategy": "Extract listings, orders-fulfillment, and purchase-orders delegates behind MarketplaceService facade"
+        },
+        {
+          "path": "apps/server/src/modules/site/store-order.service.ts",
+          "currentLines": 2893,
+          "targetMaxLines": 950,
+          "strategy": "Extract checkout-pricing, payment-settlement, and order-tracking delegates behind StoreOrderService facade"
+        },
+        {
+          "path": "apps/server/src/modules/bookings/bookings.service.ts",
+          "currentLines": 2783,
+          "targetMaxLines": 950,
+          "strategy": "Extract availability-slots, booking-lifecycle, and staff-assignment delegates behind BookingsService facade"
+        },
+        {
+          "path": "apps/server/src/modules/identity/identity.service.ts",
+          "currentLines": 2622,
+          "targetMaxLines": 950,
+          "strategy": "Extract auth-tokens, membership-rbac, and workspace-bootstrap delegates behind IdentityService facade"
+        }
+      ]
+    },
+    {
+      "id": "DM-09",
+      "status": "QUEUED_AWAITING_PREREQUISITE_MERGES",
+      "researchRefs": ["ARCH-RES-01", "ARCH-RES-02", "ARCH-RES-03", "ARCH-RES-04", "ARCH-RES-05", "ARCH-RES-06", "ARCH-RES-09"],
+      "prerequisitePrs": [717, 719, 725, 728, 735, 736, 737, 738, 739, 741],
+      "unlockCondition": "AI/Cortex silent-catch & Wave 10/11 hexagonal SCC PRs merged to main.",
+      "targets": [
+        {
+          "path": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+          "currentLines": 9851,
+          "targetMaxLines": 950,
+          "strategy": "Split into tool-dispatchers by domain (crm, commerce, bookings, marketing, ops, genome) + stream-executor + prompt-builder behind FlowOrchestratorService facade"
+        },
+        {
+          "path": "apps/server/src/modules/ai/flow-tool-registry.ts",
+          "currentLines": 8283,
+          "targetMaxLines": 150,
+          "strategy": "Split FLOW_TOOLS into per-domain modules under ai/tools/*.tools.ts with SHA-256 parity; update scripts/os/count-flow-tools.mjs, scripts/ci/honest-capability-registry.spec.mjs, and action-boundary-adoption.spec.mjs parsers to traverse ai/tools/*.tools.ts without weakening any assertion"
+        },
+        {
+          "path": "apps/server/src/modules/ai/model-gateway.service.ts",
+          "currentLines": 4057,
+          "targetMaxLines": 950,
+          "strategy": "Extract provider adapters (openai, anthropic, xai, local), circuit-breaker/budget guard, and streaming parser delegates"
+        },
+        {
+          "path": "apps/server/src/modules/key-cortex/key-cortex-flow-studio.service.ts",
+          "currentLines": 2689,
+          "targetMaxLines": 950,
+          "strategy": "Extract workflow compilation, simulation, and template-catalog delegates"
+        },
+        {
+          "path": "apps/server/src/modules/key-cortex/key-cortex-query-pipeline.service.ts",
+          "currentLines": 2683,
+          "targetMaxLines": 950,
+          "strategy": "Extract intent-classifier, context-retriever, and response-synthesizer delegates"
+        },
+        {
+          "path": "apps/server/src/modules/key-cortex/key-cortex-intuition.service.ts",
+          "currentLines": 2399,
+          "targetMaxLines": 950,
+          "strategy": "Extract anomaly-detectors and recommendation-ranker delegates"
+        },
+        {
+          "path": "apps/server/src/core/ai/llm-mechanism-registry.ts",
+          "currentLines": 2252,
+          "targetMaxLines": 250,
+          "strategy": "Split RAW_MODEL_OPERATION_REGISTRY by domain with coordinated AST reader upgrade in scripts/ci/u05-r1-model-auth-ast.spec.mjs (zero weakening)"
+        },
+        {
+          "path": "apps/server/src/modules/ai/ai-usage.service.ts",
+          "currentLines": 1719,
+          "targetMaxLines": 850,
+          "strategy": "Extract modality tracking delegates (text, embedding, vision, audio) with coordinated U05-R1 AST verification"
+        }
+      ]
+    },
+    {
+      "id": "DM-10",
+      "status": "QUEUED_FINAL_CONVERGENCE",
+      "researchRefs": ["ARCH-RES-01", "ARCH-RES-02", "ARCH-RES-03", "ARCH-RES-05", "ARCH-RES-11"],
+      "prerequisitePrs": [692, 700, 701, 706, 707, 708, 709, 717, 719, 740, 742, 743, 744, 745, 746],
+      "unlockCondition": "DM-01..DM-09 + all schema-touching PRs (#692, #700, #701, #706-#709, #719) merged to main.",
+      "targets": [
+        {
+          "path": "packages/db/prisma/schema.prisma",
+          "currentLines": 13031,
+          "strategy": "Enable Prisma prismaSchemaFolder multi-file layout under packages/db/prisma/schema/*.prisma (base, identity, crm, commerce, bookings, marketplace, finance, ai-cortex, genome, governance, operations) with coordinated updates to tenant-model-coverage.spec.mjs, rls-tenant-coverage.spec.mjs, and money-decimal-fields.spec.mjs (zero coverage loss)"
+        },
+        {
+          "path": "apps/server/src/modules/key-cortex/key-cortex.controller.ts",
+          "currentLines": 4179,
+          "strategy": "Split HTTP controller slices with synchronized updates to docs/reconstruction/REST-READ-SCOPE-CENSUS.md and auth public-controller ledgers (ensuring monotonic shrink/parity)"
+        },
+        {
+          "path": "apps/server/src/modules/commerce/commerce.controller.ts",
+          "currentLines": 2440,
+          "strategy": "Split HTTP controller slices (products, invoices, quotes, recurring) with synchronized REST-READ-SCOPE-CENSUS registration"
+        },
+        {
+          "path": "apps/server/src/modules/crm/crm.controller.ts",
+          "currentLines": 2408,
+          "strategy": "Split HTTP controller slices (contacts, deals, sequences, custom-fields) with synchronized REST-READ-SCOPE-CENSUS registration"
+        },
+        {
+          "path": "apps/server/src/modules/ai/ai.controller.ts",
+          "currentLines": 2308,
+          "strategy": "Split HTTP controller slices with synchronized REST-READ-SCOPE-CENSUS registration"
+        },
+        {
+          "path": "architecture/MONOLITH-FITNESS-BASELINE.json",
+          "strategy": "Tighten shrink-only CI ceilings to serverFilesOver2000Lines=0, webFilesOver2000Lines=0, and shrink >1,000L ceilings after remaining 1,000-2,000L sweeps complete; re-verify all 12 named user journeys (A-L, 134 steps)."
+        }
+      ]
+    }
+  ]
+}
