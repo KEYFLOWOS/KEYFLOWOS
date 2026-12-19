@@ -1,5 +1,5 @@
 model,has_businessId,indexed_on_businessId,field_count,relation_count,reader_modules,writer_modules,accessed_by_module_count,unreferenced
-User,FALSE,,25,7,(root) admin-analytics admin-auth admin-platform ai apps/server commerce communications connect core/auth core/authority core/connectors core/prisma core/seed crm documents google-drive identity key-autonomy key-cortex onboarding-concierge packages/api payroll push-notifications risc structure task-assignments timeline,apps/server calendar core/auth core/seed identity risc,29,FALSE
+User,FALSE,,25,7,(root) admin-analytics admin-auth admin-platform ai apps/server command commerce connect core/auth core/authority core/communications core/connectors core/prisma core/seed crm documents google-drive identity key-autonomy key-cortex onboarding-concierge packages/api payroll push-notifications risc structure task-assignments timeline,apps/server calendar core/auth core/seed identity risc,30,FALSE
 UserIdentity,FALSE,,8,1,apps/server identity risc,apps/server identity,3,FALSE
 Business,FALSE,,436,38,(root) admin-analytics admin-platform ai analytics apps/server apps/voice-agent autopilot blueprint bookings business-command-center business-genesis calendar capabilities catalog commerce communications community connect continental-ops conversion core/auth core/capabilities core/config core/connectors core/prisma crm diagnostics documents email-marketing expenses finance flow forge gamification google-drive governance growth-intelligence identity integration-hub intelligence key-autonomy key-cortex marketing marketplace momentum notifications onboarding-concierge os packages/api payments projects public-events reports security-audit seo site social timeline whatsapp,(root) ai apps/server autopilot bookings business-genesis calendar capabilities commerce connect continental-ops conversion core/config core/connectors core/prisma crm finance forge gamification google-drive governance identity integration-hub marketplace notifications onboarding-concierge packages/api packages/db seo site templates whatsapp,62,FALSE
 Event,TRUE,TRUE,17,1,events packages/api,events packages/api,2,FALSE
@@ -27,7 +27,7 @@ GenomeRecommendation,TRUE,TRUE,19,1,apps/server business-genome key-autonomy key
 GenomeRecommendationOutcome,TRUE,TRUE,25,1,business-genome product-analytics,apps/server business-genome key-cortex product-analytics,4,FALSE
 GenomeOutcomeLearningWindow,TRUE,TRUE,6,1,,business-genome,1,FALSE
 GenomeExperiment,TRUE,TRUE,15,1,business-genome,apps/server business-genome,2,FALSE
-GenomeDepartment,TRUE,TRUE,21,1,business-genome,apps/server business-genome,2,FALSE
+GenomeDepartment,TRUE,TRUE,21,1,business-genome,apps/server business-genome capabilities,3,FALSE
 GenomeMemoryEvent,TRUE,TRUE,18,1,apps/server business-genome key-cortex,apps/server business-genome,3,FALSE
 GenomeFinancialMetric,TRUE,TRUE,15,1,business-genome,apps/server business-genome,2,FALSE
 GenomeFinanceSnapshot,TRUE,TRUE,27,1,business-genome,apps/server business-genome,2,FALSE
@@ -42,7 +42,7 @@ GenomeContentStrategy,TRUE,TRUE,14,1,business-genome,business-genome,1,FALSE
 GenomeMarketingSnapshot,TRUE,TRUE,17,1,business-genome,business-genome,1,FALSE
 GenomeCrossDomainSnapshot,TRUE,TRUE,14,1,apps/server business-genome,business-genome,2,FALSE
 BusinessConstitutionVersion,TRUE,TRUE,17,1,business-genome,apps/server business-genome,2,FALSE
-KeyActionProposal,TRUE,TRUE,55,0,apps/server business-genome key-autonomy key-cortex temporal-flow,ai apps/server key-autonomy,6,FALSE
+KeyActionProposal,TRUE,TRUE,55,0,apps/server apps/voice-agent business-genome key-autonomy key-cortex livekit temporal-flow,ai apps/server apps/voice-agent key-autonomy livekit,8,FALSE
 MarketStrategy,TRUE,TRUE,11,1,business-genesis,business-genesis,1,FALSE
 Competitor,TRUE,TRUE,10,1,business-genesis,business-genesis,1,FALSE
 DriveSyncCursor,TRUE,TRUE,8,1,,ai,1,FALSE
@@ -61,7 +61,7 @@ PayrollRun,TRUE,TRUE,16,1,ai apps/server finance payroll,apps/server payroll,4,F
 PayrollItem,TRUE,TRUE,12,3,payroll,,1,FALSE
 StaffPerformanceSnapshot,TRUE,TRUE,17,2,staff-performance,apps/server staff-performance,2,FALSE
 DelegationRule,TRUE,TRUE,13,1,ai core/authority structure,structure,3,FALSE
-Contact,TRUE,TRUE,120,4,actions ai analytics apps/server autopilot bookings business-command-center calendar call-tasks command commerce communications connect contracts conversion core/auth core/communications core/connectors crm diagnostics email-marketing expenses finance flow gamification growth-intelligence identity intelligence key-autonomy key-cortex keystore lead-forms marketplace momentum notifications onboarding-concierge os packages/api packages/db people-flow portal public-events reports retainers security-audit shopify site subscriptions trash whatsapp,ai apps/server autopilot calendar commerce connect conversion core/connectors crm device email-marketing flow key-inbox lead-forms onboarding-concierge packages/api packages/db public-events shopify site structure trash,53,FALSE
+Contact,TRUE,TRUE,120,4,actions ai analytics apps/server apps/voice-agent autopilot bookings business-command-center calendar call-tasks command commerce communications connect contracts conversion core/auth core/commerce core/communications core/connectors crm diagnostics email-marketing expenses finance flow gamification growth-intelligence identity intelligence key-autonomy key-cortex keystore lead-forms livekit marketplace momentum notifications onboarding-concierge os packages/api packages/db people-flow portal public-events reports retainers security-audit shopify site subscriptions trash whatsapp,ai apps/server autopilot calendar commerce connect conversion core/connectors crm device email-marketing flow key-inbox lead-forms onboarding-concierge packages/api packages/db public-events shopify site structure trash,56,FALSE
 CustomFieldDefinition,TRUE,TRUE,15,0,crm,apps/server crm,2,FALSE
 ContactCustomFieldValue,FALSE,,8,2,apps/server crm,apps/server crm,2,FALSE
 Tag,TRUE,TRUE,7,0,,apps/server,1,FALSE
@@ -99,7 +99,7 @@ Product,TRUE,TRUE,40,1,ai apps/server blueprint business-command-center catalog 
 ProductTierPrice,TRUE,TRUE,9,2,apps/server commerce,apps/server commerce,2,FALSE
 Quote,TRUE,TRUE,30,2,ai analytics apps/server blueprint business-command-center calendar command commerce connect crm finance flow gamification intelligence os public-events trash,apps/server calendar commerce connect crm trash,17,FALSE
 QuoteItem,FALSE,,9,2,apps/server commerce,apps/server commerce,2,FALSE
-Invoice,TRUE,TRUE,45,7,(root) actions ai analytics apps/server autopilot blueprint bookings business-command-center calendar change-orders command commerce communications continental-ops conversion core/connectors core/observability core/prisma crm diagnostics email-marketing expenses finance flow gamification growth-intelligence identity intelligence key-cortex marketplace momentum notifications onboarding-concierge os payments portal projects public-events reports retainers site time-tracking trash,apps/server bookings calendar commerce conversion core/connectors core/deterministic crm marketplace onboarding-concierge site trash,45,FALSE
+Invoice,TRUE,TRUE,45,7,(root) actions ai analytics apps/server apps/voice-agent autopilot blueprint bookings business-command-center calendar change-orders command commerce communications continental-ops conversion core/connectors core/observability core/prisma crm diagnostics email-marketing expenses finance flow gamification growth-intelligence identity intelligence key-cortex livekit marketplace momentum notifications onboarding-concierge os payments portal projects public-events reports retainers site time-tracking trash whatsapp,apps/server bookings calendar commerce conversion core/connectors core/deterministic crm marketplace onboarding-concierge site trash,48,FALSE
 InvoiceItem,FALSE,,9,2,ai apps/server commerce expenses finance flow key-cortex,apps/server commerce,7,FALSE
 Payment,TRUE,TRUE,17,1,(root) apps/server business-command-center commerce communications core/connectors crm diagnostics finance intelligence key-cortex marketplace payments reports site webhooks,apps/server commerce marketplace payments site,16,FALSE
 WebhookEvent,TRUE,TRUE,6,0,apps/server payments,apps/server commerce payments structure whatsapp,5,FALSE
@@ -109,7 +109,7 @@ StaffMember,TRUE,TRUE,14,1,ai apps/server bookings catalog commerce conversion c
 Service,TRUE,TRUE,20,1,ai apps/server bookings business-command-center catalog commerce conversion crm diagnostics email-marketing expenses flow identity key-cortex marketing packages/api seo site structure templates trash,apps/server calendar catalog,22,FALSE
 Availability,FALSE,,6,1,bookings key-cortex,apps/server bookings key-cortex,3,FALSE
 Skill,FALSE,,7,0,ai apps/server core/prisma,ai apps/server,3,FALSE
-Booking,TRUE,TRUE,29,8,actions ai analytics apps/server autopilot blueprint bookings business-command-center calendar command commerce communications conversion core/connectors crm diagnostics email-marketing flow gamification growth-intelligence identity intelligence key-cortex keyflow-command momentum os packages/api portal reports site structure subscriptions temporal trash,apps/server bookings calendar commerce crm flow packages/api structure trash,34,FALSE
+Booking,TRUE,TRUE,29,8,actions ai analytics apps/server apps/voice-agent autopilot blueprint bookings business-command-center calendar command commerce communications conversion core/connectors crm diagnostics email-marketing flow gamification growth-intelligence identity intelligence key-cortex keyflow-command livekit momentum os packages/api portal reports site structure subscriptions temporal trash whatsapp,apps/server bookings calendar commerce crm flow packages/api structure trash,37,FALSE
 BookingWaitlistEntry,TRUE,TRUE,21,5,apps/server bookings,apps/server bookings,2,FALSE
 SocialConnection,TRUE,TRUE,14,1,apps/server communications content core/config core/connectors diagnostics integration-hub key-cortex packages/api social,apps/server content core/config core/connectors social,10,FALSE
 SocialPost,TRUE,TRUE,17,1,ai calendar email-marketing flow gamification key-cortex marketing social subscriptions trash,apps/server calendar content marketplace social trash,13,FALSE
@@ -119,8 +119,8 @@ OutboundContent,TRUE,TRUE,18,2,communications content core/config,apps/server co
 OutboundVariant,FALSE,,11,1,communications,communications crm flow,3,FALSE
 OutboundDelivery,TRUE,TRUE,35,3,apps/server communications core/prisma crm,apps/server communications crm flow,5,FALSE
 DeliveryEvent,FALSE,,12,1,communications,communications,1,FALSE
-WhatsAppContact,TRUE,TRUE,12,2,ai crm whatsapp,apps/server crm whatsapp,4,FALSE
-WhatsAppMessage,TRUE,TRUE,20,2,ai apps/server crm whatsapp,ai apps/server whatsapp,4,FALSE
+WhatsAppContact,TRUE,TRUE,12,2,ai apps/voice-agent crm whatsapp,apps/server crm whatsapp,5,FALSE
+WhatsAppMessage,TRUE,TRUE,20,2,ai apps/server crm key-cortex whatsapp,ai apps/server whatsapp,5,FALSE
 SocialEngagement,TRUE,TRUE,14,1,ai,content key-cortex social,4,FALSE
 Automation,TRUE,TRUE,13,1,ai apps/server automation diagnostics flow gamification key-cortex subscriptions,apps/server automation flow key-cortex,8,FALSE
 CrossModuleWorkflow,TRUE,TRUE,10,1,apps/server flow,flow,2,FALSE
@@ -132,16 +132,16 @@ TimeEntry,TRUE,TRUE,19,4,apps/server payroll staff-performance time-tracking,app
 ProjectTemplate,TRUE,TRUE,7,2,flow projects,apps/server projects,3,FALSE
 ProjectPlan,TRUE,TRUE,21,4,apps/server projects,apps/server projects,2,FALSE
 ProjectPlanEvent,FALSE,,27,1,apps/server projects,apps/server projects,2,FALSE
-SupportTicket,TRUE,TRUE,17,4,ai apps/server helpdesk,apps/server apps/voice-agent helpdesk,4,FALSE
+SupportTicket,TRUE,TRUE,17,4,ai apps/server helpdesk,apps/server apps/voice-agent helpdesk livekit,5,FALSE
 Site,TRUE,TRUE,8,1,intelligence packages/api trash,trash,3,FALSE
 AutopilotTask,TRUE,TRUE,22,1,apps/server autopilot commerce crm key-cortex keyflow-command task-assignments,apps/server autopilot commerce seo,8,FALSE
 DelegationLoop,TRUE,TRUE,16,1,ai autopilot key-cortex,apps/server autopilot key-cortex,4,FALSE
 DelegationLoopRun,TRUE,TRUE,15,2,autopilot,autopilot,1,FALSE
 Notification,TRUE,TRUE,9,1,apps/server bookings commerce core/connectors diagnostics marketplace notifications payments,apps/server commerce flow marketplace notifications payments site,10,FALSE
 CustomerNotificationLog,TRUE,TRUE,14,1,apps/server commerce flow notifications,apps/server notifications,4,FALSE
-Subscription,TRUE,TRUE,17,1,apps/server site subscriptions,apps/server subscriptions,3,FALSE
+Subscription,TRUE,TRUE,17,1,apps/server key-cortex site subscriptions,apps/server subscriptions,4,FALSE
 SubscriptionPayment,TRUE,TRUE,15,1,apps/server subscriptions,subscriptions,2,FALSE
-AiUsageLog,TRUE,TRUE,20,1,ai apps/server diagnostics subscriptions,ai apps/server,4,FALSE
+AiUsageLog,TRUE,TRUE,20,1,ai apps/server diagnostics key-cortex subscriptions,ai apps/server apps/voice-agent key-cortex,6,FALSE
 AiUsageAlert,TRUE,TRUE,7,0,ai,ai,1,FALSE
 ExpenseCategory,TRUE,TRUE,13,2,ai apps/server commerce expenses finance reports templates,apps/server expenses finance templates,7,FALSE
 Expense,TRUE,TRUE,31,4,(root) ai apps/server blueprint command commerce expenses finance identity intelligence key-cortex marketplace os projects reports subscriptions trash,apps/server expenses trash,17,FALSE
@@ -250,9 +250,9 @@ AutopilotSettings,TRUE,TRUE,17,1,(root) ai apps/server key-autonomy,(root) ai ap
 BusinessAutonomyProfile,TRUE,TRUE,10,1,apps/server key-autonomy,apps/server key-autonomy key-cortex,3,FALSE
 AutonomyDailySpend,TRUE,TRUE,8,1,key-autonomy,key-autonomy,1,FALSE
 AutonomyDailyActionCount,TRUE,TRUE,8,1,key-autonomy,key-autonomy,1,FALSE
-IdempotencyKey,TRUE,TRUE,10,1,apps/server commerce core/deterministic key-cortex marketing marketplace notifications site,ai apps/server commerce core/config core/deterministic key-autonomy key-cortex key-inbox marketing notifications site,12,FALSE
-SagaExecution,TRUE,TRUE,11,1,apps/server core/deterministic,core/deterministic key-cortex,3,FALSE
-SagaStep,FALSE,,13,1,apps/server key-cortex,core/deterministic key-cortex,3,FALSE
+IdempotencyKey,TRUE,TRUE,10,1,apps/server capabilities commerce core/deterministic key-cortex marketing marketplace notifications site,ai apps/server commerce core/config core/deterministic key-autonomy key-cortex key-inbox marketing notifications site,13,FALSE
+SagaExecution,TRUE,TRUE,11,1,apps/server core/deterministic,apps/server core/deterministic key-cortex,3,FALSE
+SagaStep,FALSE,,13,1,apps/server key-cortex,apps/server core/deterministic key-cortex,3,FALSE
 AiGoal,TRUE,TRUE,12,1,apps/server key-cortex,ai apps/server key-cortex,3,FALSE
 AiPlanResult,TRUE,TRUE,9,2,,key-cortex,1,FALSE
 KeyCortexTriggerRule,TRUE,TRUE,11,1,apps/server key-cortex,apps/server key-cortex,2,FALSE
@@ -271,7 +271,7 @@ RevenueAction,TRUE,TRUE,20,1,apps/server commerce finance site,apps/server comme
 CommandItem,TRUE,TRUE,40,1,admin-analytics apps/server command finance intelligence key-cortex packages/api site,apps/server command finance intelligence site,8,FALSE
 FinanceActionItem,TRUE,TRUE,20,1,ai apps/server commerce finance notifications,apps/server finance,5,FALSE
 KeyflowNote,TRUE,TRUE,12,1,keyflow-command,keyflow-command,1,FALSE
-AiMemory,TRUE,TRUE,13,1,(root) ai apps/server key-cortex,ai apps/server core/config key-cortex,5,FALSE
+AiMemory,TRUE,TRUE,13,1,(root) ai apps/server apps/voice-agent key-cortex,ai apps/server core/config key-cortex,6,FALSE
 AiMemoryEmbedding,TRUE,TRUE,11,1,apps/server key-cortex,ai apps/server key-cortex,3,FALSE
 AiPlan,TRUE,TRUE,24,3,ai apps/server core/deterministic key-cortex structure,ai apps/server identity key-cortex,6,FALSE
 BusinessMatch,TRUE,TRUE,12,2,ai,ai,1,FALSE
@@ -342,7 +342,7 @@ BusinessEvent,TRUE,TRUE,22,1,(root) admin-platform analytics apps/server busines
 Evidence,TRUE,TRUE,16,1,ai apps/server evidence key-cortex,apps/server evidence,4,FALSE
 TaskAssignment,FALSE,,9,0,ai apps/server task-assignments,crm projects task-assignments,5,FALSE
 ContentRequest,TRUE,TRUE,28,2,ai apps/server content-ops structure,apps/server content-ops,4,FALSE
-ContentDeliveryPackage,TRUE,TRUE,13,1,ai content-ops,content-ops,2,FALSE
+ContentDeliveryPackage,TRUE,TRUE,13,1,content-ops,content-ops,1,FALSE
 CallLog,TRUE,TRUE,16,1,ai apps/server call-tasks structure,ai apps/server call-tasks structure,4,FALSE
 ApprovalRequest,TRUE,TRUE,16,1,ai approvals apps/server business-command-center governance key-cortex,ai approvals apps/server,6,FALSE
 ApprovalStep,FALSE,,10,1,,approvals apps/server core/config,3,FALSE
@@ -384,7 +384,7 @@ TriggerDefinition,TRUE,TRUE,11,0,communications,communications,1,FALSE
 MediaAsset,TRUE,TRUE,18,0,device key-cortex,apps/server device,3,FALSE
 VisualIntake,TRUE,TRUE,15,0,device key-cortex,device,2,FALSE
 ExtractedEntity,TRUE,TRUE,12,0,device key-cortex,device,2,FALSE
-VoiceSession,TRUE,TRUE,13,0,device livekit,device livekit,2,FALSE
+VoiceSession,TRUE,TRUE,13,0,apps/voice-agent device key-cortex livekit,apps/voice-agent device livekit,4,FALSE
 KeyVoicePreference,TRUE,TRUE,15,0,device,device,1,FALSE
 AutomationFlow,TRUE,TRUE,17,0,analytics flow trash,apps/server flow trash,4,FALSE
 FlowVersion,FALSE,,11,1,flow,apps/server flow,2,FALSE
@@ -441,3 +441,7 @@ CrmTask,TRUE,TRUE,13,2,key-cortex,apps/server crm,3,FALSE
 CrmActivity,TRUE,TRUE,10,2,key-cortex,apps/server crm,3,FALSE
 HelpdeskTicket,TRUE,TRUE,13,1,,,0,TRUE
 SupportTicketMessage,TRUE,TRUE,9,1,helpdesk,helpdesk,1,FALSE
+KeySelfModelSnapshot,TRUE,TRUE,20,0,key-cortex,apps/server key-cortex,2,FALSE
+KeySelfModelEntity,TRUE,TRUE,11,1,,,0,TRUE
+KeySelfModelEdge,TRUE,TRUE,10,1,,,0,TRUE
+KeyEpistemicClaim,TRUE,TRUE,15,1,,,0,TRUE
