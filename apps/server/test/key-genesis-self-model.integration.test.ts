@@ -54,7 +54,7 @@ describe.skipIf(!hasLiveDb)('LIVE PG16 — KEY-GENESIS-001 (KG-02/KG-03) Bitempo
     expect(v1.stateKind).toBe('CURRENT');
     expect(v1.validTo).toBeNull();
     expect(v1.entities.length).toBeGreaterThanOrEqual(50);
-    expect(constitutionalSummary?.totalClauses).toBe(529);
+    expect(constitutionalSummary?.totalClauses).toBe(563);
 
     // 2. Propose v2 with an unresolved epistemic CONFLICT -> GEN-INV-03 MUST block promotion
     const nowIso = new Date().toISOString();

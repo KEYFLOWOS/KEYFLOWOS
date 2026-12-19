@@ -123,6 +123,8 @@ export interface IndependentReviewReceipt {
   reviewedAt: string;
   evidenceUri: string;
   ciGreen: boolean;
+  attestationMethod?: 'HMAC_SHA256' | 'GITHUB_API' | 'UNSIGNED';
+  signature?: string;
 }
 
 export interface SelfModelSnapshotRecord {
@@ -184,6 +186,9 @@ export interface ConstitutionClauseInput {
   productionFiles?: string[];
   proofSpecFiles?: string[];
   verificationKind?: string;
+  enforceabilityClass?: string;
+  proofDepth?: string;
+  policyRuleId?: string | null;
   notes?: string;
 }
 
@@ -192,6 +197,9 @@ export interface RuntimeEvidenceContext {
   deployedCommitSha: string | null;
   ciVerdictCommitSha: string | null;
   ciGreen: boolean;
+  signingKey?: string;
+  compiledManifestVerified?: boolean;
+  agentCompliancePct?: number;
   runtimeProbes: Record<
     string,
     {
@@ -199,6 +207,8 @@ export interface RuntimeEvidenceContext {
       status: 'PASS' | 'FAIL';
       measuredAt: string;
       probeId: string;
+      attestationMethod?: 'HMAC_SHA256' | 'UNSIGNED';
+      signature?: string;
     }
   >;
   measuredAt: string;
@@ -221,6 +231,44 @@ export interface ConstitutionalClauseBinding {
   driftReason: string | null;
 }
 
+export interface ConstitutionalMechanismCoverage {
+  totalClauses: number;
+  enforceableTotal: number;
+  fullyVerifiedCount: number;
+  partiallyEnforcedCount: number;
+  humanJudgmentOrDirectiveCount: number;
+  deferredOrSupersededCount: number;
+  missingImplementationCount: number;
+  ciLiveVerdictVerified: boolean;
+  mechanisms: {
+    formalSpecificationPct: number;
+    codeImplementationPct: number;
+    ciVerificationPct: number;
+    runtimeEnforcementPct: number;
+    agentCompliancePct: number;
+    independentEvidencePct: number;
+  };
+  proofDepthBreakdown: {
+    P5_LIVE_PROBE: number;
+    P4_INTEGRATION_DB: number;
+    P3_BEHAVIORAL_UNIT: number;
+    P2_STRUCTURAL_AST: number;
+    P1_PRESENCE: number;
+    NON_CODE: number;
+  };
+  antiFalseGreenNote: string;
+}
+
+export interface RuntimeProbeSummaryItem {
+  probeId: string;
+  status: 'PASS' | 'FAIL';
+  commitSha: string;
+  measuredAt: string;
+  signatureVerified: boolean;
+  detail: string;
+  coveredRuleCount: number;
+}
+
 export interface ConstitutionalBindingSummary {
   totalClauses: number;
   activeCommitSha: string;
@@ -235,4 +283,6 @@ export interface ConstitutionalBindingSummary {
   driftedRuleIds: string[];
   unverifiedRuntimeRuleIds: string[];
   bindings: ConstitutionalClauseBinding[];
+  mechanismCoverage?: ConstitutionalMechanismCoverage;
+  runtimeProbeReceipts?: RuntimeProbeSummaryItem[];
 }

@@ -15,3 +15,5 @@ export * from "./phone-bridge";
 export * from "./capabilities";
 export * from "./forge";
 export * from "./self-model";
+export * from "./governance";
+export * from "./agent-harness";

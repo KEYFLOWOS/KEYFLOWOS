@@ -1,29 +1,50 @@
 {
   "schema": "keyflowos.canonical.enforcement-and-rd-ledger.v1",
   "version": "1.0.0",
-  "auditAnchorCommit": "31c1ce2af",
+  "auditAnchorCommit": "5aa8f27",
   "liveProductionCommit": "fe0e6a609",
-  "updatedUtc": "2026-12-17T19:18:00Z",
+  "updatedUtc": "2026-12-19T04:50:00Z",
   "auditCommand": "node scripts/ci/audit-enforcement-truth.mjs --json",
   "constitution529Truth": {
     "sourceRegistry": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
-    "totalClauses": 529,
-    "enforcedInCodeClaimed": 344,
+    "schemaVersion": "2.0.0",
+    "totalClauses": 563,
+    "enforcedInCodeClaimed": 348,
     "verifiedBreakdown": {
-      "wiredRuntimeAppOrPkg": 318,
-      "ciOrScriptEnforced": 26,
+      "wiredRuntimeAppOrPkg": 312,
+      "schemaOrSqlEnforced": 0,
+      "ciOrScriptEnforced": 36,
+      "jsonOnlyPaperGreen": 0,
       "unwiredRegistryOnlyRuntimeFiles": 0,
       "testOrFixtureOnlyProductionFiles": 0
     },
     "nonCodeBreakdown": {
-      "enforcedOnOrchestrationPlane": 42,
+      "enforcedOnOrchestrationPlane": 57,
       "deferredPostV1": 17,
-      "definitionOrProcessDirective": 95,
-      "humanOrPolicyOnly": 17,
+      "definitionOrProcessDirective": 107,
+      "humanOrPolicyOnly": 20,
       "supersededOrWithdrawn": 14
     },
     "unwiredRegistryOnlyClauses": [],
     "testOrFixtureOnlyClauses": []
+  },
+  "executableConstitutionWavesAF": {
+    "branch": "feat/executable-constitution-waves-a-f",
+    "wavesCompleted": ["A", "B", "C", "D", "E", "F"],
+    "governanceGateWorkflow": ".github/workflows/constitutional-governance-gate.yml",
+    "agentComplianceWorkflow": ".github/workflows/agent-compliance.yml",
+    "compilerScript": "scripts/constitution/compile-constitution.mjs",
+    "preToolGuardScript": "scripts/agent-harness/pre-tool-guard.mjs",
+    "liveRuntimeProbeCount": 8,
+    "formalPropertyTrialCount": 10500,
+    "adversarialVectorCount": 8,
+    "mcpGovernanceTools": 7,
+    "agentBridgeVersion": "0.5.0",
+    "humanOnlyPostMergeActions": [
+      "bash scripts/governance/apply-ruleset-hardening.sh --apply (GitHub Ruleset 28066634)",
+      "bash infrastructure/agent-bridge/deploy-staging.sh --apply (Supabase keyflow-agent-hub-staging v0.5.0)",
+      "Owner-triggered deploy-production.yml on Hetzner VPS 37.27.27.0 (D-239/D-240)"
+    ]
   },
   "structuralFitnessRatchetTruth": {
     "zeroDebtPassed": {
@@ -35,9 +56,9 @@
       "unguardedSchedulerFiles": 0
     },
     "openStructuralDebt": {
-      "moduleDagMaxSccSize": 58,
-      "moduleDagCyclicModules": 58,
-      "moduleDagBidirectionalPairs": 48,
+      "moduleDagMaxSccSize": 57,
+      "moduleDagCyclicModules": 57,
+      "moduleDagBidirectionalPairs": 44,
       "moduleDagForwardRefCount": 219,
       "directModelGatewayCallers": 6
     }
@@ -55,23 +76,24 @@
   "criticalScorecard": {
     "currentDeployedLive": 7.4,
     "currentOriginMain": 8.0,
-    "projectedAfterStage3WaveD": 8.9,
+    "projectedAfterStage3WaveD": 9.3,
     "targetWithL7FieldProof": 9.8,
     "dimensions": [
-      { "name": "Security & Tenant Isolation", "liveScore": 9.5, "afterWaveD": 9.8, "blockerFor10": "Merge PR #655 (U05-R1) + live 18-journey proof (LIM-02)" },
-      { "name": "Deterministic Core & Financial Accuracy", "liveScore": 8.4, "afterWaveD": 9.0, "blockerFor10": "Live bank feed + 30-day production reconciliation" },
-      { "name": "UX Simplicity & Self-Adapting Dormant Capacity", "liveScore": 7.0, "afterWaveD": 8.8, "blockerFor10": "Merge PR #673 (D01) + real operator usability feedback" },
-      { "name": "Multi-Industry Reusable Capabilities", "liveScore": 7.8, "afterWaveD": 8.9, "blockerFor10": "Merge PR #674 (D02) + wire B08 marketing/video/research controllers" },
-      { "name": "Codebase Modularity & Acyclic Architecture", "liveScore": 6.6, "afterWaveD": 8.0, "blockerFor10": "Merge PR #676 (D04) + break 58-module NestJS circular SCC (219 forwardRefs)" },
-      { "name": "Production Ops Hygiene & Verified Recovery", "liveScore": 6.5, "afterWaveD": 8.6, "blockerFor10": "Merge PR #675 (D05) + human execution of backup/restore drill on 37.27.27.0" },
+      { "name": "Security & Tenant Isolation", "liveScore": 9.5, "afterWaveD": 9.8, "blockerFor10": "Live 18-journey proof (LIM-02) + prod deploy" },
+      { "name": "Deterministic Core & Financial Accuracy", "liveScore": 8.4, "afterWaveD": 9.4, "blockerFor10": "Live bank feed + 30-day production reconciliation" },
+      { "name": "Executable Constitution & Universal Agent Governance", "liveScore": 6.4, "afterWaveD": 9.5, "blockerFor10": "Owner-only ruleset 28066634 apply + Agent Bridge v0.5.0 staging deploy" },
+      { "name": "UX Simplicity & Self-Adapting Dormant Capacity", "liveScore": 7.0, "afterWaveD": 8.8, "blockerFor10": "Real operator usability feedback" },
+      { "name": "Multi-Industry Reusable Capabilities", "liveScore": 7.8, "afterWaveD": 8.9, "blockerFor10": "Live multi-industry tenant validation" },
+      { "name": "Codebase Modularity & Acyclic Architecture", "liveScore": 6.6, "afterWaveD": 8.0, "blockerFor10": "Break 57-module NestJS circular SCC (219 forwardRefs)" },
+      { "name": "Production Ops Hygiene & Verified Recovery", "liveScore": 6.5, "afterWaveD": 8.6, "blockerFor10": "Human execution of backup/restore drill on 37.27.27.0" },
       { "name": "Real-World Business Autonomy (Benchmark-001 L7)", "liveScore": 4.5, "afterWaveD": 6.0, "blockerFor10": "14-30 days real tenant operations on keyflowos.com with live credentials" }
     ]
   },
   "activeParallelLanesRegistry": [
-    { "lane": "U05-R1 Deterministic-First Model Auth (LC-D40a)", "prs": [655], "status": "36/36 CI green; independent re-audit CODE_REMEDIATIONS_VERIFIED_GREEN; held OPEN pending human merge + LIM-02 live proof" },
-    { "lane": "Stage 3 Wave D Global Code Ceiling (D01-D05)", "prs": [673, 674, 675, 676], "status": "All 4 PRs 36/36 CI green & MERGEABLE/CLEAN; awaiting convergence go-ahead" },
-    { "lane": "KEY-GENESIS-001 Self-Evolving Cognition (KG-01..KG-09)", "prs": [656, 657, 658, 660, 663, 664, 671], "status": "#656 CLEAN; #657/#658/#660/#663/#664/#671 need update-branch from main (#665 override fix)" },
-    { "lane": "Wave 3 Core Hardening & Observability", "prs": [661, 662, 670, 672], "status": "#668 and #669 MERGED on main; #661/#670 running CI; #662/#672 need branch refresh" },
-    { "lane": "Legacy / Superseded Cleanup Candidates", "prs": [310, 353, 354, 355, 356, 357, 379], "status": "#310 conflicting (Nov 28); #353-#357 superseded by Dependabot group #379" }
+    { "lane": "Executable Living Constitution & Universal Agent Governance (Waves A-F)", "prs": [], "status": "Implemented & verified on branch feat/executable-constitution-waves-a-f (563 clauses v2, compiler, HMAC evidence validator, 8 live runtime probes, 12-step agent harness, inbound MCP gateway, Agent Bridge v0.5.0, 10,500-trial formal proofs)" },
+    { "lane": "U05-R1 Deterministic-First Model Auth (LC-D40a)", "prs": [655], "status": "Merged on main; formal closure awaits live-backend 18-journey LIM-02 proof + independent reviewer sign-off" },
+    { "lane": "Stage 3 Wave D Global Code Ceiling (D01-D05)", "prs": [673, 674, 675, 676], "status": "Merged on main; awaiting human-only production deploy from fe0e6a609 (D-239/D-240)" },
+    { "lane": "KEY-GENESIS-001 Self-Evolving Cognition (KG-01..KG-09)", "prs": [656, 657, 658, 660, 663, 664, 671], "status": "Core merged + upgraded in Wave D with live cryptographic runtime probes and 6-mechanism dashboard" },
+    { "lane": "Wave 3 Core Hardening, Observability & Ruleset Convergence", "prs": [661, 662, 668, 669, 670, 672], "status": "Core hardening merged; owner-only ruleset 28066634 hardening + Agent Bridge v0.5.0 staging deploy queued post-merge" }
   ]
 }
