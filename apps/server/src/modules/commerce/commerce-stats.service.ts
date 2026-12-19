@@ -1,7 +1,6 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
 import type { InvoiceStatus } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { D13_CURRENCIES, normalizeCurrency } from '../finance/posting.service';
@@ -320,56 +319,6 @@ export class CommerceStatsService {
         this.cache.delete(key);
       }
     }
-  }
-
-  /**
-   * FU-COMMERCE-STATS-CACHE-WRITERS: clear the 60s stats cache whenever any
-   * invoice, payment, credit-note, store-order, booking-invoice, quote, or
-   * product writer commits — even when it does not route through CommerceService.
-   */
-  private invalidateFromEvent(payload: unknown): void {
-    const businessId = extractBusinessIdFromEvent(payload);
-    if (businessId) this.invalidateCache(businessId);
-  }
-
-  @OnEvent('invoice.*')
-  onInvoiceEvent(payload: unknown): void {
-    this.invalidateFromEvent(payload);
-  }
-
-  @OnEvent('payment.*')
-  onPaymentEvent(payload: unknown): void {
-    this.invalidateFromEvent(payload);
-  }
-
-  @OnEvent('credit_note.*')
-  onCreditNoteEvent(payload: unknown): void {
-    this.invalidateFromEvent(payload);
-  }
-
-  @OnEvent('store_order.*')
-  onStoreOrderEvent(payload: unknown): void {
-    this.invalidateFromEvent(payload);
-  }
-
-  @OnEvent('booking.invoice_created')
-  onBookingInvoiceCreated(payload: unknown): void {
-    this.invalidateFromEvent(payload);
-  }
-
-  @OnEvent('quote.*')
-  onQuoteEvent(payload: unknown): void {
-    this.invalidateFromEvent(payload);
-  }
-
-  @OnEvent('product.*')
-  onProductEvent(payload: unknown): void {
-    this.invalidateFromEvent(payload);
-  }
-
-  @OnEvent('catalog.product.*')
-  onCatalogProductEvent(payload: unknown): void {
-    this.invalidateFromEvent(payload);
   }
 
   getCacheMetrics() {

@@ -8,6 +8,7 @@ import { FinancialCopilotController } from './financial-copilot.controller';
 import { RecurringInvoiceController } from './recurring-invoice.controller';
 import { CommerceService } from './commerce.service';
 import { CommerceStatsService } from './commerce-stats.service';
+import { CommerceStatsCacheListener } from './commerce-stats-cache.listener';
 import { InvoiceWorkflowService } from './invoice-workflow.service';
 import { InvoiceOverdueScheduler } from './invoice-overdue.scheduler';
 import { QuoteStaleScheduler } from './quote-stale.scheduler';
@@ -100,6 +101,7 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
     { provide: COMMERCE_INVOICE_PORT, useExisting: CommerceService },
     ReadyToSendService,
     CommerceStatsService,
+    CommerceStatsCacheListener,
     InvoiceWorkflowService,
     InvoiceOverdueScheduler,
     QuoteStaleScheduler,

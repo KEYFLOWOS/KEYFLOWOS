@@ -21,6 +21,7 @@ import {
   extractBusinessIdFromEvent,
   zonedMonthBounds,
 } from './commerce-stats.service';
+import { CommerceStatsCacheListener } from './commerce-stats-cache.listener';
 
 interface MutableInvoice {
   id: string;
@@ -139,6 +140,7 @@ describe('FU-COMMERCE-STATS-CACHE-WRITERS: live EventBusModule invalidation and 
       imports: [EventBusModule],
       providers: [
         CommerceStatsService,
+        CommerceStatsCacheListener,
         { provide: PrismaService, useValue: prisma },
       ],
     }).compile();
