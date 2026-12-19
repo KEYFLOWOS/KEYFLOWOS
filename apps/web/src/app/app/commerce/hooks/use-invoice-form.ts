@@ -10,14 +10,15 @@ export interface InvoicePrefill {
   dueDate?: string;
 }
 
-export function useInvoiceForm() {
+export function useInvoiceForm(defaultTaxRate?: number | null) {
+  const initialTaxRate = defaultTaxRate != null && Number.isFinite(defaultTaxRate) ? String(defaultTaxRate) : "";
   const [showInvoiceBuilder, setShowInvoiceBuilder] = useState(false);
   const [editingInvoiceId, setEditingInvoiceId] = useState<string | null>(null);
   const [invoiceForm, setInvoiceForm] = useState<InvoiceFormState>({
     contactId: "",
     dueDate: "",
     items: [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }],
-    taxRate: "12.5",
+    taxRate: initialTaxRate,
     discountType: "PERCENT",
     discountValue: "",
     notes: "",
@@ -29,12 +30,12 @@ export function useInvoiceForm() {
       contactId: "",
       dueDate: "",
       items: [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }],
-      taxRate: "12.5",
+      taxRate: initialTaxRate,
       discountType: "PERCENT",
       discountValue: "",
       notes: "",
     });
-  }, []);
+  }, [initialTaxRate]);
 
   const handleNewInvoice = useCallback(() => {
     setShowInvoiceBuilder((prev) => !prev);
@@ -48,13 +49,13 @@ export function useInvoiceForm() {
       items: data.items?.length
         ? data.items
         : [{ id: generateItemId(), productId: "", description: "", quantity: "1", unitPrice: "" }],
-      taxRate: "12.5",
+      taxRate: initialTaxRate,
       discountType: "PERCENT",
       discountValue: "",
       notes: data.notes ?? "",
     });
     setShowInvoiceBuilder(true);
-  }, []);
+  }, [initialTaxRate]);
 
   return {
     showInvoiceBuilder,
