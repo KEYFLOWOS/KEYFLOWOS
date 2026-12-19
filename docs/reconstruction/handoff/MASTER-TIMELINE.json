@@ -1,9 +1,9 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "dcf0c6ad626064e473bdd3b288431cfea4cbb476",
+ "main_sha": "6c74b89d07eacaa5f1067229c02658ddc98d137d",
  "totals": {
   "packets": 1277,
-  "left": 887,
+  "left": 882,
   "ready": 199
  },
  "milestones": [
@@ -12,29 +12,29 @@
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
    "window": {
     "earliest": "2026-12-20",
-    "latest": "2026-12-27"
+    "latest": "2026-12-25"
    },
    "packets": 342,
-   "left": 30,
-   "points_left": 40.5,
+   "left": 25,
+   "points_left": 33.5,
    "readiness": {
-    "done": 312,
-    "in flight": 15,
-    "waits on an owner answer": 1,
+    "done": 317,
+    "in flight": 12,
+    "waits on an owner answer": 0,
     "design or decision first (provisional)": 0,
-    "waits on earlier packets": 11,
+    "waits on earlier packets": 10,
     "ready to code": 3
    },
-   "left_without_deterministic_dod": 15,
+   "left_without_deterministic_dod": 12,
    "left_without_record": 7,
-   "max_depth": 8
+   "max_depth": 7
   },
   {
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": {
     "earliest": "2027-01-05",
-    "latest": "2027-03-02"
+    "latest": "2027-02-27"
    },
    "packets": 415,
    "left": 357,
@@ -56,7 +56,7 @@
    "name": "Phase 6: the three-business beta on the core engines",
    "window": {
     "earliest": "2027-02-18",
-    "latest": "2027-06-26"
+    "latest": "2027-06-24"
    },
    "packets": 186,
    "left": 177,
@@ -71,14 +71,14 @@
    },
    "left_without_deterministic_dod": 6,
    "left_without_record": 0,
-   "max_depth": 13
+   "max_depth": 12
   },
   {
    "id": "M4",
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
    "window": {
     "earliest": "2027-04-05",
-    "latest": "2027-11-03"
+    "latest": "2027-11-01"
    },
    "packets": 192,
    "left": 186,
@@ -93,14 +93,14 @@
    },
    "left_without_deterministic_dod": 12,
    "left_without_record": 0,
-   "max_depth": 10
+   "max_depth": 9
   },
   {
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
    "window": {
     "earliest": "2027-04-17",
-    "latest": "2028-01-25"
+    "latest": "2028-01-22"
    },
    "packets": 142,
    "left": 137,
@@ -133,61 +133,6 @@
   "unplaced_phase": []
  },
  "packets": [
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "DECIMALS-SERVER",
-   "title": "Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "M",
-   "priority": "P1",
-   "kind": "new",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MIGRATION-SET-A",
-    "SWP-INV-PUBLIC-LINK",
-    "KEY-TOOL-ALLOWLIST",
-    "SWP-STORE-LISTING-SERVER"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "decimals",
-    "migrations"
-   ],
-   "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
-    "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "CI and scripts",
-    "server: ai",
-    "server: commerce",
-    "server: core",
-    "server: finance"
-   ],
-   "journeys": [
-    "D",
-    "E"
-   ],
-   "unlocks_direct": [
-    "CLAIM-LOOP",
-    "MIGRATION-SET-B",
-    "SWEEP-RERUN-S4"
-   ],
-   "unlocks_all": 132
-  },
   {
    "milestone": "M1",
    "wave": 0,
@@ -325,8 +270,8 @@
   {
    "milestone": "M1",
    "wave": 0,
-   "id": "SWEEP-RERUN-S2",
-   "title": "Browser sweep checkpoint after step 2",
+   "id": "SWEEP-RERUN-S3",
+   "title": "Browser sweep checkpoint after step 3",
    "source": "V1-PLAN-RECUT",
    "lane": "gate",
    "size": "S",
@@ -337,28 +282,114 @@
    "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [
-    "GATE-HARNESS",
-    "GATE-JOURNEYS-A-F",
-    "GATE-JOURNEYS-G-L",
-    "SWP-CENSUS-HIDDEN"
+    "TOF-GRAPH-SCOPE-ARRAY",
+    "W11-OWNER-MAP-UNMAPPED-TOOLS",
+    "W11-CORTEX-INSIGHT-QUERIES",
+    "W11-CORTEX-SESSION-SNAPSHOT-SCOPE",
+    "W11-DISPATCH-REFUSAL-FINAL",
+    "W11-KEY-TRANSFER-INTEGER",
+    "TOF-FINANCE-CANONICAL-TOOLS",
+    "W11-OWNER-HELPER-REST",
+    "TOF-KEY-SELF-MODEL",
+    "TOF-KNOWLEDGE-UPLOAD",
+    "KEY-TOOL-ALLOWLIST",
+    "KEY-CRONS-FLAGS",
+    "SWP-TEAM-INVITE-SERVER",
+    "W11-OWNER-HELPER-D11",
+    "W11-PROVIDER-OUTAGE-503",
+    "W11-PROVIDER-OUTAGE-CONNECT",
+    "BIZ-SETTINGS-SERVER",
+    "SWP-ORDERBY-SINGLE-KEY",
+    "SWP-SEC-AUDIT-TRUTH",
+    "SWP-COA-UNIQUE-CODE",
+    "SWP-CRM-SEARCH",
+    "TOF-CONTACT-AUDIT-AWAIT",
+    "WA-E164-SERVER",
+    "TOF-WEBSITE-ENRICHMENT",
+    "SWP-LAYERS",
+    "FIX-CONTACT-PARAMS",
+    "MARKETING-REDIRECT-GATE",
+    "FAILURE-KIT",
+    "WA-HELPER",
+    "SWP-PROFILE-TEAMSIZE",
+    "BIZ-SETTINGS-WEB",
+    "SWP-KEY-CHAT-WEB",
+    "SWP-KEY-SHELL-SMOKE",
+    "SWP-BOOKING-SLOTS",
+    "NAV-A1",
+    "SWEEP-RERUN-S2"
    ],
    "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "gate"
    ],
-   "records": [
-    "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
+   "records": [],
    "areas": [
     "docs"
    ],
    "journeys": [],
    "unlocks_direct": [
-    "SWEEP-RERUN-S3"
+    "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 54
+   "unlocks_all": 53
+  },
+  {
+   "milestone": "M1",
+   "wave": 0,
+   "id": "VAT-BASICS",
+   "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "M",
+   "priority": "P1",
+   "kind": "new",
+   "status": "in-progress",
+   "readiness": "in flight",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MIGRATION-SET-A",
+    "SWP-QUOTE-PUBLIC-PAGE",
+    "SWP-INV-DETAIL",
+    "CLAIM-LOOP",
+    "BIZ-SETTINGS-WEB"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "vat",
+    "migrations"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: commerce",
+    "server: core",
+    "server: finance",
+    "server: identity",
+    "web: /app/commerce",
+    "web: /app/profile",
+    "web: /public",
+    "web: /quote"
+   ],
+   "journeys": [
+    "A",
+    "E"
+   ],
+   "unlocks_direct": [
+    "MIGRATION-SET-B",
+    "SWEEP-RERUN-S6"
+   ],
+   "unlocks_all": 112
   },
   {
    "milestone": "M1",
@@ -398,39 +429,6 @@
     "SWP-QUERY-CORS-HEADERS"
    ],
    "unlocks_all": 53
-  },
-  {
-   "milestone": "M1",
-   "wave": 0,
-   "id": "FU-ARCH-MAP-REFRESH",
-   "title": "Regenerate the architecture dependency and inventory maps from the deterministic scanners",
-   "source": "V1-PLAN-RECUT",
-   "lane": "docs",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-A-genai.md",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-B-books-genome.md",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "architecture"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -718,204 +716,54 @@
   },
   {
    "milestone": "M1",
-   "wave": 0,
-   "id": "S0-DEPENDABOT-FREEZE",
-   "title": "Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted)",
+   "wave": 1,
+   "id": "MIGRATION-SET-B",
+   "title": "Rehearse the v1 hold migration set with deploy.sh against a production-like snapshot and record the single deploy",
    "source": "V1-PLAN-RECUT",
    "lane": "gate",
    "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on an owner answer",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [
-    "OQ-ALIAS2-01"
-   ],
-   "decisions": [
-    "dependabot"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/rnd/RND-H-HYGIENE.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "CI and scripts"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "GATE-JOURNEY-RUN"
-   ],
-   "unlocks_all": 49
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
-   "id": "CLAIM-LOOP",
-   "title": "Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one tap; the pay page tells the truth",
-   "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "M",
    "priority": "P0",
-   "kind": "new",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "SWP-INV-PUBLIC-LINK",
-    "DECIMALS-SERVER",
-    "SWP-STORE-LISTING-SERVER",
-    "SWP-INV-REFUND-UI"
-   ],
-   "unmet_deps": [
-    "DECIMALS-SERVER"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "alerts"
-   ],
-   "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
-    "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "server: commerce",
-    "server: core",
-    "web: /app/payments",
-    "web: /pay"
-   ],
-   "journeys": [
-    "E",
-    "H",
-    "I"
-   ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S5",
-    "VAT-BASICS"
-   ],
-   "unlocks_all": 130
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
-   "id": "SWEEP-RERUN-S3",
-   "title": "Browser sweep checkpoint after step 3",
-   "source": "V1-PLAN-RECUT",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P1",
    "kind": "new",
    "status": "todo",
    "readiness": "waits on earlier packets",
    "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [
-    "TOF-GRAPH-SCOPE-ARRAY",
-    "W11-OWNER-MAP-UNMAPPED-TOOLS",
-    "W11-CORTEX-INSIGHT-QUERIES",
-    "W11-CORTEX-SESSION-SNAPSHOT-SCOPE",
-    "W11-DISPATCH-REFUSAL-FINAL",
-    "W11-KEY-TRANSFER-INTEGER",
-    "TOF-FINANCE-CANONICAL-TOOLS",
-    "W11-OWNER-HELPER-REST",
-    "TOF-KEY-SELF-MODEL",
-    "TOF-KNOWLEDGE-UPLOAD",
-    "KEY-TOOL-ALLOWLIST",
-    "KEY-CRONS-FLAGS",
-    "SWP-TEAM-INVITE-SERVER",
-    "W11-OWNER-HELPER-D11",
-    "W11-PROVIDER-OUTAGE-503",
-    "W11-PROVIDER-OUTAGE-CONNECT",
-    "BIZ-SETTINGS-SERVER",
-    "SWP-ORDERBY-SINGLE-KEY",
-    "SWP-SEC-AUDIT-TRUTH",
-    "SWP-COA-UNIQUE-CODE",
-    "SWP-CRM-SEARCH",
-    "TOF-CONTACT-AUDIT-AWAIT",
-    "WA-E164-SERVER",
-    "TOF-WEBSITE-ENRICHMENT",
-    "SWP-LAYERS",
-    "FIX-CONTACT-PARAMS",
-    "MARKETING-REDIRECT-GATE",
-    "FAILURE-KIT",
-    "WA-HELPER",
-    "SWP-PROFILE-TEAMSIZE",
-    "BIZ-SETTINGS-WEB",
-    "SWP-KEY-CHAT-WEB",
-    "SWP-KEY-SHELL-SMOKE",
-    "SWP-BOOKING-SLOTS",
-    "NAV-A1",
-    "SWEEP-RERUN-S2"
+    "MIGRATION-SET-A",
+    "VAT-BASICS",
+    "DECIMALS-SERVER",
+    "TOF-TIER-PRICING-ROUTES"
    ],
    "unmet_deps": [
-    "SWEEP-RERUN-S2"
+    "VAT-BASICS"
    ],
    "owner_questions": [],
    "decisions": [
-    "gate"
+    "migrations",
+    "staging"
    ],
-   "records": [],
+   "records": [
+    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/health-beta-v1.json",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
    "areas": [
     "docs"
    ],
    "journeys": [],
    "unlocks_direct": [
-    "SWEEP-RERUN-S4"
-   ],
-   "unlocks_all": 53
-  },
-  {
-   "milestone": "M1",
-   "wave": 1,
-   "id": "SWP-QUERY-CORS-HEADERS",
-   "title": "Public visitor/cart/checkout events pass CORS (X-Visitor-Id, X-Session-Id allowed)",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P3",
-   "kind": "kept",
-   "status": "in-progress",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "W11-QUERY-DTO-COERCION"
-   ],
-   "unmet_deps": [
-    "W11-QUERY-DTO-COERCION"
-   ],
-   "owner_questions": [],
-   "decisions": [],
-   "records": [
-    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md"
-   ],
-   "areas": [
-    "server: core"
-   ],
-   "journeys": [
-    "D",
-    "G"
-   ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S6",
-    "W11-ORDER-METADATA-WRITERS"
+    "GATE-STAGING-RUN",
+    "H1-BETA-ROLLBACK-RUNBOOK",
+    "H1-S1-ROTATION-REHEARSAL",
+    "MD-OPS-BACKUP-RESTORE-DRILL",
+    "SWEEP-RERUN-S7"
    ],
    "unlocks_all": 52
   },
   {
    "milestone": "M1",
-   "wave": 2,
+   "wave": 1,
    "id": "SWEEP-RERUN-S4",
    "title": "Browser sweep checkpoint after step 4",
    "source": "V1-PLAN-RECUT",
@@ -963,7 +811,6 @@
     "SWEEP-RERUN-S3"
    ],
    "unmet_deps": [
-    "DECIMALS-SERVER",
     "SWEEP-RERUN-S3"
    ],
    "owner_questions": [],
@@ -982,114 +829,45 @@
   },
   {
    "milestone": "M1",
-   "wave": 2,
-   "id": "VAT-BASICS",
-   "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
+   "wave": 1,
+   "id": "SWP-QUERY-CORS-HEADERS",
+   "title": "Public visitor/cart/checkout events pass CORS (X-Visitor-Id, X-Session-Id allowed)",
    "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "M",
-   "priority": "P1",
-   "kind": "new",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "kind": "kept",
    "status": "in-progress",
    "readiness": "in flight",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
-    "MIGRATION-SET-A",
-    "SWP-QUOTE-PUBLIC-PAGE",
-    "SWP-INV-DETAIL",
-    "CLAIM-LOOP",
-    "BIZ-SETTINGS-WEB"
+    "W11-QUERY-DTO-COERCION"
    ],
    "unmet_deps": [
-    "CLAIM-LOOP"
+    "W11-QUERY-DTO-COERCION"
    ],
    "owner_questions": [],
-   "decisions": [
-    "vat",
-    "migrations"
-   ],
+   "decisions": [],
    "records": [
-    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
-    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
-    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
-    "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
-    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md"
    ],
    "areas": [
-    "server: commerce",
-    "server: core",
-    "server: finance",
-    "server: identity",
-    "web: /app/commerce",
-    "web: /app/profile",
-    "web: /public",
-    "web: /quote"
+    "server: core"
    ],
    "journeys": [
-    "A",
-    "E"
+    "D",
+    "G"
    ],
    "unlocks_direct": [
-    "MIGRATION-SET-B",
-    "SWEEP-RERUN-S6"
-   ],
-   "unlocks_all": 112
-  },
-  {
-   "milestone": "M1",
-   "wave": 3,
-   "id": "MIGRATION-SET-B",
-   "title": "Rehearse the v1 hold migration set with deploy.sh against a production-like snapshot and record the single deploy",
-   "source": "V1-PLAN-RECUT",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P0",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": false,
-   "depends_on": [
-    "MIGRATION-SET-A",
-    "VAT-BASICS",
-    "DECIMALS-SERVER",
-    "TOF-TIER-PRICING-ROUTES"
-   ],
-   "unmet_deps": [
-    "VAT-BASICS",
-    "DECIMALS-SERVER"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "migrations",
-    "staging"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/health-beta-v1.json",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "docs"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "GATE-STAGING-RUN",
-    "H1-BETA-ROLLBACK-RUNBOOK",
-    "H1-S1-ROTATION-REHEARSAL",
-    "MD-OPS-BACKUP-RESTORE-DRILL",
-    "SWEEP-RERUN-S7"
+    "SWEEP-RERUN-S6",
+    "W11-ORDER-METADATA-WRITERS"
    ],
    "unlocks_all": 52
   },
   {
    "milestone": "M1",
-   "wave": 3,
+   "wave": 2,
    "id": "SWEEP-RERUN-S5",
    "title": "Browser sweep checkpoint after step 5",
    "source": "V1-PLAN-RECUT",
@@ -1128,7 +906,6 @@
    ],
    "unmet_deps": [
     "DEMO-PREVIEW",
-    "CLAIM-LOOP",
     "SWEEP-RERUN-S4"
    ],
    "owner_questions": [],
@@ -1147,7 +924,7 @@
   },
   {
    "milestone": "M1",
-   "wave": 4,
+   "wave": 3,
    "id": "SWEEP-RERUN-S6",
    "title": "Browser sweep checkpoint after step 6",
    "source": "V1-PLAN-RECUT",
@@ -1210,7 +987,7 @@
   },
   {
    "milestone": "M1",
-   "wave": 5,
+   "wave": 4,
    "id": "SWEEP-RERUN-S7",
    "title": "Browser sweep checkpoint after step 7",
    "source": "V1-PLAN-RECUT",
@@ -1256,7 +1033,7 @@
   },
   {
    "milestone": "M1",
-   "wave": 6,
+   "wave": 5,
    "id": "GATE-JOURNEY-RUN",
    "title": "Gate part 1: the launch journeys (A-F, H-J; D-263) green at 375x812 and 1440x900 under AI_DISABLED and KEY_DISABLED against a production build; zero open blocker/major on v1 surfaces; proof:release0 MET",
    "source": "V1-PLAN-RECUT",
@@ -1279,7 +1056,6 @@
     "FU-OUTBOUND-ATTACHMENT-URL"
    ],
    "unmet_deps": [
-    "S0-DEPENDABOT-FREEZE",
     "SWEEP-RERUN-S7"
    ],
    "owner_questions": [],
@@ -1331,7 +1107,7 @@
   },
   {
    "milestone": "M1",
-   "wave": 7,
+   "wave": 6,
    "id": "GATE-PILOT-10",
    "title": "Ten real Trinidad and Tobago businesses run on the launch build for two weeks; the owner decides go or no-go on what they measure",
    "source": "V1-PLAN-RECUT",
@@ -1376,7 +1152,7 @@
   },
   {
    "milestone": "M1",
-   "wave": 7,
+   "wave": 6,
    "id": "GATE-SCHEDULER-RUN",
    "title": "Gate part 2: a scheduler-enabled run with a controlled clock (overdue, booking reminders, recurring invoice, recurring expense) and the KEY cron flags on",
    "source": "V1-PLAN-RECUT",
@@ -1426,7 +1202,7 @@
   },
   {
    "milestone": "M1",
-   "wave": 7,
+   "wave": 6,
    "id": "GATE-STAGING-RUN",
    "title": "Gate part 3: staging provider run checklist and execution (sandbox Supabase, WiPay, Gmail, push; capped AI-on smoke)",
    "source": "V1-PLAN-RECUT",
@@ -1488,7 +1264,7 @@
   },
   {
    "milestone": "M1",
-   "wave": 8,
+   "wave": 7,
    "id": "GATE-OWNER-TEST",
    "title": "Gate part 4: owner-test protocol with five Trinidad and Tobago owners on their own phones, unassisted",
    "source": "V1-PLAN-RECUT",
@@ -1564,7 +1340,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -1604,7 +1380,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -1660,6 +1436,58 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "CLAIM-LOOP",
+   "title": "Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one tap; the pay page tells the truth",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "M",
+   "priority": "P0",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "SWP-INV-PUBLIC-LINK",
+    "DECIMALS-SERVER",
+    "SWP-STORE-LISTING-SERVER",
+    "SWP-INV-REFUND-UI"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "alerts"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
+    "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
+    "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "server: commerce",
+    "server: core",
+    "web: /app/payments",
+    "web: /pay"
+   ],
+   "journeys": [
+    "E",
+    "H",
+    "I"
+   ],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S5",
+    "VAT-BASICS"
+   ],
+   "unlocks_all": 130
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "FIX-CONTACT-PARAMS",
    "title": "Every link to a contact's main page opens it: /app/crm/contacts/[contactId] awaits params (Next 16), plus a census of dynamic server pages",
    "source": "V1-PLAN-RECUT",
@@ -1690,7 +1518,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -2267,10 +2095,8 @@
     "K",
     "L"
    ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S2"
-   ],
-   "unlocks_all": 141
+   "unlocks_direct": [],
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -2316,10 +2142,8 @@
     "E",
     "F"
    ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S2"
-   ],
-   "unlocks_all": 141
+   "unlocks_direct": [],
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -2363,10 +2187,8 @@
     "K",
     "L"
    ],
-   "unlocks_direct": [
-    "SWEEP-RERUN-S2"
-   ],
-   "unlocks_all": 55
+   "unlocks_direct": [],
+   "unlocks_all": 54
   },
   {
    "milestone": "M1",
@@ -2678,12 +2500,11 @@
     "E"
    ],
    "unlocks_direct": [
-    "DECIMALS-SERVER",
     "MIGRATION-SET-B",
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -2727,7 +2548,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -2783,7 +2604,7 @@
     "SWEEP-RERUN-S3",
     "SWP-STORE-FRAME"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -2886,9 +2707,7 @@
     "CLAIM-LOOP",
     "WA-E164-SERVER"
    ],
-   "unmet_deps": [
-    "CLAIM-LOOP"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "whatsapp",
@@ -2949,7 +2768,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 170
+   "unlocks_all": 167
   },
   {
    "milestone": "M1",
@@ -3055,7 +2874,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 144
+   "unlocks_all": 142
   },
   {
    "milestone": "M1",
@@ -3213,10 +3032,9 @@
     "J"
    ],
    "unlocks_direct": [
-    "FU-COMMUNITY-LIKE-OWN-ACTION",
-    "SWEEP-RERUN-S2"
+    "FU-COMMUNITY-LIKE-OWN-ACTION"
    ],
-   "unlocks_all": 57
+   "unlocks_all": 56
   },
   {
    "milestone": "M1",
@@ -3349,7 +3167,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -3388,7 +3206,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -3431,7 +3249,7 @@
     "FU-LIST-CREDIT-AWARE-REMAINING",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -3465,11 +3283,9 @@
     "E"
    ],
    "unlocks_direct": [
-    "CLAIM-LOOP",
-    "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -3553,7 +3369,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -3590,7 +3406,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -3742,9 +3558,7 @@
     "READY-TO-SEND",
     "CLAIM-LOOP"
    ],
-   "unmet_deps": [
-    "CLAIM-LOOP"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "hubs",
@@ -3806,7 +3620,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -3844,7 +3658,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -3882,7 +3696,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -3917,7 +3731,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 147
+   "unlocks_all": 145
   },
   {
    "milestone": "M1",
@@ -3952,7 +3766,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 140
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -3992,7 +3806,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -4191,6 +4005,60 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "DECIMALS-SERVER",
+   "title": "Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MIGRATION-SET-A",
+    "SWP-INV-PUBLIC-LINK",
+    "KEY-TOOL-ALLOWLIST",
+    "SWP-STORE-LISTING-SERVER"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "decimals",
+    "migrations"
+   ],
+   "records": [
+    "docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json",
+    "docs/reconstruction/journeys/JOURNEYS-RED-ROOT-CAUSE-2026-12-02.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json",
+    "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
+    "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
+    "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "CI and scripts",
+    "server: ai",
+    "server: commerce",
+    "server: core",
+    "server: finance"
+   ],
+   "journeys": [
+    "D",
+    "E"
+   ],
+   "unlocks_direct": [
+    "MIGRATION-SET-B",
+    "SWEEP-RERUN-S4"
+   ],
+   "unlocks_all": 131
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "DECIMALS-WEB",
    "title": "Invoice and quote forms accept part quantities (2 decimals) on non-stock lines and say plainly that stock lines take whole units",
    "source": "V1-PLAN-RECUT",
@@ -4206,9 +4074,7 @@
     "SWP-INV-REFUND-UI",
     "DECIMALS-SERVER"
    ],
-   "unmet_deps": [
-    "DECIMALS-SERVER"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "decimals"
@@ -4386,7 +4252,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -6112,10 +5978,9 @@
     "K"
    ],
    "unlocks_direct": [
-    "DECIMALS-SERVER",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -6202,7 +6067,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -7410,6 +7275,44 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "SWEEP-RERUN-S2",
+   "title": "Browser sweep checkpoint after step 2",
+   "source": "V1-PLAN-RECUT",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [
+    "GATE-HARNESS",
+    "GATE-JOURNEYS-A-F",
+    "GATE-JOURNEYS-G-L",
+    "SWP-CENSUS-HIDDEN"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "gate"
+   ],
+   "records": [
+    "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "docs"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "SWEEP-RERUN-S3"
+   ],
+   "unlocks_all": 54
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "SWP-BOOKING-PAYMENT-GATE",
    "title": "Public booking refuses a payment method the business cannot take (no 'Payment: PayPal' with nothing paid)",
    "source": "V1-PLAN-RECUT",
@@ -7441,7 +7344,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -7745,7 +7648,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -7941,7 +7844,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -8097,11 +8000,9 @@
     "G"
    ],
    "unlocks_direct": [
-    "CLAIM-LOOP",
-    "DECIMALS-SERVER",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -8172,7 +8073,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 143
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -8283,7 +8184,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -8322,7 +8223,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 142
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -8468,7 +8369,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 134
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -8509,7 +8410,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -9093,7 +8994,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -9172,6 +9073,39 @@
     "SWEEP-RERUN-S5"
    ],
    "unlocks_all": 52
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
+   "id": "FU-ARCH-MAP-REFRESH",
+   "title": "Regenerate the architecture dependency and inventory maps from the deterministic scanners",
+   "source": "V1-PLAN-RECUT",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [],
+   "records": [
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-A-genai.md",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-B-books-genome.md",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "architecture"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -10890,6 +10824,40 @@
   {
    "milestone": "M1",
    "wave": null,
+   "id": "S0-DEPENDABOT-FREEZE",
+   "title": "Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted)",
+   "source": "V1-PLAN-RECUT",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": false,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "dependabot"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/rnd/RND-H-HYGIENE.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "CI and scripts"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "GATE-JOURNEY-RUN"
+   ],
+   "unlocks_all": 49
+  },
+  {
+   "milestone": "M1",
+   "wave": null,
    "id": "SEND-TO-ACCOUNTANT",
    "title": "Money > Reports: one 'Send to my accountant' button on the existing export ZIP and email",
    "source": "V1-PLAN-RECUT",
@@ -11069,7 +11037,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11105,10 +11073,9 @@
     "E"
    ],
    "unlocks_direct": [
-    "CLAIM-LOOP",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11142,7 +11109,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11163,9 +11130,7 @@
     "READY-TO-SEND",
     "CLAIM-LOOP"
    ],
-   "unmet_deps": [
-    "CLAIM-LOOP"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [],
    "records": [
@@ -11215,7 +11180,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11288,7 +11253,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11328,7 +11293,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11369,7 +11334,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11459,10 +11424,7 @@
     "CLAIM-LOOP",
     "READY-TO-SEND"
    ],
-   "unmet_deps": [
-    "DECIMALS-SERVER",
-    "CLAIM-LOOP"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "migrations"
@@ -11622,7 +11584,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 146
+   "unlocks_all": 144
   },
   {
    "milestone": "M1",
@@ -11662,7 +11624,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11733,7 +11695,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11807,7 +11769,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 143
+   "unlocks_all": 141
   },
   {
    "milestone": "M1",
@@ -11851,7 +11813,7 @@
     "DEMO-PREVIEW",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 137
   },
   {
    "milestone": "M1",
@@ -11929,7 +11891,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 140
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -12071,7 +12033,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -12331,9 +12293,7 @@
    "depends_on": [
     "FU-ARCH-MAP-REFRESH"
    ],
-   "unmet_deps": [
-    "FU-ARCH-MAP-REFRESH"
-   ],
+   "unmet_deps": [],
    "owner_questions": [],
    "decisions": [
     "D-261",
@@ -13418,7 +13378,6 @@
     "QUICK-SALE-SERVER"
    ],
    "unmet_deps": [
-    "CLAIM-LOOP",
     "VAT-BASICS"
    ],
    "owner_questions": [],
@@ -31722,6 +31681,114 @@
   {
    "milestone": "M3",
    "wave": 6,
+   "id": "H1-S2-JOURNEY-MEDDOMAIN",
+   "title": "Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "both",
+   "size": "M",
+   "priority": "P0",
+   "kind": "test",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H1-E3-CREW-MOBILE-WEB",
+    "H1-E4-POLICY-WEB",
+    "H1-E4-APPROVALS-WEB",
+    "H1-E8-REFERRAL-WEB",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB",
+    "GATE-JOURNEY-RUN"
+   ],
+   "unmet_deps": [
+    "H1-E3-CREW-MOBILE-WEB",
+    "H1-E4-POLICY-WEB",
+    "H1-E4-APPROVALS-WEB",
+    "H1-E8-REFERRAL-WEB",
+    "H1-FND-ENGINE-ENTITLEMENT-WEB",
+    "GATE-JOURNEY-RUN"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-368",
+    "D-378"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/health-beta-v1.json",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "engine: E1-CHAINED-COMMERCE",
+    "engine: E2-SERIALIZED-WARRANTY",
+    "engine: E3-FIELD-DISPATCH",
+    "engine: E4-AUTHORITY-MATRIX",
+    "engine: E8-RELATIONSHIP-CRM"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "H1-S2-GATE",
+    "KP2-JOURNEY-PORTAL-BETA",
+    "MD-JOURNEY-MED-DAY1"
+   ],
+   "unlocks_all": 8
+  },
+  {
+   "milestone": "M3",
+   "wave": 6,
+   "id": "HB-JOURNEY-CHS-DAY1",
+   "title": "Live journey for a strict-tier device seller on a synthetic tenant: book with a fixed reason, quote, required deposit, import order, serial received, signed delivery, final invoice paid, warranty certificate; staff presets; AI off",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "both",
+   "size": "M",
+   "priority": "P0",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "KP2-HEALTH-INTAKE-BAR-WEB",
+    "H1-E1-IMPORT-BOARD-WEB",
+    "H1-E2-SERIAL-WEB",
+    "H1-E2-WARRANTY-WEB",
+    "H1-FND-BETA-ROLES",
+    "HB-BIZ-AI-SWITCH-WEB",
+    "GATE-JOURNEY-RUN"
+   ],
+   "unmet_deps": [
+    "KP2-HEALTH-INTAKE-BAR-WEB",
+    "H1-E1-IMPORT-BOARD-WEB",
+    "H1-E2-SERIAL-WEB",
+    "H1-E2-WARRANTY-WEB",
+    "H1-FND-BETA-ROLES",
+    "HB-BIZ-AI-SWITCH-WEB",
+    "GATE-JOURNEY-RUN"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-393",
+    "D-388",
+    "D-381"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
+    "docs/reconstruction/programme-designs/health-beta-v1.json"
+   ],
+   "areas": [
+    "lane: both"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "HB-GATE-CHS-DAY1"
+   ],
+   "unlocks_all": 8
+  },
+  {
+   "milestone": "M3",
+   "wave": 6,
    "id": "MD-HR-PAY-INPUTS-WEB",
    "title": "Engagements on the team page, and the pay inputs review and approval screen",
    "source": "PROGRAMME-PLAN-001",
@@ -32006,6 +32073,52 @@
   {
    "milestone": "M3",
    "wave": 7,
+   "id": "H1-E10-SANDBOX-PROOF",
+   "title": "Provider sandbox run: connect, publish to test targets, read insights",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P0",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H1-E10-PROVIDER-APPS-READY",
+    "H1-E10-CONNECTOR-HUB-WEB",
+    "H1-E10-COMPOSER-WEB",
+    "H1-E10-INSIGHTS-SERVER",
+    "H1-E10-WHATSAPP-BROADCAST-SERVER",
+    "GATE-STAGING-RUN"
+   ],
+   "unmet_deps": [
+    "H1-E10-PROVIDER-APPS-READY",
+    "H1-E10-CONNECTOR-HUB-WEB",
+    "H1-E10-COMPOSER-WEB",
+    "H1-E10-INSIGHTS-SERVER",
+    "H1-E10-WHATSAPP-BROADCAST-SERVER",
+    "GATE-STAGING-RUN"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-266",
+    "D-378"
+   ],
+   "records": [],
+   "areas": [
+    "engine: E10-SOCIAL-CREATIVE-CONNECTOR-HUB"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "H1-S2-GATE"
+   ],
+   "unlocks_all": 4
+  },
+  {
+   "milestone": "M3",
+   "wave": 7,
    "id": "H1-S2-JOURNEY-CHS",
    "title": "Live journey test for the CHS Stage 2 journey on a synthetic tenant",
    "source": "PROGRAMME-PLAN-001",
@@ -32115,160 +32228,6 @@
   {
    "milestone": "M3",
    "wave": 7,
-   "id": "H1-S2-JOURNEY-MEDDOMAIN",
-   "title": "Live journey test for the MEDDOMAIN Stage 2 journey on a synthetic tenant",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "both",
-   "size": "M",
-   "priority": "P0",
-   "kind": "test",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H1-E3-CREW-MOBILE-WEB",
-    "H1-E4-POLICY-WEB",
-    "H1-E4-APPROVALS-WEB",
-    "H1-E8-REFERRAL-WEB",
-    "H1-FND-ENGINE-ENTITLEMENT-WEB",
-    "GATE-JOURNEY-RUN"
-   ],
-   "unmet_deps": [
-    "H1-E3-CREW-MOBILE-WEB",
-    "H1-E4-POLICY-WEB",
-    "H1-E4-APPROVALS-WEB",
-    "H1-E8-REFERRAL-WEB",
-    "H1-FND-ENGINE-ENTITLEMENT-WEB",
-    "GATE-JOURNEY-RUN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-368",
-    "D-378"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/health-beta-v1.json",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "engine: E1-CHAINED-COMMERCE",
-    "engine: E2-SERIALIZED-WARRANTY",
-    "engine: E3-FIELD-DISPATCH",
-    "engine: E4-AUTHORITY-MATRIX",
-    "engine: E8-RELATIONSHIP-CRM"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "H1-S2-GATE",
-    "KP2-JOURNEY-PORTAL-BETA",
-    "MD-JOURNEY-MED-DAY1"
-   ],
-   "unlocks_all": 8
-  },
-  {
-   "milestone": "M3",
-   "wave": 7,
-   "id": "HB-JOURNEY-CHS-DAY1",
-   "title": "Live journey for a strict-tier device seller on a synthetic tenant: book with a fixed reason, quote, required deposit, import order, serial received, signed delivery, final invoice paid, warranty certificate; staff presets; AI off",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "both",
-   "size": "M",
-   "priority": "P0",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "KP2-HEALTH-INTAKE-BAR-WEB",
-    "H1-E1-IMPORT-BOARD-WEB",
-    "H1-E2-SERIAL-WEB",
-    "H1-E2-WARRANTY-WEB",
-    "H1-FND-BETA-ROLES",
-    "HB-BIZ-AI-SWITCH-WEB",
-    "GATE-JOURNEY-RUN"
-   ],
-   "unmet_deps": [
-    "KP2-HEALTH-INTAKE-BAR-WEB",
-    "H1-E1-IMPORT-BOARD-WEB",
-    "H1-E2-SERIAL-WEB",
-    "H1-E2-WARRANTY-WEB",
-    "H1-FND-BETA-ROLES",
-    "HB-BIZ-AI-SWITCH-WEB",
-    "GATE-JOURNEY-RUN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-393",
-    "D-388",
-    "D-381"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
-    "docs/reconstruction/programme-designs/health-beta-v1.json"
-   ],
-   "areas": [
-    "lane: both"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "HB-GATE-CHS-DAY1"
-   ],
-   "unlocks_all": 8
-  },
-  {
-   "milestone": "M3",
-   "wave": 8,
-   "id": "H1-E10-SANDBOX-PROOF",
-   "title": "Provider sandbox run: connect, publish to test targets, read insights",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P0",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H1-E10-PROVIDER-APPS-READY",
-    "H1-E10-CONNECTOR-HUB-WEB",
-    "H1-E10-COMPOSER-WEB",
-    "H1-E10-INSIGHTS-SERVER",
-    "H1-E10-WHATSAPP-BROADCAST-SERVER",
-    "GATE-STAGING-RUN"
-   ],
-   "unmet_deps": [
-    "H1-E10-PROVIDER-APPS-READY",
-    "H1-E10-CONNECTOR-HUB-WEB",
-    "H1-E10-COMPOSER-WEB",
-    "H1-E10-INSIGHTS-SERVER",
-    "H1-E10-WHATSAPP-BROADCAST-SERVER",
-    "GATE-STAGING-RUN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-266",
-    "D-378"
-   ],
-   "records": [],
-   "areas": [
-    "engine: E10-SOCIAL-CREATIVE-CONNECTOR-HUB"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "H1-S2-GATE"
-   ],
-   "unlocks_all": 4
-  },
-  {
-   "milestone": "M3",
-   "wave": 8,
    "id": "HB-GATE-CHS-DAY1",
    "title": "Per-business go-live gate for the first strict-tier business",
    "source": "PROGRAMME-PLAN-001",
@@ -32324,7 +32283,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 8,
+   "wave": 7,
    "id": "MD-AUTO-DETERMINISTIC-PROOF",
    "title": "Critical workflows run with AI and KEY off for one business while another has them on: reminders, approvals, reconciliation, credential expiry, dispatch",
    "source": "PROGRAMME-PLAN-001",
@@ -32365,7 +32324,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 8,
+   "wave": 7,
    "id": "MD-JOURNEY-MED-DAY1",
    "title": "Extend the home-care journey with the day-one money path: profile applied, staff with credential, booking with distinct client, booking contact and payer, dispatch, completion, invoice to payer, wallet and cash part payments, reconciliation, AI off",
    "source": "PROGRAMME-PLAN-001",
@@ -32412,7 +32371,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 8,
+   "wave": 7,
    "id": "H1-S1-ROTATION-REHEARSAL",
    "title": "Rehearse a full key rotation and the OAuth sign-in round trips on a production-like snapshot and provider sandboxes",
    "source": "PROGRAMME-PLAN-001",
@@ -32453,61 +32412,6 @@
   {
    "milestone": "M3",
    "wave": 8,
-   "id": "KP2-JOURNEY-PORTAL-BETA",
-   "title": "Live journey: a customer books, orders, pays and opens the receipt through the portal, on a synthetic tenant per beta shape",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "both",
-   "size": "M",
-   "priority": "P1",
-   "kind": "test",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "KP2-PORTAL-HOME-WEB",
-    "KP2-BOOKING-RECEIPT-WEB",
-    "KP2-RECEIPTS-SECTION-WEB",
-    "KP2-HEALTH-INTAKE-BAR-WEB",
-    "KP2-OWNER-SECTIONS-WEB",
-    "H1-S2-JOURNEY-CHS",
-    "H1-S2-JOURNEY-CONTINENTAL",
-    "H1-S2-JOURNEY-MEDDOMAIN"
-   ],
-   "unmet_deps": [
-    "KP2-PORTAL-HOME-WEB",
-    "KP2-BOOKING-RECEIPT-WEB",
-    "KP2-RECEIPTS-SECTION-WEB",
-    "KP2-HEALTH-INTAKE-BAR-WEB",
-    "KP2-OWNER-SECTIONS-WEB",
-    "H1-S2-JOURNEY-CHS",
-    "H1-S2-JOURNEY-CONTINENTAL",
-    "H1-S2-JOURNEY-MEDDOMAIN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-378",
-    "D-331",
-    "D-345"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "lane: both"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "KP2-BETA-GATE",
-    "KP2-PORTAL-L6-GATE"
-   ],
-   "unlocks_all": 2
-  },
-  {
-   "milestone": "M3",
-   "wave": 9,
    "id": "H1-BETA-ACCEPT-CHS",
    "title": "Acceptance and go-live: Caribbean Hearing Solutions (first in rollout order)",
    "source": "PROGRAMME-PLAN-001",
@@ -32568,7 +32472,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 9,
+   "wave": 8,
    "id": "H1-S1-GATE",
    "title": "Stage 1 gate: security hardening and the returned-branch sweep are merged with no regression",
    "source": "PROGRAMME-PLAN-001",
@@ -32640,52 +32544,62 @@
   },
   {
    "milestone": "M3",
-   "wave": 9,
-   "id": "KP2-BETA-GATE",
-   "title": "Portal gate for the beta: compat pins, access matrix and the portal journey are green at the head the beta runs",
+   "wave": 8,
+   "id": "KP2-JOURNEY-PORTAL-BETA",
+   "title": "Live journey: a customer books, orders, pays and opens the receipt through the portal, on a synthetic tenant per beta shape",
    "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "S",
+   "lane": "both",
+   "size": "M",
    "priority": "P1",
-   "kind": "gate",
+   "kind": "test",
    "status": "todo",
    "readiness": "waits on earlier packets",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
-    "KP2-JOURNEY-PORTAL-BETA",
-    "KP2-LINK-COMPAT-PINS",
-    "KP2-CONTACT-SOURCE-TAGS",
-    "KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER",
-    "KP2-PORTAL-LOCATIONS-WEB",
-    "KP2-QR-CAMPAIGN-PORTAL-LINK"
+    "KP2-PORTAL-HOME-WEB",
+    "KP2-BOOKING-RECEIPT-WEB",
+    "KP2-RECEIPTS-SECTION-WEB",
+    "KP2-HEALTH-INTAKE-BAR-WEB",
+    "KP2-OWNER-SECTIONS-WEB",
+    "H1-S2-JOURNEY-CHS",
+    "H1-S2-JOURNEY-CONTINENTAL",
+    "H1-S2-JOURNEY-MEDDOMAIN"
    ],
    "unmet_deps": [
-    "KP2-JOURNEY-PORTAL-BETA",
-    "KP2-LINK-COMPAT-PINS",
-    "KP2-CONTACT-SOURCE-TAGS",
-    "KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER",
-    "KP2-PORTAL-LOCATIONS-WEB",
-    "KP2-QR-CAMPAIGN-PORTAL-LINK"
+    "KP2-PORTAL-HOME-WEB",
+    "KP2-BOOKING-RECEIPT-WEB",
+    "KP2-RECEIPTS-SECTION-WEB",
+    "KP2-HEALTH-INTAKE-BAR-WEB",
+    "KP2-OWNER-SECTIONS-WEB",
+    "H1-S2-JOURNEY-CHS",
+    "H1-S2-JOURNEY-CONTINENTAL",
+    "H1-S2-JOURNEY-MEDDOMAIN"
    ],
    "owner_questions": [],
    "decisions": [
     "D-378",
-    "D-331"
+    "D-331",
+    "D-345"
    ],
    "records": [
-    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md"
+    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
    ],
    "areas": [
-    "lane: gate"
+    "lane: both"
    ],
    "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
+   "unlocks_direct": [
+    "KP2-BETA-GATE",
+    "KP2-PORTAL-L6-GATE"
+   ],
+   "unlocks_all": 2
   },
   {
    "milestone": "M3",
-   "wave": 10,
+   "wave": 9,
    "id": "H1-BETA-ACCEPT-MEDDOMAIN",
    "title": "Acceptance: Med Domain governance and dispatch dry run",
    "source": "PROGRAMME-PLAN-001",
@@ -32741,7 +32655,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 10,
+   "wave": 9,
    "id": "H1-S2-GATE",
    "title": "Stage 2 gate: the six engines meet their proof level and the three journeys pass live",
    "source": "PROGRAMME-PLAN-001",
@@ -32807,7 +32721,52 @@
   },
   {
    "milestone": "M3",
-   "wave": 11,
+   "wave": 9,
+   "id": "KP2-BETA-GATE",
+   "title": "Portal gate for the beta: compat pins, access matrix and the portal journey are green at the head the beta runs",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P1",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "KP2-JOURNEY-PORTAL-BETA",
+    "KP2-LINK-COMPAT-PINS",
+    "KP2-CONTACT-SOURCE-TAGS",
+    "KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER",
+    "KP2-PORTAL-LOCATIONS-WEB",
+    "KP2-QR-CAMPAIGN-PORTAL-LINK"
+   ],
+   "unmet_deps": [
+    "KP2-JOURNEY-PORTAL-BETA",
+    "KP2-LINK-COMPAT-PINS",
+    "KP2-CONTACT-SOURCE-TAGS",
+    "KP2-STORE-CHECKOUT-ENTITLEMENT-SERVER",
+    "KP2-PORTAL-LOCATIONS-WEB",
+    "KP2-QR-CAMPAIGN-PORTAL-LINK"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-378",
+    "D-331"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md"
+   ],
+   "areas": [
+    "lane: gate"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M3",
+   "wave": 10,
    "id": "H1-BETA-ACCEPT-CONTINENTAL-A",
    "title": "Acceptance: Continental HVAC stage A (one branch, parallel run)",
    "source": "PROGRAMME-PLAN-001",
@@ -32863,7 +32822,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 11,
+   "wave": 10,
    "id": "HB-GATE-MED-LIVE",
    "title": "Per-business go-live gate for a strict-tier home-care business with real clients",
    "source": "PROGRAMME-PLAN-001",
@@ -32910,7 +32869,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 12,
+   "wave": 11,
    "id": "H1-BETA-ACCEPT-CONTINENTAL-B",
    "title": "Acceptance and go-live: Continental HVAC stage B (all branches)",
    "source": "PROGRAMME-PLAN-001",
@@ -32952,7 +32911,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 12,
+   "wave": 11,
    "id": "MD-OPS-ACCEPTANCE",
    "title": "Operational acceptance after two weeks live: founders sign each first-day requirement row as OPERATIONALLY_ACCEPTED or list what is missing",
    "source": "PROGRAMME-PLAN-001",
@@ -32993,7 +32952,7 @@
   },
   {
    "milestone": "M3",
-   "wave": 13,
+   "wave": 12,
    "id": "H1-STAGE2-BETA-GATE",
    "title": "Phase 6 close: the three-business beta is live to the ruled Stage 2 scope",
    "source": "PROGRAMME-PLAN-001",
@@ -39980,87 +39939,6 @@
   {
    "milestone": "M4",
    "wave": 7,
-   "id": "KP2-TICKET-CHECKIN-SERVER",
-   "title": "Ticket read by token for the holder, and check-in by ticket token for a member",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "server",
-   "size": "M",
-   "priority": "P1",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "KP2-EVENTS-SETTLE-SERVER"
-   ],
-   "unmet_deps": [
-    "KP2-EVENTS-SETTLE-SERVER"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-375"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "KP2-EVENTS-OWNER-WEB",
-    "KP2-TICKET-PAGE-WEB"
-   ],
-   "unlocks_all": 4
-  },
-  {
-   "milestone": "M4",
-   "wave": 7,
-   "id": "KP2-OFFERS-WEB",
-   "title": "Offers on the portal and in 'Your page': cards the customer can claim, and the form the owner fills",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "web",
-   "size": "M",
-   "priority": "P2",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "KP2-OFFERS-SCHEMA-SERVER",
-    "KP2-PROMO-ALL-CHECKOUTS-SERVER",
-    "KP2-PORTAL-HOME-WEB",
-    "KP2-OWNER-SECTIONS-WEB"
-   ],
-   "unmet_deps": [
-    "KP2-OFFERS-SCHEMA-SERVER",
-    "KP2-PROMO-ALL-CHECKOUTS-SERVER",
-    "KP2-PORTAL-HOME-WEB",
-    "KP2-OWNER-SECTIONS-WEB"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-303",
-    "D-328"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md"
-   ],
-   "areas": [
-    "lane: web"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "KP2-JOURNEY-EVENTS-OFFERS",
-    "KP2-OFFER-TRACKING-SERVER"
-   ],
-   "unlocks_all": 3
-  },
-  {
-   "milestone": "M4",
-   "wave": 8,
    "id": "S3-E7-REDTEAM-LIVE-RUN",
    "title": "Red-team suite run against the real model on staging with a capped key",
    "source": "PROGRAMME-PLAN-001",
@@ -40102,7 +39980,7 @@
   },
   {
    "milestone": "M4",
-   "wave": 8,
+   "wave": 7,
    "id": "S3-E9-BETA-EVAL-GATE",
    "title": "KEY-on beta gate: a scored task suite for the three businesses with cost per task",
    "source": "PROGRAMME-PLAN-001",
@@ -40154,7 +40032,7 @@
   },
   {
    "milestone": "M4",
-   "wave": 8,
+   "wave": 7,
    "id": "KMA-MT-07B-AUTHORITY-ALL-ENTRIES",
    "title": "Mission test: authority on all four entries (part B, L6 on staging)",
    "source": "PROGRAMME-PLAN-001",
@@ -40200,7 +40078,44 @@
   },
   {
    "milestone": "M4",
-   "wave": 8,
+   "wave": 7,
+   "id": "KP2-TICKET-CHECKIN-SERVER",
+   "title": "Ticket read by token for the holder, and check-in by ticket token for a member",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "server",
+   "size": "M",
+   "priority": "P1",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "KP2-EVENTS-SETTLE-SERVER"
+   ],
+   "unmet_deps": [
+    "KP2-EVENTS-SETTLE-SERVER"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-375"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "KP2-EVENTS-OWNER-WEB",
+    "KP2-TICKET-PAGE-WEB"
+   ],
+   "unlocks_all": 4
+  },
+  {
+   "milestone": "M4",
+   "wave": 7,
    "id": "S3-E11-L6-RUN",
    "title": "Meeting secretary proven at runtime on staging",
    "source": "PROGRAMME-PLAN-001",
@@ -40245,7 +40160,7 @@
   },
   {
    "milestone": "M4",
-   "wave": 8,
+   "wave": 7,
    "id": "S3-E12-LIVE-JOURNEYS-CHS",
    "title": "Executable live journeys for caribbean-hearing-solutions derived from its journey map",
    "source": "PROGRAMME-PLAN-001",
@@ -40284,7 +40199,7 @@
   },
   {
    "milestone": "M4",
-   "wave": 8,
+   "wave": 7,
    "id": "S3-E12-LIVE-JOURNEYS-HVAC",
    "title": "Executable live journeys for continental-hvac derived from its journey map",
    "source": "PROGRAMME-PLAN-001",
@@ -40323,7 +40238,7 @@
   },
   {
    "milestone": "M4",
-   "wave": 8,
+   "wave": 7,
    "id": "S3-E12-LIVE-JOURNEYS-MED",
    "title": "Executable live journeys for med-domain derived from its journey map",
    "source": "PROGRAMME-PLAN-001",
@@ -40362,7 +40277,7 @@
   },
   {
    "milestone": "M4",
-   "wave": 8,
+   "wave": 7,
    "id": "S3-E5-L6-RUN",
    "title": "Board pack proven at runtime on staging for the three synthetic tenants",
    "source": "PROGRAMME-PLAN-001",
@@ -40409,7 +40324,7 @@
   },
   {
    "milestone": "M4",
-   "wave": 8,
+   "wave": 7,
    "id": "S3-E6-L6-RUN",
    "title": "Registers proven at runtime on staging",
    "source": "PROGRAMME-PLAN-001",
@@ -40450,6 +40365,186 @@
    ],
    "journeys": [],
    "unlocks_direct": [
+    "S3-GATE-STAGE-3"
+   ],
+   "unlocks_all": 4
+  },
+  {
+   "milestone": "M4",
+   "wave": 7,
+   "id": "KP2-OFFERS-WEB",
+   "title": "Offers on the portal and in 'Your page': cards the customer can claim, and the form the owner fills",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "web",
+   "size": "M",
+   "priority": "P2",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "KP2-OFFERS-SCHEMA-SERVER",
+    "KP2-PROMO-ALL-CHECKOUTS-SERVER",
+    "KP2-PORTAL-HOME-WEB",
+    "KP2-OWNER-SECTIONS-WEB"
+   ],
+   "unmet_deps": [
+    "KP2-OFFERS-SCHEMA-SERVER",
+    "KP2-PROMO-ALL-CHECKOUTS-SERVER",
+    "KP2-PORTAL-HOME-WEB",
+    "KP2-OWNER-SECTIONS-WEB"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-303",
+    "D-328"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEYPORTAL-REAUDIT.md"
+   ],
+   "areas": [
+    "lane: web"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "KP2-JOURNEY-EVENTS-OFFERS",
+    "KP2-OFFER-TRACKING-SERVER"
+   ],
+   "unlocks_all": 3
+  },
+  {
+   "milestone": "M4",
+   "wave": 7,
+   "id": "MD-AUTO-ESCALATION-SERVER",
+   "title": "Time-based escalation of approvals and cases to the next approver per policy (never the requester), on the scheduler",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H1-E4-POLICY-SCHEMA",
+    "GATE-SCHEDULER-RUN"
+   ],
+   "unmet_deps": [
+    "H1-E4-POLICY-SCHEMA",
+    "GATE-SCHEDULER-RUN"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-397",
+    "D-396",
+    "D-388"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M4",
+   "wave": 8,
+   "id": "S3-HD-ADMISSION-GATE",
+   "title": "Health-data admission gate: every control row met, legal review signed, negative controls green",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "S",
+   "priority": "P0",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "S3-HD-LEGAL-REVIEW",
+    "S3-HD-ADMISSION-SWITCH",
+    "S3-HD-PROVIDER-ALLOWLIST",
+    "S3-HD-ACCESS-LOG",
+    "S3-HD-SUBJECT-RIGHTS",
+    "S3-E7-REDTEAM-LIVE-RUN"
+   ],
+   "unmet_deps": [
+    "S3-HD-LEGAL-REVIEW",
+    "S3-HD-ADMISSION-SWITCH",
+    "S3-HD-PROVIDER-ALLOWLIST",
+    "S3-HD-ACCESS-LOG",
+    "S3-HD-SUBJECT-RIGHTS",
+    "S3-E7-REDTEAM-LIVE-RUN"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-360",
+    "D-345",
+    "D-24"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
+    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
+    "docs/reconstruction/programme-designs/health-beta-v1.json"
+   ],
+   "areas": [
+    "engine: E7-PRIVACY-RBAC-RAG"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "S3-GATE-STAGE-3"
+   ],
+   "unlocks_all": 4
+  },
+  {
+   "milestone": "M4",
+   "wave": 8,
+   "id": "KMA-MT-16-ECONOMIC-EFFICIENCY",
+   "title": "Mission test MT-16: Economic Efficiency",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "kind": "test",
+   "status": "todo",
+   "readiness": "waits on earlier packets",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "KMA-01-HARNESS",
+    "S3-E9-BETA-EVAL-GATE",
+    "RR-KEY-RUN-BUDGET",
+    "RR-LLM-ADMISSION-CONTROL"
+   ],
+   "unmet_deps": [
+    "KMA-01-HARNESS",
+    "S3-E9-BETA-EVAL-GATE",
+    "RR-KEY-RUN-BUDGET",
+    "RR-LLM-ADMISSION-CONTROL"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-364",
+    "D-365"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md"
+   ],
+   "areas": [
+    "engine: E9-DETERMINISTIC-KEY",
+    "kernel: K5"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "KMA-99-SUITE-GATE",
     "S3-GATE-STAGE-3"
    ],
    "unlocks_all": 4
@@ -40535,45 +40630,6 @@
   {
    "milestone": "M4",
    "wave": 8,
-   "id": "MD-AUTO-ESCALATION-SERVER",
-   "title": "Time-based escalation of approvals and cases to the next approver per policy (never the requester), on the scheduler",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "server",
-   "size": "S",
-   "priority": "P2",
-   "kind": "build",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H1-E4-POLICY-SCHEMA",
-    "GATE-SCHEDULER-RUN"
-   ],
-   "unmet_deps": [
-    "H1-E4-POLICY-SCHEMA",
-    "GATE-SCHEDULER-RUN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-397",
-    "D-396",
-    "D-388"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/med-domain-enterprise.json"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M4",
-   "wave": 8,
    "id": "KP2-OFFER-TRACKING-SERVER",
    "title": "Count offer views, claims and paid conversions without a new tracking channel",
    "source": "PROGRAMME-PLAN-001",
@@ -40610,148 +40666,6 @@
   {
    "milestone": "M4",
    "wave": 9,
-   "id": "S3-HD-ADMISSION-GATE",
-   "title": "Health-data admission gate: every control row met, legal review signed, negative controls green",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "S",
-   "priority": "P0",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "S3-HD-LEGAL-REVIEW",
-    "S3-HD-ADMISSION-SWITCH",
-    "S3-HD-PROVIDER-ALLOWLIST",
-    "S3-HD-ACCESS-LOG",
-    "S3-HD-SUBJECT-RIGHTS",
-    "S3-E7-REDTEAM-LIVE-RUN"
-   ],
-   "unmet_deps": [
-    "S3-HD-LEGAL-REVIEW",
-    "S3-HD-ADMISSION-SWITCH",
-    "S3-HD-PROVIDER-ALLOWLIST",
-    "S3-HD-ACCESS-LOG",
-    "S3-HD-SUBJECT-RIGHTS",
-    "S3-E7-REDTEAM-LIVE-RUN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-360",
-    "D-345",
-    "D-24"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/HEALTH-BETA-V1.md",
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
-    "docs/reconstruction/programme-designs/MED-DOMAIN-ENTERPRISE.md",
-    "docs/reconstruction/programme-designs/health-beta-v1.json"
-   ],
-   "areas": [
-    "engine: E7-PRIVACY-RBAC-RAG"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "S3-GATE-STAGE-3"
-   ],
-   "unlocks_all": 4
-  },
-  {
-   "milestone": "M4",
-   "wave": 9,
-   "id": "KMA-MT-16-ECONOMIC-EFFICIENCY",
-   "title": "Mission test MT-16: Economic Efficiency",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P1",
-   "kind": "test",
-   "status": "todo",
-   "readiness": "waits on earlier packets",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "KMA-01-HARNESS",
-    "S3-E9-BETA-EVAL-GATE",
-    "RR-KEY-RUN-BUDGET",
-    "RR-LLM-ADMISSION-CONTROL"
-   ],
-   "unmet_deps": [
-    "KMA-01-HARNESS",
-    "S3-E9-BETA-EVAL-GATE",
-    "RR-KEY-RUN-BUDGET",
-    "RR-LLM-ADMISSION-CONTROL"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-364",
-    "D-365"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md"
-   ],
-   "areas": [
-    "engine: E9-DETERMINISTIC-KEY",
-    "kernel: K5"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "KMA-99-SUITE-GATE",
-    "S3-GATE-STAGE-3"
-   ],
-   "unlocks_all": 4
-  },
-  {
-   "milestone": "M4",
-   "wave": 9,
-   "id": "KP2-JOURNEY-EVENTS-OFFERS",
-   "title": "Live journey: buy a ticket with an offer, get checked in, and see it all in 'My account'",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "both",
-   "size": "M",
-   "priority": "P2",
-   "kind": "test",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "KP2-EVENTS-PUBLIC-WEB",
-    "KP2-TICKET-PAGE-WEB",
-    "KP2-EVENTS-OWNER-WEB",
-    "KP2-OFFERS-WEB",
-    "KP2-CLIENT-ACCOUNT-WEB",
-    "KP2-OFFER-TRACKING-SERVER"
-   ],
-   "unmet_deps": [
-    "KP2-EVENTS-PUBLIC-WEB",
-    "KP2-TICKET-PAGE-WEB",
-    "KP2-EVENTS-OWNER-WEB",
-    "KP2-OFFERS-WEB",
-    "KP2-CLIENT-ACCOUNT-WEB",
-    "KP2-OFFER-TRACKING-SERVER"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-378",
-    "D-331"
-   ],
-   "records": [],
-   "areas": [
-    "lane: both"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "KP2-PORTAL-L6-GATE"
-   ],
-   "unlocks_all": 1
-  },
-  {
-   "milestone": "M4",
-   "wave": 10,
    "id": "S3-GATE-STAGE-3",
    "title": "Stage 3 gate: each clause of the plan gate backed by named evidence at one commit",
    "source": "PROGRAMME-PLAN-001",
@@ -40824,6 +40738,51 @@
     "KMA-99-SUITE-GATE"
    ],
    "unlocks_all": 3
+  },
+  {
+   "milestone": "M4",
+   "wave": 9,
+   "id": "KP2-JOURNEY-EVENTS-OFFERS",
+   "title": "Live journey: buy a ticket with an offer, get checked in, and see it all in 'My account'",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "both",
+   "size": "M",
+   "priority": "P2",
+   "kind": "test",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "KP2-EVENTS-PUBLIC-WEB",
+    "KP2-TICKET-PAGE-WEB",
+    "KP2-EVENTS-OWNER-WEB",
+    "KP2-OFFERS-WEB",
+    "KP2-CLIENT-ACCOUNT-WEB",
+    "KP2-OFFER-TRACKING-SERVER"
+   ],
+   "unmet_deps": [
+    "KP2-EVENTS-PUBLIC-WEB",
+    "KP2-TICKET-PAGE-WEB",
+    "KP2-EVENTS-OWNER-WEB",
+    "KP2-OFFERS-WEB",
+    "KP2-CLIENT-ACCOUNT-WEB",
+    "KP2-OFFER-TRACKING-SERVER"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-378",
+    "D-331"
+   ],
+   "records": [],
+   "areas": [
+    "lane: both"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "KP2-PORTAL-L6-GATE"
+   ],
+   "unlocks_all": 1
   },
   {
    "milestone": "M4",
@@ -45176,6 +45135,60 @@
   {
    "milestone": "M5",
    "wave": 7,
+   "id": "H2-L6-EVIDENCE-HARNESS",
+   "title": "L6 evidence harness: record a real-runtime run of a pathway as a signed receipt the registry can cite",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "kind": "build",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H2-L6-RUNTIME-ENV-DECISION",
+    "H2-RUNTIME-REGISTRY-KERNEL-COLUMNS",
+    "GATE-STAGING-RUN"
+   ],
+   "unmet_deps": [
+    "H2-L6-RUNTIME-ENV-DECISION",
+    "H2-RUNTIME-REGISTRY-KERNEL-COLUMNS",
+    "GATE-STAGING-RUN"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-331"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
+    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md"
+   ],
+   "areas": [
+    "kernel: K1",
+    "kernel: K2",
+    "kernel: K3",
+    "kernel: K4",
+    "kernel: K5",
+    "kernel: K6",
+    "kernel: K7"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "H2-L6-PATHWAY-CONSCIOUSNESS",
+    "H2-L6-PATHWAY-FLOW",
+    "H2-L6-PATHWAY-INTENT-PARSER",
+    "H2-L6-PATHWAY-PHONE-VOICE",
+    "H2-L6-PATHWAY-QUERY-PIPELINE",
+    "H2-L6-PATHWAY-REASONING",
+    "H3-JARVIS-L6-PROOF"
+   ],
+   "unlocks_all": 7
+  },
+  {
+   "milestone": "M5",
+   "wave": 7,
    "id": "KMA-MT-01B-IDENTITY-ALL-SCOPES",
    "title": "Mission test: identity continuity across the eight scopes (part B)",
    "source": "PROGRAMME-PLAN-001",
@@ -45441,35 +45454,75 @@
   {
    "milestone": "M5",
    "wave": 8,
-   "id": "H2-L6-EVIDENCE-HARNESS",
-   "title": "L6 evidence harness: record a real-runtime run of a pathway as a signed receipt the registry can cite",
+   "id": "H2-L6-PATHWAY-CONSCIOUSNESS",
+   "title": "L6 proof of the Deep think (cortex-consciousness) pathway on its kernel contracts",
    "source": "PROGRAMME-PLAN-001",
    "lane": "gate",
    "size": "M",
-   "priority": "P1",
-   "kind": "build",
+   "priority": "P2",
+   "kind": "gate",
    "status": "todo",
    "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
    "deterministic_dod": true,
    "depends_on": [
-    "H2-L6-RUNTIME-ENV-DECISION",
-    "H2-RUNTIME-REGISTRY-KERNEL-COLUMNS",
-    "GATE-STAGING-RUN"
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "H2-K4-ONE-RUNTIME-DESIGN"
    ],
    "unmet_deps": [
-    "H2-L6-RUNTIME-ENV-DECISION",
-    "H2-RUNTIME-REGISTRY-KERNEL-COLUMNS",
-    "GATE-STAGING-RUN"
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "H2-K4-ONE-RUNTIME-DESIGN"
    ],
    "owner_questions": [],
    "decisions": [
     "D-345",
-    "D-331"
+    "D-365"
+   ],
+   "records": [],
+   "areas": [
+    "kernel: K1",
+    "kernel: K2",
+    "kernel: K3",
+    "kernel: K4",
+    "kernel: K5",
+    "kernel: K6",
+    "kernel: K7"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M5",
+   "wave": 8,
+   "id": "H2-L6-PATHWAY-FLOW",
+   "title": "L6 proof of the Flow chat (flow-orchestrator) pathway on its kernel contracts",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P2",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES"
+   ],
+   "unmet_deps": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-365"
    ],
    "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
-    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md"
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md"
    ],
    "areas": [
     "kernel: K1",
@@ -45481,16 +45534,219 @@
     "kernel: K7"
    ],
    "journeys": [],
-   "unlocks_direct": [
-    "H2-L6-PATHWAY-CONSCIOUSNESS",
-    "H2-L6-PATHWAY-FLOW",
-    "H2-L6-PATHWAY-INTENT-PARSER",
-    "H2-L6-PATHWAY-PHONE-VOICE",
-    "H2-L6-PATHWAY-QUERY-PIPELINE",
-    "H2-L6-PATHWAY-REASONING",
-    "H3-JARVIS-L6-PROOF"
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M5",
+   "wave": 8,
+   "id": "H2-L6-PATHWAY-INTENT-PARSER",
+   "title": "L6 proof of the Intent parser pathway on its kernel contracts",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P2",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "RR-INTENT-PARSER-ONE-TOOL-LIST"
    ],
-   "unlocks_all": 7
+   "unmet_deps": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-365"
+   ],
+   "records": [],
+   "areas": [
+    "kernel: K1",
+    "kernel: K2",
+    "kernel: K3",
+    "kernel: K4",
+    "kernel: K5",
+    "kernel: K6",
+    "kernel: K7"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M5",
+   "wave": 8,
+   "id": "H2-L6-PATHWAY-PHONE-VOICE",
+   "title": "L6 proof of the Phone and realtime voice pathway on its kernel contracts",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P2",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "IA-012"
+   ],
+   "unmet_deps": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "IA-012"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-365"
+   ],
+   "records": [],
+   "areas": [
+    "kernel: K1",
+    "kernel: K2",
+    "kernel: K3",
+    "kernel: K4",
+    "kernel: K5",
+    "kernel: K6",
+    "kernel: K7"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M5",
+   "wave": 8,
+   "id": "H2-L6-PATHWAY-QUERY-PIPELINE",
+   "title": "L6 proof of the Cortex query pipeline pathway on its kernel contracts",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P2",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "H2-K4-ONE-RUNTIME-DESIGN"
+   ],
+   "unmet_deps": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "H2-K4-ONE-RUNTIME-DESIGN"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-365"
+   ],
+   "records": [],
+   "areas": [
+    "kernel: K1",
+    "kernel: K2",
+    "kernel: K3",
+    "kernel: K4",
+    "kernel: K5",
+    "kernel: K6",
+    "kernel: K7"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M5",
+   "wave": 8,
+   "id": "H2-L6-PATHWAY-REASONING",
+   "title": "L6 proof of the Cortex reasoning pathway on its kernel contracts",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P2",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "H2-K4-ONE-RUNTIME-DESIGN"
+   ],
+   "unmet_deps": [
+    "H2-L6-EVIDENCE-HARNESS",
+    "H2-KERNEL-GOVERNANCE-NEGATIVES",
+    "H2-K4-ONE-RUNTIME-DESIGN"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-365"
+   ],
+   "records": [],
+   "areas": [
+    "kernel: K1",
+    "kernel: K2",
+    "kernel: K3",
+    "kernel: K4",
+    "kernel: K5",
+    "kernel: K6",
+    "kernel: K7"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M5",
+   "wave": 8,
+   "id": "H3-JARVIS-L6-PROOF",
+   "title": "L6 proof of the personal scope: real-runtime receipts for the personal journeys and the bleed controls",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P3",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "H3-JARVIS-SURFACE-WEB",
+    "H3-JARVIS-ISOLATION-NEGATIVES",
+    "H2-L6-EVIDENCE-HARNESS"
+   ],
+   "unmet_deps": [
+    "H3-JARVIS-SURFACE-WEB",
+    "H3-JARVIS-ISOLATION-NEGATIVES",
+    "H2-L6-EVIDENCE-HARNESS"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-354"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md"
+   ],
+   "areas": [
+    "kernel: K1",
+    "kernel: K3"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M5",
@@ -45607,303 +45863,6 @@
   {
    "milestone": "M5",
    "wave": 9,
-   "id": "H2-L6-PATHWAY-CONSCIOUSNESS",
-   "title": "L6 proof of the Deep think (cortex-consciousness) pathway on its kernel contracts",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P2",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "H2-K4-ONE-RUNTIME-DESIGN"
-   ],
-   "unmet_deps": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "H2-K4-ONE-RUNTIME-DESIGN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-365"
-   ],
-   "records": [],
-   "areas": [
-    "kernel: K1",
-    "kernel: K2",
-    "kernel: K3",
-    "kernel: K4",
-    "kernel: K5",
-    "kernel: K6",
-    "kernel: K7"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M5",
-   "wave": 9,
-   "id": "H2-L6-PATHWAY-FLOW",
-   "title": "L6 proof of the Flow chat (flow-orchestrator) pathway on its kernel contracts",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P2",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES"
-   ],
-   "unmet_deps": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-365"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md"
-   ],
-   "areas": [
-    "kernel: K1",
-    "kernel: K2",
-    "kernel: K3",
-    "kernel: K4",
-    "kernel: K5",
-    "kernel: K6",
-    "kernel: K7"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M5",
-   "wave": 9,
-   "id": "H2-L6-PATHWAY-INTENT-PARSER",
-   "title": "L6 proof of the Intent parser pathway on its kernel contracts",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P2",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "RR-INTENT-PARSER-ONE-TOOL-LIST"
-   ],
-   "unmet_deps": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-365"
-   ],
-   "records": [],
-   "areas": [
-    "kernel: K1",
-    "kernel: K2",
-    "kernel: K3",
-    "kernel: K4",
-    "kernel: K5",
-    "kernel: K6",
-    "kernel: K7"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M5",
-   "wave": 9,
-   "id": "H2-L6-PATHWAY-PHONE-VOICE",
-   "title": "L6 proof of the Phone and realtime voice pathway on its kernel contracts",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P2",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "IA-012"
-   ],
-   "unmet_deps": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "IA-012"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-365"
-   ],
-   "records": [],
-   "areas": [
-    "kernel: K1",
-    "kernel: K2",
-    "kernel: K3",
-    "kernel: K4",
-    "kernel: K5",
-    "kernel: K6",
-    "kernel: K7"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M5",
-   "wave": 9,
-   "id": "H2-L6-PATHWAY-QUERY-PIPELINE",
-   "title": "L6 proof of the Cortex query pipeline pathway on its kernel contracts",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P2",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "H2-K4-ONE-RUNTIME-DESIGN"
-   ],
-   "unmet_deps": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "H2-K4-ONE-RUNTIME-DESIGN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-365"
-   ],
-   "records": [],
-   "areas": [
-    "kernel: K1",
-    "kernel: K2",
-    "kernel: K3",
-    "kernel: K4",
-    "kernel: K5",
-    "kernel: K6",
-    "kernel: K7"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M5",
-   "wave": 9,
-   "id": "H2-L6-PATHWAY-REASONING",
-   "title": "L6 proof of the Cortex reasoning pathway on its kernel contracts",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P2",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "H2-K4-ONE-RUNTIME-DESIGN"
-   ],
-   "unmet_deps": [
-    "H2-L6-EVIDENCE-HARNESS",
-    "H2-KERNEL-GOVERNANCE-NEGATIVES",
-    "H2-K4-ONE-RUNTIME-DESIGN"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-365"
-   ],
-   "records": [],
-   "areas": [
-    "kernel: K1",
-    "kernel: K2",
-    "kernel: K3",
-    "kernel: K4",
-    "kernel: K5",
-    "kernel: K6",
-    "kernel: K7"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M5",
-   "wave": 9,
-   "id": "H3-JARVIS-L6-PROOF",
-   "title": "L6 proof of the personal scope: real-runtime receipts for the personal journeys and the bleed controls",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P3",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "H3-JARVIS-SURFACE-WEB",
-    "H3-JARVIS-ISOLATION-NEGATIVES",
-    "H2-L6-EVIDENCE-HARNESS"
-   ],
-   "unmet_deps": [
-    "H3-JARVIS-SURFACE-WEB",
-    "H3-JARVIS-ISOLATION-NEGATIVES",
-    "H2-L6-EVIDENCE-HARNESS"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-354"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md"
-   ],
-   "areas": [
-    "kernel: K1",
-    "kernel: K3"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M5",
-   "wave": 9,
    "id": "H3-L3-KB-013",
    "title": "Loop 3 (KB-013): The Foreman service on its own host with its own database and queue (D-270)",
    "source": "PROGRAMME-PLAN-001",
@@ -45942,6 +45901,89 @@
     "H3-L3-KB-020"
    ],
    "unlocks_all": 9
+  },
+  {
+   "milestone": "M5",
+   "wave": 10,
+   "id": "KMA-99-SUITE-GATE",
+   "title": "Mission acceptance suite gate: all 16 at Level 6 across the three businesses and the personal scope",
+   "source": "PROGRAMME-PLAN-001",
+   "lane": "gate",
+   "size": "M",
+   "priority": "P1",
+   "kind": "gate",
+   "status": "todo",
+   "readiness": "design or decision first (provisional)",
+   "confidence": "provisional",
+   "deterministic_dod": true,
+   "depends_on": [
+    "KMA-MT-01-IDENTITY-CONTINUITY",
+    "KMA-MT-02-DURABLE-MEMORY",
+    "KMA-MT-03-CONTEXT-ISOLATION",
+    "KMA-MT-04-REALITY-UNDERSTANDING",
+    "KMA-MT-05-COGNITION",
+    "KMA-MT-06-PLANNING",
+    "KMA-MT-07-AUTHORITY",
+    "KMA-MT-08-EXECUTION",
+    "KMA-MT-09-OUTCOME-VERIFICATION",
+    "KMA-MT-10-RECOVERY",
+    "KMA-MT-11-LEARNING",
+    "KMA-MT-12-COLLECTIVE-INTELLIGENCE",
+    "KMA-MT-13-CAPABILITY-EXPANSION",
+    "KMA-MT-14-CONTINUOUS-RD",
+    "KMA-MT-15-HUMAN-AGENCY",
+    "KMA-MT-16-ECONOMIC-EFFICIENCY",
+    "S3-GATE-STAGE-3",
+    "S4-SEVEN-KERNEL-AND-JARVIS",
+    "KMA-MT-01B-IDENTITY-ALL-SCOPES",
+    "KMA-MT-07B-AUTHORITY-ALL-ENTRIES"
+   ],
+   "unmet_deps": [
+    "KMA-MT-01-IDENTITY-CONTINUITY",
+    "KMA-MT-02-DURABLE-MEMORY",
+    "KMA-MT-03-CONTEXT-ISOLATION",
+    "KMA-MT-04-REALITY-UNDERSTANDING",
+    "KMA-MT-05-COGNITION",
+    "KMA-MT-06-PLANNING",
+    "KMA-MT-07-AUTHORITY",
+    "KMA-MT-08-EXECUTION",
+    "KMA-MT-09-OUTCOME-VERIFICATION",
+    "KMA-MT-10-RECOVERY",
+    "KMA-MT-11-LEARNING",
+    "KMA-MT-12-COLLECTIVE-INTELLIGENCE",
+    "KMA-MT-13-CAPABILITY-EXPANSION",
+    "KMA-MT-14-CONTINUOUS-RD",
+    "KMA-MT-15-HUMAN-AGENCY",
+    "KMA-MT-16-ECONOMIC-EFFICIENCY",
+    "S3-GATE-STAGE-3",
+    "S4-SEVEN-KERNEL-AND-JARVIS",
+    "KMA-MT-01B-IDENTITY-ALL-SCOPES",
+    "KMA-MT-07B-AUTHORITY-ALL-ENTRIES"
+   ],
+   "owner_questions": [],
+   "decisions": [
+    "D-345",
+    "D-364",
+    "D-365",
+    "D-354"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md"
+   ],
+   "areas": [
+    "kernel: K1",
+    "kernel: K2",
+    "kernel: K3",
+    "kernel: K4",
+    "kernel: K5",
+    "kernel: K6",
+    "kernel: K7"
+   ],
+   "journeys": [],
+   "unlocks_direct": [
+    "H2-S4-STAGE-GATE"
+   ],
+   "unlocks_all": 2
   },
   {
    "milestone": "M5",
@@ -46134,89 +46176,6 @@
     "H3-L3-KB-020"
    ],
    "unlocks_all": 3
-  },
-  {
-   "milestone": "M5",
-   "wave": 11,
-   "id": "KMA-99-SUITE-GATE",
-   "title": "Mission acceptance suite gate: all 16 at Level 6 across the three businesses and the personal scope",
-   "source": "PROGRAMME-PLAN-001",
-   "lane": "gate",
-   "size": "M",
-   "priority": "P1",
-   "kind": "gate",
-   "status": "todo",
-   "readiness": "design or decision first (provisional)",
-   "confidence": "provisional",
-   "deterministic_dod": true,
-   "depends_on": [
-    "KMA-MT-01-IDENTITY-CONTINUITY",
-    "KMA-MT-02-DURABLE-MEMORY",
-    "KMA-MT-03-CONTEXT-ISOLATION",
-    "KMA-MT-04-REALITY-UNDERSTANDING",
-    "KMA-MT-05-COGNITION",
-    "KMA-MT-06-PLANNING",
-    "KMA-MT-07-AUTHORITY",
-    "KMA-MT-08-EXECUTION",
-    "KMA-MT-09-OUTCOME-VERIFICATION",
-    "KMA-MT-10-RECOVERY",
-    "KMA-MT-11-LEARNING",
-    "KMA-MT-12-COLLECTIVE-INTELLIGENCE",
-    "KMA-MT-13-CAPABILITY-EXPANSION",
-    "KMA-MT-14-CONTINUOUS-RD",
-    "KMA-MT-15-HUMAN-AGENCY",
-    "KMA-MT-16-ECONOMIC-EFFICIENCY",
-    "S3-GATE-STAGE-3",
-    "S4-SEVEN-KERNEL-AND-JARVIS",
-    "KMA-MT-01B-IDENTITY-ALL-SCOPES",
-    "KMA-MT-07B-AUTHORITY-ALL-ENTRIES"
-   ],
-   "unmet_deps": [
-    "KMA-MT-01-IDENTITY-CONTINUITY",
-    "KMA-MT-02-DURABLE-MEMORY",
-    "KMA-MT-03-CONTEXT-ISOLATION",
-    "KMA-MT-04-REALITY-UNDERSTANDING",
-    "KMA-MT-05-COGNITION",
-    "KMA-MT-06-PLANNING",
-    "KMA-MT-07-AUTHORITY",
-    "KMA-MT-08-EXECUTION",
-    "KMA-MT-09-OUTCOME-VERIFICATION",
-    "KMA-MT-10-RECOVERY",
-    "KMA-MT-11-LEARNING",
-    "KMA-MT-12-COLLECTIVE-INTELLIGENCE",
-    "KMA-MT-13-CAPABILITY-EXPANSION",
-    "KMA-MT-14-CONTINUOUS-RD",
-    "KMA-MT-15-HUMAN-AGENCY",
-    "KMA-MT-16-ECONOMIC-EFFICIENCY",
-    "S3-GATE-STAGE-3",
-    "S4-SEVEN-KERNEL-AND-JARVIS",
-    "KMA-MT-01B-IDENTITY-ALL-SCOPES",
-    "KMA-MT-07B-AUTHORITY-ALL-ENTRIES"
-   ],
-   "owner_questions": [],
-   "decisions": [
-    "D-345",
-    "D-364",
-    "D-365",
-    "D-354"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md"
-   ],
-   "areas": [
-    "kernel: K1",
-    "kernel: K2",
-    "kernel: K3",
-    "kernel: K4",
-    "kernel: K5",
-    "kernel: K6",
-    "kernel: K7"
-   ],
-   "journeys": [],
-   "unlocks_direct": [
-    "H2-S4-STAGE-GATE"
-   ],
-   "unlocks_all": 2
   },
   {
    "milestone": "M5",

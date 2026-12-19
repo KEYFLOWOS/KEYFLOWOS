@@ -229,12 +229,12 @@
   },
   {
    "id": "CLAIM-LOOP",
-   "verdict": "PARTIAL",
-   "checked_at_main": "48a8a84ce",
-   "checked_on": "2026-12-05",
-   "batch": "docs wave P44 (FU-CLAIM-LOOP-CHECK-REDO)",
-   "missing": "DECIMALS-SERVER, a plan dependency of this packet, is not done on main (V1-STATUS in progress; row V1-DECIMALS-SERVER); the check stays PARTIAL until it merges so CLAIM-LOOP cannot read done ahead of it. Follow-up: FU-CLAIM-LOOP-CHECK-REDO",
-   "note": "Re-done after the web half merged; replaces the PARTIAL of 2026-12-02 (checked at dd6fdb05a, kept in git history), which named the web half as missing. The web half is on main by wave v1-claim-loop-web, PR #484, merge 5976d5ad0 (reviewed head 0bf75d2e4, two reviews CONFIRMED, RETURN #273 7436870344): Money > Money in lists pending claims with Confirm and Not yet, and apps/web/src/app/pay/link/__tests__/pay-link-claim-copy.test.tsx exists; the server half and apps/server/test/payment-claim-loop.integration.test.ts are on main. Read on main, tests not executed by this check. Journey step H3 is green at both widths in both jobs at e2e-live runs 47532744306 (main 8add0b8b5) and 47534053375 (main 48a8a84ce), the newer recorded in JOURNEY-STEP-CENSUS.json in docs wave P44."
+   "verdict": "VERIFIED",
+   "checked_at_main": "6605b64f4",
+   "checked_on": "2026-12-18",
+   "batch": "D-413 owner ruling & ready_launch / FU-CLAIM-LOOP-CHECK-REDO closure",
+   "missing": null,
+   "note": "Server half + apps/server/test/payment-claim-loop.integration.test.ts and web half (PR #484, merge 5976d5ad0, apps/web/src/app/pay/link/__tests__/pay-link-claim-copy.test.tsx) are both merged on main, and plan dependency DECIMALS-SERVER is now VERIFIED (PR #257). Verified green in main CI run 50391674317 (main@fcfd55d1ef: Server Shards 1-4, Web/API/Harness, Proof Manifests & Release 0 including public-payment-intent.json and commerce-payment-integrity.json) and 6 consecutive 100% green e2e-live.yml runs (50233416554..50376312157, journey step H3 green on both desktop and phone in ai-disabled and key-disabled)."
   },
   {
    "id": "READY-TO-SEND",
@@ -1266,12 +1266,22 @@
   },
   {
    "id": "DECIMALS-SERVER",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": "DECIMALS-WEB review",
-   "missing": "PDF line quantities (pdf-builder.ts renders none); the Postgres run and proof:release0 re-run not shown",
-   "note": "On main under other packets: 2-decimal and int4 DTO rules, whole-units 400 for stock lines, the same checks on quote convert, invoice update, credit note and recurring, KEY tool quantity as number, decimal-quantity.integration.test.ts (17 cases), the amended Release 0 manifest"
+   "verdict": "VERIFIED",
+   "checked_at_main": "6605b64f4",
+   "checked_on": "2026-12-18",
+   "batch": "D-413 owner ruling & ready_launch / PLAN-RECONCILE-DECIMALS-SERVER closure",
+   "missing": null,
+   "note": "Delivered in wave M33, PR #257 (merge c1cf1b41fc -> feat cd34756aa6 + fix fe547cd876; RED a88d948b37): 2-decimal non-stock line quantities, whole-unit 400 guard for stock lines across invoice/quote/convert/update/credit-note/recurring/KEY tools, and 17-case apps/server/test/decimal-quantity.integration.test.ts. Per RND-E-MONEY-MATHS.md (PLAN-RECONCILE-DECIMALS-SERVER), 'PDF shows 2.5' is met by the web invoice PDF (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:1204 prints String(line.quantity)); finance/pdf-builder.ts is the accountant export and was a mistaken write-set entry. Verified green in main CI run 50391674317 (main@fcfd55d1ef): all 4 Server Test shards (including decimal-quantity.integration.test.ts) and Proof Manifests & Release 0 (invoice-create-contract.json, revenue-auth-001.json) succeeded.",
+   "delivered_by": [
+    {
+     "pr": 257,
+     "merge": "c1cf1b41fce4aa5606daccd5106f7b5f47cf0692",
+     "commits": [
+      "cd34756aa6c882eea4abdbf9a93ffdfc21991d52",
+      "fe547cd8764d0fb585882bcf2367b5f3eda738b6"
+     ]
+    }
+   ]
   },
   {
    "id": "SWP-KEY-SHELL-SMOKE",
@@ -1784,6 +1794,54 @@
    "batch": "Wave 3 DoD verification",
    "missing": null,
    "note": "Executed all 6 contacts-open-doors / contact-link-doors web unit specs on origin/main: 67/67 PASS."
+  },
+  {
+   "id": "S0-DEPENDABOT-FREEZE",
+   "verdict": "MOOT",
+   "checked_at_main": "20a64482c",
+   "checked_on": "2026-12-18",
+   "batch": "D-413 owner ruling & ready_launch closure",
+   "missing": null,
+   "ruling": "D-413",
+   "later_rows_read": [],
+   "note": "Never delivered and never to be: BUILD-MAP-001.md D-413 (owner, 2026-12-18, OQ-ALIAS2-01) confirms S0-DEPENDABOT-FREEZE is superseded by D-332 (2) (triage and close, done under P305) and holds the sentence \"`S0-DEPENDABOT-FREEZE` is moot.\" No later D-row exists."
+  },
+  {
+   "id": "FU-ARCH-MAP-REFRESH",
+   "verdict": "VERIFIED",
+   "checked_at_main": "20a64482c",
+   "checked_on": "2026-12-18",
+   "batch": "D-413 owner ruling & ready_launch closure",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 699,
+     "merge": "114b7eeaf0049445647bfb7146f5452edf5ba7ee",
+     "commits": [
+      "e86e91a305581d7aa559a16dbd38fe6a4b579c33"
+     ]
+    }
+   ],
+   "note": "Delivered in PR #699 (merge 114b7eeaf0 -> docs commit e86e91a305) under owner waiver D-412 (OQ-ARCH-3K-WAIVER): regenerated architecture/dependencies.json and architecture/inventory.json deterministically at main@853ae0a010 with zero code changes."
+  },
+  {
+   "id": "SWEEP-RERUN-S2",
+   "verdict": "VERIFIED",
+   "checked_at_main": "20a64482c",
+   "checked_on": "2026-12-18",
+   "batch": "D-413 owner ruling & ready_launch closure",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 516,
+     "merge": "36dc23cf759bb5e9a54d985340585923c21b08f9",
+     "commits": [
+      "86008ee4150639cf92b6a4716f1596188d217acd",
+      "e0cde49d338737f8bb91138f2532bf6e7d7b0b20"
+     ]
+    }
+   ],
+   "note": "Delivered in PR #516 (merge 36dc23cf75 -> docs commits 86008ee415 and e0cde49d33): browser sweep checkpoint docs/reconstruction/sweep-checkpoints/step-2.md recorded at main 55144cfe3330 and triaged all step-2 surfaces (RETURN #273 7451744325)."
   }
  ],
  "g_alias_5_acknowledged": []
