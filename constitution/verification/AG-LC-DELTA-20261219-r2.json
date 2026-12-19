@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-19T13:04:00Z",
+  "repoMainCommit": "27f0525e0cc04008ceec5ead3fcb03a9cfac9a41",
+  "notes": "Absorbed 2 updated origin/main markdown files from PR #757 (03873bbd1, merged 2026-12-19T12:53:54Z, fix(security): FU-L-042 (P0) enforce expenses:read/write & D-46 membership on purchase-order routes): docs/reconstruction/REST-READ-SCOPE-CENSUS.md (DELTA-00116, 140,681 B, supersedes DELTA-00115 -> C06.29 C06-r98, getPurchaseOrders open->applied expenses:read, enforced @Get 329->330, membership-only 587->586, open 429->428, applied 9->10) and docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md (DELTA-00117, 333,683 B, supersedes DELTA-00098 -> C06.29 C06-r98, advancePurchaseOrderStatus, createPurchaseOrder, updatePurchaseOrder deferred->applied expenses:write + assertPurchaseOrderMember D-46), plus synthesized PR #788 (e449a8cf4, key-safe-mode.spec.ts env-leak flake fix, 0 .md diffs) and PR #743 (27f0525e0, DM-03 shatter business-genome.ts 2,392->16L & fulfillment-routing.service.ts 2,100->979L, 0 .md diffs) into C05-r52 and C06-r98. privacyClean=true.",
+  "verifiedCount": 2,
+  "entries": [
+    {
+      "deltaId": "DELTA-00116",
+      "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+      "prNumber": 757,
+      "mergeCommit": "03873bbd1bed1a9897f3c3b93c35dfed1d42c398",
+      "format": "md",
+      "sha256": "b6c4ab47cd94b5c4c8e0e0de4d758d2a879fcc5b8ed5b1edb305383fc8493676",
+      "bytes": 140681,
+      "supersedes": "DELTA-00115",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r98",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    },
+    {
+      "deltaId": "DELTA-00117",
+      "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+      "prNumber": 757,
+      "mergeCommit": "03873bbd1bed1a9897f3c3b93c35dfed1d42c398",
+      "format": "md",
+      "sha256": "b81562971d1bf8d8a47b049fb54bb349ff7e1d6cc3044f929b48bb16ebc6aca7",
+      "bytes": 333683,
+      "supersedes": "DELTA-00098",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r98",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    }
+  ],
+  "reconciledDiscrepancies": [
+    "PR #743 title states business-genome.ts (2,393 -> 17L) & fulfillment-routing.service.ts (2,101 -> 978L); actual line count (newline-delimited/splitlines) on origin/main is 2,392 -> 16L and 2,100 -> 979L.",
+    "Preserved [OPEN] check-run failure 'Check divergence vs main (PR)' across #788, #757, #743 merge commits, and 'Reconcile & Enqueue Eligible PRs' on #788."
+  ],
+  "confirmed": true
+}
