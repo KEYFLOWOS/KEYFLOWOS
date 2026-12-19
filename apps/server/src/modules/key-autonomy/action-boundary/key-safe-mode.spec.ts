@@ -1,24 +1,30 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { keySafeModeActive } from '../../../core/config/env';
+import * as envMod from '../../../core/config/env';
 import { KeyActionBoundaryService } from './key-action-boundary.service';
 import { AdminOpsConsoleService } from '../../admin-platform/admin-ops-console.service';
 
 describe('LC-D56 Lens 4 (L4-P5): Spacecraft Safe Mode (KEY_SAFE_MODE) & /admin/ops runtime posture', () => {
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllEnvs();
   });
 
   it('keySafeModeActive() defaults to false and activates on KEY_SAFE_MODE=1/true', () => {
-    vi.stubEnv('KEY_SAFE_MODE', '');
-    expect(keySafeModeActive()).toBe(false);
-    vi.stubEnv('KEY_SAFE_MODE', '1');
-    expect(keySafeModeActive()).toBe(true);
-    vi.stubEnv('KEY_SAFE_MODE', 'true');
-    expect(keySafeModeActive()).toBe(true);
+    try {
+      vi.stubEnv('KEY_SAFE_MODE', '');
+      expect(envMod.keySafeModeActive()).toBe(false);
+      vi.stubEnv('KEY_SAFE_MODE', '1');
+      expect(envMod.keySafeModeActive()).toBe(true);
+      vi.stubEnv('KEY_SAFE_MODE', 'true');
+      expect(envMod.keySafeModeActive()).toBe(true);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('KeyActionBoundaryService.prepare() holds Tier >= 2 writes fail-closed when KEY_SAFE_MODE=1', async () => {
-    vi.stubEnv('KEY_SAFE_MODE', '1');
+    // Thread-local module spy avoids mutating process.env across async ticks in Vitest's shared-process thread pool.
+    vi.spyOn(envMod, 'keySafeModeActive').mockReturnValue(true);
     const capabilities = {
       get: vi.fn(() => ({
         name: 'helpdesk_create_ticket',
@@ -57,7 +63,7 @@ describe('LC-D56 Lens 4 (L4-P5): Spacecraft Safe Mode (KEY_SAFE_MODE) & /admin/o
   });
 
   it('AdminOpsConsoleService.getSnapshot() exposes read-only runtimePosture proprioception reflecting KEY_SAFE_MODE', async () => {
-    vi.stubEnv('KEY_SAFE_MODE', '1');
+    vi.spyOn(envMod, 'keySafeModeActive').mockReturnValue(true);
     const svc = new AdminOpsConsoleService({
       repoRoot: process.cwd(),
       fetchImpl: (async () => new Response('{}', { status: 404 })) as typeof fetch,
