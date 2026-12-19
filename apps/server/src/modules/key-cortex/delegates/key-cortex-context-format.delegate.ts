@@ -1,11 +1,10 @@
 import { format } from 'date-fns';
 import { type FullBusinessContext } from '../key-cortex-context-v2.service';
 
-export interface KeyCortexContextFormatHost {
-}
+export type KeyCortexContextFormatHost = object;
 
 export class KeyCortexContextFormatDelegate {
-  constructor(private readonly host: KeyCortexContextFormatHost) {}
+  constructor(private readonly _host?: KeyCortexContextFormatHost) {}
 
   /* ─────── Format Context for AI Prompt ─────── */
 
