@@ -452,6 +452,12 @@ export const BUSINESS_ID_MODELS = new Set([
   // Added in the same commit as the ProductTierPrice model so the tenant
   // interceptor scopes every read and write by default from day one.
   'ProductTierPrice',
+
+  // ── ATLAS-E2 (LC-D63d), 2026-12-17 ─────────────────────────────────────────
+  // Added in the same commit as the four cadence models. Every call site in
+  // CadenceService names businessId in its own where, and no lookup keys on a
+  // global external key, so injection can only re-state the caller's predicate.
+  'CadenceRule', 'ServiceEquipment', 'CadenceEnrollment', 'CadenceCompletion',
 ]);
 
 /**

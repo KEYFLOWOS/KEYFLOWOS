@@ -739,6 +739,12 @@ model Business {
   flowRoleSubscriptions FlowRoleSubscription[]
   productTierPrices     ProductTierPrice[]
 
+  // ATLAS-E2 recall / maintenance cadence (CAP-RECALL-AND-MAINTENANCE-CADENCE)
+  cadenceRules       CadenceRule[]
+  serviceEquipment   ServiceEquipment[]
+  cadenceEnrollments CadenceEnrollment[]
+  cadenceCompletions CadenceCompletion[]
+
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
@@ -2642,6 +2648,10 @@ model Contact {
   crmActivities     CrmActivity[]
   keyInboxThreads   KeyInboxThread[]
 
+  // ATLAS-E2 recall / maintenance cadence
+  serviceEquipment   ServiceEquipment[]
+  cadenceEnrollments CadenceEnrollment[]
+
   // IDENTITY UNIQUES ARE SQL-ONLY (D-16, migration
   // 20261101000000_contact_partial_identity_uniques). Two live contacts of a
   // business may not share an email or a phone; a soft-deleted contact keeps
@@ -3539,6 +3549,136 @@ model ProductTierPrice {
   @@index([businessId])
   @@index([businessId, productId])
   @@map("product_tier_prices")
+}
+
+// ─── ATLAS-E2: CAP-RECALL-AND-MAINTENANCE-CADENCE (LC-D57d, LC-D63d) ───────────
+// Relational store for recall, preventive maintenance, calibration, warranty,
+// renewal and rebooking cadences (packet Claude-RSCH-20261217-E2-r2). No model
+// holds a free-text note, reason or clinical field (LC-D57c): labels are checked
+// by the non-PHI guard on every write in NON_PHI_PRACTICE workspaces. No money.
+
+/// One cadence rule of a business (from its industry pack or its own).
+model CadenceRule {
+  id                 String    @id @default(cuid())
+  businessId         String    @map("business_id")
+  /// Stable slug, unique per business (a pack rule keeps its pack ruleId).
+  key                String
+  /// One of the seven CadenceKind values (packages/shared recall-cadence.ts).
+  kind               String
+  label              String
+  /// DAY | MONTH | YEAR
+  intervalUnit       String    @default("DAY") @map("interval_unit")
+  intervalCount      Int       @default(0) @map("interval_count")
+  leadNoticeDays     Int       @default(14) @map("lead_notice_days")
+  overdueGraceDays   Int       @default(0) @map("overdue_grace_days")
+  /// LAST_COMPLETED | EXPLICIT_DATE
+  anchor             String    @default("LAST_COMPLETED")
+  /// CONTACT | EQUIPMENT | EXTERNAL
+  subjectType        String    @default("CONTACT") @map("subject_type")
+  /// Completing a booking of one of these services completes the enrollment.
+  triggerServiceIds  String[]  @default([]) @map("trigger_service_ids")
+  /// Booking one of these services settles the open occurrence (defaults to triggerServiceIds).
+  settleOnServiceIds String[]  @default([]) @map("settle_on_service_ids")
+  /// PACK | USER
+  source             String    @default("USER")
+  sourcePackId       String?   @map("source_pack_id")
+  userEdited         Boolean   @default(false) @map("user_edited")
+  active             Boolean   @default(true)
+  deletedAt          DateTime? @map("deleted_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  business    Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  enrollments CadenceEnrollment[]
+
+  @@unique([businessId, key])
+  @@index([businessId, active])
+  @@map("cadence_rules")
+}
+
+/// A customer's equipment or device that cadences run on (serial, model, site, warranty).
+model ServiceEquipment {
+  id                String    @id @default(cuid())
+  businessId        String    @map("business_id")
+  contactId         String    @map("contact_id")
+  label             String
+  modelNumber       String?   @map("model_number")
+  serialNumber      String?   @map("serial_number")
+  siteLabel         String?   @map("site_label")
+  installedAt       DateTime? @map("installed_at")
+  warrantyExpiresAt DateTime? @map("warranty_expires_at")
+  /// ACTIVE | RETIRED
+  status            String    @default("ACTIVE")
+  deletedAt         DateTime? @map("deleted_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  business    Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  contact     Contact             @relation(fields: [contactId], references: [id], onDelete: NoAction)
+  enrollments CadenceEnrollment[]
+
+  @@unique([businessId, serialNumber])
+  @@index([businessId, contactId])
+  @@map("service_equipment")
+}
+
+/// One subject (a contact, a piece of equipment or an external record) on one rule.
+model CadenceEnrollment {
+  id              String    @id @default(cuid())
+  businessId      String    @map("business_id")
+  ruleId          String    @map("rule_id")
+  contactId       String?   @map("contact_id")
+  equipmentId     String?   @map("equipment_id")
+  /// '<module>:<type>:<id>' for records of other capabilities (E3 credentials, E4 memberships).
+  externalRef     String?   @map("external_ref")
+  /// 'contact:<id>' | 'equipment:<id>' | 'external:<ref>': one enrollment per subject per rule.
+  subjectKey      String    @map("subject_key")
+  subjectLabel    String    @map("subject_label")
+  lastCompletedAt DateTime? @map("last_completed_at")
+  explicitDueAt   DateTime? @map("explicit_due_at")
+  /// Materialised from computeNextDue in the business time zone.
+  nextDueAt       DateTime? @map("next_due_at")
+  /// Local due date (YYYY-MM-DD) in the business time zone.
+  nextDueDate     String?   @map("next_due_date")
+  paused          Boolean   @default(false)
+  /// CLIENT_REQUEST | INACTIVE | MOVED | OTHER (no free text)
+  pausedReason    String?   @map("paused_reason")
+  deletedAt       DateTime? @map("deleted_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  business    Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  rule        CadenceRule         @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  contact     Contact?            @relation(fields: [contactId], references: [id], onDelete: NoAction)
+  equipment   ServiceEquipment?   @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  completions CadenceCompletion[]
+
+  @@unique([ruleId, subjectKey])
+  @@index([businessId, nextDueAt])
+  @@index([businessId, contactId])
+  @@index([businessId, equipmentId])
+  @@map("cadence_enrollments")
+}
+
+/// Append-only completion history of an enrollment.
+model CadenceCompletion {
+  id           String   @id @default(cuid())
+  businessId   String   @map("business_id")
+  enrollmentId String   @map("enrollment_id")
+  completedAt  DateTime @map("completed_at")
+  /// BOOKING | MANUAL | IMPORT | EXTERNAL
+  source       String
+  /// e.g. 'booking:<id>'; unique per enrollment so a replay records nothing.
+  sourceRef    String?  @map("source_ref")
+  actorUserId  String?  @map("actor_user_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  business   Business          @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  enrollment CadenceEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@unique([enrollmentId, sourceRef])
+  @@index([businessId, enrollmentId])
+  @@map("cadence_completions")
 }
 
 model Quote {
