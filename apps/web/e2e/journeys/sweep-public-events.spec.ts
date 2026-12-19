@@ -1,5 +1,5 @@
-import { test, expect, API_URL } from "./journeys/journey-helpers";
-import { e2eBaseURL } from "./helpers/workspace";
+import { test, expect, API_URL } from "./journey-helpers";
+import { e2eBaseURL } from "../helpers/workspace";
 
 /**
  * SWP-QUERY-CORS-HEADERS (BUG-071) — browser/live API e2e leg.

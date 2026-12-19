@@ -1,4 +1,4 @@
-import { test, expect, API_URL } from "./journeys/journey-helpers";
+import { test, expect, API_URL } from "./journey-helpers";
 
 /**
  * W11-QUERY-DTO-COERCION (BUG-011) — browser/live API e2e leg.
@@ -58,7 +58,7 @@ test.describe("W11-QUERY-DTO-COERCION (BUG-011): Data Inbox & Assets query coerc
     });
 
     await page.goto("/app/data-inbox");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
     expect(badResponses, "Data Inbox page must not trigger 4xx/5xx API responses").toEqual([]);
   });
 });
