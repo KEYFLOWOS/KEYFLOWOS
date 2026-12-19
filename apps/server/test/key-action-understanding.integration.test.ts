@@ -24,6 +24,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../src/core/prisma/prisma.service';
 import { KeyActionProposalService } from '../src/modules/key-autonomy/key-action-proposal.service';
+import { sqlLikePrefix } from './helpers/sql-like';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -36,10 +37,18 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
   const staffId = `${P}staff_${ts}`;
   const businessId = `${P}biz_${ts}`;
 
+  async function cleanup() {
+    await prisma.client.$executeRawUnsafe(`DELETE FROM key_action_proposals WHERE business_id LIKE ${sqlLikePrefix(P)}`);
+    await prisma.client.$executeRawUnsafe(`DELETE FROM memberships WHERE business_id LIKE ${sqlLikePrefix(P)}`);
+    await prisma.client.$executeRawUnsafe(`DELETE FROM businesses WHERE id LIKE ${sqlLikePrefix(P)}`);
+    await prisma.client.$executeRawUnsafe(`DELETE FROM users WHERE id LIKE ${sqlLikePrefix(P)}`);
+  }
+
   let service: KeyActionProposalService;
 
   beforeAll(async () => {
     await prisma.client.$connect();
+    await cleanup();
     await prisma.client.user.createMany({
       data: [
         { id: ownerId, email: `${P}owner_${ts}@keyflowos.local`, name: `V72 Owner ${ts}` },
@@ -74,10 +83,7 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
   });
 
   afterAll(async () => {
-    await prisma.client.keyActionProposal.deleteMany({ where: { businessId } });
-    await prisma.client.membership.deleteMany({ where: { businessId } });
-    await prisma.client.business.deleteMany({ where: { id: businessId } });
-    await prisma.client.user.deleteMany({ where: { id: { in: [ownerId, staffId] } } });
+    await cleanup();
     await prisma.client.$disconnect();
   });
 
@@ -121,7 +127,7 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
       },
     });
 
-    const ownerView = await service.getForReader(businessId, verifiedRow.id, { userId: ownerId });
+    const ownerView = await service.getForReader(businessId, verifiedRow.id, { id: ownerId });
     expect(ownerView.understanding).toMatchObject({
       phase: 'VERIFIED',
       outcome: {
@@ -130,14 +136,14 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
       },
     });
 
-    const unverifiedView = await service.getForReader(businessId, unverifiedRow.id, { userId: ownerId });
+    const unverifiedView = await service.getForReader(businessId, unverifiedRow.id, { id: ownerId });
     expect(unverifiedView.understanding).toMatchObject({
       phase: 'EXECUTED_UNVERIFIED',
       outcome: { verified: false, entity: null },
     });
 
     // Staff member without helpdesk read scope: executionResult is withheld, so understanding.outcome.entity MUST also be null.
-    const staffHelpdeskView = await service.getForReader(businessId, verifiedRow.id, { userId: staffId });
+    const staffHelpdeskView = await service.getForReader(businessId, verifiedRow.id, { id: staffId });
     expect(staffHelpdeskView.executionResult).toBeNull();
     expect(staffHelpdeskView.understanding?.phase).toBe('VERIFIED');
     expect(staffHelpdeskView.understanding?.outcome).toEqual({ verified: true, entity: null });
@@ -166,7 +172,7 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
     });
 
     // Negative control: owner sees full understanding and money-bearing reason.
-    const ownerFin = await service.getForReader(businessId, finRow.id, { userId: ownerId });
+    const ownerFin = await service.getForReader(businessId, finRow.id, { id: ownerId });
     expect(ownerFin.understanding).toMatchObject({
       phase: 'BLOCKED',
       blockedReason: 'Invoice TTD 5,000 exceeds auto-send threshold',
@@ -177,11 +183,11 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
     });
 
     // Staff without revenue:read cannot retrieve the financial proposal at all (404), and viewForReader returns redacted view with no leaked money text.
-    await expect(service.getForReader(businessId, finRow.id, { userId: staffId })).rejects.toThrow(NotFoundException);
-    const staffList = await service.listForReader(businessId, {}, { userId: staffId });
+    await expect(service.getForReader(businessId, finRow.id, { id: staffId })).rejects.toThrow(NotFoundException);
+    const staffList = await service.listForReader(businessId, {}, { id: staffId });
     expect(staffList.some((p) => p.id === finRow.id)).toBe(false);
 
-    const redacted = await service.viewForReader(businessId, ownerFin, { userId: staffId });
+    const redacted = await service.viewForReader(businessId, ownerFin, { id: staffId });
     expect(JSON.stringify(redacted)).not.toContain('5,000');
   });
 });
