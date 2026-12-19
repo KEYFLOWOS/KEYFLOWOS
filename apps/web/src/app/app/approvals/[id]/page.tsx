@@ -110,7 +110,8 @@ export default function ApprovalDetailPage() {
     };
   }, [businessId, id]);
 
-  const getApproverName = (approverId: string) => {
+  const getApproverName = (approverId?: string | null) => {
+    if (!approverId) return "Unknown";
     const member = members.find((m) => m.userId === approverId || m.id === approverId);
     if (member?.user?.name) return member.user.name;
     if (member?.user?.firstName) {
@@ -123,7 +124,11 @@ export default function ApprovalDetailPage() {
     if (!businessId || !req) return;
     setActionLoading("approve");
     try {
-      await approveRequest(businessId, id);
+      const res = await approveRequest(businessId, id);
+      if (res?.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Approval request approved");
       load();
     } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
@@ -137,7 +142,11 @@ export default function ApprovalDetailPage() {
     if (!businessId || !req) return;
     setActionLoading("reject");
     try {
-      await rejectRequest(businessId, id);
+      const res = await rejectRequest(businessId, id);
+      if (res?.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Approval request rejected");
       load();
     } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
@@ -152,7 +161,11 @@ export default function ApprovalDetailPage() {
     if (!confirm("Cancel this approval request?")) return;
     setActionLoading("cancel");
     try {
-      await cancelApprovalRequest(businessId, id);
+      const res = await cancelApprovalRequest(businessId, id);
+      if (res?.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Approval request cancelled");
       router.push("/app/approvals");
     } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
