@@ -413,6 +413,28 @@ describe('P229 FU-SLOTS-OVERNIGHT-HOURS (D-311, v92l_)', () => {
   });
 
   it('[SOH-02] publicCreateBooking, authenticated createBooking, and HTTP rescheduleBooking handle overnight spans, midnight-crossing overlap, cross-tenant isolation, and reject out-of-hours with 0 writes', async () => {
+    // 0. Public booking rejections (Sat 01:30 past 02:00 close, Fri 10:00, off-grid seconds/ms on spillover)
+    //    Run while the business has zero bookings so every case proves its target business-hours or slot-grid
+    //    check rather than a coincidental slot clash (FU-BARE-400-AUDIT).
+    for (const [badTime, expectedReason] of [
+      [isoAt(SAT_DATE, '01:30'), /outside business hours|closed on the selected day/i],
+      [isoAt(FRI_DATE, '10:00'), /outside business hours|closed on the selected day/i],
+      [`${SAT_DATE}T00:30:15-04:00`, /align with an available/i],
+      [`${SAT_DATE}T00:30:00.500-04:00`, /align with an available/i],
+    ] as const) {
+      const badRes = await request(app.getHttpServer())
+        .post(`/bookings/public/businesses/${ID.bizOvernight}`)
+        .send({
+          serviceId: ID.svcOvernight,
+          startTime: badTime,
+          ...guest,
+          paymentMethod: 'CASH',
+        });
+      expect(badRes.status, `expected 400 for ${badTime}`).toBe(400);
+      expect(String(badRes.body?.message ?? ''), `reason for ${badTime}`).toMatch(expectedReason);
+    }
+    expect(await db.booking.count({ where: { businessId: ID.bizOvernight } })).toBe(0);
+
     // 1. Public booking at Friday 23:30 (60m -> crosses midnight to Saturday 00:30 <= 02:00) accepted
     const friLate = await request(app.getHttpServer())
       .post(`/bookings/public/businesses/${ID.bizOvernight}`)
@@ -435,15 +457,16 @@ describe('P229 FU-SLOTS-OVERNIGHT-HOURS (D-311, v92l_)', () => {
     expect(satSlotsWhileHeld.body.slots).toContain(new Date(isoAt(SAT_DATE, '00:30')).toISOString());
 
     const countBeforeClash = await db.booking.count({ where: { businessId: ID.bizOvernight } });
-    await request(app.getHttpServer())
+    const clashRes = await request(app.getHttpServer())
       .post(`/bookings/public/businesses/${ID.bizOvernight}`)
       .send({
         serviceId: ID.svcOvernight,
         startTime: isoAt(SAT_DATE, '00:00'),
         ...guest,
         paymentMethod: 'CASH',
-      })
-      .expect(400);
+      });
+    expect(clashRes.status).toBe(400);
+    expect(String(clashRes.body?.message ?? '')).toMatch(/already been booked|unavailable/i);
     expect(await db.booking.count({ where: { businessId: ID.bizOvernight } })).toBe(countBeforeClash);
 
     // Cross-tenant control: other business still books Sat 00:00 cleanly
@@ -492,26 +515,6 @@ describe('P229 FU-SLOTS-OVERNIGHT-HOURS (D-311, v92l_)', () => {
       })
       .expect(201);
     expect(new Date(inApp.body.startTime).toISOString()).toBe(new Date(isoAt(SAT_DATE, '01:00')).toISOString());
-
-    // 6. Public booking rejections (Sat 01:30, Fri 10:00, off-grid seconds/ms on spillover) write 0 rows
-    const countBeforeRejects = await db.booking.count({ where: { businessId: ID.bizOvernight } });
-    for (const badTime of [
-      isoAt(SAT_DATE, '01:30'),
-      isoAt(FRI_DATE, '10:00'),
-      `${SAT_DATE}T00:30:15-04:00`,
-      `${SAT_DATE}T00:30:00.500-04:00`,
-    ]) {
-      await request(app.getHttpServer())
-        .post(`/bookings/public/businesses/${ID.bizOvernight}`)
-        .send({
-          serviceId: ID.svcOvernight,
-          startTime: badTime,
-          ...guest,
-          paymentMethod: 'CASH',
-        })
-        .expect(400);
-    }
-    expect(await db.booking.count({ where: { businessId: ID.bizOvernight } })).toBe(countBeforeRejects);
   });
 
   it('[SOH-03] offset overnight 18:15–02:15 preserves 30-min grid across midnight, unconfigured+spillover enforces spillover grid (SEC-SOH-03), and regular non-overnight days refuse past-closing/midnight', async () => {
@@ -527,15 +530,16 @@ describe('P229 FU-SLOTS-OVERNIGHT-HOURS (D-311, v92l_)', () => {
     ]);
 
     // 00:00 is off-grid for 18:15 shift -> 400 (0 rows); 00:15 is on-grid -> 201
-    await request(app.getHttpServer())
+    const offGridRes = await request(app.getHttpServer())
       .post(`/bookings/public/businesses/${ID.bizOffset}`)
       .send({
         serviceId: ID.svcOffset,
         startTime: isoAt(SAT_DATE, '00:00'),
         ...guest,
         paymentMethod: 'CASH',
-      })
-      .expect(400);
+      });
+    expect(offGridRes.status).toBe(400);
+    expect(String(offGridRes.body?.message ?? '')).toMatch(/align with an available/i);
     expect(await db.booking.count({ where: { businessId: ID.bizOffset } })).toBe(0);
 
     await request(app.getHttpServer())
@@ -549,15 +553,16 @@ describe('P229 FU-SLOTS-OVERNIGHT-HOURS (D-311, v92l_)', () => {
       .expect(201);
 
     // SEC-SOH-03: unconfigured Saturday with Friday 18:15–02:15 spillover must still reject 00:00 (off spillover grid) and accept 00:15
-    await request(app.getHttpServer())
+    const unconfigOffGrid = await request(app.getHttpServer())
       .post(`/bookings/public/businesses/${ID.bizUnconfigSpill}`)
       .send({
         serviceId: ID.svcUnconfigSpill,
         startTime: isoAt(SAT_DATE, '00:00'),
         ...guest,
         paymentMethod: 'CASH',
-      })
-      .expect(400);
+      });
+    expect(unconfigOffGrid.status).toBe(400);
+    expect(String(unconfigOffGrid.body?.message ?? '')).toMatch(/align with an available/i);
     expect(await db.booking.count({ where: { businessId: ID.bizUnconfigSpill } })).toBe(0);
 
     await request(app.getHttpServer())
@@ -583,15 +588,21 @@ describe('P229 FU-SLOTS-OVERNIGHT-HOURS (D-311, v92l_)', () => {
       .expect(201);
 
     for (const badTime of [isoAt(FRI_DATE, '22:30'), isoAt(SAT_DATE, '00:30')]) {
-      await request(app.getHttpServer())
+      const pubBad = await request(app.getHttpServer())
         .post(`/bookings/public/businesses/${ID.bizRegular}`)
-        .send({ serviceId: ID.svcRegular, startTime: badTime, ...guest, paymentMethod: 'CASH' })
-        .expect(400);
-      await request(app.getHttpServer())
+        .send({ serviceId: ID.svcRegular, startTime: badTime, ...guest, paymentMethod: 'CASH' });
+      expect(pubBad.status, `public create ${badTime}`).toBe(400);
+      expect(String(pubBad.body?.message ?? ''), `public create ${badTime}`).toMatch(
+        /outside business hours|closed on the selected day/i,
+      );
+      const reschedBad = await request(app.getHttpServer())
         .post(`/bookings/businesses/${ID.bizRegular}/bookings/${regOk.body.id}/reschedule`)
         .set(HEADER, ID.owner)
-        .send({ startTime: badTime })
-        .expect(400);
+        .send({ startTime: badTime });
+      expect(reschedBad.status, `reschedule ${badTime}`).toBe(400);
+      expect(String(reschedBad.body?.message ?? ''), `reschedule ${badTime}`).toMatch(
+        /outside business hours|closed on this day/i,
+      );
     }
   });
 

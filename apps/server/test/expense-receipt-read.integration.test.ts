@@ -407,6 +407,9 @@ describe('P222 write-time receiptUrl tenancy enforcement (create & update)', () 
         .set(HEADER, ID.ownerA)
         .send({ description: 'Foreign receipt attempt', amount: 25, receiptUrl });
       expect(res.status, `POST should reject ${receiptUrl}`).toBe(400);
+      expect(String(res.body?.message ?? ''), `POST should name receipt URL reason for ${receiptUrl}`).toMatch(
+        /receipt URL/i,
+      );
     }
 
     const afterCount = await db.expense.count({ where: { businessId: ID.bizA } });
@@ -435,6 +438,9 @@ describe('P222 write-time receiptUrl tenancy enforcement (create & update)', () 
         .set(HEADER, ID.ownerA)
         .send({ receiptUrl: bad });
       expect(patched.status, `PATCH should reject ${bad}`).toBe(400);
+      expect(String(patched.body?.message ?? ''), `PATCH should name receipt URL reason for ${bad}`).toMatch(
+        /receipt URL/i,
+      );
     }
 
     const row = await db.expense.findUnique({ where: { id: expenseId } });
@@ -476,6 +482,9 @@ describe('P222 write-time receiptUrl tenancy enforcement (create & update)', () 
         .set(HEADER, ID.ownerA)
         .send({ description: 'Bad scheme', amount: 5, receiptUrl: bad });
       expect(res.status, `POST should reject ${bad}`).toBe(400);
+      expect(String(res.body?.message ?? ''), `POST should name scheme refusal for ${bad}`).toMatch(
+        /http\(s\)|receipt URL/i,
+      );
     }
   });
 });

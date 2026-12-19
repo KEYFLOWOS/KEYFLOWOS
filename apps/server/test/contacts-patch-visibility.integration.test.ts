@@ -682,6 +682,7 @@ describe('ST-B: a PATCH that changes ownerId must name a member of this business
     await expectNothingWritten(contact.id, async () => {
       const res = await patch(ID.reassigner, contact.id, { ownerId: ID.outsider, jobTitle: `${P}Bundled` });
       expect(res.status).toBe(400);
+      expect(res.body?.message).toBe(OWNER_MEMBER_MESSAGE);
     });
     expect(await rawRow(contact.id)).toMatchObject({ owner_id: ID.owner, job_title: null });
     expect(await db.contactAuditEntry.count({ where: { contactId: contact.id, action: 'reassigned' } })).toBe(0);

@@ -1702,6 +1702,7 @@ describe('V1-31b KI: key-inbox executes a stored suggestion once, under its modu
     const eventsBefore = businessEvents.length;
     const res = await executeInbox(ID.owner, ID.threadA, 0, { confirmed: true, messageId: ID.msgA, payloadOverride: { title: 'v31b x', contactId: ID.contactB } });
     expect(res.status).toBe(400);
+    expect(res.body?.message).toMatch(/"contactId" cannot be changed/);
     expect((await contactTasks()).length).toBe(tasksBefore);
     expect(businessEvents.length).toBe(eventsBefore);
   });
@@ -1726,6 +1727,7 @@ describe('V1-31b KI: key-inbox executes a stored suggestion once, under its modu
     const eventsBefore = businessEvents.length;
     const res = await executeInbox(ID.owner, ID.threadA, 3, { confirmed: true, messageId: ID.msgA });
     expect(res.status).toBe(400);
+    expect(res.body?.message).toMatch(/is not executable/);
     expect(businessEvents.length).toBe(eventsBefore);
   });
 
@@ -1795,6 +1797,7 @@ describe('V1-31b AP: autopilot', () => {
     expect(readOnly.status).toBe(403);
     const auto = await http().patch(route(ID.taskD)).set('x-test-user', ID.owner).send({ status: 'AUTO_EXECUTED', executedBy: ID.owner });
     expect(auto.status).toBe(400);
+    expect(auto.body?.message).toBe('AUTO_EXECUTED is recorded only by the autopilot itself');
     expect(await db.autopilotTask.findUnique({ where: { id: ID.taskD } })).toMatchObject({ status: 'PENDING', executedBy: null, executedAt: null });
 
     const done = await http().patch(route(ID.taskC)).set('x-test-user', ID.owner).send({ status: 'COMPLETED', executedBy: `${P}someone_else` });

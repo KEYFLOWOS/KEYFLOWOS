@@ -281,7 +281,9 @@ describe('P78 — V1-64 (CATALOG-1 server half: SWP-TEMPLATE-APPLY-ONCE, P0, BUG
   it('[TA-06] SEC-P78-1: a mid-transaction failure rolls back all created items AND emits zero catalog events', async () => {
     const eventsBefore = emittedEvents.length;
 
-    await applyTemplate(ID.ownerRollback, ID.bizRollback, ID.tplBroken).expect(400);
+    const brokenRes = await applyTemplate(ID.ownerRollback, ID.bizRollback, ID.tplBroken);
+    expect(brokenRes.status).toBe(400);
+    expect(String(brokenRes.body?.message ?? '')).toMatch(/duration/i);
 
     expect(await countsFor(ID.bizRollback)).toEqual({ products: 0, services: 0, categories: 0, usages: 0 });
     expect(emittedEvents.length).toBe(eventsBefore);

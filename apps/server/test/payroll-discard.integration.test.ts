@@ -572,6 +572,7 @@ describe('P59 — V1-65 (TOF-PAYROLL-DISCARD, D-144): POST /payroll/businesses/:
 
     const payVoidRes = await markPaidReq(ID.ownerA, ID.bizA, emptyDraft.id, { paymentMethod: 'bank_transfer' });
     expect(payVoidRes.status).toBe(400);
+    expect(payVoidRes.body?.message).toBe('Run is VOID — it must be APPROVED before marking paid');
     const voidPostings = await db.financialTransaction.count({
       where: { businessId: ID.bizA, sourceType: 'PayrollRun', sourceId: emptyDraft.id },
     });

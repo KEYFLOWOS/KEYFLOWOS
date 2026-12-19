@@ -413,7 +413,7 @@ describe('P206 FU-TODAY-APPROVALS-STAFF (D-298, Journey I2)', () => {
     expect(scopedOwnerReq.body.status).toBe('pending');
 
     // Duplicate stepOrder rejected with 400 (no silent step skipping)
-    await request(app.getHttpServer())
+    const dupStepRes = await request(app.getHttpServer())
       .post(`/businesses/${ID.bizA}/approvals`)
       .set(HEADER, ID.ownerA)
       .send({
@@ -423,8 +423,9 @@ describe('P206 FU-TODAY-APPROVALS-STAFF (D-298, Journey I2)', () => {
           { stepOrder: 1, approverId: ID.ownerA },
           { stepOrder: 1, approverId: ID.staffFrontDeskA },
         ],
-      })
-      .expect(400);
+      });
+    expect(dupStepRes.status).toBe(400);
+    expect(dupStepRes.body?.message).toBe('Duplicate stepOrder (1) in approval steps');
 
     // expenses:write cannot create refund (needs revenue:write), quote_discount, general, or time_off -> 403
     for (const requestType of ['refund', 'quote_discount', 'general', 'time_off']) {

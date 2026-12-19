@@ -426,6 +426,7 @@ describe('FU-TIMELINE-EVENTS-PAGING (P66, D-284, D-100)', () => {
     for (const badLimit of ['201', '0', '-5', '1.5', 'abc', '']) {
       const res = await getEvents(ID.owner, ID.c45, `?limit=${encodeURIComponent(badLimit)}`);
       expect(res.status, `limit=${badLimit} must be 400`).toBe(400);
+      expect(res.body?.message, `limit=${badLimit}`).toBe('limit must be an integer between 1 and 200');
     }
 
     const validP1 = await getEvents(ID.owner, ID.c45, '?limit=20');
@@ -464,6 +465,7 @@ describe('FU-TIMELINE-EVENTS-PAGING (P66, D-284, D-100)', () => {
     for (const badCursor of badCursors) {
       const res = await getEvents(ID.owner, ID.c45, `?cursor=${encodeURIComponent(badCursor)}`);
       expect(res.status, `cursor=${badCursor} must be 400, got ${res.status}`).toBe(400);
+      expect(res.body?.message, `cursor=${badCursor}`).toBe('Invalid cursor');
     }
 
     // Duplicate query params and invalid paged values must answer 400
@@ -475,6 +477,9 @@ describe('FU-TIMELINE-EVENTS-PAGING (P66, D-284, D-100)', () => {
     ]) {
       const res = await getEvents(ID.owner, ID.c45, badQuery);
       expect(res.status, `query=${badQuery} must be 400, got ${res.status}`).toBe(400);
+      expect(res.body?.message, `query=${badQuery}`).toMatch(
+        /^(paged must be true or 1|Invalid pagination query parameters)$/,
+      );
     }
   });
 
