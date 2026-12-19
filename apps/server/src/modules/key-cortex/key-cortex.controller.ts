@@ -522,6 +522,8 @@ type FlowParameterResolver = (params: Record<string, unknown>, context: Record<s
 type CortexMemberRequest = BusinessGuardedRequest & {
   user?: { id?: string; role?: string };
   cortexMemberAuthority?: CortexMemberAuthority;
+  /** True iff the caller holds an OWNER membership in guardedBusinessId (D-189, FU-L-034). */
+  cortexBusinessOwnerMember?: boolean;
 };
 
 /**
@@ -589,12 +591,13 @@ export class CortexBusinessOwnerGuard implements CanActivate {
     const guarded = req.guardedBusinessId;
     const businessId = typeof guarded === 'string' && guarded.length > 0 ? guarded : resolveRequestBusinessId(req);
     if (!businessId) throw new BadRequestException('businessId is required');
-    if (user.role === 'SUPER_ADMIN') return true;
     const membership = await this.prisma.client.membership.findUnique({
       where: { userId_businessId: { userId: user.id, businessId } },
       select: { role: true },
     });
-    if (membership?.role === 'OWNER') return true;
+    const isOwnerMember = membership?.role === 'OWNER';
+    req.cortexBusinessOwnerMember = isOwnerMember;
+    if (isOwnerMember || user.role === 'SUPER_ADMIN') return true;
     throw new ForbiddenException('Only the business owner can read the full KEY context (D-129)');
   }
 }
@@ -2647,7 +2650,7 @@ export class KeyCortexController {
   @UseGuards(CortexBusinessOwnerGuard)
   async getContext(
     @GuardedBusinessId() businessId: string,
-    @Req() req?: { user?: { id?: string } },
+    @Req() req?: { user?: { id?: string }; cortexBusinessOwnerMember?: boolean },
   ): Promise<{
     context: Record<string, unknown>;
     formatted: string;
@@ -2663,9 +2666,13 @@ export class KeyCortexController {
         : undefined;
       const context = await this.contextV2.getFullContext(businessId, ownerReaderCtx);
       const formatted = this.contextV2.formatContextForPrompt(context);
-      const selfModel = this.operationalSelfModel
-        ? await this.operationalSelfModel.build(businessId, req?.user?.id)
-        : undefined;
+      // FU-L-034 (TOF-SELF-MODEL-OWNER-ONLY, D-189, D-46, D-384 (1)):
+      // D-129 admits a non-member platform SUPER_ADMIN to the business context,
+      // while D-189 rules KEY's self-model is owner-only (an OWNER membership).
+      const selfModel =
+        this.operationalSelfModel && req?.cortexBusinessOwnerMember === true
+          ? await this.operationalSelfModel.build(businessId, req?.user?.id)
+          : undefined;
 
       return {
         context: context as any,
