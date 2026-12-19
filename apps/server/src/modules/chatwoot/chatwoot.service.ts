@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { forwardRef, Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { FlowOrchestratorService } from '../ai/flow-orchestrator.service';
 
@@ -60,7 +61,13 @@ export class ChatwootService {
   }
 
   assertWebhookSecret(secret: string | undefined) {
-    if (!this.webhookSecret || !secret || secret !== this.webhookSecret) {
+    const expected = this.webhookSecret;
+    if (!expected || !secret) {
+      throw new UnauthorizedException('Invalid Chatwoot webhook secret');
+    }
+    const expectedBuf = Buffer.from(expected, 'utf8');
+    const providedBuf = Buffer.from(secret, 'utf8');
+    if (expectedBuf.length !== providedBuf.length || !timingSafeEqual(expectedBuf, providedBuf)) {
       throw new UnauthorizedException('Invalid Chatwoot webhook secret');
     }
   }

@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, forwardRef } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { appUrl } from '../../core/config/runtime-urls';
 import {
@@ -41,7 +41,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(FinancialCopilotService) private readonly financialCopilot: FinancialCopilotService,
     @Inject(TransactionalEmailService) private readonly transactionalEmail: TransactionalEmailService,
-    @Inject(forwardRef(() => CommerceService)) private readonly commerce: CommerceService,
+    @Inject(CommerceService) private readonly commerce: CommerceService,
   ) {
     this.logger.log(`FlowListener created, prisma=${!!this.prisma}`);
   }

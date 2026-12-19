@@ -19,6 +19,7 @@ import {
 import { schedulersDisabled } from '../../core/config/env';
 import { isConvertedQuote } from '../commerce/quote-workflow';
 import { runForTenant } from '../../core/tenant/tenant-context';
+import { escapeHtml } from '../../core/security/html-escape';
 
 /** The stored statuses of a quote still open to the customer (sent, not decided, not expired). */
 const FOLLOW_UP_OPEN_QUOTE_STATUSES: ReadonlySet<string> = new Set(['SENT', 'VIEWED']);
@@ -472,7 +473,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
           businessId,
           to: p.contactEmail,
           subject: `Following up on your quote ${p.quoteRef}`,
-          htmlBody: `<p>Hi ${p.contactName},</p><p>Just following up on the quote we sent you (${p.quoteRef}). Please let us know if you have any questions or would like to proceed.</p><p>Best regards</p>`,
+          htmlBody: `<p>Hi ${escapeHtml(p.contactName)},</p><p>Just following up on the quote we sent you (${escapeHtml(p.quoteRef)}). Please let us know if you have any questions or would like to proceed.</p><p>Best regards</p>`,
         });
         this.logger.log(`[CrossModule] Sent follow-up email for quote ${p.quoteRef} to ${p.contactEmail}`);
       } catch (e) {

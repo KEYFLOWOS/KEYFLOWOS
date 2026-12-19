@@ -67,7 +67,7 @@ export class ApprovalRequestService {
     @Inject(forwardRef(() => KeyCortexApprovalOrchestratorService))
     private readonly proposalOrchestrator?: KeyCortexApprovalOrchestratorService,
     @Optional()
-    @Inject(forwardRef(() => AuthorityMatrixService))
+    @Inject(AuthorityMatrixService)
     private readonly authorityMatrix?: AuthorityMatrixService,
   ) {}
 

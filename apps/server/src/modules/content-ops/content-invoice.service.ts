@@ -1,14 +1,14 @@
 import { Injectable, Inject, NotFoundException, BadRequestException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { CommerceService } from '../commerce/commerce.service';
+import { COMMERCE_INVOICE_PORT, CommerceInvoicePort } from '../../core/ports/commerce-structure-ports';
 
 @Injectable()
 export class ContentInvoiceService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly emitter: EventEmitter2,
-    @Inject(CommerceService) private readonly commerce: CommerceService,
+    @Inject(COMMERCE_INVOICE_PORT) private readonly commerce: CommerceInvoicePort,
   ) {}
 
   async generateInvoiceFromDelivery(contentRequestId: string, businessId: string) {

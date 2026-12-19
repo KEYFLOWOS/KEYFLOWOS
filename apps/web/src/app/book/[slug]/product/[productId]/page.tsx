@@ -343,7 +343,7 @@ export default function ProductDetailPage() {
                   loading="lazy"
                   className="w-full h-auto min-h-[280px] max-h-[500px] object-cover rounded-2xl"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 rounded-2xl" />
               </div>
             ) : (
               <div

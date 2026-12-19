@@ -9,14 +9,12 @@ import {
   DimensionRow,
 } from './ledger-reporting.service';
 
-const esc = (s: unknown): string => {
-  if (s == null) return '';
-  const v = String(s);
-  return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
-};
+import { escapeCsvCell, escapeHtml } from '../../core/security/html-escape';
+
+const esc = escapeHtml;
 
 const toCsv = (rows: Array<Array<string | number | null | undefined>>): string =>
-  rows.map((r) => r.map(esc).join(',')).join('\n');
+  rows.map((r) => r.map(escapeCsvCell).join(',')).join('\n');
 
 function fmt(amount: number, currency: string): string {
   try {
