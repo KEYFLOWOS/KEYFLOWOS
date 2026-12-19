@@ -971,6 +971,7 @@ export default function BookingsPage() {
                       allowedSourceIds={calendarAllowedSourceIds}
                       compact
                       hideRail
+                      onChanged={() => { void loadData(); }}
                     />
                   )}
                 </>
