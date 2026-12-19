@@ -195,7 +195,7 @@ export default function ContactTasksPage() {
                       <button onClick={() => saveEdit(task.id)} className="text-primary hover:text-primary/80">
                         <Check className="h-4 w-4" />
                       </button>
-                      <button onClick={cancelEdit} className="text-muted-foreground hover:text-destructive">
+                      <button aria-label="Close" onClick={cancelEdit} className="text-muted-foreground hover:text-destructive">
                         <X className="h-4 w-4" />
                       </button>
                     </div>

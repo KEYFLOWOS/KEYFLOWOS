@@ -374,7 +374,7 @@ export function FinancialIntelligencePanel() {
             <Brain className="w-4 h-4 text-[hsl(var(--kf-accent1))]" />
             Financial Intelligence
           </h3>
-          <button
+          <button aria-label="Refresh"
             onClick={load}
             className="text-[10px] text-muted-foreground hover:text-foreground flex items-center gap-1"
             title="Refresh"
