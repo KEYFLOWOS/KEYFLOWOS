@@ -1,29 +1,22 @@
 import { Inject, Injectable, Logger, ForbiddenException, HttpException, ServiceUnavailableException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
-import { AI_CREDIT_COSTS, AI_OVERAGE_RATE_TTD, AI_OVERAGE_RATE_USD, isBillableAiFeature } from '../subscriptions/plans';
-import { OutputCategory, ResolvedTemplate, injectQualityDirectives, validateAiOutput, buildQualityDirectiveSuffix } from './ai-quality';
+import { AI_CREDIT_COSTS, isBillableAiFeature } from '../subscriptions/plans';
+import { ResolvedTemplate } from './ai-quality';
 import { OutputTemplateService } from './output-template.service';
 import { costStatusFor, priceFor, type CostStatus } from './llm-cost.service';
-import { ModelGatewayService, TaskCategory, GatewayMessage, BudgetStatus, AiProvider, GatewayRequest, GatewayResponse, StreamChunk, AiUnavailableCode, keyDisabledRefusal } from './model-gateway.service';
+import { ModelGatewayService, TaskCategory, GatewayRequest, GatewayResponse, StreamChunk, AiUnavailableCode, keyDisabledRefusal, type BudgetStatus } from './model-gateway.service';
 import OpenAI from 'openai';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { keyDisabled } from '../../core/config/env';
-import {
-  type ActorAuthorityLevel,
-  type CanonicalOperationId,
-  authorizeModelInvocation,
-  bindTrustedOperation,
-  computeInputDigest,
-  createTrustedEscalationEvidence,
-  isConstitutionalPolicyDenial,
-  rebindVerifiedEscalationEvidence,
-  recordModelProviderAttempt,
-  recordModelProviderSuccess,
-  resolveEscalationEvidenceForDoor,
-  verifyAuthorizationGrant,
-  type EscalationEvidence,
-} from './llm-mechanism-registry';
+import { type CanonicalOperationId, authorizeModelInvocation, bindTrustedOperation, computeInputDigest, createTrustedEscalationEvidence, isConstitutionalPolicyDenial, recordModelProviderAttempt, recordModelProviderSuccess, resolveEscalationEvidenceForDoor, verifyAuthorizationGrant } from './llm-mechanism-registry';
+import { AiUsageGatewayCallDelegate } from './usage/ai-usage-gateway-call.delegate';
+import { AiUsageBillingTrackingDelegate } from './usage/ai-usage-billing-tracking.delegate';
+import type { AiUsageGatewayCallHost } from './usage/ai-usage-gateway-call.delegate';
+import type { AiUsageBillingTrackingHost } from './usage/ai-usage-billing-tracking.delegate';
+import type { AiCallOptions, AiCallResult, UsageSummary } from './usage/ai-usage.types';
+
+export * from './usage/ai-usage.types';
 
 /**
  * R0-07a: the platform OpenAI key for the AI calls that bypass the model
@@ -56,224 +49,6 @@ export function directOpenAiNotConfigured(): ServiceUnavailableException {
   });
 }
 
-/**
- * responseMode controls quality directive injection and output validation:
- * - 'user_text' (default): injects quality directives + validates output.
- *   Use for all user-facing AI text: chat, reports, documents, marketing copy, briefings.
- * - 'structured_json': skips quality directives and validation.
- *   Use ONLY when the system prompt demands strict machine-parseable JSON output
- *   (search parsers, command interpreters, data extractors) where formatting
- *   directives would corrupt the JSON schema and break downstream JSON.parse() calls.
- */
-type AiResponseMode = 'user_text' | 'structured_json';
-
-interface AiCallOptions {
-  businessId: string;
-  userId?: string;
-  feature: CanonicalOperationId;
-  messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
-  model?: string;
-  maxTokens?: number;
-  temperature?: number;
-  outputCategory?: OutputCategory;
-  responseMode?: AiResponseMode;
-  taskCategory?: TaskCategory;
-  /** @deprecated Use responseMode: 'structured_json' instead */
-  skipQualityDirectives?: boolean;
-  /** U05-R1: Optional explicit escalation evidence; built from trusted registry + inputDigest when omitted. */
-  escalationEvidence?: EscalationEvidence;
-  /** U05-R1: Actor authority level bound into the authorization grant. */
-  actorAuthority?: ActorAuthorityLevel;
-  /** Optional untrusted operationId field — if supplied and unequal to feature, rejected fail-closed. */
-  operationId?: string;
-}
-
-interface AiCallResult {
-  content: string;
-  provider?: string;
-  model?: string;
-  usage: {
-    promptTokens: number;
-    completionTokens: number;
-    totalTokens: number;
-    creditsUsed: number;
-    estimatedCost: number;
-  };
-}
-
-interface UsageSummary {
-  currentPlan: string;
-  creditsUsed: number;
-  creditsLimit: number;
-  creditsRemaining: number;
-  isUnlimited: boolean;
-  overageCredits: number;
-  overageCost: number;
-  overageCurrency: string;
-  totalEstimatedCost: number;
-  periodStart: Date;
-  periodEnd: Date;
-  byFeature: Array<{ feature: string; credits: number; calls: number; cost: number }>;
-  budget?: BudgetStatus;
-}
-
-/**
- * Exported so a test can assert every feature passed to trackAndComplete has an
- * entry. An unmapped feature falls through to 'general' and is billed at the
- * top model rate without anyone choosing that, which is exactly how the entire
- * cortex background workload ended up on gpt-4o.
- */
-export const FEATURE_TASK_MAP: Record<string, TaskCategory> = {
-  flow_chat: 'tool-calling',
-  plan_decompose: 'reasoning',
-  intent_parse: 'classification',
-  briefing: 'summarization',
-  cash_flow_forecast: 'reasoning',
-  business_model: 'reasoning',
-  seo_score: 'extraction',
-  simulate: 'reasoning',
-  chat: 'general',
-  profile_interview: 'extraction',
-  // Both arrived with integration/2026-07-consolidation and spend money without
-  // declaring what kind of work they are, so they fell through to 'general' and
-  // were billed at gpt-4o rates that nobody chose. Both pull structured fields
-  // out of free text, which is what 'extraction' already covers.
-  genome_extraction: 'extraction',
-  genesis_idea_extraction: 'extraction',
-  genome_chat: 'extraction',
-  call_script: 'content-generation',
-  contract_clause_extract: 'extraction',
-  strategic_dashboard: 'reasoning',
-  revenue_forecast: 'reasoning',
-  profitability: 'reasoning',
-  pricing_advisor: 'reasoning',
-  seasonal_patterns: 'reasoning',
-  opportunities: 'reasoning',
-  risks: 'reasoning',
-  weekly_plan: 'reasoning',
-  crm_insight: 'summarization',
-  crm_churn_risk: 'classification',
-  crm_search: 'extraction',
-  commerce_analyze: 'reasoning',
-  ai_reminder: 'content-generation',
-  ai_pricing: 'reasoning',
-  schedule_optimizer: 'reasoning',
-  no_show_predictor: 'classification',
-  campaign_content: 'content-generation',
-  marketing_strategy: 'reasoning',
-  draft_followup_message: 'content-generation',
-  draft_campaign_bundle: 'content-generation',
-  draft_payment_reminder: 'content-generation',
-  draft_storefront_copy: 'content-generation',
-  draft_project_update: 'content-generation',
-  intro_draft: 'content-generation',
-  need_match: 'reasoning',
-  relationship_insights: 'reasoning',
-  seo_content_brief: 'content-generation',
-  seo_gap_analysis: 'reasoning',
-  growth_insight: 'reasoning',
-  // Tracked modalities
-  conversation_handle: 'classification',
-  document_extract: 'extraction',
-  calendar_suggest: 'analysis',
-  semantic_embedding: 'extraction',
-  vision_extract: 'extraction',
-  vision_product: 'extraction',
-  vision_contact: 'extraction',
-  audio_tts: 'content-generation',
-  audio_stt: 'extraction',
-  flow_chat_stream: 'tool-calling',
-  feedback_loop: 'analysis',
-  pattern_detect: 'analysis',
-  profile_intel: 'extraction',
-  storefront_intel: 'reasoning',
-  calendar_insight: 'analysis',
-  revenue_action: 'reasoning',
-  note_summarize: 'summarization',
-  automation_generate: 'tool-calling',
-
-  // ─── Cortex background work ────────────────────────────────────────────────
-  //
-  // None of these were mapped, so resolveTaskCategory fell through to 'general'
-  // — which the balanced routing table points at gpt-4o, the most expensive
-  // model available. They are the highest-VOLUME calls in the system by a wide
-  // margin (reflection alone can make 21 per business per tick, and it ticks
-  // every 30 minutes), and not one of them is a reasoning task: they rank,
-  // classify and summarise, which is exactly what the map already sends to
-  // gpt-4o-mini for sixty other features.
-  //
-  // gpt-4o vs gpt-4o-mini is roughly 12x on input and 9x on output, so this
-  // costs nothing in behaviour and removes most of the background bill.
-  //
-  // A feature absent from this map is silently billed at the top rate, which is
-  // why the omission was invisible. `ai-usage-feature-coverage.spec.ts` now
-  // asserts every feature string passed to trackAndComplete appears here.
-  'reflection-rank': 'analysis',
-  'reflection-outcome': 'classification',
-  'dream-connections': 'analysis',
-  // Left on the expensive tier deliberately: hypothesis generation is the one
-  // place where output quality is the whole point, and it runs twice per
-  // business per night rather than 48 times a day.
-  'dream-hypotheses': 'creative',
-  'synthesis-report': 'summarization',
-  'intuition-semantic': 'analysis',
-  'intuition-anomaly-explain': 'analysis',
-
-  // Ideation. Kept on the expensive tier on purpose — this is the one place
-  // where the quality of the output IS the product, and each runs once a day
-  // rather than on a 10- or 30-minute sweep. The cost lever here is how many
-  // techniques get invoked per run, not which model answers them.
-  'creativity-strategy': 'creative',
-  'creativity-lateral': 'creative',
-  'creativity-combination': 'creative',
-  'creativity-inversion': 'creative',
-  'creativity-analogy': 'creative',
-  'creativity-constraint-removal': 'creative',
-  'creativity-extreme-users': 'creative',
-  'creativity-trend-riding': 'creative',
-  'creativity-problem-first': 'creative',
-
-  // Interpreting a user's phrasing into a structured intent. Classification by
-  // any other name, and previously billed as open-ended reasoning.
-  key_flow_interpret: 'classification',
-  key_delegation_interpret: 'classification',
-  key_calendar_interpret: 'classification',
-
-  // ── Unmapped, and therefore billed at the top model rate ──────────────────
-  //
-  // Found 2026-08-10 by reading production rather than the code. A feature
-  // absent from this map resolves to 'general', and DEFAULT_ROUTING_TABLE sends
-  // 'general' to gpt-4o — the most expensive model available. Measured there:
-  //
-  //   financial_weekly_briefing   2 calls   1,741 tokens/call   gpt-4o
-  //   revenue_briefing            2 calls     422 tokens/call   gpt-4o
-  //
-  // Both are summarisation. gpt-4o vs gpt-4o-mini is roughly 12x on input and
-  // 9x on output, so this costs nothing in behaviour and removes the premium.
-  //
-  // The other three below appear in the usage table and in NO map at all, which
-  // is how they escaped ai-usage-feature-coverage.spec.ts: they are recorded
-  // through a path that does not go via trackAndComplete.
-  financial_weekly_briefing: 'summarization',
-  revenue_briefing: 'summarization',
-  flow_seo_remediation: 'reasoning',
-  flow_draft_ticket_reply: 'content-generation',
-  crm_conversation_analyze: 'analysis',
-  key_inbox_classify: 'classification',
-
-  key_inbox_intelligence: 'analysis',
-  key_inbox_brief: 'summarization',
-  calendar_action_intelligence: 'analysis',
-  blueprint_onboarding: 'extraction',
-
-  // There is a dedicated category for this; it was falling through to general.
-  emotion_detection: 'emotion-analysis',
-
-  // Genuinely multi-step reasoning, and named so deliberately rather than by
-  // omission.
-  reasoning_engine: 'reasoning',
-};
-
 @Injectable()
 export class AiUsageService {
   private readonly logger = new Logger(AiUsageService.name);
@@ -282,7 +57,9 @@ export class AiUsageService {
   // interface and each turn can involve several AI calls (reply, tools,
   // background extraction), so the ceiling needs conversational headroom.
   private readonly RATE_LIMIT_PER_MINUTE = 120;
+
   private readonly rateLimitMap = new Map<string, number[]>();
+
   private rateLimitCleanupTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor(
@@ -305,6 +82,24 @@ export class AiUsageService {
         }
       }, this.logger);
     }
+  }
+
+  private _gatewayCallDelegate?: AiUsageGatewayCallDelegate;
+  private get gatewayCallDelegate(): AiUsageGatewayCallDelegate {
+    return (this._gatewayCallDelegate ??= new AiUsageGatewayCallDelegate(this as unknown as AiUsageGatewayCallHost));
+  }
+
+  private _billingTrackingDelegate?: AiUsageBillingTrackingDelegate;
+  private get billingTrackingDelegate(): AiUsageBillingTrackingDelegate {
+    return (this._billingTrackingDelegate ??= new AiUsageBillingTrackingDelegate(this as unknown as AiUsageBillingTrackingHost));
+  }
+
+  private completeViaGateway(request: GatewayRequest): Promise<GatewayResponse> {
+    return this.gateway.complete(request);
+  }
+
+  private getGatewayBudgetStatus(businessId: string): Promise<BudgetStatus> {
+    return this.gateway.getBudgetStatus(businessId);
   }
 
   onModuleDestroy() {
@@ -355,211 +150,15 @@ export class AiUsageService {
     messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
     template: ResolvedTemplate,
   ): Array<{ role: 'system' | 'user' | 'assistant'; content: string }> {
-    const modified = [...messages];
-    const systemIdx = modified.findIndex(m => m.role === 'system');
-
-    if (systemIdx >= 0) {
-      modified[systemIdx] = {
-        ...modified[systemIdx],
-        content: injectQualityDirectives(modified[systemIdx].content, template),
-      };
-    } else {
-      modified.unshift({
-        role: 'system',
-        content: buildQualityDirectiveSuffix(template),
-      });
-    }
-
-    return modified;
+    return this.gatewayCallDelegate.injectDirectivesIntoMessages(messages, template);
   }
 
   private resolveTaskCategory(feature: string, explicit?: TaskCategory): TaskCategory {
-    if (explicit) return explicit;
-    return FEATURE_TASK_MAP[feature] || 'general';
+    return this.gatewayCallDelegate.resolveTaskCategory(feature, explicit);
   }
 
   async callAi(options: AiCallOptions): Promise<AiCallResult> {
-    const { businessId, userId, feature, maxTokens = 500, temperature = 0.7 } = options;
-    const outputCategory: OutputCategory = options.outputCategory || 'general';
-
-    const isStructuredJson =
-      options.responseMode === 'structured_json' ||
-      options.skipQualityDirectives === true;
-
-    // U05-R1 Steps 4-11 + U05-R1-AUD-01: Evaluate operation eligibility, anti-override binding,
-    // DETERMINISTIC_ONLY ban, kill switches, and escalation evidence BEFORE touching rate limits
-    // or credits. Never auto-fabricate evidence for DETERMINISTIC_FIRST_LLM_FALLBACK and never
-    // silently replace tampered caller evidence.
-    const initialEvidence = resolveEscalationEvidenceForDoor(
-      feature,
-      options.messages,
-      options.escalationEvidence,
-    );
-    const initialGrant = authorizeModelInvocation({
-      operationId: feature,
-      callerSuppliedOperationId: options.operationId,
-      trustedBinding: bindTrustedOperation(feature),
-      entryPoint: 'aiUsage.callAi',
-      expectedModality: 'llm',
-      businessId,
-      actorId: userId,
-      actorAuthority: options.actorAuthority ?? 'tenant_member',
-      inputPayload: options.messages,
-      escalationEvidence: initialEvidence,
-    });
-
-    this.checkRateLimit(businessId);
-
-    const creditCost = AI_CREDIT_COSTS[feature] || 1;
-
-    await this.assertCreditsFor(businessId, feature, creditCost);
-
-    let messages = options.messages;
-    let resolvedTemplate: ResolvedTemplate | null = null;
-
-    if (!isStructuredJson) {
-      try {
-        resolvedTemplate = await this.outputTemplateService.resolveTemplate(businessId, outputCategory);
-        messages = this.injectDirectivesIntoMessages(messages, resolvedTemplate);
-      } catch (err: any) {
-        this.logger.warn(`Quality directive injection failed for ${feature}: ${(err as Error).message}`);
-      }
-    }
-
-    const taskCategory = this.resolveTaskCategory(feature, options.taskCategory);
-
-    const executeCall = async (msgs: typeof messages) => {
-      const gatewayMessages: GatewayMessage[] = msgs.map(m => ({
-        role: m.role,
-        content: m.content,
-      }));
-
-      const trustedBinding = bindTrustedOperation(feature);
-      const callEvidence = initialEvidence
-        ? rebindVerifiedEscalationEvidence(initialGrant, initialEvidence, gatewayMessages)
-        : undefined;
-      const authorizationGrant = authorizeModelInvocation({
-        operationId: feature,
-        callerSuppliedOperationId: options.operationId,
-        trustedBinding,
-        entryPoint: 'aiUsage.callAi',
-        expectedModality: 'llm',
-        businessId,
-        actorId: userId,
-        actorAuthority: options.actorAuthority ?? 'tenant_member',
-        inputPayload: gatewayMessages,
-        escalationEvidence: callEvidence,
-        budget: { creditsAllowed: true, creditsNeeded: creditCost },
-      });
-
-      const response = await this.gateway.complete({
-        businessId,
-        operationId: feature,
-        trustedBinding,
-        escalationEvidence: callEvidence,
-        authorizationGrant,
-        actorId: userId,
-        actorAuthority: options.actorAuthority ?? 'tenant_member',
-        taskCategory,
-        messages: gatewayMessages,
-        maxTokens,
-        temperature,
-        modelOverride: options.model || undefined,
-        providerOverride: options.model ? 'openai' : undefined,
-      });
-
-      return {
-        content: response.content ?? '',
-        provider: response.provider,
-        model: response.model,
-        promptTokens: response.usage.promptTokens,
-        completionTokens: response.usage.completionTokens,
-        totalTokens: response.usage.totalTokens,
-        estimatedCost: response.usage.estimatedCost,
-        costStatus: response.usage.costStatus ?? costStatusFor(response.model),
-        latencyMs: response.latencyMs,
-        fallbackUsed: response.fallbackUsed,
-        fallbackProvider: response.fallbackProvider,
-      };
-    };
-
-    try {
-      let result = await executeCall(messages);
-
-      if (!isStructuredJson) {
-        const requiredSections = resolvedTemplate?.requiredSections ?? [];
-        const validation = validateAiOutput(result.content, outputCategory, requiredSections);
-        if (!validation.passed) {
-          this.logger.warn(`[Quality] ${feature} failed validation: ${validation.issues.join('; ')}. Retrying...`);
-          const retryMessages = [
-            ...messages,
-            { role: 'assistant' as const, content: result.content },
-            {
-              role: 'user' as const,
-              content: `The previous response did not meet quality standards. Issues: ${validation.issues.join('; ')}. Please provide a complete, specific, high-quality response that addresses all the quality requirements.`,
-            },
-          ];
-          try {
-            const retry = await executeCall(retryMessages);
-            result = {
-              ...retry,
-              promptTokens: result.promptTokens + retry.promptTokens,
-              completionTokens: result.completionTokens + retry.completionTokens,
-              totalTokens: result.totalTokens + retry.totalTokens,
-              estimatedCost: result.estimatedCost + retry.estimatedCost,
-            };
-          } catch (retryErr) {
-            if (isConstitutionalPolicyDenial(retryErr)) throw retryErr;
-            this.logger.warn(`Quality retry failed for ${feature}: ${(retryErr as Error).message}`);
-          }
-        }
-      }
-
-      this.persistUsageLog(
-        {
-          businessId,
-          userId: userId || undefined,
-          feature,
-          model: result.model,
-          provider: result.provider,
-          promptTokens: result.promptTokens,
-          completionTokens: result.completionTokens,
-          totalTokens: result.totalTokens,
-          estimatedCost: Math.round(result.estimatedCost * 10000) / 10000,
-          creditsUsed: creditCost,
-          latencyMs: result.latencyMs,
-          fallbackUsed: result.fallbackUsed,
-          fallbackProvider: result.fallbackProvider,
-          taskCategory,
-          metadata: {
-            maxTokens,
-            temperature,
-            outputCategory,
-            // RR-UNKNOWN-COST-NOT-ZERO: how estimatedCost was priced; 'unpriced_estimate' when the model has no price.
-            costStatus: result.costStatus,
-          },
-        },
-        businessId,
-        creditCost,
-      ).catch((err) => this.logger.error(`Background usage log failed: ${(err as Error).message}`));
-
-      return {
-        content: result.content,
-        provider: result.provider,
-        model: result.model,
-        usage: {
-          promptTokens: result.promptTokens,
-          completionTokens: result.completionTokens,
-          totalTokens: result.totalTokens,
-          creditsUsed: creditCost,
-          estimatedCost: Math.round(result.estimatedCost * 10000) / 10000,
-        },
-      };
-    } catch (error: any) {
-      if (error instanceof ForbiddenException) throw error;
-      this.logger.error(`AI call failed for ${feature}: ${(error as Error).message}`);
-      throw error;
-    }
+    return this.gatewayCallDelegate.callAi(options);
   }
 
   /**
@@ -599,27 +198,7 @@ export class AiUsageService {
   private resolveEntitlementPeriod(sub: {
     subscription?: { currentPeriodStart?: Date | string | null; currentPeriodEnd?: Date | string | null } | null;
   }): { periodStart: Date; periodEnd: Date } {
-    const rawStart = sub.subscription?.currentPeriodStart;
-    if (rawStart) {
-      const start = rawStart instanceof Date ? new Date(rawStart.getTime()) : new Date(rawStart);
-      if (!Number.isNaN(start.getTime())) {
-        const rawEnd = sub.subscription?.currentPeriodEnd;
-        const parsedEnd = rawEnd
-          ? rawEnd instanceof Date
-            ? new Date(rawEnd.getTime())
-            : new Date(rawEnd)
-          : null;
-        const end =
-          parsedEnd && !Number.isNaN(parsedEnd.getTime())
-            ? parsedEnd
-            : new Date(start.getFullYear(), start.getMonth() + 1, 0, 23, 59, 59);
-        return { periodStart: start, periodEnd: end };
-      }
-    }
-    const now = new Date();
-    const periodStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
-    const periodEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
-    return { periodStart, periodEnd };
+    return this.billingTrackingDelegate.resolveEntitlementPeriod(sub);
   }
 
   async checkCredits(businessId: string, creditsNeeded = 1): Promise<{
@@ -629,220 +208,23 @@ export class AiUsageService {
     remaining: number;
     isUnlimited: boolean;
   }> {
-    const sub = await this.subscriptionsService.getActiveSubscription(businessId);
-    const limit = sub.limits.aiCreditsPerMonth;
-
-    if (limit === -1) {
-      return { allowed: true, used: 0, limit: -1, remaining: -1, isUnlimited: true };
-    }
-
-    const { periodStart } = this.resolveEntitlementPeriod(sub);
-
-    const usedAgg = await this.prisma.client.aiUsageLog.aggregate({
-      where: {
-        businessId,
-        createdAt: { gte: periodStart },
-        // Only what the customer actually asked for. Work the product does on
-        // its own behalf — indexing, genome extraction, background scans — is
-        // recorded for cost visibility and does not spend their allowance.
-        //
-        // Measured before this existed: 184 of 243 credits in a month were
-        // `semantic_embedding`, so KEYFLOW's own indexing exhausted the plan
-        // and locked the owner out of the features they were paying for.
-        billable: true,
-      },
-      _sum: { creditsUsed: true },
-    });
-
-    const used = usedAgg._sum.creditsUsed ?? 0;
-    const remaining = Math.max(0, limit - used);
-
-    return {
-      allowed: remaining >= creditsNeeded,
-      used,
-      limit,
-      remaining,
-      isUnlimited: false,
-    };
+    return this.billingTrackingDelegate.checkCredits(businessId, creditsNeeded);
   }
 
   async getUsageSummary(businessId: string): Promise<UsageSummary> {
-    const sub = await this.subscriptionsService.getActiveSubscription(businessId);
-    const limit = sub.limits.aiCreditsPerMonth;
-    const isUnlimited = limit === -1;
-
-    const { periodStart, periodEnd } = this.resolveEntitlementPeriod(sub);
-
-    const [usageAgg, byFeatureRaw, totalCostAgg] = await Promise.all([
-      this.prisma.client.aiUsageLog.aggregate({
-        // L4-P1 (F229): Customer credit allowance and overage MUST only count
-        // billable customer features, matching checkCredits() — never internal
-        // SYSTEM_AI_FEATURES like semantic_embedding.
-        where: { businessId, createdAt: { gte: periodStart }, billable: true },
-        _sum: { creditsUsed: true, estimatedCost: true },
-      }),
-      this.prisma.client.aiUsageLog.groupBy({
-        by: ['feature'],
-        where: { businessId, createdAt: { gte: periodStart } },
-        _sum: { creditsUsed: true, estimatedCost: true },
-        _count: true,
-      }),
-      this.prisma.client.aiUsageLog.aggregate({
-        where: { businessId, createdAt: { gte: periodStart } },
-        _sum: { estimatedCost: true },
-      }),
-    ]);
-
-    const creditsUsed = usageAgg._sum.creditsUsed ?? 0;
-    const totalEstimatedCost = Number(totalCostAgg._sum.estimatedCost ?? 0);
-
-    const overageCredits = isUnlimited ? 0 : Math.max(0, creditsUsed - limit);
-    const currency = sub.subscription?.currency || 'TTD';
-    const overageRate = currency === 'USD' ? AI_OVERAGE_RATE_USD : AI_OVERAGE_RATE_TTD;
-    const overageCost = overageCredits * overageRate;
-
-    const byFeature = byFeatureRaw.map((f) => ({
-      feature: f.feature,
-      credits: f._sum.creditsUsed ?? 0,
-      calls: f._count,
-      cost: Math.round(Number(f._sum.estimatedCost ?? 0) * 100) / 100,
-    }));
-
-    let budget: BudgetStatus | undefined;
-    try {
-      budget = await this.gateway.getBudgetStatus(businessId);
-    } catch (err: any) {
-        this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
-      }
-
-    return {
-      currentPlan: sub.plan,
-      creditsUsed,
-      creditsLimit: limit,
-      creditsRemaining: isUnlimited ? -1 : Math.max(0, limit - creditsUsed),
-      isUnlimited,
-      overageCredits,
-      overageCost: Math.round(overageCost * 100) / 100,
-      overageCurrency: currency,
-      totalEstimatedCost: Math.round(totalEstimatedCost * 10000) / 10000,
-      periodStart,
-      periodEnd,
-      byFeature,
-      budget,
-    };
+    return this.billingTrackingDelegate.getUsageSummary(businessId);
   }
 
   async getUsageHistory(businessId: string, limit = 50, offset = 0) {
-    const [logs, total] = await Promise.all([
-      this.prisma.client.aiUsageLog.findMany({
-        where: { businessId },
-        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-        take: limit,
-        skip: offset,
-        select: {
-          id: true,
-          feature: true,
-          model: true,
-          provider: true,
-          promptTokens: true,
-          completionTokens: true,
-          totalTokens: true,
-          estimatedCost: true,
-          creditsUsed: true,
-          latencyMs: true,
-          fallbackUsed: true,
-          fallbackProvider: true,
-          taskCategory: true,
-          createdAt: true,
-        },
-      }),
-      this.prisma.client.aiUsageLog.count({ where: { businessId } }),
-    ]);
-
-    return { logs: logs.map((l) => ({ ...l, estimatedCost: Number(l.estimatedCost) })), total, limit, offset };
+    return this.billingTrackingDelegate.getUsageHistory(businessId, limit, offset);
   }
 
   async getProviderStats(businessId: string) {
-    const now = new Date();
-    const periodStart = new Date(now.getFullYear(), now.getMonth(), 1);
-
-    const [byProvider, fallbackStats, avgLatency] = await Promise.all([
-      this.prisma.client.aiUsageLog.groupBy({
-        by: ['provider'],
-        where: { businessId, createdAt: { gte: periodStart } },
-        _sum: { creditsUsed: true, estimatedCost: true, totalTokens: true },
-        _count: true,
-        _avg: { latencyMs: true },
-      }),
-      this.prisma.client.aiUsageLog.count({
-        where: { businessId, createdAt: { gte: periodStart }, fallbackUsed: true },
-      }),
-      this.prisma.client.aiUsageLog.aggregate({
-        where: { businessId, createdAt: { gte: periodStart } },
-        _avg: { latencyMs: true },
-      }),
-    ]);
-
-    let budgetStatus: BudgetStatus | undefined;
-    try {
-      budgetStatus = await this.gateway.getBudgetStatus(businessId);
-    } catch (err: any) {
-        this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
-      }
-
-    const providerBudgetMap = new Map(
-      budgetStatus?.byProvider?.map(b => [b.provider, b]) || [],
-    );
-
-    return {
-      byProvider: byProvider.map(p => ({
-        provider: p.provider,
-        calls: p._count,
-        credits: p._sum.creditsUsed ?? 0,
-        cost: Math.round(Number(p._sum.estimatedCost ?? 0) * 100) / 100,
-        tokens: p._sum.totalTokens ?? 0,
-        avgLatencyMs: Math.round(p._avg.latencyMs ?? 0),
-        budget: providerBudgetMap.get(p.provider as AiProvider) || null,
-      })),
-      fallbackCount: fallbackStats,
-      avgLatencyMs: Math.round(avgLatency._avg.latencyMs ?? 0),
-      overallBudget: budgetStatus?.overall || null,
-    };
+    return this.billingTrackingDelegate.getProviderStats(businessId);
   }
 
   async getBillingSummary(businessId: string) {
-    const sub = await this.subscriptionsService.getActiveSubscription(businessId);
-    const usage = await this.getUsageSummary(businessId);
-
-    const subscriptionCost = sub.subscription?.priceMonthly != null ? Number(sub.subscription.priceMonthly) : 0;
-    const currency = sub.subscription?.currency || 'TTD';
-    const totalMonthlyCost = subscriptionCost + usage.overageCost;
-
-    return {
-      subscription: {
-        plan: sub.plan,
-        status: sub.status,
-        monthlyCost: subscriptionCost,
-        currency,
-        periodEnd: sub.subscription?.currentPeriodEnd,
-      },
-      aiUsage: {
-        creditsUsed: usage.creditsUsed,
-        creditsLimit: usage.creditsLimit,
-        isUnlimited: usage.isUnlimited,
-        overageCredits: usage.overageCredits,
-        overageCost: usage.overageCost,
-        estimatedApiCost: usage.totalEstimatedCost,
-      },
-      totalMonthlyCost,
-      currency,
-      breakdown: [
-        { item: `${sub.plan} Plan`, amount: subscriptionCost },
-        ...(usage.overageCost > 0
-          ? [{ item: `AI Overage (${usage.overageCredits} credits)`, amount: usage.overageCost }]
-          : []),
-      ],
-    };
+    return this.billingTrackingDelegate.getBillingSummary(businessId);
   }
 
   // ---------------------------------------------------------------------------
@@ -1470,29 +852,7 @@ export class AiUsageService {
     businessId: string,
     creditCost: number,
   ): Promise<void> {
-    // Classified HERE, at the single write site, rather than by each caller.
-    // Every track* method funnels through this function, so a new AI feature
-    // cannot be added to the product and silently land in the customer's
-    // allowance because its author did not know the distinction existed.
-    const billable = isBillableAiFeature(data.feature);
-
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        await this.prisma.client.aiUsageLog.create({ data: { ...data, billable } as any });
-        await this.checkAlertThresholds(businessId, creditCost);
-        return;
-      } catch (err: any) {
-        this.logger.error(
-          `AI usage log attempt ${attempt + 1} failed for ${data.feature}: ${(err as Error).message}`,
-        );
-        if (attempt < 2) {
-          await new Promise((r) => setTimeout(r, 100 * (attempt + 1)));
-        }
-      }
-    }
-    this.logger.error(
-      `CRITICAL: Failed to persist AI usage log after 3 attempts. Feature=${data.feature} business=${businessId}`,
-    );
+    return this.billingTrackingDelegate.persistUsageLog(data, businessId, creditCost);
   }
 
   /**
@@ -1508,31 +868,7 @@ export class AiUsageService {
     outputLength?: number;
     metadata?: Record<string, unknown>;
   }): void {
-    const feature = opts.type;
-    const creditCost = AI_CREDIT_COSTS[feature] || 1;
-    const mode = opts.type === 'audio_tts' ? 'tts' : 'stt';
-    const estimatedCost =
-      mode === 'tts'
-        ? ((opts.inputLength ?? 0) / 1000) * 0.015
-        : ((opts.outputLength ?? 0) / 1000) * 0.006;
-    this.persistUsageLog(
-      {
-        businessId: opts.businessId,
-        userId: opts.userId,
-        feature,
-        model: opts.model,
-        provider: 'openai',
-        promptTokens: 0,
-        completionTokens: 0,
-        totalTokens: 0,
-        estimatedCost: Math.round(estimatedCost * 10000) / 10000,
-        creditsUsed: creditCost,
-        taskCategory: mode === 'tts' ? 'content-generation' : 'extraction',
-        metadata: opts.metadata,
-      },
-      opts.businessId,
-      creditCost,
-    ).catch((err) => this.logger.error(`Background audio usage log failed: ${(err as Error).message}`));
+    return this.billingTrackingDelegate.trackAudioUsage(opts);
   }
 
   // ---------------------------------------------------------------------------
@@ -1550,26 +886,7 @@ export class AiUsageService {
     durationMs?: number;
     cost?: number;
   }): Promise<void> {
-    const feature = opts.feature || 'key_cortex';
-    const creditCost = AI_CREDIT_COSTS[feature] || 1;
-    await this.persistUsageLog(
-      {
-        businessId: opts.businessId,
-        userId: opts.userId,
-        feature,
-        model: opts.model,
-        provider: 'openai',
-        promptTokens: opts.promptTokens ?? opts.tokensUsed ?? 0,
-        completionTokens: opts.completionTokens ?? 0,
-        totalTokens: opts.tokensUsed ?? (opts.promptTokens ?? 0) + (opts.completionTokens ?? 0),
-        estimatedCost: opts.cost ?? 0,
-        creditsUsed: creditCost,
-        latencyMs: opts.durationMs,
-        taskCategory: 'general',
-      },
-      opts.businessId,
-      creditCost,
-    );
+    return this.billingTrackingDelegate.track(opts);
   }
 
   async log(opts: {
@@ -1581,26 +898,7 @@ export class AiUsageService {
     costUsd?: number;
     metadata?: Record<string, unknown>;
   }): Promise<void> {
-    const feature = opts.feature || 'key_cortex';
-    const creditCost = AI_CREDIT_COSTS[feature] || 1;
-    await this.persistUsageLog(
-      {
-        businessId: opts.businessId,
-        userId: opts.userId,
-        feature,
-        model: opts.model,
-        provider: 'openai',
-        promptTokens: opts.tokensUsed ?? 0,
-        completionTokens: 0,
-        totalTokens: opts.tokensUsed ?? 0,
-        estimatedCost: opts.costUsd ?? 0,
-        creditsUsed: creditCost,
-        taskCategory: 'general',
-        metadata: opts.metadata,
-      },
-      opts.businessId,
-      creditCost,
-    );
+    return this.billingTrackingDelegate.log(opts);
   }
 
   async trackText(opts: {
@@ -1612,27 +910,7 @@ export class AiUsageService {
     outputTokens?: number;
     estimatedCost?: number;
   }): Promise<void> {
-    const feature = opts.type || 'document_qa';
-    const creditCost = AI_CREDIT_COSTS[feature] || 1;
-    const promptTokens = opts.inputTokens ?? 0;
-    const completionTokens = opts.outputTokens ?? 0;
-    await this.persistUsageLog(
-      {
-        businessId: opts.businessId,
-        userId: opts.userId,
-        feature,
-        model: opts.model,
-        provider: 'openai',
-        promptTokens,
-        completionTokens,
-        totalTokens: promptTokens + completionTokens,
-        estimatedCost: 0,
-        creditsUsed: creditCost,
-        taskCategory: 'extraction',
-      },
-      opts.businessId,
-      creditCost,
-    );
+    return this.billingTrackingDelegate.trackText(opts);
   }
 
   // ---------------------------------------------------------------------------
@@ -1640,79 +918,6 @@ export class AiUsageService {
   // ---------------------------------------------------------------------------
 
   private async checkAlertThresholds(businessId: string, _creditCost: number): Promise<void> {
-    try {
-      const sub = await this.subscriptionsService.getActiveSubscription(businessId);
-      const limit = sub.limits.aiCreditsPerMonth;
-      if (limit === -1) return; // unlimited plan
-
-      const startOfMonth = new Date();
-      startOfMonth.setDate(1);
-      startOfMonth.setHours(0, 0, 0, 0);
-
-      const usedAgg = await this.prisma.client.aiUsageLog.aggregate({
-        where: {
-          businessId,
-          createdAt: { gte: startOfMonth },
-        },
-        _sum: { creditsUsed: true },
-      });
-
-      const used = usedAgg._sum.creditsUsed ?? 0;
-      const pct = limit > 0 ? (used / limit) * 100 : 0;
-
-      // Depleted
-      if (used >= limit) {
-        const existing = await this.prisma.client.aiUsageAlert.findFirst({
-          where: { businessId, type: 'credit_depleted', notified: false },
-        });
-        if (!existing) {
-          await this.prisma.client.aiUsageAlert.create({
-            data: {
-              businessId,
-              type: 'credit_depleted',
-              threshold: 100,
-              metadata: { used, limit },
-            },
-          });
-        }
-        return;
-      }
-
-      // 80% threshold
-      if (pct >= 80) {
-        const existing = await this.prisma.client.aiUsageAlert.findFirst({
-          where: { businessId, type: 'budget_threshold', threshold: 80, notified: false },
-        });
-        if (!existing) {
-          await this.prisma.client.aiUsageAlert.create({
-            data: {
-              businessId,
-              type: 'budget_threshold',
-              threshold: 80,
-              metadata: { used, limit, pct: Math.round(pct) },
-            },
-          });
-        }
-      }
-
-      // 50% threshold
-      if (pct >= 50) {
-        const existing = await this.prisma.client.aiUsageAlert.findFirst({
-          where: { businessId, type: 'budget_threshold', threshold: 50, notified: false },
-        });
-        if (!existing) {
-          await this.prisma.client.aiUsageAlert.create({
-            data: {
-              businessId,
-              type: 'budget_threshold',
-              threshold: 50,
-              metadata: { used, limit, pct: Math.round(pct) },
-            },
-          });
-        }
-      }
-    } catch (err: any) {
-      this.logger.warn(`Alert threshold check failed: ${(err as Error).message}`);
-    }
+    return this.billingTrackingDelegate.checkAlertThresholds(businessId, _creditCost);
   }
 }
