@@ -2989,7 +2989,7 @@ ${triage.standingContext}`;
 
     if (attachmentContext) messages.push({ role: 'user', content: attachmentContext });
     if (message.trim() || !attachmentContext) messages.push({ role: 'user', content: message });
-    withUntrustedContentRuleWhereFenced(messages); messages[0].content = appendPromptCanary(messages[0].content ?? '', turnCanary);
+    withUntrustedContentRuleWhereFenced(messages); if (typeof messages[0].content === 'string') messages[0].content = appendPromptCanary(messages[0].content, turnCanary);
 
     try {
       const gatewayResponse = await this.aiUsage.trackAndComplete(
@@ -3432,7 +3432,7 @@ ${triage.standingContext}`;
 
     if (attachmentContext) messages.push({ role: 'user', content: attachmentContext });
     if (message.trim() || !attachmentContext) messages.push({ role: 'user', content: message });
-    withUntrustedContentRuleWhereFenced(messages); messages[0].content = appendPromptCanary(messages[0].content ?? '', turnCanary);
+    withUntrustedContentRuleWhereFenced(messages); if (typeof messages[0].content === 'string') messages[0].content = appendPromptCanary(messages[0].content, turnCanary);
 
     // Publish the thalamic verdict before the answer starts. Nothing branches
     // on this — it exists so the tier distribution over real traffic can be
