@@ -334,11 +334,11 @@ describe('RR-PROPERTY-TESTS-MONEY — Seeded Generative Properties (Money, Invoi
 
         // 5. Credit-aware balance monotonicity and bounds
         const credBal = creditAwareBalance(serverBal, credited);
-        if (credBal.remainingAfterCredit < 0) {
-          return `negative remainingAfterCredit: ${credBal.remainingAfterCredit}`;
+        if (credBal.remaining < 0) {
+          return `negative remaining after credit: ${credBal.remaining}`;
         }
-        if (toCents(credBal.remainingAfterCredit) > remCents) {
-          return `credit increased remaining balance: ${credBal.remainingAfterCredit} > ${serverBal.remaining}`;
+        if (toCents(credBal.remaining) > remCents) {
+          return `credit increased remaining balance: ${credBal.remaining} > ${serverBal.remaining}`;
         }
         return null;
       });
