@@ -6,6 +6,7 @@ import { channelRecipients } from '../../../core/communications/channel-audience
 import { DEFAULT_TIMEZONE, withDecryptedConnection, resolveScheduledAtUtc, type ResendDeliveryRuntime } from '../delivery-queue.service';
 
 export interface DeliveryQueueSchedulingHost {
+  createOutboundDeliveries(data: any[]): Promise<any[]>;
   readonly prisma: PrismaService;
   recordEvent(deliveryId: string, eventType: string, statusBefore: string, statusAfter: string, attemptNumber?: number, errorCode?: string, errorMessage?: string, resultData?: Record<string, unknown>, attemptId?: string): Promise<any>;
   tick(): Promise<any>;
@@ -101,7 +102,7 @@ export class DeliveryQueueSchedulingDelegate {
 
     if (deliveryData.length === 0) throw new BadRequestException('No eligible recipients found for this audience');
 
-    const deliveries = await this.host.prisma.client.outboundDelivery.createManyAndReturn({ data: deliveryData });
+    const deliveries = await this.host.createOutboundDeliveries(deliveryData);
 
     await this.host.prisma.client.outboundContent.update({
       where: { id: contentId },
@@ -353,7 +354,7 @@ export class DeliveryQueueSchedulingDelegate {
 
     if (deliveryData.length === 0) throw new BadRequestException('No eligible recipients found for this audience');
 
-    const deliveries = await this.host.prisma.client.outboundDelivery.createManyAndReturn({ data: deliveryData });
+    const deliveries = await this.host.createOutboundDeliveries(deliveryData);
 
     await this.host.prisma.client.outboundContent.update({
       where: { id: contentId },
@@ -404,31 +405,6 @@ export class DeliveryQueueSchedulingDelegate {
 
     await this.host.updateContentStatus(delivery.contentId);
 
-    return updated;
-  }
-
-  async retry(businessId: string, deliveryId: string) {
-    const found = await this.host.prisma.client.outboundDelivery.findFirst({
-      where: { id: deliveryId, businessId, status: 'Failed' },
-      include: { destination: { include: { connection: true } } },
-    });
-    if (!found) throw new NotFoundException('Failed delivery not found');
-    // V1-71: the retry decision reads the account's token (resolveEmailFor): the decrypted one, as the send does.
-    const delivery = withDecryptedConnection(found);
-
-    if (!(await this.host.isResendManualRetrySafe(delivery))) {
-      throw new BadRequestException(
-        'This Resend delivery is not proven safe to resend. Reconcile the provider outcome or create a new effect.',
-      );
-    }
-
-    const updated = await this.host.prisma.client.outboundDelivery.update({
-      where: { id: deliveryId },
-      data: { status: 'Queued', scheduledAt: new Date(), errorCode: null, errorMessage: null, nextRetryAt: null },
-    });
-
-    await this.host.recordEvent(deliveryId, 'manual_retry', 'Failed', 'Queued');
-    setTimeout(() => this.host.tick(), 500);
     return updated;
   }
 
@@ -528,35 +504,5 @@ export class DeliveryQueueSchedulingDelegate {
       where: { deliveryId },
       orderBy: { createdAt: 'desc' },
     });
-  }
-
-  async retryAllFailed(businessId: string, contentId: string) {
-    // V1-71: the retry decision reads each account's token (resolveEmailFor): the decrypted one, as the send does.
-    const failed = (
-      await this.host.prisma.client.outboundDelivery.findMany({
-        where: { businessId, contentId, status: 'Failed' },
-        include: { destination: { include: { connection: true } } },
-      })
-    ).map((delivery) => withDecryptedConnection(delivery));
-
-    if (failed.length === 0) return { retried: 0, blocked: 0 };
-
-    const safe: typeof failed = [];
-    for (const delivery of failed) {
-      if (await this.host.isResendManualRetrySafe(delivery)) safe.push(delivery);
-    }
-
-    if (safe.length > 0) {
-      await this.host.prisma.client.outboundDelivery.updateMany({
-        where: { id: { in: safe.map(f => f.id) }, status: 'Failed' },
-        data: { status: 'Queued', scheduledAt: new Date(), errorCode: null, errorMessage: null, nextRetryAt: null },
-      });
-      for (const f of safe) {
-        await this.host.recordEvent(f.id, 'manual_retry', 'Failed', 'Queued');
-      }
-      setTimeout(() => this.host.tick(), 500);
-    }
-
-    return { retried: safe.length, blocked: failed.length - safe.length };
   }
 }

@@ -1,4 +1,5 @@
-import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { resolveSystemEmailFrom } from '../notifications/system-email.service';
+import { BadRequestException, Inject, Injectable, Logger, NotFoundException, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { decryptNestedRecord } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -6,7 +7,7 @@ import type { ModuleLevelActor } from '../../core/auth/member-module-level';
 import { channelSendRefusal, RECEIVER_MAY_NOT_OPEN } from '../../core/communications/channel-audience';
 import { AdapterRegistryService } from './adapters/adapter-registry.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
-import { ChannelAdapter, PublishPayload } from './adapters/channel-adapter.interface';
+import { ChannelAdapter, PublishPayload, PublishResponse } from './adapters/channel-adapter.interface';
 import { ResendEffectSnapshot } from './adapters/resend-effect';
 import { schedulersDisabled } from '../../core/config/env';
 import { DeliveryQueueResendDelegate, type DeliveryQueueResendHost } from './delegates/delivery-queue-resend.delegate';
@@ -497,7 +498,149 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
     adapter: ChannelAdapter,
     payload: PublishPayload,
   ): Promise<void> {
-    return this.resendDelegate.executeResendDelivery(delivery, adapter, payload);
+    if (delivery.providerOutcome === 'SUCCEEDED_CONFIRMED') {
+      await this.tryRepairResendConsequences(delivery);
+      return;
+    }
+
+    if (
+      delivery.providerOutcome === 'OUTCOME_UNKNOWN' &&
+      !this.isResendReplayWindowOpen(delivery.providerFirstAttemptAt)
+    ) {
+      await this.blockUnsafeUnknownReplay(delivery);
+      return;
+    }
+
+    let binding: {
+      snapshot: ResendEffectSnapshot;
+      fingerprint: string;
+      idempotencyKey: string;
+      delivery: ResendDeliveryRuntime;
+    };
+    try {
+      binding = await this.bindResendEffect(delivery, payload);
+      delivery = binding.delivery;
+    } catch (err) {
+      const code = err instanceof Error ? err.message : 'EFFECT_BINDING_FAILED';
+      if (
+        code === 'LEGACY_RESEND_OUTCOME_AMBIGUOUS' ||
+        code === 'PARTIAL_EFFECT_BINDING' ||
+        code === 'EFFECT_SNAPSHOT_MISMATCH'
+      ) {
+        await this.markResendBindingAmbiguous(delivery, code);
+      } else {
+        await this.markResendConfirmedFailure(
+          delivery,
+          undefined,
+          undefined,
+          code,
+          code === 'ESP_NOT_CONFIGURED'
+            ? 'System email sender is not configured.'
+            : 'Resend effect could not be safely bound.',
+          false,
+        );
+      }
+      return;
+    }
+
+    if (
+      delivery.providerOutcome === 'OUTCOME_UNKNOWN' &&
+      !this.isResendReplayWindowOpen(delivery.providerFirstAttemptAt)
+    ) {
+      await this.blockUnsafeUnknownReplay(delivery);
+      return;
+    }
+
+    const attempt = await this.allocateResendAttempt(delivery);
+    this.logger.debug(
+      `delivery.provider.dispatching deliveryId=${delivery.id} attemptId=${attempt.attemptId} provider=RESEND`,
+    );
+
+    let result: PublishResponse;
+    try {
+      result = await adapter.publish(
+        delivery.destination.connection,
+        delivery.destination,
+        payload,
+        {
+          effectId: delivery.id,
+          attemptId: attempt.attemptId,
+          effectFingerprint: binding.fingerprint,
+          providerIdempotencyKey: binding.idempotencyKey,
+          providerPayloadSnapshot: { ...binding.snapshot },
+        },
+      );
+    } catch (err) {
+      const normalized = adapter.normalizeError(err);
+      await this.markResendUnknownOutcome(delivery, attempt, normalized.code, normalized.message);
+      return;
+    }
+
+    if (result.success) {
+      const resultSnapshot = result.raw ?? undefined;
+      try {
+        await this.prisma.client.outboundDelivery.update({
+          where: { id: delivery.id },
+          data: {
+            status: 'Published',
+            sentAt: new Date(),
+            externalPostId: result.externalPostId,
+            externalUrl: result.externalUrl,
+            resultSnapshot,
+            errorCode: null,
+            errorMessage: null,
+            nextRetryAt: null,
+            providerOutcome: 'SUCCEEDED_CONFIRMED',
+            consequenceState: 'INCOMPLETE',
+            attemptLeaseExpiresAt: null,
+          },
+        });
+      } catch {
+        try {
+          await this.prisma.client.outboundDelivery.update({
+            where: { id: delivery.id },
+            data: {
+              status: 'Published',
+              externalPostId: result.externalPostId,
+              providerOutcome: 'SUCCEEDED_CONFIRMED',
+              consequenceState: 'INCOMPLETE',
+              attemptLeaseExpiresAt: null,
+            },
+          });
+        } catch {
+          this.logger.error(
+            `Provider success could not be persisted for delivery ${delivery.id}; leaving ATTEMPT_IN_FLIGHT for reconciliation`,
+          );
+          return;
+        }
+      }
+
+      this.logger.debug(
+        `delivery.provider.confirmed deliveryId=${delivery.id} attemptId=${attempt.attemptId} externalPostId=${result.externalPostId ?? ''}`,
+      );
+      await this.tryRepairResendConsequences({ id: delivery.id });
+      return;
+    }
+
+    if (result.outcomeCertainty === 'OUTCOME_UNKNOWN') {
+      await this.markResendUnknownOutcome(
+        delivery,
+        attempt,
+        result.errorCode ?? 'PROVIDER_OUTCOME_UNKNOWN',
+        result.errorMessage ?? 'Provider outcome could not be confirmed.',
+      );
+      return;
+    }
+
+    await this.markResendConfirmedFailure(
+      delivery,
+      attempt.attemptId,
+      attempt.attemptNumber,
+      result.errorCode ?? 'EMAIL_ERROR',
+      result.errorMessage ?? 'Resend rejected the send.',
+      result.isTransient ?? false,
+      result.raw,
+    );
   }
 
   private async markResendBindingAmbiguous(delivery: ResendDeliveryRuntime, reason: string): Promise<void> {
@@ -656,6 +799,10 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
    * no member started (the cron digest). An audience send queues only the contacts every receiver may open: the
    * sender and each messaging connection's binder (channelRecipients, modules/communications/channel-audience.ts).
    */
+  createOutboundDeliveries(data: any[]) {
+    return this.prisma.client.outboundDelivery.createManyAndReturn({ data });
+  }
+
   async publishNow(businessId: string, contentId: string, destinationIds: string[], sender: ModuleLevelActor | null = null) {
     return this.schedulingDelegate.publishNow(businessId, contentId, destinationIds, sender);
   }
@@ -706,7 +853,28 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
   }
 
   async retry(businessId: string, deliveryId: string) {
-    return this.schedulingDelegate.retry(businessId, deliveryId);
+    const found = await this.prisma.client.outboundDelivery.findFirst({
+      where: { id: deliveryId, businessId, status: 'Failed' },
+      include: { destination: { include: { connection: true } } },
+    });
+    if (!found) throw new NotFoundException('Failed delivery not found');
+    // V1-71: the retry decision reads the account's token (resolveEmailFor): the decrypted one, as the send does.
+    const delivery = withDecryptedConnection(found);
+
+    if (!(await this.isResendManualRetrySafe(delivery))) {
+      throw new BadRequestException(
+        'This Resend delivery is not proven safe to resend. Reconcile the provider outcome or create a new effect.',
+      );
+    }
+
+    const updated = await this.prisma.client.outboundDelivery.update({
+      where: { id: deliveryId },
+      data: { status: 'Queued', scheduledAt: new Date(), errorCode: null, errorMessage: null, nextRetryAt: null },
+    });
+
+    await this.recordEvent(deliveryId, 'manual_retry', 'Failed', 'Queued');
+    setTimeout(() => this.tick(), 500);
+    return updated;
   }
 
   async getDeliverySummary(businessId: string, contentId: string) {
@@ -722,6 +890,32 @@ export class DeliveryQueueService implements OnModuleInit, OnModuleDestroy {
   }
 
   async retryAllFailed(businessId: string, contentId: string) {
-    return this.schedulingDelegate.retryAllFailed(businessId, contentId);
+    // V1-71: the retry decision reads each account's token (resolveEmailFor): the decrypted one, as the send does.
+    const failed = (
+      await this.prisma.client.outboundDelivery.findMany({
+        where: { businessId, contentId, status: 'Failed' },
+        include: { destination: { include: { connection: true } } },
+      })
+    ).map((delivery) => withDecryptedConnection(delivery));
+
+    if (failed.length === 0) return { retried: 0, blocked: 0 };
+
+    const safe: typeof failed = [];
+    for (const delivery of failed) {
+      if (await this.isResendManualRetrySafe(delivery)) safe.push(delivery);
+    }
+
+    if (safe.length > 0) {
+      await this.prisma.client.outboundDelivery.updateMany({
+        where: { id: { in: safe.map(f => f.id) }, status: 'Failed' },
+        data: { status: 'Queued', scheduledAt: new Date(), errorCode: null, errorMessage: null, nextRetryAt: null },
+      });
+      for (const f of safe) {
+        await this.recordEvent(f.id, 'manual_retry', 'Failed', 'Queued');
+      }
+      setTimeout(() => this.tick(), 500);
+    }
+
+    return { retried: safe.length, blocked: failed.length - safe.length };
   }
 }

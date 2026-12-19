@@ -5,6 +5,8 @@ import { BusinessMatchingService } from '../../ai/business-matching.service';
 import { LISTED_BUSINESS } from '../community-listing';
 import { __kfNfLogger, computeBadgesAndReputation, type TrustSignals } from '../community.service';
 
+const BUSINESS_SELECT = { id: true, name: true, logoUrl: true, headline: true, industry: true, acceptingWork: true, currentCapacity: true, slug: true };
+
 export interface CommunityMessagingTrustHost {
   assertMayContact(callerBusinessId: string, targetBusinessId: string): Promise<any>;
   readonly prisma: PrismaService;
@@ -44,8 +46,8 @@ export class CommunityMessagingTrustDelegate {
         content: input.content,
       },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -88,8 +90,8 @@ export class CommunityMessagingTrustDelegate {
       },
       orderBy: { createdAt: 'desc' },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -127,15 +129,15 @@ export class CommunityMessagingTrustDelegate {
       where: { threadId },
       orderBy: { createdAt: 'asc' },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
       },
     });
     // V1-AR-ACCESS-2 (D-376, D-377): the other business is named when a thread
     // between the two exists, or when it is listed and not deleted; otherwise
     // the answer is the unknown id's (no messages, otherBusiness null).
     const otherBusiness = messages.length > 0
-      ? await this.host.prisma.client.business.findUnique({ where: { id: otherBusinessId }, select: this.host.businessSelect })
-      : await this.host.prisma.client.business.findFirst({ where: { id: otherBusinessId, ...LISTED_BUSINESS }, select: this.host.businessSelect });
+      ? await this.host.prisma.client.business.findUnique({ where: { id: otherBusinessId }, select: BUSINESS_SELECT })
+      : await this.host.prisma.client.business.findFirst({ where: { id: otherBusinessId, ...LISTED_BUSINESS }, select: BUSINESS_SELECT });
 
     await this.host.prisma.client.businessMessage.updateMany({
       where: { threadId, toBusinessId: businessId, read: false },
@@ -152,7 +154,7 @@ export class CommunityMessagingTrustDelegate {
       create: { businessId, savedBusinessId, note: note ?? null },
       update: { note: note ?? undefined },
       include: {
-        savedBusiness: { select: { ...this.host.businessSelect, bio: true, city: true, country: true, skills: true } },
+        savedBusiness: { select: { id: true, name: true, logoUrl: true, headline: true, industry: true, acceptingWork: true, currentCapacity: true, slug: true, bio: true, city: true, country: true, skills: true } },
       },
     });
   }
@@ -169,7 +171,7 @@ export class CommunityMessagingTrustDelegate {
       where: { businessId, savedBusiness: { ...LISTED_BUSINESS } },
       orderBy: { createdAt: 'desc' },
       include: {
-        savedBusiness: { select: { ...this.host.businessSelect, bio: true, city: true, country: true, skills: true } },
+        savedBusiness: { select: { id: true, name: true, logoUrl: true, headline: true, industry: true, acceptingWork: true, currentCapacity: true, slug: true, bio: true, city: true, country: true, skills: true } },
       },
     });
   }
@@ -475,8 +477,8 @@ export class CommunityMessagingTrustDelegate {
     const existing = await this.host.prisma.client.conversation.findUnique({
       where: { participantAId_participantBId: { participantAId, participantBId } },
       include: {
-        participantA: { select: this.host.businessSelect },
-        participantB: { select: this.host.businessSelect },
+        participantA: { select: BUSINESS_SELECT },
+        participantB: { select: BUSINESS_SELECT },
       },
     });
     if (existing) return existing;
@@ -484,8 +486,8 @@ export class CommunityMessagingTrustDelegate {
     return this.host.prisma.client.conversation.create({
       data: { participantAId, participantBId },
       include: {
-        participantA: { select: this.host.businessSelect },
-        participantB: { select: this.host.businessSelect },
+        participantA: { select: BUSINESS_SELECT },
+        participantB: { select: BUSINESS_SELECT },
       },
     });
   }
@@ -499,8 +501,8 @@ export class CommunityMessagingTrustDelegate {
         ],
       },
       include: {
-        participantA: { select: this.host.businessSelect },
-        participantB: { select: this.host.businessSelect },
+        participantA: { select: BUSINESS_SELECT },
+        participantB: { select: BUSINESS_SELECT },
         messages: {
           orderBy: { createdAt: 'desc' },
           take: 1,
@@ -542,8 +544,8 @@ export class CommunityMessagingTrustDelegate {
         ],
       },
       include: {
-        participantA: { select: this.host.businessSelect },
-        participantB: { select: this.host.businessSelect },
+        participantA: { select: BUSINESS_SELECT },
+        participantB: { select: BUSINESS_SELECT },
       },
     });
 
@@ -555,7 +557,7 @@ export class CommunityMessagingTrustDelegate {
         where: { conversationId },
         orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
         include: {
-          senderBusiness: { select: this.host.businessSelect },
+          senderBusiness: { select: BUSINESS_SELECT },
         },
         skip,
         take: limit,
@@ -628,8 +630,8 @@ export class CommunityMessagingTrustDelegate {
         message: input.message ?? null,
       },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -669,8 +671,8 @@ export class CommunityMessagingTrustDelegate {
       where: { id: requestId },
       data: { status, respondedAt: new Date() },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -706,8 +708,8 @@ export class CommunityMessagingTrustDelegate {
     return this.host.prisma.client.collaborationRequest.findMany({
       where,
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
       orderBy: { createdAt: 'desc' },
     });

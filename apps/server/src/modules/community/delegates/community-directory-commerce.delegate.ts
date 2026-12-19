@@ -5,6 +5,8 @@ import { BusinessMatchingService } from '../../ai/business-matching.service';
 import { LISTED_BUSINESS, LIVE_PRODUCT, LIVE_SERVICE } from '../community-listing';
 import { computeBadgesAndReputation } from '../community.service';
 
+const BUSINESS_SELECT = { id: true, name: true, logoUrl: true, headline: true, industry: true, acceptingWork: true, currentCapacity: true, slug: true };
+
 export interface CommunityDirectoryCommerceHost {
   readonly prisma: PrismaService;
   assertMayContact(callerBusinessId: string, targetBusinessId: string): Promise<any>;
@@ -219,8 +221,8 @@ export class CommunityDirectoryCommerceDelegate {
         attachments: input.attachments ?? [],
       },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -254,8 +256,8 @@ export class CommunityDirectoryCommerceDelegate {
       where,
       orderBy: { createdAt: 'desc' },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
   }
@@ -272,8 +274,8 @@ export class CommunityDirectoryCommerceDelegate {
         respondedAt: new Date(),
       },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -324,8 +326,8 @@ export class CommunityDirectoryCommerceDelegate {
         context: input.context ?? null,
       },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -349,8 +351,8 @@ export class CommunityDirectoryCommerceDelegate {
       where,
       orderBy: { createdAt: 'desc' },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
   }
@@ -366,8 +368,8 @@ export class CommunityDirectoryCommerceDelegate {
         statusNote: input.statusNote ?? null,
       },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -413,8 +415,8 @@ export class CommunityDirectoryCommerceDelegate {
         timeline: input.timeline ?? null,
       },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
@@ -438,8 +440,8 @@ export class CommunityDirectoryCommerceDelegate {
       where,
       orderBy: { createdAt: 'desc' },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
   }
@@ -456,8 +458,8 @@ export class CommunityDirectoryCommerceDelegate {
         respondedAt: new Date(),
       },
       include: {
-        fromBusiness: { select: this.host.businessSelect },
-        toBusiness: { select: this.host.businessSelect },
+        fromBusiness: { select: BUSINESS_SELECT },
+        toBusiness: { select: BUSINESS_SELECT },
       },
     });
 
