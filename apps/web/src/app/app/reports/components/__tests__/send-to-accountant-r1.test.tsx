@@ -163,8 +163,10 @@ describe("SEND-TO-ACCOUNTANT R1: one send at a time, said plainly (review A)", (
     sendAccountantExportEmail.mockResolvedValue({ data: null, error: "Service Unavailable: mail provider unreachable (RESEND_API_KEY rate limit)", status: 503 });
     openBox();
     fireEvent.click(sendButton());
-    // At c6b529965: "Nothing was sent: email isn't set up for this workspace yet." (the server sends no 503 here).
-    expect(await screen.findByRole("alert")).toHaveTextContent("Nothing was sent: the email service didn't answer. Try again in a few minutes.");
+    // FU-L-012: a proxy 503 may arrive after upstream delivery started, so it never says "email service" or "Nothing was sent".
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We couldn't confirm the send because KEYFLOWOS didn't answer. Check with your accountant before sending again.",
+    );
     expect(document.body.textContent).not.toMatch(/isn't set up/);
     expect(document.body.textContent).not.toMatch(/RESEND_API_KEY|mail provider unreachable/);
   });
