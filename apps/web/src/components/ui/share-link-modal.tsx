@@ -41,7 +41,7 @@ export function ShareLinkModal({
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
+    } catch (__nfErr) { console.warn(`[share-link-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       inputRef.current?.select();
       document.execCommand("copy");
       setCopied(true);
@@ -85,7 +85,7 @@ export function ShareLinkModal({
         text: description || title,
         url: url,
       });
-    } catch {
+    } catch (__nfErr) { console.warn(`[share-link-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // User cancelled or share failed — fallback is silent
     }
   }, [url, title, description]);

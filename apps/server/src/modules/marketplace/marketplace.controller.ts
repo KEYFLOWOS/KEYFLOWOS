@@ -307,6 +307,13 @@ export class MarketplaceController {
     return this.marketplaceService.updatePreOrder(businessId, preOrderId, body);
   }
 
+  /**
+   * FU-L-042 (FU-PURCHASE-ORDER-SCOPE, D-146): purchase orders carry supplier
+   * details, unit prices and totals and end in the books as inventory/expense
+   * postings, matching updatePurchaseOrder and advancePurchaseOrderStatus.
+   */
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('expenses', 'read')
   @Get('businesses/:businessId/purchase-orders')
   getPurchaseOrders(
     @Param('businessId') businessId: string,
@@ -318,8 +325,15 @@ export class MarketplaceController {
   }
 
   @CrmRateLimit(10, 60_000)
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('expenses', 'write')
   @Post('businesses/:businessId/purchase-orders')
-  createPurchaseOrder(@Param('businessId') businessId: string, @Body() body: any) {
+  async createPurchaseOrder(
+    @Param('businessId') businessId: string,
+    @Body() body: any,
+    @Req() req: { user?: { id?: string } },
+  ) {
+    await this.assertPurchaseOrderMember(req, businessId);
     return this.marketplaceService.createPurchaseOrder(businessId, body);
   }
 

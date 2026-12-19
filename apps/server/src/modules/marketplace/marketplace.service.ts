@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, NotFoundException, BadRequestException, ConflictException, UnauthorizedException, Inject, forwardRef } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import ExcelJS from 'exceljs';
@@ -258,7 +260,7 @@ export class MarketplaceService {
   private quickSales(): QuickSaleService {
     try {
       return this.moduleRef.get(QuickSaleService, { strict: false });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[marketplace.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return new QuickSaleService(this.prisma, this.moduleRef);
     }
   }

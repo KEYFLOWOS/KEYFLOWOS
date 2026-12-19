@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { CanonicalModule } from '../../core/authority/module-vocabulary';
 
 /**
@@ -77,7 +79,7 @@ export function maskWebhookUrl(url: string): string {
   try {
     const parsed = new URL(url);
     return `${parsed.protocol}//${parsed.host}/***`;
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[webhook-events] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return '***';
   }
 }

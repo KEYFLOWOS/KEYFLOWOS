@@ -349,7 +349,7 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
         items: picked.map((line) => ({ name: line.product.name, quantity: line.quantity })),
       });
       setSale(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError(LOST_MESSAGE);
     } finally {
       inFlight.current = false;
@@ -627,7 +627,7 @@ function Receipt({ sale, fallbackCurrency, onNewSale }: { sale: QuickSaleAnswer;
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setCopied(false);
     }
   };

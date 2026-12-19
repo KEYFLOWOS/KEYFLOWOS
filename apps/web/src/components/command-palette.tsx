@@ -141,7 +141,7 @@ function getRecentItems(): RecentItem[] {
     const raw = localStorage.getItem(RECENT_STORAGE_KEY);
     if (!raw) return [];
     return JSON.parse(raw) as RecentItem[];
-  } catch {
+  } catch (__nfErr) { console.warn(`[command-palette] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [];
   }
 }
@@ -222,7 +222,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       try {
         const res = await universalSearch(businessId, trimmed);
         if (!cancelled) setSearchResults(res.data ?? EMPTY);
-      } catch {
+      } catch (__nfErr) { console.warn(`[command-palette] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) setSearchResults(EMPTY);
       } finally {
         if (!cancelled) setSearching(false);

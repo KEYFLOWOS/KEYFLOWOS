@@ -231,7 +231,7 @@ export function MarketingBriefPanel({ businessId, isOpen, onClose }: MarketingBr
             audienceLocation: prev.audienceLocation || s.location || "",
           }));
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[marketing-brief-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // silent
       } finally {
         if (!cancelled) setSnapshotLoadedFor(businessId);
@@ -275,7 +275,7 @@ export function MarketingBriefPanel({ businessId, isOpen, onClose }: MarketingBr
       } else {
         toast.success(data?.message || "Marketing brief submitted");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[marketing-brief-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to submit marketing brief");
     } finally {
       setSubmitting(false);

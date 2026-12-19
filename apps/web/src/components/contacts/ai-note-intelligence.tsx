@@ -50,7 +50,7 @@ export function AiNoteIntelligence({ contactId, noteBody, noteId, onCreateTask, 
       } else {
         toast.error(result.error ?? "Failed to analyze note");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-note-intelligence] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to analyze note");
     } finally {
       setLoading(false);
@@ -64,7 +64,7 @@ export function AiNoteIntelligence({ contactId, noteBody, noteId, onCreateTask, 
       await onCreateTask(item.title, { priority: item.priority, dueDate });
       setCreatedTasks(prev => new Set(prev).add(index));
       toast.success("Task created");
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-note-intelligence] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create task");
     }
   };

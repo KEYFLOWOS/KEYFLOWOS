@@ -1327,9 +1327,10 @@ const EVIDENCE: Array<{ tool: string; service: string; route: string; scope: str
   // SWP-CENSUS-OPEN-WRITES (owner ruling D-146, coawrite): POST chart-of-accounts, the member route to
   // FinanceCoaService.create, needs revenue write (only Money write changes the chart every posting names)
   { tool: 'finance_create_coa_account', service: 'FinanceCoaService', route: 'POST /finance/businesses/:businessId/chart-of-accounts', scope: 'revenue:write', file: 'modules/finance/finance.controller.ts' },
-  // PR195-BOOKS-DOORS (SEC-P195JS-1): a purchase order's advance (its receipt posts the purchase) needs
-  // expenses write, the scope a payment out needs (bills/:id/pay)
+  // PR195-BOOKS-DOORS (SEC-P195JS-1) & FU-L-042 (D-146): purchase-order read/create/advance require expenses read/write
   { tool: 'inventory_advance_purchase_order', service: 'MarketplaceService', route: 'POST /marketplace/businesses/:businessId/purchase-orders/:poId/advance', scope: 'expenses:write', file: 'modules/marketplace/marketplace.controller.ts' },
+  { tool: 'inventory_create_purchase_order', service: 'MarketplaceService', route: 'POST /marketplace/businesses/:businessId/purchase-orders', scope: 'expenses:write', file: 'modules/marketplace/marketplace.controller.ts' },
+  { tool: 'inventory_list_purchase_orders', service: 'MarketplaceService', route: 'GET /marketplace/businesses/:businessId/purchase-orders', scope: 'expenses:read', file: 'modules/marketplace/marketplace.controller.ts' },
   { tool: 'finance_pay_bill', service: 'ExpensesService', route: 'POST /finance/businesses/:businessId/bills/:billId/pay', scope: 'expenses:write', file: 'modules/expenses/bills.controller.ts' },
   // PR195-KEY-GATES (SEC-P195BW-4/5; D-57, D-146): the Books reads on FinanceController need revenue read, so the KEY
   // tools that make or stand in for them follow (the account list with its balances; a customer's balance; the
@@ -1456,13 +1457,9 @@ const UNGRANTED: Record<string, string> = {
   // procurement_acknowledge_vendor / mark_fulfilled / mark_invoiced: granted (operations write) since
   // FOLLOW3-D15, whose ProcurementService writes the request where { id, businessId }
   structure_find_person: 'StructureService.findPeople backs no route',
-  // PR195-BOOKS-DOORS and SWEEP-P0-SCOPES: the inventory family grants tools now (inventory_advance_purchase_order:
-  // expenses write; inventory_adjust_stock, inventory_transfer_stock: storefront write) and the reconcile family
-  // grants reconcile_run_auto_match and reconcile_match_line (revenue write), so their other tools are listed here;
-  // the marketplace reads and the purchase-order create route stay unscoped
-  inventory_create_purchase_order: 'MarketplaceService.createPurchaseOrder is reached by marketplace.controller, which is unscoped',
+  // PR195-BOOKS-DOORS, SWEEP-P0-SCOPES, and FU-L-042: purchase-order tools (advance, create, list) are gated under
+  // expenses, and inventory_adjust_stock / inventory_transfer_stock under storefront; remaining marketplace reads stay unscoped
   inventory_list_movements: 'MarketplaceService.getInventoryMovements is reached by marketplace.controller, which is unscoped',
-  inventory_list_purchase_orders: 'MarketplaceService.getPurchaseOrders is reached by marketplace.controller, which is unscoped',
   inventory_list_stock: 'MarketplaceService.getInventory is reached by marketplace.controller, which is unscoped',
   inventory_list_warehouses: 'MarketplaceService.getWarehouses is reached by marketplace.controller, which is unscoped',
   inventory_low_stock_alerts: 'MarketplaceService.getInventoryAlerts is reached by marketplace.controller, which is unscoped',
@@ -1710,8 +1707,10 @@ describe('job role tools — derived from the route decorators (V1-21b)', () => 
         finance_list_bills: 'read',
         finance_pay_bill: 'write',
         finance_view_payables: 'read',
-        // PR195-BOOKS-DOORS (SEC-P195JS-1): a purchase order's advance (its receipt posts the purchase) needs expenses write
+        // PR195-BOOKS-DOORS (SEC-P195JS-1) & FU-L-042 (D-146): purchase-order advance/create/list require expenses write/read
         inventory_advance_purchase_order: 'write',
+        inventory_create_purchase_order: 'write',
+        inventory_list_purchase_orders: 'read',
       },
       automations: {},
       // SWEEP-P0-SCOPES (browser sweep BUG-015): POST marketplace inventory/adjust and inventory/transfer need storefront write

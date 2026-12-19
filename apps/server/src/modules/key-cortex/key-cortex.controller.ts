@@ -1047,8 +1047,12 @@ export class AutonomyProfileAuditInterceptor implements NestInterceptor {
           throw new ConflictException('The KEY autonomy profile changed while this request was being checked; reload it and try again');
         }
         const row = await tx.businessAutonomyProfile.findUniqueOrThrow({ where: { businessId } });
-        await tx.teamActivityLog.create({ data: autonomyProfileAuditRow(decision, row) });
-        return row;
+        const normalized: StoredAutonomyProfile =
+          typeof row.maxDailySpendTtd === 'number'
+            ? (row as unknown as StoredAutonomyProfile)
+            : { ...row, maxDailySpendTtd: Number(row.maxDailySpendTtd) };
+        await tx.teamActivityLog.create({ data: autonomyProfileAuditRow(decision, normalized) });
+        return normalized;
       });
     } catch (err) {
       if (err instanceof HttpException) throw err;
