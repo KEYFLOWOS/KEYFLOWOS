@@ -38,8 +38,6 @@ import { KeyCortexInsightService } from './key-cortex-insight.service';
 import { KeyCortexGenomeBridgeService } from './key-cortex-genome-bridge.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { ShadowReplayOptimizerService } from './shadow-replay-optimizer.service';
-import { loadLearnedPreferencesBlock } from './learned-preferences-prompt';
-import type { CandidateEvalFixture } from '../product-analytics/friction-ledger.service';
 // node:crypto, not the `uuid` package: uuid@14 is ESM-only, this server
 // compiles to CommonJS, and Node <20.19 cannot require() ESM — so importing
 // it crashed `node dist/main.js` with ERR_REQUIRE_ESM before NestFactory ran.
@@ -50,94 +48,37 @@ import { keyCronsDisabled } from '../../core/config/env';
 import { RedisService } from '../../core/redis/redis.service';
 import { claimOccurrence, utcDateSlot, utcIntervalSlot, utcWeekSlot } from '../../core/scheduling/occurrence-claim';
 
-/* ─────────────────────────── Type Definitions ─────────────────────────── */
+import { ReflectionShadowReplayDelegate } from './reflection/shadow-replay.delegate';
+import { ReflectionDecisionOutcomeDelegate } from './reflection/decision-and-outcome.delegate';
+import { ReflectionDreamSynthesisDelegate } from './reflection/dream-and-synthesis.delegate';
+import { ReflectionMaintenanceDelegate } from './reflection/maintenance-helpers.delegate';
+import {
+  MEMORY_TYPE_HYPOTHESIS,
+  MEMORY_TYPE_SESSION,
+  type DecisionOutcome,
+  type DreamHypothesis,
+  type InsightPriority,
+  type InsightType,
+  type ReflectionInsight,
+  type ReflectionSession,
+  type ReflectionSessionType,
+} from './reflection/reflection.types';
 
-export type ReflectionSessionType = 'reflection' | 'dream' | 'synthesis' | 'maintenance';
-export type InsightType = 'pattern' | 'anomaly' | 'opportunity' | 'risk' | 'connection';
-export type InsightPriority = 'low' | 'medium' | 'high' | 'critical';
-export type HypothesisStatus = 'pending' | 'confirmed' | 'rejected' | 'expired';
-export type TrendDirection = 'improving' | 'stable' | 'declining';
+export type {
+  DecisionOutcome,
+  DreamHypothesis,
+  HypothesisStatus,
+  InsightPriority,
+  InsightType,
+  ReflectionInsight,
+  ReflectionSession,
+  ReflectionSessionType,
+  TrendDirection,
+  WeeklyInsightReport,
+} from './reflection/reflection.types';
 
-export interface ReflectionSession {
-  id: string;
-  type: ReflectionSessionType;
-  startedAt: Date;
-  durationMs: number;
-  insights: ReflectionInsight[];
-  actionsTaken: string[];
-  businessId: string;
-  metadata?: Record<string, unknown>;
-}
 
-export interface ReflectionInsight {
-  id: string;
-  type: InsightType;
-  description: string;
-  confidence: number; // 0–1
-  dataPoints: string[];
-  recommendedAction?: string;
-  priority: InsightPriority;
-  source?: string;
-  createdAt: Date;
-  validatedAt?: Date;
-  validationOutcome?: 'confirmed' | 'rejected' | null;
-  /** False for in-process-only entries (e.g., dreamJournal hypotheses not yet stored in DB). */
-  persisted?: boolean;
-}
-
-export interface DreamHypothesis {
-  id: string;
-  description: string;
-  sources: string[];
-  confidence: number; // always low for dreams — high creativity
-  creativityScore: number;
-  status: HypothesisStatus;
-  businessId: string;
-  createdAt: Date;
-  validatedAt?: Date;
-  evidenceFor?: string[];
-  evidenceAgainst?: string[];
-  parentDreamId?: string;
-}
-
-export interface DecisionOutcome {
-  decisionId: string;
-  description: string;
-  actionType: string;
-  expectedOutcome: string;
-  actualOutcome?: string;
-  confidenceBefore: number;
-  confidenceAfter: number;
-  delta: number; // + = better, − = worse
-  timeSinceDecisionMs: number;
-}
-
-export interface WeeklyInsightReport {
-  period: string;
-  totalReflections: number;
-  totalDreams: number;
-  hypothesesGenerated: number;
-  hypothesesValidated: number;
-  topInsights: ReflectionInsight[];
-  userPreferenceUpdates: string[];
-  dnaProposals: string[];
-}
-
-/* ─────────────────────────── Persistence ─────────────────────────── */
-
-/**
- * Discriminators for records this layer stores in KeyCortexMemory.
- *
- * That model is reused deliberately: it already carries a `type`, a free-form
- * `value`, a confidence and the right indexes, so the learning loop became
- * durable without a schema migration. Adding tables to a production database
- * is the owner's decision, not a side effect of fixing a no-op.
- */
-const MEMORY_TYPE_SESSION = 'reflection_session';
-const MEMORY_TYPE_HYPOTHESIS = 'dream_hypothesis';
-
-/** Maximum in-process dream hypotheses retained per business (oldest dropped). */
-export const MAX_DREAM_HYPOTHESES_PER_BUSINESS = 100;
+export { MAX_DREAM_HYPOTHESES_PER_BUSINESS } from './reflection/reflection.types';
 
 /* ─────────────────────────── Service ─────────────────────────── */
 
@@ -151,6 +92,10 @@ export class KeyCortexReflectionService {
   /** Active reflection sessions per business */
   private activeSessions: Map<string, boolean> = new Map();
   private readonly lastSessions = new Map<string, ReflectionSession>();
+  private readonly shadowReplayDelegate: ReflectionShadowReplayDelegate;
+  private readonly decisionOutcomeDelegate: ReflectionDecisionOutcomeDelegate;
+  private readonly dreamSynthesisDelegate: ReflectionDreamSynthesisDelegate;
+  private readonly maintenanceDelegate: ReflectionMaintenanceDelegate;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -160,7 +105,31 @@ export class KeyCortexReflectionService {
     private readonly aiUsage: AiUsageService,
     @Optional() @Inject(RedisService) private readonly redis?: RedisService,
     @Optional() @Inject(ShadowReplayOptimizerService) private readonly shadowReplay?: ShadowReplayOptimizerService,
-  ) {}
+  ) {
+    this.shadowReplayDelegate = new ReflectionShadowReplayDelegate(
+      this.prisma,
+      this.logger,
+      this.shadowReplay,
+    );
+    this.decisionOutcomeDelegate = new ReflectionDecisionOutcomeDelegate(
+      this.aiUsage,
+      this.genomeBridge,
+      (businessId, after) => this.querySubsequentEvents(businessId, after),
+      this.logger,
+    );
+    this.dreamSynthesisDelegate = new ReflectionDreamSynthesisDelegate(
+      this.prisma,
+      this.aiUsage,
+      this.dreamJournal,
+      (hypothesis) => this.persistHypothesisUpdate(hypothesis),
+      this.logger,
+    );
+    this.maintenanceDelegate = new ReflectionMaintenanceDelegate(
+      this.prisma,
+      this.insightService,
+      this.logger,
+    );
+  }
 
   /* ═══════════════════════════════════════════════════════════════
      PUBLIC API — Background Cognition
@@ -280,21 +249,21 @@ export class KeyCortexReflectionService {
       this.logger.debug(`[Reflection] Found ${recentEvents.length} events in last 24h`);
 
       /* 2. Extract significant decisions made by KEY */
-      const keyDecisions = await this.extractKeyDecisions(businessId, recentEvents);
+      const keyDecisions = await this.decisionOutcomeDelegate.extractKeyDecisions(businessId, recentEvents);
       this.logger.debug(`[Reflection] ${keyDecisions.length} significant decisions to review`);
 
       /* 3. Check outcomes for each decision */
       const outcomes: DecisionOutcome[] = [];
       for (const decision of keyDecisions) {
-        const outcome = await this.evaluateDecisionOutcome(businessId, decision);
+        const outcome = await this.decisionOutcomeDelegate.evaluateDecisionOutcome(businessId, decision);
         outcomes.push(outcome);
       }
 
       /* 4. Update confidence scores based on outcomes */
-      const confidenceUpdates = await this.updateConfidenceScores(businessId, outcomes);
+      const confidenceUpdates = await this.decisionOutcomeDelegate.updateConfidenceScores(businessId, outcomes);
 
       /* 5. Generate insights about what worked / didn't */
-      const insights = await this.generateReflectionInsights(businessId, outcomes, confidenceUpdates);
+      const insights = await this.decisionOutcomeDelegate.generateReflectionInsights(businessId, outcomes, confidenceUpdates);
 
       /* 6. Store reflection session */
       const session: ReflectionSession = {
@@ -354,23 +323,23 @@ export class KeyCortexReflectionService {
 
     try {
       /* 1. Cross-reference disparate data sources */
-      const sourcePairs = await this.crossReferenceDataSources(businessId);
+      const sourcePairs = await this.dreamSynthesisDelegate.crossReferenceDataSources(businessId);
       this.logger.debug(`[Dream] Cross-referenced ${sourcePairs.length} source pairs`);
 
       /* 2. Look for non-obvious connections */
-      const connections = await this.findNonObviousConnections(businessId, sourcePairs);
+      const connections = await this.dreamSynthesisDelegate.findNonObviousConnections(businessId, sourcePairs);
       this.logger.debug(`[Dream] Found ${connections.length} non-obvious connections`);
 
       /* 3. Generate wild hypotheses (low confidence, high creativity) */
-      const hypotheses = await this.generateWildHypotheses(businessId, connections);
+      const hypotheses = await this.dreamSynthesisDelegate.generateWildHypotheses(businessId, connections);
       this.logger.debug(`[Dream] Generated ${hypotheses.length} wild hypotheses`);
 
       /* 4. Store in "dream journal" for later validation */
-      await this.storeDreamHypotheses(businessId, hypotheses, sessionId);
+      await this.dreamSynthesisDelegate.storeDreamHypotheses(businessId, hypotheses, sessionId);
 
       /* 5. Mark hypotheses for future verification */
       for (const h of hypotheses) {
-        await this.scheduleHypothesisVerification(businessId, h.id);
+        await this.dreamSynthesisDelegate.scheduleHypothesisVerification(businessId, h.id);
       }
 
       const insights: ReflectionInsight[] = hypotheses.map((h) => ({
@@ -444,16 +413,16 @@ export class KeyCortexReflectionService {
       this.logger.debug(`[Synthesis] Consolidating ${weeklySessions.length} sessions`);
 
       /* 2. Update user preference model */
-      const preferenceUpdates = await this.updateUserPreferenceModel(businessId, weeklySessions);
+      const preferenceUpdates = await this.dreamSynthesisDelegate.updateUserPreferenceModel(businessId, weeklySessions);
 
       /* 3. Generate weekly insight report */
-      const weeklyReport = await this.generateWeeklyInsightReport(businessId, weeklySessions);
+      const weeklyReport = await this.dreamSynthesisDelegate.generateWeeklyInsightReport(businessId, weeklySessions);
 
       /* 4. Propose DNA evolution changes */
-      const dnaProposals = await this.proposeDnaEvolution(businessId, weeklyReport);
+      const dnaProposals = await this.dreamSynthesisDelegate.proposeDnaEvolution(businessId, weeklyReport);
 
       /* 5. Check if any dream hypotheses were validated */
-      const validatedHypotheses = await this.checkValidatedHypotheses(businessId);
+      const validatedHypotheses = await this.dreamSynthesisDelegate.checkValidatedHypotheses(businessId);
 
       /* 6. Build synthesis insights */
       const insights: ReflectionInsight[] = [
@@ -533,13 +502,13 @@ export class KeyCortexReflectionService {
       actionsTaken.push(`Cleaned ${cleanedApprovals} expired approval requests`);
 
       /* 2. Archive old events — disabled; see archiveOldEvents. */
-      const archivedEvents = await this.archiveOldEvents(businessId, 90);
+      const archivedEvents = await this.maintenanceDelegate.archiveOldEvents(businessId, 90);
       if (archivedEvents > 0) {
         actionsTaken.push(`Archived ${archivedEvents} events (>90 days) to cold storage`);
       }
 
       /* 3. Update temporal memory indices */
-      const temporalIndexResult = await this.updateTemporalMemoryIndices(businessId);
+      const temporalIndexResult = await this.maintenanceDelegate.updateTemporalMemoryIndices(businessId);
       if (temporalIndexResult.ran) {
         actionsTaken.push(`Updated ${temporalIndexResult.updated} temporal memory indices`);
       } else {
@@ -547,7 +516,7 @@ export class KeyCortexReflectionService {
       }
 
       /* 4. Check data integrity */
-      const integrityResult = await this.checkDataIntegrity(businessId);
+      const integrityResult = await this.maintenanceDelegate.checkDataIntegrity(businessId);
       if (!integrityResult.ran) {
         actionsTaken.push(`Data integrity check not run: ${integrityResult.reason}`);
       } else if (integrityResult.issues.length > 0) {
@@ -568,7 +537,7 @@ export class KeyCortexReflectionService {
       }
 
       /* 5. Compact memory if needed */
-      const compactedRecords = await this.compactMemoryIfNeeded(businessId);
+      const compactedRecords = await this.maintenanceDelegate.compactMemoryIfNeeded(businessId);
       if (compactedRecords > 0) {
         actionsTaken.push(`Compacted ${compactedRecords} memory records`);
       }
@@ -627,242 +596,25 @@ export class KeyCortexReflectionService {
     promoted: boolean;
     reason: string;
   }> {
-    if (!this.shadowReplay) {
-      return {
-        ran: false,
-        canariesChecked: 0,
-        rolledBack: 0,
-        promoted: false,
-        reason: 'ShadowReplayOptimizerService not injected',
-      };
-    }
-
-    let canariesChecked = 0;
-    let rolledBack = 0;
-    let promoted = false;
-
-    try {
-      const enabledVariants = await (this.prisma.client as any).promptVariant?.findMany?.({
-        where: { businessId, enabled: true },
-      });
-
-      const variants: Array<{
-        variantKey: string;
-        promptTemplate: string;
-        selectionRate: number;
-        wins: number;
-        losses: number;
-      }> = Array.isArray(enabledVariants) ? enabledVariants : [];
-
-      const established = variants.filter((v) => v.wins + v.losses >= 10 && v.selectionRate >= 0.5);
-      const baselineWinRate =
-        established.length > 0
-          ? established.reduce((sum, v) => sum + v.wins / Math.max(1, v.wins + v.losses), 0) /
-            established.length
-          : 0.65;
-
-      for (const v of variants) {
-        if (v.selectionRate >= 0.5) continue;
-        canariesChecked += 1;
-        const res = await this.shadowReplay.checkCanaryRollback(
-          businessId,
-          v.variantKey,
-          baselineWinRate,
-        );
-        if (res.rolledBack) rolledBack += 1;
-      }
-
-      const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
-      const recentSignals = await (this.prisma.client as any).aiQualitySignal?.findMany?.({
-        where: {
-          businessId,
-          signalType: 'wrong',
-          createdAt: { gte: since },
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 10,
-      });
-
-      const fixtures: CandidateEvalFixture[] = [];
-      if (Array.isArray(recentSignals)) {
-        for (const sig of recentSignals) {
-          const ctx = (sig.context && typeof sig.context === 'object' ? sig.context : {}) as Record<string, unknown>;
-          const fx = ctx.candidateEvalFixture as CandidateEvalFixture | undefined;
-          if (fx && typeof fx.expectedCorrection === 'string') {
-            fixtures.push(fx);
-          }
-        }
-      }
-
-      if (fixtures.length >= 2) {
-        const baselineVariant =
-          variants.find((v) => v.variantKey === 'standard') ?? {
-            variantKey: 'standard',
-            promptTemplate: 'Answer clearly and concisely.',
-          };
-        const learnedBlock = await loadLearnedPreferencesBlock(this.prisma.client, businessId);
-        const candidateKey = `standard:auto_${new Date().toISOString().slice(0, 10)}`;
-        const candidateTemplate = [
-          'Ground every response in verified Business Genome facts and learned preferences.',
-          'Abstain and ask to confirm when supporting evidence is missing.',
-          learnedBlock || 'Honor all approved tenant defaults for currency, tax, and tone.',
-        ].join(' ');
-
-        const verdict = await this.shadowReplay.evaluateAndPromoteVariant({
-          businessId,
-          baseline: {
-            variantKey: baselineVariant.variantKey,
-            promptTemplate: baselineVariant.promptTemplate,
-          },
-          candidate: {
-            variantKey: candidateKey,
-            promptTemplate: candidateTemplate,
-          },
-          graduatedFixtures: fixtures,
-          promoteOnPass: true,
-        });
-        promoted = verdict.promoted;
-      }
-
-      return {
-        ran: true,
-        canariesChecked,
-        rolledBack,
-        promoted,
-        reason: `Checked ${canariesChecked} canaries, rolledBack=${rolledBack}, fixtures=${fixtures.length}, promoted=${promoted}`,
-      };
-    } catch (err) {
-      this.logger.warn(
-        `[runShadowReplayAndCanarySweep] Failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
-      );
-      return {
-        ran: false,
-        canariesChecked,
-        rolledBack,
-        promoted,
-        reason: err instanceof Error ? err.message : String(err),
-      };
-    }
+    return this.shadowReplayDelegate.runShadowReplayAndCanarySweep(businessId);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     PUBLIC API — Dream Journal & Hypothesis Validation
-     ═══════════════════════════════════════════════════════════════ */
 
   /**
    * Return all dream-generated hypotheses for a business,
    * including their current validation status.
    */
   async getDreamJournal(businessId: string): Promise<ReflectionInsight[]> {
-    const hypotheses = this.dreamJournal.get(businessId) ?? [];
-
-    // Also query persisted hypotheses from the database
-    const persistedHypotheses: Array<Record<string, unknown>> = []; // persistence not implemented (model absent from schema)
-
-    const allHypotheses = [
-      ...hypotheses.map((h) => ({ ...h, persisted: false })),
-      ...(persistedHypotheses ?? []).map((h: Record<string, unknown>) => ({
-        id: (h as { id: string }).id,
-        description: (h as { description: string }).description,
-        confidence: (h as { confidence: number }).confidence,
-        status: (h as { status: HypothesisStatus }).status,
-        createdAt: (h as { createdAt: Date }).createdAt,
-        validatedAt: (h as { validatedAt?: Date }).validatedAt,
-        evidenceFor: (h as { evidenceFor?: string[] }).evidenceFor,
-        sources: (h as { sources: string[] }).sources,
-        persisted: true,
-      })),
-    ];
-
-    // Sort by createdAt descending
-    allHypotheses.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-
-    return allHypotheses.map((h) => ({
-      id: h.id,
-      type: 'connection' as InsightType,
-      description: h.description,
-      confidence: h.confidence,
-      dataPoints: h.sources ?? [],
-      priority: (h.status === 'pending' ? 'medium' : h.status === 'confirmed' ? 'high' : 'low') as InsightPriority,
-      recommendedAction:
-        h.status === 'pending'
-          ? 'Awaiting validation'
-          : h.status === 'confirmed'
-            ? 'Integrate into operational model'
-            : 'Hypothesis rejected — archive',
-      source: 'dream-journal',
-      createdAt: h.createdAt,
-      validatedAt: h.validatedAt,
-      validationOutcome: h.status === 'confirmed' ? 'confirmed' : h.status === 'rejected' ? 'rejected' : null,
-      persisted: h.persisted,
-    }));
+    return this.dreamSynthesisDelegate.getDreamJournal(businessId);
   }
 
-  /**
-   * Check whether a dream hypothesis was validated by real data.
-   * Returns confirmation status + supporting evidence.
-   */
   async validateHypothesis(
     businessId: string,
     hypothesisId: string,
   ): Promise<{ confirmed: boolean; evidence: string[] }> {
-    this.logger.log(`[Hypothesis] Validating ${hypothesisId} for ${businessId}`);
-
-    // Find the hypothesis
-    const journal = this.dreamJournal.get(businessId) ?? [];
-    let hypothesis = journal.find((h) => h.id === hypothesisId);
-
-    // Check DB if not in memory
-    if (!hypothesis) {
-      const dbHypothesis = undefined; // persistence not implemented (model absent from schema)
-      if (dbHypothesis) {
-        hypothesis = {
-          id: (dbHypothesis as Record<string, unknown>).id as string,
-          description: (dbHypothesis as Record<string, unknown>).description as string,
-          sources: (dbHypothesis as Record<string, unknown>).sources as string[],
-          confidence: (dbHypothesis as Record<string, unknown>).confidence as number,
-          creativityScore: 0.5,
-          status: (dbHypothesis as Record<string, unknown>).status as HypothesisStatus,
-          businessId,
-          createdAt: (dbHypothesis as Record<string, unknown>).createdAt as Date,
-          evidenceFor: (dbHypothesis as Record<string, unknown>).evidenceFor as string[],
-          evidenceAgainst: (dbHypothesis as Record<string, unknown>).evidenceAgainst as string[],
-        };
-      }
-    }
-
-    if (!hypothesis) {
-      throw new Error(`Hypothesis ${hypothesisId} not found for business ${businessId}`);
-    }
-
-    // Run validation against real data
-    const evidence: string[] = [];
-    let confirmed = false;
-
-    /* Check each source for supporting evidence */
-    // Per-source validation (validateHypothesisAgainstSource) was never
-    // implemented. It contributes no evidence rather than inventing any.
-
-    // If we found > 2 independent pieces of evidence, confirm
-    if (evidence.length >= 2) {
-      confirmed = true;
-      hypothesis.status = 'confirmed';
-      hypothesis.validatedAt = new Date();
-      hypothesis.evidenceFor = evidence;
-      await this.persistHypothesisUpdate(hypothesis);
-      this.logger.log(`[Hypothesis] ✅ ${hypothesisId} CONFIRMED with ${evidence.length} evidence items`);
-    } else if (evidence.length === 0) {
-      // After enough time with no evidence, reject
-      const ageDays = (Date.now() - hypothesis.createdAt.getTime()) / (1000 * 60 * 60 * 24);
-      if (ageDays > 30) {
-        hypothesis.status = 'rejected';
-        await this.persistHypothesisUpdate(hypothesis);
-        this.logger.log(`[Hypothesis] ❌ ${hypothesisId} REJECTED after ${ageDays.toFixed(0)} days with no evidence`);
-      }
-    }
-
-    return { confirmed, evidence };
+    return this.dreamSynthesisDelegate.validateHypothesis(businessId, hypothesisId);
   }
+
 
   /* ═══════════════════════════════════════════════════════════════
      SCHEDULED CRON JOBS
@@ -950,142 +702,6 @@ export class KeyCortexReflectionService {
     return [...events, ...cortexEvents.filter((e) => !seen.has(e.id))];
   }
 
-  private async extractKeyDecisions(
-    businessId: string,
-    events: Array<Record<string, unknown>>,
-  ): Promise<Array<Record<string, unknown>>> {
-    // Filter for events that represent KEY decisions / recommendations
-    const decisionEvents = events.filter((e) => {
-      const type = ((e as { eventType?: string }).eventType ?? (e as { type?: string }).type ?? '').toLowerCase();
-      return (
-        type.includes('decision') ||
-        type.includes('recommend') ||
-        type.includes('action') ||
-        type.includes('advice') ||
-        type.includes('suggest') ||
-        type.includes('insight')
-      );
-    });
-
-    // If AI gateway available, use it to rank decisions by significance
-    if (decisionEvents.length > 0) {
-      try {
-        const ranked = await this.aiRankDecisions(businessId, decisionEvents);
-        return ranked.slice(0, 20); // Top 20 most significant
-      } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-        return decisionEvents.slice(0, 20);
-      }
-    }
-
-    return decisionEvents;
-  }
-
-  private async aiRankDecisions(
-    businessId: string,
-    decisions: Array<Record<string, unknown>>,
-  ): Promise<Array<Record<string, unknown>>> {
-    const prompt = `You are KEY's reflection engine. Rank these decisions by their potential business impact (1 = most significant). Return ONLY a JSON array of indices in descending significance order.
-
-Decisions:
-${decisions.map((d, i) => `[${i}] ${JSON.stringify(d).slice(0, 200)}`).join('\n')}`;
-
-    const response = await this.aiUsage.trackAndComplete(
-      businessId,
-      undefined,
-      'reflection-rank',
-      {
-        messages: [{ role: 'user' as const, content: prompt }],
-      temperature: 0.3, maxTokens: 500
-      },
-    );
-
-    try {
-      const indices = JSON.parse(response.content ?? '[]') as number[];
-      return indices.map((i) => decisions[i]).filter(Boolean);
-    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return decisions;
-    }
-  }
-
-  private async evaluateDecisionOutcome(
-    businessId: string,
-    decision: Record<string, unknown>,
-  ): Promise<DecisionOutcome> {
-    const decisionId = (decision as { id?: string }).id ?? uuidv4();
-    const description = JSON.stringify(decision).slice(0, 300);
-    const actionType = ((decision as { eventType?: string }).eventType ?? (decision as { type?: string }).type ?? 'unknown') as string;
-    const expectedOutcome = (decision as { expectedOutcome?: string }).expectedOutcome ?? 'unknown';
-    const confidenceBefore = (decision as { confidence?: number }).confidence ?? 0.5;
-
-    // Query subsequent events to measure actual outcome
-    const subsequentEvents = await this.querySubsequentEvents(businessId, (decision as { createdAt?: Date }).createdAt ?? new Date());
-
-    // Use AI to interpret outcome
-    // Both the try and catch branches below assign these.
-    let actualOutcome: string;
-    let delta: number;
-
-    try {
-      const outcomePrompt = `Analyze whether this decision achieved its expected outcome.
-
-Decision: ${description}
-Expected: ${expectedOutcome}
-Subsequent events: ${subsequentEvents.slice(0, 10).map((e) => JSON.stringify(e).slice(0, 150)).join('; ')}
-
-Return JSON: { "actualOutcome": "string", "delta": number } where delta is -1 to +1.`;
-
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'reflection-outcome',
-        {
-          messages: [{ role: 'user' as const, content: outcomePrompt }],
-        temperature: 0.2, maxTokens: 300
-        },
-      );
-
-      const result = JSON.parse(response.content ?? '[]') as { actualOutcome: string; delta: number };
-      actualOutcome = result.actualOutcome;
-      delta = Math.max(-1, Math.min(1, result.delta));
-    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      // Fallback: simple heuristic
-      delta = this.heuristicOutcomeDelta(decision, subsequentEvents);
-      actualOutcome = delta > 0.2 ? 'positive' : delta < -0.2 ? 'negative' : 'neutral';
-    }
-
-    // Adjust confidence based on outcome
-    const confidenceAdjustment = delta * 0.1; // ±0.1 per outcome
-    const confidenceAfter = Math.max(0.1, Math.min(0.99, confidenceBefore + confidenceAdjustment));
-
-    return {
-      decisionId,
-      description,
-      actionType,
-      expectedOutcome,
-      actualOutcome,
-      confidenceBefore,
-      confidenceAfter,
-      delta,
-      timeSinceDecisionMs: Date.now() - new Date((decision as { createdAt?: Date }).createdAt ?? Date.now()).getTime(),
-    };
-  }
-
-  private heuristicOutcomeDelta(
-    decision: Record<string, unknown>,
-    subsequentEvents: Array<Record<string, unknown>>,
-  ): number {
-    // Simple heuristic: count positive vs negative subsequent events
-    let positive = 0;
-    let negative = 0;
-    for (const e of subsequentEvents) {
-      const sentiment = ((e as { sentiment?: string }).sentiment ?? (e as { outcome?: string }).outcome ?? '').toLowerCase();
-      if (sentiment.includes('success') || sentiment.includes('positive') || sentiment.includes('up')) positive++;
-      if (sentiment.includes('fail') || sentiment.includes('negative') || sentiment.includes('down')) negative++;
-    }
-    const total = positive + negative;
-    return total === 0 ? 0 : (positive - negative) / total;
-  }
-
   private async querySubsequentEvents(
     businessId: string,
     after: Date,
@@ -1099,330 +715,6 @@ Return JSON: { "actualOutcome": "string", "delta": number } where delta is -1 to
       .catch(() => []);
   }
 
-  private async updateConfidenceScores(
-    businessId: string,
-    outcomes: DecisionOutcome[],
-  ): Promise<DecisionOutcome[]> {
-    // Update confidence tracking in the genome bridge
-    for (const outcome of outcomes) {
-      // updateConfidence does not exist; updateDnaScore(businessId, section, score) is the real API.
-      await this.genomeBridge.updateDnaScore(businessId, outcome.actionType, outcome.confidenceAfter).catch(() => {
-        /* non-fatal */
-      });
-    }
-    return outcomes;
-  }
-
-  private async generateReflectionInsights(
-    businessId: string,
-    outcomes: DecisionOutcome[],
-    confidenceUpdates: DecisionOutcome[],
-  ): Promise<ReflectionInsight[]> {
-    const insights: ReflectionInsight[] = [];
-
-    // Generate insight for each significant outcome
-    for (const outcome of outcomes) {
-      if (Math.abs(outcome.delta) < 0.1) continue; // Skip neutral outcomes
-
-      insights.push({
-        id: uuidv4(),
-        type: outcome.delta > 0 ? 'pattern' : 'risk',
-        description: `${outcome.actionType}: ${outcome.description.slice(0, 200)} — outcome was ${outcome.actualOutcome} (delta: ${outcome.delta > 0 ? '+' : ''}${outcome.delta.toFixed(2)})`,
-        confidence: Math.abs(outcome.delta),
-        dataPoints: [outcome.decisionId],
-        priority: Math.abs(outcome.delta) > 0.5 ? 'high' : 'medium',
-        recommendedAction:
-          outcome.delta > 0
-            ? `Reinforce this approach: ${outcome.actionType}`
-            : `Reconsider this approach: ${outcome.actionType}`,
-        source: 'reflection',
-        createdAt: new Date(),
-      });
-    }
-
-    // Aggregate insight: overall trend
-    if (outcomes.length > 0) {
-      const avgDelta = outcomes.reduce((s, o) => s + o.delta, 0) / outcomes.length;
-      insights.push({
-        id: uuidv4(),
-        type: avgDelta > 0 ? 'opportunity' : 'risk',
-        description: `Overall decision trend: ${avgDelta > 0 ? 'improving' : 'declining'} (avg delta: ${avgDelta.toFixed(2)}) across ${outcomes.length} decisions`,
-        confidence: Math.abs(avgDelta),
-        dataPoints: outcomes.map((o) => o.decisionId),
-        priority: Math.abs(avgDelta) > 0.3 ? 'high' : 'medium',
-        recommendedAction: avgDelta > 0 ? 'Continue current strategy' : 'Consider strategic pivot',
-        source: 'reflection-aggregate',
-        createdAt: new Date(),
-      });
-    }
-
-    // Store insights via insight service
-    for (const insight of insights) {
-      // KeyCortexInsightService has no storeInsight; insight persistence not implemented.
-    }
-
-    return insights;
-  }
-
-  /* ═══════════════════════════════════════════════════════════════
-     PRIVATE HELPERS — Dream Pipeline
-     ═══════════════════════════════════════════════════════════════ */
-
-  private async crossReferenceDataSources(businessId: string): Promise<Array<{ sourceA: string; sourceB: string; correlation?: number }>> {
-    const sources = [
-      'invoices',
-      'support_tickets',
-      'calendar_events',
-      'tasks',
-      'social_media',
-      'website_traffic',
-      'email_campaigns',
-      'sales_conversion',
-    ];
-
-    const pairs: Array<{ sourceA: string; sourceB: string; correlation?: number }> = [];
-    for (let i = 0; i < sources.length; i++) {
-      for (let j = i + 1; j < sources.length; j++) {
-        pairs.push({ sourceA: sources[i], sourceB: sources[j] });
-      }
-    }
-
-    // If AI is available, compute correlation scores for each pair
-    try {
-      const dataPromises = pairs.map((pair) => this.fetchSourcePairData(businessId, pair.sourceA, pair.sourceB));
-      await Promise.all(dataPromises);
-    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      // Proceed without correlations
-    }
-
-    return pairs;
-  }
-
-  private async fetchSourcePairData(
-    businessId: string,
-    sourceA: string,
-    sourceB: string,
-  ): Promise<{ sourceA: string; sourceB: string; correlation?: number }> {
-    // Query both sources and compute a simple correlation
-    const dataA = await this.querySource(businessId, sourceA);
-    const dataB = await this.querySource(businessId, sourceB);
-
-    const correlation = this.computeCorrelation(dataA, dataB);
-    return { sourceA, sourceB, correlation };
-  }
-
-  private async querySource(businessId: string, source: string): Promise<number[]> {
-    // Route to appropriate Prisma model based on source name
-    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000); // 30 days
-
-    try {
-      switch (source) {
-        case 'invoices': {
-          const invoices = await this.prisma.client.invoice.findMany({
-            where: { businessId, createdAt: { gte: since } },
-            select: { total: true, paidAt: true },
-          });
-          return invoices.map((i: { total: number | { toNumber(): number }; paidAt: Date | null }) => (i.paidAt ? 1 : 0) * Number(i.total));
-        }
-        case 'support_tickets': {
-          const tickets = await this.prisma.client.supportTicket
-            ?.findMany({ where: { businessId, createdAt: { gte: since } } })
-            .catch(() => []);
-          return (tickets ?? []).map((_: unknown, idx: number) => idx); // Count-based
-        }
-        case 'tasks': {
-          const tasks = await this.prisma.client.task.findMany({
-            where: { businessId, createdAt: { gte: since } },
-            select: { status: true },
-          });
-          return tasks.map((t: { status: string }) => (t.status === 'completed' ? 1 : 0));
-        }
-        default:
-          return [];
-      }
-    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return [];
-    }
-  }
-
-  private computeCorrelation(a: number[], b: number[]): number | undefined {
-    if (a.length < 3 || b.length < 3 || a.length !== b.length) return undefined;
-    const n = a.length;
-    const sumA = a.reduce((s, v) => s + v, 0);
-    const sumB = b.reduce((s, v) => s + v, 0);
-    const meanA = sumA / n;
-    const meanB = sumB / n;
-
-    let num = 0;
-    let denA = 0;
-    let denB = 0;
-    for (let i = 0; i < n; i++) {
-      const da = a[i] - meanA;
-      const db = b[i] - meanB;
-      num += da * db;
-      denA += da * da;
-      denB += db * db;
-    }
-    const denom = Math.sqrt(denA * denB);
-    return denom === 0 ? 0 : num / denom;
-  }
-
-  private async findNonObviousConnections(
-    businessId: string,
-    sourcePairs: Array<{ sourceA: string; sourceB: string; correlation?: number }>,
-  ): Promise<Array<{ sources: string[]; observation: string; strength: number }>> {
-    const connections: Array<{ sources: string[]; observation: string; strength: number }> = [];
-
-    // Use AI to generate observations about cross-source patterns
-    const prompt = `You are KEY's dream mode — a creative cross-domain pattern detector.
-Given these data source correlations for a business, identify NON-OBVIOUS connections that a human might miss.
-
-Correlations:
-${sourcePairs.map((p) => `- ${p.sourceA} ↔ ${p.sourceB}: ${p.correlation?.toFixed(3) ?? 'unknown'}`).join('\n')}
-
-Return a JSON array of observations. Each observation must be surprising and creative:
-[{"sources": ["a", "b"], "observation": "What if...", "strength": 0.0-1.0}]`;
-
-    try {
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'dream-connections',
-        {
-          messages: [{ role: 'user' as const, content: prompt }],
-        temperature: 0.9, maxTokens: 1500
-        },
-      );
-
-      const parsed = JSON.parse(response.content ?? '[]') as Array<{ sources: string[]; observation: string; strength: number }>;
-      connections.push(...parsed.filter((c) => c.strength > 0.3));
-    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      // Fallback: generate heuristic connections
-      connections.push(...this.generateHeuristicConnections(sourcePairs));
-    }
-
-    return connections;
-  }
-
-  private generateHeuristicConnections(
-    sourcePairs: Array<{ sourceA: string; sourceB: string; correlation?: number }>,
-  ): Array<{ sources: string[]; observation: string; strength: number }> {
-    return sourcePairs
-      .filter((p) => p.correlation !== undefined && Math.abs(p.correlation) > 0.3)
-      .map((p) => ({
-        sources: [p.sourceA, p.sourceB],
-        observation: `Unusual correlation between ${p.sourceA} and ${p.sourceB} (r=${p.correlation?.toFixed(2)}) — possible hidden causal link`,
-        strength: Math.abs(p.correlation ?? 0),
-      }));
-  }
-
-  private async generateWildHypotheses(
-    businessId: string,
-    connections: Array<{ sources: string[]; observation: string; strength: number }>,
-  ): Promise<DreamHypothesis[]> {
-    const hypotheses: DreamHypothesis[] = [];
-
-    // Use AI to generate wild hypotheses from connections
-    const prompt = `You are KEY's dream mode — generating wild but testable business hypotheses.
-
-Observed connections:
-${connections.map((c) => `- ${c.observation} (strength: ${c.strength.toFixed(2)})`).join('\n')}
-
-Generate 3-5 wild hypotheses. Each should be:
-- Creative and non-obvious
-- Testable with data
-- Potentially high-impact if true
-- Low confidence (these are dreams, not facts)
-
-Return JSON array:
-[{"description": "...", "sources": ["..."], "confidence": 0.1-0.4, "creativityScore": 0.0-1.0}]`;
-
-    try {
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'dream-hypotheses',
-        {
-          messages: [{ role: 'user' as const, content: prompt }],
-        temperature: 0.95, maxTokens: 2000
-        },
-      );
-
-      const parsed = JSON.parse(response.content ?? '[]') as Array<{
-        description: string;
-        sources: string[];
-        confidence: number;
-        creativityScore: number;
-      }>;
-
-      for (const h of parsed) {
-        hypotheses.push({
-          id: uuidv4(),
-          description: h.description,
-          sources: h.sources,
-          confidence: Math.max(0.05, Math.min(0.4, h.confidence)),
-          creativityScore: Math.max(0, Math.min(1, h.creativityScore)),
-          status: 'pending',
-          businessId,
-          createdAt: new Date(),
-        });
-      }
-    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      // Fallback hypotheses based on connections
-      for (const connection of connections.slice(0, 5)) {
-        hypotheses.push({
-          id: uuidv4(),
-          description: `Hypothesis: ${connection.observation}`,
-          sources: connection.sources,
-          confidence: 0.2,
-          creativityScore: connection.strength,
-          status: 'pending',
-          businessId,
-          createdAt: new Date(),
-        });
-      }
-    }
-
-    return hypotheses;
-  }
-
-  private async storeDreamHypotheses(businessId: string, hypotheses: DreamHypothesis[], parentDreamId: string): Promise<void> {
-    // Store in bounded per-business in-process journal (oldest entries evicted past cap).
-    // D-257: new hypotheses are not written to KeyCortexMemory until T3 semantic memory ships.
-    const existing = this.dreamJournal.get(businessId) ?? [];
-    for (const h of hypotheses) {
-      h.parentDreamId = parentDreamId;
-    }
-    const merged = [...existing, ...hypotheses].sort(
-      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-    );
-    const bounded =
-      merged.length > MAX_DREAM_HYPOTHESES_PER_BUSINESS
-        ? merged.slice(merged.length - MAX_DREAM_HYPOTHESES_PER_BUSINESS)
-        : merged;
-    this.dreamJournal.set(businessId, bounded);
-  }
-
-  private async scheduleHypothesisVerification(businessId: string, hypothesisId: string): Promise<void> {
-    // Schedule a verification check 7 days from now
-    const verifyAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-    this.logger.debug(`[Dream] Scheduled verification of ${hypothesisId} at ${verifyAt.toISOString()}`);
-
-    // Store the scheduled verification (could use a job queue in production)
-    // KeyCortexEventService logs events; it has no scheduler.
-  }
-
-  /* ═══════════════════════════════════════════════════════════════
-     PRIVATE HELPERS — Synthesis Pipeline
-     ═══════════════════════════════════════════════════════════════ */
-
-  /**
-   * Read back the week's reflection cycles.
-   *
-   * This returned a hardcoded empty array, so weekly synthesis consolidated
-   * zero sessions forever while logging that it had consolidated them. It now
-   * reads what persistSession actually wrote.
-   */
   private async getWeeklySessions(
     businessId: string,
     weekStart: Date,
@@ -1495,207 +787,8 @@ Return JSON array:
     return sessions;
   }
 
-  private async updateUserPreferenceModel(businessId: string, sessions: ReflectionSession[]): Promise<string[]> {
-    const updates: string[] = [];
 
-    // Analyze patterns across sessions to infer preferences
-    const allInsights = sessions.flatMap((s) => s.insights);
-    const positiveInsights = allInsights.filter((i) => i.type === 'opportunity' || i.type === 'pattern');
-    const riskInsights = allInsights.filter((i) => i.type === 'risk' || i.type === 'anomaly');
 
-    if (positiveInsights.length > riskInsights.length * 2) {
-      updates.push('User prefers optimistic framing — KEY should lead with opportunities');
-    } else if (riskInsights.length > positiveInsights.length * 2) {
-      updates.push('User prefers risk-aware framing — KEY should lead with warnings');
-    }
-
-    // Update genome bridge with preference inferences
-    for (const update of updates) {
-      // No updatePreference; updateDnaScore takes a numeric score, not this object.
-    }
-
-    return updates;
-  }
-
-  private async generateWeeklyInsightReport(businessId: string, sessions: ReflectionSession[]): Promise<WeeklyInsightReport> {
-    const allInsights = sessions.flatMap((s) => s.insights);
-    const uniqueTypes = [...new Set(allInsights.map((i) => i.type))];
-
-    // Rank insights by confidence × priority
-    const rankedInsights = [...allInsights].sort((a, b) => {
-      const scoreA = a.confidence * this.priorityWeight(a.priority);
-      const scoreB = b.confidence * this.priorityWeight(b.priority);
-      return scoreB - scoreA;
-    });
-
-    const report: WeeklyInsightReport = {
-      period: this.formatWeekPeriod(sessions[0]?.startedAt ?? new Date()),
-      totalReflections: sessions.filter((s) => s.type === 'reflection').length,
-      totalDreams: sessions.filter((s) => s.type === 'dream').length,
-      hypothesesGenerated: this.dreamJournal.get(businessId)?.length ?? 0,
-      hypothesesValidated: 0, // computed below
-      topInsights: rankedInsights.slice(0, 10),
-      userPreferenceUpdates: [],
-      dnaProposals: [],
-    };
-
-    // Count validated hypotheses
-    const journal = this.dreamJournal.get(businessId) ?? [];
-    report.hypothesesValidated = journal.filter((h) => h.status === 'confirmed').length;
-
-    // Generate AI summary if available
-    try {
-      const prompt = `Summarize these weekly insights into 3 key takeaways:
-${report.topInsights.slice(0, 5).map((i) => `- ${i.description}`).join('\n')}`;
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'synthesis-report',
-        {
-          messages: [{ role: 'user' as const, content: prompt }],
-        temperature: 0.5, maxTokens: 800
-        },
-      );
-    } catch (err) { this.logger.warn(`[key-cortex-reflection.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      // Proceed without AI summary
-    }
-
-    return report;
-  }
-
-  private priorityWeight(p: InsightPriority): number {
-    switch (p) {
-      case 'critical':
-        return 4;
-      case 'high':
-        return 3;
-      case 'medium':
-        return 2;
-      case 'low':
-        return 1;
-    }
-  }
-
-  private formatWeekPeriod(date: Date): string {
-    const end = new Date(date);
-    const start = new Date(end);
-    start.setDate(start.getDate() - 7);
-    return `${start.toISOString().split('T')[0]} to ${end.toISOString().split('T')[0]}`;
-  }
-
-  private async proposeDnaEvolution(businessId: string, report: WeeklyInsightReport): Promise<string[]> {
-    const proposals: string[] = [];
-
-    // Propose DNA changes based on insights
-    if (report.topInsights.some((i) => i.type === 'risk' && i.confidence > 0.7)) {
-      proposals.push('Increase risk-aversion parameter in decision DNA');
-    }
-
-    if (report.topInsights.some((i) => i.type === 'opportunity' && i.confidence > 0.7)) {
-      proposals.push('Increase opportunity-seeking parameter in decision DNA');
-    }
-
-    if (report.hypothesesValidated > 2) {
-      proposals.push('Elevate dream-mode creativity score — recent validation rate is high');
-    }
-
-    // Store proposals via genome bridge
-    for (const proposal of proposals) {
-      // createEvolutionProposal(businessId, input) has a different shape; not wired.
-    }
-
-    return proposals;
-  }
-
-  private async checkValidatedHypotheses(businessId: string): Promise<DreamHypothesis[]> {
-    const journal = this.dreamJournal.get(businessId) ?? [];
-    const validated: DreamHypothesis[] = [];
-
-    for (const hypothesis of journal) {
-      if (hypothesis.status !== 'pending') continue;
-
-      const { confirmed } = await this.validateHypothesis(businessId, hypothesis.id);
-      if (confirmed) {
-        validated.push(hypothesis);
-      }
-    }
-
-    return validated;
-  }
-
-  /* ═══════════════════════════════════════════════════════════════
-     PRIVATE HELPERS — Maintenance Pipeline
-     ═══════════════════════════════════════════════════════════════ */
-
-  private async cleanExpiredApprovals(businessId: string): Promise<number> {
-    const expiryThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000); // 7 days
-
-    const result = await this.prisma.client.approvalRequest
-      ?.deleteMany({
-        where: {
-          businessId,
-          status: 'pending',
-          createdAt: { lt: expiryThreshold },
-        },
-      })
-      .catch(() => ({ count: 0 }));
-
-    return (result as { count: number })?.count ?? 0;
-  }
-
-  /**
-   * DISABLED — this was destroying the audit trail every night.
-   *
-   * The "archive" half never existed. The comment below it said so outright:
-   * the cold-storage model is absent from schema.prisma, so the write was a
-   * no-op. The `deleteMany` underneath it, however, ran for real — hard-deleting
-   * up to 1000 BusinessEvent rows per business per night, permanently, with
-   * `.catch(() => {})` swallowing any failure. The caller then appended
-   * "Archived N events (>90 days) to cold storage" to actionsTaken, so the
-   * maintenance log reported a successful archive of rows that were simply gone.
-   *
-   * BusinessEvent is read by 12 modules and is the substrate the reflection
-   * pipeline itself queries. There is no soft-delete and no backup path, so
-   * every night's deletion was unrecoverable.
-   *
-   * Returning 0 rather than deleting the deleteMany: the early return also stops
-   * the caller's log line from claiming an archive happened. Re-enabling this
-   * requires an actual archive destination — a table in schema.prisma or an
-   * object-storage sink — plus a verified write BEFORE any delete.
-   */
-  private async archiveOldEvents(_businessId: string, _days: number): Promise<number> {
-    return 0;
-  }
-
-  private async updateTemporalMemoryIndices(
-    _businessId: string,
-  ): Promise<{ ran: true; updated: number } | { ran: false; reason: string }> {
-    return { ran: false, reason: 'KeyCortexEventService has no temporal index' };
-  }
-
-  private async checkDataIntegrity(
-    _businessId: string,
-  ): Promise<{ ran: true; issues: string[] } | { ran: false; reason: string }> {
-    // Orphan and null-confidence checks require dedicated insight and reflection-session
-    // tables that are absent from schema.prisma. Report not-run honestly instead of 0 issues.
-    return {
-      ran: false,
-      reason: 'insight and reflection-session tables are absent from schema',
-    };
-  }
-
-  private async compactMemoryIfNeeded(businessId: string): Promise<number> {
-    // Insight compaction requires a KeyCortexInsight table, which does not exist
-    // in schema.prisma. Both the count and the compacting DELETE targeted a
-    // relation that was never created, so nothing is compacted. Stated plainly
-    // rather than left as queries that cannot run.
-    void businessId;
-    return 0;
-  }
-
-  /* ═══════════════════════════════════════════════════════════════
-     PRIVATE HELPERS — Persistence & Discovery
-     ═══════════════════════════════════════════════════════════════ */
 
   /**
    * Persist a completed reflection cycle.
@@ -1883,5 +976,27 @@ ${report.topInsights.slice(0, 5).map((i) => `- ${i.description}`).join('\n')}`;
       .catch(() => []);
 
     return (businesses as Array<{ id: string }>).map((b) => b.id);
+  }
+
+  private async checkDataIntegrity(
+    businessId: string,
+  ): Promise<{ ran: true; issues: string[] } | { ran: false; reason: string }> {
+    return this.maintenanceDelegate.checkDataIntegrity(businessId);
+  }
+
+  private async cleanExpiredApprovals(businessId: string): Promise<number> {
+    const expiryThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const result = await this.prisma.client.approvalRequest
+      ?.deleteMany({ where: { businessId, status: 'pending', createdAt: { lt: expiryThreshold } } })
+      .catch(() => ({ count: 0 }));
+    return (result as { count: number })?.count ?? 0;
+  }
+
+  private async storeDreamHypotheses(
+    businessId: string,
+    hypotheses: DreamHypothesis[],
+    parentDreamId: string,
+  ): Promise<void> {
+    return this.dreamSynthesisDelegate.storeDreamHypotheses(businessId, hypotheses, parentDreamId);
   }
 }
