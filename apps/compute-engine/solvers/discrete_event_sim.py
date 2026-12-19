@@ -11,9 +11,13 @@ Discrete-Event Clinic, Salon & Operations Queue Digital Twin Simulator:
 from __future__ import annotations
 
 import heapq
+import math
 import random
 from dataclasses import dataclass
 from typing import List, Tuple
+
+MAX_SIM_EVENTS = 100_000
+MAX_SIM_SERVERS = 500
 
 try:
     import simpy  # type: ignore
@@ -54,12 +58,12 @@ def _generate_arrivals(
     mean_service_minutes: float,
     seed: int,
 ) -> List[Tuple[float, float]]:
-    if horizon_minutes <= 0:
-        raise ValueError("horizon_minutes must be > 0")
-    if arrival_rate_per_hour < 0:
-        raise ValueError("arrival_rate_per_hour must be >= 0")
-    if mean_service_minutes <= 0:
-        raise ValueError("mean_service_minutes must be > 0")
+    if not math.isfinite(horizon_minutes) or horizon_minutes <= 0:
+        raise ValueError("horizon_minutes must be finite and > 0")
+    if not math.isfinite(arrival_rate_per_hour) or arrival_rate_per_hour < 0:
+        raise ValueError("arrival_rate_per_hour must be finite and >= 0")
+    if not math.isfinite(mean_service_minutes) or mean_service_minutes <= 0:
+        raise ValueError("mean_service_minutes must be finite and > 0")
 
     rng = random.Random(seed)
     lam_per_min = arrival_rate_per_hour / 60.0
@@ -73,6 +77,8 @@ def _generate_arrivals(
         t += inter_arrival
         if t > horizon_minutes:
             break
+        if len(events) >= MAX_SIM_EVENTS:
+            raise ValueError(f"Simulated arrivals exceeded safety cap ({MAX_SIM_EVENTS})")
         service_dur = rng.expovariate(1.0 / mean_service_minutes)
         events.append((t, service_dur))
     return events
@@ -83,10 +89,10 @@ def simulate_operations_queue(params: QueueSimInput) -> QueueSimResult:
     Runs a seeded discrete-event multi-server queue simulation with patience abandonment.
     INV-DES-01: arrivals == served + abandoned + in_queue ALWAYS holds.
     """
-    if params.servers < 0:
-        raise ValueError("servers must be >= 0")
-    if params.max_wait_patience_minutes < 0:
-        raise ValueError("max_wait_patience_minutes must be >= 0")
+    if params.servers < 0 or params.servers > MAX_SIM_SERVERS:
+        raise ValueError(f"servers must be between 0 and {MAX_SIM_SERVERS}")
+    if not math.isfinite(params.max_wait_patience_minutes) or params.max_wait_patience_minutes < 0:
+        raise ValueError("max_wait_patience_minutes must be finite and >= 0")
 
     arrivals_list = _generate_arrivals(
         params.horizon_minutes,

@@ -98,4 +98,47 @@ describe('Computational Capability Atlas — Phase D Compute Sidecar Client (CCA
     );
     expect(calls).toBe(2);
   });
+
+  it('sends X-Internal-Secret, attaches AbortSignal timeout, and calls /v1/optimize/vrptw', async () => {
+    let seenHeaders: Record<string, string> = {};
+    let hasSignal = false;
+    const client = new ComputeSidecarClient({
+      baseUrl: 'http://compute-engine:8090',
+      internalSecret: 'shared-internal-token',
+      timeoutMs: 3000,
+      fetcher: async (url, init) => {
+        seenHeaders = init.headers;
+        hasSignal = Boolean(init.signal);
+        expect(url).toBe('http://compute-engine:8090/v1/optimize/vrptw');
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: 'OPTIMAL',
+            backend: 'exact_vrptw_bnb',
+            routes: [['B', 'A']],
+            total_travel_minutes: 20,
+          }),
+        };
+      },
+    });
+
+    const vrp = await client.optimizeVrptw({
+      stops: [
+        { id: 'A', demand: 1, window_start: 0, window_end: 60 },
+        { id: 'B', demand: 1, window_start: 0, window_end: 100 },
+      ],
+      travel_matrix: [
+        [0, 40, 5],
+        [10, 0, 40],
+        [5, 5, 0],
+      ],
+      vehicle_count: 1,
+      vehicle_capacity: 5,
+    });
+    expect(vrp.status).toBe('OPTIMAL');
+    expect(vrp.routes).toEqual([['B', 'A']]);
+    expect(seenHeaders['x-internal-secret']).toBe('shared-internal-token');
+    expect(hasSignal).toBe(true);
+  });
 });
