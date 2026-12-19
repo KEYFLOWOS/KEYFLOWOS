@@ -80,7 +80,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
       # V1-FU-CI-PWSH-PROVISION: the runner image is not trusted to ship pwsh
       # (an ubuntu-26.04 image without it failed 23 proofs on 2026-12-02).
       # Install the pinned PowerShell, verified by SHA-256 before install, and
@@ -142,7 +142,7 @@ jobs:
           ref: main
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
 
       # V1-FU-AUTOPILOT-CONTROL-ROOM: the control-plane proofs fail closed
       # without PowerShell under CI=true, which every runner sets, so this job
@@ -289,7 +289,7 @@ jobs:
           ref: main
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
 
       - name: Resolve PR number
         id: pr
@@ -381,7 +381,7 @@ jobs:
           ref: main
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
 
       - name: Reconcile every open implementation PR
         shell: bash
