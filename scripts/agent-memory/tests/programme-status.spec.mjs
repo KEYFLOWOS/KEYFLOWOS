@@ -93,3 +93,50 @@ test('PS-05: the committed plan is well formed: unique ids, known sizes, phases 
   };
   for (const id of ids) visit(id, []);
 });
+
+test('PS-06 (FU-ROADMAP-PROGRAMME-STATUS-CHECK): --check writes nothing and exits 1 when stale or missing, 0 when current', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { execFileSync, spawnSync } = await import('node:child_process');
+  const script = join(dirname(fileURLToPath(import.meta.url)), '..', 'programme-status.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'programme-status-check-'));
+  try {
+    execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: dir });
+    mkdirSync(join(dir, 'docs/reconstruction/handoff'), { recursive: true });
+    writeFileSync(join(dir, 'docs/reconstruction/handoff/V1-STATUS.json'), JSON.stringify(v1Status));
+    writeFileSync(join(dir, 'docs/reconstruction/PROGRAMME-PLAN-001.json'), JSON.stringify(plan));
+    const boardPath = join(dir, 'BOARD.md');
+    writeFileSync(boardPath, board);
+
+    const jsonPath = join(dir, 'docs/reconstruction/handoff/PROGRAMME-STATUS.json');
+    const mdPath = join(dir, 'docs/reconstruction/handoff/PROGRAMME-STATUS.md');
+
+    // Missing files -> exit 1, must NOT create files
+    const missing = spawnSync(process.execPath, [script, '--check', '--board', boardPath], { cwd: dir, encoding: 'utf8' });
+    assert.equal(missing.status, 1, `missing must exit 1, got ${missing.status}: ${missing.stdout}${missing.stderr}`);
+    assert.equal(existsSync(jsonPath), false, '--check must not create PROGRAMME-STATUS.json');
+    assert.equal(existsSync(mdPath), false, '--check must not create PROGRAMME-STATUS.md');
+
+    // Generate files -> --check passes with exit 0
+    const gen = spawnSync(process.execPath, [script, '--board', boardPath], { cwd: dir, encoding: 'utf8' });
+    assert.equal(gen.status, 0, gen.stderr);
+    const ok = spawnSync(process.execPath, [script, '--check', '--board', boardPath], { cwd: dir, encoding: 'utf8' });
+    assert.equal(ok.status, 0, `current files must pass --check: ${ok.stdout}${ok.stderr}`);
+
+    // Stale MD only -> exit 1, must NOT overwrite stale MD
+    const origMd = readFileSync(mdPath, 'utf8');
+    writeFileSync(mdPath, 'stale-md\n');
+    const staleMd = spawnSync(process.execPath, [script, '--check', '--board', boardPath], { cwd: dir, encoding: 'utf8' });
+    assert.equal(staleMd.status, 1, 'stale PROGRAMME-STATUS.md must exit 1');
+    assert.equal(readFileSync(mdPath, 'utf8'), 'stale-md\n', '--check must not overwrite stale PROGRAMME-STATUS.md');
+
+    // Stale JSON only -> exit 1, must NOT overwrite stale JSON
+    writeFileSync(mdPath, origMd);
+    writeFileSync(jsonPath, '{"stale":true}\n');
+    const staleJson = spawnSync(process.execPath, [script, '--check', '--board', boardPath], { cwd: dir, encoding: 'utf8' });
+    assert.equal(staleJson.status, 1, 'stale PROGRAMME-STATUS.json must exit 1');
+    assert.equal(readFileSync(jsonPath, 'utf8'), '{"stale":true}\n', '--check must not overwrite stale PROGRAMME-STATUS.json');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
