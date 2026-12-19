@@ -49,7 +49,7 @@ export function PreviewFrame({ html, width, title = "Preview", className }: Prev
         };
         measure();
         timers.push(setTimeout(measure, 200), setTimeout(measure, 700));
-      } catch {}
+      } catch (__nfErr) { console.warn(`[preview-frame] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     };
 
     iframe.addEventListener("load", onLoad);

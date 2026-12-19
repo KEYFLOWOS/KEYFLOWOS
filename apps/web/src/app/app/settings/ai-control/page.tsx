@@ -117,7 +117,7 @@ export default function AiControlCenterPage() {
             actions: healthRes.data.actions,
           });
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load AI settings");
       } finally {
         if (!cancelled) setLoading(false);
@@ -140,7 +140,7 @@ export default function AiControlCenterPage() {
       } else {
         toast.error(res.error || "Failed to update");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update autonomy mode");
     } finally {
       setSaving(false);
@@ -159,7 +159,7 @@ export default function AiControlCenterPage() {
       } else {
         toast.error(res.error || "Failed to update");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update max tier");
     } finally {
       setSaving(false);
@@ -178,7 +178,7 @@ export default function AiControlCenterPage() {
       } else {
         toast.error(res.error || "Failed to pause");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to pause KEY");
     } finally {
       setSaving(false);

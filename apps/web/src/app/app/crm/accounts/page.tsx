@@ -267,6 +267,7 @@ export default function AccountsPage() {
               ) : proposals.length === 0 ? (
                 <p className="text-sm text-muted-foreground text-center py-8">Nothing left to merge — all contacts with a company name already have an account.</p>
               ) : (
+                <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="text-xs text-muted-foreground">
                     <tr>
@@ -299,6 +300,7 @@ export default function AccountsPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
             <div className="p-3 border-t border-border flex items-center justify-end gap-2">

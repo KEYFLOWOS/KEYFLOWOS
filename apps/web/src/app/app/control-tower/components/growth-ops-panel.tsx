@@ -93,7 +93,7 @@ export function GrowthOpsPanel({
         `/ai/businesses/${businessId}/ai/strategic/actions`,
       );
       setAiInsights(res.data?.actions ?? []);
-    } catch {
+    } catch (__nfErr) { console.warn(`[growth-ops-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setAiInsights([]);
     } finally {
       setAiLoading(false);

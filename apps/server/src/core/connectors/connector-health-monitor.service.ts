@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConnectorRegistryService } from './connector-registry.service';
@@ -238,7 +240,7 @@ export class ConnectorHealthMonitorService implements OnModuleInit, OnModuleDest
       });
       if (!last) return true;
       return Date.now() - new Date(last.createdAt).getTime() > RENOTIFY_AFTER_MS;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[connector-health-monitor.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }

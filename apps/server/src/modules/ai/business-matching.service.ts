@@ -1,7 +1,7 @@
 import { BadRequestException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from './ai-usage.service';
-import { LISTED_BUSINESS, LIVE_PRODUCT, LIVE_SERVICE } from '../community/community-listing';
+import { LISTED_BUSINESS, LIVE_PRODUCT, LIVE_SERVICE } from '../../core/community/community-listing';
 
 export interface MatchResult {
   businessId: string;

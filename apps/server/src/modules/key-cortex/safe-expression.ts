@@ -16,6 +16,8 @@
  * Anything outside this grammar evaluates to false / undefined. There is no
  * function call, no property accessor beyond dotted paths, no assignment.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 type Token =
   | { kind: 'op'; value: string }
@@ -172,7 +174,7 @@ export function evaluateCondition(expression: string, context: Record<string, un
     const parser = new Parser(tokens, context);
     const value = parser.parseExpr();
     return Boolean(value);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[safe-expression] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return false;
   }
 }
@@ -183,7 +185,7 @@ export function evaluateValue(expression: string, context: Record<string, unknow
     const tokens = tokenize(expression);
     if (!tokens || tokens.length === 0) return undefined;
     return new Parser(tokens, context).parseExpr();
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[safe-expression] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return undefined;
   }
 }

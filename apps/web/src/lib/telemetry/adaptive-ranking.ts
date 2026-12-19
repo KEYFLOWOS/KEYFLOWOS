@@ -21,7 +21,7 @@ export function readUsageMap(): UsageMap {
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === "object" ? (parsed as UsageMap) : {};
-  } catch {
+  } catch (__nfErr) { console.warn(`[adaptive-ranking] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return {};
   }
 }
@@ -36,7 +36,7 @@ export function recordModuleLaunch(itemId: string, label?: string, nowMs = Date.
   if (typeof window !== "undefined") {
     try {
       window.localStorage?.setItem(STORAGE_KEY, JSON.stringify(map));
-    } catch {
+    } catch (__nfErr) { console.warn(`[adaptive-ranking] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // Storage quota / private mode: fail silently
     }
   }

@@ -11,7 +11,7 @@ export function useCopyToClipboard(timeout = 2000) {
         await navigator.clipboard.writeText(text);
         setCopied(true);
         setTimeout(() => setCopied(false), timeout);
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-copy-to-clipboard] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         setCopied(false);
       }
     },

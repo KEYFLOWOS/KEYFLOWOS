@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { SupabaseAdminService, SupabaseAdminError } from '../../core/auth/supabase-admin.service';
 import { SystemEmailService } from '../notifications/system-email.service';
@@ -406,7 +408,7 @@ export class IdentitySignupService {
         body: JSON.stringify({ refresh_token: refreshToken }),
         signal: AbortSignal.timeout(10_000),
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[identity-signup.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       throw new BadRequestException({
         code: 'refresh_unreachable',
         message: 'Session service is unreachable right now — please try again.',

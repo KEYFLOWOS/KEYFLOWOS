@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { exactMultiplyMoney, exactRoundMoney, exactSumMoney } from '../../core/finance/exact-money';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { PostingService } from './posting.service';
 import { ChartOfAccountsSeederService } from './chart-of-accounts-seeder.service';
@@ -154,20 +155,22 @@ export class TaxLiabilityService {
       },
       select: { subtotal: true, taxAmount: true },
     });
-    let taxableSales = 0;
-    let invoiceTaxCollected = 0;
+    const taxableSalesParts: number[] = [];
+    const invoiceTaxParts: number[] = [];
     for (const inv of invoices) {
       const sub = Number(inv.subtotal ?? 0);
       const tax = Number(inv.taxAmount ?? 0);
       if (range.type === 'VAT' || range.type === 'SALES_TAX') {
         if (tax > 0) {
-          taxableSales += sub;
-          invoiceTaxCollected += tax;
+          taxableSalesParts.push(sub);
+          invoiceTaxParts.push(tax);
         }
       } else if (range.type === 'BUSINESS_LEVY') {
-        taxableSales += sub;
+        taxableSalesParts.push(sub);
       }
     }
+    const taxableSales = exactSumMoney(taxableSalesParts);
+    const invoiceTaxCollected = exactSumMoney(invoiceTaxParts);
 
     let taxCollected = 0;
     if (range.type === 'VAT' || range.type === 'SALES_TAX') {
@@ -179,7 +182,7 @@ export class TaxLiabilityService {
     } else if (range.type === 'BUSINESS_LEVY') {
       // Business Levy is a % of net revenue; rate from configured TaxRate.
       const rate = await this.resolveRate(businessId, 'BUSINESS_LEVY');
-      taxCollected = Math.round(taxableSales * rate * 100) / 100;
+      taxCollected = exactMultiplyMoney(taxableSales, rate);
     }
 
     // Input tax — tax paid on purchases for the period. Meaningful for
@@ -199,9 +202,9 @@ export class TaxLiabilityService {
     }
 
     return {
-      taxableSales: round(taxableSales),
-      taxCollected: round(taxCollected),
-      taxPaid: round(taxPaid),
+      taxableSales: exactRoundMoney(taxableSales),
+      taxCollected: exactRoundMoney(taxCollected),
+      taxPaid: exactRoundMoney(taxPaid),
     };
   }
 

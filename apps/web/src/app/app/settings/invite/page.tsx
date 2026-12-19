@@ -29,7 +29,7 @@ export default function InvitePage() {
         if (!res.ok) throw new Error("Failed to load referral data");
         const json: ReferralData = await res.json();
         if (active) setData(json);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (active) setData(null);
       } finally {
         if (active) setLoading(false);

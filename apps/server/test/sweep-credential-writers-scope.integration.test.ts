@@ -228,24 +228,24 @@ afterAll(async () => {
 
 describe('RC-2: Shopify connect binds the business\'s Shopify shop and token (ConnectorCredentialsService.setCredentials)', () => {
   it('[CRW-SHP-01] RED-BEFORE: a member below settings admin (STAFF on defaults or with none, STAFF with connect, storefront and settings write, an ADMIN whose map says settings none) is refused with 403 and the owner\'s stored Shopify credentials are unchanged', async () => {
-    const owner = await send('post', `/shopify/businesses/${ID.bizA}/connect`, ID.owner, { shopDomain: '203.0.113.82', accessToken: OWNER_SHOP_TOKEN });
+    const owner = await send('post', `/shopify/businesses/${ID.bizA}/connect`, ID.owner, { shopDomain: 'owner-shop-test.myshopify.com', accessToken: OWNER_SHOP_TOKEN });
     expect(owner.status).toBe(201);
-    expect(await credentials.getCredentials(ID.bizA, 'shopify')).toEqual({ shopDomain: '203.0.113.82', accessToken: OWNER_SHOP_TOKEN });
+    expect(await credentials.getCredentials(ID.bizA, 'shopify')).toEqual({ shopDomain: 'owner-shop-test.myshopify.com', accessToken: OWNER_SHOP_TOKEN });
     const before = await rowsOf('connector_statuses');
     for (const actor of BELOW_SETTINGS_ADMIN) {
-      const res = await send('post', `/shopify/businesses/${ID.bizA}/connect`, actor, { shopDomain: '203.0.113.81', accessToken: `${P}attacker_shopify_token` });
+      const res = await send('post', `/shopify/businesses/${ID.bizA}/connect`, actor, { shopDomain: 'attacker-shop-test.myshopify.com', accessToken: `${P}attacker_shopify_token` });
       expect(res.status, actor).toBe(403);
       expect(String(res.body?.message ?? ''), actor).toMatch(/settings requires admin access/);
     }
     expect(await rowsOf('connector_statuses')).toEqual(before);
-    expect(await credentials.getCredentials(ID.bizA, 'shopify')).toEqual({ shopDomain: '203.0.113.82', accessToken: OWNER_SHOP_TOKEN });
+    expect(await credentials.getCredentials(ID.bizA, 'shopify')).toEqual({ shopDomain: 'owner-shop-test.myshopify.com', accessToken: OWNER_SHOP_TOKEN });
   });
 
   it('[CRW-SHP-02] settings admin binds it: an ADMIN on role defaults and a STAFF member given settings admin each connect (201), and the stored credentials are theirs', async () => {
     for (const actor of [ID.admin, ID.settingsAdmin]) {
-      const res = await send('post', `/shopify/businesses/${ID.bizA}/connect`, actor, { shopDomain: '203.0.113.83', accessToken: `${P}${actor.slice(P.length)}_token` });
+      const res = await send('post', `/shopify/businesses/${ID.bizA}/connect`, actor, { shopDomain: 'admin-shop-test.myshopify.com', accessToken: `${P}${actor.slice(P.length)}_token` });
       expect(res.status, actor).toBe(201);
-      expect(await credentials.getCredentials(ID.bizA, 'shopify'), actor).toEqual({ shopDomain: '203.0.113.83', accessToken: `${P}${actor.slice(P.length)}_token` });
+      expect(await credentials.getCredentials(ID.bizA, 'shopify'), actor).toEqual({ shopDomain: 'admin-shop-test.myshopify.com', accessToken: `${P}${actor.slice(P.length)}_token` });
     }
   });
 });

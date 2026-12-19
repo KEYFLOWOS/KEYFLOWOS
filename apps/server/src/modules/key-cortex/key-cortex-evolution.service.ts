@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, NotFoundException, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
@@ -573,7 +574,7 @@ Respond ONLY with a JSON array of patterns in this exact shape:
         try {
           const adj = JSON.parse(log.adjustments);
           return sum + (Array.isArray(adj) ? adj.length : 0);
-        } catch {
+        } catch (__nfErr) { logNonFatalError('key-cortex-evolution.service', __nfErr);
           return sum;
         }
       },
@@ -1921,7 +1922,7 @@ Analyse this data and detect all meaningful business patterns.`;
       return Object.entries(byDay)
         .map(([date, count]) => ({ date, count }))
         .sort((a: any, b: any) => a.date.localeCompare(b.date));
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-evolution.service', __nfErr);
       // helpdeskTicket table may not exist in all deployments
       return [];
     }
@@ -1933,7 +1934,7 @@ Analyse this data and detect all meaningful business patterns.`;
   private safeParseJson<T>(json: string): T {
     try {
       return JSON.parse(json) as T;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-evolution.service', __nfErr);
       return {} as T;
     }
   }

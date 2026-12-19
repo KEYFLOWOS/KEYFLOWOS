@@ -164,7 +164,7 @@ export function SendAccountantExportModal({
         message: message.trim() || null,
         saveRecipient,
       });
-    } catch {
+    } catch (__nfErr) { console.warn(`[send-accountant-export-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // R1 (review B): a send that throws (the request never answered) is said, and the box stays usable.
       setRefusal(ACCOUNTANT_SEND_FAILED);
       toast.error(ACCOUNTANT_SEND_FAILED);

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   Injectable,
   Inject,
@@ -247,7 +249,7 @@ export class DocumentsService {
     try {
       const cleaned = result.content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
       parsed = JSON.parse(cleaned);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[documents.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       parsed = {
         title: body.title || docType.name,
         sections: [{ key: 'main', name: 'Document Content', content: result.content, riskScore: 'GREEN', editableMode: 'GUIDED' }],
@@ -408,7 +410,7 @@ export class DocumentsService {
       const cleaned = result.content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
       const parsed = JSON.parse(cleaned);
       updates = parsed.sections || [];
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[documents.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       if (body.sectionKey) {
         updates = [{ key: body.sectionKey, content: result.content }];
       } else {

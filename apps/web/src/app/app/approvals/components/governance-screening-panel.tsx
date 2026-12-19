@@ -106,7 +106,7 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
         return { parseError: "Payload must be a JSON object.", result: null };
       }
       return { parseError: null, result: validateCustomOrder(activeSchema, parsed) };
-    } catch {
+    } catch (__nfErr) { console.warn(`[governance-screening-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return { parseError: "Invalid JSON syntax.", result: null };
     }
   }, [activeSchema, orderPayloadJson]);
@@ -129,7 +129,7 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
       });
       toast.success("Contract legal escalation submitted to Approvals queue.");
       onApprovalCreated?.();
-    } catch {
+    } catch (__nfErr) { console.warn(`[governance-screening-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create contract approval request.");
     } finally {
       setSubmittingContract(false);
@@ -151,7 +151,7 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
       });
       toast.success("Rule proposal queued for owner approval.");
       onApprovalCreated?.();
-    } catch {
+    } catch (__nfErr) { console.warn(`[governance-screening-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to submit rule proposal.");
     } finally {
       setSubmittingRuleId(null);

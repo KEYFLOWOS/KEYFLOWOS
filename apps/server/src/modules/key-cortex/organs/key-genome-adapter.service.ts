@@ -5,7 +5,7 @@
  * into KEY's peripheral nervous system.
  */
 
-import { Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, Inject } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { BlueprintService } from '../../blueprint/blueprint.service';
 import { DnaSectionKey } from '../../blueprint/blueprint.types';
@@ -44,7 +44,7 @@ export class KeyGenomeAdapterService extends KeyOrganAdapter {
   constructor(
     private readonly blueprint: BlueprintService,
     private readonly signalService: GenomeSignalService,
-    @Inject(forwardRef(() => GenomeRecommendationService))
+    @Inject(GenomeRecommendationService)
     private readonly recommendationService: GenomeRecommendationService,
     private readonly factService: GenomeFactService,
     private readonly readinessService: GenomeModuleReadinessService,

@@ -111,7 +111,7 @@ const BUSINESS_SWITCHED_MESSAGE =
 function browserTimezone(): string {
   try {
     return Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-  } catch {
+  } catch (__nfErr) { console.warn(`[manual-setup-step] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "";
   }
 }
@@ -120,7 +120,7 @@ function supportedTimezones(): string[] {
   try {
     const intl = Intl as unknown as { supportedValuesOf?: (key: string) => string[] };
     return intl.supportedValuesOf?.("timeZone") ?? [];
-  } catch {
+  } catch (__nfErr) { console.warn(`[manual-setup-step] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [];
   }
 }
@@ -129,7 +129,7 @@ function isIanaTimezone(value: string): boolean {
   try {
     new Intl.DateTimeFormat("en-US", { timeZone: value });
     return true;
-  } catch {
+  } catch (__nfErr) { console.warn(`[manual-setup-step] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }
@@ -308,7 +308,7 @@ function keptChoice(): { currency: string; email: string } | null {
     if (!choice || typeof choice !== "object") return null;
     const { currency, email } = choice;
     return typeof currency === "string" && SETUP_CURRENCIES.includes(currency) && typeof email === "string" && email.trim() ? { currency, email } : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[manual-setup-step] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }

@@ -2,7 +2,7 @@ import { Body, Controller, Get, Inject, Param, Post, UseGuards } from '@nestjs/c
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
-import { CrmRateLimitGuard, CrmRateLimit } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimitGuard, CrmRateLimit } from '../../core/guards/crm-rate-limit.guard';
 import { FeatureFlagGuard, RequireFeature } from '../crm/guards/feature-flag.guard';
 import { checkAiRateLimit } from '../crm/ai-rate-limit.util';
 import { LandedCostEngine } from './landed-cost-engine.service';

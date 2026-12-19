@@ -652,7 +652,7 @@ const EXPORT_CHECKS: Record<string, CheckRule> = {
   assertConnectAuthority: { decl: ['GmailService.assertConnectAuthority'], biz: 0, actor: 1, why: 'D-11, D-42: the owner\'s mailbox' },
   assertBusinessOwner: { decl: ['IdentityService.assertBusinessOwner'], biz: 0, actor: 1, why: 'D-11: the owner' },
   channelRecipients: {
-    decl: ['fn:channelRecipients@modules/communications/channel-audience.ts'],
+    decl: ['fn:channelRecipients@core/communications/channel-audience.ts'],
     // no `biz`: the rows a send queues name their business through a list the method builds (deliveryData.push),
     // which the one-local rule of sameBusiness cannot follow; channelRecipients reads the connections it is handed.
     actor: 3,

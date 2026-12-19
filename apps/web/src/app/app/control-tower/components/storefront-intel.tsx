@@ -101,7 +101,7 @@ export function StorefrontIntel({ businessId, storefront, monthlyRevenue }: Stor
 
       const recs = (res.data as Record<string, unknown>)?.recommendations;
       setRecommendations(Array.isArray(recs) ? recs.slice(0, 5) : ["Review your catalog and pricing to optimize conversion."]);
-    } catch {
+    } catch (__nfErr) { console.warn(`[storefront-intel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setRecommendations(["Unable to load AI recommendations right now."]);
     } finally {
       setLoading(false);

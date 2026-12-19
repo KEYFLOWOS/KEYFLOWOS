@@ -6,6 +6,7 @@
  * Every data point that matters, in one place, cached for speed.
  * ============================================================================
  */
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 
 import { Injectable, Logger } from '@nestjs/common';
 // BookingStatus is an enum in the schema. Every status here was written as a
@@ -314,7 +315,7 @@ export class KeyCortexContextV2Service {
         }
         return parsed;
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-context-v2.service', __nfErr);
       // ignore cache errors, proceed to fetch fresh data
     }
 
@@ -384,7 +385,7 @@ export class KeyCortexContextV2Service {
       try {
         await this.redis.set(cacheKey, JSON.stringify(context), this.CACHE_TTL);
         await this.redis.set(`key_cortex:context:last:${businessId}`, JSON.stringify(context), 86400);
-      } catch {
+      } catch (__nfErr) { logNonFatalError('key-cortex-context-v2.service', __nfErr);
         // ignore cache write errors
       }
     }
@@ -1458,7 +1459,7 @@ export class KeyCortexContextV2Service {
     try {
       const cached = await this.redis.get(cacheKey);
       if (cached) return JSON.parse(cached) as ContextDiff;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-context-v2.service', __nfErr);
       // ignore
     }
 

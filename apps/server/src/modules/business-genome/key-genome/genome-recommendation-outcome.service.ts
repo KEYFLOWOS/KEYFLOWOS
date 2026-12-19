@@ -88,7 +88,6 @@ function toOutcomeData(row: {
 export class GenomeRecommendationOutcomeService {
   constructor(
     private readonly prisma: PrismaService,
-    @Inject(forwardRef(() => GenomeCrossDomainService))
     @Inject(forwardRef(() => GenomeCrossDomainService)) private readonly crossDomain: GenomeCrossDomainService,
     private readonly outcomeLearning: GenomeOutcomeLearningService,
   ) {}

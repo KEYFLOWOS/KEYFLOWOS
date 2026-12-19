@@ -337,7 +337,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
           elapsedMs: Date.now() - pipelineStart,
           detail,
         });
-      } catch {
+      } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         // observer failure is not pipeline failure
       }
     };
@@ -1152,7 +1152,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
       if (lastReflection) {
         recentInsights.push(...lastReflection.insights.slice(0, 5));
       }
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Reflection service may not have data yet
     }
 
@@ -1220,7 +1220,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
           if (!hidden(label)) goals.push(`[Genome] ${label}`);
         }
       }
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Genome bridge may not be available
     }
 
@@ -1256,7 +1256,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
           `[Proactive] Investigate: ${signal.description} (${signal.recommendedInvestigation})`,
         );
       }
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Intuition service may not have data yet
     }
 
@@ -1704,7 +1704,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
         triggers: ['normal business activity'],
         trend: 'stable',
       };
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         primary: 'calm',
         intensity: 0.3,
@@ -1753,7 +1753,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
         selfModel.userApprovalRate * 0.2 +
         selfModel.predictionAccuracy * 0.2;
       return Math.round(health * 100);
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return 50; // neutral default
     }
   }
@@ -1771,7 +1771,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
         const payload = e.metadata as Record<string, unknown>;
         return payload.result === 'pending';
       }).length;
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return 0;
     }
   }
@@ -1789,7 +1789,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
         const payload = e.metadata as Record<string, unknown>;
         return (payload.read as boolean) !== true;
       }).length;
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return 0;
     }
   }
@@ -1802,7 +1802,7 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
       // getGenomeState does not exist; getGenomeIntelligence carries `stage`.
       const genomeState = await this.genomeBridge.getGenomeIntelligence(businessId);
       return (genomeState?.stage as string) ?? 'initializing';
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-consciousness.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return 'unknown';
     }
   }

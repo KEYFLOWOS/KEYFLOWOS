@@ -458,7 +458,7 @@ export function ComposeModal({ open, onClose, prefill, onSent }: ComposeModalPro
       } else {
         toast.error("AI could not generate a draft");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[compose-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("AI generation failed");
     } finally {
       setAiLoading(false);
@@ -480,7 +480,7 @@ export function ComposeModal({ open, onClose, prefill, onSent }: ComposeModalPro
         setBody(sanitizeEmailPreview(res.data.body));
         toast.success(`Rewritten in ${tone} tone`);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[compose-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Rewrite failed");
     } finally {
       setAiLoading(false);
@@ -501,7 +501,7 @@ export function ComposeModal({ open, onClose, prefill, onSent }: ComposeModalPro
       if (res.data?.subjects?.length) {
         setSubjectSuggestions(res.data.subjects.slice(0, 4));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[compose-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Could not suggest subjects");
     } finally {
       setSubjectLoading(false);

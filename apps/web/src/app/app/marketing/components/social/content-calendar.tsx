@@ -126,7 +126,7 @@ function InlineBookingForm({
     try {
       await onSubmit({ date: bookDate, time: bookTime, serviceId, staffId });
       onClose();
-    } catch {
+    } catch (__nfErr) { console.warn(`[content-calendar] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to create booking");
     } finally {
       setSubmitting(false);

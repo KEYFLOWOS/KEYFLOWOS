@@ -278,7 +278,7 @@ function CategoryCard({
     try {
       const updated = await apiCategory(slug);
       onCategoryUpdate(updated);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setRunning(false);
     }
@@ -294,7 +294,7 @@ function CategoryCard({
         checks: updatedChecks,
         overallStatus: worstStatus(updatedChecks.map((c) => c.status)),
       });
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setCheckRunning(null);
     }

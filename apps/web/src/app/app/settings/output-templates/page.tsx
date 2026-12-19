@@ -115,7 +115,7 @@ export default function OutputTemplatesPage() {
     try {
       const res = await apiGet<OutputTemplate[]>(`/api/ai/businesses/${businessId}/output-templates`);
       if (res.data) setTemplates(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load output templates");
     }
     setLoading(false);
@@ -173,7 +173,7 @@ export default function OutputTemplatesPage() {
       }
       setShowForm(false);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save template");
     }
     setSaving(false);
@@ -186,7 +186,7 @@ export default function OutputTemplatesPage() {
       await apiDelete(`/api/ai/businesses/${businessId}/output-templates/${id}`);
       toast.success("Template deleted");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete template");
     }
     setDeleting(null);
@@ -199,7 +199,7 @@ export default function OutputTemplatesPage() {
       await apiPost({ path: `/api/ai/businesses/${businessId}/output-templates/${id}/set-default`, body: {} });
       toast.success("Default template updated");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to set default");
     }
     setSettingDefault(null);
@@ -212,7 +212,7 @@ export default function OutputTemplatesPage() {
       await apiPost({ path: `/api/ai/businesses/${businessId}/output-templates/reset/${category}`, body: {} });
       toast.success(`${CATEGORY_META[category].label} reset to system defaults`);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to reset category");
     }
     setResetting(null);

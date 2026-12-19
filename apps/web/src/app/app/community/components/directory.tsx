@@ -612,7 +612,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
     try {
       const res = await fetchAiSuggestionFunnel(businessId);
       if (res.data) setFunnel(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, [businessId]);
 
   useEffect(() => {
@@ -633,7 +633,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
       } else {
         setRecsError(true);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setRecsError(true);
     }
     setRecsLoading(false);
@@ -655,7 +655,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
           setRecommendations((prev) => prev.filter((r) => r.businessId !== targetBusinessId));
         }, 600);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     }
   }, [businessId]);
 
@@ -668,7 +668,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
     } : prev);
     try {
       await dismissRelationshipInsight(businessId, targetBusinessId, snoozeDays);
-    } catch {
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // On failure, refetch to restore state.
       fetchRelationshipInsights(businessId).then((res) => {
         if (res.data) setInsights(res.data);
@@ -698,7 +698,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
         setBusinesses(res.data.data);
         setTotal(res.data.total);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [search, filters, page]);
 

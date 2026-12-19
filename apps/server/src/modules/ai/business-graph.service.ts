@@ -3,7 +3,7 @@ import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service'
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { CashPositionService, otherCurrencyCash } from '../finance/cash-position.service';
-import { getBusinessFinancialSnapshotRevision } from '../finance/finance-accounting.util';
+import { getBusinessFinancialSnapshotRevision } from '../../core/finance/finance-accounting.util';
 import { normalizeCurrency } from '../finance/posting.service';
 import {
   computeDeterministicHealthScore,

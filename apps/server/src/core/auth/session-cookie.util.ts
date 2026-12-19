@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { Request, Response } from 'express';
 
 export const ACCESS_TOKEN_COOKIE = 'kf_token';
@@ -24,7 +26,7 @@ export function parseCookieHeader(raw: string | undefined): Record<string, strin
     if (!value) continue;
     try {
       out[name] = decodeURIComponent(value);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[session-cookie.util] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       out[name] = value;
     }
   }

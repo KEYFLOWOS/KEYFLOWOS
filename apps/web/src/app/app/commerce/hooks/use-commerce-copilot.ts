@@ -42,7 +42,7 @@ export function useCommerceCopilot(deps: CopilotDeps) {
     try {
       await commerceAi.executeTool(toolId);
       toast.success(`${label} complete — check results in AI copilot`);
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-commerce-copilot] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error(`${label} failed. Try again.`);
     }
   }, [commerceAi]);

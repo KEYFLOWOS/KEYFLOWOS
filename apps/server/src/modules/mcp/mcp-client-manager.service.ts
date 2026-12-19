@@ -3,7 +3,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import type { McpServerConfig, BridgedTool } from './mcp.types';
 import { loadMcpServerConfigs, parseMcpToolName } from './mcp.types';
-import { fenceUntrusted } from '../ai/untrusted-content';
+import { fenceUntrusted } from '../../core/ai/untrusted-content';
 
 const TOOL_CACHE_TTL_MS = 5 * 60 * 1000;
 const CONNECT_TIMEOUT_MS = 10_000;

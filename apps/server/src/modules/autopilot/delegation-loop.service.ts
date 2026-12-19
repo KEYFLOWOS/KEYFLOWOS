@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, Optional, OnModuleInit, OnModuleDestroy, NotFoundException, ConflictException, forwardRef } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -304,7 +305,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
       const hourFormatter = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: false });
       const dateFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
       return { hour: parseInt(hourFormatter.format(now), 10), dateKey: dateFormatter.format(now) };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('delegation-loop.service', __nfErr);
       const now = new Date();
       return { hour: now.getHours(), dateKey: now.toISOString().split('T')[0] };
     }
@@ -1449,7 +1450,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         if (patterns.length > 0) {
           result.results.push({ type: 'patterns_summarized', count: patterns.length });
         }
-      } catch {
+      } catch (__nfErr) { logNonFatalError('delegation-loop.service', __nfErr);
         this.logger.warn(`Pattern summarization failed for business ${businessId}`);
       }
     }
@@ -1534,7 +1535,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
       }).format(now);
       const parsed = Number.parseInt(hour, 10);
       return Number.isFinite(parsed) ? parsed % 24 : now.getUTCHours();
-    } catch {
+    } catch (__nfErr) { logNonFatalError('delegation-loop.service', __nfErr);
       // An invalid tz string must not stop every other business's collections.
       return now.getUTCHours();
     }

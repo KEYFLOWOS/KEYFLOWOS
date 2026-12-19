@@ -10,7 +10,7 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
-import { DNA_SECTION_KEYS, type DnaSectionKey } from '../../blueprint/blueprint.types';
+import { DNA_SECTION_KEYS, type DnaSectionKey } from '../../../core/blueprint/blueprint.types';
 
 export class CreateGenomeEvolutionProposalDto {
   @IsIn(DNA_SECTION_KEYS)

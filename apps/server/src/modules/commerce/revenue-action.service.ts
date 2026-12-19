@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
@@ -1108,7 +1110,7 @@ function safeJsonParse(s: string): any {
     // strip code fences if the model wrapped its JSON
     const cleaned = s.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
     return JSON.parse(cleaned);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[revenue-action.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return null;
   }
 }

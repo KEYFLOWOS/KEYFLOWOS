@@ -49,7 +49,7 @@ function localTimeFor(timezone: string): string | null {
       minute: "2-digit",
       hour12: true,
     }).format(new Date());
-  } catch {
+  } catch (__nfErr) { console.warn(`[contact-detail-info] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -161,7 +161,7 @@ export function ContactDetailInfo({
         ? value ? "Marketing opt-in enabled" : "Marketing opt-in disabled"
         : value ? "Marked as Do Not Contact" : "Removed Do Not Contact");
       onContactUpdated?.();
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-detail-info] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (field === "marketingOptIn") setMarketingOptIn(previousMarketing);
       else setDoNotContact(previousDnc);
       toast.error("Could not update preference");
@@ -238,7 +238,7 @@ export function ContactDetailInfo({
         priority: "NORMAL",
       });
       toast.success("Task created for scheduled interaction");
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-detail-info] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Could not create task");
     }
   };

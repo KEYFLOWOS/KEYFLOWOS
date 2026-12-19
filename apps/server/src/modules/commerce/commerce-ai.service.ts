@@ -453,7 +453,7 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { subject: `Payment Reminder - Invoice #${invoice.invoiceNumber}`, message: result.content, tone: 'firm', alternativeMessages: [] };
     }
   }
@@ -818,7 +818,7 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
       const parsed = JSON.parse(result.content);
       const resultData = await this.executeNlSearch(businessId, parsed);
       return { ...parsed, results: resultData };
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { type: 'invoices', filters: {}, interpretation: result.content, confidence: 0, results: [] };
     }
   }
@@ -1201,7 +1201,7 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { isAction: false, action: null, params: {}, confirmation: result.content, confidence: 0 };
     }
   }
@@ -1415,7 +1415,7 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       const totalOverdue = overdueInvoices.reduce((s, i) => s + Number(i.total), 0);
       return {
         scores: overdueInvoices.map(inv => ({
@@ -1489,7 +1489,7 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         plans: [],
         recommendation: result.content,
@@ -1552,7 +1552,7 @@ Items: ${(quote.items ?? []).map((i: any) => `${i.description} ($${Number(i.tota
 
     try {
       return { quoteId: quote.id, quoteNumber: quote.quoteNumber, ...JSON.parse(result.content) };
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         quoteId: quote.id,
         quoteNumber: quote.quoteNumber,
@@ -1621,7 +1621,7 @@ Items: ${(quote.items ?? []).map((i: any) => `${i.description} ($${Number(i.tota
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         alerts: [],
         summary: { totalAtRisk: 0, revenueAtRisk: 0, criticalCount: 0, highCount: 0 },
@@ -1698,7 +1698,7 @@ Funnel rates: Contact→Quote ${funnel.contactToQuoteRate}%, Quote→Invoice ${f
     try {
       const aiAnalysis = JSON.parse(result.content);
       return { ...aiAnalysis, funnel };
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         funnel,
         dropOffPoints: [],
@@ -1801,7 +1801,7 @@ Only include items that directly match the conversation. Map to existing product
         }
       }
       return parsed;
-    } catch {
+    } catch (err) { this.logger.warn(`[commerce-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         analysis: {
           detectedNeeds: [],

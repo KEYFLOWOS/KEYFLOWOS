@@ -1362,12 +1362,14 @@ export class ExpensesService {
   }
 
   async deleteCategory(businessId: string, categoryId: string) {
-    await this.prisma.client.expense.updateMany({
-      where: { businessId, categoryId },
-      data: { categoryId: null },
-    });
-    return this.prisma.client.expenseCategory.delete({
-      where: { id: categoryId, businessId },
+    return this.prisma.client.$transaction(async (tx) => {
+      await tx.expense.updateMany({
+        where: { businessId, categoryId },
+        data: { categoryId: null },
+      });
+      return tx.expenseCategory.delete({
+        where: { id: categoryId, businessId },
+      });
     });
   }
 

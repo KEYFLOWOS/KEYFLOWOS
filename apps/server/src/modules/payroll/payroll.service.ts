@@ -12,6 +12,7 @@ import {
 import type { Prisma } from '@prisma/client';
 import { KEY_SYSTEM_ACTOR_ID } from '../../core/auth/system-actor';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
+import { exactMultiplyMoney, exactRoundMoney, exactSumMoney } from '../../core/finance/exact-money';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ExpensePostingService, PAYROLL_DISBURSEMENT_METHODS } from '../finance/expense-posting.service';
 import { invalidateBusinessFinancialSnapshotCache } from '../finance/finance-accounting.util';
@@ -273,14 +274,14 @@ export class PayrollService {
 
       items.push({
         assignmentId: rate.assignmentId,
-        hoursWorked: Math.round(hoursWorked * 100) / 100,
-        grossPay: Math.round(hoursWorked * rate.amount * 100) / 100,
+        hoursWorked: exactRoundMoney(hoursWorked),
+        grossPay: exactMultiplyMoney(hoursWorked, rate.amount),
         currency: businessCurrency,
         notes: hoursWorked > 0 ? `${hoursWorked.toFixed(2)}h × ${rate.amount}` : 'No logged hours',
       });
     }
 
-    const totalGross = Math.round(items.reduce((s, i) => s + i.grossPay, 0) * 100) / 100;
+    const totalGross = exactSumMoney(items.map((i) => i.grossPay));
     const currency = businessCurrency;
 
     const created = await this.prisma.client.payrollRun.create({

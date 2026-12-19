@@ -352,7 +352,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
         setDeviceSelected([]);
         setDeviceImported(false);
       }, 2500);
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-import] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to import device contacts");
     } finally {
       setDeviceLoading(false);
@@ -374,7 +374,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
       } else {
         toast.error(result?.error || "Could not get Google authorization URL");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-import] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to start Google connection");
     } finally {
       setGoogleLoading(false);
@@ -438,7 +438,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
       }
       const mapping = autoMatchHeaders(headers);
       setMappingState({ headers, previewRows: rows, mapping });
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-import] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setSizeError("Failed to read file. Please ensure it is a valid CSV.");
     } finally {
       setParsingFile(false);
@@ -474,7 +474,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
         setDuplicateResult(null);
         toast.info("Could not check duplicates. You can proceed with import.");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-import] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to check duplicates");
       setDuplicateResult(null);
     } finally {
@@ -500,7 +500,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
         try {
           const dupResp = await fetchDuplicateContacts(businessId, { importId, limit: 1, minConfidence: 0.5 });
           setPostImportDuplicateCount(dupResp.data?.total ?? 0);
-        } catch {
+        } catch (__nfErr) { console.warn(`[contact-import] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           setPostImportDuplicateCount(duplicateResult?.duplicateCount ?? 0);
         }
       } else {

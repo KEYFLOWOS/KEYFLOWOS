@@ -1,4 +1,4 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { EmailMarketingController } from './email-marketing.controller';
 import { MarketingSyncController } from './marketing-sync.controller';
 import { EmailMarketingService } from './email-marketing.service';
@@ -13,7 +13,7 @@ import { CommerceModule } from '../commerce/commerce.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
-  imports: [AiModule, SubscriptionsModule, forwardRef(() => CommerceModule), NotificationsModule],
+  imports: [AiModule, SubscriptionsModule, CommerceModule, NotificationsModule],
   controllers: [EmailMarketingController, MarketingAiController, MarketingSyncController],
   providers: [EmailMarketingService, MarketingAiService, MarketingStrategyService, CampaignSchedulerService, CampaignIntelligenceService],
   exports: [EmailMarketingService],

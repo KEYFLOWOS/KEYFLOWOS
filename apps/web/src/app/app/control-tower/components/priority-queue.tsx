@@ -112,19 +112,19 @@ function getSnoozedKey(businessId: string) { return `kf-tower-snoozed-${business
 
 function getPinnedIds(businessId: string): Set<string> {
   if (typeof window === "undefined") return new Set();
-  try { return new Set(JSON.parse(localStorage.getItem(getPinKey(businessId)) ?? "[]")); } catch { return new Set(); }
+  try { return new Set(JSON.parse(localStorage.getItem(getPinKey(businessId)) ?? "[]")); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return new Set(); }
 }
-function savePinnedIds(businessId: string, ids: Set<string>) { try { localStorage.setItem(getPinKey(businessId), JSON.stringify([...ids])); } catch {} }
+function savePinnedIds(businessId: string, ids: Set<string>) { try { localStorage.setItem(getPinKey(businessId), JSON.stringify([...ids])); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));} }
 
 function getDismissedIds(businessId: string): Map<string, string> {
   if (typeof window === "undefined") return new Map();
-  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getDismissKey(businessId)) ?? "{}"))); } catch { return new Map(); }
+  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getDismissKey(businessId)) ?? "{}"))); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return new Map(); }
 }
-function saveDismissedIds(businessId: string, ids: Map<string, string>) { try { localStorage.setItem(getDismissKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch {} }
+function saveDismissedIds(businessId: string, ids: Map<string, string>) { try { localStorage.setItem(getDismissKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));} }
 
 function getSnoozedIds(businessId: string): Map<string, number> {
   if (typeof window === "undefined") return new Map();
-  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getSnoozedKey(businessId)) ?? "{}")).map(([k, v]) => [k, Number(v)])); } catch { return new Map(); }
+  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getSnoozedKey(businessId)) ?? "{}")).map(([k, v]) => [k, Number(v)])); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return new Map(); }
 }
 function getActiveSnoozedIds(businessId: string): Map<string, number> {
   const snoozed = getSnoozedIds(businessId);
@@ -134,7 +134,7 @@ function getActiveSnoozedIds(businessId: string): Map<string, number> {
   }
   return snoozed;
 }
-function saveSnoozedIds(businessId: string, ids: Map<string, number>) { try { localStorage.setItem(getSnoozedKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch {} }
+function saveSnoozedIds(businessId: string, ids: Map<string, number>) { try { localStorage.setItem(getSnoozedKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));} }
 
 const DISMISS_REASONS = [
   "Already handled",
@@ -197,7 +197,7 @@ export function PriorityQueue({
         dismissRequest(priority?.title ?? priorityId, priority?.module ?? "general", reason),
       );
       apiLogged = res.outcome === "completed";
-    } catch {}
+    } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 
     setDismissedIds((prev) => {
       const next = new Map(prev);
@@ -264,7 +264,7 @@ export function PriorityQueue({
       } else {
         toast.error("Action failed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to execute action");
     } finally {
       setExecutingAction(null);

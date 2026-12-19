@@ -178,7 +178,7 @@ export function OrgUnitsPanel() {
                 {[u.city, u.country].filter(Boolean).join(", ") || "No location"}
               </div>
             </div>
-            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
               <button onClick={() => handleEdit(u)} className="p-1.5 rounded hover:bg-muted text-muted-foreground">
                 <Edit3 className="w-3.5 h-3.5" />
               </button>

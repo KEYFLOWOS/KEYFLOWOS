@@ -28,7 +28,7 @@ function formatCurrency(value: number, currency: string | null) {
       currency: currency ?? "TTD",
       maximumFractionDigits: 0,
     }).format(value);
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `$${value.toFixed(0)}`;
   }
 }

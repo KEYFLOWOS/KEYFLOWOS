@@ -42,7 +42,7 @@ export async function checkBiometricSupport(): Promise<BiometricSupportStatus> {
       webAuthnSupported: true,
       platformAuthenticatorAvailable: Boolean(available),
     };
-  } catch {
+  } catch (__nfErr) { console.warn(`[biometric-guard] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return { webAuthnSupported: true, platformAuthenticatorAvailable: false };
   }
 }

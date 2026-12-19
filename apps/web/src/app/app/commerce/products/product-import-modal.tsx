@@ -173,7 +173,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
       setExtracted(data.extracted);
       setSelected(new Set(data.extracted.map((_: ExtractedProduct, i: number) => i)));
       setShowPreview(true);
-    } catch {
+    } catch (__nfErr) { console.warn(`[product-import-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to process file");
     } finally {
       setLoading(false);
@@ -214,7 +214,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
       setSelected(new Set(data.extracted.map((_: ExtractedProduct, i: number) => i)));
       setScanResult(`${data.extracted.length} product${data.extracted.length === 1 ? "" : "s"} found`);
       setShowPreview(true);
-    } catch {
+    } catch (__nfErr) { console.warn(`[product-import-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to analyze image");
     } finally {
       setScanProcessing(false);
@@ -245,7 +245,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
       setExtracted(data.extracted);
       setSelected(new Set(data.extracted.map((_: ExtractedProduct, i: number) => i)));
       setShowPreview(true);
-    } catch {
+    } catch (__nfErr) { console.warn(`[product-import-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to fetch or process URL");
     } finally {
       setLoading(false);
@@ -324,7 +324,7 @@ export const ProductImportModal = React.memo(function ProductImportModal({
         toast.success(`${data.count} product${data.count === 1 ? "" : "s"} imported successfully`);
       }
       handleClose();
-    } catch {
+    } catch (__nfErr) { console.warn(`[product-import-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to import products");
     } finally {
       setLoading(false);

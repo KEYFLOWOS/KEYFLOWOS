@@ -835,7 +835,7 @@ export default function QuotesPanel({
     try {
       await navigator.clipboard.writeText(url);
       toast.success("Quote link copied");
-    } catch {
+    } catch (__nfErr) { console.warn(`[quotes-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.info("Copy the quote link", { description: url });
     }
   }

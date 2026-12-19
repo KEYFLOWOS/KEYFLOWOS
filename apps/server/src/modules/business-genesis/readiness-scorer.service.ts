@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { BlueprintData, ComplianceItem } from '../blueprint/blueprint.types';
+import type { BlueprintData, ComplianceItem } from '../../core/blueprint/blueprint.types';
 import type { GenesisReadinessScore } from './business-genesis.types';
 
 @Injectable()
