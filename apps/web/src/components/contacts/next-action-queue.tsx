@@ -118,7 +118,7 @@ const ActionCard = React.memo(function ActionCard({
     try {
       await navigator.clipboard.writeText(action.aiDraft);
       toast.success("Draft copied to clipboard");
-    } catch {
+    } catch (__nfErr) { console.warn(`[next-action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to copy");
     }
   }, [action.aiDraft]);
@@ -276,7 +276,7 @@ export const NextActionQueue = React.memo(function NextActionQueue({
     try {
       await onComplete(actionId);
       toast.success("Action completed", { duration: 2000 });
-    } catch {
+    } catch (__nfErr) { console.warn(`[next-action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to complete action");
     } finally {
       setCompleting(null);

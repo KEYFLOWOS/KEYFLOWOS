@@ -67,7 +67,7 @@ function claimMethodLabel(method: string): string {
 function formatMoney(amount: number, currency: string) {
   try {
     return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${amount.toFixed(2)}`;
   }
 }
@@ -874,7 +874,7 @@ function LinksTab({
     try {
       await navigator.clipboard.writeText(url);
       toast.success("Link copied to clipboard");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Could not copy link");
     }
   };

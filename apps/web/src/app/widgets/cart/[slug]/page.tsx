@@ -23,7 +23,7 @@ function providerUrl(url: string | undefined): string | null {
     // Resolved against the widget's own address, so a relative redirect is kept (and stays on this origin).
     const { protocol } = new URL(url, window.location.href);
     return protocol === 'https:' || protocol === 'http:' ? url : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -32,7 +32,7 @@ function providerUrl(url: string | undefined): string | null {
 function isFramed(): boolean {
   try {
     return window.self !== window.top;
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return true;
   }
 }

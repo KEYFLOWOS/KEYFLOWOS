@@ -153,7 +153,7 @@ export function ExecutionHistory({ maxEntries = 50, showStats = true, moduleFilt
       if (reqSeqRef.current !== seq) return;
       if (logsRes.data) setLogs(logsRes.data);
       if (statsRes.data) setStats(statsRes.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[execution-history] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       /* fail gracefully */
     } finally {
       if (reqSeqRef.current === seq) setLoading(false);
@@ -183,7 +183,7 @@ export function ExecutionHistory({ maxEntries = 50, showStats = true, moduleFilt
         if (reqSeqRef.current !== seq) return;
         if (logsRes.data) setLogs(logsRes.data);
         if (statsRes.data) setStats(statsRes.data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[execution-history] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         /* fail gracefully */
       } finally {
         if (reqSeqRef.current === seq) setLoading(false);

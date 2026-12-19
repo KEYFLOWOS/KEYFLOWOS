@@ -67,7 +67,7 @@ export function ExpenseCategoriesTab({ businessId, categories, isCurrentBusiness
       if (!addCategory(businessId, res.data)) return;
       setNewCatName(""); setNewCatColor(CATEGORY_COLORS[0]);
       toast.success("Category created");
-    } catch { if (live()) toast.error("Failed to create category"); }
+    } catch (__nfErr) { console.warn(`[expense-categories-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); if (live()) toast.error("Failed to create category"); }
   };
 
   const handleDeleteCategory = async (categoryId: string) => {
@@ -79,7 +79,7 @@ export function ExpenseCategoriesTab({ businessId, categories, isCurrentBusiness
       if (refused(res, { what: "delete expense categories" })) return;
       if (!removeCategory(businessId, categoryId)) return;
       toast.success("Category deleted");
-    } catch { if (live()) toast.error("Failed to delete category"); }
+    } catch (__nfErr) { console.warn(`[expense-categories-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); if (live()) toast.error("Failed to delete category"); }
   };
 
   return (

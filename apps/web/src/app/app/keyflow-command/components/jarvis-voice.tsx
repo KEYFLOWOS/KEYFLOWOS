@@ -44,7 +44,7 @@ function loadLocalSettings(): { voice: KeyVoiceKey; muted: boolean } {
         };
       }
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[jarvis-voice] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // ignore
   }
   return { voice: "alloy", muted: false };
@@ -58,7 +58,7 @@ function saveLocalVoice(voice: KeyVoiceKey, muted: boolean) {
       STORAGE_KEY,
       JSON.stringify({ ...parsed, voice, muted }),
     );
-  } catch {
+  } catch (__nfErr) { console.warn(`[jarvis-voice] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // ignore
   }
 }

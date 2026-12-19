@@ -57,7 +57,7 @@ export function AudienceSelector({
         limit: 500,
       }, businessId);
       if (res.data) setAudienceData(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[audience-selector] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId, selectedTags, selectedAgeGroups]);
 
@@ -79,7 +79,7 @@ export function AudienceSelector({
         setValidation(res.data);
         onValidationChange?.(res.data);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[audience-selector] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setValidating(false);
   }, [businessId, subject, destinationIds, selectedTags, selectedAgeGroups, onValidationChange, hasEmailDestination]);
 

@@ -18,6 +18,8 @@
  * - Every tool declares its schema, risk tier, and approval requirements.
  * - Execution is audited and wrapped with uniform error handling.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { Injectable, Logger, Optional, Inject, forwardRef } from '@nestjs/common';
@@ -234,7 +236,7 @@ export function auditResultText(data: unknown, input: unknown): string | null {
     const json = JSON.stringify(data);
     if (json === undefined) return null;
     plain = JSON.parse(json);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-tool-registry.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return null;
   }
   const text = JSON.stringify(redactAuditValue(plain, auditInputValues(input)));
