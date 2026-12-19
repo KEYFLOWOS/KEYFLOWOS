@@ -121,34 +121,6 @@ export const DEFAULT_TIERS: Record<string, number> = { OWNER: 4, ADMIN: 3, STAFF
  */
 export type InviteChoice = { value: string; label: string; role: "ADMIN" | "STAFF"; scopes: Record<string, string>; tier: number };
 
-export const onlyModules = (levels: Record<string, string>) =>
-  Object.fromEntries(PERMISSION_MODULES.map((m) => [m.key, levels[m.key] ?? "none"]));
-
-export const INVITE_CHOICES: InviteChoice[] = [
-  { value: "STAFF", label: "Staff", role: "STAFF", scopes: DEFAULT_SCOPES.STAFF, tier: DEFAULT_TIERS.STAFF },
-  { value: "ADMIN", label: "Admin", role: "ADMIN", scopes: DEFAULT_SCOPES.ADMIN, tier: DEFAULT_TIERS.ADMIN },
-  {
-    value: "FRONT_DESK",
-    label: "Front desk",
-    role: "STAFF",
-    scopes: onlyModules({ bookings: DEFAULT_SCOPES.STAFF.bookings, crm: DEFAULT_SCOPES.STAFF.crm }),
-    tier: DEFAULT_TIERS.STAFF,
-  },
-  {
-    value: "BOOKKEEPER",
-    label: "Bookkeeper",
-    role: "STAFF",
-    scopes: onlyModules({ revenue: DEFAULT_SCOPES.STAFF.revenue, expenses: DEFAULT_SCOPES.STAFF.expenses }),
-    tier: DEFAULT_TIERS.STAFF,
-  },
-];
-
-/** The invite form's starting choice, and the one it returns to after each invite (BUG-115, journey J3). */
-export const DEFAULT_INVITE_CHOICE = "STAFF";
-
-export const inviteChoice = (value: string): InviteChoice =>
-  INVITE_CHOICES.find((c) => c.value === value) ?? INVITE_CHOICES[0];
-
 /**
  * legacyaccess ruling (D-179): the invite form before R0-ID-WEB-AUTHORITY-UX had 11 modules, without analytics,
  * operations and connect, and the server reads a key missing from an explicit map as none. A member invited through it
@@ -197,8 +169,6 @@ export const ownLevel = (scopes: Record<string, string>, key: string) => (isLeve
 
 export const moduleLabel = (key: string) => PERMISSION_MODULES.find((m) => m.key === key)?.label ?? key;
 
-export const roleLabel = (role: string) => INVITE_CHOICES.find((c) => c.value === role)?.label ?? roleConfig[role]?.label ?? role;
-
 /** The signed-in inviter's own authority, when the server bounds it; null for the OWNER, a SUPER_ADMIN, or an inviter the page cannot find. */
 export type InviterEnvelope = { role: string; scopes: Record<string, string>; tier: number };
 
@@ -216,36 +186,6 @@ export function sameEnvelope(a: InviterEnvelope | null, b: InviterEnvelope | nul
 
 export function joinNames(names: string[]): string {
   return names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
-
-/** The choice's role defaults or preset, capped at the inviter's own authority, and the rows that were lowered. */
-export function inviteDefaults(choice: string, inviter: InviterEnvelope | null) {
-  const { scopes, tier } = inviteChoice(choice);
-  if (!inviter) return { scopes, tier, lowered: [] as string[] };
-  const lowered: string[] = [];
-  const capped = Object.fromEntries(
-    Object.entries(scopes).map(([key, level]) => {
-      const own = ownLevel(inviter.scopes, key);
-      if (levelRank(level) <= levelRank(own)) return [key, level];
-      lowered.push(moduleLabel(key));
-      return [key, own];
-    }),
-  );
-  if (tier > inviter.tier) lowered.push("Approval tier");
-  return { scopes: capped, tier: Math.min(tier, inviter.tier), lowered };
-}
-
-/** Each part of an invite above the inviter's own authority, worded for the refusal toast. */
-export function authorityExcess(role: string, scopes: Record<string, string>, tier: number, inviter: InviterEnvelope | null): string[] {
-  if (!inviter) return [];
-  const excess: string[] = [];
-  if (roleRank(role) > roleRank(inviter.role)) excess.push(`the ${roleLabel(role)} role (yours: ${roleLabel(inviter.role)})`);
-  for (const mod of PERMISSION_MODULES) {
-    const own = ownLevel(inviter.scopes, mod.key);
-    if (levelRank(scopes[mod.key]) > levelRank(own)) excess.push(`${mod.label} ${scopes[mod.key]} (yours: ${own})`);
-  }
-  if (tier > inviter.tier) excess.push(`Approval tier ${tier} (yours: ${inviter.tier})`);
-  return excess;
 }
 
 /**

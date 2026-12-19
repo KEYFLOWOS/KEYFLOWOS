@@ -11,8 +11,68 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { NoAccessState } from "@/components/ui/no-access-state";
 import { readState, type ReadState } from "@/lib/failure-kit";
-import { DEFAULT_INVITE_CHOICE, GUARD_REFUSAL, inviterEnvelope, sameEnvelope, inviteDefaults, inviteChoice, authorityExcess, DEFAULT_SCOPES, LEGACY_MISSING, getDisplayName, levelRank, ownLevel, effectiveScopes, LEVEL_RANK, INVITE_CHOICES, joinNames, roleLabel, PERMISSION_LEVELS, levelColor, PERMISSION_MODULES, APPROVAL_TIERS, TABS, roleConfig, levelIcon, type Tab, type DashboardData, type InviterEnvelope, type TeamMember, type ActivityItem } from "./components/team-settings-helpers";
+import { PERMISSION_MODULES, DEFAULT_SCOPES, DEFAULT_TIERS, roleConfig, ownLevel, levelRank, moduleLabel, roleRank, GUARD_REFUSAL, inviterEnvelope, sameEnvelope, LEGACY_MISSING, getDisplayName, effectiveScopes, LEVEL_RANK, joinNames, PERMISSION_LEVELS, levelColor, APPROVAL_TIERS, TABS, levelIcon, type InviteChoice, type InviterEnvelope, type Tab, type DashboardData, type TeamMember, type ActivityItem } from "./components/team-settings-helpers";
 import { SkeletonTeam, MemberCard, PermissionEditor, ActivityFeed } from "./components/team-settings-sections";
+
+const onlyModules = (levels: Record<string, string>) =>
+  Object.fromEntries(PERMISSION_MODULES.map((m) => [m.key, levels[m.key] ?? "none"]));
+
+const INVITE_CHOICES: InviteChoice[] = [
+  { value: "STAFF", label: "Staff", role: "STAFF", scopes: DEFAULT_SCOPES.STAFF, tier: DEFAULT_TIERS.STAFF },
+  { value: "ADMIN", label: "Admin", role: "ADMIN", scopes: DEFAULT_SCOPES.ADMIN, tier: DEFAULT_TIERS.ADMIN },
+  {
+    value: "FRONT_DESK",
+    label: "Front desk",
+    role: "STAFF",
+    scopes: onlyModules({ bookings: DEFAULT_SCOPES.STAFF.bookings, crm: DEFAULT_SCOPES.STAFF.crm }),
+    tier: DEFAULT_TIERS.STAFF,
+  },
+  {
+    value: "BOOKKEEPER",
+    label: "Bookkeeper",
+    role: "STAFF",
+    scopes: onlyModules({ revenue: DEFAULT_SCOPES.STAFF.revenue, expenses: DEFAULT_SCOPES.STAFF.expenses }),
+    tier: DEFAULT_TIERS.STAFF,
+  },
+];
+
+/** The invite form's starting choice, and the one it returns to after each invite (BUG-115, journey J3). */
+const DEFAULT_INVITE_CHOICE = "STAFF";
+
+const inviteChoice = (value: string): InviteChoice =>
+  INVITE_CHOICES.find((c) => c.value === value) ?? INVITE_CHOICES[0];
+
+const roleLabel = (role: string) => INVITE_CHOICES.find((c) => c.value === role)?.label ?? roleConfig[role]?.label ?? role;
+
+/** The choice's role defaults or preset, capped at the inviter's own authority, and the rows that were lowered. */
+function inviteDefaults(choice: string, inviter: InviterEnvelope | null) {
+  const { scopes, tier } = inviteChoice(choice);
+  if (!inviter) return { scopes, tier, lowered: [] as string[] };
+  const lowered: string[] = [];
+  const capped = Object.fromEntries(
+    Object.entries(scopes).map(([key, level]) => {
+      const own = ownLevel(inviter.scopes, key);
+      if (levelRank(level) <= levelRank(own)) return [key, level];
+      lowered.push(moduleLabel(key));
+      return [key, own];
+    }),
+  );
+  if (tier > inviter.tier) lowered.push("Approval tier");
+  return { scopes: capped, tier: Math.min(tier, inviter.tier), lowered };
+}
+
+/** Each part of an invite above the inviter's own authority, worded for the refusal toast. */
+function authorityExcess(role: string, scopes: Record<string, string>, tier: number, inviter: InviterEnvelope | null): string[] {
+  if (!inviter) return [];
+  const excess: string[] = [];
+  if (roleRank(role) > roleRank(inviter.role)) excess.push(`the ${roleLabel(role)} role (yours: ${roleLabel(inviter.role)})`);
+  for (const mod of PERMISSION_MODULES) {
+    const own = ownLevel(inviter.scopes, mod.key);
+    if (levelRank(scopes[mod.key]) > levelRank(own)) excess.push(`${mod.label} ${scopes[mod.key]} (yours: ${own})`);
+  }
+  if (tier > inviter.tier) excess.push(`Approval tier ${tier} (yours: ${inviter.tier})`);
+  return excess;
+}
 
 const CEILING_REFUSAL = /more authority than your own/i;
 
