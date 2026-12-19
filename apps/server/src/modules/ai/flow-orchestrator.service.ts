@@ -2861,7 +2861,7 @@ ${triage.standingContext}`;
     systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; }
 
     const messages: GatewayMessage[] = [
-      { role: 'system', content: appendPromptCanary(withEvidenceDiscipline(systemPrompt), turnCanary) },
+      { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
     ];
 
     for (const msg of conversationHistory) {
@@ -2989,7 +2989,7 @@ ${triage.standingContext}`;
 
     if (attachmentContext) messages.push({ role: 'user', content: attachmentContext });
     if (message.trim() || !attachmentContext) messages.push({ role: 'user', content: message });
-    withUntrustedContentRuleWhereFenced(messages);
+    withUntrustedContentRuleWhereFenced(messages); messages[0].content = appendPromptCanary(messages[0].content ?? '', turnCanary);
 
     try {
       const gatewayResponse = await this.aiUsage.trackAndComplete(
@@ -3395,7 +3395,7 @@ ${triage.standingContext}`;
     let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } }
 
     const turnCanary = makePromptCanary(); const messages: GatewayMessage[] = [
-      { role: 'system', content: appendPromptCanary(withEvidenceDiscipline(systemPrompt), turnCanary) },
+      { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
     ];
 
     for (const msg of conversationHistory) {
@@ -3432,7 +3432,7 @@ ${triage.standingContext}`;
 
     if (attachmentContext) messages.push({ role: 'user', content: attachmentContext });
     if (message.trim() || !attachmentContext) messages.push({ role: 'user', content: message });
-    withUntrustedContentRuleWhereFenced(messages);
+    withUntrustedContentRuleWhereFenced(messages); messages[0].content = appendPromptCanary(messages[0].content ?? '', turnCanary);
 
     // Publish the thalamic verdict before the answer starts. Nothing branches
     // on this — it exists so the tier distribution over real traffic can be

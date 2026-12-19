@@ -229,11 +229,11 @@ async function everythingFor(reader: Reader) {
   const flowTurn = await turn(id);
   const streamTurn = await turn(id, 'stream');
   return {
-    // The flow prompt states the hour (currentDateForPrompt): a run that crosses one must not read as a difference.
-    flowPrompt: flowTurn.prompt.replace(/\d{4}-\d{2}-\d{2}T\d{2}:00Z/g, '<hour>'),
+    // The flow prompt states the hour (currentDateForPrompt) and a per-turn canary (RR-KEY-PROMPT-CANARY): neither may read as a difference.
+    flowPrompt: flowTurn.prompt.replace(/\d{4}-\d{2}-\d{2}T\d{2}:00Z/g, '<hour>').replace(/\n\n\[CONTEXT-GUARD:kf_canary_[0-9a-f]{24}\]/g, '<canary>'),
     // A new chat session's id is random on every turn: compared as present, not by value.
     flowBody: { ...(flowTurn.body as Record<string, unknown>), sessionId: typeof (flowTurn.body as any)?.sessionId === 'string' ? '<new session>' : undefined },
-    flowStreamPrompt: streamTurn.prompt.replace(/\d{4}-\d{2}-\d{2}T\d{2}:00Z/g, '<hour>'),
+    flowStreamPrompt: streamTurn.prompt.replace(/\d{4}-\d{2}-\d{2}T\d{2}:00Z/g, '<hour>').replace(/\n\n\[CONTEXT-GUARD:kf_canary_[0-9a-f]{24}\]/g, '<canary>'),
     flowStreamEvents: streamTurn.body,
     memorySearch: await memorySearchFor(id),
     buildMemoryContext: await promptContextFor(id),

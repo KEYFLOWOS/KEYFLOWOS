@@ -254,7 +254,7 @@ const statesMoney = (text: string) => text.includes(TOTAL) || /overdue|revenue d
 const MONEY_MARKERS = [`totaling ${TOTAL}`, 'Repeat late payer', 'Revenue dropped', `revenue (${TOTAL})`, 'overdue_invoice_cluster', 'revenue_drop'];
 const promptStatesMoney = (prompt: string) => MONEY_MARKERS.filter((marker) => prompt.includes(marker));
 /** A prompt with its clock readings masked (the 0-vs-N differential compares two turns taken moments apart). */
-const masked = (prompt: string) => prompt.replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z?/g, '<ts>').replace(/\b\d{1,2}:\d{2}(:\d{2})?\s*(AM|PM|am|pm)?/g, '<clock>');
+const masked = (prompt: string) => prompt.replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z?/g, '<ts>').replace(/\b\d{1,2}:\d{2}(:\d{2})?\s*(AM|PM|am|pm)?/g, '<clock>').replace(/\n\n\[CONTEXT-GUARD:kf_canary_[0-9a-f]{24}\]/g, '<canary>');
 
 beforeAll(async () => {
   globalThis.fetch = (async (input: unknown) => {
