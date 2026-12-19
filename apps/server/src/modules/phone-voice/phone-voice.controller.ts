@@ -59,8 +59,9 @@ export class PhoneVoiceController {
 
     const body = (req.body ?? {}) as Record<string, unknown>;
     const callSid = typeof body.CallSid === 'string' && body.CallSid.length > 0 ? body.CallSid : undefined;
+    const callerNumber = typeof body.From === 'string' && body.From.trim().length > 0 ? body.From.trim() : undefined;
     // base64url segments joined by '.': nothing in it needs XML escaping.
-    const tenantToken = mintPhoneStreamToken(businessId, { callSid });
+    const tenantToken = mintPhoneStreamToken(businessId, { callSid, callerNumber });
     const wsUrl = `${baseUrl().replace(/^http/, 'ws')}${STREAM_PATH}`;
     const twiml = `<?xml version="1.0" encoding="UTF-8"?>
 <Response>
