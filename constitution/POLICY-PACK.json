@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.lc.policy-pack.v1",
  "ownerDecision": "LC-D40 / LC-D41",
- "ontologySha256": "372b65b41e481d45676176f1690636cfeaaedf4e8f37709e68fc056a911e2bc3",
+ "ontologySha256": "2a3d9d24901290a5fd16a69ccf53b65ac46318d2405d30fead25db89e8a0aed8",
  "rulesLedgerSummary": {
   "totalExtractedClauses": 566,
   "zeroAiDeterministicCount": 514,
