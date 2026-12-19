@@ -1,0 +1,79 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261219T030710Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-19T03:07:10Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261219-r205.md",
+      "sha256": "588b0f2d51b9abfa7f8e5d0d6ff9cd02f5f6e1f63be18a003b1059f45570001a",
+      "driveId": "1f5uTgh1fC42D3__t4RK_0n-q0_lvdL4x"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261219-r232.md",
+      "sha256": "1f1835ff9d0917dac457bf69000cf145093d22353f6b01429d2fada0cd63b9a0",
+      "driveId": "1fy1R2we5XrSoBKuSV2qZzZdsR10ZDgh5"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261219-r259.json",
+      "sha256": "1be1c387cc41286999b75207d0035eee62106644ba6e361b4e1a268bfaf53c96",
+      "driveId": "15-xkbe30zdqrQNCEx6c9KmigJdPsbR_h"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "1f1835ff9d0917dac457bf69000cf145093d22353f6b01429d2fada0cd63b9a0"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "a28461862da32c8062edd2a39895a3390a8ea535928909ea12f9ed3085794194"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "70eccdb28d7c7194cc6fd8dbfd184d2733df8276a0074f8b69ad15e65625c8f5"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "7c26053d80efb445b50664d37ac1e1759ad69996827ce49f86d38dadc966c198"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "17baab27c89ce5203002ac60b09e790a3029b7aac781e97f3e30de19c5bd7339"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "9c034e45dfa48968863970ef22899028178887155c331b07f434abcbad7bc22d"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "8b592226f0b5b519c340194bed5bc3cd11d7b6da0799f39a3e6b7ea05197dc16"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "c9301113a9d590c572833605864ce474d0d64aff1ff7824d57486cc65a74164e"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "536070384abf12af2754bfafc07658c8d717fc326a2ecf2242419932c3ba8e73"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "fecb856c431b14fee248d6a2914e06618f043c3f5553fde19c5c4f7b98f87839"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "a8776e5221426231443a6e048b2972c950205fc10e535cc129904a8d52aff868"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "32363f276e32113b77fc1a045876641cb45ee7cc48d17183dae340d4512a8897"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@bd8187bad (LC-D33/LC-D65): CL=227(+0) / CG=400(+0), 0 new OWNER_DIRECTIVE, 0 open AG reviews; legacy B011-B019 (AG-ADMIT-20261208-A001-r1), P003-r1 (PASS), D7 (superseded LC-D11/LC-D33) verified closed; D8 v3 BLOCKED on evals/run_evals.py b958508c (dev 60.71% of 84, 32 missed, 1 false; holdout 61.11% of 36, 14 missed; no AG calibration). Read-only origin/main 45dd6cef3->8efd9acc3: PR #735 Wave 10A merged 02:14:01Z (30 files, +53/-62, 0 .md drift, 43 forwardRef( removed [42 active + 1 commented], modules 219->177 across 96->76 files [PR body 176], baseline 219; checks 58/7/1f [66, divergence fail]); PR #736 settled 58/8/1f [67]; PR #729 (63/6/1f,70) & #726 (57/7/1f,65) unch; Dependabot API 403 (git push noted 1 high vuln /dependabot/59; 0 Dep PRs). 53 open PRs (-1: #735; 6 draft/47 non-draft; 11 CLEAN/9 BLOCKED/0 UNSTABLE/32 UNKNOWN/1 DIRTY [#704]; 20 MERGEABLE/32 UNKNOWN/1 CONFLICTING; #769/#766/#763->CLEAN, #765/#761/#753->UNKNOWN). ATLAS-STATE 32363f276e32 unch (v1 705/2211, v2 817/2666, d21 [1 frz], l653/2211, 467 ledgers, sample 58/653). C05-r46 & C06-r88 synced, 114/114 deltas closed, lc_sync/absorption/atlas_state/check_orchestration (0 fail, 16 warn) PASS (no jsonschema); published r205/r232/r259 + receipts. Staged .xlsx (4a4a990a) skipped.",
+  "needsAck": true
+}
