@@ -11,6 +11,7 @@ export const InvoiceStatus = {
   PAID: "PAID",
   OVERDUE: "OVERDUE",
   PARTIALLY_PAID: "PARTIALLY_PAID",
+  PARTIALLY_CREDITED: "PARTIALLY_CREDITED",
   VOID: "VOID",
 } as const;
 
@@ -18,15 +19,17 @@ export type InvoiceStatusValue = (typeof InvoiceStatus)[keyof typeof InvoiceStat
 
 /**
  * The web's single canonical set of invoice statuses whose remaining balance
- * counts as owed (owner ruling D-256). Mirrors the server's
- * OPEN_RECEIVABLE_STATUSES (commerce-stats.service.ts) less PARTIALLY_CREDITED,
- * which invoice list rows cannot net because they carry no credit-note rows.
+ * counts as owed (owner ruling D-256, FU-LIST-CREDIT-AWARE-REMAINING). Mirrors
+ * the server's OPEN_RECEIVABLE_STATUSES (commerce-stats.service.ts) exactly,
+ * including PARTIALLY_CREDITED now that invoice list and detail rows serve a
+ * credit-aware `remaining` figure.
  */
 export const OWED_STATUSES: ReadonlySet<string> = new Set([
   InvoiceStatus.PENDING,
   InvoiceStatus.SENT,
   InvoiceStatus.OVERDUE,
   InvoiceStatus.PARTIALLY_PAID,
+  InvoiceStatus.PARTIALLY_CREDITED,
 ]);
 
 /**
@@ -39,23 +42,34 @@ export function safeInvoiceAmount(value: number | string | null | undefined): nu
 
 /**
  * Remaining balance owed on an invoice in major currency units, net of stored
- * payments and refunds via @keyflow/shared's invoiceBalanceOfStoredRows.
+ * payments, refunds, and applied credit notes (FU-LIST-CREDIT-AWARE-REMAINING).
+ * Prefers the server's credit-aware `remaining` figure when present; otherwise
+ * computes via @keyflow/shared's invoiceBalanceOfStoredRows less `creditedAmount`.
  * Returns 0 for any status outside OWED_STATUSES and guards NaN/undefined totals.
  */
 export function invoiceRemainingOwed(inv: {
   status?: string | null;
   total?: number | string | null;
   currency?: string | null;
+  remaining?: number | string | null;
+  creditedAmount?: number | string | null;
   payments?: ReadonlyArray<{ amount?: number | string | null; status?: string | null }> | null;
 }): number {
   if (!inv.status || !OWED_STATUSES.has(inv.status)) return 0;
   const total = safeInvoiceAmount(inv.total);
+  if (inv.remaining !== undefined && inv.remaining !== null) {
+    const serverRemaining = Number(inv.remaining);
+    if (Number.isFinite(serverRemaining)) {
+      return Math.max(0, Math.min(total, serverRemaining));
+    }
+  }
   const { remaining } = invoiceBalanceOfStoredRows(
     total,
     (inv.payments ?? []) as Parameters<typeof invoiceBalanceOfStoredRows>[1],
     inv.currency ?? undefined,
   );
-  return Math.max(0, Math.min(total, remaining));
+  const credited = safeInvoiceAmount(inv.creditedAmount);
+  return Math.max(0, Math.min(total, remaining - credited));
 }
 
 /**

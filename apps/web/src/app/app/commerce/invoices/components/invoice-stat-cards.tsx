@@ -2,9 +2,8 @@
 
 import { useMemo } from "react";
 import { FileText, Clock, AlertCircle, CheckCircle } from "lucide-react";
-import { invoiceBalanceOfStoredRows } from "@keyflow/shared";
 import { Invoice } from "@/lib/client";
-import { OWED_STATUSES, safeInvoiceAmount } from "@/lib/commerce-status";
+import { OWED_STATUSES, invoiceRemainingOwed, safeInvoiceAmount } from "@/lib/commerce-status";
 import { formatAmount } from "../../utils/commerce-utils";
 
 interface InvoiceStatCardsProps {
@@ -29,13 +28,8 @@ export function InvoiceStatCards({ invoices, currency, onFilterClick }: InvoiceS
 
     for (const inv of invoices) {
       const total = safeInvoiceAmount(inv.total);
-      // V1-36 (CF-17): what is still owed, net of refunds (the shared balance contract).
-      const { remaining } = invoiceBalanceOfStoredRows(
-        total,
-        inv.payments ?? [],
-        inv.currency ?? undefined,
-      );
-      const owed = Math.max(0, Math.min(total, remaining));
+      // V1-36 (CF-17) & FU-LIST-CREDIT-AWARE-REMAINING: what is still owed, net of refunds and applied credit notes.
+      const owed = invoiceRemainingOwed(inv);
 
       if (inv.status === "DRAFT") {
         draftsTotal += total;
