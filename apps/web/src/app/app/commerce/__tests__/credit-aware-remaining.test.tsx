@@ -61,11 +61,13 @@ describe("FU-LIST-CREDIT-AWARE-REMAINING (web half): PARTIALLY_CREDITED invoices
 
     render(
       <CommerceOverviewTab
+        businessId="biz_pc"
         invoices={list}
         quotes={[]}
-        products={[]}
         currency="TTD"
-        onNavigateTab={() => {}}
+        loading={false}
+        onNavigate={() => {}}
+        onNewItem={() => {}}
       />,
     );
     expect(screen.getAllByText(/400/).length).toBeGreaterThan(0);
