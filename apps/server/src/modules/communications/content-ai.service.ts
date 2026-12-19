@@ -2,7 +2,7 @@ import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 
 interface GenerateDraftInput {
   contentType: string;
@@ -98,7 +98,7 @@ export class ContentAiService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
   ) {}
 
   private async getBusinessContext(businessId: string) {

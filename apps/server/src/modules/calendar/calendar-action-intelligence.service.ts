@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { BusinessEventService } from '../business-events/business-event.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import type {
   CalendarEventCreatedPayload,
   CalendarEventUpdatedPayload,
@@ -36,7 +36,7 @@ export class CalendarActionIntelligenceService {
   private readonly logger = new Logger(CalendarActionIntelligenceService.name);
 
   constructor(
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     @Inject(BusinessEventService) private readonly businessEventService: BusinessEventService,
   ) {}
 

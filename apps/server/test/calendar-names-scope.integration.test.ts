@@ -1,3 +1,4 @@
+import { AI_USAGE_PORT } from '../src/core/ports/ai-usage.port';
 /**
  * W11-CALENDAR-NAMES-SCOPE (REAL database; owner ruling D-120, read with
  * D-125): the names of the owner's Google calendars (the calendar sync
@@ -192,6 +193,7 @@ beforeAll(async () => {
       { provide: CalendarConflictService, useValue: {} },
       { provide: CalendarInsightService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: AI_USAGE_PORT, useValue: {} },
       { provide: GoogleCalendarTemporalSyncService, useValue: {} },
       // The Google Calendar connection, real (no connector: it is @Optional), and
       // the platform calendar sync over the same CalendarService.

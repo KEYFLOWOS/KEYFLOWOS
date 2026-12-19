@@ -1,3 +1,4 @@
+import { AI_USAGE_PORT } from '../src/core/ports/ai-usage.port';
 /**
  * V1-27-BK-SLOT-WRITERS — the three booking writers that bypassed the slot
  * guard, against a REAL database.
@@ -376,6 +377,7 @@ beforeAll(async () => {
       { provide: CalendarSyncService, useValue: {} },
       { provide: ModelGatewayService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: AI_USAGE_PORT, useValue: {} },
       BookingWaitlistService,
       BookingWaitlistListener,
       BookingsService,
