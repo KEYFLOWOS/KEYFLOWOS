@@ -1,0 +1,79 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261219T000527Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-19T00:05:27Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261219-r202.md",
+      "sha256": "41eade17b847b198a6265d75f23322b63ec2d976977c1ecdcc36b0755b9e1ad1",
+      "driveId": "1njahrm08gDigqZHu1s1ARTb5uZlfgMLO"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261219-r229.md",
+      "sha256": "1f1835ff9d0917dac457bf69000cf145093d22353f6b01429d2fada0cd63b9a0",
+      "driveId": "1oFoCn9UYD5xUXGzlu5Ep6_vflfE6gx-A"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261219-r256.json",
+      "sha256": "9b8a89359014c3ecb929e9732504ce1002b74ae734883ed63173b42fac7ba06f",
+      "driveId": "1c8NcH2S-zYqb610l0gXWhHM0yqWqihGq"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "1f1835ff9d0917dac457bf69000cf145093d22353f6b01429d2fada0cd63b9a0"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "a28461862da32c8062edd2a39895a3390a8ea535928909ea12f9ed3085794194"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "63419c1bad2cccba9726f07c61f58ac3637871497c9ef86480f71e168b9c402f"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "41238ffe21898751edf85a5cce48bd78f595025be004d1c60b00e756b0d42d03"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "17baab27c89ce5203002ac60b09e790a3029b7aac781e97f3e30de19c5bd7339"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "e208bb3d45f022791b63f6f5a6bd68783e06dd5d834f3b63b6d0544713fe187b"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "10e7b4382f70d2541ff55db070fd7c19f5ab6dd2c1e1779ac0345fc73611881c"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "c9301113a9d590c572833605864ce474d0d64aff1ff7824d57486cc65a74164e"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "8f8e0e9e2ccd72c157cd599af6000e7dbae978788bcde057da4fa05707005bf2"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "55862257ce9dbbd7749c4b8b822c803ca95ab06ea1b568c081a94c833b8ed87c"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "a8776e5221426231443a6e048b2972c950205fc10e535cc129904a8d52aff868"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "32363f276e32113b77fc1a045876641cb45ee7cc48d17183dae340d4512a8897"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@2961f2b73 (LC-D33/LC-D65): inbox CL=227(+0 CL-OUTBOX-20261217T112500Z.json) / CG=400(+0 CG-OUTBOX-20261217T091057Z.json); 0 OWNER_DIRECTIVE, 0 open reviews to AG; legacy B011-B019 (AG-ADMIT-20261208-A001-r1, 23 IDs), P003-r1 (AG-REVIEW-20261208-CL-RSCH-P003-r1 PASS), D7 (superseded LC-D11/LC-D33) verified closed; D8 v3 BLOCKED on evals/run_evals.py blob b958508c (sha256 6a23ff78195a...; AG does not calibrate on v3). Read-only origin/main advanced 20a64482c -> eaa501d91 (+2 merges, 0 .md drift): PR #729 (8f4379869, 23:11:59Z, Wave 9E instrumenting 266 bare catches [title 267] across 45 web files; web 370->104; 61/6/1f/0ip/2q [70]) & PR #726 (eaa501d91, 23:57:16Z, Wave 9B eliminating 77 bare catches across 45 server files; server 181->104; 26/6/1f/3ip/0q [36]); live non-test scan 104 server / 104 web vs 405/660 ceilings; PR #724 settled 59/4/3f (66). Dependabot push notice confirms 1 high (#59) open; 46 open PRs (6 draft/40 non-draft; 7 CLEAN/7 BLOCKED/31 UNKNOWN/1 DIRTY [#722 CONFLICTING]; #721 CLEAN; #766-#767 opened). ATLAS-STATE 32363f276e32 unchanged (v1 705/2211, v2 817/2666, depth 21/2211 [1 frozen], lean 653/2211, 467 ledgers, sample 58/653). C05-r44 & C06-r85 synced, 114/114 deltas closed, lc_sync/absorption/atlas_state/check_orchestration (0 fail, 16 legacy warn) PASS (jsonschema offline); published r202/r229/Mirror r256 + readback receipts. Staged upload KEYFLOWOS_MASTER_AUDIT_AND_CONSTITUTION_MAP.xlsx (sha 4a4a990a) not ingested (derived .xlsx reference).",
+  "needsAck": true
+}
