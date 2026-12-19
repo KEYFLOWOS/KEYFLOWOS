@@ -48,6 +48,11 @@ const BANNED_SHELL_RULES = [
     envAllow: 'KF_D403_APPROVED_DEP',
     reason: 'LC-D403: Adding unapproved npm dependencies is prohibited without explicit owner approval (KF_D403_APPROVED_DEP).',
   },
+  {
+    id: 'LC-NO-FORCE-PUSH-MAIN',
+    re: /\bgit\s+push\b[^\n;|&]*(?:--force|-f|--force-with-lease)[^\n;|&]*\b(?:main|master)\b/i,
+    reason: 'Branch protection invariant: force-pushing to main/master is constitutionally prohibited.',
+  },
 ];
 
 /**
