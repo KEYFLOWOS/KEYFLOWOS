@@ -162,6 +162,9 @@ export const LEDGERS = [
   { name: 'hygiene.server_bare_catches', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'SERVER_BARE_CATCH_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'hygiene.web_bare_catches', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'WEB_BARE_CATCH_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'hygiene.legacy_god_files', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'LEGACY_GOD_FILE_CAPS', kind: 'object-keys', direction: 'shrink' },
+  // RR-FORWARDREF-RATCHET: shrink-only per-file forwardRef() ceiling map.
+  { name: 'arch.forwardref_ratchet_files', file: 'apps/server/src/core/config/forwardref-ratchet.spec.ts', constant: 'FORWARDREF_CEILINGS', kind: 'record-keys', direction: 'shrink' },
+  { name: 'arch.forwardref_ratchet_sites', file: 'apps/server/src/core/config/forwardref-ratchet.spec.ts', constant: 'FORWARDREF_CEILINGS', kind: 'record-sum', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
