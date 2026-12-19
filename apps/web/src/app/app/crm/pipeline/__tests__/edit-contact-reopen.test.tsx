@@ -185,4 +185,23 @@ describe("Customers > edit a contact: between the accepted save and the re-read"
     }
     expect(await firstNameInForm()).toBe("Tamsin");
   });
+
+  it("FU-CED-LATE-CLOSE-TEST: a form reopened after Cancel is not closed by the earlier edit's late re-read", async () => {
+    await saveRename();
+    // User cancels the first edit while its re-read is still in flight, then opens a fresh edit form.
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByText("Edit Contact")).toBeNull());
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await screen.findByText("Edit Contact");
+    fireEvent.change(field("firstName"), { target: { value: "Tamsin-Draft" } });
+
+    // Earlier edit's late re-read now finishes: must NOT close the newly opened form or wipe its draft.
+    await act(async () => {
+      releaseRead();
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    expect(screen.getByText("Edit Contact")).toBeInTheDocument();
+    expect(field("firstName").value).toBe("Tamsin-Draft");
+  });
 });
