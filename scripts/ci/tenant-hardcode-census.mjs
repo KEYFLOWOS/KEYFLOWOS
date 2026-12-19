@@ -289,15 +289,76 @@ const RESOLVE_EXT = [
   '', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json',
   '/index.ts', '/index.tsx', '/index.js', '/index.jsx', '/index.mjs', '/index.cjs', '/index.json',
 ];
-/** TypeScript resolution: a `.js` or `.jsx` specifier names the `.ts` or `.tsx` source. */
+/** TypeScript resolution: a `.js`, `.jsx` or `.d.ts` specifier names the `.ts` or `.tsx` source. */
 const TS_FOR_JS = { '.js': ['.ts', '.tsx'], '.jsx': ['.tsx'] };
 
+/** Map a package.json exports target (e.g. `./dist/src/root.d.ts` or `./src/components/button.tsx`) to candidate repo-relative bases. */
+function exportTargetToBases(pkg, target) {
+  if (typeof target !== 'string') return [];
+  const clean = target.replace(/^\.\//, '').replace(/\.d\.ts$/, '');
+  const out = [];
+  if (clean.startsWith('dist/src/')) {
+    out.push(`packages/${pkg}/${clean.slice('dist/'.length)}`);
+  } else if (clean.startsWith('dist/')) {
+    out.push(`packages/${pkg}/src/${clean.slice('dist/'.length)}`);
+    out.push(`packages/${pkg}/${clean.slice('dist/'.length)}`);
+  }
+  out.push(`packages/${pkg}/${clean}`);
+  return out;
+}
+
+/** Extract candidate target strings from a package.json exports value (string or condition object, preferring `types` then `default`). */
+function exportEntryTargets(entry) {
+  if (typeof entry === 'string') return [entry];
+  if (!entry || typeof entry !== 'object') return [];
+  const out = [];
+  for (const key of ['types', 'import', 'default', 'require']) {
+    if (key in entry) out.push(...exportEntryTargets(entry[key]));
+  }
+  return out;
+}
+
+/** Read and cache `packages/<pkg>/package.json` `exports` map through `read`. */
+function packageExports(pkg, read, cache) {
+  if (!read) return null;
+  if (cache.has(pkg)) return cache.get(pkg);
+  let parsed = null;
+  const raw = read(`packages/${pkg}/package.json`);
+  if (typeof raw === 'string') {
+    try {
+      const json = JSON.parse(raw);
+      if (json && typeof json.exports === 'object' && json.exports !== null) {
+        parsed = json.exports;
+      }
+    } catch {
+      parsed = null;
+    }
+  }
+  cache.set(pkg, parsed);
+  return parsed;
+}
+
 /** Candidate repo-relative bases for an import specifier, or [] when it is not followed. */
-function importBases(file, spec) {
+function importBases(file, spec, read, pkgCache) {
   if (spec.startsWith('.')) return [path.posix.join(path.posix.dirname(file), spec)];
   if (spec.startsWith('@/') && file.startsWith('apps/web/')) return [`apps/web/src/${spec.slice(2)}`];
   const ws = /^@keyflow\/([^/]+)(?:\/(.+))?$/.exec(spec);
-  if (ws) return ws[2] ? [`packages/${ws[1]}/src/${ws[2]}`, `packages/${ws[1]}/${ws[2]}`] : [`packages/${ws[1]}/src/index`];
+  if (ws) {
+    const [, pkg, sub] = ws;
+    const bases = [];
+    const exportsMap = packageExports(pkg, read, pkgCache);
+    if (exportsMap) {
+      const key = sub ? `./${sub}` : '.';
+      if (key in exportsMap) {
+        for (const target of exportEntryTargets(exportsMap[key])) {
+          bases.push(...exportTargetToBases(pkg, target));
+        }
+      }
+    }
+    if (sub) bases.push(`packages/${pkg}/src/${sub}`, `packages/${pkg}/${sub}`);
+    else bases.push(`packages/${pkg}/src/index`);
+    return bases;
+  }
   return [];
 }
 
@@ -313,12 +374,12 @@ function resolveImport(base, known) {
 }
 
 /** Repo-relative files that `file` imports (relative, `@/` web and `@keyflow/*` paths), resolved against `known`. */
-function importsOf(file, src, known) {
+function importsOf(file, src, known, read, pkgCache) {
   const out = [];
   const re = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|\bimport\s+)(['"])([^'"\n]+)\1/g;
   let m;
   while ((m = re.exec(src))) {
-    for (const base of importBases(file, m[2])) {
+    for (const base of importBases(file, m[2], read, pkgCache)) {
       const hit = resolveImport(base, known);
       if (hit) {
         out.push(hit);
@@ -587,15 +648,21 @@ const clip = (t) => (t.length > 120 ? `${t.slice(0, 117)}...` : t);
 /**
  * String matches: the text as written, plus the text read through stringWords
  * (a pattern written as a string, a name joined by `.`, `/`, `,`, `@` or URL
- * encoding). A second-pass match that overlaps a first-pass one is dropped,
- * so a hit is reported once.
+ * encoding), plus the raw regexWords pass (FU-L-081 / GNT-R4-1: catches a name
+ * joined by a doubled backslash such as `'med\\\\domain'`, which stringWords'
+ * escape-undo turns into `\\d` before regexWords). Overlapping later-pass hits
+ * are dropped so each hit is reported once.
  */
 function matchString(text, tokens) {
-  const first = matchText(text, tokens);
-  const extra = matchText(stringWords(text), tokens).filter(
-    (m) => !first.some((f) => m.index < f.end && m.end > f.index),
-  );
-  return [...first, ...extra].sort((x, y) => x.index - y.index);
+  const accepted = [...matchText(text, tokens)];
+  for (const pass of [stringWords(text), regexWords(text)]) {
+    for (const m of matchText(pass, tokens)) {
+      if (!accepted.some((f) => m.index < f.end && m.end > f.index)) {
+        accepted.push(m);
+      }
+    }
+  }
+  return accepted.sort((x, y) => x.index - y.index);
 }
 
 function lineText(src, offset) {
@@ -680,6 +747,7 @@ export function runCensus(files, read, tokens, allow = ALLOW) {
   const used = new Set();
   const counts = allow.map(() => 0);
   const known = new Set(files);
+  const pkgCache = new Map();
   const queue = files.filter(isProductPath);
   const seen = new Set(queue);
   const scannedFiles = [];
@@ -688,7 +756,7 @@ export function runCensus(files, read, tokens, allow = ALLOW) {
     const src = read(file);
     if (typeof src !== 'string') continue;
     scannedFiles.push(file);
-    for (const dep of importsOf(file, src, known)) {
+    for (const dep of importsOf(file, src, known, read, pkgCache)) {
       if (!seen.has(dep) && EXT.test(dep)) {
         seen.add(dep);
         queue.push(dep);
