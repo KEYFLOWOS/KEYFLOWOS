@@ -408,7 +408,7 @@ function ToggleButton({
   icon: React.ReactNode;
 }) {
   return (
-    <button
+    <button aria-label={title}
       onClick={onClick}
       title={title}
       className={`

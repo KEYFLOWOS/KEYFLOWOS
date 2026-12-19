@@ -69,7 +69,7 @@ export function ConversationContext({
           Conversation Context
         </h3>
         {onRefresh && (
-          <button
+          <button aria-label="Refresh"
             onClick={onRefresh}
             disabled={isLoading}
             className="p-1.5 rounded-lg hover:bg-muted transition-colors"

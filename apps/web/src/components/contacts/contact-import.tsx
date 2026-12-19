@@ -606,7 +606,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
                 <button
                   key={key}
                   onClick={() => setMethod(key)}
-                  className={`flex-1 flex items-center justify-center gap-2 px-3 py-3 text-sm font-medium transition-all border-b-2 whitespace-nowrap ${
+                  className={`flex-1 flex items-center justify-center gap-2 px-3 py-3 text-sm font-medium transition-colors border-b-2 whitespace-nowrap ${
                     method === key
                       ? "border-[hsl(var(--kf-accent1))] text-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/5"
                       : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/30"
@@ -634,7 +634,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
                                 setMappingState(null);
                                 setSizeError(null);
                               }}
-                              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
+                              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                                 fileType === type
                                   ? "bg-[hsl(var(--kf-accent1))] text-white"
                                   : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -660,7 +660,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
                         onDragLeave={handleDragLeave}
                         onDrop={handleDrop}
                         onClick={() => fileInputRef.current?.click()}
-                        className={`relative flex flex-col items-center justify-center gap-3 p-8 rounded-xl border-2 border-dashed cursor-pointer transition-all ${
+                        className={`relative flex flex-col items-center justify-center gap-3 p-8 rounded-xl border-2 border-dashed cursor-pointer transition-colors ${
                           isDragging
                             ? "border-[hsl(var(--kf-accent1))] bg-[hsl(var(--kf-accent1))]/10"
                             : file
@@ -1053,7 +1053,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
                       <div className="space-y-2">
                         <button
                           onClick={() => { setMethod("file"); setFileType("vcf"); }}
-                          className="w-full flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted/30 transition-all text-left"
+                          className="w-full flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted/30 transition-colors text-left"
                         >
                           <div className="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
                             <FileText className="w-4 h-4 text-amber-500" />
@@ -1065,7 +1065,7 @@ export function ContactImport({ onImportFile, onImportLink, onDeviceImport, load
                         </button>
                         <button
                           onClick={() => setMethod("google")}
-                          className="w-full flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted/30 transition-all text-left"
+                          className="w-full flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted/30 transition-colors text-left"
                         >
                           <div className="w-9 h-9 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
                             <Chrome className="w-4 h-4 text-blue-500" />

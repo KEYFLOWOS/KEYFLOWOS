@@ -1378,7 +1378,7 @@ function PublicBookingPageInner() {
               />
               <button
                 onClick={() => setWishlistOpen(true)}
-                className="relative w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-105"
+                className="relative w-10 h-10 rounded-xl flex items-center justify-center transition-colors hover:scale-105"
                 style={{
                   backgroundColor: wishlist.count > 0 ? `${primaryColor}15` : "rgba(0,0,0,0.04)",
                   border: wishlist.count > 0 ? `1px solid ${primaryColor}25` : "1px solid rgba(0,0,0,0.04)",
@@ -1685,7 +1685,7 @@ function PublicBookingPageInner() {
                   <button
                     key={item.id}
                     onClick={() => handleItemClick(item)}
-                    className="rounded-xl p-3 text-left transition-all hover:scale-[1.02] active:scale-[0.98]"
+                    className="rounded-xl p-3 text-left transition-colors hover:scale-[1.02] active:scale-[0.98]"
                     style={{ background: `${primaryColor}08`, border: `1px solid ${primaryColor}18` }}
                   >
                     {item.imageUrl && (
@@ -1741,7 +1741,7 @@ function PublicBookingPageInner() {
                     </div>
                     <button
                       onClick={() => handleItemClick(spotItem)}
-                      className="flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold text-white transition-all hover:opacity-90"
+                      className="flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold text-white transition-colors hover:opacity-90"
                       style={{ background: primaryColor }}
                     >
                       View
@@ -1774,7 +1774,7 @@ function PublicBookingPageInner() {
         {storeOffered === true && !showGuidedSelector && !guidedIntake && !checkoutMode && !success && (
           <button
             onClick={() => setShowGuidedSelector(true)}
-            className="pointer-events-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-medium text-white backdrop-blur-xl shadow-lg transition-all hover:shadow-xl hover:scale-105 active:scale-95"
+            className="pointer-events-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-medium text-white backdrop-blur-xl shadow-lg transition-colors hover:shadow-xl hover:scale-105 active:scale-95"
             style={{ background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})` }}
           >
             <Sparkles className="w-3 h-3" />
@@ -1782,7 +1782,7 @@ function PublicBookingPageInner() {
           </button>
         )}
         <div
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] text-gray-500 backdrop-blur-xl border shadow-lg pointer-events-auto hover:text-gray-600 transition-all hover:shadow-xl"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] text-gray-500 backdrop-blur-xl border shadow-lg pointer-events-auto hover:text-gray-600 transition-colors hover:shadow-xl"
           style={{ backgroundColor: `${ts.pageBg}e6`, borderColor: `${primaryColor}10` }}
         >
           <Sparkles className="w-3 h-3" style={{ color: `${primaryColor}70` }} />

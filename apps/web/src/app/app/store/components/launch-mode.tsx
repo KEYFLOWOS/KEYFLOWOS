@@ -127,7 +127,7 @@ function StorefrontPreview({ slug, previewMode }: { slug: string | null; preview
   return (
     <div className="space-y-2">
       <div
-        className="mx-auto overflow-hidden rounded-xl transition-all duration-300"
+        className="mx-auto overflow-hidden rounded-xl transition-colors duration-300"
         style={{
           width: previewMode === "mobile" ? "375px" : "100%",
           maxWidth: "100%",
@@ -253,7 +253,7 @@ function LaunchActions({
               key={action.key}
               onClick={() => handleCreateCampaignDraft(action.key as "launch" | "promo" | "segment")}
               disabled={state === "loading"}
-              className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all hover:scale-[1.005] min-h-[44px]"
+              className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:scale-[1.005] min-h-[44px]"
               style={{ background: "hsl(var(--kf-muted)/0.06)", border: "1px solid hsl(var(--kf-border)/0.25)" }}
             >
               <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "hsl(var(--kf-accent1)/0.1)" }}>
@@ -460,7 +460,7 @@ export function LaunchMode({
                 <button
                   onClick={() => setPreviewMode("desktop")}
                   aria-pressed={previewMode === "desktop"}
-                  className="p-1.5 rounded-md transition-all"
+                  className="p-1.5 rounded-md transition-colors"
                   style={{
                     background: previewMode === "desktop" ? "hsl(var(--kf-card))" : "transparent",
                     color: previewMode === "desktop" ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-muted-foreground))",
@@ -472,7 +472,7 @@ export function LaunchMode({
                 <button
                   onClick={() => setPreviewMode("mobile")}
                   aria-pressed={previewMode === "mobile"}
-                  className="p-1.5 rounded-md transition-all"
+                  className="p-1.5 rounded-md transition-colors"
                   style={{
                     background: previewMode === "mobile" ? "hsl(var(--kf-card))" : "transparent",
                     color: previewMode === "mobile" ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-muted-foreground))",

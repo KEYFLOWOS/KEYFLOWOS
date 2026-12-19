@@ -214,7 +214,7 @@ function CopyButton({ text }: { text: string }) {
     setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <button
+    <button aria-label="Copy"
       onClick={handleCopy}
       className="ml-2 p-1 rounded hover:bg-white/10 transition-colors"
       title="Copy"
@@ -1059,7 +1059,7 @@ function TokenPaymentPageInner() {
                     {hasWipay && (
                       <button
                         onClick={() => { setSelectedMethod("wipay"); setError(null); }}
-                        className={`text-left p-4 rounded-xl border-2 transition-all ${
+                        className={`text-left p-4 rounded-xl border-2 transition-colors ${
                           selectedMethod === "wipay"
                             ? "bg-white/[0.06] scale-[1.02]"
                             : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1083,7 +1083,7 @@ function TokenPaymentPageInner() {
                     {hasPaypal && (
                       <button
                         onClick={() => { setSelectedMethod("paypal"); setError(null); }}
-                        className={`text-left p-4 rounded-xl border-2 transition-all ${
+                        className={`text-left p-4 rounded-xl border-2 transition-colors ${
                           selectedMethod === "paypal"
                             ? "bg-white/[0.06] scale-[1.02]"
                             : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1107,7 +1107,7 @@ function TokenPaymentPageInner() {
                     {hasStripe && (
                       <button
                         onClick={() => { setSelectedMethod("stripe"); setError(null); }}
-                        className={`text-left p-4 rounded-xl border-2 transition-all ${
+                        className={`text-left p-4 rounded-xl border-2 transition-colors ${
                           selectedMethod === "stripe"
                             ? "bg-white/[0.06] scale-[1.02]"
                             : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1130,7 +1130,7 @@ function TokenPaymentPageInner() {
 
                     <button
                       onClick={() => { setSelectedMethod("bank_transfer"); setError(null); }}
-                      className={`text-left p-4 rounded-xl border-2 transition-all ${
+                      className={`text-left p-4 rounded-xl border-2 transition-colors ${
                         selectedMethod === "bank_transfer"
                           ? "bg-white/[0.06] scale-[1.02]"
                           : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1150,7 +1150,7 @@ function TokenPaymentPageInner() {
 
                     <button
                       onClick={() => { setSelectedMethod("cash"); setError(null); }}
-                      className={`text-left p-4 rounded-xl border-2 transition-all ${
+                      className={`text-left p-4 rounded-xl border-2 transition-colors ${
                         selectedMethod === "cash"
                           ? "bg-white/[0.06] scale-[1.02]"
                           : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1277,7 +1277,7 @@ function TokenPaymentPageInner() {
                   {selectedMethod && (
                     <Button
                       onClick={handlePay}
-                      className="w-full text-base py-5 font-semibold transition-all hover:scale-[1.01] active:scale-[0.99]"
+                      className="w-full text-base py-5 font-semibold transition-colors hover:scale-[1.01] active:scale-[0.99]"
                       disabled={paying}
                       style={{ backgroundColor: primaryColor }}
                     >
