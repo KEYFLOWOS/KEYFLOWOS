@@ -143,7 +143,7 @@ function PeriodSelector({
   loading: boolean;
 }) {
   return (
-    <div className="inline-flex rounded-md border border-border/40 bg-slate-900/40 p-0.5">
+    <div className="inline-flex rounded-md border border-border/40 bg-card/40 p-0.5">
       {PERIOD_OPTIONS.map((d) => (
         <button
           key={d}
@@ -169,7 +169,7 @@ function SiteStatusBanner({ data }: { data: PresenceCommandOverview }) {
   const { site } = data;
   const url = site.slug ? `/site/${site.slug}` : null;
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-3 flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-3">
         <div
           className={cn(
@@ -236,7 +236,7 @@ function KpiGrid({ data }: { data: PresenceCommandOverview }) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
       {items.map((it) => (
-        <div key={it.label} className="rounded-lg border border-border/40 bg-slate-900/40 p-2.5">
+        <div key={it.label} className="rounded-lg border border-border/40 bg-card/40 p-2.5">
           <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-muted-foreground">
             <it.Icon className="w-3 h-3" /> {it.label}
           </div>
@@ -268,7 +268,7 @@ function HealthScoreCard({ health }: { health: PresenceHealthScore }) {
   const offset = C - (C * health.score) / 100;
 
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-4 h-full">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-4 h-full">
       <div className="flex items-center justify-between mb-3">
         <div>
           <div className="text-xs uppercase tracking-wide text-muted-foreground">Presence Health</div>
@@ -339,7 +339,7 @@ function ActionCardsPanel({
   }, [cards]);
 
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-4 h-full">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-4 h-full">
       <div className="flex items-center justify-between mb-3">
         <div>
           <div className="text-xs uppercase tracking-wide text-muted-foreground">Recommended actions</div>
@@ -375,7 +375,7 @@ function ActionCardRow({ card }: { card: PresenceActionCard }) {
       ? "border-rose-500/40 bg-rose-500/5"
       : card.severity === "warning"
         ? "border-amber-500/40 bg-amber-500/5"
-        : "border-border/40 bg-slate-950/40";
+        : "border-border/40 bg-background/40";
   const Icon = card.severity === "critical" ? AlertTriangle : card.severity === "warning" ? AlertTriangle : Sparkles;
   const iconColor =
     card.severity === "critical" ? "text-rose-400" : card.severity === "warning" ? "text-amber-400" : "text-orange-400";
@@ -401,7 +401,7 @@ function TopItemsRow({ data }: { data: PresenceCommandOverview }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
       {data.topProduct && (
-        <div className="rounded-lg border border-border/40 bg-slate-900/40 p-3">
+        <div className="rounded-lg border border-border/40 bg-card/40 p-3">
           <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Top product</div>
           <div className="text-sm font-semibold">{data.topProduct.name}</div>
           <div className="text-xs text-muted-foreground">
@@ -410,7 +410,7 @@ function TopItemsRow({ data }: { data: PresenceCommandOverview }) {
         </div>
       )}
       {data.topService && (
-        <div className="rounded-lg border border-border/40 bg-slate-900/40 p-3">
+        <div className="rounded-lg border border-border/40 bg-card/40 p-3">
           <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Top service</div>
           <div className="text-sm font-semibold">{data.topService.name}</div>
           <div className="text-xs text-muted-foreground">

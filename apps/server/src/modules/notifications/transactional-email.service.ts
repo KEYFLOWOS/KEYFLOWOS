@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { DurableOutboxService } from '../../core/deterministic/durable-outbox.service';
-import { GmailService } from '../commerce/gmail.service';
+import { GMAIL_PORT, GmailPort } from '../../core/ports/commerce-structure-ports';
 import { appUrl } from '../../core/config/runtime-urls';
 import {
   TemplateContext,
@@ -254,7 +254,7 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(GmailService) private readonly gmail: GmailService,
+    @Inject(GMAIL_PORT) private readonly gmail: GmailPort,
     @Optional() @Inject(DurableOutboxService) private readonly outbox?: DurableOutboxService,
   ) {
     this.outbox?.registerHandler(TransactionalEmailService.OUTBOX_AGGREGATE_TYPE, async (envelope) => {
