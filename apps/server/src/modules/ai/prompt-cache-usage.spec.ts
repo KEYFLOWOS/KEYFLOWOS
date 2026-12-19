@@ -21,7 +21,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ANTHROPIC_CACHE_MIN_CHARS, ModelGatewayService, type GatewayMessage, type GatewayRequest } from './model-gateway.service';
-import { computeTokenCost, LLMCostService, priceFor } from './llm-cost.service';
+import { cachePriceFor, computeTokenCost, LLMCostService } from './llm-cost.service';
 
 function makeGateway(opts?: { openai?: any; llmCost?: any; langfuse?: any }) {
   const llmCost = opts?.llmCost ?? { recordCost: vi.fn(async () => ({})) };
@@ -291,9 +291,9 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
       source: 'stream',
       costStatus: 'priced',
     });
-    expect(priceFor('gpt-4o').cachedInput).toBe(0.00125);
-    expect(priceFor('claude-3-5-sonnet-20241022').cachedInput).toBe(0.0003);
-    expect(priceFor('claude-3-5-sonnet-20241022').cacheWrite).toBe(0.00375);
+    expect(cachePriceFor('gpt-4o').cachedInput).toBe(0.00125);
+    expect(cachePriceFor('claude-3-5-sonnet-20241022').cachedInput).toBe(0.0003);
+    expect(cachePriceFor('claude-3-5-sonnet-20241022').cacheWrite).toBe(0.00375);
   });
 
   it('Flow system prompt layout puts static role/constitution before business context and per-turn dynamic sections', () => {

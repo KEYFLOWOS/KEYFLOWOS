@@ -112,27 +112,29 @@ const logger = new Logger('ModelPricing');
  * `priced`; any other is billed at UNPRICED_FALLBACK_MODEL's rate with
  * `priced: false`, and the gap is logged once per model.
  */
-export interface ResolvedTokenPrice {
-  input: number;
-  output: number;
-  cachedInput: number;
-  cacheWrite: number;
-  priced: boolean;
+export function cachePriceFor(model: string): { cachedInput: number; cacheWrite: number } {
+  const known = Object.hasOwn(TOKEN_COST_PER_1K, model) ? TOKEN_COST_PER_1K[model] : undefined;
+  return cachedRatesFor(model, known?.input ?? TOKEN_COST_PER_1K[UNPRICED_FALLBACK_MODEL].input, Boolean(known));
 }
 
-function cachedRatesFor(model: string, baseInput: number) {
+function cachedRatesFor(model: string, baseInput: number, priced: boolean) {
+  if (!priced) return CACHED_TOKEN_COST_PER_1K[UNPRICED_FALLBACK_MODEL];
   const c = Object.hasOwn(CACHED_TOKEN_COST_PER_1K, model) ? CACHED_TOKEN_COST_PER_1K[model] : undefined;
   return { cachedInput: c?.cachedInput ?? baseInput, cacheWrite: c?.cacheWrite ?? baseInput };
 }
 
-export function priceFor(model: string): ResolvedTokenPrice {
+export function priceFor(model: string): { input: number; output: number; priced: boolean } {
+  // Own keys only: a model named like an Object.prototype member is not a price.
   const known = Object.hasOwn(TOKEN_COST_PER_1K, model) ? TOKEN_COST_PER_1K[model] : undefined;
-  if (known) return { ...known, ...cachedRatesFor(model, known.input), priced: true };
+  if (known) return { ...known, priced: true };
   if (!unpricedModelsWarned.has(model)) {
     unpricedModelsWarned.add(model);
-    logger.warn(`No token price for "${model}": billing at ${UNPRICED_FALLBACK_MODEL} rate.`);
+    logger.warn(
+      `No token price for model "${model}": billing it at the ${UNPRICED_FALLBACK_MODEL} rate and marking its rows ` +
+        `costStatus 'unpriced_estimate'. Add it to TOKEN_COST_PER_1K in llm-cost.service.ts.`,
+    );
   }
-  return { ...TOKEN_COST_PER_1K['gpt-4o'], ...CACHED_TOKEN_COST_PER_1K['gpt-4o'], priced: false };
+  return { ...TOKEN_COST_PER_1K['gpt-4o'], priced: false };
 }
 
 /**
@@ -150,6 +152,7 @@ export function computeTokenCost(
   },
 ): { inputCost: number; outputCost: number; totalCost: number; priced: boolean } {
   const costs = priceFor(model);
+  const cacheRates = cachedRatesFor(model, costs.input, costs.priced);
   const totalPrompt = Math.max(0, tokens.promptTokens);
   const cached = Math.min(totalPrompt, Math.max(0, tokens.cachedPromptTokens ?? 0));
   const cacheWrite = Math.min(Math.max(0, totalPrompt - cached), Math.max(0, tokens.cacheWriteTokens ?? 0));
@@ -157,8 +160,8 @@ export function computeTokenCost(
 
   const rawInput =
     (uncached / 1000) * costs.input +
-    (cached / 1000) * costs.cachedInput +
-    (cacheWrite / 1000) * costs.cacheWrite;
+    (cached / 1000) * cacheRates.cachedInput +
+    (cacheWrite / 1000) * cacheRates.cacheWrite;
   const rawOutput = (Math.max(0, tokens.completionTokens) / 1000) * costs.output;
 
   return {

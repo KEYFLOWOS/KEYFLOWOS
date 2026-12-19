@@ -1696,7 +1696,7 @@ export class ModelGatewayService {
         const completionTokens = chunk.usage.completion_tokens ?? 0;
         const cachedPromptTokens = (chunk.usage as { prompt_tokens_details?: { cached_tokens?: number } })
           .prompt_tokens_details?.cached_tokens;
-        const { totalCost } = computeTokenCost(model, {
+        const { totalCost: estimatedCost } = computeTokenCost(model, {
           promptTokens,
           completionTokens,
           cachedPromptTokens,
@@ -1707,7 +1707,7 @@ export class ModelGatewayService {
           completionTokens,
           totalTokens: promptTokens + completionTokens,
           ...(typeof cachedPromptTokens === 'number' && cachedPromptTokens > 0 ? { cachedPromptTokens } : {}),
-          estimatedCost: totalCost,
+          estimatedCost: Math.round(estimatedCost * 10000) / 10000,
           costStatus: costStatusFor(model),
         };
       }
@@ -1911,7 +1911,7 @@ export class ModelGatewayService {
 
     const promptTokens = inputTokens + cacheReadTokens + cacheWriteTokens;
     const totalTokens = promptTokens + outputTokens;
-    const { totalCost } = computeTokenCost(model, {
+    const { totalCost: estimatedCost } = computeTokenCost(model, {
       promptTokens,
       completionTokens: outputTokens,
       cachedPromptTokens: cacheReadTokens,
@@ -1926,7 +1926,7 @@ export class ModelGatewayService {
         totalTokens,
         ...(cacheReadTokens > 0 ? { cachedPromptTokens: cacheReadTokens } : {}),
         ...(cacheWriteTokens > 0 ? { cacheWriteTokens } : {}),
-        estimatedCost: totalCost,
+        estimatedCost: Math.round(estimatedCost * 10000) / 10000,
         costStatus: costStatusFor(model),
       },
     };
@@ -3053,7 +3053,7 @@ export class ModelGatewayService {
     const cachedPromptTokens = (response.usage as { prompt_tokens_details?: { cached_tokens?: number } } | undefined)
       ?.prompt_tokens_details?.cached_tokens;
     const totalTokens = promptTokens + completionTokens;
-    const { totalCost } = computeTokenCost(model, {
+    const { totalCost: estimatedCost } = computeTokenCost(model, {
       promptTokens,
       completionTokens,
       cachedPromptTokens,
@@ -3078,7 +3078,7 @@ export class ModelGatewayService {
         completionTokens,
         totalTokens,
         ...(typeof cachedPromptTokens === 'number' && cachedPromptTokens > 0 ? { cachedPromptTokens } : {}),
-        estimatedCost: totalCost,
+        estimatedCost: Math.round(estimatedCost * 10000) / 10000,
         costStatus: costStatusFor(model),
       },
     };
@@ -3183,7 +3183,7 @@ export class ModelGatewayService {
     const promptTokens = uncachedInputTokens + cacheReadTokens + cacheWriteTokens;
     const completionTokens = data.usage?.output_tokens ?? 0;
     const totalTokens = promptTokens + completionTokens;
-    const { totalCost } = computeTokenCost(model, {
+    const { totalCost: estimatedCost } = computeTokenCost(model, {
       promptTokens,
       completionTokens,
       cachedPromptTokens: cacheReadTokens,
@@ -3199,7 +3199,7 @@ export class ModelGatewayService {
         totalTokens,
         ...(cacheReadTokens > 0 ? { cachedPromptTokens: cacheReadTokens } : {}),
         ...(cacheWriteTokens > 0 ? { cacheWriteTokens } : {}),
-        estimatedCost: totalCost,
+        estimatedCost: Math.round(estimatedCost * 10000) / 10000,
         costStatus: costStatusFor(model),
       },
     };
