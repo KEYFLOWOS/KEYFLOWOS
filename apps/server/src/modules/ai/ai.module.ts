@@ -1,5 +1,9 @@
 import { Global, Module, forwardRef } from '@nestjs/common';
 import { AI_USAGE_PORT } from '../../core/ports/ai-usage.port';
+import {
+  AI_OVERSIGHT_PORT,
+  AI_MESSAGE_SENDER_PORT,
+} from '../../core/ports/ai-governance-and-messaging.port';
 import { AiController } from './ai.controller';
 import { AiSettingsController } from './ai-settings.controller';
 import { AiSettingsService } from './ai-settings.service';
@@ -118,6 +122,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     CodeExecutorService,
     BusinessGraphService,
     AiOversightService,
+    { provide: AI_OVERSIGHT_PORT, useExisting: AiOversightService },
     ApprovalRoutingService,
     AiApprovalsService,
     AiExecutionLogService,
@@ -154,6 +159,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     QueueService,
     CronSchedulerService,
     AiMessageSenderService,
+    { provide: AI_MESSAGE_SENDER_PORT, useExisting: AiMessageSenderService },
     SemanticMemoryService,
     RoleEngineService,
     UnifiedInboxService,
@@ -182,6 +188,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     FlowOrchestratorService,
     BusinessGraphService,
     AiOversightService,
+    AI_OVERSIGHT_PORT,
     ApprovalRoutingService,
     AiExecutionLogService,
     CapabilityModelService,
@@ -214,6 +221,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     QueueService,
     CronSchedulerService,
     AiMessageSenderService,
+    AI_MESSAGE_SENDER_PORT,
     SemanticMemoryService,
     RoleEngineService,
     UnifiedInboxService,

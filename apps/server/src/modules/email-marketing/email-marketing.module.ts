@@ -7,13 +7,12 @@ import { MarketingAiService } from './marketing-ai.service';
 import { MarketingStrategyService } from './marketing-strategy.service';
 import { CampaignSchedulerService } from './campaign-scheduler.service';
 import { CampaignIntelligenceService } from './campaign-intelligence.service';
-import { AiModule } from '../ai/ai.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 import { CommerceModule } from '../commerce/commerce.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
-  imports: [AiModule, SubscriptionsModule, CommerceModule, NotificationsModule],
+  imports: [SubscriptionsModule, CommerceModule, NotificationsModule],
   controllers: [EmailMarketingController, MarketingAiController, MarketingSyncController],
   providers: [EmailMarketingService, MarketingAiService, MarketingStrategyService, CampaignSchedulerService, CampaignIntelligenceService],
   exports: [EmailMarketingService],

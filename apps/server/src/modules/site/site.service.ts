@@ -4,7 +4,7 @@ import { Injectable, Inject, Optional, NotFoundException, BadRequestException, L
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { LegacyModulesService } from '../identity/legacy-modules.service';
+import { LegacyModulesService } from '../../core/identity/legacy-modules.service';
 import { PUBLIC_PRODUCT_SELECT, PUBLIC_SERVICE_SELECT } from '../catalog/catalog.service';
 import { publicBusinessStaffArgs, publicServiceBookingInfo, publicServiceBookingInfoSelect } from './public-service-booking-info';
 import { normalizeCurrency } from '../finance/posting.service';

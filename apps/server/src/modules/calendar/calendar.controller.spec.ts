@@ -17,7 +17,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard } from '../../core/auth/module-scope.guard';
 import { Reflector } from '@nestjs/core';
 import { CalendarSyncService } from './calendar-sync.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT } from '../../core/ports/ai-usage.port';
 import { PlanLimitGuard } from '../subscriptions/plan-limit.guard';
 
 interface DbEvent {
@@ -292,7 +292,7 @@ describe('CalendarController', () => {
           },
         },
         {
-          provide: AiUsageService,
+          provide: AI_USAGE_PORT,
           useValue: {
             trackAndComplete: vi.fn(async () => ({
               text: '{}',

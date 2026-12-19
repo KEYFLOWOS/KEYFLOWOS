@@ -1,6 +1,6 @@
 import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { LedgerReportingService, ReportBasis } from './ledger-reporting.service';
 import { readInvoiceMoney } from '../commerce/commerce-stats.service';
 import { normalizeCurrency } from '../finance/posting.service';
@@ -27,7 +27,7 @@ export class ReportsService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     @Inject(LedgerReportingService) private readonly ledger: LedgerReportingService,
   ) {}
 

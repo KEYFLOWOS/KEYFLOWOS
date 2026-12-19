@@ -53,7 +53,7 @@ import {
 } from './calendar-sync.service';
 import { CalendarConflictService } from './calendar-conflict.service';
 import { CalendarInsightService } from './calendar-insight.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { GoogleCalendarTemporalSyncService } from './connectors/google-calendar-temporal-sync.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertGoogleConnectOwner } from '../../core/connectors/google-suite.controller';
@@ -77,8 +77,8 @@ export class CalendarController {
     private readonly conflictService: CalendarConflictService,
     @Inject(CalendarInsightService)
     private readonly insightService: CalendarInsightService,
-    @Inject(AiUsageService)
-    private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT)
+    private readonly aiUsage: AiUsagePort,
     @Inject(GoogleCalendarTemporalSyncService)
     private readonly temporalSync: GoogleCalendarTemporalSyncService,
     @Inject(PrismaService)

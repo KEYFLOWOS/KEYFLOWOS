@@ -1,3 +1,4 @@
+import { AI_USAGE_PORT } from '../src/core/ports/ai-usage.port';
 /**
  * W8-GOOGLE-CONSENT-OWNER (REAL database; owner ruling D-99): every Google
  * connection for a business (Calendar, Drive, Contacts, Gmail, Analytics,
@@ -495,6 +496,7 @@ beforeAll(async () => {
       { provide: CalendarConflictService, useValue: {} },
       { provide: CalendarInsightService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: AI_USAGE_PORT, useValue: {} },
       // W10-GOOGLE-DOORS-REST ([V94D-T07]): the temporal-flow pull, recording.
       { provide: GoogleCalendarTemporalSyncService, useValue: temporalSync },
       // MicrosoftOAuthService's activity log, reached only by its callback (no case here).
