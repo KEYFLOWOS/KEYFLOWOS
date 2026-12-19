@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import type { GatewayMessage, TaskCategory } from '../ai/model-gateway.service';
@@ -34,7 +36,7 @@ function parseToolArguments(raw: string | null | undefined): { ok: true; args: R
     if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
       return { ok: true, args: parsed as Record<string, unknown> };
     }
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-tool-loop.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     // fall through: refused
   }
   return { ok: false };

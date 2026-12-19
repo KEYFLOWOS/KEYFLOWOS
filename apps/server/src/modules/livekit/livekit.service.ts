@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { AccessToken, AgentDispatchClient, RoomServiceClient, WebhookReceiver } from 'livekit-server-sdk';
@@ -200,7 +202,7 @@ export class LivekitService {
     const rooms = await this.roomClient().listRooms();
     return rooms
       .filter((r) => {
-        try { return JSON.parse(r.metadata || '{}').businessId === businessId; } catch { return false; }
+        try { return JSON.parse(r.metadata || '{}').businessId === businessId; } catch (__nfErr) { __kfNfLogger.warn(`[livekit.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`); return false; }
       })
       .map((r) => ({
         name: r.name,

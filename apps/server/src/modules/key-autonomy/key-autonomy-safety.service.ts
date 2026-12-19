@@ -181,19 +181,22 @@ export class KeyAutonomySafetyService {
     const existing = await this.prisma.client.businessAutonomyProfile.findUnique({
       where: { businessId },
     });
-    if (existing) return existing;
+    if (existing) {
+      return { ...existing, maxDailySpendTtd: Number(existing.maxDailySpendTtd) };
+    }
 
     const autopilot = await this.prisma.client.autopilotSettings.findUnique({
       where: { businessId },
       select: { maxDailyAutoActions: true },
     });
 
-    return this.prisma.client.businessAutonomyProfile.create({
+    const created = await this.prisma.client.businessAutonomyProfile.create({
       data: {
         businessId,
         maxDailyAutoActions: autopilot?.maxDailyAutoActions ?? 10,
       },
     });
+    return { ...created, maxDailySpendTtd: Number(created.maxDailySpendTtd) };
   }
 
   async updateProfile(
@@ -207,7 +210,7 @@ export class KeyAutonomySafetyService {
     }>,
   ): Promise<AutonomySafetyResult['profile'] & { id: string }> {
     await this.ensureProfile(businessId);
-    return this.prisma.client.businessAutonomyProfile.update({
+    const updated = await this.prisma.client.businessAutonomyProfile.update({
       where: { businessId },
       data: {
         globalKillSwitch: updates.globalKillSwitch,
@@ -217,6 +220,7 @@ export class KeyAutonomySafetyService {
         notifyOnBlock: updates.notifyOnBlock,
       },
     });
+    return { ...updated, maxDailySpendTtd: Number(updated.maxDailySpendTtd) };
   }
 
   private today(): Date {

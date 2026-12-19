@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { KeyInboxService } from '../key-inbox/key-inbox.service';
+import { KEY_INBOX_PORT, KeyInboxPort } from '../../core/ports/platform-ports';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { KEY_INBOX_CHANNELS, normalizeKeyInboxChannel, type KeyInboxChannel } from '../key-inbox/key-inbox.constants';
@@ -66,7 +66,7 @@ export class MetaSocialIngestionService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
+    @Inject(KEY_INBOX_PORT) private readonly keyInbox: KeyInboxPort,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
     @Inject(EventEmitter2) private readonly events?: EventEmitter2,
   ) {}

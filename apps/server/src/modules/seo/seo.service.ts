@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -518,7 +520,7 @@ export class SeoService {
             },
           });
           updated++;
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[seo.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           this.logger.warn(`Failed to parse URL: ${url}`);
         }
       }

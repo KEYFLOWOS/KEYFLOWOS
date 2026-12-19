@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger } from '@nestjs/common';
 import { db } from '@keyflow/db';
 import {
@@ -377,7 +379,7 @@ export class SyncEngineService {
       try {
         parsedMeta =
           typeof row.meta === 'string' ? JSON.parse(row.meta) : (row.meta as Record<string, unknown>);
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[sync-engine.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         parsedMeta = undefined;
       }
     }

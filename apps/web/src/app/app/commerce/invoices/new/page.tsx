@@ -50,7 +50,7 @@ function readDuplicateInvoiceDraft(): DuplicateInvoiceDraft | null {
   if (!dup) return null;
   try {
     return JSON.parse(dup) as DuplicateInvoiceDraft;
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -109,7 +109,7 @@ export default function NewInvoicePage() {
         if (!mountedRef.current) return;
         setContacts(contactsRes.data?.contacts ?? []);
         setProducts((productsRes.data ?? []).map(p => p as Product));
-      } catch { toast.error("Failed to load data"); }
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to load data"); }
       finally { if (mountedRef.current) setLoading(false); }
     };
     void init();
