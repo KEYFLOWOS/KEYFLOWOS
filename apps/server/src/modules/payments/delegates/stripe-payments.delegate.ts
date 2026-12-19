@@ -206,7 +206,7 @@ export class StripePaymentsDelegate {
     // a delivery speaks for that tenant only; null when the deployment's
     // secret (Stripe's alone) verified it.
     let signedForBusinessId: string | null = null;
-    if (envSecret && signatureHeader && this.verifyStripeSignature(rawPayload, signatureHeader, envSecret)) {
+    if (envSecret && signatureHeader && this.host.verifyStripeSignature(rawPayload, signatureHeader, envSecret)) {
       signatureOk = true;
     } else if (signatureHeader) {
       const inv = candidateInvoiceId
@@ -216,7 +216,7 @@ export class StripePaymentsDelegate {
           }).catch(() => null)
         : null;
       const businessSecret = (inv?.business.metaData as Record<string, any> | null)?.stripeWebhookSecret as string | undefined;
-      if (inv && businessSecret && this.verifyStripeSignature(rawPayload, signatureHeader, businessSecret)) {
+      if (inv && businessSecret && this.host.verifyStripeSignature(rawPayload, signatureHeader, businessSecret)) {
         signatureOk = true;
         signedForBusinessId = inv.businessId;
       } else if (!inv && candidateOrderId && typeof candidateOrderId === 'string') {
@@ -234,7 +234,7 @@ export class StripePaymentsDelegate {
           )
           .catch(() => null);
         const own = order ? storeStripeCredentials(order.business?.metaData) : null;
-        if (order && own && this.verifyStripeSignature(rawPayload, signatureHeader, own.webhookSecret)) {
+        if (order && own && this.host.verifyStripeSignature(rawPayload, signatureHeader, own.webhookSecret)) {
           signatureOk = true;
           signedForBusinessId = order.businessId;
         }
@@ -244,7 +244,7 @@ export class StripePaymentsDelegate {
       // still resolve the store's own webhook secret from the settled Stripe
       // payment row matching their charge / payment_intent id.
       if (!signatureOk && STRIPE_REFUND_EVENTS.has(eventType)) {
-        const matchedBusinessId = await this.verifyStoreStripeRefundSignature(rawPayload, signatureHeader, obj);
+        const matchedBusinessId = await this.host.verifyStoreStripeRefundSignature(rawPayload, signatureHeader, obj);
         if (matchedBusinessId) {
           signatureOk = true;
           signedForBusinessId = matchedBusinessId;
@@ -269,12 +269,12 @@ export class StripePaymentsDelegate {
     // R0-20d this is its only binding (its refusals keep its own label).
     const refusedProvider = opts.refusedProvider ?? STRIPE_REFUSED_PROVIDER;
     if (STRIPE_PAYMENT_EVENTS.has(eventType)) {
-      await this.bindStripePaymentEvent(event, signedForBusinessId, refusedProvider);
+      await this.host.bindStripePaymentEvent(event, signedForBusinessId, refusedProvider);
     }
     // W1F-STORE-STRIPE-R0 (D-196, D-138): platform-signed refund events MUST
     // NEVER refund or mutate a storefront order on either webhook endpoint.
     if (STRIPE_REFUND_EVENTS.has(eventType)) {
-      await this.bindStripeRefundEvent(event, signedForBusinessId, refusedProvider);
+      await this.host.bindStripeRefundEvent(event, signedForBusinessId, refusedProvider);
     }
 
     // Provider-event-id idempotency: if Stripe re-delivers this `evt_...`,
@@ -308,16 +308,16 @@ export class StripePaymentsDelegate {
             this.host.logger.log(`Stripe ${eventType} ${event.id ?? ''} is ${String(obj?.payment_status)}; nothing recorded until it is paid`);
             return { ok: true, received: true };
           }
-          await this.processStripeChargeOrSession(eventType, obj, event.id, signedForBusinessId);
+          await this.host.processStripeChargeOrSession(eventType, obj, event.id, signedForBusinessId);
           return { ok: true, received: true, processed: eventType };
         case 'charge.succeeded':
         case 'payment_intent.succeeded':
-          await this.processStripeChargeOrSession(eventType, obj, event.id, signedForBusinessId);
+          await this.host.processStripeChargeOrSession(eventType, obj, event.id, signedForBusinessId);
           return { ok: true, received: true, processed: eventType };
         case 'charge.refunded':
         case 'refund.created':
         case 'charge.refund.updated':
-          await this.processStripeRefund(eventType, obj, signedForBusinessId);
+          await this.host.processStripeRefund(eventType, obj, signedForBusinessId);
           return { ok: true, received: true, processed: eventType };
         default:
           return { ok: true, received: true };
@@ -381,7 +381,7 @@ export class StripePaymentsDelegate {
     }).catch(() => []);
     for (const biz of businesses) {
       const own = storeStripeCredentials(biz.metaData);
-      if (own && this.verifyStripeSignature(rawPayload, signatureHeader, own.webhookSecret)) {
+      if (own && this.host.verifyStripeSignature(rawPayload, signatureHeader, own.webhookSecret)) {
         return biz.id;
       }
     }
@@ -411,7 +411,7 @@ export class StripePaymentsDelegate {
         select: { id: true, businessId: true },
       });
       if (order) {
-        await this.refuseStripePaymentEvent(
+        await this.host.refuseStripePaymentEvent(
           event,
           { kind: 'order', id: order.id, businessId: order.businessId },
           'business',
@@ -434,12 +434,12 @@ export class StripePaymentsDelegate {
     if (matches.length === 0) return;
     let firstStore: { orderId: string; businessId: string } | null = null;
     for (const match of matches) {
-      const store = await this.stripeStorefrontSettlementOf(match);
+      const store = await this.host.stripeStorefrontSettlementOf(match);
       if (!store) return; // Matches a non-storefront invoice payment; let invoice refund path decide.
       firstStore ??= store;
     }
     if (firstStore) {
-      await this.refuseStripePaymentEvent(
+      await this.host.refuseStripePaymentEvent(
         event,
         { kind: 'order', id: firstStore.orderId, businessId: firstStore.businessId },
         'business',
@@ -515,7 +515,7 @@ export class StripePaymentsDelegate {
           : !positiveAmount
             ? 'amount'
             : null;
-      if (reason) await this.refuseStripePaymentEvent(event, { kind: 'invoice', id, businessId: invoice.businessId }, reason, refusedProvider);
+      if (reason) await this.host.refuseStripePaymentEvent(event, { kind: 'invoice', id, businessId: invoice.businessId }, reason, refusedProvider);
       return;
     }
 
@@ -540,7 +540,7 @@ export class StripePaymentsDelegate {
             : !positiveAmount || amountMinor !== Math.round(Number(order.total) * 100)
               ? 'amount'
               : null;
-    if (reason) await this.refuseStripePaymentEvent(event, { kind: 'order', id, businessId: order.businessId }, reason, refusedProvider);
+    if (reason) await this.host.refuseStripePaymentEvent(event, { kind: 'order', id, businessId: order.businessId }, reason, refusedProvider);
   }
 
   /** R0-20c: keeps the refusal (one webhook_events row per event id and label), then refuses the delivery: 400, nothing recorded. */
@@ -806,7 +806,7 @@ export class StripePaymentsDelegate {
       // settlement payment row predates Payment.reference stashing (reference is
       // null), map directly to that store order's checkout invoice payment.
       if (!found && signedForBusinessId && typeof obj?.metadata?.orderId === 'string' && obj.metadata.orderId) {
-        const fallback = await this.stripeStoreOrderPaymentByOrderId(obj.metadata.orderId, signedForBusinessId, lookupIds);
+        const fallback = await this.host.stripeStoreOrderPaymentByOrderId(obj.metadata.orderId, signedForBusinessId, lookupIds);
         if (fallback.unsettledOrder) {
           // COR-W1FS-NB1: store's own webhook verified this refund for an unsettled order
           // (checkout.session.completed not yet recorded); throw 409 so the claim is released for retry.
@@ -840,7 +840,7 @@ export class StripePaymentsDelegate {
       // business matches or several; the rule above holds for a service built
       // without it.
       const original = !signedForBusinessId && this.host.stripeConnector
-        ? await this.platformRefundOriginal(eventType, charge, refund.paymentIntent ?? null, originalWhere, ownsCharge)
+        ? await this.host.platformRefundOriginal(eventType, charge, refund.paymentIntent ?? null, originalWhere, ownsCharge)
         : found;
       if (!original) continue;
       if (!signedForBusinessId && !this.host.stripeConnector) {
@@ -860,7 +860,7 @@ export class StripePaymentsDelegate {
       // W1F-STORE-STRIPE-R0 (D-196, D-138): defense-in-depth — a storefront
       // order's Stripe settlement is refunded ONLY by an event verified with
       // that store's own Stripe account, never by the platform signature.
-      const store = await this.stripeStorefrontSettlementOf(original);
+      const store = await this.host.stripeStorefrontSettlementOf(original);
       if (store && signedForBusinessId !== store.businessId) {
         this.host.logger.error(
           `Stripe ${eventType} for charge ${charge} not recorded: it returns storefront order ${store.orderId}'s payment ` +
@@ -890,7 +890,7 @@ export class StripePaymentsDelegate {
           currency: (refund.currency || original.currency || 'USD').toUpperCase(),
           notes: refund.reason ?? null,
         },
-        (tx) => this.stripeRefundToRecord(tx, original, { amountMinor: refund.amount ?? 0, charge, cumulative: refund.cumulative }),
+        (tx) => this.host.stripeRefundToRecord(tx, original, { amountMinor: refund.amount ?? 0, charge, cumulative: refund.cumulative }),
         // Stripe refund rows written before V1-29c reference the charge id.
         [charge],
         undefined,
@@ -1079,7 +1079,7 @@ export class StripePaymentsDelegate {
       select: { id: true, providerPaymentId: true, invoiceId: true, businessId: true, currency: true, amount: true },
     });
     const businesses = [...new Set(matches.map((m) => m.businessId))];
-    const onPlatform = await this.onPlatformAccount(businesses);
+    const onPlatform = await this.host.onPlatformAccount(businesses);
     const owners: string[] = [];
     for (const businessId of businesses) {
       if (!onPlatform.has(businessId)) continue;
@@ -1089,7 +1089,7 @@ export class StripePaymentsDelegate {
         own = await connector.isOwnCharge(businessId, charge).catch(async (err: unknown) => {
           // A read on the platform account failed: the delivery fails. A read
           // on a key the business saved meanwhile is no answer at all.
-          if ((await this.onPlatformAccount([businessId])).has(businessId)) throw err;
+          if ((await this.host.onPlatformAccount([businessId])).has(businessId)) throw err;
           return false;
         });
         owns.set(key, own);
@@ -1108,7 +1108,7 @@ export class StripePaymentsDelegate {
     }
     const platformOwners = ownKey.filter((b) => owns.get(`${b} ${charge} platform`) === true);
     // An owner that saved a key of its own while it was asked answered from its own account.
-    const stillOnPlatform = owners.length > 0 ? await this.onPlatformAccount(owners) : new Set<string>();
+    const stillOnPlatform = owners.length > 0 ? await this.host.onPlatformAccount(owners) : new Set<string>();
     const confirmed = [...owners.filter((b) => stillOnPlatform.has(b)), ...platformOwners];
     if (confirmed.length !== 1) {
       const moved = owners.filter((b) => !stillOnPlatform.has(b));

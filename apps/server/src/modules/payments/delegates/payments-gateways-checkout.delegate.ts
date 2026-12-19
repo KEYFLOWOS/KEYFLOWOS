@@ -150,7 +150,7 @@ export class PaymentsGatewaysCheckoutDelegate {
    * unchanged by D-138, recorded as a deviation for an owner ruling.
    */
   async getAvailableGateways(businessId: string, payableCurrency?: string | null): Promise<GatewayInfo[]> {
-    return this.listGateways(businessId, payableCurrency, 'invoice');
+    return this.host.listGateways(businessId, payableCurrency, 'invoice');
   }
 
   /**
@@ -163,7 +163,7 @@ export class PaymentsGatewaysCheckoutDelegate {
    * stands in and is never mixed in.
    */
   async getStorefrontGateways(businessId: string, payableCurrency?: string | null): Promise<GatewayInfo[]> {
-    return this.listGateways(businessId, payableCurrency, 'storefront');
+    return this.host.listGateways(businessId, payableCurrency, 'storefront');
   }
 
   /**
@@ -194,7 +194,7 @@ export class PaymentsGatewaysCheckoutDelegate {
     credited?: number;
   }> {
     await this.host.assertBareIdInvoiceOpen(invoiceId, viewer);
-    return this.invoicePaymentStatus(invoiceId);
+    return this.host.invoicePaymentStatus(invoiceId);
   }
 
   /**
@@ -333,9 +333,9 @@ export class PaymentsGatewaysCheckoutDelegate {
     if (input.payableType === 'invoice' || input.payableType === 'mass_comm') {
       const invoiceId =
         input.payableType === 'mass_comm'
-          ? await this.resolveMassCommInvoiceId(input.payableId)
+          ? await this.host.resolveMassCommInvoiceId(input.payableId)
           : input.payableId;
-      return this.createInvoiceCheckout(
+      return this.host.createInvoiceCheckout(
         invoiceId,
         input.gateway,
         input.returnUrl,
@@ -352,7 +352,7 @@ export class PaymentsGatewaysCheckoutDelegate {
       if (!order) throw new BadRequestException('Storefront order not found');
       // P253 (FU-STORE-GATE-SIDE-DOORS, D-297/D-315): enforce the store legacy
       // gate directly instead of assuming an existing order implies access.
-      await this.assertStoreCheckoutOffered(order.businessId);
+      await this.host.assertStoreCheckoutOffered(order.businessId);
       // Trial-N review (G6PUB-SEC-2): closed in either status vocabulary (the marketplace route writes 'cancelled').
       if (order.paymentStatus === 'PAID' || isClosedStorefrontOrder(order)) {
         throw new BadRequestException('Storefront order is already paid or cancelled');
@@ -395,7 +395,7 @@ export class PaymentsGatewaysCheckoutDelegate {
       }
       // The ticket invoice's own tenant must be the viewer's too (no FK ties the two rows).
       await this.host.assertBareIdInvoiceOpen(attendee.paymentId, viewer);
-      return this.createInvoiceCheckout(
+      return this.host.createInvoiceCheckout(
         attendee.paymentId,
         input.gateway,
         input.returnUrl,
