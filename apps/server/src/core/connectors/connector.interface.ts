@@ -59,6 +59,13 @@ export interface ConnectorHealth {
   connectedAt: Date | null;
   connectedAccount: string | null;
   /**
+   * RR-CONNECTOR-CONFORMANCE (OQ-13 / D-336): distinguishes a business's own
+   * stored credential ('business') from a platform-level environment fallback
+   * ('platform') or absence of any credential ('none'). A platform env key
+   * alone never reports status 'connected'.
+   */
+  credentialSource?: 'business' | 'platform' | 'none';
+  /**
    * Connector-specific health details surfaced on the Connect hub card
    * (e.g. open calendar conflicts, oauth scope warnings).
    */
