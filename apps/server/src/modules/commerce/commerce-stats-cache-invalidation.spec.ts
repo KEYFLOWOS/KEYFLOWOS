@@ -158,14 +158,17 @@ describe('FU-COMMERCE-STATS-CACHE-WRITERS: live EventBusModule invalidation and 
   });
 
   it('caches within TTL and clears ONLY the affected businessId when any external invoice/payment/credit-note/order/booking/quote/product event fires', async () => {
-    const initialA = await stats.getCommerceStats('biz_a');
-    const initialB = await stats.getCommerceStats('biz_b');
+    const readStats = async (id: string): Promise<{ outstandingAmount: number }> =>
+      (await stats.getCommerceStats(id)) as { outstandingAmount: number };
+
+    const initialA = await readStats('biz_a');
+    const initialB = await readStats('biz_b');
     expect(initialA.outstandingAmount).toBe(200);
     expect(initialB.outstandingAmount).toBe(500);
 
     // Control: second read within 60s TTL serves from cache without hitting DB again.
     const hitsBefore = stats.getCacheMetrics().hits;
-    const cachedA = await stats.getCommerceStats('biz_a');
+    const cachedA = await readStats('biz_a');
     expect(cachedA.outstandingAmount).toBe(200);
     expect(stats.getCacheMetrics().hits).toBe(hitsBefore + 1);
 
@@ -192,10 +195,10 @@ describe('FU-COMMERCE-STATS-CACHE-WRITERS: live EventBusModule invalidation and 
       store.invoices[0].total = 200 + evt.delta;
       events.emit(evt.name, evt.payload);
 
-      const refreshedA = await stats.getCommerceStats('biz_a');
+      const refreshedA = await readStats('biz_a');
       expect(refreshedA.outstandingAmount, `event ${evt.name} must invalidate biz_a cache`).toBe(200 + evt.delta);
 
-      const stillCachedB = await stats.getCommerceStats('biz_b');
+      const stillCachedB = await readStats('biz_b');
       expect(stillCachedB.outstandingAmount, `event ${evt.name} for biz_a must NOT evict biz_b`).toBe(500);
     }
   });
