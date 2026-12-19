@@ -194,8 +194,10 @@ import PublicBookingPage from "../page";
 import { clickAndSettle } from "@/test/settle";
 
 let openSpy: MockInstance<typeof window.open>;
+const prevAppUrl = process.env.NEXT_PUBLIC_APP_URL;
 
 beforeEach(() => {
+  process.env.NEXT_PUBLIC_APP_URL = "https://app.v95q.test";
   net.posts = [];
   net.bookingAnswer = {};
   net.bookingAnswers = [];
@@ -213,6 +215,8 @@ afterEach(() => {
   cleanup();
   openSpy.mockRestore();
   window.localStorage.clear();
+  if (prevAppUrl === undefined) delete process.env.NEXT_PUBLIC_APP_URL;
+  else process.env.NEXT_PUBLIC_APP_URL = prevAppUrl;
 });
 
 /** Opens the storefront, checks out the cart's service and waits for the confirmation. */
