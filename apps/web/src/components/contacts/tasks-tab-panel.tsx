@@ -96,7 +96,7 @@ export function TasksTabPanel({ contact, tasks, onAddTask, onAddNote, onComplete
       });
       cancelEditTask();
       toast.success("Task updated");
-    } catch {
+    } catch (__nfErr) { console.warn(`[tasks-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update task");
     } finally {
       setEditTaskLoading(false);
@@ -117,7 +117,7 @@ export function TasksTabPanel({ contact, tasks, onAddTask, onAddNote, onComplete
       setNewTaskPriority("NORMAL");
       setNewTaskRemindAt("");
       setTaskComposerOpen(false);
-    } catch {
+    } catch (__nfErr) { console.warn(`[tasks-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to add task");
     } finally {
       setTaskLoading(false);
@@ -156,7 +156,7 @@ export function TasksTabPanel({ contact, tasks, onAddTask, onAddNote, onComplete
       await onAddNote(`Task: ${title}`, "general");
       setNoteCreatedFromTaskId(taskId);
       setTimeout(() => setNoteCreatedFromTaskId(null), 2000);
-    } catch {
+    } catch (__nfErr) { console.warn(`[tasks-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create note from task");
     }
   };
@@ -394,7 +394,7 @@ export function TasksTabPanel({ contact, tasks, onAddTask, onAddNote, onComplete
                       <div className="flex items-start gap-2">
                         {onCompleteTask && (
                           <button
-                            onClick={async () => { try { await onCompleteTask(task.id, task.status ?? undefined); } catch { toast.error("Failed to update task status"); } }}
+                            onClick={async () => { try { await onCompleteTask(task.id, task.status ?? undefined); } catch (__nfErr) { console.warn(`[tasks-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to update task status"); } }}
                             className={`mt-0.5 shrink-0 w-5 h-5 rounded-full border-2 transition-colors flex items-center justify-center ${
                               isDone ? "border-[hsl(var(--kf-accent2))] bg-[hsl(var(--kf-accent2))]/20 hover:border-muted-foreground/40 hover:bg-transparent" : "border-muted-foreground/40 hover:border-[hsl(var(--kf-accent2))] hover:bg-[hsl(var(--kf-accent2))]/10"
                             }`}
@@ -464,7 +464,7 @@ export function TasksTabPanel({ contact, tasks, onAddTask, onAddNote, onComplete
                       )}
                       <div className="flex-1" />
                       {onDeleteTask && (
-                        <button onClick={async () => { try { await onDeleteTask(task.id); } catch { toast.error("Failed to delete task"); } }} className="p-1.5 rounded-md hover:bg-red-500/20 transition-colors" title="Delete task">
+                        <button onClick={async () => { try { await onDeleteTask(task.id); } catch (__nfErr) { console.warn(`[tasks-tab-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to delete task"); } }} className="p-1.5 rounded-md hover:bg-red-500/20 transition-colors" title="Delete task">
                           <Trash2 className="w-3.5 h-3.5 text-red-400" />
                         </button>
                       )}

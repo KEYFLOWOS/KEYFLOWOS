@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { AiOversightService } from '../ai/ai-oversight.service';
@@ -427,7 +429,7 @@ export class AutonomyOrchestratorService {
           tier = 'supervised';
           reasons.push(`Action ${executableAction} requires approval by static policy`);
         }
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[autonomy-orchestrator.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         // Unknown executable action — ignore static metadata.
       }
     }
@@ -519,7 +521,7 @@ export class AutonomyOrchestratorService {
         hash |= 0;
       }
       return hash.toString(16);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[autonomy-orchestrator.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return '0';
     }
   }

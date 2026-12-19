@@ -141,7 +141,7 @@ describe('the onboarding state cache is bounded', () => {
 // server-side history bounded by the cache, and answers the R0-P 503.
 // ---------------------------------------------------------------------------
 
-const TYPES_FILE = join(__dirname, '../blueprint/blueprint.types.ts');
+const TYPES_FILE = join(__dirname, '../../core/blueprint/blueprint.types.ts');
 
 /**
  * The real shape of a blueprint, read from blueprint.types.ts (the source of

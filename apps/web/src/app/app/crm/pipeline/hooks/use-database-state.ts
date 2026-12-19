@@ -130,14 +130,14 @@ function loadSavedViews(): SavedView[] {
         return [...DEFAULT_VIEWS, ...custom];
       }
     }
-  } catch { /* ignore */ }
+  } catch (__nfErr) { console.warn(`[use-database-state] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* ignore */ }
   return [...DEFAULT_VIEWS];
 }
 
 function persistSavedViews(views: SavedView[]) {
   try {
     localStorage.setItem(VIEWS_STORAGE_KEY, JSON.stringify(views));
-  } catch { /* ignore */ }
+  } catch (__nfErr) { console.warn(`[use-database-state] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* ignore */ }
 }
 
 const STORAGE_KEY = "kf_db_visible_cols";
@@ -150,14 +150,14 @@ function loadVisibleColumns(): Set<ColumnKey> {
       const parsed = JSON.parse(saved) as ColumnKey[];
       if (Array.isArray(parsed) && parsed.length > 0) return new Set(parsed);
     }
-  } catch { /* ignore */ }
+  } catch (__nfErr) { console.warn(`[use-database-state] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* ignore */ }
   return new Set(DEFAULT_VISIBLE_KEYS);
 }
 
 function saveVisibleColumns(keys: Set<ColumnKey>) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...keys]));
-  } catch { /* ignore */ }
+  } catch (__nfErr) { console.warn(`[use-database-state] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* ignore */ }
 }
 
 const SORTABLE_FIELDS = new Set<string>([
@@ -548,7 +548,7 @@ export function useDatabaseState({ businessId, contacts, onRefresh, initialSearc
     try {
       await Promise.resolve(onRefresh());
       toast.success("Contacts synced to local database");
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-database-state] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Sync failed");
     } finally {
       setSyncing(false);

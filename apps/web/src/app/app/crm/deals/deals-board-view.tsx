@@ -78,13 +78,13 @@ export function DealsBoardView({ businessId, deals, stages, reasons, onChanged }
         await bulkMoveDealStage(Array.from(selected), stageId, businessId);
         setSelected(new Set());
         toast.success(`Moved ${selected.size} deals`);
-      } catch {
+      } catch (__nfErr) { console.warn(`[deals-board-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Bulk move failed");
       }
     } else {
       try {
         await moveDealStage(id, stageId, businessId);
-      } catch {
+      } catch (__nfErr) { console.warn(`[deals-board-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Move failed");
       }
     }
@@ -99,7 +99,7 @@ export function DealsBoardView({ businessId, deals, stages, reasons, onChanged }
     try {
       await updateDeal(dealId, { value: parsed }, businessId);
       await onChanged();
-    } catch {
+    } catch (__nfErr) { console.warn(`[deals-board-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update value");
     }
   };
@@ -110,7 +110,7 @@ export function DealsBoardView({ businessId, deals, stages, reasons, onChanged }
     try {
       await updateDeal(dealId, { ownerUserId: trimmed === "" ? null : trimmed }, businessId);
       await onChanged();
-    } catch {
+    } catch (__nfErr) { console.warn(`[deals-board-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update owner");
     }
   };

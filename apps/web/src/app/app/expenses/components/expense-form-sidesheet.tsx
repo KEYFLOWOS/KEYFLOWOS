@@ -133,13 +133,13 @@ function isObjectLikePath(path: string): boolean {
     let next: string;
     try {
       next = decodeURIComponent(p);
-    } catch {
+    } catch (__nfErr) { console.warn(`[expense-form-sidesheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // R7: a path with a literal "%" ("100%.pdf", "invoice 50% deposit.pdf") will not decode as a whole: each run of
       // valid escapes is decoded on its own instead, and escapes that never decode are left as they are.
       next = p.replace(/(?:%[0-9A-Fa-f]{2})+/g, (run) => {
         try {
           return decodeURIComponent(run);
-        } catch {
+        } catch (__nfErr) { console.warn(`[expense-form-sidesheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           return run;
         }
       });
@@ -173,7 +173,7 @@ export function receiptKind(url: string | null | undefined, businessId: string |
   let parsed: URL;
   try {
     parsed = new URL(raw);
-  } catch {
+  } catch (__nfErr) { console.warn(`[expense-form-sidesheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "unavailable";
   }
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "unavailable";
@@ -184,14 +184,14 @@ export function receiptKind(url: string | null | undefined, businessId: string |
   try {
     const pageOrigin = typeof window !== "undefined" ? window.location.origin : undefined;
     apiHost = api ? hostKey(new URL(api, pageOrigin).hostname) : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[expense-form-sidesheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     apiHost = null;
   }
   // R6 S-1: the page's own host is an API host too: next.config rewrites /__api/* on it to the API whatever the base.
   let pageHost: string | null = null;
   try {
     pageHost = typeof window !== "undefined" ? hostKey(window.location.hostname) : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[expense-form-sidesheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     pageHost = null;
   }
   if (pageHost && hostKey(parsed.hostname) === pageHost && pageHost !== apiHost) return "unavailable";
@@ -550,7 +550,7 @@ export function ExpenseFormSideSheet({
         let arr: ArrayBuffer | null = null;
         try {
           arr = await file.arrayBuffer();
-        } catch {
+        } catch (__nfErr) { console.warn(`[expense-form-sidesheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           notices.push("its Drive copy was not made");
         }
         if (arr) uploadToDrive({

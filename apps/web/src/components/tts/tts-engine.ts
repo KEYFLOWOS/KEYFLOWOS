@@ -65,7 +65,7 @@ export function loadTtsSettings(): TtsSettings {
         autoSpeak: parsed.autoSpeak !== false,
       };
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[tts-engine] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // ignore
   }
   return {
@@ -80,7 +80,7 @@ export function loadTtsSettings(): TtsSettings {
 export function saveTtsSettings(settings: TtsSettings) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-  } catch {
+  } catch (__nfErr) { console.warn(`[tts-engine] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // ignore
   }
 }
@@ -212,7 +212,7 @@ export class TtsEngine {
       const hasStoredPreference = (() => {
         try {
           return localStorage.getItem(STORAGE_KEY) !== null;
-        } catch {
+        } catch (__nfErr) { console.warn(`[tts-engine] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           return true;
         }
       })();
@@ -223,7 +223,7 @@ export class TtsEngine {
           if (best.defaultVoice) this.setVoice(best.defaultVoice);
         }
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[tts-engine] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // best-effort
     }
   }
@@ -355,7 +355,7 @@ export class TtsEngine {
       try {
         const blob = await this.fetchServerAudio(next, provider, businessId);
         if (blob) audioCache.set(index, blob);
-      } catch {
+      } catch (__nfErr) { console.warn(`[tts-engine] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // ignore prefetch failures
       }
     };

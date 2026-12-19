@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger } from '@nestjs/common';
 import WebSocket from 'ws';
 import { keyDisabled } from '../../core/config/env';
@@ -138,7 +140,7 @@ export class RealtimeBridgeService {
       let event: Record<string, unknown>;
       try {
         event = JSON.parse(String(raw)) as Record<string, unknown>;
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[realtime-bridge.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         return;
       }
       const type = event.type as string;
@@ -201,7 +203,7 @@ export class RealtimeBridgeService {
         }
       },
       close: () => {
-        try { ws.close(); } catch { /* ignore */ }
+        try { ws.close(); } catch (__nfErr) { __kfNfLogger.warn(`[realtime-bridge.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`); /* ignore */ }
       },
     };
   }

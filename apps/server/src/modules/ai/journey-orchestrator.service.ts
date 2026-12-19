@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, OnModuleInit } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -114,7 +116,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
       if (!sightRefusal && this.shouldExecuteStep(step, boundPayload, previousResults)) {
         try {
           sightRefusal = toolSight.invocationRefusal(step.toolName, step.inputMapping(boundPayload, previousResults));
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[journey-orchestrator.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           /* a mapping that throws here is judged again when the step is stored */
         }
       }
@@ -259,7 +261,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
     if (step.condition) {
       try {
         return step.condition(payload, previousResults);
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[journey-orchestrator.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         return false;
       }
     }

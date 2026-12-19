@@ -88,7 +88,7 @@ export default function AssetDetailPage() {
       await deleteAsset(businessId, asset.id);
       toast.success("Asset deleted");
       router.push("/app/assets");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete");
       setActionLoading(null);
     }
@@ -105,7 +105,7 @@ export default function AssetDetailPage() {
       toast.success("Asset updated");
       setEditing(false);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Update failed");
     } finally {
       setActionLoading(null);
@@ -120,7 +120,7 @@ export default function AssetDetailPage() {
       toast.success("Tag added");
       setNewTag("");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to add tag");
     } finally {
       setActionLoading(null);
@@ -134,7 +134,7 @@ export default function AssetDetailPage() {
       await untagAsset(businessId, asset.id, tag);
       toast.success("Tag removed");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to remove tag");
     } finally {
       setActionLoading(null);
@@ -154,7 +154,7 @@ export default function AssetDetailPage() {
       setTrackType("");
       setTrackId("");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to track usage");
     } finally {
       setActionLoading(null);

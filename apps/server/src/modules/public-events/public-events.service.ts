@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -113,7 +115,7 @@ export class PublicEventsService {
           },
           data: { contactId: contact.id },
         });
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[public-events.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         // visitor row may not exist yet; ignore.
       }
     }
@@ -182,7 +184,7 @@ export class PublicEventsService {
         },
         data: { contactId: input.contactId },
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[public-events.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       // visitor row may not exist for this cookie yet; safe to ignore.
     }
 

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { createHmac, timingSafeEqual } from 'crypto';
@@ -193,7 +195,7 @@ export class MetaSocialConnector implements IConnector {
     const provided = signature.slice('sha256='.length);
     try {
       return timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(provided, 'hex'));
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[meta-social.connector] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -140,7 +142,7 @@ export class EmailMarketingService {
         return parsed;
       }
       return null;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[email-marketing.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }
@@ -171,7 +173,7 @@ export class EmailMarketingService {
         result |= token.charCodeAt(i) ^ expected.charCodeAt(i);
       }
       return result === 0;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[email-marketing.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }

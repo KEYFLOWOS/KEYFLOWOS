@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BasePublisher, PublishResult, RecentPost } from './base-publisher';
 
 export class LinkedInPublisher extends BasePublisher {
@@ -74,7 +76,7 @@ export class LinkedInPublisher extends BasePublisher {
         headers: { 'Authorization': `Bearer ${connection.token}` },
       });
       return response.ok;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[linkedin-publisher] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }
@@ -100,7 +102,7 @@ export class LinkedInPublisher extends BasePublisher {
         publishedAt: el.publishedAt ? new Date(el.publishedAt).toISOString() : el.createdAt ? new Date(el.createdAt).toISOString() : undefined,
         externalUrl: `https://www.linkedin.com/feed/update/${encodeURIComponent(el.id)}`,
       }));
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[linkedin-publisher] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
   }
