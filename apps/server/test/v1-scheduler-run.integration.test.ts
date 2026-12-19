@@ -204,7 +204,7 @@ async function seedFixtures() {
   });
 
   const coaSeeder = new ChartOfAccountsSeederService({ client: db } as any);
-  await coaSeeder.seedForBusiness(ID.bizGmail);
+  await coaSeeder.ensureDefaults(ID.bizGmail);
 }
 
 beforeAll(async () => {
@@ -276,7 +276,7 @@ describe('GATE-SCHEDULER-RUN (V1-68, P0 launch gate)', () => {
     growth.onModuleInit();
     momentum.onModuleInit();
     await analytics.generateDailySnapshots();
-    await scans.runAllScans();
+    scans.runAllScansTick();
     cortexRealtime.handlePeriodicHealthPushTick();
 
     growth.onModuleDestroy();
@@ -289,7 +289,11 @@ describe('GATE-SCHEDULER-RUN (V1-68, P0 launch gate)', () => {
     const events = new EventEmitter2();
     const posting = new PostingService(prismaSvc);
     const coaSeeder = new ChartOfAccountsSeederService(prismaSvc);
-    const timelineStub = { logContactEvent: vi.fn().mockResolvedValue(null), logEvent: vi.fn().mockResolvedValue(null) } as any;
+    const timelineStub = {
+      logContactEvent: vi.fn().mockResolvedValue(null),
+      logEvent: vi.fn().mockResolvedValue(null),
+      recordEvent: vi.fn().mockResolvedValue(null),
+    } as any;
     const revenuePosting = new RevenuePostingService(prismaSvc, posting, coaSeeder, timelineStub);
     const expensePosting = new ExpensePostingService(prismaSvc, posting, coaSeeder);
     const workflow = new InvoiceWorkflowService(prismaSvc, events, revenuePosting, expensePosting);
@@ -411,7 +415,11 @@ describe('GATE-SCHEDULER-RUN (V1-68, P0 launch gate)', () => {
     const events = new EventEmitter2();
     const posting = new PostingService(prismaSvc);
     const coaSeeder = new ChartOfAccountsSeederService(prismaSvc);
-    const timelineStub = { logContactEvent: vi.fn().mockResolvedValue(null), logEvent: vi.fn().mockResolvedValue(null) } as any;
+    const timelineStub = {
+      logContactEvent: vi.fn().mockResolvedValue(null),
+      logEvent: vi.fn().mockResolvedValue(null),
+      recordEvent: vi.fn().mockResolvedValue(null),
+    } as any;
     const revenuePosting = new RevenuePostingService(prismaSvc, posting, coaSeeder, timelineStub);
     const expensePosting = new ExpensePostingService(prismaSvc, posting, coaSeeder);
 
