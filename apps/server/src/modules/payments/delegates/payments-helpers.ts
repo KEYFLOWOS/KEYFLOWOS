@@ -1,3 +1,5 @@
+import type { Prisma } from '@prisma/client';
+import type { Client, OrdersController } from '@paypal/paypal-server-sdk';
 import { isLostTransactionConflict } from '../../../core/prisma/transaction-conflict';
 import { storePaypalCredentials } from '../storefront-checkout-methods';
 
@@ -367,4 +369,58 @@ export interface PaymentsHost {
     businessId: string;
     returnUrl?: string;
   }): Promise<{ paymentId?: string; redirectUrl?: string; status: string }>;
+  assertStoreCheckoutOffered(businessId: string): Promise<void>;
+  stripeRefundToRecord(tx: Prisma.TransactionClient, original: RefundOriginal, refund: { amountMinor: number; charge: string; cumulative: boolean }): Promise<number>;
+  getPaypalClient(clientId?: string, clientSecret?: string): { client: Client; ordersController: OrdersController } | null;
+  listGateways(businessId: string, payableCurrency: string | null | undefined, surface: 'invoice' | 'storefront'): Promise<GatewayInfo[]>;
+  verifyStripeSignature(rawPayload: string, signatureHeader: string, secret: string): boolean;
+  verifyStoreStripeRefundSignature(rawPayload: string, signatureHeader: string, obj: unknown): Promise<string | null>;
+  bindStripeRefundEvent(event: { id?: string; type?: string; data?: { object?: unknown } }, signedForBusinessId: string | null, refusedProvider: StripeRefusedProvider): Promise<void>;
+  bindStripePaymentEvent(event: { id?: string; type?: string; data?: { object?: unknown } }, signedForBusinessId: string | null, refusedProvider: StripeRefusedProvider): Promise<void>;
+  refuseStripePaymentEvent(event: { id?: string; type?: string }, target: { kind: 'invoice' | 'order'; id: string; businessId: string }, reason: string, refusedProvider: StripeRefusedProvider): Promise<never>;
+  processStripeChargeOrSession(eventType: string, obj: any, eventId: string | undefined, signedForBusinessId?: string | null): Promise<void>;
+  processStripeRefund(eventType: string, obj: any, signedForBusinessId: string | null): Promise<void>;
+  stripeStorefrontSettlementOf(payment: { providerPaymentId: string; invoiceId: string; businessId: string }): Promise<{ orderId: string; businessId: string } | null>;
+  stripeStoreOrderPaymentByOrderId(orderId: string, businessId: string, lookupIds: string[]): Promise<{ payment: RefundOriginal | null; unsettledOrder: boolean }>;
+  platformRefundOriginal(eventType: string, charge: string, paymentIntent: string | null, originalWhere: Prisma.PaymentWhereInput, owns: Map<string, boolean>): Promise<RefundOriginal | null>;
+  onPlatformAccount(businessIds: string[]): Promise<Set<string>>;
+  verifyPaypalSignature(headers: Record<string, string | undefined>, rawPayload: string, sandbox: boolean, creds?: PaypalWebhookCredentials): Promise<boolean>;
+  resolvePaypalBusinessCreds(resource: any, eventType?: string): Promise<PaypalWebhookCredentials | null>;
+  paypalAppOfInvoice(businessId: string): Promise<string | null>;
+  resolvePaypalStorefrontCreds(resource: any): Promise<PaypalWebhookCredentials | null>;
+  paypalStorefrontSettlementOf(captureId: string | undefined): Promise<{ orderId: string; businessId: string; metaData: unknown } | null>;
+  processPaypalOrderCompleted(resource: any, eventId?: string, verifier?: PaypalVerifier): Promise<void>;
+  resolvePaypalInvoiceId(resource: any): Promise<{ invoiceId: string; businessId: string } | null>;
+  processPaypalCaptureCompleted(resource: any, eventId?: string, verifier?: PaypalVerifier): Promise<void>;
+  processPaypalRefund(resource: any, eventId?: string, verifier?: PaypalVerifier): Promise<void>;
+  paypalStoreRefundToRecord(tx: Prisma.TransactionClient, original: RefundOriginal, refundId: string, amount: number): Promise<number>;
+  invoicePaymentStatus(invoiceId: string): Promise<{
+    status: string;
+    paid: number;
+    remaining: number;
+    currency: string;
+    lastPaymentAt: Date | null;
+    credited?: number;
+  }>;
+  keepWipayRequestedAmount(invoice: { id: string; businessId: string }, amount: number): Promise<void>;
+  wipayRequestedInvoiceTotals(invoice: { id: string; businessId: string; total: unknown }): Promise<number[]>;
+  refuseWipayCurrency(input: {
+    transactionId: string;
+    payableType: 'invoice' | 'order';
+    payableId: string;
+    businessId: string;
+    currency: string | null | undefined;
+    total: number;
+  }): Promise<{ success: boolean; invoiceId?: string; message: string }>;
+  refuseWipayPlatformAccount(input: {
+    transactionId: string;
+    payableType: 'invoice' | 'order';
+    payableId: string;
+    businessId: string;
+    currency: string | null | undefined;
+    total: number;
+  }): Promise<{ success: boolean; invoiceId?: string; message: string }>;
+  refuseWipayForVoidInvoice(invoice: { id: string; businessId: string; currency: string }, transactionId: string, total: number, claimed: boolean): Promise<{ success: boolean; invoiceId?: string; message: string }>;
+  createInvoiceCheckout(invoiceId: string, gateway: 'stripe' | 'paypal' | 'wipay', returnUrl?: string, successUrl?: string, cancelUrl?: string): Promise<{ type: 'redirect'; redirectUrl: string } | { type: 'paypal_order'; orderId: string }>;
+  resolveMassCommInvoiceId(invoiceId: string): Promise<string>;
 }

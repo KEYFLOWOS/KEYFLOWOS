@@ -167,8 +167,8 @@ export class PaypalPaymentsDelegate {
     // what that app may settle (an invoice: paypalAppOfInvoice).
     // PR210-PAYPAL-STORE-REFUND: a refund or reversal names only the capture it returns; a store's capture resolves
     // to that store's own app (resolvePaypalBusinessCreds), so its refund is never checked with the platform's.
-    const businessCreds = await this.resolvePaypalBusinessCreds(event.resource || {}, event.event_type);
-    const verified = await this.verifyPaypalSignature(headers, rawPayload, sandbox, businessCreds ?? undefined);
+    const businessCreds = await this.host.resolvePaypalBusinessCreds(event.resource || {}, event.event_type);
+    const verified = await this.host.verifyPaypalSignature(headers, rawPayload, sandbox, businessCreds ?? undefined);
     if (!verified) {
       securitySignals.record('webhook_signature_failed', 'paypal');
       throw new BadRequestException('Invalid PayPal webhook signature');
@@ -195,7 +195,7 @@ export class PaypalPaymentsDelegate {
     return this.host.underProviderEventClaim<WebhookAck>('paypal', event.id, async () => {
       switch (eventType) {
         case 'PAYMENT.CAPTURE.COMPLETED':
-          await this.processPaypalCaptureCompleted(resource, event.id, verifier);
+          await this.host.processPaypalCaptureCompleted(resource, event.id, verifier);
           return { ok: true, received: true, processed: eventType };
         case 'CHECKOUT.ORDER.COMPLETED':
           // For ORDER.COMPLETED, resource.id is the *order* id, not the
@@ -203,11 +203,11 @@ export class PaypalPaymentsDelegate {
           // Persist a Payment row per capture so refund linkage (which keys on
           // capture id) keeps working, and idempotency stays intact even if
           // PAYMENT.CAPTURE.COMPLETED also arrives for the same capture.
-          await this.processPaypalOrderCompleted(resource, event.id, verifier);
+          await this.host.processPaypalOrderCompleted(resource, event.id, verifier);
           return { ok: true, received: true, processed: eventType };
         case 'PAYMENT.CAPTURE.REFUNDED':
         case 'PAYMENT.CAPTURE.REVERSED':
-          await this.processPaypalRefund(resource, event.id, verifier);
+          await this.host.processPaypalRefund(resource, event.id, verifier);
           return { ok: true, received: true, processed: eventType };
         default:
           return { ok: true, received: true };
@@ -241,7 +241,7 @@ export class PaypalPaymentsDelegate {
    */
   async resolvePaypalBusinessCreds(resource: any, eventType?: string): Promise<PaypalWebhookCredentials | null> {
     if (eventType && PAYPAL_REFUND_EVENTS.has(eventType)) {
-      const store = await this.paypalStorefrontSettlementOf(paypalRefundedCaptureId(resource));
+      const store = await this.host.paypalStorefrontSettlementOf(paypalRefundedCaptureId(resource));
       // PR210 review (SEC-PR210-2, COR-PR210-3): a store that holds no PayPal setting of its own has no PayPal account
       // KeyFlow could have taken its order's capture into but the platform's (the platform's app settled storefront
       // orders before D-138; since D-138 such a store is offered no PayPal), so its capture's refund is the platform's
@@ -249,8 +249,8 @@ export class PaypalPaymentsDelegate {
       // own complete set only.
       if (store) return ownPaypalSettings(store.metaData) ? storefrontPaypalCredentials(store.businessId, store.metaData) : null;
     }
-    const link = await this.resolvePaypalInvoiceId(resource).catch(() => null);
-    if (!link) return this.resolvePaypalStorefrontCreds(resource);
+    const link = await this.host.resolvePaypalInvoiceId(resource).catch(() => null);
+    if (!link) return this.host.resolvePaypalStorefrontCreds(resource);
     const business = await this.host.prisma.client.business.findUnique({
       where: { id: link.businessId },
       select: { metaData: true },
@@ -364,7 +364,7 @@ export class PaypalPaymentsDelegate {
       return;
     }
     for (const cap of captures) {
-      await this.processPaypalCaptureCompleted(cap, eventId, verifier);
+      await this.host.processPaypalCaptureCompleted(cap, eventId, verifier);
     }
   }
 
@@ -411,7 +411,7 @@ export class PaypalPaymentsDelegate {
     }).catch(() => null);
     if (existing) return;
 
-    const link = await this.resolvePaypalInvoiceId(resource);
+    const link = await this.host.resolvePaypalInvoiceId(resource);
     if (!link) {
       const orderId: string | undefined =
         resource?.custom_id ||
@@ -446,7 +446,7 @@ export class PaypalPaymentsDelegate {
     // is the one the invoice's business takes PayPal with (its own settings, else the platform's): one business's own
     // app (a storefront order's store, or an invoice's business) never settles another business's invoice with money
     // paid into its own account, and the platform's app never settles the invoice of a business with its own PayPal.
-    const invoiceApp = await this.paypalAppOfInvoice(invoice.businessId);
+    const invoiceApp = await this.host.paypalAppOfInvoice(invoice.businessId);
     if (invoiceApp !== verifier.businessId) {
       this.host.logger.error(
         `PayPal capture ${captureId} for invoice ${invoice.id} not recorded: the webhook was verified with ` +
@@ -553,7 +553,7 @@ export class PaypalPaymentsDelegate {
       : null;
     // PR210 (D-138): a store's capture is refunded only by the app it was taken with (its store's own; the platform's
     // for a store holding no PayPal setting of its own, SEC-PR210-2), and a store's app refunds nothing else.
-    const store = captured ? await this.paypalStorefrontSettlementOf(captureId) : null;
+    const store = captured ? await this.host.paypalStorefrontSettlementOf(captureId) : null;
     const storeApp: PaypalVerifier | null = store
       ? ownPaypalSettings(store.metaData)
         ? { businessId: store.businessId, store: true }
@@ -582,7 +582,7 @@ export class PaypalPaymentsDelegate {
     }
     let invoice: { invoiceId: string; businessId: string; currency: string } | null = captured;
     if (!invoice) {
-      const link = await this.resolvePaypalInvoiceId(resource);
+      const link = await this.host.resolvePaypalInvoiceId(resource);
       if (link) {
         const inv = await this.host.prisma.client.invoice.findUnique({
           where: { id: link.invoiceId },
@@ -613,7 +613,7 @@ export class PaypalPaymentsDelegate {
       ? this.host.createRefundWithPosting(
           captured,
           refund,
-          store ? (tx) => this.paypalStoreRefundToRecord(tx, captured, refundId, amount) : async () => amount,
+          store ? (tx) => this.host.paypalStoreRefundToRecord(tx, captured, refundId, amount) : async () => amount,
           [],
           undefined,
           store && this.host.storeOrderService
@@ -775,7 +775,7 @@ export class PaypalPaymentsDelegate {
     const paypalClientId = meta.paypalClientId || process.env.PAYPAL_CLIENT_ID;
     const paypalClientSecret = meta.paypalClientSecret || process.env.PAYPAL_CLIENT_SECRET;
 
-    const paypal = this.getPaypalClient(paypalClientId, paypalClientSecret);
+    const paypal = this.host.getPaypalClient(paypalClientId, paypalClientSecret);
     if (!paypal) throw new Error('PayPal is not configured');
 
     try {

@@ -53,7 +53,7 @@ export class WipayPaymentsDelegate {
 
     // W5-CREDIT-AWARE-PAY review (SEC-CAP-1, CR-CAP-1; D-19): the amount asked is kept before WiPay is
     // called (a failed write starts no checkout), so the callback verifies against what was asked.
-    await this.keepWipayRequestedAmount(invoice, due);
+    await this.host.keepWipayRequestedAmount(invoice, due);
 
     const response = await fetch(apiUrl, {
       method: 'POST',
@@ -363,7 +363,7 @@ export class WipayPaymentsDelegate {
     // W5-CREDIT-AWARE-PAY (CR-V44-1; D-13): for an invoice that is an amount a checkout of it asked for,
     // as kept when it asked (review SEC-CAP-1..3, CR-CAP-1: wipayRequestedInvoiceTotals), or the whole
     // total a checkout made before it asked for.
-    const requestedTotals = invoice ? await this.wipayRequestedInvoiceTotals(invoice) : [Number(order!.total)];
+    const requestedTotals = invoice ? await this.host.wipayRequestedInvoiceTotals(invoice) : [Number(order!.total)];
     const requestedTotal = requestedTotals.find((t) => WipayPaymentsDelegate.wipayProofVerifies(apiKey, transaction_id, t, hash));
     if (requestedTotal === undefined) {
       // W10-WIPAY-KEY review SEC-W10WK-2 / WK-CR-1 (the D-105 deploy transition): a business with no WiPay key of
@@ -375,7 +375,7 @@ export class WipayPaymentsDelegate {
         ? requestedTotals.find((t) => WipayPaymentsDelegate.wipayProofVerifies(platformKey, transaction_id, t, hash))
         : undefined;
       if (platformTotal !== undefined) {
-        return this.refuseWipayPlatformAccount({
+        return this.host.refuseWipayPlatformAccount({
           transactionId: transaction_id!,
           payableType: invoice ? 'invoice' : 'order',
           payableId: order_id,
@@ -397,7 +397,7 @@ export class WipayPaymentsDelegate {
     // as money in the payable's.
     const payableCurrency = invoice ? invoice.currency : order!.currency;
     if (!WipayPaymentsDelegate.wipayTakesCurrency(payableCurrency)) {
-      return this.refuseWipayCurrency({
+      return this.host.refuseWipayCurrency({
         transactionId: transaction_id!,
         payableType: invoice ? 'invoice' : 'order',
         payableId: order_id,
@@ -414,7 +414,7 @@ export class WipayPaymentsDelegate {
     // recorded before the void is left to the duplicate answer below.
     // Review SEC-VN08-1: nothing is claimed yet, so the refusal only inserts its row (D-76).
     if (invoice?.status === 'VOID' && !(await this.host.paymentRecorded(transaction_id))) {
-      return this.refuseWipayForVoidInvoice(invoice, transaction_id!, requestedTotal, false);
+      return this.host.refuseWipayForVoidInvoice(invoice, transaction_id!, requestedTotal, false);
     }
 
     // Provider-event-id idempotency. WiPay's transaction_id (verified above)
@@ -471,7 +471,7 @@ export class WipayPaymentsDelegate {
           businessId: invoice!.businessId,
         });
         // VN-08: voided while this callback waited on the invoice lock; its claim is kept, marked refused.
-        if (!created) return this.refuseWipayForVoidInvoice(invoice!, wipayEventId, requestedTotal, true);
+        if (!created) return this.host.refuseWipayForVoidInvoice(invoice!, wipayEventId, requestedTotal, true);
 
         await this.host.invoiceWorkflow.reconcileFromPayments(order_id).catch((e) => {
           this.host.logger.warn(`WiPay reconcile failed for invoice ${order_id}: ${e instanceof Error ? e.message : e}`);
