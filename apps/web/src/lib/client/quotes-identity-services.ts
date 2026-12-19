@@ -1,8 +1,6 @@
-import { API_BASE, getAuthHeaders, emitUnauthorizedEvent } from "../api";
-import { setStoredBusinessId } from "../workspace";
 import { z } from "zod";
 import type { Contact, Invoice } from "./core-schemas";
-import { selectedBusinessId, apiGetSimple, apiPost, apiPatch, apiDelete, fetchWithAuthRetry, apiGet } from "./transport";
+import { selectedBusinessId, apiGetSimple, apiPost, apiPatch, apiDelete, apiGet } from "./transport";
 import { createIdempotencyInit } from "./crm-custom-fields-bookings";
 
 // ========== QUOTES ==========
@@ -281,81 +279,6 @@ export type BootstrapIdentityResult = {
   status?: number;
 };
 
-/**
- * Bootstraps the local User + Business + Membership for the freshly-authed
- * Supabase user. Uses a direct fetch (rather than the shared `apiPost`)
- * because the OAuth callback page needs to switch on the structured error
- * body — specifically the 409 `account_email_conflict` path added in task
- * #309 — to render a friendly "this email already exists" screen instead
- * of a generic error string.
- */
-export async function bootstrapIdentity(input: {
-  username?: string;
-  email?: string;
-  name?: string;
-  firstName?: string;
-  lastName?: string;
-  phone?: string;
-  avatarUrl?: string;
-  company?: string;
-  referralCode?: string;
-  identities?: unknown[];
-}): Promise<BootstrapIdentityResult> {
-  try {
-    const res = await fetchWithAuthRetry(`${API_BASE}/identity/bootstrap`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...getAuthHeaders(),
-      },
-      body: JSON.stringify(input),
-    });
-    const json: unknown = await res.json().catch(() => null);
-    if (res.ok && json && typeof json === "object") {
-      const data = json as BootstrapIdentityResponse;
-      if (data.business?.id) {
-        setStoredBusinessId(data.business.id);
-      }
-      return {
-        data,
-        error: null,
-        errorCode: null,
-        status: res.status,
-      };
-    }
-    if (!res.ok) {
-      const parsed = (typeof json === "object" && json !== null ? (json as Record<string, unknown>) : null);
-      const nestedMessage = parsed && typeof parsed.message === "object" && parsed.message !== null
-        ? (parsed.message as Record<string, unknown>)
-        : null;
-      const code =
-        (nestedMessage && typeof nestedMessage.code === "string" ? (nestedMessage.code as string) : null) ??
-        (parsed && typeof parsed.code === "string" ? (parsed.code as string) : null);
-      const message =
-        (nestedMessage && typeof nestedMessage.message === "string" ? (nestedMessage.message as string) : null) ??
-        (parsed && typeof parsed.message === "string" ? (parsed.message as string) : null) ??
-        res.statusText ??
-        "Request failed";
-      if (res.status === 401) emitUnauthorizedEvent("/identity/bootstrap");
-      return {
-        data: null,
-        error: message,
-        errorCode:
-          code === "account_email_conflict"
-            ? "account_email_conflict"
-            : code === "OWNER_MEMBERSHIP_REQUIRED"
-              ? "owner_membership_required"
-              : null,
-        status: res.status,
-      };
-    }
-    return { data: null, error: "Unexpected response", status: res.status };
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Network error";
-    return { data: null, error: message };
-  }
-}
-
 export type SignupResponse =
   | {
       status: "authenticated";
@@ -388,22 +311,6 @@ export type SignupRawError = {
   statusCode?: number;
 };
 
-export async function identitySignup(input: {
-  email: string;
-  password: string;
-  firstName?: string;
-  lastName?: string;
-  username?: string;
-  company?: string;
-  phone?: string;
-  referralCode?: string;
-}) {
-  return apiPost<SignupResponse>({
-    path: `/identity/signup`,
-    body: input,
-  });
-}
-
 /**
  * Server-driven sign-in. Sends credentials to `POST /identity/login` so
  * the backend can rate-limit, audit, and proxy to Supabase. The legacy
@@ -423,55 +330,6 @@ export type IdentityLoginResult = {
     | null;
   error: IdentityLoginError | null;
 };
-
-// Intentionally bypasses the shared `apiPost` helper: the login page
-// needs the backend's structured `{ code, message }` error body so it
-// can switch on the stable code (invalid_credentials, rate_limited,
-// email_not_confirmed, …). The shared helper coerces errors to a
-// flat string, which would force fragile substring matching.
-export async function identityLogin(input: {
-  email: string;
-  password: string;
-}): Promise<IdentityLoginResult> {
-  try {
-    const res = await fetch(`${API_BASE}/identity/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(input),
-    });
-    const json: unknown = await res.json().catch(() => null);
-    if (!res.ok) {
-      const obj = (typeof json === "object" && json !== null ? (json as Record<string, unknown>) : null);
-      return {
-        data: null,
-        error: {
-          code: obj && typeof obj.code === "string" ? obj.code : null,
-          message:
-            obj && typeof obj.message === "string"
-              ? obj.message
-              : res.statusText || "Sign-in failed",
-        },
-      };
-    }
-    return { data: json as IdentityLoginResult["data"], error: null };
-  } catch (err: unknown) {
-    return {
-      data: null,
-      error: { code: null, message: err instanceof Error ? err.message : "Network error" },
-    };
-  }
-}
-
-export async function identityResendVerification(email: string) {
-  return apiPost<{
-    status: "ok";
-    verificationRequired: boolean;
-    cooldownRemainingMs?: number;
-  }>({
-    path: `/identity/resend-verification`,
-    body: { email },
-  });
-}
 
 export async function fetchMe() {
   return apiGetSimple<{ id: string; email: string; name?: string | null; firstName?: string | null; lastName?: string | null; phone?: string | null; avatarUrl?: string | null; role: string }>(`/identity/me`);
