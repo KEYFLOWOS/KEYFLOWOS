@@ -237,7 +237,7 @@ export function HoursEditor({ hours, onChange, onSave, saving }: Props) {
                 ) : (
                   <button
                     onClick={() => setCopySource(key)}
-                    className="p-1 rounded-md hover:bg-[hsl(var(--kf-muted)/0.5)] transition-colors opacity-0 group-hover:opacity-100"
+                    className="p-1 rounded-md hover:bg-[hsl(var(--kf-muted)/0.5)] transition-colors opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
                     style={{ opacity: 0.4 }}
                     title="Copy hours to another day"
                   >

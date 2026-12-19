@@ -1,4 +1,4 @@
-import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject, forwardRef, ForbiddenException } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject, ForbiddenException } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
@@ -49,10 +49,10 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(forwardRef(() => AiOversightService)) private readonly governance: AiOversightService,
-    @Inject(forwardRef(() => AutonomyOrchestratorService)) private readonly autonomyOrchestrator: AutonomyOrchestratorService,
-    @Inject(forwardRef(() => KeyActionProposalService)) private readonly proposalService: KeyActionProposalService,
-    @Inject(forwardRef(() => FlowOrchestratorService)) private readonly flowOrchestrator: FlowOrchestratorService,
+    @Inject(AiOversightService) private readonly governance: AiOversightService,
+    @Inject(AutonomyOrchestratorService) private readonly autonomyOrchestrator: AutonomyOrchestratorService,
+    @Inject(KeyActionProposalService) private readonly proposalService: KeyActionProposalService,
+    @Inject(FlowOrchestratorService) private readonly flowOrchestrator: FlowOrchestratorService,
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
     @Inject(TimelineService) private readonly timeline: TimelineService,
     @Inject(QueueService) private readonly queue: QueueService,
