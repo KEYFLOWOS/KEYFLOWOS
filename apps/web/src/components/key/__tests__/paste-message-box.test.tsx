@@ -1158,3 +1158,63 @@ describe("lane review B-1 (D-404 OQ-KPB-02): when both halves are inside the hou
     expect(readBookingWhen(text, wed, hours).time).toBe(time);
   });
 });
+
+describe("FU-KPB-BARE-ZERO-HOUR: bare leading-zero hours stay 24-hour and PM spans multiple open days", () => {
+  const wed = new Date(2026, 11, 2, 10, 0, 0);
+  const all = (open: string, close: string) =>
+    Object.fromEntries(["sun", "mon", "tue", "wed", "thu", "fri", "sat"].map((d) => [d, { open, close }]));
+
+  it("treats a bare leading-zero hour ('at 09') as 24-hour as written, matching '09:00'", () => {
+    expect(readBookingWhen("at 09", wed, all("08:00", "21:30")).time).toBe("09:00");
+    expect(readBookingWhen("at 03", wed, all("08:00", "21:30")).time).toBeNull();
+    expect(readBookingWhen("at 08", wed, all("08:00", "21:30")).time).toBe("08:00");
+  });
+
+  it("pins PM across several open days when no day was read in the message", () => {
+    const variedHours = {
+      mon: { open: "08:00", close: "17:00" },
+      wed: { open: "08:00", close: "17:00" },
+      fri: { open: "12:00", close: "20:00" },
+    };
+    // No weekday named: spans include mon/wed (08-17) and fri (12-20); 18:00 is inside fri so PM wins.
+    expect(readBookingWhen("can I come at 6", wed, variedHours).time).toBe("18:00");
+    // 19:00 is inside fri so "at 7" reads 19:00 even though mon/wed close at 17:00.
+    expect(readBookingWhen("around 7 please", wed, variedHours).time).toBe("19:00");
+  });
+});
+
+describe("FU-KPB-DISCOUNT-COUNT: fixed-discount subtotal counts only lines that save (description + price)", () => {
+  it("ignores form lines missing a description or price when checking whether a fixed discount fits", async () => {
+    const { subtotalWithDraft, discountThatFits } = await import("@/components/key/paste-message-box");
+    const total = subtotalWithDraft(
+      [
+        { description: "", quantity: "1", unitPrice: "500" },
+        { description: "   ", quantity: "2", unitPrice: "250" },
+        { description: "Consultation", quantity: "1", unitPrice: "100" },
+        { description: "Missing price", quantity: "1", unitPrice: "" },
+      ],
+      [],
+      [],
+    );
+    expect(total).toBe(100);
+    expect(discountThatFits({ type: "FIXED", value: 200 }, total)).toEqual({
+      discount: null,
+      leftOut: { type: "FIXED", value: 200 },
+    });
+    expect(discountThatFits({ type: "FIXED", value: 100 }, total).discount).toEqual({
+      type: "FIXED",
+      value: 100,
+    });
+  });
+
+  it("counts new-item lines that have newItemName and a price", async () => {
+    const { subtotalWithDraft } = await import("@/components/key/paste-message-box");
+    expect(
+      subtotalWithDraft(
+        [{ isNewItem: true, newItemName: "Custom part", description: "", quantity: "2", unitPrice: "75" }],
+        [],
+        [],
+      ),
+    ).toBe(150);
+  });
+});

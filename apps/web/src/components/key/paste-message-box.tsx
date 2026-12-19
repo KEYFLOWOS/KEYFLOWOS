@@ -418,8 +418,15 @@ function readTime(text: string, spans: Span[]): string | null {
     found.push({ at, time });
   }
   for (const m of text.matchAll(new RegExp(BARE_HOUR.source, "g"))) {
-    const h = Number(m[1] ?? m[2]);
-    const at = h >= 1 && h <= 12 ? pickHalf(h, 0, spans, null) : null;
+    const raw = m[1] ?? m[2];
+    const h = Number(raw);
+    let at: number | null = null;
+    if (raw.startsWith("0")) {
+      // FU-KPB-BARE-ZERO-HOUR: a leading zero ("at 09") is 24-hour as written, matching "09:00".
+      at = h >= 0 && h <= 23 && inside(spans, h * 60) ? h * 60 : null;
+    } else if (h >= 1 && h <= 12) {
+      at = pickHalf(h, 0, spans, null);
+    }
     found.push({ at: m.index ?? 0, time: at === null ? null : hhmm(at) });
   }
   const refused = (at: number) => REFUSED_BEFORE.test(text.slice(Math.max(0, at - 40), at));
@@ -594,7 +601,14 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
  * at the price the form will give it (the catalog's for a catalog product, else the drafted price).
  */
 export function subtotalWithDraft(
-  formLines: Array<{ quantity: string; unitPrice: string; description?: string; productId?: string }>,
+  formLines: Array<{
+    quantity: string;
+    unitPrice: string;
+    description?: string;
+    productId?: string;
+    isNewItem?: boolean;
+    newItemName?: string;
+  }>,
   draftLines: DraftLine[],
   products: Array<Pick<Product, "id" | "price">>,
 ): number {
@@ -608,7 +622,17 @@ export function subtotalWithDraft(
     return Number.isFinite(a) ? a : 0;
   };
   let total = 0;
-  for (const l of formLines) total += line(l.quantity, l.unitPrice);
+  for (const l of formLines) {
+    // FU-KPB-DISCOUNT-COUNT: when form lines carry description fields, count only lines that save
+    // (a non-blank description/newItemName and a non-blank price), matching handleSave.
+    if (l.description !== undefined || l.newItemName !== undefined) {
+      const name = l.isNewItem
+        ? (l.newItemName?.trim() || l.description?.trim() || "")
+        : (l.description?.trim() || "");
+      if (!name || !String(l.unitPrice ?? "").trim()) continue;
+    }
+    total += line(l.quantity, l.unitPrice);
+  }
   for (const l of draftLines) {
     const product = l.productId ? products.find((p) => p.id === l.productId) : undefined;
     total += line(l.quantity, product ? product.price : l.unitPrice);
