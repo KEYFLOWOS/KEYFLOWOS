@@ -402,6 +402,18 @@ export class KeyCortexGateway
     }
     if (!(await this.stillAuthorized(clientInfo, true))) return;
 
+    // FU-KEY-WS-TEXT-TYPE: explicitly refuse non-text or empty chat payloads at entry before session or reasoning.
+    if (
+      typeof data !== 'object' ||
+      data === null ||
+      Array.isArray(data) ||
+      typeof data.text !== 'string' ||
+      data.text.trim().length === 0
+    ) {
+      client.emit('key:error', { message: 'Chat message text must be a non-empty string' });
+      return;
+    }
+
     const { userId, businessId } = clientInfo;
 
     try {
