@@ -32,6 +32,7 @@ import {
   type JourneyVariant,
   type LoadTiming,
 } from "./harness-settings";
+import { SPINNER_ANIMATION_RE } from "./journey-text";
 
 /**
  * GATE-HARNESS: the shared fixtures and helpers of the v1 journey specs
@@ -934,18 +935,37 @@ export async function coveringElement(target: Locator): Promise<string | null> {
  * backdrop's fade) has finished. A press during an entrance can land on a control that then moves before the release,
  * and the click goes to a common ancestor, so the control's onClick never runs while Playwright reports the click
  * done (FU-E2E-G5-CART-QTY-PHONE). getAnimations() also lists an animation whose start is still pending, which
- * Playwright's stability check (two equal frames) can pass at the from-keyframe. Infinite animations (spinners) are
- * left out. Bounded: a sheet still moving after `timeout` fails here, naming the animations.
+ * Playwright's stability check (two equal frames) can pass at the from-keyframe. Only known spinner/pulse infinite
+ * animations on a descendant are ignored; an infinite animation on the sheet itself or any non-spinner infinite
+ * animation is reported (FU-E2E-UNTILSTILL-INFINITE-ANIMATION). Bounded: a sheet still moving after `timeout` fails
+ * here, naming the animations.
  */
 export async function untilStill(sheet: Locator, what: string, timeout = 5_000): Promise<void> {
   await expect
     .poll(
       () =>
-        sheet.evaluate((el) =>
-          el
-            .getAnimations({ subtree: true })
-            .filter((a) => a.playState !== "finished" && a.playState !== "idle" && a.effect?.getComputedTiming().endTime !== Infinity)
-            .map((a) => `${(a as CSSAnimation).animationName || a.id || "animation"} (${a.playState}${a.pending ? ", pending" : ""})`),
+        sheet.evaluate(
+          (el, spinnerSource) => {
+            const spinnerRe = new RegExp(spinnerSource, "i");
+            return el
+              .getAnimations({ subtree: true })
+              .filter((a) => {
+                if (a.playState === "finished" || a.playState === "idle") return false;
+                const infinite = a.effect?.getComputedTiming().endTime === Infinity;
+                if (!infinite) return true;
+                const target = (a.effect as KeyframeEffect | null)?.target ?? null;
+                const name = (a as CSSAnimation).animationName || a.id || "";
+                return target === el || !spinnerRe.test(name);
+              })
+              .map((a) => {
+                const name = (a as CSSAnimation).animationName || a.id || "animation";
+                const qualifiers: string[] = [a.playState];
+                if (a.pending) qualifiers.push("pending");
+                if (a.effect?.getComputedTiming().endTime === Infinity) qualifiers.push("infinite");
+                return `${name} (${qualifiers.join(", ")})`;
+              });
+          },
+          SPINNER_ANIMATION_RE.source,
         ),
       { message: `${what}: its entrance animations finish`, timeout, intervals: [50, 100, 250] },
     )
