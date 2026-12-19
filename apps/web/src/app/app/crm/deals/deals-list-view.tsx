@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { AlertTriangle, Briefcase, Loader2, Trash2, Trophy, XCircle } from "lucide-react";
 import {
   bulkMoveDealStage,
@@ -61,28 +62,55 @@ export function DealsListView({ businessId, loading, deals, stages, reasons, onC
     if (selected.size === 0) return;
     setBulkBusy(true);
     try {
-      await bulkMoveDealStage(Array.from(selected), stageId, businessId);
-      setSelected(new Set());
+      const res = await bulkMoveDealStage(Array.from(selected), stageId, businessId);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
+      const moved = res.data?.moved ?? selected.size;
+      const failed = res.data?.failed ?? 0;
+      if (failed > 0) {
+        const firstErr = res.data?.results?.find((r) => !r.ok)?.error;
+        toast.error(firstErr ? `Moved ${moved}, ${failed} failed: ${firstErr}` : `Moved ${moved}, ${failed} failed`);
+      } else {
+        setSelected(new Set());
+      }
       await onChanged();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Bulk move failed");
     } finally { setBulkBusy(false); }
   };
 
   const onMove = async (id: string, stageId: string) => {
-    await moveDealStage(id, stageId, businessId);
-    await onChanged();
+    try {
+      const res = await moveDealStage(id, stageId, businessId);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
+      await onChanged();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Move failed");
+    }
   };
 
   const openReason = (id: string, kind: "WON" | "LOST") => setReasonModal({ open: true, kind, dealId: id });
 
   const submitReason = async ({ reasonId, reasonNotes }: { reasonId: string | null; reasonNotes: string }) => {
     if (!reasonModal.dealId) return;
-    if (reasonModal.kind === "WON") {
-      await winDeal(reasonModal.dealId, { reasonId, reasonNotes }, businessId);
-    } else {
-      await loseDeal(reasonModal.dealId, { reasonId, reasonNotes }, businessId);
+    try {
+      const res = reasonModal.kind === "WON"
+        ? await winDeal(reasonModal.dealId, { reasonId, reasonNotes }, businessId)
+        : await loseDeal(reasonModal.dealId, { reasonId, reasonNotes }, businessId);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
+      setReasonModal({ open: false, kind: "WON", dealId: null });
+      await onChanged();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Failed to update deal status");
     }
-    setReasonModal({ open: false, kind: "WON", dealId: null });
-    await onChanged();
   };
 
   const onDelete = async (id: string) => {
@@ -93,8 +121,16 @@ export function DealsListView({ businessId, loading, deals, stages, reasons, onC
       variant: "danger",
     });
     if (!ok) return;
-    await deleteDeal(id, businessId);
-    await onChanged();
+    try {
+      const res = await deleteDeal(id, businessId);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
+      await onChanged();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Failed to delete deal");
+    }
   };
 
   const totalValue = useMemo(
