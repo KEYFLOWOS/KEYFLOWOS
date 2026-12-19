@@ -29,9 +29,10 @@
  * (*.integration.test.ts) must either own a registered prefix or be listed in
  * noPrefixSuites with a reason, so a form the scanner misses still fails here.
  */
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { trackedTestFiles } from '../../../test/helpers/tracked-test-files.js';
 
 const SERVER = join(__dirname, '..', '..', '..');
 const REPO = join(SERVER, '..', '..');
@@ -75,13 +76,14 @@ function registry(): Registry {
   return { prefixes: raw.prefixes ?? [], pendingRenames: raw.pendingRenames ?? [], noPrefixSuites: raw.noPrefixSuites ?? [] };
 }
 
-function testFiles(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    if (e.name === 'node_modules') return [];
-    const p = join(dir, e.name);
-    if (e.isDirectory()) return testFiles(p);
-    return /\.(test|spec)\.ts$/.test(e.name) ? [p] : [];
-  });
+function testFiles(): string[] {
+  // Use the git index (same hermetic definition as test-coverage-gating.spec.ts
+  // under FU-K12-P41-PROBE-RACE) so concurrent probe files written and unlinked
+  // by proof-admission.spec.ts (zz-k12-p41-unhandled-*.spec.ts) never trigger
+  // spurious ENOENT failures during parallel Release 0 runs.
+  return trackedTestFiles(SERVER, ['test'])
+    .filter((p) => /\.(test|spec)\.ts$/.test(p))
+    .map((p) => join(SERVER, p));
 }
 
 /** A fixture prefix: lower-case head, ending in '_' ('r0_', 'zz_credit_', 'k12a_'). */
@@ -119,7 +121,7 @@ function prefixesIn(src: string): string[] {
 /** Every fixture prefix declared under apps/server/test, as { prefix, file }. */
 function declarations(): Array<{ prefix: string; file: string }> {
   const out: Array<{ prefix: string; file: string }> = [];
-  for (const file of testFiles(TEST_DIR)) {
+  for (const file of testFiles()) {
     for (const prefix of prefixesIn(readFileSync(file, 'utf8'))) out.push({ prefix, file: rel(file) });
   }
   return out;
@@ -127,7 +129,7 @@ function declarations(): Array<{ prefix: string; file: string }> {
 
 /** The real-DB suites: every *.integration.test.ts under apps/server/test. */
 function realDbSuites(): string[] {
-  return testFiles(TEST_DIR).filter((f) => f.endsWith('.integration.test.ts')).map(rel);
+  return testFiles().filter((f) => f.endsWith('.integration.test.ts')).map(rel);
 }
 
 /**
