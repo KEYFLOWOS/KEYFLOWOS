@@ -244,4 +244,35 @@ describe("FU-WEB-CONTACT-TAB-SILENT-ERRORS: contact tabs never draw empty on a f
     expect(await screen.findByText("Churn Risk Detected")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
+
+  it("Quotes tab (FU-QES-CUSTOMER-PAGE-QUOTE-CARDS) links each quote card to its quote in Sales", async () => {
+    apiGet.mockImplementation(async (url: string) => {
+      if (url.includes("/invoices")) return { data: { data: [] }, error: null, status: 200 };
+      if (url.includes("/quotes")) {
+        return {
+          data: {
+            data: [
+              {
+                id: "qt_42",
+                quoteNumber: "QT-2026-042",
+                status: "DRAFT",
+                total: 850,
+                currency: "TTD",
+                issueDate: "2026-12-01T00:00:00Z",
+                items: [],
+              },
+            ],
+          },
+          error: null,
+          status: 200,
+        };
+      }
+      return { data: { data: [] }, error: null, status: 200 };
+    });
+
+    render(<ContactQuotesInvoicesPage />);
+    fireEvent.click(await screen.findByRole("button", { name: /quotes \(1\)/i }));
+    const link = await screen.findByRole("link", { name: /QT-2026-042|open in sales/i });
+    expect(link).toHaveAttribute("href", "/app/commerce?tab=quotes&quoteId=qt_42");
+  });
 });

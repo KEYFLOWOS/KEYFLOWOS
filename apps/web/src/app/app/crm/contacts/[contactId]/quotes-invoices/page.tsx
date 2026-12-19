@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { apiGet } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { Card, Button } from "@keyflow/ui";
 import { statusLabel } from "@/lib/status-labels";
-import { FileText, Receipt } from "lucide-react";
+import { ExternalLink, FileText, Receipt } from "lucide-react";
 import { TabLoadErrorBanner, tabReadError, type TabLoadError } from "../tab-load-error";
 
 interface Invoice {
@@ -190,7 +191,13 @@ export default function ContactQuotesInvoicesPage() {
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center gap-2">
                         <FileText className="h-4 w-4 text-muted-foreground" />
-                        <span className="font-medium">{q.quoteNumber || q.id.slice(0, 8)}</span>
+                        <Link
+                          href={`/app/commerce?tab=quotes&quoteId=${encodeURIComponent(q.id)}`}
+                          className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                        >
+                          <span>{q.quoteNumber || q.id.slice(0, 8)}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </Link>
                         <span className={`rounded px-2 py-0.5 text-xs font-medium ${statusColor(q.status)}`}>{statusLabel(q.status)}</span>
                       </div>
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
