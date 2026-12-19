@@ -113,16 +113,31 @@ export class ShopifyService {
     };
   }
 
+  private static readonly SHOPIFY_DOMAIN_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.myshopify\.com$/i;
+  private static readonly SHOPIFY_API_VERSION_RE = /^\d{4}-\d{2}$/;
+
   private async shopifyRequest<T>(
     creds: ShopifyCredentials,
     endpoint: string,
     method: 'GET' | 'POST' = 'GET',
     body?: any,
   ): Promise<T> {
-    const url = `https://${creds.shopDomain}/admin/api/${creds.apiVersion}/${endpoint}`;
+    const domain = String(creds.shopDomain || '')
+      .trim()
+      .replace(/^https?:\/\//i, '')
+      .replace(/\/+$/, '');
+    if (!ShopifyService.SHOPIFY_DOMAIN_RE.test(domain)) {
+      throw new Error('Invalid Shopify store domain (must be *.myshopify.com)');
+    }
+    const apiVersion = creds.apiVersion ?? this.DEFAULT_API_VERSION;
+    if (!ShopifyService.SHOPIFY_API_VERSION_RE.test(apiVersion)) {
+      throw new Error('Invalid Shopify API version');
+    }
+    const url = `https://${domain}/admin/api/${apiVersion}/${endpoint}`;
 
     const res = await fetch(url, {
       method,
+      redirect: 'error',
       headers: {
         'X-Shopify-Access-Token': creds.accessToken,
         'Content-Type': 'application/json',
@@ -131,8 +146,9 @@ export class ShopifyService {
     });
 
     if (!res.ok) {
-      const text = await res.text();
-      throw new Error(`Shopify API ${res.status}: ${text}`);
+      const text = await res.text().catch(() => '');
+      this.logger.warn(`Shopify API ${res.status} for ${domain}: ${text.slice(0, 200)}`);
+      throw new Error(`Shopify API error ${res.status}`);
     }
 
     return res.json() as Promise<T>;

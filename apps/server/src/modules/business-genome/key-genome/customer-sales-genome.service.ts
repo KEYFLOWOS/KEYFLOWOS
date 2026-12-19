@@ -194,10 +194,8 @@ export class CustomerSalesGenomeService {
     private readonly segments: GenomeCustomerSegmentService,
     private readonly motions: GenomeSalesMotionService,
     private readonly signals: GenomeSignalService,
-    @Inject(forwardRef(() => GenomeRecommendationService))
     @Inject(forwardRef(() => GenomeRecommendationService)) private readonly recommendations: GenomeRecommendationService,
     private readonly memory: GenomeMemoryService,
-    @Inject(forwardRef(() => DepartmentReadinessService))
     @Inject(forwardRef(() => DepartmentReadinessService)) private readonly departmentReadiness: DepartmentReadinessService,
   ) {}
 

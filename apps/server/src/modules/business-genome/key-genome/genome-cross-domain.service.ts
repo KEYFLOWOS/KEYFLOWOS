@@ -67,7 +67,6 @@ const DOMAIN_KEYS: GenomeCrossDomainDomainKey[] = [
 export class GenomeCrossDomainService {
   constructor(
     private readonly prisma: PrismaService,
-    @Inject(forwardRef(() => FinanceGenomeService))
     @Inject(forwardRef(() => FinanceGenomeService)) private readonly financeGenome: FinanceGenomeService,
     @Inject(forwardRef(() => CustomerSalesGenomeService)) private readonly customerSalesGenome: CustomerSalesGenomeService,
     @Inject(forwardRef(() => OperationsGenomeService)) private readonly operationsGenome: OperationsGenomeService,
