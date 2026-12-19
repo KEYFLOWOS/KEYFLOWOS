@@ -33,6 +33,7 @@ loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 const P = 'v66j_';
 
 const ID = {
+  owner: `${P}owner`,
   biz: `${P}biz`,
   otherBiz: `${P}other_biz`,
   contact: `${P}contact`,
@@ -51,6 +52,7 @@ async function cleanup() {
     `DELETE FROM marketplace_orders WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM contacts WHERE business_id LIKE ${sqlLikePrefix(P)}`,
     `DELETE FROM businesses WHERE id LIKE ${sqlLikePrefix(P)}`,
+    `DELETE FROM users WHERE id LIKE ${sqlLikePrefix(P)}`,
   ]) {
     try {
       await db.$executeRawUnsafe(sql);
@@ -61,11 +63,19 @@ async function cleanup() {
 }
 
 async function seedFixtures() {
+  await db.user.create({
+    data: {
+      id: ID.owner,
+      email: `${P}owner@test.local`,
+      name: `${P}Owner`,
+    },
+  });
   await db.business.create({
     data: {
       id: ID.biz,
       name: `${P}Business`,
       slug: `${P}business`,
+      ownerId: ID.owner,
     },
   });
   await db.business.create({
@@ -73,6 +83,7 @@ async function seedFixtures() {
       id: ID.otherBiz,
       name: `${P}Other Business`,
       slug: `${P}other-business`,
+      ownerId: ID.owner,
     },
   });
   await db.contact.create({
