@@ -1,0 +1,40 @@
+name: ORCH-02 SPRT Flake Classifier & Queue Keeper
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/orchestration/flake-classifier.mjs'
+      - 'scripts/agent-memory/tests/orch-02-flake-classifier.spec.mjs'
+      - '.github/workflows/orch-02-queue-keeper.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: orch-02-queue-keeper-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  flake-classifier-and-audit:
+    name: ORCH-02 Flake Classifier Proofs & Queue Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Run ORCH-02 Wald SPRT & anti-fake-green proofs
+        run: node --test scripts/agent-memory/tests/orch-02-flake-classifier.spec.mjs
+
+      - name: Dry-run ejected CLEAN PR audit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/orchestration/flake-classifier.mjs >> "$GITHUB_STEP_SUMMARY"
