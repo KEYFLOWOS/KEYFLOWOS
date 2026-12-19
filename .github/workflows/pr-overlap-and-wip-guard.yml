@@ -29,7 +29,7 @@ jobs:
           node-version: '22.23.4'
 
       - name: Run ORCH-01 unit & adversarial negative-control proofs
-        run: node --test scripts/agent-control/tests/orch-01-pr-overlap-lease.spec.mjs
+        run: node --test scripts/agent-memory/tests/orch-01-pr-overlap-lease.spec.mjs
 
       - name: Inspect live PR file overlap, capability duplicates & WIP pressure
         if: github.event_name == 'pull_request'
