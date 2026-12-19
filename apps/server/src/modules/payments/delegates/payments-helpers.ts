@@ -288,7 +288,6 @@ export const paypalPairedWith = (handRefundId: string) => `paired:${handRefundId
 export const PAYMENT_POSTING_TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 } as const;
 
 export interface PaymentsHost {
-  computeWipayResponseHash(transactionId: string, originalTotal: number, apiKey: string): string;
   readonly logger: import('@nestjs/common').Logger;
   readonly prisma: import('../../../core/prisma/prisma.service').PrismaService;
   readonly commerceService: import('../../commerce/commerce.service').CommerceService;
