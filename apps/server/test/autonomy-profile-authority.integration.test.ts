@@ -150,7 +150,7 @@ async function profile(businessId: string) {
   return {
     globalKillSwitch: row.globalKillSwitch,
     maxDailyAutoActions: row.maxDailyAutoActions,
-    maxDailySpendTtd: row.maxDailySpendTtd,
+    maxDailySpendTtd: Number(row.maxDailySpendTtd),
     maxTierWithoutApproval: row.maxTierWithoutApproval,
     notifyOnBlock: row.notifyOnBlock,
   };

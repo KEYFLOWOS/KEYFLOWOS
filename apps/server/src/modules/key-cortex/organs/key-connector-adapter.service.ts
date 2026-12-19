@@ -4,6 +4,8 @@
  * Plugs internal module integrations into KEY's nervous system.
  * Delegates internal module actions to KeyCortexConnectorService.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
 import { KeyConnectorService } from '../../key-connector/key-connector.service';
@@ -75,7 +77,7 @@ function internalAnswerView(result: unknown): unknown {
     );
     if (json === undefined) return undefined;
     plain = JSON.parse(json);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[key-connector-adapter.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     const outcome = (result ?? {}) as { success?: unknown; error?: unknown };
     return {
       success: outcome.success,

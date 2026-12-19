@@ -1,6 +1,6 @@
 import {
   BadRequestException,
-  Controller, Get, Header, Inject, Param, Query, Res, UseGuards,
+  Controller, Get, Inject, Optional, Param, Query, Res, UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { ReportsService } from './reports.service';
@@ -11,19 +11,27 @@ import {
   pnlToPdf, cashflowToPdf, balanceSheetToPdf, taxSummaryToPdf,
   arAgingToPdf, apAgingToPdf, dimensionToPdf, sendCsv, sendPdf,
 } from './report-formatters';
+import {
+  beginOfZonedDay,
+  DEFAULT_BUSINESS_TIMEZONE,
+  endOfZonedDay,
+  looksDateOnly,
+} from '../finance/ledger-balance.service';
+import { PrismaService } from '../../core/prisma/prisma.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 const DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+/** The last instant a PostgreSQL timestamp can hold (`9999-12-31T23:59:59.999Z`). */
+const MAX_POSTGRES_INSTANT_MS = 253_402_300_799_999;
 
 /**
- * Date-only query params (`YYYY-MM-DD`) used as inclusive upper bounds (`to`,
- * `endDate`, `asOf`) must include the full calendar day through `23:59:59.999Z`.
+ * Date-only query params (`YYYY-MM-DD`) used as inclusive upper bounds (`asOf`)
+ * must include the full calendar day through `23:59:59.999Z`.
  * Otherwise `new Date('YYYY-MM-DD')` resolves to `00:00:00.000Z`, silently
- * dropping same-day transactions (e.g. evening AST payments posted after
- * midnight UTC, observed as a 500-unit profit gap in journey H1).
+ * dropping same-day transactions.
  */
 export function parseInclusiveEndDate(value: string): Date {
   const trimmed = value.trim();
@@ -32,23 +40,78 @@ export function parseInclusiveEndDate(value: string): Date {
     : new Date(trimmed);
 }
 
-function parseRange(start?: string, end?: string): { from: Date; to: Date } {
+export interface ParsedZonedRange {
+  from: Date;
+  to: Date;
+  fromLabel: string;
+  toLabel: string;
+}
+
+/**
+ * V1-FU-REPORTS-ZONED-RANGE-SERVER (BUG-029, RND-REPORTS-ZONED-RANGE):
+ * - Date-only `from`/`startDate` (`YYYY-MM-DD`) starts at local 00:00 in the
+ *   business timezone (`beginOfZonedDay`).
+ * - Date-only `to`/`endDate` (`YYYY-MM-DD`) ends at the last millisecond of
+ *   that local day (`endOfZonedDay - 1 ms`, clamped to `9999-12-31T23:59:59.999Z`)
+ *   so `lte` ledger readers cover the whole local day with zero overlap across
+ *   adjacent ranges.
+ * - Impossible calendar dates (e.g. `2026-02-31`) throw `400 BadRequestException`.
+ * - Full ISO timestamps keep their exact instant unchanged.
+ * - `fromLabel` and `toLabel` preserve the requested calendar days for CSV/PDF names.
+ */
+export function parseZonedRange(
+  start?: string,
+  end?: string,
+  timeZone?: string | null,
+): ParsedZonedRange {
   const now = new Date();
-  const from = start ? new Date(start) : new Date(now.getFullYear(), now.getMonth(), 1);
-  const to = end ? parseInclusiveEndDate(end) : now;
-  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) {
-    throw new BadRequestException('Invalid startDate/endDate');
+  const rawStart = start?.trim();
+  const rawEnd = end?.trim();
+
+  let from: Date;
+  let fromLabel: string;
+  if (rawStart) {
+    if (looksDateOnly(rawStart)) {
+      from = beginOfZonedDay(rawStart, timeZone);
+      fromLabel = rawStart;
+    } else {
+      from = new Date(rawStart);
+      if (Number.isNaN(from.getTime())) {
+        throw new BadRequestException('Invalid startDate/endDate');
+      }
+      fromLabel = from.toISOString().slice(0, 10);
+    }
+  } else {
+    from = new Date(now.getFullYear(), now.getMonth(), 1);
+    fromLabel = from.toISOString().slice(0, 10);
   }
-  return { from, to };
+
+  let to: Date;
+  let toLabel: string;
+  if (rawEnd) {
+    if (looksDateOnly(rawEnd)) {
+      const nextDayStart = endOfZonedDay(rawEnd, timeZone);
+      to = new Date(Math.min(MAX_POSTGRES_INSTANT_MS, nextDayStart.getTime() - 1));
+      toLabel = rawEnd;
+    } else {
+      to = new Date(rawEnd);
+      if (Number.isNaN(to.getTime())) {
+        throw new BadRequestException('Invalid startDate/endDate');
+      }
+      toLabel = to.toISOString().slice(0, 10);
+    }
+  } else {
+    to = now;
+    toLabel = to.toISOString().slice(0, 10);
+  }
+
+  return { from, to, fromLabel, toLabel };
 }
 
 function parseBasis(v?: string): ReportBasis {
   return v === 'cash' ? 'cash' : 'accrual';
 }
 
-/** Accept either `startDate`/`endDate` (legacy) or `from`/`to` (FIN4 spec). */
-const pickRange = (start?: string, end?: string, from?: string, to?: string) =>
-  parseRange(start ?? from, end ?? to);
 const pickAsOf = (asOf?: string, to?: string) => asOf ?? to;
 
 /**
@@ -67,7 +130,34 @@ export class ReportsController {
   constructor(
     @Inject(ReportsService) private readonly reports: ReportsService,
     @Inject(LedgerReportingService) private readonly ledger: LedgerReportingService,
+    @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,
   ) {}
+
+  /**
+   * Accept either `startDate`/`endDate` (legacy) or `from`/`to` (FIN4 spec),
+   * resolving date-only bounds in the business's configured timezone.
+   */
+  private async pickRange(
+    businessId: string,
+    start?: string,
+    end?: string,
+    from?: string,
+    to?: string,
+  ): Promise<ParsedZonedRange> {
+    const rawStart = (start ?? from)?.trim();
+    const rawEnd = (end ?? to)?.trim();
+    let timeZone: string | null | undefined = DEFAULT_BUSINESS_TIMEZONE;
+    if ((rawStart && looksDateOnly(rawStart)) || (rawEnd && looksDateOnly(rawEnd))) {
+      if (this.prisma?.client?.business) {
+        const business = await this.prisma.client.business.findUnique({
+          where: { id: businessId },
+          select: { timezone: true },
+        });
+        timeZone = business?.timezone ?? DEFAULT_BUSINESS_TIMEZONE;
+      }
+    }
+    return parseZonedRange(rawStart, rawEnd, timeZone);
+  }
 
   // ---------- Legacy AI report (frontend back-compat) ----------
   @Get('businesses/:businessId/reports/generate')
@@ -98,10 +188,10 @@ export class ReportsController {
     @Query('format') format?: string,
     @Res({ passthrough: true }) res?: Response,
   ) {
-    const { from, to } = pickRange(startDate, endDate, fromQ, toQ);
+    const { from, to, fromLabel, toLabel } = await this.pickRange(businessId, startDate, endDate, fromQ, toQ);
     const r = await this.ledger.getPnl(businessId, from, to, parseBasis(basis));
-    if (format === 'csv') return sendCsv(res!, `pnl-${from.toISOString().slice(0, 10)}_${to.toISOString().slice(0, 10)}`, pnlToCsv(r));
-    if (format === 'pdf') return sendPdf(res!, `pnl-${from.toISOString().slice(0, 10)}_${to.toISOString().slice(0, 10)}`, await pnlToPdf(r));
+    if (format === 'csv') return sendCsv(res!, `pnl-${fromLabel}_${toLabel}`, pnlToCsv(r));
+    if (format === 'pdf') return sendPdf(res!, `pnl-${fromLabel}_${toLabel}`, await pnlToPdf(r));
     return r;
   }
 
@@ -117,10 +207,10 @@ export class ReportsController {
     @Query('format') format?: string,
     @Res({ passthrough: true }) res?: Response,
   ) {
-    const { from, to } = pickRange(startDate, endDate, fromQ, toQ);
+    const { from, to, fromLabel, toLabel } = await this.pickRange(businessId, startDate, endDate, fromQ, toQ);
     const r = await this.ledger.getCashflow(businessId, from, to, parseBasis(basis));
-    if (format === 'csv') return sendCsv(res!, `cashflow-${from.toISOString().slice(0, 10)}_${to.toISOString().slice(0, 10)}`, cashflowToCsv(r));
-    if (format === 'pdf') return sendPdf(res!, `cashflow-${from.toISOString().slice(0, 10)}_${to.toISOString().slice(0, 10)}`, await cashflowToPdf(r));
+    if (format === 'csv') return sendCsv(res!, `cashflow-${fromLabel}_${toLabel}`, cashflowToCsv(r));
+    if (format === 'pdf') return sendPdf(res!, `cashflow-${fromLabel}_${toLabel}`, await cashflowToPdf(r));
     return r;
   }
 
@@ -153,10 +243,10 @@ export class ReportsController {
     @Query('format') format?: string,
     @Res({ passthrough: true }) res?: Response,
   ) {
-    const { from, to } = pickRange(startDate, endDate, fromQ, toQ);
+    const { from, to, fromLabel, toLabel } = await this.pickRange(businessId, startDate, endDate, fromQ, toQ);
     const r = await this.ledger.getTaxSummary(businessId, from, to);
-    if (format === 'csv') return sendCsv(res!, `tax-${from.toISOString().slice(0, 10)}_${to.toISOString().slice(0, 10)}`, taxSummaryToCsv(r));
-    if (format === 'pdf') return sendPdf(res!, `tax-${from.toISOString().slice(0, 10)}_${to.toISOString().slice(0, 10)}`, await taxSummaryToPdf(r));
+    if (format === 'csv') return sendCsv(res!, `tax-${fromLabel}_${toLabel}`, taxSummaryToCsv(r));
+    if (format === 'pdf') return sendPdf(res!, `tax-${fromLabel}_${toLabel}`, await taxSummaryToPdf(r));
     return r;
   }
 
@@ -210,11 +300,11 @@ export class ReportsController {
     if (!dimension || !['customer', 'product', 'service', 'source'].includes(dimension)) {
       throw new BadRequestException('dimension query param required: customer | product | service | source');
     }
-    const { from, to } = pickRange(startDate, endDate, fromQ, toQ);
+    const { from, to, fromLabel, toLabel } = await this.pickRange(businessId, startDate, endDate, fromQ, toQ);
     const rows = await this.ledger.getRevenueBy(businessId, dimension as 'customer' | 'product' | 'service' | 'source', from, to);
     const title = `Revenue by ${dimension}`;
     if (format === 'csv') return sendCsv(res!, `revenue-by-${dimension}`, dimensionToCsv(title, rows));
-    if (format === 'pdf') return sendPdf(res!, `revenue-by-${dimension}`, await dimensionToPdf(title, `${from.toISOString().slice(0, 10)} → ${to.toISOString().slice(0, 10)}`, rows));
+    if (format === 'pdf') return sendPdf(res!, `revenue-by-${dimension}`, await dimensionToPdf(title, `${fromLabel} → ${toLabel}`, rows));
     return { dimension, rows };
   }
 
@@ -232,11 +322,11 @@ export class ReportsController {
     if (!dimension || !['vendor', 'category', 'project'].includes(dimension)) {
       throw new BadRequestException('dimension query param required: vendor | category | project');
     }
-    const { from, to } = pickRange(startDate, endDate, fromQ, toQ);
+    const { from, to, fromLabel, toLabel } = await this.pickRange(businessId, startDate, endDate, fromQ, toQ);
     const rows = await this.ledger.getExpenseBy(businessId, dimension as 'vendor' | 'category' | 'project', from, to);
     const title = `Expense by ${dimension}`;
     if (format === 'csv') return sendCsv(res!, `expense-by-${dimension}`, dimensionToCsv(title, rows));
-    if (format === 'pdf') return sendPdf(res!, `expense-by-${dimension}`, await dimensionToPdf(title, `${from.toISOString().slice(0, 10)} → ${to.toISOString().slice(0, 10)}`, rows));
+    if (format === 'pdf') return sendPdf(res!, `expense-by-${dimension}`, await dimensionToPdf(title, `${fromLabel} → ${toLabel}`, rows));
     return { dimension, rows };
   }
 }

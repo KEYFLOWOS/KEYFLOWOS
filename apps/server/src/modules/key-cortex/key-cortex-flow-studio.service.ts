@@ -17,6 +17,8 @@
  *   - AI decision nodes call AiUsageService
  *   - Events emitted via EventEmitter2 for real-time UI updates
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import {
   Injectable,
@@ -1387,7 +1389,7 @@ export class KeyCortexFlowStudioService {
     let serialized: string;
     try {
       serialized = JSON.stringify(sanitized);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-flow-studio.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       throw new BadRequestException('parameterOverrides must be JSON-serializable');
     }
     if (serialized.length > MAX_BYTES) {

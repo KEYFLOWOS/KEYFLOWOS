@@ -94,7 +94,7 @@ export function CommandEntry({
       setPreview(null);
       setInput("");
       onActionExecuted?.();
-    } catch {
+    } catch (__nfErr) { console.warn(`[command-entry] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Execution failed");
     } finally {
       setExecuting(false);
@@ -120,7 +120,7 @@ export function CommandEntry({
       } else {
         toast.error("Could not understand that command");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[command-entry] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to plan action");
     } finally {
       setPlanning(false);

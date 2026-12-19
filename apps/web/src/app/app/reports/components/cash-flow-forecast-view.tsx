@@ -114,7 +114,7 @@ export function CashFlowForecastView({ businessId }: CashFlowForecastViewProps) 
         setForecast(null);
         setFailed(true);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[cash-flow-forecast-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setForecast(null);
       setFailed(true);
     } finally {
@@ -142,7 +142,7 @@ export function CashFlowForecastView({ businessId }: CashFlowForecastViewProps) 
           setForecast(null);
           setFailed(true);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[cash-flow-forecast-view] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) {
           setForecast(null);
           setFailed(true);
