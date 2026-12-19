@@ -5,7 +5,7 @@ import { AI_CREDIT_COSTS, isBillableAiFeature } from '../subscriptions/plans';
 import { ResolvedTemplate } from './ai-quality';
 import { OutputTemplateService } from './output-template.service';
 import { costStatusFor, priceFor, type CostStatus } from './llm-cost.service';
-import { ModelGatewayService, TaskCategory, GatewayRequest, GatewayResponse, StreamChunk, AiUnavailableCode, keyDisabledRefusal } from './model-gateway.service';
+import { ModelGatewayService, TaskCategory, GatewayRequest, GatewayResponse, StreamChunk, AiUnavailableCode, keyDisabledRefusal, type BudgetStatus } from './model-gateway.service';
 import OpenAI from 'openai';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { keyDisabled } from '../../core/config/env';
@@ -92,6 +92,14 @@ export class AiUsageService {
   private _billingTrackingDelegate?: AiUsageBillingTrackingDelegate;
   private get billingTrackingDelegate(): AiUsageBillingTrackingDelegate {
     return (this._billingTrackingDelegate ??= new AiUsageBillingTrackingDelegate(this as unknown as AiUsageBillingTrackingHost));
+  }
+
+  private completeViaGateway(request: GatewayRequest): Promise<GatewayResponse> {
+    return this.gateway.complete(request);
+  }
+
+  private getGatewayBudgetStatus(businessId: string): Promise<BudgetStatus> {
+    return this.gateway.getBudgetStatus(businessId);
   }
 
   onModuleDestroy() {

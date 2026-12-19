@@ -3,14 +3,14 @@ import { AI_CREDIT_COSTS } from '../../subscriptions/plans';
 import { OutputCategory, ResolvedTemplate, injectQualityDirectives, validateAiOutput, buildQualityDirectiveSuffix } from '../ai-quality';
 import { OutputTemplateService } from '../output-template.service';
 import { costStatusFor } from '../llm-cost.service';
-import { ModelGatewayService, TaskCategory, GatewayMessage } from '../model-gateway.service';
+import type { TaskCategory, GatewayMessage, GatewayRequest, GatewayResponse } from '../model-gateway.service';
 import { authorizeModelInvocation, bindTrustedOperation, isConstitutionalPolicyDenial, rebindVerifiedEscalationEvidence, resolveEscalationEvidenceForDoor } from '../llm-mechanism-registry';
 import { FEATURE_TASK_MAP, type AiCallOptions, type AiCallResult } from './ai-usage.types';
 
 export interface AiUsageGatewayCallHost {
   readonly logger: Logger;
   readonly outputTemplateService: OutputTemplateService;
-  readonly gateway: ModelGatewayService;
+  completeViaGateway(request: GatewayRequest): Promise<GatewayResponse>;
   checkRateLimit(businessId: string): void;
   assertCreditsFor(businessId: string, feature: string, creditCost: number): Promise<void>;
   persistUsageLog(data: Record<string, unknown>, businessId: string, creditsUsed: number): Promise<void>;
@@ -120,7 +120,7 @@ export class AiUsageGatewayCallDelegate {
         budget: { creditsAllowed: true, creditsNeeded: creditCost },
       });
 
-      const response = await this.host.gateway.complete({
+      const response = await this.host.completeViaGateway({
         businessId,
         operationId: feature,
         trustedBinding,

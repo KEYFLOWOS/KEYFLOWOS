@@ -2,14 +2,14 @@ import { Logger } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { SubscriptionsService } from '../../subscriptions/subscriptions.service';
 import { AI_CREDIT_COSTS, AI_OVERAGE_RATE_TTD, AI_OVERAGE_RATE_USD, isBillableAiFeature } from '../../subscriptions/plans';
-import { ModelGatewayService, BudgetStatus, AiProvider } from '../model-gateway.service';
+import type { BudgetStatus, AiProvider } from '../model-gateway.service';
 import type { UsageSummary } from './ai-usage.types';
 
 export interface AiUsageBillingTrackingHost {
   readonly logger: Logger;
   readonly prisma: PrismaService;
   readonly subscriptionsService: SubscriptionsService;
-  readonly gateway: ModelGatewayService;
+  getGatewayBudgetStatus(businessId: string): Promise<BudgetStatus>;
 }
 
 export class AiUsageBillingTrackingDelegate {
@@ -134,7 +134,7 @@ export class AiUsageBillingTrackingDelegate {
 
     let budget: BudgetStatus | undefined;
     try {
-      budget = await this.host.gateway.getBudgetStatus(businessId);
+      budget = await this.host.getGatewayBudgetStatus(businessId);
     } catch (err: any) {
         this.host.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
       }
@@ -209,7 +209,7 @@ export class AiUsageBillingTrackingDelegate {
 
     let budgetStatus: BudgetStatus | undefined;
     try {
-      budgetStatus = await this.host.gateway.getBudgetStatus(businessId);
+      budgetStatus = await this.host.getGatewayBudgetStatus(businessId);
     } catch (err: any) {
         this.host.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
       }
