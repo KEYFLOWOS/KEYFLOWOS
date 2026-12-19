@@ -547,7 +547,7 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
     const NEST = "@nestjs/common";
     const SCOPE_GUARD = "core/auth/module-scope.guard";
     const SOURCE: Record<string, string | readonly string[]> = {
-      Get: NEST, UseGuards: NEST, Header: NEST, HttpCode: NEST, Controller: NEST, SetMetadata: NEST, applyDecorators: NEST,
+      Get: NEST, UseGuards: NEST, UseInterceptors: NEST, Header: NEST, HttpCode: NEST, Controller: NEST, SetMetadata: NEST, applyDecorators: NEST,
       RequireModuleScope: SCOPE_GUARD, ModuleScopeGuard: SCOPE_GUARD, ShadowEffectiveAuthority: SCOPE_GUARD, MODULE_SCOPE_KEY: SCOPE_GUARD,
       RateLimit: "core/decorators/rate-limit.decorator",
       PublicRateLimit: "core/guards/public-rate-limit.guard",
@@ -564,9 +564,10 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
     /**
      * The decorators a cited controller class may carry. HiddenModuleWrites writes the module scope key onto
      * handlers, but only write verbs (core/auth/hidden-module-writes.decorator.ts, held by the read census); a GET
-     * claim is unaffected while that holds.
+     * claim is unaffected while that holds. UseInterceptors wraps request/response execution (e.g. IdempotencyInterceptor)
+     * and does not alter module-scope auth metadata.
      */
-    const CLASS_DECORATORS = new Set(["Controller", "UseGuards", "HiddenModuleWrites", "Public"]);
+    const CLASS_DECORATORS = new Set(["Controller", "UseGuards", "UseInterceptors", "HiddenModuleWrites", "Public"]);
     /** What can set the module scope when called: allowed only as a decorator call, never called any other way. */
     const SCOPE_CAPABLE = new Set(["RequireModuleScope", "SetMetadata", "applyDecorators"]);
     /**

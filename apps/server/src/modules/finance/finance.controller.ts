@@ -9,6 +9,7 @@ import type { Response } from 'express';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { IdempotencyInterceptor } from '../../core/interceptors/idempotency.interceptor';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import type { AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { ReceivablesService } from './receivables.service';
@@ -110,6 +111,7 @@ import { assertGoogleConnectOwner } from '../../core/connectors/google-suite.con
  */
 @Controller('finance/businesses/:businessId')
 @UseGuards(AuthGuard, BusinessGuard)
+@UseInterceptors(IdempotencyInterceptor)
 export class FinanceController {
   constructor(
     @Inject(ReceivablesService) private readonly receivables: ReceivablesService,
