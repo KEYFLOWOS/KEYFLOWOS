@@ -4,6 +4,7 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CatalogService } from '../catalog/catalog.service';
 import { ConnectorCredentialsService } from '../../core/connectors/connector-credentials.service';
 import { contactStatusForExternalCustomer, isContactStatus } from '../crm/crm.constants';
+import { mergeOrderMetadataKeys } from '../marketplace/order-metadata';
 
 export interface ShopifyCredentials {
   shopDomain: string;
@@ -289,9 +290,13 @@ export class ShopifyService {
       };
 
       if (existing) {
-        await this.prisma.client.marketplaceOrder.update({
-          where: { id: existing.id },
-          data: orderData,
+        const { metadata: metadataPatch, ...columnData } = orderData;
+        await this.prisma.client.$transaction(async (tx) => {
+          await tx.marketplaceOrder.update({
+            where: { id: existing.id },
+            data: columnData,
+          });
+          await mergeOrderMetadataKeys(tx, businessId, existing.id, metadataPatch);
         });
         updated++;
       } else {
