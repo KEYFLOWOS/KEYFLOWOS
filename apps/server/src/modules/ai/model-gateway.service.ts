@@ -9,8 +9,15 @@ import {
   type ContractType,
   type ContractViolationAttempt,
 } from './ai-output-contracts';
-import { LLMCostService, priceFor, costStatusFor, type CostStatus } from './llm-cost.service';
+import { LLMCostService, priceFor, costStatusFor, computeTokenCost, type CostStatus } from './llm-cost.service';
 import { LangfuseService } from './langfuse.service';
+
+/**
+ * RR-PROMPT-CACHE-PREFIX: Anthropic's prompt caching requires >= 1,024 tokens
+ * (~4,096 characters) per cacheable block; shorter system prompts are sent as
+ * plain strings without a `cache_control` breakpoint.
+ */
+export const ANTHROPIC_CACHE_MIN_CHARS = 4096;
 import {
   classifyProviderFailure,
   failureCountsTowardCircuit,
@@ -162,6 +169,10 @@ export interface GatewayResponse {
     promptTokens: number;
     completionTokens: number;
     totalTokens: number;
+    /** Cached prompt input tokens served from provider prompt cache (OpenAI cached_tokens / Anthropic cache_read_input_tokens). */
+    cachedPromptTokens?: number;
+    /** Prompt tokens written into provider prompt cache (Anthropic cache_creation_input_tokens). */
+    cacheWriteTokens?: number;
     estimatedCost: number;
     /** How estimatedCost was priced: from the table, or at the fallback rate for an unknown model (RR-UNKNOWN-COST-NOT-ZERO). */
     costStatus?: CostStatus;
@@ -204,6 +215,8 @@ export interface StreamChunk {
     promptTokens: number;
     completionTokens: number;
     totalTokens: number;
+    cachedPromptTokens?: number;
+    cacheWriteTokens?: number;
     estimatedCost: number;
     costStatus?: CostStatus;
   };
@@ -1233,6 +1246,13 @@ export class ModelGatewayService {
       source: 'complete',
     });
 
+    const respCosts = computeTokenCost(response.model, {
+      promptTokens: response.usage.promptTokens,
+      completionTokens: response.usage.completionTokens,
+      cachedPromptTokens: response.usage.cachedPromptTokens,
+      cacheWriteTokens: response.usage.cacheWriteTokens,
+    });
+
     await this.llmCost.recordCost({
       businessId: request.businessId,
       sessionId: null,
@@ -1242,14 +1262,20 @@ export class ModelGatewayService {
       promptTokens: response.usage.promptTokens,
       completionTokens: response.usage.completionTokens,
       totalTokens: response.usage.totalTokens,
-      inputCost: (response.usage.promptTokens / 1000) * priceFor(response.model).input,
-      outputCost: (response.usage.completionTokens / 1000) * priceFor(response.model).output,
+      inputCost: respCosts.inputCost,
+      outputCost: respCosts.outputCost,
       totalCost: response.usage.estimatedCost,
       latencyMs: response.latencyMs,
       fallbackUsed: response.fallbackUsed,
       metadata: {
         contractType: request.expectedContract,
         outputState: outcome.outputState,
+        ...(typeof response.usage.cachedPromptTokens === 'number'
+          ? { cachedPromptTokens: response.usage.cachedPromptTokens }
+          : {}),
+        ...(typeof response.usage.cacheWriteTokens === 'number'
+          ? { cacheWriteTokens: response.usage.cacheWriteTokens }
+          : {}),
         ...(outcome.contractErrors ? { contractErrors: outcome.contractErrors } : {}),
       },
     });
@@ -1280,6 +1306,13 @@ export class ModelGatewayService {
       source: 'stream',
     });
 
+    const streamCosts = computeTokenCost(model, {
+      promptTokens: usage.promptTokens,
+      completionTokens: usage.completionTokens,
+      cachedPromptTokens: usage.cachedPromptTokens,
+      cacheWriteTokens: usage.cacheWriteTokens,
+    });
+
     await this.llmCost.recordCost({
       businessId: request.businessId,
       sessionId: null,
@@ -1289,12 +1322,21 @@ export class ModelGatewayService {
       promptTokens: usage.promptTokens,
       completionTokens: usage.completionTokens,
       totalTokens: usage.totalTokens,
-      inputCost: (usage.promptTokens / 1000) * priceFor(model).input,
-      outputCost: (usage.completionTokens / 1000) * priceFor(model).output,
+      inputCost: streamCosts.inputCost,
+      outputCost: streamCosts.outputCost,
       totalCost: usage.estimatedCost,
       latencyMs,
       fallbackUsed,
-      metadata: { source: 'stream', contractType: request.expectedContract },
+      metadata: {
+        source: 'stream',
+        contractType: request.expectedContract,
+        ...(typeof usage.cachedPromptTokens === 'number'
+          ? { cachedPromptTokens: usage.cachedPromptTokens }
+          : {}),
+        ...(typeof usage.cacheWriteTokens === 'number'
+          ? { cacheWriteTokens: usage.cacheWriteTokens }
+          : {}),
+      },
     });
   }
 
@@ -1652,16 +1694,20 @@ export class ModelGatewayService {
       if (chunk.usage) {
         const promptTokens = chunk.usage.prompt_tokens ?? 0;
         const completionTokens = chunk.usage.completion_tokens ?? 0;
-        const costs = priceFor(model);
-        const estimatedCost =
-          (promptTokens / 1000) * costs.input +
-          (completionTokens / 1000) * costs.output;
+        const cachedPromptTokens = (chunk.usage as { prompt_tokens_details?: { cached_tokens?: number } })
+          .prompt_tokens_details?.cached_tokens;
+        const { totalCost } = computeTokenCost(model, {
+          promptTokens,
+          completionTokens,
+          cachedPromptTokens,
+        });
 
         pendingUsage = {
           promptTokens,
           completionTokens,
           totalTokens: promptTokens + completionTokens,
-          estimatedCost: Math.round(estimatedCost * 10000) / 10000,
+          ...(typeof cachedPromptTokens === 'number' && cachedPromptTokens > 0 ? { cachedPromptTokens } : {}),
+          estimatedCost: totalCost,
           costStatus: costStatusFor(model),
         };
       }
@@ -1698,7 +1744,10 @@ export class ModelGatewayService {
     };
 
     if (systemPrompt) {
-      body.system = systemPrompt;
+      body.system =
+        systemPrompt.length >= ANTHROPIC_CACHE_MIN_CHARS
+          ? [{ type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } }]
+          : systemPrompt;
     }
 
     // Mirrors callAnthropic. Without this the streaming path — which is the one
@@ -1707,10 +1756,11 @@ export class ModelGatewayService {
     // take one. Under anthropic-version 2023-06-01, omitting `tools` and
     // `tool_choice` when toolChoice === 'none' guarantees no tool invocation.
     if (request.tools && request.tools.length > 0 && request.toolChoice !== 'none') {
-      body.tools = request.tools.map((t) => ({
+      body.tools = request.tools.map((t, idx) => ({
         name: t.function.name,
         description: t.function.description || '',
         input_schema: this.buildAnthropicToolSchema(t),
+        ...(idx === request.tools!.length - 1 ? { cache_control: { type: 'ephemeral' } } : {}),
       }));
       if (request.toolChoice === 'auto') {
         body.tool_choice = { type: 'auto' };
@@ -1744,6 +1794,8 @@ export class ModelGatewayService {
     const decoder = new TextDecoder();
     let buffer = '';
     let inputTokens = 0;
+    let cacheReadTokens = 0;
+    let cacheWriteTokens = 0;
     let outputTokens = 0;
     // RR-STREAM-ERROR-NO-EFFECTS review SEC-A: an SSE error event (e.g.
     // overloaded_error mid-stream) and a close before message_stop are a
@@ -1820,6 +1872,8 @@ export class ModelGatewayService {
 
               if (event.type === 'message_start' && event.message?.usage) {
                 inputTokens = event.message.usage.input_tokens ?? 0;
+                cacheReadTokens = event.message.usage.cache_read_input_tokens ?? 0;
+                cacheWriteTokens = event.message.usage.cache_creation_input_tokens ?? 0;
               }
 
               if (event.type === 'message_delta' && event.usage) {
@@ -1855,19 +1909,24 @@ export class ModelGatewayService {
       throw new ProviderStreamError('stream_ended_without_message_stop', 'Anthropic stream ended early');
     }
 
-    const totalTokens = inputTokens + outputTokens;
-    const costs = priceFor(model);
-    const estimatedCost =
-      (inputTokens / 1000) * costs.input +
-      (outputTokens / 1000) * costs.output;
+    const promptTokens = inputTokens + cacheReadTokens + cacheWriteTokens;
+    const totalTokens = promptTokens + outputTokens;
+    const { totalCost } = computeTokenCost(model, {
+      promptTokens,
+      completionTokens: outputTokens,
+      cachedPromptTokens: cacheReadTokens,
+      cacheWriteTokens,
+    });
 
     yield {
       type: 'usage',
       usage: {
-        promptTokens: inputTokens,
+        promptTokens,
         completionTokens: outputTokens,
         totalTokens,
-        estimatedCost: Math.round(estimatedCost * 10000) / 10000,
+        ...(cacheReadTokens > 0 ? { cachedPromptTokens: cacheReadTokens } : {}),
+        ...(cacheWriteTokens > 0 ? { cacheWriteTokens } : {}),
+        estimatedCost: totalCost,
         costStatus: costStatusFor(model),
       },
     };
@@ -2991,11 +3050,14 @@ export class ModelGatewayService {
     const choice = response.choices[0];
     const promptTokens = response.usage?.prompt_tokens ?? 0;
     const completionTokens = response.usage?.completion_tokens ?? 0;
+    const cachedPromptTokens = (response.usage as { prompt_tokens_details?: { cached_tokens?: number } } | undefined)
+      ?.prompt_tokens_details?.cached_tokens;
     const totalTokens = promptTokens + completionTokens;
-    const costs = priceFor(model);
-    const estimatedCost =
-      (promptTokens / 1000) * costs.input +
-      (completionTokens / 1000) * costs.output;
+    const { totalCost } = computeTokenCost(model, {
+      promptTokens,
+      completionTokens,
+      cachedPromptTokens,
+    });
 
     const toolCalls = choice?.message?.tool_calls
       ?.filter(tc => tc.type === 'function')
@@ -3015,7 +3077,8 @@ export class ModelGatewayService {
         promptTokens,
         completionTokens,
         totalTokens,
-        estimatedCost: Math.round(estimatedCost * 10000) / 10000,
+        ...(typeof cachedPromptTokens === 'number' && cachedPromptTokens > 0 ? { cachedPromptTokens } : {}),
+        estimatedCost: totalCost,
         costStatus: costStatusFor(model),
       },
     };
@@ -3040,14 +3103,18 @@ export class ModelGatewayService {
     };
 
     if (systemPrompt) {
-      body.system = systemPrompt;
+      body.system =
+        systemPrompt.length >= ANTHROPIC_CACHE_MIN_CHARS
+          ? [{ type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } }]
+          : systemPrompt;
     }
 
     if (request.tools && request.tools.length > 0 && request.toolChoice !== 'none') {
-      body.tools = request.tools.map((t) => ({
+      body.tools = request.tools.map((t, idx) => ({
         name: t.function.name,
         description: t.function.description || '',
         input_schema: this.buildAnthropicToolSchema(t),
+        ...(idx === request.tools!.length - 1 ? { cache_control: { type: 'ephemeral' } } : {}),
       }));
       if (request.toolChoice === 'auto') {
         body.tool_choice = { type: 'auto' };
@@ -3083,7 +3150,12 @@ export class ModelGatewayService {
 
     const data: {
       content: AnthropicContentBlock[];
-      usage?: { input_tokens?: number; output_tokens?: number };
+      usage?: {
+        input_tokens?: number;
+        output_tokens?: number;
+        cache_read_input_tokens?: number;
+        cache_creation_input_tokens?: number;
+      };
     } = await response.json();
 
     const textBlocks = data.content?.filter(block => block.type === 'text') ?? [];
@@ -3105,13 +3177,18 @@ export class ModelGatewayService {
         })
       : undefined;
 
-    const promptTokens = data.usage?.input_tokens ?? 0;
+    const uncachedInputTokens = data.usage?.input_tokens ?? 0;
+    const cacheReadTokens = data.usage?.cache_read_input_tokens ?? 0;
+    const cacheWriteTokens = data.usage?.cache_creation_input_tokens ?? 0;
+    const promptTokens = uncachedInputTokens + cacheReadTokens + cacheWriteTokens;
     const completionTokens = data.usage?.output_tokens ?? 0;
     const totalTokens = promptTokens + completionTokens;
-    const costs = priceFor(model);
-    const estimatedCost =
-      (promptTokens / 1000) * costs.input +
-      (completionTokens / 1000) * costs.output;
+    const { totalCost } = computeTokenCost(model, {
+      promptTokens,
+      completionTokens,
+      cachedPromptTokens: cacheReadTokens,
+      cacheWriteTokens,
+    });
 
     return {
       content,
@@ -3120,7 +3197,9 @@ export class ModelGatewayService {
         promptTokens,
         completionTokens,
         totalTokens,
-        estimatedCost: Math.round(estimatedCost * 10000) / 10000,
+        ...(cacheReadTokens > 0 ? { cachedPromptTokens: cacheReadTokens } : {}),
+        ...(cacheWriteTokens > 0 ? { cacheWriteTokens } : {}),
+        estimatedCost: totalCost,
         costStatus: costStatusFor(model),
       },
     };
