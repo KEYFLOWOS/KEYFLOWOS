@@ -5,6 +5,8 @@
  * (`x-amz-meta-acl-policy`). The shape mirrors the original
  * version so existing consumers compile unchanged.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { S3FileRef } from "./objectStorage";
 
 const ACL_POLICY_METADATA_KEY = "acl-policy";
@@ -79,7 +81,7 @@ export async function getObjectAclPolicy(
   }
   try {
     return JSON.parse(aclPolicy as string);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[objectAcl] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     // ignore malformed ACL policy
     return null;
   }
