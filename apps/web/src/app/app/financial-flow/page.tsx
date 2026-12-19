@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
-import { Banknote, Wallet, Receipt, FileText, Landmark, ShieldCheck, ArrowRight, TrendingUp, PiggyBank, Plus, Trash2, Loader2, BookOpen, Scale, ListFilter, Repeat, FileMinus, CalendarDays, Package, Globe, Cable, PackageCheck, Truck, ClipboardList, Send, Bell, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Banknote, Wallet, Receipt, FileText, Landmark, ShieldCheck, ArrowRight, TrendingUp, Trash2, Loader2, BookOpen, Scale, ListFilter, Repeat, FileMinus, CalendarDays, Package, Globe, Cable, PackageCheck, Truck, ClipboardList, Send, Bell, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { UnifiedPageShell } from "@/components/layout/unified-page-shell";
@@ -12,112 +12,31 @@ import { MetricCard } from "@/components/ui/metric-card";
 import { SectionCard } from "@/components/ui/section-card";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { apiGet } from "@/lib/api";
-import { fetchReserveBuckets, createReserveBucket, deleteReserveBucket, type CashflowForecast, type CashflowSeriesPoint, type ReserveBucket } from "@/lib/api/finance";
+import { fetchReserveBuckets, createReserveBucket, deleteReserveBucket, type CashflowForecast, type ReserveBucket } from "@/lib/api/finance";
 import { fetchRoleFlowQueue, resolveFlowSignal, type FlowSignal } from "@/lib/api/flow-signal";
 import { apiPost } from "@/lib/api";
 import { moduleReadRefusal, moduleWriteRefusal } from "@/lib/module-access";
-import { discardRun, listRuns, type PayrollRunListItem } from "@/lib/api/payroll";
+import { discardRun, type PayrollRunListItem } from "@/lib/api/payroll";
 import { formatCurrency } from "@/lib/currency";
 import { memberModuleLevelsOf, type ModuleLevels } from "@/lib/nav-config";
 import { canRemindInvoice } from "@/lib/commerce-status";
-
-/** FU-REMINDER-HONESTY (RH-2): how many invoice status reads the AR Clerk Queue runs at once. */
-const INVOICE_READ_CONCURRENCY = 6;
-
-/**
- * FU-REMINDER-HONESTY: the invoice a queue item names, and the status the signal recorded for it. The overdue watcher
- * names payload.invoiceId only; invoice.sent / .overdue / .void / .paid carry payload.invoice with its status then.
- */
-function queueInvoiceOf(signal: FlowSignal): { invoiceId: string | null; recordedStatus: string | null } {
-  const payload = signal.payload ?? {};
-  const invoice = payload.invoice as { id?: unknown; status?: unknown } | undefined;
-  const id = typeof payload.invoiceId === "string" ? payload.invoiceId : typeof invoice?.id === "string" ? invoice.id : null;
-  const status = typeof invoice?.status === "string" ? invoice.status : null;
-  return { invoiceId: id, recordedStatus: status };
-}
-
-interface FinancialOverview {
-  cashBalance: number;
-  /** MONEY-OVERVIEW-OWED: what customers owe (the A/R aging's total), the Today Pulse's owedToYou. */
-  outstandingInvoices: number;
-  outstandingInvoiceCount?: number;
-  overdueInvoices: number;
-  /** MONEY-OVERVIEW-OWED: the unpaid bills, the Today Pulse's youOwe. */
-  billsDue: number;
-  billsDueCount?: number;
-  taxReserved: number;
-  netProfitThisMonth: number;
-  currency: string;
-}
-
-interface SafeToSpend {
-  safeToSpend: number;
-  cashBalance: number;
-  taxReserved: number;
-  billsDueNext30Days: number;
-  payrollReserved?: number;
-  debtPaymentsDue?: number;
-  operatingBuffer: number;
-  otherReserves?: number;
-  currency: string;
-  explanation?: string[];
-}
-
-/**
- * V1-65 (SWP-FIN-OVERVIEW-TRUTH; D-144): the runs safe-to-spend reserves are the DRAFT and APPROVED ones
- * (SafeToSpendService), never PAID or VOID. Read with operations read (GET payroll runs); a refusal is said as one.
- */
-type ReservingRuns = { runs: PayrollRunListItem[]; truncated: boolean } | { refusal: string } | { error: string };
-
-const RESERVING_STATUSES = ["DRAFT", "APPROVED"] as const;
-
-/** The most runs one status read lists (review COR-FO-2): a full page means there may be more than are listed. */
-const RUNS_PAGE = 100;
-
-/**
- * Review COR-FO-1: a read of its own, never joined to an identical GET already in flight. lib/api coalesces unsignalled
- * GETs, so a re-read made after a change could otherwise be answered by a read the server made before it. The signal
- * is never aborted; passing one is lib/api's opt-out of coalescing.
- */
-const freshRead = () => ({ signal: new AbortController().signal });
-
-async function readReservingRuns(businessId: string): Promise<ReservingRuns> {
-  const answers = await Promise.all(
-    RESERVING_STATUSES.map((status) => listRuns(businessId, { status, limit: RUNS_PAGE }, freshRead())),
-  );
-  for (const res of answers) {
-    const refusal = moduleReadRefusal(res, "operations", "the payroll runs");
-    if (refusal) return { refusal };
-    if (res.error) return { error: res.error };
-  }
-  const runs = answers
-    .flatMap((res) => (Array.isArray(res.data) ? res.data : []))
-    .filter((run) => (RESERVING_STATUSES as readonly string[]).includes(run.status))
-    .sort((a, b) => String(a.periodStart).localeCompare(String(b.periodStart)));
-  const truncated = answers.some((res) => Array.isArray(res.data) && res.data.length >= RUNS_PAGE);
-  return { runs, truncated };
-}
-
-/** A currency code as the server compares it (posting.service normalizeCurrency): trimmed, upper case. */
-const currencyCode = (code: string | null | undefined) => (typeof code === "string" ? code.trim().toUpperCase() : "");
-
-/** A run's period as the server's discard record names it: the two ISO dates, never shifted by the viewer's zone. */
-const runPeriod = (run: PayrollRunListItem) => `${String(run.periodStart).slice(0, 10)} to ${String(run.periodEnd).slice(0, 10)}`;
-
-const runStatusLabel = (status: string) => (status === "DRAFT" ? "Draft" : status === "APPROVED" ? "Approved" : status);
-
-/** "1 invoice", "2 bills": the count line under a tile, as the Today Pulse words it; none when the answer has no count. */
-const countLine = (count: number | undefined, noun: string) =>
-  typeof count === "number" && Number.isFinite(count) ? `${count} ${noun}${count === 1 ? "" : "s"}` : undefined;
-
-/** A forecast scenario's closing cash: its last day's (FU-WEB-MONEY-OVERVIEW-RECS-CRASH); none when it has no days. */
-const closingCash = (series: CashflowSeriesPoint[]) => {
-  const last = series[series.length - 1];
-  return last && Number.isFinite(last.cash) ? last.cash : null;
-};
-
-/** A forecast day (YYYY-MM-DD) as a local date: never shifted a day back by the viewer's zone. */
-const forecastDay = (day: string) => new Date(`${day.slice(0, 10)}T00:00:00`).toLocaleDateString();
+import {
+  INVOICE_READ_CONCURRENCY,
+  RUNS_PAGE,
+  queueInvoiceOf,
+  freshRead,
+  readReservingRuns,
+  currencyCode,
+  runPeriod,
+  runStatusLabel,
+  countLine,
+  closingCash,
+  forecastDay,
+  type FinancialOverview,
+  type SafeToSpend,
+  type ReservingRuns,
+} from "./financial-flow-helpers";
+import { ReserveBucketsSection } from "./components/reserve-buckets-section";
 
 export default function FinancialFlowPage() {
   const router = useRouter();
@@ -839,135 +758,24 @@ export default function FinancialFlowPage() {
         </SectionCard>
       )}
 
-      {/* Cash Reserve Buckets */}
-      <SectionCard
-        title="Cash Reserve Buckets"
-        icon={PiggyBank}
-        compact
-        headerRight={
-          <button
-            onClick={() => setShowAdd(!showAdd)}
-            className="inline-flex items-center gap-1 text-xs font-medium transition-colors hover:opacity-80"
-            style={{ color: "hsl(var(--kf-accent1))" }}
-          >
-            <Plus className="w-3 h-3" />
-            {showAdd ? "Cancel" : "Add bucket"}
-          </button>
-        }
-      >
-        <div className="p-3 space-y-2">
-          <button
-            onClick={() => setShowAdd(!showAdd)}
-            className="inline-flex items-center gap-1 text-xs font-medium transition-colors hover:opacity-80"
-            style={{ color: "hsl(var(--kf-accent1))" }}
-          >
-            <Plus className="w-3 h-3" />
-            {showAdd ? "Cancel" : "Add bucket"}
-          </button>
-        </div>
-
-        {showAdd && (
-          <div className="kf-card p-3 space-y-2">
-            <div className="grid grid-cols-2 gap-2">
-              <input
-                type="text"
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-                placeholder="Bucket name (e.g. Tax Reserve)"
-                className="px-3 py-2 rounded-lg border text-sm bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20"
-                style={{ borderColor: "hsl(var(--kf-border))" }}
-              />
-              <input
-                type="text"
-                value={newPurpose}
-                onChange={(e) => setNewPurpose(e.target.value)}
-                placeholder="Purpose"
-                className="px-3 py-2 rounded-lg border text-sm bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20"
-                style={{ borderColor: "hsl(var(--kf-border))" }}
-              />
-              <input
-                type="number"
-                value={newTarget}
-                onChange={(e) => setNewTarget(e.target.value)}
-                placeholder="Target amount"
-                className="px-3 py-2 rounded-lg border text-sm bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20"
-                style={{ borderColor: "hsl(var(--kf-border))" }}
-              />
-              <input
-                type="number"
-                value={newCurrent}
-                onChange={(e) => setNewCurrent(e.target.value)}
-                placeholder="Current amount"
-                className="px-3 py-2 rounded-lg border text-sm bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20"
-                style={{ borderColor: "hsl(var(--kf-border))" }}
-              />
-            </div>
-            <button
-              onClick={handleAdd}
-              disabled={!newName.trim() || saving}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[hsl(var(--kf-accent1))] text-white hover:opacity-90 transition-opacity disabled:opacity-50"
-            >
-              {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Plus className="w-3 h-3" />}
-              Create bucket
-            </button>
-          </div>
-        )}
-
-        {reserveError && (
-          <p className="text-xs text-amber-500 py-2" role="alert">{reserveError}</p>
-        )}
-
-        {bucketsRefusal ? (
-          <p className="text-xs text-amber-500 py-2" role="alert">{bucketsRefusal}</p>
-        ) : buckets.length === 0 && !showAdd ? (
-          <p className="text-xs text-muted-foreground py-2">No reserve buckets yet. Add one to track tax, payroll, or other cash allocations.</p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {buckets.map((bucket, i) => (
-              <motion.div
-                key={bucket.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-                className="kf-card p-3 space-y-1.5"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <PiggyBank className="w-3.5 h-3.5 text-emerald-500" />
-                    <span className="text-sm font-medium">{bucket.name}</span>
-                  </div>
-                  <button
-                    onClick={() => handleDelete(bucket.id)}
-                    aria-label={`Delete ${bucket.name}`}
-                    className="text-muted-foreground hover:text-red-500 transition-colors"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </button>
-                </div>
-                <p className="text-[10px] text-muted-foreground">{bucket.purpose}</p>
-                <div className="flex items-end justify-between">
-                  <span className="text-sm font-semibold">{bucket.currency} {bucket.currentAmount.toLocaleString()}</span>
-                  {bucket.targetAmount && (
-                    <span className="text-[10px] text-muted-foreground">
-                      of {bucket.currency} {bucket.targetAmount.toLocaleString()} target
-                    </span>
-                  )}
-                </div>
-                {bucket.targetAmount && bucket.targetAmount > 0 && (
-                  <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                    <motion.div
-                      className="h-full rounded-full bg-emerald-500"
-                      initial={{ width: 0 }}
-                      animate={{ width: `${Math.min(100, (bucket.currentAmount / bucket.targetAmount) * 100)}%` }}
-                      transition={{ duration: 0.6, ease: "easeOut" }}
-                    />
-                  </div>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        )}
-      </SectionCard>
+      <ReserveBucketsSection
+        buckets={buckets}
+        bucketsRefusal={bucketsRefusal}
+        reserveError={reserveError}
+        showAdd={showAdd}
+        setShowAdd={setShowAdd}
+        newName={newName}
+        setNewName={setNewName}
+        newPurpose={newPurpose}
+        setNewPurpose={setNewPurpose}
+        newTarget={newTarget}
+        setNewTarget={setNewTarget}
+        newCurrent={newCurrent}
+        setNewCurrent={setNewCurrent}
+        saving={saving}
+        handleAdd={handleAdd}
+        handleDelete={handleDelete}
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {sections.map((s) => (
