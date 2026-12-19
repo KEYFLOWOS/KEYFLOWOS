@@ -28,13 +28,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 - Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **587** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **339** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **577** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **606** (577 membership-only GET + 5 membership-only SSE + 24 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 9 |
+| applied | 19 |
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -43,7 +43,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 429 |
+| open | 419 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -440,16 +440,16 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `CommerceInsightsController.getInsightsOverview` | GET | `/commerce/businesses/:businessId/insights/overview` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getInventoryRisk` | GET | `/commerce/businesses/:businessId/insights/inventory-risk` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getLandedCosts` | GET | `/commerce/businesses/:businessId/insights/landed-costs` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getMarginAnalysis` | GET | `/commerce/businesses/:businessId/insights/margins` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getMarginHistory` | GET | `/commerce/businesses/:businessId/products/:productId/insights/margin-history` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getProductInventoryRisk` | GET | `/commerce/businesses/:businessId/products/:productId/insights/inventory-risk` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getProductLandedCost` | GET | `/commerce/businesses/:businessId/products/:productId/insights/landed-cost` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getProductMargin` | GET | `/commerce/businesses/:businessId/products/:productId/insights/margin` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getProductSourceRisk` | GET | `/commerce/businesses/:businessId/products/:productId/insights/source-risk` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getSourceRisk` | GET | `/commerce/businesses/:businessId/insights/source-risk` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
+| `CommerceInsightsController.getInsightsOverview` | GET | `/commerce/businesses/:businessId/insights/overview` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getInventoryRisk` | GET | `/commerce/businesses/:businessId/insights/inventory-risk` | applied | `storefront:read` — FU-L-069 (`RND-A-ACCESS-SIGHT` non-money risk read): enforced via `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getLandedCosts` | GET | `/commerce/businesses/:businessId/insights/landed-costs` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getMarginAnalysis` | GET | `/commerce/businesses/:businessId/insights/margins` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getMarginHistory` | GET | `/commerce/businesses/:businessId/products/:productId/insights/margin-history` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getProductInventoryRisk` | GET | `/commerce/businesses/:businessId/products/:productId/insights/inventory-risk` | applied | `storefront:read` — FU-L-069 (`RND-A-ACCESS-SIGHT` non-money risk read): enforced via `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getProductLandedCost` | GET | `/commerce/businesses/:businessId/products/:productId/insights/landed-cost` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getProductMargin` | GET | `/commerce/businesses/:businessId/products/:productId/insights/margin` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getProductSourceRisk` | GET | `/commerce/businesses/:businessId/products/:productId/insights/source-risk` | applied | `storefront:read` — FU-L-069 (`RND-A-ACCESS-SIGHT` non-money risk read): enforced via `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getSourceRisk` | GET | `/commerce/businesses/:businessId/insights/source-risk` | applied | `storefront:read` — FU-L-069 (`RND-A-ACCESS-SIGHT` non-money risk read): enforced via `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` |
 
 ### `modules/commerce/commerce.controller.ts` (4)
 
