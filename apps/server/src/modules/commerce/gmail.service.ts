@@ -45,7 +45,7 @@ export const GMAIL_STATE_TENANT_MISMATCH = 'GMAIL_STATE_TENANT_MISMATCH';
  */
 export const GMAIL_PENDING_NO_REFRESH_TOKEN = 'GMAIL_PENDING_NO_REFRESH_TOKEN';
 
-export type PrismaTx = Parameters<Parameters<PrismaService['client']['$transaction']>[0]>[0];
+type PrismaTx = Parameters<Parameters<PrismaService['client']['$transaction']>[0]>[0];
 
 /** Why the actor passed the owner rule; recorded on the audit row. */
 type ConnectStanding = 'OWNER' | 'SUPER_ADMIN';
@@ -405,7 +405,45 @@ export class GmailService {
     email: string,
     verification: Partial<GmailLiveCheck> | undefined,
   ): Promise<void> {
-    return this.oauthConnectorDelegate.recordSuiteGmailConnector(tx, businessId, email, verification);
+    const ok = verification?.ok === true;
+    const error = ok
+      ? null
+      : (typeof verification?.error === 'string' && verification.error.length > 0 ? verification.error : 'The live Gmail check did not complete');
+    const account = typeof verification?.account === 'string' && verification.account.length > 0 ? verification.account : email;
+    const now = new Date();
+    await tx.connectorStatus.upsert({
+      where: { businessId_connectorType: { businessId, connectorType: 'gmail' } },
+      create: {
+        businessId,
+        connectorType: 'gmail',
+        status: ok ? 'connected' : 'error',
+        connectedAt: now,
+        connectedAccount: account,
+        intakeEnabled: true,
+        lastError: error,
+        lastErrorAt: ok ? null : now,
+        errorCount: ok ? 0 : 1,
+      },
+      update: {
+        status: ok ? 'connected' : 'error',
+        connectedAt: now,
+        connectedAccount: account,
+        lastError: error,
+        lastErrorAt: ok ? null : now,
+        ...(ok ? { errorCount: 0 } : {}),
+      },
+    });
+    await tx.connectorActivityLog.create({
+      data: {
+        businessId,
+        connectorType: 'gmail',
+        action: 'connect',
+        status: ok ? 'success' : 'failure',
+        message: ok
+          ? `Connected via unified Google sign-in (${email}) — live verification OK`
+          : `OAuth granted but live verification failed: ${error}`,
+      },
+    });
   }
 
   /**
@@ -417,7 +455,10 @@ export class GmailService {
    * gmail row is touched.
    */
   private async markGmailConnectorDisconnected(tx: PrismaTx, businessId: string): Promise<void> {
-    return this.oauthConnectorDelegate.markGmailConnectorDisconnected(tx, businessId);
+    await tx.$queryRaw`
+      UPDATE connector_statuses SET status = 'disconnected', updated_at = NOW()
+       WHERE business_id = ${businessId} AND connector_type = 'gmail'
+       RETURNING id`;
   }
 
   /**
@@ -433,7 +474,12 @@ export class GmailService {
    * row is touched.
    */
   private async markGmailConnectorConnected(tx: PrismaTx, businessId: string, email: string): Promise<void> {
-    return this.oauthConnectorDelegate.markGmailConnectorConnected(tx, businessId, email);
+    await tx.$queryRaw`
+      UPDATE connector_statuses
+         SET status = 'connected', connected_account = ${email}, connected_at = NOW(),
+             last_error = NULL, last_error_at = NULL, error_count = 0, updated_at = NOW()
+       WHERE business_id = ${businessId} AND connector_type = 'gmail'
+       RETURNING id`;
   }
 
   /**
@@ -443,7 +489,14 @@ export class GmailService {
    * outlive its window by more than the business's next Gmail call.
    */
   private async sweepExpiredPending(businessId: string, now = Date.now()): Promise<void> {
-    return this.oauthConnectorDelegate.sweepExpiredPending(businessId, now);
+    const db = this.prisma.client;
+    const rows = await db.connectorAccount.findMany({
+      where: { businessId, ...PENDING_ROW },
+      select: { id: true, createdAt: true, settings: true },
+    });
+    const expired = rows.filter((row) => isPendingExpired(row, now)).map((row) => row.id);
+    if (expired.length === 0) return;
+    await db.connectorAccount.deleteMany({ where: { businessId, ...PENDING_ROW, id: { in: expired } } });
   }
 
   /**

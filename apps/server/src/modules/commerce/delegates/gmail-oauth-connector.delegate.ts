@@ -2,10 +2,9 @@ import { BadRequestException, Logger } from '@nestjs/common';
 import { randomBytes } from 'crypto';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { providerFailure, readProviderFailureBody } from '../../../core/connectors/provider-failure';
-import { PENDING_ROW, isPendingExpired, gmailPendingNotFound, gmailNotConfigured, type PrismaTx, type GmailLiveCheck, type PendingGmailOrigin, type PendingBinding, type GmailConnectActor, type PendingGmailBinding, type StagedGmailTokens, type GoogleToken, type OAuthState, type UserInfo } from '../gmail.service';
+import { PENDING_ROW, isPendingExpired, gmailPendingNotFound, gmailNotConfigured, type PendingGmailOrigin, type PendingBinding, type GmailConnectActor, type PendingGmailBinding, type StagedGmailTokens, type GoogleToken, type OAuthState, type UserInfo } from '../gmail.service';
 
 export interface GmailOAuthConnectorHost {
-  readonly prisma: PrismaService;
   readonly clientId: any;
   signState(state: OAuthState): string;
   readonly redirectUri: any;
@@ -16,120 +15,13 @@ export interface GmailOAuthConnectorHost {
   getUserInfo(accessToken: string): Promise<UserInfo>;
   stagePendingTokens(binding: PendingGmailBinding, accountEmail: string, tokens: StagedGmailTokens, origin?: PendingGmailOrigin): Promise<{ pendingId: string }>;
   sweepExpiredPending(businessId: string, now?: any): Promise<void>;
+  readonly prisma: PrismaService;
   assertConnectAuthority(businessId: string, actor: GmailConnectActor | undefined): Promise<void>;
   findOwnPending(businessId: string, actorId: string, pendingId: string): Promise<any>;
 }
 
 export class GmailOAuthConnectorDelegate {
   constructor(private readonly host: GmailOAuthConnectorHost) {}
-
-  /**
-   * R0-CMF5 review 2 CMF5R-1: a mailbox staged by the Google Suite sign-in is
-   * recorded as the gmail connector when the owner confirms it, as that sign-in
-   * did when it linked the mailbox itself: connector_statuses connected (intake
-   * on, GmailConnector being a Key Inbox 'communication' connector) or error
-   * with the live check's message, and one connector activity row. In the
-   * confirmation's transaction; no token is written to either.
-   */
-  async recordSuiteGmailConnector(
-    tx: PrismaTx,
-    businessId: string,
-    email: string,
-    verification: Partial<GmailLiveCheck> | undefined,
-  ): Promise<void> {
-    const ok = verification?.ok === true;
-    const error = ok
-      ? null
-      : (typeof verification?.error === 'string' && verification.error.length > 0 ? verification.error : 'The live Gmail check did not complete');
-    const account = typeof verification?.account === 'string' && verification.account.length > 0 ? verification.account : email;
-    const now = new Date();
-    await tx.connectorStatus.upsert({
-      where: { businessId_connectorType: { businessId, connectorType: 'gmail' } },
-      create: {
-        businessId,
-        connectorType: 'gmail',
-        status: ok ? 'connected' : 'error',
-        connectedAt: now,
-        connectedAccount: account,
-        intakeEnabled: true,
-        lastError: error,
-        lastErrorAt: ok ? null : now,
-        errorCount: ok ? 0 : 1,
-      },
-      update: {
-        status: ok ? 'connected' : 'error',
-        connectedAt: now,
-        connectedAccount: account,
-        lastError: error,
-        lastErrorAt: ok ? null : now,
-        ...(ok ? { errorCount: 0 } : {}),
-      },
-    });
-    await tx.connectorActivityLog.create({
-      data: {
-        businessId,
-        connectorType: 'gmail',
-        action: 'connect',
-        status: ok ? 'success' : 'failure',
-        message: ok
-          ? `Connected via unified Google sign-in (${email}) — live verification OK`
-          : `OAuth granted but live verification failed: ${error}`,
-      },
-    });
-  }
-
-  /**
-   * R0-CMF6: the gmail connector row (written connected by a Google Suite
-   * confirmation, CMF5R-1, or by the connector routes) follows the mailbox: a
-   * disconnect marks it disconnected in the disconnect's transaction, so the
-   * nightly sync stops trying a mailbox that is gone ("Gmail not connected").
-   * One UPDATE: no row is written when there is none, and only this business's
-   * gmail row is touched.
-   */
-  async markGmailConnectorDisconnected(tx: PrismaTx, businessId: string): Promise<void> {
-    await tx.$queryRaw`
-      UPDATE connector_statuses SET status = 'disconnected', updated_at = NOW()
-       WHERE business_id = ${businessId} AND connector_type = 'gmail'
-       RETURNING id`;
-  }
-
-  /**
-   * R0-CMF6 review CR-CMF6-1: the other half of following the mailbox. A
-   * mailbox confirmed through the commerce Gmail flow is recorded on the gmail
-   * connector row when there is one (connected, the confirmed address, a fresh
-   * connection time and no error, as a Google Suite confirmation with a passing
-   * live check records it), so a mailbox disconnected (row marked
-   * disconnected) and connected again is selected by the nightly sync again.
-   * One UPDATE in the confirmation's transaction: no row is written when there
-   * is none (the commerce flow creates none, as on the base), intake and
-   * processing settings are left as they are, and only this business's gmail
-   * row is touched.
-   */
-  async markGmailConnectorConnected(tx: PrismaTx, businessId: string, email: string): Promise<void> {
-    await tx.$queryRaw`
-      UPDATE connector_statuses
-         SET status = 'connected', connected_account = ${email}, connected_at = NOW(),
-             last_error = NULL, last_error_at = NULL, error_count = 0, updated_at = NOW()
-       WHERE business_id = ${businessId} AND connector_type = 'gmail'
-       RETURNING id`;
-  }
-
-  /**
-   * R0-CMF5 review ST-CMF5-5: pending rows past their window are removed
-   * whenever this business's connection is staged, previewed, confirmed,
-   * read or disconnected, so an unconfirmed consent's refresh token does not
-   * outlive its window by more than the business's next Gmail call.
-   */
-  async sweepExpiredPending(businessId: string, now = Date.now()): Promise<void> {
-    const db = this.host.prisma.client;
-    const rows = await db.connectorAccount.findMany({
-      where: { businessId, ...PENDING_ROW },
-      select: { id: true, createdAt: true, settings: true },
-    });
-    const expired = rows.filter((row) => isPendingExpired(row, now)).map((row) => row.id);
-    if (expired.length === 0) return;
-    await db.connectorAccount.deleteMany({ where: { businessId, ...PENDING_ROW, id: { in: expired } } });
-  }
 
   /**
    * The Google consent URL. Its state names the business and the user who

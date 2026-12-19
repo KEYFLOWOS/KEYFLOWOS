@@ -2,7 +2,6 @@ import { BadRequestException, ForbiddenException, Logger } from '@nestjs/common'
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { DurableOutboxService } from '../../../core/deterministic/durable-outbox.service';
-import { runForTenant } from '../../../core/tenant/tenant-context';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { EntityResolutionService } from '../../../core/connectors/entity-resolution.service';
 import { KeyInboxService } from '../../key-inbox/key-inbox.service';
@@ -468,45 +467,6 @@ export class WhatsAppMessagingDelegate {
       },
     });
     return { status, error: result.error };
-  }
-
-  async dispatchScheduled(): Promise<void> {
-    const due = await this.host.prisma.client.whatsAppMessage.findMany({
-      where: { status: 'SCHEDULED', scheduledAt: { lte: new Date() } },
-      include: { whatsappContact: { select: { phoneNumber: true } } },
-      take: 50,
-      orderBy: { scheduledAt: 'asc' },
-    });
-    for (const msg of due) {
-      // Claim the row first so a second instance of this cron cannot send the
-      // same message twice; the count tells us whether we won the claim.
-      const claimed = await this.host.prisma.client.whatsAppMessage.updateMany({
-        where: { id: msg.id, status: 'SCHEDULED' },
-        data: { status: 'SENDING' },
-      });
-      if (claimed.count === 0) continue;
-      // One row must never abort the batch or strand itself in SENDING: a throw
-      // here (bad stored data, provider error, config lookup) is caught, the row
-      // is marked FAILED, and the loop moves on to the other tenants' messages.
-      try {
-        await runForTenant(msg.businessId, () =>
-          this.host.deliverRow(msg.businessId, msg.id, msg.whatsappContact.phoneNumber, {
-            to: msg.whatsappContact.phoneNumber,
-            body: msg.body ?? '',
-            templateName: msg.templateName ?? undefined,
-            templateData: toTemplateData(msg.templateParams as string[] | null),
-          }),
-        );
-      } catch (e) {
-        this.host.logger.error(`Scheduled WhatsApp ${msg.id} failed to dispatch: ${(e as Error).message}`);
-        await this.host.prisma.client.whatsAppMessage
-          .update({
-            where: { id: msg.id },
-            data: { status: 'FAILED', errorMessage: ((e as Error).message ?? 'dispatch failed').slice(0, 500) },
-          })
-          .catch(() => undefined);
-      }
-    }
   }
 
   async sendViaTwilio(
