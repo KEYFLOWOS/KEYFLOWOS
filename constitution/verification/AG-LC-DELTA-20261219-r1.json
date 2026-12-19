@@ -1,0 +1,34 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-19T10:05:23Z",
+  "repoMainCommit": "ac08d9ef5fb0263db10e9b3b3b08bdecfc9a7528",
+  "notes": "Absorbed 1 updated origin/main markdown file from PR #718 (e837cd24d, merged 2026-12-19T09:54:35Z, feat(living-memory): permanent growing Living Memory-to-Code Enforcement Engine, gating CI lock & runtime Cognition API): docs/reconstruction/REST-READ-SCOPE-CENSUS.md (DELTA-00115, 140,614 B, supersedes DELTA-00095 -> C06.29 C06-r95, +2 exempt-admin Guard:AdminGuard routes on KeyGenesisCognitionController: getLivingMemory & getLivingMemoryObligations, (5)->(7)), plus synthesized PR #718, PR #728 (b28667524, Wave 9D server bare catches -38, 0 .md diffs), and PR #731 (ac08d9ef5, Wave 9G web bare catches -90, 0 .md diffs) into C05-r49 and C06-r95. privacyClean=true.",
+  "verifiedCount": 1,
+  "entries": [
+    {
+      "deltaId": "DELTA-00115",
+      "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+      "prNumber": 718,
+      "mergeCommit": "e837cd24dc162494b1ed5e121ed3c1f80edc2555",
+      "format": "md",
+      "sha256": "3ba41d5dc9f5478f32c53dbbeb21b6c0778c485ed3d0e7c7679b9b6c81c51002",
+      "bytes": 140614,
+      "supersedes": "DELTA-00095",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r95",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    }
+  ],
+  "reconciledDiscrepancies": [
+    "Verified PR #718 bare catch additions (+2) occur in scripts/agent-memory/compile-living-memory-graph.mjs (outside apps/server and apps/web).",
+    "Preserved [OPEN] check-run failure 'Check divergence vs main (PR)' across #755, #718, #728, #731 merge commits."
+  ],
+  "confirmed": true
+}
