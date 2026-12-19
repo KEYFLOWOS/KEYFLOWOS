@@ -10,6 +10,8 @@ export const BUSINESS_EVENT_PORT = Symbol.for('KEYFLOWOS.PORT.BUSINESS_EVENT');
 export const TRANSACTIONAL_EMAIL_PORT = Symbol.for('KEYFLOWOS.PORT.TRANSACTIONAL_EMAIL');
 export const KEY_INBOX_PORT = Symbol.for('KEYFLOWOS.PORT.KEY_INBOX');
 
+export type EventSource = 'web' | 'mobile' | 'email' | 'whatsapp' | 'api' | 'worker' | 'ai';
+
 export interface BusinessEventPort {
   emit(input: {
     businessId: string;
@@ -20,8 +22,17 @@ export interface BusinessEventPort {
     actorId?: string;
     action?: string;
     source?: string;
+    before?: Record<string, unknown>;
+    after?: Record<string, unknown>;
     metadata?: Record<string, unknown>;
   }): Promise<unknown>;
+  getTimeline?(
+    businessId: string,
+    subjectType: string,
+    subjectId: string,
+    limit?: number,
+    options?: unknown,
+  ): Promise<unknown>;
 }
 
 export interface TransactionalEmailPort {

@@ -1,4 +1,4 @@
-import { Logger as __KfNfLogger } from '@nestjs/common';
+import { Logger as __KfNfLogger , Optional } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   Injectable,
@@ -9,9 +9,9 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { BusinessContextService } from '../identity/business-context.service';
-import { TransactionalEmailService } from '../notifications/transactional-email.service';
+import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailPort } from '../../core/ports/platform-ports';
 import { GoogleDriveService } from '../google-drive/google-drive.service';
 import { getDocumentBlueprint, getCategoryDirective, getSensitivityLayers } from './document-blueprints';
 import { appLink } from '../../core/config/runtime-urls';
@@ -22,9 +22,9 @@ export class DocumentsService {
 
   constructor(
     @Inject(PrismaService) private prisma: PrismaService,
-    @Inject(AiUsageService) private aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private aiUsage: AiUsagePort | undefined,
     @Inject(BusinessContextService) private bizContext: BusinessContextService,
-    @Inject(TransactionalEmailService) private emailService: TransactionalEmailService,
+    @Optional() @Inject(TRANSACTIONAL_EMAIL_PORT) private emailService: TransactionalEmailPort | undefined,
     @Inject(GoogleDriveService) private driveService: GoogleDriveService,
   ) {}
 
@@ -232,7 +232,7 @@ export class DocumentsService {
 
     const tokenBudget = blueprint ? 6000 : (docType.riskTier === 'RED' ? 5000 : 4500);
 
-    const result = await this.aiUsage.callAi({
+    const result = await this.aiUsage!.callAi({
       businessId,
       feature: 'document-generate',
       messages: [
@@ -290,11 +290,11 @@ export class DocumentsService {
           ],
           tokenBudget,
           temperature: 0.4,
-          promptTokens: result.usage.promptTokens,
-          completionTokens: result.usage.completionTokens,
-          totalTokens: result.usage.totalTokens,
-          estimatedCost: result.usage.estimatedCost,
-          creditsUsed: result.usage.creditsUsed,
+          promptTokens: result.usage?.promptTokens,
+          completionTokens: result.usage?.completionTokens,
+          totalTokens: result.usage?.totalTokens,
+          estimatedCost: result.usage?.estimatedCost,
+          creditsUsed: result.usage?.creditsUsed,
           sectionsGenerated: (parsed.sections || []).length,
         },
         sections: {
@@ -392,7 +392,7 @@ export class DocumentsService {
       'Apply the instruction to the document content. Keep the same section structure.',
     ].join('\n');
 
-    const result = await this.aiUsage.callAi({
+    const result = await this.aiUsage!.callAi({
       businessId,
       feature: 'document-tweak',
       messages: [
@@ -816,7 +816,7 @@ export class DocumentsService {
 
     const documentUrl = appLink(`/app/documents/${instance.id}`);
 
-    await this.emailService.send({
+    await this.emailService?.send({
       businessId,
       type: 'document_generated',
       recipientEmail: user.email,

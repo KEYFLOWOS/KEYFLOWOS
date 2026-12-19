@@ -1,8 +1,7 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger , Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { KeyInboxMessage, KeyInboxThread } from '@prisma/client';
-import { BusinessEventService } from '../business-events/business-event.service';
-import type { EventSource } from '../business-events/dto/create-business-event.dto';
+import { BUSINESS_EVENT_PORT, type BusinessEventPort, type EventSource } from '../../core/ports/platform-ports';
 import type { GenomeSignalPreview, KeyInboxIntelligenceInsight, MetricTrend } from './key-inbox-intelligence.types';
 import type { InboxAnalysis, InboxSuggestedAction } from './key-inbox.types';
 
@@ -11,7 +10,7 @@ export class KeyInboxTemporalEmitterService {
   private readonly logger = new Logger(KeyInboxTemporalEmitterService.name);
 
   constructor(
-    @Inject(BusinessEventService) private readonly businessEventService: BusinessEventService,
+    @Optional() @Inject(BUSINESS_EVENT_PORT) private readonly businessEventService: BusinessEventPort | undefined,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
   ) {}
 
@@ -28,7 +27,7 @@ export class KeyInboxTemporalEmitterService {
       receivedAt: message.receivedAt,
     };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.message_received',
       subjectType: 'KeyInboxMessage',
@@ -57,7 +56,7 @@ export class KeyInboxTemporalEmitterService {
       entities: analysis.entities,
     };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.message_analyzed',
       subjectType: 'KeyInboxThread',
@@ -89,7 +88,7 @@ export class KeyInboxTemporalEmitterService {
       actions,
     };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.actions_suggested',
       subjectType: 'KeyInboxThread',
@@ -123,7 +122,7 @@ export class KeyInboxTemporalEmitterService {
       periodEnd,
     };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.brief_generated',
       subjectType: 'KeyInboxInsight',
@@ -152,7 +151,7 @@ export class KeyInboxTemporalEmitterService {
   ): Promise<void> {
     const payload = { businessId, insightId, scope, periodStart, periodEnd, generatedBy };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.intelligence_generated',
       subjectType: 'KeyInboxInsight',
@@ -179,7 +178,7 @@ export class KeyInboxTemporalEmitterService {
   ): Promise<void> {
     const payload = { businessId, insightId, scope, periodStart, periodEnd, metricKey, trend };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.trend_detected',
       subjectType: 'KeyInboxInsight',
@@ -205,7 +204,7 @@ export class KeyInboxTemporalEmitterService {
   ): Promise<void> {
     const payload = { businessId, insightId, scope, periodStart, periodEnd, insight };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.opportunity_detected',
       subjectType: 'KeyInboxInsight',
@@ -231,7 +230,7 @@ export class KeyInboxTemporalEmitterService {
   ): Promise<void> {
     const payload = { businessId, insightId, scope, periodStart, periodEnd, insight };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.risk_detected',
       subjectType: 'KeyInboxInsight',
@@ -257,7 +256,7 @@ export class KeyInboxTemporalEmitterService {
   ): Promise<void> {
     const payload = { businessId, insightId, scope, periodStart, periodEnd, signal };
 
-    await this.businessEventService.emit({
+    await this.businessEventService?.emit({
       businessId,
       eventType: 'key_inbox.genome_signal_detected',
       subjectType: 'KeyInboxInsight',
