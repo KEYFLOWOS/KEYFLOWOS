@@ -220,7 +220,7 @@ Generate insights in this JSON format:
         (l: any) => l.status === 'new' || l.status === 'contacted',
       );
       const totalLeadValue = unconvertedLeads.reduce(
-        (sum: any, l: any) => sum + (l.estimatedValue || 0),
+        (sum: number, l: any) => sum + Number(l.estimatedValue ?? 0),
         0,
       );
 

@@ -6,6 +6,8 @@
  * decisions, failures, successes. AiMemory is the canonical write path;
  * Redis remains a query cache.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { Injectable, Logger } from '@nestjs/common';
 import { RedisService } from '../../core/redis/redis.service';
@@ -221,7 +223,7 @@ export class KeyCortexMemoryService {
     if (!raw) return null;
     try {
       return JSON.parse(raw) as CortexMemory[];
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-memory.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }

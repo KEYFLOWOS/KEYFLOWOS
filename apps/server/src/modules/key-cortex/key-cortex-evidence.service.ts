@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { Evidence, EvidenceClaimType } from '@prisma/client';
@@ -215,7 +217,7 @@ export class KeyCortexEvidenceService {
       try {
         const result = await this.verifyIntegrity(id);
         results.push({ evidenceId: id, ...result });
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-evidence.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         results.push({
           evidenceId: id,
           valid: false,

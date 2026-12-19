@@ -306,7 +306,7 @@ export function useControlTowerData(): ControlTowerState {
       if (queueRes.data) {
         setActionItems(queueRes.data.items ?? []);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-control-tower-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (!silent) {
         setError("Failed to load Command Flow data");
       }
@@ -339,7 +339,7 @@ export function useControlTowerData(): ControlTowerState {
         if (queueRes.data) {
           setActionItems(queueRes.data.items ?? []);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-control-tower-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) {
           setError("Failed to load Command Flow data");
         }

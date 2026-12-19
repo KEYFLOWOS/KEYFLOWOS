@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   Injectable,
   Logger,
@@ -1113,7 +1115,7 @@ ${session.script ? `Script/context: ${session.script}` : ''}`,
   private safeParseJson<T>(json: string): T {
     try {
       return JSON.parse(json) as T;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-phone.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return {} as T;
     }
   }
