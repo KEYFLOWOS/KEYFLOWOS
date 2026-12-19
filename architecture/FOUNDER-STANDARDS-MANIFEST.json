@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "pinnedCommit": "525e25376",
+  "updatedAt": "2026-12-18",
+  "policy": "D-403 approved third-party npm dependency manifest and AGENTS.md legacy top-level docs freeze",
+  "legacyTopLevelDocsAuditOrRoadmap": [
+    "docs/FINANCIAL_FLOW_AUDIT_REPORT.md",
+    "docs/FREELANCER_HARDENING_ROADMAP.md",
+    "docs/FRONTEND_AUDIT_REPORT.md",
+    "docs/KEYFLOWOS_100_PERCENT_ROADMAP.md",
+    "docs/KEYFLOWOS_FEATURE_AUDIT.md",
+    "docs/KEYFLOWOS_REPO_AUDIT.md",
+    "docs/KEY_GENOME_ROADMAP.md",
+    "docs/PLUGIN_INTEGRATION_ROADMAP.md",
+    "docs/UIUX_AUDIT_REPORT.md",
+    "docs/contact-view-audit.md",
+    "docs/revenue-audit.md"
+  ],
+  "workspaces": {
+    "apps/server/package.json": {
+      "dependencies": [
+        "@aws-sdk/client-s3",
+        "@aws-sdk/s3-request-presigner",
+        "@e2b/code-interpreter",
+        "@growthbook/growthbook",
+        "@modelcontextprotocol/sdk",
+        "@nestjs/axios",
+        "@nestjs/common",
+        "@nestjs/core",
+        "@nestjs/event-emitter",
+        "@nestjs/mapped-types",
+        "@nestjs/platform-express",
+        "@nestjs/platform-socket.io",
+        "@nestjs/schedule",
+        "@nestjs/websockets",
+        "@paypal/paypal-server-sdk",
+        "@prisma/client",
+        "@supabase/supabase-js",
+        "@trpc/server",
+        "@types/sanitize-html",
+        "@vercel/node",
+        "axios",
+        "bullmq",
+        "class-transformer",
+        "class-validator",
+        "compression",
+        "csv-parse",
+        "date-fns",
+        "docx",
+        "dotenv",
+        "exceljs",
+        "express",
+        "express-rate-limit",
+        "google-auth-library",
+        "helmet",
+        "ioredis",
+        "jose",
+        "livekit-server-sdk",
+        "mammoth",
+        "multer",
+        "openai",
+        "pdf-parse",
+        "pdfkit",
+        "reflect-metadata",
+        "resend",
+        "rxjs",
+        "sanitize-html",
+        "socket.io",
+        "stripe",
+        "tsx",
+        "twilio",
+        "undici",
+        "uuid",
+        "web-push",
+        "ws",
+        "zod"
+      ],
+      "devDependencies": [
+        "@golevelup/ts-vitest",
+        "@nestjs/testing",
+        "@swc/core",
+        "@types/compression",
+        "@types/express",
+        "@types/multer",
+        "@types/pdfkit",
+        "@types/socket.io",
+        "@types/supertest",
+        "@types/uuid",
+        "@types/web-push",
+        "@types/ws",
+        "supertest",
+        "tsx",
+        "unplugin-swc",
+        "vitest"
+      ]
+    },
+    "apps/voice-agent/package.json": {
+      "dependencies": [
+        "@livekit/agents",
+        "@livekit/agents-plugin-openai",
+        "dotenv",
+        "zod"
+      ],
+      "devDependencies": [
+        "@types/node",
+        "tsx",
+        "typescript"
+      ]
+    },
+    "apps/web/package.json": {
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@hookform/resolvers",
+        "@tiptap/extension-link",
+        "@tiptap/extension-placeholder",
+        "@tiptap/extension-text-align",
+        "@tiptap/extension-underline",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "@types/react-syntax-highlighter",
+        "@types/sanitize-html",
+        "date-fns",
+        "dexie",
+        "exceljs",
+        "framer-motion",
+        "isomorphic-dompurify",
+        "jspdf",
+        "jspdf-autotable",
+        "livekit-client",
+        "lucide-react",
+        "next",
+        "next-themes",
+        "qrcode",
+        "react",
+        "react-dom",
+        "react-hook-form",
+        "react-markdown",
+        "react-syntax-highlighter",
+        "recharts",
+        "rehype-highlight",
+        "remark-gfm",
+        "sanitize-html",
+        "sonner",
+        "web-vitals",
+        "zod"
+      ],
+      "devDependencies": [
+        "@playwright/test",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@types/node",
+        "@types/qrcode",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "autoprefixer",
+        "baseline-browser-mapping",
+        "eslint",
+        "eslint-config-next",
+        "eslint-plugin-unused-imports",
+        "jsdom",
+        "postcss",
+        "tailwindcss",
+        "typescript",
+        "vitest"
+      ]
+    },
+    "package.json": {
+      "dependencies": [
+        "@sentry/nestjs",
+        "@sentry/nextjs",
+        "@sentry/node",
+        "@swc-node/register",
+        "@swc/core",
+        "@swc/helpers",
+        "@swc/register",
+        "p-limit",
+        "p-retry",
+        "ts-node"
+      ],
+      "devDependencies": [
+        "@eslint/js",
+        "@types/node",
+        "autoprefixer",
+        "dotenv",
+        "eslint",
+        "globals",
+        "prettier",
+        "prisma",
+        "tsx",
+        "turbo",
+        "typescript",
+        "typescript-eslint"
+      ]
+    },
+    "packages/api/package.json": {
+      "dependencies": [
+        "@prisma/client",
+        "@trpc/server",
+        "zod"
+      ],
+      "devDependencies": [
+        "vitest"
+      ]
+    },
+    "packages/db/package.json": {
+      "dependencies": [
+        "@prisma/adapter-pg",
+        "@prisma/client",
+        "pg"
+      ],
+      "devDependencies": [
+        "@types/pg",
+        "dotenv",
+        "prisma",
+        "vitest"
+      ]
+    },
+    "packages/shared/package.json": {
+      "dependencies": [],
+      "devDependencies": []
+    },
+    "packages/ui/package.json": {
+      "dependencies": [],
+      "devDependencies": [
+        "@storybook/addon-essentials",
+        "@storybook/addon-interactions",
+        "@storybook/react-vite",
+        "@storybook/test-runner",
+        "@types/react",
+        "@types/react-dom",
+        "storybook"
+      ]
+    }
+  }
+}

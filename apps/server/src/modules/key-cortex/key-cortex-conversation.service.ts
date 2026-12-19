@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   Injectable,
   Logger,
@@ -171,7 +173,7 @@ export class KeyCortexConversationService {
         // Extend TTL on access
         await this.cacheSession(session);
         return session;
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-conversation.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         // Cache corruption -- fall through to DB
         this.logger.warn(`[getSession] Cache corruption for session=${sessionId}`);
       }

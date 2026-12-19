@@ -300,7 +300,7 @@ export default function BusinessBuilderCard() {
       } else {
         setError(res.data?.error || res.error || "Failed to generate. Please try again.");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[business-builder-card] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Something went wrong. Please try again.");
     }
     setGenerating(false);
@@ -314,7 +314,7 @@ export default function BusinessBuilderCard() {
     if (serverPlanId && businessId) {
       try {
         await apiPut(`/ai/businesses/${businessId}/ai/business-plan/${serverPlanId}`, { model: updatedModel });
-      } catch {
+      } catch (__nfErr) { console.warn(`[business-builder-card] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         setSaveError("Changes saved locally but failed to sync to server.");
         setTimeout(() => setSaveError(null), 4000);
       }

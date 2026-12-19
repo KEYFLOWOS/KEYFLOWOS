@@ -22,10 +22,10 @@ export function useOpenComposer() {
     if (opts?.channel) params.set("channel", opts.channel);
     if (opts?.contactId) params.set("contactId", opts.contactId);
     if (opts?.body) {
-      try { sessionStorage.setItem("kf_composer_body", opts.body); } catch {}
+      try { sessionStorage.setItem("kf_composer_body", opts.body); } catch (__nfErr) { console.warn(`[use-open-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     if (opts?.subject) {
-      try { sessionStorage.setItem("kf_composer_subject", opts.subject); } catch {}
+      try { sessionStorage.setItem("kf_composer_subject", opts.subject); } catch (__nfErr) { console.warn(`[use-open-composer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     router.push(`/app/marketing?${params.toString()}`);
   }, [router]);

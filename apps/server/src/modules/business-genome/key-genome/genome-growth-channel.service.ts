@@ -28,7 +28,7 @@ function toDomain(row: {
   status: string;
   monthlyBudget: number | { toNumber(): number } | null;
   currency: string;
-  targetCac: number | null;
+  targetCac: number | { toNumber(): number } | null;
   targetConversionRate: number | null;
   assumptions: unknown;
   evidenceIds: string[];
@@ -48,7 +48,7 @@ function toDomain(row: {
     status: row.status as GenomeGrowthChannelData['status'],
     monthlyBudget: row.monthlyBudget != null ? Number(row.monthlyBudget) : null,
     currency: row.currency,
-    targetCac: row.targetCac,
+    targetCac: row.targetCac != null ? Number(row.targetCac) : null,
     targetConversionRate: row.targetConversionRate,
     assumptions:
       typeof row.assumptions === 'object' && row.assumptions !== null

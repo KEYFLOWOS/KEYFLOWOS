@@ -56,6 +56,8 @@
  * teeth needs a schema and an owner's decision; this is the layer that makes
  * either possible and is useful on its own in the meantime.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
@@ -484,7 +486,7 @@ export class KeyCortexImmuneService {
         severity: Math.min(Math.max(severity, 0), 1),
         details: (raw as any).details && typeof (raw as any).details === 'object' ? (raw as any).details : {},
       };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-immune.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { userCanAccessBusiness } from '../../core/auth/business.guard';
@@ -1038,7 +1040,7 @@ export async function readersOwnPromptMemory<
         projectedCount,
         diffs,
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-prompt-context.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       // Crash-isolated: shadow failure never impacts live prompt rendering.
     }
     return renderResult(legacyOut);
