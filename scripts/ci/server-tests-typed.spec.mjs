@@ -181,18 +181,18 @@ export function validateWorkflowTypecheckTests(workflowSrc) {
   const info = evalVerdictModule(`(m) => {
     const src = ${JSON.stringify(workflowSrc)};
     const blocks = m.jobBlocks(src);
-    const jobBlock = blocks?.get('lint-and-typecheck') ?? [];
+    const jobBlock = blocks?.get('typecheck-server-tests') ?? [];
     const job = m.readJob(jobBlock);
     const verdictJob = m.readJob(blocks?.get(m.VERDICT_JOB) ?? []);
     const needs = verdictJob?.headerFields?.needs ? m.listValue(verdictJob.headerFields.needs) : [];
     return {
-      inVerdict: needs.includes('lint-and-typecheck'),
+      inVerdict: needs.includes('typecheck-server-tests'),
       steps: job?.steps ?? [],
     };
   }`);
 
   if (!info.inVerdict) {
-    errors.push('lint-and-typecheck job must remain in ci-verdict.needs');
+    errors.push('typecheck-server-tests job must remain in ci-verdict.needs');
   }
 
   const matchingSteps = [];
@@ -213,7 +213,7 @@ export function validateWorkflowTypecheckTests(workflowSrc) {
   }
 
   if (matchingSteps.length !== 1) {
-    errors.push(`lint-and-typecheck must have exactly one active pnpm --filter server typecheck:tests step, found ${matchingSteps.length}`);
+    errors.push(`typecheck-server-tests must have exactly one active pnpm --filter server typecheck:tests step, found ${matchingSteps.length}`);
     return errors;
   }
 
@@ -340,12 +340,12 @@ describe('P290b-4c (FG-SERVER-TESTS-UNTYPED): server test TypeScript gate in CI'
 
     const baseWf = [
       'jobs:',
-      '  lint-and-typecheck:',
+      '  typecheck-server-tests:',
       '    steps:',
       '      - name: Type check server tests',
       '        run: pnpm --filter server typecheck:tests -- --concurrency=2',
       '  ci-verdict:',
-      '    needs: [lint-and-typecheck]',
+      '    needs: [typecheck-server-tests]',
       '    steps:',
       '      - run: echo ok',
     ].join('\n');

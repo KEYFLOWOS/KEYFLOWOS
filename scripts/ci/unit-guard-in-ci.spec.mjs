@@ -53,47 +53,47 @@ test('P291-01: ci-cd.yml test-server runs unit+integration unconditionally and e
     unconditionalLines.some(
       (line) =>
         /^pnpm\s+run\s+test:unit\b/.test(line) &&
-        /--shard=\$\{\{\s*matrix\.shard\s*\}\}\/4\b/.test(line) &&
+        /--shard=\$\{\{\s*matrix\.shard\s*\}\}\/6\b/.test(line) &&
         /--outputFile=\.proof\/server-shards\/unit-shard-\$\{\{\s*matrix\.shard\s*\}\}\.json\b/.test(line),
     ),
-    'test-server must unconditionally run pnpm run test:unit with --shard=${{ matrix.shard }}/4 and unit-shard-<N>.json',
+    'test-server must unconditionally run pnpm run test:unit with --shard=${{ matrix.shard }}/6 and unit-shard-<N>.json',
   );
   assert.ok(
     unconditionalLines.some(
       (line) =>
         /^pnpm\s+run\s+test:integration\b/.test(line) &&
-        /--shard=\$\{\{\s*matrix\.shard\s*\}\}\/4\b/.test(line) &&
+        /--shard=\$\{\{\s*matrix\.shard\s*\}\}\/6\b/.test(line) &&
         /--outputFile=\.proof\/server-shards\/shard-\$\{\{\s*matrix\.shard\s*\}\}\.json\b/.test(line),
     ),
-    'test-server must unconditionally run pnpm run test:integration with --shard=${{ matrix.shard }}/4 and shard-<N>.json',
+    'test-server must unconditionally run pnpm run test:integration with --shard=${{ matrix.shard }}/6 and shard-<N>.json',
   );
 
-  const shard1Steps = testServer.steps.filter(
-    (s) => s && s['continue-on-error'] !== true && String(s.if ?? '').trim() === 'matrix.shard == 1',
+  const e2eSteps = testServer.steps.filter(
+    (s) => s && s['continue-on-error'] !== true && String(s.if ?? '').trim() === 'matrix.shard == 5',
   );
   assert.ok(
-    shard1Steps
+    e2eSteps
       .flatMap(activeRunLines)
       .some(
         (line) =>
           /\bpnpm\s+run\s+test:e2e\b/.test(line) &&
           /--outputFile=\.proof\/server-shards\/e2e-shard\.json\b/.test(line),
       ),
-    'test-server shard 1 must run pnpm run test:e2e writing .proof/server-shards/e2e-shard.json',
+    'test-server shard 5 must run pnpm run test:e2e writing .proof/server-shards/e2e-shard.json',
   );
 
-  const shard2Steps = testServer.steps.filter(
-    (s) => s && s['continue-on-error'] !== true && String(s.if ?? '').trim() === 'matrix.shard == 2',
+  const smokeSteps = testServer.steps.filter(
+    (s) => s && s['continue-on-error'] !== true && String(s.if ?? '').trim() === 'matrix.shard == 6',
   );
   assert.ok(
-    shard2Steps
+    smokeSteps
       .flatMap(activeRunLines)
       .some(
         (line) =>
           /\bpnpm\s+run\s+test:smoke\b/.test(line) &&
           /--outputFile=\.proof\/server-shards\/smoke-shard\.json\b/.test(line),
       ),
-    'test-server shard 2 must run pnpm run test:smoke writing .proof/server-shards/smoke-shard.json',
+    'test-server shard 6 must run pnpm run test:smoke writing .proof/server-shards/smoke-shard.json',
   );
 
   const uploadStep = testServer.steps.find(

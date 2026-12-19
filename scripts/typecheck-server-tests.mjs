@@ -70,9 +70,24 @@ export function partitionFiles(files, batchSize = DEFAULT_BATCH_SIZE) {
   if (!Number.isInteger(batchSize) || batchSize < 1) {
     throw new Error(`Invalid batch size: ${batchSize}`);
   }
+  if (files.length === 0) return [];
+  // Avoid spawning a full ~4.1 GB cold tsc Program for a tiny tail shard
+  // (e.g. 3 src files or 19 integration files): fold tails <= 25% of batchSize
+  // evenly across the preceding shards while keeping every shard strictly bounded.
+  const rawCount = Math.ceil(files.length / batchSize);
+  const remainder = files.length % batchSize;
+  const shardCount =
+    rawCount > 1 && remainder > 0 && remainder <= Math.floor(batchSize * 0.25)
+      ? rawCount - 1
+      : rawCount;
+  const baseSize = Math.floor(files.length / shardCount);
+  const extra = files.length % shardCount;
   const shards = [];
-  for (let i = 0; i < files.length; i += batchSize) {
-    shards.push(files.slice(i, i + batchSize));
+  let offset = 0;
+  for (let i = 0; i < shardCount; i += 1) {
+    const size = baseSize + (i < extra ? 1 : 0);
+    shards.push(files.slice(offset, offset + size));
+    offset += size;
   }
   return shards;
 }

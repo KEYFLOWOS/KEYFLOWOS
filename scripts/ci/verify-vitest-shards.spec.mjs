@@ -350,20 +350,21 @@ describe('FU-CI-SHARD-PARALLEL (P24): ci-cd.yml workflow structure (C3 + C4 + C5
     blocks = parseWorkflowJobs(source);
   });
 
-  it('RED-BEFORE (C3): test-server runs 4 vitest shards and test (Run Tests) aggregates them with verify-vitest-shards.mjs', () => {
+  it('RED-BEFORE (C3): test-server runs 6 vitest shards and test (Run Tests) aggregates them with verify-vitest-shards.mjs', () => {
     assert.ok(blocks.has('test-server'), 'ci-cd.yml must define test-server shard job');
     assert.ok(blocks.has('test'), 'ci-cd.yml must retain test aggregate job id');
     const serverText = blocks.get('test-server').join('\n');
-    assert.ok(serverText.includes('--shard=${{ matrix.shard }}/4'), 'test-server must run vitest --shard=${{ matrix.shard }}/4');
+    assert.ok(serverText.includes('--shard=${{ matrix.shard }}/6'), 'test-server must run vitest --shard=${{ matrix.shard }}/6');
     const aggLines = blocks.get('test');
     const aggText = aggLines.join('\n');
     assert.equal(jobHeaderField(aggLines, 'name'), 'Run Tests', 'test job display name must stay Run Tests for scripts/deploy.sh');
     assert.ok(jobHeaderField(aggLines, 'needs').includes('test-server'), 'test aggregate job must need test-server');
     assert.ok(aggText.includes('scripts/ci/verify-vitest-shards.mjs'), 'test aggregate job must run verify-vitest-shards.mjs');
+    assert.ok(aggText.includes('--total-shards 6'), 'test aggregate job must verify all 6 server shards');
   });
 
-  it('RED-BEFORE (C4): test-proofs (run-manifests + release0 consecutive for R035-13) and test-web-api run in parallel gating jobs', () => {
-    for (const id of ['test-proofs', 'test-web-api']) {
+  it('RED-BEFORE (C4): test-proofs (run-manifests + release0 consecutive for R035-13), 4-way sharded test-web + test-web-verify, and test-web-api run in parallel gating jobs', () => {
+    for (const id of ['test-proofs', 'test-web', 'test-web-verify', 'test-web-api', 'test-compute-engine']) {
       assert.ok(blocks.has(id), `ci-cd.yml must define parallel gating job ${id}`);
     }
     const proofsText = blocks.get('test-proofs').join('\n');
@@ -375,15 +376,34 @@ describe('FU-CI-SHARD-PARALLEL (P24): ci-cd.yml workflow structure (C3 + C4 + C5
       1,
       'proof:release0 must remain the step immediately after run-manifests ([R035-13])',
     );
+    const webText = blocks.get('test-web').join('\n');
+    assert.ok(webText.includes('--shard=${{ matrix.shard }}/4'), 'test-web must run vitest --shard=${{ matrix.shard }}/4');
+    const webVerifyLines = blocks.get('test-web-verify');
+    const webVerifyText = webVerifyLines.join('\n');
+    assert.ok(jobHeaderField(webVerifyLines, 'needs').includes('test-web'), 'test-web-verify must need test-web');
+    assert.ok(
+      webVerifyText.includes('scripts/ci/verify-vitest-shards.mjs --shards-dir .proof/web-shards --total-shards 4 --subdir apps/web/src'),
+      'test-web-verify must fail-closed verify all 4 web shards',
+    );
     const webApiText = blocks.get('test-web-api').join('\n');
     assert.ok(webApiText.includes('scripts/ci/test-local.selftest.sh'));
     assert.ok(webApiText.includes('proof:k12'));
-    assert.ok(webApiText.includes('pnpm --filter web test:unit'));
     assert.ok(webApiText.includes('pnpm --filter @keyflow/api test:unit'));
   });
 
-  it('RED-BEFORE (C5): build and test jobs do not wait on lint-and-typecheck (ci-verdict still gates on all)', () => {
-    for (const id of ['build-server', 'build-web', 'e2e-mocked', 'test-server', 'test-proofs', 'test-web-api']) {
+  it('RED-BEFORE (C5): build, typecheck, and test jobs do not wait on lint-and-typecheck (ci-verdict still gates on all)', () => {
+    for (const id of [
+      'typecheck-server-tests',
+      'typecheck-web',
+      'build-server',
+      'build-web',
+      'e2e-mocked',
+      'test-server',
+      'test-proofs',
+      'test-web',
+      'test-web-api',
+      'test-compute-engine',
+    ]) {
       assert.ok(blocks.has(id), `expected job ${id}`);
       const needsText = jobHeaderField(blocks.get(id), 'needs');
       assert.ok(!needsText.includes('lint-and-typecheck'), `${id} must not wait on lint-and-typecheck`);
