@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger, Optional, forwardRef } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from '../ai/ai-usage.service';
@@ -108,7 +108,7 @@ export class FinanceIntelligenceService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
-    @Inject(forwardRef(() => RevenueActionService))
+    @Inject(RevenueActionService)
     private readonly revenueActions: RevenueActionService,
     @Inject(CommandService)
     private readonly commandService: CommandService,

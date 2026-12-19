@@ -441,7 +441,7 @@ function SeoPage() {
 
 function MetricCard({ label, value, hint, color }: { label: string; value: string | number; hint?: string; color?: string }) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+    <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
       <div className="text-xs text-slate-400 uppercase tracking-wide">{label}</div>
       <div className={`mt-2 text-2xl font-semibold ${color ?? "text-white"}`}>{value}</div>
       {hint && <div className="mt-1 text-xs text-slate-500">{hint}</div>}
@@ -470,7 +470,7 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2"><FileText className="h-4 w-4" /> Top Pages</h3>
           {topPages.length === 0 ? <div className="text-sm text-slate-500">No page data yet.</div> : (
             <div className="space-y-2">
@@ -490,7 +490,7 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2"><TrendingUp className="h-4 w-4" /> Top Keywords</h3>
           {topKeywords.length === 0 ? <div className="text-sm text-slate-500">No keywords tracked yet.</div> : (
             <div className="space-y-2">
@@ -512,7 +512,7 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
       </div>
 
       {recentIssues.length > 0 && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2"><AlertTriangle className="h-4 w-4" /> Recent Issues</h3>
           <div className="space-y-2">
             {recentIssues.slice(0, 5).map(issue => (
@@ -536,9 +536,9 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
 function PagesTab({ pages }: { pages: SeoPage[] }) {
   if (pages.length === 0) return <div className="text-slate-400 py-12 text-center">No pages yet. Sync your pages to get started.</div>;
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/50">
+    <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-card/50">
       <table className="w-full text-sm">
-        <thead className="bg-slate-900/80 text-slate-400 text-xs uppercase">
+        <thead className="bg-card/80 text-slate-400 text-xs uppercase">
           <tr>
             <th className="text-left px-4 py-3">Page</th>
             <th className="text-left px-4 py-3">Type</th>
@@ -553,7 +553,7 @@ function PagesTab({ pages }: { pages: SeoPage[] }) {
         </thead>
         <tbody>
           {pages.map(p => (
-            <tr key={p.id} className="border-t border-slate-800 hover:bg-slate-900/30">
+            <tr key={p.id} className="border-t border-slate-800 hover:bg-card/30">
               <td className="px-4 py-3">
                 <div className="text-slate-200 truncate max-w-md">{p.title || p.path}</div>
                 <div className="text-xs text-slate-500 truncate max-w-md">{p.path}</div>
@@ -601,14 +601,14 @@ function KeywordsTab({
       </div>
 
       {showAdd && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 flex items-center gap-2">
+        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4 flex items-center gap-2">
           <input
             type="text"
             placeholder="e.g., trinidad wedding photographer"
             value={newKeyword}
             onChange={(e) => setNewKeyword(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && onAdd()}
-            className="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200"
+            className="flex-1 px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
           />
           <button onClick={onAdd} className="px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 text-sm hover:bg-purple-500/30">
             Add
@@ -619,9 +619,9 @@ function KeywordsTab({
       {keywords.length === 0 ? (
         <div className="text-slate-400 py-12 text-center">No keywords tracked yet.</div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/50">
+        <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-card/50">
           <table className="w-full text-sm">
-            <thead className="bg-slate-900/80 text-slate-400 text-xs uppercase">
+            <thead className="bg-card/80 text-slate-400 text-xs uppercase">
               <tr>
                 <th className="text-left px-4 py-3">Keyword</th>
                 <th className="text-right px-4 py-3">Position</th>
@@ -637,7 +637,7 @@ function KeywordsTab({
               {keywords.map(k => {
                 const TrendIcon = TREND_ICONS[k.trend] ?? Minus;
                 return (
-                  <tr key={k.id} className="border-t border-slate-800 hover:bg-slate-900/30">
+                  <tr key={k.id} className="border-t border-slate-800 hover:bg-card/30">
                     <td className="px-4 py-3 text-slate-200">{k.keyword}{k.isPrimary && <span className="ml-2 text-xs text-purple-400">primary</span>}</td>
                     <td className="px-4 py-3 text-right text-slate-300">{k.currentPosition?.toFixed(1) || "—"}</td>
                     <td className={`px-4 py-3 text-right ${k.positionChange > 0 ? "text-emerald-400" : k.positionChange < 0 ? "text-red-400" : "text-slate-400"}`}>
@@ -684,7 +684,7 @@ function IssuesTab({
       ) : (
         <div className="space-y-2">
           {issues.map(issue => (
-            <div key={issue.id} className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+            <div key={issue.id} className="rounded-2xl border border-slate-800 bg-card/50 p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
@@ -736,14 +736,14 @@ function BriefsTab({
       </div>
 
       {show && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 flex items-center gap-2">
+        <div className="rounded-2xl border border-slate-800 bg-card/50 p-4 flex items-center gap-2">
           <input
             type="text"
             placeholder="Target keyword"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && !generating && onGenerate()}
-            className="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200"
+            className="flex-1 px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
             disabled={generating}
           />
           <button
@@ -761,7 +761,7 @@ function BriefsTab({
       ) : (
         <div className="space-y-3">
           {briefs.map(b => (
-            <div key={b.id} className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+            <div key={b.id} className="rounded-2xl border border-slate-800 bg-card/50 p-4">
               <div className="flex items-start justify-between gap-3 mb-2">
                 <div className="flex-1 min-w-0">
                   <div className="text-slate-200 font-medium">{b.title}</div>
@@ -821,7 +821,7 @@ function RevenueTab({ revenue }: { revenue: RevenueAttribution | null }) {
         <MetricCard label="Total Revenue" value={`TT$${revenue.totalRevenue.toLocaleString()}`} color="text-emerald-400" />
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+      <div className="rounded-2xl border border-slate-800 bg-card/50 p-4">
         <h3 className="text-sm font-semibold mb-3 flex items-center gap-2"><DollarSign className="h-4 w-4 text-emerald-400" /> Top Revenue Pages</h3>
         {revenue.topRevenuePages.length === 0 ? (
           <div className="text-slate-500 text-sm">No converting pages yet. Connect GA4 and import data.</div>
@@ -879,7 +879,7 @@ function ConnectorsTab({
 }: ConnectorsTabProps) {
   return (
     <div className="grid md:grid-cols-2 gap-4">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+      <div className="rounded-2xl border border-slate-800 bg-card/50 p-5">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Search className="h-5 w-5 text-blue-400" />
@@ -914,14 +914,14 @@ function ConnectorsTab({
                   placeholder="Site URL (e.g. https://example.com)"
                   value={gscSiteUrl}
                   onChange={(e) => setGscSiteUrl(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200"
+                  className="w-full px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
                 />
                 <input
                   type="password"
                   placeholder="OAuth access token (optional)"
                   value={gscToken}
                   onChange={(e) => setGscToken(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200"
+                  className="w-full px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
                 />
                 <div className="flex gap-2">
                   <button onClick={onConnectGsc} className="flex-1 px-3 py-2 rounded-lg bg-blue-500/20 border border-blue-500/40 text-blue-300 text-sm">Save</button>
@@ -934,7 +934,7 @@ function ConnectorsTab({
         )}
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+      <div className="rounded-2xl border border-slate-800 bg-card/50 p-5">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <BarChartIcon /> <h3 className="text-base font-semibold text-slate-100">Google Analytics 4</h3>
@@ -968,14 +968,14 @@ function ConnectorsTab({
                   placeholder="GA4 Property ID (numeric)"
                   value={ga4PropertyId}
                   onChange={(e) => setGa4PropertyId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200"
+                  className="w-full px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
                 />
                 <input
                   type="password"
                   placeholder="OAuth access token (optional)"
                   value={ga4Token}
                   onChange={(e) => setGa4Token(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200"
+                  className="w-full px-3 py-2 rounded-lg bg-card border border-slate-700 text-sm text-slate-200"
                 />
                 <div className="flex gap-2">
                   <button onClick={onConnectGa4} className="flex-1 px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-sm">Save</button>
