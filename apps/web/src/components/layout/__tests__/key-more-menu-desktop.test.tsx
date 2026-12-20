@@ -95,12 +95,9 @@ function PhoneDrawerOpen() {
   );
 }
 
-/** The desktop More drawer: the panel under its "More" heading (not the rail beside it). */
+/** The desktop More drawer: located semantically by its region role and accessible name (FU-KJK-MORE-PANEL-LOCATOR). */
 function desktopMorePanel(): HTMLElement {
-  const heading = screen.getByRole("heading", { level: 2, name: "More" });
-  const panel = heading.closest("div.flex-col");
-  if (!(panel instanceof HTMLElement)) throw new Error("the desktop More panel was not found");
-  return panel;
+  return screen.getByRole("region", { name: "More" });
 }
 
 /** KEY's section in a panel: a heading reading KEY, or a link into one of the section's screens. */
