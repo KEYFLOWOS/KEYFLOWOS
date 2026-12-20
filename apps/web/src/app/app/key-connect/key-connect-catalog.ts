@@ -4,7 +4,6 @@ import {
   Calendar,
   HardDrive,
   FileText,
-  FileSpreadsheet,
   Users,
   Building2,
   Map as MapIcon,

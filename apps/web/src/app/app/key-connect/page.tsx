@@ -10,7 +10,6 @@ import {
   RefreshCw,
   Unlink,
   Activity,
-  Calendar,
   FileSpreadsheet,
   Plug2,
   Inbox,
@@ -58,8 +57,6 @@ import {
   STATUS_STYLES,
   formatTimeAgo,
   type ConnectorGroup,
-  type ConnectorMeta,
-  type ConnectorHealth,
   type DashboardEntry,
 } from "./key-connect-catalog";
 

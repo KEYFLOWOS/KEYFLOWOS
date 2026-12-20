@@ -1,6 +1,6 @@
 import type { AiTool } from "@/hooks/use-module-ai";
 // P231 r6-r7: the copy tools count and name the storefront the way the panels and /book do.
-import { bookableServices, clip, counted, offerWords } from "../storefront-counts";
+import { clip, counted } from "../storefront-counts";
 import { storeOffer, type StoreCustomData } from "./store-ai-suggestions";
 
 
