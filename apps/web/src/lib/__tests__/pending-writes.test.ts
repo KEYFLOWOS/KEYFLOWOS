@@ -261,8 +261,8 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: pending-writes scoping, purge, and
     // Raw test endpoint: sends malformed / wrong-tab / wrong-shape answers for FOREIGN_TAB,
     // AND a valid answer for OTHER_TAB (positive control proving timely delivery).
     const raw = bc.openRaw(PENDING_WRITE_LIVENESS_CHANNEL);
-    raw.addEventListener("message", (ev: MessageEvent) => {
-      const msg = ev.data as { type?: string; tab?: string };
+    raw.addEventListener("message", (ev: Event) => {
+      const msg = (ev as MessageEvent).data as { type?: string; tab?: string };
       if (msg?.type !== "ping") return;
       if (msg.tab === FOREIGN_TAB) {
         raw.postMessage({ type: "alive", tab: "not-a-uuid" });
@@ -297,8 +297,8 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: pending-writes scoping, purge, and
 
     const received: unknown[] = [];
     const raw = bc.openRaw(PENDING_WRITE_LIVENESS_CHANNEL);
-    raw.addEventListener("message", (ev: MessageEvent) => {
-      received.push(ev.data);
+    raw.addEventListener("message", (ev: Event) => {
+      received.push((ev as MessageEvent).data);
     });
 
     // Ping for another tab -> no answer
