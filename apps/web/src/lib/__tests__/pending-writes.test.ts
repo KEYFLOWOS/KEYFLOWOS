@@ -28,6 +28,17 @@ function makeJwt(sub: string): string {
 
 function pendingKeys(): string[] {
   const out: string[] = [];
+  const rawMap = window.localStorage.getItem("kf_pending_writes");
+  if (rawMap) {
+    try {
+      const parsed = JSON.parse(rawMap) as Record<string, unknown>;
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        out.push(...Object.keys(parsed));
+      }
+    } catch {
+      // ignore
+    }
+  }
   for (let i = 0; i < window.localStorage.length; i += 1) {
     const k = window.localStorage.key(i);
     if (k?.startsWith(PENDING_WRITE_KEY_PREFIX)) out.push(k);
@@ -121,7 +132,7 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: pending-writes scoping, purge, and
     // Valid allow-listed write stores no '/' or '?'
     const clearValid = recordPendingWrite("PATCH", `/commerce/businesses/${BIZ_A}/products/${PROD_1}`);
     expect(pendingKeys().length).toBe(1);
-    const storedVal = window.localStorage.getItem(pendingKeys()[0]) ?? "";
+    const storedVal = window.localStorage.getItem("kf_pending_writes") ?? "";
     expect(storedVal).not.toContain("/");
     expect(storedVal).not.toContain("?");
     clearValid();

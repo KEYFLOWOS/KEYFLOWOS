@@ -41,44 +41,14 @@ export interface ReportedPendingWrite {
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SAFE_MEMBER_ID_RE = /^[A-Za-z0-9._-]{1,128}$/;
 
-const PUBLIC_PATH_PREFIXES = ["/pay/", "/book/", "/store/", "/quote/", "/auth/", "/admin/"];
+const PUBLIC_FIRST_SEGMENTS = new Set(["pay", "book", "store", "quote", "auth", "admin"]);
 
-interface OperationMatcher {
-  op: PendingWriteOp;
-  method: string;
-  pattern: RegExp;
-}
-
-const UUID_PART = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-
-/**
- * Anchored full-path patterns for registered member writes. Captured ids are checked
- * against strict UUID_RE so token-shaped segments can never be stored.
- */
-const RECORDED_WRITE_OPERATIONS: readonly OperationMatcher[] = [
-  {
-    op: "product.create",
-    method: "POST",
-    pattern: new RegExp(`^/commerce/businesses/(?<businessId>${UUID_PART})/products$`, "i"),
-  },
-  {
-    op: "product.update",
-    method: "PATCH",
-    pattern: new RegExp(`^/commerce/businesses/(?<businessId>${UUID_PART})/products/(?<productId>${UUID_PART})$`, "i"),
-  },
-  {
-    op: "product.archive",
-    method: "DELETE",
-    pattern: new RegExp(`^/commerce/businesses/(?<businessId>${UUID_PART})/products/(?<productId>${UUID_PART})$`, "i"),
-  },
-  {
-    op: "product.bulk",
-    method: "PATCH",
-    pattern: new RegExp(`^/commerce/businesses/(?<businessId>${UUID_PART})/products/bulk$`, "i"),
-  },
-];
-
-const KNOWN_OPS = new Set<string>(RECORDED_WRITE_OPERATIONS.map((m) => m.op));
+const KNOWN_OPS = new Set<string>([
+  "product.create",
+  "product.update",
+  "product.archive",
+  "product.bulk",
+]);
 
 let documentTabId: string | null = null;
 let livenessChannel: BroadcastChannel | null = null;
@@ -160,7 +130,8 @@ function currentMemberId(): string | null {
 function isPublicPage(): boolean {
   if (typeof window === "undefined") return false;
   const pathname = window.location?.pathname ?? "";
-  return PUBLIC_PATH_PREFIXES.some((prefix) => pathname === prefix.slice(0, -1) || pathname.startsWith(prefix));
+  const firstSegment = pathname.split("/").filter(Boolean)[0] ?? "";
+  return PUBLIC_FIRST_SEGMENTS.has(firstSegment);
 }
 
 const HEX_CHARS = "0123456789abcdef";
@@ -186,30 +157,83 @@ function canonicalizeUuid(raw: string | undefined): string | null {
 }
 
 function matchRegisteredOperation(method: string, path: string): { op: PendingWriteOp; ids: PendingWriteIds } | null {
-  // Reject any path containing query or fragment — full path must match anchored pattern.
-  if (!path || path.includes("?") || path.includes("#")) return null;
+  // Reject any path containing query, fragment, or missing leading slash.
+  if (!path || !path.startsWith("/") || path.includes("?") || path.includes("#")) return null;
+  const segs = path.slice(1).split("/");
+  if (segs[0]?.toLowerCase() !== "commerce" || segs[1]?.toLowerCase() !== "businesses" || segs[3]?.toLowerCase() !== "products") {
+    return null;
+  }
+  const businessId = canonicalizeUuid(segs[2]);
+  if (!businessId) return null;
   const upperMethod = method.toUpperCase();
-  for (const matcher of RECORDED_WRITE_OPERATIONS) {
-    if (matcher.method !== upperMethod) continue;
-    const match = matcher.pattern.exec(path);
-    if (!match || !match.groups) continue;
-    const businessId = canonicalizeUuid(match.groups.businessId);
-    if (!businessId) return null;
-    const rawProductId = match.groups.productId;
-    if (rawProductId !== undefined) {
-      const productId = canonicalizeUuid(rawProductId);
+  if (segs.length === 4 && upperMethod === "POST") {
+    return { op: "product.create", ids: { businessId } };
+  }
+  if (segs.length === 5) {
+    if (segs[4]?.toLowerCase() === "bulk" && upperMethod === "PATCH") {
+      return { op: "product.bulk", ids: { businessId } };
+    }
+    if (upperMethod === "PATCH" || upperMethod === "DELETE") {
+      const productId = canonicalizeUuid(segs[4]);
       if (!productId) return null;
       return {
-        op: matcher.op,
+        op: upperMethod === "PATCH" ? "product.update" : "product.archive",
         ids: { businessId, productId },
       };
     }
-    return {
-      op: matcher.op,
-      ids: { businessId },
-    };
   }
   return null;
+}
+
+const PENDING_WRITES_STORAGE_KEY = "kf_pending_writes";
+
+function readPendingWriteMap(): Record<string, unknown> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(PENDING_WRITES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      window.localStorage.removeItem(PENDING_WRITES_STORAGE_KEY);
+      return {};
+    }
+    return { ...(parsed as Record<string, unknown>) };
+  } catch {
+    try {
+      window.localStorage.removeItem(PENDING_WRITES_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    return {};
+  }
+}
+
+function writePendingWriteMap(map: Record<string, unknown>): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (Object.keys(map).length === 0) {
+      window.localStorage.removeItem(PENDING_WRITES_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem("kf_pending_writes", JSON.stringify(map));
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function removePendingWriteEntry(entryKey: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(entryKey);
+  } catch {
+    // ignore
+  }
+  const map = readPendingWriteMap();
+  if (Object.prototype.hasOwnProperty.call(map, entryKey)) {
+    delete map[entryKey];
+    writePendingWriteMap(map);
+  }
 }
 
 /**
@@ -239,9 +263,9 @@ export function recordPendingWrite(method: string, path: string): () => void {
     tab,
   };
 
-  try {
-    window.localStorage.setItem(storageKey, JSON.stringify(record));
-  } catch {
+  const map = readPendingWriteMap();
+  map[storageKey] = record;
+  if (!writePendingWriteMap(map)) {
     return noop;
   }
 
@@ -249,11 +273,7 @@ export function recordPendingWrite(method: string, path: string): () => void {
   return () => {
     if (cleared) return;
     cleared = true;
-    try {
-      window.localStorage.removeItem(storageKey);
-    } catch {
-      // Storage unavailable.
-    }
+    removePendingWriteEntry(storageKey);
   };
 }
 
@@ -269,14 +289,7 @@ function parseStorageKey(key: string): { memberId: string; businessId: string; e
   return { memberId, businessId, entryId };
 }
 
-function parsePendingWriteRecord(raw: string | null, expectedBusinessId: string): PendingWriteRecord | null {
-  if (!raw) return null;
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return null;
-  }
+function parsePendingWriteObject(parsed: unknown, expectedBusinessId: string): PendingWriteRecord | null {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
   const obj = parsed as Record<string, unknown>;
   if (typeof obj.op !== "string" || !KNOWN_OPS.has(obj.op)) return null;
@@ -303,6 +316,17 @@ function parsePendingWriteRecord(raw: string | null, expectedBusinessId: string)
   };
 }
 
+function parsePendingWriteRecord(raw: string | null, expectedBusinessId: string): PendingWriteRecord | null {
+  if (!raw) return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  return parsePendingWriteObject(parsed, expectedBusinessId);
+}
+
 /**
  * Inspect `localStorage` for pending writes belonging to the current member and `businessId`
  * whose owning tab is no longer alive. Malformed, expired, or out-of-scope entries are
@@ -312,26 +336,56 @@ export async function checkPendingWrites(businessId: string): Promise<ReportedPe
   if (typeof window === "undefined") return [];
   const memberId = currentMemberId();
   if (!memberId || !UUID_RE.test(businessId)) {
-    // Still drop any malformed/expired or foreign entries when no valid member scope exists?
-    // When admin or unsigned-in, drop nothing for an unauthenticated reader unless scoped.
     return [];
   }
 
   const ownTab = getDocumentTabId();
   ensurePendingWriteLivenessListener();
 
-  const keys: string[] = [];
+  const candidates: ReportedPendingWrite[] = [];
+
+  // 1. Inspect entries in the static kf_pending_writes map.
+  const map = readPendingWriteMap();
+  let mapDirty = false;
+  for (const key of Object.keys(map)) {
+    const parsedKey = parseStorageKey(key);
+    if (
+      !parsedKey ||
+      parsedKey.memberId !== memberId ||
+      parsedKey.businessId.toLowerCase() !== businessId.toLowerCase()
+    ) {
+      delete map[key];
+      mapDirty = true;
+      continue;
+    }
+    const rawVal = map[key];
+    const record = typeof rawVal === "string"
+      ? parsePendingWriteRecord(rawVal, businessId)
+      : parsePendingWriteObject(rawVal, businessId);
+    if (!record) {
+      delete map[key];
+      mapDirty = true;
+      continue;
+    }
+    if (record.tab === ownTab) continue;
+    candidates.push({ storageKey: key, record });
+  }
+  if (mapDirty) {
+    writePendingWriteMap(map);
+  }
+
+  // 2. Also inspect/prune any legacy per-entry kf_pending_write:* keys.
+  const legacyKeys: string[] = [];
   try {
     for (let i = 0; i < window.localStorage.length; i += 1) {
       const k = window.localStorage.key(i);
-      if (k?.startsWith(PENDING_WRITE_KEY_PREFIX)) keys.push(k);
+      if (k?.startsWith(PENDING_WRITE_KEY_PREFIX)) legacyKeys.push(k);
     }
   } catch {
     return [];
   }
 
-  const candidates: ReportedPendingWrite[] = [];
-  for (const key of keys) {
+  for (const key of legacyKeys) {
     const parsedKey = parseStorageKey(key);
     if (
       !parsedKey ||
@@ -423,11 +477,7 @@ export async function checkPendingWrites(businessId: string): Promise<ReportedPe
 export function dismissPendingWrites(entries: readonly ReportedPendingWrite[]): void {
   if (typeof window === "undefined") return;
   for (const entry of entries) {
-    try {
-      window.localStorage.removeItem(entry.storageKey);
-    } catch {
-      // ignore
-    }
+    removePendingWriteEntry(entry.storageKey);
   }
 }
 
@@ -439,6 +489,7 @@ export function purgePendingWrites(): void {
   if (typeof window === "undefined") return;
   for (const store of [window.localStorage, window.sessionStorage]) {
     try {
+      store.removeItem(PENDING_WRITES_STORAGE_KEY);
       const keys: string[] = [];
       for (let i = 0; i < store.length; i += 1) {
         const key = store.key(i);
