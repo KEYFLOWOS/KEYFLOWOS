@@ -289,7 +289,7 @@ export class CrmDealsService {
     }, { actorType: 'USER', actorId: input.actorId, source: 'crm' });
 
     this.events.emit('crm.deal.created', { businessId: input.businessId, dealId: deal.id, contactId: input.contactId });
-    return this.answerForBoundMember(input.businessId, deal, input.actor);
+    return this.answerForBoundMember(input.businessId, deal);
   }
 
   /**
@@ -302,7 +302,16 @@ export class CrmDealsService {
    */
   async getDeal(input: { businessId: string; dealId: string; actor?: ModuleLevelActor }) {
     const deal = await this.findDeal(input);
-    return this.answerForBoundMember(input.businessId, deal, input.actor);
+    const openable = await this.boundMemberContactWhere(input.businessId);
+    let projected: typeof deal | (Omit<typeof deal, 'contactId' | 'contact' | 'companyName' | 'accountId'> & { contactId: null; contact: null; companyName: null; accountId: null }) = deal;
+    if (openable) {
+      const opens = await this.prisma.client.contact.count({ where: { AND: [openable, { id: deal.contactId }] } });
+      if (opens === 0) {
+        projected = { ...deal, contactId: null, contact: null, companyName: null, accountId: null };
+      }
+    }
+    const readsRevenue = await boundMemberReadsRevenue(this.prisma, input.businessId, input.actor);
+    return readsRevenue ? projected : stripDealValue(projected);
   }
 
   private async findDeal(input: { businessId: string; dealId: string }) {
@@ -331,10 +340,7 @@ export class CrmDealsService {
     deal: T,
     actor?: ModuleLevelActor,
   ) {
-    const [openable, readsRevenue] = await Promise.all([
-      this.boundMemberContactWhere(businessId),
-      boundMemberReadsRevenue(this.prisma, businessId, actor),
-    ]);
+    const openable = await this.boundMemberContactWhere(businessId);
     let projected: T | (T & { contactId: null; contact: null; companyName: null; accountId: null }) = deal;
     if (openable) {
       const opens = await this.prisma.client.contact.count({ where: { AND: [openable, { id: deal.contactId }] } });
@@ -342,6 +348,7 @@ export class CrmDealsService {
         projected = { ...deal, contactId: null, contact: null, companyName: null, accountId: null };
       }
     }
+    const readsRevenue = await boundMemberReadsRevenue(this.prisma, businessId, actor);
     return readsRevenue ? projected : stripDealValue(projected);
   }
 
@@ -402,14 +409,14 @@ export class CrmDealsService {
         : 0,
     });
 
-    return this.answerForBoundMember(input.businessId, updated, input.actor);
+    return this.answerForBoundMember(input.businessId, updated);
   }
 
   async moveStage(input: { businessId: string; dealId: string; stageId: string; actorId?: string; actor?: ModuleLevelActor }) {
     const deal = await this.findDeal({ businessId: input.businessId, dealId: input.dealId });
     const target = await this.prisma.client.dealStage.findFirst({ where: { id: input.stageId, businessId: input.businessId } });
     if (!target) throw new BadRequestException('Invalid stageId');
-    if (deal.stageId === target.id) return this.answerForBoundMember(input.businessId, deal, input.actor);
+    if (deal.stageId === target.id) return this.answerForBoundMember(input.businessId, deal);
 
     const fromStage = deal.stage;
     const newStatus: DealStatus = target.category === 'WON' ? 'WON' : target.category === 'LOST' ? 'LOST' : 'OPEN';
@@ -468,7 +475,7 @@ export class CrmDealsService {
       }, { actorType: 'USER', actorId: input.actorId, source: 'crm' });
     }
 
-    return this.answerForBoundMember(input.businessId, updated, input.actor);
+    return this.answerForBoundMember(input.businessId, updated);
   }
 
   /**
@@ -562,7 +569,7 @@ export class CrmDealsService {
     // must emit or the conversion is recorded for some wins and not others —
     // which is worse than never recording it, because the gap looks like data.
     this.emitDealWon({ businessId: input.businessId, deal, value: updated.value, currency: updated.currency });
-    return this.answerForBoundMember(input.businessId, updated, input.actor);
+    return this.answerForBoundMember(input.businessId, updated);
   }
 
   async loseDeal(input: { businessId: string; dealId: string; lossReason?: string; lostAt?: string; reasonId?: string | null; reasonNotes?: string | null; actorId?: string; actor?: ModuleLevelActor }) {
@@ -605,7 +612,7 @@ export class CrmDealsService {
     this.events.emit('crm.deal.stage_changed', {
       businessId: input.businessId, dealId: deal.id, contactId: deal.contactId, toStageId: stage.id, newStatus: 'LOST',
     });
-    return this.answerForBoundMember(input.businessId, updated, input.actor);
+    return this.answerForBoundMember(input.businessId, updated);
   }
 
   async deleteDeal(input: { businessId: string; dealId: string; actorId?: string }) {
