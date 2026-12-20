@@ -4,8 +4,8 @@ import { useEffect } from "react";
 
 export function useUnsavedChanges(isDirty: boolean) {
   useEffect(() => {
+    if (!isDirty) return;
     const handler = (e: BeforeUnloadEvent) => {
-      if (!isDirty) return;
       e.preventDefault();
       e.returnValue = "";
     };

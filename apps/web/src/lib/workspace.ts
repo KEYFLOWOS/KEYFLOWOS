@@ -14,6 +14,7 @@ import {
   getRemovedBusinessNoticeUserId,
   raiseRemovedBusinessNotice,
 } from "./removed-business-notice";
+import { purgePendingWrites } from "./pending-writes";
 
 const BUSINESS_ID_KEY = "kf_business_id";
 const TOKEN_KEY = "kf_token";
@@ -375,6 +376,7 @@ export function clearAdminSession() {
   // never to the next person on the device (SWP-REMOVED-MEMBER-NOTICE, security review MAJOR-1). Silently: the
   // session is ending or starting, so the gate must not react to it (correctness review R-MINOR-1).
   dismissRemovedBusinessNotice({ silent: true });
+  purgePendingWrites();
   for (const key of ADMIN_SESSION_KEYS) {
     window.localStorage.removeItem(key);
     if (typeof document !== "undefined") {
@@ -437,6 +439,7 @@ export function clearStoredBusinessId(options: { keepAdminSession?: boolean } = 
   if (typeof window === "undefined") return;
   dismissRemovedBusinessNotice({ silent: true });
   purgeOnboardingTranscripts();
+  purgePendingWrites();
   // RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind. P241 R5: except an admin session that is someone
   // else's (one that signed in at /admin/login while a member's sign-out was under way): the caller says so.
   if (!options.keepAdminSession) clearAdminSession();
@@ -484,6 +487,7 @@ export function selectBusiness(id: string) {
   window.localStorage.removeItem(BUSINESS_CACHE_KEY);
   window.localStorage.removeItem(USER_CACHE_KEY);
   purgeOnboardingTranscripts();
+  purgePendingWrites();
   businessCache = null;
   userCache = null;
   window.dispatchEvent(new CustomEvent(BUSINESS_CHANGED_EVENT, { detail: { businessId: id } }));
