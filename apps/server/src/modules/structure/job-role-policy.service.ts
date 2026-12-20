@@ -171,6 +171,8 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
     payments_list_gateways: 'read', payments_list_links: 'read', payments_list_transactions: 'read',
     payments_refund_charge: 'write', payments_revoke_link: 'write',
     payments_search_transactions: 'read', reports_generate: 'read',
+    // FU-L-069 batch 2: RetainerController GET routes require revenue read
+    retainers_get: 'read', retainers_list: 'read', retainers_summary: 'read',
   },
   bookings: {
     // SWP-CENSUS-V1-A (P87): BookingsController write routes require bookings write

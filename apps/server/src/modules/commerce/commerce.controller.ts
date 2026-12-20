@@ -488,7 +488,8 @@ export class CommerceController {
     return this.requirePricing().setContactPricingTier(businessId, contactId, body.pricingTier, actorUserId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/products/:productId/cost-profile')
   async getProductCostProfile(
     @Param('businessId') businessId: string,
