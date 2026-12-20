@@ -12,6 +12,7 @@ import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrat
 import { KeyAutonomySafetyService } from '../key-autonomy/key-autonomy-safety.service';
 import { AutonomyLevelService } from '../key-autonomy/autonomy-level.service';
 import { v1ToolRefusalReasonForInvocation } from '../ai/v1-tool-allowlist';
+import { createKeyRunBudget, toolCallBudgetExceededMessage } from '../ai/key-run-budget';
 
 /**
  * Executes the LLM ↔ tool-call loop.
@@ -96,13 +97,30 @@ export class KeyCortexToolLoopService {
       correlationId: turnIdentity?.correlationId,
     };
 
+    const budget = createKeyRunBudget();
     const toolMessages: GatewayMessage[] = [];
     const executedActions: CortexActionResult[] = [];
+    let toolCallsUsed = 0;
 
     for (const tc of toolCalls) {
       const toolName = tc.function?.name;
       const startedAt = Date.now();
       let result: any;
+
+      // RR-KEY-RUN-BUDGET: cap the number of tool calls executed from a single
+      // model response. Over-budget calls are not run and return a visible
+      // not-run tool result so the model and member see the cap.
+      if (toolCallsUsed >= budget.maxToolCallsPerResponse) {
+        result = {
+          success: false,
+          error: toolCallBudgetExceededMessage(budget.maxToolCallsPerResponse),
+          notExecuted: true,
+        };
+        executedActions.push(this.buildActionResult(toolName, result));
+        toolMessages.push(this.buildToolMessage(tc, result));
+        continue;
+      }
+      toolCallsUsed += 1;
 
       // RR-TOOL-ARGS-MALFORMED-NEVER-RUN: arguments that do not parse to a JSON
       // object refuse the call here, before the safety gate, the autonomy

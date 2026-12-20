@@ -28,6 +28,7 @@ import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiOversightService, type GovernanceDecision } from './ai-oversight.service';
 import { ConversationGenomeExtractorService } from './conversation-genome-extractor.service';
 import { describeFlowToolCall, formatFlowToolSuccess } from './flow-tool-presentation.helpers';
+import { createKeyRunBudget, toolCallBudgetExceededMessage } from './key-run-budget';
 import {
   parseAccountingBasis,
   parsePortalSettingsArgs,
@@ -3053,16 +3054,27 @@ ${triage.standingContext}`;
       // the other calls of the same response run as before.
       // `slots` keeps the model's call order: a refused call's result sits in
       // its own position, a parsed call's position is filled once it ran.
+      const budget = createKeyRunBudget();
       const slots: Array<FlowToolResult | null> = [];
       const toolCalls: FlowToolCall[] = [];
       // Every call the model made, for the turn's result and the saved session:
-      // a refused call appears with no arguments and the refusal as its
-      // description, so the saved calls pair with the saved results (the next
-      // turn's history rebuild gives every tool message a tool_call to answer).
+      // a refused or over-budget call appears with no arguments and the reason
+      // as its description, so the saved calls pair with the saved results (the
+      // next turn's history rebuild gives every tool message a tool_call to answer).
       const announcedCalls: FlowToolCall[] = [];
       const refusedCalls: FlowToolCall[] = [];
+      let toolCallsUsed = 0;
       for (const tc of assistantMessage.tool_calls) {
         const tool = getToolByName(tc.function.name);
+        if (toolCallsUsed >= budget.maxToolCallsPerResponse) {
+          const budgetMsg = toolCallBudgetExceededMessage(budget.maxToolCallsPerResponse);
+          slots.push(this.budgetExceededToolResult(tc.id, tc.function.name, budget.maxToolCallsPerResponse));
+          const skipped: FlowToolCall = { id: tc.id, name: tc.function.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: budgetMsg };
+          announcedCalls.push(skipped);
+          refusedCalls.push(skipped);
+          continue;
+        }
+        toolCallsUsed += 1;
         const parsed = parseToolArguments(tc.function.arguments);
         if (!parsed.ok) {
           this.logger.warn(`Flow chat: tool call ${tc.function.name} refused, arguments were not valid JSON`);
@@ -3121,26 +3133,10 @@ ${triage.standingContext}`;
       }
 
       if (needsFormalApproval.length > 0) {
-        for (const { tc, decision, proposalId } of needsFormalApproval) {
-          // The action boundary has already filed this one as a proposal.
-          if (proposalId) continue;
-          this.governance.createApprovalItem(businessId, {
-            toolName: tc.name,
-            title: this.describeToolCall(tc.name, tc.arguments),
-            description: `Tier ${decision.tier} action requested via Flow chat — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval`,
-            rationale: decision.reason,
-            inputPayload: tc.arguments,
-          }).catch((e: unknown) => {
-            this.logger.error(`Failed to create approval item for ${tc.name}: ${e instanceof Error ? e.message : String(e)}`);
-          });
-        }
-
-        const approvalMessages = needsFormalApproval.map(({ tc, decision }) =>
-          `• ${this.describeToolCall(tc.name, tc.arguments)} (Tier ${decision.tier}${decision.requiresAdminApproval ? ', admin required' : ''})`
-        ).join('\n');
+        const formalReply = await this.queueFormalApprovalsReply(businessId, needsFormalApproval);
 
         return {
-          reply: `These actions require formal approval and have been added to your approval queue:\n${approvalMessages}`,
+          reply: formalReply,
           ...refusedTurn,
           usage,
         };
@@ -3621,16 +3617,25 @@ ${triage.standingContext}`;
       // the boundary, confirmation or execution. The assistant turn the model
       // sees next still lists every call it made, with its raw arguments, so the
       // refusal's tool message has a tool_call to answer.
+      const budget = createKeyRunBudget();
       const slots: Array<FlowToolResult | null> = [];
       const rawToolCalls: NonNullable<GatewayMessage['tool_calls']> = [];
       const toolCalls: FlowToolCall[] = [];
-      // Every call the model made, for the member's plan card: a refused call is
-      // announced with no arguments and the refusal as its description, so the
-      // card shows a step that then reads "Failed: not run ...".
+      // Every call the model made, for the member's plan card: a refused or
+      // over-budget call is announced with no arguments and the reason as its
+      // description, so the card shows a step that then reads "Failed: not run ...".
       const announcedCalls: FlowToolCall[] = [];
+      let toolCallsUsed = 0;
       for (const [, acc] of toolCallAccumulator) {
         rawToolCalls.push({ id: acc.id, type: 'function' as const, function: { name: acc.name, arguments: acc.arguments } });
         const tool = getToolByName(acc.name);
+        if (toolCallsUsed >= budget.maxToolCallsPerResponse) {
+          const budgetMsg = toolCallBudgetExceededMessage(budget.maxToolCallsPerResponse);
+          slots.push(this.budgetExceededToolResult(acc.id, acc.name, budget.maxToolCallsPerResponse));
+          announcedCalls.push({ id: acc.id, name: acc.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: budgetMsg });
+          continue;
+        }
+        toolCallsUsed += 1;
         const parsed = parseToolArguments(acc.arguments);
         if (!parsed.ok) {
           this.logger.warn(`Flow stream chat: tool call ${acc.name} refused, arguments were not valid JSON`);
@@ -3692,25 +3697,7 @@ ${triage.standingContext}`;
       }
 
       if (needsFormalApproval.length > 0) {
-        for (const { tc, decision, proposalId } of needsFormalApproval) {
-          // The action boundary has already filed this one as a proposal.
-          if (proposalId) continue;
-          this.governance.createApprovalItem(businessId, {
-            toolName: tc.name,
-            title: this.describeToolCall(tc.name, tc.arguments),
-            description: `Tier ${decision.tier} action requested via Flow chat — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval`,
-            rationale: decision.reason,
-            inputPayload: tc.arguments,
-          }).catch((e: unknown) => {
-            this.logger.error(`Failed to create approval item for ${tc.name}: ${e instanceof Error ? e.message : String(e)}`);
-          });
-        }
-
-        const approvalMessages = needsFormalApproval.map(({ tc, decision }) =>
-          `• ${this.describeToolCall(tc.name, tc.arguments)} (Tier ${decision.tier}${decision.requiresAdminApproval ? ', admin required' : ''})`
-        ).join('\n');
-
-        const formalMessage = `These actions require formal approval and have been added to your approval queue:\n${approvalMessages}`;
+        const formalMessage = await this.queueFormalApprovalsReply(businessId, needsFormalApproval);
         if (refusedOnly.length) yield { type: 'tool_results', toolResults: refusedOnly };
         yield { type: 'content_delta', content: shown(formalMessage) };
         yield* this.finalizeStreamSession(
@@ -3888,6 +3875,68 @@ ${triage.standingContext}`;
       error: toolArgumentsRefusal(toolName),
       notExecuted: true,
     };
+  }
+
+  /**
+   * RR-KEY-RUN-BUDGET: visible tool result for a call beyond the per-turn tool-call cap.
+   * Never silently dropped; `notExecuted` marks that the tool never ran.
+   */
+  private budgetExceededToolResult(toolCallId: string, toolName: string, limit: number): FlowToolResult {
+    const tool = getToolByName(toolName);
+    return {
+      toolCallId,
+      name: toolName,
+      result: null,
+      changedEntities: [],
+      followOnSuggestions: [],
+      family: tool?.family ?? 'crud',
+      riskTier: tool?.riskTier ?? 1,
+      success: false,
+      error: toolCallBudgetExceededMessage(limit),
+      notExecuted: true,
+    };
+  }
+
+  /**
+   * FU-GUARD-CHAT-APPROVAL-HONESTY: await formal approval-item creation so KEY never
+   * replies "added to your approval queue" when the approval-item writer refused or failed.
+   */
+  private async queueFormalApprovalsReply(
+    businessId: string,
+    needsFormalApproval: Array<{ tc: FlowToolCall; decision: GovernanceDecision; proposalId?: string }>,
+  ): Promise<string> {
+    const queuedLines: string[] = [];
+    const refusedLines: string[] = [];
+
+    for (const { tc, decision, proposalId } of needsFormalApproval) {
+      const label = `${this.describeToolCall(tc.name, tc.arguments)} (Tier ${decision.tier}${decision.requiresAdminApproval ? ', admin required' : ''})`;
+      if (proposalId) {
+        queuedLines.push(`• ${label}`);
+        continue;
+      }
+      try {
+        await this.governance.createApprovalItem(businessId, {
+          toolName: tc.name,
+          title: this.describeToolCall(tc.name, tc.arguments),
+          description: `Tier ${decision.tier} action requested via Flow chat — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval`,
+          rationale: decision.reason,
+          inputPayload: tc.arguments,
+        });
+        queuedLines.push(`• ${label}`);
+      } catch (e: unknown) {
+        const reason = e instanceof Error ? e.message : String(e);
+        this.logger.error(`Failed to create approval item for ${tc.name}: ${reason}`);
+        refusedLines.push(`• ${label} — ${reason}`);
+      }
+    }
+
+    if (refusedLines.length === 0) {
+      return `These actions require formal approval and have been added to your approval queue:\n${queuedLines.join('\n')}`;
+    }
+    if (queuedLines.length === 0) {
+      return `I couldn't add these actions to your approval queue:\n${refusedLines.join('\n')}`;
+    }
+    return `These actions require formal approval and have been added to your approval queue:\n${queuedLines.join('\n')}\n\nThese actions could not be added to your approval queue:\n${refusedLines.join('\n')}`;
   }
 
   /**
@@ -9586,15 +9635,24 @@ ${triage.standingContext}`;
           continue;
         }
         if (decision.requiresFormalApproval) {
-          await this.governance.createApprovalItem(businessId, {
-            toolName: step.toolName,
-            title: step.action,
-            description: `${step.description ?? step.action} — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval (Tier ${decision.tier})`,
-            rationale: decision.reason,
-            inputPayload: step.inputPayload as Record<string, any> | undefined,
-            planId,
-            planStepId: step.id,
-          });
+          try {
+            await this.governance.createApprovalItem(businessId, {
+              toolName: step.toolName,
+              title: step.action,
+              description: `${step.description ?? step.action} — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval (Tier ${decision.tier})`,
+              rationale: decision.reason,
+              inputPayload: step.inputPayload as Record<string, any> | undefined,
+              planId,
+              planStepId: step.id,
+            });
+          } catch (e: unknown) {
+            const reason = e instanceof Error ? e.message : String(e);
+            this.logger.warn(`Flow executePlan: approval item refused for ${step.toolName} on step ${step.id}: ${reason}`);
+            await this.planner.updateStepStatus(step.id, 'blocked', null, reason);
+            stepsSkipped++;
+            results.push({ stepId: step.id, action: step.action, status: 'blocked', error: reason });
+            continue;
+          }
           await this.planner.updateStepStatus(step.id, 'awaiting_approval');
           stepsSkipped++;
           results.push({ stepId: step.id, action: step.action, status: 'awaiting_approval' });
