@@ -48,11 +48,11 @@ import {
  * Correctness review round 1 (B1, N1 to N4):
  *  - The figures before the press are the sale's (B1). The server charges the business's default tax rate
  *    (QuickSaleService: computeDocumentAmounts over Business.defaultTaxRate, none read as 0). The screen reads that
- *    rate where the recurring schedules read it (GET /identity/businesses/:b, which gives the finance columns to a
- *    member with revenue read; recording a sale takes revenue write) and computes subtotal, tax and total with the web
- *    mirror of the server's maths (lib/finance/document-amounts.ts, pinned to money.ts). When the rate cannot be read
- *    (withheld, or the read failed) the figure is named "Subtotal before tax" and the screen says the business's tax is
- *    added when the sale is recorded. The receipt shows the server's subtotal, tax and total.
+ *    rate where the recurring schedules read it (GET /identity/businesses/:b; every member can read defaultTaxRate,
+ *    while recording a sale takes revenue write) and computes subtotal, tax and total with the web mirror of the
+ *    server's maths (lib/finance/document-amounts.ts, pinned to money.ts). When the rate is absent or unreadable
+ *    (missing from the response, or the read failed) the figure is named "Subtotal before tax" and the screen says
+ *    the business's tax is added when the sale is recorded. The receipt shows the server's subtotal, tax and total.
  *  - The form belongs to the business selected now (N1): it is keyed by it, so a switch (this tab or another) starts a
  *    new form for the new business and nothing is listed or sent for the one the screen opened with.
  *  - A write lost in transit says to check the connection (N3).
@@ -118,8 +118,13 @@ const target = "min-h-11 min-w-11"; // 44px targets (the repo's standard; WCAG 2
 export default function QuickSalePage() {
   const store = useLegacyModule("store");
   const allowed = store.known && store.has;
-  // The business selected now, followed across a switch (N1): the form is keyed by it.
+  // The business selected now, followed across a switch (N1): the form is keyed by it,
+  // except while a sale is in flight (or showing its receipt after a mid-send switch)
+  // so a business switch never unmounts an in-flight write or drops its receipt (FU-QSW-SWITCH-MIDSEND).
   const businessId = useSyncExternalStore(subscribeToSelection, getStoredBusinessId, () => null);
+  const [lockedBusinessId, setLockedBusinessId] = useState<string | null>(null);
+  const formBusinessId = lockedBusinessId ?? businessId;
+  const switchedAway = Boolean(lockedBusinessId && businessId && lockedBusinessId !== businessId);
 
   return (
     <div className="mx-auto w-full max-w-xl px-4 pb-32 pt-4 sm:pt-6">
@@ -127,26 +132,40 @@ export default function QuickSalePage() {
         <ShoppingBag className="h-5 w-5 text-muted-foreground" aria-hidden />
         <h1 className="text-lg font-semibold">Quick sale</h1>
       </div>
-      {!store.known ? (
+      {!lockedBusinessId && !store.known ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground" aria-busy="true">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Loading…
         </div>
-      ) : !allowed ? (
+      ) : !lockedBusinessId && !allowed ? (
         <div className="rounded-xl border border-border p-4 text-sm">
           <p>Quick sale is not available for this business.</p>
           <Link href="/app/commerce" className="mt-2 inline-block underline">
             Back to Sales
           </Link>
         </div>
-      ) : businessId ? (
-        <QuickSaleForm key={businessId} businessId={businessId} />
+      ) : formBusinessId ? (
+        <QuickSaleForm
+          key={formBusinessId}
+          businessId={formBusinessId}
+          switchedAway={switchedAway}
+          onLockBusiness={setLockedBusinessId}
+        />
       ) : null}
     </div>
   );
 }
 
-function QuickSaleForm({ businessId }: { businessId: string }) {
+function QuickSaleForm({
+  businessId,
+  switchedAway,
+  onLockBusiness,
+}: {
+  businessId: string;
+  switchedAway: boolean;
+  onLockBusiness: (id: string | null) => void;
+}) {
   const [taxRate, setTaxRate] = useState<TaxRate>({ known: false });
+  const [businessName, setBusinessName] = useState<string | null>(null);
   const [products, setProducts] = useState<Product[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
@@ -156,6 +175,7 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sale, setSale] = useState<QuickSaleAnswer | null>(null);
+  const [estimatedTotalAtSubmit, setEstimatedTotalAtSubmit] = useState<number | null>(null);
   const [scannerOpen, setScannerOpen] = useState(false);
   const keyRef = useRef<string>(newKey());
   const inFlight = useRef(false);
@@ -191,13 +211,17 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
     };
   }, [businessId, attempt]);
 
-  // The business's default tax rate (B1): the field is withheld from a member without revenue read, and then the
-  // rate is not known here (not 0).
+  // The business's default tax rate (B1) and authoritative name (N3): read from GET /identity/businesses/:b.
+  // When defaultTaxRate is absent or unreadable, the rate is treated as unknown (not 0) and "Subtotal before tax" is shown.
   useEffect(() => {
     let live = true;
     apiGet<Record<string, unknown>>(`/identity/businesses/${encodeURIComponent(businessId)}`)
       .then((res) => {
-        if (!live || res.error || !res.data || !Object.prototype.hasOwnProperty.call(res.data, "defaultTaxRate")) return;
+        if (!live || res.error || !res.data) return;
+        if (typeof res.data.name === "string" && res.data.name.trim()) {
+          setBusinessName(res.data.name.trim());
+        }
+        if (!Object.prototype.hasOwnProperty.call(res.data, "defaultTaxRate")) return;
         const raw = res.data.defaultTaxRate;
         if (raw === null) setTaxRate({ known: true, rate: 0 });
         else if (typeof raw === "number" && Number.isFinite(raw) && raw >= 0) setTaxRate({ known: true, rate: raw });
@@ -219,6 +243,15 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
     return q ? products.filter((p) => p.name.toLowerCase().includes(q) || (p.sku ?? "").toLowerCase().includes(q)) : products;
   }, [products, search]);
 
+  const shownIds = useMemo(() => new Set(shown.map((p) => p.id)), [shown]);
+  const hiddenQuantityErrors = useMemo(
+    () =>
+      (products ?? []).filter(
+        (p) => !shownIds.has(p.id) && readQuantity(quantities[p.id] ?? "").error !== null,
+      ),
+    [products, shownIds, quantities],
+  );
+
   const picked = useMemo(
     () =>
       (products ?? [])
@@ -229,7 +262,8 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
   const quantityRefused = Object.values(quantities).some((raw) => readQuantity(raw).error !== null);
   const currencies = new Set(picked.map((line) => line.product.currency));
   const mixedCurrencies = currencies.size > 1;
-  const currency = picked[0]?.product.currency ?? products?.[0]?.currency ?? getCachedBusiness()?.currency ?? "TTD";
+  const cachedBiz = getCachedBusiness();
+  const currency = picked[0]?.product.currency ?? products?.[0]?.currency ?? (cachedBiz?.id === businessId ? cachedBiz.currency : undefined) ?? "TTD";
   // The server's maths over the lines (D-13 cents; tax on the subtotal, no discount on a quick sale, D-164).
   const amounts = computeDocumentAmounts({
     lines: picked.map((line) => lineAmount(line.quantity, Number(line.product.price))),
@@ -308,6 +342,8 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
   const complete = async () => {
     if (inFlight.current || !canComplete) return;
     inFlight.current = true;
+    onLockBusiness(businessId);
+    const estimateBeforeSend = taxRate.known ? amounts.total : null;
     setSubmitting(true);
     setError(null);
     try {
@@ -327,6 +363,7 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
         return;
       }
       if (res.error || !res.data?.order || !res.data.receiptToken) {
+        onLockBusiness(null);
         setError(res.error || "The sale was not recorded. Try again.");
         return;
       }
@@ -348,6 +385,7 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
         orderNumber: res.data.order.orderNumber,
         items: picked.map((line) => ({ name: line.product.name, quantity: line.quantity })),
       });
+      setEstimatedTotalAtSubmit(estimateBeforeSend);
       setSale(res.data);
     } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError(LOST_MESSAGE);
@@ -359,7 +397,9 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
 
   const startOver = () => {
     keyRef.current = newKey();
+    onLockBusiness(null);
     setSale(null);
+    setEstimatedTotalAtSubmit(null);
     setQuantities({});
     setSearch("");
     setContactId("");
@@ -368,7 +408,19 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
     dualChannelRef.current?.publish({ type: "CLEAR_DISPLAY", businessId });
   };
 
-  if (sale) return <Receipt sale={sale} fallbackCurrency={currency} onNewSale={startOver} />;
+  if (sale) {
+    return (
+      <Receipt
+        sale={sale}
+        businessId={businessId}
+        businessName={businessName}
+        fallbackCurrency={currency}
+        estimatedTotal={estimatedTotalAtSubmit}
+        switchedAway={switchedAway}
+        onNewSale={startOver}
+      />
+    );
+  }
 
   return (
     <div className="space-y-5">
@@ -559,6 +611,15 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
             )}
           </dl>
         )}
+        {hiddenQuantityErrors.length > 0 && (
+          <p role="alert" className="text-sm text-red-500">
+            {hiddenQuantityErrors.map((p) => p.name).join(", ")}{" "}
+            {hiddenQuantityErrors.length === 1 ? "has an invalid quantity hidden by your search." : "have invalid quantities hidden by your search."}{" "}
+            <button type="button" onClick={() => setSearch("")} className="underline">
+              Clear search
+            </button>
+          </p>
+        )}
         {error && (
           <p role="alert" className="text-sm text-red-500">
             {error}
@@ -578,7 +639,23 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
   );
 }
 
-function Receipt({ sale, fallbackCurrency, onNewSale }: { sale: QuickSaleAnswer; fallbackCurrency: string; onNewSale: () => void }) {
+function Receipt({
+  sale,
+  businessId,
+  businessName: authoritativeBusinessName,
+  fallbackCurrency,
+  estimatedTotal,
+  switchedAway,
+  onNewSale,
+}: {
+  sale: QuickSaleAnswer;
+  businessId: string;
+  businessName: string | null;
+  fallbackCurrency: string;
+  estimatedTotal: number | null;
+  switchedAway: boolean;
+  onNewSale: () => void;
+}) {
   const [qr, setQr] = useState<string | null>(null);
   const [qrOpen, setQrOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -588,7 +665,11 @@ function Receipt({ sale, fallbackCurrency, onNewSale }: { sale: QuickSaleAnswer;
   // The server's own figures (what the sale recorded), never the screen's estimate.
   const subtotal = Number(sale.invoice?.subtotal ?? sale.order.subtotal ?? total);
   const tax = Number(sale.invoice?.taxAmount ?? sale.order.taxAmount ?? 0);
-  const businessName = getCachedBusiness()?.name;
+  const totalChangedFromEstimate =
+    estimatedTotal !== null && Math.round(total * 100) !== Math.round(estimatedTotal * 100);
+  // Security N3: never read a cached business belonging to another businessId.
+  const cached = getCachedBusiness();
+  const businessName = authoritativeBusinessName ?? (cached?.id === businessId ? cached.name : undefined);
   const whatsApp = buildWhatsAppLink({
     text: `Your receipt${businessName ? ` from ${businessName}` : ""}, ${formatCurrency(total, currency)}:`,
     link,
@@ -640,6 +721,16 @@ function Receipt({ sale, fallbackCurrency, onNewSale }: { sale: QuickSaleAnswer;
           Order {sale.order.orderNumber} · {formatCurrency(total, currency)} paid by{" "}
           {sale.payment?.method === "bank_transfer" ? "bank transfer" : "cash"}
         </p>
+        {totalChangedFromEstimate && (
+          <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">
+            Total changed before recording (estimated {formatCurrency(estimatedTotal, currency)}; recorded {formatCurrency(total, currency)} at the business&apos;s current tax rate).
+          </p>
+        )}
+        {switchedAway && (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Your active business switched while this sale was recording. This receipt belongs to the original business.
+          </p>
+        )}
         <dl className="mt-3 space-y-1 text-sm">
           <div className="flex items-baseline justify-between">
             <dt className="text-muted-foreground">Subtotal</dt>
