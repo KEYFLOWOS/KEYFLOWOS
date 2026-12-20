@@ -1316,8 +1316,8 @@ export default function QuotesPanel({
                 overflowMenu={
                   <OverflowMenu>
                     <OverflowMenuItem icon={Eye} label="View details" onClick={() => setSelectedQuote(quote)} />
-                    {/* V1-51 review (SEC-V51-2): an accepted or converted quote is final (the server answers 409); Duplicate makes a new offer. */}
-                    {quote.status !== "ACCEPTED" && !quote.invoiceId && (
+                    {/* FU-QUOTE-EDIT-DRAFTS-ONLY (D-409): Edit is offered on unconverted DRAFT quotes only; Duplicate makes a new offer. */}
+                    {quote.status === "DRAFT" && !quote.invoiceId && (
                       <OverflowMenuItem icon={Pencil} label="Edit" onClick={() => openEditQuote(quote)} />
                     )}
                     <OverflowMenuItem icon={Files} label="Duplicate" onClick={() => duplicateQuote(quote)} />
