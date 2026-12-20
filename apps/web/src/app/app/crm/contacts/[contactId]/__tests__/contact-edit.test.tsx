@@ -132,6 +132,39 @@ describe("the customer's page: an Edit door in the header", () => {
     await waitFor(() => expect(screen.queryByText("Edit Contact")).not.toBeInTheDocument());
     expect(updateContact).not.toHaveBeenCalled();
   });
+
+  it("FU-CED-LATE-CLOSE-TEST: a header form reopened after Cancel is not closed by the earlier edit's late re-read", async () => {
+    await renderPage();
+    await openEdit();
+
+    let releaseLateRead: (() => void) | undefined;
+    fetchContactDetail.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          releaseLateRead = () => resolve({ data: detailOf(server.row), error: null });
+        }),
+    );
+
+    fireEvent.change(field("firstName"), { target: { value: "Tamsin" } });
+    await save();
+    await waitFor(() => expect(updateContact).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(fetchContactDetail).toHaveBeenCalledTimes(2));
+
+    // Cancel while the earlier edit's re-read is still pending, then reopen Edit for a new draft.
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByText("Edit Contact")).not.toBeInTheDocument());
+
+    await openEdit();
+    fireEvent.change(field("firstName"), { target: { value: "Tamsin-Draft" } });
+
+    // Resolve the earlier edit's late re-read: the reopened form must stay open with its draft intact.
+    await act(async () => {
+      releaseLateRead?.();
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    expect(screen.getByText("Edit Contact")).toBeInTheDocument();
+    expect(field("firstName").value).toBe("Tamsin-Draft");
+  });
 });
 
 describe("the customer's page: the header follows a status change", () => {
