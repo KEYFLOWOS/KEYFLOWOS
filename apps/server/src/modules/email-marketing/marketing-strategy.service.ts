@@ -3,6 +3,7 @@ import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 
 export type MarketingBriefDeliveryStatus = 'emailed' | 'stored_only' | 'email_failed';
@@ -367,17 +368,11 @@ export class MarketingStrategyService {
 
   private async persistMarketingBrief(businessId: string, record: StoredMarketingBrief): Promise<void> {
     await this.db.$transaction(async (tx) => {
-      const current = await tx.business.findUnique({
-        where: { id: businessId },
-        select: { id: true, metaData: true },
-      });
+      const current = await lockBusinessMeta(tx, businessId);
       if (!current) {
         throw new NotFoundException('Business not found');
       }
-      const existingMeta =
-        current.metaData && typeof current.metaData === 'object' && !Array.isArray(current.metaData)
-          ? (current.metaData as Record<string, unknown>)
-          : {};
+      const existingMeta = (current.metaData as Record<string, unknown> | null) ?? {};
       const prior = readStoredMarketingBriefs(existingMeta).history;
       const nextHistory = [record, ...prior.filter((item) => item.id !== record.id)].slice(
         0,
@@ -402,26 +397,21 @@ export class MarketingStrategyService {
     patch: Pick<StoredMarketingBrief, 'deliveryStatus' | 'deliveryMethod'> & { emailError?: string },
   ): Promise<void> {
     await this.db.$transaction(async (tx) => {
-      const current = await tx.business.findUnique({
-        where: { id: businessId },
-        select: { id: true, metaData: true },
-      });
+      const current = await lockBusinessMeta(tx, businessId);
       if (!current) return;
-      const existingMeta =
-        current.metaData && typeof current.metaData === 'object' && !Array.isArray(current.metaData)
-          ? (current.metaData as Record<string, unknown>)
-          : {};
+      const existingMeta = (current.metaData as Record<string, unknown> | null) ?? {};
       const { latest, history } = readStoredMarketingBriefs(existingMeta);
       const applyPatch = (entry: StoredMarketingBrief): StoredMarketingBrief =>
         entry.id === briefId ? { ...entry, ...patch } : entry;
       const nextHistory = history.map(applyPatch);
       const nextLatest = latest ? applyPatch(latest) : nextHistory[0] ?? null;
+      if (!nextLatest) return;
       await tx.business.update({
         where: { id: businessId },
         data: {
           metaData: {
             ...existingMeta,
-            ...(nextLatest ? { marketingBrief: nextLatest } : {}),
+            marketingBrief: nextLatest,
             marketingBriefHistory: nextHistory,
           } as never,
         },

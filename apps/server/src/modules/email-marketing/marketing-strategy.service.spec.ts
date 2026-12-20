@@ -51,8 +51,13 @@ function makeHarness(initial: Record<string, BusinessRow>) {
   );
 
   const client = {
+    $queryRaw: vi.fn(async () => [{ id: 'locked' }]),
     business: {
       findUnique: vi.fn(async ({ where }: { where: { id: string } }) => {
+        const row = store.get(where.id);
+        return row ? structuredClone(row) : null;
+      }),
+      findFirst: vi.fn(async ({ where }: { where: { id: string } }) => {
         const row = store.get(where.id);
         return row ? structuredClone(row) : null;
       }),
