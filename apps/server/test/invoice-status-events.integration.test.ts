@@ -578,6 +578,7 @@ beforeAll(async () => {
   const { LandedCostEngine } = await import('../src/modules/commerce/landed-cost-engine.service');
   const { ReviewSolicitationService } = await import('../src/modules/conversion/review-solicitation.service');
   const { TransactionalEmailService } = await import('../src/modules/notifications/transactional-email.service');
+  const { TRANSACTIONAL_EMAIL_PORT } = await import('../src/core/ports/platform-ports');
 
   // The dispatcher's outbound POSTs: recorded and answered 200 for the fixture URLs; anything else is refused (no network).
   vi.stubGlobal('fetch', async (input: unknown, init?: { headers?: Record<string, string>; body?: unknown }) => {
@@ -662,6 +663,7 @@ beforeAll(async () => {
         provide: TransactionalEmailService,
         useValue: { send: async (a: any) => { transactionalSends.push(a); return { sent: true }; } },
       },
+      { provide: TRANSACTIONAL_EMAIL_PORT, useExisting: TransactionalEmailService },
       { provide: ExpensePostingService, useValue: { onProductSold: async () => null } },
       {
         provide: CrmService,
