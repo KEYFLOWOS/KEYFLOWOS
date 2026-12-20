@@ -73,13 +73,72 @@ export function validateLedger(ledger, { knownIds = new Set() } = {}) {
  * A done id needs evidence (its merge); an open id holds its dependents without being a plan error.
  */
 export const EXTERNAL_STATUSES = ['done', 'open'];
-export function externalIdErrors(plan) {
+const COMMIT_SHA_RE = /\b[0-9a-f]{7,40}\b/g;
+
+/**
+ * Returns a predicate checking whether a commit SHA is an ancestor of `ref` (defaults to origin/main,
+ * falling back to HEAD). On shallow clones where full history is absent, returns null so callers can
+ * skip ancestry checks without false failures.
+ */
+export function createMainAncestorChecker(root, ref = null) {
+  try {
+    const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (shallow === 'true') return null;
+  } catch {
+    return null;
+  }
+  let target = ref;
+  if (!target) {
+    for (const cand of ['origin/main', 'main', 'HEAD']) {
+      try {
+        execFileSync('git', ['rev-parse', '--verify', `${cand}^{commit}`], { cwd: root, stdio: ['ignore', 'ignore', 'ignore'] });
+        target = cand;
+        break;
+      } catch {
+        // try next ref
+      }
+    }
+  }
+  if (!target) return null;
+  const cache = new Map();
+  return (sha) => {
+    if (cache.has(sha)) return cache.get(sha);
+    let ok = false;
+    try {
+      execFileSync('git', ['merge-base', '--is-ancestor', sha, target], { cwd: root, stdio: ['ignore', 'ignore', 'ignore'] });
+      ok = true;
+    } catch {
+      ok = false;
+    }
+    cache.set(sha, ok);
+    return ok;
+  };
+}
+
+export function externalIdErrors(plan, { isOnMain } = {}) {
   const errors = [];
   const planIds = new Set((plan.packets ?? []).map((p) => p.id));
   for (const [id, rec] of Object.entries(plan.external_ids ?? {})) {
     if (planIds.has(id)) errors.push(`${id}: is a plan packet, not an external id`);
     if (!EXTERNAL_STATUSES.includes(rec?.status)) errors.push(`${id}: unknown status "${rec?.status}"`);
-    else if (rec.status === 'done' && !(rec.evidence ?? []).length) errors.push(`${id}: done with no evidence`);
+    else if (rec.status === 'done') {
+      const evidence = rec.evidence ?? [];
+      if (!evidence.length) {
+        errors.push(`${id}: done with no evidence`);
+      } else if (typeof isOnMain === 'function') {
+        const shas = [];
+        for (const item of evidence) {
+          for (const m of String(item).matchAll(COMMIT_SHA_RE)) shas.push(m[0]);
+        }
+        if (shas.length === 0) {
+          errors.push(`${id}: done evidence cites no commit SHA verifiable on main`);
+        } else {
+          for (const sha of shas) {
+            if (!isOnMain(sha)) errors.push(`${id}: cited commit SHA ${sha} is not on main`);
+          }
+        }
+      }
+    }
   }
   return errors;
 }
@@ -89,9 +148,18 @@ export function buildNext({ ledger, v1Status, plan }) {
   const lanes = ledger._about?.lane_to_party ?? {};
   const wip = ledger._about?.wip_limits ?? {};
   const open = (ledger.in_flight ?? []).filter((it) => !CLOSED_STAGES.has(it.stage));
+  const closed = (ledger.in_flight ?? []).filter((it) => CLOSED_STAGES.has(it.stage));
   const openIds = new Set(open.map((it) => it.id));
+  // FU-PLAN-EXTERNAL-ID-EVIDENCE: an open external_id in blocked_by blocks the item until marked done.
+  const openExternalIds = new Set(
+    Object.entries(plan.external_ids ?? {})
+      .filter(([, rec]) => rec?.status !== 'done')
+      .map(([id]) => id),
+  );
+  const blockingIds = new Set([...openIds, ...openExternalIds]);
   const takenIds = new Set(open.flatMap((it) => [it.id, ...(it.aliases ?? [])]));
-  const isBlocked = (it) => (it.blocked_by ?? []).some((b) => openIds.has(b));
+  const closedLedgerIds = new Set(closed.flatMap((it) => [it.id, ...(it.aliases ?? [])]));
+  const isBlocked = (it) => (it.blocked_by ?? []).some((b) => blockingIds.has(b));
   const order = (a, b) => rank(a.priority) - rank(b.priority) || (a.since ?? '').localeCompare(b.since ?? '') || byId(a, b);
 
   const actions = {};
@@ -99,7 +167,7 @@ export function buildNext({ ledger, v1Status, plan }) {
     const mine = open.filter((it) => it.waiting_on === p).sort(order);
     actions[p] = {
       now: mine.filter((it) => !isBlocked(it)).map((it) => ({ id: it.id, priority: it.priority, stage: it.stage, next_action: it.next_action })),
-      blocked: mine.filter(isBlocked).map((it) => ({ id: it.id, blocked_by: (it.blocked_by ?? []).filter((b) => openIds.has(b)) })),
+      blocked: mine.filter(isBlocked).map((it) => ({ id: it.id, blocked_by: (it.blocked_by ?? []).filter((b) => blockingIds.has(b)) })),
     };
   }
 
@@ -121,6 +189,8 @@ export function buildNext({ ledger, v1Status, plan }) {
   const done = (id) => v1Done.has(id) || planDone.has(id) || external[id]?.status === 'done';
   const candidates = [];
   for (const r of v1Status.ready ?? []) {
+    // FU-NEXT-MERGED-UNCOUNTED-READY: do not re-offer a v1 ready packet already named by a closed ledger row.
+    if (closedLedgerIds.has(r.id)) continue;
     candidates.push({ id: r.id, source: 'v1', lane: r.lane, priority: r.priority, k1: TRACK_RANK[r.track] ?? 2, k2: -(r.unblocks ?? 0), k3: r.step ?? 0 });
   }
   // D-398: a follow-up is offered for building only once its R&D is done.
@@ -210,7 +280,8 @@ function main() {
   const plan = read(PROGRAMME_PLAN_PATH);
   const knownIds = ledgerKnownIds(v1Status, plan);
   const errors = validateLedger(ledger, { knownIds });
-  for (const e of externalIdErrors(plan)) errors.push(`PROGRAMME-PLAN-001.json external_ids: ${e}`);
+  const isOnMain = createMainAncestorChecker(root);
+  for (const e of externalIdErrors(plan, { isOnMain })) errors.push(`PROGRAMME-PLAN-001.json external_ids: ${e}`);
   if (errors.length) {
     console.error(`WORK-LEDGER.json or PROGRAMME-PLAN-001.json: ${errors.length} error(s)\n${errors.map((e) => `- ${e}`).join('\n')}`);
     process.exit(1);
