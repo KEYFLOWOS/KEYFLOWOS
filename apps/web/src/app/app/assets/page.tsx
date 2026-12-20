@@ -27,6 +27,7 @@ import {
   createAsset,
 } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 
 const TYPE_ICONS: Record<string, React.ReactNode> = {
   image: <ImageIcon className="w-4 h-4" />,
@@ -118,7 +119,8 @@ export default function AssetsPage() {
     if (!businessId) return;
     if (!confirm("Delete this asset?")) return;
     try {
-      await deleteAsset(businessId, id);
+      const res = await deleteAsset(businessId, id);
+      if (showRefusal(res, { what: "delete this asset" })) return;
       toast.success("Asset deleted");
       load();
     } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
@@ -130,11 +132,12 @@ export default function AssetsPage() {
     e.preventDefault();
     if (!businessId || !editingAsset) return;
     try {
-      await updateAsset(businessId, editingAsset.id, {
+      const res = await updateAsset(businessId, editingAsset.id, {
         name: editingAsset.name,
         folder: editingAsset.folder,
         permissions: editingAsset.permissions,
       });
+      if (showRefusal(res, { what: "update this asset" })) return;
       toast.success("Asset updated");
       setEditingAsset(null);
       load();
@@ -146,7 +149,8 @@ export default function AssetsPage() {
   const handleAddTag = async (assetId: string) => {
     if (!businessId || !newTag.trim()) return;
     try {
-      await tagAsset(businessId, assetId, newTag.trim());
+      const res = await tagAsset(businessId, assetId, newTag.trim());
+      if (showRefusal(res, { what: "add a tag" })) return;
       toast.success("Tag added");
       setNewTag("");
       load();
@@ -162,7 +166,7 @@ export default function AssetsPage() {
     const fd = new FormData(form);
     setUploading(true);
     try {
-      await createAsset(businessId, {
+      const res = await createAsset(businessId, {
         name: fd.get("name") as string,
         type: (fd.get("type") as string) || "other",
         url: (fd.get("url") as string) || "",
@@ -175,6 +179,7 @@ export default function AssetsPage() {
           .map((s) => s.trim())
           .filter(Boolean),
       });
+      if (showRefusal(res, { what: "create this asset" })) return;
       toast.success("Asset created");
       setShowUpload(false);
       load();
