@@ -492,7 +492,7 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
               {autopilotActions && autopilotActions.length > 0 && (
                 <span className="inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[hsl(var(--kf-accent2))]/10 text-[hsl(var(--kf-accent2))] border border-[hsl(var(--kf-accent2))]/20">
                   <Bot className="w-3 h-3" />
-                  {autopilotActions.length} autopilot
+                  {autopilotActions.length} delegated
                 </span>
               )}
               <ChevronDown className={`w-4 h-4 ml-auto text-muted-foreground transition-transform ${showEngageSection ? "rotate-180" : ""}`} />

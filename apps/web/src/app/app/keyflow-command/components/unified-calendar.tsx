@@ -36,7 +36,7 @@ const KIND_META: Record<
   booking: { label: "Booking", icon: Calendar, color: "#3b82f6" },
   contact_task: { label: "Contact", icon: CheckSquare, color: "#14B8A6" },
   project_task: { label: "Project", icon: Briefcase, color: "#a78bfa" },
-  autopilot_task: { label: "Autopilot", icon: Bot, color: "#F97316" },
+  autopilot_task: { label: "AI Assistant", icon: Bot, color: "#F97316" },
   project_deadline: { label: "Deadline", icon: Flag, color: "#ef4444" },
   google_event: { label: "Google", icon: Calendar, color: "#22c55e" },
 };

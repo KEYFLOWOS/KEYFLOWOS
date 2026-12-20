@@ -276,7 +276,7 @@ export function ViralStudioClient() {
       setAutonomyMode(mode);
       toast.success(
         mode === "BOUNDED_AUTOPILOT"
-          ? "Signed D-380 Bounded Autopilot Envelope ($0 ad spend cap)"
+          ? "Signed D-380 Bounded AI Assistant Envelope ($0 ad spend cap)"
           : "Switched to Draft-Only Phone Quick Confirm",
       );
     }
@@ -546,7 +546,7 @@ export function ViralStudioClient() {
                 }`}
               >
                 <Lock className="w-3 h-3" />
-                Bounded Autopilot ($0 Cap)
+                Bounded AI Assistant ($0 Cap)
               </button>
               <button
                 type="button"

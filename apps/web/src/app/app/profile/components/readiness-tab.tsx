@@ -79,7 +79,7 @@ const TIER_STRATEGIC: Record<string, { recommendation: string; unlockSummary: st
   },
   financial: {
     recommendation: "Financial context drives revenue intelligence and pricing strategy. This layer enables profitability analysis and cash flow forecasting.",
-    unlockSummary: "Unlocks: Revenue forecasting, pricing benchmarks, and financial copilot features.",
+    unlockSummary: "Unlocks: Revenue forecasting, pricing benchmarks, and financial assistant insights.",
   },
   strategy: {
     recommendation: "Strategic data powers long-term growth planning and expansion intelligence. This is the highest-value layer for mature businesses.",
@@ -120,8 +120,8 @@ const READINESS_MILESTONES = [
   { threshold: 20, label: "Starter", description: "Basic identity established. AI can generate simple documents and show generic recommendations.", color: "--kf-error" },
   { threshold: 40, label: "Emerging", description: "Core business context available. AI recommendations become industry-aware and stage-appropriate.", color: "--kf-warning" },
   { threshold: 60, label: "Capable", description: "Strong operational foundation. Full document generation, automation suggestions, and market positioning unlocked.", color: "--kf-accent1" },
-  { threshold: 80, label: "Advanced", description: "Deep business intelligence active. Financial copilot, growth roadmaps, and strategic planning available.", color: "--kf-accent2" },
-  { threshold: 100, label: "Elite", description: "Maximum intelligence. All AI capabilities at full confidence. Your business data drives precision outputs everywhere.", color: "--kf-success" },
+  { threshold: 80, label: "Advanced", description: "Deep business intelligence active. Financial assistant, growth roadmaps, and strategic planning available.", color: "--kf-accent2" },
+  { threshold: 100, label: "Elite", description: "Maximum intelligence. Your business data drives precision outputs across available tools.", color: "--kf-success" },
 ];
 
 interface ReadinessTabProps {
