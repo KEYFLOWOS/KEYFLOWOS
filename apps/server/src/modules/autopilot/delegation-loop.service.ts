@@ -1,5 +1,5 @@
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
-import { Injectable, Logger, Inject, Optional, OnModuleInit, OnModuleDestroy, NotFoundException, ConflictException, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, Inject, Optional, OnModuleInit, OnModuleDestroy, NotFoundException, ConflictException, ForbiddenException, forwardRef } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiOversightService } from '../ai/ai-oversight.service';
@@ -389,22 +389,41 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
           tier: decision.tier,
         });
       } else if (decision.requiresFormalApproval || decision.requiresAdminApproval) {
-        await this.governance.createApprovalItem(loop.businessId, {
-          toolName,
-          title: `Run delegation loop: ${loop.loopType}`,
-          description: `Autopilot wants to run the "${loop.loopType}" delegation loop. ${decision.reason}`,
-          rationale: `Scheduled delegation loop execution (tier ${decision.tier})`,
-          module: 'autopilot',
-        });
-        result.actionsBlocked++;
-        result.results.push({ requiresApproval: true, tier: decision.tier, reason: decision.reason });
+        try {
+          await this.governance.createApprovalItem(loop.businessId, {
+            toolName,
+            title: `Run delegation loop: ${loop.loopType}`,
+            description: `Autopilot wants to run the "${loop.loopType}" delegation loop. ${decision.reason}`,
+            rationale: `Scheduled delegation loop execution (tier ${decision.tier})`,
+            module: 'autopilot',
+          });
+          result.actionsBlocked++;
+          result.results.push({ requiresApproval: true, tier: decision.tier, reason: decision.reason });
 
-        this.events.emit('delegation_loop.approval_required', {
-          businessId: loop.businessId,
-          loopType: loop.loopType,
-          runId: run.id,
-          tier: decision.tier,
-        });
+          this.events.emit('delegation_loop.approval_required', {
+            businessId: loop.businessId,
+            loopType: loop.loopType,
+            runId: run.id,
+            tier: decision.tier,
+          });
+        } catch (approvalErr: unknown) {
+          // FU-GUARD-DELEGATION-RETRY: a policy/tool-sight refusal is deterministic;
+          // record it as blocked so executeLoop advances nextRunAt instead of retrying every 5 minutes.
+          if (approvalErr instanceof ForbiddenException) {
+            const refusalReason = approvalErr.message;
+            result.results.push({ blocked: true, reason: refusalReason });
+            result.actionsBlocked++;
+            this.events.emit('delegation_loop.blocked', {
+              businessId: loop.businessId,
+              loopType: loop.loopType,
+              runId: run.id,
+              reason: refusalReason,
+              tier: decision.tier,
+            });
+          } else {
+            throw approvalErr;
+          }
+        }
       } else {
         const config = (loop.config || {}) as Record<string, unknown>;
         const requiresConfirm = !!decision.requiresQuickConfirm;
@@ -528,6 +547,14 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         errorMessage: (err as Error).message,
         durationMs,
       }).catch(() => {});
+
+      if (err instanceof ForbiddenException) {
+        const nextRunAt = new Date(Date.now() + loop.intervalMin * 60 * 1000);
+        await this.prisma.client.delegationLoop.update({
+          where: { id: loop.id },
+          data: { lastRunAt: new Date(), nextRunAt },
+        }).catch(() => {});
+      }
 
       this.events.emit('delegation_loop.failed', {
         businessId: loop.businessId,
