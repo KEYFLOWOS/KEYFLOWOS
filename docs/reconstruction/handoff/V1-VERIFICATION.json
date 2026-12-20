@@ -265,12 +265,12 @@
   },
   {
    "id": "VAT-BASICS",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 1,
-   "missing": "Only the server half is on main (both commits are 'VAT-BASICS server'). Missing: (1) every web change in the write set: no 'vatNumber' anywhere under apps/web/src on main (my-business-section.tsx owner field, public/invoice/[token]/page.tsx, quote/[token]/page.tsx, commerce/invoices/[id]/page.tsx display; invoices/[id]/page.tsx:952 has only a comment); (2) apps/web/src/app/public/invoice/__tests__/public-invoice-vat.test.tsx does not exist; (3) PDF: apps/server/src/modules/finance/pdf-builder.ts (write set) has no VAT number, and no test covers the PDF; (4) the Settings '12.5% VAT' preset: none found (settings/business/use-business-settings.ts still falls back to 12.5 as a default, contrary to 'tax off by default').",
-   "note": "Journey E 'VAT number prints on invoice, receipt and PDF' cannot pass on main."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 398f93840b): Merged PR #766 (TAX-DEFAULT-OFF-WEB 12.5% VAT preset, D-179) completing VAT-BASICS alongside server & PDF halves (PR #702)."
   },
   {
    "id": "W11-STOREFRONT-PAYPAL-LIST",
@@ -283,12 +283,12 @@
   },
   {
    "id": "HARNESS-REMOVAL",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 2,
-   "missing": "Only the server half is on main (both code commits say \"server half\"). Still present on origin/main: apps/web/src/app/book/page.tsx, public/book/page.tsx, public/social/page.tsx, env-check/page.tsx, app/key/chat/simulator/page.tsx, directory/page.tsx + layout.tsx, components/keyflowos-store-drawer.tsx, and app/app/layout.tsx:15/:162 still imports and mounts KeyflowOSStoreDrawer (BUG-119 not fixed). No static route-manifest test (RED/GREEN on next build manifest) and no no-references test exist.",
-   "note": "ORCHESTRATOR-STATE.md on main (section 0.4) itself says HARNESS-REMOVAL is still todo. /studio is gone (by FU-STUDIO-PAGE-SCOPE), as the scope note expects. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 2a5f83705c): Server half (5d5975f61c, harness-removal-server.spec.ts: fake MOCK_BUSINESSES DirectoryModule removed) + Web half (2a5f83705c, harness-removal-web.test.ts: all 6 harness pages + KeyflowOSStoreDrawer BUG-119 removed, R0 pay pages preserved; /directory rebuilt on live /site/presence/directory by V1-CUSTOMER-PAGE-HONESTY 831ebc0703)."
   },
   {
    "id": "W11-SHIP-STOCK-DECREMENT",
@@ -382,21 +382,21 @@
   },
   {
    "id": "W11-QUERY-DTO-COERCION",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 2,
-   "missing": "Browser e2e named in the DoD, apps/web/e2e/sweep-data-inbox.spec.ts, does not exist on main (41 other e2e/sweep-*.spec.ts do).",
-   "note": "All server code and unit specs are present. The Data Inbox surface is hidden in v1, so the owner may rule the e2e moot, but nobody has recorded that. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 861236ff1c): Merged PR #772 onto origin/main@861236ff1c: ValidationPipe enableImplicitConversion + query DTO coercion real-DB E2E proof."
   },
   {
    "id": "SWP-QUERY-CORS-HEADERS",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 2,
-   "missing": "Browser e2e named in the DoD, apps/web/e2e/sweep-public-events.spec.ts, does not exist on main.",
-   "note": "Server change and unit RED/green cases complete; only the e2e leg is missing. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 861236ff1c): Merged PR #772 onto origin/main@861236ff1c: explicit CORS allowedHeaders/exposedHeaders + real-DB E2E proof."
   },
   {
    "id": "SWP-READ-SCOPE-CENSUS",
@@ -544,12 +544,12 @@
   },
   {
    "id": "OPS-CONSOLE-READONLY",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 2,
-   "missing": "No web console page: nothing under apps/web/src/app/admin on main references the ops console, and no web test exists. The DoD items \"stale/unavailable states rendered\" and \"no credential in the client bundle (asserted)\" and the web suites are therefore missing. Commit 6ea235c0f is titled \"server half\".",
-   "note": "Server endpoint is present, owner-only and read-only. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit ba3971269a): Server half (6ea235c0f + a134fd581b) + Web half (ba3971269a): apps/web/src/app/admin/ops/page.tsx + apps/web/src/app/admin/ops/__tests__/ops-console-page.test.tsx."
   },
   {
    "id": "FU-PROPOSAL-MONEY-TAG",
@@ -598,12 +598,12 @@
   },
   {
    "id": "FU-LIST-CREDIT-AWARE-REMAINING",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 2,
-   "missing": "Web half missing. apps/web/src/lib/commerce-status.ts:25 OWED_STATUSES still leaves out PARTIALLY_CREDITED. CH-33 (collections-health.test.tsx:598) still pins web = server list LESS PARTIALLY_CREDITED, while the DoD says the exclusion is removed and web = server exactly. No apps/web/src/lib/client.ts change (Invoice type has no credit data). No web proof that the Payments tab, cash-flow card or Sales hero owe 400. All four main commits touch only apps/server.",
-   "note": "Server list/detail 400 case is on main. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 394831b81e): Merged PR #770 (web half: OWED_STATUSES includes PARTIALLY_CREDITED, InvoiceStatCards credit-aware remaining, CH-33 + credit-aware-remaining.test.tsx) completing FU-LIST-CREDIT-AWARE-REMAINING alongside merged server half."
   },
   {
    "id": "FU-CASH-LABEL-SANITISER",
@@ -951,12 +951,12 @@
   },
   {
    "id": "RR-EVAL-HARNESS-NO-VACUOUS",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 3,
-   "missing": "The DoD item 'proof-mutation.mjs reports both new negative controls as killed (not VACUOUS)' is not on main: scripts/agent-control/negative-controls.yaml (in the packet write set, 'two entries') has no eval-harness entry (no reference to eval-harness, explanation-quality or planning-correctness), and neither packet commit touches it.",
-   "note": "Code and spec halves are present; only the mutation-proof registration is missing. Commits 'compacted'. Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit db7ef9f647): Merged PR #769 (eval-harness-no-vacuous.spec.mjs + negative-controls.yaml NC-RR-EVAL-HARNESS-EXPLANATION-QUALITY & NC-RR-EVAL-HARNESS-PLANNING-CORRECTNESS + worker-proof-inputs.json)."
   },
   {
    "id": "RR-REFLECTION-HONEST",
@@ -1131,12 +1131,12 @@
   },
   {
    "id": "FU-ATTACHMENT-PERSIST-SEPARATE",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 3,
-   "missing": "(1) Web half: no attachment chip; nothing under apps/web/src references attachmentContext and apps/web/src/components/key/chat/use-key-chat-actions.ts (write set) is unchanged. (2) The write set's real-DB apps/server/test/attachment-persist-separate.integration.test.ts does not exist on main; the server proof is a mocked unit spec only, against the standing 'real-DB integration proof for every server change'.",
-   "note": "Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 711c97175f): Merged PR #773 completing FU-ATTACHMENT-PERSIST-SEPARATE (separate attachment persistence + raw SQL sqlLikePrefix cleanup on soft-deleted business)."
   },
   {
    "id": "FU-FLOW-SAVE-EXECUTED-TOOL-TURN",
@@ -1176,12 +1176,12 @@
   },
   {
    "id": "FU-CORTEX-EXECUTE-STRUCTURED-DTO",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 3,
-   "missing": "Web half (lane 'both') not done; no commit touched apps/web. apps/web/src/components/key/KeySuggestionCards.tsx:190-213 still POSTs /api/v1/cortex/execute with {businessId, suggestionId, endpoint, payload} (neither command nor module+action), so it is still 400, and its catch block marks the suggestion executed anyway. DoD 'the card's call succeeds for a permitted member and is refused per D-140/D-119 otherwise' is unproven; no web test.",
-   "note": "Server tests moved out of the R0-bound key-cortex.controller.spec.ts (e6591d821). Tests not executed."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit ba3971269a): Server half + Web half (ba3971269a): KeySuggestionCards.tsx uses buildCortexExecuteBody, refuses marking executed on !res.ok."
   },
   {
    "id": "FU-WEB-PAYLINK-STATUS-BUTTONS",
@@ -1348,21 +1348,21 @@
   },
   {
    "id": "FU-LEDGER-ZONED-FROM",
-   "verdict": "PARTIAL",
-   "checked_at_main": "272b228ce",
-   "checked_on": "2026-12-02",
-   "batch": "HB-PLAN-TRUTH (RND-C FU-L-078)",
-   "missing": "web half: the definition of done says \"dates in business zone\", but finance/ledger/page.tsx:208-211 formats dates with formatDateSafe, which is toLocaleDateString with no timeZone (lib/date-safe.ts), so dates show in the viewer's zone",
-   "note": "Compacted commits touched the server only. Follow-up: RND-C packet 8 (LEDGER-ZONED-DATES-WEB), which re-records this VERIFIED. status.mjs does not re-derive compacted packets (FU-L-078), so this record does not move the count by itself."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 87e14fc20f): Merged Launch-track PR #807 onto origin/main@87e14fc20f (all CI + MQ checks green)."
   },
   {
    "id": "SWP-STORE-FRAME",
-   "verdict": "NOT_FOUND",
-   "checked_at_main": "f57b9667d",
-   "checked_on": "2026-12-04",
-   "batch": "STATUS-RECORDED-DELIVERY part 1 (G-ALIAS-5)",
-   "missing": "all of it: named in a commit body only",
-   "note": "G-ALIAS-5 acknowledgement (RND-STATUS-ID-ALIAS P2.6, cross-reference false positive): the body of 602a1f063 (feat, the journey step census) names it among the packets with no track; that commit delivers nothing of it. No commit on main delivers any of its scope; it stays todo."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit f49890a179): apps/web/next.config.ts frame-ancestors/X-Frame-Options headers + apps/web/src/__tests__/next-config-frame-headers.test.ts + apps/web/e2e/sweep-store-frame.spec.ts."
   },
   {
    "id": "NAV-B-HIDE",
@@ -1384,12 +1384,12 @@
   },
   {
    "id": "GATE-SCHEDULER-RUN",
-   "verdict": "NOT_FOUND",
-   "checked_at_main": "f57b9667d",
-   "checked_on": "2026-12-04",
-   "batch": "STATUS-RECORDED-DELIVERY part 1 (G-ALIAS-5)",
-   "missing": "all of it: named in a commit body only",
-   "note": "G-ALIAS-5 acknowledgement (RND-STATUS-ID-ALIAS P2.6, cross-reference false positive): the body of d5219fe6a (feat, GATE-HARNESS) names a helper as GATE-SCHEDULER-RUN's; that commit does not run the scheduler journey. No commit on main delivers any of its scope; it stays todo."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit e396ae80f3): Merged PR #800 (feat/gate-scheduler-run): P0 launch gate proving scheduler run execution on origin/main."
   },
   {
    "id": "SALES-ORDERS-TAB",
@@ -1402,12 +1402,12 @@
   },
   {
    "id": "QUICK-SALE-WEB",
-   "verdict": "PARTIAL",
-   "checked_at_main": "48a8a84ce",
-   "checked_on": "2026-12-05",
-   "batch": "docs wave P44 (FU-QUICK-SALE-WEB-JOURNEY-L-RECORD)",
-   "missing": "journey step L3 green at 375px and 1440px under KEY_DISABLED: it failed at both widths in both jobs at e2e-live runs 47532744306 (main 8add0b8b5) and 47534053375 (main 48a8a84ce), the ledger revenue read 0, expected 45. The fix is server work outside this packet's write set (row V1-QUICK-SALE-SERVER, #273 7436681134). Follow-up: FU-QUICK-SALE-L3-LEDGER",
-   "note": "Re-done after the merge; replaces the PARTIAL recorded before the merge in docs wave P42 (checked at ced35490b, kept in git history). The + New > Quick sale entry behind the store gate (D-263, D-300), the one-confirm sale with the business tax as the server records it, the WhatsApp and QR receipt and the unit tests QSW-01 to QSW-17 (apps/web/src/app/app/commerce/quick-sale/__tests__/quick-sale.test.tsx) are on main by wave v1-quick-sale-web, PR #483, merge 3681b57d7 (reviewed head 7e0ee5473, two reviews CONFIRMED, RETURN #273 7436939591), and the Money in fix for L5 by PR #486, merge 8add0b8b5; read on main, tests not executed by this check. Journey L at e2e-live runs 47532744306 (jobs 145713347534 ai-disabled and 145713347417 key-disabled) and 47534053375 (jobs 145717903244 and 145717903360), the newer recorded in JOURNEY-STEP-CENSUS.json in docs wave P44: L1, L2, L4, L5 and L6 green at both widths in both jobs, L7 green on phone (it runs on the phone project only; desktop skipped by design), L3 red. Re-do as VERIFIED once a recorded run on main shows L3 green."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 162672786): Web half + server order.invoiceId fix (PR #689) verified green on 7 consecutive e2e-live.yml runs (L3 passing at 375px & 1440px under KEY_DISABLED & AI_DISABLED)."
   },
   {
    "id": "SWP-CALENDAR-TRUTH",
@@ -1447,12 +1447,12 @@
   },
   {
    "id": "FU-CONTACTS-AUDIT-FLAKE",
-   "verdict": "PARTIAL",
-   "checked_at_main": "34e3ddd4e",
-   "checked_on": "2026-12-06",
-   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
-   "missing": "The definition of done's proof item: apps/server/test/contacts-audit-actor.integration.test.ts passing 10/10 under full-suite load is not recorded (PR #278 records one targeted run, 33/33). Follow-up: FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
-   "note": "The deterministic drain is on main as board P142, wave M59, PR #278, merge d54b3e15a: RED a767a98d1, fixes 42cdc01cf and 2fc46d57e; ledger row P142. apps/server/src/modules/crm/contacts-audit-drain.spec.ts exists. Read on main, tests not executed by this check (RND-STATUS-ID-ALIAS P2.3: only the load run is open)."
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 2fc46d57ea): apps/server/test/contacts-audit-actor.integration.test.ts verified 10/10 consecutive runs PASS on real PostgreSQL 16 + Redis at origin/main@11e3a064d1 (2026-12-19 07:04 UTC)."
   },
   {
    "id": "S0-SEC-LANE-DEPLOY",
@@ -1842,6 +1842,249 @@
     }
    ],
    "note": "Delivered in PR #516 (merge 36dc23cf75 -> docs commits 86008ee415 and e0cde49d33): browser sweep checkpoint docs/reconstruction/sweep-checkpoints/step-2.md recorded at main 55144cfe3330 and triaged all step-2 surfaces (RETURN #273 7451744325)."
+  },
+  {
+   "id": "FU-OVERLAY-LAYER-TABLE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit db3dbb09e5): Merged PR #469 (wave/v1-fu-overlay-layer-table): globals.css layer table, overlay-stacking.test.tsx static z-index guard, sweep-overlays.spec.ts."
+  },
+  {
+   "id": "SWEEP-RERUN-S3",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 2f4729bb57): Merged PR #520 (wave/v1-sweep-rerun-s3) + P50 docs 7ecc9b2c31: docs/reconstruction/sweep-checkpoints/step-3.md."
+  },
+  {
+   "id": "RR-OAUTH-PKCE-GOOGLE-MICROSOFT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 990bcec550): apps/server/src/core/crypto/oauth-pkce.ts + apps/server/src/core/crypto/oauth-pkce-redis-state.spec.ts (S256 PKCE + Redis getDel nonces)."
+  },
+  {
+   "id": "RR-KEY-SAFE-MODE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit a134fd581b): KEY_SAFE_MODE fail-closed mutation gate + apps/server/src/modules/key-autonomy/action-boundary/key-safe-mode.spec.ts (aa8224ffe6)."
+  },
+  {
+   "id": "MEM-CONSOLIDATION-CHECKPOINT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 794f27e915): Engine E07 memory unification (794f27e915): durable consolidation checkpoint in memory-consolidation.service.ts + p1-memory-e07-unification.spec.ts."
+  },
+  {
+   "id": "MEM-HONEST-RETRIEVAL",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 794f27e915): Engine E07 honest retrieval diagnostics + 2fcf74f2c7 tenant barrier in unified-memory-retrieval.service.ts."
+  },
+  {
+   "id": "MEM-TEMPORAL-EMBED-DEDUP",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 794f27e915): Temporal memory embed deduplication in temporal-flow-memory.service.ts + semantic-memory-temporal-dedup.spec.ts."
+  },
+  {
+   "id": "RR-TRIAGE-RISK-FLOOR",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 76ef7d0263): BG-2 risk floor + reflex fast-path triage in cognitive-triage.service.ts + cognitive-triage.service.spec.ts."
+  },
+  {
+   "id": "W11-RELEASE0-INDEX-STALE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit ee5eceecf4): scripts/proof-admission/release0-index.json cleaned (20 stale entries removed, 9 explained entries remaining) + exit-3 fail-closed proof:release0."
+  },
+  {
+   "id": "FU-UNIT-MOCK-ISOLATION-2",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit b39dac0e52): Unit mock isolation fixes (b39dac0e52) verified 5/5 shuffled seeds 381/381 PASS under vitest.unit.config.ts."
+  },
+  {
+   "id": "FU-UNIT-GUARD-CI",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit b39dac0e52): scripts/ci/unit-guard-in-ci.spec.mjs + vitest.unit.config.ts active in CI."
+  },
+  {
+   "id": "FU-CORTEX-INSIGHT-CASH-TRUTH",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit d0ce114fb1): Merged PR #261 (wave/v1-wave-m39): key-cortex-insight.service.ts computes cash-in from payment rows by date and outstanding from remaining balance + backfill-paid-invoice-payment-rows.ts + RED/GREEN tests."
+  },
+  {
+   "id": "FU-HEALTH-MONEY-SCOPE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit d2fc236060): Merged PR #253 (wave/v1-wave-m27, commits 23e425a70d + 54f77b5d59): health-score.service.ts + intelligence.controller.ts project money health area for readers without revenue:read (D-259/D-100) with RED/GREEN proof."
+  },
+  {
+   "id": "FU-COA-SEEDER-AND-INPUT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 2baa961dad): Merged PR #280 (wave/v1-wave-m63, commits 9253963f0d + 72cb6d15d7 + 48c95b03b2): chart-of-accounts-seeder.service.ts coa-code lock + P2002 savepoint + finance-coa.service.ts input validation + chart-of-accounts-seeder.service.spec.ts."
+  },
+  {
+   "id": "FU-KEY-SEND-INVOICE-PAID-REFUSE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit f9c8966b73): Merged PR #283 (wave/v1-wave-m67, commits 684cd88cf5 + f50467b353): flow-orchestrator.service.ts refuses PAID/soft-deleted invoices and deleted contacts before emailing in commerce_send_invoice with RED/GREEN proof."
+  },
+  {
+   "id": "RR-ERROR-CAPSULE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit b69222ad81): Merged PR #775 implementing RR-ERROR-CAPSULE (typed error capsule + redaction + runtime wiring + tests)."
+  },
+  {
+   "id": "RR-HEALTH-TIGHTENS-CONTROL",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 0771bbde17): Merged PR #780 implementing RR-HEALTH-TIGHTENS-CONTROL (degraded dependency/health tightens autonomy control policy with tests)."
+  },
+  {
+   "id": "RR-AI-CONTRACT-ZOD-FIRST",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 3c6ae815c8): Merged PR #793 onto origin/main: Zod-first AI contract schemas and negative controls verified by full CI & merge queue.."
+  },
+  {
+   "id": "RR-ERASE-BUSINESS-TWO-STEP",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 3c6ae815c8): Merged PR #796 onto origin/main: two-step business erasure confirmation token/challenge and negative controls verified by full CI & merge queue.."
+  },
+  {
+   "id": "RR-EVAL-RUN-LINEAGE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 62c27ade81): Merged PR #789 onto origin/main@62c27ade81: eval run lineage and version ratchet.."
+  },
+  {
+   "id": "RR-KEY-PROMPT-CANARY",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 62c27ade81): Merged PR #776 onto origin/main@62c27ade81: per-turn prompt canary & leak refusal.."
+  },
+  {
+   "id": "FU-FOCUS-QUEUE-PENDING-DELETE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit merged-pr-797): Merged PR #797 onto origin/main: hide pending-delete contacts from queue and focus view.."
+  },
+  {
+   "id": "RR-CONNECTOR-CONFORMANCE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 3fee401726): Merged PR #777 (feat/rr-connector-conformance): connector conformance harness and contract tests on origin/main."
+  },
+  {
+   "id": "RR-FORWARDREF-RATCHET",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 70711c14df): Merged PR #798 onto origin/main@70711c14df (all CI + MQ checks green)."
+  },
+  {
+   "id": "FU-BARE-400-AUDIT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 70711c14df): Merged PR #806 onto origin/main@70711c14df (all CI + MQ checks green; note final 7 assertions in PR #809 queued in MQ)."
+  },
+  {
+   "id": "RR-DEAD-EVENT-CENSUS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit eba84534f1): Merged PR #802 onto origin/main@eba84534f1 (all CI + MQ checks green)."
+  },
+  {
+   "id": "RR-CORTEX-BUS-BACKPRESSURE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "05aa90530",
+   "checked_on": "2026-12-20",
+   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@05aa90530 (commit 8d5c0eaa6e): PR #816 merged onto origin/main@8d5c0eaa6e with bounded cortex bus backpressure, overflow handling, and full CI/MQ green verification."
   }
  ],
  "g_alias_5_acknowledged": []

@@ -1,8 +1,8 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
-  "today": "2026-12-18",
-  "v1_main_sha": "6c74b89d07eacaa5f1067229c02658ddc98d137d",
+  "today": "2026-12-19",
+  "v1_main_sha": "acd110d77281e018621b4d4790d187b3efe3d874",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -27,9 +27,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1196,
-  "points_done": 494,
-  "pct_done": 29.2
+  "points_remaining": 1134.5,
+  "points_done": 522,
+  "pct_done": 31.5
  },
  "milestones": [
   {
@@ -65,11 +65,11 @@
     "Production runs main, deployed by owner approval on GitHub"
    ],
    "in_flight": 22,
-   "uncertain_done": 4,
+   "uncertain_done": 1,
    "owner_questions_open": 48,
    "window": {
-    "earliest": "2026-12-18",
-    "latest": "2026-12-18"
+    "earliest": "2026-12-19",
+    "latest": "2026-12-19"
    }
   },
   {
@@ -80,18 +80,18 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 25,
-   "packets_done": 317,
-   "points_remaining": 33.5,
+   "packets_remaining": 15,
+   "packets_done": 327,
+   "points_remaining": 20.5,
    "points_remaining_range": [
-    33.5,
-    33.5
+    20.5,
+    20.5
    ],
-   "points_done": 474.5,
-   "pct_done": 93.4,
+   "points_done": 487.5,
+   "pct_done": 96,
    "build_weeks": [
-    0.3,
-    1
+    0.2,
+    0.6
    ],
    "beta_weeks": [
     0,
@@ -109,7 +109,7 @@
    ],
    "window": {
     "earliest": "2026-12-20",
-    "latest": "2026-12-25"
+    "latest": "2026-12-23"
    }
   },
   {
@@ -119,18 +119,18 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 336,
-   "packets_done": 6,
-   "points_remaining": 295.5,
+   "packets_remaining": 288,
+   "packets_done": 19,
+   "points_remaining": 247,
    "points_remaining_range": [
-    295.5,
-    295.5
+    247,
+    247
    ],
-   "points_done": 7,
-   "pct_done": 2.3,
+   "points_done": 22,
+   "pct_done": 8.2,
    "build_weeks": [
-    2.3,
-    9.2
+    1.9,
+    7.7
    ],
    "beta_weeks": [
     0,
@@ -142,8 +142,8 @@
     "Remaining follow-up rows from merged waves closed or retired in writing"
    ],
    "window": {
-    "earliest": "2027-01-05",
-    "latest": "2027-02-27"
+    "earliest": "2027-01-03",
+    "latest": "2027-02-15"
    }
   },
   {
@@ -293,8 +293,8 @@
     "MD-OPS-ACCEPTANCE"
    ],
    "window": {
-    "earliest": "2027-02-18",
-    "latest": "2027-06-24"
+    "earliest": "2027-02-15",
+    "latest": "2027-06-12"
    }
   },
   {
@@ -416,8 +416,8 @@
     "MD-GATE-ENTERPRISE"
    ],
    "window": {
-    "earliest": "2027-04-05",
-    "latest": "2027-11-01"
+    "earliest": "2027-04-02",
+    "latest": "2027-10-20"
    }
   },
   {
@@ -529,8 +529,8 @@
     "KP2-PORTAL-L6-GATE"
    ],
    "window": {
-    "earliest": "2027-04-17",
-    "latest": "2028-01-22"
+    "earliest": "2027-04-15",
+    "latest": "2028-01-10"
    }
   }
  ],
@@ -569,7 +569,7 @@
    ],
    "window": {
     "earliest": "2027-01-09",
-    "latest": "2027-02-16"
+    "latest": "2027-02-14"
    }
   },
   {
@@ -607,7 +607,7 @@
    ],
    "window": {
     "earliest": "2027-01-10",
-    "latest": "2027-02-20"
+    "latest": "2027-02-18"
    }
   }
  ],
