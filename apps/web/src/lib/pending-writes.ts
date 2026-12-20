@@ -163,6 +163,28 @@ function isPublicPage(): boolean {
   return PUBLIC_PATH_PREFIXES.some((prefix) => pathname === prefix.slice(0, -1) || pathname.startsWith(prefix));
 }
 
+const HEX_CHARS = "0123456789abcdef";
+
+/**
+ * Validate a strict UUID and reconstruct its canonical lowercase form from parsed hex
+ * nibbles so no raw characters from the request path can ever propagate into storage.
+ */
+function canonicalizeUuid(raw: string | undefined): string | null {
+  if (!raw || !UUID_RE.test(raw)) return null;
+  let out = "";
+  for (let i = 0; i < raw.length; i += 1) {
+    const ch = raw[i];
+    if (ch === "-") {
+      out += "-";
+      continue;
+    }
+    const nibble = Number.parseInt(ch, 16);
+    if (!Number.isInteger(nibble) || nibble < 0 || nibble > 15) return null;
+    out += HEX_CHARS[nibble];
+  }
+  return out;
+}
+
 function matchRegisteredOperation(method: string, path: string): { op: PendingWriteOp; ids: PendingWriteIds } | null {
   // Reject any path containing query or fragment — full path must match anchored pattern.
   if (!path || path.includes("?") || path.includes("#")) return null;
@@ -171,13 +193,20 @@ function matchRegisteredOperation(method: string, path: string): { op: PendingWr
     if (matcher.method !== upperMethod) continue;
     const match = matcher.pattern.exec(path);
     if (!match || !match.groups) continue;
-    const businessId = match.groups.businessId;
-    const productId = match.groups.productId;
-    if (!businessId || !UUID_RE.test(businessId)) return null;
-    if (productId !== undefined && !UUID_RE.test(productId)) return null;
+    const businessId = canonicalizeUuid(match.groups.businessId);
+    if (!businessId) return null;
+    const rawProductId = match.groups.productId;
+    if (rawProductId !== undefined) {
+      const productId = canonicalizeUuid(rawProductId);
+      if (!productId) return null;
+      return {
+        op: matcher.op,
+        ids: { businessId, productId },
+      };
+    }
     return {
       op: matcher.op,
-      ids: productId ? { businessId, productId } : { businessId },
+      ids: { businessId },
     };
   }
   return null;
