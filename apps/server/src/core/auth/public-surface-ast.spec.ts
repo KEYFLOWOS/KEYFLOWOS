@@ -7,7 +7,7 @@ import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { AuthGuard } from './auth.guard';
 import { AdminGuard } from './admin.guard';
 import { OptionalAuthGuard } from './optional-auth.guard';
-import { IS_PUBLIC_KEY } from './public.decorator';
+import { PUBLIC_ROUTE_METADATA_KEY } from './public.decorator';
 import { CommunityController } from '../../modules/community/community.controller';
 import { IdentityController } from '../../modules/identity/identity.controller';
 import { CrmController } from '../../modules/crm/crm.controller';
@@ -163,6 +163,6 @@ describe('P315 (FG-PUBLIC-SURFACE-AST): AST public-surface gate & previously hid
     expect(guards).toContain(AuthGuard);
     expect(guards).toContain(AdminGuard);
     expect(guards).not.toContain(OptionalAuthGuard);
-    expect(Reflect.getMetadata(IS_PUBLIC_KEY, fn)).toBeUndefined();
+    expect(Reflect.getMetadata(PUBLIC_ROUTE_METADATA_KEY, fn)).toBeUndefined();
   });
 });
