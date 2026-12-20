@@ -291,8 +291,7 @@ const INVOICE_DETAIL_LINKS: Record<string, number> = {
   'app/app/commerce/recurring/recurring-panel.tsx': 1,
   'app/app/bookings/components/booking-detail-drawer.tsx': 1,
   'app/app/bookings/page.tsx': 1,
-  // The CTA map the cross-module journey uses, and both "View Invoice" buttons.
-  'components/contacts/timeline-tab-panel.tsx': 3,
+  // components/contacts/timeline-tab-panel.tsx deleted in FU-CONTACT-PANEL-PRUNE-DELETE (D-277).
 };
 
 describe('a link that names an invoice opens that invoice (CF-21)', () => {
@@ -363,13 +362,18 @@ describe('a link that names an invoice opens that invoice (CF-21)', () => {
     }
   });
 
-  it('finds the contact timeline\'s "View Invoice" links, which name the id entityId', () => {
-    // Regression for the review finding: these escaped the name-based regex.
-    // Once fixed they are detail links that INVOICE_LINK may no longer see by
-    // name, so both extractors are consulted.
-    const rel = 'components/contacts/timeline-tab-panel.tsx';
-    const timeline = new Set([...invoiceLinksIn(rel), ...detailLinksIn(rel)]);
-    expect(timeline.size, 'timeline invoice links not found — extractor is broken').toBeGreaterThanOrEqual(3);
+  it('finds "View Invoice" links that name the id entityId', () => {
+    // Regression for the review finding: entityId-named invoice links escaped
+    // the name-based regex (timeline-tab-panel.tsx was deleted in
+    // FU-CONTACT-PANEL-PRUNE-DELETE; keep the extractor regression pinned).
+    const samples = [
+      '`/app/commerce/invoices/${encodeURIComponent(entityId)}`',
+      '`/app/commerce?tab=invoices&id=${encodeURIComponent(entityId)}`',
+    ];
+    expect(INVOICE_DETAIL.test('/app/commerce/invoices/${encodeURIComponent(entityId)}')).toBe(true);
+    expect([...samples[1]!.matchAll(INVOICE_LINK)].map((m) => m[1])).toEqual([
+      '/app/commerce?tab=invoices&id=${encodeURIComponent(entityId)}',
+    ]);
   });
 
   it('the payments console links each transaction to its invoice detail page', () => {
