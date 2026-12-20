@@ -9,7 +9,7 @@ import {
   rankOf,
   type CanonicalModule,
 } from '../../core/authority/module-vocabulary';
-import { resolveCrmAccess, visibilityClause, type CrmAccess } from '../../core/crm/crm-permissions.helper';
+import { resolveCrmAccess, visibilityClause, type CrmAccess } from '../crm/crm-permissions.helper';
 
 /**
  * V1-84 (FOLLOW3-D1-TIMELINE-SCOPE): which Activity rows a member may read.

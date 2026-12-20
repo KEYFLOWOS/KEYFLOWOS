@@ -5,8 +5,8 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireAlternativeModuleScope, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
-import { CreateProductDto } from '../../core/commerce/dto/create-product.dto';
-import { BulkProductsDto } from '../../core/commerce/dto/bulk-products.dto';
+import { CreateProductDto } from '../commerce/dto/create-product.dto';
+import { BulkProductsDto } from '../commerce/dto/bulk-products.dto';
 import { CreateCatalogServiceDto, UpdateCatalogServiceDto, BatchCatalogServicesDto } from './dto/catalog-service.dto';
 import { Public } from '../../core/auth/public.decorator';
 
