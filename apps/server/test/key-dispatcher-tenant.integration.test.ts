@@ -548,9 +548,12 @@ describe('V1-21d IDS — an id the model hands KEY is resolved inside the busine
     const { error } = await outcome(ID.bizA, 'approval_decide_step', { approvalRequestId: ID.approvalB, decision: 'approve' });
     expect(error?.message).toMatch(/not found/i);
     expect((await db.approvalRequest.findUnique({ where: { id: ID.approvalB } })).status).toBe('pending');
-    // control
-    const own = await run(ID.bizA, 'approval_decide_step', { approvalRequestId: ID.approvalA, decision: 'approve' });
-    expect(own).toMatchObject({ approvalRequestId: ID.approvalA, newStatus: 'approved' });
+    // control: own approval passes idWithinBusiness (not "not found") and is refused because
+    // approval_decide_step passes approverId="key_ai" (FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN).
+    const own = await outcome(ID.bizA, 'approval_decide_step', { approvalRequestId: ID.approvalA, decision: 'approve' });
+    expect(own.error?.message).not.toMatch(/not found/i);
+    expect(own.error?.message).toMatch(/KEY can't approve/i);
+    expect((await db.approvalRequest.findUnique({ where: { id: ID.approvalA } })).status).toBe('pending');
   });
 
   it("bookings_offer_waitlist_slot refuses B's waiting-list entry: no booking is written in B, the entry still waits", async () => {

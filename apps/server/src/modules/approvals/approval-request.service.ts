@@ -24,6 +24,46 @@ const APPROVAL_CREATE_MODULE_BY_TYPE: Readonly<Record<string, 'expenses' | 'reve
   general: 'operations',
 };
 
+export const AI_APPROVER_REFUSAL_MESSAGE = "KEY can't approve. A person must decide.";
+
+const NON_HUMAN_EXACT_IDS = new Set([
+  'key_ai',
+  'key-ai',
+  'key',
+  'system',
+  'ai',
+  'bot',
+  'assistant',
+  'autopilot',
+  'auto',
+]);
+
+const NON_HUMAN_PREFIXES = [
+  'key_ai:',
+  'key-ai:',
+  'system:',
+  'system_',
+  'ai:',
+  'ai_',
+  'bot:',
+  'bot_',
+];
+
+/**
+ * FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (E4 sites 19 & 20): returns true for any
+ * AI, automation, or system actor identifier. Such identities may propose an
+ * approval request for human review, but may NEVER be named as a step approver,
+ * receive a delegated step, decide a step, or trigger threshold auto-approval
+ * regardless of Authority Matrix policy state.
+ */
+export function isNonHumanApprovalActorId(actorId: string | null | undefined): boolean {
+  if (typeof actorId !== 'string') return false;
+  const normalized = actorId.trim().toLowerCase();
+  if (!normalized) return false;
+  if (NON_HUMAN_EXACT_IDS.has(normalized)) return true;
+  return NON_HUMAN_PREFIXES.some((prefix) => normalized.startsWith(prefix));
+}
+
 export interface CreateApprovalRequestInput {
   businessId: string;
   requestType: string;
@@ -137,6 +177,9 @@ export class ApprovalRequestService {
         if (!approverId) {
           throw new BadRequestException('Every approval step must specify a non-empty approverId');
         }
+        if (isNonHumanApprovalActorId(approverId)) {
+          throw new ForbiddenException(AI_APPROVER_REFUSAL_MESSAGE);
+        }
         return { ...s, approverId };
       })
       .sort((a, b) => a.stepOrder - b.stepOrder);
@@ -148,9 +191,12 @@ export class ApprovalRequestService {
       seenOrders.add(s.stepOrder);
     }
 
+    const requesterIsNonHuman = isNonHumanApprovalActorId(normalizedRequesterId);
+
     const persistRequest = async (dbClient: any) => {
       let amount = this.extractAmount(input.payload);
-      let canAutoApprove = input.allowAutoApprove !== false;
+      // E4 site 20: requests filed by an AI/system identity never auto-approve in any policy state.
+      let canAutoApprove = !requesterIsNonHuman && input.allowAutoApprove !== false;
       let effectivePayload: Record<string, unknown> | null = input.payload ? { ...input.payload } : null;
 
       if (this.authorityMatrix) {
@@ -272,6 +318,11 @@ export class ApprovalRequestService {
   }
 
   async decideStep(input: DecideStepInput) {
+    const actorId = typeof input.approverId === 'string' ? input.approverId.trim() : '';
+    if (isNonHumanApprovalActorId(actorId)) {
+      throw new ForbiddenException(AI_APPROVER_REFUSAL_MESSAGE);
+    }
+
     const request = await this.prisma.client.approvalRequest.findFirst({
       where: { id: input.approvalRequestId },
       include: { steps: { orderBy: { stepOrder: 'asc' } } },
@@ -290,7 +341,6 @@ export class ApprovalRequestService {
       throw new BadRequestException('No pending step found');
     }
 
-    const actorId = typeof input.approverId === 'string' ? input.approverId.trim() : '';
     const isAuthorizedForStep =
       currentStep.status === 'delegated'
         ? currentStep.delegatedTo?.trim() === actorId
@@ -371,6 +421,9 @@ export class ApprovalRequestService {
 
     if (!currentStep) throw new BadRequestException('No pending step found');
     const normalizedApproverId = typeof input.approverId === 'string' ? input.approverId.trim() : '';
+    if (isNonHumanApprovalActorId(normalizedApproverId)) {
+      throw new ForbiddenException(AI_APPROVER_REFUSAL_MESSAGE);
+    }
     if (!normalizedApproverId || currentStep.approverId.trim() !== normalizedApproverId) {
       throw new BadRequestException('Only the assigned approver can delegate');
     }
@@ -378,6 +431,9 @@ export class ApprovalRequestService {
     const normalizedDelegatedTo = typeof input.delegatedTo === 'string' ? input.delegatedTo.trim() : '';
     if (!normalizedDelegatedTo) {
       throw new BadRequestException('delegatedTo must be a non-empty user ID');
+    }
+    if (isNonHumanApprovalActorId(normalizedDelegatedTo)) {
+      throw new ForbiddenException(AI_APPROVER_REFUSAL_MESSAGE);
     }
 
     if (this.authorityMatrix) {
