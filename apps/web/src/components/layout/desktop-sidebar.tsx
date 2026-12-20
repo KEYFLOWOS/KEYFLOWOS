@@ -422,6 +422,8 @@ export function DesktopSidebar({
       <AnimatePresence>
         {(drawerSurface === "operate" || drawerSurface === "build") && (
           <motion.div
+            role="region"
+            aria-label={drawerSurface === "operate" ? "More" : "Build"}
             initial={{ x: -20, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: -20, opacity: 0 }}
