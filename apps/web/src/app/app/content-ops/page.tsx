@@ -30,6 +30,7 @@ import {
   createContentRequest,
 } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 
 const STATUS_LABELS: Record<ContentRequestStatus, string> = {
   draft: "Draft",
@@ -156,7 +157,8 @@ function ContentOpsPage() {
     if (!businessId) return;
     if (!confirm("Delete this content request?")) return;
     try {
-      await deleteContentRequest(businessId, id);
+      const res = await deleteContentRequest(businessId, id);
+      if (showRefusal(res, { what: "delete this content request" })) return;
       toast.success("Content request deleted");
       load();
     } catch {
@@ -176,7 +178,7 @@ function ContentOpsPage() {
     }
     setCreating(true);
     try {
-      await createContentRequest(businessId, {
+      const res = await createContentRequest(businessId, {
         source: "user_request",
         contentTypes,
         businessGoal: fd.get("businessGoal") as string,
@@ -187,6 +189,7 @@ function ContentOpsPage() {
         approvalRequired: true,
         invoiceOnDelivery: fd.get("invoiceOnDelivery") === "on",
       });
+      if (showRefusal(res, { what: "create this content request" })) return;
       toast.success("Content request created");
       setShowCreate(false);
       load();

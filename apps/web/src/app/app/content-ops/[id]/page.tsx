@@ -49,6 +49,7 @@ import {
   uploadDeliverables,
 } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 
 const STATUS_LABELS: Record<ContentRequestStatus, string> = {
   draft: "Draft",
@@ -176,38 +177,52 @@ export default function ContentRequestDetailPage() {
     setActionLoading(action);
     try {
       switch (action) {
-        case "submit":
-          await submitContentRequest(businessId, requestId);
+        case "submit": {
+          const res = await submitContentRequest(businessId, requestId);
+          if (showRefusal(res, { what: "submit this content request" })) return;
           toast.success("Submitted for assignment");
           break;
+        }
         case "assign":
           setShowAssignInput(true);
           setActionLoading(null);
           return;
-        case "start":
-          await startContentProduction(businessId, requestId);
+        case "start": {
+          const res = await startContentProduction(businessId, requestId);
+          if (showRefusal(res, { what: "start production" })) return;
           toast.success("Production started");
           break;
-        case "submit_review":
-          await submitForReview(businessId, requestId, reviewComment);
+        }
+        case "submit_review": {
+          const res = await submitForReview(businessId, requestId, reviewComment);
+          if (showRefusal(res, { what: "submit for review" })) return;
           toast.success("Submitted for review");
           break;
-        case "review_pass":
-          await reviewContentRequest(businessId, requestId, { approved: true, comment: reviewComment });
+        }
+        case "review_pass": {
+          const res = await reviewContentRequest(businessId, requestId, { approved: true, comment: reviewComment });
+          if (showRefusal(res, { what: "pass review" })) return;
           toast.success("Review passed");
           break;
-        case "review_fail":
-          await reviewContentRequest(businessId, requestId, { approved: false, comment: reviewComment });
+        }
+        case "review_fail": {
+          const res = await reviewContentRequest(businessId, requestId, { approved: false, comment: reviewComment });
+          if (showRefusal(res, { what: "request changes" })) return;
           toast.success("Changes requested");
           break;
-        case "approve":
-          await reviewContentRequest(businessId, requestId, { approved: true, comment: reviewComment });
+        }
+        case "approve": {
+          const res = await reviewContentRequest(businessId, requestId, { approved: true, comment: reviewComment });
+          if (showRefusal(res, { what: "approve this content request" })) return;
           toast.success("Approved");
           break;
-        case "revision":
-          await reviewContentRequest(businessId, requestId, { approved: false, comment: reviewComment });
+        }
+        case "revision": {
+          const res = await reviewContentRequest(businessId, requestId, { approved: false, comment: reviewComment });
+          if (showRefusal(res, { what: "request a revision" })) return;
           toast.success("Revision requested");
           break;
+        }
         case "upload": {
           const raw = window.prompt("Enter asset file IDs to upload as deliverables (comma-separated):");
           if (raw === null) break;
@@ -220,29 +235,34 @@ export default function ContentRequestDetailPage() {
             break;
           }
           const uploadRes = await uploadDeliverables(businessId, requestId, { fileIds });
-          if (uploadRes.data) {
-            toast.success(`Uploaded ${fileIds.length} deliverable(s)`);
-          } else {
-            toast.error(uploadRes.error ?? "Upload failed");
-          }
+          if (showRefusal(uploadRes, { what: "upload deliverables" })) return;
+          toast.success(`Uploaded ${fileIds.length} deliverable(s)`);
           break;
         }
-        case "deliver":
-          await deliverContentRequest(businessId, requestId);
+        case "deliver": {
+          const res = await deliverContentRequest(businessId, requestId);
+          if (showRefusal(res, { what: "deliver this content request" })) return;
           toast.success("Delivered to client");
           break;
-        case "generate_invoice":
-          await generateInvoiceFromContentRequest(businessId, requestId);
+        }
+        case "generate_invoice": {
+          const res = await generateInvoiceFromContentRequest(businessId, requestId);
+          if (showRefusal(res, { what: "generate an invoice" })) return;
           toast.success("Invoice generated");
           break;
-        case "drive_folder":
+        }
+        case "drive_folder": {
           const folderRes = await createDriveFolder(businessId, requestId);
+          if (showRefusal(folderRes, { what: "create a Drive folder" })) return;
           if (folderRes.data) toast.success(`Drive folder created: ${folderRes.data.folderUrl}`);
           break;
-        case "drive_doc":
+        }
+        case "drive_doc": {
           const docRes = await createDriveDoc(businessId, requestId, `${req.businessGoal} — Brief`);
+          if (showRefusal(docRes, { what: "create a Drive doc" })) return;
           if (docRes.data) toast.success(`Drive doc created: ${docRes.data.docUrl}`);
           break;
+        }
         default:
           break;
       }
@@ -263,7 +283,8 @@ export default function ContentRequestDetailPage() {
     }
     setActionLoading("assign_confirm");
     try {
-      await assignContentRequest(businessId, requestId, ids);
+      const res = await assignContentRequest(businessId, requestId, ids);
+      if (showRefusal(res, { what: "assign this content request" })) return;
       toast.success("Assigned");
       setShowAssignInput(false);
       setAssignees("");
