@@ -390,7 +390,26 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
-          set -uo pipefail
+          set -Euo pipefail
+          current_pr=""
+          in_group=0
+          on_sweep_err() {
+            local rc=$?
+            local line="${1:-unknown}"
+            local cmd="${2:-unknown}"
+            trap - ERR
+            if [ "$in_group" -eq 1 ]; then
+              echo "::endgroup::" || true
+              in_group=0
+            fi
+            if [ -n "$current_pr" ]; then
+              echo "::error::hourly sweep aborted unexpectedly on PR #$current_pr at line $line (status $rc): $cmd" >&2 || true
+            else
+              echo "::error::hourly sweep aborted unexpectedly at line $line (status $rc): $cmd" >&2 || true
+            fi
+            exit "$rc"
+          }
+          trap 'on_sweep_err "$LINENO" "$BASH_COMMAND"' ERR
           # A failed listing is not "no open PRs": inside a process
           # substitution its status was lost and the job passed having
           # reconciled nothing.
@@ -400,10 +419,27 @@ jobs:
             echo "::error::could not list open pull requests; nothing was reconciled"
             exit 1
           fi
-          mapfile -t prs <<< "$listing"
+          # Split lines without here-string temp files (avoids MSYS2
+          # $TMPDIR races on Windows runners) and strip any trailing CR.
+          prs=()
+          if [ -n "$listing" ]; then
+            old_ifs="$IFS"
+            IFS=$'\n'
+            set -f
+            for line in $listing; do
+              line="${line%$'\r'}"
+              if [ -n "$line" ]; then
+                prs+=("$line")
+              fi
+            done
+            set +f
+            IFS="$old_ifs"
+          fi
           failures=0
           for pr in "${prs[@]:-}"; do
-            [ -z "$pr" ] && continue
+            if [ -z "$pr" ]; then continue; fi
+            current_pr="$pr"
+            in_group=1
             echo "::group::Reconciling PR #$pr"
             # `shell: bash` runs this script under `bash -e`. The status is
             # taken in the same list as the command, so a non-zero evaluator
@@ -433,11 +469,14 @@ jobs:
               *) echo "::error::PR #$pr evaluator failed with status $status"; failures=$((failures+1)) ;;
             esac
             echo "::endgroup::"
+            in_group=0
+            current_pr=""
           done
           if [ "$failures" -gt 0 ]; then
             echo "::error::$failures reconciliation(s) failed unexpectedly"
             exit 1
           fi
+          exit 0
 
       # The recorder runs in the job that merges. If that job dies between the
       # merge and the record, nothing looks again: the PR is closed and nothing
