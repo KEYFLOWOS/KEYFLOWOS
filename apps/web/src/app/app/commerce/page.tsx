@@ -28,6 +28,7 @@ import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
 import { KeyflowUnifiedShell } from "@/components/guide/keyflow-unified-shell";
 import { ListPageSkeleton } from "@/components/ui/skeleton";
 import { WorkspaceError } from "@/components/ui/workspace-error";
+import { NoAccessState } from "@/components/ui/no-access-state";
 import { MobileActionSheet, type MobileActionSheetItem } from "@/components/ui/mobile-action-sheet";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { type RecordDetailEntity } from "@/components/ui/record-detail-drawer";
@@ -36,10 +37,12 @@ import type { ModuleLauncherSection } from "@/components/ui/module-launcher-shee
 
 import { useKeyboardShortcuts, type ShortcutGroup } from "@/hooks/use-keyboard-shortcuts";
 import { useModuleEvent } from "@/hooks/use-module-events";
+import { useMemberModuleLevels } from "@/hooks/use-app-layout";
 /* AI centralized in Cockpit */
 import { usePlan } from "@/hooks/use-plan";
 import { useBusinessSettings } from "@/lib/business-settings";
 import { useLegacyModule } from "@/lib/api/legacy-modules";
+import { readState as classifyReadState } from "@/lib/failure-kit";
 
 import { useCommerceShell, type UseCommerceShellReturn } from "./hooks/use-commerce-shell";
 import { useBillingWorkspace } from "./hooks/use-billing-workspace";
@@ -142,13 +145,18 @@ export default function CommercePage() {
   const { getOriginContext } = useNavigationContext();
   const { getReturnLabel, navigateBack } = useReturnNavigation({ skipScrollListener: true });
 
-  const shell = useCommerceShell();
+  // FU-SALES-REFUSED-PAGE: when the member's revenue level is known to be none, skip revenue reads and show one
+  // NoAccessState for the page; unknown (null) hides nothing and lets the server decide.
+  const moduleLevels = useMemberModuleLevels();
+  const revenueKnownNone = moduleLevels?.revenue === "none";
+
+  const shell = useCommerceShell({ skipRevenueReads: revenueKnownNone });
   const billing = useBillingWorkspace();
   const overview = useCommerceOverview();
   // FU-S3-02: the page's one stats read, for the KPI strip and the header chip: the server's figures or the state of
   // the read, never a figure made in the browser. It reads again when a list's length changes (a new invoice).
   const salesFigures = useCommerceStatsRead(
-    shell.businessId,
+    revenueKnownNone ? null : shell.businessId,
     `${shell.invoices.length}|${shell.quotes.length}|${shell.products.length}`,
   );
   const { checkLimit } = usePlan();
@@ -481,6 +489,36 @@ export default function CommercePage() {
   if (shell.workspaceLoading) return <ListPageSkeleton />;
   if (shell.workspaceError) return <WorkspaceError />;
 
+  if (revenueKnownNone) {
+    return (
+      <KeyflowUnifiedShell
+        module="revenue"
+        pageTitle={NAV_ROUTE_LABELS["/app/commerce"]}
+        availableActions={[]}
+      >
+        <WorkspaceShell
+          icon={TrendingUp}
+          title={NAV_ROUTE_LABELS["/app/commerce"]}
+          subtitle="Quotes, invoices, collections, and cashflow actions."
+          tabs={[]}
+          activeTab=""
+          onTabChange={() => {}}
+          tabLayoutId="revenue-tabs"
+          tabVariant="pill"
+        >
+          <NoAccessState what="sales" />
+        </WorkspaceShell>
+      </KeyflowUnifiedShell>
+    );
+  }
+
+  const shellRead =
+    shell.readState ??
+    (shell.error ? classifyReadState({ data: null, error: shell.error }, { what: "the sales records" }) : null);
+  const stripShowsNoAccess = salesFigures.read.kind === "no-access";
+  const bannerShowsNoAccess = !stripShowsNoAccess && shellRead?.kind === "no-access";
+  const suppressTabNoAccess = stripShowsNoAccess || bannerShowsNoAccess;
+
   const originContext = getOriginContext();
   const showCrossModuleBanner =
     originContext && originContext.workspace && originContext.workspace !== "Revenue" && billing.pendingPrefill?.contactId;
@@ -541,6 +579,8 @@ export default function CommercePage() {
           crossModuleOrigin={originContext?.workspace ?? ""}
           limitCheck={limitCheck}
           shellError={shell.error}
+          shellReadState={shellRead}
+          suppressNoAccess={stripShowsNoAccess}
         />
       }
       metricStrip={
@@ -555,7 +595,7 @@ export default function CommercePage() {
       {/* AI insights centralized in Cockpit */}
 
       {shownTab === "snapshot" && (
-        <TabFrame loading={shell.loading} error={shell.error}>
+        <TabFrame loading={shell.loading} error={shell.error} readState={shellRead} suppressNoAccess={suppressTabNoAccess}>
           <div className="space-y-4">
             <CommerceOverviewTab
               businessId={businessId}
@@ -572,7 +612,7 @@ export default function CommercePage() {
       )}
 
       {shownTab === "quotes" && (
-        <TabFrame loading={shell.loading} error={shell.error}>
+        <TabFrame loading={shell.loading} error={shell.error} readState={shellRead} suppressNoAccess={suppressTabNoAccess}>
           <QuotesPanel
             quotes={quotes}
             contacts={shell.contacts}
@@ -606,7 +646,7 @@ export default function CommercePage() {
       )}
 
       {shownTab === "collections" && (
-        <TabFrame loading={shell.loading} error={shell.error}>
+        <TabFrame loading={shell.loading} error={shell.error} readState={shellRead} suppressNoAccess={suppressTabNoAccess}>
           <PaymentsTab
             invoices={invoices}
             currency={businessCurrency}
@@ -617,7 +657,7 @@ export default function CommercePage() {
       )}
 
       {shownTab === "recurring" && (
-        <TabFrame loading={shell.loading} error={shell.error}>
+        <TabFrame loading={shell.loading} error={shell.error} readState={shellRead} suppressNoAccess={suppressTabNoAccess}>
           <RecurringPanel
             businessId={businessId}
             contacts={shell.contacts}
