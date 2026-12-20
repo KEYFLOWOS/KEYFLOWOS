@@ -1,8 +1,73 @@
+import { randomUUID } from 'crypto';
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import { Injectable, Inject, Logger } from '@nestjs/common';
+import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
+
+export type MarketingBriefDeliveryStatus = 'emailed' | 'stored_only' | 'email_failed';
+
+export interface StoredMarketingBrief {
+  id: string;
+  submittedAt: string;
+  brief: Record<string, unknown>;
+  snapshot: Record<string, unknown>;
+  deliveryStatus: MarketingBriefDeliveryStatus;
+  deliveryMethod: 'gmail' | 'stored';
+  emailError?: string;
+}
+
+export const MAX_STORED_MARKETING_BRIEFS = 20;
+
+const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function sanitizeBriefValue(value: unknown): unknown {
+  if (typeof value === 'string') {
+    return value.slice(0, 4000);
+  }
+  if (typeof value === 'number' || typeof value === 'boolean') {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value
+      .slice(0, 50)
+      .filter((v) => v !== '' && v !== null && v !== undefined)
+      .map((v) => (typeof v === 'string' ? v.slice(0, 500) : String(v).slice(0, 500)));
+  }
+  return String(value).slice(0, 4000);
+}
+
+function sanitizeBriefPayload(brief: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(brief)) {
+    if (BLOCKED_KEYS.has(key)) continue;
+    if (value === '' || value === null || value === undefined) continue;
+    out[key.slice(0, 100)] = sanitizeBriefValue(value);
+  }
+  return out;
+}
+
+function isStoredMarketingBrief(value: unknown): value is StoredMarketingBrief {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const rec = value as Record<string, unknown>;
+  return typeof rec.id === 'string' && typeof rec.submittedAt === 'string' && typeof rec.brief === 'object' && rec.brief !== null;
+}
+
+function readStoredMarketingBriefs(metaData: unknown): { latest: StoredMarketingBrief | null; history: StoredMarketingBrief[] } {
+  if (!metaData || typeof metaData !== 'object' || Array.isArray(metaData)) {
+    return { latest: null, history: [] };
+  }
+  const meta = metaData as Record<string, unknown>;
+  const rawHistory = Array.isArray(meta.marketingBriefHistory)
+    ? meta.marketingBriefHistory.filter(isStoredMarketingBrief)
+    : [];
+  const rawLatest = isStoredMarketingBrief(meta.marketingBrief) ? meta.marketingBrief : null;
+  if (rawHistory.length > 0) {
+    return { latest: rawLatest ?? rawHistory[0], history: rawHistory };
+  }
+  return { latest: rawLatest, history: rawLatest ? [rawLatest] : [] };
+}
 
 @Injectable()
 export class MarketingStrategyService {
@@ -290,15 +355,95 @@ export class MarketingStrategyService {
     };
   }
 
+  async getMarketingBrief(businessId: string): Promise<{ latest: StoredMarketingBrief | null; history: StoredMarketingBrief[] }> {
+    const business = await this.db.business.findUnique({
+      where: { id: businessId },
+      select: { id: true, metaData: true },
+    });
+    if (!business) {
+      throw new NotFoundException('Business not found');
+    }
+    return readStoredMarketingBriefs(business.metaData);
+  }
+
+  private async persistMarketingBrief(businessId: string, record: StoredMarketingBrief): Promise<void> {
+    await this.db.$transaction(async (tx) => {
+      const current = await lockBusinessMeta(tx, businessId);
+      if (!current) {
+        throw new NotFoundException('Business not found');
+      }
+      const existingMeta = (current.metaData as Record<string, unknown> | null) ?? {};
+      const prior = readStoredMarketingBriefs(existingMeta).history;
+      const nextHistory = [record, ...prior.filter((item) => item.id !== record.id)].slice(
+        0,
+        MAX_STORED_MARKETING_BRIEFS,
+      );
+      await tx.business.update({
+        where: { id: businessId },
+        data: {
+          metaData: {
+            ...existingMeta,
+            marketingBrief: record,
+            marketingBriefHistory: nextHistory,
+          } as never,
+        },
+      });
+    });
+  }
+
+  private async updateMarketingBriefDelivery(
+    businessId: string,
+    briefId: string,
+    patch: Pick<StoredMarketingBrief, 'deliveryStatus' | 'deliveryMethod'> & { emailError?: string },
+  ): Promise<void> {
+    await this.db.$transaction(async (tx) => {
+      const current = await lockBusinessMeta(tx, businessId);
+      if (!current) return;
+      const existingMeta = (current.metaData as Record<string, unknown> | null) ?? {};
+      const { latest, history } = readStoredMarketingBriefs(existingMeta);
+      const applyPatch = (entry: StoredMarketingBrief): StoredMarketingBrief =>
+        entry.id === briefId ? { ...entry, ...patch } : entry;
+      const nextHistory = history.map(applyPatch);
+      const nextLatest = latest ? applyPatch(latest) : nextHistory[0] ?? null;
+      if (!nextLatest) return;
+      await tx.business.update({
+        where: { id: businessId },
+        data: {
+          metaData: {
+            ...existingMeta,
+            marketingBrief: nextLatest,
+            marketingBriefHistory: nextHistory,
+          } as never,
+        },
+      });
+    });
+  }
+
   async submitMarketingBrief(businessId: string, brief: Record<string, unknown>) {
     const business = await this.db.business.findUnique({
       where: { id: businessId },
-      select: { name: true, gmailEmail: true, gmailAccessToken: true, gmailRefreshToken: true },
+      select: { id: true, name: true, gmailEmail: true, gmailAccessToken: true, gmailRefreshToken: true },
     });
+    if (!business) {
+      throw new NotFoundException('Business not found');
+    }
 
     const snapshot = await this.getBusinessSnapshot(businessId);
+    const sanitizedBrief = sanitizeBriefPayload(brief);
+    const briefFields: [string, unknown][] = Object.entries(sanitizedBrief);
 
-    const briefFields: [string, unknown][] = Object.entries(brief).filter(([, v]) => v !== '' && v !== null && v !== undefined);
+    const storedRecord: StoredMarketingBrief = {
+      id: randomUUID(),
+      submittedAt: new Date().toISOString(),
+      brief: sanitizedBrief,
+      snapshot: snapshot as unknown as Record<string, unknown>,
+      deliveryStatus: 'stored_only',
+      deliveryMethod: 'stored',
+    };
+
+    // FU-MKT-BRIEF-NOT-STORED: persist before attempting email delivery so submitted briefs
+    // are always stored durably per tenant and readable back even when Gmail is absent or fails.
+    await this.persistMarketingBrief(businessId, storedRecord);
 
     const rows = briefFields.map(([key, value]) => {
       const label = this.escapeHtml(key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase()).trim());
@@ -355,7 +500,7 @@ export class MarketingStrategyService {
     const subject = `Marketing Brief: ${snapshot.businessName || 'New Submission'} — ${new Date().toLocaleDateString('en-TT')}`;
     const targetEmail = 'keyflowos.tt@gmail.com';
 
-    if (business?.gmailAccessToken) {
+    if (business.gmailAccessToken) {
       try {
         const { GmailService } = await import('../commerce/gmail.service');
         const gmailService = new GmailService(this.prisma);
@@ -365,18 +510,46 @@ export class MarketingStrategyService {
           subject,
           htmlBody,
         });
-        this.logger.log(`Marketing brief emailed for business ${businessId}`);
-        return { success: true, method: 'gmail', message: 'Marketing brief sent successfully via Gmail' };
-      } catch (err: any) {
-        this.logger.warn(`Gmail send failed for marketing brief: ${err}`);
+        await this.updateMarketingBriefDelivery(businessId, storedRecord.id, {
+          deliveryStatus: 'emailed',
+          deliveryMethod: 'gmail',
+        });
+        this.logger.log(`Marketing brief stored (${storedRecord.id}) and emailed for business ${businessId}`);
+        return {
+          success: true,
+          stored: true,
+          briefId: storedRecord.id,
+          submittedAt: storedRecord.submittedAt,
+          method: 'gmail',
+          message: 'Marketing brief saved and sent successfully via Gmail',
+        };
+      } catch (err: unknown) {
+        const errMessage = err instanceof Error ? err.message : String(err);
+        await this.updateMarketingBriefDelivery(businessId, storedRecord.id, {
+          deliveryStatus: 'email_failed',
+          deliveryMethod: 'stored',
+          emailError: errMessage.slice(0, 500),
+        });
+        this.logger.warn(`Gmail send failed for marketing brief (${storedRecord.id}): ${errMessage}`);
+        return {
+          success: false,
+          stored: true,
+          briefId: storedRecord.id,
+          submittedAt: storedRecord.submittedAt,
+          method: 'pending',
+          message: 'Marketing brief saved, but Gmail send failed. Please check your Gmail connection in Settings.',
+        };
       }
     }
 
-    this.logger.warn(`Marketing brief could not be emailed for business ${businessId} (Gmail not connected or send failed)`);
+    this.logger.warn(`Marketing brief stored (${storedRecord.id}) for business ${businessId}; Gmail not connected`);
     return {
       success: false,
+      stored: true,
+      briefId: storedRecord.id,
+      submittedAt: storedRecord.submittedAt,
       method: 'pending',
-      message: 'Gmail is not connected. Please connect Gmail in Settings to send your marketing brief to our team.',
+      message: 'Marketing brief saved, but Gmail is not connected. Connect Gmail in Settings to also email it to our team.',
     };
   }
 
