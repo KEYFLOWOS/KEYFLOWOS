@@ -16,6 +16,7 @@ import {
   Clock,
 } from "lucide-react";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 import { UnifiedPageShell } from "@/components/layout/unified-page-shell";
 import {
   listFlows,
@@ -120,13 +121,15 @@ export default function FlowsPage() {
       variant: "danger",
     });
     if (!ok) return;
-    await deleteFlow(businessId, id);
+    const res = await deleteFlow(businessId, id);
+    if (showRefusal(res, { what: "delete this flow" })) return;
     await load();
   };
 
   const handlePublish = async (id: string) => {
     if (!businessId) return;
-    await publishFlow(businessId, id);
+    const res = await publishFlow(businessId, id);
+    if (showRefusal(res, { what: "publish this flow" })) return;
     await load();
   };
 

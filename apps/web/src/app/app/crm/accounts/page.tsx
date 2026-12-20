@@ -12,6 +12,7 @@ import {
   type AccountListFilters,
 } from "@/lib/client";
 import { getStoredBusinessId, ensureWorkspace } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 
 function fmtMoney(value: number | null | undefined, currency: string = "TTD") {
   if (value == null) return "—";
@@ -140,7 +141,8 @@ export default function AccountsPage() {
     if (items.length === 0) return;
     setMergeBusy(true);
     try {
-      await applyAccountMerge(items, businessId);
+      const res = await applyAccountMerge(items, businessId);
+      if (showRefusal(res, { what: "merge these accounts" })) return;
       setMergeOpen(false);
       await reload();
     } finally {

@@ -6,6 +6,7 @@ import { Plus, Trash2, Calendar, DollarSign, Clock, RefreshCw } from "lucide-rea
 import { listRetainers, getRetainerSummary, createRetainer, deleteRetainer } from "@/lib/retainers";
 import { useControlTowerData } from "../control-tower/components/use-control-tower-data";
 import { useConfirmDialog } from "@/components/ui/use-confirm-dialog";
+import { showRefusal } from "@/lib/failure-kit";
 
 interface Retainer {
   id: string;
@@ -64,6 +65,7 @@ export default function RetainersPage() {
       includedHours: form.includedHours ? Number(form.includedHours) : undefined,
       rolloverHours: form.rolloverHours,
     });
+    if (showRefusal(res, { what: "create this retainer" })) return;
     if (res.data) {
       setShowForm(false);
       setForm({ contactId: "", name: "", monthlyAmount: "", startDate: "", endDate: "", includedHours: "", rolloverHours: false });
@@ -80,7 +82,8 @@ export default function RetainersPage() {
       variant: "danger",
     });
     if (!ok) return;
-    await deleteRetainer(businessId, id);
+    const res = await deleteRetainer(businessId, id);
+    if (showRefusal(res, { what: "delete this retainer" })) return;
     loadData();
   }
 
