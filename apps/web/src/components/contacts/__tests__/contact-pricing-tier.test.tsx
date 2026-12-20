@@ -11,12 +11,12 @@ const toastApi = vi.hoisted(() => ({
   error: vi.fn(),
 }));
 
-const layoutHooks = vi.hoisted(() => ({
-  levels: { revenue: "write" } as Record<string, string> | null,
+const apiMock = vi.hoisted(() => ({
+  apiGet: vi.fn(),
 }));
 
-vi.mock("@/hooks/use-app-layout", () => ({
-  useMemberModuleLevels: () => layoutHooks.levels,
+vi.mock("@/lib/api", () => ({
+  apiGet: apiMock.apiGet,
 }));
 
 vi.mock("@/lib/api/pricing", async (importOriginal) => {
@@ -37,7 +37,10 @@ import { ContactPricingTier } from "../contact-pricing-tier";
 describe("FU-TIER-SELECT-READ-FAIL-SILENT & FU-TIER-SELECT-WRITE-PERMISSION: ContactPricingTier", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    layoutHooks.levels = { revenue: "write" };
+    apiMock.apiGet.mockResolvedValue({
+      data: { role: "STAFF", modules: { revenue: "write" } },
+      error: null,
+    });
   });
 
   it("shows a disabled loading select rather than Catalog price while the initial read is in flight", async () => {
@@ -100,15 +103,19 @@ describe("FU-TIER-SELECT-READ-FAIL-SILENT & FU-TIER-SELECT-WRITE-PERMISSION: Con
     expect(screen.getByText("Catalog price")).toBeInTheDocument();
   });
 
-  it("disables the select and does not send writes when member revenue level is read or none", async () => {
+  it("disables the select and does not send writes when member revenue level is read or none (scoped to bound businessId)", async () => {
     pricingApi.fetchContactPricingTier.mockResolvedValue({ data: { pricingTier: "WHOLESALE" }, error: null });
 
     for (const level of ["read", "none"] as const) {
-      layoutHooks.levels = { revenue: level };
-      const { unmount } = render(<ContactPricingTier contactId={`ct-${level}`} businessId="biz-1" />);
+      apiMock.apiGet.mockResolvedValue({
+        data: { role: "STAFF", modules: { revenue: level } },
+        error: null,
+      });
+      const { unmount } = render(<ContactPricingTier contactId={`ct-${level}`} businessId="biz-bound" />);
       const select = (await screen.findByLabelText("Pricing tier")) as HTMLSelectElement;
       await waitFor(() => expect(select.value).toBe("WHOLESALE"));
-      expect(select).toBeDisabled();
+      await waitFor(() => expect(select).toBeDisabled());
+      expect(apiMock.apiGet).toHaveBeenCalledWith("/identity/businesses/biz-bound/my-access");
       expect(select).toHaveAttribute("title", "Requires revenue write permission to change pricing tier");
       fireEvent.change(select, { target: { value: "VIP" } });
       expect(pricingApi.setContactPricingTier).not.toHaveBeenCalled();

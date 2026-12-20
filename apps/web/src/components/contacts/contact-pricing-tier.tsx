@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { BadgePercent } from "lucide-react";
 import { toast } from "sonner";
+import { apiGet } from "@/lib/api";
+import { memberModuleLevelsOf, type ModuleLevels } from "@/lib/nav-config";
+import { getStoredBusinessId } from "@/lib/workspace";
 import { fetchContactPricingTier, setContactPricingTier, knownPricingTier } from "@/lib/api/pricing";
 import { PRICING_TIERS, PRICING_TIER_LABELS, type PricingTier } from "@/lib/crm-constants";
-import { useMemberModuleLevels } from "@/hooks/use-app-layout";
 
 /**
  * TOF-TIER-PRICING-WEB: the contact's pricing tier, on the contact detail (contact-detail-info.tsx). A contact on
@@ -14,7 +16,26 @@ import { useMemberModuleLevels } from "@/hooks/use-app-layout";
  * revenue write permission (FU-TIER-SELECT-WRITE-PERMISSION).
  */
 export function ContactPricingTier({ contactId, businessId }: { contactId: string; businessId?: string | null }) {
-  const levels = useMemberModuleLevels();
+  const effectiveBusinessId = businessId?.trim() || getStoredBusinessId() || "";
+  const [accessState, setAccessState] = useState<{ bid: string; levels: ModuleLevels } | null>(null);
+
+  useEffect(() => {
+    if (!effectiveBusinessId) return;
+    const bid = effectiveBusinessId;
+    let cancelled = false;
+    void apiGet(`/identity/businesses/${encodeURIComponent(bid)}/my-access`)
+      .then((res) => (res && !res.error ? memberModuleLevelsOf(res.data) : null))
+      .catch(() => null)
+      .then((nextLevels) => {
+        if (cancelled) return;
+        setAccessState({ bid, levels: nextLevels });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [effectiveBusinessId]);
+
+  const levels = accessState?.bid === effectiveBusinessId ? accessState.levels : null;
   const revenueLevel = levels?.revenue;
   const belowRevenueWrite = revenueLevel === "none" || revenueLevel === "read";
   const [retryCount, setRetryCount] = useState(0);
