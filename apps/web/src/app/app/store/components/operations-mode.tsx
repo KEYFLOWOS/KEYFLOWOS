@@ -39,13 +39,36 @@ import { QualificationConfig } from "./qualification-config";
 import type { StorefrontConfig, StoreStatus, DeliveryMethod, Product } from "@/lib/client";
 
 /**
+ * FU-SOW-FULFILMENT-STATUS-SET (D-100, D-234): mirrors server `FULFILMENT_TIMELINE_STATUSES` in
+ * `apps/server/src/modules/site/store-order.service.ts` so payment, refund, and unknown timeline
+ * entries are never kept in a non-revenue reader's client fulfilment view.
+ */
+export const FULFILMENT_TIMELINE_STATUSES: ReadonlySet<string> = new Set([
+  "placed",
+  "pending",
+  "confirmed",
+  "processing",
+  "awaiting_fulfillment",
+  "routes_created",
+  "routed",
+  "supplier_ordered",
+  "picking_packing",
+  "shipped",
+  "delivered",
+  "completed",
+  "cancelled",
+  "on_hold",
+  "tracking_updated",
+]);
+
+/**
  * SWP-STORE-OPS-WEB review repair (security; FU-STORE-ORDERS-MONEY-SCOPE, D-100/D-234): the fulfilment view of an
  * order a fulfil action answered. The fulfil route (/marketplace/.../fulfill) answers the whole row, money included,
  * to any member; for a member the money-scoped list served without money, the card keeps only what the server's
  * fulfilment view keeps (store-order.service.ts FULFILMENT_ORDER_SELECT and redactOrderMetadataForFulfilment): no
- * total, currency, payment fields or item prices, and a status timeline of status, time and note.
+ * total, currency, payment fields or item prices, and only status timeline entries in FULFILMENT_TIMELINE_STATUSES.
  */
-function fulfilmentView(order: Order): Order {
+export function fulfilmentView(order: Order): Order {
   const timeline = order.metadata?.statusTimeline;
   return {
     id: order.id,
@@ -57,11 +80,19 @@ function fulfilmentView(order: Order): Order {
     items: (order.items ?? []).map((i) => ({ id: i.id, name: i.name, quantity: i.quantity })) as Order["items"],
     metadata: Array.isArray(timeline)
       ? {
-          statusTimeline: timeline.map((e) => ({
-            status: e.status,
-            timestamp: e.timestamp,
-            ...(typeof e.note === "string" ? { note: e.note } : {}),
-          })),
+          statusTimeline: timeline
+            .filter(
+              (e): e is NonNullable<typeof e> =>
+                Boolean(e) &&
+                typeof e === "object" &&
+                typeof e.status === "string" &&
+                FULFILMENT_TIMELINE_STATUSES.has(e.status.trim().toLowerCase()),
+            )
+            .map((e) => ({
+              status: e.status,
+              timestamp: typeof e.timestamp === "string" ? e.timestamp : "",
+              ...(typeof e.note === "string" ? { note: e.note } : {}),
+            })),
         }
       : undefined,
   };
