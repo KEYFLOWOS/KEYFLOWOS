@@ -39,6 +39,7 @@ import { TrustBar, SecurityFooter } from "./components/trust-bar";
 import { StoreSectionWrapper } from "./components/store-section-wrapper";
 import { OrderConfirmation } from "./components/order-confirmation";
 import { tokenPayLinks } from "./components/pay-link";
+import { openProviderCheckout } from "./components/preview-checkout-nav";
 import { FaqSection } from "./components/faq-section";
 import { PoliciesFooterLinks } from "./components/policies-section";
 import { ContactSection } from "./components/contact-section";
@@ -836,7 +837,7 @@ function PublicBookingPageInner() {
       if (!safePayRedirect) {
         return false;
       }
-      window.location.href = safePayRedirect;
+      openProviderCheckout(safePayRedirect);
       return true;
     }
 
@@ -1096,7 +1097,7 @@ function PublicBookingPageInner() {
       clearCheckedOutCart();
       handleRemovePromo();
       if (business?.id) trackStoreEvent(business.id, 'checkout_complete');
-      if (payLinks.length === 1 && typeof window !== "undefined") window.open(payLinks[0], "_self");
+      if (payLinks.length === 1 && typeof window !== "undefined") openProviderCheckout(payLinks[0], { sameTabMode: "window_self" });
     }
   };
 
