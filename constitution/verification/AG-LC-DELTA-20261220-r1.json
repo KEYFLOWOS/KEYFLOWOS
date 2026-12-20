@@ -1,0 +1,35 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-20T03:04:17Z",
+  "repoMainCommit": "3c6ae815c8a065811bb579b7ee8c74cbb67caa55",
+  "notes": "Absorbed 1 updated origin/main markdown file from PR #796 (3c6ae815c, merged 2026-12-20T02:19:39Z, feat(admin-platform): RR-ERASE-BUSINESS-TWO-STEP two-step GDPR erasure [D-336 / OQ-30 B]): docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md (DELTA-00119, 334,145 B, sha256 55d94d715a5b012e414dd3453fa01206609bac4cda8204c6ecc290ae6b853a38, supersedes DELTA-00117 -> C06.29 C06-r112, adding 2 AdminGuard exempt-guard rows for gdprDeleteConfirm and gdprDeleteCancel). Also synthesized 1 non-.md merged PR into C05-r61 and C06-r112: PR #793 (91d56400b, merged 2026-12-20T02:19:39Z, feat(ai): RR-AI-CONTRACT-ZOD-FIRST single Zod schema for intent_parse, 5 files +275/-77, 0 forwardRef/bare-catch deltas). Note: tools/lc_sync.py scan_repo_main_md_drift returned added=0, modified=0 on shallow clone missing LC-LIBRARY-v1 repoMain 7e14a152; drift was detected directly via git diff 861236ff1..3c6ae815c -- '*.md'. privacyClean=true.",
+  "verifiedCount": 1,
+  "entries": [
+    {
+      "deltaId": "DELTA-00119",
+      "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+      "prNumber": 796,
+      "mergeCommit": "3c6ae815c8a065811bb579b7ee8c74cbb67caa55",
+      "format": "md",
+      "sha256": "55d94d715a5b012e414dd3453fa01206609bac4cda8204c6ecc290ae6b853a38",
+      "bytes": 334145,
+      "supersedes": "DELTA-00117",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r112",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    }
+  ],
+  "reconciledDiscrepancies": [
+    "Shallow clone lacks LC-LIBRARY-v1 repoMain 7e14a152ba962119d680dd76f0050be0c6bda5bf, so lc_sync.py scan reported added=0, modified=0; direct git diff 861236ff1..3c6ae815c -- '*.md' detected docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md and ingested it as DELTA-00119.",
+    "Diff 861236ff1..3c6ae815c introduces 0 forwardRef( deltas and 0 bare '} catch {' deltas across both PR #793 (5 files +275/-77) and PR #796 (6 files +781/-17).",
+    "PR #793 head f69615bce and PR #796 head 8d875a45f both settled at 31 pass / 8 skip / 0 fail (39 runs); merge commit 91d56400b at 24p/5s/1f[30] ('Check divergence vs main (PR)') and 3c6ae815c at 33p/6s/1ip/1f[41] ('Check divergence vs main (PR)')."
+  ],
+  "confirmed": true
+}
