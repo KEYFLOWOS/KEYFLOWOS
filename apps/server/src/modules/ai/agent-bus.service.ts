@@ -1,6 +1,14 @@
 import { Injectable, Logger, OnModuleInit, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import {
+  DurableSagaCoordinator,
+  SemanticConnectorDedup,
+  type SemanticDedupRequest,
+  type SemanticDedupResult,
+  type SagaStepDefinition,
+  type SagaExecutionReport,
+} from '../../core/distributed/semantic-dedup-and-saga';
 
 export interface AgentMessagePayload {
   topic: string;
@@ -141,6 +149,137 @@ export class AgentBusService implements OnModuleInit {
     return result.count;
   }
 
+  /**
+   * RUN-01 (Multi-Pod Safe Consumer-Group Claim):
+   * Atomically claims unprocessed `agent_messages` across concurrent server pods
+   * using PostgreSQL `FOR UPDATE SKIP LOCKED` + TTL leases (Gray & Cheriton 1989)
+   * + monotonic fencing epochs (Kleppmann 2017) stored inside `payload.__claim`.
+   *
+   * Zero schema migrations required; two pods calling `claimPendingBatch`
+   * simultaneously receive strictly disjoint message sets (0 duplicates, 0 drops).
+   */
+  async claimPendingBatch(
+    businessId: string,
+    workerId: string,
+    options?: { topic?: string; limit?: number; leaseMs?: number; nowMs?: number },
+  ): Promise<
+    Array<{
+      id: string;
+      topic: string;
+      payload: Record<string, any>;
+      senderAgentId: string;
+      priority: number;
+      createdAt: Date;
+      fencingEpoch: number;
+      leaseExpiresAt: string;
+    }>
+  > {
+    const limit = Math.min(Math.max(1, options?.limit ?? 20), 100);
+    const leaseMs = Math.max(5_000, options?.leaseMs ?? 60_000);
+    const nowMs = options?.nowMs ?? Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const leaseExpiresAt = new Date(nowMs + leaseMs).toISOString();
+    const topic = options?.topic ?? null;
+
+    return this.prisma.client.$transaction(async (tx: any) => {
+      // Lock only unclaimed or lease-expired unprocessed rows, skipping rows currently locked by another pod
+      const rows: Array<{
+        id: string;
+        topic: string;
+        payload: Record<string, any>;
+        sender_agent_id: string;
+        priority: number;
+        created_at: Date;
+      }> = topic
+        ? await tx.$queryRaw`
+            SELECT id, topic, payload, sender_agent_id, priority, created_at
+            FROM agent_messages
+            WHERE business_id = ${businessId}
+              AND processed = false
+              AND topic = ${topic}
+              AND (expires_at IS NULL OR expires_at > ${new Date(nowMs)})
+              AND (
+                payload->'__claim'->>'leaseExpiresAt' IS NULL
+                OR payload->'__claim'->>'leaseExpiresAt' <= ${nowIso}
+              )
+            ORDER BY priority DESC, created_at ASC
+            LIMIT ${limit}
+            FOR UPDATE SKIP LOCKED
+          `
+        : await tx.$queryRaw`
+            SELECT id, topic, payload, sender_agent_id, priority, created_at
+            FROM agent_messages
+            WHERE business_id = ${businessId}
+              AND processed = false
+              AND (expires_at IS NULL OR expires_at > ${new Date(nowMs)})
+              AND (
+                payload->'__claim'->>'leaseExpiresAt' IS NULL
+                OR payload->'__claim'->>'leaseExpiresAt' <= ${nowIso}
+              )
+            ORDER BY priority DESC, created_at ASC
+            LIMIT ${limit}
+            FOR UPDATE SKIP LOCKED
+          `;
+
+      const claimed = [];
+      for (const row of rows) {
+        const rawPayload =
+          row.payload && typeof row.payload === 'object' && !Array.isArray(row.payload)
+            ? { ...row.payload }
+            : {};
+        const prevEpoch = Number(rawPayload.__claim?.fencingEpoch ?? 0);
+        const fencingEpoch = prevEpoch + 1;
+        rawPayload.__claim = {
+          workerId,
+          fencingEpoch,
+          claimedAt: nowIso,
+          leaseExpiresAt,
+        };
+
+        await tx.agentMessage.update({
+          where: { id: row.id },
+          data: { payload: rawPayload },
+        });
+
+        claimed.push({
+          id: row.id,
+          topic: row.topic,
+          payload: rawPayload,
+          senderAgentId: row.sender_agent_id,
+          priority: row.priority,
+          createdAt: row.created_at,
+          fencingEpoch,
+          leaseExpiresAt,
+        });
+      }
+      return claimed;
+    });
+  }
+
+  /**
+   * RUN-01 (Fencing-Token Completion Guard):
+   * Marks a claimed message processed ONLY if the caller still holds the exact
+   * `(workerId, fencingEpoch)` claim. A stalled zombie pod waking up after its
+   * lease expired and was reclaimed by another pod is deterministically rejected.
+   */
+  async completeClaimed(
+    businessId: string,
+    messageId: string,
+    workerId: string,
+    fencingEpoch: number,
+  ): Promise<boolean> {
+    const updated: number = await this.prisma.client.$executeRaw`
+      UPDATE agent_messages
+      SET processed = true
+      WHERE id = ${messageId}
+        AND business_id = ${businessId}
+        AND processed = false
+        AND payload->'__claim'->>'workerId' = ${workerId}
+        AND (payload->'__claim'->>'fencingEpoch')::int = ${fencingEpoch}
+    `;
+    return Number(updated) === 1;
+  }
+
   async cleanupExpiredMessages(): Promise<number> {
     const result = await this.prisma.client.agentMessage.deleteMany({
       where: {
@@ -154,6 +293,30 @@ export class AgentBusService implements OnModuleInit {
       this.logger.log(`Cleaned up ${result.count} expired agent messages`);
     }
     return result.count;
+  }
+
+  /**
+   * RUN-01: Semantic deduplication window for independent agents targeting the
+   * same outbound channel/recipient/intent within a cooldown bucket.
+   */
+  async acquireOutboundDedup(req: SemanticDedupRequest): Promise<SemanticDedupResult> {
+    const dedup = new SemanticConnectorDedup(this.prisma.client as any);
+    return dedup.acquire(req);
+  }
+
+  /**
+   * RUN-01: Execute a durable crash-resumable multi-step connector saga with
+   * strict reverse-order compensating actions on downstream failure.
+   */
+  async executeCompensatingSaga<TCtx = Record<string, any>>(
+    businessId: string,
+    sagaId: string,
+    steps: Array<SagaStepDefinition<TCtx, any>>,
+    ctx: TCtx,
+    fencingEpoch = 1,
+  ): Promise<SagaExecutionReport> {
+    const coordinator = new DurableSagaCoordinator(this.prisma.client as any);
+    return coordinator.execute(businessId, sagaId, steps, ctx, fencingEpoch);
   }
 
   getSubscriptionStats(): Record<string, number> {
