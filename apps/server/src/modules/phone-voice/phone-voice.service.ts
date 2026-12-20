@@ -82,16 +82,19 @@ function signPhoneStreamPayload(payload: string): string {
  */
 export function mintPhoneStreamToken(
   businessId: string,
-  opts: { callSid?: string | null; now?: number } = {},
+  opts: { callSid?: string | null; callerNumber?: string | null; now?: number } = {},
 ): string {
   if (typeof businessId !== 'string' || businessId.length === 0) {
     throw new Error('A phone stream token needs a businessId');
   }
-  const claims: { b: string; exp: number; c?: string } = {
+  const claims: { b: string; exp: number; c?: string; f?: string } = {
     b: businessId,
     exp: (opts.now ?? Date.now()) + PHONE_STREAM_TOKEN_TTL_MS,
   };
   if (typeof opts.callSid === 'string' && opts.callSid.length > 0) claims.c = opts.callSid;
+  if (typeof opts.callerNumber === 'string' && opts.callerNumber.trim().length > 0) {
+    claims.f = opts.callerNumber.trim();
+  }
   const payload = Buffer.from(JSON.stringify(claims), 'utf8').toString('base64url');
   return `${TOKEN_VERSION}.${payload}.${signPhoneStreamPayload(payload)}`;
 }
@@ -101,10 +104,10 @@ export function mintPhoneStreamToken(
  * this server signed under the current secret, that has expired, or that was
  * bound to a different call than `callSid`.
  */
-export function verifyPhoneStreamToken(
+export function verifyPhoneStreamClaims(
   token: unknown,
   opts: { callSid?: string | null; now?: number } = {},
-): { businessId: string; callSid: string | null } | null {
+): { businessId: string; callSid: string | null; callerNumber: string | null } | null {
   if (typeof token !== 'string' || token.length === 0 || token.length > TOKEN_MAX_LENGTH) return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;
@@ -119,11 +122,24 @@ export function verifyPhoneStreamToken(
     return null;
   }
   if (!claims || typeof claims !== 'object' || Array.isArray(claims)) return null;
-  const { b, exp, c } = claims as Record<string, unknown>;
+  const { b, exp, c, f } = claims as Record<string, unknown>;
   if (typeof b !== 'string' || b.length === 0) return null;
   if (typeof exp !== 'number' || !Number.isFinite(exp) || exp <= (opts.now ?? Date.now())) return null;
   if (c !== undefined && (typeof c !== 'string' || c !== opts.callSid)) return null;
-  return { businessId: b, callSid: typeof c === 'string' ? c : null };
+  if (f !== undefined && typeof f !== 'string') return null;
+  return {
+    businessId: b,
+    callSid: typeof c === 'string' ? c : null,
+    callerNumber: typeof f === 'string' && f.length > 0 ? f : null,
+  };
+}
+
+export function verifyPhoneStreamToken(
+  token: unknown,
+  opts: { callSid?: string | null; now?: number } = {},
+): { businessId: string; callSid: string | null } | null {
+  const claims = verifyPhoneStreamClaims(token, opts);
+  return claims ? { businessId: claims.businessId, callSid: claims.callSid } : null;
 }
 
 // ------------------------------------------------------- the tool surface
@@ -142,7 +158,86 @@ const PHONE_SURFACE: ExecutionSurface = 'PHONE_STREAM';
  */
 const PHONE_WRITES_OUTSIDE_THE_BOUNDARY: ReadonlySet<string> = new Set(['bookings_create_booking']);
 
-const RECEPTIONIST_TOOLS: RealtimeToolDef[] = [
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function phoneDigits(value: unknown): string {
+  return typeof value === 'string' ? value.replace(/\D/g, '') : '';
+}
+
+export interface VoiceCallerVerificationResult {
+  readonly ok: boolean;
+  readonly reason?: string;
+  readonly contactName?: string;
+  readonly contactPhone?: string;
+  readonly contactEmail?: string;
+}
+
+/**
+ * FU-ATLAS-VOICE-BOOKING-UNVERIFIED (Workforce Atlas U2):
+ * Fail-closed two-identifier caller verification for phone bookings.
+ *
+ * A receptionist booking requires:
+ *   1. Explicit verification confirmation (`callerVerified === true`),
+ *   2. Identifier 1: caller's full name (`contactName`, >= 2 trimmed chars),
+ *   3. Identifier 2: valid phone number (`contactPhone`, >= 7 digits) OR
+ *      valid email address (`contactEmail`),
+ *   4. Caller-ID binding: when the Twilio-signed stream token carries the
+ *      caller's phone number (`ctx.callerNumber`, >= 7 digits) and a
+ *      `contactPhone` is supplied, the last 7 digits must match so a caller
+ *      cannot book under another customer's phone number.
+ */
+export function verifyVoiceBookingCaller(
+  args: Record<string, unknown>,
+  ctx: Pick<Partial<CallContext>, 'callerNumber'> = {},
+): VoiceCallerVerificationResult {
+  if (args.callerVerified !== true) {
+    return {
+      ok: false,
+      reason: 'Caller identity has not been confirmed with two identifiers. Nothing was done.',
+    };
+  }
+
+  const contactName = typeof args.contactName === 'string' ? args.contactName.trim() : '';
+  if (contactName.length < 2) {
+    return {
+      ok: false,
+      reason: 'Caller full name is required as the first verification identifier. Nothing was done.',
+    };
+  }
+
+  const rawPhone = typeof args.contactPhone === 'string' ? args.contactPhone.trim() : '';
+  const suppliedPhoneDigits = phoneDigits(rawPhone);
+  const hasValidPhone = suppliedPhoneDigits.length >= 7;
+
+  const rawEmail = typeof args.contactEmail === 'string' ? args.contactEmail.trim() : '';
+  const hasValidEmail = rawEmail.length > 0 && EMAIL_PATTERN.test(rawEmail);
+
+  if (!hasValidPhone && !hasValidEmail) {
+    return {
+      ok: false,
+      reason: 'A second verified identifier (valid phone number or email address) is required before booking. Nothing was done.',
+    };
+  }
+
+  const attestedDigits = phoneDigits(ctx.callerNumber);
+  if (attestedDigits.length >= 7 && hasValidPhone) {
+    if (suppliedPhoneDigits.slice(-7) !== attestedDigits.slice(-7)) {
+      return {
+        ok: false,
+        reason: 'Supplied phone number does not match the caller ID on this call. Verify the caller before booking. Nothing was done.',
+      };
+    }
+  }
+
+  return {
+    ok: true,
+    contactName,
+    ...(hasValidPhone ? { contactPhone: rawPhone } : {}),
+    ...(hasValidEmail ? { contactEmail: rawEmail } : {}),
+  };
+}
+
+export const RECEPTIONIST_TOOLS: RealtimeToolDef[] = [
   {
     name: 'calendar_check_conflicts',
     description: 'Check whether a requested appointment time conflicts with the business calendar.',
@@ -157,16 +252,18 @@ const RECEPTIONIST_TOOLS: RealtimeToolDef[] = [
   },
   {
     name: 'bookings_create_booking',
-    description: 'Book an appointment for the caller.',
+    description: 'Book an appointment for the caller ONLY after verifying two caller identifiers (full name plus phone number or email).',
     parameters: {
       type: 'object',
       properties: {
-        contactName: { type: 'string', description: 'Caller name' },
-        contactPhone: { type: 'string', description: 'Caller phone number' },
+        contactName: { type: 'string', description: 'Verified caller full name' },
+        contactPhone: { type: 'string', description: 'Verified caller phone number (matching caller ID when available)' },
+        contactEmail: { type: 'string', description: 'Verified caller email address (optional second identifier)' },
+        callerVerified: { type: 'boolean', description: 'Must be true only after verbally confirming two identifiers with the caller' },
         start: { type: 'string', description: 'Start time (ISO)' },
         notes: { type: 'string', description: 'Reason for the visit' },
       },
-      required: ['contactName', 'start'],
+      required: ['contactName', 'contactPhone', 'start', 'callerVerified'],
     },
   },
   {
@@ -187,6 +284,8 @@ interface CallContext {
   streamSid: string;
   callSid: string;
   businessId: string;
+  /** Twilio-attested caller phone number (from signed stream token when present). */
+  callerNumber?: string;
   send: (base64Mulaw: string) => void;
   close: () => void;
   transcript: Array<{ role: 'user' | 'assistant'; text: string }>;
@@ -291,7 +390,7 @@ export class PhoneVoiceService implements OnModuleInit {
             start.customParameters && typeof start.customParameters === 'object' ? start.customParameters : {}
           ) as Record<string, unknown>;
           const claims = callSid
-            ? verifyPhoneStreamToken(custom[PHONE_STREAM_TOKEN_PARAM], { callSid })
+            ? verifyPhoneStreamClaims(custom[PHONE_STREAM_TOKEN_PARAM], { callSid })
             : null;
           if (!claims) {
             refuse(`start frame for ${callSid || 'no call sid'} carried no valid tenant token`);
@@ -304,6 +403,7 @@ export class PhoneVoiceService implements OnModuleInit {
           ctx.businessId = businessId;
           ctx.streamSid = typeof start.streamSid === 'string' ? start.streamSid : '';
           ctx.callSid = callSid;
+          if (claims.callerNumber) ctx.callerNumber = claims.callerNumber;
           this.logger.log(`Call started: ${callSid} (business ${businessId}, token-bound)`);
 
           const receptionist = await this.receptionistSession(businessId);
@@ -454,6 +554,7 @@ export class PhoneVoiceService implements OnModuleInit {
             'Answer questions about the business or offer to book appointments (check conflicts first, then book).',
             `If you cannot help with something, never say the team will call back: no one is notified from this call. ${noHandoffNext}`,
           ]),
+      'Before booking any appointment, always verify two caller identifiers (full name plus phone number or email address) with the caller.',
       'Never make up business facts you do not know. Ask the caller to repeat if audio is unclear.',
     ].join(' ');
   }
@@ -498,12 +599,24 @@ export class PhoneVoiceService implements OnModuleInit {
         return this.flow.executeToolByName(businessId, 'calendar_check_conflicts', args);
       case 'bookings_create_booking': {
         // Reached only when dispatchVoiceTool admits it (see
-        // PHONE_WRITES_OUTSIDE_THE_BOUNDARY). Declares its surface, as every
-        // phone write does.
-        const mapped = {
-          contactName: args.contactName,
+        // PHONE_WRITES_OUTSIDE_THE_BOUNDARY). Even if PHONE_STREAM is later
+        // classed as trusted, FU-ATLAS-VOICE-BOOKING-UNVERIFIED enforces
+        // fail-closed two-identifier caller verification before booking.
+        const verification = verifyVoiceBookingCaller(args, ctx);
+        if (!verification.ok) {
+          this.logger.warn(
+            `bookings_create_booking refused on ${ctx.callSid}: ${verification.reason}`,
+          );
+          return { error: verification.reason };
+        }
+        const mapped: Record<string, unknown> = {
+          contactName: verification.contactName,
+          ...(verification.contactPhone ? { contactPhone: verification.contactPhone } : {}),
+          ...(verification.contactEmail ? { contactEmail: verification.contactEmail } : {}),
           startTime: args.start,
-          notes: args.notes ?? `Phone booking via KEY receptionist${args.contactPhone ? ` (${args.contactPhone})` : ''}`,
+          notes:
+            args.notes ??
+            `Phone booking via KEY receptionist${verification.contactPhone ? ` (${verification.contactPhone})` : ''}`,
         };
         return this.flow.executeToolByName(businessId, 'bookings_create_booking', mapped, {
           surface: PHONE_SURFACE,
