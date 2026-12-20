@@ -14,7 +14,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   AlertCircle,
-  Zap,
   BarChart3,
   Users,
   ShieldCheck,
@@ -94,10 +93,9 @@ async function requestPasswordReset(email: string) {
   }
 }
 
-// P319 (D-330, D-303): what the product does, with no figure, time or user base
+// P319 (D-330, D-303) & FU-L-085: what the product does, with no figure, time, unshipped AI promise or user base
 const FEATURES = [
-  { icon: Zap, label: "AI Assistant", desc: "Drafts replies and suggests next steps" },
-  { icon: BarChart3, label: "Smart Analytics", desc: "Revenue, expense and cash-flow reports" },
+  { icon: BarChart3, label: "Reports", desc: "Revenue, expense and cash-flow reports" },
   { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
