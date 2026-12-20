@@ -2,8 +2,10 @@
   "schema": "keyflowos.arch.module-dag-baseline.v1",
   "ownerDecision": "LC-D56 (ARCH-DAG-02)",
   "rule": "Shrink-only structural fitness ceilings over non-test apps/server/src/modules/ imports. Counts may only decrease; introducing a new cycle member, bidirectional pair, or forwardRef() fails CI.",
-  "maxSccSize": 57,
-  "cyclicModuleCount": 57,
-  "bidirectionalPairs": 44,
-  "forwardRefCount": 219
+  "maxSccSize": 48,
+  "cyclicModuleCount": 48,
+  "bidirectionalPairs": 37,
+  "forwardRefCount": 217,
+  "lakosCcd": 5175,
+  "circularityIndex": 0.64
 }

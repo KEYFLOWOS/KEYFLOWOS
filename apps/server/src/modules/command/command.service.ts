@@ -4,7 +4,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { TimelineService } from '../timeline/timeline.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { RealtimeService, resolveCommandSourceModules } from '../realtime/realtime.service';
-import { contactVisibilityFilter, resolveCrmAccess, type CrmAccess } from '../crm/crm-permissions.helper';
+import { contactVisibilityFilter, resolveCrmAccess, type CrmAccess } from '../../core/crm/crm-permissions.helper';
 import { memberModuleLevel } from '../../core/auth/member-module-level';
 import { projectCommandItemForMoneySight, type CommandItemMoneyLike } from './command-money-sight';
 import { CreateCommandItemDto } from './dto/create-command-item.dto';

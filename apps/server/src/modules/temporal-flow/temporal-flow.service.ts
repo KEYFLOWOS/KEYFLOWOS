@@ -9,7 +9,7 @@ import { normalizeModuleScope } from '../ai/memory-classification';
 import {
   buildDbMemoryClassPreFilter,
   getMemoryClassReadMode,
-} from '../key-cortex/memory-class-read-projection';
+} from '../../core/memory/memory-class-read-projection';
 import { TemporalFlowMemoryService } from './temporal-flow-memory.service';
 import type { SemanticReader } from '../ai/semantic-memory-sight';
 
