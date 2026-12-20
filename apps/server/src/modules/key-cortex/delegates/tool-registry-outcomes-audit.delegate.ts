@@ -8,7 +8,7 @@ import type { IdempotencyCheckResult } from '../key-idempotency.service';
 import { KeyCortexLearningService } from '../key-cortex-learning.service';
 import { KeyCortexAuditService } from '../key-cortex-audit.service';
 import { KeyCortexEventBusService } from '../key-cortex-event-bus.service';
-import { KeyCortexToolContext, KeyCortexToolResult, KeyCortexToolDefinition, KeyCortexToolMetadata, OpenClaim, IdempotencyGateAnswer, KeyCortexToolScore, auditResultText, auditErrorText, PROPOSAL_SETTLE_ATTEMPTS, PROPOSAL_SETTLE_BACKOFF_MS, auditActor, auditCommandId } from './tool-registry-audit.helpers';
+import { KeyCortexToolContext, KeyCortexToolResult, KeyCortexToolDefinition, KeyCortexToolMetadata, OpenClaim, IdempotencyGateAnswer, KeyCortexToolScore, PROPOSAL_SETTLE_ATTEMPTS, PROPOSAL_SETTLE_BACKOFF_MS } from './tool-registry-audit.helpers';
 
 export interface ToolRegistryOutcomesAuditHost {
   logger: Logger;
@@ -407,66 +407,6 @@ export class ToolRegistryOutcomesAuditDelegate {
       return { valid: false, error: `Missing required parameters: ${missing.join(', ')}` };
     }
     return { valid: true, parsed: input };
-  }
-
-
-
-  /**
-   * The CortexActionLog row of one tool execution (V1-19c). Written through
-   * the typed client, so a field the model lacks is a compile error: the
-   * untyped write named `metadata`, which CortexActionLog has no column for,
-   * so Prisma refused every row and no execution was ever audited.
-   *
-   * Only the model's columns are written. Dropped, because no column holds
-   * them: the tool input (it can carry personal data and is never stored
-   * here) and the autonomy level. Since an answer or an error can quote the
-   * input, both are stored with the input's values taken out, and bounded
-   * (auditResultText, auditErrorText: V1-19c review, SEC-V19c-1). The actor
-   * is the caller's, else the request member's (auditActor, SEC-V19c-2).
-   *
-   * Never throws: a row that cannot be written costs the record, not the
-   * tool's answer. It is logged at error with the business id and counted.
-   */
-  async audit(
-    ctx: KeyCortexToolContext,
-    toolName: string,
-    input: Record<string, unknown>,
-    result: KeyCortexToolResult,
-    startMs: number,
-    durationMs: number,
-  ): Promise<void> {
-    try {
-      const error = auditErrorText(result.error, input);
-      await this.host.prisma.client.cortexActionLog.create({
-        data: {
-          businessId: ctx.businessId,
-          userId: auditActor(ctx),
-          sessionId: ctx.sessionId ?? ctx.correlationId ?? 'unknown',
-          commandId: auditCommandId(ctx),
-          correlationId: ctx.correlationId ?? null,
-          proposalId: ctx.proposalId ?? null,
-          actionType: toolName,
-          status: result.success ? 'success' : 'error',
-          description: result.success
-            ? `Executed tool ${toolName}`
-            : `Tool ${toolName} failed: ${error ?? 'unknown error'}`,
-          result: auditResultText(result.data, input),
-          error,
-          requiresApproval: this.host.tools.get(toolName)?.requiresApproval ?? false,
-          startedAt: new Date(startMs),
-          completedAt: new Date(startMs + durationMs),
-          durationMs,
-          createdAt: new Date(),
-        },
-      });
-    } catch (err: unknown) {
-      this.host.auditWriteFailures += 1;
-      this.host.logger.error(
-        `[audit][${ctx.businessId}] CortexActionLog row for ${toolName} not written ` +
-          `(${this.host.auditWriteFailures} audit write failure(s) in this process): ` +
-          `${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
   }
 
 

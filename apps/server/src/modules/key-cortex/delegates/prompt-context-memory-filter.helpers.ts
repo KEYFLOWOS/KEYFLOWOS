@@ -1,15 +1,12 @@
-import { Logger as __KfNfLogger } from '@nestjs/common';
-const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Logger } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { userCanAccessBusiness } from '../../../core/auth/business.guard';
-import { UnifiedMemoryRetrievalService } from '../unified-memory-retrieval.service';
 import { MEMORY_CLASS_METADATA_KEY } from '../unified-memory.types';
 import { DOCUMENT_EXTRACTION_CATEGORY } from '../../ai/ai-memory.service';
-import type { MemoryClassFragmentMeta, MemoryFragment } from '../unified-memory.types';
-import { financialProposalsWithProvenance, isFinancialProposal, isMoneyLabel, isMoneyMemoryEvent, PROPOSAL_CLASSIFY_SELECT, proposalTextStatesMoney, type ProposalFields } from '../../business-genome/key-genome/genome-finance-scope';
-import { backstopTextStatesExpense, backstopTextStatesMoney, backstopTextStatesSecret, classifyAiMemoryForRead, classifyEmbeddingForRead, classifyTemporalMemoryForRead, evaluateMemoryClassAccess, getMemoryClassReadMode, logMemoryClassShadowDiff, type MemoryAccessDecision, type MemoryClassShadowDiffEntry, type MemoryReaderContext } from '../memory-class-read-projection';
-import { PROMPT_MEMORY_HEADROOM, RecordFragment, isBusinessWideEventRecord, isPersonalKeyRecord, BUSINESS_WIDE_EVENT_TYPES, isPlainObject, eventPayloadOf, ModuleSight, NO_MODULE_SIGHT, readersModuleSight, genomeRowOf, isDocumentExtractionFragment, recordModulesOf, withinModuleSight, PROPOSAL_GENOME_SOURCES, proposalWord , cognitionMemoryLogger } from './prompt-context-sight.helpers';
+import type { MemoryClassFragmentMeta } from '../unified-memory.types';
+import { financialProposalsWithProvenance, isFinancialProposal, isMoneyLabel, PROPOSAL_CLASSIFY_SELECT, proposalTextStatesMoney, type ProposalFields } from '../../business-genome/key-genome/genome-finance-scope';
+import { backstopTextStatesExpense, backstopTextStatesMoney, backstopTextStatesSecret, classifyAiMemoryForRead, classifyEmbeddingForRead, classifyTemporalMemoryForRead, evaluateMemoryClassAccess, type MemoryAccessDecision, type MemoryReaderContext } from '../memory-class-read-projection';
+import { RecordFragment, isBusinessWideEventRecord, BUSINESS_WIDE_EVENT_TYPES, isPlainObject, eventPayloadOf, genomeRowOf, isDocumentExtractionFragment, PROPOSAL_GENOME_SOURCES, proposalWord , cognitionMemoryLogger } from './prompt-context-sight.helpers';
 
 /**
  * FU-KEY-MEMORY-MONEY-SIGHT (review SEC-W1FPMS-4): whether a fragment is the record of a KEY proposal: a
@@ -170,46 +167,6 @@ export async function financialProposalRecordIds(
 }
 
 
-
-
-/**
- * W10-CORTEX-CHAT-SCOPE review SEC-W10CCS-R2, shared by W11-CORTEX-MEMORY-COGNITION (owner ruling D-130):
- * which of the cognition-memory fragments among `fragments` are the reader's own rows
- * (CognitionMemory.userId, in this business). CognitionMemory is a per-member store (what a member typed,
- * verbatim, and KEY's whole answer to them, which can carry P&L figures another member may not see under
- * D-57) that UnifiedMemoryRetrievalService reads business-wide. A fragment does not carry its row's member,
- * so the rows are read by id. No reader, or no cognition fragment: none, and nothing is read. A row with no
- * member (KEY's own tool-outcome and action-outcome learning rows, a record of someone's tool call) is
- * nobody's own. A read that fails, or no client to read with: none (fail closed).
- *
- * Both prompt paths of POST /cortex/chat keep a cognition fragment only when its id is in this set: the
- * pipeline's chatMemoryFragments and KeyCortexPromptContextService.buildMemoryContext.
- */
-export async function readersOwnCognitionMemory(
-  prisma: PrismaService | undefined,
-  businessId: string,
-  reader: string | null,
-  fragments: ReadonlyArray<Pick<MemoryFragment, 'id' | 'sourceType'>>,
-  logger: Pick<Logger, 'warn'> = cognitionMemoryLogger,
-  logTag = 'cognitionMemory',
-): Promise<Set<string>> {
-  const ids = fragments.filter((fragment) => fragment.sourceType === 'cognition_memory').map((fragment) => fragment.id);
-  if (!reader || ids.length === 0 || !prisma) return new Set();
-  try {
-    const rows = await prisma.client.cognitionMemory.findMany({
-      where: { id: { in: ids }, businessId, userId: reader },
-      select: { id: true },
-    });
-    return new Set(rows.map((row) => row.id));
-  } catch (err: unknown) {
-    logger.warn(
-      `[${logTag}][${businessId}] cognition memory owner check failed, none of it read: ${err instanceof Error ? err.message : String(err)}`,
-    );
-    return new Set();
-  }
-}
-
-
 /**
  * W9-KEY-CORTEX-AUDIT, shared by W11-FLOW-PERCEPTION-SCOPE (review SEC-W11MC-3, D-130): the member whose own memory a
  * prompt may read. The requester when they own the business or hold a membership in it (BusinessGuard's own predicate,
@@ -245,14 +202,14 @@ export async function promptMemoryReader(
  * own, and no reader reads none). The read is expected to have asked for `limit` plus PROMPT_MEMORY_HEADROOM.
  *
  * W1F-PERCEPTION-MODULE-SCOPE (review SEC-W11FPS-3; D-71/D-146, D-57): and a business-wide event only when the reader
- * may read every module it names (withinModuleSight, by readersModuleSight: their membership's module levels; no
+ * may read every module it names (by readersModuleSight: their membership's module levels; no
  * reader has none). An owner's expense, a Stripe payment or an invoice total no longer reaches a member whose expenses
  * or revenue scope is none, nor a turn with no reader; a GOVERNANCE_DECISION proposal stays business-wide, and a record
  * that names no module needs every module (review SEC-W1FPMS-1). The membership is read only when an event names a
  * module. `moduleSight`, when given, replaces the reader's (a staff position's turn: review SEC-W1FPMS-2, COR-W1FPMS-2).
  *
  * FU-KEY-MEMORY-MONEY-SIGHT: a genome money memory event (FINANCE_GENOME, a finance-filed row, CROSS_DOMAIN, the
- * customer-sales snapshot: isMoneyMemoryEvent, by the row the fragment carries) needs revenue read, as the genome's REST
+ * customer-sales snapshot: by the row the fragment carries) needs revenue read, as the genome's REST
  * routes require (D-128, D-100; review SEC-W1FPMS-3). And a turn with no member reader (`reader` null: a contact-only
  * position on the staff bridge, a SUPER_ADMIN who is no member, a removed member) sees a proposal record as its action,
  * status and risk level only, never its title, a rejection reason or any figure (memberlessProposalView; D-73/D-93,
@@ -448,112 +405,4 @@ export function classifyPromptMemoryFragment(fragment: RecordFragment): {
       effectiveModuleScope: [],
     }),
   };
-}
-
-
-export async function readersOwnPromptMemory<
-  F extends Pick<MemoryFragment, 'id' | 'sourceType' | 'entityType' | 'title' | 'metadata'> & Partial<Pick<MemoryFragment, 'content'>>,
->(
-  prisma: PrismaService | undefined,
-  businessId: string,
-  reader: string | null,
-  fragments: ReadonlyArray<F>,
-  limit: number,
-  logger: Pick<Logger, 'warn'> = cognitionMemoryLogger,
-  logTag = 'promptMemory',
-  moduleSight?: ModuleSight,
-): Promise<F[]> {
-  const mode = getMemoryClassReadMode();
-  const withoutKeyRecords = fragments.filter((fragment) => !isPersonalKeyRecord(fragment));
-  // FU-PROPOSAL-REVENUE-SIGHT (D-238): the proposal records of a financial (or unclassifiable) proposal, classified first,
-  // so a turn whose proposals are all non-financial still reads no membership.
-  const financialProposals = await financialProposalRecordIds(prisma, businessId, withoutKeyRecords, logger, logTag);
-  const classifications = mode === 'OFF' ? undefined : withoutKeyRecords.map((fragment) => classifyPromptMemoryFragment(fragment));
-  // FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-3): a genome money memory event names revenue too (recordModulesOf).
-  // MEM-CLASS-READ (P137): also check whether any classified memory row requires a module sight lookup.
-  const namesAModule =
-    financialProposals.size > 0 ||
-    withoutKeyRecords.some((fragment, i) => recordModulesOf(fragment).length > 0 || Boolean(classifications?.[i]?.requiresSightLookup));
-  // Review SEC-W1FPMS-2 / COR-W1FPMS-2: a staff position's turn hands the sight its position resolved (moduleSight);
-  // every other turn's is its reader's membership (readersModuleSight).
-  const [sight, own] = await Promise.all([
-    moduleSight
-      ? Promise.resolve(moduleSight)
-      : namesAModule
-        ? readersModuleSight(prisma, businessId, reader, logger, logTag)
-        : Promise.resolve(NO_MODULE_SIGHT),
-    readersOwnCognitionMemory(prisma, businessId, reader, withoutKeyRecords, logger, logTag),
-  ]);
-  // D-238: a reader without revenue read is handed a proposal record only when its proposal is non-financial (a memberless
-  // turn then sees its action, status and risk level only, D-226).
-  const readsRevenue = sight('revenue');
-
-  const legacyAllows = (fragment: F): boolean => {
-    // MEM-DOC-EXTRACTION-SIGHT (D-234): a turn with no member reader sees no document extraction, whatever its sight.
-    if (reader === null && isDocumentExtractionFragment(fragment)) return false;
-    if (!readsRevenue && financialProposals.has(fragment.id)) return false;
-    if (!withinModuleSight(fragment, sight)) return false;
-    if (fragment.sourceType === 'cognition_memory' && !own.has(fragment.id)) return false;
-    return true;
-  };
-
-  const renderResult = (kept: F[]): F[] =>
-    kept
-      .slice(0, limit)
-      // FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4; D-73/D-93): a turn with no member reader sees a proposal as its action,
-      // status and risk level only (memberlessProposalView); a member sees it whole (business-wide).
-      .map((fragment) => (reader === null && isProposalRecord(fragment) ? memberlessProposalView(fragment) : fragment));
-
-  if (mode === 'OFF') {
-    return renderResult(withoutKeyRecords.filter(legacyAllows));
-  }
-
-  const readerCtx: MemoryReaderContext = { reader, sight };
-
-  if (mode === 'SHADOW') {
-    const legacyOut = withoutKeyRecords.filter(legacyAllows);
-    try {
-      let projectedCount = 0;
-      const diffs: MemoryClassShadowDiffEntry[] = [];
-      withoutKeyRecords.forEach((fragment, i) => {
-        const leg = legacyAllows(fragment);
-        const classCheck = classifications![i];
-        const decision = classCheck.needsEvaluation
-          ? classCheck.evaluate(readerCtx)
-          : { allowed: true, reason: 'allowed', effectiveDataClass: 'GENERAL' as const, effectiveModuleScope: [] };
-        const proj = leg && decision.allowed;
-        if (proj) projectedCount += 1;
-        if (leg !== proj) {
-          diffs.push({
-            id: fragment.id ?? 'unknown',
-            store: fragment.sourceType,
-            dataClass: decision.effectiveDataClass,
-            moduleScope: decision.effectiveModuleScope,
-            legacyAllowed: leg,
-            projectedAllowed: proj,
-            reason: decision.reason,
-          });
-        }
-      });
-      logMemoryClassShadowDiff({ warn: (m) => logger.warn(m), log: (m) => logger.warn(m) }, {
-        path: `readersOwnPromptMemory:${logTag}`,
-        businessId,
-        readerPresent: reader !== null,
-        totalCandidates: withoutKeyRecords.length,
-        legacyCount: legacyOut.length,
-        projectedCount,
-        diffs,
-      });
-    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-prompt-context.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
-      // Crash-isolated: shadow failure never impacts live prompt rendering.
-    }
-    return renderResult(legacyOut);
-  }
-
-  const projected = withoutKeyRecords.filter((fragment, i) => {
-    if (!legacyAllows(fragment)) return false;
-    const classCheck = classifications![i];
-    return !classCheck.needsEvaluation || classCheck.evaluate(readerCtx).allowed;
-  });
-  return renderResult(projected);
 }

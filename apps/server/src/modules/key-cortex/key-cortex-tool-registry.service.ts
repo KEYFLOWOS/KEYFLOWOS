@@ -12,7 +12,7 @@ import { KeyCortexEventBusService } from './key-cortex-event-bus.service';
 import { isToolAllowedInV1 } from '../ai/v1-tool-allowlist';
 import { keyToolSightInvocationRefusal, type KeyToolSight } from '../ai/key-tool-sight';
 import { GatewayToolDefinition } from './key-cortex.types';
-import { KeyCortexToolContext, KeyCortexToolResult, KeyCortexToolDefinition, KeyCortexToolMetadata, OpenClaim, IdempotencyGateAnswer, KeyCortexToolScore, auditActor, enclosingToolCall, auditCommandId } from './delegates/tool-registry-audit.helpers';
+import { KeyCortexToolContext, KeyCortexToolResult, KeyCortexToolDefinition, KeyCortexToolMetadata, OpenClaim, IdempotencyGateAnswer, KeyCortexToolScore, auditActor, enclosingToolCall, auditCommandId , auditErrorText, auditResultText} from './delegates/tool-registry-audit.helpers';
 import { ToolRegistryOutcomesAuditDelegate, type ToolRegistryOutcomesAuditHost } from './delegates/tool-registry-outcomes-audit.delegate';
 
 export type { KeyCortexToolContext, KeyCortexToolCompensation, KeyCortexToolResult, KeyCortexToolDefinition, KeyCortexToolMetadata, KeyCortexToolScore } from './delegates/tool-registry-audit.helpers';
@@ -543,7 +543,38 @@ export class KeyCortexToolRegistryService {
     return this.outcomesAuditDelegate.validateInput(tool, input);
   }
   private async audit(ctx: KeyCortexToolContext, toolName: string, input: Record<string, unknown>, result: KeyCortexToolResult, startMs: number, durationMs: number): Promise<void> {
-    return this.outcomesAuditDelegate.audit(ctx, toolName, input, result, startMs, durationMs);
+    try {
+      const error = auditErrorText(result.error, input);
+      await this.prisma.client.cortexActionLog.create({
+        data: {
+          businessId: ctx.businessId,
+          userId: auditActor(ctx),
+          sessionId: ctx.sessionId ?? ctx.correlationId ?? 'unknown',
+          commandId: auditCommandId(ctx),
+          correlationId: ctx.correlationId ?? null,
+          proposalId: ctx.proposalId ?? null,
+          actionType: toolName,
+          status: result.success ? 'success' : 'error',
+          description: result.success
+            ? `Executed tool ${toolName}`
+            : `Tool ${toolName} failed: ${error ?? 'unknown error'}`,
+          result: auditResultText(result.data, input),
+          error,
+          requiresApproval: this.tools.get(toolName)?.requiresApproval ?? false,
+          startedAt: new Date(startMs),
+          completedAt: new Date(startMs + durationMs),
+          durationMs,
+          createdAt: new Date(),
+        },
+      });
+    } catch (err: unknown) {
+      this.auditWriteFailures += 1;
+      this.logger.error(
+        `[audit][${ctx.businessId}] CortexActionLog row for ${toolName} not written ` +
+          `(${this.auditWriteFailures} audit write failure(s) in this process): ` +
+          `${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
   }
 
   /** How many CortexActionLog rows this process failed to write (V1-19c). */
