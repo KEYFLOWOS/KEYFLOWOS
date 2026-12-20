@@ -432,3 +432,41 @@ export function framingRefused(headers: Record<string, string | undefined>, fram
   if (xfo === "SAMEORIGIN") return framerUrl.origin !== pageOrigin;
   return false;
 }
+
+// ── untilStill animation classification (FU-E2E-UNTILSTILL-INFINITE-ANIMATION) ──
+
+/** Infinite animations on a descendant that are benign loading indicators, not layout motion. */
+export const SPINNER_ANIMATION_RE = /^(?:kf-)?(?:spin|pulse|ping|bounce|shimmer|skeleton)/i;
+
+export interface ObservedAnimation {
+  name: string;
+  playState: string;
+  pending: boolean;
+  infinite: boolean;
+  isSheetTarget: boolean;
+}
+
+/**
+ * Animations that still block interaction with a sheet/drawer:
+ *  - finished/idle animations are ignored;
+ *  - finite animations must finish;
+ *  - infinite animations are ignored ONLY when they are a known spinner/pulse on a descendant
+ *    (never when the sheet itself animates infinitely or a non-spinner loops without end).
+ */
+export function blockingAnimationLabels(animations: ObservedAnimation[]): string[] {
+  return animations
+    .filter((a) => {
+      if (a.playState === "finished" || a.playState === "idle") return false;
+      if (a.infinite) {
+        return a.isSheetTarget || !SPINNER_ANIMATION_RE.test(a.name);
+      }
+      return true;
+    })
+    .map((a) => {
+      const qualifiers = [a.playState];
+      if (a.pending) qualifiers.push("pending");
+      if (a.infinite) qualifiers.push("infinite");
+      return `${a.name || "animation"} (${qualifiers.join(", ")})`;
+    });
+}
+
