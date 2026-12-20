@@ -6,6 +6,7 @@ import { fetchBookings } from "@/lib/client";
 import { Card } from "@keyflow/ui";
 import { statusLabel } from "@/lib/status-labels";
 import { Calendar, Clock, MapPin, User, CheckCircle, XCircle, AlertCircle } from "lucide-react";
+import { TabLoadErrorBanner, tabReadError, type TabLoadError } from "../tab-load-error";
 
 interface Booking {
   id: string;
@@ -35,20 +36,52 @@ export default function ContactBookingsPage() {
   const { contactId } = useParams();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<TabLoadError | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
     const load = async () => {
       setLoading(true);
-      const res = await fetchBookings();
-      const all = (res.data ?? []) as Booking[];
-      const filtered = all.filter((b) => (b as unknown as { contactId: string }).contactId === contactId);
-      setBookings(filtered.sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime()));
-      setLoading(false);
+      setLoadError(null);
+      try {
+        const res = await fetchBookings();
+        if (cancelled) return;
+        const err = tabReadError(res, "bookings");
+        if (err) {
+          setBookings([]);
+          setLoadError(err);
+        } else {
+          const all = (res.data ?? []) as Booking[];
+          const filtered = all.filter((b) => (b as unknown as { contactId: string }).contactId === contactId);
+          setBookings(filtered.sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime()));
+        }
+      } catch {
+        if (!cancelled) {
+          setBookings([]);
+          setLoadError({ message: "Couldn't load bookings.", retry: true });
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     };
     load();
-  }, [contactId]);
+    return () => { cancelled = true; };
+  }, [contactId, attempt]);
 
   if (loading) return <div className="p-4">Loading bookings...</div>;
+
+  if (loadError) {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Calendar className="h-5 w-5 text-muted-foreground" />
+          <h3 className="text-lg font-semibold">Bookings</h3>
+        </div>
+        <TabLoadErrorBanner error={loadError} onRetry={() => setAttempt((n) => n + 1)} />
+      </div>
+    );
+  }
 
   const upcoming = bookings.filter((b) => isFutureDate(b.startTime));
   const past = bookings.filter((b) => !isFutureDate(b.startTime));

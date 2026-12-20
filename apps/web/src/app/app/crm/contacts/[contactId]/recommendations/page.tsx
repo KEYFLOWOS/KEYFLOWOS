@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { statusLabel } from "@/lib/status-labels";
+import { TabLoadErrorBanner, tabReadError, type TabLoadError } from "../tab-load-error";
 
 interface Recommendation {
   id: string;
@@ -46,172 +47,193 @@ export default function ContactRecommendationsPage() {
   const { open: openComposer } = useCompose();
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<TabLoadError | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [actingId, setActingId] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     const load = async () => {
       setLoading(true);
+      setLoadError(null);
       const businessId = getStoredBusinessId() ?? undefined;
-      const [insRes, revRes, momRes, contactRes] = await Promise.all([
-        fetchContactInsightSnapshot(contactId as string, businessId),
-        fetchContactRevenueSummary(contactId as string, businessId),
-        fetchContactMomentum(contactId as string, businessId),
-        fetchContactDetail(contactId as string, businessId),
-      ]);
+      try {
+        const [insRes, revRes, momRes, contactRes] = await Promise.all([
+          fetchContactInsightSnapshot(contactId as string, businessId),
+          fetchContactRevenueSummary(contactId as string, businessId),
+          fetchContactMomentum(contactId as string, businessId),
+          fetchContactDetail(contactId as string, businessId),
+        ]);
+        if (cancelled) return;
 
-      const recs: Recommendation[] = [];
-      const insight = insRes.data?.payload;
-      const revenue = revRes.data;
-      const momentum = momRes.data;
-      const contact = contactRes.data?.contact;
-      const contactName = `${contact?.firstName ?? ""} ${contact?.lastName ?? ""}`.trim() || contact?.displayName || "there";
-      const phone = getContactPhone({ phone: contact?.phone ?? null, whatsappNumber: contact?.whatsappNumber ?? null });
+        const insErr = tabReadError(insRes, "recommendations");
+        const revErr = tabReadError(revRes, "financial recommendations");
+        const momErr = tabReadError(momRes, "engagement recommendations");
+        const contactErr = tabReadError(contactRes, "contact details");
+        const firstError = insErr ?? revErr ?? momErr ?? contactErr;
+        setLoadError(firstError);
 
-      const addTask = async (title: string, priority: "NORMAL" | "HIGH" | "LOW" = "NORMAL") => {
-        const res = await addContactTask(contactId as string, title, { priority });
-        if (res.data) {
-          toast.success("Task created");
-        } else {
-          toast.error(res.error ?? "Failed to create task");
-          throw new Error(res.error ?? "Failed");
-        }
-      };
+        const recs: Recommendation[] = [];
+        const insight = insErr ? undefined : insRes?.data?.payload;
+        const revenue = revErr ? undefined : revRes?.data;
+        const momentum = momErr ? undefined : momRes?.data;
+        const contact = contactErr ? undefined : contactRes?.data?.contact;
+        const contactName = `${contact?.firstName ?? ""} ${contact?.lastName ?? ""}`.trim() || contact?.displayName || "there";
+        const phone = getContactPhone({ phone: contact?.phone ?? null, whatsappNumber: contact?.whatsappNumber ?? null });
 
-      const openEmail = (subject: string, _contextType: Recommendation["id"]) => {
-        openComposer({
-          to: contact?.email ?? "",
-          subject,
-          body: "",
-          context: {
-            type: "general",
-            contactName,
-          },
-        });
-      };
-
-      // AI-suggested action from insight snapshot
-      if (insight?.suggestedAction) {
-        const sa = insight.suggestedAction;
-        const iconMap: Record<string, React.ElementType> = {
-          schedule_call: Phone,
-          send_whatsapp: MessageSquare,
-          send_email: Mail,
-          enroll_in_sequence: Send,
-          create_task: CheckCircle,
-          create_invoice: FileText,
-          book_appointment: Calendar,
-          review_dormant: Clock,
+        const addTask = async (title: string, priority: "NORMAL" | "HIGH" | "LOW" = "NORMAL") => {
+          const res = await addContactTask(contactId as string, title, { priority });
+          if (res.data) {
+            toast.success("Task created");
+          } else {
+            toast.error(res.error ?? "Failed to create task");
+            throw new Error(res.error ?? "Failed");
+          }
         };
 
-        let action: (() => void | Promise<void>) | undefined;
-        switch (sa.kind) {
-          case "send_email":
-            action = () => openEmail(sa.prefill?.subject || "Quick follow-up", "ai-suggested");
-            break;
-          case "send_whatsapp":
-            action = () => {
-              if (!phone) { toast.error("No phone number available"); return; }
-              window.open(buildWhatsAppLink({ to: phone, text: sa.prefill?.message ?? "", country: ownBusinessCountry() }), "_blank", "noopener,noreferrer");
-            };
-            break;
-          case "schedule_call":
-          case "book_appointment":
-          case "create_task":
-            action = () => addTask(sa.prefill?.taskTitle ?? sa.label, (sa.prefill?.priority as "NORMAL" | "HIGH" | "LOW") ?? "NORMAL");
-            break;
-          case "create_invoice":
-            action = () => router.push("/app/commerce?tab=invoices");
-            break;
-          case "enroll_in_sequence":
-            action = () => { toast.info("Sequences coming soon"); };
-            break;
-          case "review_dormant":
-          default:
-            action = () => openEmail("Checking in", "ai-suggested");
-            break;
+        const openEmail = (subject: string, _contextType: Recommendation["id"]) => {
+          openComposer({
+            to: contact?.email ?? "",
+            subject,
+            body: "",
+            context: {
+              type: "general",
+              contactName,
+            },
+          });
+        };
+
+        // AI-suggested action from insight snapshot
+        if (insight?.suggestedAction) {
+          const sa = insight.suggestedAction;
+          const iconMap: Record<string, React.ElementType> = {
+            schedule_call: Phone,
+            send_whatsapp: MessageSquare,
+            send_email: Mail,
+            enroll_in_sequence: Send,
+            create_task: CheckCircle,
+            create_invoice: FileText,
+            book_appointment: Calendar,
+            review_dormant: Clock,
+          };
+
+          let action: (() => void | Promise<void>) | undefined;
+          switch (sa.kind) {
+            case "send_email":
+              action = () => openEmail(sa.prefill?.subject || "Quick follow-up", "ai-suggested");
+              break;
+            case "send_whatsapp":
+              action = () => {
+                if (!phone) { toast.error("No phone number available"); return; }
+                window.open(buildWhatsAppLink({ to: phone, text: sa.prefill?.message ?? "", country: ownBusinessCountry() }), "_blank", "noopener,noreferrer");
+              };
+              break;
+            case "schedule_call":
+            case "book_appointment":
+            case "create_task":
+              action = () => addTask(sa.prefill?.taskTitle ?? sa.label, (sa.prefill?.priority as "NORMAL" | "HIGH" | "LOW") ?? "NORMAL");
+              break;
+            case "create_invoice":
+              action = () => router.push("/app/commerce?tab=invoices");
+              break;
+            case "enroll_in_sequence":
+              action = () => { toast.info("Sequences coming soon"); };
+              break;
+            case "review_dormant":
+            default:
+              action = () => openEmail("Checking in", "ai-suggested");
+              break;
+          }
+
+          recs.push({
+            id: "ai-suggested",
+            icon: iconMap[sa.kind] || Lightbulb,
+            title: sa.label,
+            description: sa.description,
+            priority: "high",
+            actionLabel: "Act now",
+            action,
+          });
         }
 
-        recs.push({
-          id: "ai-suggested",
-          icon: iconMap[sa.kind] || Lightbulb,
-          title: sa.label,
-          description: sa.description,
-          priority: "high",
-          actionLabel: "Act now",
-          action,
-        });
-      }
+        // Churn risk warning
+        if (insight && insight.churnRisk > 50) {
+          recs.push({
+            id: "churn-risk",
+            icon: AlertTriangle,
+            title: "Churn Risk Detected",
+            description: insight.churnRiskReason || `Churn risk is at ${insight.churnRisk}%. Re-engage this contact promptly.`,
+            priority: "high",
+            actionLabel: "Reach out",
+            action: () => openEmail("Checking in", "churn-risk"),
+          });
+        }
 
-      // Churn risk warning
-      if (insight && insight.churnRisk > 50) {
-        recs.push({
-          id: "churn-risk",
-          icon: AlertTriangle,
-          title: "Churn Risk Detected",
-          description: insight.churnRiskReason || `Churn risk is at ${insight.churnRisk}%. Re-engage this contact promptly.`,
-          priority: "high",
-          actionLabel: "Reach out",
-          action: () => openEmail("Checking in", "churn-risk"),
-        });
-      }
+        // Outstanding balance
+        if (revenue && revenue.outstandingBalance > 0) {
+          recs.push({
+            id: "outstanding",
+            icon: FileText,
+            title: "Outstanding Balance",
+            description: `This contact has ${new Intl.NumberFormat("en-US", { style: "currency", currency: revenue.currency || "USD" }).format(revenue.outstandingBalance)} in unpaid invoices.`,
+            priority: revenue.outstandingBalance > 1000 ? "high" : "medium",
+            actionLabel: "Send reminder",
+            action: () => openEmail("Friendly reminder: outstanding invoice", "outstanding"),
+          });
+        }
 
-      // Outstanding balance
-      if (revenue && revenue.outstandingBalance > 0) {
-        recs.push({
-          id: "outstanding",
-          icon: FileText,
-          title: "Outstanding Balance",
-          description: `This contact has ${new Intl.NumberFormat("en-US", { style: "currency", currency: revenue.currency || "USD" }).format(revenue.outstandingBalance)} in unpaid invoices.`,
-          priority: revenue.outstandingBalance > 1000 ? "high" : "medium",
-          actionLabel: "Send reminder",
-          action: () => openEmail("Friendly reminder: outstanding invoice", "outstanding"),
-        });
-      }
+        // Low momentum
+        if (momentum && momentum.score < 40) {
+          recs.push({
+            id: "low-momentum",
+            icon: TrendingUp,
+            title: "Low Engagement Momentum",
+            description: `Momentum score is ${momentum.score}/100. Consider a re-engagement campaign.`,
+            priority: "medium",
+            actionLabel: "Plan outreach",
+            action: () => addTask("Plan re-engagement outreach", "HIGH"),
+          });
+        }
 
-      // Low momentum
-      if (momentum && momentum.score < 40) {
-        recs.push({
-          id: "low-momentum",
-          icon: TrendingUp,
-          title: "Low Engagement Momentum",
-          description: `Momentum score is ${momentum.score}/100. Consider a re-engagement campaign.`,
-          priority: "medium",
-          actionLabel: "Plan outreach",
-          action: () => addTask("Plan re-engagement outreach", "HIGH"),
-        });
-      }
+        // Open quotes follow-up
+        if (revenue && revenue.openQuotes > 0) {
+          recs.push({
+            id: "open-quotes",
+            icon: Target,
+            title: "Open Quotes Follow-up",
+            description: `${revenue.openQuotes} open quote${revenue.openQuotes > 1 ? "s" : ""} waiting for response. Follow up to close the deal.`,
+            priority: "medium",
+            actionLabel: "Follow up",
+            action: () => openEmail("Following up on your quote", "open-quotes"),
+          });
+        }
 
-      // Open quotes follow-up
-      if (revenue && revenue.openQuotes > 0) {
-        recs.push({
-          id: "open-quotes",
-          icon: Target,
-          title: "Open Quotes Follow-up",
-          description: `${revenue.openQuotes} open quote${revenue.openQuotes > 1 ? "s" : ""} waiting for response. Follow up to close the deal.`,
-          priority: "medium",
-          actionLabel: "Follow up",
-          action: () => openEmail("Following up on your quote", "open-quotes"),
-        });
-      }
+        // No recent payment
+        if (revenue && !revenue.lastPaymentAt && revenue.lifetimeRevenue > 0) {
+          recs.push({
+            id: "no-recent-payment",
+            icon: Clock,
+            title: "No Recent Payment",
+            description: "This contact hasn't made a payment recently despite previous purchases.",
+            priority: "low",
+            actionLabel: "Check in",
+            action: () => openEmail("Checking in", "no-recent-payment"),
+          });
+        }
 
-      // No recent payment
-      if (revenue && !revenue.lastPaymentAt && revenue.lifetimeRevenue > 0) {
-        recs.push({
-          id: "no-recent-payment",
-          icon: Clock,
-          title: "No Recent Payment",
-          description: "This contact hasn't made a payment recently despite previous purchases.",
-          priority: "low",
-          actionLabel: "Check in",
-          action: () => openEmail("Checking in", "no-recent-payment"),
-        });
+        setRecommendations(recs);
+      } catch {
+        if (!cancelled) {
+          setRecommendations([]);
+          setLoadError({ message: "Couldn't load recommendations.", retry: true });
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-
-      setRecommendations(recs);
-      setLoading(false);
     };
     load();
-  }, [contactId, openComposer, router]);
+    return () => { cancelled = true; };
+  }, [contactId, openComposer, router, attempt]);
 
   const handleAction = async (rec: Recommendation) => {
     if (!rec.action || actingId) return;
@@ -244,14 +266,20 @@ export default function ContactRecommendationsPage() {
       <div className="flex items-center gap-2">
         <Lightbulb className="h-5 w-5 text-amber-500" />
         <h3 className="text-lg font-semibold">Recommendations</h3>
-        <span className="ml-auto text-sm text-muted-foreground">{sorted.length} suggestion{sorted.length !== 1 ? "s" : ""}</span>
+        {!loadError && (
+          <span className="ml-auto text-sm text-muted-foreground">{sorted.length} suggestion{sorted.length !== 1 ? "s" : ""}</span>
+        )}
       </div>
 
+      {loadError && <TabLoadErrorBanner error={loadError} onRetry={() => setAttempt((n) => n + 1)} />}
+
       {sorted.length === 0 ? (
-        <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
-          <CheckCircle className="mx-auto mb-2 h-8 w-8 text-green-500" />
-          <p>All caught up! No recommendations right now.</p>
-        </div>
+        !loadError ? (
+          <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
+            <CheckCircle className="mx-auto mb-2 h-8 w-8 text-green-500" />
+            <p>All caught up! No recommendations right now.</p>
+          </div>
+        ) : null
       ) : (
         <div className="space-y-3">
           {sorted.map((rec) => {

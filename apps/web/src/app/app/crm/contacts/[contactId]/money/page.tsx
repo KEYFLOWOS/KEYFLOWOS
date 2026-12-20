@@ -8,6 +8,7 @@ import { getStoredBusinessId } from "@/lib/workspace";
 import { Card } from "@keyflow/ui";
 import { eventLabel, statusLabel } from "@/lib/status-labels";
 import { DollarSign, TrendingUp, AlertCircle, Receipt, FileText, Clock } from "lucide-react";
+import { TabLoadErrorBanner, tabReadError, type TabLoadError } from "../tab-load-error";
 
 interface RevenueAction {
   type: string;
@@ -75,10 +76,16 @@ export default function ContactMoneyPage() {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [loading, setLoading] = useState(true);
+  const [summaryError, setSummaryError] = useState<TabLoadError | null>(null);
+  const [partialError, setPartialError] = useState<TabLoadError | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
     const load = async () => {
       setLoading(true);
+      setSummaryError(null);
+      setPartialError(null);
       // R0-15d: the selected business, never a literal "default" tenant; with
       // none selected there is no request.
       const businessId = getStoredBusinessId();
@@ -86,20 +93,50 @@ export default function ContactMoneyPage() {
         setLoading(false);
         return;
       }
-      const [sumRes, invRes, quoRes] = await Promise.all([
-        fetchContactRevenueSummary(contactId as string),
-        apiGet<{ data: Invoice[] }>(`/commerce/businesses/${encodeURIComponent(businessId)}/invoices?contactId=${contactId}`),
-        apiGet<{ data: Quote[] }>(`/commerce/businesses/${encodeURIComponent(businessId)}/quotes?contactId=${contactId}`),
-      ]);
-      setSummary(sumRes.data ?? null);
-      setInvoices(invRes.data?.data ?? []);
-      setQuotes(quoRes.data?.data ?? []);
-      setLoading(false);
+      try {
+        const [sumRes, invRes, quoRes] = await Promise.all([
+          fetchContactRevenueSummary(contactId as string),
+          apiGet<{ data: Invoice[] }>(`/commerce/businesses/${encodeURIComponent(businessId)}/invoices?contactId=${contactId}`),
+          apiGet<{ data: Quote[] }>(`/commerce/businesses/${encodeURIComponent(businessId)}/quotes?contactId=${contactId}`),
+        ]);
+        if (cancelled) return;
+        const sumErr = tabReadError(sumRes, "financial data");
+        const invErr = tabReadError(invRes, "invoices");
+        const quoErr = tabReadError(quoRes, "quotes");
+        setSummary(sumErr ? null : (sumRes.data ?? null));
+        setInvoices(invErr ? [] : (invRes.data?.data ?? []));
+        setQuotes(quoErr ? [] : (quoRes.data?.data ?? []));
+        setSummaryError(sumErr);
+        setPartialError(!sumErr ? (invErr ?? quoErr) : null);
+      } catch {
+        if (!cancelled) {
+          setSummary(null);
+          setInvoices([]);
+          setQuotes([]);
+          setSummaryError({ message: "Couldn't load financial data.", retry: true });
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     };
     load();
-  }, [contactId]);
+    return () => { cancelled = true; };
+  }, [contactId, attempt]);
 
   if (loading) return <div className="p-4">Loading financial data...</div>;
+
+  if (summaryError) {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <DollarSign className="h-5 w-5 text-muted-foreground" />
+          <h3 className="text-lg font-semibold">Money</h3>
+        </div>
+        <TabLoadErrorBanner error={summaryError} onRetry={() => setAttempt((n) => n + 1)} />
+      </div>
+    );
+  }
+
   if (!summary) return <div className="p-4">No financial data available.</div>;
 
   const currency = summary.currency || "USD";
@@ -125,6 +162,8 @@ export default function ContactMoneyPage() {
         <DollarSign className="h-5 w-5 text-muted-foreground" />
         <h3 className="text-lg font-semibold">Money</h3>
       </div>
+
+      {partialError && <TabLoadErrorBanner error={partialError} onRetry={() => setAttempt((n) => n + 1)} />}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {statCards.map((c) => {
