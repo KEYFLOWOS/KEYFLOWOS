@@ -566,19 +566,27 @@ function subscribeToStoredBusiness(onChange: () => void): () => void {
   };
 }
 
-const noStoredBusinessOnServer = () => null;
+/**
+ * Sentinel returned by useStoredBusinessId on the server and during the hydrating commit
+ * (FU-SOT-IDLE-FINAL-NO-CLIENT-ONLY): tells "not hydrated yet" apart from "client checked storage and found no
+ * business", matching legacy-modules.ts so consumers treating status === "idle" as a final no never settle during SSR
+ * or hydration.
+ */
+const HYDRATING = Symbol("business-settings-hydrating");
+const hydratingStoredBusiness = (): string | null | typeof HYDRATING => HYDRATING;
+const noStoredBusinessOnServer = (): string | null | typeof HYDRATING => null;
 
 /**
  * The business this browser is using, followed across a switch in this tab or another, and read again on every
  * render (FU-NAV-A1-CODEX-224 review round 1): a business stored without an announcement (refreshWorkspace's
  * membership resolution, a first business bootstrapped) is picked up on the next render, so the nav does not stay
- * on "not known" until a remount. Null on the server and while hydrating.
+ * on "not known" until a remount. Returns HYDRATING on the server and while hydrating when enabled.
  */
-function useStoredBusinessId(enabled: boolean): string | null {
+function useStoredBusinessId(enabled: boolean): string | null | typeof HYDRATING {
   const businessId = useSyncExternalStore(
     subscribeToStoredBusiness,
     () => (enabled ? getStoredBusinessId() : null),
-    noStoredBusinessOnServer,
+    enabled ? hydratingStoredBusiness : noStoredBusinessOnServer,
   );
   return enabled ? businessId : null;
 }
@@ -590,12 +598,14 @@ function useStoredBusinessId(enabled: boolean): string | null {
  */
 export function useBusinessSettings(forBusinessId?: string | null): BusinessSettingsState {
   const stored = useStoredBusinessId(forBusinessId === undefined);
-  const businessId = (forBusinessId === undefined ? stored : forBusinessId) || null;
+  const hydrating = forBusinessId === undefined && stored === HYDRATING;
+  const resolvedStored = stored === HYDRATING ? null : stored;
+  const businessId: string | null = (forBusinessId === undefined ? resolvedStored : forBusinessId) || null;
 
   const entry = useSyncExternalStore(
     subscribe,
-    () => entryOf(businessId),
-    () => (businessId ? LOADING : IDLE),
+    () => (hydrating ? LOADING : entryOf(businessId)),
+    () => (hydrating || businessId ? LOADING : IDLE),
   );
   // Who is acting, as of this render: when it changes under a mounted reader, the business is read again as them.
   const member = actingMember();

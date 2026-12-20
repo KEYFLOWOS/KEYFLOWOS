@@ -607,4 +607,30 @@ describe("SALES-ORDERS-TAB: Sales > Orders for a business that sells products", 
       cleanup();
     }
   });
+
+  it("SOT-19 (FU-SOT-IDLE-FINAL-NO-CLIENT-ONLY): refused Orders settles activeTab on Snapshot even when URL searchParams have not yet dropped ?tab=orders", () => {
+    // Pin the render-time `if (activeTab === "orders" && ordersRefused) setActiveTab("snapshot")` guard directly,
+    // independently of the effect that removes ?tab=orders via replaceState (which would otherwise also reset via urlTabKey).
+    resetAnswers();
+    legacy.modules = [];
+    window.history.replaceState({}, "", "/app/commerce?tab=orders");
+    const replaceSpy = vi.spyOn(window.history, "replaceState").mockImplementation(() => {});
+    try {
+      const { rerender } = render(<CommercePage />);
+      expect(activeTab()).toBe("snapshot");
+      expect(shown()).toEqual(["snapshot"]);
+      expect(urlTab()).toBe("orders");
+
+      // Answers later allow Orders while ?tab=orders is still unchanged in searchParams (urlTabKey did not change).
+      resetAnswers();
+      act(() => rerender(<CommercePage />));
+      expect(tabNames()).toContain("Orders");
+      expect(activeTab()).toBe("snapshot");
+      expect(shown()).toEqual(["snapshot"]);
+      expect(screen.queryByLabelText("Search orders")).toBeNull();
+      expect(pathsRead().filter((p) => p.includes("/orders"))).toEqual([]);
+    } finally {
+      replaceSpy.mockRestore();
+    }
+  });
 });
