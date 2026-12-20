@@ -41,7 +41,7 @@ const ID = {
 
 const CUSTOMER_EMAIL = `${P}buyer@test.local`;
 
-let db: any;
+let db: Awaited<typeof import("@keyflow/db")>["db"];
 let orderSeq = 0;
 
 async function cleanup() {
@@ -56,7 +56,7 @@ async function cleanup() {
   ]) {
     try {
       await db.$executeRawUnsafe(sql);
-    } catch (_err) {
+    } catch {
       /* best-effort cleanup */
     }
   }
@@ -126,9 +126,9 @@ async function seedAbandonedOrder(metadata: Record<string, unknown> = {}) {
 
 function makeScheduler(options?: {
   findOrCreateContact?: (businessId: string, input: Record<string, unknown>) => Promise<{ id: string } | null>;
-  prismaClient?: any;
+  prismaClient?: typeof db;
 }) {
-  const prismaService = { client: options?.prismaClient ?? db } as any;
+  const prismaService = { client: options?.prismaClient ?? db } as never;
   const crmService = {
     findOrCreateContact:
       options?.findOrCreateContact ??
@@ -139,10 +139,10 @@ function makeScheduler(options?: {
           select: { id: true },
         });
       }),
-  } as any;
+  } as never;
   const timelineService = {
     logContactEvent: vi.fn().mockResolvedValue(null),
-  } as any;
+  } as never;
   return new AbandonedCheckoutScheduler(prismaService, crmService, timelineService);
 }
 
@@ -178,7 +178,7 @@ describe('W11-ORDER-METADATA-WRITERS (F-27): one-statement order metadata writes
     });
 
     const scheduler = makeScheduler({
-      findOrCreateContact: async (businessId: string, input: Record<string, unknown>) => {
+      findOrCreateContact: async (businessId: string, _input: Record<string, unknown>) => {
         if (businessId !== ID.biz) return null;
         signalEntered();
         await holdContact;
@@ -202,7 +202,7 @@ describe('W11-ORDER-METADATA-WRITERS (F-27): one-statement order metadata writes
     await runPromise;
 
     const reloaded = await db.marketplaceOrder.findUnique({ where: { id: order.id } });
-    const meta = reloaded?.metadata as Record<string, any>;
+    const meta = reloaded?.metadata as Record<string, unknown>;
     expect(typeof meta?.abandonedFollowupAt).toBe('string');
     expect(meta?.statusTimeline).toEqual(
       expect.arrayContaining([
@@ -242,7 +242,7 @@ describe('W11-ORDER-METADATA-WRITERS (F-27): one-statement order metadata writes
           return new Proxy(target.contactTask, {
             get(ctTarget, ctProp, ctReceiver) {
               if (ctProp === 'create') {
-                return (args: any) => {
+                return (args: Parameters<typeof db.contactTask.create>[0]) => {
                   if (failOnce && args?.data?.businessId === ID.biz) {
                     failOnce = false;
                     return Promise.reject(new Error('v66j_ simulated contactTask.create failure'));
@@ -317,11 +317,11 @@ describe('W11-ORDER-METADATA-WRITERS (F-27): one-statement order metadata writes
       emit: (name: string, payload: unknown) => {
         emitted.push({ name, payload });
       },
-    } as any;
-    const catalogStub = {} as any;
-    const shopify = new ShopifyService({ client: db } as any, eventsStub, catalogStub);
+    } as never;
+    const catalogStub = {} as never;
+    const shopify = new ShopifyService({ client: db } as never, eventsStub, catalogStub);
 
-    vi.spyOn(shopify as any, 'getCredentials').mockResolvedValue({
+    vi.spyOn(shopify as unknown as { getCredentials: (...args: unknown[]) => Promise<unknown> }, 'getCredentials').mockResolvedValue({
       shopDomain: 'v66j-test.myshopify.com',
       accessToken: 'shpat_v66j_stub',
     });
@@ -351,14 +351,14 @@ describe('W11-ORDER-METADATA-WRITERS (F-27): one-statement order metadata writes
         },
       ],
     };
-    vi.spyOn(shopify as any, 'shopifyRequest').mockResolvedValue({ orders: [shopifyPayload] });
+    vi.spyOn(shopify as unknown as { shopifyRequest: (...args: unknown[]) => Promise<unknown> }, 'shopifyRequest').mockResolvedValue({ orders: [shopifyPayload] });
 
     const res = await shopify.syncOrders(ID.biz);
     expect(res).toEqual({ imported: 0, updated: 1 });
 
     const reloaded = await db.marketplaceOrder.findUnique({ where: { id: existingOrder.id } });
     expect(reloaded?.paymentStatus).toBe('PAID');
-    const meta = reloaded?.metadata as Record<string, any>;
+    const meta = reloaded?.metadata as Record<string, unknown>;
     expect(meta.shopifyOrderId).toBe(shopifyId);
     expect(meta.financialStatus).toBe('paid');
     expect(meta.fulfillmentStatus).toBe('fulfilled');
