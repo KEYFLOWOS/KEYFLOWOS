@@ -12,11 +12,25 @@ import {
   Quote,
 } from "@/lib/client";
 import { apiGet } from "@/lib/api";
+import { readState as classifyReadState, type ReadState } from "@/lib/failure-kit";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
 import { getAllProductImages } from "@/lib/image-store";
 import { useCommerceIntegrations } from "./use-commerce-integrations";
 
-export function useCommerceShell() {
+export interface UseCommerceShellOptions {
+  /** FU-SALES-REFUSED-PAGE: skip revenue list reads when member's revenue level is known to be none. */
+  skipRevenueReads?: boolean;
+}
+
+export interface CommerceListReadStates {
+  products: ReadState;
+  invoices: ReadState;
+  contacts: ReadState;
+  quotes: ReadState;
+}
+
+export function useCommerceShell(options?: UseCommerceShellOptions) {
+  const skipRevenueReads = Boolean(options?.skipRevenueReads);
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [businessCurrency, setBusinessCurrency] = useState<string>("TTD");
   const [workspaceLoading, setWorkspaceLoading] = useState(true);
@@ -28,9 +42,11 @@ export function useCommerceShell() {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [readStates, setReadStates] = useState<CommerceListReadStates | null>(null);
+  const [readState, setReadState] = useState<ReadState | null>(null);
   const [cachedImages, setCachedImages] = useState<Record<string, string>>({});
 
-  const integrations = useCommerceIntegrations(businessId);
+  const integrations = useCommerceIntegrations(skipRevenueReads ? null : businessId);
   const requestIdRef = useRef(0);
   const mountedRef = useRef(true);
 
@@ -53,10 +69,15 @@ export function useCommerceShell() {
 
   useEffect(() => {
     if (!businessId) return;
+    if (skipRevenueReads) {
+      requestIdRef.current += 1;
+      return;
+    }
     const currentRequestId = ++requestIdRef.current;
     const load = async () => {
       setLoading(true);
       setError(null);
+      setReadState(null);
       try {
         // MOUNT-QUOTES (D-153): no Gmail probe on load. Nothing on the Sales
         // page read the status (the invoices list and detail fetch their
@@ -89,6 +110,18 @@ export function useCommerceShell() {
             });
           }
         }
+        const states: CommerceListReadStates = {
+          products: classifyReadState(productsRes, { what: "products" }),
+          invoices: classifyReadState(invoicesRes, { what: "invoices" }),
+          contacts: classifyReadState(contactsRes, { what: "contacts" }),
+          quotes: classifyReadState(quotesRes, { what: "quotes" }),
+        };
+        setReadStates(states);
+        const ordered = [states.products, states.invoices, states.contacts, states.quotes];
+        const noAccess = ordered.find((s) => s.kind === "no-access");
+        const failed = ordered.find((s) => s.kind === "failed");
+        setReadState(noAccess ?? failed ?? { kind: "ok" });
+
         if (productsRes.error) setError(productsRes.error);
         if (invoicesRes.error && !productsRes.error) setError(invoicesRes.error);
         if (contactsRes.error && !productsRes.error && !invoicesRes.error) setError(contactsRes.error);
@@ -103,7 +136,9 @@ export function useCommerceShell() {
         }
       } catch (err) {
         if (currentRequestId !== requestIdRef.current || !mountedRef.current) return;
-        setError(err instanceof Error ? err.message : "Failed to load data");
+        const msg = err instanceof Error ? err.message : "Failed to load data";
+        setError(msg);
+        setReadState({ kind: "failed", message: `Couldn't load the sales records: ${msg}` });
       } finally {
         if (currentRequestId === requestIdRef.current && mountedRef.current) {
           setLoading(false);
@@ -112,10 +147,10 @@ export function useCommerceShell() {
     };
     void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [businessId]);
+  }, [businessId, skipRevenueReads]);
 
   useEffect(() => {
-    if (!businessId) return;
+    if (!businessId || skipRevenueReads) return;
     const handleVisibility = () => {
       if (document.visibilityState === "visible" && businessId && mountedRef.current) {
         const reload = async () => {
@@ -133,10 +168,10 @@ export function useCommerceShell() {
     };
     document.addEventListener("visibilitychange", handleVisibility);
     return () => document.removeEventListener("visibilitychange", handleVisibility);
-  }, [businessId]);
+  }, [businessId, skipRevenueReads]);
 
   const refreshProducts = useCallback(async () => {
-    if (!businessId) return;
+    if (!businessId || skipRevenueReads) return;
     try {
       const res = await fetchProducts(businessId);
       if (mountedRef.current) {
@@ -145,7 +180,7 @@ export function useCommerceShell() {
     } catch (__nfErr) { console.warn(`[use-commerce-shell] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // ignore refresh errors
     }
-  }, [businessId]);
+  }, [businessId, skipRevenueReads]);
 
   return {
     businessId,
@@ -159,8 +194,10 @@ export function useCommerceShell() {
     quotes,
     setQuotes,
     contacts,
-    loading,
-    error,
+    loading: skipRevenueReads ? false : loading,
+    error: skipRevenueReads ? null : error,
+    readStates: skipRevenueReads ? null : readStates,
+    readState: skipRevenueReads ? null : readState,
     cachedImages,
     setCachedImages,
     refreshProducts,

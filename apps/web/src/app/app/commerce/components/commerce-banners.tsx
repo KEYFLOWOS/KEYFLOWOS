@@ -2,6 +2,8 @@
 
 import { ArrowRight } from "lucide-react";
 import { PlanLimitBanner } from "@/components/ui/upgrade-prompt";
+import { NoAccessState } from "@/components/ui/no-access-state";
+import { readState as classifyReadState, type ReadState } from "@/lib/failure-kit";
 
 interface LimitCheck {
   current: number;
@@ -21,6 +23,9 @@ interface CommerceBannersProps {
   crossModuleOrigin: string;
   limitCheck: LimitCheck;
   shellError: string | null;
+  shellReadState?: ReadState | null;
+  /** FU-SALES-REFUSED-PAGE: when the KPI strip or page already renders NoAccessState, suppress duplicate banner copy. */
+  suppressNoAccess?: boolean;
 }
 
 /** Commerce banner queue — renders at most ONE banner at a time.
@@ -34,12 +39,25 @@ export function CommerceBanners({
   crossModuleOrigin,
   limitCheck,
   shellError,
+  shellReadState,
+  suppressNoAccess = false,
 }: CommerceBannersProps) {
-  // P1 — Shell error (always wins)
-  if (shellError) {
+  const effectiveRead: ReadState | null =
+    shellReadState && shellReadState.kind !== "ok"
+      ? shellReadState
+      : shellError
+        ? classifyReadState({ data: null, error: shellError }, { what: "the sales records" })
+        : null;
+
+  // P1 — Shell refusal or failure (always wins)
+  if (effectiveRead?.kind === "no-access") {
+    if (suppressNoAccess) return null;
+    return <NoAccessState variant="inline" message={effectiveRead.message} what="sales" />;
+  }
+  if (effectiveRead?.kind === "failed") {
     return (
-      <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200 flex items-center gap-2">
-        <span className="text-amber-400">!</span> {shellError}
+      <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200 flex items-center gap-2" role="alert">
+        <span className="text-amber-400">!</span> {effectiveRead.message}
       </div>
     );
   }

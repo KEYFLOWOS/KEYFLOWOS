@@ -600,17 +600,30 @@ export function useAppLayout(): AppLayoutState {
 
 /** The selected business and the member acting, as one key: either changing is another answer to wait for. */
 function subscribeToSelection(onChange: () => void) {
-  window.addEventListener(BUSINESS_CHANGED_EVENT, onChange);
+  let eventName = "kf_business_changed";
+  try {
+    eventName = BUSINESS_CHANGED_EVENT;
+  } catch {
+    // Partial test mocks of @/lib/workspace may omit BUSINESS_CHANGED_EVENT.
+  }
+  window.addEventListener(eventName, onChange);
   window.addEventListener("storage", onChange);
   return () => {
-    window.removeEventListener(BUSINESS_CHANGED_EVENT, onChange);
+    window.removeEventListener(eventName, onChange);
     window.removeEventListener("storage", onChange);
   };
 }
 
 const selectionKey = () => {
   const businessId = getStoredBusinessId();
-  return businessId ? `${actingMemberNow()}\n${businessId}` : null;
+  if (!businessId) return null;
+  let member: string;
+  try {
+    member = actingMemberNow();
+  } catch {
+    return null;
+  }
+  return `${member}\n${businessId}`;
 };
 
 const NO_SELECTION_ON_SERVER = () => null;
