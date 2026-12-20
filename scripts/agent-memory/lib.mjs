@@ -1479,6 +1479,318 @@ export function resolveDecision(key, rulings) {
   return ruled.length ? ruled : rows.map((r) => ({ ...r, unresolved: true }));
 }
 
+// ---------------------------------------------------------------- ruling relations (RR-BUNDLE-RULING-CONFLICTS)
+
+const RELATION_ACTIVE_RE =
+  /\b(supersedes|refines|widens|replaces|reverses|narrows|resolves)\b([^.;:!?\n]{0,45}?)(D-\d+(?:\s*(?:,|and)\s*D-\d+)*)/gi;
+const RELATION_PASSIVE_SUBJECT_RE =
+  /(D-\d+(?:\s*(?:,|and)\s*D-\d+)*)\s+(?:(?:is|are)\s+(?:now\s+)?)?(superseded|refined|widened|replaced|reversed|narrowed|resolved)\b(?!\s+by\b)/gi;
+const RELATION_PASSIVE_BY_RE =
+  /\b(superseded|refined|widened|replaced|reversed|narrowed|resolved)\s+by\s+(D-\d+(?:\s*(?:,|and)\s*D-\d+)*)/gi;
+
+const PARTICIPLE_TO_RELATION = {
+  superseded: 'supersedes',
+  refined: 'refines',
+  widened: 'widens',
+  replaced: 'replaces',
+  reversed: 'reverses',
+  narrowed: 'narrows',
+  resolved: 'resolves',
+};
+
+const RELATION_PAST = {
+  supersedes: 'superseded',
+  refines: 'refined',
+  widens: 'widened',
+  replaces: 'replaced',
+  reverses: 'reversed',
+  narrows: 'narrowed',
+  resolves: 'resolved',
+};
+
+function rulingNum(id) {
+  const m = String(id).match(/^D-(\d+)$/);
+  return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;
+}
+
+function extractDIds(listText) {
+  return [...String(listText).matchAll(/\bD-\d+\b/g)].map((m) => m[0]);
+}
+
+/**
+ * RR-BUNDLE-RULING-CONFLICTS: extract directional edges `{ from, to, relation, line }` from BUILD-MAP ruling rows
+ * using a closed verb list (`supersedes`, `refines`, `widens`/`is widened`, `replaces`, `reverses`, `narrows`, `resolves`).
+ * Plain mentions without a relation verb yield no edge. Deterministic ordering.
+ */
+export function rulingRelations(rulings) {
+  const edges = [];
+  const seen = new Set();
+  const add = (from, to, relation, line) => {
+    if (!from || !to || from === to) return;
+    const key = `${from}|${to}|${relation}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    edges.push({ from, to, relation, line });
+  };
+
+  for (const r of rulings ?? []) {
+    if (!r?.id || OPEN_QUESTIONS_HEADING.test(r.heading ?? '')) continue;
+    const chunks = [r.text ?? '', r.effect ?? ''].flatMap((t) => rulingSentences(t));
+    for (const sentence of chunks) {
+      RELATION_ACTIVE_RE.lastIndex = 0;
+      let m;
+      while ((m = RELATION_ACTIVE_RE.exec(sentence)) !== null) {
+        const verb = m[1].toLowerCase();
+        const gap = m[2] ?? '';
+        // Do not bridge across a second D-id in the gap (avoids unrelated clauses).
+        if (/\bD-\d+\b/.test(gap)) continue;
+        for (const target of extractDIds(m[3])) add(r.id, target, verb, r.line);
+      }
+
+      RELATION_PASSIVE_SUBJECT_RE.lastIndex = 0;
+      while ((m = RELATION_PASSIVE_SUBJECT_RE.exec(sentence)) !== null) {
+        const rel = PARTICIPLE_TO_RELATION[m[2].toLowerCase()];
+        if (!rel) continue;
+        for (const target of extractDIds(m[1])) add(r.id, target, rel, r.line);
+      }
+
+      RELATION_PASSIVE_BY_RE.lastIndex = 0;
+      while ((m = RELATION_PASSIVE_BY_RE.exec(sentence)) !== null) {
+        const rel = PARTICIPLE_TO_RELATION[m[1].toLowerCase()];
+        if (!rel) continue;
+        for (const actor of extractDIds(m[2])) add(actor, r.id, rel, r.line);
+      }
+    }
+  }
+
+  edges.sort((a, b) => {
+    const df = rulingNum(a.from) - rulingNum(b.from);
+    if (df !== 0) return df;
+    const dt = rulingNum(a.to) - rulingNum(b.to);
+    if (dt !== 0) return dt;
+    if (a.relation !== b.relation) return a.relation < b.relation ? -1 : 1;
+    return (a.line ?? 0) - (b.line ?? 0);
+  });
+  return edges;
+}
+
+// ---------------------------------------------------------------- proof profiles (RR-BUNDLE-PROOF-PROFILE)
+
+export const PROOF_PROFILES_PATH = 'docs/intelligence/research/contracts/PROOF-PROFILES.yaml';
+
+const TENANT_PROFILE_RULINGS = new Set(['D-100', 'D-128', 'D-226', 'D-227', 'D-233', 'D-234', 'D-238']);
+const EXTERNAL_EFFECT_PATH_PREFIXES = [
+  'apps/server/src/modules/communications/',
+  'apps/server/src/modules/notifications/',
+  'apps/server/src/modules/payments/',
+  'apps/server/src/modules/webhooks/',
+];
+
+/**
+ * Recorded deterministic rule table mapping packet metadata + cited rulings to research proof profiles.
+ * Every rule is named so bundles report `matched_by` explicitly.
+ */
+export const PROOF_PROFILE_RULES = [
+  {
+    name: 'tenant-ruling',
+    profile: 'TENANT_AUTHORITY_DATA_BOUNDARY',
+    matches: ({ decisionIds, citedRulingTexts }) =>
+      decisionIds.some((id) => TENANT_PROFILE_RULINGS.has(id)) ||
+      citedRulingTexts.some((t) => [...TENANT_PROFILE_RULINGS].some((id) => mentionsRuling(t, id))),
+  },
+  {
+    name: 'prisma-write-set',
+    profile: 'TENANT_AUTHORITY_DATA_BOUNDARY',
+    matches: ({ writePaths }) => writePaths.some((p) => p.startsWith('packages/db/prisma/')),
+  },
+  {
+    name: 'external-effect-ruling',
+    profile: 'EXTERNAL_EFFECT_CERTAINTY',
+    matches: ({ decisionIds, citedRulingTexts }) =>
+      decisionIds.includes('D-103') || citedRulingTexts.some((t) => mentionsRuling(t, 'D-103')),
+  },
+  {
+    name: 'external-effect-write-set',
+    profile: 'EXTERNAL_EFFECT_CERTAINTY',
+    matches: ({ writePaths }) =>
+      writePaths.some(
+        (p) =>
+          EXTERNAL_EFFECT_PATH_PREFIXES.some((prefix) => p.startsWith(prefix)) ||
+          p.includes('key-autonomy/safety-shell.service.ts'),
+      ),
+  },
+  {
+    name: 'gate-lane',
+    profile: 'CONTROL_AUTHORITY_STATE',
+    matches: ({ packet }) => packet?.lane === 'gate',
+  },
+  {
+    name: 'agent-control-write-set',
+    profile: 'CONTROL_AUTHORITY_STATE',
+    matches: ({ writePaths }) => writePaths.some((p) => p.startsWith('scripts/agent-control/')),
+  },
+];
+
+function dedupeStrings(items) {
+  const out = [];
+  const seen = new Set();
+  for (const item of items) {
+    if (typeof item !== 'string' || !item || seen.has(item)) continue;
+    seen.add(item);
+    out.push(item);
+  }
+  return out;
+}
+
+/**
+ * RR-BUNDLE-PROOF-PROFILE: evaluate recorded PROOF_PROFILE_RULES against a packet and parsed PROOF-PROFILES.yaml.
+ * Returns `{ matched: [{ id, authority_class, matched_by, reachability_checks, fastest_falsification, semantic_proofs, adversarial_proofs, final_admission }], matched_by }`.
+ */
+export function selectProofProfiles(packet, profilesDoc, { resolvedDecisionIds = [], citedRulingTexts = [] } = {}) {
+  const profilesMap = profilesDoc?.profiles;
+  if (!profilesMap || typeof profilesMap !== 'object' || Array.isArray(profilesMap)) {
+    return { matched: [], matched_by: [] };
+  }
+  const decisionIds = dedupeStrings([...(packet?.decisions ?? []), ...resolvedDecisionIds]);
+  const writePaths = dedupeStrings(
+    (packet?.files ?? []).flatMap((entry) => {
+      const extracted = extractWriteSetPatterns(entry);
+      const norm = normalizePlanPath(entry);
+      return norm ? [...extracted, norm] : extracted;
+    }),
+  );
+  const ctx = { packet, decisionIds, citedRulingTexts, writePaths };
+  const rulesByProfile = new Map();
+  const allRules = [];
+  for (const rule of PROOF_PROFILE_RULES) {
+    if (!rule.matches(ctx)) continue;
+    if (!profilesMap[rule.profile]) continue;
+    allRules.push(rule.name);
+    const list = rulesByProfile.get(rule.profile) ?? [];
+    list.push(rule.name);
+    rulesByProfile.set(rule.profile, list);
+  }
+  const authorityClass = typeof profilesDoc.authority === 'string' && profilesDoc.authority ? profilesDoc.authority : 'RESEARCH_ONLY';
+  const matched = [];
+  for (const [profileId, matchedBy] of rulesByProfile.entries()) {
+    const def = profilesMap[profileId];
+    if (!def || typeof def !== 'object') continue;
+    matched.push({
+      id: profileId,
+      authority_class: authorityClass,
+      matched_by: matchedBy,
+      reachability_checks: Array.isArray(def.reachability_checks) ? def.reachability_checks.slice() : [],
+      fastest_falsification: Array.isArray(def.fastest_falsification) ? def.fastest_falsification.slice() : [],
+      semantic_proofs: Array.isArray(def.semantic_proofs) ? def.semantic_proofs.slice() : [],
+      adversarial_proofs: Array.isArray(def.adversarial_proofs) ? def.adversarial_proofs.slice() : [],
+      final_admission: Array.isArray(def.final_admission) ? def.final_admission.slice() : [],
+    });
+  }
+  return { matched, matched_by: dedupeStrings(allRules) };
+}
+
+// ---------------------------------------------------------------- hotspots (RR-HOTSPOT-SCANNER)
+
+export const BULK_COMMIT_FILE_LIMIT = 200;
+
+/**
+ * Generated files excluded from hotspot rankings and co-change lists.
+ */
+export function isGeneratedHotspotPath(filePath) {
+  const p = strictNormalizeRelPath(filePath);
+  if (!p) return true;
+  return (
+    /^docs\/reconstruction\/handoff\/V1-STATUS\./.test(p) ||
+    /^architecture\/[^/]+\.json$/.test(p) ||
+    p === 'pnpm-lock.yaml'
+  );
+}
+
+/**
+ * RR-HOTSPOT-SCANNER: compute deterministic per-path churn, fix density, and co-change from non-merge numstat commits.
+ * Commits touching more than `bulkLimit` (default 200) files are excluded from co-change and counted in `excluded_bulk`.
+ * Generated paths are excluded. Never reads or emits author or session data.
+ */
+export function computeHotspots(commits, { bulkLimit = BULK_COMMIT_FILE_LIMIT, topCoChanged = 10 } = {}) {
+  const stats = new Map();
+  let commitsScanned = 0;
+  let excludedBulk = 0;
+
+  for (const commit of commits ?? []) {
+    commitsScanned += 1;
+    const isFix = subjectType(commit?.subject ?? '') === 'fix';
+    const rawFiles = Array.isArray(commit?.files) ? commit.files : [];
+    const rawUnique = new Set();
+    const perFile = new Map();
+    for (const f of rawFiles) {
+      const rawPath = typeof f === 'string' ? f : f?.path;
+      const norm = strictNormalizeRelPath(rawPath);
+      if (!norm) continue;
+      rawUnique.add(norm);
+      if (isGeneratedHotspotPath(norm)) continue;
+      const added = typeof f === 'object' && f !== null && Number.isFinite(Number(f.added)) ? Number(f.added) : 0;
+      const deleted = typeof f === 'object' && f !== null && Number.isFinite(Number(f.deleted)) ? Number(f.deleted) : 0;
+      const prev = perFile.get(norm) ?? { added: 0, deleted: 0 };
+      prev.added += added;
+      prev.deleted += deleted;
+      perFile.set(norm, prev);
+    }
+
+    for (const [path, delta] of perFile.entries()) {
+      let row = stats.get(path);
+      if (!row) {
+        row = { path, commits: 0, churn: 0, fix_commits: 0, co: new Map() };
+        stats.set(path, row);
+      }
+      row.commits += 1;
+      row.churn += delta.added + delta.deleted;
+      if (isFix) row.fix_commits += 1;
+    }
+
+    if (rawUnique.size > bulkLimit) {
+      excludedBulk += 1;
+      continue;
+    }
+
+    const paths = [...perFile.keys()];
+    for (let i = 0; i < paths.length; i += 1) {
+      const a = stats.get(paths[i]);
+      for (let j = i + 1; j < paths.length; j += 1) {
+        const pb = paths[j];
+        const b = stats.get(pb);
+        a.co.set(pb, (a.co.get(pb) ?? 0) + 1);
+        b.co.set(paths[i], (b.co.get(paths[i]) ?? 0) + 1);
+      }
+    }
+  }
+
+  const files = [...stats.values()]
+    .map((row) => {
+      const co_changed = [...row.co.entries()]
+        .sort((a, b) => (b[1] !== a[1] ? b[1] - a[1] : a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+        .slice(0, topCoChanged)
+        .map(([path, together]) => ({ path, together }));
+      return {
+        path: row.path,
+        commits: row.commits,
+        churn: row.churn,
+        fix_commits: row.fix_commits,
+        co_changed,
+      };
+    })
+    .sort((a, b) => {
+      if (b.commits !== a.commits) return b.commits - a.commits;
+      if (b.churn !== a.churn) return b.churn - a.churn;
+      return a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
+    });
+
+  return {
+    commits_scanned: commitsScanned,
+    excluded_bulk: excludedBulk,
+    files,
+  };
+}
+
 // ---------------------------------------------------------------- bundle
 
 export const BRIEF_POINTERS = {
@@ -1515,7 +1827,20 @@ const STOP_CONDITIONS = [
  * and the fields left empty are listed in `departures`.
  * fileExists: (path) => boolean, checked at the snapshot ref.
  */
-export function buildBundle({ plan, packetId, rulings, statusById, fileExists, mainSha, statusSource, ref = 'origin/main' }) {
+export function buildBundle({
+  plan,
+  packetId,
+  rulings,
+  statusById,
+  fileExists,
+  mainSha,
+  statusSource,
+  ref = 'origin/main',
+  proofProfiles = undefined,
+  proofProfilesError = null,
+  hotspotReport = null,
+  historyCommits = null,
+}) {
   const packet = plan.packets.find((p) => p.id === packetId);
   if (!packet) return null;
   const reasons = [];
@@ -1525,7 +1850,49 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
     return { key, rows };
   });
   if (!rulings.some((r) => r.id === 'D-222')) reasons.push(`standing directive D-222 not found in ${BUILD_MAP_PATH} at ${mainSha.slice(0, 8)}`);
-  const write_set = (packet.files ?? []).map((path) => ({ path, exists: Boolean(fileExists(path)) }));
+
+  // RR-BUNDLE-RULING-CONFLICTS: report every supersedes/refines/widens/replaces/reverses/narrows/resolves edge touching a cited ruling.
+  const citedIds = new Set();
+  for (const c of cited) {
+    if (RULING_ID_RE.test(c.key)) citedIds.add(c.key);
+    for (const r of c.rows) citedIds.add(r.id);
+  }
+  const conflicts = [];
+  const contradictions = [];
+  for (const edge of rulingRelations(rulings)) {
+    if (!citedIds.has(edge.to)) continue;
+    const isCited = citedIds.has(edge.from);
+    const source = `${BUILD_MAP_PATH}:${edge.line}`;
+    conflicts.push({
+      ruling: edge.to,
+      by: edge.from,
+      relation: edge.relation,
+      source,
+      line: edge.line,
+      cited: isCited,
+    });
+    if (!isCited && edge.relation !== 'resolves') {
+      const verbPast = RELATION_PAST[edge.relation] ?? edge.relation;
+      reasons.push(`cited ruling ${edge.to} is ${verbPast} by ${edge.from} (${source}), which this packet does not cite`);
+      contradictions.push({
+        claim: `${edge.from} ${edge.relation} ${edge.to} (not cited by ${packetId})`,
+        ruling: edge.to,
+        by: edge.from,
+        relation: edge.relation,
+        source,
+        revision: mainSha,
+        authority_class: 'EXECUTION_AUTHORITY',
+        freshness: 'CURRENT',
+        confidence: null,
+      });
+    }
+  }
+
+  const write_set = (packet.files ?? []).map((path) => {
+    const norm = normalizePlanPath(path);
+    const exists = Boolean(fileExists(path)) || (Boolean(norm) && norm !== path && Boolean(fileExists(norm)));
+    return { path, exists };
+  });
   const dependencies = (packet.depends_on ?? []).map((id) => {
     const status = statusById[id] ?? 'unknown';
     if (status === 'unknown') reasons.push(`dependency ${id} is not a plan packet`);
@@ -1542,6 +1909,95 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
     freshness: 'CURRENT',
     confidence: null,
   });
+
+  const generatedFrom = [
+    { source: PLAN_PATH, revision: mainSha },
+    { source: BUILD_MAP_PATH, revision: mainSha },
+    { source: statusSource, revision: mainSha },
+  ];
+  const unknowns = depsMet
+    ? []
+    : [{ claim: 'not every dependency is done on main', source: statusSource, revision: mainSha, authority_class: 'DERIVED_PROJECTION', freshness: 'CURRENT', confidence: null }];
+  const missingSources = cited.filter((c) => !c.rows.length).map((c) => c.key);
+
+  // RR-BUNDLE-PROOF-PROFILE: attach matching RESEARCH_ONLY proof profiles by recorded rules.
+  let matchedProfiles = [];
+  let matchedBy = [];
+  let reachabilityChecks = [];
+  let fastestFalsification = [];
+  let semanticProofs = [packet.definition_of_done];
+  let adversarialProofs = ['two independent reviews: security and tenancy; correctness and regression'];
+  let proofAuthorityClass = null;
+
+  if (proofProfilesError) {
+    reasons.push(proofProfilesError);
+    missingSources.push(PROOF_PROFILES_PATH);
+  } else if (proofProfiles !== undefined) {
+    if (!proofProfiles || typeof proofProfiles !== 'object' || Array.isArray(proofProfiles) || !proofProfiles.profiles || typeof proofProfiles.profiles !== 'object' || Array.isArray(proofProfiles.profiles)) {
+      reasons.push(`${PROOF_PROFILES_PATH} is malformed (missing profiles map)`);
+      missingSources.push(PROOF_PROFILES_PATH);
+    } else {
+      generatedFrom.push({ source: PROOF_PROFILES_PATH, revision: mainSha });
+      const resolvedDecisionIds = [...citedIds];
+      const citedRulingTexts = cited.flatMap((c) => c.rows.map((r) => `${r.text} ${r.effect ?? ''}`));
+      const sel = selectProofProfiles(packet, proofProfiles, { resolvedDecisionIds, citedRulingTexts });
+      matchedProfiles = sel.matched.map((m) => ({
+        id: m.id,
+        authority_class: m.authority_class,
+        matched_by: m.matched_by,
+      }));
+      matchedBy = sel.matched_by;
+      if (sel.matched.length > 0) {
+        proofAuthorityClass = sel.matched[0].authority_class;
+        reachabilityChecks = dedupeStrings(sel.matched.flatMap((m) => m.reachability_checks));
+        fastestFalsification = dedupeStrings(sel.matched.flatMap((m) => m.fastest_falsification));
+        semanticProofs = [packet.definition_of_done, ...dedupeStrings(sel.matched.flatMap((m) => m.semantic_proofs))];
+        adversarialProofs = [
+          'two independent reviews: security and tenancy; correctness and regression',
+          ...dedupeStrings(sel.matched.flatMap((m) => m.adversarial_proofs)),
+        ];
+      } else {
+        unknowns.push({
+          claim: 'no proof profile matched',
+          source: PROOF_PROFILES_PATH,
+          revision: mainSha,
+          authority_class: 'RESEARCH_ONLY',
+          freshness: 'CURRENT',
+          confidence: null,
+        });
+      }
+    }
+  }
+
+  // RR-HOTSPOT-SCANNER: populate semantic_context.hotspots for existing write-set files.
+  const effectiveHotspots = hotspotReport ?? (historyCommits ? computeHotspots(historyCommits) : null);
+  const hotspots = [];
+  if (effectiveHotspots && Array.isArray(effectiveHotspots.files)) {
+    const byPath = new Map(effectiveHotspots.files.map((row) => [row.path, row]));
+    const writeSetNormalized = new Set(
+      write_set.map((w) => normalizePlanPath(w.path)).filter(Boolean),
+    );
+    const seenHotspotPath = new Set();
+    for (const w of write_set) {
+      if (!w.exists) continue;
+      const norm = normalizePlanPath(w.path);
+      if (!norm || seenHotspotPath.has(norm)) continue;
+      const stat = byPath.get(norm);
+      if (!stat) continue;
+      seenHotspotPath.add(norm);
+      hotspots.push({
+        path: stat.path,
+        commits: stat.commits,
+        churn: stat.churn,
+        fix_commits: stat.fix_commits,
+        co_changed: stat.co_changed,
+        often_changes_with: stat.co_changed.filter((c) => !writeSetNormalized.has(c.path)),
+      });
+    }
+  }
+
+  const standingIds = rulings.some((r) => r.id === 'D-239') ? 'D-222, D-239, D-241' : 'D-222, D-241';
+
   return {
     schema_version: 1,
     generator: { name: 'scripts/agent-memory/bundle.mjs', version: '1', deterministic: true },
@@ -1551,11 +2007,7 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
       ref,
       task_head_sha: null,
       packet_id: packetId,
-      generated_from: [
-        { source: PLAN_PATH, revision: mainSha },
-        { source: BUILD_MAP_PATH, revision: mainSha },
-        { source: statusSource, revision: mainSha },
-      ],
+      generated_from: generatedFrom,
     },
     health: { status: reasons.length ? 'DEGRADED' : 'VALID', reasons },
     task: {
@@ -1567,12 +2019,12 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
     },
     authority: {
       current: {
-        source: `${BUILD_MAP_PATH} (D-222, D-241)`,
+        source: `${BUILD_MAP_PATH} (${standingIds})`,
         identifier: 'OWNER-DIR-V1-STANDING-001',
         revision: mainSha,
         freshness: rulings.some((r) => r.id === 'D-222') ? 'CURRENT' : 'UNVERIFIABLE',
       },
-      conflicts: [],
+      conflicts,
     },
     semantic_context: {
       owners: [],
@@ -1580,20 +2032,23 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
       kernels: [],
       execution_paths: [],
       invariants: cited.flatMap((c) => c.rows.map(claim)),
-      hotspots: [],
+      hotspots,
       historical_failure_classes: [],
     },
     proof_context: {
-      reachability_checks: [],
-      fastest_falsification: [],
-      semantic_proofs: [packet.definition_of_done],
-      adversarial_proofs: ['two independent reviews: security and tenancy; correctness and regression'],
+      profiles: matchedProfiles,
+      authority_class: proofAuthorityClass,
+      matched_by: matchedBy,
+      reachability_checks: reachabilityChecks,
+      fastest_falsification: fastestFalsification,
+      semantic_proofs: semanticProofs,
+      adversarial_proofs: adversarialProofs,
       final_admission: [`see ${BRIEF_POINTERS.wave_runbook} (proof commands)`],
     },
     unresolved: {
-      contradictions: [],
-      unknowns: depsMet ? [] : [{ claim: 'not every dependency is done on main', source: statusSource, revision: mainSha, authority_class: 'DERIVED_PROJECTION', freshness: 'CURRENT', confidence: null }],
-      missing_required_sources: cited.filter((c) => !c.rows.length).map((c) => c.key),
+      contradictions,
+      unknowns,
+      missing_required_sources: missingSources,
     },
     provenance: { claims: [] },
     excluded: {
@@ -1615,8 +2070,8 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
     departures: [
       'snapshot.main_sha is the sha of the ref that was read (snapshot.ref, an added field): origin/main unless --ref was given.',
       'Added top-level keys the schema does not have: packet, rulings, r0_register, fixture_prefixes, write_set, dependencies, dependencies_met, pointers, departures.',
-      'Left empty (no deterministic source for them yet): semantic_context.owners, kernels, execution_paths, hotspots, historical_failure_classes; proof_context.reachability_checks, fastest_falsification; provenance.claims (each ruling carries its own source line under semantic_context.invariants instead).',
-      'authority.conflicts and unresolved.contradictions are always empty: the script does not detect conflicts between rulings, it only reports rulings it cannot find.',
+      'Left empty (no deterministic source for them yet): semantic_context.owners, kernels, execution_paths, historical_failure_classes; provenance.claims (each ruling carries its own source line under semantic_context.invariants instead).',
+      'authority.conflicts and unresolved.contradictions report explicit relation verbs (supersedes, refines, widens, replaces, reverses, narrows, resolves) from BUILD-MAP-001.md; they do not perform semantic contradiction inference and never resolve conflicts automatically.',
       'task.prohibited_scope and task.stop_conditions are the standing rules of the packet worker brief, not per-packet data.',
       'snapshot.task_head_sha is null: the bundle is compiled before the packet branch exists.',
     ],
@@ -1645,6 +2100,13 @@ export function renderBundleMd(b) {
   L.push('', b.dependencies_met ? 'All dependencies are done on main.' : 'NOT READY: a dependency is not done on main.', '');
   L.push('## Write set', '');
   for (const f of b.write_set) L.push(`- \`${f.path}\` (${f.exists ? 'exists' : 'new'})`);
+  if ((b.semantic_context?.hotspots ?? []).length) {
+    L.push('', '## Hotspots (behavioral history, scope hint only)', '');
+    for (const h of b.semantic_context.hotspots) {
+      const co = (h.often_changes_with ?? []).slice(0, 5).map((c) => `\`${c.path}\` (${c.together})`).join(', ');
+      L.push(`- \`${h.path}\`: ${h.commits} commits, ${h.fix_commits} fix commits, churn ${h.churn}${co ? `; often changes with: ${co}` : ''}`);
+    }
+  }
   L.push('', '## Rulings cited', '');
   if (!b.rulings.length) L.push('None cited.');
   for (const c of b.rulings) {
@@ -1656,6 +2118,28 @@ export function renderBundleMd(b) {
       L.push(`### ${r.id}${c.key !== r.id ? ` (\`${c.key}\`)` : ''}, ${BUILD_MAP_PATH}:${r.line}, under "${r.heading}"`, '', r.text, '');
       if (r.effect) L.push(`Effect: ${r.effect}`, '');
     }
+  }
+  if ((b.authority?.conflicts ?? []).length) {
+    L.push('## Ruling relations & conflicts', '');
+    for (const cf of b.authority.conflicts) {
+      L.push(`- ${cf.by} ${cf.relation} ${cf.ruling} (${cf.source}; ${cf.cited ? 'cited' : 'NOT CITED'})`);
+    }
+    L.push('');
+  }
+  if ((b.proof_context?.profiles ?? []).length) {
+    L.push('## Research proof profiles (RESEARCH_ONLY; packet definition of done stays proof of record)', '');
+    for (const prof of b.proof_context.profiles) {
+      L.push(`- ${prof.id} (${prof.authority_class}; matched by: ${prof.matched_by.join(', ')})`);
+    }
+    if (b.proof_context.fastest_falsification?.length) {
+      L.push('', '### Fastest falsification', '');
+      for (const item of b.proof_context.fastest_falsification) L.push(`- ${item}`);
+    }
+    if (b.proof_context.reachability_checks?.length) {
+      L.push('', '### Reachability checks', '');
+      for (const item of b.proof_context.reachability_checks) L.push(`- ${item}`);
+    }
+    L.push('');
   }
   L.push('## Release 0 register rows', '');
   if (!b.r0_register.length) L.push('None for this packet.');
