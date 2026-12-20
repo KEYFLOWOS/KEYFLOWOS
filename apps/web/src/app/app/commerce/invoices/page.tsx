@@ -34,6 +34,7 @@ import {
   getGmailStatus,
   updateInvoiceStatus,
   markInvoicePaid,
+  sendInvoiceReminder,
   resendInvoiceReceipt,
   createInvoicePaymentLink,
   Invoice,
@@ -41,6 +42,7 @@ import {
   Product,
 } from "@/lib/client";
 import { apiDelete } from "@/lib/api";
+import { toastSendOutcome } from "@/lib/send-outcome";
 import {
   OWED_STATUSES,
   canMarkInvoicePaid,
@@ -51,7 +53,6 @@ import {
 } from "@/lib/commerce-status";
 import { invoiceBalanceOfStoredRows, invoicePaidPercent } from "@keyflow/shared";
 import { refreshWorkspace, getStoredBusinessId, getCachedBusiness } from "@/lib/workspace";
-import { useCompose } from "@/components/email/compose-context";
 import { ownBusinessCountry, readWhatsAppShareNumber } from "@/lib/whatsapp";
 import { useWhatsAppDocumentShare } from "@/components/whatsapp/whatsapp-document-share";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -69,7 +70,6 @@ const UNPAID_STATUSES = Array.from(OWED_STATUSES).filter((s) => s !== "OVERDUE")
 
 export default function InvoicesHubPage() {
   const router = useRouter();
-  const { open: openComposer } = useCompose();
   const whatsApp = useWhatsAppDocumentShare();
   const [businessId, setBusinessId] = useState<string | null>(null);
   // SWP-INV-LIST (BUG-007): the business's own currency (it was a hard-coded "TTD"); the cards add only its invoices.
@@ -89,6 +89,11 @@ export default function InvoicesHubPage() {
   const [confirmAction, setConfirmAction] = useState<(() => void) | null>(null);
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const [remindTarget, setRemindTarget] = useState<Invoice | null>(null);
+  const [remindEmail, setRemindEmail] = useState("");
+  const [remindMessage, setRemindMessage] = useState("");
+  const [remindSending, setRemindSending] = useState(false);
+  const remindDialogRef = useRef<HTMLDivElement>(null);
 
   const mountedRef = useRef(true);
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
@@ -169,6 +174,39 @@ export default function InvoicesHubPage() {
   // ("go back", hooks/use-keyboard-shortcuts.ts) from leaving the list (journey D8).
   const isMenuMounted = !loading && Boolean(menuOpenId && paginated.some((inv) => inv.id === menuOpenId));
   useOverlayLayer(isMenuMounted, menuRef, () => setMenuOpenId(null), { stopPropagation: true });
+
+  useOverlayLayer(
+    Boolean(remindTarget),
+    remindDialogRef,
+    () => {
+      if (!remindSending) setRemindTarget(null);
+    },
+    { stopPropagation: true },
+  );
+
+  const openRemindDialog = (inv: Invoice) => {
+    setRemindTarget(inv);
+    setRemindEmail(inv.contact?.email ?? "");
+    setRemindMessage("");
+  };
+
+  const handleSendReminderSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!businessId || !remindTarget || remindSending) return;
+    setRemindSending(true);
+    try {
+      const res = await sendInvoiceReminder(businessId, remindTarget.id, {
+        recipientEmail: remindEmail.trim() || undefined,
+        message: remindMessage.trim() || undefined,
+      });
+      const outcome = toastSendOutcome(res, "reminder");
+      if (outcome.ok) {
+        setRemindTarget(null);
+      }
+    } finally {
+      setRemindSending(false);
+    }
+  };
 
   // Stats. V1-29b-REFUND-READERS (review V36-CR-1): each invoice's balance is
   // the shared contract over the rows the list route serves
@@ -430,10 +468,10 @@ export default function InvoicesHubPage() {
                                 <DropdownItem icon={Send} label="Send" onClick={() => handleSend(inv.id)} show={inv.status === "DRAFT"} loading={actionLoading[inv.id] === "send"} />
                                 <DropdownItem icon={DollarSign} label={inv.status === "PARTIALLY_PAID" ? "Record balance" : "Record payment"} onClick={() => router.push(`/app/commerce/invoices/${inv.id}?action=record-payment`)} show={inv.status === "SENT" || inv.status === "OVERDUE" || inv.status === "PARTIALLY_PAID"} />
                                 <DropdownItem icon={MessageCircle} label="Remind" onClick={() => remindWhatsApp(inv)} show={inv.status === "PARTIALLY_PAID" && invoiceBalanceOfStoredRows(Number(inv.total), inv.payments ?? [], inv.currency).remaining > 0} />
-                                <DropdownItem icon={Bell} label="Send reminder" onClick={() => openComposer({ to: inv.contact?.email ?? "", subject: `Friendly reminder: invoice ${inv.invoiceNumber ?? ""}`, body: "", context: { type: "follow_up", recordNumber: inv.invoiceNumber ?? inv.id, contactName: inv.contact?.firstName ? `${inv.contact.firstName} ${inv.contact.lastName ?? ""}`.trim() : undefined }, onSent: () => toast.success("Reminder sent") })} show={canRemindInvoice(inv.status)} />
+                                <DropdownItem icon={Bell} label="Send reminder" onClick={() => openRemindDialog(inv)} show={canRemindInvoice(inv.status)} />
                                 {/* SWP-INV-DETAIL (BUG-086): the shared Mark paid allow-list (as on the invoice's page), never a DRAFT. */}
                                 <DropdownItem icon={CheckCircle2} label="Mark paid" onClick={() => handleMarkPaid(inv.id)} show={canMarkInvoicePaid(inv.status)} loading={actionLoading[inv.id] === "paid"} />
-                                <DropdownItem icon={Receipt} label="Resend receipt" onClick={() => resendInvoiceReceipt(businessId!, inv.id, {}).then(r => r.data?.success ? toast.success("Resent") : toast.error(r.error ?? "Failed"))} show={!!(inv.status === "PAID" && gmailStatus?.connected)} />
+                                <DropdownItem icon={Receipt} label="Resend receipt" onClick={() => { void resendInvoiceReceipt(businessId!, inv.id, {}).then((r) => toastSendOutcome(r, "receipt")); }} show={!!(inv.status === "PAID" && gmailStatus?.connected)} />
                                 <DropdownItem icon={Files} label="Duplicate" onClick={() => handleDuplicate(inv)} show />
                                 <DropdownItem icon={MessageCircle} label="Share WhatsApp" onClick={() => { void shareWhatsApp(inv); }} show={canShareInvoicePayLink(inv.status)} />
                                 <DropdownItem icon={Ban} label="Void" onClick={() => handleVoid(inv.id)} show={inv.status !== "VOID" && inv.status !== "PAID"} loading={actionLoading[inv.id] === "void"} />
@@ -478,6 +516,76 @@ export default function InvoicesHubPage() {
             </div>
           )}
         </>
+      )}
+
+      {remindTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => { if (!remindSending) setRemindTarget(null); }}
+        >
+          <div
+            ref={remindDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="invoice-remind-dialog-title"
+            className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div>
+              <h2 id="invoice-remind-dialog-title" className="text-base font-semibold">
+                Send payment reminder
+              </h2>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Invoice {remindTarget.invoiceNumber ?? remindTarget.id}
+              </p>
+            </div>
+            <form onSubmit={handleSendReminderSubmit} className="space-y-3">
+              <div className="space-y-1">
+                <label htmlFor="invoice-remind-email" className="text-xs font-medium text-muted-foreground">
+                  Recipient email
+                </label>
+                <input
+                  id="invoice-remind-email"
+                  type="email"
+                  value={remindEmail}
+                  onChange={(e) => setRemindEmail(e.target.value)}
+                  placeholder="customer@example.com"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="invoice-remind-message" className="text-xs font-medium text-muted-foreground">
+                  Message (optional)
+                </label>
+                <textarea
+                  id="invoice-remind-message"
+                  rows={3}
+                  value={remindMessage}
+                  onChange={(e) => setRemindMessage(e.target.value)}
+                  placeholder="Friendly reminder that payment is due."
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm resize-none"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  disabled={remindSending}
+                  onClick={() => setRemindTarget(null)}
+                  className="px-3 py-1.5 rounded-lg border border-border text-xs font-medium hover:bg-muted transition-colors disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={remindSending}
+                  className="px-3.5 py-1.5 rounded-lg bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+                >
+                  {remindSending ? "Sending..." : "Send"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
 
       <ConfirmDialog open={confirmOpen} onCancel={() => setConfirmOpen(false)} title="Delete invoice?" message="This action cannot be undone." confirmLabel="Delete" variant="danger" onConfirm={() => { confirmAction?.(); setConfirmOpen(false); }} />
