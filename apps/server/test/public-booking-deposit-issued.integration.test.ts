@@ -193,12 +193,14 @@ beforeAll(async () => {
   const { ExpensePostingService } = await import('../src/modules/finance/expense-posting.service');
   const { PaymentsService } = await import('../src/modules/payments/payments.service');
   const { PublicCreateBookingDto } = await import('../src/modules/bookings/dto/public-create-booking.dto');
+  const { UpdateBookingStatusDto } = await import('../src/modules/bookings/dto/update-booking-status.dto');
   const { RecordPaymentDto } = await import('../src/modules/commerce/dto/record-payment.dto');
 
   // The parameter types as tsc emits them for the production build
   // (emitDecoratorMetadata), which vitest's esbuild transform does not: without
   // them the global ValidationPipe passes the bodies unchecked.
   Reflect.defineMetadata('design:paramtypes', [String, PublicCreateBookingDto], BookingsController.prototype, 'publicCreateBooking');
+  Reflect.defineMetadata('design:paramtypes', [String, String, UpdateBookingStatusDto], BookingsController.prototype, 'updateBookingStatus');
   Reflect.defineMetadata('design:paramtypes', [String, String, RecordPaymentDto, Object], CommerceController.prototype, 'recordPayment');
 
   Logger.overrideLogger(false);
@@ -407,5 +409,151 @@ describe('BOOKING-DEPOSIT-ISSUED (F4, D-402 (5)): the deposit invoice of a publi
     expect(hold?.status).toBe('PENDING');
     const deposit = await db.invoice.findUnique({ where: { id: first.body.depositInvoiceId as string }, select: { status: true, deletedAt: true } });
     expect(deposit).toEqual({ status: 'SENT', deletedAt: null });
+  });
+
+  // -------------------------------------------------------------------------
+  // FU-BDI-ISSUED-LIFECYCLE-SUITE: completing and cancelling a booking whose
+  // deposit was issued (SENT) by the public booking path.
+  // -------------------------------------------------------------------------
+
+  async function setStatus(bookingId: string, status: string, cancelledBy?: 'CUSTOMER' | 'BUSINESS') {
+    return agent()
+      .post(`/bookings/businesses/${ID.biz}/bookings/${bookingId}/status`)
+      .set(HEADER, ID.owner)
+      .send(cancelledBy ? { status, cancelledBy } : { status });
+  }
+
+  it('BDI-08 (FU-BDI-ISSUED-LIFECYCLE-SUITE): completing a booking after its issued deposit is PAID generates the remaining 90.00 balance invoice', async () => {
+    const booked = await publicBook(ID.svcDeposit);
+    expect(booked.status, JSON.stringify(booked.body)).toBe(201);
+    const bookingId = booked.body.bookingId as string;
+    const depositId = booked.body.depositInvoiceId as string;
+
+    const paid = await agent()
+      .post(`/commerce/businesses/${ID.biz}/invoices/${depositId}/payments`)
+      .set(HEADER, ID.owner)
+      .send({ amount: 30, method: 'cash', idempotencyKey: `${P}bdi08-paid` });
+    expect(paid.status, JSON.stringify(paid.body)).toBe(201);
+
+    const confirmed = await setStatus(bookingId, 'CONFIRMED');
+    expect(confirmed.status, JSON.stringify(confirmed.body)).toBe(201);
+    expect(confirmed.body.status).toBe('CONFIRMED');
+
+    const completed = await setStatus(bookingId, 'COMPLETED');
+    expect(completed.status, JSON.stringify(completed.body)).toBe(201);
+    expect(completed.body.status).toBe('COMPLETED');
+    expect(completed.body.invoiceError).toBeNull();
+    expect(completed.body.invoicing?.status).toBe('CREATED');
+    expect(completed.body.invoicing?.invoiceId).toEqual(expect.any(String));
+    expect(completed.body.invoicing?.invoiceId).not.toBe(depositId);
+
+    const finalInvoice = await db.invoice.findUnique({
+      where: { id: completed.body.invoicing.invoiceId as string },
+      select: { total: true, status: true, businessId: true },
+    });
+    expect(finalInvoice?.businessId).toBe(ID.biz);
+    expect(Number(finalInvoice?.total), '120.00 service minus 30.00 paid deposit').toBe(90);
+
+    const depositAfter = await db.invoice.findUnique({ where: { id: depositId }, select: { status: true, total: true } });
+    expect(depositAfter?.status).toBe('PAID');
+    expect(Number(depositAfter?.total)).toBe(30);
+    expect(emitted).toContain('booking.completed');
+  });
+
+  it('BDI-09 (FU-BDI-ISSUED-LIFECYCLE-SUITE): completing a booking whose issued deposit is still unpaid (SENT) nets the standing 30.00 deposit so total billed stays 120.00 (no double-billing)', async () => {
+    const booked = await publicBook(ID.svcDeposit);
+    expect(booked.status, JSON.stringify(booked.body)).toBe(201);
+    const bookingId = booked.body.bookingId as string;
+    const depositId = booked.body.depositInvoiceId as string;
+
+    const confirmed = await setStatus(bookingId, 'CONFIRMED');
+    expect(confirmed.status, JSON.stringify(confirmed.body)).toBe(201);
+
+    const completed = await setStatus(bookingId, 'COMPLETED');
+    expect(completed.status, JSON.stringify(completed.body)).toBe(201);
+    expect(completed.body.status).toBe('COMPLETED');
+    expect(completed.body.invoiceError).toBeNull();
+    expect(completed.body.invoicing?.status).toBe('CREATED');
+    expect(completed.body.invoicing?.invoiceId).toEqual(expect.any(String));
+
+    const finalInvoice = await db.invoice.findUnique({
+      where: { id: completed.body.invoicing.invoiceId as string },
+      select: { total: true, status: true },
+    });
+    const depositAfter = await db.invoice.findUnique({ where: { id: depositId }, select: { status: true, total: true, deletedAt: true } });
+    // The standing non-VOID SENT deposit (30.00) is netted by depositPosition so the customer is billed 30.00 + 90.00 = 120.00, never 150.00.
+    expect(Number(finalInvoice?.total)).toBe(90);
+    expect(depositAfter?.status).toBe('SENT');
+    expect(depositAfter?.deletedAt).toBeNull();
+    expect(Number(depositAfter?.total) + Number(finalInvoice?.total)).toBe(120);
+  });
+
+  it('BDI-10 (FU-BDI-ISSUED-LIFECYCLE-SUITE): cancelling a booking with an unpaid SENT deposit releases the slot without forfeiting and leaves no phantom forfeit', async () => {
+    const startTime = nextStart().toISOString();
+    const booked = await publicBook(ID.svcDeposit, { startTime });
+    expect(booked.status, JSON.stringify(booked.body)).toBe(201);
+    const bookingId = booked.body.bookingId as string;
+    const depositId = booked.body.depositInvoiceId as string;
+
+    const cancelled = await setStatus(bookingId, 'CANCELLED', 'CUSTOMER');
+    expect(cancelled.status, JSON.stringify(cancelled.body)).toBe(201);
+    expect(cancelled.body.status).toBe('CANCELLED');
+    expect(cancelled.body.depositForfeit).toBeNull();
+    expect(cancelled.body.paymentStatus).not.toBe('DEPOSIT_FORFEITED');
+    expect(emitted).toContain('booking.cancelled');
+
+    const depositAfter = await db.invoice.findUnique({ where: { id: depositId }, select: { status: true, deletedAt: true } });
+    expect(depositAfter).toEqual({ status: 'SENT', deletedAt: null });
+
+    // Slot was freed by cancellation: a new booking for the same startTime succeeds.
+    const rebooked = await publicBook(ID.svcDeposit, { startTime });
+    expect(rebooked.status, JSON.stringify(rebooked.body)).toBe(201);
+    expect(rebooked.body.bookingId).not.toBe(bookingId);
+  });
+
+  it('BDI-11 (FU-BDI-ISSUED-LIFECYCLE-SUITE): customer cancel after paying issued deposit forfeits (D-26), while business cancel keeps deposit without forfeit (D-65), and both release the slot', async () => {
+    // Customer cancel -> DEPOSIT_FORFEITED
+    const customerStart = nextStart().toISOString();
+    const custBooked = await publicBook(ID.svcDeposit, { startTime: customerStart });
+    expect(custBooked.status, JSON.stringify(custBooked.body)).toBe(201);
+    const custBookingId = custBooked.body.bookingId as string;
+    const custDepositId = custBooked.body.depositInvoiceId as string;
+
+    const custPaid = await agent()
+      .post(`/commerce/businesses/${ID.biz}/invoices/${custDepositId}/payments`)
+      .set(HEADER, ID.owner)
+      .send({ amount: 30, method: 'cash', idempotencyKey: `${P}bdi11-cust-paid` });
+    expect(custPaid.status, JSON.stringify(custPaid.body)).toBe(201);
+
+    const custCancelled = await setStatus(custBookingId, 'CANCELLED', 'CUSTOMER');
+    expect(custCancelled.status, JSON.stringify(custCancelled.body)).toBe(201);
+    expect(custCancelled.body.status).toBe('CANCELLED');
+    expect(custCancelled.body.paymentStatus).toBe('DEPOSIT_FORFEITED');
+    expect(custCancelled.body.depositForfeit).toMatchObject({ amount: 30, currency: 'TTD' });
+    const custDepositAfter = await db.invoice.findUnique({ where: { id: custDepositId }, select: { status: true } });
+    expect(custDepositAfter?.status).toBe('PAID');
+
+    // Business cancel -> no forfeit (D-65)
+    const bizStart = nextStart().toISOString();
+    const bizBooked = await publicBook(ID.svcDeposit, { startTime: bizStart });
+    expect(bizBooked.status, JSON.stringify(bizBooked.body)).toBe(201);
+    const bizBookingId = bizBooked.body.bookingId as string;
+    const bizDepositId = bizBooked.body.depositInvoiceId as string;
+
+    const bizPaid = await agent()
+      .post(`/commerce/businesses/${ID.biz}/invoices/${bizDepositId}/payments`)
+      .set(HEADER, ID.owner)
+      .send({ amount: 30, method: 'cash', idempotencyKey: `${P}bdi11-biz-paid` });
+    expect(bizPaid.status, JSON.stringify(bizPaid.body)).toBe(201);
+
+    const bizCancelled = await setStatus(bizBookingId, 'CANCELLED', 'BUSINESS');
+    expect(bizCancelled.status, JSON.stringify(bizCancelled.body)).toBe(201);
+    expect(bizCancelled.body.status).toBe('CANCELLED');
+    expect(bizCancelled.body.depositForfeit).toBeNull();
+    expect(bizCancelled.body.paymentStatus).not.toBe('DEPOSIT_FORFEITED');
+
+    // Both cancelled slots are available again.
+    expect((await publicBook(ID.svcDeposit, { startTime: customerStart })).status).toBe(201);
+    expect((await publicBook(ID.svcDeposit, { startTime: bizStart })).status).toBe(201);
   });
 });
