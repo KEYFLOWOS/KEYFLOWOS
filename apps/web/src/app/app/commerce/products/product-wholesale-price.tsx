@@ -7,6 +7,38 @@ import { fetchProductTierPrices, setProductTierPrices, knownPricingTier } from "
 import type { PricingTier } from "@/lib/crm-constants";
 
 /**
+ * Mirrors server MAX_DOCUMENT_AMOUNT (apps/server/src/modules/commerce/dto/document-line-item.dto.ts).
+ * Pinned in step by src/lib/__tests__/pricing-tiers-in-step.test.ts.
+ */
+export const MAX_WHOLESALE_PRICE = 99_999_999_999_999;
+
+/** Exact decimal-place count of a finite number from its shortest decimal form (mirrors server pricing.service.ts). */
+function decimalPlacesOf(value: number): number {
+  const [coeff, exp] = String(value).toLowerCase().split("e");
+  const dot = coeff.indexOf(".");
+  const frac = dot < 0 ? 0 : coeff.length - dot - 1;
+  const shift = exp ? Number(exp) : 0;
+  return Math.max(0, frac - shift);
+}
+
+/** Validate a wholesale price input string before saving (FU-TIER-WHOLESALE-CLIENT-CHECKS). */
+export function validateWholesalePrice(raw: string): { price: number | null; error: string | null } {
+  const trimmed = raw.trim();
+  if (trimmed === "") return { price: null, error: null };
+  const price = Number(trimmed);
+  if (!Number.isFinite(price) || price < 0) {
+    return { price: null, error: "Wholesale price must be 0 or greater." };
+  }
+  if (price > MAX_WHOLESALE_PRICE) {
+    return { price: null, error: `Wholesale price cannot exceed ${MAX_WHOLESALE_PRICE.toLocaleString("en-US")}.` };
+  }
+  if (decimalPlacesOf(price) > 2) {
+    return { price: null, error: "Wholesale price can have at most 2 decimal places." };
+  }
+  return { price: Object.is(price, -0) ? 0 : price, error: null };
+}
+
+/**
  * TOF-TIER-PRICING-WEB: the product's wholesale price, an advanced field of the product editor
  * (product-detail-panel.tsx). A WHOLESALE client's document lines take this price in place of the catalog price.
  *
@@ -48,9 +80,8 @@ export function ProductWholesalePrice({
     return () => { cancelled = true; };
   }, [productId]);
 
-  const trimmed = value.trim();
-  const price = trimmed === "" ? null : Number(trimmed);
-  const invalid = price !== null && (!Number.isFinite(price) || price < 0);
+  const { price, error: validationError } = validateWholesalePrice(value);
+  const invalid = validationError !== null;
 
   async function save() {
     if (!others || invalid) return;
@@ -81,6 +112,7 @@ export function ProductWholesalePrice({
             type="number"
             step="0.01"
             min="0"
+            max={MAX_WHOLESALE_PRICE}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder="Catalog price"
@@ -97,9 +129,15 @@ export function ProductWholesalePrice({
             {saving ? "Saving..." : "Save wholesale price"}
           </button>
         </div>
-        <p className="text-[10px] text-muted-foreground/50">
-          {loadError ?? "Clients on the Wholesale tier are offered this price on quotes and invoices."}
-        </p>
+        {validationError ? (
+          <p role="alert" className="text-[10px] text-destructive">
+            {validationError}
+          </p>
+        ) : (
+          <p className="text-[10px] text-muted-foreground/50">
+            {loadError ?? "Clients on the Wholesale tier are offered this price on quotes and invoices."}
+          </p>
+        )}
       </div>
     </details>
   );
