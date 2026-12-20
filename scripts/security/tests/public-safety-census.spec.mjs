@@ -25,31 +25,32 @@ const PUBLIC_DNS_RESOLVERS = new Set(['1.1.1.1', '8.8.8.8', '8.8.4.4', '9.9.9.9'
 
 /**
  * Reasoned exemptions for non-IP dotted quads (spec section references, version pins, RFC placeholders)
- * and one transitional doc file held behind open PRs #747/#786.
+ * and one transitional doc file held behind open PRs #747/#786. Shrink-only ledger registered in ledger-sizes.mjs.
  */
-const IPV4_EXEMPTIONS = new Map([
-  ['apps/compute-engine/requirements.txt::5.5.0.0', 'Python package version pin (4-segment version, not an IPv4 address)'],
-  ['apps/server/src/core/observability/trace-context.ts::3.2.2.3', 'W3C Trace Context specification section reference'],
-  ['apps/server/src/core/observability/trace-context.ts::3.2.2.4', 'W3C Trace Context specification section reference'],
-  ['apps/server/src/modules/identity/identity.controller.ts::1.2.3.4', 'Documentation/example client IP placeholder in controller comment'],
-  ['docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md::3.8.1.11', 'RND document section reference'],
-  ['packages/db/prisma/schema.prisma::1.2.3.4', 'Schema comment example IP placeholder'],
-  ['scripts/agent-memory/lib.mjs::1.2.3.4', 'Parser fixture/example IP placeholder'],
-  ['architecture/CANONICAL-STATE.md::37.27.27.0', 'Held behind active open PRs #747/#786; scrubbed once they merge'],
-]);
+const IPV4_EXEMPTIONS = {
+  'apps/compute-engine/requirements.txt::5.5.0.0': 'Python package version pin (4-segment version, not an IPv4 address)',
+  'apps/server/src/core/observability/trace-context.ts::3.2.2.3': 'W3C Trace Context specification section reference',
+  'apps/server/src/core/observability/trace-context.ts::3.2.2.4': 'W3C Trace Context specification section reference',
+  'apps/server/src/modules/identity/identity.controller.ts::1.2.3.4': 'Documentation/example client IP placeholder in controller comment',
+  'docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md::3.8.1.11': 'RND document section reference',
+  'packages/db/prisma/schema.prisma::1.2.3.4': 'Schema comment example IP placeholder',
+  'scripts/agent-memory/lib.mjs::1.2.3.4': 'Parser fixture/example IP placeholder',
+  'architecture/CANONICAL-STATE.md::37.27.27.0': 'Held behind active open PRs #747/#786; scrubbed once they merge',
+};
 
 /**
  * Reasoned exemptions for generic doc placeholders, product-branded mailbox, and SECURITY.md (OQ RND-F #2).
+ * Shrink-only ledger registered in ledger-sizes.mjs.
  */
-const FREEMAIL_EXEMPTIONS = new Map([
-  ['.agents/skills/browser-use/SKILL.md::user@gmail.com', 'Generic documentation placeholder'],
-  ['SECURITY.md::sachingeit@gmail.com', 'Awaiting owner decision on RND-F Owner Question 2 (GitHub private vulnerability reporting)'],
-  ['apps/server/src/modules/email-marketing/marketing-strategy.service.ts::keyflowos.tt@gmail.com', 'Product-branded business mailbox'],
-  ['apps/server/src/modules/feature-flags/feature-flags.service.ts::keyflowos.tt@gmail.com', 'Product-branded business mailbox'],
-  ['apps/web/src/app/app/marketing/components/marketing-brief-panel.tsx::keyflowos.tt@gmail.com', 'Product-branded business mailbox'],
-  ['audit-output/KEYFLOWOS-AUDIT-REPORT.md::keyflowos.tt@gmail.com', 'Product-branded business mailbox in historical audit report'],
-  ['packages/db/prisma/migrations-archived/20260505000000_add_feature_flags/migration.sql::keyflowos.tt@gmail.com', 'Historical archived migration with product-branded mailbox'],
-]);
+const FREEMAIL_EXEMPTIONS = {
+  '.agents/skills/browser-use/SKILL.md::user@gmail.com': 'Generic documentation placeholder',
+  'SECURITY.md::sachingeit@gmail.com': 'Awaiting owner decision on RND-F Owner Question 2 (GitHub private vulnerability reporting)',
+  'apps/server/src/modules/email-marketing/marketing-strategy.service.ts::keyflowos.tt@gmail.com': 'Product-branded business mailbox',
+  'apps/server/src/modules/feature-flags/feature-flags.service.ts::keyflowos.tt@gmail.com': 'Product-branded business mailbox',
+  'apps/web/src/app/app/marketing/components/marketing-brief-panel.tsx::keyflowos.tt@gmail.com': 'Product-branded business mailbox',
+  'audit-output/KEYFLOWOS-AUDIT-REPORT.md::keyflowos.tt@gmail.com': 'Product-branded business mailbox in historical audit report',
+  'packages/db/prisma/migrations-archived/20260505000000_add_feature_flags/migration.sql::keyflowos.tt@gmail.com': 'Historical archived migration with product-branded mailbox',
+};
 
 /**
  * Returns true if `ip` is a valid global routable unicast IPv4 address (not IANA special-purpose,
@@ -88,14 +89,14 @@ export function scanContentForPublicSafety(relPath, text) {
     const ip = m[1];
     if (!isGlobalRoutableIpv4(ip) || PUBLIC_DNS_RESOLVERS.has(ip)) continue;
     const key = `${relPath}::${ip}`;
-    if (IPV4_EXEMPTIONS.has(key)) continue;
+    if (Object.prototype.hasOwnProperty.call(IPV4_EXEMPTIONS, key)) continue;
     const line = text.slice(0, m.index).split('\n').length;
     findings.push({ kind: 'global-ipv4', file: relPath, line, value: ip });
   }
   for (const m of text.matchAll(FREEMAIL_RE)) {
     const email = m[0].toLowerCase();
     const key = `${relPath}::${email}`;
-    if (FREEMAIL_EXEMPTIONS.has(key)) continue;
+    if (Object.prototype.hasOwnProperty.call(FREEMAIL_EXEMPTIONS, key)) continue;
     const line = text.slice(0, m.index).split('\n').length;
     findings.push({ kind: 'freemail', file: relPath, line, value: email });
   }
