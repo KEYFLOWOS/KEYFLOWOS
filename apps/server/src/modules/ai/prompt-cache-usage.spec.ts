@@ -23,7 +23,56 @@ import { join } from 'node:path';
 import { ANTHROPIC_CACHE_MIN_CHARS, ModelGatewayService, type GatewayMessage, type GatewayRequest } from './model-gateway.service';
 import { cachePriceFor, computeTokenCost, LLMCostService } from './llm-cost.service';
 
-function makeGateway(opts?: { openai?: any; llmCost?: any; langfuse?: any }) {
+interface GatewayUsageResult {
+  promptTokens: number;
+  cachedPromptTokens?: number;
+  cacheWriteTokens?: number;
+  completionTokens: number;
+  totalTokens?: number;
+  estimatedCost: number;
+  costStatus?: string;
+}
+
+interface GatewayStreamChunk {
+  type: string;
+  usage?: GatewayUsageResult;
+}
+
+interface GatewayInternals {
+  callAnthropic(
+    messages: GatewayMessage[],
+    model: string,
+    req: Partial<GatewayRequest>,
+    apiKey: string,
+  ): Promise<{ usage: GatewayUsageResult }>;
+  streamAnthropic(
+    messages: GatewayMessage[],
+    model: string,
+    req: Partial<GatewayRequest>,
+    apiKey: string,
+  ): AsyncIterable<GatewayStreamChunk>;
+  callOpenAi(
+    messages: GatewayMessage[],
+    model: string,
+    req: GatewayRequest,
+  ): Promise<{ usage: GatewayUsageResult }>;
+  streamOpenAi(
+    messages: GatewayMessage[],
+    model: string,
+    req: GatewayRequest,
+  ): AsyncIterable<GatewayStreamChunk>;
+  recordCostFromResponse(req: GatewayRequest, res: Record<string, unknown>): Promise<void>;
+  recordCostFromStream(
+    req: GatewayRequest,
+    provider: string,
+    model: string,
+    usage: Record<string, unknown>,
+    latencyMs: number,
+    fallbackUsed: boolean,
+  ): Promise<void>;
+}
+
+function makeGateway(opts?: { openai?: unknown; llmCost?: unknown; langfuse?: unknown }) {
   const llmCost = opts?.llmCost ?? { recordCost: vi.fn(async () => ({})) };
   const langfuse = opts?.langfuse ?? { traceLlmCall: vi.fn() };
   const svc = Object.create(ModelGatewayService.prototype) as ModelGatewayService;
@@ -33,7 +82,7 @@ function makeGateway(opts?: { openai?: any; llmCost?: any; langfuse?: any }) {
     langfuse,
     logger: { log() {}, warn() {}, error() {}, debug() {} },
   });
-  return { svc, llmCost, langfuse };
+  return { svc: svc as unknown as GatewayInternals, llmCost, langfuse };
 }
 
 function makeSseStream(events: Array<Record<string, unknown>>): ReadableStream<Uint8Array> {
@@ -71,7 +120,7 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
             output_tokens: 100,
           },
         }),
-      } as any;
+      } as unknown as Response;
     }) as typeof fetch;
 
     const { svc } = makeGateway();
@@ -82,7 +131,7 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
       { type: 'function', function: { name: 'tool_b', description: 'B', parameters: { type: 'object', properties: {} } } },
     ];
 
-    const longRes = await (svc as any).callAnthropic(
+    const longRes = await svc.callAnthropic(
       [
         { role: 'system', content: longSystem },
         { role: 'user', content: 'hi' },
@@ -114,7 +163,7 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
     expect(longRes.usage.estimatedCost).toBe(0.0051);
 
     // Negative control: 200-char system prompt gets NO breakpoint
-    await (svc as any).callAnthropic(
+    await svc.callAnthropic(
       [
         { role: 'system', content: shortSystem },
         { role: 'user', content: 'hi' },
@@ -148,13 +197,13 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
           { type: 'message_delta', usage: { output_tokens: 100 } },
           { type: 'message_stop' },
         ]),
-      } as any;
+      } as unknown as Response;
     }) as typeof fetch;
 
     const { svc } = makeGateway();
     const longSystem = 'A'.repeat(5000);
-    const chunks: Array<any> = [];
-    for await (const chunk of (svc as any).streamAnthropic(
+    const chunks: GatewayStreamChunk[] = [];
+    for await (const chunk of svc.streamAnthropic(
       [
         { role: 'system', content: longSystem },
         { role: 'user', content: 'go' },
@@ -174,16 +223,17 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
     expect(capturedBodies[0].system).toEqual([
       { type: 'text', text: longSystem, cache_control: { type: 'ephemeral' } },
     ]);
-    expect((capturedBodies[0].tools as any)[0].cache_control).toEqual({ type: 'ephemeral' });
+    const streamedTools = capturedBodies[0].tools as Array<Record<string, unknown>>;
+    expect(streamedTools[0].cache_control).toEqual({ type: 'ephemeral' });
     const usageChunk = chunks.find((c) => c.type === 'usage');
-    expect(usageChunk.usage.promptTokens).toBe(2200);
-    expect(usageChunk.usage.cachedPromptTokens).toBe(2000);
+    expect(usageChunk?.usage?.promptTokens).toBe(2200);
+    expect(usageChunk?.usage?.cachedPromptTokens).toBe(2000);
     // 200*0.003/1000 (0.0006) + 2000*0.0003/1000 (0.0006) + 100*0.015/1000 (0.0015) = 0.0027
-    expect(usageChunk.usage.estimatedCost).toBe(0.0027);
+    expect(usageChunk?.usage?.estimatedCost).toBe(0.0027);
   });
 
   it('callOpenAi & streamOpenAi: map prompt_tokens_details.cached_tokens and price cached tokens at 50% discount', async () => {
-    const create = vi.fn(async (params: any) => {
+    const create = vi.fn(async (params: { stream?: boolean }) => {
       if (params.stream) {
         return (async function* () {
           yield { choices: [{ delta: { content: 'hi' }, finish_reason: 'stop' }], usage: null };
@@ -220,24 +270,24 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
     const fullPrice = computeTokenCost('gpt-4o', { promptTokens: 2000, completionTokens: 0 }).totalCost;
     expect(fullPrice).toBe(0.005);
 
-    const res = await (svc as any).callOpenAi(req.messages, 'gpt-4o', req);
+    const res = await svc.callOpenAi(req.messages, 'gpt-4o', req);
     expect(res.usage.promptTokens).toBe(2000);
     expect(res.usage.cachedPromptTokens).toBe(1500);
     expect(res.usage.estimatedCost).toBe(0.0031);
     expect(res.usage.estimatedCost).toBeLessThan(fullPrice);
 
-    const streamChunks: any[] = [];
-    for await (const c of (svc as any).streamOpenAi(req.messages, 'gpt-4o', req)) {
+    const streamChunks: GatewayStreamChunk[] = [];
+    for await (const c of svc.streamOpenAi(req.messages, 'gpt-4o', req)) {
       streamChunks.push(c);
     }
     const streamUsage = streamChunks.find((c) => c.type === 'usage')?.usage;
-    expect(streamUsage.cachedPromptTokens).toBe(1500);
-    expect(streamUsage.estimatedCost).toBe(0.0031);
+    expect(streamUsage?.cachedPromptTokens).toBe(1500);
+    expect(streamUsage?.estimatedCost).toBe(0.0031);
   });
 
   it('recordCostFromResponse & recordCostFromStream record cachedPromptTokens in LLMProviderCost metadata with discounted inputCost', async () => {
-    const createRow = vi.fn(async (arg: any) => arg.data);
-    const costSvc = new LLMCostService({ client: { lLMProviderCost: { create: createRow } } } as any);
+    const createRow = vi.fn(async (arg: { data: Record<string, unknown> }) => arg.data);
+    const costSvc = new LLMCostService({ client: { lLMProviderCost: { create: createRow } } } as never);
     const { svc } = makeGateway({ llmCost: costSvc });
 
     const req: GatewayRequest = {
@@ -246,7 +296,7 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
       taskCategory: 'general',
       messages: [],
     };
-    await (svc as any).recordCostFromResponse(req, {
+    await svc.recordCostFromResponse(req, {
       content: 'ok',
       provider: 'openai',
       model: 'gpt-4o',
@@ -262,7 +312,7 @@ describe('RR-PROMPT-CACHE-PREFIX: Anthropic breakpoints & cached input token pri
       fallbackUsed: false,
     });
 
-    await (svc as any).recordCostFromStream(
+    await svc.recordCostFromStream(
       req,
       'anthropic',
       'claude-3-5-sonnet-20241022',
