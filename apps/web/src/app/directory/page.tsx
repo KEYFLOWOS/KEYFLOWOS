@@ -371,7 +371,7 @@ export default function DirectoryPage() {
             </span>
           </div>
           <p className="text-xs text-[hsl(30_10%_30%)]">
-            Your business, on autopilot.
+            Run your business in one place.
           </p>
           <div className="flex items-center gap-4 text-xs text-[hsl(30_10%_35%)]">
             <Link
