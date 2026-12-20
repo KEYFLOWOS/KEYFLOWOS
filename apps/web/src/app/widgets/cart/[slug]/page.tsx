@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useParams, useSearchParams, useRouter } from 'next/navigation';
 import { apiGet, apiPost } from '@/lib/api';
 import { storeCheckoutOffered, STORE_CHECKOUT_NOT_OFFERED } from '@/lib/api/store-checkout';
+import { safeRedirectUrl } from '@/lib/safe-url';
 
 interface Product {
   id: string;
@@ -14,16 +15,20 @@ interface Product {
 }
 
 /**
- * SWP-STORE-FRAME (BUG-056, D-186): other websites may frame this widget, but a payment provider's step never runs
- * inside that frame. Only an http(s) address is a provider step; anything else is neither followed nor linked.
+ * SWP-STORE-FRAME (BUG-056, D-186) & FU-SSF-WIDGET-REDIRECT-HTTPS: other websites may frame this
+ * widget, but a payment provider's step never runs inside that frame. Only a same-origin relative
+ * path or a secure HTTPS address (plus http://localhost in local dev) with no embedded userinfo
+ * is followed or linked; anything else is ignored.
  */
 function providerUrl(url: string | undefined): string | null {
-  if (!url) return null;
+  const safe = safeRedirectUrl(url);
+  if (!safe) return null;
+  if (safe.startsWith('/')) return safe;
   try {
-    // Resolved against the widget's own address, so a relative redirect is kept (and stays on this origin).
-    const { protocol } = new URL(url, window.location.href);
-    return protocol === 'https:' || protocol === 'http:' ? url : null;
-  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+    const parsed = new URL(safe);
+    if (parsed.username || parsed.password) return null;
+    return safe;
+  } catch {
     return null;
   }
 }
