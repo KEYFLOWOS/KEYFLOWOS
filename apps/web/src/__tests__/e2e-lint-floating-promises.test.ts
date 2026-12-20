@@ -72,6 +72,18 @@ describe("e2e lint: floating promises and empty or swallowed expects", () => {
     const allowed = /^\s*\/\/\s*eslint-disable-next-line\s+(?!--)[@\w/-]+(?:\s*,\s*[@\w/-]+)*\s+--\s+\S.{20,}$/;
     const directives: string[] = [];
     const sources: string[] = [];
+    const scanFile = (full: string): void => {
+      sources.push(path.relative(WEB, full));
+      const text = readFileSync(full, "utf8");
+      // ESLint trims a block comment before reading it, so `/*` or `/* eslint` may end its line: a block comment
+      // that opens with `eslint` anywhere in the file is an inline config or a block disable, never allowed.
+      if (/\/\*\s*eslint/.test(text)) directives.push(`${path.relative(WEB, full)}:0: block-comment eslint directive`);
+      text
+        .split("\n")
+        .forEach((line, i) => {
+          if (directive.test(line)) directives.push(`${path.relative(WEB, full)}:${i + 1}: ${line.trim()}`);
+        });
+    };
     const walk = (dir: string): void => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
@@ -80,21 +92,15 @@ describe("e2e lint: floating promises and empty or swallowed expects", () => {
           continue;
         }
         if (!/\.[cm]?[jt]sx?$/.test(entry.name)) continue;
-        sources.push(path.relative(WEB, full));
-        const text = readFileSync(full, "utf8");
-        // ESLint trims a block comment before reading it, so `/*` or `/* eslint` may end its line: a block comment
-        // that opens with `eslint` anywhere in the file is an inline config or a block disable, never allowed.
-        if (/\/\*\s*eslint/.test(text)) directives.push(`${path.relative(WEB, full)}:0: block-comment eslint directive`);
-        text
-          .split("\n")
-          .forEach((line, i) => {
-            if (directive.test(line)) directives.push(`${path.relative(WEB, full)}:${i + 1}: ${line.trim()}`);
-          });
+        scanFile(full);
       }
     };
     walk(path.join(WEB, "e2e"));
+    // FU-E2E-LINT-GAPS: include playwright.config.ts in the exceptions ratchet scan.
+    scanFile(path.join(WEB, "playwright.config.ts"));
+    expect(sources, "playwright.config.ts is scanned by the exceptions ratchet").toContain("playwright.config.ts");
     // The e2e block and its typed project cover .ts files only: any other script under e2e/ would escape both.
-    expect(sources.filter((f) => !/\.ts$/.test(f) || /\.d\.ts$/.test(f)), "e2e/ holds .ts sources only").toEqual([]);
+    expect(sources.filter((f) => !/\.ts$/.test(f) || /\.d\.ts$/.test(f)), "e2e/ and playwright.config.ts hold .ts sources only").toEqual([]);
     for (const hit of directives) {
       expect(hit.replace(/^[^:]+:\d+: /, ""), `${hit}: only a named, explained eslint-disable-next-line`).toMatch(allowed);
     }
