@@ -6,6 +6,7 @@ import { Plus, Trash2, Link2, Eye, EyeOff } from "lucide-react";
 import { listPortalAccess, createPortalAccess, revokePortalAccess } from "@/lib/portal";
 import { useControlTowerData } from "../control-tower/components/use-control-tower-data";
 import { useMemberModuleLevels } from "@/hooks/use-app-layout";
+import { showRefusal } from "@/lib/failure-kit";
 
 interface PortalAccessItem {
   id: string;
@@ -111,7 +112,8 @@ export default function PortalPage() {
 
   async function handleRevoke(id: string) {
     if (!businessId || !confirm("Revoke portal access?")) return;
-    await revokePortalAccess(businessId, id);
+    const res = await revokePortalAccess(businessId, id);
+    if (showRefusal(res, { what: "revoke this portal access" })) return;
     loadData();
   }
 
@@ -200,7 +202,11 @@ export default function PortalPage() {
                   )}
                 </div>
                 {canWrite && (
-                  <button onClick={() => handleRevoke(a.id)} className="p-1.5 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-400/10 transition-colors">
+                  <button
+                    aria-label="Revoke portal access"
+                    onClick={() => handleRevoke(a.id)}
+                    className="p-1.5 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-400/10 transition-colors"
+                  >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 )}
