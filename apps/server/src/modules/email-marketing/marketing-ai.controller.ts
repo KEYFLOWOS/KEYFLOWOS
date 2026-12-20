@@ -3,6 +3,7 @@ import { MarketingAiService } from './marketing-ai.service';
 import { MarketingStrategyService } from './marketing-strategy.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { CrmRateLimitGuard, CrmRateLimit } from '../../core/guards/crm-rate-limit.guard';
 import { FeatureFlagGuard, RequireFeature } from '../crm/guards/feature-flag.guard';
 import { checkAiRateLimit } from '../crm/ai-rate-limit.util';
@@ -150,6 +151,15 @@ export class MarketingAiController {
     @Param('businessId') businessId: string,
   ) {
     return this.marketingStrategy.getBusinessSnapshot(businessId);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  @Get('businesses/:businessId/marketing/brief')
+  getMarketingBrief(
+    @Param('businessId') businessId: string,
+  ) {
+    return this.marketingStrategy.getMarketingBrief(businessId);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
