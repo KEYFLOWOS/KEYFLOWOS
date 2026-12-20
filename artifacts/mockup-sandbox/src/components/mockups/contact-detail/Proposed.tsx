@@ -98,11 +98,11 @@ export function Proposed() {
                 <span className="text-zinc-300">·</span>
                 <a className="hover:text-orange-600 inline-flex items-center gap-1 group" href="#">
                   <Mail className="w-3.5 h-3.5 text-zinc-400 group-hover:text-orange-500" />
-                  sachdookie@gmail.com
+                  owner@example.com
                 </a>
                 <a className="hover:text-orange-600 inline-flex items-center gap-1 group" href="#">
                   <Phone className="w-3.5 h-3.5 text-zinc-400 group-hover:text-orange-500" />
-                  1 868 460 7195
+                  +1 868 555 0195
                 </a>
                 <a className="hover:text-orange-600 inline-flex items-center gap-1 group" href="#">
                   <MessageCircle className="w-3.5 h-3.5 text-zinc-400 group-hover:text-orange-500" />
