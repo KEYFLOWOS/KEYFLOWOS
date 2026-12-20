@@ -466,7 +466,24 @@ describe('CONTROLS (pass before and after)', () => {
       expect(res.status).toBe(200);
       expect(spies[r.spy].mock.calls.map((c: unknown[]) => c[1])).toEqual([ID.cTeam]);
       const expected = await serviceAnswer(r, ID.cTeam);
-      expect(bodyOf(res)).toEqual(expected);
+      if (r.id === 'NC-01') {
+        // FU-L-068 (D-100/D-234): STAFF_OWNED lacks revenue:read, so totalSpent and order money fields are withheld.
+        const raw = expected as { contact: unknown; orderCount: number; productsBought: unknown; orders: Array<{ id: string; orderNumber: string }> };
+        expect(bodyOf(res)).toMatchObject({
+          contact: raw.contact,
+          orderCount: raw.orderCount,
+          productsBought: raw.productsBought,
+        });
+        expect((res.body as Record<string, unknown>).totalSpent).toBeUndefined();
+        expect(res.body.orders.map((o: { id: string; orderNumber: string }) => o.orderNumber)).toEqual(raw.orders.map((o) => o.orderNumber));
+        for (const o of res.body.orders as Array<Record<string, unknown>>) {
+          expect(o.total).toBeUndefined();
+          expect(o.subtotal).toBeUndefined();
+          expect(o.paymentStatus).toBeUndefined();
+        }
+      } else {
+        expect(bodyOf(res)).toEqual(expected);
+      }
     });
   }
 
@@ -744,21 +761,34 @@ describe('RV-03 momentum recommendations follow record visibility (review ST-3)'
 describe('RV-04 GET marketplace orders/:orderId/cross-links names only a contact the caller may open (review ST-4)', () => {
   const crossLinks = (orderId: string) => `/marketplace/businesses/${ID.bizA}/orders/${orderId}/cross-links`;
 
-  it("a restricted member gets the PRIVATE contact's order with `contact` null, the rest unchanged", async () => {
+  it("a restricted member gets the PRIVATE contact's order with `contact` null and money withheld (FU-L-068)", async () => {
     const service: any = json(await svc.commerce.getOrderCrossLinks(ID.bizA, ID.orderPriv));
     expect(service.contact).toMatchObject({ id: ID.cPriv, firstName: PRIV_NAME, email: PRIV_EMAIL });
     for (const actor of RESTRICTED) {
       const res = await hit('get', crossLinks(ID.orderPriv), actor);
       expect(res.status, actor).toBe(200);
-      expect(res.body, actor).toEqual({ ...service, contact: null });
+      expect(res.body, actor).toEqual({
+        order: { id: service.order.id, orderNumber: service.order.orderNumber, status: service.order.status },
+        contact: null,
+        project: service.project,
+      });
       for (const marker of [ID.cPriv, PRIV_NAME, PRIV_EMAIL]) expect(JSON.stringify(res.body)).not.toContain(marker);
     }
   });
 
-  it('CONTROL: STAFF_OWNED on the TEAM contact\'s order and OWNER on the PRIVATE one get the service answer', async () => {
+  it('CONTROL: STAFF_OWNED on the TEAM contact\'s order sees the contact with money withheld (FU-L-068) and OWNER on the PRIVATE one gets the full service answer', async () => {
+    const teamService = json(await svc.commerce.getOrderCrossLinks(ID.bizA, ID.orderTeam)) as {
+      order: { id: string; orderNumber: string; status: string };
+      contact: unknown;
+      project: unknown;
+    };
     const team = await hit('get', crossLinks(ID.orderTeam), ID.staffOwned);
     expect(team.status).toBe(200);
-    expect(team.body).toEqual(json(await svc.commerce.getOrderCrossLinks(ID.bizA, ID.orderTeam)));
+    expect(team.body).toEqual({
+      order: { id: teamService.order.id, orderNumber: teamService.order.orderNumber, status: teamService.order.status },
+      contact: teamService.contact,
+      project: teamService.project,
+    });
     expect(team.body.contact).toMatchObject({ id: ID.cTeam });
     const owner = await hit('get', crossLinks(ID.orderPriv), ID.owner);
     expect(owner.status).toBe(200);
