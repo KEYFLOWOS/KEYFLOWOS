@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { apiGet, apiPost, apiPatch, apiDelete } from "@/lib/api";
-import { toast } from "sonner";
-import { moduleWriteRefusal } from "@/lib/module-access";
+import { answerFromThrown, readState, refusalMessage, showRefusal } from "@/lib/failure-kit";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { InventoryCommandCenter } from "../../marketplace/components/inventory-command-center";
 import type {
@@ -41,24 +40,39 @@ export function CommerceInventoryWrapper({ businessId }: { businessId: string })
   const [confirmDelete, setConfirmDelete] = useState<{ kind: "warehouse"; id: string } | null>(null);
   /**
    * SWEEP-P0-SCOPES second review repair (CRV-3): the server's refusal of a save (shown in the open
-   * form) or of a warehouse delete (shown above the command centre). Shown inline, so this file adds
-   * no import beside pkt/PR195-JOURNAL-SCOPE's.
+   * form) or of a warehouse delete (shown above the command centre).
    */
   const [saveError, setSaveError] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!businessId) return;
-    const [whRes, invRes, prodRes, poRes] = await Promise.all([
-      apiGet<WarehouseDto[]>(`${basePath}/warehouses`),
-      apiGet<InventoryStockDto[]>(`${basePath}/inventory`),
-      apiGet<ApiListResponse<ProductDto> | ProductDto[]>(`${commercePath}/products`),
-      apiGet<ApiListResponse<PurchaseOrderDto> | PurchaseOrderDto[]>(`${basePath}/purchase-orders`),
-    ]);
-    setWarehouses(Array.isArray(whRes.data) ? whRes.data : []);
-    setInventory(Array.isArray(invRes.data) ? invRes.data : []);
-    setProducts(unwrap(prodRes.data ?? undefined));
-    setPurchaseOrders(unwrap(poRes.data ?? undefined));
+    try {
+      const [whRes, invRes, prodRes, poRes] = await Promise.all([
+        apiGet<WarehouseDto[]>(`${basePath}/warehouses`),
+        apiGet<InventoryStockDto[]>(`${basePath}/inventory`),
+        apiGet<ApiListResponse<ProductDto> | ProductDto[]>(`${commercePath}/products`),
+        apiGet<ApiListResponse<PurchaseOrderDto> | PurchaseOrderDto[]>(`${basePath}/purchase-orders`),
+      ]);
+      setWarehouses(Array.isArray(whRes.data) ? whRes.data : []);
+      setInventory(Array.isArray(invRes.data) ? invRes.data : []);
+      setProducts(unwrap(prodRes.data ?? undefined));
+      setPurchaseOrders(unwrap(poRes.data ?? undefined));
+      const failedRead = [
+        readState(whRes, { what: "warehouses" }),
+        readState(invRes, { what: "inventory" }),
+        readState(prodRes, { what: "products" }),
+        readState(poRes, { what: "purchase orders" }),
+      ].find((r) => r.kind !== "ok");
+      if (failedRead) {
+        setDeleteError(failedRead.message);
+      }
+    } catch (__nfErr) {
+      console.warn(`[commerce-inventory-wrapper] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      const ans = answerFromThrown(__nfErr);
+      showRefusal(ans, { what: "load inventory data" });
+      setDeleteError(refusalMessage(ans, { what: "load inventory data" }));
+    }
   }, [businessId, basePath, commercePath]);
 
   useEffect(() => {
@@ -76,39 +90,50 @@ export function CommerceInventoryWrapper({ businessId }: { businessId: string })
   const handleSave = async () => {
     if (!modal) return;
     setSaving(true);
+    setSaveError(null);
+    const what =
+      modal === "warehouse"
+        ? editingId
+          ? "update warehouse"
+          : "create warehouse"
+        : modal === "inventory"
+          ? "save inventory stock"
+          : editingId
+            ? "change purchase orders"
+            : "create purchase orders";
     try {
       // SWEEP-P0-SCOPES second review repair (CRV-3): the api client answers a refusal (storefront
-      // write) as { error } and does not throw; a refused warehouse or stock save keeps the form open
-      // with the server's words. It closed the form and reloaded as if saved.
-      let refusal: string | null = null;
+      // write) as { error } and does not throw; a refused warehouse, stock, or purchase-order save
+      // keeps the form open with the server's words and shows the refusal toast.
+      let res: { data?: unknown; error?: string | null; status?: number } | null = null;
       if (modal === "warehouse") {
-        const res = editingId ? await apiPatch(`${basePath}/warehouses/${editingId}`, form) : await apiPost({ path: `${basePath}/warehouses`, body: form });
-        refusal = res.error ?? null;
+        res = editingId
+          ? await apiPatch(`${basePath}/warehouses/${editingId}`, form)
+          : await apiPost({ path: `${basePath}/warehouses`, body: form });
       } else if (modal === "inventory") {
-        refusal = (await apiPost({ path: `${basePath}/inventory`, body: form })).error ?? null;
+        res = await apiPost({ path: `${basePath}/inventory`, body: form });
       } else if (modal === "purchase-order") {
-        if (editingId) {
-          // PR195-KEY-GATES (review finding CRR-P195BD-1): an edit can move the order (a status in the body), so it
-          // needs expenses write on the server; a refusal is said and the form stays open, nothing claimed.
-          const res = await apiPatch(`${basePath}/purchase-orders/${editingId}`, form);
-          const refused = moduleWriteRefusal(res, "expenses", "change purchase orders");
-          if (refused) {
-            toast.error(refused);
-            setSaving(false);
-            return;
-          }
-        } else await apiPost({ path: `${basePath}/purchase-orders`, body: form });
+        // PR195-KEY-GATES (review finding CRR-P195BD-1): create/edit needs expenses write on the
+        // server; any refusal is shown loudly and the form stays open.
+        res = editingId
+          ? await apiPatch(`${basePath}/purchase-orders/${editingId}`, form)
+          : await apiPost({ path: `${basePath}/purchase-orders`, body: form });
       }
 
-      if (refusal) {
-        setSaveError(refusal);
-        setSaving(false);
+      if (showRefusal(res, { what })) {
+        setSaveError(refusalMessage(res, { what }));
         return;
       }
       setModal(null);
       await load();
-    } catch (__nfErr) { console.warn(`[commerce-inventory-wrapper] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
-    setSaving(false);
+    } catch (__nfErr) {
+      console.warn(`[commerce-inventory-wrapper] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      const ans = answerFromThrown(__nfErr);
+      showRefusal(ans, { what });
+      setSaveError(refusalMessage(ans, { what }));
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleDeleteWarehouse = async (id: string) => {
@@ -116,10 +141,19 @@ export function CommerceInventoryWrapper({ businessId }: { businessId: string })
     try {
       // SWEEP-P0-SCOPES second review repair (CRV-3): a refused delete says why (it reloaded with no word).
       const res = await apiDelete(`${basePath}/warehouses/${id}`);
-      if (res.error) setDeleteError(res.error);
-      else await load();
-    } catch (__nfErr) { console.warn(`[commerce-inventory-wrapper] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
-    setConfirmDelete(null);
+      if (showRefusal(res, { what: "delete warehouse" })) {
+        setDeleteError(refusalMessage(res, { what: "delete warehouse" }));
+      } else {
+        await load();
+      }
+    } catch (__nfErr) {
+      console.warn(`[commerce-inventory-wrapper] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      const ans = answerFromThrown(__nfErr);
+      showRefusal(ans, { what: "delete warehouse" });
+      setDeleteError(refusalMessage(ans, { what: "delete warehouse" }));
+    } finally {
+      setConfirmDelete(null);
+    }
   };
 
   return (
