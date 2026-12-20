@@ -215,7 +215,7 @@ const READS: Record<string, (module: string) => boolean> = {
 
 async function keptFor(reader: string | null): Promise<Set<string>> {
   const fragments = TABLE.map(([f]) => f);
-  const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', reader, fragments as any, 1000);
+  const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', reader, fragments as never, 1000);
   return new Set(kept.map((f) => f.id));
 }
 
@@ -248,7 +248,7 @@ describe('W1F-PERCEPTION-MODULE-SCOPE: readersOwnPromptMemory projects the busin
   it('a membership read that fails reads as no module (fail closed), and does not fail the prompt', async () => {
     prisma.client.membership.findUnique.mockRejectedValueOnce(new Error('connection reset'));
     const warn = vi.fn();
-    const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', 'owner', TABLE.map(([f]) => f) as any, 1000, { warn });
+    const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', 'owner', TABLE.map(([f]) => f) as never, 1000, { warn });
     expect(kept.map((f) => f.id).sort()).toEqual(TABLE.filter(([, modules]) => modules.length === 0).map(([f]) => f.id).sort());
     expect(warn).toHaveBeenCalled();
   });
@@ -281,17 +281,17 @@ describe('W1F-PERCEPTION-MODULE-SCOPE: readersOwnPromptMemory projects the busin
       { id: 'exec', sourceType: 'ai_execution_log', title: 'invoice.create' },
       { id: 'action', sourceType: 'cortex_action_log', title: 'payment.record' },
     ];
-    const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', 'blind', others as any, 1000);
+    const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', 'blind', others as never, 1000);
     expect(kept.map((f) => f.id)).toEqual(['mem', 'genome', 'temporal', 'exec', 'action']);
   });
 
   it('D-238 reverses this pin: a GOVERNANCE_DECISION record is not exempt because it is a proposal: one naming no classifiable proposal (here an invoice subject, a commerce source) is withheld from readers without revenue read; the owner sees it', async () => {
     const fragments = [be('gov_subject', 'GOVERNANCE_DECISION', 'invoice'), ce('gov_source', 'GOVERNANCE_DECISION', 'commerce')];
     for (const reader of [null, 'blind', 'arrayMap']) {
-      const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', reader, fragments as any, 1000);
+      const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', reader, fragments as never, 1000);
       expect(kept.map((f) => f.id), String(reader)).toEqual([]);
     }
-    expect((await readersOwnPromptMemory(prisma as any, 'biz_1', 'owner', fragments as any, 1000)).map((f) => f.id)).toEqual(['gov_subject', 'gov_source']);
+    expect((await readersOwnPromptMemory(prisma as never, 'biz_1', 'owner', fragments as never, 1000)).map((f) => f.id)).toEqual(['gov_subject', 'gov_source']);
   });
 
   it('no membership is read when no event names a module', async () => {
@@ -303,14 +303,14 @@ describe('W1F-PERCEPTION-MODULE-SCOPE: readersOwnPromptMemory projects the busin
       { ...ce('gov_ce', 'GOVERNANCE_DECISION', 'ai'), metadata: { sourceType: 'ai', payload: { subjectId: 'kap_2' } } },
       { id: 'mem', sourceType: 'ai_memory', title: 'fact' },
     ];
-    const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', 'blind', fragments as any, 1000);
+    const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', 'blind', fragments as never, 1000);
     expect(kept.map((f) => f.id)).toEqual(['gov', 'gov_ce', 'mem']);
     expect(prisma.client.membership.findUnique).not.toHaveBeenCalled();
   });
 
   it('the window is cut after the projection, so a refused event does not take a line of it', async () => {
     const fragments = [be('a', 'expense.created', 'Expense'), be('b', 'payment.received'), { id: 'mem', sourceType: 'ai_memory', title: 'fact' }];
-    const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', 'blind', fragments as any, 1);
+    const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', 'blind', fragments as never, 1);
     expect(kept.map((f) => f.id)).toEqual(['mem']);
   });
 });
@@ -337,8 +337,8 @@ describe('W1F-PERCEPTION-MODULE-SCOPE review (SEC-W1FPMS-1): census of what the 
   }
 
   function expectClassified(fragment: Fragment, label: string) {
-    if (isPersonalKeyRecord(fragment as any) || fragment.title === 'GOVERNANCE_DECISION') return;
-    const modules = eventModulesOf(fragment as any);
+    if (isPersonalKeyRecord(fragment as never) || fragment.title === 'GOVERNANCE_DECISION') return;
+    const modules = eventModulesOf(fragment as never);
     expect(modules.length, `${label}: ${fragment.sourceType} ${fragment.title} (${fragment.entityType ?? fragment.metadata?.sourceType ?? '-'}) names no module and is business-wide (fails open)`).toBeGreaterThan(0);
     if (sameSet(modules, ALL)) {
       expect(FULL_SIGHT_FAMILIES.has(familyOf(fragment.title)), `${label}: ${fragment.sourceType} ${fragment.title} (${fragment.entityType ?? fragment.metadata?.sourceType ?? '-'}) is classified by nothing (it only fails closed); give it the module its data belongs to`).toBe(true);
@@ -352,14 +352,14 @@ describe('W1F-PERCEPTION-MODULE-SCOPE review (SEC-W1FPMS-1): census of what the 
       be('u3', 'v70c_unheard', null),
       ce('u4', 'v70c_unheard'),
     ]) {
-      expect([...eventModulesOf(fragment as any)].sort(), `${fragment.sourceType} ${fragment.title}`).toEqual([...ALL].sort());
+      expect([...eventModulesOf(fragment as never)].sort(), `${fragment.sourceType} ${fragment.title}`).toEqual([...ALL].sort());
     }
   });
 
   it('every family EventEmitterFlowBridgeService forwards lands, in both stores, as a record that names a module', async () => {
     const events = new EventEmitter2({ wildcard: false });
     const published: Array<{ source: string; type: string; payload?: Record<string, unknown>; metadata?: { entityType?: string } }> = [];
-    const bridge = new EventEmitterFlowBridgeService(events, { publish: async (e: any) => { published.push(e); return e; } } as any);
+    const bridge = new EventEmitterFlowBridgeService(events, { publish: async (e: { source: string; type: string; payload?: Record<string, unknown>; metadata?: { entityType?: string } }) => { published.push(e); return e; } } as never);
     bridge.onModuleInit();
     const patterns = (bridge as unknown as { patterns: RegExp[] }).patterns;
     expect(patterns.length).toBeGreaterThan(50);
@@ -376,7 +376,7 @@ describe('W1F-PERCEPTION-MODULE-SCOPE review (SEC-W1FPMS-1): census of what the 
       if (published[0].type === 'v70c_sample') {
         // The bridge strips this module prefix (normalizeEventName: 'helpdesk.', 'bookings.', ...), so the stored type is
         // what follows it; with nothing that names a module after it, the record fails closed (every module).
-        for (const fragment of rowsOf(published[0])) expect([...eventModulesOf(fragment as any)].sort(), `bridge ${name}`).toEqual([...ALL].sort());
+        for (const fragment of rowsOf(published[0])) expect([...eventModulesOf(fragment as never)].sort(), `bridge ${name}`).toEqual([...ALL].sort());
         walked += 1;
         continue;
       }
@@ -388,8 +388,8 @@ describe('W1F-PERCEPTION-MODULE-SCOPE review (SEC-W1FPMS-1): census of what the 
 
   it("business_event.created copies: a BusinessEventService type is classified by its type and subject, and a type nobody classified fails closed", async () => {
     const events = new EventEmitter2({ wildcard: false });
-    const published: any[] = [];
-    new EventEmitterFlowBridgeService(events, { publish: async (e: any) => { published.push(e); return e; } } as any).onModuleInit();
+    const published: Array<{ source: string; type: string; payload?: Record<string, unknown>; metadata?: { entityType?: string } }> = [];
+    new EventEmitterFlowBridgeService(events, { publish: async (e: { source: string; type: string; payload?: Record<string, unknown>; metadata?: { entityType?: string } }) => { published.push(e); return e; } } as never).onModuleInit();
     for (const [input, expected] of [
       [{ eventType: 'invoice.overdue', subjectType: 'invoice', source: 'worker' }, ['revenue']],
       [{ eventType: 'evidence.submitted', subjectType: 'evidence', source: 'web' }, ALL],
@@ -400,7 +400,7 @@ describe('W1F-PERCEPTION-MODULE-SCOPE review (SEC-W1FPMS-1): census of what the 
       await new Promise((r) => setImmediate(r));
       expect(published).toHaveLength(1);
       for (const fragment of rowsOf(published[0])) {
-        expect([...eventModulesOf(fragment as any)].sort(), `${fragment.sourceType} ${input.eventType}`).toEqual([...expected].sort());
+        expect([...eventModulesOf(fragment as never)].sort(), `${fragment.sourceType} ${input.eventType}`).toEqual([...expected].sort());
       }
     }
   });
@@ -502,7 +502,7 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-3): a genome money memory event 
     reader: string | null,
     sight?: ReturnType<typeof moduleSightOf> | ((module: string) => boolean),
   ) =>
-    new Set((await readersOwnPromptMemory(prisma as any, 'biz_1', reader, GENOME.map(([f]) => f) as any, 1000, undefined, undefined, sight as any)).map((f) => f.id));
+    new Set((await readersOwnPromptMemory(prisma as never, 'biz_1', reader, GENOME.map(([f]) => f) as never, 1000, undefined, undefined, sight as never)).map((f) => f.id));
 
   for (const reader of Object.keys(READS)) {
     it(`${reader}: a genome money memory event renders only with revenue read; the genome's other records render`, async () => {
@@ -530,14 +530,14 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-3): a genome money memory event 
   });
 
   it('a genome money memory event reads the membership once, as a module-named event does', async () => {
-    await readersOwnPromptMemory(prisma as any, 'biz_1', 'blind', [GENOME[0][0], { id: 'mem', sourceType: 'ai_memory', title: 'fact' }] as any, 1000);
+    await readersOwnPromptMemory(prisma as never, 'biz_1', 'blind', [GENOME[0][0], { id: 'mem', sourceType: 'ai_memory', title: 'fact' }] as never, 1000);
     expect(prisma.client.membership.findUnique).toHaveBeenCalledTimes(1);
   });
 
   it('the window is cut after the projection: a withheld genome money event does not take a line of it', async () => {
     // The kept row is the operations event (D-234 made the customer-sales signal event, used here before, money).
     const ops = GENOME.find(([f]) => f.id === 'g_ops')![0];
-    const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', 'blind', [GENOME[0][0], ops] as any, 1);
+    const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', 'blind', [GENOME[0][0], ops] as never, 1);
     expect(kept.map((f) => f.id)).toEqual(['g_ops']);
   });
 });
@@ -555,7 +555,7 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (COR-W1FPMS-1 follow-up): a task record is c
       metadata: { sourceType: 'task_assignments', payload: { taskType: 'ProjectTask', taskId: 'pt_1' } },
       content: `task.assigned: ${JSON.stringify({ taskType: 'ContactTask', taskId: 'pt_1' })}`,
     };
-    expect(eventModulesOf(fragment as any)).toEqual(['projects']);
+    expect(eventModulesOf(fragment as never)).toEqual(['projects']);
   });
 
   it('a fragment that carries no payload is not parsed from its text: it needs every module a task can be filed under', () => {
@@ -566,7 +566,7 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (COR-W1FPMS-1 follow-up): a task record is c
       metadata: { sourceType: 'task_assignments' },
       content: `task.assigned: ${JSON.stringify({ taskType: 'ContactTask', taskId: 'ct_1' })}`,
     };
-    expect([...eventModulesOf(fragment as any)].sort()).toEqual(['automations', 'crm', 'projects']);
+    expect([...eventModulesOf(fragment as never)].sort()).toEqual(['automations', 'crm', 'projects']);
   });
 });
 
@@ -660,7 +660,7 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4): a memberless turn sees a pro
   // removed member and a contact-only position all arrive as null (the real-DB suite drives each through its route).
   for (const reader of [null] as const) {
     it('no reader (a memberless turn): every record of a non-financial proposal renders as its action, status and risk level, and nothing else (D-226 under D-238)', async () => {
-      const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', reader, NF_RECORDS as any, 1000);
+      const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', reader, NF_RECORDS as never, 1000);
       expect(kept.map((f) => f.id)).toEqual(NF_RECORDS.map((f) => f.id));
       const byId = new Map(kept.map((f) => [f.id, f]));
       for (const tag of ['np_ledger', 'np_bridged', 'np_cognitive']) expect(byId.get(tag)!.content, tag).toBe('proposal propose, status PENDING, risk MEDIUM');
@@ -676,26 +676,26 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4): a memberless turn sees a pro
     });
 
     it('RED-BEFORE (D-238): no reader (a memberless turn) is handed no record of a financial proposal at all, not its status or risk level either', async () => {
-      const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', reader, ALL_RECORDS as any, 1000);
+      const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', reader, ALL_RECORDS as never, 1000);
       expect(kept.map((f) => f.id)).toEqual([]);
     });
   }
 
   it("a staff position's turn with no member reader (a contact-only position) sees the same, whatever modules its position holds", async () => {
-    const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', null, PROPOSE as any, 1000, undefined, undefined, moduleSightOf(['crm', 'operations', 'revenue']));
+    const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', null, PROPOSE as never, 1000, undefined, undefined, moduleSightOf(['crm', 'operations', 'revenue']));
     expect(kept.map((f) => f.content)).toEqual(Array(3).fill('proposal propose, status PENDING, risk MEDIUM'));
     for (const figure of FIGURES) expect(JSON.stringify(kept), figure).not.toContain(figure);
   });
 
   it('a value that is not one plain word (a status or risk that carries a figure) is not rendered', async () => {
     const odd = recordsOf('o', 'propose', { status: '$12,345 due', riskLevel: 'HIGH' }, { actionType: 'CREATE_TASK', module: 'crm', title: NF_TITLE }, 'kap_2');
-    const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', null, odd as any, 1000);
+    const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', null, odd as never, 1000);
     expect(kept.map((f) => f.content)).toEqual(Array(3).fill('proposal propose, risk HIGH'));
   });
 
   for (const reader of ['owner', 'staff', 'revenueOnly']) {
     it(`${reader} (a member who reads revenue): the financial proposal's records render whole, title included`, async () => {
-      const kept = await readersOwnPromptMemory(prisma as any, 'biz_1', reader, ALL_RECORDS as any, 1000);
+      const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', reader, ALL_RECORDS as never, 1000);
       expect(kept).toEqual(ALL_RECORDS);
       expect(kept.find((f) => f.id === 'p_cognitive')!.content).toContain(TITLE);
       expect(kept.find((f) => f.id === 'g_outcome')!.title).toContain(TITLE);
@@ -704,25 +704,25 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4): a memberless turn sees a pro
 
   for (const reader of ['blind', 'arrayMap', 'expensesOnly']) {
     it(`RED-BEFORE (D-238): ${reader} (a member without revenue read) is handed no record of the financial proposal, and the non-financial proposal's records whole (D-226: proposals stay business-wide)`, async () => {
-      expect((await readersOwnPromptMemory(prisma as any, 'biz_1', reader, ALL_RECORDS as any, 1000)).map((f) => f.id)).toEqual([]);
-      expect(await readersOwnPromptMemory(prisma as any, 'biz_1', reader, NF_RECORDS as any, 1000)).toEqual(NF_RECORDS);
+      expect((await readersOwnPromptMemory(prisma as never, 'biz_1', reader, ALL_RECORDS as never, 1000)).map((f) => f.id)).toEqual([]);
+      expect(await readersOwnPromptMemory(prisma as never, 'biz_1', reader, NF_RECORDS as never, 1000)).toEqual(NF_RECORDS);
     });
   }
 
   it('RED-BEFORE (D-238, directly or indirectly): the rejection records of a non-financial proposal whose reason states money are withheld from a reader without revenue read and from a memberless turn; the owner sees them', async () => {
     for (const reader of ['blind', null] as const) {
-      expect((await readersOwnPromptMemory(prisma as any, 'biz_1', reader, NF_MONEY_REJECT as any, 1000)).map((f) => f.id), String(reader)).toEqual([]);
+      expect((await readersOwnPromptMemory(prisma as never, 'biz_1', reader, NF_MONEY_REJECT as never, 1000)).map((f) => f.id), String(reader)).toEqual([]);
     }
-    expect(await readersOwnPromptMemory(prisma as any, 'biz_1', 'owner', NF_MONEY_REJECT as any, 1000)).toEqual(NF_MONEY_REJECT);
+    expect(await readersOwnPromptMemory(prisma as never, 'biz_1', 'owner', NF_MONEY_REJECT as never, 1000)).toEqual(NF_MONEY_REJECT);
   });
 
   it('RED-BEFORE (review of the Codex fixes on #218, security MAJOR-1): the records of a non-financial proposal that failed with a reason the proposal vocabulary reads as money are withheld', async () => {
     for (const reason of ['card declined', 'Acme paid late', 'the balance owed is 900']) {
       const records = recordsOf('nf', 'fail', { status: 'FAILED', failureReason: reason }, { failureReason: reason }, 'kap_2');
       for (const reader of ['blind', null] as const) {
-        expect((await readersOwnPromptMemory(prisma as any, 'biz_1', reader, records as any, 1000)).map((f) => f.id), `${reason} ${String(reader)}`).toEqual([]);
+        expect((await readersOwnPromptMemory(prisma as never, 'biz_1', reader, records as never, 1000)).map((f) => f.id), `${reason} ${String(reader)}`).toEqual([]);
       }
-      expect(await readersOwnPromptMemory(prisma as any, 'biz_1', 'owner', records as any, 1000)).toEqual(records);
+      expect(await readersOwnPromptMemory(prisma as never, 'biz_1', 'owner', records as never, 1000)).toEqual(records);
     }
   });
 
@@ -731,8 +731,8 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4): a memberless turn sees a pro
       id: 'ug_outcome', entityId: 'kap_404', sourceType: 'genome_memory_event', title: 'Action executed: something', content: 'KEY action EXECUTE_TOOL was executed.',
       metadata: { actionType: 'EXECUTE_TOOL', genomeRow: { sourceType: 'KEY_ACTION_PROPOSAL', eventType: 'ACTION_EXECUTED', domain: null, section: null } },
     }];
-    for (const reader of ['blind', null] as const) expect((await readersOwnPromptMemory(prisma as any, 'biz_1', reader, unknown as any, 1000)).map((f) => f.id), String(reader)).toEqual([]);
-    expect((await readersOwnPromptMemory(prisma as any, 'biz_1', 'owner', unknown as any, 1000)).map((f) => f.id)).toEqual(unknown.map((f) => f.id));
+    for (const reader of ['blind', null] as const) expect((await readersOwnPromptMemory(prisma as never, 'biz_1', reader, unknown as never, 1000)).map((f) => f.id), String(reader)).toEqual([]);
+    expect((await readersOwnPromptMemory(prisma as never, 'biz_1', 'owner', unknown as never, 1000)).map((f) => f.id)).toEqual(unknown.map((f) => f.id));
   });
 
   it('RED-BEFORE (round 5, security m2): a proposal record whose own fields read non-financial but whose proposal row is not found is withheld, as memory and the timeline withhold it; the owner sees it', async () => {
@@ -740,17 +740,17 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4): a memberless turn sees a pro
       id: 'gone_outcome', entityId: 'kap_gone', sourceType: 'genome_memory_event', title: 'Action executed: Call back', content: 'KEY action CREATE_TASK was executed.',
       metadata: { actionType: 'CREATE_TASK', module: 'crm', genomeRow: { sourceType: 'KEY_ACTION_PROPOSAL', eventType: 'ACTION_EXECUTED', domain: null, section: null } },
     }];
-    for (const reader of ['blind', null] as const) expect((await readersOwnPromptMemory(prisma as any, 'biz_1', reader, gone as any, 1000)).map((f) => f.id), String(reader)).toEqual([]);
-    expect((await readersOwnPromptMemory(prisma as any, 'biz_1', 'owner', gone as any, 1000)).map((f) => f.id)).toEqual(['gone_outcome']);
+    for (const reader of ['blind', null] as const) expect((await readersOwnPromptMemory(prisma as never, 'biz_1', reader, gone as never, 1000)).map((f) => f.id), String(reader)).toEqual([]);
+    expect((await readersOwnPromptMemory(prisma as never, 'biz_1', 'owner', gone as never, 1000)).map((f) => f.id)).toEqual(['gone_outcome']);
   });
 
   it('D-238 (isolation): a projection for one reader neither changes the records nor reaches the next reader, and another business\'s proposal row is never read for this business', async () => {
     const records = [...ALL_RECORDS, ...NF_RECORDS];
     const before = JSON.stringify(records);
-    await readersOwnPromptMemory(prisma as any, 'biz_1', 'blind', records as any, 1000);
-    await readersOwnPromptMemory(prisma as any, 'biz_1', null, records as any, 1000);
+    await readersOwnPromptMemory(prisma as never, 'biz_1', 'blind', records as never, 1000);
+    await readersOwnPromptMemory(prisma as never, 'biz_1', null, records as never, 1000);
     expect(JSON.stringify(records)).toBe(before);
-    expect(await readersOwnPromptMemory(prisma as any, 'biz_1', 'owner', records as any, 1000)).toEqual(records);
-    for (const call of (prisma.client.keyActionProposal.findMany as any).mock.calls) expect(call[0].where.businessId).toBe('biz_1');
+    expect(await readersOwnPromptMemory(prisma as never, 'biz_1', 'owner', records as never, 1000)).toEqual(records);
+    for (const call of (prisma.client.keyActionProposal.findMany as unknown as ReturnType<typeof vi.fn>).mock.calls) expect(call[0].where.businessId).toBe('biz_1');
   });
 });
