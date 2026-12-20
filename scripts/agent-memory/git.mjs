@@ -301,3 +301,71 @@ export function commitsByShas(root, shas) {
   return out;
 }
 
+/**
+ * RR-HOTSPOT-SCANNER: parse NUL-delimited `git log --no-merges --no-renames -z --numstat --format=%x00H:%H%x00S:%s`
+ * into `[{ sha, subject, files: [{ path, added, deleted }] }]`. Never reads author/committer/session data.
+ */
+export function parseNumstatLog(raw) {
+  if (!raw) return [];
+  const commits = [];
+  let current = null;
+  const tokens = raw.split('\0');
+  for (let i = 0; i < tokens.length; i += 1) {
+    const tok = tokens[i];
+    if (!tok) continue;
+    const cleaned = tok.replace(/^\r?\n+/, '');
+    if (/^H:[0-9a-f]{40}$/.test(cleaned)) {
+      const sha = cleaned.slice(2);
+      const rawSubj = tokens[i + 1] ?? '';
+      const subject = rawSubj.startsWith('S:') ? rawSubj.slice(2).trim() : rawSubj.trim();
+      i += 1;
+      current = { sha, subject, files: [] };
+      commits.push(current);
+      continue;
+    }
+    if (!current) continue;
+    const m = cleaned.match(/^(\d+|-)\t(\d+|-)\t(.+)$/);
+    if (!m) continue;
+    const added = m[1] === '-' ? 0 : Number(m[1]);
+    const deleted = m[2] === '-' ? 0 : Number(m[2]);
+    const filePath = m[3].replace(/\\/g, '/').trim();
+    if (filePath) current.files.push({ path: filePath, added, deleted });
+  }
+  return commits;
+}
+
+/**
+ * RR-HOTSPOT-SCANNER: read non-merge commit numstat history at `ref` without author or session metadata.
+ */
+export function historyNumstat(root, ref) {
+  const raw = git(
+    ['-c', 'core.quotePath=false', '--no-replace-objects', 'log', '--no-merges', '--no-renames', '-z', '--numstat', '--format=%x00H:%H%x00S:%s', ref],
+    root,
+  );
+  return parseNumstatLog(raw);
+}
+
+/**
+ * RR-HOTSPOT-SCANNER: fast exact numstat reader scoped to commits touching any path in `paths`.
+ * Because commits touching none of `paths` contribute zero commits, churn, fix_commits, or co-change pairs
+ * for `paths`, reading full numstat only for `rev-list --no-merges <ref> -- <paths>` yields bit-identical
+ * hotspots for `paths` while avoiding diffing unrelated repo history.
+ */
+export function historyNumstatForPaths(root, ref, paths) {
+  const cleanPaths = [...new Set((paths ?? []).filter((p) => typeof p === 'string' && p.length > 0))];
+  if (cleanPaths.length === 0) return [];
+  const shas = git(
+    ['--no-replace-objects', 'rev-list', '--no-merges', ref, '--', ...cleanPaths],
+    root,
+  )
+    .split('\n')
+    .filter(Boolean);
+  if (shas.length === 0) return [];
+  const raw = git(
+    ['-c', 'core.quotePath=false', '--no-replace-objects', 'log', '--no-walk=unsorted', '--no-merges', '--no-renames', '-z', '--numstat', '--format=%x00H:%H%x00S:%s', ...shas],
+    root,
+  );
+  return parseNumstatLog(raw);
+}
+
+
