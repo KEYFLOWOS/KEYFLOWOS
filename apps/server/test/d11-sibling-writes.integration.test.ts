@@ -480,6 +480,7 @@ beforeAll(async () => {
   const { CatalogService } = await import('../src/modules/catalog/catalog.service');
   const { BlueprintService } = await import('../src/modules/blueprint/blueprint.service');
   const { AiUsageService } = await import('../src/modules/ai/ai-usage.service');
+  const { AI_USAGE_PORT } = await import('../src/core/ports/ai-usage.port');
   const { getTemplateById } = await import('../src/modules/onboarding-concierge/industry-templates');
   // R0-09g: the document-templates routes and the guards and interceptor
   // CommerceController's other routes declare (Nest builds them at init).
@@ -544,6 +545,7 @@ beforeAll(async () => {
       },
       // The concierge chat's model call: a fixed reply, no provider traffic.
       { provide: AiUsageService, useValue: { callAi: async () => ({ content: AI_REPLY }) } },
+      { provide: AI_USAGE_PORT, useExisting: AiUsageService },
       // Not on the draft, publish, auto-configure, chat, dismiss, resume or snooze path.
       { provide: PresenceOverviewService, useValue: {} },
       { provide: StorefrontIntelligenceService, useValue: {} },

@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { RevenueActionService } from '../commerce/revenue-action.service';
 import { CommandService } from '../command/command.service';
 import { CashPositionService, otherCurrencyCash } from './cash-position.service';
@@ -107,7 +107,7 @@ export class FinanceIntelligenceService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
     @Inject(RevenueActionService)
     private readonly revenueActions: RevenueActionService,
     @Inject(CommandService)
@@ -1008,6 +1008,7 @@ export class FinanceIntelligenceService {
     businessId: string,
     top: FinanceActionItemDto[],
   ): Promise<string | null> {
+    if (!this.aiUsage?.callAi) return null;
     const lines = top
       .map((t, i) => `${i + 1}. [${t.severity}] ${t.kind} — ${t.title} (${t.body})`)
       .join('\n');

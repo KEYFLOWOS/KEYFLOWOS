@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { OnboardingConciergeService } from './onboarding-concierge.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import type { AiUsagePort } from '../../core/ports/ai-usage.port';
 import { CatalogService } from '../catalog/catalog.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import { DemoDataSeederService } from './demo-data-seeder.service';
@@ -137,7 +137,7 @@ function makeService(overrides: {
 
   const aiUsage = {
     callAi: vi.fn().mockResolvedValue({ content: 'Hello! How can I help?' }),
-  } as unknown as AiUsageService;
+  } as unknown as AiUsagePort;
 
   const catalog = {
     createProduct: vi.fn().mockResolvedValue({ id: 'prod_1' }),
