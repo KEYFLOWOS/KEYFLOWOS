@@ -317,6 +317,7 @@ test.describe("journey B: set up what I sell", () => {
       if (await confirm.count()) await confirm.first().click();
       const res = await archived;
       expect(res.ok(), await res.text()).toBe(true);
+      await expect(rowOf(page, name)).toHaveCount(0);
       await page.reload();
       await expect(rowOf(page, name)).toHaveCount(0);
     });
@@ -527,6 +528,7 @@ test.describe("journey B: set up what I sell", () => {
       if (await confirm.count()) await confirm.first().click();
       const res = await archived;
       expect(res.ok(), await res.text()).toBe(true);
+      await expect(rowOf(page, product.name)).toHaveCount(0);
     });
 
     await test.step("New invoice no longer offers it (and still offers the active product)", async () => {

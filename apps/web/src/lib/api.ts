@@ -15,6 +15,8 @@ import { refreshAccessToken } from "./workspace";
 import { unsendableRequest } from "./api/_defaults";
 import { flightRecorder } from "./telemetry/flight-recorder";
 import { checkAndEmitUndoForDeletePath } from "./telemetry/ai-draft-diff";
+import { beginWriteInFlight } from "./in-flight-writes";
+import { recordPendingWrite } from "./pending-writes";
 
 // One-shot reachability check: the first time a network error is observed
 // against API_BASE, log a single loud warning so the developer knows the
@@ -39,7 +41,24 @@ type FetchOptions = {
   path: string;
   body?: unknown;
   init?: RequestInit;
+  /**
+   * Opt out of the tab-level in-flight write hold for long-running, strictly non-mutating
+   * POST calls (for example read-only AI generation or analysis). Calls that create or change
+   * a record must remain counted.
+   */
+  nonMutating?: boolean;
 };
+
+function isMutatingMethod(method: string | undefined): boolean {
+  const upper = (method ?? "GET").toUpperCase();
+  return upper !== "GET" && upper !== "HEAD";
+}
+
+function apiPathOf(url: string): string | null {
+  if (url.startsWith(API_BASE)) return url.slice(API_BASE.length);
+  if (url.startsWith("/")) return url;
+  return null;
+}
 
 /**
  * `status` is the HTTP status of an error response; it is absent on success
@@ -208,11 +227,15 @@ function handleErrorResponse<T>(data: unknown, statusText: string, status?: numb
  * /businesses//... or reach a list route with an empty detail id. See
  * lib/api/_defaults.ts unsendableRequest.
  */
-export async function apiPost<T>({ path, body, init }: FetchOptions): Promise<ApiResponse<T>> {
+export async function apiPost<T>({ path, body, init, nonMutating }: FetchOptions): Promise<ApiResponse<T>> {
   const refused = unsendableRequest(path, body);
   if (refused) return refused;
   const { headers: initHeaders, ...restInit } = init ?? {};
   const headers = buildHeaders(initHeaders);
+  const effectiveMethod = (restInit.method ?? "POST").toUpperCase();
+  const counted = !nonMutating && isMutatingMethod(effectiveMethod);
+  const endInFlight = counted ? beginWriteInFlight() : () => {};
+  const clearPending = counted ? recordPendingWrite(effectiveMethod, path) : () => {};
 
   try {
     const res = await fetchWithRefresh(`${API_BASE}${path}`, {
@@ -221,6 +244,8 @@ export async function apiPost<T>({ path, body, init }: FetchOptions): Promise<Ap
       body: body ? JSON.stringify(body) : undefined,
       ...restInit,
     });
+    endInFlight();
+    clearPending();
     const data: unknown = await res.json().catch(() => null);
     if (!res.ok) return handleErrorResponse<T>(data, res.statusText, res.status, path);
     return { data: data as T, error: null };
@@ -228,6 +253,9 @@ export async function apiPost<T>({ path, body, init }: FetchOptions): Promise<Ap
     warnUnreachable(error);
     const message = error instanceof Error ? error.message : "Network error";
     return { data: null, error: message };
+  } finally {
+    endInFlight();
+    clearPending();
   }
 }
 
@@ -358,12 +386,16 @@ export async function apiGet<T>(path: string, opts?: { signal?: AbortSignal }): 
 export async function apiPatch<T>(path: string, body: unknown): Promise<ApiResponse<T>> {
   const refused = unsendableRequest(path, body);
   if (refused) return refused;
+  const endInFlight = beginWriteInFlight();
+  const clearPending = recordPendingWrite("PATCH", path);
   try {
     const res = await fetchWithRefresh(`${API_BASE}${path}`, {
       method: "PATCH",
       headers: buildHeaders(),
       body: JSON.stringify(body),
     });
+    endInFlight();
+    clearPending();
     const data: unknown = await res.json().catch(() => null);
     if (!res.ok) return handleErrorResponse<T>(data, res.statusText, res.status, path);
     return { data: data as T, error: null };
@@ -371,18 +403,25 @@ export async function apiPatch<T>(path: string, body: unknown): Promise<ApiRespo
     warnUnreachable(error);
     const message = error instanceof Error ? error.message : "Network error";
     return { data: null, error: message };
+  } finally {
+    endInFlight();
+    clearPending();
   }
 }
 
 export async function apiDelete<T>(path: string, body?: unknown): Promise<ApiResponse<T>> {
   const refused = unsendableRequest(path, body);
   if (refused) return refused;
+  const endInFlight = beginWriteInFlight();
+  const clearPending = recordPendingWrite("DELETE", path);
   try {
     const res = await fetchWithRefresh(`${API_BASE}${path}`, {
       method: "DELETE",
       headers: buildHeaders(),
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     });
+    endInFlight();
+    clearPending();
     const data: unknown = await res.json().catch(() => null);
     if (!res.ok) return handleErrorResponse<T>(data, res.statusText, res.status, path);
     checkAndEmitUndoForDeletePath(path);
@@ -391,6 +430,9 @@ export async function apiDelete<T>(path: string, body?: unknown): Promise<ApiRes
     warnUnreachable(error);
     const message = error instanceof Error ? error.message : "Network error";
     return { data: null, error: message };
+  } finally {
+    endInFlight();
+    clearPending();
   }
 }
 
@@ -405,12 +447,16 @@ export async function apiPostSimple<T>(path: string, body: unknown): Promise<Api
 export async function apiPut<T>(path: string, body: unknown): Promise<ApiResponse<T>> {
   const refused = unsendableRequest(path, body);
   if (refused) return refused;
+  const endInFlight = beginWriteInFlight();
+  const clearPending = recordPendingWrite("PUT", path);
   try {
     const res = await fetchWithRefresh(`${API_BASE}${path}`, {
       method: "PUT",
       headers: buildHeaders(),
       body: JSON.stringify(body),
     });
+    endInFlight();
+    clearPending();
     const data: unknown = await res.json().catch(() => null);
     if (!res.ok) return handleErrorResponse<T>(data, res.statusText, res.status, path);
     return { data: data as T, error: null };
@@ -418,6 +464,9 @@ export async function apiPut<T>(path: string, body: unknown): Promise<ApiRespons
     warnUnreachable(error);
     const message = error instanceof Error ? error.message : "Network error";
     return { data: null, error: message };
+  } finally {
+    endInFlight();
+    clearPending();
   }
 }
 
@@ -469,21 +518,33 @@ export function providerUnavailableOf<T>(res: ApiResponse<T>): ProviderUnavailab
 export async function fetchWithAuthRetry(
   url: string,
   init: RequestInit = {},
+  opts?: { nonMutating?: boolean },
 ): Promise<Response> {
-  const res = await fetch(url, init);
-  if (res.status !== 401) return res;
+  const method = (init.method ?? "GET").toUpperCase();
+  const counted = !opts?.nonMutating && isMutatingMethod(method);
+  const endInFlight = counted ? beginWriteInFlight() : () => {};
+  const pathPart = counted ? apiPathOf(url) : null;
+  const clearPending = pathPart ? recordPendingWrite(method, pathPart) : () => {};
 
-  const refreshed = await refreshAccessToken();
-  if (!refreshed) return res;
+  try {
+    const res = await fetch(url, init);
+    if (res.status !== 401) return res;
 
-  // Rebuild from the caller's headers, then let the fresh token win — the
-  // caller's copy was minted from the token that just expired.
-  const headers = new Headers(init.headers);
-  const { Authorization } = getAuthHeaders();
-  if (Authorization) headers.set("Authorization", Authorization);
-  else headers.delete("Authorization");
+    const refreshed = await refreshAccessToken();
+    if (!refreshed) return res;
 
-  return fetch(url, { ...init, headers });
+    // Rebuild from the caller's headers, then let the fresh token win — the
+    // caller's copy was minted from the token that just expired.
+    const headers = new Headers(init.headers);
+    const { Authorization } = getAuthHeaders();
+    if (Authorization) headers.set("Authorization", Authorization);
+    else headers.delete("Authorization");
+
+    return await fetch(url, { ...init, headers });
+  } finally {
+    endInFlight();
+    clearPending();
+  }
 }
 
 export { API_BASE, getAuthHeaders, AI_SUGGEST_URL };

@@ -14,6 +14,7 @@ import { hadBrowserOnlyPhotos } from "@/lib/image-store";
 import { useProducts } from "../hooks/use-products";
 import { ProductsPanel } from "./products-panel";
 import { ProductFormModal } from "./product-form-modal";
+import { PendingWritesBanner } from "@/components/pending-writes-banner";
 
 /**
  * Sales > Products (CATALOG-1, BUG-005; journey B1, B5, B6).
@@ -243,6 +244,11 @@ function ProductsPageInner() {
     return own && !NEW_PRODUCT_CATEGORIES.includes(own) ? [own, ...NEW_PRODUCT_CATEGORIES] : NEW_PRODUCT_CATEGORIES;
   }, [editing]);
 
+  const productNamesById = useMemo(
+    () => new Map(products.map((p) => [p.id, p.name])),
+    [products],
+  );
+
   return (
     <div className="space-y-4">
       <PageHeader
@@ -259,6 +265,8 @@ function ProductsPageInner() {
         actionIcon={Plus}
         onAction={openAdd}
       />
+
+      <PendingWritesBanner businessId={businessId} itemNamesById={productNamesById} />
 
       {photoNotice && (
         <div role="status" aria-label="Photos kept in this browser" className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm">
