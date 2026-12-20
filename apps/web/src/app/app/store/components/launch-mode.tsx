@@ -8,7 +8,6 @@ import { SectionCard } from "@/components/ui/section-card";
 import { AccordionGroup, AccordionSection } from "./accordion-section";
 import { LaunchAdvisor } from "./launch-advisor";
 import { StoreSettings } from "./store-settings";
-import { CustomDomainPanel } from "./custom-domain-panel";
 import { WidgetEmbedPanel } from "./widget-embed-panel";
 import { TrustConversionChecklist } from "./trust-conversion-checklist";
 import { PublishChangelog } from "./publish-changelog";
@@ -406,17 +405,6 @@ export function LaunchMode({
               onSlugChange={onSlugChange}
               onSaveSlug={onSaveSlug}
               slugSaving={slugSaving}
-            />
-          </AccordionSection>
-          <AccordionSection
-            title="Custom Domain"
-            subtitle="Connect your own domain"
-            icon={Globe}
-            accentColor={pc}
-          >
-            <CustomDomainPanel
-              businessId={businessId}
-              domain={_storefrontConfig?.customDomain || ""}
             />
           </AccordionSection>
           <AccordionSection
