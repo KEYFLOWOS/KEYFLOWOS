@@ -29,7 +29,7 @@ import type {
   Service,
 } from "../../components/types";
 import { loadCart, saveCart, typeBadge } from "../../components/utils";
-import { CartDrawer } from "../../components/cart-drawer";
+import { CartDrawer, maxCartQuantity } from "../../components/cart-drawer";
 import { Breadcrumbs } from "../../components/category-nav";
 import { ProductSchema, BreadcrumbListSchema } from "../../components/structured-data";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -80,21 +80,28 @@ export default function ProductDetailPage() {
       // WEDGE-HIDE-STORE part 2. Defence in depth: unreachable while the buttons are hidden (pinned by WHS2-14,
       // WHS2-23). The server refuses the order itself (P233: 403 STORE_CHECKOUT_NOT_OFFERED); this guard stays as well.
       if (!ci.requiresBooking && storeOffered !== true) return;
+      const cap = maxCartQuantity(ci);
+      let added = false;
       setCart((prev) => {
         const existing = prev.find((c) => c.id === ci.id && c.itemType === ci.itemType);
         let next: CartItem[];
         if (existing) {
           if (ci.itemType === "service") return prev;
+          const nextQty = Number.isFinite(cap) ? Math.min(cap, existing.quantity + qty) : existing.quantity + qty;
+          if (nextQty <= existing.quantity) return prev;
           next = prev.map((c) =>
-            c.id === ci.id && c.itemType === ci.itemType ? { ...c, quantity: c.quantity + qty } : c
+            c.id === ci.id && c.itemType === ci.itemType ? { ...c, quantity: nextQty } : c
           );
         } else {
-          next = [...prev, { ...ci, quantity: qty }];
+          const nextQty = Number.isFinite(cap) ? Math.min(cap, qty) : qty;
+          if (nextQty <= 0) return prev;
+          next = [...prev, { ...ci, quantity: nextQty }];
         }
+        added = true;
         saveCart(slug, next);
         return next;
       });
-      if (business?.id) trackStoreEvent(business.id, "add_to_cart", ci.id);
+      if (added && business?.id) trackStoreEvent(business.id, "add_to_cart", ci.id);
     },
     [slug, business, storeOffered]
   );
@@ -117,7 +124,7 @@ export default function ProductDetailPage() {
         const next = prev
           .map((c) => {
             if (c.id === itemId && c.itemType === itemType) {
-              const newQty = c.quantity + delta;
+              const newQty = Math.min(c.quantity + delta, Math.max(c.quantity, maxCartQuantity(c)));
               return newQty > 0 ? { ...c, quantity: newQty } : null;
             }
             return c;
@@ -151,6 +158,11 @@ export default function ProductDetailPage() {
   const cartTotal = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
   const cartCount = cart.reduce((sum, c) => sum + c.quantity, 0);
   const cartCurrency = cart[0]?.currency || business?.currency || "TTD";
+  const stockCap = item ? maxCartQuantity(item) : Number.POSITIVE_INFINITY;
+  const soldOutByCap = Number.isFinite(stockCap) && stockCap === 0;
+  const stepperMax = Number.isFinite(stockCap) ? Math.max(1, stockCap) : Number.POSITIVE_INFINITY;
+  const effectiveQuantity = Number.isFinite(stepperMax) ? Math.min(quantity, stepperMax) : quantity;
+  const atStepperCap = Number.isFinite(stockCap) && (soldOutByCap || effectiveQuantity >= stockCap);
 
   useEffect(() => {
     const load = async () => {
@@ -430,23 +442,32 @@ export default function ProductDetailPage() {
                 buy buttons below stay this page's only doors to the cart, under that gate). */}
 
             {item.itemType !== "service" && !notForSale && (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <span className="text-xs text-gray-400">Qty:</span>
                 <div className="flex items-center gap-1 rounded-xl border border-gray-200 bg-gray-50">
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="w-10 h-10 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-l-xl hover:bg-gray-100 transition-colors active:scale-90"
+                    disabled={effectiveQuantity <= 1 || soldOutByCap}
+                    aria-label="Decrease quantity"
+                    className="w-10 h-10 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-l-xl hover:bg-gray-100 transition-colors active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Minus className="w-4 h-4 text-gray-500" />
                   </button>
-                  <span className="w-10 text-center text-sm font-semibold tabular-nums text-gray-900">{quantity}</span>
+                  <span className="w-10 text-center text-sm font-semibold tabular-nums text-gray-900">{effectiveQuantity}</span>
                   <button
-                    onClick={() => setQuantity((q) => q + 1)}
-                    className="w-10 h-10 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-r-xl hover:bg-gray-100 transition-colors active:scale-90"
+                    onClick={() => setQuantity((q) => (Number.isFinite(stepperMax) ? Math.min(stepperMax, q + 1) : q + 1))}
+                    disabled={atStepperCap}
+                    aria-label="Increase quantity"
+                    className="w-10 h-10 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-r-xl hover:bg-gray-100 transition-colors active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Plus className="w-4 h-4 text-gray-500" />
                   </button>
                 </div>
+                {atStepperCap && !soldOutByCap && (
+                  <span className="text-[11px] text-amber-700">
+                    {item.stockStatus === "low" ? `Only ${stockCap} in stock` : "No more in stock"}
+                  </span>
+                )}
               </div>
             )}
 
@@ -473,7 +494,7 @@ export default function ProductDetailPage() {
                   <CheckCircle2 className="w-5 h-5" />
                   In Cart — Remove
                 </button>
-              ) : notForSale ? null : item.purchasable === false ? (
+              ) : notForSale ? null : item.purchasable === false || soldOutByCap ? (
                 <button
                   disabled
                   className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] cursor-not-allowed bg-gray-100 text-gray-400 border border-gray-200"
@@ -483,13 +504,13 @@ export default function ProductDetailPage() {
                 </button>
               ) : (
                 <button
-                  onClick={() => addToCart(item, quantity)}
+                  onClick={() => addToCart(item, effectiveQuantity)}
                   className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-colors hover:scale-[1.02] active:scale-[0.98] shadow-lg"
                   style={{ backgroundColor: `${primaryColor}25`, color: primaryColor, border: `1px solid ${primaryColor}35` }}
                 >
                   <ShoppingBag className="w-5 h-5" />
                   {item.stockStatus === "backorder" ? "Pre-order" : "Add to Cart"}
-                  {quantity > 1 ? ` (${quantity})` : ""}
+                  {effectiveQuantity > 1 ? ` (${effectiveQuantity})` : ""}
                 </button>
               )}
 
@@ -577,7 +598,7 @@ export default function ProductDetailPage() {
             <CheckCircle2 className="w-5 h-5" />
             In Cart — Tap to Remove
           </button>
-        ) : notForSale ? null : item.purchasable === false ? (
+        ) : notForSale ? null : item.purchasable === false || soldOutByCap ? (
           <button
             disabled
             className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] cursor-not-allowed bg-gray-200 text-gray-500"
@@ -587,12 +608,12 @@ export default function ProductDetailPage() {
           </button>
         ) : (
           <button
-            onClick={() => addToCart(item, quantity)}
+            onClick={() => addToCart(item, effectiveQuantity)}
             className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold min-h-[44px] transition-colors shadow-lg active:scale-[0.98]"
             style={{ backgroundColor: primaryColor, color: "white" }}
           >
             <ShoppingBag className="w-5 h-5" />
-            {item.stockStatus === "backorder" ? "Pre-order" : "Add to Cart"} — {formatPrice(item.price * quantity, item.currency)}
+            {item.stockStatus === "backorder" ? "Pre-order" : "Add to Cart"} — {formatPrice(item.price * effectiveQuantity, item.currency)}
           </button>
         )}
       </div>}
