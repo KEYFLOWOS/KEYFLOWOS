@@ -15,6 +15,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
+import { showRefusal } from "@/lib/failure-kit";
 import {
   fetchCommunityNotifications,
   markNotificationRead,
@@ -84,7 +85,8 @@ export function NotificationsPanel({ businessId, onNavigateToInbox, onNavigateTo
   const handleMarkRead = useCallback(async (notifId: string) => {
     if (!businessId) return;
     try {
-      await markNotificationRead(businessId, notifId);
+      const res = await markNotificationRead(businessId, notifId);
+      if (showRefusal(res, { what: "mark this notification read" })) return;
       setNotifications((prev) => prev.map((n) => n.id === notifId ? { ...n, isRead: true } : n));
       setUnreadCount((c) => Math.max(0, c - 1));
     } catch (__nfErr) { console.warn(`[notifications-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
@@ -94,11 +96,14 @@ export function NotificationsPanel({ businessId, onNavigateToInbox, onNavigateTo
     if (!businessId) return;
     setMarkingAll(true);
     try {
-      await markAllNotificationsRead(businessId);
+      const res = await markAllNotificationsRead(businessId);
+      if (showRefusal(res, { what: "mark all notifications read" })) return;
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
       setUnreadCount(0);
     } catch (__nfErr) { console.warn(`[notifications-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
-    setMarkingAll(false);
+    finally {
+      setMarkingAll(false);
+    }
   }, [businessId]);
 
   const handleNotificationClick = (notif: CommunityNotificationItem) => {
