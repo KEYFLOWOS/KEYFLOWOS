@@ -2,58 +2,14 @@ import { logNonFatalError } from '../../../core/observability/non-fatal-error';
 import { BadRequestException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { normalizeCurrency } from '../../finance/posting.service';
-import { fromCents, toCents } from '../../commerce/money';
+import { toCents } from '../../commerce/money';
 import { WIPAY_CURRENCY, WIPAY_KEY_REQUIRED, resolveWipayMerchant, wipayTakesCurrency } from '../../../core/connectors/implementations/wipay-merchant';
-import { WIPAY_REQUESTED_PROVIDER, WIPAY_PLATFORM_ACCOUNT_REFUSAL, type PaymentsHost } from './payments-helpers';
+import { WIPAY_PLATFORM_ACCOUNT_REFUSAL, type PaymentsHost } from './payments-helpers';
 
 export type WipayPaymentsHost = PaymentsHost;
 
 export class WipayPaymentsDelegate {
   constructor(private readonly host: WipayPaymentsHost) {}
-
-  /**
-   * W5-CREDIT-AWARE-PAY review (SEC-CAP-1, SEC-CAP-2, CR-CAP-1; D-13, D-19):
-   * keeps `amount`, the total createWipayCheckout is about to ask WiPay for on
-   * the invoice, under WIPAY_REQUESTED_PROVIDER: one row per invoice and amount
-   * in integer cents (a second checkout for the same amount adds none), with
-   * the invoice's business. Written before WiPay is called and never removed,
-   * so the callback of every checkout, and each redelivery of it, verifies
-   * against the amount that checkout asked for whatever has happened to the
-   * invoice since (wipayRequestedInvoiceTotals).
-   */
-  async keepWipayRequestedAmount(invoice: { id: string; businessId: string }, amount: number): Promise<void> {
-    await this.host.prisma.client.webhookEvent.createMany({
-      data: [
-        {
-          provider: WIPAY_REQUESTED_PROVIDER,
-          providerEventId: `${invoice.id}:${toCents(amount)}`,
-          eventType: 'requested',
-          businessId: invoice.businessId,
-        },
-      ],
-      skipDuplicates: true,
-    });
-  }
-
-  /**
-   * The WiPay API key a callback is verified with: the key of the WiPay
-   * account the business's checkout pays into, the business's own
-   * (metaData.wipayApiKey). W10-WIPAY-KEY (D-105; SEC-V33-2, PC-11b): never
-   * the platform's (WIPAY_API_KEY). A business with no WiPay setting of its
-   * own used to check out into the platform's account and be verified by the
-   * platform key, so a success proved by that shared key could be booked
-   * against any such tenant's invoice or storefront order of the same total
-   * (WiPay's proof names no order_id). Now the key that proves a success
-   * names the business whose payable it may settle, invoice and storefront
-   * order alike. Review V05-SEC-3: a business with its own WiPay account but
-   * no key of its own gets null. Nothing configured is null: the callback is
-   * refused, never checked against a default (WiPay's sandbox key is public).
-   */
-  static wipayApiKey(metaData: unknown): string | null {
-    // Trial-N repair round 2 (G6RC-1) and D-105: the key of the business's own merchant (resolveWipayMerchant);
-    // the gateway list, the checkouts and the connector read the same pair.
-    return resolveWipayMerchant(metaData).apiKey;
-  }
 
   /** D-69: the one currency a WiPay checkout is made in (wipay-merchant.ts holds the rule the storefront order door reads too). */
   static readonly WIPAY_CURRENCY = WIPAY_CURRENCY;
@@ -147,43 +103,6 @@ export class WipayPaymentsDelegate {
         try { return new URL(a).origin === parsed.origin; } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
       });
     if (!onAllowedOrigin) throw new BadRequestException('Invalid return URL');
-  }
-
-  /**
-   * W5-CREDIT-AWARE-PAY (V1-44 review CR-V44-1 rest; D-13, D-78): the totals
-   * this server asked WiPay for on an invoice, which a success callback's
-   * keyed proof is verified against (the callback's own `total` is never
-   * trusted, V1-05). First each amount a createWipayCheckout of this invoice
-   * asked for (the remainder net of the payments received and the APPLIED
-   * credit notes when it asked), as keepWipayRequestedAmount kept it under the
-   * invoice's business. Then the whole total, which a checkout made before
-   * W5-CREDIT-AWARE-PAY asked for: WiPay took that money, and the proof binds
-   * it. A proof over any other amount is refused as before.
-   *
-   * Review SEC-CAP-1 / CR-CAP-1 / SEC-CAP-2: the remainder used to be worked
-   * out again when the callback arrived, so a payment, a second paid checkout
-   * or a credit note between the checkout and its callback (or the
-   * redelivery of a recorded transaction) refused WiPay's genuine proof and
-   * recorded nothing of the money WiPay took. Review SEC-CAP-3: WiPay's proof
-   * does not cover order_id, and the invoice's current remainder bound a
-   * proof to any invoice that happened to owe its amount; a kept amount binds
-   * it to an invoice a checkout asked that amount for (as the total did on
-   * the base).
-   */
-  async wipayRequestedInvoiceTotals(invoice: { id: string; businessId: string; total: unknown }): Promise<number[]> {
-    const total = Number(invoice.total);
-    const prefix = `${invoice.id}:`;
-    const kept = await this.host.prisma.client.webhookEvent.findMany({
-      where: { provider: WIPAY_REQUESTED_PROVIDER, businessId: invoice.businessId, providerEventId: { startsWith: prefix } },
-      select: { providerEventId: true },
-    });
-    const asked = new Set<number>();
-    for (const { providerEventId } of kept) {
-      // Exactly this invoice's rows (startsWith reads `_` and `%` in an id as LIKE wildcards).
-      const cents = providerEventId.startsWith(prefix) ? providerEventId.slice(prefix.length) : '';
-      if (/^[1-9]\d*$/.test(cents) && Number(cents) !== toCents(total)) asked.add(Number(cents));
-    }
-    return [...[...asked].sort((a, b) => a - b).map(fromCents), total];
   }
 
   /**

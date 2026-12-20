@@ -10,14 +10,14 @@ import { RevenuePostingService } from '../finance/revenue-posting.service';
 import { normalizeCurrency } from '../finance/posting.service';
 import { fromCents, subtractMoney, toCents } from '../commerce/money';
 import { WiPayConnector } from '../../core/connectors/implementations/wipay.connector';
-import { WIPAY_CURRENCY, platformWipayKeyForTransition } from '../../core/connectors/implementations/wipay-merchant';
+import { WIPAY_CURRENCY, platformWipayKeyForTransition, resolveWipayMerchant } from '../../core/connectors/implementations/wipay-merchant';
 import { PayPalConnector } from '../../core/connectors/implementations/paypal.connector';
 import { storePaypalCredentials, storeStripeCredentials, storefrontMethodNotOffered } from './storefront-checkout-methods';
 import { StripeConnector } from '../../core/connectors/implementations/stripe.connector';
 import { LegacyModulesService } from '../identity/legacy-modules.service';
 import { StoreOrderService } from '../site/store-order.service';
 import { CheckoutPaymentIntent, Client, OrdersController } from '@paypal/paypal-server-sdk';
-import { PLATFORM_PAYPAL_VERIFIER, PAYPAL_CAPTURE_RECORD_ATTEMPTS, isTransientPaymentAbort, INVOICE_VOID_REFUSAL, VOID_INVOICE_NOTHING_TO_REFUND, PAYMENT_POSTING_TX_OPTIONS, type WipayCallbackParams, type GatewayInfo, type BareIdViewer, type PaypalWebhookCredentials, type PaypalVerifier, type RefundOriginal, type ProviderRefund, type StripeRefusedProvider } from './delegates/payments-helpers';
+import { PLATFORM_PAYPAL_VERIFIER, PAYPAL_CAPTURE_RECORD_ATTEMPTS, isTransientPaymentAbort, INVOICE_VOID_REFUSAL, VOID_INVOICE_NOTHING_TO_REFUND, PAYMENT_POSTING_TX_OPTIONS, WIPAY_REQUESTED_PROVIDER, type WipayCallbackParams, type GatewayInfo, type BareIdViewer, type PaypalWebhookCredentials, type PaypalVerifier, type RefundOriginal, type ProviderRefund, type StripeRefusedProvider } from './delegates/payments-helpers';
 import { StripePaymentsDelegate, type StripePaymentsHost } from './delegates/stripe-payments.delegate';
 import { PaypalPaymentsDelegate, type PaypalPaymentsHost } from './delegates/paypal-payments.delegate';
 import { WipayPaymentsDelegate, type WipayPaymentsHost } from './delegates/wipay-payments.delegate';
@@ -1519,7 +1519,17 @@ export class PaymentsService {
    * invoice since (wipayRequestedInvoiceTotals).
    */
   private async keepWipayRequestedAmount(invoice: { id: string; businessId: string }, amount: number): Promise<void> {
-    return this.wipayDelegate.keepWipayRequestedAmount(invoice, amount);
+    await this.prisma.client.webhookEvent.createMany({
+      data: [
+        {
+          provider: WIPAY_REQUESTED_PROVIDER,
+          providerEventId: `${invoice.id}:${toCents(amount)}`,
+          eventType: 'requested',
+          businessId: invoice.businessId,
+        },
+      ],
+      skipDuplicates: true,
+    });
   }
 
   /**
@@ -1550,7 +1560,9 @@ export class PaymentsService {
    * refused, never checked against a default (WiPay's sandbox key is public).
    */
   private static wipayApiKey(metaData: unknown): string | null {
-    return WipayPaymentsDelegate.wipayApiKey(metaData);
+    // Trial-N repair round 2 (G6RC-1) and D-105: the key of the business's own merchant (resolveWipayMerchant);
+    // the gateway list, the checkouts and the connector read the same pair.
+    return resolveWipayMerchant(metaData).apiKey;
   }
 
   /** D-69: the one currency a WiPay checkout is made in (wipay-merchant.ts holds the rule the storefront order door reads too). */
@@ -1646,7 +1658,19 @@ export class PaymentsService {
    * the base).
    */
   private async wipayRequestedInvoiceTotals(invoice: { id: string; businessId: string; total: unknown }): Promise<number[]> {
-    return this.wipayDelegate.wipayRequestedInvoiceTotals(invoice);
+    const total = Number(invoice.total);
+    const prefix = `${invoice.id}:`;
+    const kept = await this.prisma.client.webhookEvent.findMany({
+      where: { provider: WIPAY_REQUESTED_PROVIDER, businessId: invoice.businessId, providerEventId: { startsWith: prefix } },
+      select: { providerEventId: true },
+    });
+    const asked = new Set<number>();
+    for (const { providerEventId } of kept) {
+      // Exactly this invoice's rows (startsWith reads `_` and `%` in an id as LIKE wildcards).
+      const cents = providerEventId.startsWith(prefix) ? providerEventId.slice(prefix.length) : '';
+      if (/^[1-9]\d*$/.test(cents) && Number(cents) !== toCents(total)) asked.add(Number(cents));
+    }
+    return [...[...asked].sort((a, b) => a - b).map(fromCents), total];
   }
 
   /** Whether `hash` is WiPay's keyed response hash for this transaction (constant-time compare). */
