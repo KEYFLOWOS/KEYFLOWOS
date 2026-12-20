@@ -678,7 +678,7 @@ function SeoPanel({ payload, updatePayload }: { payload: PresencePayload; update
 function DomainPanel({ payload, updatePayload }: { payload: PresencePayload; updatePayload: (mut: (p: PresencePayload) => void) => void }) {
   return (
     <div className="rounded-xl border border-border/40 bg-card/40 p-3 space-y-2">
-      <div className="text-xs font-semibold mb-1">Slug &amp; custom domain</div>
+      <div className="text-xs font-semibold mb-1">Public URL slug</div>
       <FieldRow label="Slug (your public URL path)">
         <input
           className={inputCls}
@@ -688,10 +688,6 @@ function DomainPanel({ payload, updatePayload }: { payload: PresencePayload; upd
         />
       </FieldRow>
       <p className="text-[11px] text-muted-foreground">Your site will live at /site/{payload.slug || "your-slug"} once published. The legacy /book/{payload.slug || "your-slug"} URL keeps redirecting to the catalog/booking flow.</p>
-      <FieldRow label="Custom domain (coming soon)">
-        <input className={inputCls} value={payload.customDomain ?? ""} placeholder="www.yourbusiness.com" onChange={(e) => updatePayload((p) => { p.customDomain = e.target.value; })} />
-      </FieldRow>
-      <p className="text-[11px] text-muted-foreground">Set the domain you intend to connect. DNS automation will be available in a follow-up release; for now we surface this so you can collect what you need.</p>
     </div>
   );
 }
