@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
-import { parseNumstatLog } from '../git.mjs';
+import { dirname, join, resolve } from 'node:path';
+import { parseNumstatLog, historyNumstat, historyNumstatForPaths } from '../git.mjs';
 import {
   parseRulings,
   computeHotspots,
@@ -132,7 +134,61 @@ test('RR-HOTSPOT-SCANNER: parseNumstatLog parses NUL-delimited git numstat outpu
   ]);
 });
 
-test('RR-HOTSPOT-SCANNER CLI: bundle.mjs KEY-TOOL-ALLOWLIST --json lists flow-orchestrator.service.ts with fix_commits > 0 and hotspots.mjs is deterministic', () => {
+test('RR-HOTSPOT-SCANNER git integration: real git repo proves fix_commits > 0, co_changed, and scoped-vs-full equivalence', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kf-hotspots-'));
+  try {
+    const g = (args) =>
+      execFileSync('git', args, {
+        cwd: dir,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          GIT_AUTHOR_NAME: 'Test',
+          GIT_AUTHOR_EMAIL: 'test@example.com',
+          GIT_COMMITTER_NAME: 'Test',
+          GIT_COMMITTER_EMAIL: 'test@example.com',
+        },
+      });
+    g(['init', '-q']);
+    mkdirSync(join(dir, 'src'), { recursive: true });
+    writeFileSync(join(dir, 'src/a.ts'), 'export const a = 1;\n');
+    writeFileSync(join(dir, 'src/b.ts'), 'export const b = 1;\n');
+    g(['add', '.']);
+    g(['commit', '-q', '-m', 'feat: initial']);
+    writeFileSync(join(dir, 'src/a.ts'), 'export const a = 2;\n');
+    writeFileSync(join(dir, 'src/b.ts'), 'export const b = 2;\n');
+    g(['add', '.']);
+    g(['commit', '-q', '-m', 'fix: first bug']);
+    writeFileSync(join(dir, 'src/a.ts'), 'export const a = 3;\n');
+    writeFileSync(join(dir, 'src/b.ts'), 'export const b = 3;\n');
+    g(['add', '.']);
+    g(['commit', '-q', '-m', 'fix(core): second bug']);
+    writeFileSync(join(dir, 'src/unrelated.ts'), 'export const u = 1;\n');
+    g(['add', '.']);
+    g(['commit', '-q', '-m', 'feat: unrelated']);
+
+    const full = computeHotspots(historyNumstat(dir, 'HEAD'));
+    const scoped = computeHotspots(historyNumstatForPaths(dir, 'HEAD', ['src/a.ts']));
+    const fullA = full.files.find((f) => f.path === 'src/a.ts');
+    const scopedA = scoped.files.find((f) => f.path === 'src/a.ts');
+    assert.ok(fullA && scopedA);
+    assert.deepEqual(scopedA, fullA);
+    assert.equal(fullA.commits, 3);
+    assert.equal(fullA.fix_commits, 2);
+    assert.deepEqual(fullA.co_changed, [{ path: 'src/b.ts', together: 3 }]);
+    assert.equal(JSON.stringify(full).includes('test@example.com'), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('RR-HOTSPOT-SCANNER CLI: bundle.mjs KEY-TOOL-ALLOWLIST --json and hotspots.mjs are deterministic and report flow-orchestrator.service.ts', () => {
+  const isShallow =
+    execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    }).trim() === 'true';
+
   const runBundle = () =>
     execFileSync('node', ['scripts/agent-memory/bundle.mjs', 'KEY-TOOL-ALLOWLIST', '--json', '--ref', 'HEAD'], {
       cwd: REPO_ROOT,
@@ -146,7 +202,10 @@ test('RR-HOTSPOT-SCANNER CLI: bundle.mjs KEY-TOOL-ALLOWLIST --json lists flow-or
     (h) => h.path === 'apps/server/src/modules/ai/flow-orchestrator.service.ts',
   );
   assert.ok(flow, 'expected flow-orchestrator.service.ts in KEY-TOOL-ALLOWLIST hotspots');
-  assert.ok(flow.fix_commits > 0, `expected fix_commits > 0, got ${flow.fix_commits}`);
+  assert.ok(flow.commits >= 1, `expected commits >= 1, got ${flow.commits}`);
+  if (!isShallow) {
+    assert.ok(flow.fix_commits > 0, `expected fix_commits > 0 on full history, got ${flow.fix_commits}`);
+  }
 
   const h1 = execFileSync('node', ['scripts/agent-memory/hotspots.mjs', '--ref', 'HEAD', '--top', '5'], {
     cwd: REPO_ROOT,
