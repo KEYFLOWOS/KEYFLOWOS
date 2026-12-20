@@ -516,7 +516,7 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     const IN = /money in|revenue|received|collected/i;
     const CASH = /\bcash(?: balance| on hand)?\b/i;
     // The Pulse says "This month's profit", Money > Overview "Net Profit (MTD)": payments received less expenses.
-    const PROFIT = /this month's profit|net profit/i;
+    const PROFIT = /this month['\u2019]s profit|net profit/i;
     // FU-L-066 (C15): Money is read on Money > Overview, not the /app/money index NAV-A2 made of it; Today is read on
     // its Pulse. Neither carries a revenue figure (the Pulse ruling: cash, owed to you, you owe, this month's profit,
     // safe to spend; the Overview equals it), so there the 400 deposit is read as the cash it brought in and as this
