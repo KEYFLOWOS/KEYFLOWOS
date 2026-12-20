@@ -496,7 +496,9 @@ export function CartDrawer({
                 <Plus className="w-3 h-3 text-muted-foreground" />
               </button>
               {atStock && (
-                <span className="ml-1 text-[11px] text-amber-700">Only {cap} in stock</span>
+                <span className="ml-1 text-[11px] text-amber-700">
+                  {item.stockStatus === "low" ? `Only ${cap} in stock` : "No more in stock"}
+                </span>
               )}
             </div>
           )}
