@@ -2153,7 +2153,7 @@ describe('FU-L-068 (FU-MONEY-SIGHT-MARKETPLACE-ORDERS, P0, D-100/D-234): marketp
       await db.user.upsert({
         where: { id: userId },
         update: {},
-        create: { id: userId, email: `${userId}@test.local`, role: 'USER' },
+        create: { id: userId, email: `${P}l068_${userId}@test.local`, role: 'USER' },
       });
       await db.membership.upsert({
         where: { id: `${userId}_m` },
