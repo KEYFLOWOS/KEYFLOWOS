@@ -71,7 +71,7 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
           userId: staffId,
           businessId,
           role: 'STAFF',
-          permissionScopes: { crm: 'read' } as any,
+          permissionScopes: { crm: 'read' } as never,
         },
       ],
     });
@@ -102,13 +102,13 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
         requiresApproval: false,
         carriesMoney: false,
         executedBy: ownerId,
-        executionResult: { ticketId: `${P}tkt_1` } as any,
+        executionResult: { ticketId: `${P}tkt_1` } as never,
         outcomeEvidence: {
           v: 1,
           status: 'SUCCEEDED',
           capability: 'helpdesk_create_ticket',
           entity: { kind: 'HelpdeskTicket', id: `${P}tkt_1` },
-        } as any,
+        } as never,
       },
     });
 
@@ -125,7 +125,7 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
         requiresApproval: false,
         carriesMoney: false,
         executedBy: ownerId,
-        outcomeEvidence: null as any,
+        outcomeEvidence: null as never,
       },
     });
 
@@ -169,7 +169,7 @@ describe('V1-72 (RR-ACTION-UNDERSTANDING-SERVER): real Postgres ActionUnderstand
         controlRequirement: {
           kind: 'HUMAN_APPROVAL',
           reason: 'Requires owner approval for TTD 5,000 invoice',
-        } as any,
+        } as never,
       },
     });
 
