@@ -137,10 +137,9 @@ describe("usePipelineActions.handleSendReminder (FU-L-071)", () => {
       usePipelineActions({
         businessId: "biz_send_outcome",
         invoices: [SENT_INVOICE],
+        quotes: [],
         setInvoices: vi.fn(),
         setQuotes: vi.fn(),
-        loadData: vi.fn(async () => undefined),
-        onSelectInvoice: vi.fn(),
       }),
     );
 
@@ -162,10 +161,9 @@ describe("usePipelineActions.handleSendReminder (FU-L-071)", () => {
       usePipelineActions({
         businessId: "biz_send_outcome",
         invoices: [SENT_INVOICE],
+        quotes: [],
         setInvoices: vi.fn(),
         setQuotes: vi.fn(),
-        loadData: vi.fn(async () => undefined),
-        onSelectInvoice: vi.fn(),
       }),
     );
 
