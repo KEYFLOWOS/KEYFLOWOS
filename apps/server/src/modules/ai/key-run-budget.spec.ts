@@ -249,7 +249,17 @@ describe('RR-KEY-RUN-BUDGET: typed per-turn tool-call budget (Flow & Cortex) + g
           : { content: 'Handled the first 8 actions.', toolCalls: [], usage },
     });
 
-    const result = await orchestrator.chat(BIZ, 'Check everything', undefined, undefined, undefined, OWNER);
+    const result = await orchestrator.chat(
+      BIZ,
+      'Check everything',
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      OWNER,
+    );
 
     expect(executedTools).toHaveLength(8);
     expect(result.toolResults).toHaveLength(12);
@@ -278,7 +288,17 @@ describe('RR-KEY-RUN-BUDGET: typed per-turn tool-call budget (Flow & Cortex) + g
           : { content: 'All 3 done.', toolCalls: [], usage },
     });
 
-    const result = await orchestrator.chat(BIZ, 'Check 3 things', undefined, undefined, undefined, OWNER);
+    const result = await orchestrator.chat(
+      BIZ,
+      'Check 3 things',
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      OWNER,
+    );
 
     expect(executedTools).toHaveLength(3);
     expect(result.toolResults).toHaveLength(3);
@@ -310,7 +330,17 @@ describe('RR-KEY-RUN-BUDGET: typed per-turn tool-call budget (Flow & Cortex) + g
             },
     });
 
-    const result = await orchestrator.chat(BIZ, 'Run mixed batch', undefined, undefined, undefined, OWNER);
+    const result = await orchestrator.chat(
+      BIZ,
+      'Run mixed batch',
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      OWNER,
+    );
 
     expect(result.requiresConfirmation).toBe(true);
     expect(result.pendingConfirmations).toHaveLength(1);
@@ -346,7 +376,16 @@ describe('RR-KEY-RUN-BUDGET: typed per-turn tool-call budget (Flow & Cortex) + g
     });
 
     const events: Array<{ type: string; toolResults?: FlowToolResult[]; content?: string }> = [];
-    for await (const ev of orchestrator.streamChat(BIZ, 'Stream 12', undefined, undefined, undefined, OWNER)) {
+    for await (const ev of orchestrator.streamChat(
+      BIZ,
+      'Stream 12',
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      OWNER,
+    )) {
       events.push(ev as { type: string; toolResults?: FlowToolResult[]; content?: string });
     }
 
@@ -512,6 +551,9 @@ describe('FU-GUARD-CHAT-APPROVAL-HONESTY & FU-GUARD-FLOW-EXECUTE-403', () => {
       undefined,
       undefined,
       undefined,
+      undefined,
+      undefined,
+      undefined,
       OWNER,
     );
     expect(completeRes.reply).not.toContain('added to your approval queue');
@@ -538,9 +580,11 @@ describe('FU-GUARD-CHAT-APPROVAL-HONESTY & FU-GUARD-FLOW-EXECUTE-403', () => {
       undefined,
       undefined,
       undefined,
+      undefined,
+      undefined,
       OWNER,
     )) {
-      if (ev.type === 'content_delta') deltas.push(ev.content);
+      if (ev.type === 'content_delta' && ev.content) deltas.push(ev.content);
     }
     const streamReply = deltas.join('');
     expect(streamReply).not.toContain('added to your approval queue');
@@ -553,7 +597,17 @@ describe('FU-GUARD-CHAT-APPROVAL-HONESTY & FU-GUARD-FLOW-EXECUTE-403', () => {
       governanceEvaluate: formalDecision,
       createApprovalItem: async () => ({ id: 'appr_ok' }),
     });
-    const okRes = await okHarness.orchestrator.chat(BIZ, 'Delete contact', undefined, undefined, undefined, OWNER);
+    const okRes = await okHarness.orchestrator.chat(
+      BIZ,
+      'Delete contact',
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      OWNER,
+    );
     expect(okRes.reply).toContain('added to your approval queue');
   });
 
