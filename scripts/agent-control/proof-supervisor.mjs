@@ -45,6 +45,12 @@ export function killTree(pid, timeoutMs = 30000) {
   return null;
 }
 
+function writeStopped(nonce, payload) {
+  if (typeof nonce === 'string' && nonce.length > 0) {
+    process.stderr.write(`\n${nonce} STOPPED ${JSON.stringify(payload)}\n`);
+  }
+}
+
 function main() {
   let job;
   try {
@@ -53,17 +59,27 @@ function main() {
     process.stderr.write('proof-supervisor: the job on stdin is not valid JSON\n');
     process.exit(2);
   }
+  if (!job || typeof job !== 'object' || typeof job.command !== 'string' || typeof job.nonce !== 'string' || !job.nonce || !Number.isInteger(job.timeout) || job.timeout <= 0) {
+    process.stderr.write('proof-supervisor: the job on stdin is missing required fields\n');
+    process.exit(2);
+  }
   const { command, timeout, nonce } = job;
 
-  const child = spawn(command, {
-    shell: true,
-    cwd: process.cwd(),
-    env: process.env,
-    stdio: ['ignore', 'inherit', 'inherit'],
-    windowsHide: true,
-    // Its own process group on POSIX, so the whole tree can be ended at once.
-    detached: !IS_WINDOWS,
-  });
+  let child;
+  try {
+    child = spawn(command, {
+      shell: true,
+      cwd: process.cwd(),
+      env: process.env,
+      stdio: ['ignore', 'inherit', 'inherit'],
+      windowsHide: true,
+      // Its own process group on POSIX, so the whole tree can be ended at once.
+      detached: !IS_WINDOWS,
+    });
+  } catch (error) {
+    writeStopped(nonce, { reason: 'error', code: error?.code || null, message: error?.message || String(error) });
+    process.exit(1);
+  }
 
   let stopped = null;
   const endTree = () => {
@@ -91,8 +107,13 @@ function main() {
     if (!IS_WINDOWS) killTree(child.pid);
     if (!stopped && error) stopped = { reason: 'error', code: error.code || null, message: error.message };
     if (!stopped && signal) stopped = { reason: 'signal', signal };
-    if (stopped) process.stderr.write(`\n${nonce} STOPPED ${JSON.stringify(stopped)}\n`);
-    process.exit(stopped ? 1 : code ?? 1);
+    if (stopped) {
+      writeStopped(nonce, stopped);
+      process.exit(1);
+    }
+    const exitCode = code ?? 1;
+    process.stderr.write(`\n${nonce} EXITED ${exitCode}\n`);
+    process.exit(exitCode);
   };
   child.on('error', (error) => finish(null, null, error));
   child.on('exit', (code, signal) => finish(code, signal, null));
