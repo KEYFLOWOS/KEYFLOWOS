@@ -22,6 +22,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 const WEB = path.resolve(__dirname, "../..");
@@ -387,44 +388,254 @@ describe("each readiness marker is still drawn by the app (an app rename cannot 
 
 // ── a fallback door to the New Quote sheet is the page's own, never the app shell's (FU-QES-JOURNEY-D1-PHONE-RACE) ──
 
-/**
- * Every `getByRole("button", { ... })` in `src` whose name is exactly "New" (`name: "New"` with `exact: true`, or
- * `/^new$/i`), with the receiver it is called on. The app shell's New is the header button (never named exactly "New")
- * and, on the phone, the bottom bar's (exactly "New", outside main), so a page-wide exact "New" presses a different
- * control per project and per load phase: on the phone, while the page is loading, the bottom bar's, whose menu has no
- * New quote and whose click-catcher covers the page (RND-QES-JOURNEY-D1-PHONE-RACE).
- */
-function exactNewButtons(src: string): Array<{ receiver: string; call: string }> {
-  const found: Array<{ receiver: string; call: string }> = [];
-  for (const m of src.matchAll(/([\w$.()]*?)\.getByRole\(\s*["']button["']\s*,\s*\{([^}]*)\}/g)) {
-    const options = m[2];
-    const exactName = /\bname:\s*["']New["']/.test(options) && /\bexact:\s*true\b/.test(options);
-    if (exactName || /\bname:\s*\/\^new\$\/i/.test(options)) found.push({ receiver: m[1], call: m[0] });
+const CONTAINER_LOCATOR_METHODS = new Set([
+  "locator",
+  "getByRole",
+  "getByTestId",
+  "getByLabel",
+  "getByPlaceholder",
+  "getByText",
+  "getByTitle",
+  "getByAltText",
+  "frameLocator",
+]);
+
+const LOCATOR_CHAIN_METHODS = new Set(["first", "last", "nth", "filter", "and", "or"]);
+const WHOLE_DOCUMENT_SELECTORS = new Set(["html", "body", ":root", "*"]);
+
+function unwrapExpr(expr: ts.Expression): ts.Expression {
+  let cur = expr;
+  while (
+    ts.isParenthesizedExpression(cur) ||
+    ts.isAsExpression(cur) ||
+    ts.isSatisfiesExpression(cur) ||
+    ts.isNonNullExpression(cur) ||
+    ts.isAwaitExpression(cur)
+  ) {
+    cur = cur.expression;
   }
-  return found;
+  return cur;
 }
 
-/** A receiver that is the whole page, not a container locator: `page`, `shop`, `p`, `x.page()`, `this.page`. */
-const PAGE_RECEIVER = /(^|\.)(page|shop|p)$|\.page\(\)$/;
+function readStaticString(expr: ts.Expression | undefined): string | null {
+  if (!expr) return null;
+  const u = unwrapExpr(expr);
+  if (ts.isStringLiteral(u) || ts.isNoSubstitutionTemplateLiteral(u)) return u.text;
+  return null;
+}
+
+function readAccessName(callee: ts.Expression): { receiver: ts.Expression; method: string } | null {
+  const u = unwrapExpr(callee);
+  if (ts.isPropertyAccessExpression(u)) {
+    return { receiver: u.expression, method: u.name.text };
+  }
+  if (ts.isElementAccessExpression(u)) {
+    const method = readStaticString(u.argumentExpression);
+    if (method) return { receiver: u.expression, method };
+  }
+  return null;
+}
+
+function isExactNewRegex(pattern: string, flags: string): boolean {
+  const normalized = pattern.trim();
+  if (normalized === "^New$") return true;
+  if (normalized.toLowerCase() === "^new$" && flags.includes("i")) return true;
+  return false;
+}
+
+function isExactNewOptions(arg: ts.Expression | undefined): boolean {
+  if (!arg) return false;
+  const u = unwrapExpr(arg);
+  if (!ts.isObjectLiteralExpression(u)) return false;
+  let nameStr: string | null = null;
+  let exactTrue = false;
+  let exactRegex = false;
+  for (const prop of u.properties) {
+    if (!ts.isPropertyAssignment(prop)) continue;
+    const key = ts.isIdentifier(prop.name)
+      ? prop.name.text
+      : ts.isStringLiteral(prop.name)
+        ? prop.name.text
+        : null;
+    if (key === "name") {
+      const s = readStaticString(prop.initializer);
+      if (s !== null) {
+        nameStr = s;
+      } else {
+        const init = unwrapExpr(prop.initializer);
+        if (ts.isRegularExpressionLiteral(init)) {
+          const text = init.text;
+          const lastSlash = text.lastIndexOf("/");
+          if (lastSlash > 0 && isExactNewRegex(text.slice(1, lastSlash), text.slice(lastSlash + 1))) {
+            exactRegex = true;
+          }
+        } else if (
+          (ts.isNewExpression(init) || ts.isCallExpression(init)) &&
+          ts.isIdentifier(init.expression) &&
+          init.expression.text === "RegExp"
+        ) {
+          const pat = readStaticString(init.arguments?.[0]);
+          const flags = readStaticString(init.arguments?.[1]) ?? "";
+          if (pat !== null && isExactNewRegex(pat, flags)) exactRegex = true;
+        }
+      }
+    } else if (key === "exact") {
+      const init = unwrapExpr(prop.initializer);
+      if (init.kind === ts.SyntaxKind.TrueKeyword) exactTrue = true;
+    }
+  }
+  return exactRegex || (nameStr === "New" && exactTrue);
+}
+
+/**
+ * Resolves whether `expr` is proven to be a scoped container Locator (not a whole `Page` held under any name).
+ * Fail-closed (FU-QES-D1-GUARD-NAME-BLIND-SPOTS): an unknown identifier, a `Page` parameter, a `newPage()` / `.page()`
+ * expression, or a whole-document selector (`html`, `body`, `:root`) is rejected regardless of variable name.
+ */
+function isProvenScopedContainer(
+  expr: ts.Expression,
+  startNode: ts.Node,
+  seen: Set<ts.Node> = new Set(),
+): boolean {
+  const u = unwrapExpr(expr);
+  if (ts.isCallExpression(u)) {
+    const access = readAccessName(u.expression);
+    if (!access) return false;
+    if (CONTAINER_LOCATOR_METHODS.has(access.method)) {
+      if (access.method === "locator") {
+        const selector = readStaticString(u.arguments[0]);
+        if (selector !== null && WHOLE_DOCUMENT_SELECTORS.has(selector.trim().toLowerCase())) {
+          return false;
+        }
+      }
+      return true;
+    }
+    if (LOCATOR_CHAIN_METHODS.has(access.method)) {
+      return isProvenScopedContainer(access.receiver, startNode, seen);
+    }
+    return false;
+  }
+
+  if (ts.isIdentifier(u)) {
+    const targetName = u.text;
+    let scope: ts.Node | undefined = startNode;
+    while (scope) {
+      if (ts.isFunctionLike(scope)) {
+        for (const param of scope.parameters) {
+          if (ts.isIdentifier(param.name) && param.name.text === targetName) {
+            if (param.type && ts.isTypeReferenceNode(param.type) && ts.isIdentifier(param.type.typeName)) {
+              return param.type.typeName.text === "Locator";
+            }
+            return false;
+          }
+        }
+      }
+      if (ts.isBlock(scope) || ts.isSourceFile(scope) || ts.isModuleBlock(scope)) {
+        const statements = scope.statements;
+        for (const stmt of statements) {
+          if (!ts.isVariableStatement(stmt)) continue;
+          const isConst = (stmt.declarationList.flags & ts.NodeFlags.Const) !== 0;
+          for (const decl of stmt.declarationList.declarations) {
+            if (!ts.isIdentifier(decl.name) || decl.name.text !== targetName) continue;
+            if (!isConst || !decl.initializer || seen.has(decl)) return false;
+            seen.add(decl);
+            return isProvenScopedContainer(decl.initializer, decl, seen);
+          }
+        }
+      }
+      scope = scope.parent;
+    }
+    return false;
+  }
+
+  return false;
+}
+
+/**
+ * Every `getByRole("button", { ... })` in `src` whose name is exactly "New" (`name: "New"` with `exact: true`, or
+ * `/^new$/i` / `new RegExp("^new$", "i")`), with its receiver text and whether that receiver is proven to be a scoped
+ * container locator. The app shell's New is the header button (never named exactly "New") and, on the phone, the bottom
+ * bar's (exactly "New", outside main), so a page-wide exact "New" presses a different control per project and per load
+ * phase: on the phone, while the page is loading, the bottom bar's, whose menu has no New quote and whose click-catcher
+ * covers the page (RND-QES-JOURNEY-D1-PHONE-RACE).
+ */
+function exactNewButtons(src: string): Array<{ receiver: string; call: string; isScopedContainer: boolean }> {
+  const sf = ts.createSourceFile("journey.ts", src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const found: Array<{ receiver: string; call: string; isScopedContainer: boolean }> = [];
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node)) {
+      const access = readAccessName(node.expression);
+      if (access && access.method === "getByRole") {
+        const role = readStaticString(node.arguments[0]);
+        if (role === "button" && isExactNewOptions(node.arguments[1])) {
+          found.push({
+            receiver: access.receiver.getText(sf),
+            call: node.getText(sf),
+            isScopedContainer: isProvenScopedContainer(access.receiver, node),
+          });
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return found;
+}
 
 describe("a button named exactly New is looked up in a container, never page-wide", () => {
   const files = fs.readdirSync(JOURNEYS).filter((f) => f.endsWith(".ts"));
 
-  it("the rule sees the exact New calls (openNewQuoteSheet's Sales New, in main)", () => {
+  it("the rule sees exact New calls and fails closed on any receiver not proven to be a container locator (FU-QES-D1-GUARD-NAME-BLIND-SPOTS)", () => {
     const calls = exactNewButtons(code("journey-helpers.ts"));
-    expect(calls.map((c) => c.receiver)).toEqual(["main"]);
-    expect(exactNewButtons('page.getByRole("button", { name: "New", exact: true })').map((c) => c.receiver)).toEqual(["page"]);
-    expect(exactNewButtons("page.getByRole('button', { exact: true, name: 'New' })").map((c) => c.receiver)).toEqual(["page"]);
-    expect(exactNewButtons('scope.page().getByRole("button", { name: /^new$/i })').map((c) => c.receiver)).toEqual(["scope.page()"]);
+    expect(calls.map((c) => ({ receiver: c.receiver, isScopedContainer: c.isScopedContainer }))).toEqual([
+      { receiver: "main", isScopedContainer: true },
+    ]);
+
+    // Standard page-wide calls (original names)
+    expect(exactNewButtons('page.getByRole("button", { name: "New", exact: true })')).toMatchObject([
+      { receiver: "page", isScopedContainer: false },
+    ]);
+    expect(exactNewButtons("page.getByRole('button', { exact: true, name: 'New' })")).toMatchObject([
+      { receiver: "page", isScopedContainer: false },
+    ]);
+    expect(exactNewButtons('scope.page().getByRole("button", { name: /^new$/i })')).toMatchObject([
+      { receiver: "scope.page()", isScopedContainer: false },
+    ]);
     expect(exactNewButtons('page.getByRole("button", { name: /^new\\b/i })')).toEqual([]);
-    for (const receiver of ["page", "shop", "p", "scope.page()", "this.page"]) expect(PAGE_RECEIVER.test(receiver), receiver).toBe(true);
-    for (const receiver of ["main", "header", "sheet", "page.locator(\"main\").first()"]) expect(PAGE_RECEIVER.test(receiver), receiver).toBe(false);
+
+    // FU-QES-D1-GUARD-NAME-BLIND-SPOTS: renamed pages, inline newPage(), bracket/template/RegExp, and document roots
+    for (const bad of [
+      'const tab = await ctx.newPage(); tab.getByRole("button", { name: "New", exact: true });',
+      'function run(ownerView: Page) { ownerView.getByRole("button", { name: "New", exact: true }); }',
+      'async function run() { (await browser.newPage()).getByRole("button", { name: "New", exact: true }); }',
+      'memberTab["getByRole"](`button`, { name: `New`, exact: true });',
+      'memberTab?.getByRole("button", { name: new RegExp("^new$", "i") });',
+      'const doc = page.locator("body"); doc.getByRole("button", { name: "New", exact: true });',
+      'page.locator("html").getByRole("button", { name: "New", exact: true });',
+      'let x = page.locator("main"); x = otherPage; x.getByRole("button", { name: "New", exact: true });',
+    ]) {
+      const hits = exactNewButtons(bad);
+      expect(hits, `expected hit for: ${bad}`).toHaveLength(1);
+      expect(hits[0].isScopedContainer, `expected fail-closed rejection for: ${bad}`).toBe(false);
+    }
+
+    // Proven scoped containers are accepted regardless of variable name
+    for (const good of [
+      'const main = page.locator("main"); main.getByRole("button", { name: "New", exact: true });',
+      'const panel = page.locator("main").first(); panel.getByRole("button", { name: "New", exact: true });',
+      'page.getByRole("dialog").getByRole("button", { name: "New", exact: true });',
+      'function run(sheet: Locator) { sheet.getByRole("button", { name: "New", exact: true }); }',
+    ]) {
+      const hits = exactNewButtons(good);
+      expect(hits, `expected hit for: ${good}`).toHaveLength(1);
+      expect(hits[0].isScopedContainer, `expected scoped container allow for: ${good}`).toBe(true);
+    }
   });
 
   for (const file of files) {
     it(`${file}: no page-wide button named exactly New`, () => {
-      const pageWide = exactNewButtons(code(file)).filter((c) => !c.receiver || PAGE_RECEIVER.test(c.receiver));
-      expect(pageWide.map((c) => c.call), `${file}: look the page's own New up in its container (main, its header)`).toEqual([]);
+      const uncontained = exactNewButtons(code(file)).filter((c) => !c.isScopedContainer);
+      expect(uncontained.map((c) => c.call), `${file}: look the page's own New up in a proven container locator (main, its header, dialog)`).toEqual([]);
     });
   }
 
