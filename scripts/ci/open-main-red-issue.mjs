@@ -237,11 +237,59 @@ export async function handleMainRedRun(ctx, fetchImpl = globalThis.fetch) {
   return { action: 'created', issueNumber: created.number, url: created.html_url };
 }
 
+export async function closeMainRedIssueOnGreen(ctx, fetchImpl = globalThis.fetch) {
+  const eventName = String(ctx?.eventName ?? '').trim();
+  const headBranch = String(ctx?.headBranch ?? '').trim();
+  const conclusion = String(ctx?.conclusion ?? '').trim();
+
+  if (eventName !== 'push' || headBranch !== 'main' || conclusion !== 'success') {
+    return { action: 'skipped', reason: `event=${eventName}, branch=${headBranch}, conclusion=${conclusion}` };
+  }
+
+  const token = assertRequired('token', ctx?.token);
+  const repository = validateRepository(assertRequired('repository', ctx?.repository));
+  const headSha = assertRequired('headSha', ctx?.headSha);
+  const runId = validateRunId(assertRequired('runId', String(ctx?.runId ?? '')));
+  const runUrl = validateRunUrl(assertRequired('runUrl', ctx?.runUrl), repository, runId);
+
+  if (!/^[0-9a-f]{7,40}$/i.test(headSha)) {
+    throw new Error(`open-main-red-issue: invalid headSha "${headSha}"`);
+  }
+
+  const existing = await findOpenMainRedIssue(fetchImpl, repository, token);
+  if (!existing) {
+    return { action: 'none_open' };
+  }
+
+  const shortSha = headSha.slice(0, 9);
+  const body = [
+    `Resolved: \`main\` push CI run [#${runId}](${runUrl}) succeeded at \`${headSha}\` (\`${shortSha}\`).`,
+    '',
+    'Closing this `main-red` issue automatically per RND-F Packet 1 (`PIPELINE-WATCHDOG`).',
+  ].join('\n');
+
+  await ghRequest(
+    fetchImpl,
+    `${API_BASE}/repos/${repository}/issues/${existing.number}/comments`,
+    token,
+    { method: 'POST', body: JSON.stringify({ body }) },
+  );
+  await ghRequest(
+    fetchImpl,
+    `${API_BASE}/repos/${repository}/issues/${existing.number}`,
+    token,
+    { method: 'PATCH', body: JSON.stringify({ state: 'closed', state_reason: 'completed' }) },
+  );
+  return { action: 'closed', issueNumber: existing.number };
+}
+
 const isMain =
   process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
 if (isMain) {
-  handleMainRedRun({
+  const closeMode = process.argv.includes('--close-if-open');
+  const handler = closeMode ? closeMainRedIssueOnGreen : handleMainRedRun;
+  handler({
     token: process.env.GITHUB_TOKEN,
     repository: process.env.GITHUB_REPOSITORY,
     eventName: process.env.WORKFLOW_EVENT,
