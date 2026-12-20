@@ -17,7 +17,17 @@ import {
 import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 import { CommerceIntegrationService } from './commerce-integration.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
+import { LEVEL_RANK, rankOf } from '../../core/authority/module-vocabulary';
+import { redactOrderForFulfilment } from '../site/store-order.service';
 import { assertContactVisible, contactVisibilityFilter, resolveCrmAccess } from '../crm/crm-permissions.helper';
+
+type ActorRequest = { user?: { id?: string; role?: string } };
+
+function requestActor(req: ActorRequest | undefined): ModuleLevelActor {
+  const user = req?.user;
+  return user?.id ? { id: user.id, role: user.role } : undefined;
+}
 
 /**
  * SWEEP-P0-SCOPES (browser sweep BUG-015): stock, warehouses and the store's configuration need
@@ -43,9 +53,27 @@ export class MarketplaceController {
     @Inject(PrismaService) private readonly prisma: PrismaService,
   ) {}
 
+  /**
+   * FU-L-068 (FU-MONEY-SIGHT-MARKETPLACE-ORDERS, D-100, D-234): whether the
+   * caller holds `revenue: read` (same authority check as SiteService.readsRevenue).
+   */
+  private async readsRevenue(businessId: string, req: ActorRequest | undefined): Promise<boolean> {
+    return rankOf(await memberModuleLevel(this.prisma, businessId, requestActor(req), 'revenue')) >= LEVEL_RANK.read;
+  }
+
   @Get('businesses/:businessId/dashboard')
-  getDashboard(@Param('businessId') businessId: string) {
-    return this.marketplaceService.getDashboard(businessId);
+  async getDashboard(
+    @Param('businessId') businessId: string,
+    @Req() req: ActorRequest,
+  ) {
+    const [dashboard, canReadRevenue] = await Promise.all([
+      this.marketplaceService.getDashboard(businessId),
+      this.readsRevenue(businessId, req),
+    ]);
+    if (canReadRevenue) return dashboard;
+    const operational: Omit<typeof dashboard, 'revenue'> & { revenue?: unknown } = { ...dashboard };
+    delete operational.revenue;
+    return operational;
   }
 
   @Get('businesses/:businessId/listings')
@@ -167,22 +195,42 @@ export class MarketplaceController {
   }
 
   @Get('businesses/:businessId/orders')
-  getOrders(
+  async getOrders(
     @Param('businessId') businessId: string,
+    @Req() req: ActorRequest,
     @Query('status') status?: string,
     @Query('type') type?: string,
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
   ) {
-    return this.marketplaceService.getOrders(businessId, { status, type }, page ? parseInt(page, 10) : 1, pageSize ? parseInt(pageSize, 10) : 50);
+    const [result, canReadRevenue] = await Promise.all([
+      this.marketplaceService.getOrders(
+        businessId,
+        { status, type },
+        page ? parseInt(page, 10) : 1,
+        pageSize ? parseInt(pageSize, 10) : 50,
+      ),
+      this.readsRevenue(businessId, req),
+    ]);
+    if (canReadRevenue) return result;
+    return {
+      ...result,
+      data: result.data.map((order) => redactOrderForFulfilment(order)),
+    };
   }
 
   @Get('businesses/:businessId/orders/:orderId')
-  getOrder(
+  async getOrder(
     @Param('businessId') businessId: string,
     @Param('orderId') orderId: string,
+    @Req() req: ActorRequest,
   ) {
-    return this.marketplaceService.getOrder(businessId, orderId);
+    const [order, canReadRevenue] = await Promise.all([
+      this.marketplaceService.getOrder(businessId, orderId),
+      this.readsRevenue(businessId, req),
+    ]);
+    if (canReadRevenue) return order;
+    return redactOrderForFulfilment(order);
   }
 
   /**
@@ -466,37 +514,65 @@ export class MarketplaceController {
     return this.marketplaceService.updateDeliveryConfig(businessId, body);
   }
 
-  // V1-84 review (FOLLOW3-D5 ST-4): the order's linked contact (id, name,
-  // email, phone) is shown only to a member who may open it (V1-08 rule,
-  // contactVisibilityFilter); otherwise `contact` is null, exactly as for an
-  // order with no linked or a deleted contact. The order, revenue, expenses,
-  // project and margin are the order's and stay. OWNER and SUPER_ADMIN get
-  // exactly today's answer.
+  // V1-84 review (FOLLOW3-D5 ST-4) + FU-L-068 (FU-MONEY-SIGHT-MARKETPLACE-ORDERS,
+  // D-100/D-234): the order's linked contact (id, name, email, phone) is shown
+  // only to a member who may open it (V1-08 rule, contactVisibilityFilter);
+  // otherwise `contact` is null. Below `revenue: read`, money fields
+  // (`order.total`, `order.currency`, `revenue`, `expenses`, `margin`) are
+  // omitted. OWNER and revenue readers get the full answer.
   @Get('businesses/:businessId/orders/:orderId/cross-links')
   async getOrderCrossLinks(
     @Param('businessId') businessId: string,
     @Param('orderId') orderId: string,
-    @Req() req: { user: { id: string } },
+    @Req() req: { user: { id: string; role?: string } },
   ) {
-    const access = await resolveCrmAccess(this.prisma, businessId, req.user.id);
-    const links = await this.commerceIntegration.getOrderCrossLinks(businessId, orderId);
-    if (!links.contact) return links;
-    const canOpen = await contactVisibilityFilter(this.prisma, businessId, access, req.user.id, [links.contact.id]);
-    return !canOpen || canOpen(links.contact.id) ? links : { ...links, contact: null };
+    const [access, links, canReadRevenue] = await Promise.all([
+      resolveCrmAccess(this.prisma, businessId, req.user.id),
+      this.commerceIntegration.getOrderCrossLinks(businessId, orderId),
+      this.readsRevenue(businessId, req),
+    ]);
+    let visibleContact = links.contact;
+    if (visibleContact) {
+      const canOpen = await contactVisibilityFilter(this.prisma, businessId, access, req.user.id, [visibleContact.id]);
+      if (canOpen && !canOpen(visibleContact.id)) visibleContact = null;
+    }
+    if (canReadRevenue) {
+      return visibleContact === links.contact ? links : { ...links, contact: null };
+    }
+    return {
+      order: {
+        id: links.order.id,
+        orderNumber: links.order.orderNumber,
+        status: links.order.status,
+      },
+      contact: visibleContact,
+      project: links.project,
+    };
   }
 
-  // V1-84 (FOLLOW3-D5): a contact-keyed route answers only for a contact the
-  // caller may open by the GET crm contacts/:contactId rule (V1-08
-  // assertContactVisible): a hidden contact gets the same 404 'Contact not
-  // found' as an unknown id, before the service runs.
+  // V1-84 (FOLLOW3-D5) + FU-L-068 (D-100/D-234): a contact-keyed route answers
+  // only for a contact the caller may open by the GET crm contacts/:contactId
+  // rule (V1-08 assertContactVisible): a hidden contact gets 404 before the
+  // service runs. Below `revenue: read`, `orders` are projected through
+  // `redactOrderForFulfilment` and `totalSpent` is omitted.
   @Get('businesses/:businessId/contacts/:contactId/order-history')
   async getContactOrderHistory(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Req() req: { user: { id: string } },
+    @Req() req: { user: { id: string; role?: string } },
   ) {
     await assertContactVisible(this.prisma, businessId, contactId, req.user.id);
-    return this.commerceIntegration.getContactOrderHistory(businessId, contactId);
+    const [history, canReadRevenue] = await Promise.all([
+      this.commerceIntegration.getContactOrderHistory(businessId, contactId),
+      this.readsRevenue(businessId, req),
+    ]);
+    if (canReadRevenue) return history;
+    return {
+      contact: history.contact,
+      orders: history.orders.map((order) => redactOrderForFulfilment(order)),
+      orderCount: history.orderCount,
+      productsBought: history.productsBought,
+    };
   }
 
   @RequireModuleScope('content', 'write')
