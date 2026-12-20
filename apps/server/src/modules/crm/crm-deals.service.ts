@@ -1,6 +1,8 @@
 import { BadRequestException, ForbiddenException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { Prisma } from '@prisma/client';
+import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
+import { LEVEL_RANK } from '../../core/authority/module-vocabulary';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { getTenantContext } from '../../core/tenant/tenant-context';
 import { CrmTimelineService } from './crm-timeline.service';
@@ -41,6 +43,7 @@ export type DealListFilters = {
   accountId?: string;
   skip?: number;
   take?: number;
+  actor?: ModuleLevelActor;
 };
 
 /**
@@ -74,6 +77,40 @@ export async function boundMemberOpensContacts(
   const canOpen = await contactVisibilityFilter(prisma, businessId, access, ctx.userId, contactIds);
   if (!canOpen) return null;
   return (contactId) => typeof contactId === 'string' && canOpen(contactId);
+}
+
+/**
+ * FU-L-055 / FU-SALES-MONEY-WITHHELD (D-234, option (a)): whether the caller
+ * reads revenue rows of `businessId`, by ModuleScopeGuard's own rule
+ * (`memberModuleLevel(..., 'revenue') >= 'read'`). Deal values, forecasts, and
+ * value sums are withheld below revenue read. When an explicit `actor` is
+ * passed (every HTTP route), a missing actor fails closed; when omitted
+ * (internal queue/cron or KEY calls), the member bound by TenantInterceptor is
+ * checked, and an unbound internal call keeps the owner's view (D-88), as
+ * `boundMemberOpensContacts` does.
+ */
+export async function boundMemberReadsRevenue(
+  prisma: PrismaService,
+  businessId: string,
+  actor?: ModuleLevelActor,
+): Promise<boolean> {
+  if (actor !== undefined) {
+    const level = await memberModuleLevel(prisma, businessId, actor, 'revenue');
+    return LEVEL_RANK[level] >= LEVEL_RANK.read;
+  }
+  const ctx = getTenantContext();
+  if (!ctx?.userId) return true;
+  if (ctx.businessId !== businessId) return false;
+  const user = await prisma.client.user.findUnique({ where: { id: ctx.userId }, select: { role: true } });
+  const level = await memberModuleLevel(prisma, businessId, { id: ctx.userId, role: user?.role ?? undefined }, 'revenue');
+  return LEVEL_RANK[level] >= LEVEL_RANK.read;
+}
+
+/** Remove the `value` property from a deal payload when the reader lacks revenue:read (D-234). */
+export function stripDealValue<T extends { value?: unknown }>(deal: T): Omit<T, 'value'> {
+  const { value: _withheld, ...rest } = deal;
+  void _withheld;
+  return rest;
 }
 
 @Injectable()
@@ -199,6 +236,7 @@ export class CrmDealsService {
     probability?: number | null;
     accountId?: string | null;
     actorId?: string;
+    actor?: ModuleLevelActor;
   }) {
     const title = input.title?.trim();
     if (!title) throw new BadRequestException('title is required');
@@ -251,7 +289,7 @@ export class CrmDealsService {
     }, { actorType: 'USER', actorId: input.actorId, source: 'crm' });
 
     this.events.emit('crm.deal.created', { businessId: input.businessId, dealId: deal.id, contactId: input.contactId });
-    return this.answerForBoundMember(input.businessId, deal);
+    return this.answerForBoundMember(input.businessId, deal, input.actor);
   }
 
   /**
@@ -260,13 +298,11 @@ export class CrmDealsService {
    * lists it: without that contact, and without the company name and account
    * createDeal copies from it (V1-89, SEC-V89-4). The writers below read the
    * deal through findDeal, which withholds nothing.
+   * FU-L-055 (D-234): also withholds `value` when the reader lacks revenue:read.
    */
-  async getDeal(input: { businessId: string; dealId: string }) {
+  async getDeal(input: { businessId: string; dealId: string; actor?: ModuleLevelActor }) {
     const deal = await this.findDeal(input);
-    const openable = await this.boundMemberContactWhere(input.businessId);
-    if (!openable) return deal;
-    const opens = await this.prisma.client.contact.count({ where: { AND: [openable, { id: deal.contactId }] } });
-    return opens > 0 ? deal : { ...deal, contactId: null, contact: null, companyName: null, accountId: null };
+    return this.answerForBoundMember(input.businessId, deal, input.actor);
   }
 
   private async findDeal(input: { businessId: string; dealId: string }) {
@@ -287,12 +323,26 @@ export class CrmDealsService {
    * from it. It decides only the answer: the writers read and write the deal
    * findDeal returns, whose stored contact, company and account are kept, and
    * the deal's timeline entries still go to its contact.
+   * FU-L-055 (D-234): when the reader lacks revenue:read, `value` is omitted
+   * from the answer while the stored value in the database is unchanged.
    */
-  private async answerForBoundMember<T extends { contactId: string }>(businessId: string, deal: T) {
-    const openable = await this.boundMemberContactWhere(businessId);
-    if (!openable) return deal;
-    const opens = await this.prisma.client.contact.count({ where: { AND: [openable, { id: deal.contactId }] } });
-    return opens > 0 ? deal : { ...deal, contactId: null, contact: null, companyName: null, accountId: null };
+  private async answerForBoundMember<T extends { contactId: string; value?: unknown }>(
+    businessId: string,
+    deal: T,
+    actor?: ModuleLevelActor,
+  ) {
+    const [openable, readsRevenue] = await Promise.all([
+      this.boundMemberContactWhere(businessId),
+      boundMemberReadsRevenue(this.prisma, businessId, actor),
+    ]);
+    let projected: T | (T & { contactId: null; contact: null; companyName: null; accountId: null }) = deal;
+    if (openable) {
+      const opens = await this.prisma.client.contact.count({ where: { AND: [openable, { id: deal.contactId }] } });
+      if (opens === 0) {
+        projected = { ...deal, contactId: null, contact: null, companyName: null, accountId: null };
+      }
+    }
+    return readsRevenue ? projected : stripDealValue(projected);
   }
 
   async updateDeal(input: {
@@ -312,6 +362,7 @@ export class CrmDealsService {
     probability?: number | null;
     accountId?: string | null;
     actorId?: string;
+    actor?: ModuleLevelActor;
   }) {
     const deal = await this.findDeal({ businessId: input.businessId, dealId: input.dealId });
 
@@ -351,14 +402,14 @@ export class CrmDealsService {
         : 0,
     });
 
-    return this.answerForBoundMember(input.businessId, updated);
+    return this.answerForBoundMember(input.businessId, updated, input.actor);
   }
 
-  async moveStage(input: { businessId: string; dealId: string; stageId: string; actorId?: string }) {
+  async moveStage(input: { businessId: string; dealId: string; stageId: string; actorId?: string; actor?: ModuleLevelActor }) {
     const deal = await this.findDeal({ businessId: input.businessId, dealId: input.dealId });
     const target = await this.prisma.client.dealStage.findFirst({ where: { id: input.stageId, businessId: input.businessId } });
     if (!target) throw new BadRequestException('Invalid stageId');
-    if (deal.stageId === target.id) return this.answerForBoundMember(input.businessId, deal);
+    if (deal.stageId === target.id) return this.answerForBoundMember(input.businessId, deal, input.actor);
 
     const fromStage = deal.stage;
     const newStatus: DealStatus = target.category === 'WON' ? 'WON' : target.category === 'LOST' ? 'LOST' : 'OPEN';
@@ -417,7 +468,7 @@ export class CrmDealsService {
       }, { actorType: 'USER', actorId: input.actorId, source: 'crm' });
     }
 
-    return this.answerForBoundMember(input.businessId, updated);
+    return this.answerForBoundMember(input.businessId, updated, input.actor);
   }
 
   /**
@@ -467,7 +518,7 @@ export class CrmDealsService {
     return { moved: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).length, results };
   }
 
-  async winDeal(input: { businessId: string; dealId: string; wonAt?: string; actualValue?: number; reasonId?: string | null; reasonNotes?: string | null; actorId?: string }) {
+  async winDeal(input: { businessId: string; dealId: string; wonAt?: string; actualValue?: number; reasonId?: string | null; reasonNotes?: string | null; actorId?: string; actor?: ModuleLevelActor }) {
     const deal = await this.findDeal({ businessId: input.businessId, dealId: input.dealId });
     const stage = await this.prisma.client.dealStage.findFirst({
       where: { businessId: input.businessId, category: 'WON', archivedAt: null },
@@ -511,10 +562,10 @@ export class CrmDealsService {
     // must emit or the conversion is recorded for some wins and not others —
     // which is worse than never recording it, because the gap looks like data.
     this.emitDealWon({ businessId: input.businessId, deal, value: updated.value, currency: updated.currency });
-    return this.answerForBoundMember(input.businessId, updated);
+    return this.answerForBoundMember(input.businessId, updated, input.actor);
   }
 
-  async loseDeal(input: { businessId: string; dealId: string; lossReason?: string; lostAt?: string; reasonId?: string | null; reasonNotes?: string | null; actorId?: string }) {
+  async loseDeal(input: { businessId: string; dealId: string; lossReason?: string; lostAt?: string; reasonId?: string | null; reasonNotes?: string | null; actorId?: string; actor?: ModuleLevelActor }) {
     const deal = await this.findDeal({ businessId: input.businessId, dealId: input.dealId });
     const stage = await this.prisma.client.dealStage.findFirst({
       where: { businessId: input.businessId, category: 'LOST', archivedAt: null },
@@ -554,7 +605,7 @@ export class CrmDealsService {
     this.events.emit('crm.deal.stage_changed', {
       businessId: input.businessId, dealId: deal.id, contactId: deal.contactId, toStageId: stage.id, newStatus: 'LOST',
     });
-    return this.answerForBoundMember(input.businessId, updated);
+    return this.answerForBoundMember(input.businessId, updated, input.actor);
   }
 
   async deleteDeal(input: { businessId: string; dealId: string; actorId?: string }) {
@@ -574,7 +625,17 @@ export class CrmDealsService {
     // call may open (null: nothing is withheld). A deal of any other contact
     // is listed without what it holds of that contact (below), and the filters
     // on those fields do not match it (review SEC-V89-4, SEC-V89-5).
-    const openable = await this.boundMemberContactWhere(input.businessId);
+    const [openable, readsRevenue] = await Promise.all([
+      this.boundMemberContactWhere(input.businessId),
+      boundMemberReadsRevenue(this.prisma, input.businessId, input.actor),
+    ]);
+    const take = Math.min(input.take ?? 50, 200);
+    const skip = input.skip ?? 0;
+    // FU-L-055 (D-234): a member without revenue:read cannot probe deal values
+    // through minValue/maxValue range queries.
+    if (!readsRevenue && (input.minValue != null || input.maxValue != null)) {
+      return { deals: [], total: 0, skip, take };
+    }
     const ofOpenableContact: Prisma.DealWhereInput | null = openable ? { contact: openable } : null;
     const where: Prisma.DealWhereInput = {
       businessId: input.businessId,
@@ -596,7 +657,7 @@ export class CrmDealsService {
     if (input.ownerId) where.ownerUserId = input.ownerId;
     if (input.status && input.status !== 'ALL') where.status = input.status;
     if (input.tags && input.tags.length > 0) where.tags = { hasSome: input.tags };
-    if (input.minValue != null || input.maxValue != null) {
+    if (readsRevenue && (input.minValue != null || input.maxValue != null)) {
       const valueFilter: Prisma.FloatNullableFilter = {};
       if (input.minValue != null) valueFilter.gte = input.minValue;
       if (input.maxValue != null) valueFilter.lte = input.maxValue;
@@ -621,9 +682,6 @@ export class CrmDealsService {
       ];
     }
     if (narrowed.length > 0) where.AND = narrowed;
-
-    const take = Math.min(input.take ?? 50, 200);
-    const skip = input.skip ?? 0;
 
     const [items, total] = await Promise.all([
       this.prisma.client.deal.findMany({
@@ -653,11 +711,12 @@ export class CrmDealsService {
         })).map((c: { id: string }) => c.id),
       )
       : new Set<string>();
-    const deals = openable
+    const contactFiltered = openable
       ? items.map((d) => (open.has(d.contactId)
         ? d
         : { ...d, contactId: null, contact: null, companyName: null, accountId: null }))
       : items;
+    const deals = readsRevenue ? contactFiltered : contactFiltered.map((d) => stripDealValue(d));
     return { deals, total, skip, take };
   }
 
@@ -689,18 +748,20 @@ export class CrmDealsService {
     return { ...contactWhereBase(businessId), AND: [clause as Prisma.ContactWhereInput] };
   }
 
-  async listContactDeals(input: { businessId: string; contactId: string; status?: DealStatus | 'ALL' }) {
+  async listContactDeals(input: { businessId: string; contactId: string; status?: DealStatus | 'ALL'; actor?: ModuleLevelActor }) {
+    const readsRevenue = await boundMemberReadsRevenue(this.prisma, input.businessId, input.actor);
     const where: Prisma.DealWhereInput = {
       businessId: input.businessId,
       contactId: input.contactId,
       deletedAt: null,
     };
     if (input.status && input.status !== 'ALL') where.status = input.status;
-    return this.prisma.client.deal.findMany({
+    const rows = await this.prisma.client.deal.findMany({
       where,
       orderBy: [{ status: 'asc' }, { updatedAt: 'desc' }],
       include: { stage: true },
     });
+    return readsRevenue ? rows : rows.map((d) => stripDealValue(d));
   }
 
   async getHighestOpenDealsForContacts(businessId: string, contactIds: string[]) {

@@ -1,5 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import type { ModuleLevelActor } from '../../core/auth/member-module-level';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { boundMemberReadsRevenue } from './crm-deals.service';
 
 const MS_PER_DAY = 86_400_000;
 
@@ -16,9 +18,9 @@ export interface StageForecast {
   stageSlug: string;
   position: number;
   openDeals: number;
-  totalValue: number;
+  totalValue?: number;
   winRate: number;
-  weightedValue: number;
+  weightedValue?: number;
   source: 'historical' | 'default';
 }
 
@@ -26,12 +28,13 @@ export interface ForecastReport {
   windowDays: number;
   windowEnd: string;
   currency: string;
-  totalOpenValue: number;
-  totalWeightedValue: number;
-  totalWonValue: number;
-  totalLostValue: number;
-  expectedCloseValue: number;
-  expectedCloseWeightedValue: number;
+  totalOpenValue?: number;
+  totalWeightedValue?: number;
+  totalWonValue?: number;
+  totalLostValue?: number;
+  expectedCloseValue?: number;
+  expectedCloseWeightedValue?: number;
+  moneyWithheld?: true;
   byStage: StageForecast[];
   generatedAt: string;
 }
@@ -44,7 +47,8 @@ export class DealForecastService {
 
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
-  async getForecast(input: { businessId: string; windowDays?: number; currency?: string }): Promise<ForecastReport> {
+  async getForecast(input: { businessId: string; windowDays?: number; currency?: string; actor?: ModuleLevelActor }): Promise<ForecastReport> {
+    const readsRevenue = await boundMemberReadsRevenue(this.prisma, input.businessId, input.actor);
     const windowDays = Math.max(1, Math.min(input.windowDays ?? 30, 365));
     const windowEnd = new Date(Date.now() + windowDays * MS_PER_DAY);
 
@@ -67,7 +71,7 @@ export class DealForecastService {
     let expectedWeighted = 0;
 
     for (const d of openDeals) {
-      const v = Number(d.value ?? 0);
+      const v = readsRevenue ? Number(d.value ?? 0) : 0;
       const wr = winRates.get(d.stageId);
       const winRate = d.probability != null ? d.probability / 100 : (wr?.rate ?? 0.2);
       const weighted = v * winRate;
@@ -83,20 +87,22 @@ export class DealForecastService {
       byStageMap.set(d.stageId, agg);
     }
 
-    const since = new Date(Date.now() - windowDays * MS_PER_DAY);
-    const closed = await this.prisma.client.deal.findMany({
-      where: {
-        businessId: input.businessId,
-        deletedAt: null,
-        OR: [{ wonAt: { gte: since } }, { lostAt: { gte: since } }],
-      },
-      select: { value: true, status: true },
-    });
     let totalWon = 0;
     let totalLost = 0;
-    for (const d of closed) {
-      if (d.status === 'WON') totalWon += Number(d.value ?? 0);
-      else if (d.status === 'LOST') totalLost += Number(d.value ?? 0);
+    if (readsRevenue) {
+      const since = new Date(Date.now() - windowDays * MS_PER_DAY);
+      const closed = await this.prisma.client.deal.findMany({
+        where: {
+          businessId: input.businessId,
+          deletedAt: null,
+          OR: [{ wonAt: { gte: since } }, { lostAt: { gte: since } }],
+        },
+        select: { value: true, status: true },
+      });
+      for (const d of closed) {
+        if (d.status === 'WON') totalWon += Number(d.value ?? 0);
+        else if (d.status === 'LOST') totalLost += Number(d.value ?? 0);
+      }
     }
 
     const byStage: StageForecast[] = stages
@@ -111,9 +117,9 @@ export class DealForecastService {
           stageSlug: s.slug,
           position: s.position,
           openDeals: agg.count,
-          totalValue: Number(agg.total.toFixed(2)),
+          ...(readsRevenue ? { totalValue: Number(agg.total.toFixed(2)) } : {}),
           winRate: Number(rate.toFixed(3)),
-          weightedValue: Number((agg.total * rate).toFixed(2)),
+          ...(readsRevenue ? { weightedValue: Number((agg.total * rate).toFixed(2)) } : {}),
           source: wr?.source ?? 'default',
         };
       });
@@ -122,12 +128,16 @@ export class DealForecastService {
       windowDays,
       windowEnd: windowEnd.toISOString(),
       currency: input.currency ?? 'TTD',
-      totalOpenValue: Number(totalOpen.toFixed(2)),
-      totalWeightedValue: Number(totalWeighted.toFixed(2)),
-      totalWonValue: Number(totalWon.toFixed(2)),
-      totalLostValue: Number(totalLost.toFixed(2)),
-      expectedCloseValue: Number(expectedClose.toFixed(2)),
-      expectedCloseWeightedValue: Number(expectedWeighted.toFixed(2)),
+      ...(readsRevenue
+        ? {
+            totalOpenValue: Number(totalOpen.toFixed(2)),
+            totalWeightedValue: Number(totalWeighted.toFixed(2)),
+            totalWonValue: Number(totalWon.toFixed(2)),
+            totalLostValue: Number(totalLost.toFixed(2)),
+            expectedCloseValue: Number(expectedClose.toFixed(2)),
+            expectedCloseWeightedValue: Number(expectedWeighted.toFixed(2)),
+          }
+        : { moneyWithheld: true as const }),
       byStage,
       generatedAt: new Date().toISOString(),
     };

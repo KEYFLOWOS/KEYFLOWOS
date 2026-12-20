@@ -22,6 +22,7 @@ export class CrmAccountsController {
   @Get('businesses/:businessId/accounts')
   list(
     @Param('businessId') businessId: string,
+    @Req() req: { user?: { id?: string; role?: string } },
     @Query('search') search?: string,
     @Query('industry') industry?: string,
     @Query('ownerUserId') ownerUserId?: string,
@@ -41,6 +42,7 @@ export class CrmAccountsController {
       lastActivityWithinDays: lastActivityWithinDays ? Number(lastActivityWithinDays) : undefined,
       skip: skip ? Number(skip) : undefined,
       take: take ? Number(take) : undefined,
+      actor: req?.user ?? null,
     });
   }
 
@@ -48,16 +50,24 @@ export class CrmAccountsController {
   @RequireModuleScope('crm', 'read')
   @CrmRateLimit(120, 60_000)
   @Get('businesses/:businessId/accounts/:accountId')
-  detail(@Param('businessId') businessId: string, @Param('accountId') accountId: string) {
-    return this.accounts.getAccountDetail({ businessId, accountId });
+  detail(
+    @Param('businessId') businessId: string,
+    @Param('accountId') accountId: string,
+    @Req() req: { user?: { id?: string; role?: string } },
+  ) {
+    return this.accounts.getAccountDetail({ businessId, accountId, actor: req?.user ?? null });
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('crm', 'read')
   @CrmRateLimit(60, 60_000)
   @Get('businesses/:businessId/accounts/:accountId/insight')
-  insight(@Param('businessId') businessId: string, @Param('accountId') accountId: string) {
-    return this.accounts.getAccountInsight(businessId, accountId);
+  insight(
+    @Param('businessId') businessId: string,
+    @Param('accountId') accountId: string,
+    @Req() req: { user?: { id?: string; role?: string } },
+  ) {
+    return this.accounts.getAccountInsight(businessId, accountId, req?.user ?? null);
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -126,8 +136,11 @@ export class CrmAccountsController {
   @RequireModuleScope('crm', 'read')
   @CrmRateLimit(60, 60_000)
   @Get('businesses/:businessId/deals/pivot/by-account')
-  dealsByAccount(@Param('businessId') businessId: string) {
-    return this.accounts.dealsByAccount(businessId);
+  dealsByAccount(
+    @Param('businessId') businessId: string,
+    @Req() req: { user?: { id?: string; role?: string } },
+  ) {
+    return this.accounts.dealsByAccount(businessId, req?.user ?? null);
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
