@@ -435,7 +435,7 @@ export function OrderConfirmation({
         </div>
       )}
 
-      {!paymentMethod && !isOrder && bookingResults.length > 0 && (
+      {!paymentMethod && !isOrder && bookingResults.length > 0 && bookingInvoiceUrls.length === 0 && (
         // CHECKOUT-GETTING-PAID (OQ-JRN-03, every method off): a booking placed with no method; the business invoices.
         <p className="text-xs text-gray-500 text-center">No payment was taken: the business will send you an invoice.</p>
       )}
@@ -548,7 +548,7 @@ export function OrderConfirmation({
             order without one offers no order link; a booking still offers its invoice token page. */}
         {orderLink ? (
           <button
-            onClick={() => window.open(orderLink, "_blank")}
+            onClick={() => window.open(orderLink, "_blank", "noopener,noreferrer")}
             aria-label="View order details"
             className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-colors duration-300 hover:scale-[1.015] active:scale-[0.98] min-h-[48px] flex items-center justify-center gap-2"
             style={linkButtonStyle}
