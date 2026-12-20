@@ -422,3 +422,118 @@ test('PMC-09 RED (Linux): a proof that forges the supervisor\'s STOPPED line and
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.stopped, null, `a forged STOPPED line was taken: ${JSON.stringify(r.stopped)}`);
 });
+
+test('PMC-10 RED (FU-EBUSY-SUPERVISOR-HARNESS): a supervisor failure (exit 2) is HARNESS, never VACUOUS, on clean and mutated runs', () => {
+  const { dir, ref } = fixtureRepo();
+  const supDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pmc-sup-'));
+  made.push(supDir);
+  const exit2Sup = path.join(supDir, 'exit2.mjs');
+  fs.writeFileSync(exit2Sup, "process.stderr.write('proof-supervisor: simulated exit 2\\n'); process.exit(2);\n");
+
+  const summary = runner.runManifest(
+    { negative_controls: [control('sup-exit2')] },
+    { repoRoot: dir, ref, supervisor: exit2Sup, log: () => {} },
+  );
+  const [only] = summary.results;
+  assert.equal(only.ok, false, JSON.stringify(only));
+  assert.equal(only.verdict, 'HARNESS', JSON.stringify(only));
+  assert.equal(only.stage, 'baseline-stopped', JSON.stringify(only));
+  assert.match(only.detail, /exit 2/, only.detail);
+  assert.doesNotMatch(only.detail, /VACUOUS|does not pass on the clean tree/, only.detail);
+
+  // Mutated run supervisor crash must never be counted LIVE.
+  const counterFile = path.join(supDir, 'calls.txt');
+  const failSecondSup = path.join(supDir, 'fail-second.mjs');
+  fs.writeFileSync(
+    failSecondSup,
+    [
+      "import fs from 'node:fs';",
+      `const n = (fs.existsSync(${JSON.stringify(counterFile)}) ? Number(fs.readFileSync(${JSON.stringify(counterFile)}, 'utf8')) : 0) + 1;`,
+      `fs.writeFileSync(${JSON.stringify(counterFile)}, String(n));`,
+      'const job = JSON.parse(fs.readFileSync(0, "utf8"));',
+      'if (n === 1) { process.stderr.write(`\\n${job.nonce} EXITED 0\\n`); process.exit(0); }',
+      "process.stderr.write('proof-supervisor: mutated-run exit 2\\n');",
+      'process.exit(2);',
+      '',
+    ].join('\n'),
+  );
+  const mutatedSummary = runner.runManifest(
+    { negative_controls: [control('sup-mutated-exit2')] },
+    { repoRoot: dir, ref, supervisor: failSecondSup, log: () => {} },
+  );
+  const [mutatedOnly] = mutatedSummary.results;
+  assert.equal(mutatedOnly.ok, false, JSON.stringify(mutatedOnly));
+  assert.equal(mutatedOnly.verdict, 'HARNESS', JSON.stringify(mutatedOnly));
+  assert.equal(mutatedOnly.stage, 'mutated-stopped', JSON.stringify(mutatedOnly));
+  assert.equal(mutatedSummary.live, 0);
+});
+
+test('PMC-11 RED (FU-EBUSY-SUPERVISOR-HARNESS): a proof spawn failure (sync throw or E2BIG) is HARNESS, never VACUOUS', () => {
+  const { dir, ref } = fixtureRepo();
+  // Command containing a NUL byte makes child_process.spawn throw synchronously inside proof-supervisor.mjs.
+  const syncFail = runner.runManifest(
+    { negative_controls: [control('spawn-nul', '', { proof_command: 'node\0bad' })] },
+    { repoRoot: dir, ref, log: () => {} },
+  );
+  assert.equal(syncFail.results[0].verdict, 'HARNESS', JSON.stringify(syncFail.results[0]));
+  assert.equal(syncFail.results[0].ok, false);
+  assert.equal(syncFail.results[0].stage, 'baseline-stopped');
+  assert.match(syncFail.results[0].detail, /could not be started/);
+
+  // Oversized command hitting OS E2BIG on POSIX (or command-line limit on Windows) also reports HARNESS, never VACUOUS.
+  const bigCmd = `node -e "process.exit(0)" ${'x'.repeat(250_000)}`;
+  const e2big = runner.runManifest(
+    { negative_controls: [control('spawn-e2big', '', { proof_command: bigCmd })] },
+    { repoRoot: dir, ref, log: () => {} },
+  );
+  assert.equal(e2big.results[0].verdict, 'HARNESS', JSON.stringify(e2big.results[0]));
+  assert.equal(e2big.results[0].ok, false);
+  assert.equal(e2big.results[0].stage, 'baseline-stopped');
+});
+
+test('PMC-12 (FU-EBUSY-SUPERVISOR-HARNESS): a real proof exiting 2 is still VACUOUS on baseline (not confused with supervisor exit 2)', () => {
+  const { dir, ref } = fixtureRepo();
+  const summary = runner.runManifest(
+    { negative_controls: [control('proof-exit2', '', { proof_command: 'node -e "process.exit(2)"' })] },
+    { repoRoot: dir, ref, log: () => {} },
+  );
+  const [only] = summary.results;
+  assert.equal(only.ok, false);
+  assert.equal(only.verdict, 'VACUOUS', JSON.stringify(only));
+  assert.match(only.detail, /does not pass on the clean tree/);
+});
+
+test('PMC-13 (FU-EBUSY-SUPERVISOR-HARNESS): timeout_ms above MAX_TIMEOUT_MS is rejected as HARNESS without running the proof', () => {
+  const { dir, ref } = fixtureRepo();
+  const log = newLog();
+  const summary = withEnv({ KF_PMC_LOG: log.file, KF_PMC_PIDS: pidDir }, () =>
+    runner.runManifest(
+      { negative_controls: [control('too-big', 'never-big', { timeout_ms: runner.MAX_TIMEOUT_MS + 1 })] },
+      { repoRoot: dir, ref, log: () => {} },
+    ),
+  );
+  assert.equal(summary.results[0].verdict, 'HARNESS', JSON.stringify(summary.results[0]));
+  assert.equal(summary.results[0].stage, 'manifest');
+  assert.match(summary.results[0].detail, /timeout_ms/);
+  assert.deepEqual(log.lines(), [], 'proof must not run when timeout_ms exceeds MAX_TIMEOUT_MS');
+});
+
+test('PMC-14 (FU-EBUSY-SUPERVISOR-HARNESS): STOPPED marker with non-1 exit status is ignored unless EXITED confirms normal completion', () => {
+  const supDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pmc-marker-'));
+  made.push(supDir);
+  const fakeSup = path.join(supDir, 'fake-marker-exit0.mjs');
+  fs.writeFileSync(
+    fakeSup,
+    [
+      "import fs from 'node:fs';",
+      "const job = JSON.parse(fs.readFileSync(0, 'utf8'));",
+      'process.stderr.write(`\\n${job.nonce} STOPPED ${JSON.stringify({ reason: "timeout", timeout_ms: 1 })}\\n${job.nonce} EXITED 0\\n`);',
+      'process.exit(0);',
+      '',
+    ].join('\n'),
+  );
+  const r = runner.runProof('node -e "process.exit(0)"', supDir, 30_000, { supervisor: fakeSup });
+  assert.equal(r.status, 0);
+  assert.equal(r.stopped, null, `STOPPED marker with exit 0 must not be treated as stopped: ${JSON.stringify(r.stopped)}`);
+});
+
