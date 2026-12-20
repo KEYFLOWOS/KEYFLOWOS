@@ -37,9 +37,11 @@
  * scripts/os/ledger-sizes.mjs (RR-GATE-LEDGER-CENSUS). RND-E section 9 form:
  * scanner self-tests (C01, C08a, C08b), a minimum-files-scanned assertion
  * (C02), pinned patterns (below), exact lists (C03 to C05, C08). The race
- * scanner reads statically and under-reads what it cannot see (a wait inside
- * an inline loop of the case body that is not a function, a holder opened in
- * another file); what it reads, it does not round down.
+ * scanner reads statically: it counts lock holders opened inside polling
+ * functions, refuses unseen poll shapes (kept async IIFEs that sleep,
+ * setInterval, recursive polls, and imported poll helpers) as unresolved, and
+ * still cannot see holders or waits hidden inside another module's opaque
+ * helpers.
  *
  * RELEASE 0. test/onboarding-manual-complete.integration.test.ts is Release 0
  * evidence (manifest onboarding-manual-complete.json). Its race cases change
@@ -279,6 +281,8 @@ export function raceCases(fileName: string, text: string, budget: typeof raceBud
   const fromHelper = new Set<string>();
   /** Namespaces the helper is imported as (`import * as probe from …`). */
   const helperNamespaces = new Set<string>();
+  /** Names imported from modules other than the helper (for refusing imported poll helpers). */
+  const importedOther = new Set<string>();
   const fns = new Map<string, ts.SignatureDeclaration & { body?: ts.Node }>();
   const collect = (node: ts.Node) => {
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
@@ -286,10 +290,15 @@ export function raceCases(fileName: string, text: string, budget: typeof raceBud
       else if (ts.isVariableDeclarationList(node.parent) && (node.parent.flags & ts.NodeFlags.Const) !== 0) consts.set(node.name.text, node.initializer);
     }
     if (ts.isFunctionDeclaration(node) && node.name) fns.set(node.name.text, node);
-    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier) && node.moduleSpecifier.text.endsWith('helpers/pg-lock-probe.js')) {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
       const bindings = node.importClause?.namedBindings;
-      if (bindings && ts.isNamedImports(bindings)) for (const el of bindings.elements) fromHelper.add(el.name.text);
-      if (bindings && ts.isNamespaceImport(bindings)) helperNamespaces.add(bindings.name.text);
+      if (node.moduleSpecifier.text.endsWith('helpers/pg-lock-probe.js')) {
+        if (bindings && ts.isNamedImports(bindings)) for (const el of bindings.elements) fromHelper.add(el.name.text);
+        if (bindings && ts.isNamespaceImport(bindings)) helperNamespaces.add(bindings.name.text);
+      } else {
+        if (node.importClause?.name) importedOther.add(node.importClause.name.text);
+        if (bindings && ts.isNamedImports(bindings)) for (const el of bindings.elements) importedOther.add(el.name.text);
+      }
     }
     ts.forEachChild(node, collect);
   };
@@ -550,18 +559,101 @@ export function raceCases(fileName: string, text: string, budget: typeof raceBud
     return Math.max(0, bound - start + (inclusive ? 1 : 0));
   };
 
+  /**
+   * FU-TLP-CENSUS-NESTED-HOLDERS: maxWait of any $transaction holder opened
+   * inside a polling function (or a same-file helper it calls).
+   */
+  const holderMaxWaitIn = (body: ts.Node, seen: Set<string>): number => {
+    let total = 0;
+    const visit = (n: ts.Node) => {
+      if (ts.isCallExpression(n)) {
+        const name = calleeName(n);
+        if (name === '$transaction' && n.arguments.length >= 2) {
+          const opts = objectOf(n.arguments[1]);
+          total += opts ? num(prop(opts, 'maxWait')) ?? 0 : 0;
+        } else if (ts.isIdentifier(n.expression) && fns.has(name) && !seen.has(name)) {
+          seen.add(name);
+          const fn = fns.get(name)!;
+          if (fn.body) total += holderMaxWaitIn(fn.body, seen);
+        }
+      }
+      ts.forEachChild(n, visit);
+    };
+    visit(body);
+    return total;
+  };
+
+  /** FU-TLP-CENSUS-POLL-SHAPES: a same-file function that sleeps and calls itself recursively. */
+  const recursivePollMemo = new Map<string, boolean>();
+  const isRecursivePoll = (name: string): boolean => {
+    if (recursivePollMemo.has(name)) return recursivePollMemo.get(name)!;
+    const fn = fns.get(name);
+    let callsSelf = false;
+    const visit = (n: ts.Node) => {
+      if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === name) callsSelf = true;
+      if (!callsSelf) ts.forEachChild(n, visit);
+    };
+    if (fn?.body) visit(fn.body);
+    const result = Boolean(fn?.body && callsSelf && sleeps(fn.body));
+    recursivePollMemo.set(name, result);
+    return result;
+  };
+
+  /** Names imported from another module that look like polling helpers (outside pg-lock-probe.js). */
+  const IMPORTED_POLL_NAME = /^(?:waitFor|waitUntil|poll[A-Z]|until[A-Z])/;
+
+  /** True when an unawaited IIFE is fire-and-forget (its return value is discarded, not kept to await later). */
+  const isDiscardedIife = (call: ts.CallExpression): boolean => {
+    let cur: ts.Node = call;
+    while (cur.parent && (ts.isParenthesizedExpression(cur.parent) || ts.isVoidExpression(cur.parent))) cur = cur.parent;
+    // Allow `(async () => ...)().catch(...)` as a top-level expression statement.
+    if (
+      cur.parent
+      && ts.isPropertyAccessExpression(cur.parent)
+      && cur.parent.expression === cur
+      && (cur.parent.name.text === 'catch' || cur.parent.name.text === 'finally')
+      && cur.parent.parent
+      && ts.isCallExpression(cur.parent.parent)
+    ) {
+      cur = cur.parent.parent;
+    }
+    return Boolean(cur.parent && ts.isExpressionStatement(cur.parent));
+  };
+
+  /** True when an unawaited IIFE is inside a cancellable watcher helper (`return { ..., stop: () => ... }`). */
+  const isCancellableWatcherHelper = (call: ts.CallExpression): boolean => {
+    let cur: ts.Node | undefined = call.parent;
+    while (cur && !ts.isFunctionDeclaration(cur) && !ts.isFunctionExpression(cur) && !ts.isArrowFunction(cur)) {
+      cur = cur.parent;
+    }
+    if (!cur) return false;
+    let hasStopReturn = false;
+    const visit = (n: ts.Node) => {
+      if (ts.isReturnStatement(n) && n.expression) {
+        const obj = objectOf(n.expression);
+        if (obj && prop(obj, 'stop')) hasStopReturn = true;
+      }
+      if (!hasStopReturn) ts.forEachChild(n, visit);
+    };
+    visit(cur);
+    return hasStopReturn;
+  };
+
   const costOf = (node: ts.Node, ctx: Ctx): number => {
     if (ts.isForStatement(node) || ts.isForOfStatement(node)) {
       // A loop that sleeps is a poll: each pass costs its waits and its sleeps.
       const polling = sleeps(node.statement);
       if (polling) ctx.waits += 1;
-      const pass = costOf(node.statement, ctx) + (polling ? sleepTotal(node.statement) ?? 0 : 0);
-      if (polling && sleepTotal(node.statement) === null) ctx.unresolved.push(`poll sleep (line ${lineOf(node)})`);
+      const bodyCost = costOf(node.statement, ctx);
+      const sleepCost = polling ? sleepTotal(node.statement) : 0;
+      if (polling && sleepCost === null) ctx.unresolved.push(`poll sleep (line ${lineOf(node)})`);
+      const pass = bodyCost + (sleepCost ?? 0);
       if (pass === 0) return 0;
       const times = iterations(node);
       if (times === null) {
         const deadline = polling && ts.isForStatement(node) ? loopDeadline(node.condition, [node.initializer, ctx.body]) : null;
-        if (deadline !== null) return deadline + costOf(node.statement, ctx);
+        // FU-TLP-CENSUS-POLL-SHAPES: reuse bodyCost instead of traversing node.statement a second time.
+        if (deadline !== null) return deadline + bodyCost;
         ctx.unresolved.push(`loop bound (line ${lineOf(node)})`);
         return pass;
       }
@@ -580,10 +672,25 @@ export function raceCases(fileName: string, text: string, budget: typeof raceBud
       return inner;
     }
     if (ts.isCallExpression(node)) {
-      // A background loop: an async function called at once and not awaited does not hold the case.
+      // FU-TLP-CENSUS-POLL-SHAPES: refuse setInterval-based polls (unbounded/untracked).
+      if (node.expression.getText(sf) === 'setInterval') {
+        ctx.waits += 1;
+        ctx.unresolved.push(`setInterval poll (line ${lineOf(node)})`);
+        return 0;
+      }
+      // A background loop: an async function called at once and discarded (or returned with a stop handle)
+      // does not hold the case; if kept and it sleeps without a stop handle, refuse as a deferred async poll.
       let callee: ts.Expression = node.expression;
       while (ts.isParenthesizedExpression(callee)) callee = callee.expression;
-      if ((ts.isArrowFunction(callee) || ts.isFunctionExpression(callee)) && !ts.isAwaitExpression(node.parent)) return 0;
+      if ((ts.isArrowFunction(callee) || ts.isFunctionExpression(callee)) && !ts.isAwaitExpression(node.parent)) {
+        if (isDiscardedIife(node) || (ctx.inHelper && isCancellableWatcherHelper(node))) return 0;
+        if (sleeps(callee)) {
+          ctx.waits += 1;
+          ctx.unresolved.push(`deferred async poll (line ${lineOf(node)})`);
+          return 0;
+        }
+        return costOf(callee, ctx);
+      }
       if (node.expression.getText(sf) === 'vi.waitFor') {
         // vitest's own poll: its `timeout` option, 1 s by default.
         ctx.waits += 1;
@@ -599,12 +706,22 @@ export function raceCases(fileName: string, text: string, budget: typeof raceBud
         && helperNamespaces.has(node.expression.expression.text);
       const helperWait = BARRIER_WAIT.test(name) && ((ts.isIdentifier(node.expression) && fromHelper.has(name)) || viaNamespace);
       const propertyWait = ts.isPropertyAccessExpression(node.expression) && BARRIER_WAIT.test(name) && !viaNamespace;
-      if ((local && polls(name)) || helperWait || propertyWait
+      const importedPoll = !local && !fromHelper.has(name) && ts.isIdentifier(node.expression)
+        && importedOther.has(name) && IMPORTED_POLL_NAME.test(name);
+      if (local && isRecursivePoll(name)) {
+        ctx.waits += 1;
+        ctx.unresolved.push(`recursive poll ${name} (line ${lineOf(node)})`);
+        return inArgs;
+      }
+      if ((local && polls(name)) || helperWait || propertyWait || importedPoll
         || (!local && !fromHelper.has(name) && ts.isIdentifier(node.expression) && BARRIER_WAIT.test(name))) {
         ctx.waits += 1;
         let ms: number | null;
+        let nestedHolders = 0;
         if (local) {
           ms = deadlineOf(name, node.arguments, new Set());
+          const fn = fns.get(name);
+          if (fn?.body) nestedHolders = holderMaxWaitIn(fn.body, new Set([name]));
         } else if (helperWait) {
           const opts = node.arguments.length > 0 ? objectOf(node.arguments[node.arguments.length - 1]) : null;
           ms = opts && prop(opts, 'timeoutMs') ? num(prop(opts, 'timeoutMs')) : HELPER_WAIT_DEFAULT_MS;
@@ -612,7 +729,7 @@ export function raceCases(fileName: string, text: string, budget: typeof raceBud
           ms = null;
         }
         if (ms === null) ctx.unresolved.push(`${propertyWait ? node.expression.getText(sf) : name} (line ${lineOf(node)})`);
-        return (ms ?? 0) + inArgs;
+        return (ms ?? 0) + nestedHolders + inArgs;
       }
       if (local && !ctx.stack.has(name)) {
         // A same-file helper: its waits and the holders it opens are the case's.
@@ -866,6 +983,30 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
       "it('a', async () => { for (let i = 0; i < 10; i++) await sleep(10); });",
       'const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));',
     ].join('\n'), raceBudget).map((c) => c.timeoutMs)).toEqual([30_000]);
+  });
+
+  it('[C08d] race-budget scanner self-test: counts holders inside polling functions, does not double-count deadline for-polls, and refuses unseen poll shapes (FU-TLP-CENSUS-NESTED-HOLDERS, FU-TLP-CENSUS-POLL-SHAPES)', () => {
+    const planted = raceCases('apps/server/test/planted5.integration.test.ts', [
+      "import { pollUntilLocked } from './other-helper.js';",
+      'const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));',
+      'async function holdAndWait() { db.$transaction(async () => {}, { maxWait: 10_000 }); const d = Date.now() + 8_000; while (Date.now() < d) await sleep(20); }',
+      'async function innerWait() { const d = Date.now() + 3_000; while (Date.now() < d) await sleep(20); }',
+      'async function recursiveWait(n: number): Promise<void> { if (n <= 0) return; await sleep(20); return recursiveWait(n - 1); }',
+      "it('nested holder', async () => { await holdAndWait(); }, 25_000);",
+      "it('deadline for poll no double count', async () => { const d = Date.now() + 5_000; for (; Date.now() < d; ) { await innerWait(); await sleep(25); } }, 15_000);",
+      "it('setInterval poll', async () => { const h = setInterval(() => {}, 50); clearInterval(h); });",
+      "it('deferred async poll', async () => { const p = (async () => { while (true) await sleep(10); })(); await p; });",
+      "it('recursive poll', async () => { await recursiveWait(10); });",
+      "it('imported poll', async () => { await pollUntilLocked(1); });",
+    ].join('\n'), raceBudget);
+    expect(planted.map((c) => [c.key.split('::')[1], c.budgetMs, c.unresolved])).toEqual([
+      ['nested holder', 18_000, []],
+      ['deadline for poll no double count', 8_000, []],
+      ['setInterval poll', 0, ['setInterval poll (line 8)']],
+      ['deferred async poll', 0, ['deferred async poll (line 9)']],
+      ['recursive poll', 0, ['recursive poll recursiveWait (line 10)']],
+      ['imported poll', 0, ['pollUntilLocked (line 11)']],
+    ]);
   });
 
   it('[C08] every race case has a timeout covering its waits and holders, as raceCases reads them (RND-G P2.4)', () => {
