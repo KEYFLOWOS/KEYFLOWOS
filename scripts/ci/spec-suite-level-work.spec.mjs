@@ -35,6 +35,7 @@
 import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -42,12 +43,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PROBE = path.join(ROOT, 'scripts', 'ci', 'suite-build-probe', 'register.mjs');
-const REPORT_MARK = 'SUITE_BUILD_PROBE_REPORT ';
 const TIMEOUT_MS = 120_000;
 const CONCURRENCY = Math.max(2, Math.min(8, os.availableParallelism?.() ?? 4));
 
-function childEnv() {
-  const env = { ...process.env };
+function childEnv(extra = {}) {
+  const env = { ...process.env, ...extra };
   delete env.NODE_TEST_CONTEXT;
   delete env.NODE_OPTIONS;
   return env;
@@ -83,7 +83,16 @@ export function stderrSummary(stderr) {
 /** Load one spec under the probe. Resolves { file, status, findings (null if no report), stderr }. */
 export function probeSpec(file, cwd = ROOT) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, [`--import=${PROBE}`, file], { cwd, env: childEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
+    // FU-CI-GATE-HARDEN-3: per-run nonce delivered over stdin (deleted before the spec loads) so a spec printing
+    // `SUITE_BUILD_PROBE_REPORT []` cannot spoof or mask the probe's report line.
+    const nonce = randomBytes(16).toString('hex');
+    const reportMark = `SUITE_BUILD_PROBE_REPORT_${nonce} `;
+    const child = spawn(process.execPath, [`--import=${PROBE}`, file], {
+      cwd,
+      env: childEnv({ KF_SUITE_BUILD_PROBE_STDIN_NONCE: '1' }),
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    child.stdin.end(`${nonce}\n`);
     let stdout = '';
     let stderr = '';
     const timer = setTimeout(() => child.kill('SIGKILL'), TIMEOUT_MS);
@@ -91,11 +100,11 @@ export function probeSpec(file, cwd = ROOT) {
     child.stderr.on('data', (d) => (stderr += d));
     child.on('close', (status, signal) => {
       clearTimeout(timer);
-      const line = stdout.split('\n').reverse().find((l) => l.startsWith(REPORT_MARK));
+      const line = stdout.split('\n').reverse().find((l) => l.startsWith(reportMark));
       let findings = null;
       if (line) {
         try {
-          findings = JSON.parse(line.slice(REPORT_MARK.length));
+          findings = JSON.parse(line.slice(reportMark.length));
         } catch {
           findings = null;
         }
@@ -111,7 +120,7 @@ export function probeSpec(file, cwd = ROOT) {
  * per suite, naming its first call and the count).
  */
 export function problemsOf({ file, status, findings, stderr }) {
-  const exited = Array.isArray(findings) && findings.some((f) => f.kind === 'exit');
+  const exited = Array.isArray(findings) && findings.some((f) => f.kind === 'exit' || f.kind === 'exitCode');
   if (!Array.isArray(findings) || (status !== 0 && !exited)) {
     return [`${file}: the suite-build probe did not complete (exit ${status}); stderr: ${stderrSummary(stderr)}`];
   }
@@ -121,6 +130,9 @@ export function problemsOf({ file, status, findings, stderr }) {
     if (f.kind === 'exit') {
       const where = f.suite === '<module level>' ? 'module-level code' : `suite "${f.suite}"`;
       out.push(`${file}: ${where} calls ${f.detail} at ${f.at} while the suites are built; under node --test the file would stop there and the suites not yet built would not count`);
+    } else if (f.kind === 'exitCode') {
+      const where = f.suite === '<module level>' ? 'module-level code' : `suite "${f.suite}"`;
+      out.push(`${file}: ${where} sets ${f.detail} at ${f.at} while the suites are built; setting a non-zero process.exitCode while suites are built fails the run`);
     } else if (f.kind === 'throw') {
       out.push(`${file}: suite "${f.suite}" throws while it is built (${f.detail}) at ${f.at}; node --test would report fail 0 and exit 0`);
     } else if (io.has(f.suite)) {
@@ -244,6 +256,28 @@ describe('never built', () => {
   fs.readFileSync(new URL('./data.txt', import.meta.url));
 });
 `,
+  'spoofs-report-line.spec.mjs': `import { describe, it } from 'node:test';
+import fs from 'node:fs';
+describe('spoofs probe report', () => {
+  fs.readFileSync(new URL('./data.txt', import.meta.url), 'utf8');
+  it('x', () => {});
+});
+process.on('exit', () => {
+  process.stdout.write('\\nSUITE_BUILD_PROBE_REPORT []\\n');
+});
+`,
+  'sets-exit-code-in-describe.spec.mjs': `import { describe, it } from 'node:test';
+describe('sets exitCode while built', () => {
+  process.exitCode = 2;
+  it('x', () => {});
+});
+`,
+  'sets-exit-code-at-module-level.spec.mjs': `import { describe, it } from 'node:test';
+process.exitCode = 3;
+describe('after module exitCode', () => {
+  it('x', () => {});
+});
+`,
 };
 
 describe('suite-build probe: fixtures', () => {
@@ -342,6 +376,35 @@ describe('suite-build probe: fixtures', () => {
       const found = problemsOf(r);
       assert.equal(found.length, 1, found.join('\n'));
       assert.match(found[0], /calls process\.exit\(0\)/, found[0]);
+    }
+  });
+
+  it('FU-CI-GATE-HARDEN-3: a spec printing SUITE_BUILD_PROBE_REPORT [] on exit cannot mask real findings (per-run nonce)', () => {
+    const r = results['spoofs-report-line.spec.mjs'];
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(
+      r.findings.map((f) => [f.kind, f.suite, f.detail.split('(')[0]]),
+      [['io', 'spoofs probe report', 'fs.readFileSync']],
+    );
+    assert.equal(problemsOf(r).length, 1);
+  });
+
+  it('FU-CI-GATE-HARDEN-3: setting a non-zero process.exitCode reports an explicit exitCode finding rather than a generic did-not-complete error', () => {
+    for (const [name, suite, code] of [
+      ['sets-exit-code-in-describe.spec.mjs', 'sets exitCode while built', 2],
+      ['sets-exit-code-at-module-level.spec.mjs', '<module level>', 3],
+    ]) {
+      const r = results[name];
+      assert.equal(r.status, code, name);
+      assert.deepEqual(
+        r.findings.map((f) => [f.kind, f.suite, f.detail]),
+        [['exitCode', suite, `process.exitCode = ${code}`]],
+        name,
+      );
+      const found = problemsOf(r);
+      assert.equal(found.length, 1, found.join('\n'));
+      assert.match(found[0], new RegExp(`sets process\\.exitCode = ${code}`), found[0]);
+      assert.doesNotMatch(found[0], /did not complete/, found[0]);
     }
   });
 

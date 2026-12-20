@@ -30,7 +30,10 @@ import Module, { register, syncBuiltinESMExports } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const REPORT_MARK = 'SUITE_BUILD_PROBE_REPORT ';
+const USE_STDIN_NONCE = process.env.KF_SUITE_BUILD_PROBE_STDIN_NONCE === '1';
+delete process.env.KF_SUITE_BUILD_PROBE_STDIN_NONCE;
+const REPORT_NONCE = USE_STDIN_NONCE ? fs.readFileSync(0, 'utf8').trim() : '';
+const REPORT_MARK = REPORT_NONCE ? `SUITE_BUILD_PROBE_REPORT_${REPORT_NONCE} ` : 'SUITE_BUILD_PROBE_REPORT ';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const scope = new AsyncLocalStorage();
@@ -59,14 +62,27 @@ function thrown(e) {
   return `${(e && e.name) || 'Error'}: ${String((e && e.message) || e).split('\n')[0]}`;
 }
 
+function isNonZeroExitCode(code) {
+  return code !== undefined && code !== null && Number(code) !== 0;
+}
+
 globalThis[Symbol.for('keyflowos.suiteBuildProbe')] = {
   buildSuite(name, fn) {
     const chain = [...(scope.getStore() || []), name];
     scope.run(chain, () => {
+      const prevExitCode = process.exitCode;
       try {
         const r = fn({ name, signal: new AbortController().signal });
         if (r && typeof r.then === 'function') {
-          Promise.resolve(r).catch((e) => record('throw', thrown(e), e && e.stack));
+          Promise.resolve(r)
+            .then(() => {
+              if (process.exitCode !== prevExitCode && isNonZeroExitCode(process.exitCode)) {
+                record('exitCode', `process.exitCode = ${String(process.exitCode)}`, new Error().stack);
+              }
+            })
+            .catch((e) => record('throw', thrown(e), e && e.stack));
+        } else if (process.exitCode !== prevExitCode && isNonZeroExitCode(process.exitCode)) {
+          record('exitCode', `process.exitCode = ${String(process.exitCode)}`, new Error().stack);
         }
       } catch (e) {
         record('throw', thrown(e), e && e.stack);
@@ -126,6 +142,19 @@ process.exit = function probedExit(code) {
   record('exit', `process.exit(${code === undefined ? '' : String(code)})`, new Error().stack);
   return exit.call(process, 1);
 };
+
+// FU-CI-GATE-HARDEN-3: `beforeExit` runs only when the spec finished loading without an uncaught error, so a
+// non-zero `process.exitCode` here came from the spec itself rather than Node's ESM loader failing.
+process.on('beforeExit', () => {
+  if (isNonZeroExitCode(process.exitCode) && !findings.some((f) => f.kind === 'exit' || f.kind === 'exitCode')) {
+    findings.push({
+      suite: '<module level>',
+      kind: 'exitCode',
+      detail: `process.exitCode = ${String(process.exitCode)}`,
+      at: '<module level>',
+    });
+  }
+});
 
 process.on('exit', () => {
   process.stdout.write(`\n${REPORT_MARK}${JSON.stringify(findings)}\n`);
