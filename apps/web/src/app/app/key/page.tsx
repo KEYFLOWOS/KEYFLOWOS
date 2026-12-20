@@ -706,7 +706,7 @@ export function KeyWorkerPageContent() {
 
         {/* Sidebar */}
         <div className="space-y-4">
-          <SectionCard icon={Zap} title="Autopilot" compact>
+          <SectionCard icon={Zap} title="AI Assistant" compact>
             {loading || !governance ? (
               <div className="animate-pulse space-y-2">
                 <div className="h-4 bg-muted rounded w-3/4" />

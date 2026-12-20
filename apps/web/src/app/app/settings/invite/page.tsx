@@ -49,7 +49,7 @@ export default function InvitePage() {
 
   const handleShare = useCallback(() => {
     if (!referralLink) return;
-    const waUrl = buildWhatsAppLink({ text: "I'm using KeyFlowOS to run my business on autopilot. Join me!", link: referralLink });
+    const waUrl = buildWhatsAppLink({ text: "I'm using KeyFlowOS to manage my business. Join me!", link: referralLink });
     window.open(waUrl, "_blank");
   }, [referralLink]);
 
@@ -145,7 +145,7 @@ export default function InvitePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[hsl(var(--kf-accent1))] font-bold">3.</span>
-                  You both get 50 AI credits when they complete onboarding.
+                  Your referral is tracked once they complete onboarding.
                 </li>
               </ol>
             </div>

@@ -415,7 +415,7 @@ export const AutopilotActions = React.memo(function AutopilotActions({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold">Autopilot</h3>
+                <h3 className="text-sm font-semibold">AI Assistant</h3>
                 {isPaused && (
                   <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded-md bg-muted text-muted-foreground border border-border/50">
                     PAUSED
@@ -455,7 +455,7 @@ export const AutopilotActions = React.memo(function AutopilotActions({
             <button
               onClick={onOpenSettings}
               className="p-1.5 rounded-lg text-muted-foreground/50 hover:text-muted-foreground hover:bg-white/[0.03] transition-colors"
-              aria-label="Autopilot settings"
+              aria-label="AI Assistant settings"
             >
               <Settings className="w-3.5 h-3.5" />
             </button>
@@ -578,7 +578,7 @@ export const AutopilotActions = React.memo(function AutopilotActions({
             <div className="w-10 h-10 rounded-xl bg-white/[0.03] flex items-center justify-center mb-3">
               <Sparkles className="w-5 h-5 text-muted-foreground/50" />
             </div>
-            <p className="text-sm font-medium text-foreground/80">Autopilot Ready</p>
+            <p className="text-sm font-medium text-foreground/80">AI Assistant Ready</p>
             <p className="text-xs text-muted-foreground/60 mt-1">Actions will appear as your pipeline grows</p>
           </div>
         )}
