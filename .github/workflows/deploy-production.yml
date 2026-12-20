@@ -67,8 +67,8 @@ name: Deploy production
 # the gate, re-check and verify scripts against stand-ins.
 #
 # actions/checkout is pinned by major tag, as every first-party action in this
-# repository's workflows is. It runs only in the verify job, which holds no
-# secret; the deploy job runs no action at all.
+# repository's workflows is. It runs only in preflight and verify, which hold
+# no secret; the deploy job runs no action at all.
 #
 # Required (already configured): the secrets DEPLOY_SSH_KEY, DEPLOY_HOST,
 # DEPLOY_USER, DEPLOY_KNOWN_HOSTS on environment Production; the repository
@@ -119,6 +119,10 @@ jobs:
           echo "sha=${sha}" >> "$GITHUB_OUTPUT"
           echo "main is at ${sha}"
 
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - name: Require a green CI verdict on that commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -128,51 +132,9 @@ jobs:
           CI_GATE_NAME: CI verdict (gating jobs)
         run: |
           set -euo pipefail
-          # The verdict is read from the ci-cd.yml WORKFLOW RUN for this
-          # commit, not from check runs by name: a check run can be created
-          # with any name by anything holding checks:write, a ci-cd.yml run
-          # cannot. Only two kinds of run count: a push run on the branch main,
-          # and a merge_group run of main's merge queue (never pull_request or
-          # workflow_dispatch, never a push of the same commit to another
-          # branch). The newest such run decides, and inside it, in its latest
-          # attempt, the job with the gate's name. Fails closed: no run, a run or job
-          # not completed, and any conclusion but success all refuse.
-          if [ "${#SHA}" -ne 40 ] || [ -n "${SHA//[0123456789abcdef]/}" ]; then
-            echo "::error title=deploy-production::no commit to check."
-            exit 1
-          fi
-          runs="$(gh api --paginate "repos/${REPO}/actions/workflows/${CI_WORKFLOW_FILE}/runs?head_sha=${SHA}&per_page=100" \
-            | jq -r --arg sha "$SHA" --arg path ".github/workflows/${CI_WORKFLOW_FILE}" \
-              '.workflow_runs[] | select(.head_sha == $sha and .path == $path and ((.event == "push" and .head_branch == "main") or (.event == "merge_group" and ((.head_branch // "") | startswith("gh-readonly-queue/main/"))))) | [(.id|tostring), .status, .event] | @tsv')"
-          newest="$(printf '%s\n' "$runs" | grep -E $'^[0-9]+\t' | sort -t $'\t' -k1,1n | tail -n 1 || true)"
-          if [ -z "$newest" ]; then
-            echo "::error title=deploy-production::no ${CI_WORKFLOW_FILE} push or merge_group run for ${SHA}. Wait for CI on main, then run this again."
-            exit 1
-          fi
-          IFS=$'\t' read -r run_id run_status run_event <<<"$newest"
-          echo "${CI_WORKFLOW_FILE} run ${run_id} (${run_event}): ${run_status}"
-          if [ "$run_status" != "completed" ]; then
-            echo "::error title=deploy-production::${CI_WORKFLOW_FILE} run ${run_id} for ${SHA} is ${run_status}, not completed. Wait for it, then run this again. Nothing was deployed."
-            exit 1
-          fi
-          jobs="$(gh api --paginate "repos/${REPO}/actions/runs/${run_id}/jobs?filter=latest&per_page=100" \
-            | jq -r --arg name "$CI_GATE_NAME" \
-              '.jobs[] | select(.name == $name) | [.status, (.conclusion // "none")] | @tsv')"
-          if [ -z "$jobs" ]; then
-            echo "::error title=deploy-production::run ${run_id} has no '${CI_GATE_NAME}' job. Nothing was deployed."
-            exit 1
-          fi
-          if [ "$jobs" != $'completed\tsuccess' ]; then
-            echo "::error title=deploy-production::'${CI_GATE_NAME}' in run ${run_id} for ${SHA} did not complete with success. Nothing was deployed."
-            exit 1
-          fi
-          echo "${CI_GATE_NAME}: success (run ${run_id})"
-          {
-            echo "### Ready to deploy"
-            echo ""
-            echo "Commit \`${SHA}\` (head of main). ${CI_GATE_NAME}: success in ${CI_WORKFLOW_FILE} run ${run_id}."
-            echo "Approving the Production deployment deploys exactly this commit; the server refuses any other."
-          } >> "$GITHUB_STEP_SUMMARY"
+          # FU-L-001 (DEPLOY-GATE-ONE-READER): shared authoritative ci-cd.yml
+          # workflow-run verdict reader also used by scripts/deploy.sh.
+          bash scripts/ci/ci-verdict-for-commit.sh
 
   deploy:
     name: Deploy (waits for owner approval)

@@ -79,6 +79,7 @@ const CI_REL = '.github/workflows/ci-cd.yml';
 const RUNBOOK_REL = 'docs/DEPLOY_RUNBOOK.md';
 const DRIFT_SCRIPT_REL = 'scripts/deploy-drift-check.sh';
 const WRAPPER_REL = 'scripts/deploy-by-key.sh';
+const GATE_SCRIPT_REL = 'scripts/ci/ci-verdict-for-commit.sh';
 
 const MAIN_REF = 'refs/heads/main';
 const GATE_NAME = 'CI verdict (gating jobs)';
@@ -136,9 +137,15 @@ function readSource() {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
+function readGateSource() {
+  const file = path.join(ROOT, GATE_SCRIPT_REL);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
 /** A parsed workflow, or an assertion failure naming why there is none. */
-function parseSource(source) {
+function parseSource(source, gateSource = readGateSource()) {
   assert.ok(source !== null, `${WORKFLOW_REL} must exist`);
+  assert.ok(gateSource !== null, `${GATE_SCRIPT_REL} must exist`);
   let parsed = null;
   let problem = '';
   try {
@@ -148,10 +155,10 @@ function parseSource(source) {
   }
   assert.ok(parsed && typeof parsed === 'object', `${WORKFLOW_REL} must parse as a YAML mapping${problem ? `: ${problem}` : ''}`);
   assert.ok(parsed.jobs && typeof parsed.jobs === 'object', `${WORKFLOW_REL} must define jobs`);
-  return { source, wf: parsed };
+  return { source, wf: parsed, gateSource };
 }
 
-const loadWorkflow = () => parseSource(readSource());
+const loadWorkflow = () => parseSource(readSource(), readGateSource());
 
 function job(wf, id) {
   const found = wf.jobs[id];
@@ -388,13 +395,17 @@ exit "\${SSH_STUB_RC:-0}"
  * stand-ins first on PATH. Returns its exit code, its output and what it
  * wrote to GITHUB_OUTPUT and GITHUB_STEP_SUMMARY.
  */
-function runScript(script, { env = {}, routes = [] } = {}) {
+function runScript(script, { env = {}, routes = [], gateSource = null } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-prod-wf-'));
   try {
     const bin = path.join(dir, 'bin');
     const temp = path.join(dir, 'runner-temp');
     fs.mkdirSync(bin);
     fs.mkdirSync(temp);
+    if (gateSource !== null) {
+      fs.mkdirSync(path.join(dir, 'scripts', 'ci'), { recursive: true });
+      fs.writeFileSync(path.join(dir, GATE_SCRIPT_REL), gateSource, { mode: 0o755 });
+    }
     for (const [name, body] of Object.entries({ gh: STUB_GH, curl: STUB_CURL, sleep: STUB_SLEEP, ssh: STUB_SSH })) {
       fs.writeFileSync(path.join(bin, name), body, { mode: 0o755 });
     }
@@ -468,10 +479,10 @@ const runsRoute = (runs) => [RUNS_ROUTE, { total_count: runs.length, workflow_ru
 /** What a forger can make: a check run with the gate's name and a success conclusion. */
 const FORGED_CHECK_RUNS = ['check-runs', { total_count: 1, check_runs: [{ id: 99, name: GATE_NAME, status: 'completed', conclusion: 'success', app: { slug: 'github-actions' } }] }];
 
-function runGate(wf, routes, env = {}) {
+function runGate(wf, routes, env = {}, gateSource = readGateSource()) {
   const s = step(wf, 'preflight', STEP.gate);
   const literal = Object.fromEntries(Object.entries(s.env ?? {}).filter(([, v]) => typeof v === 'string' && !v.includes('${{')));
-  return runScript(runOf(s), { routes, env: { ...literal, GH_TOKEN: 'stub', REPO: 'owner/repo', SHA, ...env } });
+  return runScript(runOf(s), { routes, env: { ...literal, GH_TOKEN: 'stub', REPO: 'owner/repo', SHA, ...env }, gateSource });
 }
 
 const GATE_SCENARIOS = [
@@ -591,7 +602,7 @@ dpa('DPA-06', 'exactly three jobs: preflight -> deploy -> verify; if: only where
   const conditional = allSteps(wf).filter(({ step: s }) => s.if !== undefined).map(({ id, step: s }) => [id, s.name, s.if]);
   assert.deepEqual(conditional, [['deploy', STEP.cleanup, 'always()']], 'the only step with an if: is the key cleanup');
   // The step lists themselves: a check cannot be dropped or reordered.
-  assert.deepEqual(job(wf, 'preflight').steps.map((s) => s.name), [STEP.refuseRef, STEP.head, STEP.gate]);
+  assert.deepEqual(job(wf, 'preflight').steps.map((s) => s.name ?? s.uses), [STEP.refuseRef, STEP.head, 'actions/checkout@v7', STEP.gate]);
   assert.deepEqual(job(wf, 'deploy').steps.map((s) => s.name), [STEP.install, STEP.ping, STEP.recheck, STEP.send, STEP.cleanup]);
   assert.deepEqual(job(wf, 'verify').steps.map((s) => s.name ?? s.uses), ['actions/checkout@v7', STEP.health, STEP.drift]);
 });
@@ -603,7 +614,7 @@ dpa('DPA-07', 'environment Production is on the deploy job only', ({ wf }) => {
   }
 });
 
-dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the ci-cd.yml run of main\'s exact head', ({ wf }) => {
+dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the ci-cd.yml run of main\'s exact head', ({ wf, gateSource }) => {
   const preflight = job(wf, 'preflight');
   for (const { trail, value } of strings(preflight)) {
     assert.doesNotMatch(value, /\bsecrets\b/, `preflight must not reference secrets (${trail.join('.')})`);
@@ -625,7 +636,7 @@ dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the 
     assert.equal(r.output, '', 'nothing is published when the head cannot be resolved');
   }
 
-  // The gate: env exact, named as ci-cd.yml names its verdict job.
+  // The gate: env exact, named as ci-cd.yml names its verdict job, delegates to the shared script.
   const ci = parseYaml(fs.readFileSync(path.join(ROOT, CI_REL), 'utf8'));
   assert.equal(ci.jobs['ci-verdict'].name, GATE_NAME, 'control: ci-cd.yml still names the verdict job this way');
   assert.ok('push' in ci.on && 'merge_group' in ci.on, 'control: ci-cd.yml still runs on push and merge_group');
@@ -635,7 +646,9 @@ dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the 
     { GH_TOKEN: EXPR.token, REPO: EXPR.repo, SHA: EXPR.headSha, CI_WORKFLOW_FILE: path.basename(CI_REL), CI_GATE_NAME: GATE_NAME },
     'gate step env is exact: the commit is the head step\'s output, the repository is this one',
   );
+  assert.match(runOf(gate), /^bash scripts\/ci\/ci-verdict-for-commit\.sh$/m, 'the gate invokes the shared authoritative CI verdict reader');
   assert.doesNotMatch(runOf(gate), /check-runs|check-suites|\/statuses|\/status\b/, 'the gate never reads check runs or statuses: those can be created under any name');
+  assert.doesNotMatch(gateSource, /check-runs|check-suites|\/statuses|\/status\b/, 'the shared CI verdict reader never reads check runs or statuses');
 });
 
 dpa('DPA-09', 'secrets live only in deploy-job step env; scripts use them only to install, mask and connect', ({ wf, source }) => {
@@ -892,7 +905,9 @@ dpa('DPA-16', 'the deploy job runs no action; other actions are pinned the way t
     assert.equal(s.uses, undefined, 'no action shares a job with the deploy key');
   }
   for (const s of job(wf, 'preflight').steps) {
-    assert.equal(s.uses, undefined, 'preflight runs no action either: what the owner approves is computed by this file alone');
+    if (s.uses !== undefined) {
+      assert.match(s.uses, /^actions\/checkout@/, 'preflight may only use actions/checkout to load the shared CI verdict script');
+    }
   }
   const ciSource = fs.readFileSync(path.join(ROOT, CI_REL), 'utf8');
   const used = allSteps(wf).filter(({ step: s }) => s.uses !== undefined);
@@ -1067,9 +1082,9 @@ dpa('DPA-19', 'the runbook documents the approval deploy and carries no address 
 
 // --- executed scripts (also cases, so the mutation table runs them) ---------
 
-dpa('DPA-X1', 'the CI gate, run against stand-ins: only a green ci-cd.yml push/merge_group run passes', ({ wf }) => {
+dpa('DPA-X1', 'the CI gate, run against stand-ins: only a green ci-cd.yml push/merge_group run passes', ({ wf, gateSource }) => {
   for (const [why, pass, routes] of GATE_SCENARIOS) {
-    const r = runGate(wf, routes);
+    const r = runGate(wf, routes, {}, gateSource);
     if (pass) {
       passed(r, why);
       assert.match(r.summary, /Ready to deploy/, `${why}: the summary names the commit`);
@@ -1083,7 +1098,7 @@ dpa('DPA-X1', 'the CI gate, run against stand-ins: only a green ci-cd.yml push/m
     assert.ok(r.ghLog.every((u) => !/check-runs|check-suites|statuses/.test(u)), `${why}: check runs are never queried (${r.ghLog.join(', ')})`);
   }
   for (const bad of ['', 'main', SHA.slice(0, 12), `${SHA}&event=push`, `${SHA}\nmain`]) {
-    const r = runGate(wf, [runsRoute([ciRun(7)]), jobsRoute(7, [gateJob()])], { SHA: bad });
+    const r = runGate(wf, [runsRoute([ciRun(7)]), jobsRoute(7, [gateJob()])], { SHA: bad }, gateSource);
     refused(r, `sha ${JSON.stringify(bad)}`);
     assert.deepEqual(r.ghLog, [], 'a malformed commit is refused before any query');
   }
@@ -1125,6 +1140,15 @@ function inStep(source, name, from, to) {
   const end = endRel < 0 ? source.length : start + 1 + endRel;
   return source.slice(0, start) + swap(source.slice(start, end), from, to) + source.slice(end);
 }
+/** Replace within one job's block (from its `  <id>:\n` header to the next job or EOF). */
+function inJob(source, id, from, to) {
+  const start = source.indexOf(`  ${id}:\n`);
+  assert.ok(start >= 0, `mutation: no job named ${id}`);
+  const rest = source.slice(start + 1);
+  const endRel = rest.search(/\n {2}[a-z]+:\n/);
+  const end = endRel < 0 ? source.length : start + 1 + endRel;
+  return source.slice(0, start) + swap(source.slice(start, end), from, to) + source.slice(end);
+}
 const SSH_DEST_DEPLOY = '-- "$DEPLOY_USER@$DEPLOY_HOST" deploy "$APPROVED_SHA"';
 
 const MUTATIONS = [
@@ -1146,19 +1170,20 @@ const MUTATIONS = [
   ['3e the gate reads another workflow file', (s) => swap(s, '          CI_WORKFLOW_FILE: ci-cd.yml', '          CI_WORKFLOW_FILE: hawkscan.yml')],
   ['3f the deploy sends github.sha', (s) => inStep(s, STEP.send, '          APPROVED_SHA: ${{ needs.preflight.outputs.sha }}', '          APPROVED_SHA: ${{ github.sha }}')],
   ['3g the job output is not the resolved head', (s) => swap(s, '      sha: ${{ steps.head.outputs.sha }}', '      sha: ${{ github.sha }}')],
-  // 4. the gate script
-  ['4a the gate does not exit on a verdict that is not success', (s) => swap(s, `did not complete with success. Nothing was deployed."\n            exit 1`, `did not complete with success. Nothing was deployed."\n            true`)],
-  ['4b the gate accepts pull_request runs', (s) => swap(s, '(.event == "push" and .head_branch == "main")', '((.event == "push" or .event == "pull_request") and .head_branch == "main")')],
-  ['4c the gate accepts a run that has not completed', (s) => swap(s, 'if [ "$run_status" != "completed" ]; then', 'if [ "$run_status" = "never" ]; then')],
-  ['4d the gate takes the oldest run', (s) => swap(s, "sort -t $'\\t' -k1,1n | tail -n 1", "sort -t $'\\t' -k1,1n | head -n 1")],
-  ['4e the gate does not exit when there is no run', (s) => swap(s, `Wait for CI on main, then run this again."\n            exit 1`, `Wait for CI on main, then run this again."\n            exit 0`)],
-  ['4f the gate ignores which commit a run is for', (s) => swap(s, '.head_sha == $sha and ', '')],
-  ['4g the gate reads check runs by name', (s) => swap(s, 'actions/workflows/${CI_WORKFLOW_FILE}/runs?head_sha=${SHA}&per_page=100', 'commits/${SHA}/check-runs?per_page=100')],
-  ['4i the gate reads every attempt\'s jobs', (s) => swap(s, 'jobs?filter=latest&per_page=100', 'jobs?per_page=100')],
-  ['4j the gate accepts a push run on any branch', (s) => swap(s, '(.event == "push" and .head_branch == "main")', '(.event == "push")')],
-  ['4k the gate accepts any merge_group run', (s) => swap(s, '(.event == "merge_group" and ((.head_branch // "") | startswith("gh-readonly-queue/main/")))', '(.event == "merge_group")')],
-  ['4l the gate accepts a push to a branch that starts with main', (s) => swap(s, '.head_branch == "main")', '(.head_branch | startswith("main")))')],
-  ['4h the gate sorts run ids as text', (s) => swap(s, "sort -t $'\\t' -k1,1n | tail", "sort -t $'\\t' -k1,1 | tail")],
+  // 4. the gate script (ported to shared scripts/ci/ci-verdict-for-commit.sh, FU-L-001)
+  ['4a the gate does not exit on a verdict that is not success', (s) => swap(s, `  fail "'$\{CI_GATE_NAME}' in run $\{run_id} for $\{SHA} did not complete with success (status='$\{job_status:-unknown}', conclusion='$\{job_conclusion:-null}'). Nothing was deployed."`, '  true'), 'gate'],
+  ['4b the gate accepts pull_request runs', (s) => swap(s, '{ [ "$rev" = "push" ] && [ "$rbranch" = "main" ]; }', '{ { [ "$rev" = "push" ] || [ "$rev" = "pull_request" ]; } && [ "$rbranch" = "main" ]; }'), 'gate'],
+  ['4c the gate accepts a run that has not completed', (s) => swap(s, 'if [ "$run_status" != "completed" ]; then', 'if [ "$run_status" = "never" ]; then'), 'gate'],
+  ['4d the gate takes the oldest run', (s) => swap(s, 'if [ -z "$run_id" ] || uint_gt "$rid" "$run_id"; then', 'if [ -z "$run_id" ] || uint_gt "$run_id" "$rid"; then'), 'gate'],
+  ['4e the gate does not exit when there is no run', (s) => swap(s, '  fail "no ${CI_WORKFLOW_FILE} push or merge_group run for ${SHA}. Wait for CI on main, then run this again."', '  exit 0'), 'gate'],
+  ['4f the gate ignores which commit a run is for', (s) => swap(s, '  [ "$rsha" = "$SHA" ] || continue\n', ''), 'gate'],
+  ['4g the gate reads check runs by name', (s) => swap(s, 'actions/workflows/${CI_WORKFLOW_FILE}/runs?head_sha=${SHA}&per_page=100', 'commits/${SHA}/check-runs?per_page=100'), 'gate'],
+  ['4i the gate reads every attempt\'s jobs', (s) => swap(s, 'jobs?filter=latest&per_page=100', 'jobs?per_page=100'), 'gate'],
+  ['4j the gate accepts a push run on any branch', (s) => swap(s, '{ [ "$rev" = "push" ] && [ "$rbranch" = "main" ]; }', '{ [ "$rev" = "push" ]; }'), 'gate'],
+  ['4k the gate accepts any merge_group run', (s) => swap(s, '{ [ "$rev" = "merge_group" ] && [[ "$rbranch" == gh-readonly-queue/main/* ]]; }', '{ [ "$rev" = "merge_group" ]; }'), 'gate'],
+  ['4l the gate accepts a push to a branch that starts with main', (s) => swap(s, '[ "$rbranch" = "main" ]', '[[ "$rbranch" == main* ]]'), 'gate'],
+  ['4h the gate sorts run ids as text', (s) => swap(s, 'if [ -z "$run_id" ] || uint_gt "$rid" "$run_id"; then', 'if [ -z "$run_id" ] || [[ "$rid" > "$run_id" ]]; then'), 'gate'],
+  ['4m the workflow ignores the shared gate script exit code', (s) => inStep(s, STEP.gate, '          bash scripts/ci/ci-verdict-for-commit.sh', '          bash scripts/ci/ci-verdict-for-commit.sh || true')],
   // 5. the re-check script
   ['5a a moved main does not fail', (s) => swap(s, `approval names the commit that ships."\n            exit 1`, `approval names the commit that ships."\n            exit 0`)],
   ['5b the re-check compares nothing', (s) => swap(s, '|| [ "$now" != "$APPROVED_SHA" ]; then', '|| [ "$now" != "$now" ]; then')],
@@ -1248,15 +1273,17 @@ const MUTATIONS = [
     assert.ok(start > 0 && end > start, 'mutation: the re-check step precedes the deploy step');
     return s.slice(0, start) + s.slice(end);
   }],
-  ['R11 checkout keeps its credentials', (s) => swap(s, '          persist-credentials: false', '          persist-credentials: true')],
-  ['R12 a third-party action in verify', (s) => swap(s, '      - uses: actions/checkout@v7\n', '      - uses: someone/checkout@main\n')],
+  ['R11 checkout keeps its credentials (verify)', (s) => inJob(s, 'verify', '          persist-credentials: false', '          persist-credentials: true')],
+  ['R11b checkout keeps its credentials (preflight)', (s) => inJob(s, 'preflight', '          persist-credentials: false', '          persist-credentials: true')],
+  ['R12 a third-party action in verify', (s) => inJob(s, 'verify', '      - uses: actions/checkout@v7\n', '      - uses: someone/checkout@main\n')],
+  ['R12b a third-party action in preflight', (s) => inJob(s, 'preflight', '      - uses: actions/checkout@v7\n', '      - uses: someone/checkout@main\n')],
 ];
 
-/** The ids of the cases a workflow source fails; with `first`, only the first found (cheap cases are tried first). */
-function violations(source, { first = false } = {}) {
+/** The ids of the cases a workflow/gate source fails; with `first`, only the first found (cheap cases are tried first). */
+function violations(source, { first = false, gateSource = readGateSource() } = {}) {
   let ctx;
   try {
-    ctx = parseSource(source);
+    ctx = parseSource(source, gateSource);
   } catch {
     return ['parse'];
   }
@@ -1282,14 +1309,21 @@ function violations(source, { first = false } = {}) {
 // ---------------------------------------------------------------------------
 
 if (!isMainThread && workerData?.kind === 'dpa-m-worker') {
-  const { source, indices } = workerData;
+  const { source, gateSource, indices } = workerData;
   const results = [];
   for (const idx of indices) {
-    const [name, mutate] = MUTATIONS[idx];
-    const mutated = mutate(source);
-    const unchanged = mutated === source;
-    const caught = unchanged ? [] : violations(mutated, { first: true });
-    results.push({ idx, name, unchanged, firstCaught: caught[0] ?? null });
+    const [name, mutate, target = 'workflow'] = MUTATIONS[idx];
+    if (target === 'gate') {
+      const mutatedGate = mutate(gateSource);
+      const unchanged = mutatedGate === gateSource;
+      const caught = unchanged ? [] : violations(source, { first: true, gateSource: mutatedGate });
+      results.push({ idx, name, unchanged, firstCaught: caught[0] ?? null });
+    } else {
+      const mutated = mutate(source);
+      const unchanged = mutated === source;
+      const caught = unchanged ? [] : violations(mutated, { first: true, gateSource });
+      results.push({ idx, name, unchanged, firstCaught: caught[0] ?? null });
+    }
   }
   parentPort.postMessage(results);
 }
@@ -1301,8 +1335,8 @@ if (isMainThread) {
     }
 
     it('[DPA-M] every listed weakening of the workflow fails the contract', async () => {
-      const { source } = loadWorkflow();
-      assert.deepEqual(violations(source), [], 'control: the workflow as written fails no case');
+      const { source, gateSource } = loadWorkflow();
+      assert.deepEqual(violations(source, { gateSource }), [], 'control: the workflow as written fails no case');
       assert.ok(MUTATIONS.length >= 100, 'control: the table is not empty');
 
       // Distribute all MUTATIONS indices round-robin across worker threads so
@@ -1320,7 +1354,7 @@ if (isMainThread) {
           (indices) =>
             new Promise((resolve, reject) => {
               const w = new Worker(selfUrl, {
-                workerData: { kind: 'dpa-m-worker', source, indices },
+                workerData: { kind: 'dpa-m-worker', source, gateSource, indices },
               });
               let payload = null;
               w.on('message', (msg) => {
