@@ -361,6 +361,7 @@ beforeAll(async () => {
   const { WorkspaceRecommendationsService } = await import('../src/modules/ai/workspace-recommendations.service');
   const { AiApprovalsService } = await import('../src/modules/ai/ai-approvals.service');
   const { AiUsageService } = await import('../src/modules/ai/ai-usage.service');
+  const { AI_USAGE_PORT } = await import('../src/core/ports/ai-usage.port');
   const { KeyInboxService } = await import('../src/modules/key-inbox/key-inbox.service');
   const { KeyInboxActionExecutorService } = await import('../src/modules/key-inbox/key-inbox-action-executor.service');
   const { KeyInboxIntelligenceService } = await import('../src/modules/key-inbox/key-inbox-intelligence.service');
@@ -369,6 +370,7 @@ beforeAll(async () => {
   const { KeyInboxTemporalEmitterService } = await import('../src/modules/key-inbox/key-inbox-temporal-emitter.service');
   const { KeyInboxReplySenderService } = await import('../src/modules/key-inbox/key-inbox-reply-sender.service');
   const { BusinessEventService } = await import('../src/modules/business-events/business-event.service');
+  const { BUSINESS_EVENT_PORT } = await import('../src/core/ports/platform-ports');
   const { AutopilotService } = await import('../src/modules/autopilot/autopilot.service');
   const { AutopilotAiService } = await import('../src/modules/autopilot/autopilot-ai.service');
   const { DelegationLoopService } = await import('../src/modules/autopilot/delegation-loop.service');
@@ -479,7 +481,9 @@ beforeAll(async () => {
       { provide: KeyInboxTemporalEmitterService, useValue: {} },
       { provide: KeyInboxReplySenderService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: AI_USAGE_PORT, useExisting: AiUsageService },
       { provide: BusinessEventService, useValue: { emit: async (e: any) => void businessEvents.push(e), getTimeline: async () => [] } },
+      { provide: BUSINESS_EVENT_PORT, useExisting: BusinessEventService },
       AutopilotService,
       { provide: CrmTimelineService, useValue: { logEvent: async (...args: any[]) => void timelineEvents.push(args) } },
       { provide: AutopilotAiService, useValue: {} },

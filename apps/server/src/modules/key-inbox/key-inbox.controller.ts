@@ -15,13 +15,14 @@ import {
   Req,
   UnauthorizedException,
   UseGuards,
+  Optional,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CanonicalModule, LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
-import { BusinessEventService } from '../business-events/business-event.service';
+import { BUSINESS_EVENT_PORT, type BusinessEventPort } from '../../core/ports/platform-ports';
 import { readersModuleSight } from '../key-cortex/key-cortex-prompt-context.service';
 import { KeyInboxService } from './key-inbox.service';
 import { KeyInboxActionExecutorService } from './key-inbox-action-executor.service';
@@ -93,7 +94,7 @@ export class KeyInboxController {
     @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
     @Inject(KeyInboxActionExecutorService) private readonly actionExecutor: KeyInboxActionExecutorService,
     @Inject(KeyInboxIntelligenceService) private readonly intelligence: KeyInboxIntelligenceService,
-    @Inject(BusinessEventService) private readonly businessEvents: BusinessEventService,
+    @Optional() @Inject(BUSINESS_EVENT_PORT) private readonly businessEvents: BusinessEventPort | undefined,
     @Inject(PrismaService) private readonly prisma: PrismaService,
   ) {}
 
@@ -350,7 +351,7 @@ export class KeyInboxController {
         : this.prisma.client.idempotencyKey.deleteMany({ where: { businessId, idempotencyKey: claimKey, status: 'claimed' } })
       ).catch(() => undefined);
 
-    await this.businessEvents.emit({
+    await this.businessEvents?.emit({
       businessId,
       eventType: 'key_inbox.action_confirmed',
       subjectType: 'KeyInboxThread',
@@ -380,7 +381,7 @@ export class KeyInboxController {
     }
     await settle(result.success ? { status: 'completed' } : null);
 
-    await this.businessEvents.emit({
+    await this.businessEvents?.emit({
       businessId,
       eventType: result.success ? 'key_inbox.action_executed' : 'key_inbox.action_failed',
       subjectType: 'KeyInboxThread',
@@ -407,7 +408,7 @@ export class KeyInboxController {
 
     const reader = req?.user?.id ?? null;
     const sight = await readersModuleSight(this.prisma, businessId, reader, undefined, 'keyInboxTimeline');
-    return this.businessEvents.getTimeline(businessId, 'KeyInboxThread', threadId, 50, { reader, sight });
+    return this.businessEvents?.getTimeline?.(businessId, 'KeyInboxThread', threadId, 50, { reader, sight });
   }
 
   @Post('ingest')

@@ -3,7 +3,7 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { KEY_INBOX_PORT, KeyInboxPort } from '../../core/ports/platform-ports';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { KEY_INBOX_CHANNELS, normalizeKeyInboxChannel, type KeyInboxChannel } from '../key-inbox/key-inbox.constants';
+import { KEY_INBOX_CHANNELS, normalizeKeyInboxChannel, type KeyInboxChannel } from '../../core/communications/key-inbox.constants';
 
 export interface MetaSocialInboundResult {
   contactId: string;

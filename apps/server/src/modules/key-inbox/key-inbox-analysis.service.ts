@@ -1,7 +1,7 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger , Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { KeyInboxMessage } from '@prisma/client';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { fenceUntrusted, withUntrustedContentRule } from '../../core/ai/untrusted-content';
 import { normalizeKeyInboxChannel } from './key-inbox.constants';
 import type { InboxAnalysis, InboxEntities, InboxSuggestedAction } from './key-inbox.types';
@@ -45,7 +45,7 @@ export class KeyInboxAnalysisService {
   private readonly logger = new Logger(KeyInboxAnalysisService.name);
 
   constructor(
-    @Inject(AiUsageService) private readonly ai: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly ai: AiUsagePort | undefined,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
   ) {}
 
@@ -57,7 +57,7 @@ export class KeyInboxAnalysisService {
     const userContent = this.buildUserContent(content, context);
 
     try {
-      const response = await this.ai.trackAndComplete(
+      const response = await this.ai!.trackAndComplete(
         businessId,
         undefined,
         'key_inbox_classify',

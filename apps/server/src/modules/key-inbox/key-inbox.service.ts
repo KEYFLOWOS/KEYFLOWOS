@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, NotFoundException, BadRequestException, Optional } from '@nestjs/common';
 import type { KeyInboxInsight, KeyInboxMessage, KeyInboxThread } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { KeyInboxActionService } from './key-inbox-action.service';
 import { KeyInboxAnalysisService } from './key-inbox-analysis.service';
 import { KeyInboxTemporalEmitterService } from './key-inbox-temporal-emitter.service';
@@ -19,7 +19,7 @@ export class KeyInboxService {
     @Inject(KeyInboxAnalysisService) private readonly analysisService: KeyInboxAnalysisService,
     @Inject(KeyInboxActionService) private readonly actionService: KeyInboxActionService,
     @Inject(KeyInboxTemporalEmitterService) private readonly temporalEmitter: KeyInboxTemporalEmitterService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
     @Inject(KeyInboxReplySenderService) private readonly replySender: KeyInboxReplySenderService,
     @Optional()
     @Inject(GenomeSignalService)
@@ -434,7 +434,7 @@ Return ONLY valid JSON:
     let brief: { summary: string; keyFindings: string[]; recommendations: string[]; taskSuggestions: string[]; metrics: Record<string, number> };
 
     try {
-      const response = await this.aiUsage.trackAndComplete(
+      const response = await this.aiUsage!.trackAndComplete(
         businessId,
         undefined,
         'key_inbox_brief',
