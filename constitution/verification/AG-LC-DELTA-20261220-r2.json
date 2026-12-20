@@ -1,0 +1,163 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-20T12:04:00Z",
+  "repoMainCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+  "notes": "Absorbed 8 updated origin/main markdown files from PR #762 (05aa90530, merged 2026-12-20T11:57:10Z, feat/d413-oq-alias2-01-ready-launch-closures): docs/reconstruction/BUILD-MAP-001.md (DELTA-00120 -> C02.3/C02.11 C02-r8, verbatim D-413) and 7 handoff docs under docs/reconstruction/handoff/ (DELTA-00121..DELTA-00127 -> C06.29 C06-r121). Also synthesized 2 non-.md merged PRs into C05-r68 and C06-r121: PR #812 (7aea06cd6, fix/ci-key-safe-mode-zero-env-mutation) and PR #816 (8d5c0eaa6, feat/rr-cortex-bus-backpressure). 0 forwardRef( and 0 bare '} catch {' deltas across 5746f8daa..05aa90530. privacyClean=true for all 8 files.",
+  "verifiedCount": 8,
+  "entries": [
+    {
+      "deltaId": "DELTA-00120",
+      "path": "docs/reconstruction/BUILD-MAP-001.md",
+      "prNumber": 762,
+      "mergeCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+      "format": "md",
+      "sha256": "179f299dbaec2286c54a76a2e568a82aa36e1a7cd55f18aa55860cf3f9b574cd",
+      "bytes": 348653,
+      "supersedes": "DELTA-00099",
+      "sections": [
+        "C02.3",
+        "C02.11"
+      ],
+      "chapterFile": "constitution/chapters/C02-governance-and-decisions.md",
+      "chapterRevision": "C02-r8",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    },
+    {
+      "deltaId": "DELTA-00121",
+      "path": "docs/reconstruction/handoff/BOARD.md",
+      "prNumber": 762,
+      "mergeCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+      "format": "md",
+      "sha256": "32f9793e8c25ab83999e9e2823644acd3252c6402a47a7103c16e395cec2c2b8",
+      "bytes": 176606,
+      "supersedes": "DELTA-00108",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r121",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    },
+    {
+      "deltaId": "DELTA-00122",
+      "path": "docs/reconstruction/handoff/MASTER-TIMELINE.md",
+      "prNumber": 762,
+      "mergeCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+      "format": "md",
+      "sha256": "60b48f561b812420117f24363c5fc71243b9ff31c85b67664a16b4aebb094874",
+      "bytes": 438815,
+      "supersedes": "DELTA-00109",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r121",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    },
+    {
+      "deltaId": "DELTA-00123",
+      "path": "docs/reconstruction/handoff/NEXT.md",
+      "prNumber": 762,
+      "mergeCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+      "format": "md",
+      "sha256": "f888771ddb11f7678b0e65ca44124fc2638d80f09416d04e1370daceb97cb1e6",
+      "bytes": 17317,
+      "supersedes": "DELTA-00110",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r121",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    },
+    {
+      "deltaId": "DELTA-00124",
+      "path": "docs/reconstruction/handoff/PACKET-MAP.md",
+      "prNumber": 762,
+      "mergeCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+      "format": "md",
+      "sha256": "4fa9e3ddd748fb5eb8c765603b2e3e7411e27d4a4906e5bd5e338819311ae146",
+      "bytes": 416612,
+      "supersedes": "DELTA-00111",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r121",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    },
+    {
+      "deltaId": "DELTA-00125",
+      "path": "docs/reconstruction/handoff/PROGRAMME-STATUS.md",
+      "prNumber": 762,
+      "mergeCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+      "format": "md",
+      "sha256": "07415eeb6ea6a7f6fa241ab6388795dc76c3ebb9ec7250817bc00dcadc9f184d",
+      "bytes": 1976,
+      "supersedes": "DELTA-00112",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r121",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    },
+    {
+      "deltaId": "DELTA-00126",
+      "path": "docs/reconstruction/handoff/ROADMAP.md",
+      "prNumber": 762,
+      "mergeCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+      "format": "md",
+      "sha256": "8f4de4267baba9ae6ce89cbb37f3d32312f1c0e1b8ff703b4e5ce2708e8a42f2",
+      "bytes": 12092,
+      "supersedes": "DELTA-00113",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r121",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    },
+    {
+      "deltaId": "DELTA-00127",
+      "path": "docs/reconstruction/handoff/V1-STATUS.md",
+      "prNumber": 762,
+      "mergeCommit": "05aa90530c828b3167266987349dea9f4ce15aae",
+      "format": "md",
+      "sha256": "1a8c6ce9a7aa5338f81f854a12a3feb123c6368a95b745f252cd0c24e61b9551",
+      "bytes": 6762,
+      "supersedes": "DELTA-00114",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r121",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": []
+    }
+  ],
+  "reconciledDiscrepancies": [
+    "Shallow clone lacks LC-LIBRARY-v1 repoMain 7e14a152ba962119d680dd76f0050be0c6bda5bf, so lc_sync.py scan reported added=0, modified=0; direct git diff 5746f8daa..05aa90530 -- '*.md' detected all 8 updated files from PR #762 and ingested them as DELTA-00120..DELTA-00127.",
+    "Diff 5746f8daa..05aa90530 introduces 0 forwardRef( deltas and 0 bare '} catch {' deltas across PR #812 (2f +8/-13), PR #816 (2f +253/-8), and PR #762 (18f +1724/-1742).",
+    "Head check-runs passed 0 fail on all 3 merged PRs: #812 head 7b818f624 31p/8s[39], #816 head fa5ecfb99 31p/8s[39], #762 head 69e7b03b7 36p/6s[42]. Merge commits failed only 'Check divergence vs main (PR)': #812 7aea06cd6 24p/5s/1f[30], #816 8d5c0eaa6 32p/7s/2c/4ip/10q/1f[56], #762 05aa90530 30p/4s/2ip/3q/1f[40].",
+    "Prior AG528 merges settled: #810 632db88db 45p/7s/2c/1f[55], #811 a5326565a 24p/5s/1f[30], #791 5746f8daa 39p/7s/1f[47] (failing only 'Check divergence vs main (PR)')."
+  ],
+  "confirmed": true
+}
