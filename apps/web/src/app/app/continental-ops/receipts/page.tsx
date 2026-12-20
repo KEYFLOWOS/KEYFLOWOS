@@ -10,6 +10,7 @@ import {
   fetchReceipts, createReceipt, deleteReceipt,
   type Receipt as ReceiptType,
 } from "@/lib/api/continental-ops";
+import { showRefusal } from "@/lib/failure-kit";
 
 export default function ReceiptsPage() {
   const businessId = getStoredBusinessId() ?? "";
@@ -95,7 +96,8 @@ export default function ReceiptsPage() {
     if (!businessId) return;
     if (!window.confirm("Are you sure? This cannot be undone.")) return;
     try {
-      await deleteReceipt(businessId, id);
+      const res = await deleteReceipt(businessId, id);
+      if (showRefusal(res, { what: "delete this receipt" })) return;
       setReceipts((prev) => prev.filter((r) => r.id !== id));
       toast.success("Deleted");
     } catch (e) {

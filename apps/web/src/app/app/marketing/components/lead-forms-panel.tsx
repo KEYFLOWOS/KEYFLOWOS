@@ -36,6 +36,7 @@ import {
 import { FormsEmptyState } from "./marketing-empty-states";
 import { MarketingBulkBar } from "./marketing-bulk-bar";
 import { toast } from "sonner";
+import { showRefusal } from "@/lib/failure-kit";
 import { moduleEvents } from "@/lib/module-events";
 import { CONTACT_AGE_GROUPS, CONTACT_AGE_GROUP_LABELS, getContactAgeGroupLabel } from "@/lib/crm-constants";
 
@@ -199,6 +200,7 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
     setTogglingId(form.id);
     try {
       const res = await updateLeadForm(businessId, form.id, { isActive: !form.isActive });
+      if (showRefusal(res, { what: "update this form" })) return;
       if (res.data) {
         setForms(prev => prev.map(f => f.id === form.id ? res.data! : f));
         toast.success(res.data.isActive ? "Form activated" : "Form deactivated");
@@ -214,7 +216,8 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
     if (!businessId) return;
     setDeletingId(id);
     try {
-      await deleteLeadForm(businessId, id);
+      const res = await deleteLeadForm(businessId, id);
+      if (showRefusal(res, { what: "delete this form" })) return;
       setForms(prev => prev.filter(f => f.id !== id));
       moduleEvents.emit("marketing:form_deleted", "marketing", { formId: id });
       toast.success("Form deleted");
