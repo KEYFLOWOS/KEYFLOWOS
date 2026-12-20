@@ -9,17 +9,20 @@ import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { OrderConfirmation } from "../order-confirmation";
 
 const BASE_PROPS = {
+  isOrder: false,
   businessName: "Key Studio",
-  businessSlug: "key-studio",
   primaryColor: "#F97316",
   secondaryColor: "#14B8A6",
-  currency: "TTD",
-  items: [{ id: "svc_1", name: "Consultation", price: 100, itemType: "service" as const, quantity: 1 }],
-  total: 100,
-  customerName: "Ada Lovelace",
+  accentColor: "#F97316",
+  confirmedDetails: null,
+  calendarUrl: null,
+  apiBase: "https://api.example.test",
+  orderTotal: 100,
+  orderCurrency: "TTD",
   customerEmail: "ada@example.test",
   onContinueShopping: vi.fn(),
-  onBrowseServices: vi.fn(),
+  formatDate: (d: string) => d,
+  formatTime: (t: string) => t,
 };
 
 describe("FU-BPM-ORDER-DETAILS-NOOPENER: OrderConfirmation security and invoice notice", () => {
@@ -38,6 +41,7 @@ describe("FU-BPM-ORDER-DETAILS-NOOPENER: OrderConfirmation security and invoice 
     render(
       <OrderConfirmation
         {...BASE_PROPS}
+        isOrder
         orderNumber="ORD-100"
         orderId="ord_100"
         bookingResults={[]}
@@ -55,6 +59,7 @@ describe("FU-BPM-ORDER-DETAILS-NOOPENER: OrderConfirmation security and invoice 
     const { rerender } = render(
       <OrderConfirmation
         {...BASE_PROPS}
+        isOrder={false}
         bookingResults={[{ bookingId: "bk_1", invoiceUrl: "/public/invoice/tok_abc12345" }]}
       />,
     );
@@ -63,6 +68,7 @@ describe("FU-BPM-ORDER-DETAILS-NOOPENER: OrderConfirmation security and invoice 
     rerender(
       <OrderConfirmation
         {...BASE_PROPS}
+        isOrder={false}
         bookingResults={[{ bookingId: "bk_1" }]}
       />,
     );
