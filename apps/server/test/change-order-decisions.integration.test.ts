@@ -19,6 +19,10 @@ import path from 'path';
 import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import type { ConflictException, INestApplication } from '@nestjs/common';
+import type { db as keyflowDb } from '@keyflow/db';
+import type IORedis from 'ioredis';
+import type { ChangeOrderService } from '../src/modules/change-orders/change-order.service';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -40,11 +44,11 @@ const ID = {
   contactB: `${P}contactB`,
 };
 
-let db: any;
-let app: any;
-let redis: any;
-let changeOrderService: any;
-let Conflict: any;
+let db: typeof keyflowDb;
+let app: INestApplication;
+let redis: IORedis;
+let changeOrderService: ChangeOrderService;
+let Conflict: typeof ConflictException;
 
 let ipSeq = 0;
 function nextIp() {
@@ -54,9 +58,9 @@ function nextIp() {
 
 type Verb = 'get' | 'post' | 'patch' | 'delete';
 function send(verb: Verb, url: string, actor: string | undefined, body?: unknown) {
-  let req = (request(app.getHttpServer()) as any)[verb](url).set('x-forwarded-for', nextIp());
+  let req = request(app.getHttpServer())[verb](url).set('x-forwarded-for', nextIp());
   if (actor) req = req.set('x-test-user', actor);
-  return body === undefined ? req : req.send(body);
+  return body === undefined ? req : req.send(body as string | object);
 }
 
 const coBase = (biz: string) => `/change-orders/businesses/${biz}`;
@@ -81,7 +85,7 @@ async function seedChangeOrder(
 }
 
 async function rowSnapshot(id: string) {
-  const rows = await db.$queryRawUnsafe(
+  const rows = await db.$queryRawUnsafe<Array<{ row: string | null }>>(
     `SELECT to_jsonb(c)::text AS row FROM change_orders c WHERE id = $1`,
     id,
   );
@@ -166,7 +170,12 @@ beforeAll(async () => {
   changeOrderService = moduleRef.get(ChangeOrderService);
   app = moduleRef.createNestApplication();
   app.getHttpAdapter().getInstance().set('trust proxy', true);
-  app.use(async (req: any, _res: any, next: any) => {
+  app.use(
+    async (
+      req: { headers: Record<string, string | string[] | undefined>; user?: { id: string; email: string | null; role: string } },
+      _res: unknown,
+      next: () => void,
+    ) => {
     const header = req.headers['x-test-user'];
     const id = typeof header === 'string' ? header : undefined;
     if (id && id.startsWith(P)) {
@@ -325,9 +334,10 @@ describe('RR-CHANGE-ORDER-APPROVE-COMMAND: decision commands and PATCH refusal o
     expect(approvedMs).toBeLessThanOrEqual(afterTs);
 
     const stored = await db.changeOrder.findUnique({ where: { id: row.id } });
-    expect(stored.status).toBe('APPROVED');
-    expect(stored.approvedBy).toBe(ID.staffWrite);
-    expect(stored.approvedAt).toBeInstanceOf(Date);
+    expect(stored).not.toBeNull();
+    expect(stored?.status).toBe('APPROVED');
+    expect(stored?.approvedBy).toBe(ID.staffWrite);
+    expect(stored?.approvedAt).toBeInstanceOf(Date);
 
     const events = await auditRowsFor(row.id);
     expect(events).toHaveLength(1);
@@ -406,9 +416,10 @@ describe('RR-CHANGE-ORDER-APPROVE-COMMAND: decision commands and PATCH refusal o
       expect(events, `race ${i} audit count`).toHaveLength(1);
 
       const stored = await db.changeOrder.findUnique({ where: { id: row.id } });
+      expect(stored).not.toBeNull();
       const expectedStatus = events[0].eventType === 'change_order.approved' ? 'APPROVED' : 'REJECTED';
-      expect(stored.status).toBe(expectedStatus);
-      expect(stored.approvedBy).toBe(events[0].actorId);
+      expect(stored?.status).toBe(expectedStatus);
+      expect(stored?.approvedBy).toBe(events[0].actorId);
     }
   });
 
