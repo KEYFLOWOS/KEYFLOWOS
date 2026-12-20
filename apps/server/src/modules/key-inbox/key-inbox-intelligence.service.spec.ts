@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { KeyInboxIntelligenceService } from './key-inbox-intelligence.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import type { AiUsagePort } from '../../core/ports/ai-usage.port';
 import { KeyInboxTemporalEmitterService } from './key-inbox-temporal-emitter.service';
 import type { GenerateKeyInboxIntelligenceDto } from './dto/generate-intelligence.dto';
 import type { KeyInboxIntelligenceMetrics } from './key-inbox-intelligence.types';
@@ -49,7 +49,7 @@ describe('KeyInboxIntelligenceService', () => {
         if (opts?.aiFail) throw new Error('AI failed');
         return Promise.resolve({ content: opts?.aiResponse ?? '{"executiveSummary":"ok","keyFindings":[],"recommendations":[],"taskSuggestions":[],"insights":[],"genomeSignals":[],"channelBreakdown":{}}' });
       }),
-    } as unknown as AiUsageService;
+    } as unknown as AiUsagePort;
 
     const temporalEmitter = {
       emitIntelligenceGenerated: vi.fn().mockResolvedValue(undefined),

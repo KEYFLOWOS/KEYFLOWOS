@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { MetaSocialIngestionService } from './meta-social-ingestion.service';
-import { KeyInboxService } from '../key-inbox/key-inbox.service';
+import type { KeyInboxPort } from '../../core/ports/platform-ports';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
@@ -33,7 +33,7 @@ function createMocks() {
         message: { id: 'msg_1' },
       }),
     ),
-  } as unknown as KeyInboxService;
+  } as unknown as KeyInboxPort;
 
   const entityResolution = {
     resolveContact: vi.fn(() =>
