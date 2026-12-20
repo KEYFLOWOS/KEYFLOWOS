@@ -1361,7 +1361,7 @@
    "surfaces_extra": [
     "/app/commerce",
     "/app/command-center",
-    "/app/money"
+    "/app/financial-flow"
    ],
    "state_on_main": "green",
    "state_jobs": [
@@ -1383,7 +1383,7 @@
    "surfaces": [
     "/app/command-center",
     "/app/commerce",
-    "/app/money"
+    "/app/financial-flow"
    ],
    "launch_covered": false,
    "state_run": "47583059387"
