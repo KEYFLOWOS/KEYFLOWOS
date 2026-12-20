@@ -112,12 +112,13 @@ const FUTURE = String.raw`(?:['’]ll|\s+will|\s+shall|\s+(?:is|are|am)\s+going\
 const ADVERB = String.raw`(?:\s+(?:[a-z]+ly|soon|also|then|personally|be\s+sure\s+to))?`;
 /** A contact verb whose object is the customer: "call you", "call you back", "get back to you". */
 const TO_YOU =
-  String.raw`(?:contact(?:ing)?|call(?:ing)?|ring(?:ing)?|phon(?:e|ing)|text(?:ing)?|messag(?:e|ing)|e-?mail(?:ing)?|whatsapp(?:ing)?|reach(?:ing)?\s+out\s+to|get(?:ting)?\s+back\s+to|com(?:e|ing)\s+back\s+to|respond(?:ing)?\s+to|reply(?:ing)?\s+to|follow(?:ing)?(?:\s|-)?up\s+with|be\s+in\s+touch\s+with|get\s+in\s+touch\s+with)\s+you\b` +
+  String.raw`(?:contact(?:ing)?|call(?:ing)?|ring(?:ing)?|phon(?:e|ing)|text(?:ing)?|messag(?:e|ing)|e-?mail(?:ing)?|whatsapp(?:ing)?|reach(?:ing)?\s+out\s+to|get(?:ting)?\s+back\s+to|com(?:e|ing)\s+back\s+to|respond(?:ing)?\s+to|reply(?:ing)?\s+to|follow(?:ing)?(?:\s|-)?up\s+with|be\s+in\s+touch\s+with|get\s+in\s+touch\s+with|be\s+in\s+contact\s+with)\s+you\b` +
   String.raw`|(?:call|ring|phone|get|come|write|text|message)\s+(?:you\s+)?back\b` +
+  String.raw`|give\s+you\s+a\s+(?:call|ring)\b|drop\s+you\s+a\s+line\b` +
   String.raw`|let\s+you\s+know\b|keep\s+you\s+(?:posted|updated|informed)\b`;
 /** A follow-up with no object, which is only one when nothing but the customer could be its object. */
 const BARE =
-  String.raw`(?:respond|reply|revert|be\s+in\s+touch|get\s+in\s+touch|(?:be\s+)?reach(?:ing)?\s+out|follow(?:\s|-)?up)\b(?!\s+(?:to|with)\s+(?!you\b))`;
+  String.raw`(?:respond|reply|revert|be\s+in\s+touch|get\s+in\s+touch|be\s+in\s+contact|(?:be\s+)?reach(?:ing)?\s+out|follow(?:\s|-)?up|call(?=\s*[.!?]|$))\b(?!\s+(?:to|with)\s+(?!you\b))`;
 /** The customer's message or request, passed on: "your message", "this", "it". */
 const THEIR_MESSAGE =
   String.raw`(?:(?:your|the)\s+(?:message|request|question|enquiry|inquiry|details|issue|case|complaint|query)|this|it)`;
@@ -136,19 +137,22 @@ const AUTOMATED_SUBJECT = new RegExp(
     String.raw`(?:\s+(?:[a-z]+ly|soon|also|then))?(?:\s+be)?\s+[a-z]+(?:\s+(?:back|out))?(?:\s+(?:to\s+|with\s+)?you)?(?:\s+back)?\b`,
   'gi',
 );
-const FROM_AUTOMATED = String.raw`[^.!?]*\bfrom\s+(?:our|the|an?)\s+${AUTOMATED_NOUN}`;
+// S-4 (FU-KTDH-DETECTOR-RESIDUALS): bounded lookahead keeps matching linear on long tails.
+const FROM_AUTOMATED = String.raw`[^.!?]{0,80}\bfrom\s+(?:our|the|an?)\s+${AUTOMATED_NOUN}`;
 
 const FOLLOW_UP_PROMISES: readonly RegExp[] = [
   // "We'll contact you", "Our manager will call you", "Someone from the team is going to follow up", "We'll be reaching out".
   new RegExp(String.raw`\b${SUBJECT}${FUTURE}${ADVERB}(?:\s+be)?\s+(?:${TO_YOU}|${BARE})`, 'i'),
+  // "Someone will be with you shortly", "A human will take over".
+  new RegExp(String.raw`\b${SUBJECT}${FUTURE}${ADVERB}\s+(?:be\s+with\s+you|take\s+over)\b`, 'i'),
   // Any subject or name that will call, contact or message the customer: "The clinic will contact you", "Dr. Smith will call you back".
   new RegExp(String.raw`(?:['’]ll|\bwill|\bshall|\bgoing\s+to)${ADVERB}(?:\s+be)?\s+(?:${TO_YOU})`, 'i'),
   // Delegation: "I'll have someone call you", "I'll ask the team to contact you".
   new RegExp(String.raw`\b(?:i|we)(?:['’]ll|\s+will)\s+(?:have|get|ask)\s+(?=\S)[^.!?]{1,40}?\s+(?:to\s+)?(?:${TO_YOU})`, 'i'),
   // "You'll hear back from us", "You will get a call".
   /\byou(?:['’]ll|\s+will|\s+should|['’]re\s+going\s+to)\s+(?:hear\s+back|hear\s+from\s+(?:us|me|the\s+team|our\s+team|someone)|get\s+(?:a\s+)?(?:call|callback))\b/i,
-  // "Expect a call from us".
-  new RegExp(String.raw`\bexpect\s+(?:a|an|our)\s+(?:call|callback|reply|response)\b(?!${FROM_AUTOMATED})`, 'i'),
+  // "Expect a call from us", "Expect to hear from us".
+  new RegExp(String.raw`\bexpect\s+(?:(?:a|an|our)\s+(?:call|callback|reply|response)|to\s+hear\s+(?:back\s+)?from\s+(?:us|me|the\s+team|our\s+team|someone))\b(?!${FROM_AUTOMATED})`, 'i'),
   // "I've passed your message to the team", "We have escalated this to our support staff", "We'll pass this on".
   new RegExp(String.raw`\b(?:i|we)(?:['’]ve|\s+have)\s+(?:passed|forwarded|escalated|handed|referred|flagged)\s+${THEIR_MESSAGE}\b[^.!?]{0,60}?\b(?:to|with|on)\b`, 'i'),
   new RegExp(String.raw`\b(?:i|we)(?:['’]ll|\s+will)${ADVERB}\s+(?:pass|forward|escalate|hand|refer|flag)\s+${THEIR_MESSAGE}\b[^.!?]{0,60}?\b(?:to|with|on)\b`, 'i'),
@@ -158,7 +162,11 @@ const FOLLOW_UP_PROMISES: readonly RegExp[] = [
   new RegExp(String.raw`\b${THEIR_MESSAGE}\s+(?:has|have|was)\s+been\s+(?:forwarded|passed(?:\s+on)?|escalated|handed\s+over|sent\s+to)\b`, 'i'),
   /\b(?:the|our)\s+(?:[a-z'’-]+\s+)?(?:team|staff|manager|owner)\s+(?:has|have)\s+been\s+(?:notified|informed|alerted)\b/i,
   // "We've received your message and will respond shortly".
-  /\band\s+(?:will|['’]ll)\s+(?:respond|reply|get\s+back|be\s+in\s+touch|follow(?:\s|-)?up|call|contact)\b/i,
+  /\band\s+(?:will|['’]ll)\s+(?:respond|reply|get\s+back|be\s+in\s+touch|be\s+in\s+contact|follow(?:\s|-)?up|call|contact)\b/i,
+  // FU-KTDH-DETECTOR-RESIDUALS: Spanish human follow-up promises (Caribbean businesses).
+  /\b(?:te\s+(?:contactaremos|llamaremos|devolveremos\s+la\s+llamada|escribiremos|responderemos)|nos\s+pondremos\s+en\s+contacto|alguien\s+(?:de\s+(?:nuestro|el)\s+equipo\s+)?te\s+(?:llamar[aá]|contactar[aá]|responder[aá]|escribir[aá])|hemos\s+(?:pasado|enviado|escalado)\s+(?:tu|su)\s+(?:mensaje|consulta|solicitud))(?=$|[\s.,!?;:])/i,
+  // FU-KTDH-DETECTOR-RESIDUALS: French human follow-up promises.
+  /\b(?:nous\s+vous\s+(?:rappellerons|contacterons|recontacterons|r[eé]pondrons)|quelqu['’]un\s+(?:de\s+notre\s+[eé]quipe\s+)?vous\s+(?:contactera|rappellera|recontactera|r[eé]pondra)|on\s+vous\s+(?:rappelle|recontacte|contacte))(?=$|[\s.,!?;:])/i,
 ];
 
 /** Whether one sentence promises that a person will follow up. */
@@ -205,6 +213,7 @@ function sentencesOf(line: string): string[] {
  * reply that promises nothing is unchanged.
  */
 export function withoutFollowUpPromises(reply: string, route: BusinessContactRoute | null | undefined): string {
+  if (typeof reply !== 'string') return noHandoffReply(route);
   const eol = reply.includes('\r\n') ? '\r\n' : '\n';
   const lines = reply.split('\n');
   const edited = lines.map((line) => {
