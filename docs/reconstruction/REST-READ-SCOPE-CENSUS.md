@@ -436,6 +436,12 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `ChangeOrderController.listByBusiness` | GET | `/change-orders/businesses/:businessId` | open | follow-up: `projects:read` (membership-only read; no enforced module scope) |
 | `ChangeOrderController.listByProject` | GET | `/change-orders/businesses/:businessId/projects/:projectId` | open | follow-up: `projects:read` (membership-only read; no enforced module scope) |
 
+### `modules/commerce/commerce-ai.controller.ts` (1)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `CommerceAiController.healthCheck` | GET | `/commerce/health` | exempt-admin | guard:AdminGuard (FU-COMMERCE-HEALTH-ROUTE-AUTH: platform super-admin commerce health/cache diagnostics read, matching CrmController.healthCheck) |
+
 ### `modules/commerce/commerce-insights.controller.ts` (10)
 
 | route | verb | path | disposition | reason |
