@@ -5,11 +5,12 @@
 // docs/reconstruction/handoff/PROGRAMME-STATUS.md and .json.
 //
 //   node scripts/agent-memory/programme-status.mjs                 write both files
+//   node scripts/agent-memory/programme-status.mjs --check         exit 1 when the files on disk are stale (writes nothing)
 //   node scripts/agent-memory/programme-status.mjs --stdout        print the Markdown, write nothing
 //   --board <file>                                                 read the board from a file instead of origin/coord/board
 //
 // Run status.mjs first: this script reads the V1-STATUS.json on disk and says which main it describes.
-import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -150,9 +151,17 @@ function main() {
     plan: JSON.parse(readFileSync(join(root, PROGRAMME_PLAN_PATH), 'utf8')),
     boardMd,
   });
+  const json = `${JSON.stringify(status, null, 1)}\n`;
   const md = renderProgrammeMd(status);
+  if (args.includes('--check')) {
+    const jp = join(root, OUT_JSON);
+    const mp = join(root, OUT_MD);
+    const ok = existsSync(jp) && readFileSync(jp, 'utf8') === json && existsSync(mp) && readFileSync(mp, 'utf8') === md;
+    console.log(ok ? 'PROGRAMME-STATUS is current.' : 'PROGRAMME-STATUS is stale: run node scripts/agent-memory/programme-status.mjs');
+    process.exit(ok ? 0 : 1);
+  }
   if (args.includes('--stdout')) { process.stdout.write(md); return; }
-  writeFileSync(join(root, OUT_JSON), `${JSON.stringify(status, null, 1)}\n`);
+  writeFileSync(join(root, OUT_JSON), json);
   writeFileSync(join(root, OUT_MD), md);
   console.log(`programme: ${status.total.packets} packets, ${status.total.points} points, ${status.total.pct_done_by_points}% claimed done, ${status.proven.pct_by_points}% proven`);
 }
