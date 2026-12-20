@@ -23,6 +23,7 @@ import {
   sendInvoiceReminder,
 } from "@/lib/client";
 import { formatCurrency, formatCurrencyCompact } from "@/lib/currency";
+import { toastSendOutcome } from "@/lib/send-outcome";
 import { invoiceBalanceOfStoredRows, readStoredPaymentRows } from "@keyflow/shared";
 import { getStatusBadge } from "../components/commerce-types";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -339,14 +340,8 @@ export default function PaymentsTab({
       }
       setActionLoading((prev) => ({ ...prev, [invoiceId]: "send" }));
       try {
-        const { data, error } = await sendInvoiceReminder(businessId, invoiceId, {});
-        if (error || !data) {
-          toast.error(error ?? "Failed to send reminder");
-        } else if (data.delivered) {
-          toast.success("Reminder sent");
-        } else {
-          toast.warning("Reminder logged but not emailed: this customer has no email address");
-        }
+        const res = await sendInvoiceReminder(businessId, invoiceId, {});
+        toastSendOutcome(res, "reminder");
       } finally {
         setActionLoading((prev) => {
           const next = { ...prev };
