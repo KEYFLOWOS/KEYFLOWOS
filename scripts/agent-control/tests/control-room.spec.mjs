@@ -56,7 +56,7 @@ test('ledger: the module reads the repository ledger, [80, 273], and the active 
 test('ledger: a malformed ledger is refused, never guessed', async () => {
   const { parseLedger } = await ledgerModule();
   assert.deepEqual(parseLedger({ ledger: [80, 273] }), [80, 273]);
-  for (const bad of [null, {}, { ledger: [] }, { ledger: [273, 80] }, { ledger: [80, 80] }, { ledger: [80, '273'] }, { ledger: [0] }, { ledger: [1.5] }, { ledger: 'x' }]) {
+  for (const bad of [null, {}, { ledger: [] }, { ledger: 273 }, { ledger: [273, 80] }, { ledger: [80, 80] }, { ledger: [80, '273'] }, { ledger: [0] }, { ledger: [1.5] }, { ledger: 'x' }]) {
     assert.throws(() => parseLedger(bad), undefined, JSON.stringify(bad));
   }
 });

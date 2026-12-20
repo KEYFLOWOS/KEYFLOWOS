@@ -152,20 +152,36 @@ $MinWorktreeNameLength = 16
 # The control-room ledger (control-room.json, V1-FU-LEDGER-273): every listed
 # issue is read and folded; the last is the active issue this worker serves,
 # posts to and keys its machine lock by. An explicit -IssueNumber reads and
-# serves that issue alone (a test channel).
+# serves that issue alone (a test channel), logging a warning when it narrows
+# a multi-issue ledger (FU-L273-NITS).
+$IssueNarrowWarning = $null
 if ($IssueNumber -gt 0) {
   $LedgerIssues = @($IssueNumber)
+  $ledgerFile = Join-Path $PSScriptRoot 'control-room.json'
+  if (Test-Path -LiteralPath $ledgerFile -PathType Leaf) {
+    try {
+      $configuredDoc = Get-Content -Path $ledgerFile -Raw | ConvertFrom-Json
+      if ($configuredDoc.ledger -is [System.Array] -and $configuredDoc.ledger.Count -gt 1) {
+        $IssueNarrowWarning = "-IssueNumber $IssueNumber narrows the multi-issue control-room ledger ([$($configuredDoc.ledger -join ', ')]) to issue $IssueNumber alone"
+      }
+    } catch {
+      # Explicit -IssueNumber override does not require a readable ledger file.
+    }
+  }
 } else {
   $ledgerFile = Join-Path $PSScriptRoot 'control-room.json'
   if (-not (Test-Path -LiteralPath $ledgerFile -PathType Leaf)) {
     throw "worker_code_missing: the control-room ledger $ledgerFile is not beside the worker; start it from a checkout of admitted main"
   }
   $ledgerDoc = Get-Content -Path $ledgerFile -Raw | ConvertFrom-Json
-  # As strict as lib/control-room.mjs parseLedger: every entry must already be a
-  # JSON integer. No string, fraction or boolean is coerced ([int]'273' or
-  # [int]273.6 would silently become an issue number).
-  $rawLedger = @($ledgerDoc.ledger)
-  if ($null -eq $ledgerDoc.ledger -or $rawLedger.Count -eq 0) { throw 'control-room.json lists no control-room issue' }
+  # As strict as lib/control-room.mjs parseLedger: ledger must be a JSON array
+  # (not a scalar integer) and every entry must already be a JSON integer. No
+  # string, fraction or boolean is coerced ([int]'273' or [int]273.6 would
+  # silently become an issue number).
+  if ($null -eq $ledgerDoc.ledger -or -not ($ledgerDoc.ledger -is [System.Array]) -or $ledgerDoc.ledger.Count -eq 0) {
+    throw 'control-room.json lists no control-room issue'
+  }
+  $rawLedger = $ledgerDoc.ledger
   $LedgerIssues = @()
   for ($i = 0; $i -lt $rawLedger.Count; $i++) {
     $entry = $rawLedger[$i]
@@ -218,6 +234,10 @@ function Write-WorkerLog {
   $line = '{0} [{1}] {2}' -f (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'), $Level, $Message
   Write-Host $line
   if (Test-Path $StateDir) { Add-Content -Path $LogFile -Value $line -Encoding utf8 }
+}
+
+if ($IssueNarrowWarning -and -not $Status -and -not $RecordInstall -and -not $Pause -and -not $Resume -and -not $ReleaseHold) {
+  Write-WorkerLog 'WARN' $IssueNarrowWarning
 }
 
 # Windows PowerShell 5.1 turns a native command's stderr into error records,

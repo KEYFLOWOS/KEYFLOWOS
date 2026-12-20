@@ -285,7 +285,9 @@ The operator can always:
 `hold` and `unresolved_contradictions` both outrank every mechanical rule in
 the orchestrator, so either is a hard stop. A projection edit is only
 consulted while it reconciles with the newest control-room authority. To freeze
-advancement durably, post a ChatGPT hold on #80 and re-derive the projection
+advancement durably, post a ChatGPT hold on the active control-room issue (the
+last entry in `scripts/agent-control/control-room.json`, currently `#273`; `#80`
+is archived and read-only) and re-derive the projection
 from it. Any newer authority message already stops advancement until that
 re-derivation.
 
