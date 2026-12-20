@@ -57,6 +57,8 @@ const BIZ = "biz_w7wos_cc";
 const NOW = "2026-11-10T10:00:00.000Z";
 /** The full cockpit mounts a dozen panels; the first mount in a file also compiles the page. */
 const PAGE_CASE_MS = 30_000;
+/** Wait budget for async state flushes under parallel Vitest load (FU-WEB-WOS-C05-LOAD). */
+const LOAD_WAIT_OPTS = { timeout: 10_000 } as const;
 
 function commandItem(id: string, title: string, requiresApproval: boolean): CommandItem {
   return {
@@ -246,9 +248,9 @@ describe("W7-WEB-OPS-SCOPE (D-40, D-96): the command queue's actions follow the 
       action: () => ({ status: 500, body: { message: "unexpected" } }),
     });
     await renderCommandCenter();
-    await waitFor(() => expect(api.queueReads().length).toBeGreaterThan(0));
+    await waitFor(() => expect(api.queueReads().length).toBeGreaterThan(0), LOAD_WAIT_OPTS);
 
-    const reason = await screen.findByTestId("command-actions-withheld", {}, { timeout: 10_000 });
+    const reason = await screen.findByTestId("command-actions-withheld", {}, LOAD_WAIT_OPTS);
     expect(reason.textContent).toMatch(/operations access/i);
     expect(screen.queryByText("Your queue is clear. Great work!")).toBeNull();
     for (const name of ["Done", "Approve", "Dismiss"]) {
@@ -267,20 +269,20 @@ describe("W7-WEB-OPS-SCOPE (D-40, D-96): the command queue's actions follow the 
       action: (path) => forbidden(path, "write", "read"),
     });
     await renderCommandCenter();
-    await screen.findByText(CHASE.title, {}, { timeout: 10_000 });
+    await screen.findByText(CHASE.title, {}, LOAD_WAIT_OPTS);
     // A read member's queue read succeeds; the read answer cannot tell read from write, so the actions are offered until the server says otherwise.
     for (const button of actionButtons(CHASE.title)) expect(button.disabled).toBe(false);
 
     fireEvent.click(within(card(CHASE.title)).getByRole("button", { name: "Done" }));
-    await waitFor(() => expect(api.actions()).toHaveLength(1));
+    await waitFor(() => expect(api.actions()).toHaveLength(1), LOAD_WAIT_OPTS);
 
-    const reason = await screen.findByTestId("command-actions-withheld");
+    const reason = await screen.findByTestId("command-actions-withheld", {}, LOAD_WAIT_OPTS);
     expect(reason.textContent).toMatch(/write access/i);
     await waitFor(() => {
       for (const title of [CHASE.title, RESTOCK.title]) {
         for (const button of allCardButtons(title)) expect(button.disabled, `${title}: ${button.getAttribute("aria-label") ?? button.textContent}`).toBe(true);
       }
-    });
+    }, LOAD_WAIT_OPTS);
     // The disabled buttons carry the short reason.
     expect(within(card(CHASE.title)).getByRole("button", { name: "Approve" }).getAttribute("title")).toBe(reason.textContent);
 
@@ -300,14 +302,14 @@ describe("W7-WEB-OPS-SCOPE (D-40, D-96): the command queue's actions follow the 
       },
     });
     await renderCommandCenter();
-    await screen.findByText(CHASE.title, {}, { timeout: 10_000 });
+    await screen.findByText(CHASE.title, {}, LOAD_WAIT_OPTS);
     for (const title of [CHASE.title, RESTOCK.title]) {
       for (const button of actionButtons(title)) expect(button.disabled).toBe(false);
     }
 
     fireEvent.click(within(card(CHASE.title)).getByRole("button", { name: "Done" }));
-    await waitFor(() => expect(api.actions()).toEqual([{ method: "POST", path: `/command/businesses/${BIZ}/items/${CHASE.id}/complete` }]));
-    await waitFor(() => expect(screen.queryByText(CHASE.title)).toBeNull());
+    await waitFor(() => expect(api.actions()).toEqual([{ method: "POST", path: `/command/businesses/${BIZ}/items/${CHASE.id}/complete` }]), LOAD_WAIT_OPTS);
+    await waitFor(() => expect(screen.queryByText(CHASE.title)).toBeNull(), LOAD_WAIT_OPTS);
 
     for (const button of actionButtons(RESTOCK.title)) expect(button.disabled).toBe(false);
     expect(screen.queryByTestId("command-actions-withheld")).toBeNull();
@@ -373,15 +375,15 @@ describe("W7-WEB-OPS-SCOPE review repairs (D-40, D-96): an obligation's Done (PO
       discharge: (path) => forbidden(path, "write", "read"),
     });
     await renderCommandCenter();
-    await screen.findByText(RETURN_DUE.title, {}, { timeout: 10_000 });
-    await screen.findByText(CHASE.title, {}, { timeout: 10_000 });
+    await screen.findByText(RETURN_DUE.title, {}, LOAD_WAIT_OPTS);
+    await screen.findByText(CHASE.title, {}, LOAD_WAIT_OPTS);
     expect(obligationDone(RETURN_DUE.title).disabled).toBe(false);
 
     fireEvent.click(within(card(CHASE.title)).getByRole("button", { name: "Done" }));
-    const reason = await screen.findByTestId("command-actions-withheld");
+    const reason = await screen.findByTestId("command-actions-withheld", {}, LOAD_WAIT_OPTS);
     expect(reason.textContent).toMatch(/write access/i);
 
-    await waitFor(() => expect(obligationDone(RETURN_DUE.title).disabled).toBe(true));
+    await waitFor(() => expect(obligationDone(RETURN_DUE.title).disabled).toBe(true), LOAD_WAIT_OPTS);
     expect(obligationDone(RETURN_DUE.title).getAttribute("title")).toBe(reason.textContent);
     fireEvent.click(obligationDone(RETURN_DUE.title));
     await new Promise((r) => setTimeout(r, 50));
@@ -396,15 +398,15 @@ describe("W7-WEB-OPS-SCOPE review repairs (D-40, D-96): an obligation's Done (PO
       discharge: (path) => forbidden(path, "write", "read"),
     });
     await renderCommandCenter();
-    await screen.findByText(RETURN_DUE.title, {}, { timeout: 10_000 });
-    await screen.findByText(CHASE.title, {}, { timeout: 10_000 });
+    await screen.findByText(RETURN_DUE.title, {}, LOAD_WAIT_OPTS);
+    await screen.findByText(CHASE.title, {}, LOAD_WAIT_OPTS);
 
     fireEvent.click(obligationDone(RETURN_DUE.title));
-    await waitFor(() => expect(api.discharges()).toHaveLength(1));
+    await waitFor(() => expect(api.discharges()).toHaveLength(1), LOAD_WAIT_OPTS);
 
-    const reason = await screen.findByTestId("command-actions-withheld");
+    const reason = await screen.findByTestId("command-actions-withheld", {}, LOAD_WAIT_OPTS);
     expect(reason.textContent).toMatch(/write access/i);
-    await waitFor(() => expect(obligationDone(RETURN_DUE.title).disabled).toBe(true));
+    await waitFor(() => expect(obligationDone(RETURN_DUE.title).disabled).toBe(true), LOAD_WAIT_OPTS);
     for (const button of actionButtons(CHASE.title)) expect(button.disabled).toBe(true);
 
     fireEvent.click(obligationDone(RETURN_DUE.title));
@@ -425,12 +427,12 @@ describe("W7-WEB-OPS-SCOPE review repairs (D-40, D-96): an obligation's Done (PO
       },
     });
     await renderCommandCenter();
-    await screen.findByText(RETURN_DUE.title, {}, { timeout: 10_000 });
+    await screen.findByText(RETURN_DUE.title, {}, LOAD_WAIT_OPTS);
     expect(obligationDone(RETURN_DUE.title).disabled).toBe(false);
 
     fireEvent.click(obligationDone(RETURN_DUE.title));
-    await waitFor(() => expect(api.discharges()).toEqual([{ method: "POST", path: `/command/businesses/${BIZ}/items/${RETURN_DUE.id}/discharge` }]));
-    await waitFor(() => expect(screen.queryByText(RETURN_DUE.title)).toBeNull());
+    await waitFor(() => expect(api.discharges()).toEqual([{ method: "POST", path: `/command/businesses/${BIZ}/items/${RETURN_DUE.id}/discharge` }]), LOAD_WAIT_OPTS);
+    await waitFor(() => expect(screen.queryByText(RETURN_DUE.title)).toBeNull(), LOAD_WAIT_OPTS);
     expect(screen.queryByTestId("command-actions-withheld")).toBeNull();
     for (const button of actionButtons(CHASE.title)) expect(button.disabled).toBe(false);
   }, PAGE_CASE_MS);
