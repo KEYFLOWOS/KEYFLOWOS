@@ -287,7 +287,7 @@ export function AiPreferencesPanel() {
       <div>
         <h2 className="text-sm font-semibold text-foreground/80 mb-1">AI Preferences</h2>
         <p className="text-xs text-muted-foreground/60 mb-4">
-          Teach your AI copilot how you prefer to work. These preferences shape recommendations, communication style, and planning decisions.
+          Teach your AI Assistant how you prefer to work. These preferences shape recommendations, communication style, and planning decisions.
         </p>
       </div>
 
