@@ -144,6 +144,11 @@ export class KeyCortexConnectorService {
   async execute(command: ConnectorCommand): Promise<ConnectorResult> {
     const start = Date.now();
     try {
+      const adapter = this.adapterMap[command.module];
+      if (!adapter) {
+        return this.fail(command, start, `Unknown module: ${command.module}`);
+      }
+
       const hiddenModule = connectorCommandHiddenModule(
         command.module,
         command.action,
@@ -161,10 +166,6 @@ export class KeyCortexConnectorService {
         }
       }
 
-      const adapter = this.adapterMap[command.module];
-      if (!adapter) {
-        return this.fail(command, start, `Unknown module: ${command.module}`);
-      }
       const result = await adapter.execute(command);
       if (
         hiddenModule &&

@@ -607,8 +607,10 @@ describe('V1-81 review repairs: the KEY doors to the money reports need revenue:
       .sort();
     expect([...planAuthority.KEY_CONNECTOR_MODULES].sort()).toEqual(dispatched);
     for (const module of Object.keys(planAuthority.KEY_PLAN_MODULE_SCOPES)) expect(planAuthority.KEY_CONNECTOR_MODULES.has(module), module).toBe(true);
+    const { keyToolSightOf } = await import('../ai/key-tool-sight');
+    const allEnabledSight = keyToolSightOf('biz_v96s_kps1', () => 'full');
     const run = (module: string) =>
-      connector.execute({ module, action: 'list_projects', parameters: {}, businessId: 'biz_v96s_kps1', userId: 'usr_v96s_kps1', source: 'key_cortex', timestamp: new Date(), correlationId: 'v96s_kps1' });
+      connector.execute({ module, action: 'list_projects', parameters: {}, businessId: 'biz_v96s_kps1', userId: 'usr_v96s_kps1', source: 'key_cortex', timestamp: new Date(), correlationId: 'v96s_kps1', toolSight: allEnabledSight });
     for (const module of dispatched) expect((await run(module)).success, module).toBe(true);
     for (const module of ['marketing', 'expenses', 'automations', 'general', 'keystore', 'null', 'Finance']) {
       const result = await run(module);
