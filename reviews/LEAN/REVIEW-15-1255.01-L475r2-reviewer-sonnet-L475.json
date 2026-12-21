@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475",
+ "reviewerModel": "claude-sonnet-5-5",
+ "revisionReviewed": "L475r2",
+ "payload": {
+  "file": "LEAN-15-1255.01-L475r2.json",
+  "sha256": "a1b5a12a882b4350871779d873ee31feceea0ef6c697a609c587a7a3047149e2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e7a0e8743547452a420ef5e31c9c4705823b2977c12187e2cf29498919840318"
+ },
+ "supersedes": {
+  "file": "LEAN-15-1255.01-L475.json",
+  "sha256": "7094265b7089886b5f553594f122b7cc27e77d14be24f2c52f1fff92be840509",
+  "earlierReview": "REVIEW-15-1255.01-L475-reviewer-sonnet-L475.json (HOLD)"
+ },
+ "result": "PASS",
+ "checked": "15-1255.01 (Video Game Designers), delta review of r2 against the r1 HOLD. Hash of the r2 payload and of followups.json match the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. Diff r1 vs r2 by script (every path walked): changed paths are batch, revision (added), timing.r2Utc (added), productGaps[22] status/product/followUp, productGapsNote, scopeStatement, toolsNote, records[2].basis, roleAccess[4].why, roleAccessNote, approvals[0].decision, notes.precedentsUsed, notes.followUps; revision.changes lists every one of them, and nothing else differs (O*NET block, the other 23 rows, journey, ownedEvents [] untouched). The r1 HOLD reason (16197 rated missing as a planning act) is fixed: row 16197 is partial on the written test plan, with deciding what is tested, in what order and by whom staying missing within the row, citing L463r2 18129, L261r2 14726 and L458 16372 and consistent with its own row 16195; the five precedent rows were re-read by script in payloads matched by sha256 (L463r2 853f188e partial in A511, L261r2 618cc5b3 partial in A289, L458 6e4d6429 partial in A505, L230r5 0acb4cde 14638 missing in A253, L333 00b7a64c 16130 missing in A382; ledgers on disk list those files) and the L230r5/L333 reverse check is stated as noted for the LC-D55c consistency pass, not as the reason. Counts recounted from productGaps by script: 24 rows = 0 covered, 5 partial (16209, 16216, 16212, 16195, 16197), 19 missing, matching productGapsNote, scopeStatement, roleAccessNote, toolsNote, records[2].basis and notes; a text search for 'four', 'Four rows' and 'planning act' leaves only the intended occurrences (the missing-acts list no longer names 16197; the other 'four' hits are unrelated counts). Every dependent sentence is restated (roleAccess operations-write why, roleAccessNote, approvals decision now 'a design document, test plan or test specification', followUps 'five partial rows', toolsNote row list). All 16 path:line cites of the 16197 row resolve in range at 3eb484c33f and the key ones were read (documents.controller.ts:21 HiddenModuleWrites('legal','operations'); commerce.controller.ts:1588-1591 revenue write Gmail send; crm.controller.ts:600-607 crm write contact create; SendGmailMessageDto to, subject, htmlBody only; uploads.controller.ts:9-20 allowed types); the generator is used only by the owner-designer, who holds operations write and settings read; the 'no v1 upload is filed against a contact, a booking or a generated document' claim reproduces (upload callers are expenses, payment recorders, social composers, profile and business settings, KEY chat, none on contacts, bookings or documents) and the upload list says 'include ... not a complete list'. All 674 strings were scanned by script and the strings that changed in r2 for unbalanced brackets, colon-then-full-stop and cut endings: no defect; the changed absolute-word sentences ('no contact' on DocumentInstance, 'no attachment', 'no row relies', 'none') were read against the code and are true. No named law, board, licence, standard or 'regulated' claim; no clinical datum; no hidden module (Projects, Procurement, Suppliers) counted as coverage. Precedent counts match at the atlas commits the row names (71e24af, and 730458e for the r2 re-assertion; A519 and A520 certify none of these ids); later ledgers moving the corpus are not a hold. followups.json and LEAN-17-2171.00-L475.json are byte-identical to what the r1 reviews passed (sha256 e7a0e874... and 204beef2...).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Carried from r1, not a hold: records[3].fields[0] lists a calendar event's fields as 'a title, a description, a type and times' without 'including' (the dialog also sends allDay, timezone, visibility, create-event-dialog.tsx:165-174); it is not written as complete.",
+   "fix": "Write 'including a title, a description, a type and times' in a later revision if one is made."
+  },
+  {
+   "severity": "info",
+   "text": "Tension for the LC-D55c consistency pass: certified L230r5 14638 (15-1253.00) and L333 16130 (15-1243.01) read test plans as a planning act (missing) and predate the L463 review; the dossier names this on the row and in productGapsNote.",
+   "fix": "none for this dossier"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: unchanged from the r1 review, which found rows [] and amendsDrafts [] correct with every named holder present in its file; the five-partial rating needs no new row or amendment because row 16197 cites the same L036/L048, L011, L247 and L051 drafts as row 16195 and leaves the planning act not drafted by the rating rule.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "PASS: rows [] is right; nothing new is proposed",
+  "amendsDrafts": "PASS: none; named holders exist in their files and hold what they are cited for",
+  "counts": "PASS: unchanged file, counts as certified in the r1 review"
+ }
+}

@@ -1,0 +1,260 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A522-r1",
+  "ledgerSequence": "A522",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L475",
+  "timestampUtc": "2026-12-21T18:28:39Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), as in ledger A440; authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L475",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1255.01",
+    "17-2171.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1255.01",
+      "title": "Video Game Designers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L475",
+      "authorBatch": "L475r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1255.01-L475r2.json",
+        "sha256": "a1b5a12a882b4350871779d873ee31feceea0ef6c697a609c587a7a3047149e2",
+        "bytes": 117760,
+        "driveFileId": "1c4Y4vrvlLn-Ol40pQTI2yw4MurQ9Mlev",
+        "receiptFile": "LEAN-15-1255.01-L475r2-receipt.json",
+        "receiptSha256": "61d46538e49c7b58ffa2c27004e5db2e8500bb26bf568fc5fafe893d6aa14dfa",
+        "receiptDriveFileId": "1vefolYyj6E7eQ7-EXDLuIoWg549Vfg1e"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1255.01-L475r2-reviewer-sonnet-L475.json",
+        "sha256": "71036b71dc304e0c219b520c42481d9cb787bc055a98540048197f7b2e963b4b",
+        "branchPath": "reviews/LEAN/REVIEW-15-1255.01-L475r2-reviewer-sonnet-L475.json",
+        "driveFileId": "1lNvVVOA9khnUIdjA9epotF5QQbFnaa3c",
+        "receiptSha256": "c272753611a15c7a01499799ccb1da30f8d56bd4701752cbffb3048dd690ac8c",
+        "receiptDriveFileId": "1IjffzSOtYAiiH7XKkBUuXrnyByexQciG"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-15-1255.01-L475r2.json, revision r 2 of L475), whose delta review (REVIEW-15-1255.01-L475r2-reviewer-sonnet-L475.json) is a PASS (kept as notes.fixReview). The r1 payload (LEAN-15-1255.01-L475.json, sha256 7094265b7089886b5f553594f122b7cc27e77d14be24f2c52f1fff92be840509, batch 'L475'; uploaded to Drive with a receipt, not certified) was reviewed HOLD (REVIEW-15-1255.01-L475-reviewer-sonnet-L475.json, kept as notes.holdReview). Why HOLD: row 16197 (create gameplay test plans for internal and external test groups) was rated missing as a planning act, but a test plan is a named written document handed to test groups, which the certified corpus rates partial after the L463 hold (L463r2 18129, L261r2 14726, L458 16372); the dossier was also inconsistent with its own row 16195 (test specification to QA staff, partial). What changed (revision.changes, 10 entries; the delta review's path-by-path diff finds only those): row 16197 re-rated partial on the written test plan, with deciding what is tested, in what order and by whom staying missing within the row; its follow-up references restated as row 16195's; productGapsNote, scopeStatement, toolsNote, records[2].basis, roleAccess and roleAccessNote, approvals[0].decision and notes.followUps restated to five partial rows; L463r2 added to notes.precedentsUsed; batch L475 became L475r2 with timing.r2Utc and the revision field. Status change: r1 0 covered, 4 partial, 20 missing; r2 0 covered, 5 partial, 19 missing. No earlier PASS review exists for this occupation, so notes.priorReview does not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:128 (row of 15-1255.01: score 17.0, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json:554 (newDossiers.Claude.tierCAll), read on the atlas checkout at 71e24af; not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json there, and certified.py lists no payload for 15-1255.01); LC-D65 tier C in Claude's lane, taken under LC-D60. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Not a supersession: 15-1255.01 was not lean-certified before. Gaps (recomputed by this recorder by script from productGaps): 15-1255.01: 24 rows: 0 covered (), 5 partial (16209, 16216, 16212, 16197, 16195), 19 missing (16199, 16208, 16217, 16201, 16214, 16198, 16202, 16211, 16207, 16206, 16204, 16203, 16196, 16194, 16215, 16200, 16213, 16210, 16205). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L475, batch 'L475r2', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475, model claude-sonnet-5-5, as found.",
+        "counts": {
+          "rows": 24,
+          "covered": 0,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16209",
+              "16216",
+              "16212",
+              "16197",
+              "16195"
+            ],
+            "missing": [
+              "16199",
+              "16208",
+              "16217",
+              "16201",
+              "16214",
+              "16198",
+              "16202",
+              "16211",
+              "16207",
+              "16206",
+              "16204",
+              "16203",
+              "16196",
+              "16194",
+              "16215",
+              "16200",
+              "16213",
+              "16210",
+              "16205"
+            ]
+          },
+          "partial": 5,
+          "missing": 19
+        },
+        "precedents": "New dossier, batch L475, one of its two occupations. Rows were rated against the certified 15-1 siblings and the certified rows of other groups the author names on each row (L436, L445, L240c1, L454, L230r5, L253c1, L309, L152c3, L086c2, L340r2, L417, L346r2 and others), and, for row 16197 in r2, L463r2 18129, L261r2 14726 and L458 16372 (partial) with L230r5 14638 and L333 16130 (missing) as the reverse check noted for the LC-D55c consistency pass; each payload matched by its sha256 as notes.precedentsUsed in the payload lists (atlas 71e24af, re-asserted at 730458e for r2).",
+        "keyflowosPin": "KEYFLOWOS 3eb484c33f (origin/main 3eb484c33fd2b0fb74c4de9d6b63623797c30a2e, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+        "followUps": "No new row, no amendment (followups.json, unchanged between r1 and r2; its PASS stands). The five partial rows' gaps are held by drafts named on their rows (L036/L048, L011, L247, L051, L002); the production schedule with milestones returns with Projects, deferred by the v1 gate; planning acts have no record of their own (rating rule).",
+        "minorFindings": [
+          "[minor] REVIEW-15-1255.01-L475r2: Carried from r1, not a hold: records[3].fields[0] lists a calendar event's fields as 'a title, a description, a type and times' without 'including' (the dialog also sends allDay, timezone, visibility). Fix: write 'including' in a later revision if one is made.",
+          "[info] REVIEW-15-1255.01-L475r2: Tension for the LC-D55c consistency pass: certified L230r5 14638 (15-1253.00) and L333 16130 (15-1243.01) read test plans as a planning act (missing) and predate the L463 review; the dossier names this on the row and in productGapsNote."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1255.01-L475-reviewer-sonnet-L475.json",
+          "result": "HOLD",
+          "sha256": "d6d5ab434b545a747038dbc00fbbe6816396da3e04af1a8e8dcedeb98a40541c",
+          "payloadSha256": "7094265b7089886b5f553594f122b7cc27e77d14be24f2c52f1fff92be840509",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475",
+          "branchPath": "reviews/LEAN/REVIEW-15-1255.01-L475-reviewer-sonnet-L475.json",
+          "driveFileId": "1KTHGsBryhnTC_G5J7fo2D_vvkDUD-lDm",
+          "receiptSha256": "eb6765d3166f5f6f35d2e8832195b36e968c1558b75d08a300b003ffba91d386",
+          "receiptDriveFileId": "1XH3BcDh0Q5JHq8Gd1aoGIKNh2RqVyURr",
+          "note": "HOLD of the r1 dossier (LEAN-15-1255.01-L475.json): row 16197 (create gameplay test plans, importance 3.28) rated missing as a planning act although the task names a written test plan handed to test groups (rated partial in L463r2 18129, L261r2 14726, L458 16372) and the dossier's own row 16195 (test specification) is partial; fix asked: rate 16197 partial on the written test plan and restate every dependent count and sentence; not certified"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1255.01-L475r2-reviewer-sonnet-L475.json",
+          "result": "PASS",
+          "sha256": "71036b71dc304e0c219b520c42481d9cb787bc055a98540048197f7b2e963b4b",
+          "payloadSha256": "a1b5a12a882b4350871779d873ee31feceea0ef6c697a609c587a7a3047149e2",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475",
+          "branchPath": "reviews/LEAN/REVIEW-15-1255.01-L475r2-reviewer-sonnet-L475.json",
+          "driveFileId": "1lNvVVOA9khnUIdjA9epotF5QQbFnaa3c",
+          "receiptSha256": "c272753611a15c7a01499799ccb1da30f8d56bd4701752cbffb3048dd690ac8c",
+          "receiptDriveFileId": "1IjffzSOtYAiiH7XKkBUuXrnyByexQciG",
+          "note": "delta PASS of r2: the only differences from r1 are batch, revision, timing.r2Utc, productGaps[22] (16197), productGapsNote, scopeStatement, toolsNote, records[2].basis, roleAccess[4].why, roleAccessNote, approvals[0].decision, notes.precedentsUsed and notes.followUps, all listed in revision.changes; 24 rows recounted, 0 covered, 5 partial, 19 missing; followups.json byte-identical, so its PASS stands"
+        }
+      }
+    },
+    {
+      "id": "17-2171.00",
+      "title": "Petroleum Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L475",
+      "authorBatch": "L475",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2171.00-L475.json",
+        "sha256": "204beef232c35aa66d1582a98a0039c991b6bd1a0bd45234f9029888bfd7de25",
+        "bytes": 102338,
+        "driveFileId": "1fzyGf3vV-c0YZceVpq6YhM4xZu9lGuEZ",
+        "receiptFile": "LEAN-17-2171.00-L475-receipt.json",
+        "receiptSha256": "b4d79f282767c89567606800571c9b15c483ac381085ec22169413061b5ae301",
+        "receiptDriveFileId": "1-D9W7i87RfuWsDQ9AaOqxwkUAfvE-xhG"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2171.00-L475r2-reviewer-sonnet-L475.json",
+        "sha256": "224e762326eb0da607054495982160bedf585c8ba82ad4733927b34df247da29",
+        "branchPath": "reviews/LEAN/REVIEW-17-2171.00-L475r2-reviewer-sonnet-L475.json",
+        "driveFileId": "1-IlVHTdQXxkWeLr9-AwBbyhXGD4uiUTR",
+        "receiptSha256": "56bf837481287c981dc79cb2ad9d7333c25dcbe8802cf49e6f687b126cedc36e",
+        "receiptDriveFileId": "1oh1e1n9McnjxRD8ogVJ75VUeJMohIEUW"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-2171.00-L475.json, batch 'L475'), the only revision for this occupation (no revision field; the batch's r2 did not touch it). Its latest review, REVIEW-17-2171.00-L475r2-reviewer-sonnet-L475.json, is a PASS carried forward as a re-stamp of the same bytes (sha256 204beef232c35aa66d1582a98a0039c991b6bd1a0bd45234f9029888bfd7de25, equal to the one its r1 review recorded) and is the review of record; the earlier r1 review REVIEW-17-2171.00-L475-reviewer-sonnet-L475.json is also a PASS (kept as notes.priorReview). There is no HOLD for this occupation, so notes.holdReview and notes.fixReview are absent. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:179 (row of 17-2171.00: score 17.0, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json:555 (newDossiers.Claude.tierCAll), read on the atlas checkout at 71e24af; not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json there, and certified.py lists no payload for 17-2171.00); LC-D65 tier C in Claude's lane, taken under LC-D60. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Not a supersession: 17-2171.00 was not lean-certified before. Gaps (recomputed by this recorder by script from productGaps): 17-2171.00: 23 rows: 0 covered (), 3 partial (3586, 3588, 3590), 20 missing (3582, 3580, 3581, 3584, 3583, 3585, 3579, 3587, 3591, 3598, 3589, 3600, 3596, 3592, 3594, 3595, 3593, 3597, 3599, 3601). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L475, batch 'L475', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475, model claude-sonnet-5-5, as found.",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3586",
+              "3588",
+              "3590"
+            ],
+            "missing": [
+              "3582",
+              "3580",
+              "3581",
+              "3584",
+              "3583",
+              "3585",
+              "3579",
+              "3587",
+              "3591",
+              "3598",
+              "3589",
+              "3600",
+              "3596",
+              "3592",
+              "3594",
+              "3595",
+              "3593",
+              "3597",
+              "3599",
+              "3601"
+            ]
+          },
+          "partial": 3,
+          "missing": 20
+        },
+        "precedents": "New dossier, batch L475, one of its two occupations. Rows were rated against the certified 17-2 siblings (L443r2, L385, L431, L447, L373, L446, L458, L463r2, L471, L277, L044c1, L283, L234r2 and others named on each row) and the certified rows of other groups named on each row; each payload matched by its sha256 as notes.precedentsUsed in the payload lists (atlas 71e24af).",
+        "keyflowosPin": "KEYFLOWOS 3eb484c33f (origin/main 3eb484c33fd2b0fb74c4de9d6b63623797c30a2e, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+        "followUps": "No new row, no amendment (followups.json). Gaps are held by drafts named on their rows (L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE with its L411 and L438 amendments; L033 FU-ATLAS-PUBLIC-BODY-SCOPE left to the owner) or are acts with no record of their own (rating rule).",
+        "minorFindings": [
+          "[minor] REVIEW-17-2171.00-L475: Row 3590 (partial) has a garbled sentence in 'What v1 pages do' that repeats the row 3586 notes text inside the assignment sentence; every cite is true, a wording defect. Fix: rewrite as a booking of a Service naming one staff member and drop the notes clause.",
+          "[minor] REVIEW-17-2171.00-L475: records[2].fields[1] lists booking fields without 'including'; a booking also has a contact, a service, a location and payment status. Fix: write 'including the engineer as staff member, ...'.",
+          "[info] REVIEW-17-2171.00-L475: A Field visit booking marked COMPLETED emits booking.completed, which can schedule a review request to the client contact with an email; optional sentence on row 3586 or 3590.",
+          "[info] REVIEW-17-2171.00-L475: Row 3585 (develop plans for oil and gas field drilling) stays missing like the three certified 17-2 'Develop plans' rows; a consistency-pass candidate only if the owner decides a drilling plan is a named document."
+        ],
+        "priorReview": {
+          "file": "REVIEW-17-2171.00-L475-reviewer-sonnet-L475.json",
+          "result": "PASS",
+          "sha256": "58c5c5ec8d2c637de21b211421090c7937e7438ac910df3c24e2e84abd0bdc2d",
+          "payloadSha256": "204beef232c35aa66d1582a98a0039c991b6bd1a0bd45234f9029888bfd7de25",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475",
+          "branchPath": "reviews/LEAN/REVIEW-17-2171.00-L475-reviewer-sonnet-L475.json",
+          "driveFileId": "1trgSWHrCis8WnZzeSQ7jzDfentB_Ph9j",
+          "receiptSha256": "214e3563beba7eba163b352dc5364c1a1d342ddf5aad3429786490caea92ee6d",
+          "receiptDriveFileId": "1aX88InVe5mTXBucVWpaWoqIz7F3yeN5G",
+          "note": "r1 PASS with minors (followups.json reviewed); the batch's r2-named review carries it forward on the same bytes"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "file": "LEAN-L475-followups.json",
+        "sha256": "e7a0e8743547452a420ef5e31c9c4705823b2977c12187e2cf29498919840318",
+        "bytes": 5245,
+        "driveFileId": "1gH2EZdr0gW0WTU8PQlXMtWpQllCsVYDH",
+        "receiptFile": "LEAN-L475-followups-receipt.json",
+        "receiptSha256": "999348d28df24232713205c24ea344177f14f29ec1956eb5432b7842e379ef32",
+        "receiptDriveFileId": "1nMziESXjPSxnMEVTy7JQaaTl6cLh3TDx",
+        "batch": "L475",
+        "sourceFile": "followups.json (batch folder L475; the file of record, accepted by the PASS reviews that name it as followupsPayload), uploaded as LEAN-L475-followups.json",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L475",
+        "review": {
+          "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475",
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-17-2171.00-L475-reviewer-sonnet-L475.json",
+          "sha256": "58c5c5ec8d2c637de21b211421090c7937e7438ac910df3c24e2e84abd0bdc2d",
+          "branchPath": "reviews/LEAN/REVIEW-17-2171.00-L475-reviewer-sonnet-L475.json",
+          "driveFileId": "1trgSWHrCis8WnZzeSQ7jzDfentB_Ph9j",
+          "receiptSha256": "214e3563beba7eba163b352dc5364c1a1d342ddf5aad3429786490caea92ee6d",
+          "receiptDriveFileId": "1aX88InVe5mTXBucVWpaWoqIz7F3yeN5G",
+          "payloadSha256": "e7a0e8743547452a420ef5e31c9c4705823b2977c12187e2cf29498919840318",
+          "note": "followups.json is named as followupsPayload, with followupVerdicts PASS, by this review and by the other three L475 PASS/HOLD reviews (same sha256)"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json (batch 'L475'): rows [] and amendsDrafts [] (no new follow-up, no amendment). Every gap is held by the drafts named on its row or is an act with no record of its own (rating rule; author judgement).",
+          "Cites pinned to KEYFLOWOS 3eb484c33f. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L475: 0 new rows, 0 amendments (followups.json, r1, PASS; the file of record)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L475 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A517-r1.json (r2 after a HOLD): 15-1255.01 certified from r2 (r1 HOLD, r2 delta PASS) with notes.holdReview and notes.fixReview; 17-2171.00 certified from r1 (PASS), whose r2-named review is a re-stamp PASS on the same bytes (the review of record), with the r1 PASS kept as notes.priorReview. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (LEAN-15-1255.01-L475r2.json, LEAN-17-2171.00-L475.json), run by this recorder from /home/user/atlas.",
+    "New follow-up rows: none. Amendments: none (followups.json: rows [], amendsDrafts []).",
+    "Reviewer minors left as backlog (kept in the review files; payloads not edited), listed in each entry's notes.minorFindings: records[3] calendar-event fields of 15-1255.01 written without 'including'; row 3590 garbled sentence and booking fields without 'including' in 17-2171.00; booking.completed review-request note; row 3585 consistency-pass candidate.",
+    "Consistency candidate for the LC-D55c pass: certified L230r5 14638 (15-1253.00) and L333 16130 (15-1243.01) rate test plans missing, while L463r2 18129, L261r2 14726, L458 16372 and now L475r2 16197 rate a named written test plan partial.",
+    "Authors, as each file declares, recorded as found: payloads and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L475 (batches 'L475' and 'L475r2'). Reviewer reviewer-sonnet-L475 (claude-sonnet-5-5); recorder recorder-L475 (this session). No session is two of these.",
+    "Earlier-revision sha256: 15-1255.01 r1 7094265b7089886b5f553594f122b7cc27e77d14be24f2c52f1fff92be840509 (uploaded to Drive with a receipt, not certified). All four reviews (15-1255.01 r1 HOLD, r2 PASS; 17-2171.00 r1 PASS, r2 re-stamp PASS) copied to reviews/LEAN and uploaded.",
+    "KEYFLOWOS 3eb484c33f (origin/main 3eb484c33fd2b0fb74c4de9d6b63623797c30a2e, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, followups.json). All were copied byte-exact to /home/claude/up/L475 and uploaded to Drive Claude/ (follow-up file as LEAN-L475-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L475/receipts/.",
+    "Lean total: two net-new ids, never lean-certified before."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L475",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2171.00-L475.json",
+  "sha256": "204beef232c35aa66d1582a98a0039c991b6bd1a0bd45234f9029888bfd7de25"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e7a0e8743547452a420ef5e31c9c4705823b2977c12187e2cf29498919840318"
+ },
+ "result": "PASS",
+ "checked": "17-2171.00 (Petroleum Engineers), unchanged in r2: payload LEAN-17-2171.00-L475.json re-hashed (204beef232c35aa66d1582a98a0039c991b6bd1a0bd45234f9029888bfd7de25, same as the r1 PASS review), lean_check re-run LEAN_OK, and the r2 changes (only 15-1255.01 rows and followups-neutral text) cannot touch it; followups.json hash e7a0e874... unchanged. The r1 review's PASS stands: see REVIEW-17-2171.00-L475-reviewer-sonnet-L475.json for the full check (O*NET facts, cites, counts, precedents, follow-ups).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 3590 (partial) has a garbled sentence in 'What v1 pages do': 'each field visit or desk job can be a booking, the free-text notes of the job's booking, written at bookings write (Booking.notes ...) and edited from the booking drawer (...), the job being a booking of a Service ...' repeats the row 3586 notes text inside the assignment sentence. Every cite in it is true and the rating rests on the booking naming a staff member (bookings.controller.ts:204-208, booking-form.tsx:245), so it is a wording defect, not a false claim.",
+   "fix": "Rewrite as 'each field visit or desk job can be a booking of a Service at bookings write ... naming one staff member ...' and drop the notes clause from row 3590."
+  },
+  {
+   "severity": "minor",
+   "text": "records[2].fields[1] lists booking fields ('the engineer as staff member, booked start and end, a status whose six values include CONFIRMED and COMPLETED, and free-text notes') without 'including'; a booking also has a contact, a service, a location and payment status (schema.prisma:3863-3890). It is not written as complete.",
+   "fix": "Write 'including the engineer as staff member, ...'."
+  },
+  {
+   "severity": "info",
+   "text": "Journey step 2 and the 3586 and 3590 rows use a Field visit booking for the client contact. Marking such a booking COMPLETED emits booking.completed (bookings.service.ts:720), which schedules a review request to the client contact whenever the contact has an email (review-solicitation.service.ts:37-44), and may raise an invoice draft only for a priced service. The dossier does not say otherwise, so it is not a hold; a consultancy that books field visits for a client should know a completed booking can email the client.",
+   "fix": "Optional: add one sentence to the 3586 or 3590 row or the journey note."
+  },
+  {
+   "severity": "info",
+   "text": "Row 3585 ('Develop plans for oil and gas field drilling, and for product recovery and treatment') stays missing, as all three certified 17-2 'Develop plans' rows are (L443r2 16329, L385 19614, L431 8989). It does not name a document (unlike the validation master plans of L463r2 18129), so the L463 lesson does not apply; it would be a consistency-pass candidate only if the owner decides a drilling plan is a named document.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict: followups.json (sha256 e7a0e8743547452a420ef5e31c9c4705823b2977c12187e2cf29498919840318; rows [] and amendsDrafts []): hash matches the brief. WORK-LEDGER at the pin: 106 in_flight, 361 follow_ups, 171 owner_queue reproduce; 'video games?|game design\\w*', 'game\\w*' and 'petroleum|oil and gas|oil ?fields?|drilling|reservoirs?' find 0 entries each. FU drafts: 927 files (810 in drive/LEAN-L*-followups*.json incl. receipts + 118 in lean-L*/followups*.json, L475 excluded) and 789 FU- entries reproduce; 'video games?|game design\\w*|game studios?|gameplay', 'design documents?|design documentation', 'test plans?|test specifications?', 'production schedules?', 'reservoirs?' find 0 entries; 'petroleum' 4 (L411, L438, L443, L456), 'oil and gas|oilfield...' 13, 'drilling' 11, 'technical reports?|engineering reports?' 1 (L433), 'assign\\w* work' 2 (L012, L161) all reproduce. rows [] is right: no gap here is new. Every draft named on the rows exists in the named file and holds what it is cited for: the L132 amendment of FU-ATLAS-WORK-ORDER (the well as the unit worked on, a daily service ticket per job and day), the L224 amendment (a drilling log per well and tour with depths), the L411 amendment of FU-ATLAS-METER-READINGS (gauging per well and day with volumes), L036/L048 (report issued by revision), L051, L011, L247, L002, L012 FU-ATLAS-WORK-ASSIGNMENT (task with assignee, open work per member), and L200 with its L411 and L438 amendments (scope question, owner first). 'No row here rests on the owner question' is true: the three partials rest on booking notes, contact notes, calendar events, a contact Text custom field, the generator, the Gmail send and bookings naming a staff member, all reachable on any v1 business's pages.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "PASS: rows [] is right; nothing new is proposed",
+  "amendsDrafts": "PASS: none; every named holder exists in its file and holds what it is cited for",
+  "counts": "PASS: 106/361/171 WORK-LEDGER, 927 files and 789 entries, and every search count reproduce as labelled"
+ },
+ "revisionReviewed": "L475 (unchanged in r2)"
+}
