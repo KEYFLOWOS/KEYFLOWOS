@@ -1,0 +1,216 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A482-r1",
+  "ledgerSequence": "A482",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L436",
+  "timestampUtc": "2026-12-21T11:41:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L436",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1299.05",
+    "25-9044.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1299.05",
+      "title": "Information Security Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L436",
+      "authorBatch": "L436",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1299.05-L436.json",
+        "sha256": "ae5f09111d23e702b975f2ef0f585ae761e36f6ea8edb09f26a917ceb5e4be31",
+        "bytes": 87352,
+        "driveFileId": "1RH8gO8WpfFReXwtQHzjYi-Lj-dFAtOIX",
+        "receiptFile": "LEAN-15-1299.05-L436-receipt.json",
+        "receiptSha256": "7afbaad007e4b61c8ea2fc167bfbeaac50e7563548e25c83dd4e799dd28dfec3",
+        "receiptDriveFileId": "1339w_djwLLtmUEgeeMpxX13vXLIccMFH"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L436",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1299.05-L436-reviewer-sonnet-L436.json",
+        "sha256": "94d6d898e217478563d872b1e9a0ab4e0d106ca72423a86009999a36d6929d7b",
+        "branchPath": "reviews/LEAN/REVIEW-15-1299.05-L436-reviewer-sonnet-L436.json",
+        "driveFileId": "1IjS0d1W0Tn3gfqr5I5cHb18iExveKG5T",
+        "receiptFile": "REVIEW-15-1299.05-L436-reviewer-sonnet-L436-receipt.json",
+        "receiptSha256": "a4dcce992f0bd4265391823df46ce5a2037b625c302c3afa6edbce599904dce2",
+        "receiptDriveFileId": "1BZdTgAyYN5DNKh6VYxPXeSMR84sNMq-G",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-15-1299.05-L436.json), the only revision for this occupation in the batch folder, whose review (REVIEW-15-1299.05-L436-reviewer-sonnet-L436.json) is a PASS (no HOLD, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:134 tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 15-1299.05: 20 rows: 0 covered, 5 partial (21769, 21771, 21770, 21768, 21785), 15 missing (21776, 21766, 21783, 21782, 21774, 21767, 21773, 21777, 21775, 21780, 21778, 21781, 21784, 21772, 21779). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L436, batch 'L436', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L436, model claude-sonnet-5-5, as found. Not a supersession: 15-1299.05 was never lean-certified before.",
+        "counts": {
+          "rows": 20,
+          "covered": 0,
+          "partial": 5,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "21769",
+              "21771",
+              "21770",
+              "21768",
+              "21785"
+            ],
+            "missing": [
+              "21776",
+              "21766",
+              "21783",
+              "21782",
+              "21774",
+              "21767",
+              "21773",
+              "21777",
+              "21775",
+              "21780",
+              "21778",
+              "21781",
+              "21784",
+              "21772",
+              "21779"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L436, one of its two occupations; rows written for this batch (gen_ise.py and make436.py in /home/user/work/scratch/L436gen), with cite phrases and the consultancy frame taken from the certified L418r2 dossier of 15-1299.04 (lean-L418/LEAN-15-1299.04-L418r2.json) and every cite resolved again on this batch's archive of the pin by script (cites.py). Rows rated against the certified dossiers of minor group 15-1 (23 at atlas 856b82b), listed by certified.py and matched by sha256 (common.py); a statement comparison (prec.py: lower-cased, letters and spaces only) finds one certified row with the same statement as a task here, L418r2 row 21758 (15-1299.04, missing), matching task 21776, and each other row names the closest certified rows it follows or differs from (notes.precedentsUsed). || notes.precedentsUsed: Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 856b82b, each read from a local copy (in /home/user/work/payloads/ or a batch folder) whose sha256 matches the ledger, asserted by script before use (common.py and build436.py in /home/user/work/scratch/L436gen); the certified rows cited on the rows of this dossier are from: L211c1 (15-1212.00, LEAN-15-1212.00-L211c1.json, sha256 6c9e9d19780c9277b9c0a64cb7f70404bdd148a7d09c15cb95a26e072de87a87, certified by CL-LEAN-20261217-A293-r1.json); L196c2 (15-1232.00, LEAN-15-1232.00-L196c2.json, sha256 bbf329d2835e67f82dd0eef2844657415bdde9e69b5086a2e4b536528f47e3f4, certified by CL-LEAN-20261217-A293-r1.json); L340r2 (15-1241.00, LEAN-15-1241.00-L340r2.json, sha256 4353271576a4a26db6ff21a0945aea1d387a2e31d1080b1da5f59d72290ccb5a, certified by CL-LEAN-20261218-A391-r1.json); L202c1 (15-1242.00, LEAN-15-1242.00-L202c1.json, sha256 52c631765a791cd07fa8af736c921304a2c34c61ffffe857a46306019172b6ce, certified by CL-LEAN-20261217-A293-r1.json); L216c1 (15-1244.00, LEAN-15-1244.00-L216c1.json, sha256 615d39440c53bee09718b5d3e2b6188e0d9016a9c0d7d0ca2564f6f9c5c2b2a6, certified by CL-LEAN-20261217-A293-r1.json); L418r2 (15-1299.04, LEAN-15-1299.04-L418r2.json, sha256 8fdcf483927f3a573677738670011358179382a4f178c6460a8cd539c482845f, certified by CL-LEAN-20261221-A464-r1.json); L405r2 (15-1299.06, LEAN-15-1299.06-L405r2.json, sha256 3d0b2f37a611f116b0d2b8fea6463866ac0b71a08bf72397c1889a4098915dc7, certified by CL-LEAN-20261221-A451-r1.json); L253c1 (17-2112.00, LEAN-17-2112.00-L253c1.json, sha256 58fa98e18e87d1ccfb9ca34bfe9700efd18ee6eb01fe9a14c0aa308452431220, certified by CL-LEAN-20261217-A293-r1.json); L284 (17-2141.00, LEAN-17-2141.00-L284.json, sha256 b1ceb550883c038470e86a7fb27a90b0dc5799b4d9f7ff146633ca8393a8ebb6, certified by CL-LEAN-20261218-A334-r1.json).",
+        "keyflowosPin": "KEYFLOWOS 87960196cd (origin/main 87960196cd172ec1827535e120da01b29e35384f, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[note] REVIEW-15-1299.05-L436: Row 21768 repeats its precedent phrase twice in a row ('document computer security and emergency measures policies, procedures, and tests' in parentheses twice). Fix suggested: Delete the second parenthesis.",
+          "[note] REVIEW-15-1299.05-L436: Journey says a quote is accepted 'at the quote's public link', cited only to the in-app handler (quotes-panel.tsx:716-735); a public page exists (apps/web/src/app/quote/[token]/page.tsx) but is not cited. Fix suggested: Cite the public quote page.",
+          "[note] REVIEW-15-1299.05-L436: L418 follow-up amendments are cited as lean-L418/followups.json (the only L418 follow-up file, uploaded, sha matches receipt); it is not yet in the drive/ certified set. Fix suggested: None; the path is correct.",
+          "[note] REVIEW-15-1299.05-L436: Precedent count (15-1: 23) is stated at atlas 856b82b and reproduces there; the corpus has since moved. Fix suggested: None."
+        ]
+      }
+    },
+    {
+      "id": "25-9044.00",
+      "title": "Teaching Assistants, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L436",
+      "authorBatch": "L436",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-9044.00-L436.json",
+        "sha256": "90fed018bcca4697018bec060c9a502c85fe61c1f4eefce305783ecf53eacd6d",
+        "bytes": 70842,
+        "driveFileId": "107UGhgtOZDi1JUVrpphvXEbceyFdElCb",
+        "receiptFile": "LEAN-25-9044.00-L436-receipt.json",
+        "receiptSha256": "60adb0e9e4b2fbb9b1f7f12d282a4c180dbdd86e218979531909ba3cc648209e",
+        "receiptDriveFileId": "1JgEbVs5g7VZx8oyjuBllG9TJP41gUxm-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L436",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-9044.00-L436-reviewer-sonnet-L436.json",
+        "sha256": "5e1d2f8ccb931c3714e7f873156265cbca48db33760526d4a9973fc715b82dc9",
+        "branchPath": "reviews/LEAN/REVIEW-25-9044.00-L436-reviewer-sonnet-L436.json",
+        "driveFileId": "18Z9eDpWAbA8H4wiWaxvkSUqcbiRp0_Qz",
+        "receiptFile": "REVIEW-25-9044.00-L436-reviewer-sonnet-L436-receipt.json",
+        "receiptSha256": "ffa3c424626573ad3269aa2e08f052a50360476ae8843315b3f3ca03f9aa2861",
+        "receiptDriveFileId": "1I3Odi6tkFMyQ4dlycmFLpp46Ztt9dIlz",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-9044.00-L436.json), the only revision for this occupation in the batch folder, whose review (REVIEW-25-9044.00-L436-reviewer-sonnet-L436.json) is a PASS (no HOLD, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:365 tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 25-9044.00: 20 rows: 0 covered, 6 partial (10956, 10967, 10960, 10962, 10958, 10971), 14 missing (10965, 10955, 10959, 10957, 20878, 10963, 10961, 10966, 10968, 10964, 20879, 20880, 10972, 10973). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L436, batch 'L436', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L436, model claude-sonnet-5-5, as found. Not a supersession: 25-9044.00 was never lean-certified before.",
+        "counts": {
+          "rows": 20,
+          "covered": 0,
+          "partial": 6,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "10956",
+              "10967",
+              "10960",
+              "10962",
+              "10958",
+              "10971"
+            ],
+            "missing": [
+              "10965",
+              "10955",
+              "10959",
+              "10957",
+              "20878",
+              "10963",
+              "10961",
+              "10966",
+              "10968",
+              "10964",
+              "20879",
+              "20880",
+              "10972",
+              "10973"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L436, one of its two occupations; rows written for this batch (gen_ta.py and make436.py in /home/user/work/scratch/L436gen), with cite phrases and the role pattern taken from the L432 dossier of 25-1126.00 (lean-L432/LEAN-25-1126.00-L432.json, reviewed PASS, read as found) and every cite resolved again on this batch's archive of the pin by script (cites.py). Rows rated against the certified dossiers of minor groups 25-9 (4 at atlas 856b82b: L117c1, L252, L220c1, L345r2) and 25-1 (28 at atlas 856b82b) and the tutors' dossier 25-3041.00 (L237c2), listed by certified.py and matched by sha256 (common.py); a statement comparison (prec.py: lower-cased, letters and spaces only) finds no certified row with the same statement as any of the 20 tasks, so each row names the closest certified rows it follows or differs from (notes.precedentsUsed). || notes.precedentsUsed: Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 856b82b, each read from a local copy (in /home/user/work/payloads/ or a batch folder) whose sha256 matches the ledger, asserted by script before use (common.py and build436.py in /home/user/work/scratch/L436gen); the certified rows cited on the rows of this dossier are from: L420 (25-1064.00, LEAN-25-1064.00-L420.json, sha256 8181f5a69a47e91e83c8a9b7469660f93f3523c555fdc697f55c7461fa8a6dd1, certified by CL-LEAN-20261221-A466-r1.json); L237c2 (25-3041.00, LEAN-25-3041.00-L237c2.json, sha256 e54cce02509daac8018bfb73abb63e8e48346e8294b2ab60b3147975d6778b04, certified by CL-LEAN-20261217-A311-r1.json); L252 (25-9031.00, LEAN-25-9031.00-L252.json, sha256 ac9ffe601741b220a702bd16c7105236e0ccc690712fee60e8c5808fedb37538, certified by CL-LEAN-20261217-A280-r1.json); L220c1 (25-9042.00, LEAN-25-9042.00-L220c1.json, sha256 9048eb093eef695bfa80f4b5a1a70ee467333457d5ee5ecd5436d83cba5b6f3f, certified by CL-LEAN-20261217-A294-r1.json); L345r2 (25-9043.00, LEAN-25-9043.00-L345r2.json, sha256 f9704d367a8b4da7d70468f41e5827d0b78e479f8450ac1de0cf0aaf1e32b04a, certified by CL-LEAN-20261218-A399-r1.json). The two 25-9 payloads not on disk at the start (L117c1 and L345r2) were downloaded from Drive and checked against their ledger sha256 before use; L117c1 (25-9021.00) was read and none of its rows is cited.",
+        "keyflowosPin": "KEYFLOWOS 87960196cd (origin/main 87960196cd172ec1827535e120da01b29e35384f, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[note] REVIEW-25-9044.00-L436: Task 10962 (meet with supervisors to discuss grades or complete grade-related paperwork) is partial on the paperwork half. The act is a meeting (conferring, missing under LC-D55c; certified 6846 and 22472 missing). It is defensible under LC-D64 ('record the task produces') but the weakest of the six partials, and the cited precedent 6010 is a pure record-keeping task. Fix suggested: Consider rating missing, or say on the row that the partial rests only on the grade sheet and custom-field grades. Not a hold.",
+          "[note] REVIEW-25-9044.00-L436: O*NET emerging_tasks.csv has 1 row for 25-9044.00 ('Correspond with students through email to address their questions and concerns', New, 07/2016); the dossier does not mention it, unlike other dossiers that state the count. Fix suggested: Add 'emerging_tasks.csv holds 1 row for this occupation' and rate it (a communicating act, missing; Gmail send needs revenue write, which the assistant is not given).",
+          "[note] REVIEW-25-9044.00-L436: Office-hours row says a reminder email goes to the booking's contact where Gmail is connected and the reminder setting is above 0; the code also needs the contact to have an email and the booking to be Pending or Confirmed (flow.listener.ts:565-615). Fix suggested: Add 'with an email and a Pending or Confirmed booking'.",
+          "[note] REVIEW-25-9044.00-L436: Precedent counts (25-9: 4, 25-1: 28) are stated at atlas 856b82b and reproduce there; the corpus has since moved (25-1 now has more certified dossiers). Fix suggested: None; the label names the commit."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L436",
+        "file": "LEAN-L436-followups.json",
+        "sourceFile": "followups.json (batch folder L436; r1, the only followups file of the batch, accepted by the PASS dossier reviews that name it as followupsPayload), uploaded as LEAN-L436-followups.json",
+        "sha256": "af463e3e00309a752521a363977fbaf523cd180586d58ed91fb3df602e5a2230",
+        "bytes": 5163,
+        "driveFileId": "1uFk4j16KhgFCBw6B2S23Lhw3Dn2H6M0i",
+        "receiptFile": "LEAN-L436-followups-receipt.json",
+        "receiptSha256": "3e1c297ee04e9ce0e143ae41779e8b479bbac7058e0df8a9ac4b98b31ac05dda",
+        "receiptDriveFileId": "1qo8p1U8S01yDazgQqPIVjTMz97uGaBBQ",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L436",
+        "review": {
+          "files": [
+            "REVIEW-15-1299.05-L436-reviewer-sonnet-L436.json",
+            "REVIEW-25-9044.00-L436-reviewer-sonnet-L436.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 af463e3e...) in both dossier reviews",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L436",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "af463e3e00309a752521a363977fbaf523cd180586d58ed91fb3df602e5a2230"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json r1 (the only followups file of the batch): rows [] (no new row) and amendsDrafts [] (no amendment); accepted by the PASS dossier reviews.",
+          "Cites pinned to KEYFLOWOS 87960196cd. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L436: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L436 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A481-r1.json and A440: both occupations certified from r1 (PASS), no HOLD in either folder, no r2, so no notes.holdReview or notes.priorReview. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads, run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 87960196cd (origin/main 87960196cd172ec1827535e120da01b29e35384f, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L436 (both payloads and followups.json). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L436, model claude-sonnet-5-5; recorder session session_017o9EBhgSujo8htk3tDp9Gr/recorder-L436 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified file's productGaps): 15-1299.05: 20 rows: 0 covered, 5 partial (21769, 21771, 21770, 21768, 21785), 15 missing (21776, 21766, 21783, 21782, 21774, 21767, 21773, 21777, 21775, 21780, 21778, 21781, 21784, 21772, 21779) ; 25-9044.00: 20 rows: 0 covered, 6 partial (10956, 10967, 10960, 10962, 10958, 10971), 14 missing (10965, 10955, 10959, 10957, 20878, 10963, 10961, 10966, 10968, 10964, 20879, 20880, 10972, 10973)",
+    "New follow-up rows: none (rows []). Amendments: none (amendsDrafts []). Accepted by the PASS dossier reviews (no separate followups review file in the batch folder). Nothing is filed on KEYFLOWOS main.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): [note] REVIEW-15-1299.05-L436: Row 21768 repeats its precedent phrase twice in a row ('document computer security and emergency measures policies, procedures, and tests' in parentheses twice). Fix suggested: Delete the second parenthesis. || [note] REVIEW-15-1299.05-L436: Journey says a quote is accepted 'at the quote's public link', cited only to the in-app handler (quotes-panel.tsx:716-735); a public page exists (apps/web/src/app/quote/[token]/page.tsx) but is not cited. Fix suggested: Cite the public quote page. || [note] REVIEW-15-1299.05-L436: L418 follow-up amendments are cited as lean-L418/followups.json (the only L418 follow-up file, uploaded, sha matches receipt); it is not yet in the drive/ certified set. Fix suggested: None; the path is correct. || [note] REVIEW-15-1299.05-L436: Precedent count (15-1: 23) is stated at atlas 856b82b and reproduces there; the corpus has since moved. Fix suggested: None. || [note] REVIEW-25-9044.00-L436: Task 10962 (meet with supervisors to discuss grades or complete grade-related paperwork) is partial on the paperwork half. The act is a meeting (conferring, missing under LC-D55c; certified 6846 and 22472 missing). It is defensible under LC-D64 ('record the task produces') but the weakest of the six partials, and the cited precedent 6010 is a pure record-keeping task. Fix suggested: Consider rating missing, or say on the row that the partial rests only on the grade sheet and custom-field grades. Not a hold. || [note] REVIEW-25-9044.00-L436: O*NET emerging_tasks.csv has 1 row for 25-9044.00 ('Correspond with students through email to address their questions and concerns', New, 07/2016); the dossier does not mention it, unlike other dossiers that state the count. Fix suggested: Add 'emerging_tasks.csv holds 1 row for this occupation' and rate it (a communicating act, missing; Gmail send needs revenue write, which the assistant is not given). || [note] REVIEW-25-9044.00-L436: Office-hours row says a reminder email goes to the booking's contact where Gmail is connected and the reminder setting is above 0; the code also needs the contact to have an email and the booking to be Pending or Confirmed (flow.listener.ts:565-615). Fix suggested: Add 'with an email and a Pending or Confirmed booking'. || [note] REVIEW-25-9044.00-L436: Precedent counts (25-9: 4, 25-1: 28) are stated at atlas 856b82b and reproduce there; the corpus has since moved (25-1 now has more certified dossiers). Fix suggested: None; the label names the commit."
+  ]
+}

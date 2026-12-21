@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L436",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "af463e3e00309a752521a363977fbaf523cd180586d58ed91fb3df602e5a2230"
+ },
+ "result": "PASS",
+ "payload": {
+  "file": "LEAN-15-1299.05-L436.json",
+  "sha256": "ae5f09111d23e702b975f2ef0f585ae761e36f6ea8edb09f26a917ceb5e4be31"
+ },
+ "checked": "Information Security Engineers (15-1299.05), tier C, 20 Core tasks, pin 87960196cd (own git archive; no checkout), atlas 856b82b. Hashes matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET by script: all 20 task ids, statements, types, IM values, task_statements 2706-2725 and ratings rows, every 'above N' rank, 90 software rows (Hot 58, In Demand 13), occupation_data:134, emerging_tasks 0 rows, relevance.csv:134 tier C, lane list line 457, admitted but not lean-certified. Status recount 0 covered/5 partial/15 missing as stated. 34 precedent refs (L418r2, L405r2, L211c1, L216c1, L340r2, L202c1, L196c2, L253c1, L284) asserted by script against sha256-matched certified payloads (L418r2 and L405r2 downloaded and hash-checked): 0 mismatches; the one same-statement row (task 21776 = L418r2 21758, missing) is the only one among 433 payloads scanned; 15-1 count 23 reproduces at 856b82b. Partials: 21769 and 21770 (scheduling half, booking assigns the engineer) follow certified 15-1241 18960/18959 and 15-1212 5318 under LC-D64(1), with the monitoring and assessing halves rated missing as 1320, 5316, 21755; 21771, 21768, 21785 (generator-drafted written standard, documentation, report) follow 1298, 21791, 21764, 5322, 21765, 21805. KEYFLOW's own security features (sign-in, permission grid, 'Only their book', password breach check) are named only to be excluded and count on no row; no partial rests on them. Planning rows 21774/21777 missing as 18968, 5314, 1431, 1402. 64 path:line cites resolve; read: generator gate, Data Breach Response Plan/Data Handling/AUP/SOP/Risk Assessment types (document-taxonomy 224, 254, 256, 262, 281), listing routes without module scope (documents.controller 54-66), Helpdesk and Governance deferred (v1-modules 189-199, 605-610) and not counted, trinidad-compliance-rules 60-67 (regulatedIndustry only, names no body), quote accept handler, compose-modal send loop, policy-engine tiers. Term counts reproduce: penetration, pen.?test, firewalls?, intrusions?, SIEM 0; vulnerab 4 lines in 4 files; breach 34 lines in 18 files; 3,439 files. Onboarding matcher replay reproduces (consult keyword; cybersecurity and security engineering fall back to Consulting). About 35 absolute-word sentences checked; none contradicted. Journey bookings all name staff. roleAccess: generator users hold operations write and settings read; ownedEvents empty with honest note. No law, body, licence, standard or regulated data named; ttNote and licensing UNVERIFIED.",
+ "followupVerdicts": [
+  {
+   "item": "rows (none) and amendsDrafts (none)",
+   "verdict": "OK. No new row. WORK-LEDGER counts (106/361/171) and term searches reproduce at the pin (vulnerab 1 row, OQ-RND-F-02, not about a client). refchk2 MISS items are false positives, confirmed: the L211 amendment of L003 FU-ATLAS-INCIDENT is in drive/LEAN-L211-followups.json (a security violation on a client's system, user involved, procedure broken, containment, discussion, repeat count) and the L418 amendment of L230 FU-ATLAS-SOFTWARE-DEFECT-LOG is in lean-L418/followups.json (sha matches its Drive receipt: finding severity, status cycle with retest, narrow read scope). Other holders confirmed: L211 amendment of FU-ATLAS-MAINTENANCE-PLAN points (1) measures per client system, (3) recurring tests and assessments with findings, (4) access review; L358 amendment point (2) security event; L418 amendment of L001 FU-ATLAS-SERVICE-CONSENT (authorisation to test); L057 IT-SUPPORT-REQUEST with L182 amendment; L011 RECORD-FILING; L057 MEMBER-SIGN-IN-SECURITY; L004 STAFF-FILE (training given)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 21768 repeats its precedent phrase twice in a row ('document computer security and emergency measures policies, procedures, and tests' in parentheses twice).",
+   "fix": "Delete the second parenthesis."
+  },
+  {
+   "severity": "note",
+   "text": "Journey says a quote is accepted 'at the quote's public link', cited only to the in-app handler (quotes-panel.tsx:716-735); a public page exists (apps/web/src/app/quote/[token]/page.tsx) but is not cited.",
+   "fix": "Cite the public quote page."
+  },
+  {
+   "severity": "note",
+   "text": "L418 follow-up amendments are cited as lean-L418/followups.json (the only L418 follow-up file, uploaded, sha matches receipt); it is not yet in the drive/ certified set.",
+   "fix": "None; the path is correct."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent count (15-1: 23) is stated at atlas 856b82b and reproduces there; the corpus has since moved.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Verified clean otherwise: no hold-level defect.",
+   "fix": "None."
+  }
+ ]
+}

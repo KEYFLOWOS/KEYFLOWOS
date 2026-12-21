@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L436",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "af463e3e00309a752521a363977fbaf523cd180586d58ed91fb3df602e5a2230"
+ },
+ "result": "PASS",
+ "payload": {
+  "file": "LEAN-25-9044.00-L436.json",
+  "sha256": "90fed018bcca4697018bec060c9a502c85fe61c1f4eefce305783ecf53eacd6d"
+ },
+ "checked": "Teaching Assistants, Postsecondary (25-9044.00), tier C, 20 tasks (13 Core, 7 Supplemental), pin 87960196cd (own git archive of apps, packages, docs/reconstruction; no checkout), atlas 856b82b. Hashes of both payloads and followups matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET by script vs pinned CSVs: all 20 task ids, statements, types, IM values, task_statements 7481-7500 and ratings rows, every 'above N' rank, 21 software rows (Hot 10, In Demand 2), occupation_data:365, relevance.csv:365 tier C, lane list line 456, not certified. Found 1 emerging_tasks row (email correspondence with students) not mentioned (minor). Status recount 0 covered/6 partial/14 missing as stated. 36 'row N (statement; occ, status, ledger)' precedent refs asserted by script against the sha256-matched certified payloads (L420, L252, L220c1, L237c2, L345r2; two downloaded and hash-checked): 0 mismatches; 25-9 count 4 and 25-1 count 28 reproduce at 856b82b; no certified row has the same statement as any task (433 payloads scanned). 71 distinct path:line cites resolve; read: generator gate documents.controller.ts:21 (class-level HiddenModuleWrites operations), calendar dialog fields (no contact/staff/attendee), status options, text download, clash rule bookings.service.ts:1366-1380 and booking-form.tsx:245, availability windows :1241-1256, public page staffId||undefined :971, reminder window 23-25 h and do-not-contact refusal, approval types and policy-engine tiers, plan limits (1 Free, 5 Flow; warehouses 1/3), Staff preset, 'Only their book', DocumentInstance has no contact link. Group class not held as one booking per student: stated correctly (clash rule, in-app form needs staff). Term counts reproduce: teaching assistants?, syllab, proctor, gradebook 0 lines; office hours 1; tutorials? 1; 3,439 files; document-taxonomy search 0. Onboarding matcher replay reproduces. About 30 absolute-word sentences checked; none contradicted. Rating rule: 10956, 10967, 10960, 10958, 10971 follow certified siblings (22464/22493, 6011/22444, 6008, 6015, 6019/22477); 10962 is the weakest partial (meeting is conferring; rated on the paperwork half under LC-D64) and is a note. No partial rests on an unruled owner question; public-university framing cites L033 FU-ATLAS-PUBLIC-BODY-SCOPE and its L239 amendment correctly (L239 amendment (b) adds public universities' teaching). roleAccess: every role using the generator holds operations write and settings read; ownedEvents empty. No law, board, licence or regulated claim; ttNote and licensing UNVERIFIED and name nothing. No hidden module counted as coverage (Learn, Procurement, Suppliers).",
+ "followupVerdicts": [
+  {
+   "item": "rows (none) and amendsDrafts (none)",
+   "verdict": "OK. No new row. Holders confirmed by script in the drive files: L068 FU-ATLAS-STUDENT-RECORD parts (3) and (4); L239 amendment points (1) syllabus and (2) assessment components and its PUBLIC-BODY-SCOPE amendment (teaching of public universities); L220 amendment point (3) assistant results confirmed by teacher; L237 amendment (per-session record, progress); L252 amendment point (3) naming L004 FU-ATLAS-STAFF-FILE; L002 SLOT-CAPACITY; L023 SUPPLIER-BILL-DETAIL; L033 PUBLIC-BODY-SCOPE. WORK-LEDGER counts (106/361/171) and the 0-hit term searches reproduce. Minor: attendance per class is held by L068 part (3) and the L003 amendment of SLOT-CAPACITY, not L002 itself."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Task 10962 (meet with supervisors to discuss grades or complete grade-related paperwork) is partial on the paperwork half. The act is a meeting (conferring, missing under LC-D55c; certified 6846 and 22472 missing). It is defensible under LC-D64 ('record the task produces') but the weakest of the six partials, and the cited precedent 6010 is a pure record-keeping task.",
+   "fix": "Consider rating missing, or say on the row that the partial rests only on the grade sheet and custom-field grades. Not a hold."
+  },
+  {
+   "severity": "note",
+   "text": "O*NET emerging_tasks.csv has 1 row for 25-9044.00 ('Correspond with students through email to address their questions and concerns', New, 07/2016); the dossier does not mention it, unlike other dossiers that state the count.",
+   "fix": "Add 'emerging_tasks.csv holds 1 row for this occupation' and rate it (a communicating act, missing; Gmail send needs revenue write, which the assistant is not given)."
+  },
+  {
+   "severity": "note",
+   "text": "Office-hours row says a reminder email goes to the booking's contact where Gmail is connected and the reminder setting is above 0; the code also needs the contact to have an email and the booking to be Pending or Confirmed (flow.listener.ts:565-615).",
+   "fix": "Add 'with an email and a Pending or Confirmed booking'."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts (25-9: 4, 25-1: 28) are stated at atlas 856b82b and reproduce there; the corpus has since moved (25-1 now has more certified dossiers).",
+   "fix": "None; the label names the commit."
+  },
+  {
+   "severity": "note",
+   "text": "Verified clean otherwise: no hold-level defect.",
+   "fix": "None."
+  }
+ ]
+}
