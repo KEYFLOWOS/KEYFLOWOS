@@ -1,0 +1,287 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A473-r1",
+  "ledgerSequence": "A473",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L427",
+  "timestampUtc": "2026-12-21T09:50:08Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L427",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1231.00",
+    "51-8099.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1231.00",
+      "title": "Computer Network Support Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L427",
+      "authorBatch": "L427",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1231.00-L427r2.json",
+        "sha256": "e6c538e7ff28c81918972e1d54915c2dfaf06e8ed84cd670c1ddaedee799d6c5",
+        "bytes": 134697,
+        "driveFileId": "1KVShEfM-hXD7PPZS-Mpjqfw8JVb87Q3h",
+        "receiptFile": "LEAN-15-1231.00-L427r2-receipt.json",
+        "receiptSha256": "08d8e303f8ae9cdba30707b7085534de846762f161124170aa40369bcffa14fb",
+        "receiptDriveFileId": "1BIeoa7x1y1dhmiUfaMzFuKlsiRxO_wda"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1231.00-L427r2-reviewer-sonnet-L427r2.json",
+        "sha256": "64e3640a4a1cbfd3f42105ae3a8d125a71a5839b2834c847c3479d306b22ae07",
+        "branchPath": "reviews/LEAN/REVIEW-15-1231.00-L427r2-reviewer-sonnet-L427r2.json",
+        "driveFileId": "1p8qHrMu1fxsuN-h-wiVjV2swY-l_aXM4",
+        "receiptSha256": "d259cf8ea2803c12fdc46d70ffbf25ef2e79a3a2d597cc121925aa5abfb8e36c",
+        "receiptDriveFileId": "1pYLz1HYPvzZD75EmBjAI1YgfG1bJSpSF",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-15-1231.00-L427r2.json), the highest revision, whose latest review (REVIEW-15-1231.00-L427r2-reviewer-sonnet-L427r2.json) is a PASS (a delta review of r2 against the r1 review). Tier C (relevance.tier C, score 23.7, research/RP-DOSSIER-PURPOSE/relevance.csv:115), taken from the file under LC-D60, in Claude's lane under LC-D65 (scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified r2 payload, rerun by this recorder. The r1 payload (LEAN-15-1231.00-L427.json, sha256 254e8d8a70db110cd089dc84b30b6775df932a4ff026f32fe03e8deee3769911, batch 'L427', same author) was reviewed PASS with minors (REVIEW-15-1231.00-L427-reviewer-sonnet-L427.json); it was not certified. Why r2 was made: the orchestrator asked for r2 to correct statements the reviewer had rated minor. Row 18998 and the records said a unit's make, model and serial were 'not held', but the owner-only Settings > Compliance equipment register keeps a label, serial number, site, warranty and next PM or calibration date (r1 minor); row 19005 said a report is 'sent from the document page' where the page's email goes to the member who asks; held-record field lists lacked 'including'. r2 names the register as context on 18998 (rating unchanged), rewords 19005, qualifies the record, adds 'including', and marks the 'routers?' count as a word-boundary match. The r2 change (revision of L427, r 2), as its revision.changes lists it, was rechecked by the same reviewer as a delta (script diff of r1 against r2: only the paths named in revision.changes changed; every productGaps duty, status and followUp identical) and passed. No status changed. Gaps (recomputed by this recorder by script from productGaps of the r2 file): 26 rows: 0 covered, 6 partial (18993, 19006, 19008, 19007, 19005, 19012), 20 missing (19004, 18991, 19003, 18995, 18992, 18997, 19002, 19010, 18994, 18989, 19000, 18990, 18998, 19001, 18999, 19009, 19014, 19013, 18996, 19011). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L427, batch 'L427r2' (the r1 payload declares batch 'L427'), as found. The r1 PASS review is kept as notes.priorReview. Not a supersession: 15-1231.00 was never lean-certified before. Pin KEYFLOWOS 5fb14e6fc1 (origin/main 5fb14e6fc1d0c130c7343e4e5653b165ae935eba, commit time 09:25:45 UTC on 2026-12-20, merge of PR #881 'docs/fu-plan-and-runbook-hygiene', as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository).",
+        "counts": {
+          "rows": 26,
+          "covered": 0,
+          "partial": 6,
+          "missing": 20,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "18993",
+              "19006",
+              "19008",
+              "19007",
+              "19005",
+              "19012"
+            ],
+            "missing": [
+              "19004",
+              "18991",
+              "19003",
+              "18995",
+              "18992",
+              "18997",
+              "19002",
+              "19010",
+              "18994",
+              "18989",
+              "19000",
+              "18990",
+              "18998",
+              "19001",
+              "18999",
+              "19009",
+              "19014",
+              "19013",
+              "18996",
+              "19011"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom): new dossier, batch L427; each of the 26 rows written for its own task (rows_ns.py with frag427.py, fragx.py and gen427.py in /home/user/work/scratch/L427gen), rated against the 22 certified dossiers of minor group 15-1 listed by certified.py at atlas c2bdb36, each payload matched by its sha256 (cert.tsv and certpaths.tsv in /home/user/work/scratch/L427gen): L182c1 (15-1211.00), L228r2 (15-1211.01), L211c1 (15-1212.00), L224r2 (15-1221.00), L196c2 (15-1232.00), L340r2 (15-1241.00), L399 (15-1241.01), L202c1 (15-1242.00), L403 (15-1243.00), L333 (15-1243.01), L216c1 (15-1244.00), L283 (15-1251.00), L234r2 (15-1252.00), L230r5 (15-1253.00), L261r2 (15-1254.00), L240c1 (15-1255.00), L358r2 (15-1299.01), L346r2 (15-1299.03), L418r2 (15-1299.04), L405r2 (15-1299.06), L205c1 (15-1299.08), L058c3 (15-1299.09); L216c1 (15-1244.00, network and computer systems administrators), L196c2 (15-1232.00, computer user support specialists) and L399 (15-1241.01) closest; with L057c2 (11-3021.00), L200c2 (49-2022.00) and L013c1 (43-6014.00) for single rows; every certified row named on a row quoted with its statement, code, status and ledger read by script from its certified payload (frag427.P, which asserts the status)",
+        "keyflowosPin": "KEYFLOWOS 5fb14e6fc1 (origin/main 5fb14e6fc1d0c130c7343e4e5653b165ae935eba, commit time 09:25:45 UTC on 2026-12-20, merge of PR #881 'docs/fu-plan-and-runbook-hygiene', as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "r1 minors (row 18998 register not named; row 19005 'sent from the document page'; 'including' missing on held-record lists) were fixed in r2 and stay in the r1 PASS review as backlog.",
+          "[minor] r2 review: Row 18998 ends 'Not held: ... and a model field the v1 form sends'. The v1 form does not send a model (only the save route takes one, reusable-capabilities.dto.ts:249-261), so the sentence reads as the opposite of what the same row says earlier. Fix suggested: 'a model field, which the save route takes but the v1 form does not send'. Left as backlog; payload not edited.",
+          "[note] r2 review: row 19005 still says a client send goes through the document text in the Gmail composer (revenue write); the document page itself only emails the member who asks, as the r2 wording now says. [note] r1 review: 19012 'Run monthly network reports' is a borderline partial, consistent with L399 16065 and the certified 'run reports' rows."
+        ],
+        "priorReview": {
+          "file": "REVIEW-15-1231.00-L427-reviewer-sonnet-L427.json",
+          "result": "PASS",
+          "sha256": "0fa42f358cf21dac5464faf725beffcd48f92475b3ec1ee024a58ecdbe350907",
+          "payloadSha256": "254e8d8a70db110cd089dc84b30b6775df932a4ff026f32fe03e8deee3769911",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+          "branchPath": "reviews/LEAN/REVIEW-15-1231.00-L427-reviewer-sonnet-L427.json",
+          "driveFileId": "11q3B9LLv66Xf75EDwIhl-aRB3E3myOCz",
+          "receiptSha256": "30a15f0a880966f30547ecb44889561de4a7f0a5662e74a53304020da51732f2",
+          "receiptDriveFileId": "1YZaO2PT3vH296AIYTeShU7Q2rU1kmzTQ",
+          "note": "r1 PASS with minors, superseded before certification by r2 (revision asked by the orchestrator to correct the statements the reviewer rated minor)"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1231.00-L427r2-reviewer-sonnet-L427r2.json",
+          "result": "PASS",
+          "sha256": "64e3640a4a1cbfd3f42105ae3a8d125a71a5839b2834c847c3479d306b22ae07",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+          "payloadSha256": "e6c538e7ff28c81918972e1d54915c2dfaf06e8ed84cd670c1ddaedee799d6c5"
+        }
+      }
+    },
+    {
+      "id": "51-8099.01",
+      "title": "Biofuels Processing Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L427",
+      "authorBatch": "L427",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-8099.01-L427r2.json",
+        "sha256": "3010853e6971f0ca6743068425af01691d94d577252dcc10cb7a12645236b2ee",
+        "bytes": 83306,
+        "driveFileId": "1ZTmXqO8OBa9Vmw-LLQvTHLowlT5vNdfr",
+        "receiptFile": "LEAN-51-8099.01-L427r2-receipt.json",
+        "receiptSha256": "708aece21c926871a161431e1776109ba6d598efa33f07f7547c7f739e1a16ad",
+        "receiptDriveFileId": "1DcdTrc9LqPzcy-IJb5kINqAXDjzf1NkX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-8099.01-L427r2-reviewer-sonnet-L427r2.json",
+        "sha256": "943eb4aad2c738fc974ee7b9b7d071eed91005e797a53d10317084e7ba5cf3d9",
+        "branchPath": "reviews/LEAN/REVIEW-51-8099.01-L427r2-reviewer-sonnet-L427r2.json",
+        "driveFileId": "1dhTEV8VOlO_rdsHJ3aLf7vXc4SO-fFGL",
+        "receiptSha256": "20b4efeb5ca7f29baecb3069f30634dac51075da0b0ac606d51906803dd9d3f3",
+        "receiptDriveFileId": "1KyOU-0MtKReulAzXdubEKuoDCh6SQtUx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-51-8099.01-L427r2.json), the highest revision, whose latest review (REVIEW-51-8099.01-L427r2-reviewer-sonnet-L427r2.json) is a PASS (a delta review of r2 against the r1 review). Tier C (relevance.tier C, score 23.5, research/RP-DOSSIER-PURPOSE/relevance.csv:907), taken from the file under LC-D60, in Claude's lane under LC-D65 (scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified r2 payload, rerun by this recorder. The r1 payload (LEAN-51-8099.01-L427.json, sha256 d7e64147d9758913ce7b3aaedc045e4ff0d2b85f97991c27b77be14321db1060, batch 'L427', same author) was reviewed PASS with minors (REVIEW-51-8099.01-L427-reviewer-sonnet-L427.json); it was not certified. Why r2 was made: the orchestrator asked for r2 to correct statements the reviewer had rated minor. Row 17835 said the Settings > Compliance equipment register keeps a unit's next PM or calibration date and also listed 'the next service due' under Not held (r1 minor), the 'Plant equipment unit' record was 'not held' though the owner-only register keeps a label, serial, site, warranty and next PM date, held-record field lists lacked 'including', and the timing note on row 17828 mis-described a dropped clause. r2 fixes these (17835 and 17824 status unchanged). The r2 change (revision of L427, r 2), as its revision.changes lists it, was rechecked by the same reviewer as a delta (script diff of r1 against r2: only the paths named in revision.changes changed; every productGaps duty, status and followUp identical) and passed. No status changed. Gaps (recomputed by this recorder by script from productGaps of the r2 file): 19 rows: 0 covered, 3 partial (17828, 17829, 17826), 16 missing (17830, 17821, 17825, 17820, 17822, 17819, 17827, 17832, 17818, 17831, 17823, 17833, 17835, 17824, 17836, 17834). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L427, batch 'L427r2' (the r1 payload declares batch 'L427'), as found. The r1 PASS review is kept as notes.priorReview. Not a supersession: 51-8099.01 was never lean-certified before. Pin KEYFLOWOS 5fb14e6fc1 (origin/main 5fb14e6fc1d0c130c7343e4e5653b165ae935eba, commit time 09:25:45 UTC on 2026-12-20, merge of PR #881 'docs/fu-plan-and-runbook-hygiene', as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository).",
+        "counts": {
+          "rows": 19,
+          "covered": 0,
+          "partial": 3,
+          "missing": 16,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "17828",
+              "17829",
+              "17826"
+            ],
+            "missing": [
+              "17830",
+              "17821",
+              "17825",
+              "17820",
+              "17822",
+              "17819",
+              "17827",
+              "17832",
+              "17818",
+              "17831",
+              "17823",
+              "17833",
+              "17835",
+              "17824",
+              "17836",
+              "17834"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom): new dossier, batch L427; each of the 19 rows written for its own task (rows_bf.py with frag427.py, fragx.py and gen427.py in /home/user/work/scratch/L427gen), rated against the 2 certified dossiers of minor group 51-8 listed by certified.py at atlas c2bdb36, each payload matched by its sha256 (cert.tsv and certpaths.tsv in /home/user/work/scratch/L427gen): L332 (51-8031.00), L422 (51-8092.00); the closely related L207c1 (11-3051.03, biofuels production managers; downloaded from Drive by its driveFileId and matched by sha256) and L083c4 (11-3051.00); with L261r2 (51-9124.00), L339 (53-7121.00), L186c1 (13-1041.01), L249 (31-1132.00), L375r2 (53-6011.00), L420 (19-4042.00), L367 (53-7051.00), L419r2 (17-3026.00), L274 (49-2094.00), L416 (17-3023.00), L421 (17-3027.01) and L216c1 (15-1244.00) for single rows; every certified row named on a row quoted with its statement, code, status and ledger read by script from its certified payload (frag427.P, which asserts the status)",
+        "keyflowosPin": "KEYFLOWOS 5fb14e6fc1 (origin/main 5fb14e6fc1d0c130c7343e4e5653b165ae935eba, commit time 09:25:45 UTC on 2026-12-20, merge of PR #881 'docs/fu-plan-and-runbook-hygiene', as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "r1 minors (row 17835 contradiction on the next service due; 'including' missing; timing note on 17828 and the 'routers?' filter) were fixed in r2 and stay in the r1 PASS review as backlog.",
+          "[minor] r2 review: Row 17835 now reads 'so a technician cannot save there, so a unit's next PM or calibration date is held there': a run-on with a doubled 'so'; the register saves per business, so 'next PM ... is held there' is true only for what the owner entered. Fix suggested: split into two sentences and say the owner enters the date. Left as backlog; payload not edited.",
+          "[note] r1 and r2 reviews: Atlas HEAD moved past c2bdb36 (2867d8c, 711 certified ids); the author's precedent counts match at the commit named for them."
+        ],
+        "priorReview": {
+          "file": "REVIEW-51-8099.01-L427-reviewer-sonnet-L427.json",
+          "result": "PASS",
+          "sha256": "d43005c615f8b84e4b98d5fbbf0bc28e164563a0504bda6d9f2cd802b1e111c2",
+          "payloadSha256": "d7e64147d9758913ce7b3aaedc045e4ff0d2b85f97991c27b77be14321db1060",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+          "branchPath": "reviews/LEAN/REVIEW-51-8099.01-L427-reviewer-sonnet-L427.json",
+          "driveFileId": "1AFvxK1XtadRc6U6LQbuoMWMc1AogNT1a",
+          "receiptSha256": "819fae6ab57c23a65bca533d8e69f252c1d4bbed78de3fa1f494e28b500e12cf",
+          "receiptDriveFileId": "104MZnRgqkXFvqFv6LhpTZmtNwVURRmd1",
+          "note": "r1 PASS with minors, superseded before certification by r2 (revision asked by the orchestrator to correct the statements the reviewer rated minor)"
+        },
+        "fixReview": {
+          "file": "REVIEW-51-8099.01-L427r2-reviewer-sonnet-L427r2.json",
+          "result": "PASS",
+          "sha256": "943eb4aad2c738fc974ee7b9b7d071eed91005e797a53d10317084e7ba5cf3d9",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+          "payloadSha256": "3010853e6971f0ca6743068425af01691d94d577252dcc10cb7a12645236b2ee"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L427",
+        "file": "LEAN-L427-followups.json",
+        "sourceFile": "followups.json (batch folder L427; r1, the only followups file of the batch, accepted by the PASS review), uploaded as LEAN-L427-followups.json",
+        "sha256": "2ca6ff45dc71fa4c7974cc789e7b7fcbffb02619e92ba0948f6f7cf656bc03ea",
+        "driveFileId": "1dIpm8fRPpsCA57wooU8x20p2-R02oYsN",
+        "receiptFile": "LEAN-L427-followups-receipt.json",
+        "receiptSha256": "8ff784259ce340364a8502987f564c5fc94b35100446d0c4e2d155393e3585e8",
+        "receiptDriveFileId": "1a1WyJ9GtxRbSlC7RDRnuvB5GZs994u1-",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L427",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-followups-L427-reviewer-sonnet-L427.json",
+          "sha256": "260035e707c228b2ebbb05ed9c41af6089486698239a0675981f0faf80548329",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L427-reviewer-sonnet-L427.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+          "payloadSha256": "2ca6ff45dc71fa4c7974cc789e7b7fcbffb02619e92ba0948f6f7cf656bc03ea",
+          "driveFileId": "1pCuwsc6qW8mLDLub3J4g_kOtnX7c4GLc",
+          "receiptSha256": "83e3dc428e814ddf5904649a7df2e46d542703ee9fff127ccb7bc18e7d954879",
+          "receiptDriveFileId": "1hMxGa0wtJVKrZNfAWKYbY40z2IQj8EaZ"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "rows []: NO new row. ONE amendment (draft only) of L040 FU-ATLAS-PRODUCE-INTAKE (earlier amendments L137r2, L225r2, L362): a collection ticket for a liquid feedstock (used cooking oil) collected by volume in litres, with water and solids deducted and the load accepted, downgraded or refused, a free collection recorded as well as a paid one, and the accepted volume carried as a feedstock lot into the batch (51-8099.01 rows 17827, 17832, 17834). Reviewed PASS: base exists, amendment new, cites verify.",
+          "Cites pinned to KEYFLOWOS 5fb14e6fc1. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L427: 0 new rows, 1 amendment (L040 FU-ATLAS-PRODUCE-INTAKE)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L427 (two new occupations under LC-D65), in the shape of CL-LEAN-20261217-A271-r1.json (r1 PASS with minors, revised to r2 and certified from r2): both occupations certified from r2, each with notes.priorReview (the r1 PASS) and notes.fixReview (the r2 delta PASS). relevanceTier 'C' on each entry. No supersession.",
+    "Why r2: both dossiers PASSED at r1; the orchestrator asked for r2 to correct two 'not held' statements the reviewer had rated minor (the owner-only Settings > Compliance equipment register holds make/serial-type fields, a unit's label, serial, site, warranty and next PM or calibration date), plus the 'including' wording of held-record field lists. Both r2 payloads passed delta reviews; no status moved.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified r2 payloads (also on both r1 payloads), run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 5fb14e6fc1 (origin/main 5fb14e6fc1d0c130c7343e4e5653b165ae935eba, commit time 09:25:45 UTC on 2026-12-20, merge of PR #881 'docs/fu-plan-and-runbook-hygiene', as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+    "Authors, as each file declares, recorded as found: payloads session_017o9EBhgSujo8htk3tDp9Gr/author-L427 (r1 batch 'L427', r2 batch 'L427r2'); followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L427. Reviewer as found in every review file, including both r2 delta reviews whose file names say L427r2: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427, model claude-sonnet-5-5; recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L427 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified r2 file): 15-1231.00: 26 rows: 0 covered, 6 partial (18993, 19006, 19008, 19007, 19005, 19012), 20 missing (19004, 18991, 19003, 18995, 18992, 18997, 19002, 19010, 18994, 18989, 19000, 18990, 18998, 19001, 18999, 19009, 19014, 19013, 18996, 19011); 51-8099.01: 19 rows: 0 covered, 3 partial (17828, 17829, 17826), 16 missing (17830, 17821, 17825, 17820, 17822, 17819, 17827, 17832, 17818, 17831, 17823, 17833, 17835, 17824, 17836, 17834)",
+    "New follow-up rows: none (rows []). Amendments: 1 — L040 FU-ATLAS-PRODUCE-INTAKE: a collection ticket for a liquid feedstock collected by volume (51-8099.01 rows 17827, 17832, 17834), reviewer verdict PASS. Nothing is filed on KEYFLOWOS main.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): [minor] REVIEW-15-1231.00-L427r2: row 18998 says 'a model field the v1 form sends' but the v1 form does not send a model (only the save route takes one, reusable-capabilities.dto.ts:249-261). || [minor] REVIEW-51-8099.01-L427r2: row 17835 is a run-on with a doubled 'so'; the register saves per business, so the next-PM date is held only for what the owner entered. || [minor] REVIEW-followups-L427: the amendment says litres 'to two decimals'; the L060 base says 'at least two decimals'.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names. All were copied byte-exact to /home/claude/up/L427 and uploaded to Drive Claude/ (4 payload revisions, 5 review files, followups.json as LEAN-L427-followups.json, this ledger), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L427/receipts/.",
+    "Lean total: 716 before, 718 after: two net-new ids, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 716,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) after CL-LEAN-20261221-A472-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 718
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

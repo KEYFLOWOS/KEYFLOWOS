@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1231.00-L427.json",
+  "sha256": "254e8d8a70db110cd089dc84b30b6775df932a4ff026f32fe03e8deee3769911"
+ },
+ "result": "PASS",
+ "checked": "LEAN-15-1231.00-L427.json (batch L427, Computer Network Support Specialists), hash 254e8d8a... matched the brief. lean_check.py --onet and lane_check.py pass. O*NET 31.0 by script: 26 tasks (all Core; task_statements.csv:2268-2293), 234 task_ratings rows (19163-19396), 142 software rows (6824-6965; Hot 34, In Demand 10, the 10 names listed match), occupation_data.csv:115, relevance row 115 (23.7, C); task texts, importance values, ordering rule and every 'above N' rank reproduce; 0 emerging_tasks rows. Gap counts recomputed: 0 covered / 6 partial (18993, 19006, 19008, 19007, 19005, 19012) / 20 missing, matching the labels. The 6 partials tested against the rating rule and the certified 15-12xx IT support dossiers and others: documentation and record rows are partial in L399 16076/16077/16078/16065, L196c1/c2 1287, L216c1 1330, L333 16119, L240c1 21713, L283 1274, L340r2 18969/18973, L013c1 20284; 'generate or run reports' rows are partial in the corpus (19012 consistent with L399 16065); 19003 missing consistent with L358r2 14734. A lexical pairing of all 26 tasks against 5,956 certified rows (304 payloads) found no differing-status sibling left unnamed. Every cite resolves at pin 5fb14e6fc1 (git archive, no checkout) and the key ones were read; 23 Lnnn row precedent quotes match the certified payloads, 0 mismatches. Term searches reproduced (3,438 files; 0 for firewalls?, network logs, syslog, bandwidth, fibre optic; wireless 1; backups? 21; help ?desk 155). ownedEvents empty: 0 emitter hits, honest. roleAccess: roles using the document generator hold operations write and settings read; connect none for every role. No law, licence or permit claim. WORK-LEDGER 0 rows for network support, 'help ?desk' 2 rows as labelled. 82 absolute-word sentences extracted; over 15 checked against code (received email is not shown on a v1 page; calendar dialog sends no contact/staff; Gmail send DTO fields), all true. Every draft named on a row holds its gap (L057 IT-SUPPORT-REQUEST with L182 and L196 amendments, L202/L216 MAINTENANCE-PLAN, L358 security event, L211 INCIDENT, WORK-ORDER, research drafts FU-ATLAS-WORK-ORDER and FU-ATLAS-MAINTENANCE-PLAN).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 18998 and the records say units installed per client site with make, model and serial are 'not held', but the owner-only Settings > Compliance equipment register keeps per entry a label, model, serial number, site and warranty (workspace-assets-and-state-panel.tsx). The dossier never mentions that panel. Status (missing; installing and configuring is a physical act) is unaffected.",
+   "fix": "Name the owner-only equipment register in 18998 and qualify 'not held' (one flat list per business, not per client site with devices)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 19005 says a report is 'sent from the document page'; the document page's send-email action only emails the document to the signed-in member's own inbox.",
+   "fix": "Reword to say the document is generated and can be emailed to the member, and a client send goes through the Gmail composer."
+  },
+  {
+   "severity": "minor",
+   "text": "Held-record 'fields' lists for the quote/invoice and generated document have no 'including', so they read as complete lists.",
+   "fix": "Add 'including'."
+  },
+  {
+   "severity": "note",
+   "text": "19012 'Run monthly network reports' is a borderline partial, but is consistent with L399 16065 and the certified 'run reports' rows.",
+   "fix": "None."
+  }
+ ]
+}

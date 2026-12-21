@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1231.00-L427r2.json",
+  "sha256": "e6c538e7ff28c81918972e1d54915c2dfaf06e8ed84cd670c1ddaedee799d6c5"
+ },
+ "result": "PASS",
+ "checked": "Delta review of revision r2 against my r1 review (PASS, minors). Payload hash matched the coordinator's. lean_check.py --onet gives LEAN_OK and lane_check.py gives LANE_OK. A script diff of r1 against r2 shows only the paths named in revision.changes changed (plus the revision block, batch and timing.revisionUtc); every productGaps duty, status and followUp is identical, so no status moved. 15-1231.00 changes: productGaps 18998 (now names the owner-only Settings > Compliance equipment register as context; 'make, model and serial not held' removed), 19005 (the page's email goes to the member who asks; the wording now says 'sent to the client from the document page'), the record 'Client network system with its devices ...' (not held except a unit's label, serial, site and dates on the register), 'including' on the first field of Site visit, Support agreement and bill, and Network documentation records, the 'routers?' word-boundary mark in the scopeStatement, productGapsNote and the shared timing note. Cites read at pin 5fb14e6fc1 (git archive, no checkout): workspace-assets-and-state-panel.tsx:111-125, 234-261, 278-283; compliance/page.tsx:134; nav-config.ts:292; reusable-capabilities.controller.ts:423-431 and 103-111 (owner-only, operations write); reusable-capabilities.dto.ts:249-261. They say what row 18998 and the record claim (form sends label, serial, optional site, warranty expiry and next PM date; the save route also takes model, contact and nextCalibrationAt; the owner only). Rating rule: 18998 (install and integrate hardware and software) stays missing, a physical and technical act, as L196c2 row 1286 (missing); the register entry is context only and counts in no rating. The six partials (18993, 19005, 19006, 19007, 19008, 19012) and 20 missing are unchanged. The r1 findings on 18998, 19005 and 'including' are fixed. The scopeStatement 'routers?' count is now marked as the word-boundary filter (1 hit, command-palette.tsx:250), as I reproduced.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 18998 ends 'Not held: ... and a model field the v1 form sends'. The v1 form does not send a model (only the save route takes one, dto :249-261), so the sentence reads as the opposite of what the same row says earlier.",
+   "fix": "Write 'a model field, which the save route takes but the v1 form does not send'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 19005 still says a client send goes through the document text in the Gmail composer (revenue write); the document page itself only emails the member who asks. The r2 wording now says so.",
+   "fix": "None."
+  }
+ ]
+}

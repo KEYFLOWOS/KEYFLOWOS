@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-8099.01-L427r2.json",
+  "sha256": "3010853e6971f0ca6743068425af01691d94d577252dcc10cb7a12645236b2ee"
+ },
+ "result": "PASS",
+ "checked": "Delta review of revision r2 against my r1 review (PASS, minors). Payload hash matched the coordinator's. lean_check.py --onet gives LEAN_OK and lane_check.py gives LANE_OK. A script diff of r1 against r2 shows only the paths named in revision.changes changed (plus the revision block, batch and timing.revisionUtc); every productGaps duty, status and followUp is identical, so no status moved. 51-8099.01 changes: productGaps 17835 (the Not held list no longer includes the next service due; it now describes the owner-only Settings > Compliance equipment register), 17824 (adds that the register date is saved by the owner only), records 'Plant equipment unit' (now held in part), 'including' on the first field of Feedstock/biodiesel/by-product/spare parts, Shift log and Fuel sale, and the timing note on row 17828. New cites read at pin 5fb14e6fc1 (git archive, no checkout): workspace-assets-and-state-panel.tsx:111-125 (handleAddAsset builds label, serialNumber required, siteLocation optional, warrantyExpiresAt, nextPmAt), :234-261 (the placeholders and the two date inputs, aria-labels Warranty expiry date and Next PM or calibration date), :278-283 (last four entries show label and serial); compliance/page.tsx:134 and nav-config.ts:292; reusable-capabilities.controller.ts:423-431 (PUT assets, RequireModuleScope operations write, assertCapabilitiesOwner) and :103-111 (owner-only check, ForbiddenException BUSINESS_PROFILE_OWNER_ONLY); reusable-capabilities.dto.ts:249-261 (SaveSiteAssetsDto takes model, contactId and nextCalibrationAt, which the form does not send). All say what the dossier claims. Rating rule: 17835 (routine maintenance) and 17824 stay missing, a physical act with the register date only context, consistent with L332 row 930 and L421 row 16603; the L056 21278 and L097 15823 oversight rows differ as the row explains. The new record is honest: faults, calibrations and maintenance done stay not held and the L003/L017/L087 drafts hold them. The timing note on 17828 now describes the dropped clause exactly (Number or Date custom field value; Text custom field kept in the list). The r1 findings on 17835 and the missing 'including' are fixed. No new count or absolute claim was introduced that I could not verify.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 17835 now reads 'so a technician cannot save there, so a unit's next PM or calibration date is held there': a run-on with a doubled 'so'. The register saves per business, so 'next PM ... is held there' is true only for what the owner entered.",
+   "fix": "Split into two sentences and say the owner enters the date."
+  },
+  {
+   "severity": "note",
+   "text": "Atlas HEAD has moved past c2bdb36 (now 2867d8c, 711 certified ids); the author's precedent counts match at the commit named for them.",
+   "fix": "None."
+  }
+ ]
+}

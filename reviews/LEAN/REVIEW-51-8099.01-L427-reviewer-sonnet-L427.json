@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-8099.01-L427.json",
+  "sha256": "d7e64147d9758913ce7b3aaedc045e4ff0d2b85f97991c27b77be14321db1060"
+ },
+ "result": "PASS",
+ "checked": "LEAN-51-8099.01-L427.json (batch L427, Biofuels Processing Technicians), hash d7e64147... matched the brief. lean_check.py --onet and lane_check.py pass. O*NET 31.0 by script: 19 tasks (18 Core, 1 Supplemental; task_statements.csv:17218-17236), 171 task_ratings rows (151463-151633), 11 software rows (30765-30775; Hot 6, In Demand 0), occupation_data.csv:907, relevance row 907 (23.5, C); every task text, type, importance and 'above N' rank reproduces; 0 emerging_tasks rows. Gap counts recomputed: 0 covered / 3 partial (17828, 17829, 17826) / 16 missing, matching the labels. The 3 partials tested against the rating rule and certified siblings: mixed 'monitor/inspect AND record' rows are partial in L332 929, L422 14290, L186c1 10842/10831, L175c2 8638/8642, L254 13912, L249 19353; reporting-only L375r2 7158 is missing; L056 21278 and L097 15823 (equipment oversight) checked. The 16 missing rows are physical, skilled or inspecting acts with no record-keeping duty, consistent with the rule; 17834 vs L216c1 1333 (partial) is named and explained by the author. All 94 distinct path:line cites in the dossier pair resolve at pin 5fb14e6fc1 (git archive, no checkout); key ones read (team/page.tsx Staff and Owner presets, connect none for every role, nav-config, approval-request.service.ts nine types, create-event-dialog fields, ContactNote/Booking/InventoryStock schema, bills.controller, plans.ts warehouses under Free, emitters booking.completed and inventory.low, documents controller). All Lnnn row precedent quotes (30) match the certified payloads (statement, status, ledger), 0 mismatches. Term searches reproduced exactly (3,438 files; 0 for biofuels?, biodiesel, ethanol, feedstock, ferment*, centrifuges?, flow meters, glycerine). ownedEvents is empty: 0 hits for both prefix lists, honest. roleAccess: every role using the document generator holds operations write and settings read. No law, licence, permit or 'regulated' claim; only the product's own regulatedIndustry checklist item, quoted correctly. WORK-LEDGER at pin 106/361/171 and 0 rows for feedstock, biofuel, biodiesel, cooking oil, intake ticket. 66 absolute-word sentences extracted by script; over 15 checked against code, all true. Every follow-up named on a row exists and holds the gap named (L046, L003, L060, L207, L200, L057, L083, L137, L017, L087 drafts). No hidden module counted as coverage; no upload list written as complete; strings not truncated.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 17835 says the Settings > Compliance equipment register keeps 'a unit's next PM or calibration date' (a date kept around the act) and also lists 'the next service due' under Not held. The panel (workspace-assets-and-state-panel.tsx, owner-only, operations write) stores nextPm/nextCalibration per asset, so the two sentences contradict each other. Status (missing, a physical act) is unaffected.",
+   "fix": "Reword 'Not held' to say there is no per-unit service history or next-service list on a v1 page beyond the owner-only register date, or drop 'next service due' from Not held."
+  },
+  {
+   "severity": "minor",
+   "text": "Held-record 'fields' lists for the stock record, shift log and invoice have no 'including', so they read as complete lists.",
+   "fix": "Add 'including' to those lists."
+  },
+  {
+   "severity": "minor",
+   "text": "Timing note says a custom-field clause was dropped from row 17828, but a contact Text custom field is still listed in 17828. The search note gives the 'routers?' hit count without saying whether a word-boundary or substring filter was used (word-boundary 1, substring 6).",
+   "fix": "Reword the timing note and name the filter used for 'routers?'."
+  },
+  {
+   "severity": "note",
+   "text": "Atlas HEAD is now 2867d8c (711 certified ids); the author's counts (707 at c2bdb36; 51-8 = 51-8031.00, 51-8092.00) match at the named commit, HEAD adds 4 from L423/L425.",
+   "fix": "None."
+  }
+ ]
+}

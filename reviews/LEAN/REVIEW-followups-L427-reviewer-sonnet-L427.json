@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L427",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "2ca6ff45dc71fa4c7974cc789e7b7fcbffb02619e92ba0948f6f7cf656bc03ea"
+ },
+ "result": "PASS",
+ "checked": "followups.json (batch L427), hash 2ca6ff45... matched. rows [] (no new draft) and one amendment of FU-ATLAS-PRODUCE-INTAKE whose base is the L040 row in drive/LEAN-L040-followups.json (exists; earlier amendments L137r2, L225r2, L362). Newness: 873 follow-up files in drive/ and lean-L*/ (765 entries) searched; 'feedstock|cooking oil' hits only L207 amendments of PRODUCTION-ORDER and UTILITY-OPERATOR-SCOPE; 'biofuel|biodiesel' adds the L222 ENGAGEMENT-RECORD amendment; 'volume|litre|liter|liquid' inside PRODUCE-INTAKE entries hits only L362; 'collection ticket' appears in no other entry. Ledgers and reviews grep for 'cooking oil|feedstock' find only the L207 and L222 reviews. Nearest overlap FU-ATLAS-WASTE-LOAD-DISPOSAL (L083r2) is waste hauling and disposal, a different flow. So the amendment (a collection ticket for liquid feedstock by volume) is new and has a base. Its cites verify: bills.controller.ts:26-30, expenses.dto.ts:3-8, schema 5870, marketplace.controller.ts:190-191, crm 1042-1045; task lines 17227, 17228, 17236; importance 4.30, 4.24, 4.10. Every draft or amendment named on a row of either dossier exists and holds the gap named (checked by script and by reading).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The amendment says litres 'to two decimals'; the L060 base says 'at least two decimals'.",
+   "fix": "Use 'at least two decimals' to match the base."
+  }
+ ]
+}
