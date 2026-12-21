@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L437",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2021.00-L437r2.json",
+  "sha256": "6be1aad6a8c5b72d1f3eb67c1d24a961204b8fe577814804c301316df2df98c8"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "0ae8946773d3209030cd88b65071b111cce872092cb933b20a93a228b972e028"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 19-2021.00 Atmospheric and Space Scientists revision L437r2 (hash 6be1aad6 matched; r1 7e5f9804, reviewed PASS in REVIEW-19-2021.00-L437; r1 review minor findings were about the unrepaired followups HOLD). lean_check LEAN_OK and lane_check LANE_OK on r2. Walked r1 against r2 by script: exactly these paths differ: batch, timing.revisionUtc (added), revision (added), productGaps[4], [5], [8] followUp (rows 9068, 9070, 20206), records[4] fields[0] and basis, journey[4] decision branch 2, ownedEventsNote, notes.followUps. Every one is named in revision.changes (8 lines) and nothing else changed. productGaps statuses and ids identical to r1 (27 rows); recount by script 0 covered, 5 partial (9068, 9070, 20206, 20211, 20202), 22 missing, as before; no status changed, no O*NET field, task, rank, rating or software row changed, so the r1 O*NET and precedent checks stand. The new text names holders; I opened each in /home/user/work/drive/ and sha256-matched each file to its certifying ledger (L036 A051, L048 A063, L155 A170, L088 A103, L049 A064, L310-r2 A360): 9068 names L088 FU-ATLAS-MEDIA-RELATIONS point (2) (a release's list, each recipient, 'a send to a saved media list in one action that honours Do Not Contact') plus L310 amendment point (3) (distribution list per revision, each holder, what was sent, date) plus L049 FU-ATLAS-COMPOSER-HIDDEN-ROUTE (Contacts bulk Compose to the hidden marketing route) - correct; 9070 and 20206 name FU-ATLAS-DELIVERABLE-REVISION with L036 (each issue as a revision), L048 (client deliverable on the generator, each issued version read-only), L155 point (3) (correction as a new revision sent to every buyer) and L310 amendment point (2) (trigger and summary of what changed) - correct, and each drive file path named exists; every 'Lnnn FU-ATLAS-X' pair named in the dossier and followups-r2.json is in that batch's file (script, 9 pairs). Statuses stay truthful: 9068 partial (written forecast emailed, broadcast missing), 9070 partial (briefing drafted, forecast missing within the row), 20206 partial (written report, map missing), unchanged from r1 and still consistent with the LC-D64 split and the certified precedents checked in r1. ownedEventsNote: emit search re-run on the pin archive (git archive of apps and packages into my own folder, no checkout): 4 lines (briefing.generated, SITE_PUBLISHED, SITE_UNPUBLISHED, supportTicket.created) and 'booking' 14 lines, as labelled; deliverable.issued is the prefix proposed in L036 (one occurrence, 'Events: a deliverable.issued prefix'); 'Intended, not emitted' wording is honest; no prefix claimed. Term search over the pin (3,439 files, .ts/.tsx/.prisma, test paths and node_modules/dist/.next skipped) weather\\w*, meteorolog\\w*, climat\\w* = 0 lines each, as the new Today text says. Absolute-word sentences in the changed fields (no/only/cannot/nothing/none, 5 sentences, plus the 'no: the service ends' branch) checked: all true or labelled author judgement. No law, board, licence, standard or regulated-data claim added; ttNote and licensing unchanged and UNVERIFIED.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 9068 and 9070 still describe the email route and the hidden bulk Compose but not the Contacts bulk Broadcast button (a WhatsApp link per selected contact, kept nowhere; broadcast-drawer.tsx:31-46). The r2 followups row now says it; the dossier rows are true as written and no status depends on it.",
+   "fix": "Optional: add one clause on Broadcast to row 9068."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts (729 certified ids, 358 local, 6 certified 19-2 payloads) were checked at the named atlas commit in r1 and are untouched by r2; later ledgers may have moved the corpus. Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The followup text on 9070 says the service and the due list are 'Drafted' while the holders are 'referenced'; both are true. Row 20206 and 9068 are 'Referenced, not drafted', which matches followups-r2.json (rows 9068 and 20206 no longer draw on the new row).",
+   "fix": "none"
+  }
+ ]
+}

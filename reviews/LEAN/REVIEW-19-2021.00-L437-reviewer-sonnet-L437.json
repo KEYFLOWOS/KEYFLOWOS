@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L437",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2021.00-L437.json",
+  "sha256": "7e5f980413f479b7ea0fc44eb9db4b480607d91ee04aae7296c612d646b119ee"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "43b938158d91786a0189643348bdb4389dfe64df97202795f25e6d841d238ec3"
+ },
+ "result": "PASS",
+ "checked": "19-2021.00 Atmospheric and Space Scientists. Hash 7e5f9804 matched. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 27 tasks (18 Core, 9 Supplemental) at task_statements.csv:4555-4581, every task text, type, IM value and both row cites equal, Core-then-Supplemental order and every 'above N' rank reproduce, 243 rating rows (39548-39790), 62 software rows (16282-16343, Hot 19, In Demand 1 = Microsoft Office software, every row, example and flag equal), occupation_data.csv:228, emerging_tasks 0 rows, relevance.csv:228 tier C 22.0, lane allocation line 459, not in leanCertifiedIds or depthCertifiedIds, related_occupations lines 4282-4301 (20 rows) and every related certified id named. Product at 87960196cd (own git archive, no checkout): 68 distinct path:line cites resolved and the load-bearing ones read (generator, Gmail send and DTO, per-recipient send, email-editor toolbar, contact note route, manual Contact List type, Booking model and booking-form.tsx:245, calendar dialog payload and Mark done, document page statuses and .txt download, DocumentInstance with no contact field, quote/accept/invoice routes, expenses route, approval types and filing levels, approve at operations write, policy-engine rules, Staff/Owner presets, Autonomy and Authority Grants labels, T&T checklist, Social 756-761, Campaigns 728-733, Projects 515-521, Helpdesk 188-194 and the dormant-flag filter use-app-layout.ts:218-226). Script reproductions: term search (3,439 files) 'weather\\w*' 0, 'meteorolog\\w*' 0, 'climat\\w*' 0, 'satellites?' 0, 'rainfall' 0, 'hurricanes?' 1 line (strategic-intelligence.service.ts:383, a seasonal-factor prompt), 'radar' 33 lines in 11 files (marketing Trend Radar, viral studio, a Radar icon, KeyAwarenessPanel; none a weather radar), 'forecast\\w*' 511 lines in 96 files, all as labelled; emit search 4 lines and 'booking' 14 lines as labelled; onboarding matcher replayed: 'weather consultancy' Consulting 1.1, 'meteorological consulting' Consulting 2.2, 'weather forecasting' no keyword, Consulting fallback; 49 distinct precedent references (27 occupations) matched against the certified payload (sha, batch file, row id, statement, status) and the cited ledger file, 0 mismatches; certified.py 19-2 list has 6 payloads as stated; no task statement equals a row statement of the 358 local payloads. Recount from productGaps: 27 rows, 0 covered, 5 partial (9068, 9070, 20206, 20211, 20202), 22 missing, as stated. Rating: all five partials tested against the rule and the certified 17-2 and 19-2 siblings. The forecasting and modelling rows (20208, 20209, 19759, 19755, 20205, 9079, 19758) and research, programming, gathering, measuring, sampling, teaching, conferring, speaking, simulation and visualising rows are missing, as the corpus rates them (L300 16895, L248c2 18617, L404r2 1523, L425 22291). 9070 'forecasts or briefings' is rated partial only on the written briefing, the forecast being missing within the row; this is the LC-D64 split rule (2) and matches L277 19625 (public briefings, partial), L404r2 15219 (partial) and L300 16895 (the forecast half, missing). 9068 is partial only on emailing the written forecast to news media (the broadcast and on-air presenting missing within the row), as L404r2 15219 and L142c2 9225 (press releases, partial). 20206 (reports or maps, partial on the written report; maps and graphics missing) matches L248c2 24022 and L429 16987 (partial) and the reverse check L404r2 1523 (charts, missing). 20211 (reports, articles or texts, partial on a client report) matches L423 1511 and L433 20956; the reverse check L167c2 1496 is stated. 20202 (managerial duties: work schedules partial on a booking that assigns a staff member, LC-D64(1); training and performance analysis missing within the row) matches L134c2 574 and L186c3 8561. The generator is named only on rows whose task names a document, report or text, and only with operations write (documents.controller.ts:21); no row says the generator is usable without operations write. No partial rests on an unruled owner question or D-381. Absolute-word sampling (18 sentences, each checked): 'weather\\w* finds 0 lines', 'none a weather radar', 'the Gmail send carries no attachment', 'whose model has no contact field', 'no contact, staff member, assignee or attendee', 'the employee neither drafts with the generator nor files a General approval request', 'none of the nine v1 approval types is named for a forecast release', 'recording an expense does not require one', 'No prefix is claimed', 'calendar_event.* not matched by /^calendar\\./' (event-emitter-flow-bridge.service.ts:88), 'no law, standard, body or regulator is named', 'no data is called regulated', 'Social is deferred', 'Campaigns are deferred', 'the Contacts bulk Compose opens the marketing page' (use-open-composer route per L049), 'each recipient is added in the composer', 'the Staff preset gives ... read elsewhere, operations included', 'no step books a staff-less resource in-app'; all true or accurate as written. No law, board, licence, standard or 'regulated' data is named; ttNote and licensing are UNVERIFIED and name nothing. ownedEvents is empty; the emit search reproduces. Followups: rows 9068, 9070 and 20206 cite points (1) to (3) of this batch's new draft FU-ATLAS-CLIENT-FORECAST-SERVICE as 'Drafted'. That draft is held in the followups review (points (2) and (3) restate drafts the batch does not name), so this dossier's followUp text, records[4], journey[4] and ownedEventsNote wording must follow the repaired draft and the file be re-hashed; as written the dossier makes no false statement.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The dossier's rows 9068, 9070 and 20206 (followUp), records[4], journey[4] branch and ownedEventsNote name FU-ATLAS-CLIENT-FORECAST-SERVICE points (1) to (3). followups.json is HELD (see REVIEW-followups-L437): points (2) and (3) are held by L048/L036/L155/L310 DELIVERABLE-REVISION and L088 MEDIA-RELATIONS, which the batch does not name. When the draft is repaired these strings need the same edit and a new hash. This dossier is not held for it: today's text is true of today's file.",
+   "fix": "After the followups repair, point rows 9068 (send to a saved list) at L088 FU-ATLAS-MEDIA-RELATIONS point (2), 9070 and 20206 (issues by revision, with who held which) at L048/L036/L155/L310, and keep only the service and due-list points as the new draft."
+  },
+  {
+   "severity": "minor",
+   "text": "The Contacts bulk bar has a Broadcast button that opens a WhatsApp link with a typed message for each selected contact (apps/web/src/components/contacts/broadcast-drawer.tsx:35-45, named in L049 and L198). Rows 9068 and 9070 describe the email route and the hidden bulk Compose but not this page. It sends nothing the business can keep and does not change the partial or the 'kept against the issue' gap.",
+   "fix": "Optional: add 'and a Broadcast button that opens a WhatsApp link per selected contact, kept nowhere'."
+  },
+  {
+   "severity": "minor",
+   "text": "records[3] says 'the client as the contact where there is one'. A Booking always has a contact (Booking.contactId is required, schema.prisma:3871; BookingsService.createBooking takes contactId: string), so a forecaster's shift in-app is booked against a contact. Wording only; row 20202 and journey[3] are not wrong.",
+   "fix": "Say 'the client (or the campaign's contact) as the contact'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20206 gives 'the generated document downloads as a text file' as a reason a map cannot go with the report. The document page also has Print and Save to Drive (page.tsx:820, 669); the conclusion (no map or image is kept or sent with the report; the Gmail send has no attachment) stands.",
+   "fix": "Say 'downloads as a text file, and can be printed or saved to Drive'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 9070, 20206 and 20211 say 'issued by version' is not held. The generator does keep versions (generation makes version 1, each AI tweak a new version; hand edits make none), but none is issued to a client by version, which is what the sentence means. Reading is clear enough.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "precedent counts (729 certified ids, 358 local, 6 certified 19-2 payloads) reproduce at the named atlas commit a1e1645; later ledgers may have moved the corpus. Not a hold.",
+   "fix": "none"
+  }
+ ]
+}
