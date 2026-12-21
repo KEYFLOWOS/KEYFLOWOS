@@ -259,11 +259,13 @@ export async function resolveKeyToolSight(
   };
 
   const first = await resolveOnce();
-  if (!first.failed && first.resolvedAt <= (invalidatedAt.get(businessId) ?? -Infinity)) {
-    const retried = await resolveOnce();
-    return retried.sight;
-  }
-  return first.sight;
+  if (first.failed) return first.sight;
+  if (isKeyToolSightFresh(first.sight, businessId)) return first.sight;
+  const retried = await resolveOnce();
+  if (retried.failed) return retried.sight;
+  return isKeyToolSightFresh(retried.sight, businessId)
+    ? retried.sight
+    : failClosedKeyToolSight(businessId);
 }
 
 /**

@@ -265,5 +265,43 @@ describe('KEY-TOOL-DOMAIN-HIDE: one sight per business, from its own records and
     expect(raceReader.getLegacyModules).toHaveBeenCalledTimes(2);
     expect(postRace.offered('projects_list')).toBe(false);
     expect(isKeyToolSightFresh(postRace, 'biz_age_race')).toBe(true);
+
+    // Case 1 (review): cached legacy list expires while the settings query is in flight -> retries once and reads fresh legacy list.
+    const expiryLegacyCalls = vi.fn<() => Promise<string[]>>()
+      .mockResolvedValueOnce(['projects'])
+      .mockResolvedValueOnce([]);
+    const expirySettingsFind = vi.fn()
+      .mockResolvedValueOnce({ metaData: {} })
+      .mockImplementationOnce(async () => {
+        vi.advanceTimersByTime(5_000);
+        return { metaData: {} };
+      })
+      .mockResolvedValueOnce({ metaData: {} });
+    const expiryPrisma = { client: { business: { findUnique: expirySettingsFind } } } as unknown as PrismaService;
+    await resolveKeyToolSight(expiryPrisma, 'biz_age_expiry_inflight', { legacyModules: { getLegacyModules: expiryLegacyCalls } });
+    vi.advanceTimersByTime(CARRIED_SIGHT_MAX_AGE_MS - 2_000);
+    const afterExpiry = await resolveKeyToolSight(expiryPrisma, 'biz_age_expiry_inflight', {
+      legacyModules: { getLegacyModules: expiryLegacyCalls },
+    });
+    expect(expiryLegacyCalls).toHaveBeenCalledTimes(2);
+    expect(afterExpiry.offered('projects_list')).toBe(false);
+    expect(isKeyToolSightFresh(afterExpiry, 'biz_age_expiry_inflight')).toBe(true);
+
+    // Case 2 (review): another invalidation occurs during the single retry -> fails closed instead of returning a stale sight.
+    const doubleInvPrisma = prismaDouble({});
+    let doubleInvCalls = 0;
+    const doubleInvReader = {
+      getLegacyModules: vi.fn(async () => {
+        doubleInvCalls += 1;
+        vi.advanceTimersByTime(5);
+        invalidateKeyToolSight('biz_age_double_inv');
+        vi.advanceTimersByTime(5);
+        return ['projects'];
+      }),
+    };
+    const doubleInvSight = await resolveKeyToolSight(doubleInvPrisma, 'biz_age_double_inv', { legacyModules: doubleInvReader });
+    expect(doubleInvCalls).toBe(2);
+    expect(doubleInvSight.failedClosed).toBe(true);
+    expect(doubleInvSight.offered('projects_list')).toBe(false);
   });
 });
