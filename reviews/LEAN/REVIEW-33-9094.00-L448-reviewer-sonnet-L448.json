@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L448",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-9094.00-L448.json",
+  "sha256": "39e7853730ec1d9538aeb935a3d5e6491b908830ae53c8a1a6d67ca8cbdd8657"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 23098 and the journey say the office reads the monitor's day-report calendar event. The create dialog defaults visibility to PRIVATE (create-event-dialog.tsx:128) and a private event is read by its creator, assignee and the owner (calendar-permission.service.ts:35-60, 128-135). True for the owner who runs this business; an office member on the Staff preset would not see it unless the monitor picks Team.",
+   "fix": "Optionally add 'set to Team visibility' to the row."
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement says a public body's own transport of its pupils is the owner question of L033 FU-ATLAS-PUBLIC-BODY-SCOPE 'with its L145 amendment'. The L145 amendment covers libraries of state schools, not transport. The certified L404 dossier added the parenthetical that explains the link; this one dropped it. No row rests on it.",
+   "fix": "Restore the parenthetical (the libraries of state schools, a public body's own service to its pupils)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23098 cites point (2) of the L197 amendment for pupils counted per run, 'for the count only'; that point marks each passenger on the L029 manifest boarded or alighted, so building it as written depends on the per-passenger manifest that notes.childDataForOwner correctly flags.",
+   "fix": "None required; the flag in followups.json already covers it."
+  }
+ ],
+ "checked": "Hash 39e77853 verified. lean_check (pinned O*NET 31 CSVs) printed LEAN_OK and lane_check LANE_OK (LC-D61, LC-D62a, LC-D62c). O*NET re-derived by script for 33-9094.00: all 18 task statements, types (16 Core, 2 Supplemental), IDs 10863-10880 line cites, IM values and task_ratings row cites, ordering and 'above N' ranks, description occupation_data.csv:554, 2 software rows (hot 1, in-demand 0), no emerging task, task_ratings 94790-94951 (162 rows), related_occupations 10222-10241. Tier C. Product cites read at 75bb624226 by git show / git archive (no checkout): crm contact create, notes and tasks, booking create and notes, calendar create at bookings write and its dialog fields, event drawer 'Mark done' (324-328), Time logged panel posts time-cost at revenue write (leverage.controller.ts:105-106), time_tracking and portal deferred in v1-modules.ts (235-242, 700-706), time tracking nav entry and dormant flag (nav-config 341, use-app-layout 218-226), Staff preset, approvals filing levels and decision level, policy-engine refund and discount limits, onboarding fallback. Counts reproduced: 3,431 files; school bus, bus monitor, wheelchair, seatbelt, tie-down, evacuat, pupil all 0; students 2 lines in 2 files (archetype-packs.ts:260, adaptive-workspace.ts:271); WORK-LEDGER 106/361/171 with 0 rows per term; emit search 0 vs 14 booking lines; onboarding replay ('school bus monitor', 'school transport service' match no keyword among all 12 templates). Rating rule applied to all 18 rows: the one partial (23098) matches L404 23725 and L279 23748 (both partial, same record-keeping basis); the 17 missing rows (physical, supervising, spoken, conferring, signalling, cleaning) match L404, L197r2, L279, L230r3, L150c2 and L383 statuses, and the reverse checks on 23091, 23095, 23096 and 23097 hold (L150c2 11120, L279 23735, L197r2 13174 are written-report or contact-complaint rows, unlike these spoken or conferring tasks). 30 precedent citations match current certified payloads (status, text, ledger), 7 precedentsUsed sha256 values match. Counted 0 covered, 1 partial, 17 missing as stated. Child-data rule checked on every row, the journey, records and roles: no child's health datum, behaviour record or support need is offered a place in KEYFLOW; the only child figure is a pupil count with no names; no booking, run or Service is named after a need; no pupil is a contact; private-contractor framing cites L033 FU-ATLAS-PUBLIC-BODY-SCOPE. No hidden module counted as coverage. No named law, body, licence or 'regulated' claim; ttNote and licensing UNVERIFIED. ownedEvents empty. Sampled 20+ absolute-word sentences (no attachment, no contact field on the calendar dialog, no step logs time, nothing about the child is recorded, A school or family gets no access, approve not used, calendar_event not matched by /^calendar\\./, no prefix claimed, etc.) against code: all hold. Opened the L029 amendment of FU-ATLAS-SLOT-CAPACITY (per-passenger special-service need: mobility or wheelchair, unaccompanied child, medical, dietary, language) and the L150 amendment of FU-ATLAS-INCIDENT point (2) (child-safety report on a named or described pupil to the client school under the L042 minors rule): the followups childDataForOwner flag is accurate. String scan of 304 strings: no unclosed bracket, no ': .', no mid-list cut."
+}

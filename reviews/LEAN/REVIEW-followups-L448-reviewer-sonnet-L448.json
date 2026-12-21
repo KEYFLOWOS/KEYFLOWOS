@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L448",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "9f6cd6e63cd4d0022cf1fa23f57deeade7a650b9923c7f489db47cde3e66b5b1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9f6cd6e63cd4d0022cf1fa23f57deeade7a650b9923c7f489db47cde3e66b5b1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "notes.childDataForOwner is accurate for the two child-data drafts (L029 manifest amendment of FU-ATLAS-SLOT-CAPACITY: special-service need per passenger; L150 amendment point (2) of FU-ATLAS-INCIDENT: report to the client school about a pupil, L042 minors rule) but is silent on the specimen and sample records that the referenced L167 amendment of FU-ATLAS-NATURE-SURVEY (points (3), (4)) and L423 FU-ATLAS-LAB-TEST-JOB would hold against the bio dossier's data rule.",
+   "fix": "Add one line saying so; no rating depends on it."
+  }
+ ],
+ "checked": "Hash 9f6cd6e6 verified. rows 0 and amendsDrafts 0, so no newness or base-draft test applies; confirmed by script over 895 followups files (lean-L*/followups*.json except L448 and drive/LEAN-L*-followups*.json; 780 FU objects) that no draft or ledger row already covers a new item (0 hits for grant proposals, statements of work, school bus, bus monitors, seat belts, salinity, water quality, parasites, renewable resources; hits for grant application 2, RFP 1, wheelchairs 1, school runs 2, evacuat 5, unaccompanied child 1, special-service need 1 reproduce exactly) and WORK-LEDGER at 75bb624226 (106/361/171; 0 rows for each term). Every draft and amendment named on a row (NATURE-SURVEY L128/L167, METER-READINGS L055, DONATIONS L049 point (4)/L183, CONTRACT-ADMINISTRATION L112 point (1), BUSINESS-CORRESPONDENCE L051, DELIVERABLE-REVISION L036/L048, RECORD-FILING L011, PUBLIC-BODY-SCOPE L033/L145/L167, SHIFT-ROTA L004/L029/L214, WORK-ORDER L064 point (4), SLOT-CAPACITY L002/L197, ROUTINE-CHECKLIST L003/L087, INCIDENT L003/L096/L230, COMPLAINT-LOG L004, EQUIPMENT-REGISTER L003/L041/L204, INTERACTION-LOG L005, EMERGENCY-PLAN L236, LAB-TEST-JOB L423) exists in the file named and holds the subject named. Opened L029, L150, L197, L073 and L193: the childDataForOwner flag is accurate. Scan of the 11 strings: no unclosed bracket, no ': .', no mid-list cut."
+}

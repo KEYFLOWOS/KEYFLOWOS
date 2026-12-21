@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L448",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1029.04-L448.json",
+  "sha256": "11ca1e8f0d27f93b3b35d7dd759a563e548c045e9e117b5d6fcfe4973d2c7a82"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 21035 (grant proposals, partial) does not name the certified L431 row 23962 (write grant applications to fund epidemiologic research; 19-1041.00, missing), a 19-1 sibling with the same task shape. It is missing on D-381 (healthcare business, AI off) and an unruled owner question, a basis this dossier correctly says does not apply; the partial stands against L387 5816, L424 5896, L323 23907 and L271 23964 (all partial).",
+   "fix": "Optionally name 23962 beside L364r2 6114 and L291 6143 in the 'rated differently' sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json notes.childDataForOwner flags only the child-data drafts. Rows 174, 175, 184 and 188 reference L128 FU-ATLAS-NATURE-SURVEY with its L167 amendment (points (3) animals captured, (4) specimens taken, each with a number) and L423 FU-ATLAS-LAB-TEST-JOB (samples received), which would hold specimen and sample records if built as written, against this dossier's data rule (no specimen in KEYFLOW). Rows are rated missing on the rating rule, so no rating depends on it.",
+   "fix": "Add one line to followups notes saying those two drafts would hold specimens or samples and are referenced as holding the gap only."
+  },
+  {
+   "severity": "minor",
+   "text": "The author's follow-up index counts (894 files, 779 objects) reproduce today as 895 files and 780 objects (one file added after 13:37 UTC). Every search count in checkedAgainst reproduces exactly (grant application 2, RFP 1, wheelchairs 1, evacuat 5, school runs 2, unaccompanied child 1, special-service need 1, the rest 0).",
+   "fix": "None."
+  }
+ ],
+ "checked": "Hash 11ca1e8f verified. lean_check (pinned O*NET 31 CSVs) printed LEAN_OK and lane_check LANE_OK. O*NET re-derived by script for 19-1029.04: all 22 task statements, types (13 Core, 9 Supplemental), Task IDs, IM values, task_statements and task_ratings row cites, Core-first IM-descending order, all 22 'above N' ranks, description occupation_data.csv:218, 56 software rows with category, example, hot (17) and in-demand (4) flags, emerging_tasks.csv:86, task_ratings 37946-38143 (198 rows), related_occupations 4102-4121. Tier C in relevance.csv. Product cites: all 71 full-path path:line cites plus the bare-file cites read with git show / git archive at 75bb624226 (origin/main, no checkout); gmail send revenue write and DTO (to, subject, htmlBody only, no attachment), document generator at operations write, DocumentInstance has no contact field, Proposal Template and Contractor SOW in the catalogue, status Draft/In Review/Approved/Archived with pending-review refusal, calendar create dialog fields, Staff preset (bookings write, settings/team/ai none, connect none), owner preset, email-editor toolbar, booking-form staff requirement (245), assertSlotFree staff clash (1366-1381), approvals filing and decision levels, policy-engine refund and discount limits, hidden modules procurement, suppliers (661, 679). Counts reproduced by script: 3,431 files, term hits (species 0, specimens 0, biolog 1 comment, ecolog 0, wildlife 0, salinity 0, grant proposals 0, statements of work 0), 446 model names with none containing dataset/survey/species/sample/specimen/observation/research/study/reading/measure, emit search 0 lines vs 14 'booking' lines, WORK-LEDGER 106/361/171 with 0 hits per term, onboarding replay (ecological consultancy 1.1, biological consulting firm 2.2, environmental biologist none -> Consulting fallback). Rating rule applied to every row: the 4 partials (18613, 21035, 189, 177) each match the cited certified partial precedents (L300 19978, L441 16792, L404r2 15219, L387 5816, L424 5896, L257 15825, L431 15216); 19-1 and L439/L441 siblings searched by script for grant, RFP/SOW, report and communicate rows with no contradicting partial; no partial rests on D-381, an unruled owner question or an LC-D57 engine; the 18 missing rows match sibling statuses and the named reverse checks hold. All 86 'row N (...; occ, status, ledger)' precedent citations across both dossiers match the current certified payloads (status, task text, ledger) with 0 mismatches, and the 24 precedentsUsed sha256 values match payloads and ledgers. Counted 0 covered, 4 partial, 18 missing as stated. roleAccess: owner-biologist operations write and settings read for the generator, technician on the Staff preset; ownedEvents empty (no v1 emitter claimed). No named law, board, licence or 'regulated' claim; ttNote and licensing UNVERIFIED. Sampled 20+ absolute-word sentences (no attachment, no contact field, no upload against a contact, no dataset model, no step books a staff-less resource, no step logs time, none for 'approve', calendar_event not matched by /^calendar\\./, etc.) against code: all hold. String scan of 626 strings: no unclosed bracket, no ': .', no mid-list cut. Follow-up rows: 0 new, 0 amendments; every held gap named on a row exists in the file named (checked by id and key words)."
+}
