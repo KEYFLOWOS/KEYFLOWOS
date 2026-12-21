@@ -631,14 +631,16 @@ test.describe("journey C: one customer record", () => {
     const assertEditFormVisibleInViewport = async (p: Page): Promise<Locator> => {
       const form = p.getByRole("dialog", { name: /^edit contact$/i });
       await expect(form, "the Edit Contact dialog opens").toBeVisible();
-      await expect(form.locator("#contact-form-firstName"), "the first-name input is in the viewport").toBeInViewport();
+      await expect(form.locator("#contact-form-firstName"), "the first-name input is fully in the viewport").toBeInViewport({ ratio: 1 });
       const box = await form.boundingBox();
       const viewport = p.viewportSize()!;
       expect(box, "the Edit Contact dialog has a layout box").not.toBeNull();
       expect(box!.width, `the Edit Contact dialog fits horizontally (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThan(0);
+      expect(box!.height, `the Edit Contact dialog has non-zero height (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThan(0);
       expect(box!.x, `the Edit Contact dialog is not shifted off the left edge (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThanOrEqual(-1);
       expect(box!.x + box!.width, `the Edit Contact dialog does not overflow the right edge (viewport ${viewport.width}x${viewport.height})`).toBeLessThanOrEqual(viewport.width + 1);
-      expect(box!.y, `the Edit Contact dialog starts inside the viewport (viewport ${viewport.width}x${viewport.height})`).toBeLessThan(viewport.height);
+      expect(box!.y, `the Edit Contact dialog is not shifted above the top edge (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThanOrEqual(-1);
+      expect(box!.y + box!.height, `the Edit Contact dialog does not overflow the bottom edge (viewport ${viewport.width}x${viewport.height})`).toBeLessThanOrEqual(viewport.height + 1);
       return form;
     };
 
@@ -654,6 +656,13 @@ test.describe("journey C: one customer record", () => {
       const row = page.getByText(`Nia ${originalLast}`, { exact: true }).first();
       await expect(row, "the seeded customer appears on Customers").toBeVisible();
       await row.click();
+      const openLink = page.locator(`a[href^="/app/crm/contacts/${contact.id}"]`).filter({ visible: true }).first();
+      await expect(async () => {
+        if (!page.url().includes(`/app/crm/contacts/${contact.id}`) && (await openLink.isVisible())) {
+          await openLink.click();
+        }
+        await expect(page).toHaveURL(new RegExp(`/app/crm/contacts/${contact.id}(?:[/?#]|$)`));
+      }, "opening the customer from the Customers list navigates to their page").toPass({ timeout: 10_000 });
       await expectContactPage(page, contact.id, `Nia ${originalLast}`);
 
       const form = await openEditFromPage(page);
@@ -679,7 +688,10 @@ test.describe("journey C: one customer record", () => {
       await expect(form.locator("#contact-form-phone"), "what was typed stays in the phone field").toHaveValue(otherPhone);
       await expect(refusalShown(page, form, /already|duplicate|exists|in use/i), "the edit form or its toast says why").toBeVisible();
       await form.getByRole("button", { name: /^cancel$/i }).click();
-      await expect(form).toBeHidden();
+      const discardBtn = page.getByRole("button", { name: /^discard$/i }).filter({ visible: true }).first();
+      await expect(discardBtn, "cancelling a dirty edit form asks to discard unsaved changes").toBeVisible();
+      await discardBtn.click();
+      await expect(form, "the Edit Contact form closes after confirming Discard").toBeHidden();
     });
 
     await test.step("a refused edit (read-only member) returns 403, keeps the form open with what was typed, and says why", async () => {
