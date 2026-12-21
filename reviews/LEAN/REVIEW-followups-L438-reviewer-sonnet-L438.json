@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L438",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "5736ee90d3c0ad2aabb2183566f0699dab3e3c47118473831e497357dfe70e8d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5736ee90d3c0ad2aabb2183566f0699dab3e3c47118473831e497357dfe70e8d"
+ },
+ "result": "PASS",
+ "checked": "followups.json for L438: rows [] and one amendsDrafts entry (FU-ATLAS-UTILITY-OPERATOR-SCOPE, dossier LEAN-51-8093.00-L438); nothing amended for 15-2099.01. Hash matches the brief. Base draft: FU-ATLAS-UTILITY-OPERATOR-SCOPE exists in drive/LEAN-L200-followups.json (FU-INDEX.json lists that as its only file; there is no L200 r2 file on disk or in the index), and option A, option B and point (3) naming L033 FU-ATLAS-PUBLIC-BODY-SCOPE are in its text. New against every amendment: by script over all 885 follow-up files (773 FU entries; 883 and 771 at the author's survey, the two later files are lean-L437/followups-r2.json and lean-L439/followups.json) the draft has 8 entries with that id (the base and the L207, L216, L241, L269, L332, L411 and L422 amendments, as draftBatch names); none contains refiner*, tank farm, storage/oil/fuel terminal, pumphouse, bioinformatic or genetic (0 entries each); 'petroleum' is in 1 entry (L411 METER-READINGS) and 'crude' in 2 (L166 INCIDENT, L411), as labelled. The 7 earlier amendments read: they add fuel plants, power lines, a geothermal plant, water and sewer networks, treatment plants, oil and gas fields and gas plants, exactly the list the new amendment recites; the L411 and L422 texts mention wells and gas pipelines, not refineries, pipeline pumping systems, terminals or tank farms. WORK-LEDGER at the pin: 106 in_flight, 361 follow_ups, 171 owner_queue rows (638), and 'refiner*', 'petroleum', 'crude', 'tank farm', 'bioinformatic', 'genetic', 'genomic' find 0 rows each, as labelled. Every draft the amendment names holds what it says (opened by script in its file): L055 FU-ATLAS-METER-READINGS (a reading per visit with date, value, reader); L097 amendment point (3) (figures imported from the SCADA export); L411 amendment of L055 (per tank with the client's table, oil volume worked out, loads taken out, written for a well's tanks); L083 amendment of FU-ATLAS-PRODUCTION-ORDER point (2) (an inspection per batch with each value measured); L339 amendment of L006 FU-ATLAS-ORDER-DELIVERY (a loading ticket per load, quantity worked out from readings); L207 FU-ATLAS-HAZARDOUS-STOCK (flammable liquids held); L166 amendment of FU-ATLAS-INCIDENT (a spill or release); L033 FU-ATLAS-PUBLIC-BODY-SCOPE; L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING. The 14306, 14311, 14315 and 14324 task quotes, Core/Supplemental type, importance (4.23, 3.97, 3.95, 3.27) and task_statements rows 17197, 17205, 17207, 17216 match the CSV; relevance.csv:905, occupation_data.csv:905 and software_skills.csv:30763-30764 match. Onboarding replay and the term search (0 lines for refiner, petroleum, crude, tanks?, valves?, scada) reproduce; InventoryStock.quantity is Int (schema.prisma:5870). No law, regulator, licence, permit or standard is named; the regulated-industry flag is raised only as an owner question. Every gap each dossier names as held is held by the draft its row cites; all 8 FU ids in 15-2099.01 and all 10 in 51-8093.00 exist in a drive, batch or atlas follow-up file (L057 points (1)-(3), L202 amendment points (1)-(3) of FU-ATLAS-MAINTENANCE-PLAN, L036 and its L048 amendment, L011, L423 FU-ATLAS-LAB-TEST-JOB and the L167 amendment of PUBLIC-BODY-SCOPE read and match). The remaining rows are acts with no record of their own (rating rule), so no new row is needed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The amendment is long (about 4,700 characters) and carries four numbered owner questions; point (4) asks whether onboarding should mark petroleum refining, pumping or storage as a regulated industry. It names no law or body and says UNVERIFIED, so it is not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Earlier amendments name the base as 'L200r2 (followups-r2.json)' while the only certified L200 file is drive/LEAN-L200-followups.json; this amendment names the certified file, which is the one FU-INDEX.json lists.",
+   "fix": "none"
+  }
+ ]
+}

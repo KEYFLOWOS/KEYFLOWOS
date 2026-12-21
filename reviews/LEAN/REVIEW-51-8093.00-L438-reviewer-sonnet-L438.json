@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L438",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-8093.00-L438.json",
+  "sha256": "53a7bb0242984271d9984d44ab08b0512ef1c2926d0c9624efd964c8544e7b1f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5736ee90d3c0ad2aabb2183566f0699dab3e3c47118473831e497357dfe70e8d"
+ },
+ "result": "PASS",
+ "checked": "Petroleum Pump System Operators, Refinery Operators, and Gaugers (51-8093.00). Hashes match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 24 tasks (task_statements 17194-17217, 16 Core, 8 Supplemental), every statement, type, IM value and both row numbers match; 216 rating rows (151247-151462); 7 software rows (30758-30764), each matched, Hot 3, In Demand 0, PLC and SCADA at 30763 and 30764; occupation_data 905; relevance.csv:905 tier C 21.9; allocation line 461 at atlas 6d2e312; all 'above N' ranks reproduce; related_occupations 16722 (51-8092.00 first, Primary-Short 1) and 16741 exist; emerging_tasks.csv has 0 rows for 51-8093.00 as stated. Status counts recounted from productGaps: 24 rows, 0 covered, 1 partial (14315), 23 missing, as stated. All 54 certified-precedent row citations matched by script (occupation, row id, task text, status, ledger) against payloads located by sha256 equal to the ledger's; the 14 payload hashes in notes.precedentsUsed match the ledgers. 51-8 siblings: 14315 follows L433 51-8013.03 17866, L422 14290, L332 929 and L339 12796, all partial on the same free-text record (calendar event, contact note, task, Text custom field, booking notes) and all read; every plant control, monitoring, gauging, sampling, testing, calculating, cleaning, sealing, maintaining, signalling, planning and coordinating row is missing, matching L422, L332, L427r2, L433, L411 and L339 rows of the same acts; the five reverse checks (L422 14292, L433 17860, L427r2 17829, L332 932, L339 12796) name real partial siblings and give a true reason the task differs. No row counts a V1_HIDDEN module as coverage (Projects 515-521, Procurement 661, Suppliers 679 are named as not counting). Rated for a small private operations contractor, labelled author judgement and UNVERIFIED; no refinery, pipeline or terminal operator is rated. No law, regulator, licence, permit or standard is named anywhere (regex scan finds only denials and O*NET's own words 'in compliance with regulations' and 'standard formulas', which are O*NET statement text); licensing unknown, ttNote UNVERIFIED; no data called regulated. Product: archived the pin 7b6b33aa1e with git archive (no checkout), 53 full-path cites in range, key lines read: calendar create at bookings write and dialog fields without contact/staff/assignee/attendee, Mark done, Staff preset, ContactNote.authorId and 10,000 characters, contact task at crm write, custom-field definitions at crm write and the nine custom-field types (the row says 'including TEXT, TEXTAREA, NUMBER and DATE'), ContactCustomFieldValue unique on contact and definition, Booking status six values, contactId/staffId/notes/location, booking-form.tsx:245 requires a staff member, drawer Complete on CONFIRMED, general approval at operations write, Expense/PO at expenses write, InventoryStock.quantity Int. The journey books each shift with the operator as the staff member, so no staff-less resource is booked and no 'one booking per student' pattern is used. Operator holds bookings write only; no role uses the document generator (owner has none of it either) and the dossier says so. ownedEvents empty and honest: emit search over 1,669 .ts files with the dossier's pattern finds 0 lines, 'booking' 14 lines; calendar_event.* not matched by /^calendar\\./. Term search reproduced on 3,439 files: refiner, petroleum, crude, scada, pumphouse, oil spill, tanks?, valves? 0 lines each; barrels? 4 lines in 3 files; gaug* 25 lines in 11 files, split 23 Gauge icon, 1 helper text, 1 sheet metal gauge, as stated. Onboarding replay: refinery, refinery operator, oil storage terminal, tank farm operations, pipeline pumping services fall back to Consulting; petroleum terminal and petroleum pump system operator reach Pet Grooming & Care through 'pet'. 59 absolute-word sentences extracted by script; about 25 checked against code, all true except the minor wording below. No truncated string. Atlas counts at 6d2e312 reproduce (729 ids, 4 certified 51-8 payloads, none for 51-8093.00).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 14318 context: 'a fault can be typed into a calendar event ... that the supervisor reads'. The row's supervisor is the operator's own supervisor, but the journey and approvals[0] name the client terminal's supervisor, who is outside KEYFLOW and does not read the contractor's calendar. Context only, the row stays missing.",
+   "fix": "Say 'that the owner reads' or drop the clause."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote: 'a refund above 500 to Tier 3' omits 'by a non-owner' (policy-engine.ts:180).",
+   "fix": "Write 'a refund above 500 by a non-owner escalates to Tier 3'."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 5 has the owner complete each CONFIRMED shift booking at month end. Completion emits booking.completed, which sends the terminal's contact a completion notice and schedules a review request when the contact has an email (review-solicitation.service.ts:38-44; flow.listener.ts:705-712) and raises a rebook reminder 42 days later (bookings.service.ts:524-528). The dossier makes no claim about these, so it is not wrong, but a contractor invoicing a client per shift would want to know.",
+   "fix": "Optionally name the follow-ups in journeyNote."
+  },
+  {
+   "severity": "minor",
+   "text": "records[3] (tank gauging, not held) lists fields without 'including'; it is labelled trade practice (UNVERIFIED) and not a product fact.",
+   "fix": "Add 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts at the named atlas commit 6d2e312 (729 ids, 4 certified 51-8 payloads) reproduce; the atlas has since moved to 735 ids at 26cb532 with the same four 51-8 dossiers, which is not a hold. '358 read from local copies' cannot be reproduced; every precedent actually cited was matched by sha256.",
+   "fix": "none"
+  }
+ ]
+}

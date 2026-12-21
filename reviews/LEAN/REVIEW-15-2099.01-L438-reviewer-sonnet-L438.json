@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L438",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2099.01-L438.json",
+  "sha256": "c889e4a317961855d117965a137222fce0d16ef334c8fd2040d2aa076af449ef"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5736ee90d3c0ad2aabb2183566f0699dab3e3c47118473831e497357dfe70e8d"
+ },
+ "result": "PASS",
+ "checked": "Bioinformatics Technicians (15-2099.01). Hashes of both payloads and followups.json match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 19 tasks (task_statements 2954-2972, 10 Core, 9 Supplemental), every statement, type, IM value and both row numbers match; 171 rating rows (25292-25462); 47 software rows (12212-12258), each tool row matched, Hot 29, In Demand 0; occupation_data 148; relevance.csv:148 tier C 21.9; allocation line 460 at atlas 6d2e312; every 'above N' rank and the Core-first, descending order reproduce; related_occupations 2782-2801 exist. Emerging task: emerging_tasks.csv has exactly 1 row for 15-2099.01, line 47, a Revision of 17719 dated 08/2026, text as quoted, and row 17719 states it correctly. Status counts recounted from productGaps: 19 rows, 0 covered, 3 partial (17714, 17717, 17711), 16 missing, as stated. All 41 certified-precedent row citations (occupation, row id, task text, status, ledger) matched by script to the current certified payload, each located by sha256 equal to the ledger's; the 14 payload sha256 values in notes.precedentsUsed match the ledgers. 15-2 siblings: reports are partial in L372 16250 and L419 20191 and the publication half missing in L372 16245, as the dossier rates 17717 and splits it; 17711 follows L240c1 21713; 17714 follows L358r2 14753, L403 16105 and 13-2099.04 'Document all investigative activities' (partial); the partial 15-2 rows I listed by script are reports, documentation, proposals, records and business-intelligence delivery (for example L372 16250 and 16241, L419 20191, L198c2 16137, 16142 and 16150, L188r2 7384); the one analysis-like partial, L188r2 7382 (define data requirements, and gather and validate information from the business's own records), differs from these molecular-data tasks, which the data rule keeps outside KEYFLOW. Rating-rule test of the 3 partials: 17717 names reports and 17711 names user manuals (the generator is used only where the task names a document); 17714 is the record-keeping duty itself and stands on dated free text (calendar event, contact note) even without the generator. All 16 missing rows are analysis, database, programming, conferring, testing, learning, teaching or administration acts on data outside KEYFLOW. Data rule: no person's health or genetic datum enters KEYFLOW, no service, booking or record is named after a test, condition, gene or result (OQ-ALB-01 stated as open, WORK-LEDGER.json:9270), D-395 and D-396 read at BUILD-MAP-001.md:1400-1401; no partial cites D-381 or an unruled owner question. Product: archived the pin 7b6b33aa1e with git archive (no checkout) and read every cited path:line; 69 full-path cites are in range, and the key lines were read against the claims: documents.controller.ts:21 (operations write), Outputs tab and generator form fields, Draft/In Review/Approved/Archived options, approval recording who and when, version 1 on generation, AI-tweak version, hand edit logged by 'user' with no version, last 10 versions and 20 change-log entries, DocumentInstance has no contact field, Change Log Template and SOP types, calendar dialog sends no contact/staff/assignee/attendee, Mark done, Gmail send DTO (to, subject, htmlBody, no attachment), compose modal one email per recipient, email-editor toolbar, contact statuses LEAD/PROSPECT/CLIENT/LOST, note 10,000 characters and authorId, Staff preset (bookings write, settings/team/ai/connect none, operations read), approval request types and levels, approve at operations write, discount and Autonomy/Authority limits, trinidad-compliance-rules 60-67. Document generator: owner (admin) and technician both hold operations write and settings read (technician by per-member grant, honest), so no role uses it without operations write. ownedEvents is empty and honest: re-ran the emit search (1,669 .ts files, tests skipped): 4 lines (sequence x2, genome x2), 'documents?' 1 line, 'booking' 14 lines, as labelled; calendar_event.actions_suggested exists and /^calendar\\./ (bridge line 88) does not match it. Term search reproduced on 3,439 files: bioinformatic, genetic, genomic 0 lines; 'sequencing' 5 lines in 4 files; 'proteins?' 3 lines in 3 files; 'database changes?|change ?logs?' 11 lines in 7 files. Onboarding replay (match.py reimplemented): bioinformatics services and genomics data analysis fall back to Consulting, 'bioinformatics consulting' to Consulting, 'bioinformatics technician' to Home Trades & Field Service via 'technician'. Law/licence: no statute, board, licence, standard or 'regulated' claim is made; licensing unknown, ttNote UNVERIFIED, regex scan for Act/Law/standard/OSHA/ISO/regulated finds only denials and quotes of the product checklist. 56 absolute-word sentences extracted by script; about 25 checked against code (listed above), all true. Every field list says 'including' or is complete (statuses four of four). No truncated string (end-of-string scan). Atlas precedent counts at 6d2e312 reproduce (729 certified ids, 5 certified 15-2 payloads, none for 15-2099.01); WORK-LEDGER 106/361/171 rows reproduce and the 'bioinformatic', 'genetic', 'genomic' searches find 0 rows.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 17714, 17717, 17711 and approvals[0] say a member with operations write can mark a generated document Approved, but documents.service.ts:504-508 refuses Approved while any review task is PENDING, and a hand edit of a RESTRICTED section creates such a task (documents.service.ts:469-480). The same wording is in certified L358r2 14753, which names the refusal at 502-506.",
+   "fix": "Add 'refused while a review task is pending (documents.service.ts:504-508)' on the next revision; the rating does not change."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote: 'a discount above 20% by a non-owner escalates to Tier 2 and a refund above 500 to Tier 3' reads as if the refund rule applies to everyone; ESCALATE-HIGH-REFUND also tests actorRole not OWNER (policy-engine.ts:180).",
+   "fix": "Write 'a refund above 500 by a non-owner escalates to Tier 3'."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says each 'proteins?' line is a food description; seed.service.ts:424 is a 'Protein Supplements' product. The count (3 lines in 3 files) is right.",
+   "fix": "Say 'a food or supplement product description'."
+  },
+  {
+   "severity": "minor",
+   "text": "records[4] (molecular data not held) lists data kinds without 'including'; it is labelled trade practice (UNVERIFIED) and not a product fact, so not a hold.",
+   "fix": "Add 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "precedentCountNote counts (729 certified ids, 5 certified 15-2 payloads) reproduce at the named atlas commit 6d2e312; the atlas has since moved to 735 ids at 26cb532 with the same 5 15-2 dossiers, which is not a hold. The '358 read from local copies' figure depends on the author's workspace and cannot be reproduced; every precedent actually cited was matched by sha256.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst counts (883 files, 771 entries) reproduce as of the author's survey; two files were written afterwards (lean-L437/followups-r2.json, lean-L439/followups.json), so the present counts are 885 and 773. Not a hold; no pattern the dossier relies on changes.",
+   "fix": "none"
+  }
+ ]
+}
