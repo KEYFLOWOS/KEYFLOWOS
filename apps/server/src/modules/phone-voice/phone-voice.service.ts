@@ -10,7 +10,7 @@ import { FlowOrchestratorService } from '../ai/flow-orchestrator.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { tenantBindingOf, type ExecutionSurface } from '../key-autonomy/action-boundary/control-clearance';
-import type { KeyToolSight } from '../ai/key-tool-sight';
+import { isKeyToolSightFresh, type KeyToolSight } from '../ai/key-tool-sight';
 import {
   MEMBERLESS_HANDOFF_TOOL,
   memberlessHandoffOffered,
@@ -518,6 +518,23 @@ export class PhoneVoiceService implements OnModuleInit {
     };
   }
 
+  /**
+   * FU-KTDH-PHONE-SIGHT-AGE: reuse a carried call sight only while it is within
+   * `CARRIED_SIGHT_MAX_AGE_MS` and has not been invalidated; otherwise re-resolve
+   * a fresh sight for `ctx.businessId` and update `ctx.toolSight`.
+   */
+  private async freshToolSight(ctx: CallContext): Promise<KeyToolSight | undefined> {
+    if (ctx.toolSight && isKeyToolSightFresh(ctx.toolSight, ctx.businessId)) {
+      return ctx.toolSight;
+    }
+    if (typeof this.flow?.toolSightFor !== 'function') {
+      return undefined;
+    }
+    const refreshed = await this.flow.toolSightFor(ctx.businessId);
+    ctx.toolSight = refreshed;
+    return refreshed;
+  }
+
   /** What the model is told to say when nothing was done: a call-back only when a hand-off is possible. */
   private static nothingDoneNext(ctx: Pick<CallContext, 'noHandoffNext'>, withHandoff: string): string {
     return ctx.noHandoffNext === undefined
@@ -618,9 +635,10 @@ export class PhoneVoiceService implements OnModuleInit {
             args.notes ??
             `Phone booking via KEY receptionist${verification.contactPhone ? ` (${verification.contactPhone})` : ''}`,
         };
+        const toolSight = await this.freshToolSight(ctx);
         return this.flow.executeToolByName(businessId, 'bookings_create_booking', mapped, {
           surface: PHONE_SURFACE,
-          ...(ctx.toolSight ? { toolSight: ctx.toolSight } : {}),
+          ...(toolSight ? { toolSight } : {}),
         });
       }
       case 'helpdesk_create_ticket':
@@ -630,9 +648,10 @@ export class PhoneVoiceService implements OnModuleInit {
         // open under VOICE) and refuses it. The model is told nothing was
         // done, so it does not tell the caller a ticket exists.
         try {
+          const toolSight = await this.freshToolSight(ctx);
           return await this.flow.executeToolByName(businessId, 'helpdesk_create_ticket', args, {
             surface: 'PHONE_STREAM',
-            ...(ctx.toolSight ? { toolSight: ctx.toolSight } : {}),
+            ...(toolSight ? { toolSight } : {}),
           });
         } catch (err) {
           this.logger.warn(
