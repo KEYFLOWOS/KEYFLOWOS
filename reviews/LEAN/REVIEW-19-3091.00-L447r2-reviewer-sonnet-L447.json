@@ -1,0 +1,53 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L447",
+  "reviewerModel": "claude-sonnet-5-5",
+  "reviewOf": "revision r2 (delta review of the r1 HOLD in REVIEW-19-3091.00-L447-reviewer-sonnet-L447.json)",
+  "payload": {
+    "file": "LEAN-19-3091.00-L447r2.json",
+    "sha256": "540a082a4082e282b955e44b6844381775fc0dcf00acd43f3943b4f89eddfdac"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c867e1c1d9bf62663cd9b9a2bacf21c7c3edb0a0450c8b02aeb811f4372102c0",
+    "note": "the brief named followups.json; the task message said to use followups-r2.json instead, which was done. r1 followups.json (e9b32db9...) was also hashed, unchanged."
+  },
+  "result": "PASS",
+  "checked": "19-3091.00 Anthropologists and Archeologists, revision r2 only (17-2011.00 is unchanged, sha256 73ebacf2... verified identical, PASS carried, no new file). Hashes of r2, followups-r2 and r1 files matched. lean_check --onet LEAN_OK on r2; lane_check LANE_OK on the r2 dossier (lane_check takes dossiers: on a followups file it prints CODE_NOT_CLAUDE_LANE None because there is no occupationId; same for r1 followups.json, not a finding). Pin 75bb624226 (never checked out; commit object present). r1 HOLD 1 (row 22232): now missing; by script 30 rows = 0 covered, 4 partial (22234, 22260, 22238, 22235), 26 missing; the counts in productGapsNote match, and no other string states a count; the precedents it names were read in the certified payloads by sha256 (L271r2 5474 missing, 5467 partial; L379 3817 missing; L406 3718 missing, 3733 partial; L414r3 12967 partial) and their task texts match task_statements.csv; the new cites on the row (bookings.controller.ts:204-208, schema.prisma:3867/3871/3875/3888-3889, team/page.tsx:126, calendar.controller.ts:448-451, create-event-dialog.tsx:165-174, event-drawer.tsx:324-329, crm.controller.ts:600-607, booking-form.tsx:245, WORK-LEDGER.json:9270 OQ-ALB-01) were read and are true. r1 HOLD 2 (FIND-REGISTER): the draft's title proposes only (1) contexts or units with type and depth and each find linked to its context, (2) identification and date or period with who assigned it, (3) finds listed across projects. I opened every named holder in its file and each says what the row says it holds: L167 amendment of L128 (points 1,2,4), L170 amendment of L002 (1,2,3,5), L183 point 1, L186 amendment point 3, L316 amendment of L008 point 4, L137 amendment (1,3), L226 (1,2), L172 (1,2), L004 with L007, L008 (amendsL004Drafts) and L042 amendments, L379, L094, L425 (certified by A470, sha ed6d8c9a...) and L158 point 2, plus L169/L301, L061, L011, L408 r2 (A454), L429 (A475), L406 (A452); every sha matches its ledger. Residual search: my own index (491 files, 830 FU entries with text, all keys, not only rows and amendsDrafts) searched for context/stratigraphic/trench/test pit/depth, identification or who identified or determined or graded, and across-projects or listed together, plus the whole-file text search for identification/attribution/provenance on objects, plus the WORK-LEDGER at the pin (106 in_flight, 361 follow_ups, 171 owner_queue; 0 rows for archaeolog, anthropolog, excavat, heritage, specimen, find register, context record, stratigraph, cross-project, who identified; 4 rows for artifact, none archaeological) and lean-L448..L451: no holder of the three residual points found; nearest are L217 PRECIOUS-ITEM-SPEC points 1-2 (who graded a gem and when, regrade kept beside) and L167 'survey area, route, plot' positions (minor). Author's index method reproduced exactly: 896 files and 779 entries; hits 3, 10, 0, 10, 14, 0, 0, 0, 0, 0, 11, 2 as stated, each hit list matches the named ids. Diff r1 vs r2 by script: 22 changed or added paths (batch; journey[1] branch 1; notes.followUps; notes.precedentsUsed; ownedEventsNote; productGaps 0 product and status, 11, 20, 21, 22, 23, 24, 25, 26 followUp; productGapsNote; records 1, 2, 6 basis; roleAccess[6] why; revision; timing.revisionUtc); every one is listed in revision.changes and nothing else changed. followups-r2 revision lists its 7 changes; unchanged otherwise. Truncation scan over all strings of both files (unbalanced brackets, odd quotes, ': .', dangling function word, doubled or spaced punctuation, string ends): 0 flags. precedentsUsed '16 payloads' reproduces (16 named). Absolute-word sentences: 24 changed plus 57 candidates across both dossiers listed by script; 20 checked against the code at the pin (no attachment in SendGmailMessageDto, documents.controller operations write, approval form fields, connect none for every role, Staff preset, access levels, T&T checklist names no body, one email per recipient, PO approval at expenses write, receiptUrl, onboarding fallback to Consulting, contact note 10000, booking notes, DocumentInstance has no contact, v1-modules procurement deferred, calendar dialog, Mark done, contact create at crm write, in-app form needs staff, six booking statuses): all true. Term counts re-run on the pin: archaeolog and excavat 0 lines, 446 model names none with artifact, find, excavat, specimen or collection; O*NET importance and CSV line numbers of the six tasks the draft serves reproduce. No law, board, licence or regulator is named; licensing UNVERIFIED names nothing; ownedEvents empty.",
+  "followUpVerdicts": {
+    "FU-ATLAS-FIND-REGISTER (followups-r2.json)": "PASS: new only for points (1)-(3); every holder the brief named and the r1 holders are named with what each holds; amendsDrafts empty (no base draft needed); counts reproduce.",
+    "dossier text citing it": "PASS: rows 22233, 22238, 22239, 22240, 22237, 22235, 22241, 22231, records 2 and 6, journey 1 and notes.followUps all reworded to the narrowed draft."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "followups-r2.json (row text 'Today, as read on the pin', unchanged from r1) says the search of .ts, .tsx and .prisma files under apps and packages (term.py) 'finds 0 lines' for 'archaeolog|archeolog'. It reproduces only with spec and test paths skipped (the dossier scopeStatement states that exclusion). With tests included the pin has 1 line, a comment in apps/web/src/lib/__tests__/redirect-shadowing.spec.ts:21. No product code mentions it, so the substance holds; I treated the missing exclusion as a labelling omission, not a wrong fact.",
+      "fix": "Add 'tests and spec files skipped' to the sentence."
+    },
+    {
+      "severity": "minor",
+      "text": "Draft point (2) (who assigned an identification and when) has a near shape in L217 FU-ATLAS-PRECIOUS-ITEM-SPEC points (1)-(2) (who graded the stone and when, a regrade kept beside the earlier grade; identification readings with who took them), and point (1)'s 'surveyed' units overlap L167 'survey area, route, plot' positions. Neither holds an excavated object's identification or a numbered context with type and depth, so the draft stays new.",
+      "fix": "Name L217 and L167 as shapes to reuse in the draft."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 22235 followUp attributes 'a description per object with type, materials, dimensions and condition' to points (1), (3) and (5) of the L379 amendment; the description is point (1) only, (3) is the treatment log and (5) the photographs.",
+      "fix": "Cite point (1)."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 22232 cites the r1 review file path (lean-L447/review/...) as the source for not following L414r3 12967; a certified dossier then points at a file outside the certified set.",
+      "fix": "Drop the path or cite the ruling."
+    },
+    {
+      "severity": "minor",
+      "text": "The r1 minor findings are still open by the author's choice (revision.reason): row 22249 plan limits omit the unlimited KEY Assistant plan; the journey manual-invoice step does not say it is for the case a CONFIRMED booking did not already invoice; the 'loan.' prefix is called taken though it has no emitter at the pin; the crew wording 'one booking per staff member'.",
+      "fix": "Fix in a later revision or leave as backlog."
+    },
+    {
+      "severity": "note",
+      "text": "Counts are checked at the pins the author names (atlas 6dfea7d; the atlas checkout is now 2778b8b and 19-3091.00 is still uncertified); later ledgers moving the corpus are not a hold.",
+      "fix": "None."
+    }
+  ]
+}

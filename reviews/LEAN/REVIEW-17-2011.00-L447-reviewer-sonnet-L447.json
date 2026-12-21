@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L447",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2011.00-L447.json",
+    "sha256": "73ebacf290b2deb79d6bc01d11ccb8c5667a31b44036390f6577a36ef20fd398"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "e9b32db938888e716fe885b467fb8625ff56307e2272f3d992ec9a25626283a1"
+  },
+  "result": "PASS",
+  "checked": "17-2011.00 Aerospace Engineers. All three hashes matched; lean_check --onet LEAN_OK and lane_check LANE_OK. Pins: author pin 75bb624226 unchanged after fetch --depth=50 (never checked out); atlas 6dfea7d. Every full-path code cite resolved and read. Every precedent row reference reproduced against the current certified payloads, and every named ledger file exists. Every follow-up id/file reference exists. Truncation scan over all strings (unclosed bracket, ': .', dangling function word, odd quote): 0 flags. No law, board, licence or regulator is named; ttNote and licensing are UNVERIFIED and name nothing. O*NET by script: 14 tasks (10 Core, 4 Supplemental) at task_statements.csv:3071-3084, 126 ratings at 26345-26470, 84 software rows at 12512-12595 (25 Hot, 11 In Demand), occupation_data:154, emerging_tasks:54; duty texts, types, importance values and ordering reproduce. relevance.csv line 154 is tier C (20.7), allocation line 479 present, not certified. Row count 14 = 0 covered, 3 partial, 11 missing. The three partials 1340, 1346 and 1344 were read against the rating rule and certified siblings: each rests on a page that keeps the record or document itself, not on a design, analysis or test act; vendor rows 13-1023 C016 1144 and 13-1082 C017 21468 and L207c1 15460 and L053c2 3407 are partial on the same ground. The missing rows (design, analysis, testing, flight and wind-tunnel acts) are correctly missing; no partial rests on an unruled owner question. Term searches (aerospace, aircraft, airworth, flight, wind tunnel) give 0 hits at the pin. The document generator is described as operations write plus settings read for the employed role, which matches @HiddenModuleWrites('legal','operations') at documents.controller.ts:21 and the Settings > Business profile > Outputs path. ownedEvents is [] with notes. Onboarding matcher replay reproduces ('aerospace engineer' reaches Salon via 'spa'). Statement that no new follow-up is proposed holds: every gap is held by a named draft that exists in the drive/ or lean-L* followup files.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Plan limits text for staff (row about crew/staff booking) says '1 on the Free plan and 5 on Flow' and omits that the KEY Assistant plan is unlimited.",
+      "fix": "Add 'unlimited on KEY Assistant'."
+    },
+    {
+      "severity": "minor",
+      "text": "The 'one booking per staff member' crew wording is about staff members, not about the engineers or students a project would need; it is correct but could be read as covering team scheduling.",
+      "fix": "Say 'per staff member' explicitly."
+    },
+    {
+      "severity": "minor",
+      "text": "Journey step: completing a CONFIRMED booking already issues the final invoice (bookings.service.ts:719-734), and the journey then also lists a manual invoice step.",
+      "fix": "Note that the manual invoice is only for work not tied to a booking."
+    },
+    {
+      "severity": "minor",
+      "text": "The 'loan.' event prefix is described as taken, but no loan. emitter exists at the pin (copied from L169); it is probably claimed by a draft.",
+      "fix": "Say 'claimed by a draft, no emitter at the pin'."
+    },
+    {
+      "severity": "note",
+      "text": "Counts of certified precedents hold at the named atlas commit; later ledger movement is only a note.",
+      "fix": "None."
+    }
+  ]
+}

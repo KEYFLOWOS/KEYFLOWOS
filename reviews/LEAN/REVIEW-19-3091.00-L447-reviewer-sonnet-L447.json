@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L447",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-3091.00-L447.json",
+    "sha256": "3324b5310dc03ae808a80b7caf1d7498848fbeb5d4dd205e9f79b1c0c5caf8c9"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "e9b32db938888e716fe885b467fb8625ff56307e2272f3d992ec9a25626283a1"
+  },
+  "result": "HOLD",
+  "checked": "19-3091.00 Anthropologists and Archeologists. All three hashes matched; lean_check --onet LEAN_OK and lane_check LANE_OK. Pins: author pin 75bb624226 unchanged after fetch --depth=50 (never checked out); atlas 6dfea7d. Every full-path code cite resolved and read. Every precedent row reference reproduced against the current certified payloads, and every named ledger file exists. Every follow-up id/file reference exists. Truncation scan over all strings (unclosed bracket, ': .', dangling function word, odd quote): 0 flags. No law, board, licence or regulator is named; ttNote and licensing are UNVERIFIED and name nothing. O*NET by script: 30 tasks (20 Core, 10 Supplemental) at task_statements.csv:4984-5013, 270 ratings at 43355-43624, 58 software rows at 17452-17509 (20 Hot, 6 In Demand), occupation_data:250, emerging_tasks:104 (Revision 08/2024), related-occupation rows 4682-4691; all duty texts, types, importance values and ranks reproduce. relevance.csv line 250 is tier C (20.8), allocation line 478 present, not certified. Row count 30 = 0 covered, 5 partial, 25 missing. Partials 22232, 22234, 22260, 22238 and 22235 were tested against the rating rule and certified siblings: 22234, 22260 and 22238 accepted; 22235 borderline but accepted by L240r2 21538 and L301r2 7635; 22232 fails (finding 1). No partial rests on research participants' stored answers (L271 question). Term searches (archaeolog, anthropolog, excavat, ethnograph, heritage) give 0 hits at the pin; 446 schema models, none for artifact, find, specimen or collection. WORK-LEDGER at the pin has no archaeology/finds holder. followups.json: opened every holder FIND-REGISTER names (L169 with L301, L379/L094, L004, L061, L008 with L316, L011, L408/L429, L406, L036/L048, L033/L201); those are cited accurately. Then searched the whole draft index (898 files, 867 entries) for holders the author missed on specimen, sample, collector, custody, site record and position: found several (finding 2). Onboarding replay: archaeology/anthropology consultancy reaches Consulting 1.1; confirmed.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 22232 ('Collect information and make judgments through observation, interviews, and review of documents') is rated partial 'on the interview's time only'. The dossier's own productGapsNote says a booking or event merely around the act does not make a row partial, and the row's own followUp says the act has no record of its own. Under the LC-D55c rating rule observing, interviewing and investigating are missing unless keeping the record or schedule is the duty. Certified siblings rate the same act missing: L271r2 5474 (observe group interactions to collect data), L379 3817 (field work, interviewing, note-taking), L406 3718. The only support is L414r3 12967, which rests on the same time-only ground; L406 3733 is partial on the oral-history recording half, not on the time.",
+      "fix": "Rate 22232 missing. That gives 4 partial and 26 missing; update the productGapsNote counts, notes.followUps, the scope text and every roleAccess or journey mention of 22232."
+    },
+    {
+      "severity": "hold",
+      "text": "FU-ATLAS-FIND-REGISTER is not 'new only'. The author's index search covered artifact, finds register, bag label, skeletal, excavat and condition reports, but not specimen, sample, collector, custody, site record or position. Existing drafts already hold most of the proposal: L167 amendment of L128 FU-ATLAS-NATURE-SURVEY (drive/LEAN-L167-followups.json: specimens with number, date, place, collector, preparation and where deposited; positions with coordinates per survey area, route, plot; each survey linked to the client engagement); L170 amendment of L002 FU-ATLAS-ENGAGEMENT-RECORD (each item with number unique in the case, where found, who collected it and when, container and seal or label number, photographs, changes of custody, where held now, release or disposal); L183 FU-ATLAS-SITE-REMEDIATION-FILE point (1) (site record linked to the client contact with location, parcel reference, sampling points and visits; L186 adds sample custody); L316 amendment of L008 FU-ATLAS-PROPERTY-LISTING point (4) (survey record per property with date, instructing client, points with position and reference system); L137 amendment of FU-ATLAS-PRODUCTION-ORDER (sample register with label number, who took it and when, storage); L226 FU-ATLAS-TREE-REGISTER (per-site item with tag, position, condition, photos); L172 FU-ATLAS-CLIENT-ASSET-VERIFICATION; and L004 ITEM-CUSTODY with its amendments (L007, L008, L042). Points (1), (3) and (5) of the draft are substantially held. Only the contexts or units with type and depth (point 2), identification and date assigned with who assigned them, and cross-project comparison look new.",
+      "fix": "Name these holders in the row and in followups.json, narrow FIND-REGISTER to the residual, and change the dossier text that says it 'proposes only what they lack' (rows 22238, 22235, 22241, 22239, 22240, 22237, 22231, 22233; notes.followUps; records)."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 22249 plan limits say '1 on the Free plan and 5 on Flow' and omit the unlimited KEY Assistant plan.",
+      "fix": "Add the unlimited KEY Assistant plan."
+    },
+    {
+      "severity": "minor",
+      "text": "Journey step: completing a CONFIRMED booking already issues the final invoice (bookings.service.ts:719-734), and the manual invoice is also listed.",
+      "fix": "Say which case the manual invoice is for."
+    },
+    {
+      "severity": "minor",
+      "text": "The 'loan.' prefix is described as taken but has no emitter at the pin (copied from L169).",
+      "fix": "Say 'claimed by a draft, no emitter at the pin'."
+    },
+    {
+      "severity": "minor",
+      "text": "The 'one booking per staff member' crew wording is about staff members, not students or field crew.",
+      "fix": "Say 'per staff member'."
+    },
+    {
+      "severity": "note",
+      "text": "Row 22235 ('Describe artifacts' physical properties') is borderline: it rests on the written description only. Accepted by L240r2 21538 and L301r2 7635. Certified L414r3 12967 (same time-only ground as 22232) is itself doubtful.",
+      "fix": "None for this batch; consider raising 12967 separately."
+    }
+  ]
+}
