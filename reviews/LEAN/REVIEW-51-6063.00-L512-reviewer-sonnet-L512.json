@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L512",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-6063.00-L512.json",
+  "sha256": "de16d68e5300ec9ef63bbd02f175d907c065cf744591d2b3d087f3e81a77d47d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8fd2ab521f519f359d0a2e33189183a084b3ea6ebafa10efe7f53cc9a23b74b1"
+ },
+ "result": "PASS",
+ "checked": "Payload and followups hashes matched the brief. lean_check printed LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET 31.0 by script for 51-6063.00: 19 tasks (task_statements.csv:16801-16819, 11 Core, 8 Supplemental), duty text, type, IM value and row cites all match; 171 rating rows (147782-147952); 5 software rows (30534-30538, Hot 5, In Demand 0); related_occupations rows 16322-16341; description row 883; 0 emerging tasks; relevance.csv rows 883 and 1072. Status recount: 0 covered, 1 partial (14172), 18 missing. Product pin 6bec718fc6: path:line cites resolved by script against a git archive and read (the only two unresolved are atlas scope/ files); the 11 files changed since 8a79663928 are named in neither dossier nor followups. Read in code: bookings controller and slot check, contact note length, nine custom-field types, calendar dialog fields, team presets, v1-modules hidden keys, onboarding matcher (replayed). Every 'certified <batch> row' mention with full detail was checked by script against the payload whose sha256 matches the latest ledger entry through A556 (status, task text, ledger name): no mismatch. Sibling statuses for 51-6011/6021/6042/6051/6091/6092/6093 listed. Term, WORK-LEDGER, emit and follow-up index counts re-run with my own regex: all reproduce (3,431 files; knit 0; weav/loom 2 lines in 1 file; yarn/textile/fabric 0; WORK-LEDGER 0; machine-prefix emits 0; booking emits 14; 565 files and 789 entries). Strings scanned for unclosed brackets and cut text: none. A random sample of absolute-word sentences read against the code. L046, L304, L381, L017 drafts read in their files.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Journey last step has the owner raise an invoice for the run booking. Completing a priced booking that has a contact already drafts one (bookings.service.ts:719, 734); the journey never marks the booking Complete and does not say this.",
+   "fix": "Say the invoice is the draft raised on completing the run booking, or that the booking is not priced."
+  },
+  {
+   "severity": "note",
+   "text": "toolsNote says the operator 'holds no access to the document generator'. The Staff preset's operations read cannot generate, but instance reads are not gated on write (documents.controller.ts GET instances).",
+   "fix": "Say the operator cannot generate a document."
+  },
+  {
+   "severity": "note",
+   "text": "Rating boilerplate says conferring, programming and reading acts are done at the machines 'with hand tools' (for example rows 14168, 14173, 14178, 14179). Ratings are unaffected.",
+   "fix": "Drop the hand-tools phrase on those rows."
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "PASS: no new row. The one partial row (14172) is held by points (1), (3) and (5) of L046 FU-ATLAS-PRODUCTION-ORDER and point (1) of its L304 and L381 amendments, read in their files and applied by analogy.",
+  "amendsDrafts": "PASS: none proposed."
+ }
+}

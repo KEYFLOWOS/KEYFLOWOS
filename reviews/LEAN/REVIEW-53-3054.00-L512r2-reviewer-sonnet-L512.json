@@ -1,0 +1,53 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L512",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-53-3054.00-L512r2.json",
+  "sha256": "1175b3cad66cabb36c40d1497005744d3dcff46b60f9c6597ae8f0db21e7be66"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8fd2ab521f519f359d0a2e33189183a084b3ea6ebafa10efe7f53cc9a23b74b1"
+ },
+ "result": "HOLD",
+ "checked": "Delta review of 53-3054.00 r2 against r1 (0ae06a51...). Key-level diff: only batch, journey[2].decision.branches[1], productGaps[0].product (row 23758) and a new revision block differ; no status changed; recount 3 partial, 13 missing. Read at 6bec718fc6 with git show: bookings.service.ts:960, 987-990, 1003-1004, updateBookingStatus and the completion invoicing call; catalog.service.ts deleteService (soft delete) and its Store page door (use-store-data.ts, store/page.tsx:364); v1-modules.ts store entry; invoices/[id]/page.tsx:620-680 (send on DRAFT, record payment on SENT, OVERDUE or PARTIALLY_PAID); commerce.controller.ts:1035-1040 and 2007; document-taxonomy.ts:202; the DocumentInstance model (no payment or contact link); rows 23758 and 23761 in the payload. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK; bracket, quote and ending scan of r2 strings found no truncation. O*NET facts, roleAccess, precedents and follow-up novelty are unchanged from r1 and were not re-run.",
+ "earlierFindings": [
+  {
+   "r1": "hold: closed list of no-invoice cases",
+   "state": "NOT fully fixed: the deposit case was added; the deleted-Service case named in the same r1 finding was not."
+  },
+  {
+   "r1": "minor: draft must be sent before recording cash",
+   "state": "fixed"
+  },
+  {
+   "r1": "minor: metered-fare trip record held by no draft",
+   "state": "fixed (not drafted, row 23761 reason; row 23761 is missing)"
+  },
+  {
+   "r1": "minor: Receipt Template not named",
+   "state": "fixed (builder cite and template verified)"
+  },
+  {
+   "r1": "note: coreDutiesSelectionNote last sentence",
+   "state": "not changed (note only)"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 23758 still states a complete list that is not complete: 'completing a booking that has a contact raises its invoice ... as a draft ..., unless an invoice already exists, the Service has no price or a deposit taken covers the price'. No invoice is raised either when the booking's Service has been deleted: bookings.service.ts:987-989 returns NOT_REQUIRED ('Booking is missing a contact or service') when the Service lookup with deletedAt null finds nothing. The path is reachable: removing an item from the store soft-deletes the Service (catalog.service.ts deleteService; store/page.tsx:364), and updateBookingStatus does not check the Service before completing. r1's hold finding named this case (:987-989).",
+   "fix": "Write 'unless, for example, ...' (or 'for reasons including ...'), or add the deleted-Service case (bookings.service.ts:987-989) to the conditions."
+  },
+  {
+   "severity": "note",
+   "text": "coreDutiesSelectionNote still carries the sentence asking the caller to confirm the reading; the practice was confirmed in r1.",
+   "fix": "Drop it."
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "PASS: followups.json unchanged (same sha256); no new row.",
+  "amendsDrafts": "PASS: none proposed."
+ }
+}

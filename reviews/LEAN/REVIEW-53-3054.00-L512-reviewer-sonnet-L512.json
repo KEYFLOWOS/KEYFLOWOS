@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L512",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-53-3054.00-L512.json",
+  "sha256": "0ae06a511043b50fe033ed37463c256f0d9328828f290bd51e65630679a822dc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8fd2ab521f519f359d0a2e33189183a084b3ea6ebafa10efe7f53cc9a23b74b1"
+ },
+ "result": "HOLD",
+ "checked": "Payload and followups hashes matched the brief. lean_check printed LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET 31.0 by script for 53-3054.00: 16 tasks (task_statements.csv:18264-18279), each with a blank Task Type and no task_ratings row, duty text and cites match; 15 software rows (31467-31481, Hot 4, In Demand 0); related rows 17762-17781; description row 960; 0 emerging tasks; relevance.csv rows 960 and 1375. Keeping and rating all blank-type tasks is the certified practice: the L454 (27-4015.00), L455 (29-1212.00, 29-2042.00), L258c1 (29-1242.00, 29-1243.00) and L122c2 (29-9021.00) payloads each rate every task. Status recount: 0 covered, 3 partial, 13 missing. L279, L089c2, L214c1, L204c1 sha256 match their ledgers; L279 rows 23734-23736 are partial with the same task text as 23758-23760, and the 11 same-text rows match in status. Other certified-row mentions checked by script against sha-matched payloads: no mismatch. Product pin 6bec718fc6: path:line cites resolved and read; none lies in the 11 files changed since 8a79663928. Read in code: completion invoicing (bookings.service.ts:719-734, 940-1060), slot check, reschedule and booking patch (no staff change), invoice page actions, payment methods, journal route and page, invoice contactId required, document generator gate (operations write), Incident Report Template, DocumentInstance model, onboarding matcher (replayed), planned items MD-PARTY-ROLES-SERVER and H1-E3-DISPATCH-BOARD-WEB (both todo). Counts re-run with my own regex: taxi 3 lines in 2 files, taximeter 0, fare 0, WORK-LEDGER 0, taxi-prefix emits 0, booking emits 14; follow-up index 565 files, 789 entries, taxi 3, fare 5 entries. Strings scanned for unclosed brackets and cut text: none. L028, L032, L230, L001r2, L006, L003, L096, L041 and L262 drafts read in their files. No fare or licensing rule stated; no health datum placed in KEYFLOW.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in row 23758: 'completing a booking that has a contact raises its invoice ... as a draft ..., unless an invoice already exists (bookings.service.ts:960) or the Service has no price (bookings.service.ts:990)'. The exception list is written as complete and is not: no invoice is raised when a deposit covers the price (bookings.service.ts:1003-1004, 'The deposit covers the price; there is no balance to invoice', a line the row itself cites), and also not when the booking has no live service (:987-989). The certified L279 row 23734 that this row follows names the deposit case. L082r2 was held for the same kind of closed list.",
+   "fix": "Write 'unless, for example, an invoice already exists, the Service has no price or a deposit covers the price' (or 'for reasons including ...') in row 23758, and check records[2] and journey step 3 read consistently."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 3, cash branch: the owner records a Cash payment on the invoice, but that invoice is a draft, and Record Payment and Mark paid are offered only on sent, overdue or part-paid invoices (invoices/[id]/page.tsx:627-629). Only the on-account branch says it is sent first; row 23758 states the precondition correctly.",
+   "fix": "Add 'the owner sends the draft (page.tsx:665), then records the cash'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23758 lists 'a trip record with its metered fare' as not held, and no cited draft or planned item holds it, while followups.json says the partial rows are held by the named drafts and also that none holds a taxi's trip, fare or meter record.",
+   "fix": "Say the metered-fare trip record is not drafted and why (rating rule, row 23761), and limit the 'held by' wording to the other gaps."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23758 says a receipt for a rider with no contact is not held, without naming the document generator's 'Receipt Template' type (document-taxonomy.ts:202), which the owner could draft but which records no payment.",
+   "fix": "Name it as context."
+  },
+  {
+   "severity": "note",
+   "text": "coreDutiesSelectionNote ends 'The caller should confirm this reading of the instruction'. Confirmed against the certified practice.",
+   "fix": "Drop that sentence in the revision."
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "PASS: no new row. Voucher (L028), cash handed in (L032 with L230), non-contact cash sale (L001 counter checkout D-263 question), reassignment (L006), dispatch board (H1-E3-DISPATCH-BOARD-WEB, todo), accident record (L003 with L096), separate payer (MD-PARTY-ROLES-SERVER, todo) and vehicle and defect (L041) each name the part the row says. The metered-fare trip record is held by none (minor finding).",
+  "amendsDrafts": "PASS: none proposed."
+ }
+}
