@@ -1,0 +1,277 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A445-r1",
+  "ledgerSequence": "A445",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L400",
+  "timestampUtc": "2026-12-21T06:36:37Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L400",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-3032.00",
+    "25-1061.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-3032.00",
+      "title": "Industrial-Organizational Psychologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L400",
+      "authorBatch": "L400",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-3032.00-L400.json",
+        "sha256": "3c9389f7476ab127f910e9b8fc9c783622fb6649e4ede301a99f333e14ee9e9f",
+        "bytes": 69378,
+        "driveFileId": "13ghKDSmmCCm7uJRUQorLGB0hZLAR6fZ6",
+        "receiptFile": "LEAN-19-3032.00-L400-receipt.json",
+        "receiptSha256": "7ebf935e675ea8a9edf0849c0272a4217908369b26b5d708c461053d8d8c16bb",
+        "receiptDriveFileId": "1qU3PTRC6lU6l6_Jd8yTmsPY20obt10sf"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-3032.00-L400-reviewer-sonnet-L400.json",
+        "sha256": "ec83648fd0a43bdb2da611bfc94fb7ece2a823cceab1c4ccb0a78bf65f685ba6",
+        "branchPath": "reviews/LEAN/REVIEW-19-3032.00-L400-reviewer-sonnet-L400.json",
+        "driveFileId": "19ZHVr0gqRuANwQolSNMqa8zNRptVARYP",
+        "receiptSha256": "0d432e83e0bc3a0363cd7c44ba609ae13cd36702338180e684858d0033da3395",
+        "receiptDriveFileId": "1pwq2ldAymnOP9NnzNT09DiFn-OcMZ4Oj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-3032.00-L400.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.csv:242, score 26.8, checked against the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:376, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 19-3032.00: 25 rows: 0 covered, 3 partial (7562, 20227, 7563), 22 missing (20230, 7560, 7572, 7568, 7571, 7561, 7564, 20222, 20229, 20225, 20228, 7569, 7565, 7567, 7570, 20223, 7566, 20226, 20224, 7573, 7575, 7574). Rated for the frame in the payload's scopeStatement (a small private I-O psychology and HR consultancy in Trinidad and Tobago) by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED; no partial rests on D-381, D-395 or the business being taken not to be healthcare. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L400, batch 'L400', as found. Not a supersession: 19-3032.00 was never lean-certified before.",
+        "counts": {
+          "rows": 25,
+          "covered": 0,
+          "partial": 3,
+          "missing": 22,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "7562",
+              "20227",
+              "7563"
+            ],
+            "missing": [
+              "20230",
+              "7560",
+              "7572",
+              "7568",
+              "7571",
+              "7561",
+              "7564",
+              "20222",
+              "20229",
+              "20225",
+              "20228",
+              "7569",
+              "7565",
+              "7567",
+              "7570",
+              "20223",
+              "7566",
+              "20226",
+              "20224",
+              "7573",
+              "7575",
+              "7574"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L400; as the author names them (derivedFrom, notes.precedentsUsed): LEAN-19-3041.00-L271r2 (sociologists, private research consultancy frame) and LEAN-19-3022.00-L314 (survey researchers) closest; L234c1 (19-3033.00) for the clinical boundary and L189c1 (13-1151.00, training needs) ; rows rated against the certified dossiers of minor group 19-3 and related HR, training and management-analysis occupations, each payload matched by sha256: L197r2 (11-3121.00), L046r2 (13-1071.00), L048c3 (13-1111.00), L189c1 (13-1151.00), L314 (19-3022.00), L234c1 (19-3033.00), L280 (19-3034.00), L330 (19-3039.02), L260c1 (19-3039.03), L271r2 (19-3041.00), L244c1 (19-3051.00); shared product wordings carried from certified L397 (25-1122.00, same pin); every full-path cite range-checked on the pin archive by the author (cites.py) and re-checked by the reviewer",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payloads, their reviews and the follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[note] Rows 7562 and 7563 rate partial partly on dated contact notes of up to 10,000 characters; open owner question OQ-A2-03 recommends a 280-character cap for a strict-tier (healthcare) business. The status does not rest on it (email, quote, contact and custom-field halves hold either way), but the note length is the one place a 'yes' could shrink a row. Optional: name OQ-A2-03 on rows 7562 and 7563.",
+          "[note] Journey step 1 says the consultancy 'sends a quote' and cites createQuote (commerce.controller.ts:1291-1298), which is the create route; sending is a separate route (:1623). Say 'creates a quote' or cite :1623.",
+          "[note] Follow-up cites name local folders (lean-L0xx/followups.json) no longer on disk; the drafts exist in drive/LEAN-Lxxx-followups.json and FU-INDEX.json (all 16 FU ids resolve). None needed."
+        ]
+      }
+    },
+    {
+      "id": "25-1061.00",
+      "title": "Anthropology and Archeology Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L400",
+      "authorBatch": "L400",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1061.00-L400r2.json",
+        "sha256": "f7e44e1227a2aac4ebfb775ad50415a463eeb8cf9ae474ee4de1246f4a2867f5",
+        "bytes": 83498,
+        "driveFileId": "1SEW2bR4y3Kj2_Udk72rFggSRl_zvfMtG",
+        "receiptFile": "LEAN-25-1061.00-L400r2-receipt.json",
+        "receiptSha256": "7ee9e0e25c128b9bedd6ed5c7bb9bdc7b17c3b3e64d3c7da757540e07863678f",
+        "receiptDriveFileId": "1szOet2QlGB45ITWZT22r8PbkaTcOq_Jg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1061.00-L400r2-reviewer-sonnet-L400r2.json",
+        "sha256": "c10ed071eafb493ac5ebd09ae1410cc81348f76e9a7eafe0e69967d279a6b22f",
+        "branchPath": "reviews/LEAN/REVIEW-25-1061.00-L400r2-reviewer-sonnet-L400r2.json",
+        "driveFileId": "1Fn0ShJEHg9W1L-yBGqW5w3MtRmb-ME_g",
+        "receiptSha256": "3412282b5e9ec3337f74fa41b8ac858d27c936b8500aa882a06fada7312ab4b4",
+        "receiptDriveFileId": "1AtELmXNrvictwdYWO_-0MCM1iELFIyQj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-25-1061.00-L400r2.json, batch 'L400r2' as found, revision {of L400, r 2}), the highest revision, whose latest review is a PASS (delta review REVIEW-25-1061.00-L400r2-reviewer-sonnet-L400r2.json). Tier C (relevance.csv:312, score 26.8; LC-D65 tierCAll, scope/CL-LANE-ALLOCATION-20261218-r2.json:377); lane_check LANE_OK and lean_check (pinned O*NET) LEAN_OK, rerun by this recorder on the r2 payload. The r1 payload (LEAN-25-1061.00-L400.json, sha256 427e6759c5b01234997b57c6f413ba204779de41955587282ead20603afd5635, same author session, batch 'L400') was HELD by reviewer-sonnet-L400 and is uploaded to Drive with a receipt, not certified. Why HOLD: one false product claim, that a class meeting attended can be held as one booking per student (records[1], journey[2], rows 5940 and 5950); createBooking's assertSlotFree/claimSlot refuse a second booking overlapping the same staff member, or the same Service when no staff member is set (bookings.service.ts:1366-1380), so a class of several students cannot be held that way. What changed in r2 (revision.changes): records[1] now a class meeting as a calendar event with attendance kept per student on the contact; journey[2] attendance typed as a dated note or Number custom field; row 5940 booking clause removed (missing, unchanged); row 5950 booking half replaced by attendance as notes or a Number custom field (partial, unchanged, resting on contacts, notes and custom fields); roleAccess[0].why; batch L400 -> L400r2, revision and timing.r2 added. The delta review diffed r1 against r2 and found exactly those paths changed, every status identical. Gaps (recomputed by script from productGaps): 25-1061.00: 27 rows: 0 covered, 9 partial (5945, 5951, 5950, 20077, 5946, 24005, 5955, 21117, 5953), 18 missing (5949, 5942, 5940, 5939, 5941, 20076, 5947, 21118, 5944, 5948, 5952, 5957, 20078, 5958, 5956, 5954, 5960, 5959). Rated for a lecturer at a small private fee-charging college in Trinidad and Tobago (scopeStatement; author judgement, UNVERIFIED); ttNote and licensing UNVERIFIED; no partial rests on an owner question. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L400, as found. Not a supersession: the r1 payload was never certified.",
+        "counts": {
+          "rows": 27,
+          "covered": 0,
+          "partial": 9,
+          "missing": 18,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "5945",
+              "5951",
+              "5950",
+              "20077",
+              "5946",
+              "24005",
+              "5955",
+              "21117",
+              "5953"
+            ],
+            "missing": [
+              "5949",
+              "5942",
+              "5940",
+              "5939",
+              "5941",
+              "20076",
+              "5947",
+              "21118",
+              "5944",
+              "5948",
+              "5952",
+              "5957",
+              "20078",
+              "5958",
+              "5956",
+              "5954",
+              "5960",
+              "5959"
+            ]
+          }
+        },
+        "holdReview": {
+          "file": "REVIEW-25-1061.00-L400-reviewer-sonnet-L400.json",
+          "result": "HOLD",
+          "sha256": "3fa559910b44fe912abea56de4e16d88f3e7d89a525924971e1bfe30d8be09a7",
+          "payloadSha256": "427e6759c5b01234997b57c6f413ba204779de41955587282ead20603afd5635",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400",
+          "branchPath": "reviews/LEAN/REVIEW-25-1061.00-L400-reviewer-sonnet-L400.json",
+          "driveFileId": "1ZBH9vsax7G6jkQqkdX9yfu2xZxJ1kAJ_",
+          "receiptSha256": "9337b83292e957bc5088334d4e5314fe532826e2dc6573857188ab7766d93395",
+          "receiptDriveFileId": "1lYzI9Yeuh1uHWkUjznCWcr2TsNpvK84z"
+        },
+        "precedents": "new dossier, batch L400; as the author names them (derivedFrom, notes.precedentsUsed): the 18 certified 25-1 dossiers read by script, L397 (25-1122.00, A441, payload sha256 deed5030176b...), L289 (25-1123.00) and L239c1 (25-1043.00) closest, each payload matched by sha256: L296 (25-1011.00), L267 (25-1022.00), L299 (25-1031.00), L387 (25-1042.00), L239c1 (25-1043.00), L394 (25-1051.00), L378 (25-1054.00), L377 (25-1066.00), L364r2 (25-1071.00), L291 (25-1072.00), L368r2 (25-1081.00), L324 (25-1111.00), L366 (25-1113.00), L397 (25-1122.00), L289 (25-1123.00), L382r2 (25-1192.00), L357 (25-1193.00), L348 (25-1194.00); and LEAN-19-3041.00-L271r2 (rows 5466, 5467, 5474, for row 21118) and LEAN-19-3022.00-L314 (row 7558, for row 24005); every full-path cite range-checked on the pin archive by the author (cites.py) and re-checked by the reviewer",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payloads, their reviews and the follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[r1 HOLD finding, fixed in r2] 'class meeting attended held as one booking per student' (records[1], journey[2], rows 5940 and 5950) was false: createBooking calls assertSlotFree and claimSlot, and the clash test refuses a second booking overlapping the same staff member, or the same Service when no staff member is set (bookings.service.ts:1366-1380). r2 holds the class meeting as a calendar event, attendance as a dated note or Number custom field on each student's contact, and keeps the booking for one-to-one office-hours slots.",
+          "[r2 note] records[1].fields lists 'title and description', 'type', 'start and end time' and 'marked done' without 'including', but the calendar dialog also sends allDay, timezone and visibility (create-event-dialog.tsx:165-174). Add 'including' or the three fields.",
+          "[r2 note] Row 5950 ends the new clause with 'so the booking half of the r1 rating is withdrawn', which refers to an earlier revision inside the dossier body; optional to drop, the revision field records it.",
+          "[r1 and r2 note] Row 5951 (unchanged): the reminder email goes to the booking's contact, but a contact marked do-not-contact is refused by the notification path (transactional-email.service.ts:506). Add 'unless the contact is marked do-not-contact'.",
+          "[r1 note] Scope statement and rows cite local follow-up folders (lean-L068/followups-r2.json and others) not on disk; every FU id resolves in drive/FU-INDEX.json. None needed."
+        ],
+        "correctionPassQuestion": "Corpus-wide 'one booking per student' phrase: the r1 HOLD found it false (bookings.service.ts:1366-1380); the same phrase may stand in other certified 25-x dossiers (the review names L289, L296, L299, L357, L364r2, L366, L368r2, L377, L378, L382r2, L267, L348 and L291 as stating the opposite, and L397, ledger A441, is named by the coordinator); it is put to the owner as a correction-pass question on 2026-12-21 and nothing is edited here."
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L400",
+        "file": "LEAN-L400-followups.json",
+        "sourceFile": "followups.json (batch folder L400; the file of record, accepted by the PASS review; no r2 followups file exists, and none was needed for the 25-1061.00 revision, whose delta review confirms followups.json sha256 unchanged)",
+        "sha256": "c9ac0a3df830814d94500ea286776937ab12d846e0e6b9e585c643c90dcde13f",
+        "driveFileId": "1mvbYyJ2WISRoMk6BCL3TS6h5NbTcyvkJ",
+        "receiptFile": "LEAN-L400-followups-receipt.json",
+        "receiptSha256": "67f04b713cdfe690ffc14a14c08c3ab71a99020a8e604d762ff00a0f27f5e91c",
+        "receiptDriveFileId": "1fRwk3Igj5O4bM6KUocKw9oqr7RayfrBD",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L400",
+        "review": {
+          "files": [
+            "REVIEW-followups-L400-reviewer-sonnet-L400.json",
+            "REVIEW-19-3032.00-L400-reviewer-sonnet-L400.json",
+            "REVIEW-25-1061.00-L400-reviewer-sonnet-L400.json",
+            "REVIEW-25-1061.00-L400r2-reviewer-sonnet-L400r2.json"
+          ],
+          "result": "PASS",
+          "note": "PASS by REVIEW-followups-L400-reviewer-sonnet-L400.json (sha256 a06635f5199ff3633f53d319fc5d786d6480875e22cd97eb420a253764c3d799); the three dossier reviews name the same followupsPayload sha256 c9ac0a3d... (the r1 HOLD review of 25-1061.00 names it too and held only the dossier)",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "c9ac0a3df830814d94500ea286776937ab12d846e0e6b9e585c643c90dcde13f",
+          "file": "REVIEW-followups-L400-reviewer-sonnet-L400.json",
+          "sha256": "a06635f5199ff3633f53d319fc5d786d6480875e22cd97eb420a253764c3d799",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L400-reviewer-sonnet-L400.json",
+          "driveFileId": "1uXWtabuud4V_FYn_CpKpy4QDD8ctjWoY",
+          "receiptSha256": "6ee4706d869eff0726fbf53611329223a9d6a87247286601110cc3f04ee5fd5f",
+          "receiptDriveFileId": "1KFlLu5NgYLMwdIkCdZdgTEsXAVMko2Ba"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: of L238 FU-ATLAS-FITNESS-STATUS-SCOPE (drive/LEAN-L238-followups.json, r2 file), from 19-3032.00, owner ruling first, no build proposed, same question as L238 for a different examiner, with owner questions: (1) is a non-clinical industrial-organizational psychology or HR assessment consultancy one of the healthcare businesses D-381 puts live with AI off and whose records D-395 limits; (2) may KEYFLOW hold, per person assessed, a no-score selection recommendation (recommended, with reservations, not recommended) with client employer, role, date and assessor, and may it be told to the client employer, and on what recorded agreement of the person; (3) if so, retention and who in the consultancy may see it. Until ruled, scores, interpretations and feedback stay outside KEYFLOW (rows 7568 and 20225 missing).",
+          "Every other gap is held by the drafts named in the follow-up file or is an act with no record of its own (rating rule; author judgement). Cites pinned to KEYFLOWOS 6b50cc4fe6. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L400: 0 new rows, 1 amendment (of L238 FU-ATLAS-FITNESS-STATUS-SCOPE)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L400 (two new occupations under LC-D65), in the shape of CL-LEAN-20261217-A271-r1.json (an r2 after a HOLD) and CL-LEAN-20261218-A440-r1.json; relevanceTier 'C' on each entry.",
+    "Certified revisions: 19-3032.00 from r1 (PASS); 25-1061.00 from r2 (PASS on a delta review after an r1 HOLD, kept as notes.holdReview). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payloads, their reviews and the follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: 19-3032.00 payload batch 'L400', 25-1061.00 r1 batch 'L400' and r2 batch 'L400r2', followups.json: all session session_017o9EBhgSujo8htk3tDp9Gr/author-L400. Reviewer reviewer-sonnet-L400 (claude-sonnet-5-5), whose r2 delta review file is named ...L400r2-reviewer-sonnet-L400r2 but carries reviewerSession session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400; recorder recorder-L400 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 19-3032.00: 25 rows: 0 covered, 3 partial (7562, 20227, 7563), 22 missing (20230, 7560, 7572, 7568, 7571, 7561, 7564, 20222, 20229, 20225, 20228, 7569, 7565, 7567, 7570, 20223, 7566, 20226, 20224, 7573, 7575, 7574). 25-1061.00: 27 rows: 0 covered, 9 partial (5945, 5951, 5950, 20077, 5946, 24005, 5955, 21117, 5953), 18 missing (5949, 5942, 5940, 5939, 5941, 20076, 5947, 21118, 5944, 5948, 5952, 5957, 20078, 5958, 5956, 5954, 5960, 5959). No status changed between 25-1061.00 r1 and r2 (the delta review and the recorder's count agree).",
+    "Follow-ups: 0 new rows, 1 amendment of L238 FU-ATLAS-FITNESS-STATUS-SCOPE (two owner questions: is a non-clinical I-O psychology consultancy a healthcare business under D-381/D-395; may a no-score selection recommendation about a person be held and shared with the client employer). Nothing is filed on KEYFLOWOS main.",
+    "Reviewer backlog (left in the review files; nothing edited): 19-3032.00: [note] Rows 7562 and 7563 rate partial partly on dated contact notes of up to 10,000 characters; open owner question OQ-A2-03 recommends a 280-character cap for a strict-tier (healthcare) business. The status does not rest on it (email, quote, contact and custom-field halves hold either way), but the note length is the one place a 'yes' could shrink a row. Optional: name OQ-A2-03 on rows 7562 and 7563. || [note] Journey step 1 says the consultancy 'sends a quote' and cites createQuote (commerce.controller.ts:1291-1298), which is the create route; sending is a separate route (:1623). Say 'creates a quote' or cite :1623. || [note] Follow-up cites name local folders (lean-L0xx/followups.json) no longer on disk; the drafts exist in drive/LEAN-Lxxx-followups.json and FU-INDEX.json (all 16 FU ids resolve). None needed. ## 25-1061.00: [r2 note] records[1].fields lists 'title and description', 'type', 'start and end time' and 'marked done' without 'including', but the calendar dialog also sends allDay, timezone and visibility (create-event-dialog.tsx:165-174). Add 'including' or the three fields. || [r2 note] Row 5950 ends the new clause with 'so the booking half of the r1 rating is withdrawn', which refers to an earlier revision inside the dossier body; optional to drop, the revision field records it. || [r1 and r2 note] Row 5951 (unchanged): the reminder email goes to the booking's contact, but a contact marked do-not-contact is refused by the notification path (transactional-email.service.ts:506). Add 'unless the contact is marked do-not-contact'. || [r1 note] Scope statement and rows cite local follow-up folders (lean-L068/followups-r2.json and others) not on disk; every FU id resolves in drive/FU-INDEX.json. None needed.",
+    "Corpus-wide 'one booking per student' phrase: the r1 HOLD found it false (bookings.service.ts:1366-1380); the same phrase may stand in other certified 25-x dossiers (the review names L289, L296, L299, L357, L364r2, L366, L368r2, L377, L378, L382r2, L267, L348 and L291 as stating the opposite, and L397, ledger A441, is named by the coordinator); it is put to the owner as a correction-pass question on 2026-12-21 and nothing is edited here.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names (three payloads, followups.json, four reviews) before upload. All were copied byte-exact to /home/claude/up/L400 and uploaded to Drive Claude/ (followups.json as LEAN-L400-followups.json; the r1 payload of 25-1061.00 and its HOLD review uploaded too, not certified), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L400/receipts/.",
+    "Lean total: 660 before (state/ATLAS-STATE.json after CL-LEAN-20261221-A444-r1), 662 after: two net-new ids, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 660,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261221-A444-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 662
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

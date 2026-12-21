@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1061.00-L400r2.json",
+  "sha256": "f7e44e1227a2aac4ebfb775ad50415a463eeb8cf9ae474ee4de1246f4a2867f5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c9ac0a3df830814d94500ea286776937ab12d846e0e6b9e585c643c90dcde13f"
+ },
+ "revisionReviewed": {
+  "of": "L400",
+  "r": 2,
+  "supersedes": {
+   "file": "LEAN-25-1061.00-L400.json",
+   "sha256": "427e6759c5b01234997b57c6f413ba204779de41955587282ead20603afd5635"
+  },
+  "earlierReview": "REVIEW-25-1061.00-L400-reviewer-sonnet-L400.json (HOLD)"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 25-1061.00 r2 only (19-3032.00 and followups.json PASSED at r1 and are unchanged; followups.json sha256 still c9ac0a3d...). Both hashes matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK on the r2 payload. Diffed r1 against r2 by recursive script: the changed paths are exactly batch, revision (added), timing.r2 (added), records[1] (name, fields, basis), journey[2].step, productGaps rows 5940 and 5950 (product text), and roleAccess[0].why; every one is listed in revision.changes and nothing else differs (coreDuties, O*NET rows, tools, other 25 gap rows, approvals, ownedEvents, licensing, notes, status values are byte-equal; the set of 8 FU ids is the same). Because the O*NET block is unchanged, I re-confirmed only that lean_check still passes against the pinned CSVs. Read the new cites with git show 6b50cc4fe6 (no checkout): calendar.controller.ts:448-451 (POST events at RequireModuleScope bookings write); event-drawer.tsx:302-306 (Mark done, shown while status is not COMPLETED; it patches status COMPLETED, PATCH at bookings write, controller 462-475); create-event-dialog.tsx:165-174 (title, description, type, startAt, endAt, allDay, timezone, visibility; no contact, staff, assignee or attendee, so the dialog claim holds); crm.controller.ts:1042-1045 (notes POST at crm write); crm.controller.ts:738-743 (contact PATCH at crm write; UpdateContactDto carries customFieldValues, update-contact.dto.ts:52); custom-field-definition.dto.ts:3-13 (nine types: TEXT, TEXTAREA, NUMBER, DATE, SELECT, MULTI_SELECT, CHECKBOX, URL, EMAIL; the dossier says 'nine types, including'); booking-form.tsx:245 (isComplete requires bookingStaffId, so the in-app form needs a staff member); bookings.service.ts:1366-1380 (clash query with the staffId-or-serviceId resource rule, exactly as the r2 text states). Original HOLD reason fixed: no sentence now says a class meeting is one booking per student; r2 states the opposite with the slot-clash cite in records[1], row 5950 and the revision reason. Scanned every string of the payload outside revision and timing for per student, each student, one booking, booking per, student's place, booking(s) of a student, No-show, NO_SHOW, COMPLETED and attend: no per-student booking claim remains; the remaining booking mentions are office-hours bookings (one student at a time, row 5951 already says a second overlapping booking for the same staff member is refused), the public booking page staffId (page.tsx:971), reminders, and the ownedEventsNote booking.completed example, which stays a real emitter in bookings.service. Ratings: recount by script of productGaps: 27 rows, 0 covered, 9 partial (5945, 5951, 5950, 20077, 5946, 24005, 5955, 21117, 5953), 18 missing, matching the note and unchanged from r1. Row 5940 stays missing (teaching; certified L239c1 row 5824 and L397 row 6291; the booking clause is simply deleted and the calendar event no longer claims a student's place). Row 5950 stays partial: with the booking half withdrawn it rests on contacts, dated notes (crm write) and custom fields (a Number or Text value per contact), keeping the record being the duty itself; it matches the 17 of 17 certified 25-1 siblings recorded in productGapsNote and L239c1 row 5834 (partial), and does not rest on an owner question. roleAccess[0] text is now accurate (class meetings as calendar events and office-hours bookings and availability at bookings write; Staff preset bookings write unchanged). The note on row 5951 do-not-contact remains minor. No clinical datum, no named law, board or licence was added by the edit.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "records[1].fields lists 'title and description', 'type', 'start and end time' and 'marked done' without 'including', but the calendar dialog also sends allDay, timezone and visibility (create-event-dialog.tsx:165-174), which rows 5940 and others state with 'fields including'. The list is a little short as written.",
+   "fix": "Add 'including' to the first item or add 'all-day, time zone and visibility'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 5950 ends the new clause with 'so the booking half of the r1 rating is withdrawn', which refers to an earlier revision inside the dossier body where it adds nothing for a reader.",
+   "fix": "Optional: drop the clause; the revision field already records it."
+  },
+  {
+   "severity": "note",
+   "text": "Row 5951 (unchanged from r1): the reminder email goes to the booking's contact, but a contact marked do-not-contact is refused by the notification path (transactional-email.service.ts:506); the sentence omits that condition.",
+   "fix": "Add 'unless the contact is marked do-not-contact'."
+  }
+ ]
+}

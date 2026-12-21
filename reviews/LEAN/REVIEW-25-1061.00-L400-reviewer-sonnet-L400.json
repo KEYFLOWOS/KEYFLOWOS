@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1061.00-L400.json",
+  "sha256": "427e6759c5b01234997b57c6f413ba204779de41955587282ead20603afd5635"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c9ac0a3df830814d94500ea286776937ab12d846e0e6b9e585c643c90dcde13f"
+ },
+ "result": "HOLD",
+ "checked": "25-1061.00 Anthropology and Archeology Teachers, Postsecondary only. Hashes of both files matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by my own script: 27 tasks at task_statements.csv:6163-6189 (25 Core, 2 Supplemental), every statement, type, ID, IM value and row number reproduce; ranks for all 27 recomputed; 243 rating rows 53723-53965; 34 software rows 19264-19297 each matched (Hot Y 13, In Demand Y 1 = Learning management system LMS); occupation_data.csv:312; 0 emerging tasks; relevance.csv:312 tier C 26.8 and lane file line 377. Pin 6b50cc4fe6 archived by me (no checkout); all cited paths exist and lines are in range. Term search re-run over 3,438 files: 0 lines for anthropolog, arch(a)?eolog, ethnograph, syllab, lecturer, grant proposal, faculty; 1 line for office hours (document-blueprints.ts:117). Document-taxonomy greps: 0 for syllab, handout, recommend, reference letter, letter of reference. Emit search: 0 lines; flow-router.service 35-36 maps training. and course. with no emitter. Onboarding replay: 'anthropology college' and 'archaeology field school' -> Consulting fallback. Rating recount: 27 rows, 0 covered, 9 partial (5945, 5951, 5950, 20077, 5946, 24005, 5955, 21117, 5953), 18 missing, matching the note. Tested every partial against the rating rule and the 18 certified 25-1 payloads (sha matched to the ledgers): my own statement-match script reproduces every 'N of M agree' count in productGapsNote (5942 17/17, 5940 17/17, 5939 14/14, 5941 11/11, 5945 13/15, 5947 1/1, 5944 16/16, 5951 17/17, 5948 6/6, 5950 17/17, 5946 15/17, 5955 7/7, 5952 16/16, 5957 17/17, 21117 3/3, 5958 16/16, 5956 17/17, 5954 16/16, 5960 17/17, 5953 15/17, 5959 15/15) and the six differing rows (L364r2 6103, 6101, 6119; L291 6125, 6131, 6140, all missing for D-381 health teaching); grant-proposal rows are partial in 15 certified 25-1 siblings (missing only in the two D-381 health ones) and 24005 matches L377 row 21119 (recruit and hire new faculty, partial) and L289 row 20096. All 84 'Lnnn row N' mentions verified for occupation, status and statement. The nine partials rest on the document generator (operations write via HiddenModuleWrites, documents.controller.ts:21; Lecturer and administrator both hold operations write and settings read), contacts, custom fields, bookings, availability, Gmail, expenses and stock, not on an owner question; the fee-college audience question is stated not to underlie any partial. Verified in code: document status options and approval identity (documents.service 493-530), email goes to the asking member (781-836), text download (page.tsx 718-730), calendar dialog fields and Mark done, booking status enum (six values), booking drawer Complete (CONFIRMED) and event drawer No-show (PENDING or CONFIRMED, event-drawer 104, 121), public booking staffId (book page 971), availability windows (bookings.service 1241-1256), plans (staff 1/5, warehouses 1/3), expenses and bills controllers, inventory reasons (six), inventory door under Sales not in V1_HIDDEN_MODULES, invite at team write, nav-config 219-223, 250, 279, 339, policy engine and autonomy and ai limits, approval types (nine). About 60 absolute-word sentences scanned by script and 17 checked against code. HOLD reason found by reading createBooking and assertSlotFree: see finding 1.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim: 'a class meeting attended can be one booking per student' (productGaps row 5950), 'each student's place can be a booking (row 5950)' (row 5940), records[1] 'Class meeting attended (held as one booking per student)' and journey step 3 ('each student's place is one booking marked Complete'). The in-app createBooking calls assertSlotFree and claimSlot (bookings.service.ts:1897, 1928) and the clash test refuses a second booking that overlaps the same staff member, or the same Service when no staff member is set (bookings.service.ts:1366-1380). A class of several students at one time with one lecturer cannot be held as one booking per student: after the first, each is refused. The dossier's own row 5951 states the same refusal. The other certified 25-1 dossiers that were written after this lesson say it outright: 'a class of several students is not one booking per student' (L289 rows 6314 and 21127, L296 5666, L299 5737, L357 6423, L364r2 6110, L366 6251, L368r2 6157, L377 6060, L378 5918, L382r2 6405, L267 5713, L348 6449, L291 6133).",
+   "fix": "Rewrite records[1], journey[2], row 5940 and row 5950: a booking holds one student's one-to-one slot (for example a tutorial or office-hours slot) with Complete and No-show; a class of several students is not one booking per student because a second overlapping booking for the same lecturer is refused (bookings.service.ts:1366-1380). Move 'a register per class session with present or absent per student' to the Not-held list of row 5950. The 5950 partial stands without the booking half (contacts, custom fields, notes), so no status changes."
+  },
+  {
+   "severity": "note",
+   "text": "Row 5951 says a reminder email 'goes to the booking's contact' 23 to 25 hours before the start where Gmail is connected and the reminder setting is above 0. A contact marked do-not-contact is refused by the notification path (transactional-email.service.ts:506), so the sentence omits one condition.",
+   "fix": "Add 'unless the contact is marked do-not-contact'."
+  },
+  {
+   "severity": "note",
+   "text": "The scopeStatement and rows cite local follow-up folders (lean-L068/followups-r2.json and others) that are not on disk after the restart; every FU id resolves in drive/FU-INDEX.json.",
+   "fix": "None needed."
+  }
+ ]
+}

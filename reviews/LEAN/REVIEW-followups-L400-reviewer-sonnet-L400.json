@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "c9ac0a3df830814d94500ea286776937ab12d846e0e6b9e585c643c90dcde13f"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L400 only (sha256 c9ac0a3d... matched the brief). Zero new rows and one amendment, of FU-ATLAS-FITNESS-STATUS-SCOPE. Base exists: drive/LEAN-L238-followups.json (revision r2 of L238, rows[0]); FU-INDEX.json lists it with file LEAN-L238-followups.json. I searched all 838 followups*.json and drive LEAN-L*-followups*.json files (including receipt copies, this batch excluded; 837 before lean-L395/followups-r2.json was written at 06:20) as 821 FU objects: no other file amends this id (L252, L297 and L357 only name it in checkedAgainst text). The amendment's questions are new: L238 asks whether a fitness status from an examination is a clinical record, whether it may be told to a third party the person names with consent, and whether a paying club changes it; L400 asks whether a non-clinical I-O consultancy is a D-381 healthcare business, whether a no-score selection recommendation about a person may be held and told to the client employer on what agreement, and retention and visibility. Searches by script reproduce the stated counts: psycholog 2 (L101 PROGRAMME-PARTICIPATION, L280 INDUSTRY-MATCH-SUBSTRING), psychometric 0, rating scale 0, anthropolog/arch(a)?eolog/ethnograph 0, candidate 2 (L091 CASTING-BREAKDOWN, L193 EO-MONITORING-DATA), job analys 1 (L227 PAY-STRUCTURE), FITNESS-STATUS 1. WORK-LEDGER at 6b50cc4fe6: 106 in_flight, 361 follow_ups, 171 owner_queue; psycholog, psychometric, applicant, anthropolog, arch(a)?eolog, ethnograph and student 0 rows each, candidate 2 rows (the two named test-tooling ids). Cites read on the pin: BUILD-MAP-001.md 1386 (D-381), 1400 (D-395), 1401 (D-396); WORK-LEDGER 9270-9272 (OQ-ALB-01); PROGRAMME-PLAN-001 17425-17426 (MD-HR-RECRUIT-SERVER), 5302 and 5681 (consent items), 16716 (MD-PARTY-ROLES-DESIGN); schema.prisma 6721 and 6743 (the only 2 assessment-named models), 0 vacanc/applicant/candidate models; crm.controller 1042-1045; custom-field-definition.dto 3-13. The proposal asks only an owner ruling, builds nothing, names no law or body. Every dossier row's follow-up reference (16 FU ids; the L068, L239, L179, L183, L049, L227, L271 points) resolves to the stated point in drive files. Every gap the dossiers say is held is held by a cited draft or is marked author judgement.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Question (3) 'how long it is kept and who in the consultancy may see it' is partly covered by OQ-A2-03 and OQ-ALB-02 for healthcare businesses; it is still new for a consultancy not ruled healthcare.",
+   "fix": "Optional: cite OQ-A2-03 beside question (3)."
+  }
+ ]
+}

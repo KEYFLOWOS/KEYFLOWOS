@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L400",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3032.00-L400.json",
+  "sha256": "3c9389f7476ab127f910e9b8fc9c783622fb6649e4ede301a99f333e14ee9e9f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c9ac0a3df830814d94500ea286776937ab12d846e0e6b9e585c643c90dcde13f"
+ },
+ "result": "PASS",
+ "checked": "19-3032.00 Industrial-Organizational Psychologists only. Hashes of both files matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by my own script against the pinned CSVs: 25 tasks at task_statements.csv:4838-4862 (23 Core, 2 Supplemental), every statement, type, Task ID, IM value and both row numbers reproduce; ranks 'above N' recomputed for all 25; 225 rating rows 42095-42319; 29 software rows 17178-17206 each matched to category, example, Hot and In Demand (14 Y, 0 Y); occupation_data.csv:242; 2 emerging tasks; relevance.csv:242 tier C 26.8 and the lane file line 376. Pin 6b50cc4fe6 archived by me with git archive (no checkout); all 52 cited paths exist and every cited line is inside its file. Read the cites: crm.controller 598-607, 1038-1048 (note route at crm write), create-note.dto (MaxLength 10000), ContactNote.authorId schema 3283-3286, custom-field-definition.dto (nine types), crm-constants (4 statuses), commerce.controller 912-923, 1251-1262, 1289-1299, 1584-1592 and SendGmailMessageDto (to, subject, htmlBody, no attachment), compose-modal loop one email per recipient, email-editor toolbar, commerce page 'New quote', calendar.controller 446-452, create-event-dialog 160-178 (fields sent), event-drawer 298-308 (Mark done), bookings.controller 204-207 and 595-597, approval-request.service 12-27 (nine types), approval.controller 132-136, policy-engine 174-186 and 212-224, commerce-policy-authority 108-120, autonomy page 156, ai settings 886, team/page 105-130 (connect none for every role; Staff presets), nav-config 250 (module array is every), 279, 339, v1-modules ranges, use-app-layout 216-228. Term search re-run over the same 3,438 .ts/.tsx/.prisma files with the stated filters: 0 lines for psychometric, job analys, organi[sz]ational psycholog, expert testimony|expert witness, white paper; 3 lines for coaching, all as described (intelligence-tab:80, storefront-themes:41, schema:3386). Schema model-name search: 0 for vacanc/applicant/candidate; AssessmentResult 6721 and GuidanceAssessment 6743 only. Emit search for the 19 listed prefixes: 0 lines, and a wider scan of server string literals for training./course./student./assessment. etc. found none. Onboarding matcher replayed: 'industrial-organizational psychology consultancy' -> Consulting & Professional Services (keyword consult, 1.1); 'organisational psychology' -> fallback. Rating: recounted by script 25 rows, 0 covered, 3 partial (7562, 20227, 7563), 22 missing; every stated count reproduces. Compared against the certified payloads on disk (sha256 matched to the ledgers) for 19-3 and the HR siblings: all 84 'Lnnn row N' mentions in both dossiers exist with the stated occupation and status (the one status label 'missing within that partial row' is explicit) and the quoted statements match. 13-1111.00 L048c3 row 7281 (interview personnel and on-site observation, partial), 19-3041.00 L271r2 row 5467 and 19-3022.00 L314 rows 7550 and 21107 support the three partials; 17-2141.00 row 20740 supports 20227. Clinical datum: none; the assessment record is declared not held, every assessment, coaching and counselling row is missing, bookings use neutral names ('Client meeting (60 minutes)'), no custom-field rating workaround, no session named after a clinical thing (OQ-ALB-01 at WORK-LEDGER 9270-9272 checked). Owner-question test: none of the 3 partials uses the document generator (rows 7568, 7569, 20226 say so and are missing), and each rests on contacts, notes, custom fields, quotes and Gmail, which D-381 (BUILD-MAP 1386) leaves to a healthcare business as commercial and operational records; D-395 (1400) keeps contact details and relevant notes; so no partial depends on the answer to the L400 amendment being 'no' (minor note below on OQ-A2-03). No role uses the document generator, so the operations-write rule is not triggered; ownedEvents is empty. About 60 absolute-word sentences listed by script and 18 checked against code (examples: Staff preset none levels and connect none for every role; calendar dialog sends no contact, staff, assignee or attendee; Gmail send has no attachment; 'no step books a staff-less resource in-app'; the 0-line term and emit searches; Reports door needs revenue and analytics; ContactNote.authorId). No law, board, licence or regulated claim is named; ttNote and licensing say UNVERIFIED with none named. Timing-note counts (3,438 files, 821 follow-up objects, 106/361/171 ledger rows, 837 draft files before lean-L395/followups-r2.json appeared at 06:20) reproduce.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Rows 7562 and 7563 rate partial partly on dated contact notes of up to 10,000 characters. The open owner question OQ-A2-03 (WORK-LEDGER) recommends a 280-character cap on notes of a strict-tier (healthcare) business, default 'no change until ruled'. The dossier says no partial rests on D-395 or on the business being taken not to be healthcare. That holds for the status (the email, quote, contact and custom-field halves stay whatever the ruling is), but the note length is the one place a 'yes' answer could shrink a row.",
+   "fix": "Optional: name OQ-A2-03 on rows 7562 and 7563 as the open note-length question, and say the partial does not rest on the 10,000-character figure."
+  },
+  {
+   "severity": "note",
+   "text": "Journey step 1 says the consultancy 'sends a quote' and cites createQuote (commerce.controller.ts:1291-1298). Sending is a separate route (send-email, :1623); the cite is the create route.",
+   "fix": "Say 'creates a quote' or cite :1623 as well."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up cites name local folders (lean-L0xx/followups.json) that are no longer on disk after the restart; the drafts exist in drive/LEAN-Lxxx-followups.json and FU-INDEX.json (all 16 FU ids resolve).",
+   "fix": "None needed; recorder may cite the drive files."
+  }
+ ]
+}
