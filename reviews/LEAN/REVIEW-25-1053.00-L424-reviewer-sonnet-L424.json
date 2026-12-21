@@ -1,0 +1,38 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L424",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-1053.00-L424.json",
+    "sha256": "f35a8b79ee8a7d6c36dccd4d6f80e829635da19d3f2def5202b7a2e85817dd1a"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "67ce3ff56e3663e7f936aa0c9192c0a2b18276f28f350fab76799229acd09ac7"
+  },
+  "result": "PASS",
+  "checked": "Postsecondary Teachers Lecturers (25-1053.00), tier C, 25 rows (21 Core, 4 Supplemental), pin 2923f089ca (own git archive, no checkout), atlas c08cfc1. Payload and followups hashes matched. lean_check LEAN_OK and lane_check LANE_OK (rerun after the late edit). O*NET by script against the pinned CSVs: all 25 tasks, ids, statements, types, importance values, row numbers (task_statements 6114-6138, ratings 53282-53506), order, every 'above N' rank, 24 software rows (Hot Y 10, In Demand Y 0), occupation_data:310, emerging_tasks 0 rows, relevance 24.2 tier C, in tierCAll and not certified: 0 bad. Status recount 0 covered / 8 partial / 17 missing as stated. Carried rows from L412r2 (25-1041.00): 99 distinct precedent refs and all 24 'N of M agree' counts reproduced over the 26 certified 25-1 payloads at c08cfc1; the three new rows 5897 (missing), 21116 (partial, document generator drafts the written material, operations write), 20074 (missing) follow the rating rule and precedents (5897 1 of 1, 21116 4 of 4, 20074 no same-text certified row). 94 distinct path:line cites resolve, about 45 read with git show (generator gate documents.controller.ts:21, Staff preset, clash rule bookings.service.ts:1366-1380, Contact Lists, Gmail DTO to/subject/htmlBody no attachment, calendar dialog sends no contact/staff, plans staff limits, approvals nine types). Class held as one booking per student: not claimed, dossier says a booking cannot hold one student's place. 'No class list' not claimed, v1 Contact Lists described correctly (manual and smart). Absolute-word sentences (60 candidates scripted, about 25 checked against code) all correct. Term counts (syllab, lecturers, faculty, laborator etc.) reproduce at 0. Onboarding keyword replay correct. No law, board, licence, standard or regulated claim; none needed. roleAccess: every role using the generator has operations write plus settings read; ownedEvents empty (no emitter prefix). Uploads not written as complete. Approvals and money limits honest.",
+  "followupVerdicts": [
+    {
+      "item": "rows (none)",
+      "verdict": "OK: no new row and no amendment for this dossier. Every gap named as held is held by an existing draft or is a rated-missing act. Only note: the L002 attendance wording is loosely attributed (attendance sits in an L003 amendment of SLOT-CAPACITY); minor."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "note",
+      "text": "roleAccess expenses row does not say the Lecturer's expenses write is a per-member grant above the Staff preset's read.",
+      "fix": "Add 'granted per member, above the Staff preset' to that row."
+    },
+    {
+      "severity": "note",
+      "text": "Precedent counts reproduce at c08cfc1; later ledgers have moved the corpus, so a rerun at HEAD may differ.",
+      "fix": "None needed; the label already names c08cfc1."
+    },
+    {
+      "severity": "note",
+      "text": "Verified clean: no hold-level defect found.",
+      "fix": "None."
+    }
+  ]
+}

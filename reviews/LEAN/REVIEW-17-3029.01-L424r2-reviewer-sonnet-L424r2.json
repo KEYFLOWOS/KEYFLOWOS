@@ -1,0 +1,28 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L424r2",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-3029.01-L424r2.json",
+    "sha256": "7d3aa693552df2e2e2ba47ec7a3c03532bda9a05dc1695462ed73734d5ae2289"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "67ce3ff56e3663e7f936aa0c9192c0a2b18276f28f350fab76799229acd09ac7"
+  },
+  "result": "PASS",
+  "checked": "Delta review of 17-3029.01 r2 against r1 (sha 2b5d6f42...) and my HOLD of the same batch. sha256 of r2 verified. Structural diff by script of r1 vs r2: only /revision and /timing/r2 added and /batch, /derivedFrom, /timing/finalCheckUtc/note, /approvals[2] (product, approverRole), /notes/precedentCountNote and /notes/precedentsUsed changed, exactly the list in revision.changes; coreDuties, productGaps (16 rows, 0 covered, 2 partial, 14 missing), roleAccess, ownedEvents, licensing and followUps are byte-identical to the r1 I reviewed in full, so my earlier O*NET, cite, precedent, term-search and follow-up checks carry over unchanged. Counts checked at the named commits in the atlas repo (git grep of ledgers): c08cfc1 lists 17-3021.00, 17-3022.00, 17-3023.00, 17-3025.00 (four; L402, L170c2, L416, L347r2 as the note names them) and no 17-3026.00; 17-3026.00 (L419r2, CL-LEAN-20261221-A465-r1.json) first appears at 35d4cd4 (committed 08:23:31Z), so 'four at c08cfc1 plus L419r2 from the working tree, five in all' reproduces. The related-occupation count (L402, L416, L274, L284 at c08cfc1) is unchanged and still true. approvals[2] now names the Owner, who has operations write per roleAccess; the specialist's operations read is no longer contradicted. timing.finalCheckUtc.note now discloses the 08:23:08Z row-16625 reword and the checker reruns; this matches the payload mtime I saw earlier, and timing.r2 (09:00:59Z-09:01:04Z) states a script edit of the r1 JSON with checkers rerun. lean_check (pinned O*NET 31.0 CSVs) printed LEAN_OK and lane_check printed LANE_OK on r2, run by me.",
+  "followupVerdicts": [
+    {
+      "item": "FU-ATLAS-WORK-ORDER amendment and followups.json",
+      "verdict": "OK, unchanged (same sha256 as reviewed in the r1 review): amendment new in substance, base draft exists; minor overlap notes with L114, L166, L379, L156, L423 stand as minor."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "note",
+      "text": "The hold finding (the 'five at c08cfc1' label), the approvals minor and the undisclosed-edit minor are all fixed in r2. Not carried over: the minor that the author's corpus scan counts are dated (calibrat 19 vs 20 after L423) and the overlap references; neither is a hold.",
+      "fix": "None required."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3028.00-L426.json",
+  "sha256": "5c2d4ba9011ab1ab1a9503c9dc24159ffcf18d5c7c989308151d7c97c1926451"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d006f1ffca3c7878df5609bc9f5eabce7d239ccc64e6d75bc2ac01ad6139f279"
+ },
+ "result": "PASS",
+ "holds": [],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 22102 says 'Not held: ... the report sent as a file, since a Gmail send carries no attachment' (true: SendGmailMessageDto has to, subject, htmlBody only). It leaves out that the generated document's own page has Save to Drive, Email, Download (.txt) and Print buttons (documents/[instanceId]/page.tsx:1095-1130, handleEmailDocument :687-700); Email sends to the acting member's own address (documents.service.ts:790-815), so nothing reaches a client as a file and the partial status is unchanged.",
+   "fix": "Optional: name Download, Print, Save to Drive and Email-to-self on row 22102."
+  },
+  {
+   "severity": "minor",
+   "text": "'no v1 upload is filed against a contact, a booking or a generated document' (rows 22099, 22094, 22102) holds for pages a v1 customer can use. The deferred Capture module (v1-modules.ts:709) links a scanned card's media asset to the contact it creates (device.service.ts createContactFromCard), and the ContactMedia model is written by an OCR import route no web page calls; both are hidden or API-only, so the claim stands under the hidden-module rule.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "The 'calibrat' breakdown in scopeStatement (170 lines in 35 files, reproduced exactly) names key-cortex, packages/shared self-model and the admin cognition page for KEY's confidence calibration; three more files of the same kind sit in apps/web (key-cognition-trace.tsx, key/chat/types.ts, lib/api/cognition.ts). None is a client-instrument record.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts are stated at atlas 3943dc9 and match there; at current atlas HEAD 2867d8c certified.py still lists 6 certified 17-3 payloads (L402, L170c2, L416, L347r2, L419r2, L421) and 9 of the 20 related occupations certified (related_occupations.csv:3842-3861).",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement and followups.json cite L033 FU-ATLAS-PUBLIC-BODY-SCOPE 'as drafted' for a public body's standards laboratory; the base draft covers courts, municipal corporations and licensing agencies, and laboratories and hospitals appear only in later amendments (L142, L167, L247, L355). The reference is a scope pointer, not a gap, so no row rests on it.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22097 says the Procurement and Suppliers nav entries show under More 'only when a dormant flag is on or the business already used the module' (use-app-layout.ts:218-226). The already-used clause applies to Purchasing (hiddenModule 'procurement', nav-config.ts:245); the Supplier entry (nav-config.ts:410) has a dormantFlag only. Both modules are rated hidden and not counted, as required.",
+   "fix": "none required"
+  }
+ ],
+ "followupsVerdict": "followups.json PASS: no new row; one amendment, of FU-ATLAS-OPTICAL-DISPENSARY-SCOPE. Base exists: the row is in drive/LEAN-L067-followups.json (the only L067 follow-up file on disk; it carries a revision block). The amendment is new: of the six existing amendments of that id (L067 base, L074, L123, L124, L156, L326) none concerns an orthotic and prosthetic fabrication workshop serving practices (L123 is the practice's own workshop, L124 a naturopath, L156 a dental practice sending cases out, L326 a dental laboratory), and a script search of every follow-up row and amendment (872 files, 763 FU objects on disk now; the author's 871/762 reproduce for the files present at 04:36 local) finds 0 for 'skin (colou?r|shade|tone)', 'pigment', 'medical appliance' and 'fabrication (workshop|lab)'; the 'skin' hits elsewhere (L008, L031, L038, L044, L148, L263, L380) are unrelated. Points (1) and (2) mirror L326 for another trade, point (3) (skin-colour formula as a patient datum) is new. WORK-LEDGER.json at 5fb14e6fc1 (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for calibrat, orthotic/orthosis, prosthe, metrolog, as-found, medical appliance. All other FU ids cited on rows exist in the drive file named (FU-ATLAS-WORK-ORDER with its L024 point (4) and L223 amendment, EQUIPMENT-REGISTER with the L087 amendment, MAINTENANCE-PLAN, RECORD-FILING, SUPPLIER-BILL-DETAIL, PARTS-CATALOG, PRODUCTION-ORDER point (3), STAFF-FILE with the L020 amendment, NON-PHI-GUARD-REACH naming booking notes, INDUSTRY-MATCH-SUBSTRING, PUBLIC-BODY-SCOPE) and says what each is cited for; MD-INV-EQUIPMENT-SERVER is at PROGRAMME-PLAN-001.json:17668 with status todo. For 17-3028.00 no row is drafted: each of the 14 rows names the draft that holds its gap or says why none is drafted (physical, testing, inspecting, analysing, planning, design, attending acts under the rating rule).",
+ "checked": "17-3028.00 Calibration Technologists and Technicians: payload and followups sha256 match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 14 tasks (task_statements.csv:4126-4139, 13 Core, 1 Supplemental), every statement, type, IM value and row number, the 'above N' ranks in coreDutiesSelectionNote, 126 rating rows (35687-35812), 16 software rows (15358-15373, hot 13, in demand 6, the six in-demand names) and occupation_data.csv:203: 0 differences. Recount from productGaps: 0 covered, 2 partial (22102, 22097), 12 missing, as stated. All 295 path:line cites in both dossiers resolve at 5fb14e6fc1 (git show, no checkout), and I read the cited lines for both partial rows and the journey (bills, expenses, approvals 15-25, approval.controller 134-135, product, stock, adjust reasons, plans.ts Free 1 / Flow 3 warehouses, documents.controller:21 operations write, document page status select 909-912, documents.service 523-524, DocumentInstance fields, compose-modal, SendGmailMessageDto, uploads.controller allowed types, booking drawer Complete for CONFIRMED, TimeLogWidget in the booking drawer, create-event-dialog fields, event-drawer Mark done, Compliance register fields and owner-only route, Asset Registry form and EQUIPMENT type, v1-modules.ts entries); the three shorthand cites (bills.controller.ts:51-56, capability-engines-workbench.tsx:276-301, WORK-LEDGER.json:9270-9272) are right. Term search reproduced by script on the pinned archive (3,438 files): calibrat 170 lines in 35 files, as-found/as-left 0, metrolog 0, calibration certificates 0, traceab 6 lines. Emit search 'calibrat|instrument|metrolog|work_order|...' 0 lines; ownedEvents is empty so no prefix lacks an emitter; calendar_event.* is not matched by /^calendar\\./ (event-emitter-flow-bridge.service.ts:88); asset.* and booking.* events exist as cited. Onboarding replay of the industry-template matcher reproduces the stated scores and fallbacks. Every 'certified Lnnn row N (statement; occupation, status, ledger)' reference (62 across both dossiers) matches the certified payload (statement, status, occupation) matched by sha256 and its ledger entry. Rating hard-tested: 22102 (written report, partial) and 22097 (ordering parts, partial) follow certified siblings L421 16606/16598, L416 21984/21992, L419r2 22023/22039, L170c3 23002, L355 14574, L274 892, L071c3 11773, L087c2 3072; the 12 missing rows (calibrating, testing, inspecting, repairing, measuring, analysing, planning, design, attending, reading) follow L421, L416, L419r2, L274, L087c2, L402, L284, L417; in the local corpus ordering or purchasing rows are 58 partial and 11 missing, none of the missing a purchase. No partial rests on an unruled question or a hidden module; the document generator is used only by the owner (operations write), the technician has operations read. About 25 absolute-word sentences (no, only, none, cannot, never) were checked against the code or CSVs; none false. No law, board, licence, standard or 'regulated' claim is named (ttNote and licensing are UNVERIFIED questions). Follow-up search counts in followups.json reproduce (871 files, 762 objects at the author's run; calibrat 21, orthotic 3, prosthe 3, as-found 4, others 0)."
+}

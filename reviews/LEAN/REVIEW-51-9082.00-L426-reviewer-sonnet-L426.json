@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9082.00-L426.json",
+  "sha256": "d472a62fa03fb754452922d26727969b4aa2860284199a3121fdf49c32039b1d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d006f1ffca3c7878df5609bc9f5eabce7d239ccc64e6d75bc2ac01ad6139f279"
+ },
+ "result": "PASS",
+ "holds": [],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "OQ-ALB-01 in WORK-LEDGER.json:9270-9272 asks whether a strict-tier business may show the name of a service on anything that leaves the business. The dossier states it as 'no session, service, product or record is named after a device, a limb or a condition', which is the reading the certified L123c2 and L326 dossiers and this review brief use. No row, record or journey step names anything in KEYFLOW after a device or condition (stock items are described generically as polishing compounds, rivets, coverings), and no clinical datum enters.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says flatly 'Each device is made to a clinician's prescription from a cast, scan or measurements of a named patient'. It is trade practice, covered by the ttNote's 'work mix ... is trade practice (UNVERIFIED)', but the sentence itself carries no tag.",
+   "fix": "Optional: add '(trade practice; UNVERIFIED)' after the sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment points (1) and (2) mirror the L326 amendment for a different trade (an orthotic and prosthetic fabrication workshop serving practices); the amendment is additive and its point (3), whether a skin-colour formula kept per patient is a patient datum, is new. Whether it needed to be a separate amendment rather than a line on L123 is a drafting choice, not a defect.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Scope pointer to L033 FU-ATLAS-PUBLIC-BODY-SCOPE for a public hospital's workshop is loose: the base draft covers courts, municipal corporations and licensing agencies; hospitals appear in later amendments (L142, L167). No row rests on it.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 24060 and the records cite the expense form's Client picker (expense-form-sidesheet.tsx:1002-1008). In this workshop the client contact is the practice, not a patient, so the row is clean; if the owner ruling on the amendment allows patient-named contacts, that picker would be the L156 point (3) issue. Noted only.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts are stated at atlas 3943dc9 and match there; at current atlas HEAD 2867d8c certified.py still lists the same 9 certified 51-9 payloads and 10 of the 20 related occupations certified (related_occupations.csv:17022-17041).",
+   "fix": "none required"
+  }
+ ],
+ "followupsVerdict": "followups.json PASS: no new row; one amendment, of FU-ATLAS-OPTICAL-DISPENSARY-SCOPE. Base exists: the row is in drive/LEAN-L067-followups.json (the only L067 follow-up file on disk; it carries a revision block). The amendment is new: of the six existing amendments of that id (L067 base, L074, L123, L124, L156, L326) none concerns an orthotic and prosthetic fabrication workshop serving practices (L123 is the practice's own workshop, L124 a naturopath, L156 a dental practice sending cases out, L326 a dental laboratory), and a script search of every follow-up row and amendment (872 files, 763 FU objects on disk now; the author's 871/762 reproduce for the files present at 04:36 local) finds 0 for 'skin (colou?r|shade|tone)', 'pigment', 'medical appliance' and 'fabrication (workshop|lab)'; the 'skin' hits elsewhere (L008, L031, L038, L044, L148, L263, L380) are unrelated. Points (1) and (2) mirror L326 for another trade, point (3) (skin-colour formula as a patient datum) is new. WORK-LEDGER.json at 5fb14e6fc1 (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for calibrat, orthotic/orthosis, prosthe, metrolog, as-found, medical appliance. All other FU ids cited on rows exist in the drive file named (FU-ATLAS-WORK-ORDER with its L024 point (4) and L223 amendment, EQUIPMENT-REGISTER with the L087 amendment, MAINTENANCE-PLAN, RECORD-FILING, SUPPLIER-BILL-DETAIL, PARTS-CATALOG, PRODUCTION-ORDER point (3), STAFF-FILE with the L020 amendment, NON-PHI-GUARD-REACH naming booking notes, INDUSTRY-MATCH-SUBSTRING, PUBLIC-BODY-SCOPE) and says what each is cited for; MD-INV-EQUIPMENT-SERVER is at PROGRAMME-PLAN-001.json:17668 with status todo. For 51-9082.00 the one amendment is the only follow-up; every row names the draft that holds its gap (L046 FU-ATLAS-PRODUCTION-ORDER point (3), L003 FU-ATLAS-EQUIPMENT-REGISTER, L023, L031, L123 point (3) on measurements) or says why none is drafted.",
+ "checked": "51-9082.00 Medical Appliance Technicians: payload and followups sha256 match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 16 tasks (task_statements.csv:17528-17543, 13 Core, 3 Supplemental), every statement, type, IM value and row number, the 'above N' ranks including the 4.55 tie (10524 before 10518 in file order), 144 rating rows (154253-154396), 12 software rows (30910-30921, hot 5, in demand 0) and occupation_data.csv:921: 0 differences. Recount from productGaps: 0 covered, 1 partial (24060), 15 missing, as stated. Cites in this dossier resolved at 5fb14e6fc1 and the lines for row 24060, the journey, approvals and roleAccess read (bill create/pay at expenses write, Purchase Order and Expense approval filing levels, Approvals page 'Purchase Order' option, Inventory page door at revenue read, Add Stock Record, adjust route needing a reason and a note, Product.sku, InventoryStock fields, Free 1 / Flow 3 warehouses, SUPPLIER relationship type, Staff preset, owner-only Compliance register route). Term search reproduced on the pinned archive: orthotic/orthosis 0, prosthe 0, artificial limb 0, braces? 10 lines in 5 files (all comments or JSON-brace code, listed), pigment 0, 3,438 files. Onboarding replay: 'orthotic and prosthetic workshop' and 'prosthetic limb workshop' score 1.1 Retail only through 'shop' in 'workshop', 'medical appliance technician' 1.1 Home Trades on 'technician', 'orthotics lab' and 'brace maker' fall to Consulting; all as stated. OQ-ALB-01 and OQ-A2-06 read at WORK-LEDGER.json:9212-9219 and 9270-9272; D-395 at BUILD-MAP-001.md:1400 and D-263 at :1270 read. Clinical-datum check: no prescription, measurement, cast, design, fit or skin-colour formula enters KEYFLOW in any row, record, journey step or approval, the device-order record and the first journey decision are marked not held pending the owner question, and no session, service, product or record is named after a device, limb or condition. Rating hard-tested: the one partial, ordering parts or supplies (24060), rests only on supplier bills, expenses and stock of the workshop's own purchases, not on D-381, D-395 or any unruled question, and matches certified L071c3 11773, L087c2 3072, L416 21992, L201c2 15245 and the 51-9195.05 L270 row 15126 (supplies, partial); in the local corpus ordering or purchasing rows are 58 partial and 11 missing, none of the missing a purchase. The 15 missing rows follow L326 (all 17 rows missing, the closest sibling: fabricate, test, polish, mix, read prescriptions), L123c2 (9383-9392 missing; 9387 maintaining patients' records partial correctly not followed), L274, L087c2 and L419r2; the L094c3 23623 and L101c3 4292/4297 partials are correctly not followed under the rating rule. L056c1 21278 (oversight) is a manager's row, correctly distinguished. Of 51-9 siblings 9 certified payloads and of 20 related occupations 10 certified, as stated. ownedEvents is empty, so no prefix lacks a v1 emitter; the emit search finds 0 lines; booking.* and calendar_event.* statements checked. The document generator is not used by the technician (operations read only). No law, board, licence, standard, health-law or 'regulated' claim is named; ttNote and licensing are UNVERIFIED questions. About 25 absolute-word sentences checked against code, CSVs or drafts; none false. Amendment of L067 FU-ATLAS-OPTICAL-DISPENSARY-SCOPE: base exists, new, text read against the L123, L124, L156 and L326 amendments; its code reads (Booking fields, bookings.controller:204-208, industry-templates fallbacks, L194 naming booking notes) check out."
+}

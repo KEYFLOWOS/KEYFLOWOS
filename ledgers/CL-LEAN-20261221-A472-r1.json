@@ -1,0 +1,249 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A472-r1",
+  "ledgerSequence": "A472",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L424-L426",
+  "timestampUtc": "2026-12-21T09:23:42Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L426",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "17-3028.00",
+    "51-9082.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-3028.00",
+      "title": "Calibration Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L426",
+      "authorBatch": "L426",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-3028.00-L426.json",
+        "sha256": "5c2d4ba9011ab1ab1a9503c9dc24159ffcf18d5c7c989308151d7c97c1926451",
+        "bytes": 79298,
+        "driveFileId": "19ODnlnmGV2X9NNZet_1UAE8xvwtZG2ug",
+        "receiptFile": "LEAN-17-3028.00-L426-receipt.json",
+        "receiptSha256": "e6c5b7ae3011ec084dc90b9c3228946e3e061ad8cdef9ef28ac36a2bb749d6c8",
+        "receiptDriveFileId": "1Gv0jrGySW0yn1wlEMlsT762BxPkaYWL1"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-3028.00-L426-reviewer-sonnet-L426.json",
+        "sha256": "282774c29ae6a2dae4f5962aadea7b429ca5cf86605961c6e4827d4b0ec2e98d",
+        "branchPath": "reviews/LEAN/REVIEW-17-3028.00-L426-reviewer-sonnet-L426.json",
+        "driveFileId": "16G2rADh9x21ukgO2BMfwpq3R02XyLOYi",
+        "receiptFile": "REVIEW-17-3028.00-L426-reviewer-sonnet-L426-receipt.json",
+        "receiptSha256": "e26d3f50463403434b88bba949171b8c5050c2afccc0acceb5d5568df9d71e55",
+        "receiptDriveFileId": "1I4hYj0BhiWfS0haP_KmZoiNjMjuf86bl",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-3028.00-L426.json), the only revision for this occupation in the batch folder, whose review (REVIEW-17-3028.00-L426-reviewer-sonnet-L426.json) is a PASS (no HOLD, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (relevance.csv:203, score 23.9; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 17-3028.00: 14 rows: 0 covered, 2 partial (22102, 22097), 12 missing (22095, 22100, 22091, 22099, 22101, 22090, 22093, 22088, 22098, 22092, 22089, 22094). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L426, batch 'L426', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426, model claude-sonnet-5-5, as found. Not a supersession: 17-3028.00 was never lean-certified before.",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 2,
+          "missing": 12,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "22102",
+              "22097"
+            ],
+            "missing": [
+              "22095",
+              "22100",
+              "22091",
+              "22099",
+              "22101",
+              "22090",
+              "22093",
+              "22088",
+              "22098",
+              "22092",
+              "22089",
+              "22094"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 3943dc9, each read from a local copy (in /home/user/work/payloads/, a batch folder or /home/user/work/corr/) whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L426gen): L402 (17-3021.00, LEAN-17-3021.00-L402.json, sha256 ba362e44027e7ef8a9c6dde2bf58b95f21fe3d2892cf63a628918d7eb37da391, certified by CL-LEAN-20261221-A447-r1.json); L416 (17-3023.00, LEAN-17-3023.00-L416.json, sha256 0685d54bfbebb22b224475e38dec133346aaf494bd92005f284d7ae7dca53b68, certified by CL-LEAN-20261221-A462-r1.json); L274 (49-2094.00, LEAN-49-2094.00-L274.json, sha256 4a24dc0990cec7b5abd36792aaf6add598eb2ea55a9452aeec9c7c71bb20dfda, certified by CL-LEAN-20261218-A325-r1.json); L087c2 (49-9062.00, LEAN-49-9062.00-L087c2.json, sha256 455b6655f783d12804e4c2dbc22edd5de03e53517e064e91031506afb4ec6f05, certified by CL-LEAN-20261217-A295-r1.json); L419r2 (17-3026.00, LEAN-17-3026.00-L419r2.json, sha256 2d2fd84b506d7f309ded10470eef7976ee2557e10517fe2133d966ff84fc6108, certified by CL-LEAN-20261221-A465-r1.json); L284 (17-2141.00, LEAN-17-2141.00-L284.json, sha256 b1ceb550883c038470e86a7fb27a90b0dc5799b4d9f7ff146633ca8393a8ebb6, certified by CL-LEAN-20261218-A334-r1.json); L417 (17-2141.02, LEAN-17-2141.02-L417.json, sha256 bd9965a7a4e47864f70d9ee9da0dbd9b4225af99fc24f38586283f32d25c1aa6, certified by CL-LEAN-20261221-A463-r1.json); L170c3 (33-2021.00, LEAN-33-2021.00-L170c3.json, sha256 70a805fc6cfc373411a7cb79656a1e2d7acbc2f52e022c70045633fe41aac052, certified by CL-LEAN-20261218-A312-r1.json); L355 (53-6051.07, LEAN-53-6051.07-L355.json, sha256 617057f00878331eea02451f67f07f963a71461753038db06b59dd6536da0976, certified by CL-LEAN-20261218-A402-r1.json); L071c3 (49-2098.00, LEAN-49-2098.00-L071c3.json, sha256 c2e15cc0b0b5fd49934ccedbdc927220bdb2d5f3264df1456a7827b6cd1105f4, certified by CL-LEAN-20261217-A309-r1.json); L326 (51-9081.00, LEAN-51-9081.00-L326.json, sha256 4e0d60cf14a7b6c6db9d953cc5341eeb1416be6055c6d17f6ad75650f44a188a, certified by CL-LEAN-20261218-A375-r1.json); L056c1 (11-3013.00, LEAN-11-3013.00-L056c1.json, sha256 23dfd9f901e14681b9045bfb396ed885af8dde26a0f4d360d3d9314f50be35be, certified by CL-LEAN-20261217-A308-r1.json); L097c3 (11-9199.09, LEAN-11-9199.09-L097c3.json, sha256 b63b6ca515d28d19a18692958eca1683326042deab506ae8cfd9020c13a30063, certified by CL-LEAN-20261217-A310-r1.json); L421 (17-3027.01, LEAN-17-3027.01-L421.json, sha256 59243bb1236029a1d11d0514fe747a6d37038fc83b3342ffcc8753b15ec38f32, certified by CL-LEAN-20261221-A467-r1.json). || precedentCountNote: Counts at atlas 3943dc9, by script (relcert.py over certified.py output): certified.py lists 6 certified 17-3 payloads (L402 17-3021.00, L170c2 17-3022.00, L416 17-3023.00, L347r2 17-3025.00, L419r2 17-3026.00 and L421 17-3027.01, the last certified while this batch was written), all 6 read, their non-missing rows listed by script; of the 20 related occupations of 17-3028.00 (related_occupations.csv:3842-3861), 9 are certified (17-3021.00 L402, 17-3023.00 L416, 49-2094.00 L274, 17-3027.01 L421, 49-9062.00 L087c2, 17-3026.00 L419r2, 49-2093.00 L162c2, 17-2141.00 L284 and 49-2091.00 L315r2), all 9 read, and the other 11 are not certified there. Subject precedents of other groups (L417, L170c3, L355, L071c3, L326, L056c1, L097c3) were found by a keyword read of the certified payloads held locally (kw.py) and read row by row. The draft sibling L424 (17-3029.01) is not certified at that commit and is not cited.",
+        "keyflowosPin": "Pin: KEYFLOWOS 5fb14e6fc1 (origin/main 5fb14e6fc1d0c130c7343e4e5653b165ae935eba; the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; recorder did not re-read the product repository).",
+        "minorFindings": [
+          "[minor] REVIEW-17-3028.00-L426: Row 22102 says 'Not held: ... the report sent as a file, since a Gmail send carries no attachment' (true: SendGmailMessageDto has to, subject, htmlBody only). It leaves out that the generated document's own page has Save to Drive, Email, Download (.txt) and Print buttons (documents/[instanceId]/page.tsx:1095-1130, handleEmailDocument :687-700); Email sends to the acting member's own address (documents.service.ts:790-815), so nothing reaches a client as a file and the partial status is unchanged. Fix suggested: Optional: name Download, Print, Save to Drive and Email-to-self on row 22102.",
+          "[minor] REVIEW-17-3028.00-L426: 'no v1 upload is filed against a contact, a booking or a generated document' (rows 22099, 22094, 22102) holds for pages a v1 customer can use. The deferred Capture module (v1-modules.ts:709) links a scanned card's media asset to the contact it creates (device.service.ts createContactFromCard), and the ContactMedia model is written by an OCR import route no web page calls; both are hidden or API-only, so the claim stands under the hidden-module rule. Fix suggested: none required",
+          "[minor] REVIEW-17-3028.00-L426: The 'calibrat' breakdown in scopeStatement (170 lines in 35 files, reproduced exactly) names key-cortex, packages/shared self-model and the admin cognition page for KEY's confidence calibration; three more files of the same kind sit in apps/web (key-cognition-trace.tsx, key/chat/types.ts, lib/api/cognition.ts). None is a client-instrument record. Fix suggested: none required",
+          "[minor] REVIEW-17-3028.00-L426: Precedent counts are stated at atlas 3943dc9 and match there; at current atlas HEAD 2867d8c certified.py still lists 6 certified 17-3 payloads (L402, L170c2, L416, L347r2, L419r2, L421) and 9 of the 20 related occupations certified (related_occupations.csv:3842-3861). Fix suggested: none required",
+          "[minor] REVIEW-17-3028.00-L426: scopeStatement and followups.json cite L033 FU-ATLAS-PUBLIC-BODY-SCOPE 'as drafted' for a public body's standards laboratory; the base draft covers courts, municipal corporations and licensing agencies, and laboratories and hospitals appear only in later amendments (L142, L167, L247, L355). The reference is a scope pointer, not a gap, so no row rests on it. Fix suggested: none required",
+          "[minor] REVIEW-17-3028.00-L426: Row 22097 says the Procurement and Suppliers nav entries show under More 'only when a dormant flag is on or the business already used the module' (use-app-layout.ts:218-226). The already-used clause applies to Purchasing (hiddenModule 'procurement', nav-config.ts:245); the Supplier entry (nav-config.ts:410) has a dormantFlag only. Both modules are rated hidden and not counted, as required. Fix suggested: none required"
+        ]
+      }
+    },
+    {
+      "id": "51-9082.00",
+      "title": "Medical Appliance Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L426",
+      "authorBatch": "L426",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-9082.00-L426.json",
+        "sha256": "d472a62fa03fb754452922d26727969b4aa2860284199a3121fdf49c32039b1d",
+        "bytes": 69595,
+        "driveFileId": "1wYLKUuwfUKR3K4IBFLmTtTyCFWC5W2LD",
+        "receiptFile": "LEAN-51-9082.00-L426-receipt.json",
+        "receiptSha256": "7dde4f137fb51c3565115a2292ba51fd5a71ee8b2887cc0ad5c4f7563d528b12",
+        "receiptDriveFileId": "1TF3pnd-TYM4hb690I-0e4T_Ulc9p2Sps"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-9082.00-L426-reviewer-sonnet-L426.json",
+        "sha256": "d46ea0b3a83e8eb9db1b771f994e78b18f15419611e5b9f88f6284ec32fd14a5",
+        "branchPath": "reviews/LEAN/REVIEW-51-9082.00-L426-reviewer-sonnet-L426.json",
+        "driveFileId": "1pD3tR-Iv4qMn5OQH3RsjzOavYHjXFgba",
+        "receiptFile": "REVIEW-51-9082.00-L426-reviewer-sonnet-L426-receipt.json",
+        "receiptSha256": "245d4e0265d1a33a7369d47cccf62e0a19edcf0c10d2474022932ec3bcc1d1b8",
+        "receiptDriveFileId": "1LbVkLr3AZjeGWlBMEqM3c-m6xBVc5Tgt",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-9082.00-L426.json), the only revision for this occupation in the batch folder, whose review (REVIEW-51-9082.00-L426-reviewer-sonnet-L426.json) is a PASS (no HOLD, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (relevance.csv:921, score 23.9; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 51-9082.00: 16 rows: 0 covered, 1 partial (24060), 15 missing (10515, 10524, 10518, 10514, 10513, 10519, 10522, 10520, 10521, 10523, 10526, 10525, 10517, 10516, 10512). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L426, batch 'L426', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426, model claude-sonnet-5-5, as found. Not a supersession: 51-9082.00 was never lean-certified before.",
+        "counts": {
+          "rows": 16,
+          "covered": 0,
+          "partial": 1,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "24060"
+            ],
+            "missing": [
+              "10515",
+              "10524",
+              "10518",
+              "10514",
+              "10513",
+              "10519",
+              "10522",
+              "10520",
+              "10521",
+              "10523",
+              "10526",
+              "10525",
+              "10517",
+              "10516",
+              "10512"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 3943dc9, each read from a local copy (in /home/user/work/payloads/, a batch folder or /home/user/work/corr/) whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L426gen): L123c2 (29-2091.00, LEAN-29-2091.00-L123c2.json, sha256 3f3fa4ff07b268b69b871528adc22e0cfa1bb50c20fb6d11e4857bc288fa7435, certified by CL-LEAN-20261217-A300-r1.json); L326 (51-9081.00, LEAN-51-9081.00-L326.json, sha256 4e0d60cf14a7b6c6db9d953cc5341eeb1416be6055c6d17f6ad75650f44a188a, certified by CL-LEAN-20261218-A375-r1.json); L201c2 (29-2055.00, LEAN-29-2055.00-L201c2.json, sha256 62d2e21594e48693d8f35a243b63fc7069b0a2759172af5953eea9215edb3110, certified by CL-LEAN-20261217-A300-r1.json); L087c2 (49-9062.00, LEAN-49-9062.00-L087c2.json, sha256 455b6655f783d12804e4c2dbc22edd5de03e53517e064e91031506afb4ec6f05, certified by CL-LEAN-20261217-A295-r1.json); L274 (49-2094.00, LEAN-49-2094.00-L274.json, sha256 4a24dc0990cec7b5abd36792aaf6add598eb2ea55a9452aeec9c7c71bb20dfda, certified by CL-LEAN-20261218-A325-r1.json); L071c3 (49-2098.00, LEAN-49-2098.00-L071c3.json, sha256 c2e15cc0b0b5fd49934ccedbdc927220bdb2d5f3264df1456a7827b6cd1105f4, certified by CL-LEAN-20261217-A309-r1.json); L416 (17-3023.00, LEAN-17-3023.00-L416.json, sha256 0685d54bfbebb22b224475e38dec133346aaf494bd92005f284d7ae7dca53b68, certified by CL-LEAN-20261221-A462-r1.json); L419r2 (17-3026.00, LEAN-17-3026.00-L419r2.json, sha256 2d2fd84b506d7f309ded10470eef7976ee2557e10517fe2133d966ff84fc6108, certified by CL-LEAN-20261221-A465-r1.json); L056c1 (11-3013.00, LEAN-11-3013.00-L056c1.json, sha256 23dfd9f901e14681b9045bfb396ed885af8dde26a0f4d360d3d9314f50be35be, certified by CL-LEAN-20261217-A308-r1.json); L094c3 (51-9071.00, LEAN-51-9071.00-L094c3.json, sha256 4a414cb1f11dc3b00c0750fe7867e86f8eafa07e61d28da66476b6ad293e5955, certified by CL-LEAN-20261217-A306-r1.json); L101c3 (31-9093.00, LEAN-31-9093.00-L101c3.json, sha256 f349d5f4f5af20fca8da79d1ce438aceee536fbc0978dae06e8c32b0a857cec7, certified by CL-LEAN-20261217-A295-r1.json). || precedentCountNote: Counts at atlas 3943dc9, by script (relcert.py over certified.py output): certified.py lists 9 certified 51-9 payloads (L094c3 51-9071.00, L217c1 51-9071.06, L326 51-9081.00, L261r2 51-9124.00, L386 51-9151.00, L363 51-9195.00, L293 51-9195.03, L275 51-9195.04 and L270 51-9195.05), all 9 read, their non-missing rows listed by script; of the 20 related occupations of 51-9082.00 (related_occupations.csv:17022-17041), 10 are certified (51-9081.00 L326, 49-9062.00 L087c2, 51-9195.00 L363, 29-2055.00 L201c2, 31-9093.00 L101c3, 29-2091.00 L123c2, 29-1242.00 L258c1, 51-6041.00 L212c1, 31-9099.02 L145c2 and 29-1243.00 L258c1), of which 7 were read (the two surgeon dossiers of L258c1 and the endoscopy technicians' L145c2 were not downloaded or read, being clinical practice rather than device making), and the other 10 are not certified there.",
+        "keyflowosPin": "Pin: KEYFLOWOS 5fb14e6fc1 (origin/main 5fb14e6fc1d0c130c7343e4e5653b165ae935eba; the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; recorder did not re-read the product repository).",
+        "minorFindings": [
+          "[minor] REVIEW-51-9082.00-L426: OQ-ALB-01 in WORK-LEDGER.json:9270-9272 asks whether a strict-tier business may show the name of a service on anything that leaves the business. The dossier states it as 'no session, service, product or record is named after a device, a limb or a condition', which is the reading the certified L123c2 and L326 dossiers and this review brief use. No row, record or journey step names anything in KEYFLOW after a device or condition (stock items are described generically as polishing compounds, rivets, coverings), and no clinical datum enters. Fix suggested: none required",
+          "[minor] REVIEW-51-9082.00-L426: scopeStatement says flatly 'Each device is made to a clinician's prescription from a cast, scan or measurements of a named patient'. It is trade practice, covered by the ttNote's 'work mix ... is trade practice (UNVERIFIED)', but the sentence itself carries no tag. Fix suggested: Optional: add '(trade practice; UNVERIFIED)' after the sentence.",
+          "[minor] REVIEW-51-9082.00-L426: Amendment points (1) and (2) mirror the L326 amendment for a different trade (an orthotic and prosthetic fabrication workshop serving practices); the amendment is additive and its point (3), whether a skin-colour formula kept per patient is a patient datum, is new. Whether it needed to be a separate amendment rather than a line on L123 is a drafting choice, not a defect. Fix suggested: none required",
+          "[minor] REVIEW-51-9082.00-L426: Scope pointer to L033 FU-ATLAS-PUBLIC-BODY-SCOPE for a public hospital's workshop is loose: the base draft covers courts, municipal corporations and licensing agencies; hospitals appear in later amendments (L142, L167). No row rests on it. Fix suggested: none required",
+          "[minor] REVIEW-51-9082.00-L426: Row 24060 and the records cite the expense form's Client picker (expense-form-sidesheet.tsx:1002-1008). In this workshop the client contact is the practice, not a patient, so the row is clean; if the owner ruling on the amendment allows patient-named contacts, that picker would be the L156 point (3) issue. Noted only. Fix suggested: none required",
+          "[minor] REVIEW-51-9082.00-L426: Precedent counts are stated at atlas 3943dc9 and match there; at current atlas HEAD 2867d8c certified.py still lists the same 9 certified 51-9 payloads and 10 of the 20 related occupations certified (related_occupations.csv:17022-17041). Fix suggested: none required"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L426",
+        "file": "LEAN-L426-followups.json",
+        "sourceFile": "followups.json (batch folder L426; r1, the only followups file of the batch), uploaded as LEAN-L426-followups.json",
+        "sha256": "d006f1ffca3c7878df5609bc9f5eabce7d239ccc64e6d75bc2ac01ad6139f279",
+        "driveFileId": "1WNruyNYWHS9Ex_I4EYqRhK-0_GY8_sGR",
+        "receiptFile": "LEAN-L426-followups-receipt.json",
+        "receiptSha256": "b7532e71c0642673a4df1a1f7f5a794f98dc780c70d590ce18348a1fd194d886",
+        "receiptDriveFileId": "1RitJTVxS--vQwQsAzwrxAIE34zltj3ys",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L426",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-17-3028.00-L426-reviewer-sonnet-L426.json",
+          "sha256": "282774c29ae6a2dae4f5962aadea7b429ca5cf86605961c6e4827d4b0ec2e98d",
+          "branchPath": "reviews/LEAN/REVIEW-17-3028.00-L426-reviewer-sonnet-L426.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426",
+          "payloadSha256": "d006f1ffca3c7878df5609bc9f5eabce7d239ccc64e6d75bc2ac01ad6139f279",
+          "driveFileId": "16G2rADh9x21ukgO2BMfwpq3R02XyLOYi"
+        },
+        "reviewAlso": [
+          {
+            "file": "REVIEW-51-9082.00-L426-reviewer-sonnet-L426.json",
+            "result": "PASS",
+            "sha256": "d46ea0b3a83e8eb9db1b771f994e78b18f15419611e5b9f88f6284ec32fd14a5",
+            "payloadSha256": "d472a62fa03fb754452922d26727969b4aa2860284199a3121fdf49c32039b1d",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426",
+            "branchPath": "reviews/LEAN/REVIEW-51-9082.00-L426-reviewer-sonnet-L426.json",
+            "driveFileId": "1pD3tR-Iv4qMn5OQH3RsjzOavYHjXFgba",
+            "receiptFile": "REVIEW-51-9082.00-L426-reviewer-sonnet-L426-receipt.json",
+            "receiptSha256": "245d4e0265d1a33a7369d47cccf62e0a19edcf0c10d2474022932ec3bcc1d1b8",
+            "receiptDriveFileId": "1LbVkLr3AZjeGWlBMEqM3c-m6xBVc5Tgt"
+          }
+        ],
+        "note": "followups.json r1 (the only followups file of the batch): rows [] (no new row) and ONE amendment, of L067 FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (drive/LEAN-L067-followups.json): an owner question on orthotic and prosthetic fabrication workshops serving practices (51-9082.00 rows 10514, 10518, 10513, 10515 and 10526), additive to the L123 and L326 amendments, whose point (3) asks whether a skin-colour formula kept per patient is a patient datum. Reviewed PASS in both dossier reviews (base exists, amendment new, every cited FU id exists in the file named)."
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "See batchNotes."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L426 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A470-r1.json: both occupations certified from r1 (PASS), no HOLD in either folder, no r2. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 5fb14e6fc1 (origin/main 5fb14e6fc1d0c130c7343e4e5653b165ae935eba; the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; recorder did not re-read the product repository) (the batch's product pin).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L426 (both payloads and followups.json). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L426, model claude-sonnet-5-5 (both dossier reviews, which also review followups.json; no separate follow-up review file exists); recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L424-L426 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 17-3028.00: 14 rows: 0 covered, 2 partial (22102, 22097), 12 missing (22095, 22100, 22091, 22099, 22101, 22090, 22093, 22088, 22098, 22092, 22089, 22094); 51-9082.00: 16 rows: 0 covered, 1 partial (24060), 15 missing (10515, 10524, 10518, 10514, 10513, 10519, 10522, 10520, 10521, 10523, 10526, 10525, 10517, 10516, 10512) (duty ids per entry).",
+    "New follow-up rows: none (rows []). Amendments: 1 — L067 FU-ATLAS-OPTICAL-DISPENSARY-SCOPE: owner question on orthotic and prosthetic workshops and whether a skin-colour formula is a patient datum (51-9082.00) (reviewer verdict, PASS). Nothing is filed on KEYFLOWOS main.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): [minor] REVIEW-17-3028.00-L426: Row 22102 says 'Not held: ... the report sent as a file, since a Gmail send carries no attachment' (true: SendGmailMessageDto has to, subject, htmlBody only). It leaves out that the generated document's own page has Save to Drive, Email, Download (.txt) and Print buttons (documents/[instanceId]/page.tsx:1095-1130, handleEmailDocument :687-700); Email sends to the acting member's own address (documents.service.ts:790-815), so nothing reaches a client as a file and the partial status is unchanged. Fix suggested: Optional: name Download, Print, Save to Drive and Email-to-self on row 22102. || [minor] REVIEW-17-3028.00-L426: 'no v1 upload is filed against a contact, a booking or a generated document' (rows 22099, 22094, 22102) holds for pages a v1 customer can use. The deferred Capture module (v1-modules.ts:709) links a scanned card's media asset to the contact it creates (device.service.ts createContactFromCard), and the ContactMedia model is written by an OCR import route no web page calls; both are hidden or API-only, so the claim stands under the hidden-module rule. Fix suggested: none required || [minor] REVIEW-17-3028.00-L426: The 'calibrat' breakdown in scopeStatement (170 lines in 35 files, reproduced exactly) names key-cortex, packages/shared self-model and the admin cognition page for KEY's confidence calibration; three more files of the same kind sit in apps/web (key-cognition-trace.tsx, key/chat/types.ts, lib/api/cognition.ts). None is a client-instrument record. Fix suggested: none required || [minor] REVIEW-17-3028.00-L426: Precedent counts are stated at atlas 3943dc9 and match there; at current atlas HEAD 2867d8c certified.py still lists 6 certified 17-3 payloads (L402, L170c2, L416, L347r2, L419r2, L421) and 9 of the 20 related occupations certified (related_occupations.csv:3842-3861). Fix suggested: none required || [minor] REVIEW-17-3028.00-L426: scopeStatement and followups.json cite L033 FU-ATLAS-PUBLIC-BODY-SCOPE 'as drafted' for a public body's standards laboratory; the base draft covers courts, municipal corporations and licensing agencies, and laboratories and hospitals appear only in later amendments (L142, L167, L247, L355). The reference is a scope pointer, not a gap, so no row rests on it. Fix suggested: none required || [minor] REVIEW-17-3028.00-L426: Row 22097 says the Procurement and Suppliers nav entries show under More 'only when a dormant flag is on or the business already used the module' (use-app-layout.ts:218-226). The already-used clause applies to Purchasing (hiddenModule 'procurement', nav-config.ts:245); the Supplier entry (nav-config.ts:410) has a dormantFlag only. Both modules are rated hidden and not counted, as required. Fix suggested: none required || [minor] REVIEW-51-9082.00-L426: OQ-ALB-01 in WORK-LEDGER.json:9270-9272 asks whether a strict-tier business may show the name of a service on anything that leaves the business. The dossier states it as 'no session, service, product or record is named after a device, a limb or a condition', which is the reading the certified L123c2 and L326 dossiers and this review brief use. No row, record or journey step names anything in KEYFLOW after a device or condition (stock items are described generically as polishing compounds, rivets, coverings), and no clinical datum enters. Fix suggested: none required || [minor] REVIEW-51-9082.00-L426: scopeStatement says flatly 'Each device is made to a clinician's prescription from a cast, scan or measurements of a named patient'. It is trade practice, covered by the ttNote's 'work mix ... is trade practice (UNVERIFIED)', but the sentence itself carries no tag. Fix suggested: Optional: add '(trade practice; UNVERIFIED)' after the sentence. || [minor] REVIEW-51-9082.00-L426: Amendment points (1) and (2) mirror the L326 amendment for a different trade (an orthotic and prosthetic fabrication workshop serving practices); the amendment is additive and its point (3), whether a skin-colour formula kept per patient is a patient datum, is new. Whether it needed to be a separate amendment rather than a line on L123 is a drafting choice, not a defect. Fix suggested: none required || [minor] REVIEW-51-9082.00-L426: Scope pointer to L033 FU-ATLAS-PUBLIC-BODY-SCOPE for a public hospital's workshop is loose: the base draft covers courts, municipal corporations and licensing agencies; hospitals appear in later amendments (L142, L167). No row rests on it. Fix suggested: none required || [minor] REVIEW-51-9082.00-L426: Row 24060 and the records cite the expense form's Client picker (expense-form-sidesheet.tsx:1002-1008). In this workshop the client contact is the practice, not a patient, so the row is clean; if the owner ruling on the amendment allows patient-named contacts, that picker would be the L156 point (3) issue. Noted only. Fix suggested: none required || [minor] REVIEW-51-9082.00-L426: Precedent counts are stated at atlas 3943dc9 and match there; at current atlas HEAD 2867d8c certified.py still lists the same 9 certified 51-9 payloads and 10 of the 20 related occupations certified (related_occupations.csv:17022-17041). Fix suggested: none required",
+    "Inputs verified: every file was hashed in full (two payloads, followups.json, two reviews) before upload; all were copied byte-exact to /home/claude/up/L426 and uploaded to Drive Claude/ (followups.json as LEAN-L426-followups.json), each read back byte-exact (sha256 equal) and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L426/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId).",
+    "Lean total: 714 before (state/ATLAS-STATE.json after CL-LEAN-20261221-A471-r1), 716 after: two net-new ids."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 714,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) after CL-LEAN-20261221-A471-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 716
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
