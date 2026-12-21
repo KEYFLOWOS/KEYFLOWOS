@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L450",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2051.02-L450.json",
+  "sha256": "2a0d54ccc5015731de379143b3a60a4b0ce56d1cf285a47efbb0219520717a98"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "scopeStatement says part (b) of the L167 amendment adds public research institutes and public hospitals. Public hospitals are part (d); part (b) is public research institutes and public university research.",
+   "fix": "Reword to cite parts (b) and (d) separately."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows cite 'LC-D64 split rule part (2)', which concerns generator-drafted course materials. The LC-D64 headline rule fits writing guidelines and reports better (certified L438 cites it the same way).",
+   "fix": "Cite the LC-D64 headline rule."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16277 and the records say the progress report names the study by protocol number, while the amendment's point (4) lists that as open under OQ-ALB-01. The partial rating does not depend on it.",
+   "fix": "Soften the wording or cross-reference the open question."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess lists 'bookings write' but no journey step uses it.",
+   "fix": "Drop it or add a step."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedents 11-9121.00 (L337), 13-1199.07 and 11-3051.01 are certified but unread locally; this is disclosed in the dossier. Atlas HEAD has moved since the author's commit; precedent counts still hold.",
+   "fix": "None."
+  }
+ ],
+ "checked": "Hash 2a0d54cc verified; lean_check LEAN_OK and lane_check LANE_OK rerun. O*NET 31.0 by script: 21 tasks (19 Core, 2 Supplemental) at task_statements.csv:2933-2953, 189 ratings, 55 software rows (21 Hot, 5 In Demand), all duty texts, types, IM values, ranks, tools and related-occupation lines match; relevance tier C; emerging_tasks 0. Statuses 2 partial/19 missing/0 covered recount. Rating rule: 16273 'write data capture guidelines/SOPs' names written documents; certified write/prepare manuals or SOPs rows (L438 17711, L240c1 21713, L437 16365, 17-3026 22039, 15-1231 19005) are partial, and missing rows are technical 'develop testing procedures' ones, so partial is right; 16277 progress report matches L399 16065, L442r2 16294, L441 16792, L438 17717 (Gmail send plus contact note). The other 19 rows are physical/clinical/inspecting/planning/conferring/attending acts and correctly missing; 16286 missing on the data rule is defensible. No participant or patient datum anywhere; no partial rests on D-381, OQ-ALB-01 or any unruled question; ownedEvents [] (0 emitters). 99 precedent references checked against current certified payloads and 29 sha256 values against certified.py. 81 distinct code cites resolve at pin acf7199 and I read the lines: Gmail send needs revenue write and has no attachment, contact note 10,000 chars at crm write, generator needs operations write via @HiddenModuleWrites and always calls AI, Staff preset, booking and calendar fields. No role uses the generator without operations write; no regulated-law claim; upload list not claimed complete. Term searches over 3,431 files reproduced (case report forms, database lock 0 hits). String scan: no unclosed bracket, no trailing ': .' defect, no cut list."
+}

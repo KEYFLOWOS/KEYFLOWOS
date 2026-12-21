@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L450",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "fc798eb36028f21a998272a16f44edc01bf91ff9231f3140786fc5af3970bd99"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Part (4) of the amendment lists protocol-number naming as open under OQ-ALB-01, while row 16277 of the 15-2051.02 dossier says the report names the study by protocol number.",
+   "fix": "Align the dossier wording."
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment names L068 and L271 but not the L414 amendments of the same draft (non-clinical subject).",
+   "fix": "Optional."
+  }
+ ],
+ "checked": "Hash fc798eb3 verified. rows [] (no new rows, so no newness test for rows) and one amendment of L068 FU-ATLAS-STUDY-ADMIN adding a clinical data management firm (points 1-4, held parts named). Reproduced by script over the draft index FU-INDEX.json (781 entries over 898 files): all counts in the notes (6, 1, 2, 6, 14, 3, 2 and the zeros) reproduce. The amendment is new against every amendment and name holder: L059/L084/L087/L197/L170/L184, L189, L236, L329 point 3, L277 r2 point 2, L271, L068 and L167 were opened and match their descriptions; all FU ids and file/id pairs referenced exist. Planned items S3-E6-INCIDENT-CAPA-SERVER and MD-KNOW-SOP-REGISTER-SERVER exist with status todo. It cites D-381, D-395, D-396(1) and OQ-ALB-01 (open) correctly, and no partial in either dossier rests on the clinical-research question. WORK-LEDGER at the pin (106/361/171) reproduces zero-hit searches. Sanity search for missed holders (hazard, risk, label, incident, SOP): nothing contradicts. String scan: no unclosed bracket, no trailing ': .', no cut list."
+}

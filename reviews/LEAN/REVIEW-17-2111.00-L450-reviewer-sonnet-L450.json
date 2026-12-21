@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L450",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2111.00-L450.json",
+  "sha256": "2c38a95a12b9b3723d54be334740df8f9f5950720f50aa4a7a5395e4d9c9d18c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records[2] 'Site visit (held as a booking)' lists booking fields without 'including', but a Booking has more fields (status, paymentStatus, invoice and so on).",
+   "fix": "Add 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 21863 cites an 'L264-L394 holds note' I could not verify.",
+   "fix": "Name the holder draft directly."
+  },
+  {
+   "severity": "minor",
+   "text": "A hidden SOP page (operations-flow, sop.controller.ts) exists and is not mentioned; it is hidden in v1, so the rating is unchanged.",
+   "fix": "Optional mention."
+  },
+  {
+   "severity": "minor",
+   "text": "The author's amendment names L068 and L271 but not the L414 amendments of the same draft (a non-clinical subject, outside the required comparison).",
+   "fix": "Optional cross-reference."
+  },
+  {
+   "severity": "minor",
+   "text": "Row text cites 'LC-D64 split rule part (2)' where the headline rule fits better; certified siblings do the same.",
+   "fix": "None required."
+  }
+ ],
+ "checked": "Hash 2c38a95a verified; lean_check LEAN_OK and lane_check LANE_OK rerun. O*NET 31.0 by script: 27 tasks (23 Core, 2 Supplemental, 2 blank Task Type) at task_statements.csv:3323-3349, 225 ratings, 69 software rows (18 Hot, 7 In Demand); 25 rows match duty texts, types, IM values, ranks, tools and related-occupation lines. Tasks 21885/21886 have blank Task Type and no rating rows; leaving them out matches the L261r2 payload (15-1254.00 left out untyped 21683/21684). Statuses 2 partial/23 missing/0 covered recount. Partials 21866 (findings report) and 21871 (label wording) match certified L440r2 11097, L431, L441 16792, L438 17717, L355 14574 and 17-2 siblings (17-2111.02 8992 rated on the written materials only); inspecting, design, investigating and site-visit rows are missing as in L440r2, L431 and L024c1. ownedEvents [] (0 emitters for hazard/accident prefixes; 5 'accident' hits are code comments; no incident model in the schema). No role uses the generator without operations write; no regulated-law, board or licence claim; T&T notes marked UNVERIFIED. 81 code cites resolve at pin acf7199 and sampled product claims are true. 99 precedents and 33 sha256 values verified. Onboarding replay of the four phrases matches (Consulting fallback). String scan: no unclosed bracket, no ': .' defect, no cut list."
+}
