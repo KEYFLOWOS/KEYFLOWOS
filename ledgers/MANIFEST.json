@@ -2933,6 +2933,11 @@
    "file": "CL-LEAN-20261221-A524-r1.json",
    "sha256": "53b981ca021cc2a1f798c98d7377ec88da4c6cc1434f58198a5c6ff6380fdf41",
    "driveId": "1tiHJqZEwNTEySgGv5wY7Mleryr1tchao"
+  },
+  {
+   "file": "CL-LEAN-20261221-A525-r1.json",
+   "sha256": "39b700f64eec57f92cd4483706a8a7443534e10a20af89a0a2cbfd6733f73831",
+   "driveId": "1cDkhk0Ot1PJ5RPTaJ7k25AwmZ2nI5R0s"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L478",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-2092.00-L478r2.json",
+  "sha256": "6da2e5fa037e546480dc1595e05e4999c7670fe8de4ec052d2543febc265a73c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "36647ff3657e07719d860ee59cb93410e9e0bde5a16ab832973d9685fb8134b9"
+ },
+ "reviewOf": {
+  "revision": "L478r2",
+  "priorReview": "REVIEW-45-2092.00-L478-reviewer-sonnet-L478.json",
+  "priorReviewSha256": "21eaac46f2b9fe088950b2b9a74b24210eee72c9c8cc4da984b603a74fbefe8c",
+  "priorResult": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "45-2092.00 Farmworkers and Laborers, Crop, Nursery, and Greenhouse, delta review of r2 against my r1 HOLD. Hashes match the brief (r2 6da2e5fa..., followups.json 36647ff3...); r1 payload bdac2c09... and the unchanged 17-3012.00 payload 996a1cb2... confirmed as the ones previously reviewed. lean_check LEAN_OK on r2; lane_check LANE_OK on r2; dutyscan.py prints ROWCOUNT 26 27 then DUTYSCAN_OK. Recursive diff of r1 vs r2 by script: only productGaps[15] (row 23384) followUp, batch (L478 -> L478r2), and the added timing.r2Utc and revision fields differ; every other row, record, journey step, role, approval, event, note and O*NET fact is byte-identical, so the r1 checks of O*NET, 73 pin cites, term and emitter searches and precedents stand. Revision.changes lists exactly these changes. Status counts recounted by script from productGaps: 26 rows, 0 covered, 4 partial (23387, 23376, 23390, 23389), 22 missing; 23384 stays missing, no status changed. Row 23384 followUp checked: (1) L006 FU-ATLAS-CATALOG-SAMPLES read in drive/LEAN-L006-followups.json: it holds a price list or catalogue sent or printed per customer at the tier price and a sample recorded against the contact, no care sheet, so 'holds no care sheet' is true. (2) The author's search reproduced by my own script, case-insensitive, same regex with no letter, digit or underscore before the match, over entries whose id begins FU- in rows and amendsDrafts: 789 entries, 3 hits: L051 amendsDrafts FU-ATLAS-PRICE-LABELS (a care card printed with an arrangement from care text kept on the product, cut flowers), L128 rows FU-ATLAS-STYLE-SPEC (care content per style that its label is printed from), L379 amendsDrafts FU-ATLAS-WORK-ORDER (care advice in an after-treatment report); each read in its file and says what is claimed. (3) File count: 932 reproduces when lean-L481/followups.json (written 18:53 UTC, after the author's 18:52:11Z end) is left out; now 933 with it, 810 drive + 124 lean-L*/followups*.json minus lean-L478; the 789 entries and 3 hits are the same either way (L481 has no FU- entries). (4) The departure from my suggested wording is right: 'held by no draft' would be false because of the L051 amendment, and the author's wording is true as written (a care sheet kept per product 'is not proposed here' is a statement about this dossier; the row stays missing on the rating rule, consistent with L469r2 20532 and L226c1 13125). Care-sheet or CATALOG-SAMPLES strings elsewhere in the dossier: only productGaps[15].followUp and the revision/timing notes. Absolute words in the changed string: 'holds no care sheet' (true, L006 read) and 'not proposed', 'Each is referenced, not amended' (true). No new unsourced law, board, licence or regulated claim; no clinical datum. Truncation, bracket and colon-then-full-stop scan over all 442 strings: nothing cut, brackets balanced (strings without a final full stop are field fragments unchanged from r1). followups.json unchanged and still needs no change; lean_check/lane_check on followups.json are not applicable to a follow-up file (lane_check prints CODE_NOT_CLAUDE_LANE as for r1).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The stated '932 follow-up files' reproduces as of the author's finish time; with lean-L481/followups.json (written 6 minutes later, no FU- entries) the same glob now gives 933. The 789 entries and 3 hits are unaffected. The timing note's count is true at its time, so not a hold.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Carry-over from r1 (unchanged): row 23389 names fractional stock units as not held without a named holder (held by L004 FU-ATLAS-RECIPE-STOCK and L070 FU-ATLAS-FARM-PRODUCTION-RECORD); L070c3 21386, 21383, 21396 remain consistency-pass candidates; precedent counts are stated at atlas 6184b74 and still match their named rows.",
+   "fix": "None needed."
+  }
+ ],
+ "r1HoldReasonsFixed": [
+  {
+   "hold": "Row 23384 followUp said a care sheet sent to a customer is held by L006 FU-ATLAS-CATALOG-SAMPLES",
+   "fixed": "yes: now a catalogue or price list is L006 FU-ATLAS-CATALOG-SAMPLES, which holds no care sheet; the care sheet is stated as not proposed, with the reproducing 3-hit search naming L051, L128 and L379"
+  }
+ ],
+ "statusChanged": false,
+ "followupVerdicts": {
+  "rows": "correct (none), unchanged",
+  "amendsDrafts": "correct (none), unchanged",
+  "counts": "789 FU- entries and 3 care hits reproduce; 932 files reproduces at the author's time (933 now with lean-L481)",
+  "holders": "all named holders exist and hold what is cited, including the L006 reference as now worded; followups.json needs no change"
+ }
+}
