@@ -122,6 +122,135 @@ export function inspectWorkflowSource(workflowPath, source) {
 }
 
 /**
+ * Pure comparator of live `GET /repos/{owner}/{repo}/rules/branches/main` rule objects against
+ * `expected.ruleset` (`.github/settings-expected.json`, FU-L-002 / RND-F Packet 3).
+ */
+export function validateLiveRulesetAgainstExpected(expected, liveRules) {
+  const violations = [];
+  if (!expected?.ruleset || typeof expected.ruleset !== 'object') {
+    return [{ kind: 'ruleset-drift', context: 'ruleset', message: 'settings-expected.json is missing ruleset' }];
+  }
+  if (!Array.isArray(liveRules)) {
+    return [{ kind: 'ruleset-drift', context: 'ruleset', message: 'Live ruleset payload is missing or not an array' }];
+  }
+
+  // 1) Required status checks (context + integration_id pin)
+  const liveChecks = new Map();
+  for (const r of liveRules) {
+    if (r?.type !== 'required_status_checks') continue;
+    const list = r.parameters?.required_status_checks ?? [];
+    for (const c of list) {
+      if (c?.context) liveChecks.set(c.context, c.integration_id ?? null);
+    }
+  }
+  for (const req of expected.ruleset.required_status_checks ?? []) {
+    if (!liveChecks.has(req.context)) {
+      violations.push({
+        kind: 'ruleset-drift',
+        context: req.context,
+        message: `Live main ruleset is missing required status check "${req.context}".`,
+      });
+    } else if (liveChecks.get(req.context) !== req.integration_id) {
+      violations.push({
+        kind: 'ruleset-drift',
+        context: req.context,
+        message: `Required status check "${req.context}" integration_id drifted: expected ${req.integration_id}, got ${String(liveChecks.get(req.context))}.`,
+      });
+    }
+  }
+
+  // 2) CodeQL code_scanning rule
+  const csSpec = expected.ruleset.code_scanning;
+  if (csSpec) {
+    const csRule = liveRules.find((r) => r?.type === 'code_scanning');
+    const tools = Array.isArray(csRule?.parameters?.code_scanning_tools)
+      ? csRule.parameters.code_scanning_tools
+      : [];
+    const matched = tools.find(
+      (t) =>
+        t?.tool === csSpec.tool &&
+        t?.security_alerts_threshold === csSpec.security_alerts_threshold &&
+        t?.alerts_threshold === csSpec.alerts_threshold,
+    );
+    if (!matched) {
+      violations.push({
+        kind: 'ruleset-drift',
+        context: 'code_scanning',
+        message: `Live main ruleset is missing CodeQL code_scanning threshold (${csSpec.security_alerts_threshold}/${csSpec.alerts_threshold}).`,
+      });
+    }
+  }
+
+  // 3) Pull request rule (thread resolution + allowed merge methods)
+  const prSpec = expected.ruleset.pull_request;
+  if (prSpec) {
+    const prRule = liveRules.find((r) => r?.type === 'pull_request');
+    if (!prRule) {
+      violations.push({
+        kind: 'ruleset-drift',
+        context: 'pull_request',
+        message: 'Live main ruleset is missing pull_request rule.',
+      });
+    } else {
+      if (
+        prSpec.required_review_thread_resolution &&
+        prRule.parameters?.required_review_thread_resolution !== true
+      ) {
+        violations.push({
+          kind: 'ruleset-drift',
+          context: 'pull_request',
+          message: 'Live main ruleset disabled required_review_thread_resolution.',
+        });
+      }
+      if (Array.isArray(prSpec.allowed_merge_methods)) {
+        const liveMethods = [...(prRule.parameters?.allowed_merge_methods ?? [])].sort();
+        const expMethods = [...prSpec.allowed_merge_methods].sort();
+        if (
+          liveMethods.length !== expMethods.length ||
+          liveMethods.some((m, i) => m !== expMethods[i])
+        ) {
+          violations.push({
+            kind: 'ruleset-drift',
+            context: 'pull_request',
+            message: `Live main ruleset allowed_merge_methods drifted: expected [${expMethods.join(', ')}], got [${liveMethods.join(', ')}].`,
+          });
+        }
+      }
+    }
+  }
+
+  // 4) Merge queue rule
+  const mqSpec = expected.ruleset.merge_queue;
+  if (mqSpec) {
+    const mqRule = liveRules.find((r) => r?.type === 'merge_queue');
+    if (!mqRule) {
+      violations.push({
+        kind: 'ruleset-drift',
+        context: 'merge_queue',
+        message: 'Live main ruleset is missing merge_queue rule.',
+      });
+    } else {
+      if (mqRule.parameters?.merge_method !== mqSpec.merge_method) {
+        violations.push({
+          kind: 'ruleset-drift',
+          context: 'merge_queue',
+          message: `Live merge_queue merge_method drifted: expected ${mqSpec.merge_method}, got ${String(mqRule.parameters?.merge_method)}.`,
+        });
+      }
+      if (mqRule.parameters?.check_response_timeout_minutes !== mqSpec.check_response_timeout_minutes) {
+        violations.push({
+          kind: 'ruleset-drift',
+          context: 'merge_queue',
+          message: `Live merge_queue check_response_timeout_minutes drifted: expected ${mqSpec.check_response_timeout_minutes}, got ${String(mqRule.parameters?.check_response_timeout_minutes)}.`,
+        });
+      }
+    }
+  }
+
+  return violations;
+}
+
+/**
  * Pure watchdog rule evaluator.
  *
  * @param {object} input
@@ -334,6 +463,16 @@ export function findings({
         kind: 'orphan-required-context',
         context: 'code_scanning',
         message: 'Required CodeQL code_scanning rule is missing from main ruleset.',
+      });
+    }
+  }
+
+  // W3 (SETTINGS-EXPECTED / FU-L-002) — Live main ruleset drift against .github/settings-expected.json
+  if (rules?.expected && Array.isArray(rules?.liveRules)) {
+    for (const drift of validateLiveRulesetAgainstExpected(rules.expected, rules.liveRules)) {
+      activeFindings.push({
+        rule: 'W3',
+        ...drift,
       });
     }
   }

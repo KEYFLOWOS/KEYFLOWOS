@@ -136,6 +136,16 @@ jobs:
           # workflow-run verdict reader also used by scripts/deploy.sh.
           bash scripts/ci/ci-verdict-for-commit.sh
 
+      - name: Verify Production environment protections
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # FU-L-002 (SETTINGS-EXPECTED): fail closed if Production environment
+          # protections drifted (bypass off, required reviewer on, main-only branch).
+          node scripts/ci/settings-expected.mjs --check-production-env
+
   deploy:
     name: Deploy (waits for owner approval)
     needs: preflight

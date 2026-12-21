@@ -72,6 +72,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
+import { findings } from './pipeline-watch.mjs';
+import {
+  loadSettingsExpected,
+  validateExpectedContextsAgainstWorkflows,
+} from './settings-expected.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKFLOW_REL = '.github/workflows/deploy-production.yml';
@@ -178,6 +183,7 @@ const STEP = {
   refuseRef: 'Refuse any ref but main',
   head: 'Resolve the head of main',
   gate: 'Require a green CI verdict on that commit',
+  prodEnv: 'Verify Production environment protections',
   install: 'Install the deploy key and host key',
   ping: 'Check the deploy key (ping)',
   recheck: 'Confirm main has not moved since preflight',
@@ -395,7 +401,7 @@ exit "\${SSH_STUB_RC:-0}"
  * stand-ins first on PATH. Returns its exit code, its output and what it
  * wrote to GITHUB_OUTPUT and GITHUB_STEP_SUMMARY.
  */
-function runScript(script, { env = {}, routes = [], gateSource = null } = {}) {
+function runScript(script, { env = {}, routes = [], gateSource = null, cwd = null } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-prod-wf-'));
   try {
     const bin = path.join(dir, 'bin');
@@ -417,7 +423,7 @@ function runScript(script, { env = {}, routes = [], gateSource = null } = {}) {
     for (const f of ['output', 'summary', 'gh.log']) fs.writeFileSync(path.join(dir, f), '');
     fs.writeFileSync(path.join(dir, 'step.sh'), script);
     const res = spawnSync('bash', ['-e', path.join(dir, 'step.sh')], {
-      cwd: dir,
+      cwd: cwd ?? dir,
       encoding: 'utf8',
       timeout: 30_000,
       env: {
@@ -602,7 +608,7 @@ dpa('DPA-06', 'exactly three jobs: preflight -> deploy -> verify; if: only where
   const conditional = allSteps(wf).filter(({ step: s }) => s.if !== undefined).map(({ id, step: s }) => [id, s.name, s.if]);
   assert.deepEqual(conditional, [['deploy', STEP.cleanup, 'always()']], 'the only step with an if: is the key cleanup');
   // The step lists themselves: a check cannot be dropped or reordered.
-  assert.deepEqual(job(wf, 'preflight').steps.map((s) => s.name ?? s.uses), [STEP.refuseRef, STEP.head, 'actions/checkout@v7', STEP.gate]);
+  assert.deepEqual(job(wf, 'preflight').steps.map((s) => s.name ?? s.uses), [STEP.refuseRef, STEP.head, 'actions/checkout@v7', STEP.gate, STEP.prodEnv]);
   assert.deepEqual(job(wf, 'deploy').steps.map((s) => s.name), [STEP.install, STEP.ping, STEP.recheck, STEP.send, STEP.cleanup]);
   assert.deepEqual(job(wf, 'verify').steps.map((s) => s.name ?? s.uses), ['actions/checkout@v7', STEP.health, STEP.drift]);
 });
@@ -649,6 +655,15 @@ dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the 
   assert.match(runOf(gate), /^bash scripts\/ci\/ci-verdict-for-commit\.sh$/m, 'the gate invokes the shared authoritative CI verdict reader');
   assert.doesNotMatch(runOf(gate), /check-runs|check-suites|\/statuses|\/status\b/, 'the gate never reads check runs or statuses: those can be created under any name');
   assert.doesNotMatch(gateSource, /check-runs|check-suites|\/statuses|\/status\b/, 'the shared CI verdict reader never reads check runs or statuses');
+
+  // Production environment protections preflight (FU-L-002 / SETTINGS-EXPECTED).
+  const prodEnv = step(wf, 'preflight', STEP.prodEnv);
+  assert.deepEqual(prodEnv.env, { GH_TOKEN: EXPR.token, REPO: EXPR.repo }, 'Production env check step env is exact');
+  assert.match(
+    runOf(prodEnv),
+    /^node scripts\/ci\/settings-expected\.mjs --check-production-env$/m,
+    'Production env check invokes settings-expected.mjs --check-production-env',
+  );
 });
 
 dpa('DPA-09', 'secrets live only in deploy-job step env; scripts use them only to install, mask and connect', ({ wf, source }) => {
@@ -1277,6 +1292,12 @@ const MUTATIONS = [
   ['R11b checkout keeps its credentials (preflight)', (s) => inJob(s, 'preflight', '          persist-credentials: false', '          persist-credentials: true')],
   ['R12 a third-party action in verify', (s) => inJob(s, 'verify', '      - uses: actions/checkout@v7\n', '      - uses: someone/checkout@main\n')],
   ['R12b a third-party action in preflight', (s) => inJob(s, 'preflight', '      - uses: actions/checkout@v7\n', '      - uses: someone/checkout@main\n')],
+  ['R13 the Production environment protection check removed from preflight', (s) => {
+    const start = s.indexOf(`      - name: ${STEP.prodEnv}\n`);
+    const end = s.indexOf('\n  deploy:\n');
+    assert.ok(start > 0 && end > start, 'mutation: Production env check precedes deploy job');
+    return s.slice(0, start) + s.slice(end);
+  }],
 ];
 
 /** The ids of the cases a workflow/gate source fails; with `first`, only the first found (cheap cases are tried first). */
@@ -1385,6 +1406,163 @@ if (isMainThread) {
       }
       assert.equal(seen.size, MUTATIONS.length, 'control: every mutation index 0..N-1 executed');
       assert.deepEqual(survived, [], 'these weakenings pass every case');
+    });
+  });
+
+  describe('FU-L-002 (SETTINGS-EXPECTED): ruleset pin and Production environment preflight', () => {
+    const validEnv = () => ({
+      name: 'Production',
+      can_admins_bypass: false,
+      protection_rules: [
+        {
+          id: 1,
+          type: 'required_reviewers',
+          reviewers: [{ type: 'User', reviewer: { id: 1, login: 'owner-redacted' } }],
+        },
+        { id: 2, type: 'branch_policy' },
+      ],
+      deployment_branch_policy: {
+        protected_branches: false,
+        custom_branch_policies: true,
+      },
+    });
+    const validPolicies = () => ({
+      total_count: 1,
+      branch_policies: [{ id: 10, name: 'main', type: 'branch' }],
+    });
+
+    it('[SE-01] offline check passes on the live repo workflows and catches a renamed ci-verdict context', () => {
+      const expected = loadSettingsExpected(ROOT);
+      const wfPaths = [...new Set(expected.ruleset.required_status_checks.map((c) => c.workflow))];
+      const workflows = wfPaths.map((rel) => ({
+        path: rel,
+        source: fs.readFileSync(path.join(ROOT, rel), 'utf8'),
+      }));
+      assert.deepEqual(validateExpectedContextsAgainstWorkflows(expected, workflows), []);
+
+      // Negative control: renaming the verdict job name in ci-cd.yml must fail offline validation.
+      const mutated = workflows.map((w) =>
+        w.path === CI_REL
+          ? { ...w, source: w.source.replace(GATE_NAME, 'CI verdict (renamed)') }
+          : w,
+      );
+      const violationsFound = validateExpectedContextsAgainstWorkflows(expected, mutated);
+      assert.ok(
+        violationsFound.some((v) => v.includes(GATE_NAME)),
+        `renaming ci-verdict must fail offline pin check (got ${JSON.stringify(violationsFound)})`,
+      );
+    });
+
+    it('[SE-02] deploy-production preflight step passes on valid Production env and never prints reviewer logins (D-24)', () => {
+      const { wf } = loadWorkflow();
+      const s = step(wf, 'preflight', STEP.prodEnv);
+      const res = runScript(runOf(s), {
+        cwd: ROOT,
+        env: { GH_TOKEN: 'stub', REPO: 'owner/repo' },
+        routes: [
+          ['environments/Production/deployment-branch-policies', validPolicies()],
+          ['environments/Production', validEnv()],
+        ],
+      });
+      passed(res, 'valid Production environment protections');
+      assert.doesNotMatch(res.out, /owner-redacted/, 'D-24: preflight output must never leak reviewer identities');
+      assert.deepEqual(res.ghLog, [
+        'repos/owner/repo/environments/Production',
+        'repos/owner/repo/environments/Production/deployment-branch-policies',
+      ]);
+    });
+
+    it('[SE-03] deploy-production preflight step fails closed on bypass, zero reviewers, wrong branches, or gh error', () => {
+      const { wf } = loadWorkflow();
+      const s = step(wf, 'preflight', STEP.prodEnv);
+      const badCases = [
+        ['can_admins_bypass=true', { ...validEnv(), can_admins_bypass: true }, validPolicies()],
+        ['zero required reviewers', { ...validEnv(), protection_rules: [{ id: 1, type: 'required_reviewers', reviewers: [] }] }, validPolicies()],
+        ['protected_branches=true', { ...validEnv(), deployment_branch_policy: { protected_branches: true, custom_branch_policies: true } }, validPolicies()],
+        ['extra branch policy', validEnv(), { total_count: 2, branch_policies: [{ id: 1, name: 'main', type: 'branch' }, { id: 2, name: 'staging', type: 'branch' }] }],
+        ['tag policy allowed', validEnv(), { total_count: 2, branch_policies: [{ id: 1, name: 'main', type: 'branch' }, { id: 2, name: 'v*', type: 'tag' }] }],
+        ['gh api 500 on env read', null, validPolicies()],
+        ['gh api 500 on branch policies read', validEnv(), null],
+      ];
+      for (const [label, envPayload, policiesPayload] of badCases) {
+        const res = runScript(runOf(s), {
+          cwd: ROOT,
+          env: { GH_TOKEN: 'stub', REPO: 'owner/repo' },
+          routes: [
+            ['environments/Production/deployment-branch-policies', policiesPayload],
+            ['environments/Production', envPayload],
+          ],
+        });
+        refused(res, label);
+      }
+    });
+
+    it('[SE-04] pipeline-watch W3 detects live main ruleset drift against settings-expected.json', () => {
+      const expected = loadSettingsExpected(ROOT);
+      const cleanLiveRules = [
+        {
+          type: 'required_status_checks',
+          parameters: {
+            required_status_checks: expected.ruleset.required_status_checks.map((c) => ({
+              context: c.context,
+              integration_id: c.integration_id,
+            })),
+          },
+        },
+        {
+          type: 'code_scanning',
+          parameters: {
+            code_scanning_tools: [expected.ruleset.code_scanning],
+          },
+        },
+        {
+          type: 'pull_request',
+          parameters: expected.ruleset.pull_request,
+        },
+        {
+          type: 'merge_queue',
+          parameters: expected.ruleset.merge_queue,
+        },
+      ];
+      const okOut = findings({
+        now: '2026-12-21T00:00:00Z',
+        rules: { expected, liveRules: cleanLiveRules },
+      });
+      assert.deepEqual(okOut.findings, [], 'matching live ruleset must emit zero W3 drift findings');
+
+      // Mutate integration_id, remove CodeQL, disable thread resolution, switch merge method
+      const driftedLiveRules = [
+        {
+          type: 'required_status_checks',
+          parameters: {
+            required_status_checks: expected.ruleset.required_status_checks
+              .slice(1)
+              .map((c, idx) => ({
+                context: c.context,
+                integration_id: idx === 0 ? 99999 : c.integration_id,
+              })),
+          },
+        },
+        {
+          type: 'pull_request',
+          parameters: { required_review_thread_resolution: false, allowed_merge_methods: ['squash'] },
+        },
+        {
+          type: 'merge_queue',
+          parameters: { merge_method: 'SQUASH', check_response_timeout_minutes: 30 },
+        },
+      ];
+      const driftedOut = findings({
+        now: '2026-12-21T00:00:00Z',
+        rules: { expected, liveRules: driftedLiveRules },
+      });
+      const driftKinds = driftedOut.findings.filter((f) => f.rule === 'W3' && f.kind === 'ruleset-drift');
+      assert.ok(driftKinds.length >= 6, `expected >= 6 ruleset-drift findings, got ${driftKinds.length}`);
+      assert.ok(driftKinds.some((f) => f.context === expected.ruleset.required_status_checks[0].context));
+      assert.ok(driftKinds.some((f) => f.context === expected.ruleset.required_status_checks[1].context && f.message.includes('integration_id')));
+      assert.ok(driftKinds.some((f) => f.context === 'code_scanning'));
+      assert.ok(driftKinds.some((f) => f.context === 'pull_request'));
+      assert.ok(driftKinds.some((f) => f.context === 'merge_queue'));
     });
   });
 }
