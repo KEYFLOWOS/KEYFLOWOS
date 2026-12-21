@@ -97,6 +97,8 @@ export const EXEMPT = Object.freeze({
     'The CI monotonic ledger comparator itself (reads LEDGERS from ledger-sizes.mjs, not a debt ledger).',
   'scripts/ci/gate-ledger-monotonic.spec.mjs':
     'Test suite for gate-ledger-monotonic.mjs (constructs synthetic fixture repos, not a debt ledger).',
+  'scripts/agent-memory/tests/monolith-fitness-ratchet.spec.mjs':
+    'DM-04 gate spec enforcing architecture/MONOLITH-FITNESS-BASELINE.json (already measured by arch.monolith_server_over_1000, arch.monolith_server_over_2000, arch.monolith_web_over_1000, and arch.monolith_web_over_2000 in ledger-sizes.mjs).',
   'scripts/ci/module-dag-ratchet.spec.mjs':
     'LC-D56 (ARCH-DAG-02) gate spec enforcing scripts/ci/module-dag-baseline.json (already measured by arch.scc_max_size, arch.bidirectional_pairs, and arch.forward_ref_count in ledger-sizes.mjs).',
   'scripts/ci/off-http-tenant-context.spec.mjs':
