@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import ts from "typescript";
 
 vi.mock("@/lib/workspace", () => ({
   refreshAccessToken: vi.fn().mockResolvedValue(false),
@@ -188,10 +189,22 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
     });
     expect(getWritesInFlightCount()).toBe(0);
 
-    // apiPost with init.method GET never counts (FU-PRODUCT-FORM-LEAVE-NOTES)
+    // apiPost with init.method GET/HEAD/OPTIONS (any casing) never counts (FU-PRODUCT-FORM-LEAVE-NOTES)
     const getViaPostPending = apiPost({
       path: `/commerce/businesses/${BIZ_ID}/products`,
       init: { method: "GET" },
+    });
+    const lowerGetViaPostPending = apiPost({
+      path: `/commerce/businesses/${BIZ_ID}/products`,
+      init: { method: "get" },
+    });
+    const headViaPostPending = apiPost({
+      path: `/commerce/businesses/${BIZ_ID}/products`,
+      init: { method: "head" },
+    });
+    const optionsViaPostPending = apiPost({
+      path: `/commerce/businesses/${BIZ_ID}/products`,
+      init: { method: "OPTIONS" },
     });
     expect(getWritesInFlightCount()).toBe(0);
 
@@ -203,9 +216,12 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
     });
     expect(getWritesInFlightCount()).toBe(0);
 
-    // fetchWithAuthRetry with GET or nonMutating never counts
+    // fetchWithAuthRetry with GET/HEAD/OPTIONS or nonMutating never counts
     const authGetPending = fetchWithAuthRetry(`${API_BASE}/commerce/businesses/${BIZ_ID}/products`, {
       method: "GET",
+    });
+    const authOptionsPending = fetchWithAuthRetry(`${API_BASE}/commerce/businesses/${BIZ_ID}/products`, {
+      method: "options",
     });
     const authOptOutPending = fetchWithAuthRetry(
       `${API_BASE}/commerce/businesses/${BIZ_ID}/ai/suggest`,
@@ -219,8 +235,12 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
       getPending,
       nonMutatingPending,
       getViaPostPending,
+      lowerGetViaPostPending,
+      headViaPostPending,
+      optionsViaPostPending,
       oncePending,
       authGetPending,
+      authOptionsPending,
       authOptOutPending,
     ]);
     expect(getWritesInFlightCount()).toBe(0);
@@ -253,5 +273,100 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
       (fn) => !COUNTED_WRITE_TRANSPORTS.has(fn) && !(fn in UNCOUNTED_EXPORTS),
     );
     expect(unclassified).toEqual([]);
+  });
+
+  it("Guard 2 AST opt-out census (FU-PRODUCT-FORM-LEAVE-NOTES): catches all non-literal nonMutating forms and verifies zero unaudited production opt-outs", () => {
+    const isNonMutatingPropName = (name: ts.PropertyName): boolean => {
+      if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNoSubstitutionTemplateLiteral(name)) {
+        return name.text === "nonMutating";
+      }
+      if (ts.isComputedPropertyName(name)) {
+        const expr = name.expression;
+        return (
+          (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr)) &&
+          expr.text === "nonMutating"
+        );
+      }
+      return false;
+    };
+
+    const findNonMutatingOptOutsInSource = (filePath: string, sourceText: string): number[] => {
+      const scriptKind = filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+      const sf = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, scriptKind);
+      const lines: number[] = [];
+
+      const record = (node: ts.Node) => {
+        const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
+        lines.push(line + 1);
+      };
+
+      const visit = (node: ts.Node) => {
+        if (ts.isPropertyAssignment(node) && isNonMutatingPropName(node.name)) {
+          // Explicit `nonMutating: false` keeps the write counted; every other value (true, variable, expression) opts out or may opt out.
+          if (node.initializer.kind !== ts.SyntaxKind.FalseKeyword) {
+            record(node);
+          }
+        } else if (ts.isShorthandPropertyAssignment(node) && node.name.text === "nonMutating") {
+          record(node);
+        } else if (
+          ts.isBinaryExpression(node) &&
+          node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+          node.right.kind !== ts.SyntaxKind.FalseKeyword
+        ) {
+          if (ts.isPropertyAccessExpression(node.left) && node.left.name.text === "nonMutating") {
+            record(node);
+          } else if (
+            ts.isElementAccessExpression(node.left) &&
+            (ts.isStringLiteral(node.left.argumentExpression) ||
+              ts.isNoSubstitutionTemplateLiteral(node.left.argumentExpression)) &&
+            node.left.argumentExpression.text === "nonMutating"
+          ) {
+            record(node);
+          }
+        }
+        ts.forEachChild(node, visit);
+      };
+
+      visit(sf);
+      return lines;
+    };
+
+    // Planted negative controls: every non-literal/computed/shorthand/assignment form is flagged, while explicit false and prose are clean.
+    expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', nonMutating: true });")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "const flag = true; apiPost({ path: '/x', nonMutating: flag });")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "const nonMutating = true; apiPost({ path: '/x', nonMutating });")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', ['nonMutating']: true });")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', 'nonMutating': Boolean(x) });")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "opts.nonMutating = true; opts['nonMutating'] = flag;")).toEqual([1, 1]);
+    expect(
+      findNonMutatingOptOutsInSource(
+        "sample.ts",
+        "// nonMutating: true in a comment\nconst note = 'nonMutating';\napiPost({ path: '/x', nonMutating: false });\nopts.nonMutating = false;",
+      ),
+    ).toEqual([]);
+
+    // Production sweep across apps/web/src (excluding tests and lib/api.ts itself where the option is declared).
+    const srcRoot = path.resolve(__dirname, "..", "..");
+    const findings: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name === "__tests__" || entry.name === "node_modules") continue;
+          walk(full);
+        } else if (/\.(ts|tsx)$/.test(entry.name) && !/\.(test|spec)\.(ts|tsx)$/.test(entry.name)) {
+          const rel = path.relative(srcRoot, full).split(path.sep).join("/");
+          if (rel === "lib/api.ts") continue;
+          const text = fs.readFileSync(full, "utf8");
+          if (!text.includes("nonMutating")) continue;
+          for (const line of findNonMutatingOptOutsInSource(rel, text)) {
+            findings.push(`${rel}:${line}`);
+          }
+        }
+      }
+    };
+    walk(srcRoot);
+
+    expect(findings).toEqual([]);
   });
 });

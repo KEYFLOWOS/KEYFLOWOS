@@ -50,8 +50,8 @@ type FetchOptions = {
 };
 
 function isMutatingMethod(method: string | undefined): boolean {
-  const upper = (method ?? "GET").toUpperCase();
-  return upper !== "GET" && upper !== "HEAD";
+  const upper = (method ?? "GET").trim().toUpperCase();
+  return upper !== "GET" && upper !== "HEAD" && upper !== "OPTIONS";
 }
 
 function apiPathOf(url: string): string | null {
