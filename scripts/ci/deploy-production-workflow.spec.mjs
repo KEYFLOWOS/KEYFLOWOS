@@ -931,10 +931,7 @@ dpa('DPA-16', 'the deploy job runs no action; other actions are pinned the way t
     assert.match(s.uses, /^[\w.-]+\/[\w./-]+@(v\d+(\.\d+){0,2}|[0-9a-f]{40})$/, `${id}.steps[${index}] must pin its action to a version`);
     assert.ok(new RegExp(`uses: ${s.uses.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}(\\s|$)`, 'm').test(ciSource), `${s.uses} must be a pin ci-cd.yml already uses`);
     if (/^actions\/checkout@/.test(s.uses)) {
-      const expectedWith = id === 'preflight'
-        ? { ref: EXPR.headSha, 'persist-credentials': false }
-        : { 'persist-credentials': false };
-      assert.deepEqual(s.with, expectedWith, `${id} checkout inputs must be exact (preflight pins resolved head sha and persists no credentials)`);
+      assert.deepEqual(s.with, { 'persist-credentials': false }, `${id} checkout must use trusted default ref and persist no credentials (CodeQL cache-poisoning guard)`);
     }
     if (/^actions\/setup-node@/.test(s.uses)) {
       assert.deepEqual(s.with, { 'node-version-file': '.nvmrc' }, 'setup-node must pin node-version-file to .nvmrc');
@@ -1305,7 +1302,13 @@ const MUTATIONS = [
     assert.ok(start > 0 && end > start, 'mutation: Production env check precedes deploy job');
     return s.slice(0, start) + s.slice(end);
   }],
-  ['R14 preflight checkout drops ref pin to resolved main head', (s) => inJob(s, 'preflight', '          ref: ${{ steps.head.outputs.sha }}\n', '')],
+  ['R14 the Production environment protection check removed from deploy', (s) => {
+    const deployIdx = s.indexOf('\n  deploy:\n');
+    const start = s.indexOf(`      - name: ${STEP.prodEnv}\n`, deployIdx);
+    const end = s.indexOf(`      - name: ${STEP.install}\n`, start);
+    assert.ok(deployIdx > 0 && start > deployIdx && end > start, 'mutation: deploy Production env check precedes install step');
+    return s.slice(0, start) + s.slice(end);
+  }],
   ['R15 preflight drops pinned actions/setup-node', (s) => inJob(s, 'preflight', '      - uses: actions/setup-node@v7\n        with:\n          node-version-file: .nvmrc\n\n', '')],
 ];
 
