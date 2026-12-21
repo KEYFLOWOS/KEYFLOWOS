@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L444",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-2023.00-L444.json",
+  "sha256": "fa197654c03b53813f5390fcd5b308913ce171da5ab5442767ea80d03bee0134"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40b64cf30f391192ada0785a6135046bfaf51f8cf73f723600b6b27b968fbc70"
+ },
+ "result": "HOLD",
+ "checked": "LEAN-51-2023.00-L444.json (hash matches the brief; lean_check LEAN_OK; lane_check LANE_OK). O*NET by script against the pinned CSVs: the 14 tasks (task_statements.csv:15860-15873, 8 Core and 6 Supplemental), task text, type, IM values and rows (task_ratings.csv:139322-139447, 126), order and every 'above N' rank, the 7 software rows (30103-30109, Hot 5, In Demand 0) with flags, occupation_data.csv:832, 0 emerging_tasks rows, related_occupations.csv:15362-15381 (15365 is 51-2061.00, the fourth related), relevance.csv:832 (tier C, 20.9) and CL-LANE-ALLOCATION-20261218-r2.json:473: all match. Product: the full-path cites of the three files resolve on c941053848 (67 distinct, 0 missing, 0 out of range) and I read the lines, including commerce.controller.ts:914-921, 1253-1260 and 1291-1298, leverage.controller.ts:88-89 and 105-106, time-log-widget.tsx:33 and 102-110, billing-detail-modal.tsx:677-683, booking-detail-drawer.tsx:851 (TimeLogWidget, TimeCostEntry model), marketplace.controller.ts:190-191 and 622-623 (storefront write), InventoryStock.quantity Int (schema.prisma:5870), plans.ts:360 (1 stock location), workspace-assets-and-state-panel.tsx:113 and 240, serial-warranty.service.ts:924, PROGRAMME-PLAN-001.json:1525 and :1555 (todo), calendar.controller.ts:448-451, create-event-dialog.tsx:165-174, event-drawer.tsx:324-329, approval-request.service.ts:15-25, policy-engine.ts, team/page.tsx:113-126, nav-config.ts:219-223 and 339 (Inventory and Approvals reachable), industry-templates.ts:156-157 and 173-174. Statuses: 14 rows, 0 covered, 0 partial, 14 missing, recounted by script. Reverse error check: none of the 14 tasks names a record, report, log or estimate; the certified 51-2 sibling L392 (51-2061.00) rates all 17 of its rows missing (counted by script); I scanned every certified payload I could read by script for assembly, inspect, test, measure, blueprint, wiring, name plate, marking, crating, cleaning, drilling and crane wording: the only partial matches (L024c1 2929 on a booking marked completed, L339 12810 warehouse activities incl. filling orders, 17-2199.06 and 49-2098/49-2095 rows naming records or repair) are either named as reverse checks on 13944 and 13950 with the reason they differ or name a record, so no sibling rates a matching physical assembly, test or measuring task partial. All 32 certified-row mentions match the certified payloads by sha256 (row, text, status, ledger, batch label). The Time logged panel is not the hidden time_tracking module (a different table, TimeCostEntry, and a route under commerce at revenue write/read), the stock page is the Sales-hub Inventory entry (not the deferred store checkout), no hidden module is counted. Absolute-word scan by script: 55 sentences; more than 15 checked against code or files (0 equal statements; no task names a record, estimate or staff scheduling; calendar dialog carries no contact or assignee; the assembler holds operations read so files no Task Completion or General request; Staff preset read elsewhere; nine approval types; the L392 17 rows; no law, mark or regulator named; the term and emit searches; 'serial numbers?' 3 lines). Searches reproduced exactly: 3,439 files; 'electromechanical', 'name ?plates?', 'calipers?|micrometers?', 'crat(e|es|ing)' 0 lines; 'serial (numbers?|no)' 3 lines in 2 files (serial-warranty.service.ts:924; workspace-assets-and-state-panel.tsx:113, 240); emit search 0 lines for the assembly pattern and 14 for booking; WORK-LEDGER counts 106/361/171 and 0 rows for 'electromechanical', 'assemblers?', 'name ?plates?'. Onboarding replay: 'electromechanical assembler' and 'electromechanical assembly' reach Home Trades & Field Service through 'mechanic', 'electrical assembly workshop' reaches Retail through 'shop', 'control panel assembly' falls back to Consulting. roleAccess, approvals, ownedEvents [] and licensing honest; T&T, safety and standards: UNVERIFIED, nothing named. Reason for the hold: notes.precedentsUsed is truncated (see findings).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "notes.precedentsUsed is cut off: it ends 'their sha256 checked against the ledger before copying to /home/user/work/payloads/: .' with the list of precedent payloads (ids, file names, sha256, ledger) missing after the colon; the same string in L441 carried the full list. The sentence promises 'Precedents read, each ...' and names none, so a reader cannot match the payloads read to their ledgers from this field (the rows do name each certified row, and all 74 mentions reproduce, but the field itself is truncated).",
+   "fix": "Restore the list (every certified payload read, with id, file, sha256 and ledger), or drop the colon and say the precedents are named on the rows; regenerate and re-hash."
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] (finished units and parts held as products with stock) and records[2] (time per job) list fields without 'including': a Product carries many more fields than 'a product per unit model or part', and a TimeCostEntry also carries a contact, staff member, occurred-at time and currency besides minutes, cost rate and notes (schema.prisma:9634-9656), although the panel sends only the three.",
+   "fix": "Say 'including' before each list."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts (743 ids with a current certified payload, 5 certified 51-8 and 1 certified 51-2) reproduce at the named atlas 377d06e (checked from the ledgers in git at that commit). At atlas HEAD the total is 745 after A487 (L440); the 51-8 and 51-2 sets are unchanged. The '378 local copies' figure is disk-dependent as labelled (378 now). Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Verified true and not repeated: hashes, LEAN_OK, LANE_OK, O*NET facts and ranks, cites, counts 14 rows 0/0/14, 32 certified-row mentions, all rows missing under the rating rule and consistent with L392 and the other assembly, inspecting and wiring siblings, the Time logged and stock counterparts true and not counted as coverage, no law, standard or regulator named, drafts named on the rows (L046 points (1) to (3), L083 points (1) and (2), L024 point (5), L063 point (3), L241 point (1), H1-E2-SERIAL-SCHEMA todo) exist and hold what the rows say.",
+   "fix": "none"
+  }
+ ]
+}

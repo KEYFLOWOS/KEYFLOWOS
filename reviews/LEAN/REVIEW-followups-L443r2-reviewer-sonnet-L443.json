@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L443",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "5f51ceb0552a6fb07aac33aacbae45f3e40e88099503644b48745802467b02d9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5f51ceb0552a6fb07aac33aacbae45f3e40e88099503644b48745802467b02d9"
+ },
+ "result": "PASS",
+ "checked": "followups.json for L443, confirmation that the r1 PASS stands. Hash 5f51ceb0... equals the file the r1 review checked, so it is unchanged. It parses; rows 0 and one amendsDrafts entry, FU-ATLAS-UTILITY-OPERATOR-SCOPE, whose base draft is still present in drive/LEAN-L200-followups.json (checked by script); a bracket, quote and end-of-string scan of its 13 strings found 0 hits. The r2 dossier changes touch only followUp text of rows 16333 and 16334 which still reference the same existing drafts (L033, L186, L248, L298, L200, L269, L332) as r1, so no gap held by a draft changed.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Unchanged; r1 PASS stands.",
+   "fix": "none"
+  }
+ ]
+}

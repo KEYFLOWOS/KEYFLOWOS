@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L444",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-8012.00-L444.json",
+  "sha256": "a33921cd3436e30d0c50f366efebd2c218fb2032143de54e1429f9066e18637a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40b64cf30f391192ada0785a6135046bfaf51f8cf73f723600b6b27b968fbc70"
+ },
+ "result": "HOLD",
+ "checked": "LEAN-51-8012.00-L444.json (hash matches the brief; lean_check LEAN_OK; lane_check LANE_OK). O*NET by script against the pinned CSVs: the 14 tasks (task_statements.csv:17040-17053, 12 Core and 2 Supplemental), every task text, type and IM value, task_ratings rows (149933-150058, 126) and each cited row, the Core-then-Supplemental descending order and every 'above N' rank, the 29 software rows (30637-30665, Hot 7, In Demand 0) with category, example and flags, occupation_data.csv:897 and its summary, 0 emerging_tasks rows, related_occupations.csv:16562-16581 (and each certified related occupation is named as read or unread), relevance.csv:897 (tier C, 21.2) and CL-LANE-ALLOCATION-20261218-r2.json:472: all match. Product: all 67 full-path cites of the three files resolve on c941053848 (0 missing, 0 out of range) and I read the lines, among them calendar.controller.ts:448-451 (bookings write), create-event-dialog.tsx:165-174 (title, description, type, times, allDay, timezone, visibility; no contact, staff or attendee), event-drawer.tsx:324-329 (Mark done), crm.controller.ts:1042-1046 and 1279-1283, create-note.dto.ts:6 (10000), bookings.controller.ts:170-179 and 204-208, booking-form.tsx:245, the Booking and ContactNote and ContactCustomFieldValue schema lines, custom-field-definition.dto.ts:3-13 (nine types), approval-request.service.ts:15-25 and :111-122, approval.controller.ts:134-135, team/page.tsx:113-126 (Owner admin; Staff bookings write, settings/team/ai none, read elsewhere), module-vocabulary.ts:46-61 and 72, policy-engine.ts:176-184 and 214-222, autonomy page:156, ai page:886, documents.controller.ts:21, nav-config.ts:339, trinidad-compliance-rules.ts:60-67, v1-modules.ts:515-521 (Projects hidden), industry-templates.ts:66-67, 296, 305-309. Statuses: 14 rows, 0 covered, 2 partial (12305, 12309), 12 missing, recounted by script. All 42 certified-row mentions on the rows match the certified payloads by sha256 (row, task text, status, ledger and batch label each match). Partials against the rating rule and certified precedents of 51-8: 12309 agrees with L438 14315, L422 14290 and L332 929 (record and compile operating data, all partial); 12305 (monitor and record) agrees with L427r2 17828 and 17829 and L433 17866 (partial) and is distinguished from L438 14305 (monitor and report, missing, no record). Grid control, monitoring and switching rows (12299, 12300-12304, 12306-12308, 12310-12312) are missing as L438 14306, 14308, 14309, 14313, L422 14299, L433 17863, L126c2 11746 and L332 927. 12300 does not lean on the document generator: the dispatcher holds operations read, so no row uses it; 12302 does not lean on the Gmail send (revenue read). No partial rests on an unruled owner question, no hidden module is counted (Projects, time_tracking, operations hubs, assets, store checked in V1_HIDDEN_MODULES). Absolute-word scan by script: 49 sentences; I checked more than 15 against the code or files (no law or regulator named; the dispatcher files no General request; Staff preset read elsewhere; the three 'electricity' lines are memory-classification regexes; the emit and term searches; dialog sends no contact or assignee; Max daily spend and Max Amount; document generator not used by any role; 0 equal statements; the nine approval types). Searches reproduced exactly: 3,439 files; 'scada', 'substations?', 'switchboards?', 'power plants?', 'load forecast', 'energy schedul', 'power distribut' 0 lines; 'electricity' 3 lines; the emit search of apps/server/src (1,669 .ts files, test paths skipped) 0 lines for the power-and-grid pattern and 14 lines for booking (booking.created at bookings.service.ts:1945, booking.completed at :720); WORK-LEDGER at the pin 106 in_flight, 361 follow_ups, 171 owner_queue and 0 rows for each author term (and the same counts and no new hit at the current origin/main 4115d4fd). Onboarding replay: 'power distribution', 'electricity distribution' and 'electrical control room operations' fall back to Consulting; 'power dispatcher' reaches Salon & Beauty through 'spa' in 'dispatcher'. roleAccess, approvals and licensing: honest; ownedEvents [] is correct (no emitter with a power or grid prefix); T&T, licensing, safety and regulated data: UNVERIFIED, nothing named. Reason for the hold: notes.precedentsUsed is truncated (see findings).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "notes.precedentsUsed is cut off: it ends 'their sha256 checked against the ledger before copying to /home/user/work/payloads/: .' with the list of precedent payloads (ids, file names, sha256, ledger) missing after the colon; the same string in L441 carried the full list. The sentence promises 'Precedents read, each ...' and names none, so a reader cannot match the payloads read to their ledgers from this field (the rows do name each certified row, and all 74 mentions reproduce, but the field itself is truncated).",
+   "fix": "Restore the list (every certified payload read, with id, file, sha256 and ledger), or drop the colon and say the precedents are named on the rows; regenerate and re-hash."
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] (shift held as a booking) lists 'the client as the contact, the dispatcher as the staff member, booked start and end, a free-text location and free-text notes' without 'including'; a Booking also carries a required Service, a payment status and an invoice link (schema.prisma:3863-3892).",
+   "fix": "Say 'including' before the list."
+  },
+  {
+   "severity": "minor",
+   "text": "The L438 amendment of FU-ATLAS-UTILITY-OPERATOR-SCOPE (point (1), a contractor that supplies operators on shifts) is written for petroleum terminals; the rows cite it only for that contractor shape, which is accurate, but it does not mention power networks. The draft's own title and the L216 amendment carry the power case.",
+   "fix": "Optional: say 'by analogy' where the L438 point is named."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts (743 ids with a current certified payload, 5 certified 51-8 and 1 certified 51-2) reproduce at the named atlas 377d06e (checked from the ledgers in git at that commit). At atlas HEAD the total is 745 after A487 (L440); the 51-8 and 51-2 sets are unchanged. The '378 local copies' figure is disk-dependent as labelled (378 now). Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Verified true and not repeated: hashes, LEAN_OK, LANE_OK, O*NET facts and ranks, 67 cites, counts 14 rows 0/2/12, 42 certified-row mentions, partials 12305 and 12309 against the 51-8 precedents, grid control, monitoring and switching rows missing, no hidden module counted, no law or regulator named. The claim that no draft proposes ordered switching steps is true as scoped: the 'switching' search of 891 files and 778 entries gives 12 entries (reproduced), of which one matches 'switching (steps|sequences|schedules|programmes|programs)' (the L216 amendment, which leaves switching schedules in the network owner's systems); L097 PERMIT-TO-WORK holds the permit type and each isolation point (lock or tag, who and when) and the L126 amendment the shutdown and return-to-service notices, neither an ordered list of steps; further searches for isolation plan or sequence, step-by-step, method statement and switching list find 0 entries.",
+   "fix": "none"
+  }
+ ]
+}

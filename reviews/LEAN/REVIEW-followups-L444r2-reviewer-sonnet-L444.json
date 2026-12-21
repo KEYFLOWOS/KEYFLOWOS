@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L444",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "40b64cf30f391192ada0785a6135046bfaf51f8cf73f723600b6b27b968fbc70"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40b64cf30f391192ada0785a6135046bfaf51f8cf73f723600b6b27b968fbc70"
+ },
+ "result": "PASS",
+ "checked": "followups.json for L444, confirmation that the r1 PASS stands: hash 40b64cf3... equals the file the r1 review checked (unchanged, as the revision notes say); rows 0 and amendsDrafts 0, so no newness or base-draft test applies; a bracket, quote and end-of-string scan of its 9 strings found 0 hits. The r2 dossiers change only notes.precedentsUsed, so no gap held by a draft changed.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Unchanged; r1 PASS stands.",
+   "fix": "none"
+  }
+ ]
+}

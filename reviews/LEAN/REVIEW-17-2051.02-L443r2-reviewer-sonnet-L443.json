@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L443",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2051.02-L443r2.json",
+  "sha256": "5610f2af05675810780cf76dbf86f06c74069ceb6bc741cf2d9341451a8d4464"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5f51ceb0552a6fb07aac33aacbae45f3e40e88099503644b48745802467b02d9"
+ },
+ "result": "PASS",
+ "checked": "Water/Wastewater Engineers (17-2051.02), delta review of r2 against the r1 HOLD (REVIEW-17-2051.02-L443-reviewer-sonnet-L443.json). Payload (5610f2af...) and followups.json (5f51ceb0...) hash-match the brief; lean_check LEAN_OK with the pinned O*NET CSVs and lane_check LANE_OK on r2. Recursive field diff of r1 (0022846b...) against r2: exactly four paths differ: batch ('L443' to 'L443r2'), the new top-level revision object, the new timing.revisionUtc, and productGaps[18].followUp and [19].followUp; every other value in the dossier (rows, statuses, counts 28 rows 0/1/27, records, journey, roles, approvals, notes, cites) is identical, so the r1 verification of O*NET facts, precedents, product cites and search counts stands. Held strings: row 16333 followUp now reads 'for example HEC-HMS, HEC-RAS and DHI MIKE URBAN, software_skills.csv:12932, 12933, 12922) with no record of its own' and row 16334 'for example KYPipe and Bentley WaterCAD, software_skills.csv:12936, 12919) with no record of its own'; both lists are identical to the list in the same rows' product text, and the rest of each followUp (public-body and utility-operator-scope drafts) is character-identical to r1. software_skills.csv by line: 12932 HEC-HMS, 12933 HEC-RAS, 12922 DHI MIKE URBAN, 12936 KYPipe, 12919 Bentley WaterCAD, all under 17-2051.02, so each named tool exists on the cited line. Truncation scan over all 660 strings (unclosed bracket, brace or quote, ': .', a string ending in a colon, comma, open bracket or a dangling conjunction or preposition): 0 hits besides one literal quoted fragment '{ name: ' in productGaps[20].product, byte-identical to r1 and a quoted file pattern; followups.json scanned too, 0 hits. The revision object names the r1 payload and its sha256 (0022846b..., equal to the file I hashed) and lists both followUp changes and the batch and timing changes, matching the diff. Status counts unchanged (28 rows, 0 covered, 1 partial 16324, 27 missing). Rating rule and certified siblings unchanged from r1.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Both r1 hold reasons (truncated followUp strings on rows 16333 and 16334) are fixed; nothing else changed or regressed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The r1 minor findings (Approved refused while a review task is pending; 'named checker' wording; automatic invoice on completing a booking; missing 'including' in the Booking field bullet) were not acted on, as the revision note says; they stay minor and are not holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Counts depend on the named commit as in r1: precedent counts reproduce at the named atlas commit; later ledgers moved the corpus. Not a hold.",
+   "fix": "none"
+  }
+ ]
+}

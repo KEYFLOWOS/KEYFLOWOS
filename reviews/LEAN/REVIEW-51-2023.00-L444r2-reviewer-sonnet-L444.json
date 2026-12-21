@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L444",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-2023.00-L444r2.json",
+  "sha256": "7c044360ddb2fa9fb11f6455c2cb89c41e52650be408a15ac4baa6d16b0d59d5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40b64cf30f391192ada0785a6135046bfaf51f8cf73f723600b6b27b968fbc70"
+ },
+ "result": "PASS",
+ "checked": "51-2023.00 delta review of r2 (7c044360...; followups.json 40b64cf3...; both hash-match the brief). Delta review of r2 against the r1 HOLD on notes.precedentsUsed (an empty list after 'payloads/:' ending ': .'). lean_check LEAN_OK (pinned O*NET CSVs) and lane_check LANE_OK on r2. Recursive field diff r1 (fa197654...) against r2: exactly four paths differ: batch ('L444' to 'L444r2'), notes.precedentsUsed, the new revision object and the new timing.revisionUtc; every row, status, count (14 rows 0/0/14), record, journey and cite is byte-identical, so the r1 checks of O*NET facts, 32 certified-row mentions, product cites and search counts stand. Restored list: parsed by script into 17 entries (L416 17-3023.00, L426 17-3028.00, L430 17-3029.08, L243r2 47-2053.00, L262c1 47-2121.00, L259 47-2181.00, L255r2 47-3013.00, L024c1 49-1011.00, L200c2 49-2022.00, L315r2 49-2091.00, L241c1 49-2092.00, L251r2 49-9044.00, L392 51-2061.00, L410 51-7032.00, L363 51-9195.00, L356 53-7062.00, L339 53-7121.00), as the revision note says (17). For each entry: the named ledger file exists in /home/user/atlas/ledgers and its leanCertified entry for that id carries the stated payload file name and sha256 (17 of 17 match); it is also the latest ledger entry of the id (certified.py logic), so the ledger is current; a local copy with that sha256 exists on disk. The set of occupations equals, one for one, the occupations named in the 32 'certified Lxxx row N (statement; occupation, status, ledger)' mentions on the rows (17 distinct batch-occupation pairs, same 17), so no precedent is listed that is not cited and none cited is missing. The sentence now reads as complete: it ends with the last entry and a full stop, no ': .'. Truncation scan over all 301 strings: 0 hits; followups.json 0 hits. followups.json unchanged from the r1-reviewed hash.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "The r1 hold (notes.precedentsUsed cut off after a colon) is fixed: 17 precedents listed with id, file, sha256 and certifying ledger, all verified; nothing else changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The r1 minor findings (missing 'including' on the field lists of records[1] and [2] in 51-2023.00 and records[1] in 51-8012.00; L438 amendment framed for petroleum; counts at the named commit) were not acted on, as the revision note says; they stay minor and are not holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts reproduce at the named atlas commit 377d06e; later ledgers moved the corpus (A487/L440 adds one certified id at atlas HEAD, no 51-2 or 51-8 change). Not a hold.",
+   "fix": "none"
+  }
+ ]
+}

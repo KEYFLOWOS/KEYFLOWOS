@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L444",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "40b64cf30f391192ada0785a6135046bfaf51f8cf73f723600b6b27b968fbc70"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40b64cf30f391192ada0785a6135046bfaf51f8cf73f723600b6b27b968fbc70"
+ },
+ "result": "PASS",
+ "checked": "followups.json for L444 (hash matches the brief): rows [] and amendsDrafts [], both with notes. No new row, so no newness test applies, and no amendment, so no base-draft test applies. I rebuilt the follow-up index by script from /home/user/work/drive/LEAN-L*-followups*.json and /home/user/work/lean-L*/followups*.json (this batch excluded): 891 files and 778 FU- entries, as stated; the entry counts reproduce exactly: 'switching orders?' 0, 'electromechanical' 0, 'energy schedul' 0, 'switching' 12 (the five FU-ATLAS-PERMIT-TO-WORK entries L097, L126, L131, L158 and L166; L200 and L216 UTILITY-OPERATOR-SCOPE; four AIR-CARRIER-SCOPE entries in L228, L238, L342 and L342-r2; the L411 METER-READINGS amendment), 'switching (steps|sequences|schedules|programmes|programs)' 1 (L216), 'substations?' 6, 'power dispatch|dispatchers?' 1 (L115 public body), 'assemblers?' 1 (L198), 'name ?plates?' 1 (L241), 'control rooms?' 3 (L087 SHIFT-ROTA security posts, L115, L126), 'UTILITY-OPERATOR-SCOPE' 21. WORK-LEDGER at the pin (106 in_flight, 361 follow_ups, 171 owner_queue) and at the current origin/main 4115d4fd (same counts): 0 rows for each author term. The drafts named on the rows exist in the drive files named and hold what the rows say: L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE (title names generating plants and network utilities; option A leaves plant control, dispatch and generation schedules in the plant's systems; point (3) the state-owned plant with L033), the L216 amendment (power lines; switching schedules and outage records stay in the network owner's systems), the L438 amendment point (1) (a contractor supplying operators on shifts; written for petroleum), L033 FU-ATLAS-PUBLIC-BODY-SCOPE, L055 FU-ATLAS-METER-READINGS (reading with date, time, value, reader) with the L097 amendment (energy produced and hours, downtime events with substation or grid events and the utility's reference, SCADA export) and the L265 amendment (operating readings at set times), L097 FU-ATLAS-PERMIT-TO-WORK (permit type electrical switching or isolation; isolation points with lock or tag, who and when) with the L126 amendment (planned shutdown notice and return-to-service notice), L046 FU-ATLAS-PRODUCTION-ORDER points (1) to (3), the L083 amendment points (1) and (2), the L024 amendment point (5), the L063 amendment point (3), the L241 amendment point (1) nameplate ratings, L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING, FU-ATLAS-WORK-ORDER in atlas research/RP-DOSSIER-PURPOSE/followups.json, and plan item H1-E2-SERIAL-SCHEMA (PROGRAMME-PLAN-001.json:1525, todo at :1555); all ids are in drive/FU-INDEX.json. The claim that no draft proposes ordered switching steps as a record is true as scoped to the 'switching' search, and further searches for isolation plan or sequence, step-by-step, method statement and switching list find 0 entries. Every gap either dossier names as held is held by a draft or item named on its row, or is an act with no record of its own under the rating rule.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The 12305 row calls L055 FU-ATLAS-METER-READINGS 'typed readings per point and time'; L055 is a reading per meter and visit (date and time, value, read by). A measuring point of a board is closer to the L139 limit-per-measuring-point amendment named in the L265 amendment.",
+   "fix": "Optional: say 'per meter' or name the L139 amendment."
+  },
+  {
+   "severity": "info",
+   "text": "No new row and no amendment is correct: every record the rows name is held by an existing draft, and the ordered switching steps are a planning act, rated missing and not drafted (author judgement, stated).",
+   "fix": "none"
+  }
+ ]
+}

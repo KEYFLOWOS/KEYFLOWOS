@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L443",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7072.00-L443.json",
+  "sha256": "a525499f627362855b1cd16db6408e6b81c8fb13e9f8bf1e1be8edd686046f5e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5f51ceb0552a6fb07aac33aacbae45f3e40e88099503644b48745802467b02d9"
+ },
+ "result": "PASS",
+ "checked": "Pump Operators, Except Wellhead Pumpers (53-7072.00), confirmation that the r1 PASS stands. There is no r2 of this dossier: LEAN-53-7072.00-L443.json still hashes to a525499f... (the value in REVIEW-53-7072.00-L443-reviewer-sonnet-L443.json and in the brief); I re-ran lean_check (LEAN_OK, pinned O*NET CSVs) and lane_check (LANE_OK) on it today. followups.json is unchanged (5f51ceb0...). Because the bytes are identical, the r1 checks of O*NET facts, 14 rows 0/1/13, 38 precedent citations, product cites and search counts are not repeated.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Unchanged payload; r1 PASS stands.",
+   "fix": "none"
+  }
+ ]
+}
