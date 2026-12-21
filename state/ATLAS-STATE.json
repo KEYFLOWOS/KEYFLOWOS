@@ -512,7 +512,8 @@
   "CL-LEAN-20261221-A481-r1.json",
   "CL-LEAN-20261221-A482-r1.json",
   "CL-LEAN-20261221-A483-r1.json",
-  "CL-LEAN-20261221-A484-r1.json"
+  "CL-LEAN-20261221-A484-r1.json",
+  "CL-LEAN-20261221-A485-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -698,9 +699,9 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 740,
+  "covered": 742,
   "denominator": 2211,
-  "percent": 33.469
+  "percent": 33.5595
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -4798,6 +4799,14 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261221-A485-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -5697,9 +5706,11 @@
   "19-3039.03",
   "19-3041.00",
   "19-3051.00",
+  "19-3092.00",
   "19-3093.00",
   "19-3099.01",
   "19-4012.01",
+  "19-4021.00",
   "19-4042.00",
   "19-4043.00",
   "19-4061.00",
