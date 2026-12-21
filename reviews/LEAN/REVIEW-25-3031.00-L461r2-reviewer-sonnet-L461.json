@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L461",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-3031.00-L461r2.json",
+  "sha256": "c8b25dbbb12f7f8391979ecd8dfa285535907c6afc2b932885dabbb02ee38473"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a1d05142edf55104d4027189c40e06a0eba7b621c8d38cfb6e05c3d9f0c90736",
+  "note": "the brief names followups.json; the r2 revision's followups-r2.json was reviewed instead, as the caller directed"
+ },
+ "result": "PASS",
+ "checked": "Delta review of r2 against my r1 HOLD (sha256 ae53ee2a82af9631f36a4b822dd163a5b9bf537691186fe274448b0446ab1582). Hashes verified before use. Diff r1 vs r2 by script over every leaf: only batch, authorSession, timing.r2Utc, scopeStatement, productGaps 22395 product, 22396 followUp, 22403 product, roleAccess[8].access and a new revision block changed; the status of all 18 rows is identical (0 covered, 2 partial 22403 and 22401, 16 missing, recounted by script). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK on the r2 payload; a scan of all 382 strings in it and 27 in followups-r2.json for unbalanced brackets, cut-off endings and markers found nothing (one hit, records[2].fields[0] ending 'typed in', is complete and unchanged from r1). Earlier HOLD: the L214 FU-ATLAS-LABOUR-SUPPLY amendment (followups-r2.json amendsDrafts[0]) now proposes only point (2), the absent teacher named, the classes or periods to cover and the link from the cover request to the cover-day booking; point 3 is withdrawn. I opened each named holder in /home/user/work/drive and checked it says what is claimed: L118 amendment of L005 FU-ATLAS-INTERACTION-LOG points (1), (2), (5) (date received, business-set type, contact as writer, routed member, status open/routed/answered/closed with date answered, overdue list, counts per period and average days to reply); L011 FU-ATLAS-RECORD-FILING; L087 amendment of L061 FU-ATLAS-SITE-DIARY ('a daily summary per site for the client'), restated in L242 point (3) and L391 point (4), with the L061 base note attaching the entry to the client contact and site booking (L061 file is batch L061r3, the latest); L081 point (B) of L045 FU-ATLAS-CHILDCARE-DAY, items (3) and (4) exist in L045; L095 point (4) job report and L132 points (1)-(2) signed daily ticket, both of FU-ATLAS-WORK-ORDER; L214 base is in drive/LEAN-L214-followups.json (batch L214r2). The other drafts named (L019, L100, L006, L079, L020, L068/L073, L033/L252) are unchanged from r1, which I had read. Missed-holder search: all 509 non-receipt follow-up files (914 files with receipts, 785 entries with an id, matching the author's recount) searched by script, whole entry text, for cover request/day/teacher, absent teacher/worker, relief, locum, temporary cover or replacement, agency worker, request linked to a booking, booking fills a request, unfilled requests, classes or periods, daily summary/report, day's report and job report: no entry holds the absent-teacher name, classes or periods, or the request-to-booking link; the extra hits (L379 conservation job, L307 air-carrier day report, L019/L100 substitute mark) are already named or unrelated. The author's r2 counts reproduce exactly: 'FU-ATLAS-LABOUR-SUPPLY' 2, 'substitute teachers?' 0, 'supply teachers?' 0, 'cover requests?' 0, 'cover notes?' 0, 'absent (teacher|worker|employee|member)' 0, 'classes or periods' 0, 'daily (summary|report)' 4, \"day'?s report\" 3, 'job reports?' 2. Changed dossier fields at the pin 8774648650f404d738535b212cb74638eb9b8f81 (read with git show, no checkout): roleAccess[8] Agency owner operations write, why cites approval.controller.ts:134-135 (@Post approve at 134, @RequireModuleScope('operations','write') at 135) so the r1 'approve' level is gone; 22395 splice is now two sentences; 22403 adds the scheduleReviewRequest email check (see minor note on the line); scopeStatement now marks 'most schools are public' as unsourced author judgement and cites followups-r2.json. Term search re-run on a git-archive of the pin (3,431 .ts/.tsx/.prisma files under apps and packages, node_modules, dist, .next and test paths excluded, no letter or digit around the match): 'substitute teachers?' 0, 'supply teachers?' 0, 'lesson.?plans?' 0, 'attendance' 11 lines in 7 files, as stated. Sampled absolute and cite checks against the code: create-event-dialog.tsx:165-174 sends title, description, type, startAt, endAt, allDay, timezone, visibility and no contact, staff member or attendee; booking-form.tsx:245 requires bookingStaffId; event-drawer.tsx Mark done at 324-329; bookings.service.ts:1366-1380 overlap check by staff member or by Service when no staff member; booking.completed emitted at :719-720; BookingStatus six values schema.prisma:43-50; create-note.dto.ts MaxLength 10000; nine custom-field types at custom-field-definition.dto.ts:3-13. No status changed, no always-hold trigger (no document generator step, ownedEvents empty with note, no upload list), no clinical datum, no named law or regulator. 53-5011.00 is byte-identical to r1 (sha256 c5297713...f48 unchanged) and its follow-up text in followups-r2.json is identical to r1.",
+ "followupVerdicts": [
+  {
+   "item": "FU-ATLAS-LABOUR-SUPPLY amendment of L214 (followups-r2.json, point (2) only)",
+   "verdict": "OK: base draft exists in drive/LEAN-L214-followups.json (latest, L214r2); the holders of the cover request (L118/L005), plan (L011), cover note (L087/L061, L242, L391, L081/L045, L095, L132) are named and each holds what is said; point (2) is new by script search of all follow-up files; point (3) withdrawn"
+  },
+  {
+   "item": "Other drafts referenced (L068/L073, L020, L029, L100, L019, L087 SHIFT-ROTA, L006, L079, L011, L120, L002, L050, L023, L344-r2, L033/L252, 53-5011 drafts)",
+   "verdict": "OK: unchanged from r1, each holds what the dossier says"
+  },
+  {
+   "item": "New rows",
+   "verdict": "OK: none proposed (rows identical to r1)"
+  },
+  {
+   "item": "Counts in checkedAgainst (914 files, 785 entries, r2 search lists)",
+   "verdict": "OK: reproduce exactly by script"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 22403 cites the email check in scheduleReviewRequest 'at :137'. At the pin the function opens at review-solicitation.service.ts:132, its signature closes at :137 and the check 'if (!contact?.email) return false;' is :138. The fact is true; the line is one off.",
+   "fix": "Cite :132-138 or :138."
+  },
+  {
+   "severity": "minor",
+   "text": "In the L214 amendment, 'whose note attaches the entry to the client contact and the site booking' reads as the L087 amendment's note; it is the L061 base entry's note. Also 'point (3) of the L087 amendment' for hours covered feeding the client's invoice is the L087 amendment of FU-ATLAS-SHIFT-ROTA, not the SITE-DIARY one, and the base is not named there.",
+   "fix": "Name the base draft in each place."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts in the dossier are given at atlas cbde3c1 and still match at that commit; later ledgers may have moved the corpus, which is not a hold.",
+   "fix": "None."
+  }
+ ]
+}

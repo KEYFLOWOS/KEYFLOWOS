@@ -1,0 +1,61 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L461",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-3031.00-L461.json",
+    "sha256": "1ef35a3cffc264c73c53f8e08f696086587e7049f8de4f3d8534f83a23456ccc"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "12a3ed8af634e4b21e469484dce1f572b7a5a4433564752af8141077689e7c48"
+  },
+  "result": "HOLD",
+  "checked": "Corpus: certified.py at atlas cbde3c1 gives 775 current certified ids, matching the author's allcert.tsv; the author's corpus.json equals my rebuild on the same ids, so no payload was dropped. Checkers: lean_check.py LEAN_OK and lane_check.py LANE_OK. Scan of every string for unbalanced brackets, trailing ': .' and text cut mid-list found nothing. 25-3031.00 Substitute Teachers, Short-Term: sha256 matches. O*NET 18 tasks (13 Core, 5 Supplemental) at task_statements.csv 7228-7245, ratings, 14 software rows, relevance tier C 19.2 all match. productGaps 18 rows, one per task: 0 covered, 2 partial (22403 attendance, 22401 restock), 16 missing; teaching, supervising and behaviour management are missing as the rating rule requires. The partials were compared with certified 25-9042 and 25-9043 attendance and restock rows and with 37-2012, 31-1132, 31-9096 and 53-3011, with no contradiction. 44 'certified Lxxx row N' precedent citations match the current certified payloads on status, statement and ledger file; precedentsUsed lists exactly those. 96 product cites at pin 8774648650: 94 resolved, 2 short cites resolve to settings/team/page.tsx; none false. No child's health datum, behaviour record or support need is held. The generator is not used by any journey step, so the document-generator always-hold does not apply; ownedEvents is empty; no upload list. Private-agency framing cites FU-ATLAS-PUBLIC-BODY-SCOPE correctly. Follow-up files cited (30 drive files) read and match, except the L214 amendment below.",
+  "followupVerdicts": [
+    {
+      "item": "FU-ATLAS-LABOUR-SUPPLY amendment of L214 (points 2 cover request, 3 cover note)",
+      "verdict": "HOLD: points 2 and 3 are claimed as new here only but existing drafts already hold them and are not named"
+    },
+    {
+      "item": "Other referenced drafts (L068/L073, L020, L029, L100, L019, L087, L006, L079, L011, L120, L002, L050, L023, L344-r2)",
+      "verdict": "OK: each holds what the dossier says"
+    },
+    {
+      "item": "New rows",
+      "verdict": "OK: none proposed"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "The L214 FU-ATLAS-LABOUR-SUPPLY amendment says its cover request (point 2) and cover note (point 3) are new here only, but it omits existing holders. Point 2: the L118 amendment of FU-ATLAS-INTERACTION-LOG already holds a register of received items (date received, business-set type including order, contact as sender, routed member, status open/routed/answered/closed with date answered, open and overdue counts, average days to reply). Point 3: the L087 amendment of L061 FU-ATLAS-SITE-DIARY holds a daily summary per site for the client (restated in L242 and L391, with the L061 base entry attached to the client contact); L081 FU-ATLAS-CHILDCARE-DAY holds a daily report for a family; L095 holds a job report to the client. None of these is named. This is the same omission class as the L437 and L442 holds. Row 22396's followUp relies on points 2 and 3.",
+      "fix": "Name L118 INTERACTION-LOG, L087/L061/L242/L391 SITE-DIARY, L081 and L095 in the amendment, and propose only what they do not hold: the absent teacher named, the classes or periods covered, and the link to the cover-day booking. Update the row 22396 followUp and rowsNote to match."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 22395 has an awkward splice: \"Not held, and not proposed: a behaviour record per incident; No pupil's…\".",
+      "fix": "Rewrite as two sentences."
+    },
+    {
+      "severity": "minor",
+      "text": "roleAccess gives the owner the lean level 'approve' at operations while the why says write is needed; the product has no approve level.",
+      "fix": "Use 'write' or state the mapping."
+    },
+    {
+      "severity": "minor",
+      "text": "'schools are mostly public' in scopeStatement is unsourced author judgement.",
+      "fix": "Mark as judgement or cite PUBLIC-BODY-SCOPE."
+    },
+    {
+      "severity": "minor",
+      "text": "The review-solicitation.service.ts 38-44 cite is the handler; the email-address check is deeper, in scheduleReviewRequest.",
+      "fix": "Cite the deeper lines."
+    },
+    {
+      "severity": "minor",
+      "text": "The 53-5011 dossier's timing note uses ids 22396 and 22403 (25-3031 tasks) without an occupation label; see that review.",
+      "fix": "Label with 25-3031."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L461",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-5011.00-L461.json",
+  "sha256": "c52977136b9de90c121e9ee473ed7ce635566e17f60697de3945fa551c848f48"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a1d05142edf55104d4027189c40e06a0eba7b621c8d38cfb6e05c3d9f0c90736",
+  "note": "the brief names followups.json; the r2 revision's followups-r2.json was reviewed instead, as the caller directed"
+ },
+ "result": "PASS",
+ "checked": "Carry-forward of my r1 PASS for 53-5011.00 Sailors and Marine Oilers, which the r2 revision did not touch: sha256 of LEAN-53-5011.00-L461.json recomputed and equal to the hash my r1 review recorded (c52977136b9de90c121e9ee473ed7ce635566e17f60697de3945fa551c848f48); lean_check LEAN_OK is unchanged for an unchanged file and lane_check LANE_OK was re-run on it today. In followups-r2.json the rows array and notes are identical to r1 and the 53-5011.00 sentence of rowsNote ('Sailors and marine oilers ...') is identical to r1, so its drafts (L220 and L233 amendments of L072 FU-ATLAS-AIR-CARRIER-SCOPE, L020 amendment of L004 FU-ATLAS-STAFF-FILE, L003 FU-ATLAS-EQUIPMENT-REGISTER with L041, L029 amendment of L004 FU-ATLAS-SHIFT-ROTA) are as I read them in r1. The r1 minor note that this dossier's timing note used ids 22396 and 22403 without the 25-3031 label is unchanged and remains a minor note. Nothing in the L214 amendment applies to marine work. Statuses, counts and cites were not re-derived because the file is byte-identical.",
+ "followupVerdicts": [
+  {
+   "item": "53-5011.00 follow-up drafts in followups-r2.json",
+   "verdict": "OK: unchanged from r1, held by the drafts named on its rows"
+  },
+  {
+   "item": "New rows",
+   "verdict": "OK: none proposed"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Timing note uses ids 22396 and 22403 (25-3031 tasks) without an occupation label (carried from r1).",
+   "fix": "Label with 25-3031 if the file is ever revised."
+  }
+ ]
+}

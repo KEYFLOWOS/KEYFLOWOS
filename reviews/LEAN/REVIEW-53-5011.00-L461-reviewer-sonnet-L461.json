@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L461",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-5011.00-L461.json",
+    "sha256": "c52977136b9de90c121e9ee473ed7ce635566e17f60697de3945fa551c848f48"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "12a3ed8af634e4b21e469484dce1f572b7a5a4433564752af8141077689e7c48"
+  },
+  "result": "PASS",
+  "checked": "Corpus: certified.py at atlas cbde3c1 gives 775 current certified ids, matching the author's allcert.tsv; the author's corpus.json equals my rebuild on the same ids, so no payload was dropped. Checkers: lean_check.py LEAN_OK and lane_check.py LANE_OK. Scan of every string for unbalanced brackets, trailing ': .' and text cut mid-list found nothing. 53-5011.00 Sailors and Marine Oilers: sha256 matches. O*NET 24 tasks (10 Core, 14 Supplemental) at task_statements.csv 18373-18396, 216 rating rows, 10 software rows (6 hot), relevance tier C 19.2 all match. productGaps 24 rows: 0 covered, 2 partial (14475 engineering log, 20935 ship's log), 22 missing; deck, engine and watch acts are missing as the rating rule requires. The partials agree with certified 53-5 siblings (53-5031 14555, 53-5021 23819, 53-6011 7160, built on the L220c2, L305 and L233c1 payloads, which match their ledger sha256), and 14457 certification is missing as in 53-3011 8610. 34 precedent citations match the current certified payloads; precedentsUsed lists exactly those. Product cites resolved at the pin with none false. No maritime law, body or regulator is named in scopeStatement or ttNote. ownedEvents is empty, no generator use, no upload list. The dossier proposes no amendment; the holders it names (L220 trip log and watches, L233 engine-room log and bell book, L020 credential per worker, L029 manifest and trip crew) were read and hold what is said.",
+  "followupVerdicts": [
+    {
+      "item": "Holders named for 53-5011 rows (L220 amendment of L072, L233, L020, L029, L100, L019, L087)",
+      "verdict": "OK: each holds what the dossier says"
+    },
+    {
+      "item": "New rows or amendments",
+      "verdict": "OK: none proposed"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "timing.finalCheckUtc.note cites 'row 22396' and 'row 22403', which are 25-3031 task ids, without an occupation or batch label. It is a shared process note over both dossiers, not a row fact.",
+      "fix": "Write 25-3031.00 row 22396 and 22403 or L461."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 14462 cites point (2) of the L220 amendment for a watch as a log entry; point (3) is watches per crew member.",
+      "fix": "Cite point (3)."
+    },
+    {
+      "severity": "minor",
+      "text": "roleAccess uses the lean level 'approve' for the owner at operations while the why says write is needed.",
+      "fix": "Use 'write' or state the mapping."
+    },
+    {
+      "severity": "minor",
+      "text": "'Crews of shipping lines are outside the D-263 wedge' is an inference mirroring the L220 draft.",
+      "fix": "Mark as judgement."
+    },
+    {
+      "severity": "minor",
+      "text": "fuidx.py now prints 912 files where the note says 910; the label says 'when run'.",
+      "fix": "None needed."
+    }
+  ]
+}
