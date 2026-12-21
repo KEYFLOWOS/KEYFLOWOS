@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L413",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1062.00-L413.json",
+  "sha256": "74c17887467836ce3f24f4f222ac8f62ec79c034ed83dcca481305d900d0a69a"
+ },
+ "result": "PASS",
+ "checked": "Area, Ethnic, and Cultural Studies Teachers, Postsecondary 25-1062.00 (tier C, relevance.csv:313, 25.7; not yet certified). Hash matched; lean_check LEAN_OK and lane_check LANE_OK re-run. O*NET by script against the pinned CSVs: 23 tasks at task_statements.csv:6190-6212 (22 Core, 1 Supplemental: 5983), every statement, Task ID, task type, IM value and row numbers equal, Core first then descending IM with ties in file order, every 'above N' rank reproduced, task_ratings rows 53966-54172 (207), software_skills.csv:19298-19319 (22 rows, Hot 7, In Demand 1 = Learning management system LMS, every row equal), description occupation_data.csv:313, emerging_tasks 0 rows. Cites: all 72 full-path cites resolve in range at 2923f089ca and the load-bearing ones were read: documents.controller.ts:21 and :72-73 (generate needs operations write), Settings > Business profile > Outputs (profile/page.tsx:74, documents-tab.tsx:287-296), the Settings door at settings read, documents/[instanceId]/page.tsx:909-912 statuses Draft/In Review/Approved/Archived, :722-727 text-file download, documents.service.ts:493-526 approval with approver and time, :781-836 e-mail to the asking member or the business's first member, DocumentInstance has no contact link, document-taxonomy.ts has 0 lines for 'syllab' and 'handout' and :206 Proposal Template, Availability model and availability route at bookings write, the public booking page posting staffId || undefined (book/[slug]/page.tsx:971), bookings.service.ts:1241-1256 windows and :1366-1380 clash rule (staff, or service when no staff), booking-form.tsx:245, the 23-25 hour reminder at flow.listener.ts:565-615, ContactNote.authorId, contact update at crm write, expenses/bills at expenses write, Expense.contactId and the Client field in the expense form, stock add/adjust at storefront write, plans.ts staff 1/5, warehouses 1/3, Approvals types and filing levels, refund >500 Tier 3 and the non-owner refusal (commerce-policy-authority.ts:113-119), v1 gate entries (Learn, Events, Procurement, Suppliers) not counted, flow-router training./course. hints and the bridge /^course\\./, booking.completed emitted at bookings.service.ts:720, and the 'Culture:' / document-blueprints / companyCulture hits. Searches re-run: term search over the pin (3,438 files): lecturers?, syllab\\w*, faculty, ethnic\\w*, area studies and gender studies 0 lines each and cultur\\w* 16 lines, each of the 16 read (business culture, team style, cultural calendar, Caribbean context, none a course); emitter search (27 prefixes) 0 lines, so ownedEvents [] is honest; onboarding matcher replayed: 'cultural studies college', 'ethnic studies', 'caribbean studies institute', 'private college' fall back to Consulting. Rating: 0 covered / 7 partial / 16 missing recounted by script. Precedent counts reproduced at atlas 6b3d737 (= 198551d for ledgers) over the 23 certified 25-1 payloads listed by certified.py, each sha256 matched: all 23 'N of M agree' figures equal (5965 with the lecture task cut before ' such as ' as stated; 20079 and 5981 no exact text; 5964, 5967, 5976, 5977 differ only in L364r2 and L291, D-381 health teaching, on which no partial here rests), and the 21-of-21 'shorter form' count for 20079; the 65 precedent row citations across both dossiers reproduce. Partials tested: 5964, 5967 (paper half), 5976, 5977 rest on written material drafted by the generator for a role that holds operations write and settings read (the Lecturer and the owner rows both do), LC-D64(2), same as certified L239c1 5829/5830/5842/5826; 5968 schedule, 5970 records, 5974 purchase, each 11 to 22 of the same number certified partial; teaching, grading, supervising, research, advising, conferring, attending, planning rows missing. Role check: no role uses the document generator without operations write. No row counts Learn, Events, Procurement or Suppliers as coverage. Group class: 'a booking cannot hold one student's place in a shared class' is true to assertSlotFree and the class is a calendar event. About 60 absolute-word sentences scanned, the product ones checked against code. Custom-field types: nine, 'including'. No law, board, accreditation body or licence is named; ttNote and licensing are UNVERIFIED. Referenced drafts looked up by id and each numbered point read: L068 STUDENT-RECORD parts (1)-(4) and the L239 amendment points (1) and (2), L002 SLOT-CAPACITY, L033 PUBLIC-BODY-SCOPE with the L167 part (b) (public university research), L049 DONATIONS point (4) and its L183 amendment, L023 SUPPLIER-BILL-DETAIL, L004 STAFF-FILE; each holds what the row says.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong fact, false product claim or missing field found in 25-1062.00. Every count (23 tasks, 22/1, ranks, 0/7/16, 23 precedent payloads, each agreement figure, 3,438 files, 16 'cultur' lines, the 0-hit terms) reproduces as labelled.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The Student and Textbooks records list fields ('name, phone and email'; 'amount, date and category; supplier; ...') without 'including'. They describe what the lecturer keeps, not a claim that a Contact or Expense holds only these, so not a hold.",
+   "fix": "Add 'including' to those two field lists."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts name atlas 6b3d737; timing says regenerated at 198551d. The commits differ only in constitution/INGESTION-STATE.json, the certified ledgers are identical and every count matches at both.",
+   "fix": "Name one commit."
+  },
+  {
+   "severity": "minor",
+   "text": "The 'train and supervise' certified rows cited 'as the brief records' (L125r2 17101, L123r2 9393, L128r2 24020, and L120r2, L130r2, L143r2, L128r2, L129r2, L132r2 for conferring and planning) are not on disk and could not be re-read here; every other precedent row was reproduced.",
+   "fix": "none needed."
+  }
+ ]
+}

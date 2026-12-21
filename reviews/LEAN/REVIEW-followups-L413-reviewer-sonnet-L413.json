@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L413",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "58adfbcce9dd0f20c8ff31038438b3b47eaff152b797aba303f1f5430f511505"
+ },
+ "result": "PASS",
+ "checked": "followups.json sha256 58adfbcc... matched. No new row (rows []), no amendment key, so there is nothing to test for novelty and no base draft to find; the rowsNote assigns each gap of both dossiers to an existing draft or to a rating-rule act with no record. Every author count in checkedAgainst reproduced against docs/reconstruction/WORK-LEDGER.json at 2923f089ca (origin/main in the shallow clone): 106 in_flight, 361 follow_ups, 171 owner_queue rows; the 17 patterns find 0 rows each and 'child(ren)?' 29 rows. The draft-file search re-run over drive/LEAN-L*-followups*.json plus lean-L*/followups*.json (L413 excluded): now 858 files and 801 entries against the stated 856 and 800 (other batches were still writing; stated 'as on disk when the search ran'); hits reproduce exactly: pre-?schools? 5 (same 5 ids and files), nurser(y|ies) 2, kindergarten 2, nutrition 5, volunteers? 4, site visits? 6, ethnic 1, cultural 1, diapers 1, assistive 1, snacks? 2, public lectures? 0, teacher assistants? 0, experiential 0, outerwear 0. Every referenced draft was looked up by id in the file named and the numbered point read: L068 STUDENT-RECORD (1)-(5), L073 (r2) points (0)-(7), L237, L239 (1) and (2), L252 (1); L045 CHILDCARE-DAY items 1-3 and its owner-ruling note, L178 (A) and (B); L193 SAFEGUARDING-REPORT-RULE; L001/L106 SERVICE-RECORD; L003 EQUIPMENT-REGISTER; L012 WORK-ASSIGNMENT; L004 STAFF-FILE with the L010 amendment under amendsL004Drafts; L004/L020 SHIFT-ROTA; L013 MEETING-SCHEDULE; L002 SLOT-CAPACITY; L031 INDUSTRY-MATCH-SUBSTRING with L178 and L280; L033 PUBLIC-BODY-SCOPE with L167 (b); L049 DONATIONS (4) with L183; L023 SUPPLIER-BILL-DETAIL. Each holds what the dossier row says it holds. The L073 file is the r2 revision. No gap named as held is unheld.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No new row and no amendment; every gap either dossier names as held is held by a draft that exists and says so. All stated counts reproduce (the 856/800 file and entry counts differ from the present 858/801 only because other batches kept writing).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Public preschools and daycare centres are added to FU-ATLAS-PUBLIC-BODY-SCOPE by the L178 amendment, which the 25-2011.00 scopeStatement does not name beside L033.",
+   "fix": "Name the L178 amendment in the dossier text; no change to followups.json."
+  }
+ ]
+}

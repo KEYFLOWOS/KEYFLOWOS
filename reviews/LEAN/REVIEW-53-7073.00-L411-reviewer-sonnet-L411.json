@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L411",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7073.00-L411.json",
+  "sha256": "f69edc6a003bb93627c4c139eabefe386021d879626e74f717cbe9d46c1063ac"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "338d74ff7c14c5c9d2193eee1f50a70394f712eed6fb1cb9cc2e51cf51cf32cd"
+ },
+ "result": "PASS",
+ "checked": "53-7073.00 Wellhead Pumpers. All three hashes matched; lean_check LEAN_OK and lane_check LANE_OK on the dossier. O*NET 31.0 by script: all 14 tasks (7 Core, 7 Supplemental) with id, exact text, type, IM value and task_statements rows 18793-18806 and task_ratings rows (126 rows, 165359-165484); the 'above N' ranks of all 14 tasks; all 8 software rows 31798-31805 (5 Hot Technology, 0 In Demand); occupation_data:995; emerging_tasks row 339 (New, 05/2025, not rated); no tools-and-equipment file in the folder; relevance.csv:995 (tier C) and allocation line 397. origin/main 2923f089ca (still origin/main after fetch): resolved all 49 path:line cites in 33 files with git show and read each cited line (Booking and BookingStatus schema, booking-form staff required at :245, bookings and calendar controllers, create-event dialog fields, Mark done, InventoryStock.quantity :5870, Free plan warehouses 1 at plans.ts:360, inventory upsert and adjust routes with the Manual-note rule, Expense.contactId and the Client picker, BusinessAsset model (no service-log field) and the Asset Registry create form, Staff and owner presets, approval types and levels, policy engine, Autonomy and Authority Grant labels). Term searches re-run on my own archive of the pin (3,438 files): all 13 patterns reproduce, including 4 'barrels?' lines (all barrel re-exports), 8 'flow ?lines?', 3 'compressors?' (HVAC pack) and 25 'gauges?' (23 Gauge icon lines, 1 'to gauge growth', 1 sheet metal gauge); the onboarding matcher replayed by script for all 7 phrases ('oilfield services' and 'oil field services' to Home Trades & Field Service through 'field service'; the other 5 to the Consulting fallback); the emit search reproduces 10 lines, none about a well; ownedEvents empty. Recounted: 14 rows = 0 covered, 0 partial, 14 missing. All 25 'Lxxx row N' labels checked against the certified payloads by sha256 (status, statement opening and ledger match; the 12 certified partial rows of the 53-7 and oil and gas dossiers named in the productGapsNote are exactly the partials of those payloads). Reverse error tested hard by script: no task statement equals or nearly equals a certified statement; the nearest certified rows were listed for each of the 14 tasks; the partial 'gauge' and 'schedule' siblings (L339 row 12796 record gauge readings; L224c1 row 8301 and L132c2 row 7083 maintain records or prepare reports) name a record or report, while 'Gauge oil and gas production', 'shut off wells according to production schedules' and the maintenance rows (L367 3205, L371 17886, L128 3693 all missing) do not; supervising with no scheduling is missing under LC-D64(1) (L098r2 row 18549, L226 row 197); no LC-D63b case applies. About 20 absolute-word sentences checked against code. Follow-ups: WORK-LEDGER at the pin (106/361/171 and 0-hit terms reproduce); the three amendment bases exist (L055 METER-READINGS with 11 entries, L200 UTILITY-OPERATOR-SCOPE with 6, L070 FARM-PRODUCTION-RECORD with 7), none of the entries names an oil or gas well, a tank or a barrel; the referenced WORK-ORDER, INCIDENT, EQUIPMENT-REGISTER and HAZARDOUS-STOCK points say what the rows quote; no law, permit regime or 'regulated' claim (the 'regulated industry' line in the L200 amendment is an owner question copied from the L200 draft point (4)); no clinical datum.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 5023 says a booking 'names a service and an optional staff member (Booking.staffId)'. staffId is optional in the schema, but the in-app booking form requires a staff member (booking-form.tsx:245); a Service with no staff member is bookable from the public booking pages only. The journeyNote ('no step books a staff-less resource in-app') is right.",
+   "fix": "Say 'an optional staff member in the schema; the in-app form requires one'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5021 says 'train-and-supervise rows being missing in the certified corpus'. The corpus has partial rows where the task names assigning, scheduling or planning staff work (for example L170 row 23019, L038 row 2390). Missing is right here, but the ground is LC-D64(1): supervising, directing or training staff only is missing.",
+   "fix": "Cite LC-D64(1) (decisions/CL-OWNER-DECISION-20261217-D64-r1.json) and L098r2 row 18549 (supervise or train staff, missing) instead of the corpus-wide sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json, METER-READINGS amendment point (3) (oil taken from a tank by a buyer's truck as a load with volume and ticket number, so a tank balances) and point (2) (tank heights before and after) sit next to L339 FU-ATLAS-ORDER-DELIVERY (a loading ticket per load: the storage tank drawn from, meter or gauge readings before and after, quantity loaded) and L060 FU-ATLAS-FUEL-FORECOURT (tank dip, deliveries against the dip, wet-stock variance). Neither is named in referencedNotRepeated, and checkedAgainst says only that other drafts matching 'gaug' were read.",
+   "fix": "Name L339 ORDER-DELIVERY and L060 FUEL-FORECOURT in referencedNotRepeated and say what point (3) adds (the lease tank's take-off by a buyer's truck against its gauged balance), or drop the overlap."
+  },
+  {
+   "severity": "minor",
+   "text": "records[].fields of the held records (Well operator, Day-rate proposal and bill, A pumper's day, Chemicals bought) are partial lists of a contact, quote, booking, expense and stock record without 'including', unlike the unheld records and the certified L339 style.",
+   "fix": "Start the first bullet of each held record with 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts of certified precedents (8 dossiers of 53-7, 3 oil and gas) were named at atlas f290dce; at the current atlas HEAD 89e8aeb certified.py still lists the same 8 and the same payload hashes, so they hold; noted only because the corpus moves.",
+   "fix": "None."
+  }
+ ]
+}

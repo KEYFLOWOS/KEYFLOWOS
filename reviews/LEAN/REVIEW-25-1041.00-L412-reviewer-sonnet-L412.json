@@ -1,0 +1,56 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L412",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1041.00-L412.json",
+  "sha256": "41555cd96c5bbc4964fb6cf50134eff6fd20feb285ddca634e70fe1e07f1187d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d980b82b0ec6857a899f3e25b7b960fd7119338caf3bdc961f710068e4dc3891"
+ },
+ "result": "HOLD",
+ "checked": "25-1041.00 Agricultural Sciences Teachers, Postsecondary. Hash matched the brief; lean_check printed LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script against the pinned CSVs: the 23 tasks (task_statements.csv:5985-6007, 22 Core and 1 Supplemental, 5797) with Task ID, wording, type, IM value and both row cites (0 mismatches), the 207 rating rows (52121-52327), every 'above N' rank including the Supplemental 5797 (3.94, above 10), the 21 software rows (19027-19047; 7 Hot, 0 In Demand) row by row, the description (occupation_data.csv:305) and 0 emerging_tasks rows. relevance.csv:305 (tier C, 25.7, 10/15.7/0) and the LC-D65 line 400 read. Product: pin 2923f089ca by git archive (no checkout); all cited files open and all line ranges are inside their files; cited lines read for the claims: document generator route (documents.controller.ts:21, 72-73 and the HiddenModuleWrites guard), Settings door (nav-config.ts:279) and Business profile Outputs tab, generator form (type, title, context, tone: documents-tab.tsx:291-295), status select (page.tsx:909-912), approval identity rule and approvedBy/approvedAt (documents.service.ts:493-500, 516-526), the text download, the document email going to the asker or the business's first member (documents.service.ts:781-836), DocumentInstance with no contact link; availability model and routes, the public booking page sending staffId and offering times inside windows (bookings.service.ts:1241-1256, book/[slug]/page.tsx:971), the overlap refusal (bookings.service.ts:1366-1380), the reminder window, Gmail and bookingReminderMins conditions and the do-not-contact refusal (flow.listener.ts:565-615; transactional-email.service.ts:505-508), plan limits (plans.ts:343, 360, 397, 408), inventory page (/app/inventory renders InventoryCommandCenter; the PO tab and 'New PO' are hidden while procurement is hidden), six adjustment reasons, Add Stock Record at storefront write, bills routes, expense client select, calendar dialog fields, Mark done, Learn and Events and Procurement gate entries. Recounted by script: 23 rows, 0 covered, 7 partial (5776, 5790, 5784, 5787, 5792, 5788, 5798), 16 missing as stated. Reproduced the per-task precedent counts of productGapsNote over the 21 certified 25-1 dossiers at atlas f290dce (payload sha256 per ledger at that commit): 21 of 22 counts reproduce exactly (5778 17/17, 5785 18/18, 5783 19/19, 5781 17/17, 5789 19/19, 5776 16/18, 5777 3/3, 5790 20/20, 5780 20/20, 5786 7/7, 5784 18/20, 5787 20/20, 5791 20/20, 5792 8/8, 5793 20/20, 5788 17/19, 5795 20/20, 5794 19/19, 5796 18/18, 5798 18/20, 5797 19/19; 5782 has no same-text row); task 5779 does not (see hold 1). All 98 certified-row citations in both dossiers re-read from payloads: id, statement, status and ledger match. Term and emit searches reproduce (3,438 files: 0 lines for syllab, lecturer, laborator, bibliograph, grant proposal, agronom, soil; 1 for agricultur; 0 emit prefixes). Onboarding replay: the four college phrases fall back to Consulting. Tested all 7 partials against the rating rule and LC-D64(2) and the certified same-group rows (L387, L239c1, L400r2, L324 and the rest): 5790 is a schedule kept as availability; 5787 is record keeping; 5792 is the purchase and stock record; 5776, 5784, 5788 and 5798 are written text the generator drafts and keeps, held by a role with operations write and settings read; the teaching, grading and judging inside each row is named missing; none rests on D-381 or on the unruled fee-charging-college question, and the two health-teaching dossiers that rated these rows missing (L364r2, L291) are named with their reason. Missing rows (teaching, supervising, advising, research, conferring, attending, planning, consulting, administering) match their certified rows. Sampled 35 absolute-word sentences against the code. roleAccess (every generator role holds operations write and settings read), approvals, ownedEvents (empty; 'training.' and 'course.' hints exist at flow-router.service.ts:35-36), licensing and ttNote (UNVERIFIED, no law or body named, no clinical datum). followups.json: see followupVerdicts.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "productGapsNote states task 5779 (prepare and deliver lectures) as 'missing (19 of 19 agree)'. By the labelled method (lower-cased, letters and spaces only, the lecture task cut before ' such as ') over the 21 certified 25-1 dossiers at atlas f290dce it is 20 of 20, all missing. The missed row is 25-1043.00 L239c1 row 5824 ('on topics, such as forest resource policy ...', with a comma), which prec.py drops because it splits on ' on topics such as '. This is the defect that held L408 r1 (a count one short for the same row); the author adapted the L408 r1 text and did not fix the split, so the stated count does not reproduce as labelled.",
+   "fix": "Change 5779 to 'missing (20 of 20 agree)' in productGapsNote (status unchanged; row 5779's text may also cite L239c1 row 5824, missing, CL-LEAN-20261217-A294-r1.json)."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 5787 says 'Not held: a class list per course and term'. A v1 page contradicts it: Contact Lists in the Contacts database (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:68, 108, 451-461; mounted at contacts-database.tsx:774) hold a MANUAL list that members are added to, or a SMART list filtered by status, tags, source and age, so a course's students can be one list (or one tag with a smart list) per course and term. What is not held is a course and term as a record with enrolment status, seats and results. Certified L387 5805, L239c1 5834 and L400r2 5950 carry the same sentence, so the status (partial) is unaffected.",
+   "fix": "Reword to: 'a student list per course and term can be a manual Contact List or a smart list on a tag, but holds no course, term, seats or enrolment status'; the status stays partial."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says the emit search 'finds no emitter' for the hinted 'training.' prefix, but 'training' is not among the searched prefixes. I searched it separately over the 393 emit and emitAsync calls: 0, so the claim is true; only the wording is loose (same minor as L408).",
+   "fix": "Optional: add 'training' to the prefix list."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5776 ends 'Not held: ... or handed to students through the app'. The text of a handout can be pasted into the Gmail composer (rich text, one email to each recipient) from a student's contact page, as the same dossier says for other rows; only an attachment is impossible. Rows 5776, 5784, 5788 and 5798 also do not say which generator document type would carry a syllabus, an examination or a reading list (the taxonomy has no syllabus or handout line, as stated); 5788 names the Proposal Template.",
+   "fix": "Optional: say 'handed to students as an attachment' and name the nearest document type."
+  },
+  {
+   "severity": "minor",
+   "text": "LC-D64(2) names course and teaching materials (syllabus, handout, manual, worksheet, quiz text); the grant-proposal partial 5788 rests on the certified L387 5816, L239c1 5826 and L400r2 20077 rows rather than on the ruling's wording.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Record field lists ('name, phone and email'; the student fields) are not marked 'including' (as in L400r2 and L397). Plan limits say '1 on the Free plan and 5 on Flow' for staff and '1 and 3' for stock locations and leave the KEY Assistant plan (unlimited) unnamed.",
+   "fix": "Optional."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts match at the named commit f290dce (21 certified 25-1 dossiers); at atlas HEAD ff0ade6 one more 25-1 dossier is certified (25-1021.00 L405). Per the counts rule this is not a hold.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "amendment of L070 FU-ATLAS-FARM-PRODUCTION-RECORD (rows is empty, one amendsDrafts entry)": "PASS. Base draft exists in the file it names (drive/LEAN-L070-followups.json, id FU-ATLAS-FARM-PRODUCTION-RECORD, the only L070 file in drive). Every stated search reproduces: WORK-LEDGER at 2923f089ca has 106 in_flight, 361 follow_ups, 171 owner_queue rows and 0 rows for 'precision ag', 'agronom', 'soil', 'yield', 'syllab', 'lecturer', 'laborator', 'agricultur' and 'farm'; indexing 854 follow-up files (drive/LEAN-L*-followups*.json and lean-L*/followups*.json, lean-L412 excluded) into FU-* objects gives 0 for 'management zones?', 'variable[- ]rate', 'soil (test|sampl)\\w*', 'sample points?', 'precision ag', 'yield maps?', 'harvester' and 1 for 'agronom' (L411). All 7 earlier FARM-PRODUCTION-RECORD amendments (L122, L226, L264, L331, L380 r1 and r2, L411) read in full: none holds zones, per-zone prescriptions or per-zone yield. L411 (conservation practices per field: practice list, planned and applied extent, follow-up check) and L412 (boundary, zones, sample points with results, prescription rates per zone, yield per zone) do not overlap. L408 FU-ATLAS-GEODATA-REGISTER (r1 and r2) is a register of bought data sets and licences, distinct as stated. Every FU id and file the dossiers and followups.json name exists and names the subject cited (14 id/batch pairs checked by script). Minor only: see the follow-up note on neighbours not named."
+ },
+ "followupsNote": "No amendment or row of followups.json is about this dossier; its gaps are held by the cited drafts, each opened and checked to name the subject (L068 STUDENT-RECORD parts 1-4 and the L239 amendment points 1 and 2, L002 SLOT-CAPACITY, L004 STAFF-FILE, L013 MEETING-SCHEDULE, L023 SUPPLIER-BILL-DETAIL, L001 SERVICE-CONSUMPTION, L049 DONATIONS point 4 with the L183 amendment, L033 PUBLIC-BODY-SCOPE with its L167 and L239 amendments)."
+}

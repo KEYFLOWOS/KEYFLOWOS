@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L411r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1031.00-L411r2.json",
+  "sha256": "664b0334a31abd7625bfd07f6c914121835adbc91a4017d5ac6049d26f93446c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "338d74ff7c14c5c9d2193eee1f50a70394f712eed6fb1cb9cc2e51cf51cf32cd"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 19-1031.00 L411r2 against r1 (0489a2c3). sha256 matched the orchestrator's value; lean_check LEAN_OK, lane_check LANE_OK. Recursive script diff r1 vs r2 changes exactly: toolsNote, scopeStatement, productGapsNote, batch, notes.precedentsUsed (1 to 2), records[0..2].fields[0], productGaps 22134, 22145, 22137 (status, product, followUp), 22146, 22144, 22162, plus added revision and timing.revisionUtc; this matches the eight revision.changes lines item for item and nothing else moved. Counts recounted by script: 0 covered, 1 partial (22137), 29 missing, as productGapsNote says. New or changed cites read at 2923f089ca by git show (no checkout): booking-detail-drawer.tsx:356 compose.open({to: contactEmail}); contact-detail-info.tsx:314 openComposer for secondaryEmail only; crm.controller.ts:1279-1283 POST contacts/:contactId/tasks (addTask, RequireModuleScope crm write), reached by the contact tasks page and client.ts:1188; calendar.controller.ts:448-451 events write; create-event-dialog.tsx:165-174 sends title, description, type, times, allDay, timezone, visibility, no contact or attendee; event-drawer.tsx:302-306 Mark done; bookings.controller.ts:204-207; schema.prisma:3888-3891 notes, location, locationLatLng; the rest unchanged from r1. Precedent statuses matched by sha256 against the payloads on disk (ledger names checked): L097c3 15819 partial (A310), L082c2 21588 partial (A266, the current 13-2051.00 payload, not L082r2), L379 3825 partial (A427), L284 20738 partial (A334), L071c3 11771 partial (A309), L264 21170, 7502, 7505 missing (A314); task statements quoted in the rows match. followUp for 22137: L005, L056, L070 (amendsDrafts) and L118 drafts all contain FU-ATLAS-INTERACTION-LOG, and the row says referenced, not amended. followups.json is unchanged (338d74ff). Reverse-error hold: resolved; 22137 is now partial on the relationship record under LC-D64 split rule, consistent with L097c3 and L082c2, conferring left missing, and the difference from L264 21170 is stated. It does not rest on an unruled question (private consultancy's own contacts). 22145 stays missing under LC-D63b: the estimate is the land user's own cost, not a price of the consultancy's, and the sentence now names the partial estimate precedents and no longer asserts a false corpus rule. My round-1 minor notes: toolsNote absolute replaced by a bounded wording, 'including' on the three held records, and Gmail opener wording on 22134, 22146, 22144, 22162 are all applied and accurate.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All four of the r1 minor findings on this dossier and the one hold are resolved in r2; no new defect found in the changed text.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22137 lists the v1 calendar dialog as holding no contact link; a meeting held with an officer therefore ties to the contact only through a booking or a contact note. The row already says so, so this is a note, not a defect.",
+   "fix": "None required."
+  },
+  {
+   "severity": "info",
+   "text": "Row 22137 'Not held' names the call and meeting log with channel, outcome and duration, matching the INTERACTION-LOG drafts; the row is honest about the gap.",
+   "fix": "None required."
+  }
+ ]
+}

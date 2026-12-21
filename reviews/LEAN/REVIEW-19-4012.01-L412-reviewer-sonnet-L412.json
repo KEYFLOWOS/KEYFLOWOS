@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L412",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4012.01-L412.json",
+  "sha256": "ab73d4e4675e917199fd76251847eea167aa8648b9fd68d444f4712521446aa2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d980b82b0ec6857a899f3e25b7b960fd7119338caf3bdc961f710068e4dc3891"
+ },
+ "result": "PASS",
+ "checked": "19-4012.01 Precision Agriculture Technicians. Hash matched the brief; lean_check printed LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script against the pinned CSVs: the 22 tasks (task_statements.csv:5109-5130, 22 Core, 0 Supplemental) with Task ID, wording, type and IM value and both row cites (0 mismatches), the 198 rating rows (44480-44677), every 'above N' rank, the 23 software rows (17698-17720; 8 Hot, 4 In Demand: Excel, Office, Outlook, Word) row by row, the description (occupation_data.csv:257) and the one emerging_tasks row (108, 'Operate drone technology...', New, 05/2025). relevance.csv:257 (tier C, 25.7, 5/20.7/0) and the LC-D65 list line 399 read. Product: pin 2923f089ca extracted with git archive (no checkout); all 52 cited files open and all 96 cited line ranges lie inside their files; I read the cited lines of every claim (crm contact, note and custom-field routes; booking create at bookings write and booking-form.tsx:245 requiring a staff member; locationLatLng; Gmail send DTO with to, subject and htmlBody only; compose-modal one email per recipient; email-editor toolbar; quote accept route with termsVersion; Staff and Owner presets and connect none; approval filing and decide levels; policy-engine 20% and 500 escalations; Settings > Autonomy and KEY AI wording; v1-modules.ts KEY inbox, procurement, suppliers). Recounted by script: 22 rows, 0 covered, 2 partial (18295, 20876), 20 missing as stated; 446 schema models and every model-name match (map x5, geo x2 via MergeOperation and ChangeOrder, zone x1 ShippingZone, none for soil, crop, yield, farm, sampl, gis, spatial, layer, gps, prescri, calibrat); the term search over 3,438 .ts/.tsx/.prisma files with the stated exclusions: 0 lines for precision ag, agronom, soil, yield map, tractor, sprayer, geospatial; 1 for agricultur (professional-profile-section.tsx:39); 3 for gps; 3 for harvest (exact files named); onboarding matcher replayed (12 templates; the six precision-agriculture phrases fall back to Consulting, 'agricultural consultancy' reaches it through 'consult'); the 11-file diff 6b50cc4fe6..2923f089ca touches no cited file; emit search over apps/server/src (393 emit calls) finds 0 for the listed prefixes. All 98 'Lnnn row N (statement; occ, status, ledger)' precedent citations across both dossiers re-read from the certified payloads by script: id, statement, status and ledger file all match (0 mismatches); the 2 certified 19-4 dossiers at atlas f290dce reproduce (L294, L374r2). Tested both partials against the rating rule and LC-D64: 18295 keeps a record (contact notes, custom fields, booking notes) as the duty, rated like certified L294 5571, L384 3523, L244c1 22228 and L070c3 21370, and rests on no owner question; 20876 is partial on the written, emailed and noted report with the graphs and tables named missing, as certified L244c1 22226 and L248c2 24022, and it expressly does not count the generator, the Reports page or any upload. The other 20 rows are physical, mapping, analysing, advising, conferring or research acts, correctly missing; none relies on a V1-hidden module (KEY inbox is named as not counted). Sampled 30 absolute-word sentences (no, only, none, nothing, never, cannot) by script and checked each against the code; lists of fields, types and uploads say 'including' or 'not a complete list' (custom-field types nine, upload list). roleAccess (no role uses the generator, so no operations write or settings read is needed), approvals (Purchase Order, Quote Discount, Refund levels), ownedEvents (empty with a note; 0 emitters), licensing and ttNote (all UNVERIFIED; no law, board, licence or 'regulated' claim; no clinical datum). followups.json: see followupVerdicts.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Record field lists ('name, company, phone and email'; the booking fields) are not marked 'including'. Certified L400r2 and L397 use the same style and the lists are descriptive, not claims of completeness.",
+   "fix": "Optional: write 'fields including ...'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 18295 and 20876 say 'no v1 upload is filed against a contact, a booking or a generated document'. That holds for uploads (every useUpload site is a receipt, payment evidence, logo, avatar, KEY chat or marketing composer), but a generated document can be linked to, saved to and synced with a Google Drive file (DocumentInstance.driveFileId, schema.prisma:7033 block; documents/[instanceId]/page.tsx Drive picker and sync), which is a file kept against a document and not an upload.",
+   "fix": "Optional: add 'a generated document can be linked to a Google Drive file, which is not an upload'."
+  },
+  {
+   "severity": "minor",
+   "text": "The accompanying L070 amendment (point 3, sample points with typed laboratory results) has the same shape as point (3) of L183 FU-ATLAS-SITE-REMEDIATION-FILE (sampling points, each result a typed value with unit and laboratory) and point (2) of the L167 amendment of FU-ATLAS-NATURE-SURVEY (positions with coordinates and a GIS export); point (4) is near L226 point (d), work prescribed per stand with its year; point (1) area and unit already sit in L070 part (1). Those are for contaminated sites, wildlife surveys and stands, so the amendment is still new for management zones, prescriptions per zone and yield per zone, but its 'differs from' list does not name them.",
+   "fix": "Optional: name L183 (3), L167 (2), L226 (d) and L070 (1) and say the sampling-point and coordinate shapes are shared, not a third copy."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts match at the named atlas commit f290dce (2 certified 19-4 and 21 certified 25-1, 23 in all); at atlas HEAD ff0ade6 the 25-1 and 19-4 set is 24 (25-1021.00 L405 was added after). Not a hold, per the counts rule.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "amendment of L070 FU-ATLAS-FARM-PRODUCTION-RECORD (rows is empty, one amendsDrafts entry)": "PASS. Base draft exists in the file it names (drive/LEAN-L070-followups.json, id FU-ATLAS-FARM-PRODUCTION-RECORD, the only L070 file in drive). Every stated search reproduces: WORK-LEDGER at 2923f089ca has 106 in_flight, 361 follow_ups, 171 owner_queue rows and 0 rows for 'precision ag', 'agronom', 'soil', 'yield', 'syllab', 'lecturer', 'laborator', 'agricultur' and 'farm'; indexing 854 follow-up files (drive/LEAN-L*-followups*.json and lean-L*/followups*.json, lean-L412 excluded) into FU-* objects gives 0 for 'management zones?', 'variable[- ]rate', 'soil (test|sampl)\\w*', 'sample points?', 'precision ag', 'yield maps?', 'harvester' and 1 for 'agronom' (L411). All 7 earlier FARM-PRODUCTION-RECORD amendments (L122, L226, L264, L331, L380 r1 and r2, L411) read in full: none holds zones, per-zone prescriptions or per-zone yield. L411 (conservation practices per field: practice list, planned and applied extent, follow-up check) and L412 (boundary, zones, sample points with results, prescription rates per zone, yield per zone) do not overlap. L408 FU-ATLAS-GEODATA-REGISTER (r1 and r2) is a register of bought data sets and licences, distinct as stated. Every FU id and file the dossiers and followups.json name exists and names the subject cited (14 id/batch pairs checked by script). Minor only: see the follow-up note on neighbours not named."
+ },
+ "followupsNote": "followups.json has rows [] and one amendment, drafted for this dossier's row 18295; it is reviewed in REVIEW-followups-L412-reviewer-sonnet-L412.json as well."
+}

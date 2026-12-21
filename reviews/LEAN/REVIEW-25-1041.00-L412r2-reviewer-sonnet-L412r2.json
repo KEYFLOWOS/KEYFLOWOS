@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L412r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1041.00-L412r2.json",
+  "sha256": "8249eefeb2a7a16638b206307f31e1ce38901bf82ff2a4cb30fd9cdbcf7c8dd0"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 25-1041.00 r2 against r1 (my HOLD REVIEW-25-1041.00-L412-reviewer-sonnet-L412.json). Hash matches the orchestrator's 8249eefe...8dd0. Recursive script diff r1 vs r2: only batch (L412r2), revision, timing.r2, productGapsNote (one change: '5779 missing (19 of 19 agree)' -> '(20 of 20 agree)') and productGaps[13] (row 5787, one sentence); no other field differs. 5779 count: my own independent comma-insensitive replay over the 21 certified 25-1 dossiers at atlas f290dce gave 20 of 20 all missing (incl. L239c1 row 5824), matching r2; the other per-task counts are unchanged text. Row 5787 new sentence names manual and smart Contact Lists and says they hold no course, term, seats or enrolment status; cites checked at 2923f089ca: contact-lists.tsx:68 (type MANUAL|SMART), 265-269 (smart filters status, tags, source, createdWithinDays), 451-461 (Manual/Smart toggle), contacts-database.tsx:774 (ContactLists mounted); the sentence's list 'status, tags, source and age' is accurate; status stays partial, consistent with certified L387 5805, L239c1 5834, L400r2 5950. lean_check LEAN_OK and lane_check LANE_OK on r2.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The minor notes in my r1 review (emit prefix wording for training., row 5776 'handed to students', unnamed generator type, 'including' on field lists, corpus drift to 24 certified 25-1 at HEAD) are unchanged and not holds.",
+   "fix": "Optional."
+  }
+ ]
+}

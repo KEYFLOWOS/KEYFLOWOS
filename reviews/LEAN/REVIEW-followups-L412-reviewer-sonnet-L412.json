@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L412",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "d980b82b0ec6857a899f3e25b7b960fd7119338caf3bdc961f710068e4dc3891"
+ },
+ "result": "PASS",
+ "checked": "followups.json of batch L412 (hash matches the brief): rows is empty; one amendment of L070 FU-ATLAS-FARM-PRODUCTION-RECORD for 19-4012.01. Base draft: id found in drive/LEAN-L070-followups.json (the certified L070 file; there is no r2 or r3 file of L070 in drive). Newness: re-indexed 854 follow-up files (drive/LEAN-L*-followups*.json, lean-L*/followups*.json including lean-L408 r1 and r2 and lean-L411; lean-L412 excluded) into the objects whose id, draftId, amends or fuId starts with FU- (837 objects): 0 for 'management zones?', 'variable[- ]rate', 'soil (test|sampl)\\w*', 'sample points?', 'precision ag', 'yield maps?' and 'harvester', and 1 for 'agronom' (lean-L411), as the file states; WORK-LEDGER.json at 2923f089ca (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for all nine stated terms. Read in full every existing amendment of the base: L122, L226, L264, L331, L380 (both files) and the uncertified L411; none holds zones, per-zone rates or per-zone yield. L411 (plan of conservation practices per field with extent, status and a follow-up check) and L412 (boundary, zones, soil sample points with results, prescription rates per zone, yield per zone) do not overlap. L408 FU-ATLAS-GEODATA-REGISTER (r1 and r2) holds data sets and licence terms, no field, zone or rate; L117 ADVICE-OUTCOME holds advice and its effect (its point 3 types a result such as a yield per acre against a starting figure, which point 5 here does not repeat). The cites in the note (crm.controller.ts:1042-1045, create-note.dto.ts:6, ContactNote.authorId 3285, @@unique 2728, bookings.controller.ts:204-207, Booking.notes/location/locationLatLng 3888-3891, 446 models and the name search, software_skills.csv:17698-17720, relevance.csv:257, task ids and importance values 18295 4.26, 20872 4.17, 18284 4.14, 18279 4.04, 20874 3.95, 18278 3.62) all hold. Every FU id and draft file named in either dossier exists and names the cited subject (14 id and batch pairs, 26 file paths checked by script).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Near neighbours not named in the 'differs from' list: L183 FU-ATLAS-SITE-REMEDIATION-FILE point (3) (sampling points, each result a typed value with unit and laboratory), L167's amendment of FU-ATLAS-NATURE-SURVEY point (2) (positions with coordinates and a GIS export), L226 point (d) (work prescribed per stand with its year) and L070 part (1) (a place with area and unit). The amendment's own searches used 'sample points?' and 'soil (test|sampl)', which miss 'sampling points'. The subject (agricultural zones, per-zone prescriptions, yield per zone) is still new.",
+   "fix": "Optional: add those four to the note and say the sampling-point and coordinate shapes are shared, not a new register."
+  }
+ ],
+ "followupVerdicts": {
+  "amendment of L070 FU-ATLAS-FARM-PRODUCTION-RECORD": "PASS (new for zones, per-zone prescriptions and per-zone yield; base exists; no overlap with L411; stated counts reproduce)",
+  "rows": "none proposed; every other gap is held by a draft that names it or is a skilled or physical act with no record of its own (rating rule)"
+ },
+ "dossierResults": {
+  "LEAN-19-4012.01-L412.json": "PASS",
+  "LEAN-25-1041.00-L412.json": "HOLD (a count and a class-list absolute)"
+ }
+}

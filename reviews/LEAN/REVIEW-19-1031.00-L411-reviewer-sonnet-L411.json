@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L411",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1031.00-L411.json",
+  "sha256": "0489a2c3ab17f8d39433fabb1e8cf07e02a906a295c0d66ede6a7dc1de80a047"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "338d74ff7c14c5c9d2193eee1f50a70394f712eed6fb1cb9cc2e51cf51cf32cd"
+ },
+ "result": "HOLD",
+ "checked": "19-1031.00 Conservation Scientists. All three hashes matched; lean_check LEAN_OK and lane_check LANE_OK on the dossier. O*NET 31.0 by script: all 30 tasks (29 Core, 1 Supplemental) with id, exact text, type, IM value and task_statements rows 4399-4428 and task_ratings rows (270 rows, 38144-38413); the 'above N' ranks of all 30 tasks; all 38 software rows 15966-16003 (11 Hot Technology, 4 In Demand); occupation_data:219; emerging_tasks 0 rows; relevance.csv:219 (tier C) and allocation line 398. origin/main 2923f089ca (still origin/main after fetch): resolved all 49 path:line cites in 33 files with git show and read each cited line (v1-modules.ts gates, Staff and owner presets team/page.tsx:113-126, crm note/contact/task routes, create-note DTO 10000, ContactNote and custom-field schema, custom-field types, Booking schema, bookings and calendar controllers, create-event dialog fields, Mark done, Gmail send DTO (to, subject, htmlBody), compose modal loop and EmailEditor toolbar, expense Client picker, approval types and levels, policy engine 20% and 500, Autonomy and Authority Grant labels, Sales hub New quote). Term searches re-run on my own archive of the pin (3,438 files): all 7 patterns reproduce (0,0,0,0,0,0 and 3 for 'conservation'); the onboarding matcher replayed by script for all 6 phrases (Consulting via 'consult' or the fallback); the emit search reproduces 10 lines (8 plan.*, 2 SITE_*); ownedEvents empty. Recounted: 30 rows = 0 covered, 0 partial, 30 missing. All 31 'Lxxx row N (occ, status, ledger)' labels checked against the certified payloads by sha256 (statement and status match, ledger files match). Reverse error tested by script: no task statement equals or nearly equals a certified statement; the nearest certified rows were compared for every task; estimating, supervising, advising, mapping, compiling, review and relationship rows were pulled from the 242 current payloads on disk. 29 of 30 rows agree on status with the certified siblings; row 22137 does not (hold), and the wording of row 22145 is wrong though its status stands (minor). About 20 absolute-word sentences checked against code. Follow-ups: WORK-LEDGER at the pin (106/361/171 and the 0-hit terms reproduce); drive followup files L055/L070/L200 bases and their amendments (11, 7 and 6 entries) reproduce; the referenced drafts exist and say what the rows quote; no law, permit regime or 'regulated' claim; no clinical datum.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 22137 ('Develop or maintain working relationships with local government staff or board members') is rated missing as 'conferring', citing only L264 row 21170 (coordinate with federal land managers, a liaison-type row). The certified corpus rates relationship-keeping rows partial on exactly the pages this row lists: L097c3 row 15819 (11-9199.09, partial, CL-LEAN-20261217-A310-r1.json, 'Develop relationships and communicate with customers, site managers, developers, land owners, authorities, utility representatives, or residents', kept after the LC-D63 item (4) consistency pass) and L082r2 row 21588 (13-2051.00, partial, CL-LEAN-20261217-A266-r1.json, 'Develop and maintain client relationships'), both rated partial on a contact with dated notes and dated tasks (crm.controller.ts:1042-1045 and 1279-1283, a Contacts tab for tasks in v1), meetings as bookings or calendar events and the Gmail composer. The row's own statement 'the contact keeps who the person is, not the relationship itself' is contradicted by the dated, authored contact notes and contact tasks it cites on the same row. Officers of a local authority as contacts of a private consultancy do not rest on the public-body question (the row is about the scientist's own relationships), and the LC-D64 rule (partial where a v1 page keeps the record or schedule the task produces) applies. Not held on the certified rows: a log of calls and meetings per contact (L005 FU-ATLAS-INTERACTION-LOG).",
+   "fix": "Rate 22137 partial: officers and board members as contacts at crm write with dated notes and tasks (crm.controller.ts:600-606, 1042-1045, 1279-1283), meetings as bookings or calendar events, email from the business's Gmail; not held: a log of calls and meetings per officer, the relationship as a record of its own. Compare L097c3 row 15819 and L082r2 row 21588 on the row and say why the 'liaison' rows (L264 21170, L277 row 1381, L368 row 20086) differ (they name acting as liaison or coordinating, not keeping relationships). Set followUp to L005 FU-ATLAS-INTERACTION-LOG (also L056 and L118 amendments), referenced. Then update every count and sentence that depends on it: productGapsNote ('30 rows: 0 covered, 1 partial, 29 missing'; the sentence 'every row is missing' and the list of acts that 'none names keeping a record'), scopeStatement ('no row is partial, so none rests on that unruled question' becomes 'the one partial rests on no unruled question'), notes.precedentsUsed, and rerun lean_check and lane_check."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22145 says 'estimating rows are missing in the certified corpus under LC-D55c'. As a corpus statement this is false: LC-D63b rates an estimate given to the customer as partial where a quote keeps it (L379 row 3825 25-4013.00, L284 row 20738 17-2141.00, L071 row 11771 49-2098.00 are partial). The missing status itself is defensible: this task is the land user's cost of building and keeping a practice, not the consultancy's price, which the LC-D63b operational test rates as internal costing (cf. L323 row 16869 and row 16856 missing).",
+   "fix": "Replace the parenthesis with the LC-D63b operational test: the estimate is of a third party's cost with no customer price, so missing; if the consultancy builds the practices and quotes its price, that quote would be partial (L379 row 3825)."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote says the maps, designs and data sets the outside tools make 'are not held in KEYFLOW'. v1 has uploads (an expense receipt, payment evidence on an invoice, a product image, the business logo, KEY chat attachments, per the L132 amendment text), so the absolute is loose; what is true is that no page files a map, design or data set against a farm, contact or plan (the Gmail send carries no attachment, DTO to, subject, htmlBody).",
+   "fix": "Say 'no page files them against a farm, contact or plan'."
+  },
+  {
+   "severity": "minor",
+   "text": "records[].fields of the held records (Land user, Engagement proposal and bill, Farm visit) are partial lists of a contact, quote and booking without the word 'including', unlike the unheld records and the certified L264 style; a contact, a quote and a booking hold more fields than listed.",
+   "fix": "Start the first bullet of each held record with 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 22134, 22146, 22144 and 22162 say the Gmail window is 'opened from the contact page (contact-detail-info.tsx:119, 314)'. The only opener on that page (line 314) is the Alt email button for a secondary email, not the primary address.",
+   "fix": "Say 'opened from the contact page's Alt email button' or cite the other openers (booking drawer, Invoices page)."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json, FARM-PRODUCTION-RECORD amendment points (1) and (2) (planned practices per place with a year, then applied with date and extent) sit next to L226 point (d) (work prescribed per stand with the year it falls in, planned against done) and L264 point (3) (erosion-control works with date built); only design quantities, estimated cost and the follow-up check are new, and the amendment does not say so.",
+   "fix": "Add that points (1)-(2) reuse the L226(d) pattern for soil and water practices and that L264(3) holds only erosion-control works built on range; the new part is design quantities, estimated cost and the conformance check."
+  }
+ ]
+}
