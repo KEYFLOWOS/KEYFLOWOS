@@ -1,0 +1,48 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L477",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-3094.00-L477.json",
+    "sha256": "4fec124472558b6ba18bd6db2fc028b301c74c0cd957a3dd2881739055f0cb04"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "242182fc61e97742de48afee8285f6a123ca6498abd6fead5a2907867883f2b2"
+  },
+  "result": "PASS",
+  "checked": "19-3094.00 Political Scientists: hashes of payload and followups match the brief; lean_check LEAN_OK and lane_check LANE_OK; dutyscan not on disk, so re-done by script: 14 tasks (10 Core, 4 Supplemental, task_statements.csv 5047-5060; 126 rating rows 43922-44047; no emerging rows), journey and records duty ids all valid, productGaps = 14 rows = 14 tasks, 0 covered / 3 partial (5516, 5520, 5523) / 11 missing, the note's counts match; every importance and rank recomputed from task_ratings.csv; 39 software rows (Hot 16, In Demand 5) match row for row, the description (occupation_data.csv:253) and related_occupations.csv:4742-4761 match. On pin 3eb484c33f (archive made, nothing checked out) every path:line cite resolves and was read (policy-engine, approval-request.service 15-25, documents.controller:21, documents.service 523-524, email-editor toolbar, compose-modal, create-event-dialog 165-174, SendGmailMessageDto, uploads allowed types, schema DocumentInstance with no contact, Staff preset team/page:126). Term search reproduces (3,431 files; politic* 11 lines/8 files; elections 4/3, all leader-election comments; public opinion 0; legislat* 11/3, drafting guidance and an AI prompt), the emitter search reproduces (document.* 1 line, booking 14), the onboarding matcher replay (12 templates; 'political science research' and 'political scientist' fall back to Consulting at 0, 'political consulting' scores 2.2, 'policy research consultancy' 1.1). All 135 certified precedent rows named across both dossiers were checked by script against their payloads (text, status, ledger, sha256; 0 mismatches), and the consistency sentences agree with L472 (7538 and 20053 and 20051 partial; 7536, 20052, 7537, 7539, 7544, 7541, 21106, 7543 missing), L271r2, L439, L418r2 and L399r3. Ratings: 5516, 5520 and 5523 are partial only on the written report or document (generator at operations write with settings read, contact note, Gmail send at revenue write), as L472 7538/20053, L439 5504, L460 16850 and L418r2 16943; teaching, advising, research, analysis, forecasting, evaluating, committee and media rows are missing as L472, L271r2, L399r3 and L400/L167c2/L458 reverse checks; no partial rests on stored survey answers (L271 question named, no row rests on it) and no political position, party view, law or body is stated. Private-consultancy framing cites FU-ATLAS-PUBLIC-BODY-SCOPE correctly (L033; L167 part (b); L239; L271 ministry research or policy unit). Roles: the employee who drafts holds operations write and settings read as grants, the principal holds both; ownedEvents [] is honest. No law, board, licence or 'regulated' claim; ttNote and licensing UNVERIFIED. 25 absolute-word sentences sampled and checked against the code; every list says 'including' or is complete (status values, four document statuses, nine approval types, upload types). String scan: no unbalanced bracket, no ': .', no text cut mid-list.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "productGaps 5523 followUp says 'A legislature's or ministry's own drafting and records are a public body's work under L033 FU-ATLAS-PUBLIC-BODY-SCOPE'. No L033 draft or amendment names a legislature (searched every follow-up file; only a ministry's research or policy unit is named, by the L271 amendment), and notes.followUps and amendsDraftsNote of this batch say that whether a legislature's own staff fall under L033 is not drafted. The sentence is a scope reference, no row rests on it, and the rating is unaffected.",
+      "fix": "Say 'a ministry's own research or policy unit is a public body's work under L033 (L271 amendment); whether a legislature's own staff fall under it is not drafted'."
+    },
+    {
+      "severity": "minor",
+      "text": "productGaps 5526 has a joined sentence: '... given to the media, and Publishing articles, posts and pages sits in the Content, Social and SEO modules ...' (capital P mid-sentence, a missing full stop). The content is true (v1-modules.ts:744-747, 756-759, 407-410 defer them) and the string is not cut.",
+      "fix": "Start a new sentence at 'Publishing'."
+    },
+    {
+      "severity": "minor",
+      "text": "The wording that storing respondents' answers is 'the open owner question of the L271 amendment of L019' is stronger than the amendment's text, which says who may read participants' answers is an owner ruling. No row rests on it, so no partial rests on an unruled question.",
+      "fix": "Say 'who may read participants' answers is an owner ruling in the L271 amendment'."
+    },
+    {
+      "severity": "minor",
+      "text": "The Gmail composer cite contact-detail-info.tsx:119, 314 is the 'Alt email' button (secondary email). The primary-email route is the contact insight card's send_email action (contact-insight-card.tsx:179-189) and the typed-address composer; the claim that the text can go to the client from the composer is true. The same cite is in 14 certified payloads.",
+      "fix": "Optional: add contact-insight-card.tsx:179-189."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent counts are stated at atlas 730458e; the corpus has since grown (L472 and others certified, the atlas moved again during review). Every named row still matches at the current ledgers, so nothing contradicts the stated counts. The claim 'no v1 upload is filed against a contact, a booking or a generated document' is the wording of 51 certified payloads; a generated document can link or import a Drive file (documents.controller.ts:113-135, page.tsx:751), which is a link, not an upload.",
+      "fix": "None needed."
+    }
+  ],
+  "followupVerdicts": {
+    "rows": "correct (none): followups.json rows [] and amendsDrafts []; no new follow-up is proposed and none is needed, each partial row's gap being named against an existing draft.",
+    "amendsDrafts": "correct (none); nothing to check for a missing base draft.",
+    "counts": "reproduce: 929 follow-up files (810 drive + 119 lean-L*, excluding lean-L477) and 789 entries whose id begins FU-; WORK-LEDGER at 3eb484c33f and at origin/main both 106 in_flight, 361 follow_ups, 171 owner_queue, 0 rows for politic*, election*, legislat*, public opinion, mechatronic*, automation engineer*/control systems; draft search counts reproduce (public opinion 1, legislat* 2, speech 4, policy papers/research reports 1, technical/engineering/test reports 5; politic*, elections, parliament*/legislatures, media commentary, project files, design documents, qualification tests, automated systems 0). A wider search of every follow-up file for parliament, legislature, congress, senate, lawmaker, councillor, MP, constituency finds 0, so the claim that no draft names a legislature's own staff is true.",
+    "holders": "every named holder exists in the drive file it is cited from with the id stated (L002, L011, L019, L033, L036, L046, L048, L051, L167, L222, L239, L247, L271, L314) and holds what it is cited for (L222 points (1) and (4), L046 point (2), L271 ministry research or policy unit, L167 part (b), L239 teaching of public universities). Minor: see the 19-3094 finding on row 5523's followUp wording about a legislature."
+  }
+}

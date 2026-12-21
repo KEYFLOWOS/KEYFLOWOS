@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2199.08-L476.json",
+    "sha256": "f94a47599a808e9a0ff6843f311aec2eb8e104d880d0c09d651b6070112fa237"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "261fe5522fb378822e7b17b66876cc010747c8bd8e19da416a33090b8270fcc1"
+  },
+  "result": "HOLD",
+  "checked": "17-2199.08 Robotics Engineers: Hashes of payload and followups match the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK; O*NET facts recomputed from the pinned CSVs; term/emit searches on the pin 3eb484c33f reproduce; string scan (no unbalanced brackets, no ': .', no cut lists); cited precedent rows checked against the certified corpus (0 mismatches). 24 tasks (20 Core, 4 Supplemental; task_statements.csv 3747-3770, 216 rating rows, no emerging rows); software 67 rows (Hot Y 28, In Demand Y 10) match. productGaps recount = 24 rows: 0 covered / 3 partial (16512 approval, 16514 documenting, 16513 device list) / 21 missing; note counts match. 16512 as an approval act agrees with L447 1344, L207c1 15460, L053c2 3407, L036c1 20175, L057c2 972 (reverse L446 18180, L333 16117, L036c1 20171 missing); 16514 agrees with L430 21056, L417 16425, L358r2 14753, L438 17714; 16513 written list partial, timing charts missing, agrees with L253c1 1408, L415r2 16492, L365 16573. Approval code read on the pin: approval.controller.ts:134-135, approval-request.service.ts:344-351 and 362-369, approvals/page.tsx, today-blocks.tsx, approvals/[id]/page.tsx. Searches: robot/robotics 9 lines in 8 files, PLC 1 line (entity-type.helpers.ts:15), end-of-arm, device lists, timing charts, schematics 0; no robot prefix emitter, ownedEvents [] so no false prefix. Role access honest: owner holds operations write and settings read; the RO employee has explicit per-module grants for operations write and settings read; Staff preset has operations read.",
+  "findings": [
+    {
+      "severity": "HOLD",
+      "text": "False product claim. journey[2].decision.branches[1] says the owner-engineer 'rejects it with a comment', and productGaps[16512] says 'the step's decision, time and comment are recorded (approval-request.service.ts:362-369)'. The server DecideApprovalStepDto has an optional comment, but no v1 web page sends one: approvals/[id]/page.tsx:127 and :145 call approveRequest(businessId,id) and rejectRequest(businessId,id) with no comment or reason; today-blocks.tsx:105-106 -> today.ts:161 decideApprovalRequest sends only {decision}. A reader would believe a reject comment can be entered in the product.",
+      "fix": "Drop 'with a comment' from the branch and the 16512 gap text (say the decision and its time are recorded), or state that the server can store a comment but no v1 page sends one. The 16512 rating (partial) is unaffected."
+    },
+    {
+      "severity": "minor",
+      "text": "productGaps[16513] says 'Not held: the list as structured rows per device of the client's cell' as an unqualified absolute. Settings > Business profile > Business Genome > Asset Registry (asset-registry-panel.tsx) holds Equipment entries with name, provider, URL, identifier, free-text owner and expiry per row. It is the business's own registry with no client link, so the rating is unchanged.",
+      "fix": "Name the Asset Registry and say it has no link to a client's cell."
+    },
+    {
+      "severity": "minor",
+      "text": "The 16512 followUp omits L036 FU-ATLAS-QUOTE-REVIEW (a named reviewer approving a quote or cost estimate), the closest holder of the cost-estimate approval gap.",
+      "fix": "Add it to the 16512 followUp holders."
+    },
+    {
+      "severity": "minor",
+      "text": "Possible defect outside the dossier: approvals/[id]/page.tsx appears to post a body without 'decision' (the DTO requires it and the ValidationPipe is whitelist true), so its Approve/Reject buttons may return 400. Deciding works from Today's 'Needs you' buttons and the API. Not verified at runtime.",
+      "fix": "Before writing that the detail page decides, confirm it; otherwise name the Today buttons."
+    },
+    {
+      "severity": "minor",
+      "text": "L202 point (1) and L216 point (1) are drafts for a client's database, software or network system; they are cited for the robot cell's version history, as in certified L463r2. Accepted precedent practice.",
+      "fix": "None needed."
+    }
+  ],
+  "followupVerdicts": {
+    "rows": "correct (none): followups.json has rows [] and amendsDrafts []; no new follow-up is proposed.",
+    "amendsDrafts": "correct (none).",
+    "counts": "reproduce: 789 FU entries across 928 draft files (810 drive + 118 lean-L*, excluding lean-L476); search counts wind/turbine 9, robot 1, collector systems 1, back-ups 7, change logs 7, technical reports 5, tooling/end-of-arm 6, device lists/timing charts/I/O lists 0. Every named holder (L036, L048 r2, L051 r2, L011 r2, L247, L200 r2, L033, L202 r2, L216 r2, L061 r3, L112, L097, UTILITY-OPERATOR-SCOPE amendments L207/L216/L241/L411/L456) exists in the latest draft and holds what it is cited for."
+  }
+}

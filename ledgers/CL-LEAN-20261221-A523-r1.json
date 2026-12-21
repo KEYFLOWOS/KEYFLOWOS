@@ -1,0 +1,245 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261221-A523-r1",
+ "ledgerSequence": "A523",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L476-L477",
+ "timestampUtc": "2026-12-21T18:39:05Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), as in ledger A440; authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L476",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "17-2199.08",
+  "17-2199.10"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "17-2199.08",
+   "title": "Robotics Engineers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L476",
+   "authorBatch": "L476r2",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-17-2199.08-L476r2.json",
+    "sha256": "45250925606544179daf8d82746bfb38c6bcabb0b85dadf472eba60baa553f85",
+    "bytes": 120509,
+    "driveFileId": "1KqHADdG8-m2t3XtOH_C6Ftkt-GdvMqGg",
+    "receiptFile": "LEAN-17-2199.08-L476r2-receipt.json",
+    "receiptSha256": "c55db30f30d0ad8dbc17bff237b8ed200e05f945e504dc6549e2179a1f3cbaa1",
+    "receiptDriveFileId": "1SSlFl-jMjuMWm53psSUnYkGn_mZoa_aD"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-17-2199.08-L476r2-reviewer-sonnet-L476.json",
+    "sha256": "cd5f9414649479fe4180616f195e3d577d34cf19bfb4be14f0b215f0467d1fe7",
+    "branchPath": "reviews/LEAN/REVIEW-17-2199.08-L476r2-reviewer-sonnet-L476.json",
+    "driveFileId": "1Bboj3TKNvydhplPUV6gWR4sukubnghDK",
+    "receiptSha256": "454f83f3a878a8de96ba3c60fbfdea7340e58b87a64874daa1bea05857fea061",
+    "receiptDriveFileId": "1KexR-KM2iu7keKbT_V_LxEW7YOgThY_s"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload (LEAN-17-2199.08-L476r2.json, revision r 2 of L476), whose delta review (REVIEW-17-2199.08-L476r2-reviewer-sonnet-L476.json) is a PASS (kept as notes.fixReview). The r1 payload (LEAN-17-2199.08-L476.json, sha256 f94a47599a808e9a0ff6843f311aec2eb8e104d880d0c09d651b6070112fa237, batch 'L476'; uploaded to Drive with a receipt, not certified) was reviewed HOLD (REVIEW-17-2199.08-L476-reviewer-sonnet-L476.json, kept as notes.holdReview). Why HOLD: the journey's reject branch said the owner-engineer rejects the request 'with a comment' and row 16512 said the step's decision, time and comment are recorded, but no v1 web page sends a comment (the detail page's Approve/Reject call approveRequest/rejectRequest with none; Today's Needs you buttons send {decision} alone), so a reader would believe a reject comment can be entered in the product. What changed (revision.changes, 8 entries; the delta review's leaf-by-leaf diff finds only those): journey[2].step: the decision door named as the Approve or Reject button of Today's Needs you item (today-blocks.tsx:103-107), sending the decision alone (today.ts:161-165), with approval.controller.ts:153-154 added for reject | journey[2].decision.branches[1]: 'rejects it with a comment' -> rejects it with no comment, since no v1 web page sends one (today.ts:161-165; approvals/[id]/page.tsx:127, 145), the changes told to the employed engineer outside KEYFLOW (author judgement) | productGaps 16512 product: 'the step's decision, time and comment are recorded' -> 'the step's decision and its time are recorded', followed by the deciding door (Today's Needs you, nav-config.ts:193; today-blocks.tsx:103-107; today.service.ts:622, 658-665; today.ts:161-165), the server's optional comment (decide-approval-step.dto.ts:8-10; approval.controller.ts:149, 168; approval-request.service.ts:368; shown at approvals/[id]/page.tsx:341) reached by no v1 web page, the detail page's buttons sending no comment and no decision field (approvals/[id]/page.tsx:127, 145, 369-392; lib/api/approvals.ts:76-96; decide-approval-step.dto.ts:4-6; static reading, not run), and the KEY tool approval_decide_step deciding as 'key_ai' (flow-orchestrator.service.ts:7387-7391); its Not held list now opens with a comment or reason entered with the decision on a v1 page; status partial unchanged | productGaps 16512 followUp: L036 FU-ATLAS-QUOTE-REVIEW added as holder of the cost-estimate approval (named reviewer, approve or send back with a comment, who approved kept on the quote); a decision comment on a General request stated as not drafted in this batch, followups.json unchanged | productGaps 16513 product: the Not held clause now names the business's own Asset Registry (asset-registry-panel.tsx:38, 110-118; business-genome-tab.tsx:387) and says an entry holds no contact or client (BusinessAsset, schema.prisma:839-862); status partial unchanged | approvals[0].product: the decision made from Today's Needs you buttons, sending the decision alone and no comment (today-blocks.tsx:103-107; today.ts:161-165) | notes.followUps: L036 FU-ATLAS-QUOTE-REVIEW added beside FU-ATLAS-DELIVERABLE-REVISION; a decision comment on a General request stated as not drafted in this batch | batch L476 -> L476r2; timing.r2Utc and this revision field added No status changed: 0 covered, 3 partial, 21 missing in r1 and r2. No earlier PASS review exists, so notes.priorReview does not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:185 (row of 17-2199.08: score 16.9, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll, read by this recorder on the atlas checkout; not lean-certified when read (not in leanCertifiedIds of state/ATLAS-STATE.json); LC-D65 tier C in Claude's lane, taken under LC-D60). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Not a supersession: 17-2199.08 was not lean-certified before. Gaps (recomputed by this recorder by script from productGaps): 17-2199.08: 24 rows: 0 covered (), 3 partial (16512, 16514, 16513), 21 missing (16517, 16521, 21057, 16516, 16511, 16522, 16530, 16509, 16528, 16523, 16519, 16510, 21058, 16520, 16525, 16527, 16515, 19667, 16518, 19668, 16524). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L476, batch 'L476r2', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476, model claude-sonnet-5-5, as found.",
+    "counts": {
+     "rows": 24,
+     "covered": 0,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "16512",
+       "16514",
+       "16513"
+      ],
+      "missing": [
+       "16517",
+       "16521",
+       "21057",
+       "16516",
+       "16511",
+       "16522",
+       "16530",
+       "16509",
+       "16528",
+       "16523",
+       "16519",
+       "16510",
+       "21058",
+       "16520",
+       "16525",
+       "16527",
+       "16515",
+       "19667",
+       "16518",
+       "19668",
+       "16524"
+      ]
+     },
+     "partial": 3,
+     "missing": 21
+    },
+    "precedents": "Precedents named by the author (payload notes.precedentsUsed, as found): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 71e24af, each read from a local copy (in /home/user/work/payloads/, /home/user/work/corr/ or a batch folder) whose sha256 matches the ledger, the sha256 and each named row's status asserted by script before use (common.py in /home/user/work/scratch/L476gen); each already on disk except LEAN-49-9081.00-L303r2.json and LEAN-11-3051.06-L200c2.json, which this batch downloaded from their ledger driveFileId into /home/user/work/payloads/ after checking the sha256. The ledger order used agrees with state/ATLAS-STATE.json ledgersReplayed for every id named here (checked by script): L056c1 (11-3013.00, LEAN-11-3013.00-L056c1.json, sha256 23dfd9f901e14681b9045bfb396ed885af8dde26a0f4d360d3d9314f50be35be, certified by CL-LEAN-20261217-A308-r1.json); L057c2 (11-3021.00, LEAN-11-3021.00-L057c2.json, sha256 b757b7f56ec1ec2e4fbe3696718ece3018f1395862f8117f55407737abde1bb5, certified by CL-LEAN-20261217-A292-r1.json); L036c1 (11-9041.00, LEAN-11-9041.00-L036c1.json, sha256 a619891968bd63ede92b0668eeb27dae259a07628509e22a4521e426543c9655, certified by CL-LEAN-20261217-A265-r1.json); L182c1 (15-1211.00, LEAN-15-1211.00-L182c1.json, sha256 be9fdd33f0d2d0176e65cc927657ed6f270a65dec91a48251d1a3c3e5dd56fbd, certified by CL-LEAN-20261217-A293-r1.json); L427r2 (15-1231.00, LEAN-15-1231.00-L427r2.json, sha256 e6c538e7ff28c81918972e1d54915c2dfaf06e8ed84cd670c1ddaedee799d6c5, certified by CL-LEAN-20261221-A473-r1.json); L333 (15-1243.01, LEAN-15-1243.01-L333.json, sha256 00b7a64c72312c9fe7210293bae45debac5bc727319e9d1749ee76b43bd3f153, certified by CL-LEAN-20261218-A382-r1.json); L216c1 (15-1244.00, LEAN-15-1244.00-L216c1.json, sha256 615d39440c53bee09718b5d3e2b6188e0d9016a9c0d7d0ca2564f6f9c5c2b2a6, certified by CL-LEAN-20261217-A293-r1.json); L234r2 (15-1252.00, LEAN-15-1252.00-L234r2.json, sha256 031d05ed1f950d84f7597242d3636733f9721fd9ebce53088db1915f72439a17, certified by CL-LEAN-20261216-A260-r1.json); L261r2 (15-1254.00, LEAN-15-1254.00-L261r2.json, sha256 618cc5b36e0398207eabcec1c4b0744b7ea02b7e027de5a2f4a0d92a84beb5e5, certified by CL-LEAN-20261217-A289-r1.json); L358r2 (15-1299.01, LEAN-15-1299.01-L358r2.json, sha256 22a50c91d0c72399fd46117a6be1607a6b70be58f4a996f2e0aa9df2d07aac78, certified by CL-LEAN-20261218-A410-r1.json); L445 (15-1299.02, LEAN-15-1299.02-L445.json, sha256 a15e2a882bdcebebcdd9b4ec035583ba47d14e66a8d27585d21f5483716d35a1, certified by CL-LEAN-20261221-A491-r1.json); L346r2 (15-1299.03, LEAN-15-1299.03-L346r2.json, sha256 ba598df4e9f02d0490c8f4955ae2f1b39c6bd7eb2e291e44d5f49ce9a87d6181, certified by CL-LEAN-20261218-A400-r1.json); L205c1 (15-1299.08, LEAN-15-1299.08-L205c1.json, sha256 cef27759a4b63bc89099236521ec0e85d5d99796123a853a6637de08db5da96e, certified by CL-LEAN-20261217-A293-r1.json); L438 (15-2099.01, LEAN-15-2099.01-L438.json, sha256 c889e4a317961855d117965a137222fce0d16ef334c8fd2040d2aa076af449ef, certified by CL-LEAN-20261221-A484-r1.json); L447 (17-2011.00, LEAN-17-2011.00-L447.json, sha256 73ebacf290b2deb79d6bc01d11ccb8c5667a31b44036390f6577a36ef20fd398, certified by CL-LEAN-20261221-A495-r1.json); L385 (17-2051.01, LEAN-17-2051.01-L385.json, sha256 3abd005cb54cd3ad6df9e0e3b408c516ee41acfc65268a1dc4092a1abe362b24, certified by CL-LEAN-20261218-A434-r1.json); L471 (17-2071.00, LEAN-17-2071.00-L471.json, sha256 2bcd13831ba039a276bbc92ad0fb93a3309761410ce4693778f2cede78cf4025, certified by CL-LEAN-20261221-A516-r1.json); L437 (17-2072.01, LEAN-17-2072.01-L437.json, sha256 782d995e8ee2d4d970b298d0e69b55d0fd93a6b0745c3346cfdc9bef0d7f0f7a, certified by CL-LEAN-20261221-A483-r1.json); L450 (17-2111.00, LEAN-17-2111.00-L450.json, sha256 2c38a95a12b9b3723d54be334740df8f9f5950720f50aa4a7a5395e4d9c9d18c, certified by CL-LEAN-20261221-A496-r1.json); L253c1 (17-2112.00, LEAN-17-2112.00-L253c1.json, sha256 58fa98e18e87d1ccfb9ca34bfe9700efd18ee6eb01fe9a14c0aa308452431220, certified by CL-LEAN-20261217-A293-r1.json); L446 (17-2112.03, LEAN-17-2112.03-L446.json, sha256 26e57d09cba44d0f56500b939ebac3621f65ff6bf6960d2b3655648d3f9beb86, certified by CL-LEAN-20261221-A492-r1.json); L284 (17-2141.00, LEAN-17-2141.00-L284.json, sha256 b1ceb550883c038470e86a7fb27a90b0dc5799b4d9f7ff146633ca8393a8ebb6, certified by CL-LEAN-20261218-A334-r1.json); L417 (17-2141.02, LEAN-17-2141.02-L417.json, sha256 bd9965a7a4e47864f70d9ee9da0dbd9b4225af99fc24f38586283f32d25c1aa6, certified by CL-LEAN-20261221-A463-r1.json); L415r2 (17-2199.06, LEAN-17-2199.06-L415r2.json, sha256 e8511b7592549bb4b4f1151a5df3a32978d2f9aef7c9f441d9f5b3a5c282565f, certified by CL-LEAN-20261221-A461-r1.json); L430 (17-2199.07, LEAN-17-2199.07-L430.json, sha256 7e9b5ce7d15f3e8eaf3cb43c06ceb0ff0552e03e07460f2716dd92124d57a12e, certified by CL-LEAN-20261221-A476-r1.json); L401r2 (17-2199.09, LEAN-17-2199.09-L401r2.json, sha256 76526a645cba0c7af82efb084c49254b32e3ca84932e1420305e61b83183b249, certified by CL-LEAN-20261221-A450-r1.json); L402 (17-3021.00, LEAN-17-3021.00-L402.json, sha256 ba362e44027e7ef8a9c6dde2bf58b95f21fe3d2892cf63a628918d7eb37da391, certified by CL-LEAN-20261221-A447-r1.json); L416 (17-3023.00, LEAN-17-3023.00-L416.json, sha256 0685d54bfbebb22b224475e38dec133346aaf494bd92005f284d7ae7dca53b68, certified by CL-LEAN-20261221-A462-r1.json); L419r2 (17-3026.00, LEAN-17-3026.00-L419r2.json, sha256 2d2fd84b506d7f309ded10470eef7976ee2557e10517fe2133d966ff84fc6108, certified by CL-LEAN-20261221-A465-r1.json); L467 (17-3027.00, LEAN-17-3027.00-L467.json, sha256 3019b88e550556e4725211cdd08fc5fe877a98936478cfe344ba1317afb4db4e, certified by CL-LEAN-20261221-A514-r1.json); L421 (17-3027.01, LEAN-17-3027.01-L421.json, sha256 59243bb1236029a1d11d0514fe747a6d37038fc83b3342ffcc8753b15ec38f32, certified by CL-LEAN-20261221-A467-r1.json); L430 (17-3029.08, LEAN-17-3029.08-L430.json, sha256 66e4e44a5b5d188a5673c7a76fd427ec42cb1b9a88c0dc58c76a8ccb1b51a5ae, certified by CL-LEAN-20261221-A476-r1.json); L460r2 (19-2042.00, LEAN-19-2042.00-L460r2.json, sha256 06ea35f8af29d18322e7f84c51c316f17b7233e662d6b7359f1f9078758ecef7, certified by CL-LEAN-20261221-A507-r1.json); L248c2 (19-2043.00, LEAN-19-2043.00-L248c2.json, sha256 c09f378e0041e07c21dd68a94d2871b2e13489188c047f8ef8af27090f200e19, certified by CL-LEAN-20261217-A310-r1.json); L408 (19-2099.01, LEAN-19-2099.01-L408.json, sha256 e4a7b80149a3f6794c986d8a24756e497c4e2062c284d8674f78377d3947ac1e, certified by CL-LEAN-20261221-A454-r1.json); L439 (19-4021.00, LEAN-19-4021.00-L439.json, sha256 fa459031a5a1fa8b83828c490a3a16aaf5a6c22339048db6a1eda178113a8910, certified by CL-LEAN-20261221-A485-r1.json); L425 (19-4043.00, LEAN-19-4043.00-L425.json, sha256 49dda76b812daf7440a0cdac9133d8f4a8fce5e324974c833606e10c1600ebb4, certified by CL-LEAN-20261221-A470-r1.json); L414r3 (19-4061.00, LEAN-19-4061.00-L414r3.json, sha256 be0ac72d722492cbd803fa3e146e4c679259d9612658426afc4c19c32b5f38b9, certified by CL-LEAN-20261221-A460-r1.json); L146c1 (43-9111.00, LEAN-43-9111.00-L146c1.json, sha256 4a6ab11ef8030356f2af1977840dc42e43aa439a40b4ac6eb7264ca9696e9d38, certified by CL-LEAN-20261216-A258-r1.json); L251r2 (49-9044.00, LEAN-49-9044.00-L251r2.json, sha256 8965fcde57726bf4740b1143fd45927822289c6bef1bc0f9c59dc5dfdad5cc04, certified by CL-LEAN-20261217-A279-r1.json); L444r2 (51-2023.00, LEAN-51-2023.00-L444r2.json, sha256 7c044360ddb2fa9fb11f6455c2cb89c41e52650be408a15ac4baa6d16b0d59d5, certified by CL-LEAN-20261221-A490-r1.json); L441 (51-9162.00, LEAN-51-9162.00-L441.json, sha256 f755d535b501a1e62c28f1d03ffb266c905bbaf57e4db2cedaca67acf13e2d61, certified by CL-LEAN-20261221-A486-r1.json).",
+    "keyflowosPin": "KEYFLOWOS 3eb484c33f (origin/main as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+    "followUps": "No new row, no amendment (followups.json, unchanged between r1 and r2; its PASS stands). The gaps of the three partial rows are held by drafts named on each row; the r2 row 16512 follow-up also names L036 FU-ATLAS-QUOTE-REVIEW. A decision comment on a General request is named as neither held nor drafted (no holder).",
+    "minorFindings": [
+     "[minor] REVIEW-17-2199.08-L476r2: r1 minors are fixed: row 16513 now names the Asset Registry with 'including' fields and says an entry holds no client; row 16512's follow-up now names L036 FU-ATLAS-QUOTE-REVIEW, which holds what is claimed; the journey and the approvals row now name Today's Needs you buttons as the deciding door. Fix: None.",
+     "[minor] REVIEW-17-2199.08-L476r2: Today's list for owner or admin also includes super-admin (today.service.ts:622 isSuperAdmin); the dossier says 'an owner or admin'. Immaterial to any status. Fix: Optional.",
+     "[minor] REVIEW-17-2199.08-L476r2: A decision comment on a General request is named as neither held nor drafted. It is a gap with no holder, but the 16512 partial rests on the recorded approval, not on the comment, and the text says so plainly, so it is honest. Fix: None needed; a later batch may draft it.",
+     "[minor] REVIEW-17-2199.08-L476r2: The detail page's possible 400 (body lacks the required 'decision'; reject sends {reason}, not a DTO field) is stated as static reading, not run; consistent with the code, not verified at runtime by this review either. Fix: None.",
+     "[minor] REVIEW-17-2199.08-L476 (r1), not a dossier defect: Possible defect outside the dossier: approvals/[id]/page.tsx appears to post a body without 'decision' (the DTO requires it and the ValidationPipe is whitelist true), so its Approve/Reject buttons may return 400. Deciding works from Today's 'Needs you' buttons and the API. Not verified at runtime. (r2 review: the detail page's possible 400 is stated in the dossier as static reading, not run, and is not verified at runtime by either review.)",
+     "[note] r1 minors fixed in r2: row 16513 now names the Asset Registry with 'including' fields and says an entry holds no client; row 16512's follow-up now names L036 FU-ATLAS-QUOTE-REVIEW."
+    ],
+    "holdReview": {
+     "file": "REVIEW-17-2199.08-L476-reviewer-sonnet-L476.json",
+     "result": "HOLD",
+     "sha256": "5d3d523224a4e50fc4da5b59a6c417733a6021286a5b871765617eb6636f2c8f",
+     "payloadSha256": "f94a47599a808e9a0ff6843f311aec2eb8e104d880d0c09d651b6070112fa237",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476",
+     "branchPath": "reviews/LEAN/REVIEW-17-2199.08-L476-reviewer-sonnet-L476.json",
+     "driveFileId": "1faFXx7CaNVDuV02AJptP6H-oartw2pWo",
+     "receiptSha256": "a5a5c1a01cf5a365e1e64b9fe8252cad8b53bcbb7d096ef9da06273b5b287665",
+     "receiptDriveFileId": "1Cmu3RbyxIv9ft35AbLFjoXizSdkVq_WR",
+     "note": "HOLD of the r1 dossier (LEAN-17-2199.08-L476.json): false product claim: the journey's reject branch said the owner-engineer rejects 'with a comment' and row 16512 said the step's decision, time and comment are recorded, but no v1 web page sends a comment (approvals/[id]/page.tsx:127, 145 call approveRequest/rejectRequest with none; today-blocks.tsx:105-106 -> today.ts:161 sends only {decision}); the server's optional comment (decide-approval-step.dto.ts:8-10) is reached by no v1 page; not certified"
+    },
+    "fixReview": {
+     "result": "PASS",
+     "file": "REVIEW-17-2199.08-L476r2-reviewer-sonnet-L476.json",
+     "sha256": "cd5f9414649479fe4180616f195e3d577d34cf19bfb4be14f0b215f0467d1fe7",
+     "branchPath": "reviews/LEAN/REVIEW-17-2199.08-L476r2-reviewer-sonnet-L476.json",
+     "driveFileId": "1Bboj3TKNvydhplPUV6gWR4sukubnghDK",
+     "receiptSha256": "454f83f3a878a8de96ba3c60fbfdea7340e58b87a64874daa1bea05857fea061",
+     "receiptDriveFileId": "1KexR-KM2iu7keKbT_V_LxEW7YOgThY_s",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476",
+     "payloadSha256": "45250925606544179daf8d82746bfb38c6bcabb0b85dadf472eba60baa553f85",
+     "note": "delta PASS of r2: journey reject branch and row 16512 corrected (no comment; decision and time recorded; comment reached by no v1 page); the leaf-by-leaf diff of r1 vs r2 finds exactly the 8 listed changes and none unlisted; 24 rows recounted, 0 covered, 3 partial, 21 missing, identical row by row; followups.json byte-identical, so its PASS stands"
+    }
+   }
+  },
+  {
+   "id": "17-2199.10",
+   "title": "Wind Energy Engineers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L476",
+   "authorBatch": "L476",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-17-2199.10-L476.json",
+    "sha256": "196d328b699faf39f55f2353cf917287dfedf66b0afd55bee2d72166c9a9eaf5",
+    "bytes": 89454,
+    "driveFileId": "1F30Vbyix2wzaURCBJi2As7qis2WAu_-j",
+    "receiptFile": "LEAN-17-2199.10-L476-receipt.json",
+    "receiptSha256": "3ea429ce0cf5c5a607c93d344aabd4744d21034c02c742b10c1ca1ad03a6afcb",
+    "receiptDriveFileId": "1d3f-pT_-HceclUG1dT0PKNIFtVp7tgTQ"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-17-2199.10-L476-reviewer-sonnet-L476.json",
+    "sha256": "d5a50e2182503ee1cda46df3666872ab661a9d01d595abd2f5094b1582319e31",
+    "branchPath": "reviews/LEAN/REVIEW-17-2199.10-L476-reviewer-sonnet-L476.json",
+    "driveFileId": "1I3hvDCxSFRS8tUk20HkWkT0h2fIYACw0",
+    "receiptSha256": "f24bfb72d1b6bfbd5a7cc298c760e8fa27d714e465fc562bff2dcc9934c350e6",
+    "receiptDriveFileId": "1cWniOCOF1wtEe8m_-SblAgdJleu7utfq"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (LEAN-17-2199.10-L476.json, batch 'L476'), whose review (REVIEW-17-2199.10-L476-reviewer-sonnet-L476.json) is a PASS. No HOLD and no revision for this occupation; notes.holdReview, notes.fixReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:187 (row of 17-2199.10: score 17.0, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll, read by this recorder on the atlas checkout; not lean-certified when read (not in leanCertifiedIds of state/ATLAS-STATE.json); LC-D65 tier C in Claude's lane, taken under LC-D60). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Not a supersession: 17-2199.10 was not lean-certified before. Gaps (recomputed by this recorder by script from productGaps): 17-2199.10: 16 rows: 0 covered (), 1 partial (16547), 15 missing (16559, 16549, 16560, 16553, 16550, 16558, 16557, 16552, 16548, 16551, 16555, 16556, 16562, 16554, 16561). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L476, batch 'L476', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476, model claude-sonnet-5-5, as found.",
+    "counts": {
+     "rows": 16,
+     "covered": 0,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "16547"
+      ],
+      "missing": [
+       "16559",
+       "16549",
+       "16560",
+       "16553",
+       "16550",
+       "16558",
+       "16557",
+       "16552",
+       "16548",
+       "16551",
+       "16555",
+       "16556",
+       "16562",
+       "16554",
+       "16561"
+      ]
+     },
+     "partial": 1,
+     "missing": 15
+    },
+    "precedents": "Precedents named by the author (payload notes.precedentsUsed, as found): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 71e24af, each read from a local copy (in /home/user/work/payloads/, /home/user/work/corr/ or a batch folder) whose sha256 matches the ledger, the sha256 and each named row's status asserted by script before use (common.py in /home/user/work/scratch/L476gen); each already on disk except LEAN-49-9081.00-L303r2.json and LEAN-11-3051.06-L200c2.json, which this batch downloaded from their ledger driveFileId into /home/user/work/payloads/ after checking the sha256. The ledger order used agrees with state/ATLAS-STATE.json ledgersReplayed for every id named here (checked by script): L200c2 (11-3051.06, LEAN-11-3051.06-L200c2.json, sha256 a3f7966d70550b8aa24e91795d4188ce1e7f8108da4718e2e3e6cf7a30cddbf0, certified by CL-LEAN-20261217-A292-r1.json); L097c3 (11-9199.09, LEAN-11-9199.09-L097c3.json, sha256 b63b6ca515d28d19a18692958eca1683326042deab506ae8cfd9020c13a30063, certified by CL-LEAN-20261217-A310-r1.json); L257 (11-9199.10, LEAN-11-9199.10-L257.json, sha256 f5c81011a074e517e92b6ac7cc38d6f47f0f479ae1222739f9c1500d12ae3684, certified by CL-LEAN-20261217-A285-r1.json); L216c1 (15-1244.00, LEAN-15-1244.00-L216c1.json, sha256 615d39440c53bee09718b5d3e2b6188e0d9016a9c0d7d0ca2564f6f9c5c2b2a6, certified by CL-LEAN-20261217-A293-r1.json); L205c1 (15-1299.08, LEAN-15-1299.08-L205c1.json, sha256 cef27759a4b63bc89099236521ec0e85d5d99796123a853a6637de08db5da96e, certified by CL-LEAN-20261217-A293-r1.json); L320 (17-1012.00, LEAN-17-1012.00-L320.json, sha256 15a19a284d3a491aa27aba9108203a34f680334e52ffc496d16e20a09b44e60b, certified by CL-LEAN-20261218-A368-r1.json); L334r2 (17-2051.00, LEAN-17-2051.00-L334r2.json, sha256 af2276e23639550cc05fc7f8e2d674b0c36a284e006df3dfe8895dfbae9a1afa, certified by CL-LEAN-20261218-A388-r1.json); L385 (17-2051.01, LEAN-17-2051.01-L385.json, sha256 3abd005cb54cd3ad6df9e0e3b408c516ee41acfc65268a1dc4092a1abe362b24, certified by CL-LEAN-20261218-A434-r1.json); L443r2 (17-2051.02, LEAN-17-2051.02-L443r2.json, sha256 5610f2af05675810780cf76dbf86f06c74069ceb6bc741cf2d9341451a8d4464, certified by CL-LEAN-20261221-A489-r1.json); L471 (17-2071.00, LEAN-17-2071.00-L471.json, sha256 2bcd13831ba039a276bbc92ad0fb93a3309761410ce4693778f2cede78cf4025, certified by CL-LEAN-20261221-A516-r1.json); L437 (17-2072.01, LEAN-17-2072.01-L437.json, sha256 782d995e8ee2d4d970b298d0e69b55d0fd93a6b0745c3346cfdc9bef0d7f0f7a, certified by CL-LEAN-20261221-A483-r1.json); L253c1 (17-2112.00, LEAN-17-2112.00-L253c1.json, sha256 58fa98e18e87d1ccfb9ca34bfe9700efd18ee6eb01fe9a14c0aa308452431220, certified by CL-LEAN-20261217-A293-r1.json); L446 (17-2112.03, LEAN-17-2112.03-L446.json, sha256 26e57d09cba44d0f56500b939ebac3621f65ff6bf6960d2b3655648d3f9beb86, certified by CL-LEAN-20261221-A492-r1.json); L373 (17-2121.00, LEAN-17-2121.00-L373.json, sha256 0058ea703bf811d8dc52df5612293cf05033eaec5d2d8383254fe6f35c89996d, certified by CL-LEAN-20261218-A420-r1.json); L284 (17-2141.00, LEAN-17-2141.00-L284.json, sha256 b1ceb550883c038470e86a7fb27a90b0dc5799b4d9f7ff146633ca8393a8ebb6, certified by CL-LEAN-20261218-A334-r1.json); L417 (17-2141.02, LEAN-17-2141.02-L417.json, sha256 bd9965a7a4e47864f70d9ee9da0dbd9b4225af99fc24f38586283f32d25c1aa6, certified by CL-LEAN-20261221-A463-r1.json); L433 (17-2161.00, LEAN-17-2161.00-L433.json, sha256 d5cc944b6937342e623ab807d72c1356356c9377aef8c6847a97e20cb2bb9d47, certified by CL-LEAN-20261221-A479-r1.json); L174c2 (17-2199.03, LEAN-17-2199.03-L174c2.json, sha256 af17e4032ec4de25eb3d979e6269521d4dbddb61717dc9dc13f833c9826e8733, certified by CL-LEAN-20261217-A293-r1.json); L415r2 (17-2199.06, LEAN-17-2199.06-L415r2.json, sha256 e8511b7592549bb4b4f1151a5df3a32978d2f9aef7c9f441d9f5b3a5c282565f, certified by CL-LEAN-20261221-A461-r1.json); L430 (17-2199.07, LEAN-17-2199.07-L430.json, sha256 7e9b5ce7d15f3e8eaf3cb43c06ceb0ff0552e03e07460f2716dd92124d57a12e, certified by CL-LEAN-20261221-A476-r1.json); L401r2 (17-2199.09, LEAN-17-2199.09-L401r2.json, sha256 76526a645cba0c7af82efb084c49254b32e3ca84932e1420305e61b83183b249, certified by CL-LEAN-20261221-A450-r1.json); L365 (17-2199.11, LEAN-17-2199.11-L365.json, sha256 d741f56cfaf643d5c7db66870a88df8a88517e383e9bf927b5424f76a08b39e2, certified by CL-LEAN-20261218-A408-r1.json); L467 (17-3027.00, LEAN-17-3027.00-L467.json, sha256 3019b88e550556e4725211cdd08fc5fe877a98936478cfe344ba1317afb4db4e, certified by CL-LEAN-20261221-A514-r1.json); L426 (17-3028.00, LEAN-17-3028.00-L426.json, sha256 5c2d4ba9011ab1ab1a9503c9dc24159ffcf18d5c7c989308151d7c97c1926451, certified by CL-LEAN-20261221-A472-r1.json); L424r2 (17-3029.01, LEAN-17-3029.01-L424r2.json, sha256 7d3aa693552df2e2e2ba47ec7a3c03532bda9a05dc1695462ed73734d5ae2289, certified by CL-LEAN-20261221-A471-r1.json); L430 (17-3029.08, LEAN-17-3029.08-L430.json, sha256 66e4e44a5b5d188a5673c7a76fd427ec42cb1b9a88c0dc58c76a8ccb1b51a5ae, certified by CL-LEAN-20261221-A476-r1.json); L300 (19-2041.03, LEAN-19-2041.03-L300.json, sha256 47dfe4995581451f33088a2b43552decd150fcf95c27a7db0bc6e23d27d1f2cd, certified by CL-LEAN-20261218-A350-r1.json); L184c1 (47-4011.00, LEAN-47-4011.00-L184c1.json, sha256 2e016969e2aa5f4b50a5279dc87f4216ec289d486587a7673aec65c424d617a7, certified by CL-LEAN-20261217-A304-r1.json); L303r2 (49-9081.00, LEAN-49-9081.00-L303r2.json, sha256 5a42fed50240622bfe1c29397075108c25b0fe04fe59b20cd5acf8e49248f9ae, certified by CL-LEAN-20261218-A354-r1.json).",
+    "keyflowosPin": "KEYFLOWOS 3eb484c33f (origin/main as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+    "followUps": "No new row, no amendment (followups.json). The gap of the one partial row is held by drafts named on the row (L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment; L051 FU-ATLAS-BUSINESS-CORRESPONDENCE); the other gaps are held by named drafts or are acts with no record of their own (rating rule).",
+    "minorFindings": [
+     "[minor] REVIEW-17-2199.10-L476: L112 (a building-contract tender draft) is cited for 16548 only because certified L257 row 15824 names it; it is not a wind-project holder. Fix: Optional: say 'named by L257 row 15824' in the followUp text.",
+     "[minor] REVIEW-17-2199.10-L476: Precedent counts are stated at atlas 71e24af; the corpus has since grown (L475 reviewed, not certified). Nothing contradicts the stated counts. Fix: None needed."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "file": "LEAN-L476-followups.json",
+    "sha256": "261fe5522fb378822e7b17b66876cc010747c8bd8e19da416a33090b8270fcc1",
+    "bytes": 6110,
+    "driveFileId": "1r5e7-JBD523HvV0h7MavV_b3fqrcVsuZ",
+    "receiptFile": "LEAN-L476-followups-receipt.json",
+    "receiptSha256": "54dacb9dd991bf951460afe49bbf4489403f6ba992904be97d575b34054e4b17",
+    "receiptDriveFileId": "1A1LcijtHoPzXbzl8ZD5NPsL9mnWbiumA",
+    "batch": "L476",
+    "sourceFile": "followups.json (batch folder L476; the file of record, named as followupsPayload by every PASS review of the batch), uploaded as LEAN-L476-followups.json",
+    "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L476",
+    "review": {
+     "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476",
+     "model": "claude-sonnet-5-5",
+     "result": "PASS",
+     "files": [
+      {
+       "file": "REVIEW-17-2199.10-L476-reviewer-sonnet-L476.json",
+       "sha256": "d5a50e2182503ee1cda46df3666872ab661a9d01d595abd2f5094b1582319e31"
+      },
+      {
+       "file": "REVIEW-17-2199.08-L476r2-reviewer-sonnet-L476.json",
+       "sha256": "cd5f9414649479fe4180616f195e3d577d34cf19bfb4be14f0b215f0467d1fe7"
+      }
+     ],
+     "note": "no separate follow-up review file exists: the PASS review of each certified occupation names this file's sha256 as followupsPayload and carries followupVerdicts (rows [], amendsDrafts [] correct)"
+    },
+    "payloadSha256": "261fe5522fb378822e7b17b66876cc010747c8bd8e19da416a33090b8270fcc1",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "followups.json (batch 'L476'): rows [] and amendsDrafts [] (no new follow-up, no amendment). Every gap is held by the drafts named on its row or is an act with no record of its own (rating rule; author judgement).",
+     "Cites pinned to KEYFLOWOS 3eb484c33f. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L476: 0 new rows, 0 amendments (followups.json, r1, reviewed PASS; the file of record)."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L476 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A517-r1.json (r2 after a HOLD): 17-2199.10 certified from r1 (PASS); 17-2199.08 certified from r2 (LEAN-17-2199.08-L476r2.json; r1 HOLD, r2 delta PASS) with notes.holdReview and notes.fixReview. relevanceTier 'C' on each entry. No supersession.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (LEAN-17-2199.10-L476.json, LEAN-17-2199.08-L476r2.json), run by this recorder from /home/user/atlas.",
+  "New follow-up rows: none. Amendments: none (followups.json: rows [], amendsDrafts []).",
+  "Reviewer minors left as backlog (kept in the review files; payloads not edited), listed in each entry's notes.minorFindings: Today's list for owner or admin also includes super-admin (today.service.ts:622), which the dossier omits; a decision comment on a General request has no holder (neither held nor drafted); the detail page's possible 400 (approvals/[id]/page.tsx sends a body without the 'decision' the DTO requires; Approve/Reject send no decision field) is static reading, not verified at runtime; L112 is cited for 16548 only because L257 row 15824 names it; precedent counts are stated at atlas 71e24af.",
+  "Authors, as each file declares, recorded as found: payloads and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L476 (batches 'L476' and 'L476r2'). Reviewer reviewer-sonnet-L476 (claude-sonnet-5-5); recorder recorder-L476-L477 (this session). No session is two of these.",
+  "Earlier-revision sha256: 17-2199.08 r1 f94a47599a808e9a0ff6843f311aec2eb8e104d880d0c09d651b6070112fa237 (uploaded to Drive with a receipt, not certified). All three reviews (17-2199.10 r1 PASS, 17-2199.08 r1 HOLD, r2 PASS) copied to reviews/LEAN and uploaded.",
+  "KEYFLOWOS 3eb484c33f (origin/main as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+  "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payloads, followups.json). All were copied byte-exact to /home/claude/up/L476 and uploaded to Drive Claude/ (follow-up file as LEAN-L476-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L476/receipts/."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2199.10-L476.json",
+    "sha256": "196d328b699faf39f55f2353cf917287dfedf66b0afd55bee2d72166c9a9eaf5"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "261fe5522fb378822e7b17b66876cc010747c8bd8e19da416a33090b8270fcc1"
+  },
+  "result": "PASS",
+  "checked": "17-2199.10 Wind Energy Engineers: Hashes of payload and followups match the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK; O*NET facts recomputed from the pinned CSVs; term/emit searches on the pin 3eb484c33f reproduce; string scan (no unbalanced brackets, no ': .', no cut lists); cited precedent rows checked against the certified corpus (0 mismatches). 16 tasks (3 Core, 13 Supplemental; task_statements.csv 3796-3811, 144 rating rows, emerging rows 70-73); software 63 rows (Hot Y 30, In Demand Y 11) match. productGaps recount = 16 rows: 0 covered / 1 partial (16547 written test report) / 15 missing; note counts match. 16547 partial agrees with L430 21055, L433 20956, L426 22102, L424r2 16625, L471 1363; 16557 'develop specifications' missing agrees with L365 16570, L417 19636, L417 16431; 16559 layouts/schematics missing agrees with L365 16572, L415r2 16503, L373 21900. Searches for wind farms, turbines, collector systems, substations, SCADA on the pin find 0 lines; no wind prefix emitter and ownedEvents is [] so no false prefix. Employee has no document-generator use claimed; owner has operations write and settings read; Staff preset honest. Onboarding replay: 'wind energy engineering consultancy' scores 1.1 for Consulting and the other phrases fall back to Consulting, as stated. No named laws or standards cited; licensing UNVERIFIED.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "L112 (a building-contract tender draft) is cited for 16548 only because certified L257 row 15824 names it; it is not a wind-project holder.",
+      "fix": "Optional: say 'named by L257 row 15824' in the followUp text."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent counts are stated at atlas 71e24af; the corpus has since grown (L475 reviewed, not certified). Nothing contradicts the stated counts.",
+      "fix": "None needed."
+    }
+  ],
+  "followupVerdicts": {
+    "rows": "correct (none): followups.json has rows [] and amendsDrafts []; no new follow-up is proposed.",
+    "amendsDrafts": "correct (none).",
+    "counts": "reproduce: 789 FU entries across 928 draft files (810 drive + 118 lean-L*, excluding lean-L476); search counts wind/turbine 9, robot 1, collector systems 1, back-ups 7, change logs 7, technical reports 5, tooling/end-of-arm 6, device lists/timing charts/I/O lists 0. Every named holder (L036, L048 r2, L051 r2, L011 r2, L247, L200 r2, L033, L202 r2, L216 r2, L061 r3, L112, L097, UTILITY-OPERATOR-SCOPE amendments L207/L216/L241/L411/L456) exists in the latest draft and holds what it is cited for."
+  }
+}

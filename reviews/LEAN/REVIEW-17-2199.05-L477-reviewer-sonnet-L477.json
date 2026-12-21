@@ -1,0 +1,38 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L477",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2199.05-L477.json",
+    "sha256": "43f48fe0df42ede9681cc24e90389de5514bd93e415df9cdce13472c81310b8a"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "242182fc61e97742de48afee8285f6a123ca6498abd6fead5a2907867883f2b2"
+  },
+  "result": "PASS",
+  "checked": "17-2199.05 Mechatronics Engineers: hashes of payload and followups match the brief; lean_check LEAN_OK and lane_check LANE_OK; dutyscan not on disk, so re-done by script: 23 tasks (15 Core, 8 Supplemental, task_statements.csv 3667-3689; 207 rating rows 31691-31897; no emerging rows), journey and records duty ids all valid, productGaps = 23 rows = 23 tasks, 0 covered / 3 partial (16467, 16468, 16464) / 20 missing, the note's counts match; importance and ranks recomputed from task_ratings.csv; 54 software rows (Hot 19, In Demand 13) match row for row; description (occupation_data.csv:182) and related_occupations.csv:3442-3461 match, and the six related ids called not certified (17-3024.01, 17-2199.08, 17-2072.00, 17-3024.00, 17-3013.00, 17-2061.00) are not. On pin 3eb484c33f every path:line cite resolves and was read (booking controller 170-179 and 204-208, booking-form:245 requiring a staff member, BookingStatus six values, bookings.service clash check, booking drawer notes, review-solicitation 38-44 and 138, compliance equipment register owner check, approval types, generator at operations write). Term search reproduces (3,431 files; mechatronic*, actuators, qualification tests 0; sensors 6 lines/3 files, Projects drag sensors and two phone labels), emitter search reproduces (design/report/control prefixes 0, booking 14, project 12, Projects deferred), onboarding replay reproduces ('mechatronics engineering' and the firm phrase fall back to Consulting at 0; 'mechatronics design consultancy' 2.2 via consult and design). All 135 certified precedent rows named across both dossiers were checked by script against their payloads (0 mismatches) and the consistency sentences agree with L463r2, L471, L415r2, L430, L417, L253c1 and L365; compared with the same-period drafts L476 (17-2199.08, 17-2199.10) and L475 (17-2171.00): written reports and documentation partial, design, testing, specification-as-judgement and supervising missing, as here. Ratings: 16467 is partial on the written part only (text, parts list, materials and tolerances; drawings and models missing within the row), as L415r2 16492, L467 22085, L417 16425 and L430 18203, with L416 21999 and L365 16572 (CAD drawings) and L365 16570 (specification as judgement) missing; 16468 is a record kept (L347r2 3641, L416 21989); 16464 is the written report (L463r2 18137, L433 20956, L471 1363, L430 21055); design (16474, 16482 and the other design rows), implementing and testing (16470), modelling, supervising, advising, training, monitoring and calibrating are missing. No partial rests on D-381, an unruled question or an LC-D57 engine. Roles: only the owner-engineer drafts with the generator (operations write and settings read); the employee on the Staff preset is operations read and the dossier says so, and that it neither drafts nor files a General approval request. Approvals match the pin (nine types at 15-25; decided at operations write 134-135; Tier 2 discount 212-222); no reject-comment claim. Booking claims are honest (staff member required in-app, one booking per staff slot, a one-to-one site day, no staff-less resource). Review-request email is tied to a contact email, not to price. No law, standard, board or licence named; ttNote and licensing UNVERIFIED; no clinical datum. 25 absolute-word sentences sampled and checked against the code; lists say 'including' or are complete. String scan: no unbalanced bracket, no ': .', no cut list.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The Gmail composer cite contact-detail-info.tsx:119, 314 (rows 16464) is the 'Alt email' button (secondary email); the primary-email route is the contact insight card's send_email action (contact-insight-card.tsx:179-189) and the typed-address composer. The claim that the report text can go to the client from the composer is true, and the same cite is in 14 certified payloads.",
+      "fix": "Optional: add contact-insight-card.tsx:179-189."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent counts are stated at atlas 730458e; the corpus has since grown and the atlas moved during review. Every named row still matches at the current ledgers, so nothing contradicts the stated counts. 'No v1 upload is filed against a contact, a booking or a generated document' is the wording of 51 certified payloads; a generated document can link or import a Drive file (documents.controller.ts:113-135), which is a link, not an upload.",
+      "fix": "None needed."
+    },
+    {
+      "severity": "minor",
+      "text": "The batch sibling L476 (17-2199.08) rated a documenting row partial and a 'develop specifications' row missing (L476 17-2199.10 16557); 17-2199.05 rates 16467 (mechanical design documents) partial on the written part, which follows the certified L415r2/L467/L417 rows rather than the uncertified L476 draft. The two are consistent in kind (documents partial, design judgement missing).",
+      "fix": "None needed."
+    }
+  ],
+  "followupVerdicts": {
+    "rows": "correct (none): followups.json rows [] and amendsDrafts []; no new follow-up is proposed and none is needed, each partial row's gap being named against an existing draft.",
+    "amendsDrafts": "correct (none); nothing to check for a missing base draft.",
+    "counts": "reproduce: 929 follow-up files (810 drive + 119 lean-L*, excluding lean-L477) and 789 entries whose id begins FU-; WORK-LEDGER at 3eb484c33f and at origin/main both 106 in_flight, 361 follow_ups, 171 owner_queue, 0 rows for politic*, election*, legislat*, public opinion, mechatronic*, automation engineer*/control systems; draft search counts reproduce (public opinion 1, legislat* 2, speech 4, policy papers/research reports 1, technical/engineering/test reports 5; politic*, elections, parliament*/legislatures, media commentary, project files, design documents, qualification tests, automated systems 0). A wider search of every follow-up file for parliament, legislature, congress, senate, lawmaker, councillor, MP, constituency finds 0, so the claim that no draft names a legislature's own staff is true.",
+    "holders": "every named holder exists in the drive file it is cited from with the id stated (L002, L011, L019, L033, L036, L046, L048, L051, L167, L222, L239, L247, L271, L314) and holds what it is cited for (L222 points (1) and (4), L046 point (2), L271 ministry research or policy unit, L167 part (b), L239 teaching of public universities). Minor: see the 19-3094 finding on row 5523's followUp wording about a legislature."
+  }
+}

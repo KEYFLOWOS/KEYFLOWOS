@@ -1,0 +1,49 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L476",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2199.08-L476r2.json",
+    "sha256": "45250925606544179daf8d82746bfb38c6bcabb0b85dadf472eba60baa553f85"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "261fe5522fb378822e7b17b66876cc010747c8bd8e19da416a33090b8270fcc1"
+  },
+  "revisionReviewed": "L476 r2 of 17-2199.08 Robotics Engineers; r1 review held (REVIEW-17-2199.08-L476-reviewer-sonnet-L476.json)",
+  "result": "PASS",
+  "checked": "17-2199.08 Robotics Engineers r2, a delta review. Hashes of r2 payload and followups.json match the brief. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK on r2. Diff of r1 vs r2 by script over every leaf: changed paths are exactly approvals[0].product, batch, journey[2].step, journey[2].decision.branches[1], notes.followUps, productGaps[0].followUp, productGaps[0].product, productGaps[19].product, timing.r2Utc and the new revision field; this matches the 8 listed changes, none unlisted; no other field (O*NET rows, roleAccess, ownedEvents, licensing, other 21 gaps) differs. Statuses recounted by script: 24 rows, 0 covered / 3 partial / 21 missing, identical row by row to r1, no status changed. Every changed cite read on the pin 3eb484c33f with git show: decide-approval-step.dto.ts:4-6 (decision required, IsIn approve/reject) and 8-10 (optional comment); approval.controller.ts:134-135, 149, 153-154, 168; approval-request.service.ts:344-351 and 368 (comment stored on the step); approvals/[id]/page.tsx:127 and 145 (approveRequest/rejectRequest called with no comment), 341 (comment shown when present), 369-392 (Approve/Reject buttons); lib/api/approvals.ts:76-96 (body is {comment} or {reason}, no decision field; the global ValidationPipe is on, app-bootstrap.ts:32, so the author's hedged 'would be refused, static reading, not run' is consistent with the code); today-blocks.tsx:103-107 and lib/api/today.ts:161-165 (sends {decision}, no comment); today.service.ts:622 and 658-665 (owner/admin see all pending requests; others only as current-step approver or delegate; General maps to operationsRead, line 96); nav-config.ts:193 (Today) and 339; flow-orchestrator.service.ts:7387-7391 (approval_decide_step decides as key_ai); asset-registry-panel.tsx:38 (Equipment type) and 110-118 (fields name, provider, url, identifier, owner, expiresAt; dossier says 'including'); business-genome-tab.tsx:387; schema.prisma:839-862 (BusinessAsset has no contact or client field). Grep of all web callers of approve/reject on approvals (approveRequest, rejectRequest, decideApprovalRequest, approveApprovalRequest, rejectApprovalRequest): only approvals/[id]/page.tsx and today-blocks.tsx, none sends a comment, so 'no v1 web page sends one' is true. Scan of every string for 'comment'/'reason': no remaining line claims a v1 reject comment; the only mentions are the corrected branch, the no-comment statements, the KEY-tool note and the L036 holder. Scan of changed strings: brackets balanced, no ': .', no cut ends. Absolute words in changed strings ('only the named approver', 'no comment', 'no document, quote or job', 'holds no contact') each checked against the code and true. L036 FU-ATLAS-QUOTE-REVIEW read in drive/LEAN-L036-followups.json: named reviewer approves a quote or cost estimate before it is sent, approve or send back with a comment, who approved kept on the quote, which is what row 16512 says it holds. Searched all drive/lean followups drafts for an approval-decision comment draft: none holds it (two keyword hits, FU-ATLAS-SUPPLIER-QUALITY and FU-ATLAS-STYLE-SPEC, are unrelated), so 'not drafted in this batch' is honest. followups.json unchanged (same sha256), still rows [] and amendsDrafts []. Precedent counts and ratings unchanged from r1 and not re-litigated."
+  ,
+  "r1HoldReasonsFixed": [
+    "journey[2].decision.branches[1] no longer says the owner-engineer rejects with a comment; it says no comment, since no v1 web page sends one (verified).",
+    "productGaps[16512] no longer says the comment is recorded as a product fact; it says decision and time are recorded, the server's optional comment is reached by no v1 web page, the detail page's buttons send neither comment nor decision field (static reading, not run), and the KEY tool decides as key_ai (verified)."
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "r1 minors are fixed: row 16513 now names the Asset Registry with 'including' fields and says an entry holds no client; row 16512's follow-up now names L036 FU-ATLAS-QUOTE-REVIEW, which holds what is claimed; the journey and the approvals row now name Today's Needs you buttons as the deciding door.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Today's list for owner or admin also includes super-admin (today.service.ts:622 isSuperAdmin); the dossier says 'an owner or admin'. Immaterial to any status.",
+      "fix": "Optional."
+    },
+    {
+      "severity": "minor",
+      "text": "A decision comment on a General request is named as neither held nor drafted. It is a gap with no holder, but the 16512 partial rests on the recorded approval, not on the comment, and the text says so plainly, so it is honest.",
+      "fix": "None needed; a later batch may draft it."
+    },
+    {
+      "severity": "minor",
+      "text": "The detail page's possible 400 (body lacks the required 'decision'; reject sends {reason}, not a DTO field) is stated as static reading, not run; consistent with the code, not verified at runtime by this review either.",
+      "fix": "None."
+    }
+  ],
+  "followupVerdicts": {
+    "rows": "correct (none): followups.json unchanged, rows [] and amendsDrafts []; no new follow-up proposed.",
+    "amendsDrafts": "correct (none).",
+    "counts": "followups.json is byte-identical to the r1-reviewed file; its counts were reproduced in the r1 review and no r2 string states a new count.",
+    "holders": "L036 FU-ATLAS-QUOTE-REVIEW and FU-ATLAS-DELIVERABLE-REVISION both exist in drive/LEAN-L036-followups.json and hold what 16512 cites them for."
+  }
+}
