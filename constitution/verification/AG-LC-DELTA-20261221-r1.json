@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-21T07:04:30Z",
+ "repoMainCommit": "2923f089caa74f2f25c41859b1f17ea18e3199ba",
+ "notes": "Absorbed 1 updated origin/main .md file from PR #783 (d8016c094, merged 2026-12-21T06:53:30Z: AGENTS.md, superseding DELTA-00090) into C10.13 (C10-r9), noting that tools/lc_sync.py::scan_repo_main_md_drift returned empty silently on shallow clone missing 7e14a152..origin/main; manual git diff 6b50cc4fe..origin/main caught the change. Also synced C05-r84 and C06-r140 for PR #783 and PR #875 (2923f089c).",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00128",
+   "path": "AGENTS.md",
+   "prNumber": 783,
+   "mergeCommit": "d8016c094d44e3b5440571ac70dee4495a7d6710",
+   "format": "md",
+   "sha256": "52cc52a93d4906fdf874b28c64cb07f0932c6134e577aaa828ac055ebc642885",
+   "bytes": 18247,
+   "supersedes": "DELTA-00090",
+   "sections": [
+    "C10.13"
+   ],
+   "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+   "chapterRevision": "C10-r9",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  }
+ ],
+ "reconciledDiscrepancies": [
+  "tools/lc_sync.py::scan_repo_main_md_drift silently returns added=[], modified=[] when shallow clone lacks library/LC-LIBRARY-v1.json repoMain (7e14a152..origin/main); detected via git diff 6b50cc4fe..origin/main -- '*.md'."
+ ],
+ "confirmed": true
+}
