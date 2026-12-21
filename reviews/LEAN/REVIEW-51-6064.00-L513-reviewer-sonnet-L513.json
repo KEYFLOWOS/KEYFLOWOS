@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L513",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-6064.00-L513.json",
+  "sha256": "2aaeb3b5b71742dceeaf6594bd9c2144df0b6dbb36c440441cc934aac5859cef"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a124cdff556d550cf2510ad1d63c739ffcb00c057c8fa493995129da5408c751"
+ },
+ "result": "PASS",
+ "followUpVerdict": "OK (no new rows, no amendments)",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check (--onet pinned CSVs) printed LEAN_OK, lane_check LANE_OK, dutyscan (both payload paths) DUTYSCAN_OK. Author pin resolved to 9eefd3ea76db63cfe2aafa534e158fa9f09ca206 (never checked out; read from a git archive of apps, packages, docs in /tmp/rvL513); against 6bec718fc6 2 files changed (operations-mode.tsx and its new test) and against 8a79663928 13, and no cited path is among them. Atlas HEAD ca324f1; precedent ledger set checked at 0f899cf (542 CL-LEAN files). Every path:line cite resolved by my own script and read. 51-6064.00 Textile Winding, Twisting, and Drawing Out Machine operators. O*NET by my own script: 23 tasks (task_statements.csv:16820-16842; 11 Core, 12 Supplemental), texts, types, IM values, row cites, order and 'above N' ranks match; 207 rating rows 147953-148159; 4 software rows 30539-30542 (Hot 4, In Demand 0); occupation_data row 884; 0 emerging tasks; relevance.csv:884 (one line holds the code); lane allocation line 651. related_occupations 16342-16361: 51-6063.00, 51-6062.00, 51-6031.00, 51-4035.00, 51-4021.00 uncertified at 0f899cf as stated; 51-4035.00 row 14012 is partial in the later L511 payload. Status recount 0 covered, 1 partial (14195), 22 missing. 14195 matches L502r2 14129 and the L512 draft 51-6063.00 14172 (partial, PASS review); L501 14212/14224 and L494r2 20932 reproduce, and 51-6 sibling statuses match the note. All 80 full 'row N' precedent references matched task text, status, ledger entry and local payload by sha256, none superseded; rowsNamed and the 44 precedentsUsed entries match; reverse-check reasons compared with the named rows. Only exact-text twin among certified tasks: 14183 = L502r2 14122. Code checked: booking notes route and drawer, booking form requires staff (245), Staff preset bookings write and crm read, calendar create body (no contact or assignee), event drawer description read-only and master calendar patches times only, assertSlotFree, equipment register fields and owner guard, nine custom-field types, one value per contact and field, two-decimal quantity, approval levels, booking emits 14, machine-prefix emits 0. Holders read: L046 points 1, 3, 5, L304 point 1, L381 point 1, L017 amendment. Term counts recounted (textile terms 0, knit/weav/loom 2 lines in 1 file); WORK-LEDGER 0 hits; follow-up index bobbin 0, spool/winding 2, twist 0, yarn/textile 1, this code 0; onboarding phrases replayed. Absolute-word sentences extracted by script and read, the product ones above checked in code. No law, standard, licence or 'regulated' claim; ttNote and licensing UNVERIFIED. String scan: no unbalanced bracket, ': .' or cut text.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "journeyNote says 'the quote, booking and invoice are context, not the reason any row is partial', while row 14195, roleAccess and productGapsNote rest the partial on the run booking's notes. The notes are the workaround; the scheduling is what is context.",
+   "fix": "Say the booking as a schedule entry is context and its notes are what make 14195 partial."
+  },
+  {
+   "severity": "note",
+   "text": "The frame books each run as a booking with the operator as staff member. One staff member cannot hold overlapping bookings (assertSlotFree, bookings.service.ts:1349-1383), so concurrent runs on multiple winding units (task 14185) could not both be booked. No row claims they can; calendar events and contact notes remain.",
+   "fix": "Say one booked run per operator slot."
+  },
+  {
+   "severity": "note",
+   "text": "The journey has the owner raise an invoice for the run. Completing a priced booking with a contact already drafts one; the journey does not mark the booking Complete or mention this.",
+   "fix": "Say the invoice is that draft, or that the run Service is unpriced."
+  },
+  {
+   "severity": "note",
+   "text": "toolsNote says the production data are kept in booking notes, calendar events or contact notes 'by an operator'; the operator holds crm read, so contact notes are written by the owner (row 14195 says so).",
+   "fix": "Say the owner writes the contact note."
+  },
+  {
+   "severity": "note",
+   "text": "productGapsNote says the Text custom fields are reached from a v1 page named on the row; row 14195 cites only the server controller for them. The page exists (/app/settings/custom-fields).",
+   "fix": "Cite the page."
+  },
+  {
+   "severity": "note",
+   "text": "The rating sentence says conferring and reading acts (14183, 14197) are done at the machines with gauges, knives and hand tools. Ratings are unaffected.",
+   "fix": "Trim the phrase for those rows."
+  }
+ ]
+}

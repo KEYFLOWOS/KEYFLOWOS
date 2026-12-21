@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L513",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-45-2041.00-L513.json",
+  "sha256": "1533e30d13e8ee98a480a42d6071b74bd06a49b7fc5b2238901921b4e72d7f23"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a124cdff556d550cf2510ad1d63c739ffcb00c057c8fa493995129da5408c751"
+ },
+ "result": "PASS",
+ "followUpVerdict": "OK (no new rows, no amendments)",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check (--onet pinned CSVs) printed LEAN_OK, lane_check LANE_OK, dutyscan (both payload paths) DUTYSCAN_OK. Author pin resolved to 9eefd3ea76db63cfe2aafa534e158fa9f09ca206 (never checked out; read from a git archive of apps, packages, docs in /tmp/rvL513); against 6bec718fc6 2 files changed (operations-mode.tsx and its new test) and against 8a79663928 13, and no cited path is among them. Atlas HEAD ca324f1; precedent ledger set checked at 0f899cf (542 CL-LEAN files). Every path:line cite resolved by my own script and read. 45-2041.00 Graders and Sorters. O*NET by my own script: 5 tasks (task_statements.csv:13478-13482; 4 Core, 1 Supplemental), texts, types, IM values, row cites, order and 'above N' ranks match; 45 rating rows 118055-118099; 7 software rows 28527-28533 (Hot 7, In Demand 2) match the tools field; occupation_data row 700; 0 emerging tasks; relevance.csv:700 and 1319; lane allocation line 650. related_occupations 12882-12901: 20 ids, only 51-9192.00 uncertified at 0f899cf. Status recount 0 covered, 1 partial (13353), 4 missing. Grader crm write: the Team permission grid (team/page.tsx:582-589, PermissionEditor opened per member) exists, the Staff preset is crm read and bookings write (126), and the Notes page adds notes through crm.controller.ts:1042-1046. D-150: nav-config.ts:467-468 drops the Schedule hub for a products business. v1-modules hidden keys checked; no row counts one. Rating of 13353 matches the LC-D64 split and L502 13368. All 32 full 'row N' precedent references matched task text, status, ledger entry and local payload by sha256, none superseded; rowsNamed and the 20 precedentsUsed entries match; the reasons given in the reverse checks were compared with the named rows' text. 45-2 sibling statuses (L502, L478r2, L449, L409r2, L398r2) reproduce. Holders read in their files: L040 points 1-2, L362 point 3, L070 point 5, L331 point 2, L398 ROUTINE-CHECKLIST point 3, L137 label amendment. Term counts recounted with my own regex over 3,431 files (grade 73 lines in 25 files, sort 3 in 2, crops 1, agricultur 1, vegetable/farm/packhouse 0); WORK-LEDGER 106/361/171 rows, 0 hits; emit searches 0 and booking 14; follow-up index 566 files, 789 rows plus amendsDrafts, grade 32 entries, sort 3, packing-house 0; schema has no lot or grade field; onboarding phrases replayed (no keyword match). Absolute-word sentences extracted by script and read; checked in code: Schedule hub visibility, Gmail DTO without attachment, approval filing and deciding levels, owner and Staff presets, calendar_event.* against /^calendar\\./. No law, standard, licence or 'regulated' claim; ttNote and licensing UNVERIFIED. String scan: no unbalanced bracket, ': .' or cut text.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 13353 lists under 'Not held' a printed tag or label carrying the grade and number. No cited draft holds a grade on a label: the L137 amendment of FU-ATLAS-PRICE-LABELS lists product, weight, lot or ticket number, date and member, not grade (a script search of the follow-up files finds no label carrying a grade). followups.json says the row's gap is held by drafts including L137; the grade is held on the L040 intake ticket, not on the printed label.",
+   "fix": "At the docs wave, add 'grade' to the L137 label fields by a one-line amendment, or say no draft puts the grade on the label."
+  },
+  {
+   "severity": "note",
+   "text": "productGapsNote says the partial row's contact notes and Text custom fields are 'each reached from a v1 page named on the row'. The row names a page for notes, but cites only the server controller for custom fields. The page exists (/app/settings/custom-fields).",
+   "fix": "Cite the Custom Fields page on the row."
+  },
+  {
+   "severity": "note",
+   "text": "notes.precedentsUsed carries the 51-6064 sentence about 51-4035.00 being 'named below as not certified'; nothing below in this file names it.",
+   "fix": "Drop the sentence from this dossier."
+  }
+ ]
+}
