@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L440",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-5012.00-L440r2.json",
+  "sha256": "b5b0003e686b9be759bc0f4d0f5bb3dc6fcb6099d4b46c567d156693e50e1cc0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "669745c59b71eaced052713d9ed0dbe7a49258d93da943eeec4411d29e3765d3"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 19-5012.00 r2 against r1 (c2b26b38...) and my r1 HOLD. Hashes of r2 and followups.json match the brief; lean_check LEAN_OK and lane_check LANE_OK on r2. Structural diff r1 to r2 by script: changed paths are timing.revisionUtc (added), timing.finalCheckUtc.note, productGaps[2], [6], [7] (status and followUp) and [12], batch, revision (added), notes.precedentsUsed, records[2].basis and productGapsNote; every one is listed in revision.changes and nothing else differs. Row 20248 is now missing (an inspecting and monitoring act; its task names no record; journey step 2 outside KEYFLOW); the own-stock Inventory clauses are unchanged and kept as context only, with the same cites. Recount from productGaps by script: 26 rows, 0 covered, 5 partial (11083, 11082, 11088, 11097, 11099), 21 missing, as the productGapsNote states; every other mention of 20248 in the payload is consistent (no stale partial claim, no 'rows 11083 and 20248 agree'). Newly cited precedents read in their current certified payloads, each sha256 matched to the ledger, and the ledger file named on the row contains the sha: L186c3 20830 missing (A306), L420 1565 missing (A466; downloaded from Drive, sha 571add13 verified, copied to payloads), L123c2 9393 missing (A300), L128c2 24020 and 20866 missing (A293), L242c1 11109 partial (A301), L236c2 7274 partial (A310); the quoted task statements match. Related occupations recounted from related_occupations.csv by certified.py: 20 related, 16 certified, 4 not (17-2111.00, 19-5011.00, 29-2042.00, 19-4051.02), as stated. Cites: all 71 distinct path:line cites in r2 resolve inside their files at fb4768ed73 (git show, no checkout); no new cite was added in r2; event-drawer.tsx:324-329 (Mark done) and commerce.controller.ts:914-921 (invoice at revenue write) re-read. Absolute words in the rewritten 20248 text checked ('names no record', 'Not held' client equipment and use, 'one stock location on Free, 3 on Flow', six adjustment reasons 'including'). No legal, board, licence or regulated claim, no worker health datum; unchanged rows were checked in r1.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 17101 (L125c2), 20750 (L129c2) and 1779 (L132c1) are cited as 'not on disk and not read'. No status is claimed for 17101 on row 19818. Row 11098 lists 20750 and 1779 'with' the read missing row 20866 under 'as the brief records', which could be read as implying their status; the text itself says they were not read, and the claim for row 11098 rests on 20866, 7254 and 7264, which were read. Acceptable; no hold.",
+   "fix": "Optional: drop 20750 and 1779 or say 'not read, status not claimed'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20248 says 'Not held: ... who is using which item'. A booking or contact note can carry that as free text; the sentence means no structured record, and the row already lists those notes as text around the act. Not a false claim.",
+   "fix": "None required."
+  },
+  {
+   "severity": "info",
+   "text": "Precedent counts are checked at the named commit (dc32158); later ledgers moving the corpus are not a hold. Rows 11083 (supply, as in L236c2 7274), 11082, 11088, 11097 and 11099 were accepted in r1 and are unchanged.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "rows [] (no new row)",
+   "verdict": "OK. followups.json is unchanged (same sha256) and still holds every named gap; moving 20248 to missing changes no follow-up row, and the 20248 followUp text ('verifying availability and monitoring use: not drafted') names references that exist, as checked in r1."
+  },
+  {
+   "item": "checkedAgainst counts",
+   "verdict": "OK as labelled in r1; unchanged in r2."
+  }
+ ]
+}

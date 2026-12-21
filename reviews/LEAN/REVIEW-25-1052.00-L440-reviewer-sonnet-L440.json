@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L440",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1052.00-L440.json",
+  "sha256": "9a61c97183307ce235c833352a6a9b83321a4d31f6c52ce7b64ee40f9bc506a7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "669745c59b71eaced052713d9ed0dbe7a49258d93da943eeec4411d29e3765d3"
+ },
+ "result": "PASS",
+ "checked": "Chemistry Teachers, Postsecondary 25-1052.00, tier C. Hashes of both payloads and followups.json matched the brief; lean_check LEAN_OK and lane_check LANE_OK. Pin fb4768ed73 read from my own git archive (no checkout). O*NET 31.0 by script: 28 task ids, statements, types (23 Core, 5 Supplemental), IM values, task_statements 6086-6113 and task_ratings rows, 252 rating rows 53030-53281, ordering, every 'above N' rank, 27 software rows (Hot 6, In Demand 1) with flags, occupation_data:309; relevance.csv:309 (21.7, C), lane list line 465, not certified; no emerging_tasks rows. Status recount: 28 rows, 0 covered, 9 partial (5872, 5871, 5873, 5874, 5884, 20072, 21114, 5886, 5889), 19 missing, as stated. The nine partials compared row by row with the 30 certified 25-1 payloads (all on disk, matched by sha256): exact-statement counts reproduce for 5872 (29 of 29 partial), 5874 (29 of 29), 5871 (27 of 29), 5873 (25 of 27), 5884 (26 of 28), 5889 (27 of 29), 21114 (5 of 5); the two rows with no same-text sibling, 20072 and 5886, are rated on certified nearest rows that I read (L378 5928 select and obtain materials: 11 of 11 partial; L378 20075 maintain and repair laboratory equipment: missing; L422 6594 and 8 of 8 major-group-25 rows partial; L348 6449; L424 21116). The 19 missing rows reproduce too (5868 28 of 28 after splitting at ' on topics such as '; 5869 4 of 4; 5870 19 of 19; 5876 28; 5875 10; 5880 25; 5878 29; 5877 25; 5881 27; 5882 28; 5883 29; 5885 29; 5890 27; 5888 29; 5887 28; 5891 25). The only certified siblings rated differently (L364r2, L291) are D-381 health teaching, which no row here uses. Partial counts across certified 25-1 dossiers run 3 to 10 (nine in L400 and L377, ten in L289), so nine is in range. 36 'row N (statement; occ, status, ...)' references asserted by script against sha256-matched payloads: 0 mismatches; the 30 precedentsUsed shas are all in their named ledgers. All 84 distinct path:line cites resolve; read and confirmed: generator route needs operations write (documents.controller.ts:21), settings-read door (nav-config.ts:279) and Settings > Business profile > Outputs, Draft/In Review/Approved/Archived and the approval recording who and when, text download, emailed to the asker or the first member, the DocumentInstance model has no contact link, document-taxonomy 'syllab' and 'handout' 0 lines, Proposal Template :206 and Health & Safety Policy :310, class-clash rule (service is the resource when no staff member, bookings.service.ts:1366-1380) and booking-form.tsx:245, so a class is correctly a calendar event and attendance per student on the contact, office hours (availability windows :1241-1256, public page staffId || undefined :971, reminder 23-25 h with Gmail connected and the do-not-contact refusal), custom-field types nine (custom-field-definition.dto.ts:3-13) with one value per contact and field, Contact Lists smart filters status, tags, source and age, Gmail DTO without attachment, rich-text toolbar, Purchase Order approval type, stock reasons, tabs, plans (staff 1/5, warehouses 1/3). Generator rows: each of 5871, 5873, 5884, 5886, 5889 names a document or written paper (examination, syllabus and handouts, grant proposal, reports, bibliography), and every role using the generator (Lecturer, Owner or administrator) holds operations write and settings read; 20071 and 5875 correctly refuse the generator because the task names no document. Group class is not held as one booking per student (stated in scope, row 5868, 5872, records and journeyNote). No uploads claim, no one-booking-per-student claim. Term searches reproduce (3,439 files): chemi(stry|cal|cals|st|sts) 0, respirators? 0, msds|sds 0, hazards? 3 comment lines. Emitter search reproduces (0 lines for the education and chemistry prefixes, 14 for booking; eventType literals also 0); flow-router.service.ts:35-36 and the /^course\\./ bridge line :90 checked, ownedEvents empty. Onboarding matcher replay reproduces ('chemistry college' falls back to consulting; 'chemistry tutoring' goes to childcare, 2.2). About 30 absolute-word sentences sampled from 97 extracted and checked; none contradicted. No law, board, accreditation body, licence or 'regulated' claim; ttNote and licensing UNVERIFIED and name nothing; no student health datum. Deferred modules (Learn, Events, Procurement, Suppliers, Client portal) are never counted as coverage.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 5876 and 5875 cite 'L125r2 17101, L123r2 9393, L128r2 24020' and 'L128r2, L129r2 and L132r2' 'as the brief records'. Those are superseded batch labels; the current certified payloads are L123c2, L128c2, L125c2, L129c2 and L132c1/c2. I read 9393 (29-2091.00) and 24020 (19-1031.03) in the current payloads: both missing, so the claim is true; 17101 (29-1229.02) is not on disk.",
+   "fix": "Cite the current batch names or drop the 'as the brief records' wording."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5872's follow-up says attendance per class session is part (3) 'with L002 FU-ATLAS-SLOT-CAPACITY (drive/LEAN-L002-followups.json)'. The L002 draft text has no attendance; attendance per participant is in the L003 amendment of SLOT-CAPACITY (and L106), which L068 part (3) names. The gap is held, the file named is not the one that says attendance.",
+   "fix": "Name the L003 amendment of FU-ATLAS-SLOT-CAPACITY (drive/LEAN-L003-followups.json) for attendance."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5871 is the weakest generator row: the task names examinations and grading, not a document. It is rated partial on the examination paper like 27 of 29 certified siblings, so it stands; the text says administering and grading are missing within the row.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5886 says 8 of 8 certified rows in major group 25 of 'prepare reports on students and activities as required by administration' are partial. The count reproduces on the 55 of 56 certified 25- payloads I could read; 25-4031.00 (L145c2) was not on disk. It is a library technician statement set, unlikely to carry the text, but the count is unconfirmed for that one payload.",
+   "fix": "None required."
+  },
+  {
+   "severity": "info",
+   "text": "Row 5874 lists 'a walk-in visit during the hours as a record of its own' as not held with the follow-up 'Not drafted' (advising is the missing part). That is consistent with the rating rule; no draft is needed.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "rows [] (no new row)",
+   "verdict": "OK. Every held gap resolves by script to an existing draft in the file named: L068 FU-ATLAS-STUDENT-RECORD parts (1) programmes and courses, (2) applications, (3) enrolment and attendance, (4) results, (7) counts; L239 amendment point (1) syllabus and reading list held against a course and point (2) assessment components; L179 amendment point (4) letters of recommendation with to whom, date and the letter; L237 amendment progress report from session records; L049 FU-ATLAS-DONATIONS point (4) grant application record with the L183 amendment for a for-profit applicant; L207 FU-ATLAS-HAZARDOUS-STOCK; L003 FU-ATLAS-EQUIPMENT-REGISTER with the L087 calibration amendment; L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; L033 FU-ATLAS-PUBLIC-BODY-SCOPE with L167 and L239 amendments; L013, L004, L011, L003 ROUTINE-CHECKLIST; the planned MD-INV-BATCH-EXPIRY-SERVER exists at PROGRAMME-PLAN-001.json:17576-17577 as a todo; the deferred Procurement module is correctly not a new draft. See the L002 file-name note in findings."
+  },
+  {
+   "item": "checkedAgainst counts",
+   "verdict": "OK as labelled (shared with the 19-5012.00 review): WORK-LEDGER 106, 361 and 171 rows; 886 files and 774 entries reproduce with the later-landed lean-L441 and lean-L442 excluded."
+  }
+ ]
+}

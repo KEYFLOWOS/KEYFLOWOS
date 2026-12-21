@@ -1,0 +1,62 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L440",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-5012.00-L440.json",
+  "sha256": "c2b26b38d2ffc65c9a7d46f2a07bd7ac7124dd8ada9e8bedeadc3dd562fde086"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "669745c59b71eaced052713d9ed0dbe7a49258d93da943eeec4411d29e3765d3"
+ },
+ "result": "HOLD",
+ "checked": "Occupational Health and Safety Technicians 19-5012.00, tier C. Hashes of both payloads and followups.json matched the brief; lean_check LEAN_OK and lane_check LANE_OK. Pin fb4768ed73 read from my own git archive of apps, packages and docs/reconstruction (no checkout). O*NET 31.0 by script against the pinned CSVs: 26 task ids, statements, types (19 Core, 7 Supplemental), IM values, task_statements 5420-5445 and task_ratings rows, 234 rating rows 47036-47269, ordering rule, every 'above N' rank, 19 software rows (Hot 8, In Demand 5) with category, example, flags, occupation_data:273 text, related_occupations list; relevance.csv:273 (21.7, C), lane list line 464, not in leanCertifiedIds or depthCertifiedIds, no certified 19-5 payload. Status recount from productGaps: 26 rows, 0 covered, 6 partial (11083, 11082, 20248, 11088, 11097, 11099), 20 missing, as stated. All 79 distinct path:line cites resolve inside their files; read and confirmed: documents.controller.ts:21 (class-level operations write), bookings.service.ts:1366-1380 and booking-form.tsx:245, booking notes route 170-179 and createBooking 204-208, contact note route and 10,000-char DTO, Gmail send at revenue write with to/subject/htmlBody and no attachment, calendar dialog fields (no contact, staff, assignee, attendee) and Mark done, approval type map (po at expenses write, decide at operations write), policy-engine 20% and 500 tiers, Staff preset (bookings write; settings, team, ai, connect none; read elsewhere), owner connect none, nav doors (Inventory under Sales at revenue read, Approvals at operations, Settings at settings read), inventory reasons, tabs, reorder alert and Add Stock Record, plans warehouses 1/3, Time logged panel at revenue write (separate from the hidden time_tracking module), V1_HIDDEN_MODULES entries for procurement, suppliers, portal, time_tracking, legal, assets, community; Procurement, Suppliers and the Client portal are correctly never counted. 54 'row N (statement; occ, status, ...)' precedent references asserted by script against the sha256-matched certified payloads: 0 mismatches; the 32 precedentsUsed shas are all found in their named ledgers. Term searches reproduce exactly (3,439 files): respirators? 0, PPE 0, msds|sds|safety data sheets? 0, hazards? 3 lines in 3 files (all code comments), incident report 1 line (document-taxonomy.ts:282). Emitter search reproduces (2 hits, SITE_PUBLISHED and SITE_UNPUBLISHED; 14 for booking in the 1,669 server files); I also searched eventType literals for the same prefixes: 0. ownedEvents empty, honest; calendar_event.actions_suggested and the /^calendar\\./ bridge line checked. Onboarding matcher replay reproduces (consulting, 1.1). About 25 absolute-word sentences sampled from 71 extracted (no/only/none/cannot/nothing) and checked against code, CSVs or drafts; none contradicted, including the upload statement (list says 'not a complete list', uploads.controller.ts:9-20 types match). No law, board, licence, standard or 'regulated' claim is made; ttNote and licensing are UNVERIFIED and name nothing. No worker health datum enters any row, no session, service or record is named after one (OQ-ALB-01, D-395; checked row by row). No partial uses the generator or rests on D-381 or an unruled owner question. Partial rows tested against the rating rule and certified precedents of the same kind: 11082 (L420 1561, L186c1 10831, L242c1 11108 all partial), 11099 (L242c1 11108, L347r2 3641), 11083 (L236c2 7274 inventory and distribute, partial), 11088 (L378 5928 'select and obtain', 11 of 11 partial; L041c1 1143), 11097 (L412 20876 report by note and email, partial; nearest legal-document rows split: L405r2 21804 partial, L404 1524 and L295 23025 missing) accepted; 20248 not accepted (see findings). Missing rows (20 of them) follow L420, L236c1, L236c2 precedents; none is a missed partial.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 20248 (Verify availability or monitor use of safety equipment, such as hearing protection or respirators) is rated partial on the consultancy's own stock of such equipment (Inventory page, reorder level, Alerts tab), 'or a client's that it holds on the client's behalf'. Under the rating rule this is a wrong status. Both verbs are inspecting or monitoring acts, and the task names no record or stock to keep (unlike the certified L242c1 11109 'examine and inventory ... to determine amount and condition' and L236c2 7274 'inventory and distribute', which name the inventory). The object of this duty is the safety equipment at the client's workplace: the row itself says 'Not held: the equipment at a client's site that the client holds', the journey puts the check outside KEYFLOW (step 2 names row 20248 beside 11087 and 20252), and row 20252 states that a client's extinguishers are the client's equipment and the consultancy's own register does not hold them. A count of the consultancy's own stock is not the technician verifying a client's availability; the 'holds on the client's behalf' case is a variant the task does not name. The 'rows 11083 and 20248 agree' sentence in productGapsNote is an agreement of stock context, not of duty.",
+   "fix": "Rate 20248 missing (verifying and monitoring are inspecting and monitoring acts; the own-stock record stays named as context only, as on row 20252). Update: productGapsNote count to 5 partial (11083, 11082, 11088, 11097, 11099) and 21 missing, the partial list inside the note, the sentence that rows 11083 and 20248 'agree', the 11083 row's cross-reference to 20248 and the journey note, notes.followUps (equipment a client holds stays not drafted), and the precedentsUsed text if it counts the row. Keep the follow-up references (they hold the record parts either way). Re-run lean_check and lane_check."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11083 (Supply, operate, or maintain personal protective equipment) is the next-weakest partial: the record is the consultancy's own PPE stock, with an issue to a client's site as a Manual Adjustment note. It stands on 'supply' as inventory-and-distribute (L236c2 7274), and the operating and maintaining halves are rightly missing within the row. Fine as is, but if the owner wants the stock rows trimmed this is the second candidate.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11088 rates the order on a Purchase Order approval request (an internal approval request typed 'po', approvers, description that can carry the specification) plus the Gmail send to the supplier and the expense. The task does concern purchasing, so partial is defensible, and L378 5928 (select and obtain materials, 11 of 11 partial) rates the same pages. The text should say plainly that the approval request is not an order sent to a supplier; the email is.",
+   "fix": "Optional: add 'the approval request is internal; the order reaches the supplier only as the email'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11097 (documents for legal proceedings by note plus email) is the weakest partial that stands. It matches the certified L412 20876 treatment of a written report (note plus Gmail, generator not counted), and L405r2 21804 is partial, but several certified legal-document rows are missing (L404 1524, L295 23025, D04 13-2099.04 16038). The row correctly says the document generator is not relied on and testifying is missing. Accepted as a note.",
+   "fix": "Optional: name L404 1524 as a row rated the other way and say why (those tasks name a legal form, this one a document of findings)."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 19818 and 11098 cite 'L125r2 17101, L123r2 9393, L128r2 24020' and 'L128r2, L129r2 and L132r2' 'as the brief records'. Those are superseded batch labels; the current certified payloads are L123c2, L128c2, L125c2, L129c2 and L132c1/c2. I read 9393 (29-2091.00) and 24020 (19-1031.03) in the current payloads: both missing, so the status claim is true; 17101 (29-1229.02, L125c2) is not on disk and was not read.",
+   "fix": "Cite the current batch names (L123c2 9393, L128c2 24020, L125c2 17101) or drop the 'as the brief records' wording."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.precedentsUsed says the certified related occupations are 19-4042.00, 13-1041.01, 13-1041.04 and 11-9161.00. 17-3025.00 (Primary-Long, L347r2, named on row 11099) and 19-2041.00 are also related and certified, so the list reads as complete when it is not.",
+   "fix": "Say 'including' or add 17-3025.00."
+  },
+  {
+   "severity": "info",
+   "text": "Row 11099 and the roleAccess rely on the Time logged panel (revenue write, TimeCost entries). It is a separate entity from the hidden time_tracking module's time_entries, so it is not hidden; the technician does not hold revenue write, as the dossier says.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "rows [] (no new row)",
+   "verdict": "OK. Each gap the dossier names as held resolves to a draft that exists in the file it names, matched by script: 23 batch-and-draft pairs across the three follow-up texts, and the amendments named exist as amendsDrafts of those drafts (L186 and L183 SITE-REMEDIATION-FILE; L216 and L087 EQUIPMENT-REGISTER; L087, L170 and L184 ROUTINE-CHECKLIST; L087 and L035 INCIDENT; L087 SITE-DIARY; L020 STAFF-FILE; L420, L167, L239 PUBLIC-BODY-SCOPE). The content fits: L186 amendment point (4) readings per point and visit plus a monitoring report; L216 protective equipment issued to a named member; L087 drills, calibration, occurrence book; L035 hazard report; L170 inspection of a client's premises. Parts the dossier says are not drafted (PPE issued to a client's worker, equipment a client holds, a client crew's training attendance) are reasoned, not silently dropped, and the health-datum items are excluded under OQ-ALB-01 and D-395. Moving 20248 to missing changes no follow-up row."
+  },
+  {
+   "item": "checkedAgainst counts",
+   "verdict": "OK as labelled. WORK-LEDGER at fb4768ed73: 106 in_flight, 361 follow_ups, 171 owner_queue; the eight term searches give 0 rows each. Draft files: 886 files and 774 entries reproduce when the later-landed lean-L441 and lean-L442 folders are excluded (887 and 775 now); the term hits reproduce (occupational health or safety 4 entries in L084, L097, L035, L238; respirators 1 in L101; protective equipment 2 in L216; safety data sheets 1 in L207; emergency drills 1 in L087; the other terms 0)."
+  }
+ ]
+}
