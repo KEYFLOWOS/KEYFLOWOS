@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L451",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3011.00-L451.json",
+  "sha256": "24845bb50d6a5a40e9db61baaf5102f1a93b9006ee7a45aadd003421978377c7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "55f100be38113f492d27111ff9e6dca4acb654ad0d9cd1bffe8afc66279c2d91"
+ },
+ "followupsVerdict": "PASS",
+ "result": "HOLD",
+ "checked": "Architectural and Civil Drafters (17-3011.00). Payload and followups.json hashes match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 26 tasks (task_statements.csv:3825-3850, 15 Core and 11 Supplemental: 21918, 21942, 21929, 21933, 21935, 21928, 21938, 21934, 21940, 21937, 21941); the 15 coreDuties match on id, text, type, IM value and both row numbers; 234 rating rows 33059-33292; 81 software rows 14662-14742 (every tool row matches, Hot Y 26, In Demand Y 14); occupation_data.csv:189; emerging_tasks.csv:74; relevance.csv:189 tier C and allocation line 486. Product (git show de88c013c0, private archive, no checkout): all 107 path:line cites resolve in range; key lines read (Gmail DTO and no attachment, approvals form fields, calendar dialog, booking notes and staff required, Time logged, quote accept link, expense Client select, approvals nav needs operations, policy-engine, Autonomy and Authority Grants labels, nine approval types). Term search reproduced on 3,431 files: draft(ing|er|sman) 92 lines in 18 files, drawings 6 in 6, cad 15 in 12, autocad|revit|microstation 0, building codes|by-laws 0, floor plans|site plans 0, topograph|contour 0; 446 models, 0 for drawing or design, 1 deliverable (ProjectDeliverable, Projects deferred). ownedEvents []: the 22-line emit search reproduces (12 project, 8 plan, 2 SITE_), booking 14, /^calendar\\./ at bridge :88. Onboarding replay reproduces. All 67 certified-row citations across both dossiers match the current certified payloads for row, text and status. Reverse check requested for a drawing record, revision, specification or report that a certified 17-3 sibling rated partial: scanned every certified 17-3 task naming drawing, specification, revision, report, plan, estimate, contract or bid: the partial siblings are L170c2 1465 (prepare reports and document project activities), L347r2 3654 and 3646, L419 22039 and 22023, L424 16625, L430, L446 22127 (cost estimates), 22129 (record survey measurements) and 22132 (coordinate workers), L416 21992; every Core task of 17-3011 (produce, draw, analyze, coordinate, explain, visit, lay out, represent, review, determine order, finish and duplicate, supervise survey, supervise and train, interpret data) is an act the siblings rate missing (L170c2 1462 and 1464, L416 21997, L419 22028 and 22038, L426 22094, L385 16320, L112c4 20481), so the 15 missing Core rows stand. String scan: no unclosed bracket, trailing ': .' or cut list. HOLD on the task set only, see findings.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "The dossier rates the 15 Core tasks only ('Selection rule: every Core task') and leaves 11 Supplemental tasks out of coreDuties and productGaps: 21918 (IM 3.98, task_ratings.csv:33201), 21942 (3.63, :33210), 21929 (3.31, :33219), 21933 (3.25, :33228), 21935 (3.25, :33237), 21928 (3.23, :33246), 21938 (3.21, :33255), 21934 (3.13, :33264), 21940 (3.07, :33273), 21937 (2.98, :33282), 21941 (2.70, :33291). The certified corpus rates every task, Core and Supplemental (every certified 17-2, 17-3, 19-1 and 19-2 payload on disk lists all of its tasks, e.g. certified L437 19-2021.00 with 18 Core and 9 Supplemental). 11 of 26 tasks are unrated, so the headline '15 rows, 0 covered, 0 partial, 15 missing' is not the occupation's count.",
+   "fix": "Add the 11 tasks to coreDuties (taskType Supplemental, IM and rows from the CSV, mechanism M12) with one productGaps row each, rewrite coreDutiesSelectionNote to 'every task, all 26', recount productGapsNote and re-run both checkers."
+  },
+  {
+   "severity": "hold",
+   "text": "Reverse check: Supplemental 21942 'Prepare cost estimates, contracts, bidding documents, and technical reports for specific projects under an architect's or engineer's supervision.' names written documents and estimates that certified siblings rate partial on the generator, a quote or a note: L446 22127 (prepare cost estimates, 17-3031.00, partial), L170c2 1465 (prepare reports and document project activities, 17-3022.00, partial), L112c4 134 (prepare contract documents, partial) and L373 21893. It is likely a partial row, so 'no row is covered or partial', 'No row relies on ... the document generator', and roleAccessNote 'No role here uses the document generator' will change: a drafter or owner then needs operations write and settings read for the generator (documents.controller.ts:21). Rows 21928 and 21933 (materials lists) also need testing against the rating rule. 21918, 21935, 21937, 21940 and 21941 read as drawing, copying and calculation acts (missing).",
+   "fix": "Rate 21942 and the materials-list rows hard against the certified siblings named; if partial, cite the generator path:line (documents.controller.ts:21, documents-tab.tsx:287-296), add the roleAccess rows with operations write and settings read, and name the holders (L036 with L048 for a deliverable on the generator, L110 FU-ATLAS-ESTIMATE-BUILDUP for cost lines). Update counts."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict PASS: no new rows, no amendments; see followupsPayload. Follow-ups: PASS as written (rows [] and amendsDrafts [] , no new row or amendment to test for newness). Verified by script: all 20 referenced drive/lean-L* draft files exist and each named draft id is in its file; the drafts named as holders say what the rows state (L070 FU-ATLAS-FARM-PRODUCTION-RECORD with L226 client-landowner place, L411 conservation-practice plan per client farm, L412 field boundary and zones; L036 with L048/L152/L310; L112 with L320; L117 ADVICE-OUTCOME and public-body L117/L170/L184/L248 amendments; L316; L408 r2); lean-L411/followups.json sha256 equals the certified LEAN-L411-followups.json in CL-LEAN-20261221-A457-r1. Reproduced: WORK-LEDGER on de88c013c0 106 in_flight, 361 follow_ups, 171 owner_queue and every 0 or 4 term count; follow-up index 782 entries and every term count (drawings 20, draft 3, blueprints 22, cad 7, building codes 3, site observation 1, transmittal 0, farm 38, agricultur 7, irrigat 3, drainage 3, performance test 0, machine test 0, field tests 1, tractors 5, water quality 0, reclamation 1). After the Supplemental repair the new rows' holders must be re-checked and followups.json re-hashed.",
+   "fix": "Re-check holders for any row added in the repair."
+  },
+  {
+   "severity": "note",
+   "text": "Minor: the follow-up search note says 899 files when run; today's glob gives 900 files with 782 entries and every term count unchanged. approval-request.service.ts:15-17 for Purchase Order: po is at line 17.",
+   "fix": "Optional."
+  }
+ ]
+}

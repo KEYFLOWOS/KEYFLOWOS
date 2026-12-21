@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L451",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2021.00-L451.json",
+  "sha256": "5ff8009db4f030df7deb99085c9f0d90b81a52436178823ca9206bf9a2e4bc01"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "55f100be38113f492d27111ff9e6dca4acb654ad0d9cd1bffe8afc66279c2d91"
+ },
+ "followupsVerdict": "PASS",
+ "result": "HOLD",
+ "checked": "Agricultural Engineers (17-2021.00). Payload and followups.json hashes match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 14 tasks (task_statements.csv:3085-3098, 12 Core and 2 Supplemental 5335 and 5332); the 12 coreDuties match on id, text, type, IM value and both row numbers; 126 rating rows 26471-26596; 22 software rows 12596-12617 (every tool row, Hot Y 16, In Demand Y 0) match; occupation_data.csv:155; emerging_tasks.csv:55-56; relevance.csv:155 tier C and allocation line 487. Product (git show de88c013c0, archive in a private temp dir, no checkout): all 143 path:line cites resolve in range; key lines read against the claims (documents.controller.ts:21 operations write, Outputs tab, document statuses and approvedBy/approvedAt, taxonomy 201/206/248, Gmail DTO to/subject/htmlBody and no attachment, approvals form fields, calendar dialog fields, Mark done, booking-form.tsx:245 staff required, booking notes, Time logged panel, nine custom-field types, Staff preset operations read and settings none, policy-engine 20% and 500, Autonomy and Authority Grants labels, nine approval types and filing levels, V1 deferrals of Projects, Procurement, Suppliers). Term search reproduced on 3,431 files: irrigat 0, drainage 0, agricultur 1, farm 0, crop 1, livestock|animal 2, soil 0, tractor 0, water quality|pollution 2, reclamation 0, food processing 0; 446 models, 0 for farm or crop, 2 for field. ownedEvents [] : emit search finds 2 SITE_ lines, 14 booking lines, and calendar_event vs /^calendar\\./ at bridge :88 confirmed. Onboarding replay: consulting fallback and 'design' match reproduce. All 67 'certified Lnnn row N (text; occ, status, ledger)' citations across both dossiers matched by script to the current certified payload (sha256 equal to certified.py) for row, text and status: 0 mismatches. Rating rule: 5336 partial is consistent with certified 17-2121.00 21893, 17-2051.01 16309 and 17-1012.00 20370 (all partial on a named document), and the 11 missing rows (design, test, visit, confer, advise, plan, direct, teach) match their certified siblings; no partial rests on an unruled owner question, no hidden module counted, no clinical datum, no T&T law named. Roles: generator users hold operations write and settings read. String scan: no unclosed bracket, trailing ': .' or cut list. Counts 12 rows, 0 covered, 1 partial, 11 missing recounted. HOLD on the task set only, see findings.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "The dossier rates the 12 Core tasks only and states 'Selection rule: every Core task'; tasks 5335 ('Design food processing plants and related mechanical systems.', Supplemental, IM 3.64, task_ratings.csv:26586) and 5332 ('Supervise food processing or manufacturing plant operations.', Supplemental, IM 3.40, task_ratings.csv:26595) are left out of coreDuties and productGaps. The certified corpus rates every task of an occupation, Core and Supplemental: by script, every certified 17-2, 17-3 and 19-1/19-2 payload on disk lists all its tasks (for example certified L437 19-2021.00 holds 27 tasks, 18 Core and 9 Supplemental, with taskType Supplemental, the IM value and rows on each), and no certified payload drops its Supplemental tasks. lean_check does not enforce this, but a dossier missing 2 of 14 tasks lacks a gap row for them.",
+   "fix": "Add 5335 and 5332 to coreDuties (taskType Supplemental, importance 3.64 and 3.40, rows task_statements.csv:3097 and 3098 style lines and task_ratings.csv:26586 and 26595, mechanism M12) after the Core rows, with one productGaps row each (both read as design and supervising acts, missing under the rating rule, with a certified sibling named); rewrite coreDutiesSelectionNote to 'every task, all 14', recount productGapsNote to 14 rows (0 covered, 1 partial, 13 missing unless a row differs), update ranks, and re-run lean_check and lane_check. Re-hash."
+  },
+  {
+   "severity": "note",
+   "text": "Row 5336 partial was tested against the 17-2 siblings and holds: it rests on the generated report, specification or proposal document (task names a document), the same basis as certified L373 21893, L385 16309 and L320 20370; drawings and budget stay missing within the row. The farm-records drafts hold what the rows say: L070 FU-ATLAS-FARM-PRODUCTION-RECORD (places with area and use, dated operations, irrigation among them), L226 (a place on a client landowner's land), L411 (per client farm a plan of practices with design quantities, estimated cost, status and conformity check) and L412 (field boundary, area, management zones).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Minor: the follow-up search note says the index was 899 files when run; the same glob run today gives 900 files, with the stated 782 entries and every term count unchanged. The L411 and L412 amendments are cited by batch folder paths; L411's file is the certified LEAN-L411-followups.json (same sha256). Approvals row cites approval-request.service.ts:15-17 for Purchase Order, where po is at line 17 (the map spans 15-25); harmless.",
+   "fix": "Optional: cite approval-request.service.ts:17-18 for po and quote_discount."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict PASS: no new rows, no amendments; see followupsPayload. Follow-ups: PASS as written (rows [] and amendsDrafts [] , no new row or amendment to test for newness). Verified by script: all 20 referenced drive/lean-L* draft files exist and each named draft id is in its file; the drafts named as holders say what the rows state (L070 FU-ATLAS-FARM-PRODUCTION-RECORD with L226 client-landowner place, L411 conservation-practice plan per client farm, L412 field boundary and zones; L036 with L048/L152/L310; L112 with L320; L117 ADVICE-OUTCOME and public-body L117/L170/L184/L248 amendments; L316; L408 r2); lean-L411/followups.json sha256 equals the certified LEAN-L411-followups.json in CL-LEAN-20261221-A457-r1. Reproduced: WORK-LEDGER on de88c013c0 106 in_flight, 361 follow_ups, 171 owner_queue and every 0 or 4 term count; follow-up index 782 entries and every term count (drawings 20, draft 3, blueprints 22, cad 7, building codes 3, site observation 1, transmittal 0, farm 38, agricultur 7, irrigat 3, drainage 3, performance test 0, machine test 0, field tests 1, tractors 5, water quality 0, reclamation 1). After the Supplemental repair the new rows' holders must be re-checked and followups.json re-hashed.",
+   "fix": "Re-check holders for any row added in the repair."
+  }
+ ]
+}

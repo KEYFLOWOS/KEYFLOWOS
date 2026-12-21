@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L453",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9083.00-L453.json",
+  "sha256": "f44c51b3a5aac486ad00df8880e2ca439ce793f1434a5b0dd040f9a13751d703"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script on the pinned CSVs: 18 tasks at task_statements.csv:17544-17561 (14 Core, 4 Supplemental), every statement, type, IM value and both row cites exact; 8 software rows 30922-30929 (Hot Y 6, In Demand Y 0); 162 rating rows 154397-154558; occupation_data:922; emerging_tasks:320 tint lenses (no Task ID). Row count equals O*NET (18). All 18 rows missing; recounted 0/0/18. All 41 'certified Lxxx row N (...; occ, status, CL-LEAN-...)' precedents reproduced against sha-matched local copies (status, task text, ledger id). Reverse error: listed every partial row of the 12 certified 51-9 siblings (13, count matches) and of L067c2, L123c2 (29-2091), L074c2 and L124c2 (downloaded, sha matched); L326 is all missing; no 51-9083 task names a record, order or sale; L067c2 4209/4214 partials are named and reasoned against on rows 10527, 10531, 10538. Product cites: 46 path:line cites resolve on de88c013c0 (git archive, no checkout); read stock/inventory, booking, plans.ts, team preset, approvals, policy-engine, autonomy, T&T checklist lines. Term-search counts reproduced exactly (3,431 files; 0, 1, 18/5 files, 80/19 files); emit search 0 and booking 14 lines reproduced; WORK-LEDGER 106/361/171 and 0-hit searches reproduced. D-395 BUILD-MAP:1400, OQ-A2-06 and OQ-ALB-01 lines checked; no prescription, lens value or patient datum enters KEYFLOW. Hidden-module list checked: no row counts a hidden module. ownedEvents is empty. No law, board, licence or 'regulated' data claim is made (the only 'regulated' is the product's regulatedIndustry flag). Brackets, quote pairs and ': .' scan of every string clean. Absolute words (no, only, none, cannot, nothing) sampled and checked against code.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "L074c2 row 339 (prescribe, supply, fit and adjust eyeglasses; partial) is not named in the reverse checks; it is a clinician's fitting for a patient, so the bench rows 10527/10531 stay missing under the rating rule. followups.json checkedAgainst counts '901 files' of drafts; reviewer's glob now finds 903 files (incl. receipts) and 782 FU entries and every pattern count (1,0,2,4,4,2,5,1,0,5) reproduces, so the file count only grew as the author warned.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The L453 amendment of FU-ATLAS-OPTICAL-DISPENSARY-SCOPE mirrors points (2) and (3) of the L326 and L426 amendments; it is new because none of the 782 other entries names an optical laboratory (0 hits), and its added parts (stock issued with no lens value, no patient datum on invoice lines or stock movements) are not in them.",
+   "fix": "none"
+  }
+ ]
+}

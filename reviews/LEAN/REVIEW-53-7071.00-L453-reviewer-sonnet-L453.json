@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L453",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7071.00-L453.json",
+  "sha256": "a39f910f077022d1a20c1ff03c5a4da7a10ad0fdd57ea62b645f0805fce71b07"
+ },
+ "result": "PASS",
+ "checked": "Hashes matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET by script: 13 tasks at task_statements.csv:18766-18778 (all Core), each statement, type, IM and row cite exact; 6 software rows 31785-31790 (Hot Y 4, In Demand Y 0); 117 rating rows 165116-165232; occupation_data:993; no emerging task. Row count equals O*NET (13). Recounted 0 covered, 3 partial (14600, 14598, 14606), 10 missing, as stated. All 33 certified precedent cites reproduced (status, task text, ledger id) against sha-matched copies; the partials agree with certified L438 14315, L443 14610 and L444r2 12305/12309 (all partial) and the missing rows with L438 14305/14311, L443 14609/14613, L422 14291/14296, L411 5019; I also listed every record/report/gauge row of the certified 51-8, 53-7 and 51-9 dossiers and found none contradicting. No partial rests on an unruled owner question; the document generator is not used by any role (operator has operations read only, documents.controller.ts:21 needs operations write); Staff preset = bookings write, crm/operations read, settings/team/ai/connect none checked at team/page.tsx:113-126. 48 cites resolve; read bookings notes route and drawer, 6-value BookingStatus, calendar create (bookings write), create dialog fields, Mark done at event-drawer 324-329, contact note 10,000 chars, custom-field 9 types, quote/invoice/payment/Gmail cites. In-app booking form requires staff (booking-form:245) and the dossier says so. ownedEvents empty; emit search for gas/pump/meter etc. 0 and booking 14 lines reproduced; calendar_event.* not matched by /^calendar\\./ confirmed. Term searches reproduced (natural gas etc. 0; compressors 3 lines in 2 files, all HVAC). WORK-LEDGER searches 0 reproduced. followups.json: no new row; amendsDrafts holds only the 51-9083 amendment. Referenced drafts checked in their files: L055 with L097 (3), L265 (1)-(3),(5), L411; L061 with L087; L006 with L339; L200 with L332 option B, L438 point (1), L443 incl. point (3) naming L033; FU-ATLAS-WORK-ORDER exists in the research followups. The claim that the L422 UTILITY-OPERATOR-SCOPE amendment already names gas compression is true (gas plants that compress; contractor for compression installation). No law, regulator, licence or 'regulated' data claim; T&T and licensing UNVERIFIED. Truncation, bracket and ': .' scan clean.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "approval-request.service.ts:15-17 cite for Expense/PO includes the const declaration line; the types are at 16-17.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json checkedAgainst counts '901 files' of drafts; reviewer's glob now finds 903 files (incl. receipts) and 782 FU entries and every pattern count (1,0,2,4,4,2,5,1,0,5) reproduces, so the file count only grew as the author warned.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L451",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2021.00-L451r2.json",
+  "sha256": "5886ed32a4aa96ba03971ab0820a9ef71b3654d334d024a4fe56a93013c8378f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c03a85de8566d9b19011dce42f17f360691d9adb0f8db445ab894fa3606d949b"
+ },
+ "followupsVerdict": "PASS",
+ "result": "PASS",
+ "checked": "Agricultural Engineers (17-2021.00), r2, delta review of the r1 HOLD (Supplemental tasks 5335 and 5332 missing). Hashes of the dossier and followups-r2.json match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 14 tasks (task_statements.csv:3085-3098, 12 Core and 2 Supplemental); coreDuties 14 and productGaps 14, ids in the same order, every id, text, taskType, IM value and both row numbers match, including 5335 (Design food processing plants and related mechanical systems, Supplemental, 3.64, task_statements.csv:3097, task_ratings.csv:26586) and 5332 (Supervise food processing or manufacturing plant operations, 3.40, :3098, :26595); all 14 'above N' ranks recomputed and equal; software rows 12598, 12599, 12612, 12600 named on 5335 are AutoCAD, SolidWorks, Creo and LANDCADD. Diff r1 vs r2: the 12 Core coreDuties and 12 Core productGaps rows are byte-equal; only batch, relevance (atlas commit label), derivedFrom, timing, the 2 new rows, coreDutiesSelectionNote, mechanismNote, productGapsNote, notes and revision changed; journey, records, roleAccess, approvals, tools, licensing and scopeStatement are unchanged. Counts recounted by script: 14 rows, 0 covered, 1 partial (5336), 13 missing, and the act list in productGapsNote adds up to 13 missing rows. Rating rule on the 2 new rows: both missing; 5335 as certified L419r2 22029 and L443r2 16350, 5332 as certified L433 5389 and L419r2 22037 (missing), and the L332 932 partial is rightly distinguished (coordinating half under LC-D64(1)); all 34 certified-row citations in the dossier (row, text and status, and the ledger file named) match the current certified payloads by sha256 (certified.py), 0 mismatches. 'food processing' term search over 3,431 files finds 0 lines, as stated. Product cites: all 86 path:line cites resolve inside their files at de88c013c0 (private git archive, no checkout). roleAccess and journey agree: the engineer holds operations write, settings read and crm write for the generator, the owner operations write and settings read; ownedEvents [] ; no clinical datum, no hidden module counted, no T&T law named (ttNote and licensing UNVERIFIED, no body named). String scan of every string: no unclosed bracket, trailing colon or cut list. Follow-up holders for 5335 and 5332: L036 with L048, L152 and L310-r2, and L046 with L083 named as context only: all opened and read.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 HOLD fixed: 5335 and 5332 are in coreDuties and productGaps with correct O*NET data, status missing under the rating rule, named certified siblings and holders; the count is 14 rows, 0 covered, 1 partial, 13 missing. Nothing else regressed.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Minor, not a hold: followups-r2.json and both dossiers state the follow-up index as 900 files and 782 entries; my run today gives 901 files and 783 entries because L452-L454 landed after the author ran; every term count is unchanged. The r2 change list does not mention that relevance.source now says atlas a792dda (r1: f0c6e7b); the new precedent-count claim (50 certified 17-, 19-1 and 19-2 payloads list every task and L128c2 19-1031.03 lists 19 of 20) reproduces at a792dda; at today's atlas a8bfda5 it is 50 and 2 because L450 17-2111.00 (A496) has since been certified with 25 of 27 tasks, a later ledger, as the dossier's own commit label says.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict PASS. The brief names followups.json; I used followups-r2.json (sha256 c03a85de8566d9b19011dce42f17f360691d9adb0f8db445ab894fa3606d949b, hash verified). rows [] and amendsDrafts [] , so nothing to test for newness. Holders named in the new r2 rows opened in their files in /home/user/work/drive and read: L110 FU-ATLAS-ESTIMATE-BUILDUP point (1) cost lines kept internal; its L138 amendment, a measured take-off per job with the quantity of each material kept with the quote; L112 FU-ATLAS-CONTRACT-ADMINISTRATION point (1), a tender with bidders, documents issued with revision and closing date; the L328 amendment of L046 FU-ATLAS-PRODUCTION-ORDER, a bar schedule for reinforcing steel only; L310-r2 point (3) distribution list per revision within L036 FU-ATLAS-DELIVERABLE-REVISION; L046/L083 bills of materials and L225/L427 material grades are context about makers and a produce depot, not holders. Reproduced by my own script over 901 files and 783 entries (author: 900 and 782 when run; the extra file and entry are the sibling batches L452-L454 landed since): materials lists 0, bills of materials or quantities 2, materials schedule/grade/strength 2, take-off 3, tender 8, bidding 2, heat loss/gain 0, food process 0, technical reports 1, bar schedule 1, drawings 20, draft 3, blueprints 22, cad 7, agricultur 7 - every stated count equals. WORK-LEDGER at de88c013c0 (106 in_flight, 361 follow_ups, 171 owner_queue): draft, drawings, cad, agricultur, farm, irrigat, drainage, crop, deliverable revision, materials lists/bills, tender/bidding, heat loss, food process, cost estimates, technical reports 0 rows each, architect 4 rows, as stated. The unproposed gap (a materials list per job as lines with item number, quality or strength) is honestly searched: my extra terms (BOM, parts list, cutting list, schedule of materials/quantities, component list, item number, quantity surveyor) find only L328 bar schedule (steel only), L026 solution-quote components, L061 progress claim and unrelated item-number drafts; no draft holds it. Gap row 5327 (machinery test) unchanged from r1.",
+   "fix": "None."
+  }
+ ]
+}
