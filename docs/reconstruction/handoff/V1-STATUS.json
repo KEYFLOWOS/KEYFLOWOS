@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "b27f53f63a52a9e6c0eeb84aed5b7ddc7cfc85d1",
-  "main_commit_date": "2026-12-22T14:42:26Z",
+  "main_sha": "f4d7d53bb61c76b871d5665fe25760f68d6d1ab2",
+  "main_commit_date": "2026-12-23T18:46:31Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -44,7 +44,8 @@
    "no-evidence": "todo: the packet was added to the plan after the prior status file and no un-reverted tree-backed fix or feat commit on main names it (docs and test commits may).",
    "journey-red": "in-progress, as the suffix \"+journey-red\" on any done derivation: the packet owns a journey step that JOURNEY-STEP-CENSUS.json records red at the latest recorded e2e-live run on main (journey_red lists the steps). Certain. G1 of RND-D-V1-JOURNEYS; the census is committed, never fetched.",
    "journey-red(stale-run)": "in-progress, as the suffix \"+journey-red(stale-run)\": as journey-red, but a commit the done evidence names landed after the recorded run (or the run's commit is not in this clone), so the run did not test it. UNCERTAIN: record a newer run on main before fixing code.",
-   "journey-unproven": "done, as the suffix \"+journey-unproven\": the packet owns a journey step the census records not-run or unrecorded, so no run shows it green. UNCERTAIN (journey_unproven lists the steps)."
+   "journey-unproven": "done, as the suffix \"+journey-unproven\": the packet owns a journey step the census records not-run or unrecorded, so no run shows it green. UNCERTAIN (journey_unproven lists the steps).",
+   "rework": "informational per-packet lower bound (RR-STATUS-REVIEW-CYCLES): repair_commits counts fix/feat/refactor/perf commits naming the packet as a whole token whose subject matches /\\b(repair|review|codex)\\b/i; post_merge_fixes counts code commits naming the packet newer than its compacted commit. Lower bound only: wave compaction squashes a branch's review rounds and verdicts live in PR bodies and #80, which this local-git script does not read. Status derivation is unchanged."
   },
   "limits": [
    "Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.",
@@ -59,9 +60,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 360,
-    "points": 524.5,
-    "pct_by_points": 91.9
+    "packets": 364,
+    "points": 530.5,
+    "pct_by_points": 93
    },
    "in-progress": {
     "packets": 3,
@@ -69,9 +70,9 @@
     "pct_by_points": 0.9
    },
    "todo": {
-    "packets": 33,
-    "points": 41,
-    "pct_by_points": 7.2
+    "packets": 29,
+    "points": 35,
+    "pct_by_points": 6.1
    }
   },
   "by_step": {
@@ -94,15 +95,15 @@
     "total": 7
    },
    "3": {
-    "done": 134,
+    "done": 136,
     "in-progress": 0,
-    "todo": 15,
+    "todo": 13,
     "total": 149
    },
    "4": {
-    "done": 51,
+    "done": 52,
     "in-progress": 0,
-    "todo": 2,
+    "todo": 1,
     "total": 53
    },
    "5": {
@@ -118,9 +119,9 @@
     "total": 40
    },
    "7": {
-    "done": 28,
+    "done": 29,
     "in-progress": 0,
-    "todo": 6,
+    "todo": 5,
     "total": 34
    },
    "8": {
@@ -144,9 +145,9 @@
     "total": 255
    },
    "follow-on": {
-    "done": 32,
+    "done": 36,
     "in-progress": 1,
-    "todo": 21,
+    "todo": 17,
     "total": 54
    }
   },
@@ -161,23 +162,153 @@
    "code-commit-subject+partial": 1,
    "code-commit-subject+verified+journey-red(stale-run)": 1,
    "code-commit-subject+verified+journey-red": 1,
-   "no-evidence": 21,
-   "code-commit-subject": 6,
+   "no-evidence": 17,
+   "code-commit-subject": 10,
    "compacted-tests-only": 2
   },
   "uncertain": [
    "VAT-BASICS",
+   "RR-OPENSOURCE-PROVIDER-SPLIT",
    "RR-PROMPT-CACHE-PREFIX",
    "RR-ACTION-UNDERSTANDING-WEB",
+   "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
+   "RR-KEY-FAKE-MODEL-TRAJECTORY",
+   "RR-AI-TRACE-ATTEMPTS-CORRELATION",
    "RR-CHANGE-ORDER-APPROVE-COMMAND",
    "RR-BUNDLE-RULING-CONFLICTS",
    "RR-BUNDLE-PROOF-PROFILE",
    "RR-HOTSPOT-SCANNER"
   ],
-  "todo_with_dependencies_met": 22,
+  "todo_with_dependencies_met": 18,
   "todo_with_dependencies_met_launch": 3,
-  "stalled_ready": 16,
-  "stalled_ready_launch": 1
+  "stalled_ready": 14,
+  "stalled_ready_launch": 1,
+  "rework": {
+   "repair_commits": 20,
+   "post_merge_fixes": 7,
+   "packets_with_rework": [
+    {
+     "id": "FU-OUTBOUND-ATTACHMENT-URL",
+     "repair_commits": 2,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "RR-TOOL-EFFECT-METADATA",
+     "repair_commits": 0,
+     "post_merge_fixes": 2
+    },
+    {
+     "id": "SWP-REMOVED-MEMBER-NOTICE",
+     "repair_commits": 1,
+     "post_merge_fixes": 1
+    },
+    {
+     "id": "FU-DOC-FETCH-BODY-CAP",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "FU-KEY-OVERDUE-SENT-ONLY",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "FU-LEDGER-ZONED-FROM",
+     "repair_commits": 0,
+     "post_merge_fixes": 1
+    },
+    {
+     "id": "FU-MARKETPLACE-PAID-PAYMENT-ROW",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "FU-MERGE-CONTACTS-UNIQUE",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "FU-PENDING-OWED-SERVER",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "FU-PHONE-COUNTRY-DUPLICATES",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "FU-PROPOSAL-REVENUE-SIGHT",
+     "repair_commits": 0,
+     "post_merge_fixes": 1
+    },
+    {
+     "id": "FU-UNIT-MOCK-ISOLATION-2",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "FU-UNTRUSTED-INBOUND-FENCE",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "KEY-PASTE-BOX",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "MEM-CENSUS",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "MEM-CLASS-COLUMNS",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "NAV-A1",
+     "repair_commits": 0,
+     "post_merge_fixes": 1
+    },
+    {
+     "id": "QUICK-SALE-WEB",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "RR-STRICT-TOOL-SCHEMAS",
+     "repair_commits": 0,
+     "post_merge_fixes": 1
+    },
+    {
+     "id": "SWP-PROFILE-TEAMSIZE",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "SWP-READ-SCOPE-CENSUS",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "SWP-STORE-PUBLIC-POLISH",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "W11-PLANTED-STOCK-CENSUS",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    },
+    {
+     "id": "W1F-ORDER-TRANSITIONS",
+     "repair_commits": 1,
+     "post_merge_fixes": 0
+    }
+   ]
+  }
  },
  "critical_path": {
   "plan_recorded_remaining": [
@@ -300,30 +431,6 @@
    "stalled": false
   },
   {
-   "id": "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
-   "step": 4,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-12-20T04:45:21Z",
-   "stalled": false
-  },
-  {
-   "id": "RR-KEY-FAKE-MODEL-TRAJECTORY",
-   "step": 3,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
    "id": "RR-LLM-ADMISSION-CONTROL",
    "step": 3,
    "priority": "P2",
@@ -358,18 +465,6 @@
    "unblocks": 0,
    "ready_since": null,
    "stalled": false
-  },
-  {
-   "id": "RR-AI-TRACE-ATTEMPTS-CORRELATION",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-24T11:25:55Z",
-   "stalled": true
   },
   {
    "id": "RR-INTEGRITY-WATCH",
@@ -417,18 +512,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-26T09:34:03Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-OPENSOURCE-PROVIDER-SPLIT",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-24T14:09:50Z",
    "stalled": true
   },
   {
@@ -518,6 +601,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-SCOPE (with PR195-KEY-GATES), pkt/SWEEP-P0-SCOPES",
    "deps_met": null
@@ -534,6 +621,10 @@
    "uncertain": false,
    "evidence": [],
    "ruling": "D-394",
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Security-only deploy lane: sec/v1-hold-1 = production's deployed ref plus SWEEP-P0's fix commits, proven on that ref and deployed through deploy.sh, exempt from the product hold",
    "deps_met": null
@@ -550,6 +641,10 @@
    "uncertain": false,
    "evidence": [],
    "ruling": "D-413",
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted)",
    "deps_met": null
@@ -565,6 +660,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -582,6 +681,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -601,6 +704,10 @@
    "evidence": [
     "14eaa0c1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -621,6 +728,10 @@
     "ca315c3e",
     "b83ed417"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-STALE-GATES-PKT"
    ],
@@ -640,6 +751,10 @@
    "evidence": [
     "3ac98ffb"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-LISTER-FORK-PRS"
    ],
@@ -663,6 +778,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-WORKER-CURSOR-PROOF"
    ],
@@ -680,6 +799,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -697,6 +820,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-KEY-CHAT-SESSION-BIND"
    ],
@@ -714,6 +841,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-MEMORY-PROMOTE-SCOPE"
    ],
@@ -731,6 +862,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -748,6 +883,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-ORDER-CANCEL-RELEASE"
    ],
@@ -765,6 +904,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CHECKOUT-PAIR-SCOPE"
    ],
@@ -782,6 +925,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -799,6 +946,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "GATE-HARNESS"
    ],
@@ -816,6 +967,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "GATE-HARNESS"
    ],
@@ -833,6 +988,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "USAGE-COUNT-SCRIPT",
     "S0-LAND-INFLIGHT"
@@ -857,6 +1016,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "GATE-HARNESS",
     "GATE-JOURNEYS-A-F",
@@ -877,6 +1040,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -894,6 +1061,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-GRAPH-SCOPE-ARRAY"
    ],
@@ -913,6 +1084,10 @@
    "evidence": [
     "6df334c5"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-OWNER-MAP-UNMAPPED-TOOLS"
    ],
@@ -932,6 +1107,10 @@
    "evidence": [
     "5a5b04d1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CORTEX-INSIGHT-QUERIES",
     "W11-KEY-CHAT-SESSION-BIND"
@@ -952,6 +1131,10 @@
    "evidence": [
     "a3196eee"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CORTEX-SESSION-SNAPSHOT-SCOPE",
     "W11-FLOW-PERCEPTION-SCOPE"
@@ -972,6 +1155,10 @@
    "evidence": [
     "d99c34a2"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-DISPATCH-REFUSAL-FINAL"
    ],
@@ -991,6 +1178,10 @@
    "evidence": [
     "b602b186"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-KEY-TRANSFER-INTEGER"
    ],
@@ -1010,6 +1201,10 @@
    "evidence": [
     "6df4b163"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-FINANCE-CANONICAL-TOOLS",
     "W11-OWNER-HELPER-D11",
@@ -1031,6 +1226,10 @@
    "evidence": [
     "1c733f16"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-OWNER-HELPER-REST"
    ],
@@ -1054,6 +1253,10 @@
    "via": [
     "ledger:P110"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-KEY-SELF-MODEL"
    ],
@@ -1078,6 +1281,10 @@
     "1b89970e",
     "dcd7def1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-FINANCE-CANONICAL-TOOLS",
     "TOF-KNOWLEDGE-UPLOAD",
@@ -1100,6 +1307,10 @@
    "evidence": [
     "72575c09"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "KEY-TOOL-ALLOWLIST"
    ],
@@ -1117,6 +1328,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -1134,6 +1349,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-TEAM-INVITE-SERVER"
    ],
@@ -1151,6 +1370,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-OWNER-HELPER-D11"
    ],
@@ -1168,6 +1391,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-TEAM-INVITE-SERVER"
    ],
@@ -1187,6 +1414,10 @@
    "evidence": [
     "6465ee59"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-ORDERBY-SINGLE-KEY"
    ],
@@ -1206,6 +1437,10 @@
    "evidence": [
     "53b0450a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-SEC-AUDIT-TRUTH"
    ],
@@ -1223,6 +1458,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -1240,6 +1479,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PROVIDER-OUTAGE-503"
    ],
@@ -1257,6 +1500,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -1274,6 +1521,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CRM-SEARCH"
    ],
@@ -1291,6 +1542,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-CONTACT-AUDIT-AWAIT",
     "SWP-CRM-SEARCH"
@@ -1309,6 +1564,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-CONTACT-AUDIT-AWAIT",
     "WA-E164-SERVER"
@@ -1327,6 +1586,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT",
     "GATE-JOURNEYS-A-F"
@@ -1345,6 +1608,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-LAYERS"
    ],
@@ -1362,6 +1629,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FIX-CONTACT-PARAMS"
    ],
@@ -1379,6 +1650,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-LAYERS"
    ],
@@ -1398,6 +1673,10 @@
    "evidence": [
     "72c2721a"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "WA-HELPER"
    ],
@@ -1417,6 +1696,10 @@
    "evidence": [
     "1fe5f550"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-PROFILE-TEAMSIZE",
     "BIZ-SETTINGS-SERVER"
@@ -1437,6 +1720,10 @@
    "evidence": [
     "49f74ae2"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 1
+   },
    "depends_on": [
     "BIZ-SETTINGS-WEB",
     "MARKETING-REDIRECT-GATE"
@@ -1455,6 +1742,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT",
     "GATE-JOURNEYS-A-F"
@@ -1475,6 +1766,10 @@
    "evidence": [
     "fae21e17"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A1",
     "SWP-LAYERS"
@@ -1495,6 +1790,10 @@
    "evidence": [
     "f6c6108c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-KEY-CHAT-WEB",
     "NAV-A1"
@@ -1515,6 +1814,10 @@
    "evidence": [
     "11553725"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-KEY-SHELL-SMOKE"
    ],
@@ -1532,6 +1835,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-GRAPH-SCOPE-ARRAY",
     "W11-OWNER-MAP-UNMAPPED-TOOLS",
@@ -1586,6 +1893,10 @@
    "evidence": [
     "ce4e35a5"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A1",
     "WA-HELPER",
@@ -1607,6 +1918,10 @@
    "evidence": [
     "799fb9b1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MOUNT-QUOTES"
    ],
@@ -1626,6 +1941,10 @@
    "evidence": [
     "52b0383a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-MATH"
    ],
@@ -1645,6 +1964,10 @@
    "evidence": [
     "7bd2f445"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-FORM-UX",
     "FAILURE-KIT"
@@ -1665,6 +1988,10 @@
    "evidence": [
     "6cd3b5d7"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-QUOTE-COMPOSER-CONTACT",
     "FAILURE-KIT",
@@ -1686,6 +2013,10 @@
    "evidence": [
     "bfcf4d4c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CONTACT-QUICKADD",
     "MOUNT-QUOTES"
@@ -1706,6 +2037,10 @@
    "evidence": [
     "fd634a36"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-LIST"
    ],
@@ -1725,6 +2060,10 @@
    "evidence": [
     "8a6e00ac"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 1
+   },
    "depends_on": [
     "W11-WEB-OWNER-MEMBERSHIP-REFUSAL"
    ],
@@ -1744,6 +2083,10 @@
    "evidence": [
     "ef69c411"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-REMOVED-MEMBER-NOTICE",
     "SWP-INV-PUBLIC-LINK"
@@ -1764,6 +2107,10 @@
    "evidence": [
     "83e6b45b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-DETAIL"
    ],
@@ -1783,6 +2130,10 @@
    "evidence": [
     "320cf8b6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-REFUND-UI",
     "DECIMALS-SERVER"
@@ -1803,6 +2154,10 @@
    "evidence": [
     "705c3ac5"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A1",
     "FAILURE-KIT"
@@ -1823,6 +2178,10 @@
    "evidence": [
     "7551bf77"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A2",
     "FAILURE-KIT"
@@ -1843,6 +2202,10 @@
    "evidence": [
     "8049d7d6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "EXPENSES-HUB-1"
    ],
@@ -1862,6 +2225,10 @@
    "evidence": [
     "323b62b7"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "EXPENSES-HUB-2"
    ],
@@ -1881,6 +2248,10 @@
    "evidence": [
     "e7bbaab6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "EXPENSES-HUB-3"
    ],
@@ -1900,6 +2271,10 @@
    "evidence": [
     "b807b924"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A1"
    ],
@@ -1919,6 +2294,10 @@
    "evidence": [
     "c184f0cc"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A3",
     "W11-OWNER-HELPER-D11"
@@ -1939,6 +2318,10 @@
    "evidence": [
     "66672fb1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "CATALOG-1",
     "NAV-A1",
@@ -1963,6 +2346,10 @@
    "via": [
     "wave:v1-swp-store-ops-web"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-STORE-FRAME"
    ],
@@ -1987,6 +2374,10 @@
    "via": [
     "wave:v1-sales-orders-tab"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MOUNT-QUOTES",
     "SWP-STORE-OPS-WEB",
@@ -2008,6 +2399,10 @@
    "evidence": [
     "f87f4716"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -2027,6 +2422,10 @@
    "evidence": [
     "a24a0abc"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
@@ -2046,6 +2445,10 @@
    "evidence": [
     "7be077aa"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-PUBLIC-LINK",
     "S1-RULINGS-RECORD"
@@ -2070,6 +2473,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MIGRATION-SET-A",
     "SWP-INV-PUBLIC-LINK",
@@ -2092,6 +2499,10 @@
    "evidence": [
     "ad9d5121"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-STORE-OWN-PAYMENT-KEYS"
    ],
@@ -2111,6 +2522,10 @@
    "evidence": [
     "5dbaceb2"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-BOOKING-PAYMENT-GATE"
    ],
@@ -2130,6 +2545,10 @@
    "evidence": [
     "63677bf4"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-STORE-LISTING-SERVER"
    ],
@@ -2149,6 +2568,10 @@
    "evidence": [
     "6f3d2f9f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-STORE-OVERSELL"
    ],
@@ -2168,6 +2591,10 @@
    "evidence": [
     "d6e19f4f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -2187,6 +2614,10 @@
    "evidence": [
     "b58bc4e3"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-GENOME-RECS-DOMAIN"
    ],
@@ -2206,6 +2637,10 @@
    "evidence": [
     "06d87459"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PROPOSAL-RESULT-READER-SCOPE"
    ],
@@ -2225,6 +2660,10 @@
    "evidence": [
     "5790f850"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "KEY-CRONS-FLAGS",
     "SWP-CENSUS-HIDDEN"
@@ -2245,6 +2684,10 @@
    "evidence": [
     "18427dd3"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "REST scope census, KEY batch B: cortex, goals, audit, action proposals, genome bridge (46 open rows, 5 controllers)",
    "deps_met": null
@@ -2262,6 +2705,10 @@
    "evidence": [
     "d724328a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "REST scope census, KEY batch C: genome, genesis, blueprint, keyflow command, momentum, growth intelligence (70 open rows, 9 controllers)",
    "deps_met": null
@@ -2277,6 +2724,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-GENOME-RECS-DOMAIN",
     "W11-PROPOSAL-RESULT-READER-SCOPE",
@@ -2328,6 +2779,10 @@
    "evidence": [
     "95b0fda9"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -2347,6 +2802,10 @@
    "evidence": [
     "6778bfb9"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-RUNWAY-LEDGER-CASH"
    ],
@@ -2366,6 +2825,10 @@
    "evidence": [
     "f8307dde"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CASH-READERS-LEDGER"
    ],
@@ -2385,6 +2848,10 @@
    "evidence": [
     "7dc76daa"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-RUNWAY-BURN-CURRENCY"
    ],
@@ -2404,6 +2871,10 @@
    "evidence": [
     "81599559"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-RUNWAY-BURN-CURRENCY",
     "TOF-PAYROLL-DISCARD",
@@ -2425,6 +2896,10 @@
    "evidence": [
     "06970560"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-FIN-OVERVIEW-TRUTH"
    ],
@@ -2444,6 +2919,10 @@
    "evidence": [
     "75161a8c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-FIN-CASH-SOURCES",
     "W11-GENOME-RUNWAY",
@@ -2466,6 +2945,10 @@
    "evidence": [
     "54614543"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TODAY-AGGREGATE",
     "W11-OWNER-HELPER-REST"
@@ -2489,6 +2972,10 @@
     "1c9db860",
     "a3204575"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-PUBLIC-LINK",
     "DECIMALS-SERVER",
@@ -2511,6 +2998,10 @@
    "evidence": [
     "345eb467"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "CLAIM-LOOP",
     "WA-E164-SERVER"
@@ -2531,6 +3022,10 @@
    "evidence": [
     "a9d55ee1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "READY-TO-SEND"
    ],
@@ -2550,6 +3045,10 @@
    "evidence": [
     "d543548e"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "OWNER-ALERTS-SERVER"
    ],
@@ -2569,6 +3068,10 @@
    "evidence": [
     "2b97265e"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TODAY-AGGREGATE",
     "OWNER-ALERTS-WEB",
@@ -2593,6 +3096,10 @@
     "c0b06857",
     "4cec713f"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TODAY-4BLOCK",
     "MOUNT-QUOTES",
@@ -2616,6 +3123,10 @@
    "evidence": [
     "143525a0"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FIX-CONTACT-PARAMS",
     "FAILURE-KIT",
@@ -2637,6 +3148,10 @@
    "evidence": [
     "c899eb4d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CONTACT-DETAIL"
    ],
@@ -2656,6 +3171,10 @@
    "evidence": [
     "602c5d79"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CRM-WEB-POLISH",
     "SWP-TEAM-INVITE-SERVER",
@@ -2677,6 +3196,10 @@
    "evidence": [
     "3581d281"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-TEAM-WEB"
    ],
@@ -2697,6 +3220,10 @@
     "88eea924",
     "cf6beabc"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-FIN-WEB-CRASHES",
     "SWP-KEY-SHELL-SMOKE"
@@ -2717,6 +3244,10 @@
    "evidence": [
     "1dadaa6d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-UI-COPY",
     "FAILURE-KIT"
@@ -2741,6 +3272,10 @@
    "via": [
     "ledger:V1-BOOKING-CANCEL-TRUTH"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-WEB-INVENTORY-REFUSALS"
    ],
@@ -2760,6 +3295,10 @@
    "evidence": [
     "92653317"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CALENDAR-TRUTH"
    ],
@@ -2779,6 +3318,10 @@
    "evidence": [
     "e209e42f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-WEB-ACTION-DETAIL-WRAP"
    ],
@@ -2798,6 +3341,10 @@
    "evidence": [
     "ef091faa"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-SHELL-MINOR",
     "SWP-REMOVED-MEMBER-NOTICE",
@@ -2818,6 +3365,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-RUNWAY-LEDGER-CASH",
     "W11-CASH-READERS-LEDGER",
@@ -2859,6 +3410,10 @@
    "evidence": [
     "cf29e249"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-PUBLIC-LINK",
     "MOUNT-QUOTES"
@@ -2883,6 +3438,10 @@
    "journey_red": [
     "E4"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MIGRATION-SET-A",
     "SWP-QUOTE-PUBLIC-PAGE",
@@ -2906,6 +3465,10 @@
    "evidence": [
     "831ebc07"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "VAT-BASICS",
     "CATALOG-1",
@@ -2928,6 +3491,10 @@
    "evidence": [
     "53c05605"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "CUSTOMER-PAGE-HONESTY",
     "W11-STORE-OWN-PAYMENT-KEYS"
@@ -2949,6 +3516,10 @@
     "796d9e58",
     "66bd85f2"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-STOREFRONT-PAYPAL-LIST"
    ],
@@ -2969,6 +3540,10 @@
     "2a5f8370",
     "f60d7d74"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TODAY-4BLOCK"
    ],
@@ -2988,6 +3563,10 @@
    "evidence": [
     "9e3b756b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-ORDER-CANCEL-RELEASE"
    ],
@@ -3007,6 +3586,10 @@
    "evidence": [
     "f355e1ac"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-INV-SET-MOVEMENT"
    ],
@@ -3026,6 +3609,10 @@
    "evidence": [
     "6855af3f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-SHIP-STOCK-DECREMENT",
     "USAGE-COUNT-SCRIPT"
@@ -3046,6 +3633,10 @@
    "evidence": [
     "b4f9b129"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-STOREFRONT-ROUTE-DECREMENTED"
    ],
@@ -3066,6 +3657,10 @@
     "6d2eec5f",
     "4e2d82d5"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-STOREFRONT-FULFIL-STEPS",
     "USAGE-COUNT-SCRIPT"
@@ -3086,6 +3681,10 @@
    "evidence": [
     "49b0a987"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PLANTED-STOCK-CENSUS"
    ],
@@ -3105,6 +3704,10 @@
    "evidence": [
     "da3b6c0f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-SKU-COUNT",
     "SWP-STORE-OVERSELL"
@@ -3125,6 +3728,10 @@
    "evidence": [
     "96865546"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "QUICK-SALE-SERVER",
     "W11-INV-SET-MOVEMENT"
@@ -3150,6 +3757,10 @@
    "journey_red": [
     "L3"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "QUICK-SALE-SERVER",
     "NAV-A1",
@@ -3177,6 +3788,10 @@
    "via": [
     "ledger:PLAN-TABLE-WEB"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "QUICK-SALE-SERVER",
     "W11-OWNER-HELPER-REST",
@@ -3201,6 +3816,10 @@
    "via": [
     "ledger:P371"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "PLAN-TABLE"
    ],
@@ -3220,6 +3839,10 @@
    "evidence": [
     "3d3d91ec"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -3239,6 +3862,10 @@
    "evidence": [
     "f2875f5f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-FIN-LEDGER"
    ],
@@ -3258,6 +3885,10 @@
    "evidence": [
     "f220ad38"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CENSUS-OPEN-WRITES"
    ],
@@ -3277,6 +3908,10 @@
    "evidence": [
     "c897d35f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CALLS-LIST-PAGING"
    ],
@@ -3296,6 +3931,10 @@
    "evidence": [
     "fb9744d4"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-QUERY-DTO-COERCION"
    ],
@@ -3318,6 +3957,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-QUERY-CORS-HEADERS"
    ],
@@ -3339,6 +3982,10 @@
     "322b8f82",
     "147d0e16"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TODAY-AGGREGATE",
     "READY-TO-SEND",
@@ -3360,6 +4007,10 @@
    "evidence": [
     "3b143a32"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CENSUS-GENOME",
     "SWP-BOOKING-PAYMENT-GATE",
@@ -3382,6 +4033,10 @@
    "evidence": [
     "557e662e"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-KEY-SHELL-SMOKE"
    ],
@@ -3401,6 +4056,10 @@
    "evidence": [
     "498edf2c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MIGRATION-SET-A",
     "DECIMALS-SERVER",
@@ -3423,6 +4082,10 @@
    "evidence": [
     "1a9364c8"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-TIER-PRICING-SCHEMA"
    ],
@@ -3442,6 +4105,10 @@
    "evidence": [
     "c8f4ecca"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-TIER-PRICING-ROUTES",
     "CATALOG-1",
@@ -3462,6 +4129,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-TIER-PRICING-SCHEMA",
     "TOF-TIER-PRICING-ROUTES",
@@ -3504,6 +4175,10 @@
    "evidence": [
     "8350593f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "USAGE-COUNT-SCRIPT",
     "SWP-KEY-SHELL-SMOKE",
@@ -3530,6 +4205,10 @@
    "via": [
     "ledger:V1-KEY-TOOL-DOMAIN-HIDE"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "KEY-TOOL-ALLOWLIST",
     "NAV-B-LEGACY-SERVER"
@@ -3550,6 +4229,10 @@
    "evidence": [
     "8339b94a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-B-LEGACY-SERVER",
     "USAGE-COUNT-SCRIPT",
@@ -3574,6 +4257,10 @@
    "evidence": [
     "a6fa9bd7"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-B-HIDE"
    ],
@@ -3593,6 +4280,10 @@
    "evidence": [
     "6507ca87"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-B-HIDE",
     "NAV-B-HIDE-2",
@@ -3614,6 +4305,10 @@
    "evidence": [
     "ebc42361"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-B-HIDE-2",
     "TODAY-AGGREGATE",
@@ -3637,6 +4332,10 @@
    "evidence": [
     "ebc42361"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-B-LINKS",
     "KEY-TOOL-DOMAIN-HIDE"
@@ -3657,6 +4356,10 @@
    "evidence": [
     "747205c2"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-SHIP-STOCK-DECREMENT",
     "W11-STORE-OWN-PAYMENT-KEYS",
@@ -3679,6 +4382,10 @@
    "evidence": [
     "a1c4c83a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-TRANSIENT-CONFLICT"
    ],
@@ -3698,6 +4405,10 @@
    "evidence": [
     "293aa782"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-LOAD-SENSITIVE-TESTS",
     "SWP-INV-SKU-COUNT",
@@ -3724,6 +4435,10 @@
    "evidence": [
     "f07140cb"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PAGING-TOTAL-ORDER-A",
     "SWP-CENSUS-HIDDEN"
@@ -3744,6 +4459,10 @@
    "evidence": [
     "b67300bd"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PAGING-TOTAL-ORDER-B",
     "VAT-BASICS"
@@ -3762,6 +4481,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PAGING-TOTAL-ORDER-C"
    ],
@@ -3779,6 +4502,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MIGRATION-SET-A",
     "VAT-BASICS",
@@ -3799,6 +4526,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-B-HIDE",
     "HIDE-DEV-WEBHOOKS",
@@ -3827,6 +4558,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-SEC-LANE-DEPLOY",
     "S0-DEPENDABOT-FREEZE",
@@ -3853,6 +4588,10 @@
    "evidence": [
     "6b6372ff"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "GATE-JOURNEY-RUN"
    ],
@@ -3870,6 +4609,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "GATE-JOURNEY-RUN",
     "MIGRATION-SET-B"
@@ -3888,6 +4631,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "GATE-STAGING-RUN",
     "GATE-PILOT-10"
@@ -3906,6 +4653,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -3923,6 +4674,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-KEY-CHAT-SESSION-BIND"
    ],
@@ -3940,6 +4695,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-MEMORY-PROMOTE-SCOPE"
    ],
@@ -3957,6 +4716,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-FLOW-PERCEPTION-SCOPE"
    ],
@@ -3977,6 +4740,10 @@
     "41cdd7a7",
     "95fada07"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-ORDER-CANCEL-RELEASE"
    ],
@@ -3996,6 +4763,10 @@
    "evidence": [
     "10a14b67"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CHECKOUT-PAIR-SCOPE",
     "SWP-STORE-OVERSELL"
@@ -4016,6 +4787,10 @@
    "evidence": [
     "34eb3c40"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-STORE-OWN-PAYMENT-KEYS"
    ],
@@ -4035,6 +4810,10 @@
    "evidence": [
     "c76b6af3"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-STORE-OWN-PAYMENT-KEYS"
    ],
@@ -4052,6 +4831,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "USAGE-COUNT-SCRIPT"
    ],
@@ -4069,6 +4852,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-STORE-OWN-PAYMENT-KEYS"
    ],
@@ -4086,6 +4873,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "BIZ-SETTINGS-SERVER"
    ],
@@ -4103,6 +4894,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWEEP-P0-FOLLOWUP"
    ],
@@ -4120,6 +4915,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-TEAM-INVITE-SERVER"
    ],
@@ -4137,6 +4936,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Unit runs can never reach a real provider SDK: module mocks hold under the shared-process unit config, and outbound network is refused in unit tests",
    "deps_met": null
@@ -4152,6 +4955,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWEEP-P0-FOLLOWUP"
    ],
@@ -4169,6 +4976,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-CONTACT-AUDIT-AWAIT"
    ],
@@ -4186,6 +4997,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-FINANCE-SETTINGS-SCOPE"
    ],
@@ -4205,6 +5020,10 @@
    "evidence": [
     "ab7fb422"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-FINANCE-SETTINGS-SCOPE"
    ],
@@ -4224,6 +5043,10 @@
    "evidence": [
     "45343458"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-CONTACT-AUDIT-CREATE"
    ],
@@ -4244,6 +5067,10 @@
     "1039dbd7",
     "43c6b240"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-CONTACT-AUDIT-AWAIT"
    ],
@@ -4261,6 +5088,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W1F-MEMORY-COPIES"
    ],
@@ -4278,6 +5109,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W1F-KEY-EVIDENCE-WRITE"
    ],
@@ -4297,6 +5132,10 @@
    "evidence": [
     "b2b5b37e"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-UNIT-MOCK-ISOLATION"
    ],
@@ -4314,6 +5153,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-LAYERS"
    ],
@@ -4333,6 +5176,10 @@
    "evidence": [
     "b065df18"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PROVIDER-OUTAGE-CONNECT"
    ],
@@ -4352,6 +5199,10 @@
    "evidence": [
     "6a6ec628"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "WA-E164-SERVER"
    ],
@@ -4369,6 +5220,10 @@
    "derived_from": "prior-status-file",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CENSUS-HIDDEN"
    ],
@@ -4386,6 +5241,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "WA-HELPER",
     "WA-E164-SERVER"
@@ -4404,6 +5263,10 @@
    "derived_from": "prior-status-file+wave-2b-commit",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "WA-E164-SERVER"
    ],
@@ -4423,6 +5286,10 @@
    "evidence": [
     "76b48238"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W1F-PERCEPTION-MODULE-SCOPE"
    ],
@@ -4442,6 +5309,10 @@
    "evidence": [
     "048e5fcf"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-WA-CONTACT-PHONE"
    ],
@@ -4461,6 +5332,10 @@
    "evidence": [
     "f06ff07e"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CORTEX-SESSION-SNAPSHOT-SCOPE"
    ],
@@ -4480,6 +5355,10 @@
    "evidence": [
     "2478a115"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-KEY-CHAT-GENOME-MONEY-SIGHT"
    ],
@@ -4499,6 +5378,10 @@
    "evidence": [
     "8e775e6d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-GENOME-REVENUE-CLASSIFIER"
    ],
@@ -4521,6 +5404,10 @@
     "f04fb95e",
     "6ea235c0"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-KEY-GENOME-READS-RESIDUAL"
    ],
@@ -4547,6 +5434,10 @@
     "ledger:P106-GENOME-SERVER",
     "wave:v1-genome-web"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-GENOME-REVENUE-CLASSIFIER"
    ],
@@ -4566,6 +5457,10 @@
    "evidence": [
     "e6a039ff"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 1
+   },
    "depends_on": [
     "FU-GENOME-REVENUE-CLASSIFIER"
    ],
@@ -4588,6 +5483,10 @@
    "via": [
     "ledger:P119"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The KEY insight report reads cash in from payment rows by date and outstanding from the balance",
    "deps_met": null
@@ -4608,6 +5507,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Regenerate the architecture dependency and inventory maps from the deterministic scanners",
    "deps_met": null
@@ -4625,6 +5528,10 @@
    "evidence": [
     "bcb194c0"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-PROPOSAL-REVENUE-SIGHT"
    ],
@@ -4644,6 +5551,10 @@
    "evidence": [
     "a3462691"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-BOOKING-PAYMENT-GATE",
     "W11-STOREFRONT-PAYPAL-LIST"
@@ -4664,6 +5575,10 @@
    "evidence": [
     "6ddce04c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-DISPATCH-REFUSAL-FINAL"
    ],
@@ -4683,6 +5598,10 @@
    "evidence": [
     "69a61dfb"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-DISPATCH-REFUSAL-FINAL"
    ],
@@ -4703,6 +5622,10 @@
     "727908fc",
     "911522f0"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
@@ -4723,6 +5646,10 @@
     "62a8f8aa",
     "90a2c4ed"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
@@ -4743,6 +5670,10 @@
     "357c4f8b",
     "0a595a17"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
@@ -4762,6 +5693,10 @@
    "evidence": [
     "d533d598"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The server refuses an invoice reminder unless the invoice is SENT, OVERDUE or PARTIALLY_PAID",
    "deps_met": null
@@ -4781,6 +5716,10 @@
     "086193a0",
     "b49cd36f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
@@ -4800,6 +5739,10 @@
    "evidence": [
     "e4fd193c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CASH-READERS-LEDGER"
    ],
@@ -4820,6 +5763,10 @@
     "56fedd54",
     "80ddd1eb"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-CONTRACT-FETCH-OUTBOUND-GUARD"
    ],
@@ -4843,6 +5790,10 @@
    "via": [
     "ledger:P142"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "contacts-audit-actor ST-R3/CR-1 waits for every async team-activity write before counting",
    "deps_met": null
@@ -4863,6 +5814,10 @@
     "a1d0e984",
     "695c86e7"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Census of every KEY memory read and write path, with its tenant predicate and reader projection; a spec fails on an unregistered path",
    "deps_met": null
@@ -4880,6 +5835,10 @@
    "evidence": [
     "aa0e3249"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Temporal-flow memory updates and tags only touch the caller's business; the unscoped semantic delete is scoped",
    "deps_met": null
@@ -4897,6 +5856,10 @@
    "evidence": [
     "e96ae054"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Unified retrieval stops serving expired memories, and a confidence-0 row no longer scores like an unscored row",
    "deps_met": null
@@ -4914,6 +5877,10 @@
    "evidence": [
     "2922d351"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-PROPOSAL-REVENUE-SIGHT"
    ],
@@ -4933,6 +5900,10 @@
    "evidence": [
     "ad0e241d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-DOC-EXTRACTION-SIGHT",
     "FU-PROPOSAL-REVENUE-SIGHT"
@@ -4953,6 +5924,10 @@
    "evidence": [
     "6d788425"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The salience feed in every chat prompt omits money-derived signals for readers without revenue read",
    "deps_met": null
@@ -4971,6 +5946,10 @@
     "e8d44688",
     "fa20c217"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-CENSUS"
    ],
@@ -4990,6 +5969,10 @@
    "evidence": [
     "2f88979f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-CLASS-COLUMNS"
    ],
@@ -5009,6 +5992,10 @@
    "evidence": [
     "1172bd1d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-CLASS-COLUMNS",
     "MEM-SEMANTIC-SIGHT",
@@ -5030,6 +6017,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-TEMPORAL-SCOPE",
     "FU-MEMORY-COPIES-REWRITE"
@@ -5048,6 +6039,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-CLASS-READ"
    ],
@@ -5065,6 +6060,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Consolidation keeps a durable per-business nightly checkpoint, so restarts and replicas do not repeat it",
    "deps_met": true
@@ -5082,6 +6081,10 @@
    "evidence": [
     "c3f95dbe"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-CENSUS"
    ],
@@ -5101,6 +6104,10 @@
    "evidence": [
     "60e9b4a0"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Finance intelligence scan, resolve and dismiss require revenue scope (D-258)",
    "deps_met": null
@@ -5121,6 +6128,10 @@
    "via": [
     "ledger:P101"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-CASH-READERS-LEDGER"
    ],
@@ -5141,6 +6152,10 @@
     "f4175a82",
     "89ed4969"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
@@ -5160,6 +6175,10 @@
    "evidence": [
     "cc2b7729"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The research ledger RESEARCH-CORPUS.yaml parses, and a test keeps it parsing",
    "deps_met": null
@@ -5177,6 +6196,10 @@
    "evidence": [
     "88350ee5"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Site analytics withholds paid revenue from readers without revenue read",
    "deps_met": null
@@ -5194,6 +6217,10 @@
    "evidence": [
     "cba3c200"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The temporal-flow timeline withholds KEY Inbox events from readers without operations read",
    "deps_met": null
@@ -5211,6 +6238,10 @@
    "evidence": [
     "b4b6bcf0"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-PROPOSAL-REVENUE-SIGHT"
    ],
@@ -5230,6 +6261,10 @@
    "evidence": [
     "0cf6f875"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Conversion sales-reps figures need revenue read",
    "deps_met": null
@@ -5251,6 +6286,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Presence overview revenue and leads contact details are scoped",
    "deps_met": null
@@ -5268,6 +6307,10 @@
    "evidence": [
     "599b7ea5"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Case-study metrics withhold recent revenue without revenue read",
    "deps_met": null
@@ -5285,6 +6328,10 @@
    "evidence": [
     "ea7e2ac5"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-SEND-REMINDER-SERVER-GATE"
    ],
@@ -5309,6 +6356,10 @@
    "via": [
     "ledger:FU-REMINDER-HONESTY-WEB"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-SEND-REMINDER-SERVER-GATE"
    ],
@@ -5328,6 +6379,10 @@
    "evidence": [
     "be10c0ad"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 1
+   },
    "depends_on": [
     "SWP-FIN-LEDGER"
    ],
@@ -5351,6 +6406,10 @@
    "via": [
     "ledger:P146"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-COA-UNIQUE-CODE"
    ],
@@ -5373,6 +6432,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S1-RULINGS-RECORD"
    ],
@@ -5398,6 +6461,10 @@
    "via": [
     "ledger:P161"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-REDACTION-BY-CONTENT"
    ],
@@ -5417,6 +6484,10 @@
    "evidence": [
     "5490f971"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Document extractions and MCP tool output enter KEY's prompts inside a fenced untrusted-data block that cannot be closed from inside and carries no authority",
    "deps_met": null
@@ -5434,6 +6505,10 @@
    "evidence": [
     "9f7fcfc7"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "A model stream that failed part-way never splices a fallback answer onto it and never runs the tool calls it collected",
    "deps_met": null
@@ -5451,6 +6526,10 @@
    "evidence": [
     "be1451f8"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Redaction detects card numbers and secret-shaped tokens by value, not only by field name",
    "deps_met": null
@@ -5470,6 +6549,10 @@
     "45178e6a",
     "23ad82ec"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "A per-turn canary marker in KEY's system prompt: a tool call whose arguments carry it is refused, and a reply that echoes it is recorded",
    "deps_met": null
@@ -5487,6 +6570,10 @@
    "evidence": [
     "bb2a8924"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "A model lifecycle catalog the owner maintains: every routed model id must be in it, and a model marked retired is never dispatched to",
    "deps_met": null
@@ -5504,6 +6591,10 @@
    "evidence": [
     "ddb74b30"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Model gateway classifies provider failures: a rate limit, a caller abort or a bad request does not open the provider circuit",
    "deps_met": null
@@ -5519,6 +6610,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-GATEWAY-TYPED-FAILURES"
    ],
@@ -5538,6 +6633,10 @@
    "evidence": [
     "fa5ecfb9"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-CENSUS"
    ],
@@ -5557,6 +6656,10 @@
    "evidence": [
     "265e5b82"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "One model price table; an unpriced model's cost is marked unpriced, never written as $0",
    "deps_met": null
@@ -5568,15 +6671,21 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "3f143b93"
+   ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-UNKNOWN-COST-NOT-ZERO"
    ],
    "title": "Ollama and OpenRouter become two gateway resources with their own identity, health, circuit and cost, not one 'opensource' provider",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-MODEL-SELECTION-ONE-SEAM",
@@ -5589,6 +6698,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-MODEL-LIFECYCLE-GUARD"
    ],
@@ -5608,6 +6721,10 @@
    "evidence": [
     "29450f3f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Census of model-provider calls that bypass the gateway: a shrink-only spec fails on a new direct SDK or provider URL",
    "deps_met": null
@@ -5625,6 +6742,10 @@
    "evidence": [
     "e4ebd85a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Anthropic path keeps tool semantics: toolChoice 'none' honoured, assistant tool calls sent as tool_use and results as tool_result blocks",
    "deps_met": null
@@ -5644,6 +6765,10 @@
     "079a5b22",
     "7e392074"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-UNKNOWN-COST-NOT-ZERO",
     "RR-ANTHROPIC-TOOL-PARITY"
@@ -5662,6 +6787,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "GatewayRequest.responseFormat is honoured: provider-native JSON mode where supported, prompted fallback otherwise, and the strategy used is recorded",
    "deps_met": true
@@ -5679,6 +6808,10 @@
    "evidence": [
     "f69615bc"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "First executable AI contract: intent_parse becomes one Zod schema deriving its type, its validator and the parse_intent tool schema",
    "deps_met": null
@@ -5697,6 +6830,10 @@
     "33ff88c5",
     "9e033bca"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "KEY cortex stops inventing a 70% confidence when its markdown answer has no Confidence section, and records whether the answer was parsed",
    "deps_met": null
@@ -5714,6 +6851,10 @@
    "evidence": [
     "3997a786"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-GATEWAY-TYPED-FAILURES"
    ],
@@ -5733,6 +6874,10 @@
    "evidence": [
     "aeb4bcc7"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "KEY tool calls with unparseable arguments never run a tool: that call gets a visible refusal and the rest of the turn proceeds",
    "deps_met": null
@@ -5750,6 +6895,10 @@
    "evidence": [
     "ffaadd01"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 1
+   },
    "depends_on": [
     "W11-KEY-TRANSFER-INTEGER",
     "RR-ANTHROPIC-TOOL-PARITY",
@@ -5774,6 +6923,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-TOOL-WRITES-SEQUENTIAL"
    ],
@@ -5793,6 +6946,10 @@
    "evidence": [
     "9394c14c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-LAND-INFLIGHT"
    ],
@@ -5812,6 +6969,10 @@
    "evidence": [
     "53437c3b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 2
+   },
    "depends_on": [
     "RR-TOOL-EFFECT-CLASS"
    ],
@@ -5831,6 +6992,10 @@
    "evidence": [
     "b0d721e7"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-TOOL-EFFECT-CLASS"
    ],
@@ -5850,6 +7015,10 @@
    "evidence": [
     "24ba3109"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-TOOL-EFFECT-CLASS",
     "W11-DISPATCH-REFUSAL-FINAL"
@@ -5871,6 +7040,10 @@
     "db146c7a",
     "a68cfa6e"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-DISPATCH-NO-BLIND-RETRY"
    ],
@@ -5890,6 +7063,10 @@
    "evidence": [
     "5729d3c6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "MCP bridge is tenant-bound or off: a bridged call carries the business and runs only for a business the server config names",
    "deps_met": null
@@ -5907,6 +7084,10 @@
    "evidence": [
     "905a9428"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Census ratchet of the two connector stacks (ConnectorRegistry and KeyConnector): every importer is listed with its v1 journey, a new one fails",
    "deps_met": null
@@ -5924,6 +7105,10 @@
    "evidence": [
     "3b370f61"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-CONNECTOR-STACK-CENSUS",
     "RR-OWNER-RULINGS-RECORD"
@@ -5944,6 +7129,10 @@
    "evidence": [
     "dc264cd6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Inbound webhook census (verification, replay, tenant source) and the per-business social webhook bound to the business's own page",
    "deps_met": null
@@ -5961,6 +7150,10 @@
    "evidence": [
     "e209e42f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "KEY-TOOL-ALLOWLIST",
     "KEY-TOOL-DOMAIN-HIDE"
@@ -5981,6 +7174,10 @@
    "evidence": [
     "0e22c2ea"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "TOF-FINANCE-CANONICAL-TOOLS",
     "KEY-TOOL-ALLOWLIST"
@@ -6001,6 +7198,10 @@
    "evidence": [
     "09d29c4d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-LEGACY-TOOLS-CLASSIFY"
    ],
@@ -6020,6 +7221,10 @@
    "evidence": [
     "5415c6f1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Goal writer census: every writer of AiGoal and BusinessGoal listed with its provenance source; a new writer fails",
    "deps_met": null
@@ -6037,6 +7242,10 @@
    "evidence": [
     "114ddf7a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Pure health-to-control step: degraded or unreadable health only tightens a KEY action's control requirement, adopted at the action boundary",
    "deps_met": null
@@ -6052,6 +7261,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-TOOL-EFFECT-CLASS",
     "KEY-CRONS-FLAGS"
@@ -6075,6 +7288,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PROPOSAL-RESULT-READER-SCOPE",
     "FU-PROPOSAL-MONEY-TAG"
@@ -6095,6 +7312,10 @@
    "evidence": [
     "f9a15a92"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-ACTION-UNDERSTANDING-SERVER",
     "TODAY-4BLOCK"
@@ -6109,15 +7330,21 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "0b09eafa"
+   ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-ACTION-UNDERSTANDING-SERVER"
    ],
    "title": "Adopt a second capability (commerce_send_invoice) into the action boundary so it leaves a fingerprint-bound outcome-evidence receipt",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-MIGRATION-UNDO-TABLE",
@@ -6130,6 +7357,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-OWNER-RULINGS-RECORD"
    ],
@@ -6147,6 +7378,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-MIGRATION-UNDO-TABLE"
    ],
@@ -6166,6 +7401,10 @@
    "evidence": [
     "c2e02983"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "One action-intent classifier for KEY: the six divergent action-verb regexes become one exported function, so 'cancel', 'refund', 'pay' and 'remove' open the actions layer on the Cortex path as they do on Flow",
    "deps_met": null
@@ -6183,6 +7422,10 @@
    "evidence": [
     "ccb01fb2"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-ACTION-INTENT-ONE-CLASSIFIER",
     "MEM-SALIENCE-SIGHT"
@@ -6203,6 +7446,10 @@
    "evidence": [
     "6cd3aab5"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Remove KEY's unreachable self-tuning path that applies model-chosen changes to AI preferences directly, and pin that no service writes AI preferences or tuning memory from a model response",
    "deps_met": null
@@ -6220,6 +7467,10 @@
    "evidence": [
     "83d5240c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-CENSUS"
    ],
@@ -6239,6 +7490,10 @@
    "evidence": [
     "f5249ccb"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "KEY's eval harness cannot pass vacuously: a suite proves it fails on its target defect, NOT_RUN and INDETERMINATE are distinct from PASS, and an empty suite or empty run is not green",
    "deps_met": null
@@ -6256,6 +7511,10 @@
    "evidence": [
     "ef9a06e8"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-EVAL-HARNESS-NO-VACUOUS"
    ],
@@ -6269,15 +7528,21 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "a6a4af14"
+   ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-UNIT-MOCK-ISOLATION"
    ],
    "title": "A scripted fake model and a trajectory recorder for KEY's Flow turn, so tests assert which tools were offered, what the model proposed, the authority decision and the effect, with no network",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-COG-RUNTIME-ENTRY-CENSUS",
@@ -6292,6 +7557,10 @@
    "evidence": [
     "5ac2c31e"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Census of every entry that starts a KEY cognitive turn or offers tools to a model, with its runtime, who may reach it and its authority path; a spec fails on an unregistered entry",
    "deps_met": null
@@ -6309,6 +7578,10 @@
    "evidence": [
     "0831debb"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Census of every writer of KEY proposals, AI approval items, approval requests and Flow-bound confirmations, with what each approval gates and who may clear it; a spec fails on an unregistered writer",
    "deps_met": null
@@ -6327,6 +7600,10 @@
     "7ac5a5b6",
     "dd89bfc3"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-CENSUS"
    ],
@@ -6344,6 +7621,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-OWNER-RULINGS-RECORD"
    ],
@@ -6361,6 +7642,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-MIGRATION-CASH-TARGET",
     "W11-RUNWAY-LEDGER-CASH"
@@ -6381,6 +7666,10 @@
    "evidence": [
     "17c249e1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "AI trace export leaves Langfuse's legacy /api/public/ingestion for OTLP/HTTP traces; exporter failures are counted and visible; business id is no longer sent as the user id",
    "deps_met": null
@@ -6392,15 +7681,21 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "67d9966d"
+   ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-LANGFUSE-INGESTION-CUTOVER"
    ],
    "title": "The model gateway traces every attempt, including the failed and fallen-back ones, under one trace id per gateway call, with the caller's correlation id when it has one",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-SLO-AVAILABILITY-LEDGER",
@@ -6416,6 +7711,10 @@
     "445d3964",
     "cbba43d3"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Written availability objectives for the two probed endpoints, and the uptime monitor reports 30-day availability and remaining error budget against them",
    "deps_met": null
@@ -6434,6 +7733,10 @@
     "ab017be9",
     "da49c23d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Every recorded server failure carries a small reproduction capsule: release sha, replica, last correlation id and failure class",
    "deps_met": null
@@ -6451,6 +7754,10 @@
    "evidence": [
     "1dcccd4d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Runtime counters for security signals (bearer verification failures, cross-business refusals, webhook signature failures), visible to the platform super-admin",
    "deps_met": null
@@ -6466,6 +7773,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Read-only integrity check for impossible cross-business states between a row and its parent, served on demand to the platform super-admin",
    "deps_met": true
@@ -6483,6 +7794,10 @@
    "evidence": [
     "a80df9cd"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "A scheduled job occurrence is claimed once across replicas and restarts; a census fails on any new @Cron that is neither claimed nor registered as idempotent",
    "deps_met": null
@@ -6503,6 +7818,10 @@
    "via": [
     "ledger:P148"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Per-business background work runs inside a tenant context so the Prisma tenant extension scopes it; a census lists every background entry point's tenancy mode",
    "deps_met": null
@@ -6520,6 +7839,10 @@
    "evidence": [
     "720d04d1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Census of every generic update route that can write a lifecycle status, each registered as transition-checked, decision-refused or free label; a new unregistered one fails",
    "deps_met": null
@@ -6537,6 +7860,10 @@
    "evidence": [
     "2c2f5cb6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-STATUS-PATCH-CENSUS"
    ],
@@ -6556,6 +7883,10 @@
    "evidence": [
     "9dfee877"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The event-wiring ratchet covers the other direction: no new event may be emitted with nothing listening, bridged or registered as intentionally publish-only",
    "deps_met": null
@@ -6573,6 +7904,10 @@
    "evidence": [
     "7d6b5b93"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SECURITY-SIGNAL-COUNTERS"
    ],
@@ -6592,6 +7927,10 @@
    "evidence": [
     "306275df"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "forwardRef ratchet: the count of forwardRef module/provider cycles in server source may fall, never rise, and no new file may introduce one",
    "deps_met": null
@@ -6607,6 +7946,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "lib/client.ts ratchet: no new web file may import the monolithic client; the importer list may only shrink",
    "deps_met": true
@@ -6622,6 +7965,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "key-cortex size ratchet: its source file count and largest-file line counts may fall, never rise",
    "deps_met": true
@@ -6639,6 +7986,10 @@
    "evidence": [
     "ddaf3256"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Census of Prisma models no code reads or writes; the list may shrink, and a new model with no reader or writer fails",
    "deps_met": null
@@ -6656,6 +8007,10 @@
    "evidence": [
     "c1cbfd69"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-ARCH-MAP-REFRESH"
    ],
@@ -6675,6 +8030,10 @@
    "evidence": [
     "617995c9"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "BankConnection.accessToken is encrypted at rest like every other provider token column, and the secret-column census can no longer miss an *AccessToken column",
    "deps_met": null
@@ -6692,6 +8051,10 @@
    "evidence": [
     "f327f4bf"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Read-only census of which key every enc:v1: value was encrypted under, so the production key guard can be landed on evidence",
    "deps_met": null
@@ -6707,6 +8070,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-DB-CRYPTO-KEY-CENSUS",
     "RR-OWNER-RULINGS-RECORD"
@@ -6727,6 +8094,10 @@
    "evidence": [
     "fb17b9e2"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "BusinessEventService.emit/emitBatch and ContactAuditService redact secret-named fields at the write, as the interceptor already does",
    "deps_met": null
@@ -6744,6 +8115,10 @@
    "evidence": [
     "47d6fbb6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The GDPR forget purge also scrubs the person's data from business_events (D-25)",
    "deps_met": null
@@ -6761,6 +8136,10 @@
    "evidence": [
     "462b0509"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Platform admin sign-out exists, and no sign-out leaves the admin bearer behind (it outranks every user token)",
    "deps_met": null
@@ -6778,6 +8157,10 @@
    "evidence": [
     "f857791a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-ADMIN-LOGOUT"
    ],
@@ -6797,6 +8180,10 @@
    "evidence": [
     "c22421a6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-ADMIN-LOGOUT"
    ],
@@ -6816,6 +8203,10 @@
    "evidence": [
     "9a0168a2"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Expired or consumed contact export bundles are deleted from storage on the privacy scheduler, not kept forever",
    "deps_met": null
@@ -6833,6 +8224,10 @@
    "evidence": [
     "99bd176c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Diagnostics reports whether the object-storage bucket is public and whether default encryption is on, before any upload header changes",
    "deps_met": null
@@ -6850,6 +8245,10 @@
    "evidence": [
     "cbb61d04"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Every scripts/** node:test spec runs in a workflow, or is exempt with a reason (the agent-memory tests run nowhere today)",
    "deps_met": null
@@ -6867,6 +8266,10 @@
    "evidence": [
     "49b8dd3d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -6887,6 +8290,10 @@
     "7c2bd0b4",
     "b34c917a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -6907,6 +8314,10 @@
     "e792ff0f",
     "e1cb1ce7"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -6926,6 +8337,10 @@
    "evidence": [
     "d4a44e67"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -6945,6 +8360,10 @@
    "evidence": [
     "d4a44e67"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -6964,6 +8383,10 @@
    "evidence": [
     "d4a44e67"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -6981,6 +8404,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -7002,6 +8429,10 @@
     "eaf34281",
     "8e872af6"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -7024,6 +8455,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Census: every tenant model has an index led by businessId, or is acknowledged in a shrink-only list (first slice of the access-path audit)",
    "deps_met": null
@@ -7041,6 +8476,10 @@
    "evidence": [
     "8d875a45"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-OWNER-RULINGS-RECORD"
    ],
@@ -7062,6 +8501,10 @@
     "01273920",
     "7c5339ab"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
@@ -7084,6 +8527,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "W11-PROVIDER-OUTAGE-CONNECT"
    ],
@@ -7103,6 +8550,10 @@
    "evidence": [
     "27dfd5b3"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-ERASURE-BUSINESS-EVENTS"
    ],
@@ -7122,6 +8573,10 @@
    "evidence": [
     "ecbe6661"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-PRIVACY-DELETED-CONTACT-GATES"
    ],
@@ -7144,6 +8599,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Server tests run with decorator metadata, so DTO validation is exercised the way production runs it",
    "deps_met": null
@@ -7161,6 +8620,10 @@
    "evidence": [
     "23dc6487"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-TEMPORAL-FLOW-INBOX-SCOPE"
    ],
@@ -7181,6 +8644,10 @@
     "6545eb54",
     "0e93636f"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-UNTRUSTED-CONTENT-FENCE"
    ],
@@ -7204,6 +8671,10 @@
    "via": [
     "ledger:FU-STORE-ORDERS-MONEY-SCOPE-WEB"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-SITE-ANALYTICS-REVENUE-SCOPE"
    ],
@@ -7225,6 +8696,10 @@
     "14432bb6",
     "1866e087"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-UNTRUSTED-CONTENT-FENCE"
    ],
@@ -7244,6 +8719,10 @@
    "evidence": [
     "41786d46"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-SEMANTIC-SIGHT"
    ],
@@ -7263,6 +8742,10 @@
    "evidence": [
     "808719e8"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-SEMANTIC-SIGHT"
    ],
@@ -7282,6 +8765,10 @@
    "evidence": [
     "a2e9f3f0"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "MEM-SEMANTIC-SIGHT",
     "FU-TEMPORAL-FLOW-INBOX-SCOPE"
@@ -7302,6 +8789,10 @@
    "evidence": [
     "54108e20"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-STREAM-ERROR-NO-EFFECTS"
    ],
@@ -7321,6 +8812,10 @@
    "evidence": [
     "808a068d"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-STREAM-ERROR-NO-EFFECTS"
    ],
@@ -7341,6 +8836,10 @@
     "03e6f238",
     "c032275f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "RR-ERASURE-BUSINESS-EVENTS"
    ],
@@ -7363,6 +8862,10 @@
    "via": [
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A1"
    ],
@@ -7384,6 +8887,10 @@
     "6db90f04",
     "8c32ee7b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Three load-sensitive or random-collision tests become deterministic",
    "deps_met": null
@@ -7401,6 +8908,10 @@
    "evidence": [
     "625864c3"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A1"
    ],
@@ -7422,6 +8933,10 @@
     "434cc93e",
     "09256d6b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-VITEST-DECORATOR-METADATA"
    ],
@@ -7441,6 +8956,10 @@
    "evidence": [
     "7c8ac75d"
    ],
+   "rework": {
+    "repair_commits": 1,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Seeded order-dependent unit failures under vitest.unit.config.ts are isolated",
    "deps_met": null
@@ -7459,6 +8978,10 @@
     "afeaf4da",
     "8c6f5b3c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-VITEST-DECORATOR-METADATA"
    ],
@@ -7478,6 +9001,10 @@
    "evidence": [
     "ed87b33f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-NAV-A1-CODEX-224"
    ],
@@ -7497,6 +9024,10 @@
    "evidence": [
     "922b755b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-PAY-LINK-STATUS-GATE"
    ],
@@ -7519,6 +9050,10 @@
    "via": [
     "ledger:P153"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-PAY-LINK-STATUS-GATE"
    ],
@@ -7538,6 +9073,10 @@
    "evidence": [
     "0360fd09"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-WA-INBOUND-KEY-EXCLUDE",
     "MOUNT-QUOTES",
@@ -7560,6 +9099,10 @@
    "evidence": [
     "78734dee"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-B-LEGACY-SERVER"
    ],
@@ -7577,6 +9120,10 @@
    "derived_from": "no-evidence",
    "uncertain": false,
    "evidence": [],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "S0-SEC-LANE-DEPLOY",
     "GATE-JOURNEY-RUN"
@@ -7597,6 +9144,10 @@
    "evidence": [
     "72074762"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Tenant KEY's execute_custom_logic never runs model-written code on the API host: local child-process execution and the silent fallback to it are removed",
    "deps_met": null
@@ -7616,6 +9167,10 @@
     "db589aae",
     "79097109"
    ],
+   "rework": {
+    "repair_commits": 2,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-CONTRACT-FETCH-OUTBOUND-GUARD"
    ],
@@ -7635,6 +9190,10 @@
    "evidence": [
     "0b9a4d65"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "NAV-A3"
    ],
@@ -7654,6 +9213,10 @@
    "evidence": [
     "5d3e0028"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CONTACT-DETAIL"
    ],
@@ -7673,6 +9236,10 @@
    "evidence": [
     "6d454467"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CONTACT-DETAIL"
    ],
@@ -7695,6 +9262,10 @@
    "via": [
     "ledger:P31"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CONTACT-DETAIL"
    ],
@@ -7714,6 +9285,10 @@
    "evidence": [
     "83f06116"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CONTACT-DETAIL"
    ],
@@ -7733,6 +9308,10 @@
    "evidence": [
     "f7801bbd"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Only members with settings access read or change the customer-email settings",
    "deps_met": null
@@ -7750,6 +9329,10 @@
    "evidence": [
     "82554cd9"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-C4-FOCUS-OPEN"
    ],
@@ -7769,6 +9352,10 @@
    "evidence": [
     "f22deebe"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-C4-CMDK-SEARCH"
    ],
@@ -7791,6 +9378,10 @@
    "via": [
     "ledger:P347"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-C4-FOCUS-OPEN"
    ],
@@ -7810,6 +9401,10 @@
    "evidence": [
     "eb277e2b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Cmd/K search shows no money figure to a member without revenue read",
    "deps_met": null
@@ -7827,6 +9422,10 @@
    "evidence": [
     "3f3a4349"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "CI's throwaway Postgres containers run password-less",
    "deps_met": null
@@ -7844,6 +9443,10 @@
    "evidence": [
     "391b048b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "A bulk delete of customers is sent at once and Undo restores exactly those ids from Trash in one call",
    "deps_met": null
@@ -7866,6 +9469,10 @@
     "ledger:P38",
     "recorded:V1-VERIFICATION"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The required workflows run on merge_group, for GitHub's merge queue",
    "deps_met": null
@@ -7883,6 +9490,10 @@
    "evidence": [
     "de2f4ca8"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The Windows worker proof always reports, runs in full only when its inputs changed, and is sharded (C2)",
    "deps_met": null
@@ -7900,6 +9511,10 @@
    "evidence": [
     "2aee9bb9"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-NOTIFICATIONS-PREFS-GUARD"
    ],
@@ -7919,6 +9534,10 @@
    "evidence": [
     "1fe4279c"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "WEDGE-WA-INBOUND-CAPTURE"
    ],
@@ -7938,6 +9557,10 @@
    "evidence": [
     "9f37f3bd"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-CONTACT-TIMELINE-CHANNELS",
     "FU-ME-NOTIFICATIONS-SCOPE"
@@ -7958,6 +9581,10 @@
    "evidence": [
     "ec454d17"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-CONTACT-TIMELINE-CHANNELS"
    ],
@@ -7977,6 +9604,10 @@
    "evidence": [
     "9dc7aae2"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-CONTACT-TIMELINE-CHANNELS"
    ],
@@ -7996,6 +9627,10 @@
    "evidence": [
     "729522b1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-BULK-DELETE-UNDO",
     "FU-CONTACT-TIMELINE-CHANNELS"
@@ -8016,6 +9651,10 @@
    "evidence": [
     "5f781c3e"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-CONTACT-DELETE-LEAVE",
     "FU-C4-FOCUS-OPEN"
@@ -8036,6 +9675,10 @@
    "evidence": [
     "04434a63"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The app shell is not torn down and re-verified on every page change",
    "deps_met": null
@@ -8053,6 +9696,10 @@
    "evidence": [
     "702d13d1"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-CONTACT-TIMELINE-CHANNELS"
    ],
@@ -8072,6 +9719,10 @@
    "evidence": [
     "4acbe32a"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-CONTACT-TIMELINE-CHANNELS"
    ],
@@ -8091,6 +9742,10 @@
    "evidence": [
     "ab99faef"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The operator invoice detail's remaining balance nets applied credit notes and is 0 on VOID",
    "deps_met": null
@@ -8108,6 +9763,10 @@
    "evidence": [
     "64017864"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Pasted WhatsApp text never reaches KEY's automatic prompts",
    "deps_met": null
@@ -8125,6 +9784,10 @@
    "evidence": [
     "952ba65b"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "Every member turns on push for their own device from My account",
    "deps_met": null
@@ -8142,6 +9805,10 @@
    "evidence": [
     "f767834f"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [],
    "title": "The contact events read pages back through a customer's whole history",
    "deps_met": null
@@ -8159,6 +9826,10 @@
    "evidence": [
     "c90cf8a7"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "FU-TIMELINE-EVENTS-PAGING",
     "FU-CONTACT-TIMELINE-CHANNELS"
@@ -8179,6 +9850,10 @@
    "evidence": [
     "915e29f8"
    ],
+   "rework": {
+    "repair_commits": 0,
+    "post_merge_fixes": 0
+   },
    "depends_on": [
     "SWP-CRM-WEB-POLISH"
    ],
