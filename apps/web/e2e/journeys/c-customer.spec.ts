@@ -13,7 +13,7 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
 /**
  * GATE-JOURNEYS-A-F, journey C: one customer record (product audit
  * core_journeys_v1 C; KF-JOURNEY-003, first half). Each bullet of C's
- * definition of done is a test (C1..C8), on both journey projects, in every
+ * definition of done is a test (C1..C9), on both journey projects, in every
  * variant (README.md in this folder).
  *
  *   C1  Add a customer, quick or full, from Customers and from the header New
@@ -32,6 +32,10 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
  *       back; Undo inside the window keeps them.
  *   C8  At 375px the list is the first thing on screen (asserted on both
  *       projects: the first row is on screen, in the top half, unscrolled).
+ *   C9  Edit a customer from the customer's page (FU-CED-JOURNEY-C-EDIT-STEPS):
+ *       the edit form is visible inside the viewport (including 375px phone),
+ *       a saved name change persists across reload, and a refused edit
+ *       (duplicate phone, or read-only member) keeps the form open and says why.
  *
  * Doors: Customers is /app/crm/contacts with an "Add contact" quick dialog
  * (fields First name "Jane", Last name "Doe", Email, Phone; "Open full form"
@@ -610,5 +614,97 @@ test.describe("journey C: one customer record", () => {
     const box = await first.boundingBox();
     const viewport = page.viewportSize()!;
     expect(box!.y, `the first row's top (viewport ${viewport.width}x${viewport.height})`).toBeLessThan(viewport.height / 2);
+  });
+
+  test("C9 edit a customer from their page; the form fits the viewport and a refused edit stays open and says why", async ({ page, request, owner, browser }) => {
+    test.setTimeout(5 * 60_000);
+    const originalLast = `Edit${stamp()}`;
+    const updatedLast = `Renamed${stamp()}`;
+    const otherDigits = localTtNumber();
+    const otherPhone = `+1868${otherDigits}`;
+    const contact = await seedContact(request, owner, "Nia", originalLast);
+    await seedContact(request, owner, "Omar", `Held${stamp()}`, { phone: otherPhone });
+
+    const patchContact = (id: string) => (r: { request(): { method(): string }; url(): string }) =>
+      r.request().method() === "PATCH" && new URL(r.url()).pathname === `/crm/businesses/${owner.businessId}/contacts/${id}`;
+
+    const assertEditFormVisibleInViewport = async (p: Page): Promise<Locator> => {
+      const form = p.getByRole("dialog", { name: /^edit contact$/i });
+      await expect(form, "the Edit Contact dialog opens").toBeVisible();
+      await expect(form.locator("#contact-form-firstName"), "the first-name input is in the viewport").toBeInViewport();
+      const box = await form.boundingBox();
+      const viewport = p.viewportSize()!;
+      expect(box, "the Edit Contact dialog has a layout box").not.toBeNull();
+      expect(box!.width, `the Edit Contact dialog fits horizontally (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThan(0);
+      expect(box!.x, `the Edit Contact dialog is not shifted off the left edge (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThanOrEqual(-1);
+      expect(box!.x + box!.width, `the Edit Contact dialog does not overflow the right edge (viewport ${viewport.width}x${viewport.height})`).toBeLessThanOrEqual(viewport.width + 1);
+      expect(box!.y, `the Edit Contact dialog starts inside the viewport (viewport ${viewport.width}x${viewport.height})`).toBeLessThan(viewport.height);
+      return form;
+    };
+
+    const openEditFromPage = async (p: Page): Promise<Locator> => {
+      const editBtn = p.getByRole("button", { name: /^edit$/i }).filter({ visible: true }).first();
+      await expect(editBtn, "the customer page header offers Edit").toBeVisible();
+      await editBtn.click();
+      return assertEditFormVisibleInViewport(p);
+    };
+
+    await test.step("open a customer from the default Customers view, edit their name, save, and reload: the new name persists", async () => {
+      await page.goto("/app/crm/contacts");
+      const row = page.getByText(`Nia ${originalLast}`, { exact: true }).first();
+      await expect(row, "the seeded customer appears on Customers").toBeVisible();
+      await row.click();
+      await expectContactPage(page, contact.id, `Nia ${originalLast}`);
+
+      const form = await openEditFromPage(page);
+      await form.locator("#contact-form-lastName").fill(updatedLast);
+      const saved = page.waitForResponse(patchContact(contact.id));
+      await form.getByRole("button", { name: /^save changes$/i }).click();
+      const res = await saved;
+      expect(res.status(), `saving the edit answers: ${await res.text()}`).toBeLessThan(300);
+      await expect(form, "the Edit Contact form closes after save").toBeHidden();
+      await expectContactPage(page, contact.id, `Nia ${updatedLast}`);
+
+      await page.reload();
+      await expectContactPage(page, contact.id, `Nia ${updatedLast}`);
+    });
+
+    await test.step("a refused edit (duplicate phone another customer holds) returns 409, keeps the form open with what was typed, and says why", async () => {
+      const form = await openEditFromPage(page);
+      await form.locator("#contact-form-phone").fill(otherPhone);
+      const refused = page.waitForResponse(patchContact(contact.id));
+      await form.getByRole("button", { name: /^save changes$/i }).click();
+      expect((await refused).status(), "the server refuses a duplicate phone on edit").toBe(409);
+      await expect(form, "the Edit Contact form stays open on duplicate-phone refusal").toBeVisible();
+      await expect(form.locator("#contact-form-phone"), "what was typed stays in the phone field").toHaveValue(otherPhone);
+      await expect(refusalShown(page, form, /already|duplicate|exists|in use/i), "the edit form or its toast says why").toBeVisible();
+      await form.getByRole("button", { name: /^cancel$/i }).click();
+      await expect(form).toBeHidden();
+    });
+
+    await test.step("a refused edit (read-only member) returns 403, keeps the form open with what was typed, and says why", async () => {
+      const member = await memberOf(request, owner, "front desk", { role: "STAFF", scopes: { crm: "read" } });
+      const context = await signedInContext(browser, member);
+      try {
+        const memberPage = await context.newPage();
+        await memberPage.goto(`/app/crm/contacts/${contact.id}`);
+        await expectContactPage(memberPage, contact.id, `Nia ${updatedLast}`);
+
+        const form = await openEditFromPage(memberPage);
+        const blockedLast = `Blocked${stamp()}`;
+        await form.locator("#contact-form-lastName").fill(blockedLast);
+        const refused = memberPage.waitForResponse(patchContact(contact.id));
+        await form.getByRole("button", { name: /^save changes$/i }).click();
+        expect((await refused).status(), "the server refuses a read-only member's edit").toBe(403);
+        await expect(form, "the Edit Contact form stays open on no-access refusal").toBeVisible();
+        await expect(form.locator("#contact-form-lastName"), "what was typed stays in the last-name field").toHaveValue(blockedLast);
+        await expect(
+          refusalShown(memberPage, form, /no access|permission|not allowed|ask the owner|read[- ]only/i),
+          "the edit form or its toast says why",
+        ).toBeVisible();
+      } finally {
+        await context.close();
+      }
+    });
   });
 });

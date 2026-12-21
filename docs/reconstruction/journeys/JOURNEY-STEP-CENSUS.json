@@ -518,7 +518,7 @@
   {
    "id": "B2",
    "file": "b-catalog.spec.ts",
-   "line": 325,
+   "line": 326,
    "title": "B2 Schedule > Services > New creates a service with name, price, duration, staff and an optional deposit",
    "tags": [],
    "owners": [
@@ -557,7 +557,7 @@
   {
    "id": "B3",
    "file": "b-catalog.spec.ts",
-   "line": 399,
+   "line": 400,
    "title": "B3 each product and service appears exactly once in the invoice and the quote line picker",
    "tags": [],
    "owners": [
@@ -596,7 +596,7 @@
   {
    "id": "B4",
    "file": "b-catalog.spec.ts",
-   "line": 427,
+   "line": 428,
    "title": "B4 'Add to store' lists a product exactly once on /book/<slug>; 'Remove from store' takes it off",
    "tags": [],
    "owners": [
@@ -635,7 +635,7 @@
   {
    "id": "B5",
    "file": "b-catalog.spec.ts",
-   "line": 473,
+   "line": 474,
    "title": "B5 an edit shows everywhere after one reload (line picker, store page)",
    "tags": [],
    "owners": [],
@@ -678,7 +678,7 @@
   {
    "id": "B6",
    "file": "b-catalog.spec.ts",
-   "line": 509,
+   "line": 510,
    "title": "B6 archiving hides the item from new documents only",
    "tags": [],
    "owners": [],
@@ -719,7 +719,7 @@
   {
    "id": "B7",
    "file": "b-catalog.spec.ts",
-   "line": 549,
+   "line": 551,
    "title": "B7 applying a business template twice adds nothing the second time",
    "tags": [],
    "owners": [],
@@ -754,7 +754,7 @@
   {
    "id": "C1",
    "file": "c-customer.spec.ts",
-   "line": 167,
+   "line": 171,
    "title": "C1 add a customer, quick or full, from Customers and from the header New menu; no banner blocks either door",
    "tags": [],
    "owners": [],
@@ -791,7 +791,7 @@
   {
    "id": "C2",
    "file": "c-customer.spec.ts",
-   "line": 220,
+   "line": 224,
    "title": "C2 the phone number is stored in E.164 with the business's country (+1 868)",
    "tags": [],
    "owners": [],
@@ -826,7 +826,7 @@
   {
    "id": "C3",
    "file": "c-customer.spec.ts",
-   "line": 244,
+   "line": 248,
    "title": "C3 a refusal (duplicate phone, or no access) keeps the form open and says why",
    "tags": [],
    "owners": [],
@@ -861,7 +861,7 @@
   {
    "id": "C4",
    "file": "c-customer.spec.ts",
-   "line": 278,
+   "line": 282,
    "title": "C4 every link to a customer opens /app/crm/contacts/<id>: the list, Cmd/Ctrl+K, Today and documents",
    "tags": [],
    "owners": [
@@ -905,7 +905,7 @@
   {
    "id": "C5",
    "file": "c-customer.spec.ts",
-   "line": 342,
+   "line": 346,
    "title": "C5 the detail page shows only this customer's quotes, invoices, payments, bookings, notes and tasks",
    "tags": [],
    "owners": [],
@@ -940,7 +940,7 @@
   {
    "id": "C6",
    "file": "c-customer.spec.ts",
-   "line": 415,
+   "line": 419,
    "title": "C6 labels are plain on a customer's pages: no event codes, raw ids or stored values",
    "tags": [],
    "owners": [],
@@ -975,7 +975,7 @@
   {
    "id": "C7",
    "file": "c-customer.spec.ts",
-   "line": 472,
+   "line": 476,
    "title": "C7 CSV import, tags, trash and undo work",
    "tags": [],
    "owners": [],
@@ -1012,7 +1012,7 @@
   {
    "id": "C8",
    "file": "c-customer.spec.ts",
-   "line": 602,
+   "line": 606,
    "title": "C8 the customer list is the first thing on screen",
    "tags": [],
    "owners": [
@@ -1045,6 +1045,30 @@
    ],
    "launch_covered": true,
    "state_run": "47583059387"
+  },
+  {
+   "id": "C9",
+   "file": "c-customer.spec.ts",
+   "line": 619,
+   "title": "C9 edit a customer from their page; the form fits the viewport and a refused edit stays open and says why",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts",
+    "/app/crm/contacts/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "unrecorded",
+   "state_jobs": [],
+   "results": {},
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts",
+    "/app/crm/contacts/<param>"
+   ],
+   "launch_covered": false
   },
   {
    "id": "C-WA1",
