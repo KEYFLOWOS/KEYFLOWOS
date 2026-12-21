@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401r2",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2199.09-L401r2.json",
+    "sha256": "76526a645cba0c7af82efb084c49254b32e3ca84932e1420305e61b83183b249"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "ec56585365d322e9ae2c6111b8b3ceda789d66b040380f47e29b551ba124db52"
+  },
+  "checked": "Delta review of r2 against r1 (script diff of flattened JSON): sha256 of the r2 file verified against the value given by the orchestrator. Only these paths differ: batch (L401r2), derivedFrom and notes.precedentsUsed[1] (L398 now certified), productGaps[16] (row 16543) followUp, and the new revision block (of L401, r 2, reason, 2 changes); no other field changed, every productGaps status/ledger tuple is identical (25 rows, 3 partial, 0 covered, 22 missing unchanged). Row 16543 now says a supplier's or vendor's scope of work is held by no draft found; I reran the author's search ('scope of work|contractor sow', case-insensitive) over 850 follow-up files (drive/, lean-L*/followups*) and it finds exactly 1 object, L095 FU-ATLAS-INSURED-REPAIR (insured repairs), as stated; my r1 finding (L036 does not hold it) is therefore resolved and the claim is true. L361 SUPPLIER-QUALITY reference retained. lean_check printed LEAN_OK and lane_check LANE_OK on the r2 payload. L398r2 certification in A444 confirmed in the ledger.",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "info",
+      "text": "Hold from REVIEW-17-2199.09-L401-reviewer-sonnet-L401 fixed; no new wrong fact found in the changed text.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "The r2 wording says L398r2 is certified in A444; confirmed in CL-LEAN-20261221-A444-r1 (ledger at 06:28:01Z, certified from LEAN-25-3011.00-L398r2.json / LEAN-45-2011.00-L398r2.json). Followups file name LEAN-L398-followups.json is the author's statement of the filed name.",
+      "fix": "None required."
+    }
+  ]
+}

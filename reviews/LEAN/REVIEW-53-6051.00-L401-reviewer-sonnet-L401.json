@@ -1,0 +1,72 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-6051.00-L401.json",
+    "sha256": "814b396d02e6923b979baee1eb9ee40fcd2e919eb589508287d1b3ce0a12028d"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "6108d8fc723dbaba86ff5e09e4aa1427e9a976c54933458a80f5b58128d97d98"
+  },
+  "checked": "53-6051.00 Transportation Inspectors at pin 6b50cc4fe6: lean_check (LEAN_OK) and lane_check (LANE_OK); O*NET 31 CSVs (17 tasks: 12 Core, 2 Supplemental, 3 untyped with null importance; lines 18540-18556; 126 rating rows; 8 software rows; occupation_data line 977; tier C; lane line 375; not already certified); term counts reproduced (cargo 0, stow 0, lashed 0, draft marks 0, placards 0, hazmat/dangerous goods 0, tonnage 0, freight 8, vessels 1, humidity 2); cited ranges verified; counts 0 covered / 2 partial (23850, 23852) / 15 missing. Partials tested hard against L355 14574, L322r2 10732, L172c2 12890, L375r2 7160 and 17-3025 L347r2 20513: consistent as record-keeping through a reachable v1 page; 23859, 23861, 23865, 23868, 23869 rated on the inspecting act (missing), differing from L175c2 8642/8643 which name recording. All 13 certified precedents sha-matched; ownedEvents empty so no false emitter; generator roles hold operations write plus settings read; no upload list; no law or licence named. Follow-ups: ROUTINE-CHECKLIST amendment has existing base in drive/LEAN-L003-followups.json; new content (shipment on a conveyance, securing per stow position, hold/draft/sounding readings, loading vs discharge condition) is not held by L170, L184, L355, L195 or uncertified L398 (L398 stated as uncertified).",
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 23856 followUp says a terminal's or carrier's own handling devices with their maintenance are 'the L041 and L204 amendments of L003 FU-ATLAS-EQUIPMENT-REGISTER'. L204 is a van odometer/fuel log; L041 is the business's own vehicles with defect report and repair. Neither names handling devices, forklifts or a third party's equipment. Gap named as held is not held by the cited draft (L334 precedent).",
+      "fix": "Reword to what L041/L204 hold (own vehicles), or state that no draft holds a client's or terminal's devices."
+    },
+    {
+      "severity": "hold",
+      "text": "scopeStatement and row 23860 followUp say a railway, shipping line or trucking company inspecting its own freight is asked of the owner by L072 FU-ATLAS-AIR-CARRIER-SCOPE with its L220 (water) and L228 (rail) amendments. No AIR-CARRIER-SCOPE object (L072, L189, L220, L228, L229, L233, L238, L262, L276, L290, L307, L315, L322, L341, L342) names trucking or road carriers; L072 covers air carriers only.",
+      "fix": "Drop 'trucking company' or say road carriers are covered by no draft."
+    },
+    {
+      "severity": "minor",
+      "text": "timing.finalCheckUtc note is shared text referring to rows 16538/16533 and a technician role that exist only in the 17 dossier; the scopeStatement has a garbled sentence ('A carrier's own staff is a carrier's own inspection staff (...) is a carrier's own operation').",
+      "fix": "Rewrite both for this occupation."
+    },
+    {
+      "severity": "minor",
+      "text": "Point (1) (shipment, cargo items, vessel) overlaps L109 FORWARDING-FILE points (1)-(2) without saying it reuses them; L172 CLIENT-ASSET-VERIFICATION point (5) (consignment inspected against a contract spec) is not named.",
+      "fix": "Say it reuses L109 (1)-(2) and name L172 (5)."
+    },
+    {
+      "severity": "minor",
+      "text": "ownedEventsNote lists intended event names that no draft names; the drafts say only 'emit events under a prefix of their own'.",
+      "fix": "Add the names to the draft or mark them as author judgement."
+    },
+    {
+      "severity": "minor",
+      "text": "Document-actions list (download as text file, email to the asking member) omits Print (page.tsx:820-842, 1128) and the Drive link/export, and does not say 'including'.",
+      "fix": "Add 'including' or name Print and the Drive link."
+    },
+    {
+      "severity": "minor",
+      "text": "Some precedent statements are abridged mid-sentence without marking; L284 20735 says 'operating conditions' where the original says 'operating condition effects'.",
+      "fix": "Mark the abridgement or quote exactly."
+    },
+    {
+      "severity": "minor",
+      "text": "L398 is cited as uncertified; ledgers CL-LEAN-20261221-A443 (L395) and A444 (L398) were written after the author's check, so the wording will be stale at certification.",
+      "fix": "Drop the 'uncertified' wording once A444 is recorded."
+    },
+    {
+      "severity": "minor",
+      "text": "followups note says not under 'loan.'; no v1 emitter exists for loan. at the pin (advice only, not an ownedEvents claim).",
+      "fix": "Optional: drop loan. from the list."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdicts: ROUTINE-CHECKLIST amendment of L003: PASS (base exists, content new against L170, L184, L355, L195, L398; correctly shaped). Minor: reuse L109 (1)-(2). FU-ATLAS-INVENTION-REGISTER belongs to the 17 batch: new, PASS.",
+      "fix": "None."
+    },
+    {
+      "severity": "info",
+      "text": "Process note: one scratch script was first placed in /home/user/work/scratch/ then moved to /tmp/rv401/; no repo file was changed.",
+      "fix": "None."
+    }
+  ]
+}

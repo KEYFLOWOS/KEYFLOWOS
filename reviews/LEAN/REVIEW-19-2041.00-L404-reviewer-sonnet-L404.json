@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L404",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2041.00-L404.json",
+  "sha256": "55688a073e64d2f3732fd4eee83de7bc203c73d85da4a17fe3ce33dbfbe87b7f"
+ },
+ "result": "HOLD",
+ "checked": "Environmental scientists dossier (19-2041.00). Hash matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 22 tasks (4610-4631, 12 Core, 10 Supplemental), every task text, type, IM and row number, all 22 'above N' ranks, 198 rating rows, 61 software rows (17 Hot, 7 In Demand), each tool row named in the prose, occupation_data:231, relevance.csv:231 tier C. Read every one of the 56 path:line cites at 6b50cc4fe6 (origin/main equals the pin). Re-ran the term searches on a git archive of the pin (3,438 files; pollut 4/4, contaminat 1, consent decree 0). Verified the generator needs operations write via HiddenModuleWrites (documents.controller.ts:21, status PATCH included), document status values and approver identity (documents.service.ts:493-526), Gmail send at revenue write and DTO with no attachment, note 10,000 chars, nine custom-field types, DocumentInstance has no contact field, V1 hidden routes (none used), approval filing levels, Staff and Front desk presets, policy-engine 20%/500 tiers. Recounted gaps: 22 = 0/3/19. Tested the 3 partials (15219, 15218, 1525) against the rating rule and against L300 16883/19978, L323 16871/16872/16859, L186c1 10842/10833, L279 23736: each is rated on a record a page keeps and the field, analysis, investigating and spoken parts are missing; none rests on D-381 (the document generator is only context, the Gmail email and contact note carry each partial); no health datum, no session named after one. Followed up L033/L145/L186 FU-ATLAS-PUBLIC-BODY-SCOPE amendments exist. Scanned 35 absolute-word sentences and checked about 20 against the code. HOLD on one false product claim in ownedEventsNote.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "ownedEventsNote says \"the 'document.' prefix belongs to the document generator\". False. The documents module emits no event at all (grep of apps/server/src/modules/documents for emit and eventType: none). The only 'document.' emitter in apps and packages is the AI document-intelligence service, 'document.extracted' (apps/server/src/modules/ai/document-intelligence.service.ts:397, consumed at contracts.service.ts:511); /^document\\./ is a flow-bridge pattern and a flow-router role hint (FILE_RECORDS_CLERK), not a generator emitter.",
+   "fix": "Reword: no prefix is claimed; the 'document.' prefix is emitted only by the AI document-intelligence service (document.extracted, document-intelligence.service.ts:397); the document generator emits no event. Or drop the clause."
+  },
+  {
+   "severity": "note",
+   "text": "15219 is the weakest partial: the task lists six channels and only 'written documents' is rated. It follows the certified L300 16883 and 19978 (partial on the Gmail email kept as a note) and differs from L323 16871 (missing, no written document), so it is consistent with the group and not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "ownedEventsNote 'Intended, not emitted: a result above a client's limit' is not stated as an event in the L183/L186 drafts (they describe an exceedance opening a finding); wording is a mild stretch.",
+   "fix": "say 'a finding opened by an exceedance' or drop it"
+  },
+  {
+   "severity": "note",
+   "text": "The certified 19-2043.00 (L248c2) payload could not be read: the Drive file for the id certified.py returns held a follow-up file, not the dossier. Its row 24022 (partial) is quoted via L300 and agrees with 15219/1525.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts and statuses were checked against the certified payloads (sha256 matched); all 55 'row N (text; code, status)' references across both dossiers match the payload status and task text. ledgers/ is unchanged between atlas 51a00b4 and HEAD, so the named-commit counts also hold today.",
+   "fix": "none"
+  }
+ ]
+}

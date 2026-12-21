@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401r2",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-6051.00-L401r2.json",
+    "sha256": "a6145817ac6938d0c3802a6cb0bc28364aba738795bc9a13176b3742e800e934"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "ec56585365d322e9ae2c6111b8b3ceda789d66b040380f47e29b551ba124db52"
+  },
+  "checked": "Delta review of r2 against r1 (script diff): sha256 of the r2 file verified. Differing paths: batch, derivedFrom and notes.precedentsUsed[1] (L398 certified), productGaps[10] (row 23860) followUp, productGaps[6] (row 23856) followUp, scopeStatement, and the new revision block (4 changes); nothing else changed and all 17 productGaps status/ledger tuples are identical (0 covered, 2 partial 23850/23852, 15 missing). scopeStatement: the only changes are the carrier sentence; r1's garbled phrase ('A carrier's own staff is a carrier's own inspection staff (...) is a carrier's own operation') now reads 'A shipping line's or railway's own inspection staff is a carrier's own operation', L072/L220/L228 references unchanged, and the sentence about a road haulier added; meaning of the rest (O*NET, term-search counts, onboarding labels) is byte-identical. Road haulier claim: with word boundaries, truck*/haul*/road carrier(s) appear in exactly 1 FU-ATLAS-AIR-CARRIER-SCOPE object (L290, a fuel truck's meter), as the author states; none of L072 and its amendments covers road carriers, so 'held by no draft found' is true. Handling-devices claim: L041/L204 hold the business's own vehicles (as stated); no draft holds a terminal's or carrier's cargo handling devices for inspection. lean_check LEAN_OK and lane_check LANE_OK on r2. L398r2 certification confirmed in A444.",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "info",
+      "text": "Both r1 holds (row 23856; row 23860 and scopeStatement) are fixed; the garbled-phrase cleanup changed no meaning.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 23856 says the search for 'forklifts?|handling (devices?|equipment)|cranes?' finds 'the business's own or hired equipment and search notes, not a third party's devices'. L092 FU-ATLAS-WORK-ORDER does list a customer's machine (crane, forklift) with the customer's fleet number as the unit of a repair work order. It is a repairer's record, not an inspector's record of a terminal's devices, so the 'held by no draft found' conclusion stands, but the description of the hits is incomplete.",
+      "fix": "Optionally add 'and a customer's machine as a repair work order unit (L092)' to the description."
+    },
+    {
+      "severity": "minor",
+      "text": "scopeStatement/row 23860 search description says the search 'of the FU objects of the follow-up files' finds 1 AIR-CARRIER-SCOPE object; across all FU objects the same search finds 30 objects (e.g. 'haulier' in ORDER-DELIVERY and PRODUCE-INTAKE, as a supplier or delivery party). The count of 1 is true only among FU-ATLAS-AIR-CARRIER-SCOPE objects, which is the object that matters.",
+      "fix": "Say 'among the FU-ATLAS-AIR-CARRIER-SCOPE objects'."
+    },
+    {
+      "severity": "minor",
+      "text": "The r2 wording says L398r2 is certified in A444; confirmed in CL-LEAN-20261221-A444-r1 (ledger at 06:28:01Z, certified from LEAN-25-3011.00-L398r2.json / LEAN-45-2011.00-L398r2.json). Followups file name LEAN-L398-followups.json is the author's statement of the filed name.",
+      "fix": "None required."
+    }
+  ]
+}

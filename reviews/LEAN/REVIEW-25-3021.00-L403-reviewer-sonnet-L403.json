@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L403",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-3021.00-L403.json",
+  "sha256": "fa4e9e8319936b07c67277ae1592a0c522479e29ff2f6b3f1d8829d4a02b63d5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "02c3a3f3265b4550592c5cc79fe8d367c4e5077586c3397a17fdca10e1f0f9de"
+ },
+ "result": "PASS",
+ "checked": "Self-Enrichment Teachers (25-3021.00), tier C, 30 rows: 0 covered, 6 partial (8676, 8683, 8675, 8692, 8684, 8693), 24 missing, recounted by script. Hashes of both payloads and followups.json match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 30 tasks task_statements.csv:7198-7227 (20 Core, 10 Supplemental), text, type, Task ID and IM equal task_ratings.csv rows (63038-63307, 270 rows), Core-first descending-IM order, every 'above N' rank reproduces; software 21 rows (20319-20339), 8 Hot, 0 In Demand, 15 elements, all rows match; description occupation_data.csv:352; relevance.csv:352 and lane file line 382 match. All 279 path:line cites resolve on 6b50cc4fe6 (git show) and the load-bearing ones were read: bookings.service.ts:1366-1380 (the clash query uses staffId, else serviceId, so a second overlapping booking is refused and a group class cannot be one booking per student; the dossier holds the class as a calendar event, one-to-one in its own slot), booking-form.tsx:245 (staff required in-app), calendar.controller.ts:448-450 and create-event-dialog.tsx:165-174 (no contact/staff/attendee sent), event-drawer.tsx:302-306 (Mark done), documents controller/service/page lines (version 1 at :314, AI tweak version, hand edit no version, status select, approval refused without identity, txt download), contact form Status/Lifecycle/Tags/Age Group, create-note 10,000, ContactNote fields, nine custom-field types, crm-access 'Only their book', Staff preset (bookings write; settings/team/ai/connect none; read elsewhere), approval-request filing levels (all nine types), approval.controller decide at operations write, policy-engine 500/tier 3 and 20%/tier 2, plans.ts 25/100 products and 1/3 locations, six adjustment reasons, Gmail DTO (to, subject, htmlBody), email-editor toolbar, v1-modules (Learn, Events, Procurement deferred; documents deliberately not counted as hidden; /app/inventory renders the stock page). Precedents: all 109 'certified Lxxx row N (statement; occ, status, ledger)' cites checked against the current certified payload by sha256 (sha matches certified.py), the statement text, the status and a ledger that certifies that sha, plus the 31 shorthand prec.py rows: 0 errors. Statement comparison against 25-1/2/3/4/9 payloads finds the same statement for 18 of 30 tasks, 2 partial (8683, 8692) and 16 missing, each as this dossier rates; all 6 partials rest on a record or schedule a v1 page keeps (student contact/notes/custom fields; class times as calendar events; stock; generator text under LC-D64(2) with operations write granted in roleAccess) and none on an unruled owner question (L068 audience question is named and no partial rests on it). No clinical datum or session named after one (OQ-ALB-01). Term searches reproduce exactly on my own pin extraction (3,438 files): 0 lines for self.enrichment, hobby|hobbies, cooking class, dance, art class|art studio, pottery, recreation; 7 for workshop at the seven cited places; document-taxonomy.ts has 0 lines for test, quiz, exam, lesson, course, syllabus, curricul, article; the emit search (student, learner, class, lesson, course, enrol, attendance, grade, exam, test, tutor, workshop, studio, instructor) finds 0, so ownedEvents [] is honest and the 'course.' flow-bridge/role-hint cites (key-cortex bridge :90, flow-router :36) are real; onboarding keyword replay reproduces all ten phrases. Sampled about 60 absolute-word sentences (no/only/none/nothing/cannot) across scope, rows, roles, approvals and events; each is a method statement, a quoted code fact that holds, or an author-judgement flag; the upload list is marked 'not a complete list' and no list is written as complete when it is not. No law, board, licence or 'regulated' data is asserted (ttNote and licensing UNVERIFIED, nothing named).",
+ "followupsNote": "followups.json has no new row and no amendment, so nothing can duplicate. Verdict PASS. Checked by script: WORK-LEDGER.json at the pin (in_flight 106, follow_ups 361, owner_queue 171 rows) has 0 rows each for student, tutor, self.enrichment, hobby, recreation, workshop, class pack|term pack, database architect, data model, schema design, data dictionary, stored procedure (as the author states); the FU objects of 844 followups files (drive/ and lean-L*/, L403 excluded) have 0 for self.enrichment, leisure|hobby|hobbies, database architect, data dictionary, stored procedure, 15-1243.00, 25-3021 and one unrelated 'data model' (FU-ATLAS-MEMBERSHIPS, L003). All 22 distinct draft-id/file pairs named on dossier rows exist in the named drive file, and the points named (L068 parts 1,3,4,5; L073 points 1-4 and 6; L220 and L239 and L252 amendments; L003 slot-capacity, service-consent and equipment-register; L004 staff-file; L013; L011; L033; L202, L057, L182, L051, L230, L048, L036, L026, L012, L002) say what the rows use them for. Every gap is a skilled/teaching/conferring act with no record, or is held by a named draft.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "timing: the edit that rewrote the three group-class passages (8665, 8668, 8684) was made after the recorded endUtc 2026-12-21T06:32:52Z and the timing fields were not updated, as the coordinator said. The timing note states no scan-hit or cite count, so no count is affected.",
+   "fix": "Optional: extend the timing note or endUtc to cover the in-place edit."
+  },
+  {
+   "severity": "note",
+   "text": "Group-class passages 8665, 8668 and 8684 and their new cites are correct: bookings.service.ts:1366-1380 is the assertSlotFree clash query (staffId when set, else serviceId, notIn CANCELLED/NO_SHOW), refused at :1385-1390, and booking-form.tsx:245 is the isComplete line requiring bookingStaffId. No passage holds a group class as one booking per student; the 8684 one-to-one booking of a Service naming the instructor is fine.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "updateStatus also refuses Approved while review tasks are pending (documents.service.ts:504-508); the rows describe approval without this condition. Not a false claim.",
+   "fix": "None."
+  }
+ ]
+}

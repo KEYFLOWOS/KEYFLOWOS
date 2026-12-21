@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L404r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2041.00-L404r2.json",
+  "sha256": "12b1b9a7a43de5908301e15d48c1067dd77fccf8897ff49fe19f64a82405326e"
+ },
+ "priorReview": {
+  "file": "REVIEW-19-2041.00-L404-reviewer-sonnet-L404.json",
+  "sha256": "1b9c0a4ef3e4e13eed95391a163db0db3614f996f12f03f92cb8f9f26429ca5b",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 19-2041.00 r2 against r1 by field diff. r2 hash 12b1b9a7... matched; revision.sourcePayloadSha256 equals the r1 hash 55688a07.... Only ownedEventsNote and revision differ, and revision.changes names exactly the one reworded clause. The new clause (the 'document.' prefix taken by the AI document-intelligence service's document.extracted, documents module emits no event) was checked at 6b50cc4fe6: document-intelligence.service.ts:397 is this.events.emit('document.extracted', and no emit or eventType exists in apps/server/src/modules/documents. lean_check printed LEAN_OK and lane_check LANE_OK on r2. ownedEvents stays empty, so no prefix is claimed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold from r1 repaired. The earlier minor notes (15219 borderline partial; 'Intended, not emitted' wording) are unchanged and remain notes.",
+   "fix": "none"
+  }
+ ]
+}

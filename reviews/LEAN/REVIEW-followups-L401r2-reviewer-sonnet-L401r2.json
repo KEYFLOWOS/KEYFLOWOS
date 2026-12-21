@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401r2",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "followups-r2.json",
+    "sha256": "ec56585365d322e9ae2c6111b8b3ceda789d66b040380f47e29b551ba124db52"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "ec56585365d322e9ae2c6111b8b3ceda789d66b040380f47e29b551ba124db52"
+  },
+  "checked": "Delta review of followups-r2.json against followups.json (script diff): sha256 verified. Differing paths: batch (L401r2), amendsDrafts[0].draftBatch (L398 described as certified in A444 instead of 'uncertified L398 draft'), and the new revision block (of L401, r 2, reason, one change). The new row FU-ATLAS-INVENTION-REGISTER and the amendment body (proposedNoteAddition, checkedAgainst, ids) are byte-identical, so my r1 PASS verdicts stand: INVENTION-REGISTER new (0 hits for patent/invention/intellectual property/trademark across WORK-LEDGER, PROGRAMME-PLAN, BUILD-MAP and all drive and lean-L* follow-up files), ROUTINE-CHECKLIST amendment has existing base in drive/LEAN-L003-followups.json and adds new content against L170, L184, L355, L195 and L398. The L398 wording is now accurate (A444 recorded 2026-12-21T06:28:01Z). Statuses unchanged.",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "info",
+      "text": "The only content change is the L398 certification wording; no other change.",
+      "fix": "None."
+    }
+  ]
+}

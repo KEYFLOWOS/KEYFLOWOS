@@ -1,0 +1,349 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A450-r1",
+  "ledgerSequence": "A450",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L403-L404-L401",
+  "timestampUtc": "2026-12-21T06:59:14Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L401",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "17-2199.09",
+    "53-6051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-2199.09",
+      "title": "Nanosystems Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L401",
+      "authorBatch": "L401",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2199.09-L401r2.json",
+        "sha256": "76526a645cba0c7af82efb084c49254b32e3ca84932e1420305e61b83183b249",
+        "bytes": 95250,
+        "driveFileId": "1Dgr09CvQwHx-P1iKazh01mp2qNT35LdY",
+        "receiptFile": "LEAN-17-2199.09-L401r2-receipt.json",
+        "receiptSha256": "664e0daf0fadbe948bc4276d8b68a061d02af6c48554cb78505e8931b2fcd02d",
+        "receiptDriveFileId": "1UyCMzMy5F6fCPJAUW6IZqWmEfeBXcHbt"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2199.09-L401r2-reviewer-sonnet-L401r2.json",
+        "sha256": "d05a0e75986cc27a4e5dbbce00c570a8cc424ddae9172e294ae9ea0c5eadd479",
+        "branchPath": "reviews/LEAN/REVIEW-17-2199.09-L401r2-reviewer-sonnet-L401r2.json",
+        "driveFileId": "1Z5VCJebj_e_lDLSuUTs_I9Tqo1KXJFQl",
+        "receiptSha256": "2238dcb1c5541d6fff79e71e3d0bcc3e527e92b5586b4cec66ed89de035f34fb",
+        "receiptDriveFileId": "17d-7cVEo2iNsd1l7cNHswjIuT6fXks13",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-17-2199.09-L401r2.json), revision 2 of batch L401 (batch field 'L401r2'), whose delta review is a PASS. The r1 payload (LEAN-17-2199.09-L401.json, sha256 e96aef4b1b95352a7cd64a56afdc2ad75c2ae1bdb5cefb41d622998c43b88677) was HELD by its reviewer and is kept as notes.holdReview (uploaded to Drive with a receipt, not certified). Tier C (relevance.csv:186, score 26.7, checked against the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 17-2199.09: 25 rows: 0 covered, 3 partial (16537, 16531, 16538), 22 missing (16540, 16532, 16546, 16533, 16542, 16545, 16536, 16539, 16535, 16541, 19669, 16534, 16544, 19671, 16543, 19670, 19673, 19677, 19676, 19674, 19672, 19675). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L401, batch 'L401r2', as found. Not a supersession: 17-2199.09 was never lean-certified before. Why the HOLD and what changed: the r1 review HELD because row 16543 (productGaps) mapped a contractor's scope of work to L036 FU-ATLAS-DELIVERABLE-REVISION, which holds the business's own project deliverables and not a contractor's or vendor's scope of work. r2 now says a supplier's or vendor's scope of work is held by no draft found (search named; L361 FU-ATLAS-SUPPLIER-QUALITY kept) and names L398 as certified (L398r2, CL-LEAN-20261221-A444-r1.json) instead of 'not yet certified'. The delta review (reviewer-sonnet-L401r2, script diff) confirmed only batch, derivedFrom, notes.precedentsUsed[1], productGaps row 16543 followUp and the revision block differ, reran the author's search ('scope of work|contractor sow' finds one object, L095 FU-ATLAS-INSURED-REPAIR) and found every status unchanged.",
+        "counts": {
+          "rows": 25,
+          "covered": 0,
+          "partial": 3,
+          "missing": 22,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16537",
+              "16531",
+              "16538"
+            ],
+            "missing": [
+              "16540",
+              "16532",
+              "16546",
+              "16533",
+              "16542",
+              "16545",
+              "16536",
+              "16539",
+              "16535",
+              "16541",
+              "19669",
+              "16534",
+              "16544",
+              "19671",
+              "16543",
+              "19670",
+              "19673",
+              "19677",
+              "19676",
+              "19674",
+              "19672",
+              "19675"
+            ]
+          }
+        },
+        "precedents": "as the author names them (notes.precedentsUsed): L334r2 (17-2051.00), L385 (17-2051.01), L277 (17-2081.00), L253c1 (17-2112.00), L373 (17-2121.00), L284 (17-2141.00), L174c2 (17-2199.03) and L365 (17-2199.11), the certified dossiers of minor group 17-2, read by script; ledgers named in productGapsNote || LEAN-45-2011.00-L398.json (same pin; its revision L398r2 is certified, CL-LEAN-20261221-A444-r1.json), for shared product fragments only || derivedFrom: New dossier, batch L401. Shared product fragments (bookings with notes, contact notes, generated documents, Gmail send, approvals and role presets) were taken by script (frags.json in /home/user/work/scratch/L401gen) from the L398 dossier LEAN-45-2011.00-L398.json, written on this same pin 6b50cc4fe6 (its revision LEAN-45-2011.00-L398r2.json is now certified, CL-LEAN-20261221-A444-r1.json), with the generator's input list corrected to name the tone (documents-tab.tsx:291-295, 654-656), and their key cites were re-read on this pin; the rows, ratings, records, journey, roles and notes were written for this occupation. Precedent statements and statuses were read by script (prec.py and statuses.py) from the certified payloads named in productGapsNote, each downloaded from Drive and matched by sha256 against the current certified payload of its id, the latest ledger entry in state/ATLAS-STATE.json ledgersReplayed order on the atlas checkout at 4140066.",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as the payload and its review state it; every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] (held review REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json) Row 16535 cites L004 COMPLAINT-LOG for a 'service request'; acceptable because the L018 amendment holds a technical-support case.",
+          "[minor] (held review REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json) ownedEventsNote lists intended event names that no draft names; the drafts say only 'emit events under a prefix of their own'.",
+          "[minor] (held review REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json) Document-actions list (download as text file, email to the asking member) omits Print (page.tsx:820-842, 1128) and the Drive link/export, and does not say 'including'.",
+          "[minor] (held review REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json) Some precedent statements are abridged mid-sentence without marking; L284 20735 says 'operating conditions' where the original says 'operating condition effects'.",
+          "[minor] (held review REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json) L398 is cited as uncertified; ledgers CL-LEAN-20261221-A443 (L395) and A444 (L398) were written after the author's check, so the wording will be stale at certification.",
+          "[minor] (held review REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json) followups note says not under 'loan.'; no v1 emitter exists for loan. at the pin (advice only, not an ownedEvents claim).",
+          "[minor] (final review REVIEW-17-2199.09-L401r2-reviewer-sonnet-L401r2.json) The r2 wording says L398r2 is certified in A444; confirmed in CL-LEAN-20261221-A444-r1 (ledger at 06:28:01Z, certified from LEAN-25-3011.00-L398r2.json / LEAN-45-2011.00-L398r2.json). Followups file name LEAN-L398-followups.json is the author's statement of the filed name."
+        ],
+        "holdReview": {
+          "file": "REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json",
+          "result": "HOLD",
+          "sha256": "8d5b7acebc32986c51bd425c2875ff10e55bd105717182299c27e4de9d1f19b5",
+          "payloadSha256": "e96aef4b1b95352a7cd64a56afdc2ad75c2ae1bdb5cefb41d622998c43b88677",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401",
+          "branchPath": "reviews/LEAN/REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json",
+          "driveFileId": "15Z3iraw0jjSO6s83PTvob09536lhxHL6",
+          "receiptSha256": "04132ada9bcbc9f36ce432c691c163401a56b3b2d0c7ed119268d6d1e05daea5",
+          "receiptDriveFileId": "1F6YEubFxc6eaVkxoJhTA7RhOqbHENijw"
+        },
+        "revision": {
+          "of": "L401",
+          "r": 2,
+          "reason": "Review HOLD (REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json): row 16543 mapped a contractor's scope of work to L036 FU-ATLAS-DELIVERABLE-REVISION, which does not hold it; plus the coordinator's instruction to update the stale 'not yet certified' wording about L398 (now certified as L398r2, CL-LEAN-20261221-A444-r1.json).",
+          "changes": [
+            "productGaps 16543 followUp: a supplier's or vendor's scope of work is now said to be held by no draft found, with the search named (was: held by L036 FU-ATLAS-DELIVERABLE-REVISION); the L361 FU-ATLAS-SUPPLIER-QUALITY reference is kept",
+            "derivedFrom and notes.precedentsUsed: L398 is no longer called 'not yet certified'; its revision L398r2 is named as certified in CL-LEAN-20261221-A444-r1.json"
+          ]
+        },
+        "r1Payload": {
+          "file": "LEAN-17-2199.09-L401.json",
+          "sha256": "e96aef4b1b95352a7cd64a56afdc2ad75c2ae1bdb5cefb41d622998c43b88677",
+          "bytes": 94086,
+          "driveFileId": "1odeIaP2YhYFo6MHD-qKaujSswKYaeRdU",
+          "receiptFile": "LEAN-17-2199.09-L401-receipt.json",
+          "receiptSha256": "04cfdb23799cd6a4d374e923e60e0e9ff6fa790a7922b33254738deba6330173",
+          "receiptDriveFileId": "18XZaOoAjSjyksd-MbWi9DYAn2WeXmxLm",
+          "status": "uploaded to Drive with a receipt, not certified"
+        }
+      }
+    },
+    {
+      "id": "53-6051.00",
+      "title": "Transportation Inspectors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L401",
+      "authorBatch": "L401",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-6051.00-L401r2.json",
+        "sha256": "a6145817ac6938d0c3802a6cb0bc28364aba738795bc9a13176b3742e800e934",
+        "bytes": 76311,
+        "driveFileId": "1YIvNfXeKVcZeJPU7-4QBRFvwPaGOwmOM",
+        "receiptFile": "LEAN-53-6051.00-L401r2-receipt.json",
+        "receiptSha256": "5b3d11d6c74598e7c99c79562295fcef915fc0902a13974804f1a35fe86e59ea",
+        "receiptDriveFileId": "17KsTczeYzqSoC4FOVlyP4xIDsafEREtB"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-6051.00-L401r2-reviewer-sonnet-L401r2.json",
+        "sha256": "f0364bfa463ea32bf91620c1c1332c1018c49b7eab860369834b7d73ff8d27ac",
+        "branchPath": "reviews/LEAN/REVIEW-53-6051.00-L401r2-reviewer-sonnet-L401r2.json",
+        "driveFileId": "1uOuXmgSCT4g2sQyDdXhKuNSMqegU632i",
+        "receiptSha256": "f9120d2e020cd701e6a9bca5d4d87dcff967c5ffba0a87b4de7a38be26e9dfc1",
+        "receiptDriveFileId": "1-TIPaJEcLbo46C8QlkJJfBaWmIGtJU4r",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-53-6051.00-L401r2.json), revision 2 of batch L401 (batch field 'L401r2'), whose delta review is a PASS. The r1 payload (LEAN-53-6051.00-L401.json, sha256 814b396d02e6923b979baee1eb9ee40fcd2e919eb589508287d1b3ce0a12028d) was HELD by its reviewer and is kept as notes.holdReview (uploaded to Drive with a receipt, not certified). Tier C (relevance.csv:977, score 26.9, checked against the payload's relevance field; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 53-6051.00: 17 rows: 0 covered, 2 partial (23850, 23852), 15 missing (23851, 23853, 23854, 23855, 23856, 23857, 23858, 23859, 23860, 23861, 23864, 23865, 23868, 23869, 23870). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L401, batch 'L401r2', as found. Not a supersession: 53-6051.00 was never lean-certified before. Why the HOLD and what changed: the r1 review HELD on two gaps mapped to drafts that do not hold them: row 23856 (a terminal's or carrier's handling devices) cited the L041 and L204 amendments of L003 FU-ATLAS-EQUIPMENT-REGISTER, which hold the business's own vehicles; and row 23860 and the scopeStatement said a trucking company's own inspection staff is asked by L072 FU-ATLAS-AIR-CARRIER-SCOPE (with its L220 and L228 amendments), which covers air, water and rail carriers and not road carriers. r2 says handling devices are held by no draft found (search named), limits the carrier-scope reference to a shipping line's or railway's own staff with a road haulier's own staff held by no draft found, rewrites the garbled scopeStatement sentence, and names L398 as certified (L398r2, CL-LEAN-20261221-A444-r1.json). The delta review (reviewer-sonnet-L401r2) confirmed only those paths differ, that the road-haulier search finds 1 FU-ATLAS-AIR-CARRIER-SCOPE object (L290, a fuel truck's meter) and that every status is unchanged.",
+        "counts": {
+          "rows": 17,
+          "covered": 0,
+          "partial": 2,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "23850",
+              "23852"
+            ],
+            "missing": [
+              "23851",
+              "23853",
+              "23854",
+              "23855",
+              "23856",
+              "23857",
+              "23858",
+              "23859",
+              "23860",
+              "23861",
+              "23864",
+              "23865",
+              "23868",
+              "23869",
+              "23870"
+            ]
+          }
+        },
+        "precedents": "as the author names them (notes.precedentsUsed): L322r2 (53-6051.01), L355 (53-6051.07), L375r2 (53-6011.00), L196c1 (53-6021.00), L060c1 (53-6031.00), L290 (53-6032.00), L175c2 (53-6041.00) and L197r2 (53-6061.00), the certified dossiers of minor group 53-6, and L172c2 (13-1041.04), read by script; ledgers named in productGapsNote || LEAN-45-2011.00-L398.json (same pin; its revision L398r2 is certified, CL-LEAN-20261221-A444-r1.json), for shared product fragments only || derivedFrom: New dossier, batch L401. Shared product fragments (bookings with notes, contact notes, generated documents, Gmail send, approvals and role presets) were taken by script (frags.json in /home/user/work/scratch/L401gen) from the L398 dossier LEAN-45-2011.00-L398.json, written on this same pin 6b50cc4fe6 (its revision LEAN-45-2011.00-L398r2.json is now certified, CL-LEAN-20261221-A444-r1.json), with the generator's input list corrected to name the tone (documents-tab.tsx:291-295, 654-656), and their key cites were re-read on this pin; the rows, ratings, records, journey, roles and notes were written for this occupation. Precedent statements and statuses were read by script (prec.py and statuses.py) from the certified payloads named in productGapsNote, each downloaded from Drive and matched by sha256 against the current certified payload of its id, the latest ledger entry in state/ATLAS-STATE.json ledgersReplayed order on the atlas checkout at 4140066.",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as the payload and its review state it; every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] (held review REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json) timing.finalCheckUtc note is shared text referring to rows 16538/16533 and a technician role that exist only in the 17 dossier; the scopeStatement has a garbled sentence ('A carrier's own staff is a carrier's own inspection staff (...) is a carrier's own operation').",
+          "[minor] (held review REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json) Point (1) (shipment, cargo items, vessel) overlaps L109 FORWARDING-FILE points (1)-(2) without saying it reuses them; L172 CLIENT-ASSET-VERIFICATION point (5) (consignment inspected against a contract spec) is not named.",
+          "[minor] (held review REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json) ownedEventsNote lists intended event names that no draft names; the drafts say only 'emit events under a prefix of their own'.",
+          "[minor] (held review REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json) Document-actions list (download as text file, email to the asking member) omits Print (page.tsx:820-842, 1128) and the Drive link/export, and does not say 'including'.",
+          "[minor] (held review REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json) Some precedent statements are abridged mid-sentence without marking; L284 20735 says 'operating conditions' where the original says 'operating condition effects'.",
+          "[minor] (held review REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json) L398 is cited as uncertified; ledgers CL-LEAN-20261221-A443 (L395) and A444 (L398) were written after the author's check, so the wording will be stale at certification.",
+          "[minor] (held review REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json) followups note says not under 'loan.'; no v1 emitter exists for loan. at the pin (advice only, not an ownedEvents claim).",
+          "[minor] (final review REVIEW-53-6051.00-L401r2-reviewer-sonnet-L401r2.json) Row 23856 says the search for 'forklifts?|handling (devices?|equipment)|cranes?' finds 'the business's own or hired equipment and search notes, not a third party's devices'. L092 FU-ATLAS-WORK-ORDER does list a customer's machine (crane, forklift) with the customer's fleet number as the unit of a repair work order. It is a repairer's record, not an inspector's record of a terminal's devices, so the 'held by no draft found' conclusion stands, but the description of the hits is incomplete.",
+          "[minor] (final review REVIEW-53-6051.00-L401r2-reviewer-sonnet-L401r2.json) scopeStatement/row 23860 search description says the search 'of the FU objects of the follow-up files' finds 1 AIR-CARRIER-SCOPE object; across all FU objects the same search finds 30 objects (e.g. 'haulier' in ORDER-DELIVERY and PRODUCE-INTAKE, as a supplier or delivery party). The count of 1 is true only among FU-ATLAS-AIR-CARRIER-SCOPE objects, which is the object that matters.",
+          "[minor] (final review REVIEW-53-6051.00-L401r2-reviewer-sonnet-L401r2.json) The r2 wording says L398r2 is certified in A444; confirmed in CL-LEAN-20261221-A444-r1 (ledger at 06:28:01Z, certified from LEAN-25-3011.00-L398r2.json / LEAN-45-2011.00-L398r2.json). Followups file name LEAN-L398-followups.json is the author's statement of the filed name."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json",
+          "result": "HOLD",
+          "sha256": "110e47a49f1399fd0773139656195c51ce0fd39fa7a231ddfef3e137f46a7efb",
+          "payloadSha256": "814b396d02e6923b979baee1eb9ee40fcd2e919eb589508287d1b3ce0a12028d",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401",
+          "branchPath": "reviews/LEAN/REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json",
+          "driveFileId": "1QP50HZnAVyAXJDVyOVbPdk12mhvpU0gt",
+          "receiptSha256": "19daedd500be0d4111fa155c321d76133c6be76a96cc6fb60a27758ea3dc7e1a",
+          "receiptDriveFileId": "1-MqT5xrxrsUWjLOvaEjb4hVbYWnwCeu6"
+        },
+        "revision": {
+          "of": "L401",
+          "r": 2,
+          "reason": "Review HOLD (REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json): row 23856 and row 23860 and the scopeStatement mapped gaps to drafts that do not hold them; plus the coordinator's instruction to update the stale 'not yet certified' wording about L398 (now certified as L398r2, CL-LEAN-20261221-A444-r1.json).",
+          "changes": [
+            "productGaps 23856 followUp: a terminal's or carrier's handling devices are now said to be held by no draft found (L041 and L204 hold a business's own vehicles), with the search named (was: held by the L041 and L204 amendments of FU-ATLAS-EQUIPMENT-REGISTER)",
+            "productGaps 23860 followUp: the carrier-scope reference now names a shipping line's or railway's own staff only, and says a road haulier's own staff is held by no draft found (was: a railway, shipping line or trucking company, all under FU-ATLAS-AIR-CARRIER-SCOPE)",
+            "scopeStatement: the same carrier sentence corrected, with the search for road carriers named (this also removes the garbled repeated phrase)",
+            "derivedFrom and notes.precedentsUsed: L398 is no longer called 'not yet certified'; its revision L398r2 is named as certified in CL-LEAN-20261221-A444-r1.json"
+          ]
+        },
+        "r1Payload": {
+          "file": "LEAN-53-6051.00-L401.json",
+          "sha256": "814b396d02e6923b979baee1eb9ee40fcd2e919eb589508287d1b3ce0a12028d",
+          "bytes": 74210,
+          "driveFileId": "115cyG5FP_hYp_GQj1gtv2sz2_3p6f1Zn",
+          "receiptFile": "LEAN-53-6051.00-L401-receipt.json",
+          "receiptSha256": "f602b86287e5c090ad6041bdc6648a6744479df765420d3a0f13d76d3f8d1d9b",
+          "receiptDriveFileId": "1ZRVp44CbsZF06zq_-LuYRltltkE51gOU",
+          "status": "uploaded to Drive with a receipt, not certified"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L401",
+        "file": "LEAN-L401-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L401; the r2 revision of followups.json, the file of record, accepted by the PASS delta review)",
+        "sha256": "ec56585365d322e9ae2c6111b8b3ceda789d66b040380f47e29b551ba124db52",
+        "driveFileId": "1ImZTLbFSCkIkaJzwmWH5FDj4n6dSHF22",
+        "receiptFile": "LEAN-L401-followups-r2-receipt.json",
+        "receiptSha256": "94b32a45d142613e9415f9a0d250e3e4dceef43fc16af6999801b9154c962ae4",
+        "receiptDriveFileId": "1PojU2BWoA3MdYyYZb9G6oUeleKy56Nk-",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L401",
+        "review": {
+          "file": "REVIEW-followups-L401r2-reviewer-sonnet-L401r2.json",
+          "result": "PASS",
+          "sha256": "74169e94dde1299b1b8c68cf4a525d2e410851a6866b98f0d15ac6107725be9c",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401r2",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "ec56585365d322e9ae2c6111b8b3ceda789d66b040380f47e29b551ba124db52",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L401r2-reviewer-sonnet-L401r2.json",
+          "driveFileId": "1P8iqP9OwDSpuEQzCEoahF2Ylpy0DlecI",
+          "receiptSha256": "dfa2c5890bf53c0cf80bc77bca6120e078e5d2ba7e1a05109471bfdf0b819ca2",
+          "receiptDriveFileId": "1yYzp2_fHX6ANybXLmTIbh7H3T-d7XrGl",
+          "note": "delta review of followups-r2.json against followups.json: only batch (L401r2), amendsDrafts[0].draftBatch (L398 described as certified in A444 instead of 'uncertified L398 draft') and the revision block differ; the new row and the amendment body are byte-identical and the r1 PASS verdicts stand"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "ONE new row (draft only): FU-ATLAS-INVENTION-REGISTER, from 17-2199.09 (row 16538): the business's own inventions and their patent filings (invention record, each application with office, number, dates, agent and status, action dates with reminders, disclosure text kept by version through L036 and L011); new against WORK-LEDGER, PROGRAMME-PLAN, BUILD-MAP and the 436 drive and lean-L* files (0 hits for patent, invention, intellectual property, trademark).",
+          "ONE amendment (draft only) of L003 FU-ATLAS-ROUTINE-CHECKLIST, from LEAN-53-6051.00-L401: a shipment on its conveyance as the subject of a survey (securing per cargo item or stow position, readings kept at loading and discharge, condition at discharge set beside condition at loading sharing the L195 receiving tally shape, report as a fixed version), additive to the L027, L059, L170, L184, L355 and L398 amendments.",
+          "followups-r2.json (batch 'L401r2', authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L401) changes only amendsDrafts[0].draftBatch: the L398 amendment is named as certified (LEAN-L398-followups.json, CL-LEAN-20261221-A444-r1.json); reviewed PASS."
+        ]
+      },
+      {
+        "batch": "L401",
+        "file": "LEAN-L401-followups.json",
+        "sourceFile": "followups.json (batch folder L401; r1, kept for the record; superseded by followups-r2.json)",
+        "sha256": "6108d8fc723dbaba86ff5e09e4aa1427e9a976c54933458a80f5b58128d97d98",
+        "driveFileId": "1M_oYWWuwQTnih54VU-8h9QxC1zOH6btL",
+        "receiptFile": "LEAN-L401-followups-receipt.json",
+        "receiptSha256": "a583173d204a2ab2ad28127709b5e47b957c2846a41412dda79c4faf80fe8715",
+        "receiptDriveFileId": "1nhKRf4dZg5BgVmzkE48s5uqFzP5EdAUM",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L401",
+        "review": {
+          "file": "REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json",
+          "result": "HOLD",
+          "sha256": "8d5b7acebc32986c51bd425c2875ff10e55bd105717182299c27e4de9d1f19b5",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "6108d8fc723dbaba86ff5e09e4aa1427e9a976c54933458a80f5b58128d97d98",
+          "branchPath": "reviews/LEAN/REVIEW-17-2199.09-L401-reviewer-sonnet-L401.json",
+          "driveFileId": "15Z3iraw0jjSO6s83PTvob09536lhxHL6",
+          "receiptSha256": "04132ada9bcbc9f36ce432c691c163401a56b3b2d0c7ed119268d6d1e05daea5",
+          "receiptDriveFileId": "1F6YEubFxc6eaVkxoJhTA7RhOqbHENijw",
+          "note": "the r1 follow-up verdicts are in the two r1 payload reviews: FU-ATLAS-INVENTION-REGISTER new, PASS (17-2199.09 review); ROUTINE-CHECKLIST amendment of L003 PASS (53-6051.00 review, REVIEW-53-6051.00-L401-reviewer-sonnet-L401.json); the review result shown is that review's payload result (HOLD), not the follow-up verdict"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "Same row and amendment as followups-r2.json; r1 says the L398 amendment is 'the uncertified L398 draft', the only difference (see followups-r2.json)."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L401: ONE new row (FU-ATLAS-INVENTION-REGISTER) and ONE amendment (L003 FU-ATLAS-ROUTINE-CHECKLIST); followups-r2.json is the file of record, followups.json r1 kept for the record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L401 (two new occupations under LC-D65), both certified from r2 (PASS on delta reviews after r1 HOLDs, notes.holdReview); relevanceTier 'C' on each entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified r2 payloads, run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as the payload and its review state it; every product cite is path:line on it)",
+    "Both dossiers HELD at r1 (gaps mapped to drafts that do not hold them: 17-2199.09 row 16543 L036 vs a contractor's scope of work; 53-6051.00 row 23856 L041/L204 vs terminal handling devices, row 23860 and scopeStatement L072 AIR-CARRIER-SCOPE vs trucking) and PASSED at r2 in delta reviews by reviewer-sonnet-L401r2.",
+    "Authors as each file declares, recorded as found: r1 and r2 payloads, followups.json and followups-r2.json session_017o9EBhgSujo8htk3tDp9Gr/author-L401 (batch field 'L401' on r1 files and 'L401r2' on r2 files). Reviewers as declared: reviewer-sonnet-L401 (the two r1 HOLD reviews) and reviewer-sonnet-L401r2 (both r2 delta reviews and the followups-r2 delta review), all claude-sonnet-5-5. Recorder recorder-L403-L404-L401 (this session). No session is two of these.",
+    "Counts (from the files, by script, r2 payloads): 17-2199.09: 25 rows: 0 covered (none), 3 partial (16537, 16531, 16538), 22 missing (16540, 16532, 16546, 16533, 16542, 16545, 16536, 16539, 16535, 16541, 19669, 16534, 16544, 19671, 16543, 19670, 19673, 19677, 19676, 19674, 19672, 19675). 53-6051.00: 17 rows: 0 covered (none), 2 partial (23850, 23852), 15 missing (23851, 23853, 23854, 23855, 23856, 23857, 23858, 23859, 23860, 23861, 23864, 23865, 23868, 23869, 23870). No status changed at r2 (each delta review says so).",
+    "Follow-ups: ONE new row FU-ATLAS-INVENTION-REGISTER (17-2199.09, row 16538) and ONE amendment of L003 FU-ATLAS-ROUTINE-CHECKLIST (53-6051.00); followups.json r1 PASS (verdicts inside the two r1 payload reviews); followups-r2.json PASS (REVIEW-followups-L401r2-reviewer-sonnet-L401r2.json), only the L398 certified wording changed; r2 is the file of record, r1 kept for the record.",
+    "Reviewer backlog (left in the review files; nothing edited): r1 minors on both dossiers (ownedEventsNote lists intended event names no draft names; the document-actions list omits Print and the Drive link and does not say 'including'; some precedent statements abridged mid-sentence, e.g. L284 20735; 'loan.' in the followups no-emitter list; and for 53-6051.00 the timing.finalCheckUtc note refers to rows and a technician role of the 17 dossier, point (1) overlaps L109 FORWARDING-FILE (1)-(2) without saying it reuses them and L172 (5) is not named; 17-2199.09 row 16535 cites L004 COMPLAINT-LOG for a service request, acceptable); r2 minors (53-6051.00 row 23856's description of the search hits omits that L092 FU-ATLAS-WORK-ORDER lists a customer's machine (crane, forklift) as a repair work order unit, a repairer's record, so 'held by no draft found' stands; the road-carrier count of 1 is true among FU-ATLAS-AIR-CARRIER-SCOPE objects, 30 across all FU objects; the L398r2 wording confirmed in A444).",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names before upload. All eleven files (four payloads r1 and r2, followups.json and followups-r2.json as LEAN-L401-followups.json and LEAN-L401-followups-r2.json, five reviews) were copied byte-exact to /home/claude/up/L401, uploaded to Drive Claude/, read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L401/receipts/.",
+    "Lean total: 670 before, 672 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 670,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261221-A449-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 672
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

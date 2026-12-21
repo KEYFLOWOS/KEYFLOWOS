@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L404",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3051.00-L404.json",
+  "sha256": "864304982271e336882cd0fb77d4e85dbc73b6c75df838b888f7e03f269ea8c7"
+ },
+ "result": "PASS",
+ "checked": "School bus drivers dossier (53-3051.00). Hash matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: 17 tasks (18207-18223, 16 Core, 1 Supplemental), every task text, type, IM, row numbers, all 17 'above N' ranks, 153 rating rows, 3 software rows (1 Hot, 0 In Demand), occupation_data:957, relevance.csv:957 tier C. Read all 51 path:line cites at 6b50cc4fe6. Read assertSlotFree in full (bookings.service.ts:1347-1395): with a staff member it clashes on staffId, so a second overlapping run for the same driver is refused; the dossier holds one run as one booking for the school or family and never one booking per pupil (scanned for pupil/per-student wording). Checked the booking-completed email and review request (flow.listener.ts:705-712, review-solicitation.service.ts:38-44 needs a contact email, transactional-email.service.ts:463-466 type off and 506-508 do-not-contact), the Complete button (booking-detail-drawer.tsx:726-733), the in-app form needing a staff member (booking-form.tsx:245), Asset Registry fields and four-value status enum, StaffMember model (no credential or expiry), Staff/Front desk presets, expenses write grant, approval filing levels (nine types), refund 500 Tier 3, Contact statuses LEAD/PROSPECT/CLIENT/LOST, Mark done. Reproduced the term searches on the pin (school bus 0, bus routes 0, pupils 0, students 2, odometer|mileage 2, first aid 1). Recounted gaps: 17 = 0/2/15. Tested the 2 partials (23725 reports, 23727 record routes) against the rating rule and L279 23748/23752 and L230r3 18797: both name a record, driving, checking, escorting, cleaning, reading maps and first-aid rows are all missing, and 23731 is correctly missing against L279 23736. No health datum, no pupil entered. Sampled 35 absolute-word sentences and checked about 20 against code. All 55 precedent references match the certified payloads.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "scopeStatement and rows 23719/23724 cite FU-ATLAS-PUBLIC-BODY-SCOPE with the L145 amendment; the L145 amendment concerns libraries of state schools, not pupil transport. Both L145 and L186 amendments exist as cited, but the closer amendment for a public transit body is L166 (public railways and transit bodies). Cites are accurate as parentheticals, the open question is still held by the L033 ruling.",
+   "fix": "optionally add the L166 transit-body amendment to the reference"
+  },
+  {
+   "severity": "note",
+   "text": "Journey step 4 lists the booking-completed email and review request only; a completed booking also can draft an invoice (when the service invoices on completion) and schedule rebook follow-ups. Nothing claimed is false.",
+   "fix": "optionally say 'among other follow-ups'"
+  },
+  {
+   "severity": "note",
+   "text": "bookings.service.ts cite 1366-1381 runs one line past the clash query (1366-1380); harmless.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts and statuses were checked against the certified payloads (sha256 matched); all 55 'row N (text; code, status)' references across both dossiers match the payload status and task text. ledgers/ is unchanged between atlas 51a00b4 and HEAD, so the named-commit counts also hold today.",
+   "fix": "none"
+  }
+ ]
+}

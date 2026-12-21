@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L404",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "99dd7ca038ae65eaddfa451f037400fa11664e764eefd551acbda6dd674bd86d"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L404 (rows [] and amendsDrafts []). Hash matched. Confirmed no row is needed or owed: every drafted id the dossiers cite (13 ids, 31 draft files) exists in drive/LEAN-Lnnn-followups.json as a row or amendment, including FU-ATLAS-PUBLIC-BODY-SCOPE L033, L145 and L186; the amendment texts contain the named content (L186 environmental regulator and sewerage authority and permit-limit monitoring, L197 stops and zero-on-board, L150 point 2 school report, L166 spill, L041/L204 vehicle and odometer, L020 credential). Re-ran the searches: WORK-LEDGER at 6b50cc4fe6 has 106/361/171 rows and 0 rows for school bus, pupil, student, pollut, environmental; draft files on disk (439 now, 437 stated, other batches still writing): school bus 0, environmental health 0, environmental data/monitoring/accident/incident 0, consent decree 0, school run/transport/contract 2, bus routes 1, as labelled.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verdict: no new row and no amendment is correct. Gaps named as held are held by the cited drafts; the rest are physical, inspecting, spoken, learning, research or planning acts rated missing without a record. File count differs by two from the stated 437 because the folders were still being written.",
+   "fix": "none"
+  }
+ ]
+}

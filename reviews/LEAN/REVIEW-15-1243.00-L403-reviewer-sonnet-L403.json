@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L403",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1243.00-L403.json",
+  "sha256": "9339d0298bb1d1323feeac9eb1dac3b7843a1b1ba7a885209bdd871b280d3156"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "02c3a3f3265b4550592c5cc79fe8d367c4e5077586c3397a17fdca10e1f0f9de"
+ },
+ "result": "PASS",
+ "checked": "Database Architects (15-1243.00), tier C, 25 rows: 0 covered, 3 partial (16115, 16112, 16105), 22 missing, recounted by script. Hashes of both payloads and followups.json match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 25 tasks task_statements.csv:2387-2411 (24 Core, 1 Supplemental), text, type, Task ID and IM equal task_ratings.csv rows (20234-20458, 225 rows), order and every 'above N' rank reproduce; software 322 rows (7843-8164), 112 Hot, 13 In Demand (the 13 named), 59 elements, every listed tool row matches, the cited Erwin/UML/CRM rows 8099, 8155, 7892, 8063, 8117 are right; description occupation_data.csv:120; relevance.csv:120 matches. All 213 path:line cites resolve on 6b50cc4fe6 and the key ones were read: documents controller/service/page, document-taxonomy.ts:224, 234, 254 (SOP, Change Log Template, Data Handling Policy; 0 lines for database, schema, data model), documents.service.ts:781-836 (a generated document is emailed only to the asking member or the business's first member: true), Gmail DTO and compose-modal, bookings.controller.ts:170-179 and 204-207, Booking schema fields (:3871, 3875, 3888-3889), booking-detail-drawer Complete at :726-733, quote create :1291-1298 and public acceptance with termsVersion :1254-1269, quotes-panel accept, booking.completed emit at bookings.service.ts:720 with invoice only when the service is priced and a balance remains (issueFinalInvoice, price<=0 refused) and the review request scheduled on every booking.completed (not tied to price), trinidad-compliance-rules.ts:60-67, flow-router.service.ts:16 ('document.' to FILE_RECORDS_CLERK), bridge pattern /^calendar\\./ at :88 versus the calendar_event.* emitters. Precedents: all 40 distinct 'certified Lxxx row N' cites across 14 certified payloads checked by sha256, statement, status and ledger: 0 errors; 7 same-statement rows in L202c1 are all missing as stated; the three partials follow certified partials for the same acts (L333 16127/16129/16119, L205c1 14668, L202c1 1298, L230r5 14649, L346r2 16229, L261r2 14728) with the design, enforcing and diagram halves rated missing as in L333 16128, L230r5 14658, L182c1 3476; the record-keeping duties (16106 code, 21656 internal costing under LC-D63b) are missing for the cited certified reasons. The emit search for database, schema, data_model, datamodel, migration, backup, cluster, query, project, requirement, change_request, standard, architecture reproduces exactly 12 lines, all in the deferred projects module at the 12 cited places; ownedEvents [] is honest. Term search (3,438 files) reproduces: 0 for database architect, data dictionary, stored procedure. No law, standard, regulator or 'regulated' data is asserted (ttNote and licensing UNVERIFIED). roleAccess, the nine approval types and their filing levels, the Staff preset and the money-limit statements (Autonomy 'Max daily spend', Authority Grants 'Max Amount') match the code. Sampled about 40 absolute-word sentences; each holds or is a method or author-judgement statement; the upload list is marked 'not a complete list'.",
+ "followupsNote": "followups.json has no new row and no amendment, so nothing can duplicate. Verdict PASS. Checked by script: WORK-LEDGER.json at the pin (in_flight 106, follow_ups 361, owner_queue 171 rows) has 0 rows each for student, tutor, self.enrichment, hobby, recreation, workshop, class pack|term pack, database architect, data model, schema design, data dictionary, stored procedure (as the author states); the FU objects of 844 followups files (drive/ and lean-L*/, L403 excluded) have 0 for self.enrichment, leisure|hobby|hobbies, database architect, data dictionary, stored procedure, 15-1243.00, 25-3021 and one unrelated 'data model' (FU-ATLAS-MEMBERSHIPS, L003). All 22 distinct draft-id/file pairs named on dossier rows exist in the named drive file, and the points named (L068 parts 1,3,4,5; L073 points 1-4 and 6; L220 and L239 and L252 amendments; L003 slot-capacity, service-consent and equipment-register; L004 staff-file; L013; L011; L033; L202, L057, L182, L051, L230, L048, L036, L026, L012, L002) say what the rows use them for. Every gap is a skilled/teaching/conferring act with no record, or is held by a named draft.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "timing.finalCheckUtc carries a long method note listing scan words but states no scan-hit or cite count, so there is no count to reproduce. The journey's 'unless that type is off' wording about booking-completed and review-request emails omits Do Not Contact, which also stops them; the sentence does not claim otherwise and ties neither email to price.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "The 15-1243.00 row 16099 context cites contact tasks (crm.controller.ts:1279-1282) and rows use 'free text in places including a dated contact note'; both hold. Missing rows rest on skilled acts with no record, as the L202c1 and L333 precedents.",
+   "fix": "None."
+  }
+ ]
+}

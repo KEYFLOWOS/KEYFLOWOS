@@ -1,0 +1,62 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L401",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2199.09-L401.json",
+    "sha256": "e96aef4b1b95352a7cd64a56afdc2ad75c2ae1bdb5cefb41d622998c43b88677"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "6108d8fc723dbaba86ff5e09e4aa1427e9a976c54933458a80f5b58128d97d98"
+  },
+  "checked": "17-2199.09 Nanosystems Engineers at pin 6b50cc4fe6: lean_check (LEAN_OK) and lane_check (LANE_OK); O*NET 31 CSVs (25 tasks, 17 Core/8 Supplemental, lines 3771-3795, 225 rating rows, 49 software rows, occupation_data line 186, tier C, lane line 378, not already certified); term counts reproduced over 3,438 files (microscop 0, lab notebooks 0, grant proposals 0, nano 17 all nanoid, patents? 4, invention 2); all 83 cited ranges across 49 files exist and ~60 key ones read; counts 0 covered / 3 partial (16537, 16531, 16538) / 22 missing; 16532 Supervise rated missing against L244c1 233 and L234r2 21677; grant/proposal and report partials match the 17-2 corpus; all 13 certified precedents sha-matched; ownedEvents empty so no false emitter; roles using the document generator hold operations write plus settings read; no upload list claimed; no law/board/licence named; Free plan warehouses 1 at plans.ts:360. Follow-ups: FU-ATLAS-INVENTION-REGISTER searched across WORK-LEDGER, PROGRAMME-PLAN, BUILD-MAP and 436 drive/lean-L* files (822 FU objects): 0 hits for patent, invention, intellectual property, trademark.",
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 16543 followUp says 'a contractor's scope of work issued by revision is L036 FU-ATLAS-DELIVERABLE-REVISION'. L036 and its L048, L152, L155, L310 amendments cover the business's own project deliverables (drawings, reports) issued by revision; none mentions contractor, vendor, supplier or scope of work ('scope of services' appears only in L036 FU-ATLAS-SOLUTION-QUOTE for the business's own quote). A gap named as held is not held by the cited draft (L334 precedent).",
+      "fix": "Drop the contractor scope-of-work clause or reword it to what L036 holds; if kept as a gap, say no draft holds it. The L361 supplier-and-contractor-quality reference is valid."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 16535 cites L004 COMPLAINT-LOG for a 'service request'; acceptable because the L018 amendment holds a technical-support case.",
+      "fix": "None required."
+    },
+    {
+      "severity": "minor",
+      "text": "ownedEventsNote lists intended event names that no draft names; the drafts say only 'emit events under a prefix of their own'.",
+      "fix": "Add the names to the draft or mark them as author judgement."
+    },
+    {
+      "severity": "minor",
+      "text": "Document-actions list (download as text file, email to the asking member) omits Print (page.tsx:820-842, 1128) and the Drive link/export, and does not say 'including'.",
+      "fix": "Add 'including' or name Print and the Drive link."
+    },
+    {
+      "severity": "minor",
+      "text": "Some precedent statements are abridged mid-sentence without marking; L284 20735 says 'operating conditions' where the original says 'operating condition effects'.",
+      "fix": "Mark the abridgement or quote exactly."
+    },
+    {
+      "severity": "minor",
+      "text": "L398 is cited as uncertified; ledgers CL-LEAN-20261221-A443 (L395) and A444 (L398) were written after the author's check, so the wording will be stale at certification.",
+      "fix": "Drop the 'uncertified' wording once A444 is recorded."
+    },
+    {
+      "severity": "minor",
+      "text": "followups note says not under 'loan.'; no v1 emitter exists for loan. at the pin (advice only, not an ownedEvents claim).",
+      "fix": "Optional: drop loan. from the list."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdicts: FU-ATLAS-INVENTION-REGISTER is new (not held by any existing draft): PASS. The ROUTINE-CHECKLIST amendment belongs to the 53 batch (see that review).",
+      "fix": "None."
+    },
+    {
+      "severity": "info",
+      "text": "Process note: one scratch script was first placed in /home/user/work/scratch/ then moved to /tmp/rv401/; no repo file was changed.",
+      "fix": "None."
+    }
+  ]
+}
