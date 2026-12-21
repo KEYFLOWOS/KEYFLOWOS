@@ -1,0 +1,112 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-21T16:00:51Z",
+  "runEndUtc": "2026-12-21T16:06:20Z",
+  "cursorBefore": {
+    "Claude": 227,
+    "ChatGPT": 451,
+    "Antigravity": 556
+  },
+  "cursorAfter": {
+    "Claude": 227,
+    "ChatGPT": 452,
+    "Antigravity": 557
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261221T151724Z-001"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261221T160620Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261221-r266.md",
+      "sha256": "0456f9675378eba750464a4b910ecad9ddce68575da39dc29d88f32593963ceb",
+      "driveId": "1NP29tGbt7_BVgbJ0Iel_r1jj6w4eruut"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261221-r266-receipt.json",
+      "sha256": "73a552727e3c2534de6b2d12c79d84fa001ef4d61e64a8a19a82f241645f0a47",
+      "driveId": "1JqmIsky4gWDKYyiUiFJdnLBDNsGGd83s"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261221-r293.md",
+      "sha256": "adb0c7f25b85207a8054b7710ae2a509213d91e7ce467aefd847f9d4e8a3938b",
+      "driveId": "1SfDE0DOVuCVFLROE4as6kkBx1nyT44ig"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261221-r293-receipt.json",
+      "sha256": "01e45f55fdacc99e4b7977216205bf7c64c89ae7b63ce009594b4bd146d3d04f",
+      "driveId": "1Evi4QRPs_GK-IU_vmkAPgW-ZkRix7GHI"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261221-r320.json",
+      "sha256": "60a0255840f1935615909865a3820b3a3aa4ba48e2fe7410621ac2d09501c0f0",
+      "driveId": "10MzVeHcI1xBgBz4d4k3s2ZACk-cMEn7E"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261221-r320-receipt.json",
+      "sha256": "05e36e6ee02633a7bbdbe6c27a838283ae2e27e29610b6a172cd2c70f2ed38b1",
+      "driveId": "1Efa7DK2AmWGasPMBw49y_1CELzWo9r70"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261221T160620Z-001.json",
+      "sha256": "2794525a06a4ba8df7fc4d910ba504217c7699b98c66b5eadfac02deaaaf8531",
+      "driveId": "1kyWLPp5PUSHMC880bCpFtcPyIYRioBG9"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261221T160620Z-001-receipt.json",
+      "sha256": "8e631024bd15173f5fa3a69192c021cfc1a196184974a89b6716420fecf588ad",
+      "driveId": "1gnEc-Cl5d2CkagzfMqPSKNYhSZCXAO6B"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261221T160620Z.json",
+      "sha256": "8956b6c00f04feff77d3e8de61ee4ae68a7a581c69e9d5077486538a7fa0c63d",
+      "driveId": "1Jz7hBRM0eMRdU8nZZN3faOb6Cj7CGztr"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261221T160620Z-receipt.json",
+      "sha256": "490bbbe6c7610044d071b852140b1de061933a943b17886bb689677a891087e9",
+      "driveId": "1OFP7b8S6_4FfhOv4qGPHSDJunfLlQu92"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261221T160620Z.json",
+      "sha256": "4ae103b577dbdae9c27b7de8523c37ca4e46080aff3603dd6f239c410233f5fd",
+      "driveId": "179UDBDizc3yOM5_NX6UMUunsHrXiFffo"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261221T160620Z-receipt.json",
+      "sha256": "c49d675a420062ca32a9081d926a1f2f78246aa041e55ab700d9a6b0ee1b79aa",
+      "driveId": "1n4NJNyXOFPbYRBUWb7WJE_GqJPOGeztw"
+    }
+  ],
+  "judgementStepsUsed": 4,
+  "evalScore": {
+    "v2_dev": {
+      "cases": 114,
+      "firstTry": 0.9649,
+      "passAtAllK": 0.9649,
+      "missedHold": 0,
+      "falseHold": 4,
+      "falseHoldRate": 0.043,
+      "releaseGate": "PASS"
+    },
+    "v2_holdout": {
+      "cases": 55,
+      "firstTry": 0.9273,
+      "passAtAllK": 0.9273,
+      "missedHold": 2,
+      "falseHold": 2,
+      "falseHoldRate": 0.0444,
+      "releaseGate": "BLOCKED"
+    },
+    "v3_legalGates": "BLOCKED on evals/run_evals.py blob b958508c (sha256 6a23ff78195a5c86e35d1459d3dee259d541fb258719577129d1d4d66fa92295; AG-EVAL-LEGALGATES-v3-dev84-20261211-blind.jsonl sha256 6abe31bc85e088088558fc9ba40fdfa38b643d770fa7086ffaa6d1d98a609e79; selfCalibrated=false)"
+  },
+  "stateBefore": "63602ec82c25e72039bf5e15a901a9b77f898e716add745a9da1c94171907e87",
+  "stateAfter": "3a9d0f63e519e69eea07be7d88064052c7d681d06c4e45f4969200ec56d53cff",
+  "errors": [
+    "No blocking errors; initial GraphQL statusCheckRollup timed out on 140 PRs so PR mergeStateStatus/mergeable queried cleanly without rollup and #897/#898 check-runs fetched individually via REST"
+  ],
+  "oneLine": "AG557@129d58db1: CL=227,CG=452(+ACK r269 ont STALE confirmed,fix r320),0 dir; main@877464865(+0m,0md,#897/#898 settled);140PR(+5) 35C/12B/2U/88?/3D;C06r149;l782(A501,A503-506,532l,s62);r266/293/320,s557;PASS;D8 BLK"
+}
