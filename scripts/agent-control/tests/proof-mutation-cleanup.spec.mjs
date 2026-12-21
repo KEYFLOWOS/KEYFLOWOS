@@ -695,7 +695,7 @@ test('PMC-16 (FU-EBUSY-TASKKILL-FALLBACK-TEST): Windows taskkill failure falls b
   );
   assert.equal(summary.results[0].verdict, 'HARNESS', JSON.stringify(summary.results[0]));
   assert.equal(summary.results[0].stage, 'baseline-stopped');
-  assert.equal(summary.warnings.some((w) => w.code === 'KILL_FAILED' && /taskkill \/PID 4321/.test(w.detail)), true, JSON.stringify(summary.warnings));
+  assert.equal(summary.harness_warnings.some((w) => w.code === 'KILL_FAILED' && /taskkill \/PID 4321/.test(w.detail)), true, JSON.stringify(summary.harness_warnings));
 });
 
 
