@@ -229,5 +229,41 @@ describe('KEY-TOOL-DOMAIN-HIDE: one sight per business, from its own records and
     vi.advanceTimersByTime(5);
     const afterInv = await keyToolSightFor(prisma, 'biz_age_2', fresh, { legacyModules: reader });
     expect(afterInv).not.toBe(fresh);
+
+    // Unstamped carried sights (missing resolvedAt) fail closed as stale so they are always re-resolved.
+    const unstamped = { ...fresh, resolvedAt: undefined };
+    expect(isKeyToolSightFresh(unstamped, 'biz_age_2')).toBe(false);
+    expect(toolSightCarriedBy({ toolSight: unstamped }, 'biz_age_2')).toBeNull();
+
+    // Cached legacy list carries its original readAt into resolvedAt (cannot stretch TTL past CARRIED_SIGHT_MAX_AGE_MS).
+    const cachePrisma = prismaDouble({});
+    const cacheReader = { getLegacyModules: vi.fn(async () => ['projects']) };
+    const firstResolved = await resolveKeyToolSight(cachePrisma, 'biz_age_cache', { legacyModules: cacheReader });
+    vi.advanceTimersByTime(CARRIED_SIGHT_MAX_AGE_MS - 5_000);
+    const cachedResolved = await resolveKeyToolSight(cachePrisma, 'biz_age_cache', { legacyModules: cacheReader });
+    expect(cacheReader.getLegacyModules).toHaveBeenCalledTimes(1);
+    expect(cachedResolved.resolvedAt).toBe(firstResolved.resolvedAt);
+    vi.advanceTimersByTime(5_000);
+    expect(isKeyToolSightFresh(cachedResolved, 'biz_age_cache')).toBe(false);
+
+    // Invalidation occurring while resolveKeyToolSight is in flight triggers a retry so post-invalidation state is returned.
+    const racePrisma = prismaDouble({});
+    let raceCalls = 0;
+    const raceReader = {
+      getLegacyModules: vi.fn(async () => {
+        raceCalls += 1;
+        if (raceCalls === 1) {
+          vi.advanceTimersByTime(5);
+          invalidateKeyToolSight('biz_age_race');
+          vi.advanceTimersByTime(5);
+          return ['projects'];
+        }
+        return [];
+      }),
+    };
+    const postRace = await resolveKeyToolSight(racePrisma, 'biz_age_race', { legacyModules: raceReader });
+    expect(raceReader.getLegacyModules).toHaveBeenCalledTimes(2);
+    expect(postRace.offered('projects_list')).toBe(false);
+    expect(isKeyToolSightFresh(postRace, 'biz_age_race')).toBe(true);
   });
 });
