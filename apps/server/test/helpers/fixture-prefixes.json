@@ -633,6 +633,11 @@
       "packet": "V1-72 (RR-JOB-TENANT-CONTEXT)"
     },
     {
+      "prefix": "v72q_",
+      "owner": "apps/server/test/change-order-decisions.integration.test.ts",
+      "packet": "V1-72 (RR-CHANGE-ORDER-APPROVE-COMMAND)"
+    },
+    {
       "prefix": "v80m_",
       "owner": "apps/server/test/genome-marketing-growth-revenue.integration.test.ts",
       "packet": "V1-80 (FU-GENOME-SURFACES-REVENUE)"
