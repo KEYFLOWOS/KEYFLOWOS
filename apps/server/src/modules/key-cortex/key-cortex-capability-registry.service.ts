@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ModuleName, ModuleCapability } from './key-cortex-connector.types';
 import { KEY_CORTEX_MODULE_CAPABILITIES } from './capabilities';
+import type { KeyToolSight } from '../ai/key-tool-sight';
+import { filterCapabilitiesBySight } from './key-cortex-connector-sight';
 
 /**
  * Central registry for every KeyFlowOS module capability exposed to KEY Cortex.
@@ -15,29 +17,31 @@ export class KeyCortexCapabilityRegistryService {
   private readonly MODULE_CAPABILITIES: ModuleCapability[] = KEY_CORTEX_MODULE_CAPABILITIES;
 
   /**
-   * Return every registered capability across all modules.
+   * Return every registered capability across all modules (filtered by sight when provided).
    */
-  getAllCapabilities(): ModuleCapability[] {
-    return this.MODULE_CAPABILITIES;
+  getAllCapabilities(sight?: KeyToolSight | null): ModuleCapability[] {
+    return sight ? filterCapabilitiesBySight(this.MODULE_CAPABILITIES, sight) : this.MODULE_CAPABILITIES;
   }
 
   /**
-   * Return capabilities for a subset of modules.
+   * Return capabilities for a subset of modules (filtered by sight when provided).
    */
-  getCapabilities(modules: ModuleName[]): ModuleCapability[] {
-    return this.MODULE_CAPABILITIES.filter((c) => modules.includes(c.module));
+  getCapabilities(modules: ModuleName[], sight?: KeyToolSight | null): ModuleCapability[] {
+    const subset = this.MODULE_CAPABILITIES.filter((c) => modules.includes(c.module));
+    return sight ? filterCapabilitiesBySight(subset, sight) : subset;
   }
 
   /**
-   * Format the full capability registry as a human-readable text block
+   * Format the capability registry as a human-readable text block
    * suitable for injection into an AI system-prompt context window.
    */
-  formatCapabilitiesForPrompt(): string {
+  formatCapabilitiesForPrompt(sight?: KeyToolSight | null): string {
+    const caps = this.getAllCapabilities(sight);
     const lines: string[] = [];
     lines.push('=== KeyFlowOS Module Capabilities ===');
     lines.push('');
 
-    for (const cap of this.MODULE_CAPABILITIES) {
+    for (const cap of caps) {
       lines.push(`\n--- ${cap.module.toUpperCase()} ---`);
       lines.push(cap.description);
       lines.push('');
@@ -64,7 +68,7 @@ export class KeyCortexCapabilityRegistryService {
     }
 
     lines.push('');
-    lines.push(`=== Total: ${this.MODULE_CAPABILITIES.length} modules, ${this.MODULE_CAPABILITIES.reduce((a, c) => a + c.actions.length, 0)} actions, ${this.MODULE_CAPABILITIES.reduce((a, c) => a + c.queries.length, 0)} queries ===`);
+    lines.push(`=== Total: ${caps.length} modules, ${caps.reduce((a, c) => a + c.actions.length, 0)} actions, ${caps.reduce((a, c) => a + c.queries.length, 0)} queries ===`);
 
     return lines.join('\n');
   }

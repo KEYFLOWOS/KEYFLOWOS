@@ -6,7 +6,18 @@
  * were extracted into focused services during Phase 0.7.
  */
 
-import { Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, Inject, Optional, forwardRef } from '@nestjs/common';
+import { PrismaService } from '../../core/prisma/prisma.service';
+import {
+  invalidateKeyToolSight,
+  keyToolSightFor,
+  type KeyToolSight,
+} from '../ai/key-tool-sight';
+import {
+  connectorCommandHiddenModule,
+  connectorCommandSightRefusal,
+  isConnectorCommandReadOnly,
+} from './key-cortex-connector-sight';
 import {
   ModuleName,
   ModuleCapability,
@@ -64,6 +75,7 @@ export class KeyCortexConnectorService {
     @Inject(forwardRef(() => IntelligenceAdapterService)) private readonly intelligence: IntelligenceAdapterService,
     private readonly settings: SettingsAdapterService,
     private readonly bridge: KeyCortexBridgeAdapterService,
+    @Optional() private readonly prisma?: PrismaService,
   ) {
     this.adapterMap = {
       crm: this.crm,
@@ -98,25 +110,25 @@ export class KeyCortexConnectorService {
   // ═══════════════════════════════════════════════════════════════════════════
 
   /**
-   * Return every registered capability across all modules.
+   * Return every registered capability across all modules (filtered by sight when provided).
    */
-  getAllCapabilities(): ModuleCapability[] {
-    return this.registry.getAllCapabilities();
+  getAllCapabilities(sight?: KeyToolSight | null): ModuleCapability[] {
+    return this.registry.getAllCapabilities(sight);
   }
 
   /**
-   * Return capabilities for a subset of modules.
+   * Return capabilities for a subset of modules (filtered by sight when provided).
    */
-  getCapabilities(modules: ModuleName[]): ModuleCapability[] {
-    return this.registry.getCapabilities(modules);
+  getCapabilities(modules: ModuleName[], sight?: KeyToolSight | null): ModuleCapability[] {
+    return this.registry.getCapabilities(modules, sight);
   }
 
   /**
-   * Format the full capability registry as a human-readable text block
+   * Format the capability registry as a human-readable text block
    * suitable for injection into an AI system-prompt context window.
    */
-  formatCapabilitiesForPrompt(): string {
-    return this.registry.formatCapabilitiesForPrompt();
+  formatCapabilitiesForPrompt(sight?: KeyToolSight | null): string {
+    return this.registry.formatCapabilitiesForPrompt(sight);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -125,18 +137,46 @@ export class KeyCortexConnectorService {
 
   /**
    * Execute a ConnectorCommand by routing it to the correct module adapter.
+   *
+   * FU-KEY-CORTEX-TOOL-SIGHT: commands targeting a V1 hidden module are checked
+   * against the business's `KeyToolSight` (fail-closed) before adapter dispatch.
    */
   async execute(command: ConnectorCommand): Promise<ConnectorResult> {
     const start = Date.now();
     try {
+      const hiddenModule = connectorCommandHiddenModule(
+        command.module,
+        command.action,
+        command.parameters,
+      );
+      if (hiddenModule) {
+        const sight = await keyToolSightFor(
+          this.prisma,
+          command.businessId,
+          command.toolSight,
+        );
+        const refusal = connectorCommandSightRefusal(command, sight);
+        if (refusal) {
+          return this.fail(command, start, refusal);
+        }
+      }
+
       const adapter = this.adapterMap[command.module];
       if (!adapter) {
         return this.fail(command, start, `Unknown module: ${command.module}`);
       }
-      return await adapter.execute(command);
-    } catch (error: any) {
+      const result = await adapter.execute(command);
+      if (
+        hiddenModule &&
+        result.success &&
+        !isConnectorCommandReadOnly(command.module, command.action)
+      ) {
+        invalidateKeyToolSight(command.businessId);
+      }
+      return result;
+    } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : String(error);
-      this.logger.error(`execute error [${command.module}.${command.action}]: ${msg}`, (error as Error).stack);
+      this.logger.error(`execute error [${command.module}.${command.action}]: ${msg}`, error instanceof Error ? error.stack : undefined);
       return this.fail(command, start, msg);
     }
   }
@@ -150,6 +190,7 @@ export class KeyCortexConnectorService {
     params: Record<string, unknown>,
     businessId: string,
     userId: string,
+    toolSight?: KeyToolSight,
   ): Promise<ConnectorResult> {
     const command: ConnectorCommand = {
       module,
@@ -160,6 +201,7 @@ export class KeyCortexConnectorService {
       source: 'key_cortex',
       timestamp: new Date(),
       correlationId: this.generateCorrelationId(),
+      ...(toolSight ? { toolSight } : {}),
     };
     return this.execute(command);
   }

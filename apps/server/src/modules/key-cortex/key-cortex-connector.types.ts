@@ -145,6 +145,9 @@ export interface ConnectorCommand {
 
   /** Correlation ID that links the command to the parent conversation turn. */
   correlationId: string;
+
+  /** Optional pre-resolved business module sight carried from the parent turn (never reused across businesses). */
+  toolSight?: import('../ai/key-tool-sight').KeyToolSight;
 }
 
 /**
