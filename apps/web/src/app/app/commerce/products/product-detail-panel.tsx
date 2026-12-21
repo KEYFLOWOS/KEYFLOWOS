@@ -214,9 +214,15 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
     setForm(f => ({ ...f, sku: `${prefix}-${namePart || "ITEM"}-${suffix}` }));
   }, [form.category, form.name]);
 
+  const saveWholesaleRef = useRef<(() => Promise<boolean>) | null>(null);
+
   const handleSave = useCallback(async () => {
     setSaving(true);
     try {
+      if (saveWholesaleRef.current) {
+        const wholesaleSaved = await saveWholesaleRef.current();
+        if (!wholesaleSaved) return;
+      }
       await onSave(form, imageFile);
       setEditing(false);
     } catch (__nfErr) { console.warn(`[product-detail-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
@@ -469,8 +475,8 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                     </div>
                   </div>
 
-                  {/* TOF-TIER-PRICING-WEB: the wholesale price, an advanced field saved on its own route. */}
-                  <ProductWholesalePrice key={product.id} productId={product.id} currency={currency} inputClass={inputClass} />
+                  {/* TOF-TIER-PRICING-WEB & FU-TIER-WHOLESALE-SEPARATE-SAVE: the wholesale price, saved both standalone and via main Save. */}
+                  <ProductWholesalePrice key={product.id} productId={product.id} currency={currency} inputClass={inputClass} saveRef={saveWholesaleRef} />
                 </div>
               </div>
             ) : (

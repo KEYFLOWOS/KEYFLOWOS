@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type MutableRefObject } from "react";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
 import { fetchProductTierPrices, setProductTierPrices, knownPricingTier } from "@/lib/api/pricing";
@@ -45,18 +45,25 @@ export function validateWholesalePrice(raw: string): { price: number | null; err
  * The route replaces the product's whole tier set, so the save sends back every other tier price the product has,
  * unchanged, with the wholesale one set (or left out when the field is cleared). Nothing is saved until the tier
  * prices are read: a save before then could drop a tier price the screen had not seen.
+ *
+ * FU-TIER-WHOLESALE-SEPARATE-SAVE: registers `saveIfDirty` on `saveRef` so the product editor's main Save button
+ * persists any unsaved wholesale price change (and keeps the editor open on validation or server failure) instead
+ * of silently discarding what was typed.
  */
 export function ProductWholesalePrice({
   productId,
   currency,
   inputClass,
+  saveRef,
 }: {
   productId: string;
   currency: string;
   inputClass?: string;
+  saveRef?: MutableRefObject<(() => Promise<boolean>) | null>;
 }) {
   const [others, setOthers] = useState<Array<{ tier: PricingTier; price: number }> | null>(null);
   const [value, setValue] = useState("");
+  const [savedValue, setSavedValue] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -70,11 +77,14 @@ export function ProductWholesalePrice({
         return;
       }
       const rest: Array<{ tier: PricingTier; price: number }> = [];
+      let loadedWholesale = "";
       for (const row of res.data) {
         const tier = knownPricingTier(row.tier);
-        if (tier === "WHOLESALE") setValue(String(row.price));
+        if (tier === "WHOLESALE") loadedWholesale = String(row.price);
         else if (tier) rest.push({ tier, price: Number(row.price) });
       }
+      setValue(loadedWholesale);
+      setSavedValue(loadedWholesale);
       setOthers(rest);
     });
     return () => { cancelled = true; };
@@ -82,22 +92,46 @@ export function ProductWholesalePrice({
 
   const { price, error: validationError } = validateWholesalePrice(value);
   const invalid = validationError !== null;
+  const dirty = value.trim() !== savedValue.trim();
 
-  async function save() {
-    if (!others || invalid) return;
+  const save = useCallback(async (): Promise<boolean> => {
+    if (!others || invalid) return false;
     setSaving(true);
     try {
       const tierPrices = price === null ? others : [...others, { tier: "WHOLESALE" as const, price }];
       const res = await setProductTierPrices(productId, tierPrices);
       if (res.data) {
+        const normalized = price === null ? "" : String(price);
+        setValue(normalized);
+        setSavedValue(normalized);
         toast.success(price === null ? "Wholesale price removed" : "Wholesale price saved");
-      } else {
-        toast.error(res.error ?? "Failed to save the wholesale price");
+        return true;
       }
+      toast.error(res.error ?? "Failed to save the wholesale price");
+      return false;
     } finally {
       setSaving(false);
     }
-  }
+  }, [invalid, others, price, productId]);
+
+  useEffect(() => {
+    if (!saveRef) return;
+    saveRef.current = async () => {
+      if (!dirty) return true;
+      if (invalid) {
+        toast.error(validationError);
+        return false;
+      }
+      if (others === null) {
+        toast.error(loadError ?? "Tier prices are still loading — try saving again in a moment.");
+        return false;
+      }
+      return save();
+    };
+    return () => {
+      saveRef.current = null;
+    };
+  }, [dirty, invalid, loadError, others, save, saveRef, validationError]);
 
   return (
     <details className="rounded-lg border border-border/40 bg-white/[0.02] p-2.5">

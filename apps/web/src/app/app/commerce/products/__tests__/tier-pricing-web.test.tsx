@@ -205,6 +205,82 @@ describe("TOF-TIER-PRICING-WEB: the product's wholesale price", () => {
     });
     expect((put.body as { tierPrices: unknown[] }).tierPrices).toHaveLength(2);
   });
+
+  it("FU-TIER-WHOLESALE-SEPARATE-SAVE: typing a wholesale price and clicking main Save Changes saves it instead of losing it", async () => {
+    const calls = installServer();
+    const onSave = vi.fn();
+    render(<ProductDetailPanel product={WIDGET} onClose={vi.fn()} onSave={onSave} onDelete={vi.fn()} currency="TTD" />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit product" }));
+
+    const field = await screen.findByLabelText(/Wholesale price/);
+    await waitFor(() => expect(calls.some((c) => c.method === "GET" && c.path === TIER_PRICES_PATH)).toBe(true));
+    fireEvent.change(field, { target: { value: "82.50" } });
+    fireEvent.click(screen.getByRole("button", { name: /Save Changes/ }));
+
+    await waitFor(() => expect(calls.filter((c) => c.method === "PUT" && c.path === TIER_PRICES_PATH)).toHaveLength(1));
+    const put = calls.find((c) => c.method === "PUT" && c.path === TIER_PRICES_PATH)!;
+    expect(put.body).toEqual({
+      tierPrices: expect.arrayContaining([
+        { tier: "VIP", price: 70 },
+        { tier: "WHOLESALE", price: 82.5 },
+      ]),
+    });
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+  });
+
+  it("FU-TIER-WHOLESALE-SEPARATE-SAVE: invalid wholesale price blocks main Save Changes and keeps the editor open", async () => {
+    const calls = installServer();
+    const onSave = vi.fn();
+    render(<ProductDetailPanel product={WIDGET} onClose={vi.fn()} onSave={onSave} onDelete={vi.fn()} currency="TTD" />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit product" }));
+
+    const field = await screen.findByLabelText(/Wholesale price/);
+    await waitFor(() => expect(calls.some((c) => c.method === "GET" && c.path === TIER_PRICES_PATH)).toBe(true));
+    fireEvent.change(field, { target: { value: "12.345" } });
+    fireEvent.click(screen.getByRole("button", { name: /Save Changes/ }));
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/at most 2 decimal places/i));
+    expect(calls.filter((c) => c.method === "PUT" && c.path === TIER_PRICES_PATH)).toHaveLength(0);
+    expect(onSave).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: /Save Changes/ })).toBeInTheDocument();
+  });
+
+  it("FU-TIER-WHOLESALE-SEPARATE-SAVE: failed tier-price PUT on main Save Changes keeps editor open with typed value, and unchanged wholesale price sends no PUT", async () => {
+    const calls = installServer();
+    const onSave = vi.fn();
+    render(<ProductDetailPanel product={WIDGET} onClose={vi.fn()} onSave={onSave} onDelete={vi.fn()} currency="TTD" />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit product" }));
+    await screen.findByLabelText(/Wholesale price/);
+    await waitFor(() => expect(calls.some((c) => c.method === "GET" && c.path === TIER_PRICES_PATH)).toBe(true));
+
+    // Untouched wholesale price: main Save Changes saves product without extra PUT.
+    fireEvent.click(screen.getByRole("button", { name: /Save Changes/ }));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(calls.filter((c) => c.method === "PUT" && c.path === TIER_PRICES_PATH)).toHaveLength(0);
+
+    // Re-open, fail PUT -> editor stays open and preserves the typed value.
+    const baseFetch = globalThis.fetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(typeof input === "string" ? input : (input as Request).url ?? String(input), "http://kf.test");
+        if ((init?.method ?? "GET").toUpperCase() === "PUT" && url.pathname === TIER_PRICES_PATH) {
+          return jsonResponse(500, { message: "Tier price store unavailable" });
+        }
+        return baseFetch(input, init);
+      }),
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit product" }));
+    const field2 = (await screen.findByLabelText(/Wholesale price/)) as HTMLInputElement;
+    await waitFor(() => expect(calls.filter((c) => c.method === "GET" && c.path === TIER_PRICES_PATH).length).toBeGreaterThanOrEqual(2));
+    fireEvent.change(field2, { target: { value: "75" } });
+    fireEvent.click(screen.getByRole("button", { name: /Save Changes/ }));
+
+    await waitFor(() => expect(screen.getByRole("button", { name: /Save Changes/ })).toBeEnabled());
+    expect(field2.value).toBe("75");
+    expect(onSave).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("TOF-TIER-PRICING-WEB: a contact's pricing tier", () => {
