@@ -57,9 +57,9 @@ const MEMBERSHIPS: Record<string, { role: string; permissionScopes: unknown }> =
 };
 
 /** FU-PROPOSAL-REVENUE-SIGHT (D-238): kap_1 is a money proposal (the Pro Auto monitor's), kap_2 a task; kap_404 has no row. */
-const PROPOSAL_ROWS: Record<string, { id: string; actionType: string; module: string | null; toolName: string | null; title: string }> = {
-  kap_1: { id: 'kap_1', actionType: 'EXECUTE_TOOL', module: 'revenue', toolName: 'draft_payment_reminder', title: '$12,345 outstanding across 7 invoices' },
-  kap_2: { id: 'kap_2', actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' },
+const PROPOSAL_ROWS: Record<string, { id: string; carriesMoney: boolean; actionType: string; module: string | null; toolName: string | null; title: string }> = {
+  kap_1: { id: 'kap_1', carriesMoney: true, actionType: 'EXECUTE_TOOL', module: 'revenue', toolName: 'draft_payment_reminder', title: '$12,345 outstanding across 7 invoices' },
+  kap_2: { id: 'kap_2', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' },
 };
 
 const prisma = {
@@ -639,7 +639,7 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4): a memberless turn sees a pro
   const ALL_RECORDS = [...PROPOSE, ...APPROVE, ...REJECT, OUTCOME];
   // D-238: the same records of a non-financial proposal (kap_2, a task), which keep D-226 visibility.
   const NF_TITLE = 'Call Kerry back';
-  const NF_PROPOSE = recordsOf('np', 'propose', { status: 'PENDING', riskLevel: 'MEDIUM' }, { actionType: 'CREATE_TASK', module: 'crm', title: NF_TITLE }, 'kap_2');
+  const NF_PROPOSE = recordsOf('np', 'propose', { status: 'PENDING', riskLevel: 'MEDIUM' }, { carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', title: NF_TITLE }, 'kap_2');
   const NF_APPROVE = recordsOf('na', 'approve', { status: 'APPROVED', approvedBy: 'v71o_owner_id' }, {}, 'kap_2');
   const NF_REJECT = recordsOf('nr', 'reject', { status: 'REJECTED', rejectedBy: 'v71o_owner_id', rejectionReason: 'not now: after the launch' }, { reason: 'not now: after the launch' }, 'kap_2');
   // D-238 (directly or indirectly): the same non-financial proposal rejected with a reason that states money.
@@ -650,7 +650,7 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4): a memberless turn sees a pro
     sourceType: 'genome_memory_event',
     title: `Action executed: ${NF_TITLE}`,
     content: 'KEY action CREATE_TASK was executed.',
-    metadata: { actionType: 'CREATE_TASK', module: 'crm', executionResult: { success: true }, genomeRow: { sourceType: 'KEY_ACTION_PROPOSAL', eventType: 'ACTION_EXECUTED', domain: null, section: null } },
+    metadata: { carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', executionResult: { success: true }, genomeRow: { sourceType: 'KEY_ACTION_PROPOSAL', eventType: 'ACTION_EXECUTED', domain: null, section: null } },
   };
   const NF_RECORDS = [...NF_PROPOSE, ...NF_APPROVE, ...NF_REJECT, NF_OUTCOME];
   const FIGURES = ['12,345', '12345', 'outstanding', '9,876', 'not now', 'v71o_owner_id', 'draft_payment_reminder'];
@@ -688,7 +688,7 @@ describe('FU-KEY-MEMORY-MONEY-SIGHT (SEC-W1FPMS-4): a memberless turn sees a pro
   });
 
   it('a value that is not one plain word (a status or risk that carries a figure) is not rendered', async () => {
-    const odd = recordsOf('o', 'propose', { status: '$12,345 due', riskLevel: 'HIGH' }, { actionType: 'CREATE_TASK', module: 'crm', title: NF_TITLE }, 'kap_2');
+    const odd = recordsOf('o', 'propose', { status: '$12,345 due', riskLevel: 'HIGH' }, { carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', title: NF_TITLE }, 'kap_2');
     const kept = await readersOwnPromptMemory(prisma as never, 'biz_1', null, odd as never, 1000);
     expect(kept.map((f) => f.content)).toEqual(Array(3).fill('proposal propose, risk HIGH'));
   });

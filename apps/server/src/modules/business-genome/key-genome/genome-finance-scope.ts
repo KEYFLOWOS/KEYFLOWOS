@@ -6,7 +6,6 @@ import {
   structuredPayloadCarriesMoney,
   structuralTextCarriesMoney,
 } from '../../key-autonomy/proposal-money-tag';
-import { keyOrganToolAuthority } from '../../../core/authority/key-cortex-organ-tool-authority';
 import type { GenomeRecommendationService } from './genome-recommendation.service';
 import type { GenomeSignalService } from './genome-signal.service';
 import type { ListGenomeRecommendationsQuery, ListGenomeSignalsQuery } from './key-genome.types';
@@ -429,21 +428,6 @@ export function structuredValueStatesMoney(value: unknown, budget?: ReadingBudge
   return text === null || textStatesMoney(text, budget);
 }
 
-const STRUCTURED_PROPOSAL_FIELDS = ['risks', 'evidence', 'payload', 'inputPayload', 'affectedEntities', 'executionResult'] as const;
-
-/** A proposal's content as text: its string fields and its structured fields (parameters, request type) serialised. */
-function proposalContent(p: ProposalFields): Array<string | null | undefined> {
-  // The provenance a recommendation id names is read by financialProposalWithProvenance.
-  const fields = p as unknown as Record<string, unknown>;
-  return [p.summary, p.description, p.rationale, p.expectedBenefit, ...STRUCTURED_PROPOSAL_FIELDS.map((key) => structuredText(fields[key])), p.rejectionReason];
-}
-
-/** Whether a structured field of the proposal holds a value that cannot be serialised: unreadable content fails closed. */
-function hasUnreadableContent(p: ProposalFields): boolean {
-  const fields = p as unknown as Record<string, unknown>;
-  return STRUCTURED_PROPOSAL_FIELDS.some((key) => fields[key] !== null && fields[key] !== undefined && structuredText(fields[key]) === null);
-}
-
 /** D-238: whether a proposal's free text (a failure or rejection reason) states money, by the proposal vocabulary. */
 export function proposalTextStatesMoney(text: string | null | undefined): boolean {
   return textStatesMoney(text);
@@ -454,42 +438,13 @@ function proposalMentionsMoney(...values: Array<string | null | undefined>): boo
 }
 
 /**
- * D-238: the KEY action types that are not financial in themselves. Any other action type is classified by its
- * module and tool, and an action that cannot be classified fails closed (D-227, D-234). A listed action is still
- * financial when its module, tool or title carries money or sales meaning ("Chase the $4,000 invoice").
- */
-const NON_MONEY_PROPOSAL_ACTIONS: ReadonlySet<string> = new Set([
-  'CREATE_TASK', 'COMPLETE_TASK', 'CREATE_EVENT', 'CONFIRM_BOOKING', 'REBOOK', 'OPEN', 'OPEN_GENOME',
-  'OPEN_TEMPORAL_FLOW', 'REVIEW_ASSETS', 'ENABLE_LOOP', 'CREATE_LOOP', 'COMPLETE_SETUP', 'DISMISS', 'ACCEPT', 'REJECT',
-  'REQUEST_APPROVAL',
-]);
-/** D-238 (round 7): the approvals-module request types that carry no money (APPROVAL_REQUEST_TYPES). */
-const NON_MONEY_REQUEST_TYPES: ReadonlySet<string> = new Set(['content_delivery', 'time_off', 'task_completion', 'evidence_verification']);
-
-function requestTypeOf(p: ProposalFields): string | null {
-  for (const source of [p.affectedEntities, p.payload]) {
-    if (source && typeof source === 'object' && !Array.isArray(source)) {
-      const t = (source as Record<string, unknown>).requestType;
-      if (t !== undefined && t !== null) return typeof t === 'string' ? t.trim().toLowerCase() : '?';
-    }
-  }
-  return null;
-}
-
-/** D-238: KEY modules whose tools carry no money (CORTEX_MODULE_RULES: crm, bookings, content, projects, operations). */
-const NON_MONEY_PROPOSAL_MODULES: ReadonlySet<string> = new Set([
-  'crm', 'contacts', 'bookings', 'calendar', 'content', 'social', 'communications', 'projects', 'tasks', 'inbox',
-  'key_inbox', 'notifications', 'operations',
-]);
-/** The module scopes whose tools touch money (the KEY organ-tool authority map's revenue and expenses scopes). */
-const MONEY_SCOPES: ReadonlySet<string> = new Set(['revenue', 'expenses']);
-
-/**
- * D-238 (D-226, D-227, D-234): whether a KEY action proposal reveals restricted financial or sales information, by its
- * type, provenance and content: money or sales meaning in its action type, module, tool or title; a tool the KEY
- * organ-tool authority map scopes to revenue or expenses; or no classification at all (fail closed). A proposal is
- * non-financial only when its action type is listed non-financial, its tool is mapped to no money scope, or its tool
- * belongs to a listed non-money module, and nothing in it carries money.
+ * D-238 (D-226, D-227, D-234) / FU-L-041 (FU-PROPOSAL-LEGACY-FAIL-CLOSED):
+ * whether a KEY action proposal reveals restricted financial or sales information.
+ * Only rows explicitly structurally tagged `carriesMoney === false` (with no
+ * structural financial backstop or post-creation money payload/rejection text)
+ * are non-financial. Untagged/legacy rows (`carriesMoney === null | undefined`)
+ * fail closed (`true`) until backfilled from structure via
+ * `apps/server/scripts/backfill-proposal-money-tag.ts`.
  */
 /** Content beyond this many characters fails closed (round 12): no ordinary proposal is that long, and it bounds the cost. */
 const MAX_CLASSIFIED_CONTENT = 50_000;
@@ -506,31 +461,8 @@ export function isFinancialProposal(proposal: ProposalFields | null | undefined)
     if (typeof proposal.rejectionReason === 'string' && proposal.rejectionReason && structuralTextCarriesMoney(proposal.rejectionReason)) return true;
     return false;
   }
-  // Untagged / legacy rows (carriesMoney === null | undefined): fail closed via the existing text/provenance heuristic.
-  if (hasUnreadableContent(proposal)) return true;
-  const content = proposalContent(proposal);
-  if ([proposal.title, ...content].reduce((n, v) => n + (typeof v === 'string' ? v.length : 0), 0) > MAX_CLASSIFIED_CONTENT) return true;
-  const { actionType, module, toolName, title } = proposal;
-  // The content is read before any list (review MAJOR-3): an approval request, a listed action or a mapped tool whose
-  // text or parameters carry money is financial.
-  // One reading budget for the whole proposal (seventh review, security MINOR-1).
-  const budget: ReadingBudget = { left: READING_BUDGET };
-  if (proposalMentionsMoney(actionType, module, toolName) || [title, ...content].some((text) => textStatesMoney(text, budget))) return true;
-  const tool = typeof toolName === 'string' && toolName.trim() ? toolName.trim() : null;
-  const authority = tool ? keyOrganToolAuthority(tool) : null;
-  if (authority && 'scopes' in authority) return authority.scopes.some((s) => MONEY_SCOPES.has(s.module));
-  // Round 7 (security m1): an approvals-module request (its shadow carries affectedEntities.requestType) is decided by its
-  // request type: only the listed non-money types are non-financial; a purchase order, a general request or an unknown
-  // type fails closed. A KEY approval request with no request type is classified as before (D-226).
-  const requestType = requestTypeOf(proposal);
-  const isApproval = typeof actionType === 'string' && actionType.trim().toUpperCase() === 'REQUEST_APPROVAL';
-  if (isApproval && requestType !== null) return !NON_MONEY_REQUEST_TYPES.has(requestType);
-  // An approvals-module shadow (sourceType HUMAN_WORKFLOW) with no request type (a KEY tool that left it out) fails
-  // closed (round 8, correctness m4).
-  if (isApproval && proposal.sourceType === 'HUMAN_WORKFLOW') return true;
-  if (typeof actionType === 'string' && NON_MONEY_PROPOSAL_ACTIONS.has(actionType.trim().toUpperCase())) return false;
-  const owner = (typeof module === 'string' && module.trim() ? module : tool?.includes('.') ? tool.split('.')[0] : '').trim().toLowerCase();
-  if (owner && NON_MONEY_PROPOSAL_MODULES.has(owner)) return false;
+  // FU-L-041 (FU-PROPOSAL-LEGACY-FAIL-CLOSED, D-227, D-234): untagged / legacy rows
+  // (carriesMoney === null | undefined) fail closed; no wording heuristic decides alone.
   return true;
 }
 
