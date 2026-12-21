@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L468",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6051.00-L468.json",
+  "sha256": "97b4ba7402cb7c32bb94b9be27c1ada54f439b83fdf051f2b2f5a7a54357485a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d4fc8c39c817df743e0a39f9d5aaef0cffa75e37b53f766b14343aa0fc0b8c3f"
+ },
+ "result": "PASS",
+ "checked": "Sewers, Hand (51-6051.00). Hash matches the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script on the pinned CSVs: 11 tasks (task_statements 16727-16737, 5 Core, 6 Supplemental), every statement, type, IM value and both row numbers match; 99 rating rows (147116-147214); 11 software rows (30498-30508) each matched, Hot 5, In Demand 0; occupation_data 879, reported titles 7176-7182 (7), related 16242-16261 (20); emerging_tasks has exactly 1 row (line 311, 'Patch materials, such as cotton or leather.', New, 08/2024), not a task row, as stated; Core-first descending order and all 11 'above N' ranks reproduce. relevance.csv:879 tier C 18.1 and lane allocation line 540 read at atlas 046c979. Status recount from productGaps: 11 rows, 0 covered, 0 partial, 11 missing, as stated. ROW 24001 (fit garments on clients, altering): a physical act on the client and garment that names no record or schedule, so missing under the rating rule, like L426 10512 and L123c2 9384 and the all-missing 51-6 siblings L457 and L416; certified L091c3 12175 and 12184 (51-6052.00, partial on a fitting booking and notes around a physical act) are the out-of-line rows, not this dossier, so no hold; noted for the consistency pass. All 79 'certified Lxxx row N (text; occ, status, ledger)' citations across both dossiers matched by script to the payload located by sha256 equal to the ledger (text, status, ledger file). Pin be864ef97f (git archive, no checkout): 63 cited path:line ranges all in range and the key lines read against the claims: documents.controller.ts:21 (operations write, the dossier says no role uses the generator and none is rated on it); bookings write at bookings.controller.ts:204-207; booking form needs a staff member (booking-form.tsx:245); custom field types nine (custom-field-definition.dto.ts:3-13); note 10,000 characters and authorId; InventoryStock quantity, reorderAt, costPerUnit and StockMovement createdBy; six adjustment reasons and the MANUAL note rule (inventory-command-center.tsx:1965-1971, marketplace.controller.ts:621-632); Free plan 1 and Flow 3 warehouses (plans.ts:360, 408); Inventory page under the Sales door at revenue (nav-config.ts:219, 223) and not in V1_HIDDEN_MODULES; nine approval types and their filing levels (approval-request.service.ts:15-25); decide at operations write (approval.controller.ts:134-135); policy-engine refund above 500 and discount above 20% by a non-owner, Tier 3 and Tier 2 (174-184, 212-222); Staff preset (bookings write, settings, team, ai none, connect none for every role, read elsewhere, operations read) and owner admin (team/page.tsx:113-126); Autonomy and Authority Grants limits as in the brief; quote acceptance against the terms version seen (commerce.controller.ts:1253-1260); booking.created 1945 and booking.completed 720; inventory.low 69; calendar_event.* not matched by /^calendar\\./ (bridge line 88). Every roleAccess holder holds what its row says (owner admin includes write; hand sewer Staff preset bookings write, crm read, operations read). Searches reproduced by script: term search over 3,431 files ('sew*|seamstress*' 0, 'garments?' 0, 'alterations?' 0, 'stitch*' 5 lines in 5 files, each non-sewing, as described); emit search over 1,669 .ts files finds 1 line (pattern.detected) and 14 for 'booking'; WORK-LEDGER 106/361/171 rows and 0 rows for 'sew*|seamstress*|garments?|tailor*'. Onboarding replay (keyword matcher reimplemented): hand sewing, seamstress, alterations and custom clothier fall back to Consulting; sewing workshop and clothing alterations reach Retail via shop and clothing, as stated. 64 absolute-word sentences extracted by script and about 25 checked against the code (none false). No statute, board, licence, standard or 'regulated' claim is made (regex scan; ttNote and licensing UNVERIFIED and name nothing); no clinical datum. String scan over 284 strings: no unclosed bracket, no ': .', no cut-off list. Precedent counts reproduce at atlas 046c979 (built from git archive of its ledgers): 789 certified ids with a Drive file, 9 of the 20 related occupations of 51-6051.00 and 16 of 20 of 15-2041.00 certified (11 and 4 not), 51-6 siblings L416, L212c1, L457, L091c3, L410r2 and 15-2 siblings L425, L419, L188r2, L372, L198c2, L450, L438 as named; the ledger has since moved on, which is not a hold.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records[2] (thread, fabric and trims held as stock) lists quantity, reorder level, cost per unit and movement reason, note and member without 'including'; InventoryStock also holds reserved and currency and StockMovement also holds type, quantity change and reference (schema.prisma:5862-5900). The lists are described as what the page keeps, so not a hold.",
+   "fix": "Begin both field lists with 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "approvals[0] and roleAccess (expenses) name a Purchase Order approval request, filed at expenses write; the Procurement and purchase orders module is deferred by the v1 gate (v1-modules.ts:661-680). The row claims no coverage and cites the filing level correctly, but a reader may take PO approvals as v1-reachable.",
+   "fix": "Add 'although Procurement is deferred (v1-modules.ts:662)' on the next revision."
+  },
+  {
+   "severity": "minor",
+   "text": "Consistency pass: certified L091c3 (51-6052.00) rows 12175 and 12184 (fit garments, fit-alter-repair-make clothing) are partial on a booking and notes around a physical act, out of line with this dossier, L457, L416, L426 10512 and L123c2 9384 under LC-D55c. The dossier names them and says it does not follow them; the same note was made in the L457 review.",
+   "fix": "Put L091c3 12175 and 12184 (and the partial reasoning of 12190, 12182 only if they too rest on the booking) on the consistency list; no change here."
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up and precedent counts (920 files, 788 entries) reproduce today; the files keep growing as other batches land, so they are as of the author's survey. Not a hold.",
+   "fix": "none"
+  }
+ ]
+}

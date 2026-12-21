@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L468",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "d4fc8c39c817df743e0a39f9d5aaef0cffa75e37b53f766b14343aa0fc0b8c3f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d4fc8c39c817df743e0a39f9d5aaef0cffa75e37b53f766b14343aa0fc0b8c3f"
+ },
+ "result": "PASS",
+ "checked": "followups.json for L468: rows [] and amendsDrafts [], covering LEAN-51-6051.00-L468 (11 rows, all missing) and LEAN-15-2041.00-L468 (2 partial, 17 missing). Hash matches the brief. Counts reproduced by script with the same definition (rows plus amendsDrafts entries whose id begins FU-, drive LEAN-L*-followups*.json plus lean-L*/followups*.json, this batch excluded): 920 files, 788 entries; 'sewing|sewn|seamstress*' 0; 'garments?' 5 (L046 PRODUCTION-ORDER, L091 CLIENT-MEASUREMENTS, L091 and L121 WORK-ORDER, L128 STYLE-SPEC); 'alterations?' 5; 'fittings?' 8; 'statistic*' 9; 'questionnaires?' 19; 'weighting' 2; 'tabulat*' 1; 'data ?warehouse*' 0; 'analysis plans?' 0; WORK-LEDGER (106/361/171): 'sew*|seamstress*|garments?|tailor*' 0, 'statistic*' 0, 'data ?warehouse*' 0, 'surveys?|questionnaires?' 3 and 'sampl*' 3 rows, unrelated. Every draft named in rowsNote exists in the file named, holding the id: L046 FU-ATLAS-PRODUCTION-ORDER (point 1 names a garment workshop), L091 FU-ATLAS-CLIENT-MEASUREMENTS and the L091 amendment of FU-ATLAS-WORK-ORDER (garment ticket), L128 FU-ATLAS-STYLE-SPEC, L036 FU-ATLAS-DELIVERABLE-REVISION with the L048 amendment, L011 RECORD-FILING, L051 BUSINESS-CORRESPONDENCE, L247 DOCUMENT-WITHOUT-AI, L019 FU-ATLAS-QUESTIONNAIRE with the L271 amendment (study participants, pseudonymous respondents) and L314 amendment (point 1 sample design with strata, point 3 codebook and weight column), L068 FU-ATLAS-STUDY-ADMIN part (1) with the L271 amendment, L033 FU-ATLAS-PUBLIC-BODY-SCOPE with the L167 amendment part (b) (public research institutes and the research of public universities). No new row is needed: every gap either dossier names as held is held by the draft cited, and the rest are analysis, design, programming, supervising, presenting and physical acts rated missing. Gmail attachments, which row 8953 names, are held in many drafts (40 entries mention attachment).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "checkedAgainst counts (920 files, 788 entries) reproduce today; the folder keeps growing, so they are as of the author's survey.",
+   "fix": "none"
+  }
+ ]
+}

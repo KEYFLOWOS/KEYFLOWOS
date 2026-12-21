@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L468",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2041.00-L468.json",
+  "sha256": "3d1f3647bc72117545bac0caa403255003b94c0655ac90580925d7d96dcb0b8d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d4fc8c39c817df743e0a39f9d5aaef0cffa75e37b53f766b14343aa0fc0b8c3f"
+ },
+ "result": "PASS",
+ "checked": "Statisticians (15-2041.00). Hash matches the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script on the pinned CSVs: 19 tasks (task_statements 2856-2874, 18 Core, 1 Supplemental), every statement, type, IM value and both row numbers match; 171 rating rows (24410-24580); 70 software rows (11752-11821) each matched, Hot 26, In Demand 11; occupation_data 142, reported titles 1141-1150 (10), related 2682-2701 (20); emerging_tasks 0 rows; Core-first descending order and all 19 'above N' ranks reproduce (4.10 and 3.00 are the same values as 4.1 and 3.0). relevance.csv:142 tier C 18.0, lane allocation line 541 at atlas 046c979; 15-2041.00 sits in admittedIds only, not in leanCertified or depth ids. Status recount from productGaps: 19 rows, 0 covered, 2 partial (8953, 20192), 17 missing, as stated. PARTIAL TEST: 8953 (report results, with graphs, charts and tables) and 20192 (peer-reviewed papers and technical manuals) each name a written document the generator drafts; same-group precedents by script: L450 16277 reports and 16273 manuals partial, L438 17717 reports and 17711 manuals partial, L314 7545, L188r2 7384, L198c2 16150, L419 20191 partial; the graph, chart, table and journal-paper parts are held missing within the rows, as L372 16252 and 16245 are missing. Generator facts read on the pin: documents.controller.ts:21 operations write; Settings > Business profile > Outputs form sends document type, title, context and tone (documents-tab.tsx:287-296, 654-656); AI draft (documents.service.ts:234-244); DocumentInstance has no contact or project field; status options Draft, In Review, Approved, Archived; Approved refused without an identity or with a pending review task and records who and when (documents.service.ts:493-524); download as .txt (page.tsx:725); Legal checklist deferred but documents still listed (v1-modules.ts:581-585). The role holding it is honest: the employee statistician holds operations write and settings read as per-member grants because the Staff preset gives operations read and settings none (team/page.tsx:113-114, 126, 582-589); the owner is admin. No partial rests on stored survey answers (L271 amendment of FU-ATLAS-QUESTIONNAIRE named as open and not relied on) and none on D-381 or an unruled owner question; the data rule and OQ-ALB-01 (WORK-LEDGER.json:9294, open) and D-395 (BUILD-MAP-001.md:1400) read, no clinical datum, no service or booking named after a study or result. All 79 certified-row citations (both dossiers) matched by script to payloads located by sha256 equal to the ledger, including L446 22132 partial and L314 7548 and 7554 partial, L271r2 5468 partial, L333 16119 partial, L404r2 1522 missing. Pin be864ef97f (git archive, no checkout): 69 cited path:line ranges all in range; key lines read: calendar event at bookings write (calendar.controller.ts:448-451); Gmail send at revenue write with to, subject, htmlBody and no attachment (commerce.controller.ts:1588-1590, dto 117-128); composer toolbar headings, lists, alignment (email-editor.tsx:146-188); one email per recipient (compose-modal.tsx:402-409); Contact Lists MANUAL or SMART (contact-lists.tsx:68; contacts-database.tsx:774); contact Status LEAD, PROSPECT, CLIENT, LOST; policy-engine, approval and Staff-preset lines as for the other dossier. Searches reproduced by script: 'data ?warehouses?' 0 lines over 3,431 files; emit search finds 1 line (document.extracted, ai/document-intelligence.service.ts:397) and 14 for 'booking'; WORK-LEDGER 106/361/171 and 'statistic*' 0 rows, 'data ?warehouse*' 0, 'surveys?|questionnaires?' 3 rows (unrelated, as stated). Onboarding replay: statistics, statistician, data analysis, market research fall back to Consulting; statistical consulting reaches it through consult and consulting. 71 absolute-word sentences extracted by script and about 25 checked against the code (none false). No statute, board, licence, standard or 'regulated' claim is made (regex scan; ttNote names no law or body and calls nothing regulated). Field lists say 'including' or are complete (statuses four of four, contact statuses four of four). String scan over 658 strings: no unclosed bracket, no ': .', no cut-off list. Precedent counts reproduce at atlas 046c979 (built from git archive of its ledgers): 789 certified ids with a Drive file, 9 of the 20 related occupations of 51-6051.00 and 16 of 20 of 15-2041.00 certified (11 and 4 not), 51-6 siblings L416, L212c1, L457, L091c3, L410r2 and 15-2 siblings L425, L419, L188r2, L372, L198c2, L450, L438 as named; the ledger has since moved on, which is not a hold.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 20192 names the Standard Operating Procedure type as the nearest catalogue type for a technical manual; the generator has no manual type, so the manual is an SOP-type draft with a free-text title and context. Worded honestly ('nearest type') and matches L450 16273, so not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Contact notes and the generated document are not linked (DocumentInstance has no contact field); the dossier says so and holds the client link by the L048 amendment. The approvals[0] row says a member with operations write can mark a report Approved, so who approves is the consultancy's own rule, as roleAccessNote says.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up counts (920 files, 788 entries) reproduce today; the files keep growing as other batches land, so they are as of the author's survey. Not a hold.",
+   "fix": "none"
+  }
+ ]
+}

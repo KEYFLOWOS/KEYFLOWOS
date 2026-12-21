@@ -1,0 +1,210 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A515-r1",
+  "ledgerSequence": "A515",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L468",
+  "timestampUtc": "2026-12-21T17:08:20Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), as in ledger A440; authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L468",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-2041.00",
+    "51-6051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-2041.00",
+      "title": "Statisticians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L468",
+      "authorBatch": "L468",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-2041.00-L468.json",
+        "sha256": "3d1f3647bc72117545bac0caa403255003b94c0655ac90580925d7d96dcb0b8d",
+        "bytes": 87706,
+        "driveFileId": "1pPSKDXMfi9j-J1zcAuofI2zcFYqaat8l",
+        "receiptFile": "LEAN-15-2041.00-L468-receipt.json",
+        "receiptSha256": "fbc95f1a80c928344db5a6fff3cae1540f7b5e5c5ce265e942ad843c817645ee",
+        "receiptDriveFileId": "1tRC05H55Mv-ZhOvJ3DBi7yqV9jPvAwEa"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L468",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-2041.00-L468-reviewer-sonnet-L468.json",
+        "sha256": "2ca11145cc31c6f5ff13f62ed3816ef14ea10e8c68e22140147a8bc2df37d996",
+        "branchPath": "reviews/LEAN/REVIEW-15-2041.00-L468-reviewer-sonnet-L468.json",
+        "driveFileId": "1CBKuiHuJNioHLDvmK2JoaFmpbjQhYBbx",
+        "receiptFile": "REVIEW-15-2041.00-L468-reviewer-sonnet-L468-receipt.json",
+        "receiptSha256": "022883f0ab900a465c8d0e1f63a8b876bb174a3d3f5943a1ed11a07431dff781",
+        "receiptDriveFileId": "1swCyV_S5-fWLS90LQIi-FdjZCM8D-0Fi",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-15-2041.00-L468.json), the only revision in the batch folder (no revision field); its review REVIEW-15-2041.00-L468-reviewer-sonnet-L468.json is a PASS. There is no HOLD or earlier review for this occupation, so notes.holdReview, notes.fixReview and notes.priorReview are absent. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:142 (row of 15-2041.00: score 18.0, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json:541 (newDossiers.Claude.tierCAll), as read by the reviewer at atlas 046c979; not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json when the recorder replayed state, and no earlier ledger lean-certifies 15-2041.00); LC-D65 tier C in Claude's lane, taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 15-2041.00: 19 rows: 0 covered (), 2 partial (8953, 20192), 17 missing (8956, 8958, 21100, 8957, 8966, 8955, 20194, 8961, 8965, 8959, 8954, 20193, 8960, 8964, 8967, 8963, 21101). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L468, batch 'L468', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L468, model claude-sonnet-5-5, as found. Not a supersession: 15-2041.00 was never lean-certified before.",
+        "counts": {
+          "rows": 19,
+          "covered": 0,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "8953",
+              "20192"
+            ],
+            "missing": [
+              "8956",
+              "8958",
+              "21100",
+              "8957",
+              "8966",
+              "8955",
+              "20194",
+              "8961",
+              "8965",
+              "8959",
+              "8954",
+              "20193",
+              "8960",
+              "8964",
+              "8967",
+              "8963",
+              "21101"
+            ]
+          },
+          "partial": 2,
+          "missing": 17
+        },
+        "precedents": "New dossier, batch L468. New dossier, batch L468, one of its two occupations. Rows were written for this occupation's own tasks (gen468.py in /home/user/work/scratch/L468gen) and rated, as the batch instruction asks, against the certified siblings of minor group 15-2 that certified.py names at atlas 046c979: L425 (15-2011.00), L419 (15-2021.00), L188r2 (15-2031.00), L372 (15-2041.01), L198c2 (15-2051.01), L450 (15-2051.02) and L438 (15-2099.01), every row of each listed by script (listsib.py) and read where named, chiefly the batch's named siblings L438 and L450; against the certified dossiers of the related occupations O*NET lists for 15-2041.00 (related_occupations.csv:2682-2701, 20 rows, read by script) that certified.py names there: L372 (15-2041.01), L450 (15-2051.02), L419 (15-2021.00), L441 (19-1029.01), L395 (13-2099.01), L314 (19-3022.00), L188r2 (15-2031.00), L224r2 (15-1221.00), L146c1 (43-9111.00), L438 (15-2099.01), L414r3 (19-4061.00), L198c2 (15-2051.01), L445 (15-1299.02), L122c2 (29-9021.00), L048c3 (13-1111.00) and L403 (15-1243.00); the other 4 related occupations have no certified payload there; and against the cross-domain rows named on the rows, found with a word-overlap ranking over the local certified rows (sim.py); each payload's sha256 and each named row's status asserted by script (common.P); every full-path cite resolved on this batch's archive of the pin by script (cites.py).",
+        "precedentsUsed": "Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins; chkorder.py confirms the same ledger in state/ATLAS-STATE.json ledgersReplayed order) on the atlas checkout at 046c979, each read from a local copy (in /home/user/work/payloads/, /home/user/work/corr/ or a batch folder) whose sha256 matches the ledger, the sha256 and each named row's status asserted by script before use (common.py in /home/user/work/scratch/L468gen); none was downloaded from Drive for this batch. Payloads whose rows are named on this dossier's rows: L395 (13-2099.01, LEAN-13-2099.01-L395.json, sha256 8395385fe14fd3ee0eb9c13706cd9eaca321f1a15848b32192e9e1ebd6776a73, certified by CL-LEAN-20261221-A443-r1.json); L333 (15-1243.01, LEAN-15-1243.01-L333.json, sha256 00b7a64c72312c9fe7210293bae45debac5bc727319e9d1749ee76b43bd3f153, certified by CL-LEAN-20261218-A382-r1.json); L419 (15-2021.00, LEAN-15-2021.00-L419.json, sha256 b27fa0f20281ae64355d1ba12f87939ae630e8c6f9e1a7b433d25f065acdf969, certified by CL-LEAN-20261221-A465-r1.json); L188r2 (15-2031.00, LEAN-15-2031.00-L188r2.json, sha256 9d14715bc6ad55029afe792c056196f1e8625325dd4cd7cc547d77b52e384879, certified by CL-LEAN-20261214-A203-r1.json); L372 (15-2041.01, LEAN-15-2041.01-L372.json, sha256 855e5d21f3d7ccfbded06fd25417561c8dc117b7b0f6f9dd72a6665323276816, certified by CL-LEAN-20261218-A419-r1.json); L198c2 (15-2051.01, LEAN-15-2051.01-L198c2.json, sha256 b65ee895eea5adc73e5cdfef3eca6f32c2744933531b75a5b8a2d65c4a10cad9, certified by CL-LEAN-20261217-A308-r1.json); L450 (15-2051.02, LEAN-15-2051.02-L450.json, sha256 2a0d54ccc5015731de379143b3a60a4b0ce56d1cf285a47efbb0219520717a98, certified by CL-LEAN-20261221-A496-r1.json); L438 (15-2099.01, LEAN-15-2099.01-L438.json, sha256 c889e4a317961855d117965a137222fce0d16ef334c8fd2040d2aa076af449ef, certified by CL-LEAN-20261221-A484-r1.json); L419r2 (17-3026.00, LEAN-17-3026.00-L419r2.json, sha256 2d2fd84b506d7f309ded10470eef7976ee2557e10517fe2133d966ff84fc6108, certified by CL-LEAN-20261221-A465-r1.json); L446 (17-3031.00, LEAN-17-3031.00-L446.json, sha256 fb4307d02e1438ad13b4c2efd4f17af300bcf8bb6eb9f882f684660f5dcdd8c3, certified by CL-LEAN-20261221-A492-r1.json); L404r2 (19-2041.00, LEAN-19-2041.00-L404r2.json, sha256 12b1b9a7a43de5908301e15d48c1067dd77fccf8897ff49fe19f64a82405326e, certified by CL-LEAN-20261221-A449-r1.json); L314 (19-3022.00, LEAN-19-3022.00-L314.json, sha256 92bff942241ccde08dd4e2a4a67f52c4f086fb06ae03ba4066db725655de6a62, certified by CL-LEAN-20261218-A364-r1.json); L271r2 (19-3041.00, LEAN-19-3041.00-L271r2.json, sha256 3821577d3ad0ec7a3026790c662eb636d4a125b981891ebd3606d497fcfc334c, certified by CL-LEAN-20261218-A324-r1.json); L414r3 (19-4061.00, LEAN-19-4061.00-L414r3.json, sha256 be0ac72d722492cbd803fa3e146e4c679259d9612658426afc4c19c32b5f38b9, certified by CL-LEAN-20261221-A460-r1.json); L457 (19-5011.00, LEAN-19-5011.00-L457.json, sha256 479db21458a532e333ab56d184e829b4883f99e3f2a5b8c3433449d95ccf8a4c, certified by CL-LEAN-20261221-A504-r1.json); L159c1 (29-1128.00, LEAN-29-1128.00-L159c1.json, sha256 b14c1316a9da4ea534857d1e26ff3c5e3262af68d307e9986ac8b439782a31d1, certified by CL-LEAN-20261217-A298-r1.json); L146c1 (43-9111.00, LEAN-43-9111.00-L146c1.json, sha256 4a6ab11ef8030356f2af1977840dc42e43aa439a40b4ac6eb7264ca9696e9d38, certified by CL-LEAN-20261216-A258-r1.json).",
+        "keyflowosPin": "KEYFLOWOS be864ef97f (origin/main be864ef97f114242fac134eca727a5913c53c961, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+        "followUps": "No new row and no amendment (followups.json r1: 0 rows, 0 amendments). No new row. The hand sewers dossier (51-6051.00) rates every row missing under the rating rule: each task is a physical sewing, measuring, cutting, pressing, handling or fitting act with no record of its own; the garment job, its measurement set and its material, named in records as context, are held by L046 FU-ATLAS-PRODUCTION-ORDER (drive/LEAN-L046-followups.json), L091 FU-ATLAS-CLIENT-MEASUREMENTS and the L091 garment-ticket amendment of research draft FU-ATLAS-WORK-ORDER (drive/LEAN-L091-followups.json), with a style's specification in L128 FU-ATLAS-STYLE-SPEC (drive/LEAN-L128-followups.json). The statisticians dossier (15-2041.00) has two partial rows, 8953 (the results report) and 20192 (the technical manual), whose missing parts are held by L036 FU-ATLAS-DELIVERABLE-REVISION (drive/LEAN-L036-followups.json) with its L048 amendment (drive/LEAN-L048-followups.json amendsDrafts), L011 FU-ATLAS-RECORD-FILING (drive/LEAN-L011-followups.json), L051 FU-ATLAS-BUSINESS-CORRESPONDENCE (drive/LEAN-L051-followups.json) and L247 FU-ATLAS-DOCUMENT-WITHOUT-AI (drive/LEAN-L247-followups.json); its sample design, weights and sampled lists are held by the L271 and L314 amendments of L019 FU-ATLAS-QUESTIONNAIRE (drive/LEAN-L271-followups.json, drive/LEAN-L314-followups.json amendsDrafts), and the study record by part (1) of L068 FU-ATLAS-STUDY-ADMIN (drive/LEAN-L068-followups.json) with its L271 amendment; public statistics bodies are L033 FU-ATLAS-PUBLIC-BODY-SCOPE (drive/LEAN-L033-followups.json) with its L167 amendment part (b). Its other rows are analysis, modelling, design, planning, programming, supervising and presenting acts with no record of their own (rating rule).",
+        "minorFindings": [
+          "[minor] REVIEW-15-2041.00-L468: row 20192 names the Standard Operating Procedure type as the nearest catalogue type for a technical manual; the generator has no manual type, so the manual is an SOP-type draft with a free-text title and context; worded honestly and matches L450 16273. No change needed.",
+          "[minor] REVIEW-15-2041.00-L468: contact notes and the generated document are not linked (DocumentInstance has no contact field); the dossier says so and holds the client link by the L048 amendment; who approves a report is the consultancy's own rule, as roleAccessNote says.",
+          "[minor] REVIEW-15-2041.00-L468: follow-up counts (920 files, 788 entries) reproduce today but keep growing as other batches land; they are as of the author's survey."
+        ]
+      }
+    },
+    {
+      "id": "51-6051.00",
+      "title": "Sewers, Hand",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L468",
+      "authorBatch": "L468",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-6051.00-L468.json",
+        "sha256": "97b4ba7402cb7c32bb94b9be27c1ada54f439b83fdf051f2b2f5a7a54357485a",
+        "bytes": 51314,
+        "driveFileId": "1Di2OtmZC_s78f3BYU-_chBj3Y72SCNG8",
+        "receiptFile": "LEAN-51-6051.00-L468-receipt.json",
+        "receiptSha256": "0742fcd2c9883d9838469ff33fa8de02ac4083c51171dff401d06da26ca523e7",
+        "receiptDriveFileId": "1dbSxEIsZ6Wzy0y2JCpnplvE8X03tDFWf"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L468",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-6051.00-L468-reviewer-sonnet-L468.json",
+        "sha256": "36e75d3ac2a0283529eed1d288c28844b8f6d1ce18820c6a415a3d3ef0d9da82",
+        "branchPath": "reviews/LEAN/REVIEW-51-6051.00-L468-reviewer-sonnet-L468.json",
+        "driveFileId": "1cObgnhEEyljVuquSradrneDw3wBaHUoJ",
+        "receiptFile": "REVIEW-51-6051.00-L468-reviewer-sonnet-L468-receipt.json",
+        "receiptSha256": "ef00d5231dbe35ac0e1922abf07212ca01941f26c5064d6e0f43228853b14326",
+        "receiptDriveFileId": "16I-FSfAu3ZAA9xjVJK8tI2xE1YFhSqLV",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-6051.00-L468.json), the only revision in the batch folder (no revision field); its review REVIEW-51-6051.00-L468-reviewer-sonnet-L468.json is a PASS. There is no HOLD or earlier review for this occupation, so notes.holdReview, notes.fixReview and notes.priorReview are absent. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:879 (row of 51-6051.00: score 18.1, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json:540 (newDossiers.Claude.tierCAll), as read by the reviewer at atlas 046c979; not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json when the recorder replayed state, and no earlier ledger lean-certifies 51-6051.00); LC-D65 tier C in Claude's lane, taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 51-6051.00: 11 rows: 0 covered (), 0 partial (), 11 missing (14110, 14114, 14109, 14108, 14115, 24001, 14113, 14111, 14112, 14116, 14118). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L468, batch 'L468', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L468, model claude-sonnet-5-5, as found. Not a supersession: 51-6051.00 was never lean-certified before.",
+        "counts": {
+          "rows": 11,
+          "covered": 0,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "14110",
+              "14114",
+              "14109",
+              "14108",
+              "14115",
+              "24001",
+              "14113",
+              "14111",
+              "14112",
+              "14116",
+              "14118"
+            ]
+          },
+          "partial": 0,
+          "missing": 11
+        },
+        "precedents": "New dossier, batch L468. New dossier, batch L468, one of its two occupations. Rows were written for this occupation's own tasks (gen468.py in /home/user/work/scratch/L468gen) and rated, as the batch instruction asks, against the certified siblings of minor group 51-6 that certified.py names at atlas 046c979: L416 (51-6011.00), L212c1 (51-6041.00), L457 (51-6042.00), L091c3 (51-6052.00) and L410r2 (51-6093.00), every row of each listed by script (listsib.py) and read where named; against the certified dossiers of the related occupations O*NET lists for 51-6051.00 (related_occupations.csv:16242-16261, 20 rows, read by script) that certified.py names there: L091c3 (51-6052.00), L212c1 (51-6041.00), L457 (51-6042.00), L410r2 (51-6093.00), L363 (51-9195.00), L416 (51-6011.00), L462 (51-9123.00), L429 (51-5113.00) and L094c3 (51-9071.00); the other 11 related occupations have no certified payload there; and against the cross-domain rows named on the rows (L426 51-9082.00, L123c2 29-2091.00, L444r2 51-2023.00), found with a word-overlap ranking over the local certified rows (sim.py) and keyword reads of the corpus; each payload's sha256 and each named row's status asserted by script (common.P); every full-path cite resolved on this batch's archive of the pin by script (cites.py).",
+        "precedentsUsed": "Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins; chkorder.py confirms the same ledger in state/ATLAS-STATE.json ledgersReplayed order) on the atlas checkout at 046c979, each read from a local copy (in /home/user/work/payloads/, /home/user/work/corr/ or a batch folder) whose sha256 matches the ledger, the sha256 and each named row's status asserted by script before use (common.py in /home/user/work/scratch/L468gen); none was downloaded from Drive for this batch. Payloads whose rows are named on this dossier's rows: L123c2 (29-2091.00, LEAN-29-2091.00-L123c2.json, sha256 3f3fa4ff07b268b69b871528adc22e0cfa1bb50c20fb6d11e4857bc288fa7435, certified by CL-LEAN-20261217-A300-r1.json); L444r2 (51-2023.00, LEAN-51-2023.00-L444r2.json, sha256 7c044360ddb2fa9fb11f6455c2cb89c41e52650be408a15ac4baa6d16b0d59d5, certified by CL-LEAN-20261221-A490-r1.json); L416 (51-6011.00, LEAN-51-6011.00-L416.json, sha256 da800528bddcdc85619250d2e7638d4a08c7558d81cdc6ff7b5b4ef7a384565b, certified by CL-LEAN-20261221-A462-r1.json); L212c1 (51-6041.00, LEAN-51-6041.00-L212c1.json, sha256 ecb87d595d0a00533322d2a1ee473dd5849148c8d0f3aea4314606c6e6cd9978, certified by CL-LEAN-20261217-A306-r1.json); L457 (51-6042.00, LEAN-51-6042.00-L457.json, sha256 5f6268e4e92376dcff6f2f0a1321c5d06cadb85dc0094d19bab59fa021f60321, certified by CL-LEAN-20261221-A504-r1.json); L091c3 (51-6052.00, LEAN-51-6052.00-L091c3.json, sha256 1e1cc4f5251c924c7c3391a21183ac2ebbc93d71bf710ece2da6e83f1fda265f, certified by CL-LEAN-20261217-A292-r1.json); L410r2 (51-6093.00, LEAN-51-6093.00-L410r2.json, sha256 387261d2728c4afaec3f7d8d4a8d38b358580e8e8e56a3974b601ef44cf545f1, certified by CL-LEAN-20261221-A456-r1.json); L426 (51-9082.00, LEAN-51-9082.00-L426.json, sha256 d472a62fa03fb754452922d26727969b4aa2860284199a3121fdf49c32039b1d, certified by CL-LEAN-20261221-A472-r1.json); L363 (51-9195.00, LEAN-51-9195.00-L363.json, sha256 61bf3066607842a3f22a14ede33ff8b41a1e114c5a1cdbb5c33fac0bc97039f7, certified by CL-LEAN-20261218-A407-r1.json).",
+        "keyflowosPin": "KEYFLOWOS be864ef97f (origin/main be864ef97f114242fac134eca727a5913c53c961, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+        "followUps": "No new row and no amendment (followups.json r1: 0 rows, 0 amendments). No new row. The hand sewers dossier (51-6051.00) rates every row missing under the rating rule: each task is a physical sewing, measuring, cutting, pressing, handling or fitting act with no record of its own; the garment job, its measurement set and its material, named in records as context, are held by L046 FU-ATLAS-PRODUCTION-ORDER (drive/LEAN-L046-followups.json), L091 FU-ATLAS-CLIENT-MEASUREMENTS and the L091 garment-ticket amendment of research draft FU-ATLAS-WORK-ORDER (drive/LEAN-L091-followups.json), with a style's specification in L128 FU-ATLAS-STYLE-SPEC (drive/LEAN-L128-followups.json). The statisticians dossier (15-2041.00) has two partial rows, 8953 (the results report) and 20192 (the technical manual), whose missing parts are held by L036 FU-ATLAS-DELIVERABLE-REVISION (drive/LEAN-L036-followups.json) with its L048 amendment (drive/LEAN-L048-followups.json amendsDrafts), L011 FU-ATLAS-RECORD-FILING (drive/LEAN-L011-followups.json), L051 FU-ATLAS-BUSINESS-CORRESPONDENCE (drive/LEAN-L051-followups.json) and L247 FU-ATLAS-DOCUMENT-WITHOUT-AI (drive/LEAN-L247-followups.json); its sample design, weights and sampled lists are held by the L271 and L314 amendments of L019 FU-ATLAS-QUESTIONNAIRE (drive/LEAN-L271-followups.json, drive/LEAN-L314-followups.json amendsDrafts), and the study record by part (1) of L068 FU-ATLAS-STUDY-ADMIN (drive/LEAN-L068-followups.json) with its L271 amendment; public statistics bodies are L033 FU-ATLAS-PUBLIC-BODY-SCOPE (drive/LEAN-L033-followups.json) with its L167 amendment part (b). Its other rows are analysis, modelling, design, planning, programming, supervising and presenting acts with no record of their own (rating rule).",
+        "minorFindings": [
+          "[minor] REVIEW-51-6051.00-L468: records[2] (thread, fabric and trims held as stock) lists quantity, reorder level, cost per unit and movement reason, note and member without 'including'; InventoryStock also holds reserved and currency and StockMovement also holds type, quantity change and reference (schema.prisma:5862-5900). Fix offered: begin both field lists with 'including'.",
+          "[minor] REVIEW-51-6051.00-L468: approvals[0] and roleAccess (expenses) name a Purchase Order approval request, filed at expenses write, although the Procurement and purchase orders module is deferred by the v1 gate (v1-modules.ts:661-680); the row claims no coverage. Fix offered: add 'although Procurement is deferred (v1-modules.ts:662)'.",
+          "[minor] REVIEW-51-6051.00-L468: consistency pass: certified L091c3 (51-6052.00) rows 12175 and 12184 (fit garments, fit-alter-repair-make clothing) are partial on a booking and notes around a physical act, out of line with this dossier, L457, L416, L426 10512 and L123c2 9384 under LC-D55c; put them (and 12190, 12182 only if they too rest on the booking) on the consistency list; no change here.",
+          "[minor] REVIEW-51-6051.00-L468: follow-up and precedent counts (920 files, 788 entries) reproduce today but keep growing; they are as of the author's survey."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "file": "LEAN-L468-followups.json",
+        "sha256": "d4fc8c39c817df743e0a39f9d5aaef0cffa75e37b53f766b14343aa0fc0b8c3f",
+        "bytes": 5355,
+        "driveFileId": "19Sd6a5iTofEroLxmiw9N3sgDfjR7XqVO",
+        "receiptFile": "LEAN-L468-followups-receipt.json",
+        "receiptSha256": "5ce10f4aaf9cd97f756ae6c76b0c935e6d5c1f63ebc11a198f39d7d820297275",
+        "receiptDriveFileId": "1KXdHyUHKoFyvTJk1rvEryy92VxMNoglq",
+        "batch": "L468",
+        "sourceFile": "followups.json (batch folder L468; the only followups file, accepted by the PASS review REVIEW-followups-L468-reviewer-sonnet-L468.json), uploaded as LEAN-L468-followups.json",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L468",
+        "review": {
+          "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L468",
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-followups-L468-reviewer-sonnet-L468.json",
+          "sha256": "664276e7fa0b53aa75c38c77ece6ac64b3be1c442a07a7ce849deba62fe3f8e3",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L468-reviewer-sonnet-L468.json",
+          "driveFileId": "18t1e7M3LxSskWFPdNn6KDuvH47_T9bsf",
+          "receiptFile": "REVIEW-followups-L468-reviewer-sonnet-L468-receipt.json",
+          "receiptSha256": "e00d07bbbecf53dc4b5e208107b74cfb00cd265c2d335dea0351a620c439825c",
+          "receiptDriveFileId": "1IDQqDujsDNkzkxPQ4y7NH1JIm6Qfg74a",
+          "payloadSha256": "d4fc8c39c817df743e0a39f9d5aaef0cffa75e37b53f766b14343aa0fc0b8c3f"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json (batch 'L468'): rows [] and amendsDrafts []: no new row and no amendment; No new row. The hand sewers dossier (51-6051.00) rates every row missing under the rating rule: each task is a physical sewing, measuring, cutting, pressing, handling or fitting act with no record of its own; the garment job, its measurement set and its material, named in records as context, are held by L046 FU-ATLAS-PRODUCTION-ORDER (drive/LEAN-L046-followups.json), L091 FU-ATLAS-CLIENT-MEASUREMENTS and the L091 garment-ticket amendment of research draft FU-ATLAS-WORK-ORDER (drive/LEAN-L091-followups.json), with a style's specification in L128 FU-ATLAS-STYLE-SPEC (drive/LEAN-L128-followups.json). The statisticians dossier (15-2041.00) has two partial rows, 8953 (the results report) and 20192 (the technical manual), whose missing parts are held by L036 FU-ATLAS-DELIVERABLE-REVISION (drive/LEAN-L036-followups.json) with its L048 amendment (drive/LEAN-L048-followups.json amendsDrafts), L011 FU-ATLAS-RECORD-FILING (drive/LEAN-L011-followups.json), L051 FU-ATLAS-BUSINESS-CORRESPONDENCE (drive/LEAN-L051-followups.json) and L247 FU-ATLAS-DOCUMENT-WITHOUT-AI (drive/LEAN-L247-followups.json); its sample design, weights and sampled lists are held by the L271 and L314 amendments of L019 FU-ATLAS-QUESTIONNAIRE (drive/LEAN-L271-followups.json, drive/LEAN-L314-followups.json amendsDrafts), and the study record by part (1) of L068 FU-ATLAS-STUDY-ADMIN (drive/LEAN-L068-followups.json) with its L271 amendment; public statistics bodies are L033 FU-ATLAS-PUBLIC-BODY-SCOPE (drive/LEAN-L033-followups.json) with its L167 amendment part (b). Its other rows are analysis, modelling, design, planning, programming, supervising and presenting acts with no record of their own (rating rule).",
+          "Cites pinned to KEYFLOWOS be864ef97f. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main",
+    "notes": [
+      "One block for batch L468: 0 new rows, 0 amendments (followups.json, r1, reviewed PASS)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L468 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A514-r1.json: both occupations certified from r1 (PASS); no HOLD, no revision, no supersession. relevanceTier 'C' on each entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (LEAN-15-2041.00-L468.json, LEAN-51-6051.00-L468.json), run by this recorder from /home/user/atlas.",
+    "Counts (recomputed by script from productGaps): 15-2041.00: 19 rows: 0 covered, 2 partial (8953, 20192), 17 missing; 51-6051.00: 11 rows: 0 covered, 0 partial (), 11 missing.",
+    "New follow-up rows: none. Amendments: none (followups.json r1: 0 rows, 0 amendments).",
+    "Reviewer minors left as backlog (kept in the review files; payloads not edited), listed in each entry's notes.minorFindings. Consistency candidate for the owner's consistency pass: certified L091c3 (51-6052.00) rows 12175 and 12184 are partial where fitting rows are missing elsewhere (L457, L416, L426 10512, L123c2 9384 and this batch's 51-6051.00 row 24001).",
+    "Authors, as each file declares, recorded as found: author-L468 (batch 'L468') for both payloads and followups.json. Reviewer reviewer-sonnet-L468, model claude-sonnet-5-5; recorder recorder-L468 (this session). No session is two of these.",
+    "KEYFLOWOS be864ef97f (origin/main be864ef97f114242fac134eca727a5913c53c961, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)"
+  ]
+}
