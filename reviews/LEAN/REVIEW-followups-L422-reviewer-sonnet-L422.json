@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L422",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "624005cf49002dd5a6d0ce9cf38ce05a2d60b431d034f06a667b2b71f5e22c40"
+ },
+ "result": "PASS",
+ "checked": "followups.json (batch L422), hash 624005cf... matched. No new rows (rows []); one amendment of FU-ATLAS-UTILITY-OPERATOR-SCOPE with base draft L200 (drive/LEAN-L200-followups.json), present in rows. Follow-ups: followups.json has rows [] and one amendment (FU-ATLAS-UTILITY-OPERATOR-SCOPE, base L200 in drive/LEAN-L200-followups.json, present). New against the amendments of L207, L216, L241, L269, L332 and L411: read each; none names a gas processing, compression, liquefaction or regasification plant (L411 is oil and gas fields; L207 biofuel plants). Searched all 464 certified/batch follow-up files (drive/ and lean-L*/, 793 FU objects) for gas plant, natural gas, LPG, liquef*, regasif*, compressor station, gas distribution: no hit that holds the question (L367 LPG/liquefied and L117 natural gas are other drafts). Author's counts reproduce: 462 files/757 objects when lean-L423/L424 (landed after) are excluded; WORK-LEDGER 106/361/171 rows and 0 hits for each term. Every holder named in the dossiers exists in the file cited (script: 82 FU references, all found; FU-ATLAS-SLOT-CAPACITY's L003 amendment is in amendsL002Drafts of LEAN-L003-followups.json), and the points named (L073 (0),(3)-(6); L068 (4),(7); L252 (1),(2); L239 (1); L055/L097 point (3) SCADA) say what the rows claim. The gaps the dossiers hold are held by the cited drafts. No law, licence, permit or body named; 'regulated' appears only as an owner question.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Counts are labelled 'present when fu422.py ran'; they reproduce (462 files, 757 objects) once lean-L423 and lean-L424, which landed after, are excluded; today 464 and 759.",
+   "fix": "None."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L422",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2022.00-L422.json",
+  "sha256": "0131ff7d8a8120131460a0192187fcbb0d009c89d8ab65d9b9ed703b0b4543a3"
+ },
+ "result": "PASS",
+ "checked": "Middle School Teachers 25-2022.00. sha256 matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 35 tasks (core 33, supp 2, rows 6835-6869), every task text, type, IM value and both row cites, all 35 'above N' ranks, 35 software rows 20014-20048 with Hot Technology 10 / In Demand 0, occupation_data.csv:340, relevance.csv:340. Recounted productGaps by script: 0 covered, 4 partial (6579, 6594, 6604, 6607), 31 missing. All 290 path:line cites in both dossiers resolved on 2923f089ca and ~60 key lines read (documents.controller.ts:21 operations write; calendar.controller 448-450 bookings write; bookings.service 1366-1380 assertSlotFree, serviceId/staffId clash; booking-form.tsx:245; Staff preset team/page.tsx 113-127; Only their book :615; custom-field types nine; approval-request.service 15-25; policy-engine 178-183, 216-221; nav-config; plans.ts limits; inventory reasons 1966-1971; contact-form Age Group/Status; event-drawer Mark done; email-editor toolbar; review-solicitation 38-44). All 151 precedent row cites in the two dossiers (task text, status, ledger file) re-read from the certified payloads by sha256 (L413 and L414r2 downloaded from Drive by id and sha-checked): 0 mismatches. TEN differing 25-2 pairs: re-derived by my own difflib pairing (ratio>=0.6) over all ten certified 25-2 payloads: exactly ten (6576 x3 vs L286r2 6616, L389 6642, L396 6678; 6586 x3 vs L286r2 6621, L389 6657, L396 6687; 6591 x2 vs L286r2 6626, L389 6653; 6573 vs L286r2 6608; 6595 vs L288 6554), each named in its row. Reasons hold: every partial sibling rests on LC-D64(2) with the teacher holding operations write plus settings read (roleAccess of L286r2, L389, L396 read), whereas here the teacher holds operations read and the document generator needs operations write (documents.controller.ts:21), as in L288, L312, L383 (missing); the role design is honest and no role uses the generator without operations write. 6595 (planning/conferring) is missing under the rule even with a calendar event; L288 6554's partial is the legacy rating. The four partials pair with no missing 25-2 row. No hidden module counted: Approvals is not in V1_HIDDEN_MODULES, Procurement and Suppliers are deferred and not counted. Group lessons are calendar events, never one booking per pupil (assertSlotFree). Private-school framing matches L288/L389 and cites FU-ATLAS-PUBLIC-BODY-SCOPE plus the L073 point (0); no clinical datum or pupil-need-named record (OQ-ALB-01 at WORK-LEDGER.json:9270 exists). 89 absolute-word sentences scanned and sampled (>=15 read against code): Staff preset, Only their book, calendar dialog fields, Gmail DTO no attachment, no-emitter search, none of them false. Reproduced by script on a fresh archive of the pin: 3,438 files and every term count (middle school 0, junior high 0, lesson plans 0, report cards 0, gradebook 0, timetable 0, homework 2 at industry-templates.ts:268-269); WORK-LEDGER 0 rows for each term; the onboarding matcher replay (all five phrases, Pet Grooming 1.1 tie for 'middle school education'); the emit search (0 lines; course. bridge pattern at :90). ownedEvents [] is honest. Licensing and ttNote are UNVERIFIED and name no law, board or regulator; no health data called regulated.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Role-design variance inside the 25-2 family: L389, L396 and L286r2 give the teacher operations write and rate 6576/6586/6591 partial; this dossier (like L288, L312, L383) gives operations read and rates them missing. Both are honest and consistent with LC-D64(2); not a hold. Certified L398r2 (25-3011.00) also rates 6586/6591-type rows partial with write.",
+   "fix": "None required; a later family-wide pass could align the role split."
+  },
+  {
+   "severity": "note",
+   "text": "The row 6595 note says L288 6554 was 'rated partial before LC-D55c'. L288's current certified payload still carries that partial; the missing here is right under today's rule (L383 6809 and L312 6523 are missing).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "productGapsNote and precedentCountNote counts (ten 25-2 payloads, 693 certified ids at 811a52d) reproduce; later ledgers moved the corpus to 701 ids, which is not a hold.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6594 and others cite a Staff-preset reading 'read elsewhere'; correct. The 25-2 task-text pairing and statuses are all stated truthfully; no wrong fact found.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: followups.json has rows [] and one amendment (FU-ATLAS-UTILITY-OPERATOR-SCOPE, base L200 in drive/LEAN-L200-followups.json, present). New against the amendments of L207, L216, L241, L269, L332 and L411: read each; none names a gas processing, compression, liquefaction or regasification plant (L411 is oil and gas fields; L207 biofuel plants). Searched all 464 certified/batch follow-up files (drive/ and lean-L*/, 793 FU objects) for gas plant, natural gas, LPG, liquef*, regasif*, compressor station, gas distribution: no hit that holds the question (L367 LPG/liquefied and L117 natural gas are other drafts). Author's counts reproduce: 462 files/757 objects when lean-L423/L424 (landed after) are excluded; WORK-LEDGER 106/361/171 rows and 0 hits for each term.",
+   "fix": "None; the amendment is in the other dossier's batch file."
+  }
+ ]
+}

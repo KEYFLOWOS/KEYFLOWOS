@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L422",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-8092.00-L422.json",
+  "sha256": "eb3483309052ae3b7d1a95c719977c45bd9651225d9a7e8247b738678ba2b30f"
+ },
+ "result": "PASS",
+ "checked": "Gas Plant Operators 51-8092.00. sha256 matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET by script: 19 tasks (core 15, supp 4, task_statements.csv:17175-17193), every task text, type, IM and row cites, all 'above N' ranks, 12 software rows 30746-30757 with Hot Y 7 / In Demand Y 4, the named rows (SCADA :30756, Operating log :30753, Quorum PGAS :30754, Work scheduling :30757), occupation_data.csv:904, relevance.csv:904 (bookings family). Recounted productGaps: 0 covered, 2 partial (14290, 14292), 17 missing. Cites resolved on the pin; key lines read (bookings controller 204-208, Booking.staffId/notes/location schema 3871-3889, ContactNote 3281-3288, ContactTask 3298-3307, crm addTask 1279-1283, approvals form 152-160, approval-request.service 15-25 and 152-161, expenses 163-168, review-solicitation 38-44, flow bridge /^booking\\./ and /^calendar\\./, trinidad-compliance-rules 60-67). All precedent row cites (L332, L411, L339, L186c1, L375r2, L260, L404, L412, L066c2, L196c2, L255r2, L245, L200c2, L284, L261r2, L132c2) re-read from certified payloads by sha256 (six downloaded from Drive by id): 0 mismatches. 14292 partial tested hard: it rests on the request half only; L332 930 and 18585 (physical work only) are missing and named; the request half has certified precedent in L375r2 7161 (work requisitions, partial), L260 9545 and L242c1 11110 (requisition, partial), while pure notify/contact rows (L260 9544, L404 23729, L412 18290) are missing, matching row 14297. The page is real: a Purchase Order approval request filed at expenses write or operations write (type, title, description, approvers; Approvals is not a hidden module; Procurement and Suppliers are deferred and not counted) and a dated contact task (crm write). The row names what is not held (work order, service log). 14290 partial rests on keeping the record (L332 929, L339 12796, L186c1 10842); the free-text booking notes are real, no clinical or regulated datum. My own corpus-wide pairing of every task against 4,280 locally available certified rows (ratio>=0.75, and top matches >=0.5) found no differing-status pair left unnamed. No law, permit regime, licence, standard or 'regulated' claim is made: ttNote/licensing say UNVERIFIED and name no body; the only 'regulated' text is the product's own regulatedIndustry checklist item (trinidad-compliance-rules.ts:60-67), quoted correctly. Reproduced by script on a fresh archive: 3,438 files and every term count (scada 0, natural gas 0, gas plant 0, lpg 0, liquef* 0, regasif* 0, flammable 0, hazardous 0, logsheets 0, compressors? 3 at archetype-packs.ts:173 and adaptive-workspace.ts:126, 266), WORK-LEDGER 0 rows for each term, and the matcher replay (all five gas phrases -> Consulting; 'gas plant operations and maintenance contractor' 1.1 Home Trades beating Cleaning on strict greater-than). ownedEvents ['booking.'] has real emitters (bookings.service.ts:720, 1945; bridge :29); the calendar_event. non-match is true. 48 absolute-word sentences scanned, >=15 read against code, none false. Journey: completed booking also starts a review request when the contact has an email and an invoice for a priced service; the wording 'among them' is incomplete-safe and ties the email to nothing about price. No role uses the document generator.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "journeyNote cites the completion-invoice behaviour at bookings.service.ts:727, which is inside logContactEvent; the invoice step is the call at :734 (autoGenerateInvoiceForCompletedBooking, defined :2729) and issueFinalInvoice at :934. The claim itself is true (no price: NOT_REQUIRED; existing invoice returns it; contact required; balance after deposit).",
+   "fix": "Cite bookings.service.ts:734 and 934-1004."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote lists 'quote.created and quote.accepted' with cites 3439, 2467 in that order; 2467 is quote.created and 3439 is quote.accepted. Also the sentence 'Prefix something on main emits on a v1 path' reads oddly.",
+   "fix": "Swap the cites; reword the sentence."
+  },
+  {
+   "severity": "note",
+   "text": "precedentCountNote says phrase searches ran over 270 of the 693 certified ids; that is the local disk at the time and cannot be re-run after the restart. I did not rely on it: I re-ran the pairing over 4,280 rows from 213 local certified payloads plus the ten fetched. 693 certified ids at atlas 811a52d is correct (it is 701 at current HEAD, not a hold).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L207's amendment (biofuel plants) is the nearest overlap with the new gas-plant amendment, but names no gas processing plant; the owner may treat gas and fuel plants together.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: followups.json has rows [] and one amendment (FU-ATLAS-UTILITY-OPERATOR-SCOPE, base L200 in drive/LEAN-L200-followups.json, present). New against the amendments of L207, L216, L241, L269, L332 and L411: read each; none names a gas processing, compression, liquefaction or regasification plant (L411 is oil and gas fields; L207 biofuel plants). Searched all 464 certified/batch follow-up files (drive/ and lean-L*/, 793 FU objects) for gas plant, natural gas, LPG, liquef*, regasif*, compressor station, gas distribution: no hit that holds the question (L367 LPG/liquefied and L117 natural gas are other drafts). Author's counts reproduce: 462 files/757 objects when lean-L423/L424 (landed after) are excluded; WORK-LEDGER 106/361/171 rows and 0 hits for each term.",
+   "fix": "None."
+  }
+ ]
+}
