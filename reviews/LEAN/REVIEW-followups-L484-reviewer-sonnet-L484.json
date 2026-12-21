@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L484",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "1cfae25f4064fd8c619ac65f2fbf0c9ef8e39287a5f406dd5182879b7ced7936"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L484 (rows [] and amendsDrafts []). sha256 verified against the brief. Newness: with no rows or amendments there is nothing new to test; I searched the follow-up set myself (936 files in drive/ and lean-L*/, this batch excluded, 789 entries with an FU- id) with the author's patterns and each hit list matches what checkedAgainst says. WORK-LEDGER on b6402d5724 has 106 in_flight, 361 follow_ups, 171 owner_queue rows; 'mining|mines?', 'quarr', 'ventilat|toxic gas', 'assemblers?' and 'gearbox|engine rebuild' find 0 rows. Every gap either dossier names as held is held by the draft, ruling or plan item it cites, which I opened in its file: L036 with L048, L051, L011, L247, L046 with L083 points 1-3, L024 point 5 and L063 point 3 of the research draft FU-ATLAS-WORK-ORDER (exists in research/RP-DOSSIER-PURPOSE/followups.json), H1-E2-SERIAL-SCHEMA at PROGRAMME-PLAN-001.json:1525, and the v1 gate for Projects; L110, L319, L183 and L033 are named as nearest drafts only and are not claimed to hold the gap. Stated counts reproduce.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "L247 FU-ATLAS-DOCUMENT-WITHOUT-AI is written around a healthcare business with AI off (D-381) but its point (1) is a document written with no model call, which is what row 3569 cites it for.",
+   "fix": "none"
+  }
+ ]
+}

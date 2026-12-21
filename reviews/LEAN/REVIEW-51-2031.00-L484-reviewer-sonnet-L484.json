@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L484",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-2031.00-L484.json",
+  "sha256": "0de97d7a4e402517fb3443df0d9ea3d65198ee2c198ca344288a883d88bc3099"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1cfae25f4064fd8c619ac65f2fbf0c9ef8e39287a5f406dd5182879b7ced7936"
+ },
+ "result": "PASS",
+ "checked": "51-2031.00 (Engine and Other Machine Assemblers). Hashes of both payloads match the brief. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by my own script on the pinned CSVs: 12 tasks at task_statements.csv:15874-15885 (9 Core, 3 Supplemental), every task text, type, Task ID, IM value and row numbers match, order and 'above N' ranks reproduce, 6 software rows at software_skills.csv:30110-30115 (5 Hot, 0 In Demand) match, no emerging task, occupation_data.csv:833, ratings rows 139448-139555 (108), related_occupations.csv:15382-15401. productGaps counted by script: 12 rows, 0 covered, 0 partial, 12 missing, as stated. Rating: all 12 missing agrees with the sibling 51-2 dossiers L444r2 (51-2023.00, 14 rows missing) and L392 (51-2061.00, 17 missing); my script asserted every named certified row (id, task text, status, ledger sha256) against the current certified payloads, including the reverse checks L092c2 3008, 3000, 3001, 3005 and L024c1 2929 (partial) and L241c1 11691 (partial, stock record duty), which this occupation's tasks do not match: no task names a record, an estimate, a booking or scheduling staff, and 13965 'stock lists' is reference for checking parts, not keeping stock. No task names a written plan or specification as a document, so no reverse error. Cites: all path:line cites resolve on b6402d5724 and the cited ones were read: storefront write at marketplace.controller.ts:190-191, InventoryStock.quantity is Int per product and warehouse (schema.prisma:5870), Free plan warehouses 1 (plans.ts:360), quote public acceptance 1253-1260, calendar dialog payload (title, description, type, times, allDay, timezone, visibility; no contact, staff, attendee), booking notes at bookings write, Staff preset, nine approval types, policy-engine tier 2 for discount above 20%, owner-only equipment register save. No role uses the document generator (roleAccess says so; operations is read for the assembler, and the owner row says no row uses it). Absolute words: scanned by script and checked more than 15 sentences against code or CSVs (no row partial; no booking in the journey; no staff-less booking claimed; 'no contact, staff member, assignee or attendee' is stated for the dialog's payload only; term searches). Search counts reproduced exactly: 3,431 files; 'gearbox', 'engine/machine assembl', 'calipers/micrometers', 'turbines' 0 lines each; 'rebuild' forms 17 lines in 13 files; WORK-LEDGER 106/361/171 and 0 rows for both patterns; evmap emit search 0 for the assembly pattern and 14 for booking; onboarding replay ('engine rebuilding' falls back to Consulting; the workshop phrases reach Retail through 'shop'). ownedEvents empty. No law, regulator, standard or licence is named and nothing is called regulated; ttNote and licensing UNVERIFIED with counsel. No clinical datum. Scanned every string for unclosed brackets, ': .' and text cut mid-list: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The scope sentence says every one of the 17 'rebuild' hits is about software state, a cache, a form schema or a generated package. Two are slightly off that list: cockpit-bottom-section.tsx:100 is a UI motivational sentence ('rebuild momentum') and apps/server/vitest.unit.config.ts:11 is a test-config comment about module graphs. The conclusion (none about an engine or machine) and the 17 lines in 13 files are right.",
+   "fix": "none needed; optional rewording."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent statuses were checked at the current certified payloads; the atlas has moved to 2afa1aa since 1275e33 and no named row changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The Settings > Compliance register is called owner-only with a menu cite (nav-config.ts:292); the owner-only rule is enforced at reusable-capabilities.controller.ts:423-433. It is named as not claimed.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "PASS: rows [] is right; nothing new is proposed.",
+  "amendsDrafts": "PASS: none, so no base-draft check is open.",
+  "heldGaps": "PASS: every draft named as a holder exists in its file and holds what the row says (L036 DELIVERABLE-REVISION with its L048 amendment, L051 BUSINESS-CORRESPONDENCE, L011 RECORD-FILING, L247 DOCUMENT-WITHOUT-AI, L110 ESTIMATE-BUILDUP as nearest draft only, L319 PERMIT-TO-WORK amendment and L183 SITE-REMEDIATION-FILE as nearest drafts only, L033 PUBLIC-BODY-SCOPE, L046 PRODUCTION-ORDER with its L083 amendment points 1-3, L024 point 5 and L063 point 3 of the research draft FU-ATLAS-WORK-ORDER, plan item H1-E2-SERIAL-SCHEMA at PROGRAMME-PLAN-001.json:1525 on the pin).",
+  "counts": "PASS: WORK-LEDGER 106/361/171 and the 0-row hits for the five patterns reproduce on b6402d5724; 936 follow-up files and 789 FU- entries, and every per-pattern entry count (10, 1, 1, 1, 2, 1, 1, 4, 0, 0) reproduce with the author's fuidx.py today."
+ }
+}

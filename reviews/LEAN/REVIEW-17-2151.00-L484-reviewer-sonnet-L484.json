@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L484",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2151.00-L484.json",
+  "sha256": "030570790ee6770db819a47267802d400ab7badb703e9605016e116443335064"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1cfae25f4064fd8c619ac65f2fbf0c9ef8e39287a5f406dd5182879b7ced7936"
+ },
+ "result": "PASS",
+ "checked": "17-2151.00 (Mining and Geological Engineers). Hashes of both payloads match the brief. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by my own script on the pinned CSVs: 18 tasks at task_statements.csv:3585-3602 (9 Core, 9 Supplemental), every task text, type, Task ID, IM value and both row numbers match, order and the 'above N' ranks reproduce, 45 software rows at software_skills.csv:14058-14102 (15 Hot, 6 In Demand) match one by one, emerging_tasks.csv:67, occupation_data.csv:177, related_occupations.csv:3362-3381. productGaps counted by script: 18 rows, 0 covered, 2 partial (3569, 3565), 16 missing, as stated. All 246 path:line cites resolve on b6402d5724 (git archive, never checked out) and the key ones were read: documents.controller.ts:21 (operations write), documents.service.ts:523-524, documents page status select 909-912, Gmail send 1588-1591 and its DTO (to, subject, htmlBody, no attachment), compose modal using EmailEditor (headings, lists, links, alignment), note DTO 10000 characters, Staff preset (STAFF_DENIED settings, team, ai; bookings write; read elsewhere), nine approval types and their filing modules, policy-engine tiers, Autonomy and Authority Grants labels, uploads allowed types, DocumentInstance holds no contact, hand edits keep no version (updateSection writes a change log only), v1-modules.ts 515/661/679. Rating: tested 3569 and 3565 against the 100 certified rows named in both dossiers (my script asserts each row's id, task text, status and ledger sha256 against the current certified payload): L475 3588, L373 21905, L471 1363, L447 1340 partial; L385 16309, L373 21893, L451r2 21942 partial; L416 21986 and L340r2 18983 missing as reverse checks; and the 17-2 and 47-5 siblings by script for any report, plan, specification or schedule row. No task of 17-2151.00 names a written plan or specification (3562 'specifying processes, labor usage, and equipment' is the verb, as L475 3585 'develop plans' is missing), so there is no reverse error; 3570 follows the L415 rule. LC-D63b read: scheduling and costing of the client's mine are missing within 3565, the row is partial on the written reports only. Design, planning, inspecting, analysis acts missing as the brief says. No partial rests on an unruled owner question. Absolute words: scanned both dossiers by script (about 180 sentences with no, only, none, nothing, cannot, never) and checked more than 20 against code (document model holds no contact; no attachment on the Gmail send; no version on a hand edit; Staff preset levels; uploads list says 'include ... not a complete list'; 'no v1 upload is filed against a contact, a booking or a generated document' agrees with L011 and the capture module is hidden; nine approval types complete; owner-only equipment register save at reusable-capabilities.controller.ts:423-433). Search counts reproduced exactly: term search 3,431 files, 'mining' 2 lines in 2 files and 0 for the five other patterns; WORK-LEDGER 106/361/171 and 0 rows for three patterns; evmap emit search 0 for the mining pattern, 14 for booking, 12 for project; onboarding replay (consulting through 'consult', fallback at 306-308). Follow-up counts reproduced (936 files, 789 entries; per-pattern hits). Related and sibling lists match certified.py (27 17-2, 12 47-5). ownedEvents is empty, so no prefix lacks an emitter. No law, regulator, board or licence is named and nothing is called regulated; ttNote and licensing are UNVERIFIED with counsel. No clinical datum; the Service is neutrally named. Scanned every string for unclosed brackets, ': .', and text cut mid-list: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The Settings > Compliance register is called owner-only and cited to nav-config.ts:292, which shows only the menu entry. The owner-only rule is real (saveSiteAssets calls assertCapabilitiesOwner, reusable-capabilities.controller.ts:423-433). The register is not claimed as coverage.",
+   "fix": "none needed; optionally add the controller cite."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts were taken at atlas 1275e33 as named. The atlas has since moved to 2afa1aa (ledgers A525-A528); I re-ran every named certified row against the current certified payloads and all 100 still match, so the later ledgers change nothing here.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "3562 and 3570 name a plan and a programme. Neither names a written document, and the certified L475 3585 (plans) and the L415 rule support missing. A reviewer who wanted 3570 partial would need an owner ruling; it is consistent with the corpus.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": {
+  "rows": "PASS: rows [] is right; nothing new is proposed.",
+  "amendsDrafts": "PASS: none, so no base-draft check is open.",
+  "heldGaps": "PASS: every draft named as a holder exists in its file and holds what the row says (L036 DELIVERABLE-REVISION with its L048 amendment, L051 BUSINESS-CORRESPONDENCE, L011 RECORD-FILING, L247 DOCUMENT-WITHOUT-AI, L110 ESTIMATE-BUILDUP as nearest draft only, L319 PERMIT-TO-WORK amendment and L183 SITE-REMEDIATION-FILE as nearest drafts only, L033 PUBLIC-BODY-SCOPE, L046 PRODUCTION-ORDER with its L083 amendment points 1-3, L024 point 5 and L063 point 3 of the research draft FU-ATLAS-WORK-ORDER, plan item H1-E2-SERIAL-SCHEMA at PROGRAMME-PLAN-001.json:1525 on the pin).",
+  "counts": "PASS: WORK-LEDGER 106/361/171 and the 0-row hits for the five patterns reproduce on b6402d5724; 936 follow-up files and 789 FU- entries, and every per-pattern entry count (10, 1, 1, 1, 2, 1, 1, 4, 0, 0) reproduce with the author's fuidx.py today."
+ }
+}
