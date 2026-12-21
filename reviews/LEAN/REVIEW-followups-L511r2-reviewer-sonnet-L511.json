@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "cse_01TnVBvHmiNtda7HdcwfQq2Z/reviewer-sonnet-L511",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "c5fd417f0d28d926197d6d8e3d518b6ea5922e7a0684ac098fee71edad0f6695"
+ },
+ "result": "PASS",
+ "checked": "Delta review of followups-r2.json against followups.json (3f46f045...) after the HOLD in REVIEW-followups-L511-reviewer-sonnet-L511.json (e3c40c14...). Both hashes match, as does the review hash cited in revision. Key-level JSON diff: only batch and checkedAgainst changed and revision was added. The word diff of checkedAgainst shows the count 561 to 563, the corrected exclusion note, the output name fu_search_r2.txt with a note that its hit lists match fu_search.txt, and one punctuation change. fuidx.py excludes /lean-L511/. Rerun by this reviewer: 'files 563 entries 789', output identical to fu_search_r2.txt. fu_search_r2.txt differs from fu_search.txt only in the header count (560 to 563); all hit lists are identical. rows and amendsDrafts are empty. The unchanged WORK-LEDGER counts and holder readings were not re-run in this delta review.",
+ "findings": [],
+ "followupVerdicts": [
+  {
+   "id": "(no new rows)",
+   "verdict": "ACCEPT"
+  },
+  {
+   "id": "(no amendments)",
+   "verdict": "ACCEPT; the search count and exclusion note are corrected"
+  }
+ ]
+}

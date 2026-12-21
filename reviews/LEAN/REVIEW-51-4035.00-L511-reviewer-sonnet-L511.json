@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L511",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4035.00-L511.json",
+  "sha256": "e550cf1a8eea08c27a8c32f29d8426e47d354f6e048230c38ba552a196a0dcfe"
+ },
+ "result": "PASS",
+ "checked": "51-4035.00 only. sha256 matched; LEAN_OK, LANE_OK, DUTYSCAN_OK. Own script against the pinned CSVs: 15 tasks (14 Core, 1 Supplemental), text, type, IM, row numbers, order and ranks; 16 software rows with flags; description; 135 rating rows; 0 emerging tasks; related ordinals 15762-15781; relevance.csv:854. Full-path and short cites read with git show at 8a79663928, including calendar description set only at creation and read-only in the drawer, booking notes, contact notes, custom-field types, team presets, approval levels, policy rules and equipment register. Rows: 0 covered, 1 partial (14012), 14 missing. No task names a business-kept stock (contrast L489 10157). Every 'certified ... row' cite checked by script (status, task text, ledger, payload sha256, L130c2 included) and against rowsNamed. Held claims read in the drive follow-up files: L046 (1),(3),(5), L304 (1), L085 (5) by analogy, L083 (2), L381 (1), L363 (1), L003. Term (3,431 files), emit (0; booking 14), WORK-LEDGER and onboarding replays reproduced with my own regex. Absolute-word sentences listed by script and sampled; bracket and trailing-text scan clean. D-150 door checked at nav-config.ts:463-468 and business-meta.ts:127-128.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "D-150: a business set to sell products has no Schedule hub (nav-config.ts:463-468), so the calendar and booking doors used by row 14012 and journey step 5 are not on every business's menu, although the scopeStatement says rows are rated on pages v1 shows to any business. The default is 'both' (business-meta.ts:127-128) and contact notes remain, so the partial stands.",
+   "fix": "Say the calendar and booking paths need a business that sells services or both."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote says each path of row 14012 is reached from a v1 page named on the row, but no web page is named for the contact Text custom field (the contact form's Structured Custom Fields, components/contacts/contact-form.tsx:1048-1051; settings/custom-fields).",
+   "fix": "Name the page."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 6 (invoice and payment) is tagged duty 14012, record production output; invoicing is not that act (the journeyNote does call it context).",
+   "fix": "Retag or say it is context."
+  },
+  {
+   "severity": "minor",
+   "text": "Per-machine totals in row 14012's gap are held only by L085 point (5), a print shop's jobs and pages per day and machine; the row says this is an analogy.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent ledgers are named at atlas 1dc5941; the atlas checkout has since gained A555. Every cited row's status, task text, ledger and payload sha256 matched the current certified payload.",
+   "fix": "None needed."
+  }
+ ]
+}

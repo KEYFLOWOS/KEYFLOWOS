@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L511",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "3f46f04576c849f3dbe024b0b2116ad5a645f4c9acf138e2c08325738496c4f5"
+ },
+ "result": "HOLD",
+ "checked": "followups.json only. sha256 matched. rows and amendsDrafts are empty. WORK-LEDGER counts (106/361/171) and its four searches reproduced; both 'mill' hits say millisecond. Draft searches reproduced with my own script (milling 2, sharpen 0, machine shop 0, grind 1, production output 10; 789 entries). Holders L046, L304, L085, L004, L007 and L091 read in their drive files. Author's fuidx.py and fu_search.txt read; lean-L506 follow-up files read (0 rows, 0 amendsDrafts). Bracket and trailing-text scan clean.",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "HOLD. The stated draft-search corpus does not reproduce as labelled. checkedAgainst says 561 files, the drive and lean-L* follow-up files with 'this batch's own folder excluded'. fuidx.py excludes /lean-L506/, not /lean-L511/, so lean-L506's two follow-up files were not searched and this batch's own file is in the corpus. The output kept in fu_search.txt is headed 'files 560 entries 789'. Excluding receipts and lean-L511 as labelled gives 562 among files dated up to that run (563 now). The 789 entries and every hit list are unaffected.",
+   "fix": "Change the exclusion in fuidx.py to /lean-L511/, rerun, and state the file count it prints."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "(no new rows)",
+   "verdict": "ACCEPT"
+  },
+  {
+   "id": "(no amendments)",
+   "verdict": "ACCEPT; holders support the rows; correct the search count and exclusion note"
+  }
+ ]
+}

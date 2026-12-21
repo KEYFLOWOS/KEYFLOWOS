@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L511",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4194.00-L511.json",
+  "sha256": "1785e3b83eaace1a59832c14783279efe5f90e157800e6315d8d48d10c924deb"
+ },
+ "result": "PASS",
+ "checked": "51-4194.00 only. sha256 matched; LEAN_OK, LANE_OK, DUTYSCAN_OK. Own script against the pinned CSVs: 18 tasks (13 Core, 5 Supplemental), text, type, IM, row numbers, order and ranks; 6 software rows with flags; 162 rating rows; 0 emerging tasks; related ordinals 16062-16081; relevance.csv:869. All 18 rows missing, each task read: none names a record, schedule or business-kept stock. L004 FU-ATLAS-ITEM-CUSTODY and its L007 amendment read: claim tag, work requested, condition on receipt, price quoted, ready date, collected by and when, as the dossier says; several items per ticket is L091 (1), by analogy. L083 (2), L024 (5), L381 (1) and L003 read and support the followUp texts. Cites read with git show at 8a79663928, including the Gmail DTO (no attachment), team presets, approval levels and equipment register. Every certified row cite checked by script and against rowsNamed. Journey steps use only contact, quote, invoice and payment in KEYFLOW; no booking, time log or document generator. Term, emit and onboarding replays reproduced ('tool grinding shop' reaches Retail; the two sharpening phrases match nothing). Absolute-word sentences sampled; bracket and trailing-text scan clean. No licence, law or regulated-data claim.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Precedent ledgers are named at atlas 1dc5941; the atlas checkout has since gained A555. Every cited row's status, task text, ledger and payload sha256 matched the current certified payload.",
+   "fix": "None needed."
+  }
+ ]
+}
