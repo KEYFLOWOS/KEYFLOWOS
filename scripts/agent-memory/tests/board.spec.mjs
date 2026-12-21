@@ -274,7 +274,8 @@ test('BD-07 (FU-DOCS-P49-REVIEW-NOTES): rows held by open owner questions are ma
   const liveFollowUp = (liveLedger.follow_ups ?? []).find((f) => f.id === 'FU-ATTACHED-ASSETS-DRIVE-REVIEW');
   const openHolds = (liveLedger.owner_queue ?? [])
     .filter((q) => q.status === 'open' && (q.blocking ?? []).includes('FU-ATTACHED-ASSETS-DRIVE-REVIEW'))
-    .map((q) => q.id);
+    .map((q) => q.id)
+    .sort();
   const r = spawnSync(NODE, [SCRIPT, '--stdout'], { cwd: root, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   if (liveFollowUp && !['done', 'closed', 'dropped', 'wontfix'].includes(liveFollowUp.status)) {
