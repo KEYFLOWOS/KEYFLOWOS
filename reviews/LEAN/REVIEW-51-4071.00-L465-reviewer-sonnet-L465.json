@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L465",
+ "reviewerModel": "claude-sonnet-5-5",
+ "batch": "L465",
+ "occupationId": "51-4071.00",
+ "payload": {
+  "file": "LEAN-51-4071.00-L465.json",
+  "sha256": "eb2be7f043099de787b5ccef163308a67edd6ebf3a83c941c82e44e52f5bd93f"
+ },
+ "result": "PASS",
+ "checked": "51-4071.00 Foundry Mold and Coremakers. Hash matched the brief. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. Precedent rows: all 113 'row N (task; occ, status, ledger)' cites in the two dossiers checked by script against payloads matched by sha256 (row exists, occupation, status) and against the atlas ledgers (ledger file certified that occupation): 0 mismatches. Product at be864ef97f (origin/main unchanged, nothing checked out): git archive of apps, packages, docs/reconstruction into /tmp/rvL465/pin; all 125 path:line cites in both dossiers resolve inside their files, and the guard, preset, approval, policy-engine, reason-code, plans, nav and v1-modules lines were read. Term-search counts reproduced by script on the 3,431 .ts/.tsx/.prisma files (tests skipped). O*NET by script on the pinned CSVs: 13 tasks at task_statements.csv:16306-16318 (9 Core, 4 Supplemental), every id, text, type, IM value and both row cites match, order Core then Supplemental by descending IM, all 13 'above N' ranks reproduce; 117 rating rows 143336-143452; software_skills.csv:30297-30302 (6 rows, Hot Y on 2, In Demand Y on 0, each row matches); occupation_data.csv:860; emerging_tasks 0 rows; related_occupations.csv:15882-15901 (20 rows); relevance.csv:860 tier C 18.6 and lane allocation line 535. productGaps recounted by script: 13 rows, 0 covered, 0 partial, 13 missing (matches the stated counts). Reverse check: no task names a record, log, order, report, inspection record or request as its duty (word scan of all 13 tasks); sibling certified 51-4 payloads L464 (29), L434 (14), L452 (17), L417 (18) are all missing with no partial; the only 51-4 partial, L463 10102 (mill production on schedule sheets), is uncertified and matches no foundry task; L422 14292 (partial on requesting repair work) matches no task here; the 51-/53- production-record partials L462 10747 and L443 14610 are record-keeping tasks and match none. Close calls tested and agreed missing: 12051 (crane move or signal others: handling and conferring, as L434 10301, L452 11985, L464 23599), 12056 and 12062 (machine and furnace operating, as L363 23676, L417 11995), 12060 pouring, 12050 cleaning and repairing moulds (as L363 23671 and 23680). Absolute-word sentences: 112 distinct 'no/only/none/nothing/cannot/never' sentences extracted by script, about 40 of them product claims, each read; verified among them: no foundry, mould, kiln, furnace or sand term in the product (0 lines each), 'castings?|core ?makers?|sprues?' 2 lines both ray-casting comments (spatial-ocr.ts:6,70), WORK-LEDGER 0 entries, onboarding replay of six foundry phrases all fall back to Consulting, emit search 0 lines for the trade prefixes and 14 for 'booking', Staff preset operations read so no General approval request and no document generator (documents.controller.ts:21, approval-request.service.ts:24), expense and bill recording needs no approval, nine approval types and their filing levels. No named law, board, licence or standard anywhere; every T&T and licensing claim is marked UNVERIFIED and names nothing; no data called regulated; no clinical datum. Truncation scan over every string: brackets, quotes, ': .' and cut-off endings, 0 faults. ownedEvents is [] and the note is accurate. No hidden module is called usable (Projects, Procurement, Suppliers named as deferred, v1-modules.ts:516, 662, 680). followups.json (sha 58a0c397...) has rows [] and amendsDrafts []: no new row and no amendment, so nothing can duplicate a draft. Every draft the two dossiers name as holder exists in the file named and says what the row says: L004 FU-ATLAS-ITEM-CUSTODY with the L007 amendsL004Drafts entry (claim tag, work requested, condition on receipt, price quoted, ready date, collected by); L024 and L091 amendments of FU-ATLAS-WORK-ORDER; L168 amendment of L002 FU-ATLAS-ENGAGEMENT-RECORD (finish per item); L046 FU-ATLAS-PRODUCTION-ORDER with its L363 (mould or pattern as tooling), L207 (process readings per batch) and L381/L441 amendments; L410 followups-r2 amendment of L003 FU-ATLAS-EQUIPMENT-REGISTER (patterns and core boxes). Counts reproduce by script: 106 in_flight, 361 follow_ups, 171 owner_queue; 917 follow-up files and 788 FU entries; furniture 2, refinish/lacquer/varnish/upholster 1, foundr 2, mould/casting/core box 18, drop-off 5, claim tag 9, sweep board/shell mould/cope/sprue 0; WORK-LEDGER searches 0 except finish(ing) 1 (PLAN-STATUS-RECONCILE).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Atlas has moved since the author's pin (checkout HEAD is now 2278ee0, author named 7b6628b). The precedent counts match at 7b6628b and at the ledgers on disk, so this is not a hold.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "'owner-only equipment register' is exact for saving (assertCapabilitiesOwner, reusable-capabilities.controller.ts:423-431); the page itself is reachable under Settings > Compliance (nav-config.ts:292, not in V1_HIDDEN_MODULES). The dossier rates nothing on it.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement and records wording on trade fields (patterns, casting order, melt readings) is marked trade practice (UNVERIFIED) and referenced to drafts that exist; the L046 point numbers (1) and (3) are not separately enumerated in the draft's note field, but the draft's note and the L363 and L207 amendments hold the same subjects.",
+   "fix": "None needed."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L463",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-4023.00-L463.json",
+  "sha256": "d1c8d99fbf17c7f05a1cd024c69e1e3104faeb9f36c42b2b348b1ffea8cd2a90"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "2fdc8fffa1a7c0ba37a313a8d56bc900c794bf22d7eb8c7f768802b580ec233b"
+ },
+ "result": "PASS",
+ "checked": "51-4023.00 (Rolling Machine Setters, Operators, and Tenders, Metal and Plastic), unchanged in r2: the file sha256 d1c8d99f... is the one the r1 review (REVIEW-51-4023.00-L463-reviewer-sonnet-L463.json, PASS) read, recomputed today; lean_check and lane_check results are those of r1 (the file is byte-identical; lane_check re-run today prints LANE_OK, dutyscan not affected). followups-r2.json (sha256 2fdc8fff...) adds no row, and the 4023 gaps it names (rowsNote: mill orders, schedules, shift entries, setups and inspections held by L046 FU-ATLAS-PRODUCTION-ORDER with its L083, L304 and L381 amendments) are unchanged from followups.json, which r1 verified; the r2 amendment concerns row 18133 of the validation dossier only. The 4023 index searches (mill, coil, shift entry/report/log, production sheets, schedule sheets: 0, 3 and 5 hits, none a rolling mill) were not changed by r2.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "No change in r2; PASS carried from r1 with the unchanged hash.",
+   "fix": "none"
+  }
+ ]
+}
