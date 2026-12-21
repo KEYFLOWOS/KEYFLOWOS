@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L434",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5041.00-L434.json",
+  "sha256": "3423f1f965ca06dc25aa7bddb31d6892084bed131312a607b7ac08bd0f6cca80"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "deeb1926a202e1f75eaef14e47460297878cb4a8a28bcc6c8895161e460a7349"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script for 47-5041.00: 15 tasks (task_statements.csv:14680-14694; 10 Core, 5 Supplemental), every id, wording, type, importance, task_statements and task_ratings row, the Core ranks ('above N'), the 8 software rows (software_skills.csv:29311-29318; 4 hot, 0 in demand, each listed tool row by row) and the description (occupation_data.csv:768): 0 mismatches. All product cites (65 distinct across both dossiers) opened on bee643a151 by git show, none out of range, and read against the claims for this dossier: booking create at bookings write and the in-app staff requirement (booking-form.tsx:245), Booking fields and notes (schema.prisma:3865-3889), contact and note routes, calendar create at bookings write with the dialog's fields (title, description, type, times, allDay, timezone, visibility) and Mark done (event-drawer.tsx:302-306), the nine custom-field types (list says 'including'), Staff preset (bookings write; settings, team, ai, connect none; read elsewhere), equipment register form fields, last-four list and owner-only save (assertCapabilitiesOwner called in saveSiteAssets), inventory reasons (six, a note required for Manual), Low/Out of Stock badges, plans.ts warehouses 1/3/-1, document generator at operations write (documents.controller.ts:21, role not claimed to use it), approval types and decide at operations write, policy-engine discount rule, Autonomy and Authority Grants limits, calendar_event.* not matched by /^calendar\\./. v1 gate: procurement and suppliers deferred (v1-modules.ts:661-689) and not counted; no row counts a hidden module as coverage. Recounted by script: 15 rows, 0 covered, 0 partial, 15 missing as stated. Term search over 3,439 .ts/.tsx/.prisma files with the stated exclusions reproduced exactly (methane, ventilat, continuous miners, coal, shuttle cars, roof bolt, conveyors, cave-ins, gas checks 0 each; mine/mining/miner 57 lines in 15 files); emit search 0 lines for the stated prefixes and 14 for 'booking'; WORK-LEDGER term counts 0 and 106/361/171 rows; the diff stat f42b27f614..bee643a151 lists 6 files under apps/web/src/app/book/[slug]/; onboarding replay (12 templates: underground mining contractor scores 1.1 for trades; continuous miner operator falls back to consulting). Sampled 40+ absolute-word sentences (no/only/none/nothing/cannot) and checked each: all hold (ownedEvents is empty and the note explains why; journeyNote 'no step books a staff-less resource' holds). Rating: tested all 15 rows against the rating rule and the certified 47-5 siblings. Every precedent row named (L169c2, L359, L321, L224c1, L132c2, L166c2, L056c1, L097c3, L251r2, L425; 32 citations) was matched by script to its current certified payload by statement and status: 0 mismatches. Reverse-error check: I also downloaded the four 47-5 payloads the author had not read (L308 47-5023, L158r2 47-5032, L266 47-5051, L318 47-5081; sha256 checked against the ledger before use) and read every partial: all are record, inventory or documentation tasks (geological records, gun and explosives records, inventory levels, a client-requirements review with costing), none matches a task here, so no missing row is a record the product holds. No clinical datum, no law, regulator, standard or licence is named (ttNote and licensing UNVERIFIED, none named). followups.json (sha256 deeb1926a202e1f75eaef14e47460297878cb4a8a28bcc6c8895161e460a7349): no new row and no amendment, which is right because every task of both occupations is an act with no record of its own. Reproduced by script: 879 follow-up files, 769 FU objects under rows or amendsDrafts (this batch's folder excluded); 'methane', 'continuous miner', 'roof (support|bolt)', 'shipfitt|shipyard', 'scribe', 'soapstone', 'surface plate' and 'layout template|templates? per part' 0 each; 'coal' 1 (L169 amendment of FU-ATLAS-SITE-DIARY, a load tally per shift); 'ventilat' 1 (L095, ventilation added at an occupant's home); 'jigs?' 2 (L410 amendment of FU-ATLAS-EQUIPMENT-REGISTER, in followups.json and followups-r2.json); 'gas (test|check|reading|detect)' 2 (L319 and L425); 'confined space' 6; WORK-LEDGER at the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows and 0 rows for each stated term. Read in their files: the L319 amendment of L097 FU-ATLAS-PERMIT-TO-WORK holds an air test before and during entry to a confined space on a permit, not a face gas check; the L410 amendment (patterns, core boxes, jigs) and the L363 amendment of L046 (moulds and patterns as tooling) name no layout template. Referenced drafts L003, L011, L033, L046, L061, L083 and L381 exist in drive/.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess says the operator 'sees the shifts booked to them'. The cites show bookings write for the Staff preset and Booking.staffId, but not that a booking's staff member is tied to the operator's login, so the sentence is stronger than the cites.",
+   "fix": "Reword to 'sees bookings at bookings write' or cite how a staff member maps to a login."
+  },
+  {
+   "severity": "minor",
+   "text": "precedentCountNote states 335 of the 725 certified payloads found locally by sha256. That count depends on which files were on the author's disk at the time; a later scan finds more, so it cannot be reproduced from the dossier. It is a method note and no row rests on it.",
+   "fix": "Optional: say 'found locally at the time of writing'."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts (10 certified 47-5 payloads, 1 certified 51-4 payload) reproduce with certified.py at the named atlas commit; later ledgers have moved the corpus, which is not a hold.",
+   "fix": "None."
+  }
+ ]
+}

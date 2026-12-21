@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L435",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-1125.00-L435.json",
+    "sha256": "993f15f44dc1579c1b7b18bb8c17db0b91e16f5f6bea43787e18841aeba9d500"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "fc411325b608b3baa5f1fa159e595b214f3c0208aae71aefbfbbc1b87698e308"
+  },
+  "result": "PASS",
+  "checked": "History Teachers, Postsecondary. Hashes match; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 25 tasks (task_statements 6613-6637; 20 Core, 5 Supplemental), 225 rating rows, 22 software rows, Hot 7, In Demand 3, occupation_data 331, relevance 331 tier C 22.2, allocation line 454, order and every 'above N' rank reproduce. All cited paths exist at pin 87960196cd and key lines read against the claims (documents.controller:21 and service, calendar create and Mark done, CRM notes and custom fields, schema lines, approvals types and operations-write decide, policy-engine tiers, inventory reasons, Gmail DTO without attachment, booking reminder window, do-not-contact refusal, equipment register, Asset Registry). Gap rows: 7 partial (6358, 6359, 6362, 6366, 6364, 6376, 6373), 18 missing, 0 covered; each re-rated under LC-D55c/LC-D64 and against the certified 25-1 payloads (29, sha list matches certified.py; L420, L432 and the sibling counts reproduce). Generator counts only where the task names a document, and each role using it holds operations write plus settings read (documents.controller:21 HiddenModuleWrites legal,operations). Group class is correctly not one booking per student (assertSlotFree 1366-1380, staff required in form, public page staffId optional). Hidden modules (events, procurement, suppliers, community/learn, assets) are used only as hidden for rating, never as coverage and never as unreachable-today. ownedEvents [] is correct (0 emitters for history themed prefixes). Searches of 3,439 files reproduce (historiograph, syllab, lecturers 0). No unsourced law, licence or accreditation claim; all marked UNVERIFIED/counsel-only. Role presets, approvals and money limits honest. Follow-up references to L068, L239, L002, L033, L132, L003, L004, L049, L023, L013 exist and say what the rows claim.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 6366: 'supplier bill ... first filed as a Purchase Order approval request' implies the filing is required; bills.controller does not require it (the 29-2011.01 dossier says so correctly).",
+      "fix": "Reword to say a bill can be entered directly and a Purchase Order approval is optional."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 6364: booking-reminder text omits the contact-email and CONFIRMED/PENDING status conditions (same as L420/L432).",
+      "fix": "Add both conditions."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 6362: 'Not held: a grade per assessment kept over time' sits beside 'further records can be notes'; dated notes can hold it as free text, so only the structured record is absent.",
+      "fix": "Say no structured per-assessment grade field exists; a dated note can hold it as text."
+    },
+    {
+      "severity": "note",
+      "text": "precedentsUsed count for 6356 (27 of 27) reproduces only when split on ' on topics' (25-1043 reads 'topics, such as'); a literal split gives 26.",
+      "fix": "None required."
+    },
+    {
+      "severity": "note",
+      "text": "Row 6359 'examinations' arguably does not name a document, but 26 of 28 siblings including L420 rate it partial, so it is consistent.",
+      "fix": "None required."
+    },
+    {
+      "severity": "note",
+      "text": "Counts of certified siblings are stated at atlas 856b82b plus A478/A479; they also hold at HEAD a1e1645.",
+      "fix": "None required."
+    },
+    {
+      "severity": "note",
+      "text": "Both L435 dossiers share one timing span; no rule forbids it.",
+      "fix": "None required."
+    }
+  ]
+}

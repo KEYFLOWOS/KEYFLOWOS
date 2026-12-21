@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L435",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "followups.json",
+    "sha256": "fc411325b608b3baa5f1fa159e595b214f3c0208aae71aefbfbbc1b87698e308"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "fc411325b608b3baa5f1fa159e595b214f3c0208aae71aefbfbbc1b87698e308"
+  },
+  "result": "PASS",
+  "checked": "followups.json for L435 (rows [], amendsDrafts []). Hash matches the brief. File shape matches the L432/L433 followups files (extra keys amendsDraftsNote and notes only). Re-ran the follow-up searches: WORK-LEDGER at the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows and every searched pattern for history teaching and cytogenetic work finds 0; the drafts index (476 files, 769 FU entries) finds 0 for the patterns and 14 for 'specimens?', as stated. Every held-by reference in both dossiers resolves to an existing certified draft (L068 FU-ATLAS-STUDENT-RECORD with L239 amendments, L002, L033 with L167/L239/L247, L132, L003 with L390, L004 with L020/L099, L049 with L183, L023, L013) and says what the row claims; L423 FU-ATLAS-LAB-TEST-JOB is quoted correctly. No gap in either dossier lacks a covering draft, so no new row or amendment is needed.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Empty followups is correct for this batch; nothing to add.",
+      "fix": "None required."
+    }
+  ]
+}

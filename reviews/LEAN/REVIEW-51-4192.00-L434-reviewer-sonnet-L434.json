@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L434",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-4192.00-L434.json",
+  "sha256": "5222f40c1e4e2894c4e831e96d38041d46a1b0105a0a3c99b4f1dead6f0769bd"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "deeb1926a202e1f75eaef14e47460297878cb4a8a28bcc6c8895161e460a7349"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script for 51-4192.00: 14 tasks (task_statements.csv:16468-16481; 9 Core, 5 Supplemental), every id, wording, type, importance, task_statements and task_ratings row, the Core ranks, the 8 software rows (software_skills.csv:30380-30387; 5 hot, 0 in demand, each listed tool row by row) and the description (occupation_data.csv:867): 0 mismatches. Product cites opened on bee643a151 by git show, none out of range, and read against this dossier's claims: contact and note routes, quote create, public quote accept (commerce.controller.ts:1257-1260), quote marked accepted in the app (quotes-panel.tsx:716-720), convert to invoice (:1359-1362), invoice and payment routes, stock model, add-stock, six adjustment reasons with a note for Manual, plans.ts warehouses, Inventory door in the Sales hub (revenue), document generator inputs (documents-tab.tsx:291-295: type, title, context, tone) and operations write, Staff preset, approval types and decide, policy-engine discount rule, Autonomy and Authority Grants limits, the 'Sheet Metal Gauge' HVAC field (custom-order-validator.ts:96) on which no row relies; v1 gate: procurement and suppliers deferred (v1-modules.ts:661-689) and not counted. Recounted by script: 14 rows, 0 covered, 0 partial, 14 missing as stated. Term search over 3,439 files reproduced exactly (scribes, soapstones, surface plates, gauge blocks, height gauges, dial indicators, trigonometr, metalwork 0; weld 3 lines in 3 files; sheet metal 1; shipfitt/shipyard/hull 3 lines in 2 files, all 'AquaShield Hull Primer'); WORK-LEDGER term counts 0; onboarding replay reproduced: 'metal fabrication shop' and 'steel fabrication and welding shop' score 1.1 for Retail and Pet Care and Retail wins by file order; 'shipyard' falls back to consulting; 'welder' is a keyword of the trades template that neither phrase contains. Sampled 40+ absolute-word sentences and checked each: all hold. Rating: tested all 14 rows against the rating rule. Every precedent row named (L251r2, L250, L430, L410, L417, L170c2, L419r2, L257; 34 citations) was matched by script to its current certified payload by statement and status: 0 mismatches. Reverse-error check against the certified 51-4 sibling (L417, 51-4034.00, 0 partial of 18; sha256 verified) and the 47-5 siblings: no certified partial matches a task here; 10306 (add dimensions to another worker's drawing) is a drafting act on a drawing, not a document the generator writes; 10304 (design and prepare physical templates) is a making act, as certified L410 12237 and 12231 (missing); 10303 and 10300 are inspecting and measuring acts naming no record, as L417 11991; the records around them are held by the drafts named. No clinical datum, law, regulator, standard or licence is named (ttNote and licensing UNVERIFIED, none named). followups.json (sha256 deeb1926a202e1f75eaef14e47460297878cb4a8a28bcc6c8895161e460a7349): no new row and no amendment, which is right because every task of both occupations is an act with no record of its own. Reproduced by script: 879 follow-up files, 769 FU objects under rows or amendsDrafts (this batch's folder excluded); 'methane', 'continuous miner', 'roof (support|bolt)', 'shipfitt|shipyard', 'scribe', 'soapstone', 'surface plate' and 'layout template|templates? per part' 0 each; 'coal' 1 (L169 amendment of FU-ATLAS-SITE-DIARY, a load tally per shift); 'ventilat' 1 (L095, ventilation added at an occupant's home); 'jigs?' 2 (L410 amendment of FU-ATLAS-EQUIPMENT-REGISTER, in followups.json and followups-r2.json); 'gas (test|check|reading|detect)' 2 (L319 and L425); 'confined space' 6; WORK-LEDGER at the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows and 0 rows for each stated term. Read in their files: the L319 amendment of L097 FU-ATLAS-PERMIT-TO-WORK holds an air test before and during entry to a confined space on a permit, not a face gas check; the L410 amendment (patterns, core boxes, jigs) and the L363 amendment of L046 (moulds and patterns as tooling) name no layout template. Referenced drafts L003, L011, L033, L046, L061, L083 and L381 exist in drive/.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "precedentCountNote states 335 of the 725 certified payloads found locally by sha256; that depends on the files on the author's disk at the time and cannot be reproduced later. No row rests on it.",
+   "fix": "Optional: say 'found locally at the time of writing'."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts (1 certified 51-4 payload, L417) reproduce with certified.py at the named atlas commit; later ledgers moved the corpus, which is not a hold.",
+   "fix": "None."
+  }
+ ]
+}

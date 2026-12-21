@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L435",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-29-2011.01-L435.json",
+    "sha256": "e304eabe56480c123a053c7afa2f4a93dd840387cf22eff2e7b05d8dfc4de051"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "fc411325b608b3baa5f1fa159e595b214f3c0208aae71aefbfbbc1b87698e308"
+  },
+  "result": "PASS",
+  "checked": "Cytogenetic Technologists. Hashes match; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: all 30 tasks (task_statements 9414-9443; 28 Core, 2 Supplemental), 270 rating rows (82001-82270), 24 software rows, Hot 8, In Demand 0, occupation_data 475, relevance 475 tier C 22.2, allocation line 455; order and ranks reproduce. All 30 rows missing; none missed as partial: re-rated under LC-D55c/LC-D64 against the 24 certified 29-2 payloads (sha list matches) and the lab siblings L369 17406, L402 22798, L247c1 1892, L164c1 18535, L390 22790 (all missing). The stated reasons for differing from L102c2 4137/4138 and L100c2 17436 hold (those were partial on registers, members and calendar events; supervise/train rate missing under LC-D64(1)). No patient datum, specimen, result or karyotype is proposed for KEYFLOW: consistent with D-395, D-396(1), D-381 and OQ-ALB-01 (WORK-LEDGER 9270); services named neutrally; clinical-content records are explicitly held outside KEYFLOW. Reverse error checked: no duty is rated missing that is purely a non-clinical record or schedule the product keeps (appointments, contact details, relevant notes are noted where the task does not name them). The L423 FU-ATLAS-LAB-TEST-JOB note excluding human-specimen laboratories is quoted correctly in substance. Onboarding matcher replay (cytogenetics laboratory, genetics lab, medical laboratory fall back to Consulting) reproduces; searches for cytogenet, karyotyp, chromosom, specimens, laborator, microscop, iscn, fish and others return 0 in 3,439 files. ownedEvents [] correct (0 emitters). No document generator or upload claim used as coverage; no unsourced law, board or licensing claim (UNVERIFIED, counsel-only). Follow-up and drive references exist.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 17390: 'No field, note, custom field, upload or document in KEYFLOW holds a karyotype' is a policy statement written as a product fact; free-text notes and custom fields could technically hold one.",
+      "fix": "Reword to 'no KEYFLOW field is designed for a karyotype and none may hold one under D-395'."
+    },
+    {
+      "severity": "note",
+      "text": "Counts of certified 29-2 siblings (24) hold at atlas 856b82b and with A478/A479, which add no 29-2 payload.",
+      "fix": "None required."
+    },
+    {
+      "severity": "note",
+      "text": "Both L435 dossiers share one timing span; no rule forbids it.",
+      "fix": "None required."
+    }
+  ]
+}

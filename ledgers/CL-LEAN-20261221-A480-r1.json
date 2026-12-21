@@ -1,0 +1,230 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A480-r1",
+  "ledgerSequence": "A480",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L434-L435",
+  "timestampUtc": "2026-12-21T11:27:26Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L434",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-5041.00",
+    "51-4192.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-5041.00",
+      "title": "Continuous Mining Machine Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L434",
+      "authorBatch": "L434",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-5041.00-L434.json",
+        "sha256": "3423f1f965ca06dc25aa7bddb31d6892084bed131312a607b7ac08bd0f6cca80",
+        "bytes": 60132,
+        "driveFileId": "1K_EhHuOlG_c1Ayiw6QU_ifVTjgddu0XB",
+        "receiptFile": "LEAN-47-5041.00-L434-receipt.json",
+        "receiptSha256": "593b3b97e9e0eacdf3c4065ea02fd80bcc98b74057f8552a794ba7e92820b53c",
+        "receiptDriveFileId": "1-zGLSn36KavwuSoX9c2zXtxaloQtQ5Qj"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L434",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-5041.00-L434-reviewer-sonnet-L434.json",
+        "sha256": "ab48804f0fd935d5d4fbce529c8febcf1de09cc1ec563618d2f4d00e95304457",
+        "branchPath": "reviews/LEAN/REVIEW-47-5041.00-L434-reviewer-sonnet-L434.json",
+        "driveFileId": "149Si7gVhRlMvX9U8GzNEJNU2UUJGk-T6",
+        "receiptFile": "REVIEW-47-5041.00-L434-reviewer-sonnet-L434-receipt.json",
+        "receiptSha256": "57105004b0c3e0c8727051a1595ca523d5fdab843ac22b1762dee82a5c07d494",
+        "receiptDriveFileId": "1jAyES5Bpi_j771ngDxaZpJw5vOl8v-d8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-47-5041.00-L434.json), the only revision for this occupation in the batch folder, whose review (REVIEW-47-5041.00-L434-reviewer-sonnet-L434.json) is a PASS (no HOLD, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:768 score 22.3, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 47-5041.00: 15 rows: 0 covered, 0 partial, 15 missing (20912, 20913, 20914, 14956, 14959, 14960, 14958, 14957, 14961, 14962, 14964, 19876, 14963, 19875, 14965). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L434, batch 'L434', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L434, model claude-sonnet-5-5, as found. Not a supersession: 47-5041.00 was never lean-certified before.",
+        "counts": {
+          "rows": 15,
+          "covered": 0,
+          "partial": 0,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "20912",
+              "20913",
+              "20914",
+              "14956",
+              "14959",
+              "14960",
+              "14958",
+              "14957",
+              "14961",
+              "14962",
+              "14964",
+              "19876",
+              "14963",
+              "19875",
+              "14965"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L434, one of its two occupations. Rows were written for this occupation's own tasks (rows434.py in /home/user/work/scratch/L434gen) and rated against the certified 47-5 siblings certified.py lists at atlas 5855905 that were read (L169c2 47-5044.00, related_occupations.csv:14166, and L359 47-5022.00, :14163, both downloaded from Drive for this batch and checked by sha256; L321 47-5011.00, also downloaded; L224c1 47-5012.00, :14167; L132c2 47-5013.00; L166c2 47-5071.00), and the cross-domain rows named on each row (L251r2 47-2211.00, L425 19-4043.00), each payload matched by its sha256 (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py). The frame follows the certified L169c2 dossier (a contract crew working in a mine owner's mine). || notes.precedentsUsed: Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins; the same payload as the latest entry in state/ATLAS-STATE.json ledgersReplayed order, checked by script), on the atlas checkout at 5855905, each read from a local copy (in /home/user/work/payloads/, /home/user/work/corr/ or a batch folder) whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L434gen); three payloads were downloaded from Drive for this batch (L169c2, L359, L321) and had their sha256 checked against the ledger before copying to /home/user/work/payloads/: L056c1 (11-3013.00, LEAN-11-3013.00-L056c1.json, sha256 23dfd9f901e14681b9045bfb396ed885af8dde26a0f4d360d3d9314f50be35be, certified by CL-LEAN-20261217-A308-r1.json); L097c3 (11-9199.09, LEAN-11-9199.09-L097c3.json, sha256 b63b6ca515d28d19a18692958eca1683326042deab506ae8cfd9020c13a30063, certified by CL-LEAN-20261217-A310-r1.json); L169c2 (47-5044.00, LEAN-47-5044.00-L169c2.json, sha256 7116a4793e32da22bbbe649624f18afa2e03cc57fcaf811abdef49af05b5a3be, certified by CL-LEAN-20261217-A305-r1.json); L359 (47-5022.00, LEAN-47-5022.00-L359.json, sha256 0ad0c821dbf7618ae3d3ad0db399e1de3ae06a11460f14813a295ddc33debadc, certified by CL-LEAN-20261218-A405-r1.json); L321 (47-5011.00, LEAN-47-5011.00-L321.json, sha256 6c17217ec6273050f9313e066d98041d22b608f6084cf86f2710722208592fe9, certified by CL-LEAN-20261218-A369-r1.json); L224c1 (47-5012.00, LEAN-47-5012.00-L224c1.json, sha256 73c6154654564d29687de7b4d2eba6bfb8cbcd731be6078c25fcd1d209160326, certified by CL-LEAN-20261217-A304-r1.json); L132c2 (47-5013.00, LEAN-47-5013.00-L132c2.json, sha256 d522f1202a9ed595fe4c38c8b8d865e003da2efb1f30d8e8374b33e00f8499c2, certified by CL-LEAN-20261217-A304-r1.json); L166c2 (47-5071.00, LEAN-47-5071.00-L166c2.json, sha256 83e20a7d2307d6fbbe40ad9b340a212dfd8e191ddda5f65db7d35c17562fc117, certified by CL-LEAN-20261217-A309-r1.json); L251r2 (47-2211.00, LEAN-47-2211.00-L251r2.json, sha256 8726c2109c9d12991b25ed801e5f574e957605b507c7651731560b34f011b48f, certified by CL-LEAN-20261217-A279-r1.json); L425 (19-4043.00, LEAN-19-4043.00-L425.json, sha256 49dda76b812daf7440a0cdac9133d8f4a8fce5e324974c833606e10c1600ebb4, certified by CL-LEAN-20261221-A470-r1.json).",
+        "keyflowosPin": "KEYFLOWOS bee643a151 (origin/main bee643a1512c04155e065cfa6ed7141a775770bf, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] REVIEW-47-5041.00-L434: roleAccess says the operator 'sees the shifts booked to them'. The cites show bookings write for the Staff preset and Booking.staffId, but not that a booking's staff member is tied to the operator's login, so the sentence is stronger than the cites. Fix suggested: Reword to 'sees bookings at bookings write' or cite how a staff member maps to a login.",
+          "[minor] REVIEW-47-5041.00-L434: precedentCountNote states 335 of the 725 certified payloads found locally by sha256. That count depends on which files were on the author's disk at the time; a later scan finds more, so it cannot be reproduced from the dossier. It is a method note and no row rests on it. Fix suggested: Optional: say 'found locally at the time of writing'.",
+          "[minor] REVIEW-47-5041.00-L434: Precedent counts (10 certified 47-5 payloads, 1 certified 51-4 payload) reproduce with certified.py at the named atlas commit; later ledgers have moved the corpus, which is not a hold. Fix suggested: None."
+        ]
+      }
+    },
+    {
+      "id": "51-4192.00",
+      "title": "Layout Workers, Metal and Plastic",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L434",
+      "authorBatch": "L434",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-4192.00-L434.json",
+        "sha256": "5222f40c1e4e2894c4e831e96d38041d46a1b0105a0a3c99b4f1dead6f0769bd",
+        "bytes": 58308,
+        "driveFileId": "10bUcjAEFlOak_5bnIaEfjcAxHSSdxxs0",
+        "receiptFile": "LEAN-51-4192.00-L434-receipt.json",
+        "receiptSha256": "7bc5d3714406b250e1bc7b97aeb37e24557bd54cbacecfde27689f4683783cb7",
+        "receiptDriveFileId": "124QaUYqH_7DOr6m0iR9Tr27pnXuXxjoG"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L434",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-4192.00-L434-reviewer-sonnet-L434.json",
+        "sha256": "ecbca2ca51a5b4127aee9aed68069bb8e820e7899579eaadd263a8c70e1c2cb1",
+        "branchPath": "reviews/LEAN/REVIEW-51-4192.00-L434-reviewer-sonnet-L434.json",
+        "driveFileId": "1lFyxnWa4oFQCJePXV4tIZ8bRo9BAdvam",
+        "receiptFile": "REVIEW-51-4192.00-L434-reviewer-sonnet-L434-receipt.json",
+        "receiptSha256": "02f376ab0cd5ca266ce709bd3617cf1c2d755b9651dc0b85410738a832f5a509",
+        "receiptDriveFileId": "1ehoFo7ILZdM2iMA82mNcnDvpWRHqs2_X",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-4192.00-L434.json), the only revision for this occupation in the batch folder, whose review (REVIEW-51-4192.00-L434-reviewer-sonnet-L434.json) is a PASS (no HOLD, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:867 score 22.3, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 51-4192.00: 14 rows: 0 covered, 0 partial, 14 missing (10298, 10302, 10295, 10300, 10296, 10297, 10299, 10301, 10304, 10307, 10305, 10303, 10306, 10308). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L434, batch 'L434', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L434, model claude-sonnet-5-5, as found. Not a supersession: 51-4192.00 was never lean-certified before.",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 0,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "10298",
+              "10302",
+              "10295",
+              "10300",
+              "10296",
+              "10297",
+              "10299",
+              "10301",
+              "10304",
+              "10307",
+              "10305",
+              "10303",
+              "10306",
+              "10308"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L434, one of its two occupations. Rows were written for this occupation's own tasks (rows434.py in /home/user/work/scratch/L434gen) and rated against the one certified 51-4 dossier certified.py lists at atlas 5855905 (L417 51-4034.00) and the certified related occupations O*NET lists that were read (L251r2 47-2211.00, related_occupations.csv:16026; L410 51-7032.00, :16028; L250 47-2011.00, :16041; L363 51-9195.00, :16031), with the cross-domain rows named on each row (L430 17-3029.08, L170c2 17-3022.00, L419r2 17-3026.00, L257 11-9199.10), each payload matched by its sha256 (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py). The frame follows the certified L417 dossier (a small private machine shop working to clients' drawings). || notes.precedentsUsed: Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins; the same payload as the latest entry in state/ATLAS-STATE.json ledgersReplayed order, checked by script), on the atlas checkout at 5855905, each read from a local copy (in /home/user/work/payloads/, /home/user/work/corr/ or a batch folder) whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L434gen); L417 (51-4034.00, LEAN-51-4034.00-L417.json, sha256 aa37943a3b84070bdcc103055eb986a9da51bd0899db4a5f4fceed720452eba2, certified by CL-LEAN-20261221-A463-r1.json); L251r2 (47-2211.00, LEAN-47-2211.00-L251r2.json, sha256 8726c2109c9d12991b25ed801e5f574e957605b507c7651731560b34f011b48f, certified by CL-LEAN-20261217-A279-r1.json); L410 (51-7032.00, LEAN-51-7032.00-L410.json, sha256 869e730a8c89da4e74973f1ba18d8cffa3c96a53a54f321f19863832848e44ef, certified by CL-LEAN-20261221-A456-r1.json); L250 (47-2011.00, LEAN-47-2011.00-L250.json, sha256 2d0898db4a4e15ab7b4a33d1e3fe6861017133b86ac40b0edf695843ce51f332, certified by CL-LEAN-20261217-A278-r1.json); L363 (51-9195.00, LEAN-51-9195.00-L363.json, sha256 61bf3066607842a3f22a14ede33ff8b41a1e114c5a1cdbb5c33fac0bc97039f7, certified by CL-LEAN-20261218-A407-r1.json); L430 (17-3029.08, LEAN-17-3029.08-L430.json, sha256 66e4e44a5b5d188a5673c7a76fd427ec42cb1b9a88c0dc58c76a8ccb1b51a5ae, certified by CL-LEAN-20261221-A476-r1.json); L170c2 (17-3022.00, LEAN-17-3022.00-L170c2.json, sha256 7ca3b784eaa56aae7cbf2809e117da870727c87d6cba966883e681dd31bc7b94, certified by CL-LEAN-20261217-A295-r1.json); L419r2 (17-3026.00, LEAN-17-3026.00-L419r2.json, sha256 2d2fd84b506d7f309ded10470eef7976ee2557e10517fe2133d966ff84fc6108, certified by CL-LEAN-20261221-A465-r1.json); L257 (11-9199.10, LEAN-11-9199.10-L257.json, sha256 f5c81011a074e517e92b6ac7cc38d6f47f0f479ae1222739f9c1500d12ae3684, certified by CL-LEAN-20261217-A285-r1.json).",
+        "keyflowosPin": "KEYFLOWOS bee643a151 (origin/main bee643a1512c04155e065cfa6ed7141a775770bf, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] REVIEW-51-4192.00-L434: precedentCountNote states 335 of the 725 certified payloads found locally by sha256; that depends on the files on the author's disk at the time and cannot be reproduced later. No row rests on it. Fix suggested: Optional: say 'found locally at the time of writing'.",
+          "[minor] REVIEW-51-4192.00-L434: Precedent counts (1 certified 51-4 payload, L417) reproduce with certified.py at the named atlas commit; later ledgers moved the corpus, which is not a hold. Fix suggested: None."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L434",
+        "file": "LEAN-L434-followups.json",
+        "sourceFile": "followups.json (batch folder L434; r1, the only followups file of the batch, reviewed inside the two dossier PASS reviews (no separate followups review file exists; each names this file's sha256 as followupsPayload and says no new row and no amendment is right)), uploaded as LEAN-L434-followups.json",
+        "sha256": "deeb1926a202e1f75eaef14e47460297878cb4a8a28bcc6c8895161e460a7349",
+        "bytes": 5957,
+        "driveFileId": "1zTReTVF_LEbBdY1K9LYKYhTUQbhrTA-s",
+        "receiptFile": "LEAN-L434-followups-receipt.json",
+        "receiptSha256": "505f864fdd5f4b5f6500dc1bfbd06e86f1d55b928a8399896c7e0efca0f9ba27",
+        "receiptDriveFileId": "1Ii2qylUx083KBYIkD12ELYuOQSdkKe3v",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L434",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-47-5041.00-L434-reviewer-sonnet-L434.json; REVIEW-51-4192.00-L434-reviewer-sonnet-L434.json",
+          "sha256": "ab48804f0fd935d5d4fbce529c8febcf1de09cc1ec563618d2f4d00e95304457; ecbca2ca51a5b4127aee9aed68069bb8e820e7899579eaadd263a8c70e1c2cb1",
+          "branchPath": "reviews/LEAN/REVIEW-47-5041.00-L434-reviewer-sonnet-L434.json; reviews/LEAN/REVIEW-51-4192.00-L434-reviewer-sonnet-L434.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L434",
+          "payloadSha256": "deeb1926a202e1f75eaef14e47460297878cb4a8a28bcc6c8895161e460a7349",
+          "note": "the verdict is the dossier reviews' PASS; both name followups.json by this sha256"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json r1 (the only followups file of the batch): rows [] (no new row) and amendsDrafts [] (no amendment); reviewed inside the two dossier PASS reviews (no separate followups review file exists; each names this file's sha256 as followupsPayload and says no new row and no amendment is right).",
+          "Cites pinned to KEYFLOWOS bee643a151. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L434: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L434 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A479-r1.json and A440: both occupations certified from r1 (PASS), no HOLD in either folder, no r2, so no notes.holdReview or notes.priorReview. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads, run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS bee643a151 (origin/main bee643a1512c04155e065cfa6ed7141a775770bf, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L434 (both payloads and followups.json). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L434, model claude-sonnet-5-5; recorder session session_017o9EBhgSujo8htk3tDp9Gr/recorder-L434-L435 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified file's productGaps): 47-5041.00: 15 rows: 0 covered, 0 partial, 15 missing (20912, 20913, 20914, 14956, 14959, 14960, 14958, 14957, 14961, 14962, 14964, 19876, 14963, 19875, 14965) ; 51-4192.00: 14 rows: 0 covered, 0 partial, 14 missing (10298, 10302, 10295, 10300, 10296, 10297, 10299, 10301, 10304, 10307, 10305, 10303, 10306, 10308).",
+    "New follow-up rows: none (rows []). Amendments: none (amendsDrafts []). Reviewed inside the two dossier PASS reviews (no separate followups review file exists; each names this file's sha256 as followupsPayload and says no new row and no amendment is right). Nothing is filed on KEYFLOWOS main.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): [minor] REVIEW-47-5041.00-L434: roleAccess says the operator 'sees the shifts booked to them'. The cites show bookings write for the Staff preset and Booking.staffId, but not that a booking's staff member is tied to the operator's login, so the sentence is stronger than the cites. Fix suggested: Reword to 'sees bookings at bookings write' or cite how a staff member maps to a login. || [minor] REVIEW-47-5041.00-L434: precedentCountNote states 335 of the 725 certified payloads found locally by sha256. That count depends on which files were on the author's disk at the time; a later scan finds more, so it cannot be reproduced from the dossier. It is a method note and no row rests on it. Fix suggested: Optional: say 'found locally at the time of writing'. || [minor] REVIEW-47-5041.00-L434: Precedent counts (10 certified 47-5 payloads, 1 certified 51-4 payload) reproduce with certified.py at the named atlas commit; later ledgers have moved the corpus, which is not a hold. Fix suggested: None. || [minor] REVIEW-51-4192.00-L434: precedentCountNote states 335 of the 725 certified payloads found locally by sha256; that depends on the files on the author's disk at the time and cannot be reproduced later. No row rests on it. Fix suggested: Optional: say 'found locally at the time of writing'. || [minor] REVIEW-51-4192.00-L434: Precedent counts (1 certified 51-4 payload, L417) reproduce with certified.py at the named atlas commit; later ledgers moved the corpus, which is not a hold. Fix suggested: None.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names (payloads) and the followups sha256 named by the review(s); all were copied byte-exact to /home/claude/up/L434 and uploaded to Drive Claude/ (follow-up file as LEAN-L434-followups.json; two payloads, the review files), each read back byte-exact (sha256 equal) and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L434/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId).",
+    "Lean total: 730 before, 732 after: two net-new ids, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 730,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) after CL-LEAN-20261221-A479-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 732
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
