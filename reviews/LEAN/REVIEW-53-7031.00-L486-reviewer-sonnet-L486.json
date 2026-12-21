@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L486",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7031.00-L486.json",
+  "sha256": "9695a2a6ff1e72f430785e595446b9cb71714d1f5127b36e05aac8e47176cd17"
+ },
+ "result": "PASS",
+ "checked": "53-7031.00 Dredge Operators. Hash matched the brief; lean_check with the pinned O*NET folder printed LEAN_OK, lane_check LANE_OK, dutyscan (run with both payloads and followups.json as arguments) DUTYSCAN_OK. Every cited path:line was resolved with git show b6402d5724 (never checked out; origin/main still b6402d5724) and the lines read for the claims below. O*NET by script against the pinned CSVs: 6 tasks (task_statements.csv:18636-18641, 6 Core, 0 Supplemental); text, type, importance, both row numbers and order of every task, and every 'above N' rank reproduce; ratings rows 163946-163999 = 54; 6 software rows 31696-31701 with Hot 0 and In Demand 0 and each example and category; occupation_data:984, titles 8069-8070, related 18182-18201 (20 rows, 16 certified named, 4 not read), emerging_tasks:337 (1 row, no Task ID, correctly not a row); relevance.csv:984 tier C 15.4, allocation line 576; not in leanCertifiedIds or depthCertifiedIds and certified.py lists no payload for it (atlas HEAD is now c4cd2ce, author pinned 4475101). Rows: 6 = 0 covered, 0 partial, 6 missing, recounted. No task names recording operating data or keeping a log (levers/pumps/boom/cutterhead; start and stop engines; start winches and handle cables; pump water to clear pipelines; lower anchor poles or scan depth gauges; direct workers placing anchors, cables, pipe), so none falls under L443 14610, L438 14315 or L453 14600, which the note names correctly as partial. Consistent with L464 (all winch, signal and gauge rows missing) and L218c1 (10768, 10772 missing): 22 distinct 'certified Lnnn row N' precedents, each payload located by sha256 against the ledger, status, statement text and ledger name asserted by script, 0 mismatches (the one paraphrase, L464 row 4990, is missing and its statement reads 'equipment'); all 202 rows of the 14 certified 53-7 payloads listed: the 16 non-missing rows each name a record, report, inventory, schedule, customer notice or warehouse orders, as the note says. Product: documents.controller.ts:21 (@HiddenModuleWrites('legal','operations')) so no role here uses the generator; Staff preset (team/page.tsx:113-114, 126: bookings write, operations read, settings/team/ai/connect none); booking-form.tsx:245 requires a staff member and the dossier says so; bookings list route has orgUnitId only; booking notes at bookings write; equipment register owner-only and saved at operations write (reusable-capabilities.controller.ts:423-431, panel fields incl. label, serial, site, warranty, next PM); approval types (nine, filing levels) and decision at operations write; policy-engine refund 500 / discount 20; Autonomy and Authority Grants limits as in the known facts. Booking emitters: ownedEvents [] ; the emitter search reproduces (0 lines for the dredge pattern, 14 for booking); calendar_event. vs /^calendar\\./ right. Term searches reproduce exactly over 3,431 files (dredg, winch, cutterhead/suction boom/pontoon, sand|gravel, hydrographic|bathymetr 0 each; waterway|navigable|navigation channel 1 (crm-network.service.ts:62); barge|vessel 2 (memory-eval-questions.ts:597, realtime-bridge.service.ts:34)); WORK-LEDGER 106/361/171 rows and the three searches 0 rows each; onboarding matcher replayed (dredging contractor and marine contractor reach Trades through 'contractor', dredging services and dredge hire fall back to Consulting). Absolute-word scan: all 108 distinct sentences with no/only/none/never/without across both dossiers listed by script and every one about this occupation read; none contradicted by code. No law, licence, standard, permit, body or 'regulated' claim: ttNote and licensing UNVERIFIED and name nothing; the only 'regulated' wording is the product's own regulatedIndustry checklist item, cited at trinidad-compliance-rules.ts:60-67. No clinical datum. String scan (balanced brackets, colon-then-full-stop, cut ends) clean on all 197 strings. Follow-up holders cited on the rows (L033 with L375 amendment naming a public waterway owner's bridges, locks and lighthouses; L003 equipment register; L061 site diary; L029 amendment of L004 SHIFT-ROTA) read in their files and hold what the rows say.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Journey, last step: the invoicing and payment step is tagged duty 15180 (pump water to clear machinery pipelines), and no step is tagged 15177 (levers, pumps, boom, cutterhead, which sits in the step tagged 15179). The step text and its cites are true; only the duty tag is loose, and no O*NET task names invoicing.",
+   "fix": "Optional: tag the first step 15182 only and the invoicing step with the nearest duty, or say in journeyNote that the closing step has no matching task."
+  },
+  {
+   "severity": "note",
+   "text": "sources.onet describes certified L464 row 4990 as 'repairing, maintaining and adjusting hoist and winch equipment'; the statement reads 'Repair, maintain, and adjust equipment, using hand tools.' The row is missing as stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "approvals row 2 says an Expense or Purchase Order request is filed at expenses write; approval-request.service.ts:118-122 also lets operations write file it. The statement is true and incomplete, and it affects no row.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts and statuses were checked at the atlas commit the author names (4475101) and still hold on the ledgers read now (atlas HEAD has since moved to c4cd2ce); the notes on the followups search counts (938 files) match the set before the L487 batch landed at 19:43 UTC (939 files now, 789 rows both times).",
+   "fix": "none"
+  }
+ ]
+}

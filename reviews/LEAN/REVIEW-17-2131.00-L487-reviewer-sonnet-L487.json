@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L487",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2131.00-L487.json",
+  "sha256": "ac3096bc31fcfbe6fd06c50fa674015245fc58063cbd9a7c5d7a7637693ce40d"
+ },
+ "result": "PASS",
+ "checked": "17-2131.00 Materials Engineers only. sha256 verified; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script on the pinned CSVs: 21 tasks (16 Core, 5 Supplemental, task_statements.csv:3485-3505), every task text, type and IM value, 34 software rows (16 Hot, 3 In Demand), relevance.csv:173 tier C. Rows recounted: 21 = 0 covered, 1 partial (9007), 20 missing. Product: all 150 path:line cites resolve at b6402d5724 (own resolver); I read the document generator guard (documents.controller.ts:21, operations write), Gmail send (revenue write), quote and contact and note routes, booking form staff requirement (booking-form.tsx:245), six booking statuses, document status select and approval fields, Proposal Template, calendar dialog fields (no contact or attendee) and Mark done, Staff and Owner presets, nine approval types and filing levels, approval callers sending no comment, upload content types, v1-modules entries for budgets, projects, procurement, suppliers, T&T regulatedIndustry item. Own term search over 3,431 files reproduces: 0 lines for metallurg/corrosion/polymers/materials engineer/failure analysis, alloys 28 lines in 16 files, ceramics 1, smelt/foundr 0. Rating tested against certified precedent by script (77 named-row statuses asserted, all match): 9018 (writing for technical magazines/journals) - certified rows for writing articles for outside publication are missing (L431 19-1041 23961, L469 21175, L400 19-3032 20226, L372 15-2041.01 16245, L221r2 27-3043 22671 and 22657); the partials are newsletters or the business's own text (L277 19626, L403 8693, 27-3041 24025) or mixed reports (L482 21856), so missing holds, no HOLD. 9014 (develop fabrication procedures via lab operations) - same-kind rows missing (L284 1431, L417 16424, L469 9085, L415r2 16500); partials (L463r2 18129, L361r2 15423, L036c1 20176) name SOPs or documented procedures, which this task does not, so missing holds. 9005 (evaluate specifications) missing, consistent with L365 16564, L450 21862, L253c1 1391; the writing-specifications partial L041c1 1157 is rightly distinguished. Consistent with L482 21854/21856 and the 17-2 siblings (L469, L475, L463r2, L471, L476r2, L484). Hidden modules named as deferred and not counted as coverage. roleAccess: document generator requires operations write and settings read, owner has both, employee Staff preset has operations read and does not use it. ownedEvents [] (no prefix claimed). Licensing and ttNote UNVERIFIED, no law, board, licence or 'regulated' claim. No clinical datum and no session named after a result (OQ-ALB-01). Absolute-word sentences: 30 sampled by script across both dossiers, each read against code (examples: no contact/attendee in the calendar dialog, hand edit creates no version, no upload filed against a contact or booking, no comment on approvals, Staff preset none on settings/team/ai, none of nine approval types, Expense budgets planner deferred). Upload and field lists say 'including' or 'not a complete list'. String scan: no unbalanced bracket, no ': .', no text cut mid-list.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Precedent statuses were asserted by script against the current certified payloads at atlas c4cd2ce and all match; later ledgers moving the corpus are not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 9007 says a hand edit of a generated document 'keeps no version'; true (updateSection creates no version) but it does write a change-log entry (documents.service.ts logChange after line 485).",
+   "fix": "optional wording: 'keeps no version, only a change-log entry'"
+  }
+ ]
+}

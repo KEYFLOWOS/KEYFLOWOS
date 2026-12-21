@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L486",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3011.01-L486.json",
+  "sha256": "26ee42f1fd5e7601966ce3ce2c473b5356168dc1ab2b750744a675c871e9bad7"
+ },
+ "result": "PASS",
+ "checked": "19-3011.01 Environmental Economists. Hash matched the brief; lean_check with the pinned O*NET folder printed LEAN_OK, lane_check LANE_OK, dutyscan (run with both payloads and followups.json as arguments) DUTYSCAN_OK. Every cited path:line was resolved with git show b6402d5724 (never checked out; origin/main still b6402d5724) and the lines read for the claims below. O*NET by script against the pinned CSVs: 20 tasks (task_statements.csv:4802-4821, 18 Core and 2 Supplemental); text, type, importance, both row numbers, order (Core first, descending IM, ties in file order) and all 20 'above N' ranks reproduce; ratings rows 41771-41950 = 180; 35 software rows 17045-17079 with Hot 20 and In Demand 0, each category and example (GAMS 17054, Stata 17074, MATLAB 17077, Access 17059, MySQL 17070, Python 17071, PowerPoint 17063 verified); occupation_data:240, titles 1880-1883, related 4502-4521 (20 rows), emerging_tasks 0 rows; relevance.csv:240 tier C 15.1, allocation line 577; no certified payload for 19-3011.01. No task statement of either dossier appears under any other O*NET occupation. Rows: 20 = 0 covered, 3 partial (16902, 16903, 16904), 17 missing, recounted. The three partials rest only on the document generator at operations write (documents.controller.ts:21; Outputs tab page.tsx:74, documents-tab.tsx:287-296; Legal checklist deferred but documents listed, v1-modules.ts:581-585; statuses Draft/In Review/Approved/Archived at page.tsx:909-912, approval rules documents.service.ts:493-524; text download page.tsx:725; no contact or project field on DocumentInstance, schema.prisma:7033-7066), with the Gmail send (revenue write, to/subject/htmlBody, no attachment; rich-text composer email-editor.tsx:146-188; one email per recipient compose-modal.tsx:402-409); roleAccess lists operations write and settings read grants for the employee because the Staff preset gives operations read and settings none. None rests on stored survey answers (L271 open) or on D-381; no clinical datum and no record named after one. Consistent with L472 (19-3011.00: 7538, 20053, 20051 partial; study, policy, advising, forecasting, teaching, public explaining missing): 69 distinct 'certified Lnnn row N' precedents, each payload located by sha256 against the ledger, status, statement text and ledger name asserted by script, 0 mismatches; the productGapsNote statements about L271r2, L447r2, L418r2, L400, L477 and L472 also checked (23964, 22260, 16944, 20222, 5516/5524, 20053 as stated). The 42 payload sha256 values in notes.precedentsUsed equal the current ledger entries. Product: operations-read Staff preset and per-module grid (team/page.tsx:113-114, 126, 582-589); calendar create at bookings write with the dialog's fields (create-event-dialog.tsx:165-174, no contact, staff or attendee); group class not one booking per student (bookings.service.ts:1366-1380, with no staff member the service is the resource); contact notes 10,000 characters and author (create-note.dto.ts:6, ContactNote); contact status Lead/Prospect/Client/Lost; policy-engine and Autonomy facts; Content, Social and SEO deferred (v1-modules.ts:744-747, 756-759, 407-410); Projects, Procurement, Suppliers deferred. ownedEvents [] ; emitter search reproduces (1 line, document.extracted at document-intelligence.service.ts:397, not claimed; booking 14); calendar_event. vs /^calendar\\./ right. Term searches reproduce over 3,431 files ('environmental econom', econometric, cost.benefit, impact statements, survey respon, grant/research proposals all 0); WORK-LEDGER searches 0 rows each; OQ-ALB-01 at WORK-LEDGER.json:9294 (open); onboarding matcher replayed ('environmental economist' falls back to Consulting). Absolute-word scan over the same 108 sentences, those of this occupation read against the code; none contradicted. No law, regulation, board, licence, permit, data-protection law or 'regulated' data is named or asserted (ttNote and licensing UNVERIFIED; 'whether any record is regulated' is stated as unruled, not as fact); no policy position stated as fact. String scan clean on 492 strings (the one flagged end is a journey step without a final stop). Holders cited (L033 with L167 part (b), L011, L036 with L048, L051, L247, L049 point (4) with L183, L271 amendment of L019, L002) read in their files and hold what the rows say.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 16908 (research project plans with budgets, goals, deliverables and timelines) is rated missing as planning, following L257, L372 and L323; the certified L066c2 row 21466 and L058c3 row 16170 rate near-identical 'develop or update project plans including ...' wording partial. The author names both sets as reverse checks and gives the reason. Missing agrees with the planning rule in the brief; the corpus precedents are mixed.",
+   "fix": "none; the owner or a later correction pass may harmonise project-plan rows."
+  },
+  {
+   "severity": "note",
+   "text": "documents.service.ts:234-244 is cited for the AI call; the call starts at line 235 and the range opens on a blank line.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The L271 amendment of L019 says who may read participants' answers is an owner ruling and that the data-protection law is UNVERIFIED; the dossier calls storing respondents' answers 'the open owner question' of that amendment. Close enough, and no partial rests on it.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Counts of certified siblings (14 in 19-3, 14 in 53-7) match certified.py now; two 19-3 siblings and 53-7021/53-7061 carry correction-batch labels (E01, D16) in the ledger while the dossier names the original batch of the payload file, which is the file that was read.",
+   "fix": "none"
+  }
+ ]
+}

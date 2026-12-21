@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L486",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "f93545c88e1604aa125259686d1a3c6b217fd18a86a75db95175fa1ee0aab519"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L486 (rows [] and amendsDrafts []). Hash matched the brief; dutyscan DUTYSCAN_OK with it as argument; string scan clean on 13 strings. Newness: with no row and no amendment nothing needs to be new, so I tested that nothing should have been drafted. I re-ran the follow-up search myself over the 938 files present before L487 landed (drive LEAN-L*-followups*.json plus lean-L*/followups*.json, this batch excluded; 789 entries whose id starts FU-, both counts reproduce; 939 files now) with the author's patterns: dredg 2 entries (L380 amendment, first and r2, farm harvest), waterways 2 (L375 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE, L411 grassed waterways), harbour 1 (L220), vessel 17, channel maint/dredg/deepen 0, sounding 2 (L401), environmental econom 0, cost.benefit 0, natural resource 0, impact statements 1 (L264), grant/research proposals 2 (L049, L183), sustainab 3 (L300, L217, L185): every count reproduces exactly. WORK-LEDGER at the pin: 106 in_flight, 361 follow_ups, 171 owner_queue; the seven ledger searches find 0 rows each. Every draft the two dossiers and rowsNote name exists in the batch file named (18 base-id and batch pairs asserted by script) and holds what is said: L033 base row and its L375 amendment (a public waterway, port, road or rail owner's bridges, locks and lighthouses) and L167 part (b) (public research institutes and universities); L003 equipment register with service log; L061 site diary; L029 amendment of L004 SHIFT-ROTA (crew of a trip, vehicle or vessel); L036 with L048; L011; L051; L247; L049 point (4) grant application record with L183; L271 amendment of L019. No dredge, channel-work or consultancy-study gap is a core-duty gap: every dredge row is an act with no record of its own and the consultancy's analysis, modelling and research data are kept outside KEYFLOW under the dossier's data rule. No amendment is needed because no partial row rests on a draft.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Search-set counts in checkedAgainst (938 files) are as of the author's run; L487's followups.json landed later (939 files, same 789 entries).",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L487",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "6fe4146d4822079ca33ca5a868e39cbc7b6c91c783ed213e792719f7aae5af0e"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L487: rows [] and amendsDrafts []. sha256 verified. Nothing to test for newness, so I tested the claim of no gap. WORK-LEDGER at b6402d5724: 106 in_flight, 361 follow_ups, 171 owner_queue rows reproduce; 'metallurg|corrosion|failure analys', 'materials? (engineer|scien|test)', 'alloys?', 'sawmill|sawing|sawyer|lumber|timber' and 'woodwork' find 0 rows each. Follow-up set (drive/ and lean-L*/, L487 excluded): 940 files now (author 939; L486 landed), 789 entries with an FU- id as the author says; term hits reproduce: materials/alloys 0, metallurg/corrosion 2 (L218, L241), sawmill/saw blade 3 (L226, L362, L381), cut list 1 (L328), labour cost 1 (L117). Every draft the dossiers cite as holding a gap exists in its named file with the named id and point: L036 FU-ATLAS-DELIVERABLE-REVISION with L048 amendment, L051 BUSINESS-CORRESPONDENCE, L011 RECORD-FILING, L247 DOCUMENT-WITHOUT-AI, L178 OPERATING-BUDGET (nearest draft only), L423 LAB-TEST-JOB (context only, no row rests on it), L033 PUBLIC-BODY-SCOPE with L167, L046 PRODUCTION-ORDER with L381 and L083 amendments, L003 EQUIPMENT-REGISTER with L218. No row depends on an unruled owner question.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "'lumber|timber' finds 10 FU-id entries as stated; counting the L122 note without an FU id gives 11, and the file count is now 940 not 939 because L486 landed. Both are the 'counts grow' caveat the author states.",
+   "fix": "none"
+  }
+ ]
+}

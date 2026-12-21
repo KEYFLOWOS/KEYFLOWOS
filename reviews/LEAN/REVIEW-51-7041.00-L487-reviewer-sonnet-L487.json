@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L487",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-7041.00-L487.json",
+  "sha256": "cc55cfa78890a87dcc132a4c22031bcf85860d49b8a4f7341beeacc4ccd009be"
+ },
+ "result": "PASS",
+ "checked": "51-7041.00 Sawing Machine Setters, Operators, and Tenders, Wood only. sha256 verified; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script: 22 tasks (10 Core, 12 Supplemental, task_statements.csv:16974-16995), every task text, type and IM value; 7 software rows (5 Hot, 0 In Demand); relevance.csv:893 tier C. Rows recounted: 22 = 22 missing, 0 partial, 0 covered. No task names keeping a production record, log or schedule (read all 22 tasks: none matches the L462 10747, L467 10115, L466 12424 'maintain production records' kind), and no task names stock as inventory: 'stock' in 12254, 12258, 12270 is the wood being worked, rated as certified L381 12276/12291, L466 12433 and L410 12231 (missing) under the L440 stock rule; the stock product, Inventory page and equipment register are named as context only. All 116 path:line cites resolve at b6402d5724 (own resolver); I read the cited Inventory reasons (six, including Initial Stock Count), Free plan 1 stock location, storefront write for inventory, product create at revenue write, quote update, equipment register owner gate and operations write, Staff preset, approval types. Own term search over 3,431 files reproduces: sawing/sawmill/saw blade 0, sawdust/offcut 0, cnc 0, lubricat/grease 0, log yard/scale 0, lumber|timber 1 line (adaptive-workspace.ts:270), woodwork/carpenter 2 lines. WORK-LEDGER at the pin: 106 in_flight, 361 follow_ups, 171 owner_queue; sawmill/lumber/timber and woodwork find 0 rows. Rating tested against certified 51-7 and 51-9 precedents by script (67 named-row statuses asserted, all match); every physical, machine-operating, inspecting, measuring and selecting row is missing as in L381 (51-7042), L466, L474, L428; the counting row 12262 is distinguished from the partial recording rows (L428 14591, L466 12424, L137c2 11382). Hidden modules not counted. roleAccess honest (owner operations write for the register and approvals; Staff operations read; no document generator, no booking used). ownedEvents [] . Licensing and ttNote UNVERIFIED, no law, standard, licence or 'regulated' claim; no clinical datum. Absolute-word sentences sampled and read against code (including 'no step uses a booking', 'no row here uses the document generator', owner-only equipment register). String scan: no unbalanced bracket, no ': .', no text cut mid-list.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Precedent statuses were asserted by script against the current certified payloads at atlas c4cd2ce and all match; later ledgers moving the corpus are not a hold.",
+   "fix": "none"
+  }
+ ]
+}
