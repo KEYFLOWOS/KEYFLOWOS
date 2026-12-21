@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4021.00-L439.json",
+  "sha256": "fa459031a5a1fa8b83828c490a3a16aaf5a6c22339048db6a1eda178113a8910"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "626f6ffb35a4bf0cdf30b78447d26cb7a1937b931b75ea76a1f89e0409a71d58"
+ },
+ "result": "PASS",
+ "checked": "Hash of LEAN-19-4021.00-L439.json and followups.json match the brief; lean_check --onet prints LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: all 18 tasks (13 Core, 5 Supplemental) with exact text, type, task_statements rows 5147-5164, IM rows and values; every 'above N' rank reproduces; 33 software rows (17742-17774, 12 Hot, 3 In Demand: .NET Framework, Excel, Office) and every cited tool row (17748, 17755-17764, 17770); occupation_data:259; relevance.csv:259 tier C 21.8; related_occupations rows 4842, 4843, 4858; emerging_tasks 0. Gap counts reproduce (18 rows: 0 covered, 5 partial 3749/20981/3737/20982/3747, 13 missing). Rating rule: all 5 partials tested against the rule and the certified siblings; 47 cited precedent rows (L420 1549/1550/1556/1566/20870, L425 22263/22273/22276, L414r3 12962, L294 5580, L374r2 18478, L429 16995, L423, L164c1, L247c1, L146c1, L416, L274, L421, L065c2, L409r2, L106c2, L022c1, L277) re-read by sha256 in the certified payloads: status, occupation, task text and ledger name all match; no task statement of the dossier equals one in any certified payload on disk. The reports row 3747 rests on Gmail and contact notes written by the owner (revenue write, crm write), not on the document generator, so it follows L400 7563 and L271r2 5464, not L414r3 12953/12957 (assistant without write). No partial rests on D-381, OQ-ALB-01 or an unruled owner question; no person's specimen or health datum enters KEYFLOW (D-395 text read, BUILD-MAP-001.md:1400); the Service is neutrally named. 101 distinct path:line cites resolved on git archive of 12f3575817 (read, not checked out); about 45 read for meaning (bookings.controller 139/170-179/204-208, booking-form:245, bookings page:599, calendar controller 448-451, create-event-dialog 165-174, event-drawer 324-329 Mark done, crm notes 1042-1046 and 10,000-char DTO, ContactNote.authorId, Gmail send 1588-1590 and DTO with no attachment, compose-modal 402-412, email-editor toolbar, leverage 105-125, time-log-widget, TimeCostEntry, uploads allowed types and 10 MB, inventory badge, six adjustment reasons, adjust route note rule, plans.ts 360/408, Staff preset team/page 113-126, approval types 15-25, decide at operations write, policy-engine 216-221, autonomy and authority-grant labels, v1-modules time_tracking/procurement/suppliers, nav-config 219/223/279/292/339/341, Compliance register form and record type, custom-field types nine, contact statuses, Booking status six). 89 distinct absolute-word sentences extracted by script across both dossiers (about 60 in this one), more than 15 checked (Gmail no attachment, no staff-less in-app booking, no uploads against contact/booking/document - the OCR scan path does not store the image, Staff none levels and connect none, none of nine approval types for report release, no log field on the register, 'No prefix is claimed', precedent task-equality count, no covered row, M12 only). Term search reproduces exactly over 3,439 files ('laborator(y|ies)' 0, specimens 0, microbio 0, assays 0, reagents 0, lab tests 0, test results 2 in 2 files); 446 schema models (lab 3, experiment 2, none for specimen/sample/test/survey/dataset/research/culture/animal); emit search 0 for the lab/geo/survey pattern and 14 for booking; onboarding replay (biological laboratory, microbiology lab, testing laboratory fall back to Consulting; biological technician 1.1 Trades; food testing lab 1.1 Food) reproduces. ownedEvents [] is honest (calendar_event.* not matched by /^calendar\\./ stated correctly). roleAccess, approvals (money limits stated as Autonomy enforced on KEY, Authority Grants stored not enforced for members) and licensing (UNVERIFIED, no body or law named) are honest. Timing note count (git diff --stat ac0cd2d800..12f3575817 lists 14 files, 4 booking-page tests) reproduces. Follow-ups: no row and no amendment; every held-by reference (L423 FU-ATLAS-LAB-TEST-JOB inside its note's scope, L222/L002 ENGAGEMENT-RECORD, L003/L087 EQUIPMENT-REGISTER, L003 ROUTINE-CHECKLIST, L023, L051, L011, L046 PRODUCTION-ORDER with L137, L070, L033 with L167 point (b), MD-INV-BATCH items) exists and holds what the row says.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 3742 and record 'instruments' say the register keeps one next PM or calibration date per entry; the stored record type also has nextCalibrationAt (workspace-capability-store.service.ts:24-34) that the form never sets (workspace-assets-and-state-panel.tsx:119-126). The same wording is already in three certified payloads.",
+   "fix": "Optional: say the form sets nextPmAt only."
+  },
+  {
+   "severity": "minor",
+   "text": "Records ('Laboratory supplies') and row 20982: a Low Stock badge shows at or below the reorder level only while quantity is above zero; at zero the badge reads Out of Stock (inventory-command-center.tsx:95-104).",
+   "fix": "Optional: add 'above zero' or name the Out of Stock badge."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20982 says the nav entries of Procurement and Suppliers sit under More only when a dormant flag is on or the business already used the module (use-app-layout.ts:218-226). That is true for Purchasing (hiddenModule 'procurement', nav-config.ts:245) and Time tracking, but the Supplier entry (nav-config.ts:410) carries a dormantFlag only, no hiddenModule. No status depends on it: both are deferred by the gate and not counted.",
+   "fix": "Optional: reword for Suppliers."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3745 and notes.followUps call FU-ATLAS-PRODUCTION-ORDER 'the research draft'; the base draft is L046 (drive/LEAN-L046-followups.json, r2) with the L137 amendment cited, and it is not in WORK-LEDGER. The draft exists and covers a production batch, so the held-by claim stands.",
+   "fix": "Optional: name L046 as the base draft."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement frames a private contract laboratory but does not say that whether such a laboratory is in v1's audience is still an open owner question (first line of the L423 FU-ATLAS-LAB-TEST-JOB note). No partial rests on it (all five rest on contacts, bookings, notes, expenses, stock and Gmail any v1 business reaches), so it is a note.",
+   "fix": "Optional: add that the audience question is open."
+  },
+  {
+   "severity": "minor",
+   "text": "Records field lists for the quote lines and time log ('minutes, rate, cost and notes') are not hedged with 'including'; TimeCostEntry also holds currency, occurredAt, source, contactId, staffId (schema.prisma:9634-9650). Style matches certified payloads; the row text (3737) describes the form accurately.",
+   "fix": "Optional: add 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts at the named atlas commit: certified.py lists 7 certified 19-4 and 3 related payloads at bacfec5 and still lists the same 7 at HEAD 048dff1, so the precedent count note holds at both. origin/main has moved to fb4768ed since the pin; WORK-LEDGER there still has 106/361/171 rows and 0 hits for the stated patterns.",
+   "fix": "None."
+  }
+ ]
+}

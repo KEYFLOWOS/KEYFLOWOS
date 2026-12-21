@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "626f6ffb35a4bf0cdf30b78447d26cb7a1937b931b75ea76a1f89e0409a71d58"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "626f6ffb35a4bf0cdf30b78447d26cb7a1937b931b75ea76a1f89e0409a71d58"
+ },
+ "result": "PASS",
+ "checked": "followups.json for L439 (rows [], amendsDrafts []); hash matches the brief. WORK-LEDGER.json at the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows (counted by script) and also at origin/main fb4768ed; laborator(y|ies), specimens?, microbio, geograph, cartograph, gis and geodata find 0 rows. Drafts index rebuilt by script: 885 files (810 drive/LEAN-L*-followups*.json + 75 lean-L*/followups*.json excluding L439), 774 FU entries; microbio 0, geograph 1 (L184 amendment, municipal geographic software), cartograph 1 (L384), experiments? 2, census 2, specimens? 14, laboratory 48, all as stated. Every draft named in either dossier was opened in the file named and holds what the row says (L423 LAB-TEST-JOB parts (1)-(5) and its audience/scope note; L222 and L002 ENGAGEMENT-RECORD; L003 and L087 EQUIPMENT-REGISTER; L003 ROUTINE-CHECKLIST; L023; L051; L011; L036 with L048; L046 PRODUCTION-ORDER with L137; L070; L033 with L167 point (b); L408 r2 GEODATA-REGISTER parts (1)-(4) with the L429 amendment; MD-INV-BATCH-EXPIRY-SERVER and MD-INV-BATCH-WEB at PROGRAMME-PLAN-001.json:17576 and 17638). L423 FU-ATLAS-LAB-TEST-JOB is used only within its note's scope (client materials, products, water or effluent; human and animal specimens for diagnosis are excluded and row 3750 does not name it). No gap in either dossier lacks a covering draft, ruling or the rating rule, so no new row or amendment is needed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "notes.followUps and row 3745 call FU-ATLAS-PRODUCTION-ORDER 'the research draft'; its base is the L046 draft (drive/LEAN-L046-followups.json). The L167 point (b) reference is precise for research; public university teaching is the L239 amendment (row 5508 of 19-3092.00).",
+   "fix": "Optional wording."
+  },
+  {
+   "severity": "note",
+   "text": "Empty followups is correct for this batch; nothing to add.",
+   "fix": "None required."
+  }
+ ]
+}

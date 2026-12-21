@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3092.00-L439.json",
+  "sha256": "dc3ddf786b15c9e4749148b85bf282fa4125f1a88d57d257106c41336009998b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "626f6ffb35a4bf0cdf30b78447d26cb7a1937b931b75ea76a1f89e0409a71d58"
+ },
+ "result": "PASS",
+ "checked": "Hash of LEAN-19-3092.00-L439.json and followups.json match the brief; lean_check --onet prints LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: all 12 Core tasks with exact text, rows 5014-5025, IM rows and values, all 12 'above N' ranks; 45 software rows (17510-17554, 14 Hot, 6 In Demand: AutoCAD, ArcGIS, GIS software, GIS systems, Python, SQL) and the cited rows 17517, 17525, 17529, 17535, 17538, 17545; occupation_data:251; relevance.csv:251 tier C 21.7; related_occupations rows 4703, 4706, 4710, 4715, 4721; emerging_tasks 0. Gap counts reproduce (12 rows: 0 covered, 1 partial 5504, 11 missing). The one partial 5504 (write and present reports of research findings) tested against the rating rule and the certified 19-3 and 19-4 siblings: it is split under the LC-D64 rule on the written report only, rests on rich-text Gmail send (revenue write, no attachment) and a contact note, not on the document generator, and follows L271r2 5464, L408 18259, L429 16983 and L400 7563 (same client-report wording, all partial); the presenting half follows L271r2 20868 missing; the owner (revenue write, crm write) sends and files the report in the journey. Reverse check of the 11 missing rows (maps, data compiling, teaching, GIS support, regional study, distribution analysis, GIS systems, locating databases, physical data collection, fieldwork, consulting): none is a record or report row, all are analytical, field, teaching or conferring acts; none rests on a hidden module or the Asset Registry. 30 cited precedent rows (L384 3524/3516/3517/3515, L412 18289, L408 18264/18259/18256/18276/18274, L411r2 22139, L271r2, L406, L420, L425, L429, L414r3, L198c2) re-read by sha256 in the certified payloads: status, occupation, task text and ledger name all match; no task equals one in any certified payload on disk. 79 distinct path:line cites resolved on the 12f3575817 archive and the main ones read for meaning (same product fragments as 19-4021 plus expenses 163-168, expense-form Client select 1002-1008, Expense.contactId, quotes and QuoteItem, acceptedAt, public quote accept). Term search reproduces exactly over 3,439 files: cartograph 0, gis 12 lines in 4 files (all SEC-GIS review labels in the Google import, Drive and calendar services), geograph 13 lines in 10 files with the listed paths, the two PostGIS queries at spatial-ocr.ts:135/138; 446 models (gis, layer, dataset, survey, research none; geo 2 = MergeOperation, ChangeOrder; map 5). Emit search 0 and booking 14; onboarding replay reproduces (geographer and mapping services fall back to Consulting; gis consulting 2.2; geospatial consultancy 1.1 Salon on 'spa' vs 1.1 Consulting, first wins; L384 amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING already records it). 89 distinct absolute-word sentences extracted by script across both dossiers (about 30 in this one), more than 15 checked against code (Gmail no attachment, no staff-less in-app booking, no upload filed against a contact, booking or document, Staff none levels, none of nine approval types for a deliverable release, no prefix claimed, precedent task-equality, no covered row). roleAccess, approvals, ownedEvents [] and licensing are honest; ttNote names no law, body or standard. Follow-ups: no row and no amendment; every held-by reference exists and holds what the row says (L408 FU-ATLAS-GEODATA-REGISTER r2 parts (1)-(4) as numbered, its L429 amendment, L011, L051, L036 with L048, L003 with L087, L033 with L167 point (b)).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 5508 (teaching) says geography teaching in public schools and universities is outside v1's audience 'as drafted in L033 with point (b) of its L167 amendment', but (b) covers public research institutes and the research of public universities. The teaching of public universities and colleges is the L239 amendment (drive/LEAN-L239-followups.json); no amendment found for public schools. The row says it does not rest on it and the gap is held by the rating rule.",
+   "fix": "Optional: cite the L239 amendment for public university teaching."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess 'why' text for the owner and the employed geographer mentions time logged on a job, stock products (commerce.controller.ts:360-364) and the Inventory page, none of which a row, record or journey step of this dossier uses (carried from the 19-4021 template). Not false.",
+   "fix": "Optional: trim."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5505 says the Compliance register keeps one next PM or calibration date per entry; the record type also has an unused nextCalibrationAt (workspace-capability-store.service.ts:24-34), the form sets nextPmAt only. Same wording as certified L429.",
+   "fix": "Optional: say the form sets nextPmAt only."
+  },
+  {
+   "severity": "minor",
+   "text": "Records field lists for quote lines and the expense ('fields including ...') are partly unhedged (quote lines); style matches certified payloads. Precedent counts hold at atlas bacfec5 and at HEAD 048dff1 (10 certified 19-3 payloads, 7 19-4, 6 related read).",
+   "fix": "None."
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A485-r1",
+  "ledgerSequence": "A485",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L439",
+  "timestampUtc": "2026-12-21T12:10:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L439",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-3092.00",
+    "19-4021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "followups": {
+    "files": [
+      {
+        "batch": "L439",
+        "file": "LEAN-L439-followups.json",
+        "sourceFile": "followups.json (batch folder L439; the only followups file, accepted by the PASS review REVIEW-followups-L439-reviewer-sonnet-L439.json and named as followupsPayload by both PASS dossier reviews), uploaded as LEAN-L439-followups.json",
+        "sha256": "626f6ffb35a4bf0cdf30b78447d26cb7a1937b931b75ea76a1f89e0409a71d58",
+        "bytes": 7543,
+        "driveFileId": "1k2fzWQBTNg9DcTJQhT0iLXw0AyiOqvqq",
+        "receiptFile": "LEAN-L439-followups-receipt.json",
+        "receiptSha256": "d4af19057de7a3a7232d97b85574beea6963f834aa6f988822cf619efb423cd2",
+        "receiptDriveFileId": "1EuIpScrRGgdRX_VAH_bgJgKuswwuksI7",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L439",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-followups-L439-reviewer-sonnet-L439.json",
+          "sha256": "d903839f5faeaf3530ae6ac5efed1289feee5db422fdbb22f54abd4c0e417a1c",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L439-reviewer-sonnet-L439.json",
+          "driveFileId": "1MI1CG-3ynh72HZlWy_nC2S01RXR31YUt",
+          "receiptFile": "REVIEW-followups-L439-reviewer-sonnet-L439-receipt.json",
+          "receiptSha256": "2162745b1be9bb15743b7b467d6c28682300710502928574e2ad596f61192611",
+          "receiptDriveFileId": "1s6x31nXd37uxLKBafZjQeLvNxdFKZfW1",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439",
+          "payloadSha256": "626f6ffb35a4bf0cdf30b78447d26cb7a1937b931b75ea76a1f89e0409a71d58"
+        },
+        "reviewAlso": [
+          "REVIEW-19-3092.00-L439-reviewer-sonnet-L439.json and REVIEW-19-4021.00-L439-reviewer-sonnet-L439.json (name followups.json as followupsPayload)"
+        ],
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json r1: NO new row (rows is empty) and NO amendment (amendsDrafts is empty); every gap is held by an existing draft, ruling or the rating rule, as the PASS review REVIEW-followups-L439-reviewer-sonnet-L439.json found.",
+          "Cites pinned to KEYFLOWOS 12f3575817. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new row and no amendment; see files[0].notes."
+    ]
+  },
+  "leanCertified": [
+    {
+      "id": "19-3092.00",
+      "title": "Geographers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L439",
+      "authorBatch": "L439",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-3092.00-L439.json",
+        "sha256": "dc3ddf786b15c9e4749148b85bf282fa4125f1a88d57d257106c41336009998b",
+        "bytes": 73142,
+        "driveFileId": "1Q23Rjc-VfZcedozefuJS-NYoIxjnSKCa",
+        "receiptFile": "LEAN-19-3092.00-L439-receipt.json",
+        "receiptSha256": "f993b882fe239661f1c17d722f761686724c576c4f2d37e63ded4bbd095664b7",
+        "receiptDriveFileId": "1zlL9xa-gIGCjyh3I_WihFmt1XizVZtN6"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-3092.00-L439-reviewer-sonnet-L439.json",
+        "sha256": "19b663fa1c8ca5a593ac33440d8c5f0c99a3175b78b2c041d59c390793425687",
+        "branchPath": "reviews/LEAN/REVIEW-19-3092.00-L439-reviewer-sonnet-L439.json",
+        "driveFileId": "1OFE8rv3INCvJN1VaM9oi6Kq_QQdP-Ed2",
+        "receiptFile": "REVIEW-19-3092.00-L439-reviewer-sonnet-L439-receipt.json",
+        "receiptSha256": "d7be59dda612d0c0184ab259d4a61ee5515caa903058fd7253175ba10cf1135e",
+        "receiptDriveFileId": "1YDQZ_KiB6lXnujKJTqrJ0f2kUAkuc3mC",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-3092.00-L439.json), the only revision for this occupation in the batch folder, whose review (REVIEW-19-3092.00-L439-reviewer-sonnet-L439.json) is a PASS (no HOLD on the dossier, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:251, score 21.7, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 19-3092.00: 12 rows: 0 covered, 1 partial (5504), 11 missing (5503, 5509, 5508, 5514, 5511, 5507, 5505, 5506, 5513, 5510, 5512). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Batch followups.json r1 (PASS, REVIEW-followups-L439-reviewer-sonnet-L439.json) is named as followupsPayload in this review. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L439, batch 'L439', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439, model claude-sonnet-5-5, as found. Not a supersession: 19-3092.00 was never lean-certified before.",
+        "counts": {
+          "rows": 12,
+          "covered": 0,
+          "partial": 1,
+          "missing": 11,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "5504"
+            ],
+            "missing": [
+              "5503",
+              "5509",
+              "5508",
+              "5514",
+              "5511",
+              "5507",
+              "5505",
+              "5506",
+              "5513",
+              "5510",
+              "5512"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at bacfec5, each read from a local copy (in /home/user/work/payloads/, a batch folder or /home/user/work/corr/) whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L439gen): L198c2 (15-2051.01, LEAN-15-2051.01-L198c2.json, sha256 b65ee895eea5adc73e5cdfef3eca6f32c2744933531b75a5b8a2d65c4a10cad9, certified by CL-LEAN-20261217-A308-r1.json); L384 (17-1021.00, LEAN-17-1021.00-L384.json, sha256 b75aa55e062e9dc167ee85908f19bbacb20a91aef11d20a420ef544f02250cea, certified by CL-LEAN-20261218-A433-r1.json); L411r2 (19-1031.00, LEAN-19-1031.00-L411r2.json, sha256 664b0334a31abd7625bfd07f6c914121835adbc91a4017d5ac6049d26f93446c, certified by CL-LEAN-20261221-A457-r1.json); L408 (19-2099.01, LEAN-19-2099.01-L408.json, sha256 e4a7b80149a3f6794c986d8a24756e497c4e2062c284d8674f78377d3947ac1e, certified by CL-LEAN-20261221-A454-r1.json); L271r2 (19-3041.00, LEAN-19-3041.00-L271r2.json, sha256 3821577d3ad0ec7a3026790c662eb636d4a125b981891ebd3606d497fcfc334c, certified by CL-LEAN-20261218-A324-r1.json); L406 (19-3093.00, LEAN-19-3093.00-L406.json, sha256 8db50573c1ed15cc47f51582416ac3c8deedc3c831f641229585fd4510d5a154, certified by CL-LEAN-20261221-A452-r1.json); L412 (19-4012.01, LEAN-19-4012.01-L412.json, sha256 ab73d4e4675e917199fd76251847eea167aa8648b9fd68d444f4712521446aa2, certified by CL-LEAN-20261221-A458-r1.json); L425 (19-4043.00, LEAN-19-4043.00-L425.json, sha256 49dda76b812daf7440a0cdac9133d8f4a8fce5e324974c833606e10c1600ebb4, certified by CL-LEAN-20261221-A470-r1.json); L414r3 (19-4061.00, LEAN-19-4061.00-L414r3.json, sha256 be0ac72d722492cbd803fa3e146e4c679259d9612658426afc4c19c32b5f38b9, certified by CL-LEAN-20261221-A460-r1.json); L294 (19-4071.00, LEAN-19-4071.00-L294.json, sha256 e884931ef38b69336f248987d8c9e7e8f14b8dfed34074544d4c28395e62f1d5, certified by CL-LEAN-20261218-A341-r1.json); L429 (19-4099.03, LEAN-19-4099.03-L429.json, sha256 ed0fd11b3efbbfbc243d3375026e03d908cf846b7e3c055fa4fb22ffb6977b03, certified by CL-LEAN-20261221-A475-r1.json); L420 (25-1064.00, LEAN-25-1064.00-L420.json, sha256 8181f5a69a47e91e83c8a9b7469660f93f3523c555fdc697f55c7461fa8a6dd1, certified by CL-LEAN-20261221-A466-r1.json).",
+        "keyflowosPin": "KEYFLOWOS 12f3575817 (origin/main 12f357581756df1b412181e2fa9886fc275936c0, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] REVIEW-19-3092.00-L439: Row 5508 (teaching) says geography teaching in public schools and universities is outside v1's audience 'as drafted in L033 with point (b) of its L167 amendment', but (b) covers public research institutes and the research of public universities. The teaching of public universities and colleges is the L239 amendment (drive/LEAN-L239-followups.json); no amendment found for public schools. The row says it does not rest on it and the gap is held by the rating rule. Fix suggested: Optional: cite the L239 amendment for public university teaching.",
+          "[minor] REVIEW-19-3092.00-L439: roleAccess 'why' text for the owner and the employed geographer mentions time logged on a job, stock products (commerce.controller.ts:360-364) and the Inventory page, none of which a row, record or journey step of this dossier uses (carried from the 19-4021 template). Not false. Fix suggested: Optional: trim.",
+          "[minor] REVIEW-19-3092.00-L439: Row 5505 says the Compliance register keeps one next PM or calibration date per entry; the record type also has an unused nextCalibrationAt (workspace-capability-store.service.ts:24-34), the form sets nextPmAt only. Same wording as certified L429. Fix suggested: Optional: say the form sets nextPmAt only.",
+          "[minor] REVIEW-19-3092.00-L439: Records field lists for quote lines and the expense ('fields including ...') are partly unhedged (quote lines); style matches certified payloads. Precedent counts hold at atlas bacfec5 and at HEAD 048dff1 (10 certified 19-3 payloads, 7 19-4, 6 related read). Fix suggested: None."
+        ],
+        "followUps": "No new row and no amendment for this occupation. Each gap row names what holds its gap: an existing draft (L408 FU-ATLAS-GEODATA-REGISTER with its L429 amendment; L011 FU-ATLAS-RECORD-FILING; L051 FU-ATLAS-BUSINESS-CORRESPONDENCE; L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment; L003 FU-ATLAS-EQUIPMENT-REGISTER with its L087 amendment; L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L167 amendment), or the rating rule for an analytical, field, teaching or conferring act with no record of its own."
+      }
+    },
+    {
+      "id": "19-4021.00",
+      "title": "Biological Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L439",
+      "authorBatch": "L439",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-4021.00-L439.json",
+        "sha256": "fa459031a5a1fa8b83828c490a3a16aaf5a6c22339048db6a1eda178113a8910",
+        "bytes": 94660,
+        "driveFileId": "1WDPkIf4N4ClyiYgthoRe1kSI16le3Tn3",
+        "receiptFile": "LEAN-19-4021.00-L439-receipt.json",
+        "receiptSha256": "2938cf170f4cf02192836b5c20038e2b0fa6750ee60ed9919e0a98ae108424fd",
+        "receiptDriveFileId": "1jkRMdIug_Wouw8P7maa6bvOidKgeoSXh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-4021.00-L439-reviewer-sonnet-L439.json",
+        "sha256": "13739c861b0d2d4b64702003733e70a2d2e645ee2a6c75fe8d96b1a525da9d19",
+        "branchPath": "reviews/LEAN/REVIEW-19-4021.00-L439-reviewer-sonnet-L439.json",
+        "driveFileId": "1gHrBsFam29NaNtoeYZtfIRHd96-z4Qfv",
+        "receiptFile": "REVIEW-19-4021.00-L439-reviewer-sonnet-L439-receipt.json",
+        "receiptSha256": "9cd2e99af707e2fcf91e85980f09ec846c70651ca65c17078c741a5dc54dfeec",
+        "receiptDriveFileId": "1VJgNzq8L1Y_5AOSkIr8HoHgEWISz20vE",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-4021.00-L439.json), the only revision for this occupation in the batch folder, whose review (REVIEW-19-4021.00-L439-reviewer-sonnet-L439.json) is a PASS (no HOLD on the dossier, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:259, score 21.8, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 19-4021.00: 18 rows: 0 covered, 5 partial (3749, 20981, 3737, 20982, 3747), 13 missing (3741, 3750, 3739, 3738, 3740, 3748, 3744, 3742, 3746, 3745, 3752, 3751, 3743). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Batch followups.json r1 (PASS, REVIEW-followups-L439-reviewer-sonnet-L439.json) is named as followupsPayload in this review. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L439, batch 'L439', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439, model claude-sonnet-5-5, as found. Not a supersession: 19-4021.00 was never lean-certified before.",
+        "counts": {
+          "rows": 18,
+          "covered": 0,
+          "partial": 5,
+          "missing": 13,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3749",
+              "20981",
+              "3737",
+              "20982",
+              "3747"
+            ],
+            "missing": [
+              "3741",
+              "3750",
+              "3739",
+              "3738",
+              "3740",
+              "3748",
+              "3744",
+              "3742",
+              "3746",
+              "3745",
+              "3752",
+              "3751",
+              "3743"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at bacfec5, each read from a local copy (in /home/user/work/payloads/, a batch folder or /home/user/work/corr/) whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L439gen): L277 (17-2081.00, LEAN-17-2081.00-L277.json, sha256 3da93a89f9ed1221e0ef9cf3a58b152449ba3ea34becaa9be6296b691d40d880, certified by CL-LEAN-20261218-A331-r1.json); L416 (17-3023.00, LEAN-17-3023.00-L416.json, sha256 0685d54bfbebb22b224475e38dec133346aaf494bd92005f284d7ae7dca53b68, certified by CL-LEAN-20261221-A462-r1.json); L421 (17-3027.01, LEAN-17-3027.01-L421.json, sha256 59243bb1236029a1d11d0514fe747a6d37038fc83b3342ffcc8753b15ec38f32, certified by CL-LEAN-20261221-A467-r1.json); L432 (19-1013.00, LEAN-19-1013.00-L432.json, sha256 a3e7faa8abfb2dce99e28340d9f60531b83e21bfbe453e4400ff367b95d6ba7f, certified by CL-LEAN-20261221-A478-r1.json); L423 (19-2031.00, LEAN-19-2031.00-L423.json, sha256 8b4c5aaac8ad12083466ef8c19d8038b6d7c289fba67477ba0646a9c79a76e1f, certified by CL-LEAN-20261221-A469-r1.json); L420 (19-4042.00, LEAN-19-4042.00-L420.json, sha256 571add13c374e77a27bb1e74b5fc73258d9d15747d0b9e3916ee3ae340b24c58, certified by CL-LEAN-20261221-A466-r1.json); L425 (19-4043.00, LEAN-19-4043.00-L425.json, sha256 49dda76b812daf7440a0cdac9133d8f4a8fce5e324974c833606e10c1600ebb4, certified by CL-LEAN-20261221-A470-r1.json); L414r3 (19-4061.00, LEAN-19-4061.00-L414r3.json, sha256 be0ac72d722492cbd803fa3e146e4c679259d9612658426afc4c19c32b5f38b9, certified by CL-LEAN-20261221-A460-r1.json); L294 (19-4071.00, LEAN-19-4071.00-L294.json, sha256 e884931ef38b69336f248987d8c9e7e8f14b8dfed34074544d4c28395e62f1d5, certified by CL-LEAN-20261218-A341-r1.json); L374r2 (19-4092.00, LEAN-19-4092.00-L374r2.json, sha256 ade32f87a3f98e0b62d4ef9c92e996c86b6957b16455b83ac2ba2c08ac94c968, certified by CL-LEAN-20261218-A424-r1.json); L429 (19-4099.03, LEAN-19-4099.03-L429.json, sha256 ed0fd11b3efbbfbc243d3375026e03d908cf846b7e3c055fa4fb22ffb6977b03, certified by CL-LEAN-20261221-A475-r1.json); L247c1 (29-2011.00, LEAN-29-2011.00-L247c1.json, sha256 aa77ba68f7bd1ee457eca75a2633559e042dee884d28779175f45b3ac88e42aa, certified by CL-LEAN-20261217-A299-r1.json); L164c1 (29-2012.00, LEAN-29-2012.00-L164c1.json, sha256 a55177b2ea955863533e910ec7db0b5fc3dbfc03aff7e6031585e363379e7c85, certified by CL-LEAN-20261217-A299-r1.json); L065c2 (31-9096.00, LEAN-31-9096.00-L065c2.json, sha256 c5f4de688b04c82f3a23efde08402e92b7e4eccb1869e3881bb000aeb171e955, certified by CL-LEAN-20261217-A301-r1.json); L106c2 (39-2011.00, LEAN-39-2011.00-L106c2.json, sha256 7a287abf7b9a08a247492111005d093cb594a1a67dca779f5ce1ba3020ea9a3d, certified by CL-LEAN-20261217-A302-r1.json); L022c1 (39-2021.00, LEAN-39-2021.00-L022c1.json, sha256 cb1d86142b4a503eb53b55defd9c4557277f77f57b6e9bb29a442eec085cabe4, certified by CL-LEAN-20261217-A267-r1.json); L146c1 (43-9111.00, LEAN-43-9111.00-L146c1.json, sha256 4a6ab11ef8030356f2af1977840dc42e43aa439a40b4ac6eb7264ca9696e9d38, certified by CL-LEAN-20261216-A258-r1.json); L409r2 (45-2021.00, LEAN-45-2021.00-L409r2.json, sha256 4c2298151c9b06785f9a1e6b37f2f4da5f6627a3b3dbc1af3657fc08a599b425, certified by CL-LEAN-20261221-A455-r1.json); L274 (49-2094.00, LEAN-49-2094.00-L274.json, sha256 4a24dc0990cec7b5abd36792aaf6add598eb2ea55a9452aeec9c7c71bb20dfda, certified by CL-LEAN-20261218-A325-r1.json).",
+        "keyflowosPin": "KEYFLOWOS 12f3575817 (origin/main 12f357581756df1b412181e2fa9886fc275936c0, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] REVIEW-19-4021.00-L439: Row 3742 and record 'instruments' say the register keeps one next PM or calibration date per entry; the stored record type also has nextCalibrationAt (workspace-capability-store.service.ts:24-34) that the form never sets (workspace-assets-and-state-panel.tsx:119-126). The same wording is already in three certified payloads. Fix suggested: Optional: say the form sets nextPmAt only.",
+          "[minor] REVIEW-19-4021.00-L439: Records ('Laboratory supplies') and row 20982: a Low Stock badge shows at or below the reorder level only while quantity is above zero; at zero the badge reads Out of Stock (inventory-command-center.tsx:95-104). Fix suggested: Optional: add 'above zero' or name the Out of Stock badge.",
+          "[minor] REVIEW-19-4021.00-L439: Row 20982 says the nav entries of Procurement and Suppliers sit under More only when a dormant flag is on or the business already used the module (use-app-layout.ts:218-226). That is true for Purchasing (hiddenModule 'procurement', nav-config.ts:245) and Time tracking, but the Supplier entry (nav-config.ts:410) carries a dormantFlag only, no hiddenModule. No status depends on it: both are deferred by the gate and not counted. Fix suggested: Optional: reword for Suppliers.",
+          "[minor] REVIEW-19-4021.00-L439: Row 3745 and notes.followUps call FU-ATLAS-PRODUCTION-ORDER 'the research draft'; the base draft is L046 (drive/LEAN-L046-followups.json, r2) with the L137 amendment cited, and it is not in WORK-LEDGER. The draft exists and covers a production batch, so the held-by claim stands. Fix suggested: Optional: name L046 as the base draft.",
+          "[minor] REVIEW-19-4021.00-L439: scopeStatement frames a private contract laboratory but does not say that whether such a laboratory is in v1's audience is still an open owner question (first line of the L423 FU-ATLAS-LAB-TEST-JOB note). No partial rests on it (all five rest on contacts, bookings, notes, expenses, stock and Gmail any v1 business reaches), so it is a note. Fix suggested: Optional: add that the audience question is open.",
+          "[minor] REVIEW-19-4021.00-L439: Records field lists for the quote lines and time log ('minutes, rate, cost and notes') are not hedged with 'including'; TimeCostEntry also holds currency, occurredAt, source, contactId, staffId (schema.prisma:9634-9650). Style matches certified payloads; the row text (3737) describes the form accurately. Fix suggested: Optional: add 'including'.",
+          "[minor] REVIEW-19-4021.00-L439: Counts at the named atlas commit: certified.py lists 7 certified 19-4 and 3 related payloads at bacfec5 and still lists the same 7 at HEAD 048dff1, so the precedent count note holds at both. origin/main has moved to fb4768ed since the pin; WORK-LEDGER there still has 106/361/171 rows and 0 hits for the stated patterns. Fix suggested: None."
+        ],
+        "followUps": "No new row and no amendment for this occupation. Each gap row names what holds its gap: an existing draft (L423 FU-ATLAS-LAB-TEST-JOB within its note's scope; the L222 amendment of L002 FU-ATLAS-ENGAGEMENT-RECORD; L003 FU-ATLAS-EQUIPMENT-REGISTER with its L087 amendment; L003 FU-ATLAS-ROUTINE-CHECKLIST; L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; L051 FU-ATLAS-BUSINESS-CORRESPONDENCE; L011 FU-ATLAS-RECORD-FILING; the research draft FU-ATLAS-PRODUCTION-ORDER with its L137 amendment; L070 FU-ATLAS-FARM-PRODUCTION-RECORD; L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L167 amendment), a planned item (MD-INV-BATCH-EXPIRY-SERVER, MD-INV-BATCH-WEB), a module the v1 gate defers (Time tracking, Procurement), or the rating rule for a laboratory, field, inspecting, research or conferring act with no record of its own."
+      }
+    }
+  ],
+  "batchNotes": [
+    "ONE ledger records lean batch L439 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A484-r1.json (and A483, A271, A264, A440): 19-3092.00 and 19-4021.00 both certified from r1 (PASS on the only revision; no HOLD, no earlier review, no revision field), so no holdReview or priorReview applies. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (LEAN-19-3092.00-L439.json, LEAN-19-4021.00-L439.json), run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 12f3575817 (origin/main 12f357581756df1b412181e2fa9886fc275936c0, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L439 (both payloads and followups.json; batch 'L439'). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L439, model claude-sonnet-5-5 (all three reviews); recorder session session_017o9EBhgSujo8htk3tDp9Gr/recorder-L439 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified file's productGaps): 19-3092.00: 12 rows: 0 covered, 1 partial (5504), 11 missing (5503, 5509, 5508, 5514, 5511, 5507, 5505, 5506, 5513, 5510, 5512); 19-4021.00: 18 rows: 0 covered, 5 partial (3749, 20981, 3737, 20982, 3747), 13 missing (3741, 3750, 3739, 3738, 3740, 3748, 3744, 3742, 3746, 3745, 3752, 3751, 3743)",
+    "New follow-up rows: 0. Amendments: 0. PASS in REVIEW-followups-L439-reviewer-sonnet-L439.json. Nothing is filed on KEYFLOWOS main.",
+    "Uploaded to Drive Claude/ with receipts and byte-exact readback (each file hashed in full and matching its review's sha256 before upload): both payloads, followups.json (as LEAN-L439-followups.json), all three reviews, and a receipt for each (receipts also kept in /home/user/work/lean-L439/receipts/). Ledger and its receipt uploaded after this file was written.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): [minor] REVIEW-19-3092.00-L439: Row 5508 (teaching) says geography teaching in public schools and universities is outside v1's audience 'as drafted in L033 with point (b) of its L167 amendment', but (b) covers public research institutes and the research of public universities. The teaching of public universities and colleges is the L239 amendment (drive/LEAN-L239-followups.json); no amendment found for public schools. The row says it does not rest on it and the gap is held by the rating rule. Fix suggested: Optional: cite the L239 amendment for public university teaching. || [minor] REVIEW-19-3092.00-L439: roleAccess 'why' text for the owner and the employed geographer mentions time logged on a job, stock products (commerce.controller.ts:360-364) and the Inventory page, none of which a row, record or journey step of this dossier uses (carried from the 19-4021 template). Not false. Fix suggested: Optional: trim. || [minor] REVIEW-19-3092.00-L439: Row 5505 says the Compliance register keeps one next PM or calibration date per entry; the record type also has an unused nextCalibrationAt (workspace-capability-store.service.ts:24-34), the form sets nextPmAt only. Same wording as certified L429. Fix suggested: Optional: say the form sets nextPmAt only. || [minor] REVIEW-19-3092.00-L439: Records field lists for quote lines and the expense ('fields including ...') are partly unhedged (quote lines); style matches certified payloads. Precedent counts hold at atlas bacfec5 and at HEAD 048dff1 (10 certified 19-3 payloads, 7 19-4, 6 related read). Fix suggested: None. || [minor] REVIEW-19-4021.00-L439: Row 3742 and record 'instruments' say the register keeps one next PM or calibration date per entry; the stored record type also has nextCalibrationAt (workspace-capability-store.service.ts:24-34) that the form never sets (workspace-assets-and-state-panel.tsx:119-126). The same wording is already in three certified payloads. Fix suggested: Optional: say the form sets nextPmAt only. || [minor] REVIEW-19-4021.00-L439: Records ('Laboratory supplies') and row 20982: a Low Stock badge shows at or below the reorder level only while quantity is above zero; at zero the badge reads Out of Stock (inventory-command-center.tsx:95-104). Fix suggested: Optional: add 'above zero' or name the Out of Stock badge. || [minor] REVIEW-19-4021.00-L439: Row 20982 says the nav entries of Procurement and Suppliers sit under More only when a dormant flag is on or the business already used the module (use-app-layout.ts:218-226). That is true for Purchasing (hiddenModule 'procurement', nav-config.ts:245) and Time tracking, but the Supplier entry (nav-config.ts:410) carries a dormantFlag only, no hiddenModule. No status depends on it: both are deferred by the gate and not counted. Fix suggested: Optional: reword for Suppliers. || [minor] REVIEW-19-4021.00-L439: Row 3745 and notes.followUps call FU-ATLAS-PRODUCTION-ORDER 'the research draft'; the base draft is L046 (drive/LEAN-L046-followups.json, r2) with the L137 amendment cited, and it is not in WORK-LEDGER. The draft exists and covers a production batch, so the held-by claim stands. Fix suggested: Optional: name L046 as the base draft. || [minor] REVIEW-19-4021.00-L439: scopeStatement frames a private contract laboratory but does not say that whether such a laboratory is in v1's audience is still an open owner question (first line of the L423 FU-ATLAS-LAB-TEST-JOB note). No partial rests on it (all five rest on contacts, bookings, notes, expenses, stock and Gmail any v1 business reaches), so it is a note. Fix suggested: Optional: add that the audience question is open. || [minor] REVIEW-19-4021.00-L439: Records field lists for the quote lines and time log ('minutes, rate, cost and notes') are not hedged with 'including'; TimeCostEntry also holds currency, occurredAt, source, contactId, staffId (schema.prisma:9634-9650). Style matches certified payloads; the row text (3737) describes the form accurately. Fix suggested: Optional: add 'including'. || [minor] REVIEW-19-4021.00-L439: Counts at the named atlas commit: certified.py lists 7 certified 19-4 and 3 related payloads at bacfec5 and still lists the same 7 at HEAD 048dff1, so the precedent count note holds at both. origin/main has moved to fb4768ed since the pin; WORK-LEDGER there still has 106/361/171 rows and 0 hits for the stated patterns. Fix suggested: None. || [minor] REVIEW-followups-L439: notes.followUps and row 3745 call FU-ATLAS-PRODUCTION-ORDER 'the research draft'; its base is the L046 draft (drive/LEAN-L046-followups.json). The L167 point (b) reference is precise for research; public university teaching is the L239 amendment (row 5508 of 19-3092.00). Fix suggested: Optional wording."
+  ]
+}
