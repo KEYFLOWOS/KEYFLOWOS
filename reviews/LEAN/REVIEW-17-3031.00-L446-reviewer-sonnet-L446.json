@@ -1,0 +1,51 @@
+{
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L446",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-3031.00-L446.json",
+    "sha256": "fb4307d02e1438ad13b4c2efd4f17af300bcf8bb6eb9f882f684660f5dcdd8c3"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "82ba4d5b7fdda379b696237eb615c3e7a28fe3ccf1a4f15e2cd5571f0992f9a6"
+  },
+  "result": "PASS",
+  "checked": "lean_check LEAN_OK, lane_check LANE_OK. O*NET 31.0 by script: 30 tasks (29 Core, 1 Supplemental) ids/text/type/importance and row numbers (task_ratings 36173-36442), 101 software rows (15411-15511, hot 20, in-demand 8), occupation_data line 207, related_occupations lines 3242/3252/3902-3910, emerging_tasks lines 80-81, relevance.csv tier C 20.8 (not certified), rank claims reproduce. 70 distinct cites resolve at the pin; ~30 spot-read. Ratings: 0 covered, 5 partial (22129, 22132, 22121, 22114, 22127), 25 missing. Shared tasks agree with certified L442r2 17-1022.01, L316 and L384 (computation, checking, field measurement and mapping missing; record and description partial); 22129 and 22121 match L316 3531 and 3534; 22127 matches L284 20738 and L071c3 11771 under LC-D63b. 22132: LC-D64(1) quoted correctly; split justified by D64(1) and certified L244c1 row 233; conflicts with L406 3735 and L252 6881 as the brief noted. 22114 split (research missing as L316 3536/L384 3526; written description partial as L316 3534). 72 certified-row mentions (45 unique) match status, ledger and text; precedentsUsed sha256 match certified.py (19). Term searches over 3,431 files reproduce (gis 12/4 are SEC-GIS review tags, gps 3/3, latitudes 2/1, model names none). ownedEvents [] correct; purchaseOrder.received 0 lines. Technician role does not use the document generator; no operations-write claim. Onboarding replay: 'survey and mapping technician' matches trades on 'technician'; the other phrases fall back to Consulting. No named law, licence or regulated claim. String scan for unclosed brackets, ': .', cut lists: none. Follow-ups (followups.json, sha 82ba4d5b): rows [] and one FU-ATLAS-PUBLIC-BODY-SCOPE amendment (public survey and mapping office; public property assessment office), new against all 58 PUBLIC-BODY-SCOPE amendments (L165, L167, L170, L172, L179, L184, L248, L431, L433, L398, L420 and the rest) by file search; it names the existing holders; base draft is drive/LEAN-L033-followups.json; quoted task texts and importances match; shape matches L431/L433. Verdict PASS.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 22132 says L406 3735's reasons 'rest on directing or supervising'. The certified L406 3735 text is 'coordinating and supervising', rated missing with 'coordinating and working in step with others are missing in the certified corpus'. The description is inaccurate, and L406 3735 (and L252 6881) conflict with LC-D64(1).",
+      "fix": "Reword to say L406 3735 names coordinating and supervising and was rated missing before LC-D64(1); flag L406 3735 and L252 6881 for the consistency pass. The partial itself stands."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 22127 followUp attributes 'fee proposal by stage' to L026 drive/LEAN-L026-followups.json; that wording is held by the L036 amendment of FU-ATLAS-SOLUTION-QUOTE (drive/LEAN-L036-followups.json). The gap is held, but the file attribution is imprecise.",
+      "fix": "Cite L036 for the fee-proposal-by-stage wording."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 22114 and 22120 are borderline: 'research and write' tasks are rated mixed in the corpus (22120 missing against partial precedents L306 7970 and L022c1 5076, 14 partial vs 5 missing). The dossier names the difference.",
+      "fix": "None required; consider flagging for the consistency pass."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 22127 is not compared with certified L385 16318 'Estimate transportation project costs' (missing, internal costing).",
+      "fix": "Optionally add the L385 comparison."
+    },
+    {
+      "severity": "minor",
+      "text": "The approvals[0] sentence is awkwardly worded.",
+      "fix": "Tighten wording."
+    },
+    {
+      "severity": "minor",
+      "text": "Time-log list 'minutes, rate, cost and notes' matches the widget but the backend DTO also holds currency, staff, contact and occurredAt; the list is not marked 'including'.",
+      "fix": "Add 'including' before the list."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent counts (certified payloads, ledger rows) are true at the named atlas commit fb0af6c; later ledgers moved the corpus. Not a hold.",
+      "fix": "None needed; optionally name the commit beside each count."
+    }
+  ]
+}

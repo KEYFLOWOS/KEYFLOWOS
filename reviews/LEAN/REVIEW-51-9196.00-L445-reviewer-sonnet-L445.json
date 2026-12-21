@@ -1,0 +1,23 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L445",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-51-9196.00-L445.json",
+    "sha256": "2b0ffcd961bea9fe843c4de4e6f8df8ff869d14f85136d6406c6eac889096df4"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "roleAccessNote says 'No role uses the document generator' while row 12678 and toolsNote mention the generator and the owner holds operations write.",
+      "fix": "Reword to 'No role is rated on the document generator'; frame judgement, not a hold."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 12689 says the equipment register keeps one next service date per entry; the asset record type has nextCalibrationAt and nextPmAt (form sends one date).",
+      "fix": "Say 'a next service date' or name both fields."
+    }
+  ],
+  "checked": "lean_check (with O*NET 31 db) and lane_check both OK. Independently re-derived from O*NET: all 14 tasks (4 Core, 10 Supplemental) statements/types/IM/row numbers 17858-17871, 126 rating rows, 10 software rows (hot 7, in-demand 0), occupation_data 938, 0 emerging tasks, description, 'above N' ranks, ordering, 4 of 20 certified related occupations; tier C relevance.csv:938; not already certified at atlas fb0af6c. All 48 path:line cites resolve at pin 6c399262c2. Reverse-error check on all 14 missing rows: no task names a record, report, order, purchase or document; compared to the 11 certified 51-9 siblings (L441, L094c3 23623 etc.) whose partials are all record/order/buy-sell/document/write tasks (23623 is a customer booking, different case) and L428/L429 recording rows 14591/19448: no reverse error. 35 'certified Lxxx row N' citations and 9 precedentsUsed match local payloads/ledgers (0 bad); no statement equals any of 382 local certified payloads. Reproduced counts: 747 certified ids, 382 local, 11 certified 51-9; term searches cartons/corrugat/paperboard/paraffin all 0; ownedEvents is empty and the emit search (3 lines inventory.out/low/template) shows no claimed prefix; WORK-LEDGER 0 hits; onboarding phrases fall back to Consulting. Follow-up drafts referenced (L046 PRODUCTION-ORDER, L003 EQUIPMENT-REGISTER, L005 PRICE-LABELS, L121 ITEM-CUSTODY etc.) exist and say what the rows claim; followups.json 892 files / 778 entries reproduce, no new rows, nothing amended, two named-but-undrafted records (12684 lot/date code) justified by the rating rule. No named law, board, licence or regulated claim; licensing unknown, ttNote UNVERIFIED. String scan of 301 strings: no unclosed bracket, no ': .', no truncation."
+}

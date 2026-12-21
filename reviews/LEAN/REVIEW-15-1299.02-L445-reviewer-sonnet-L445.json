@@ -1,0 +1,18 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L445",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-15-1299.02-L445.json",
+    "sha256": "a15e2a882bdcebebcdd9b4ec035583ba47d14e66a8d27585d21f5483716d35a1"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 21717 (maintain databases) is the weakest partial: a borderline partial on the practice register, same basis as certified L429 16993, L442r2 16295, L384 3523, L408 18260 (L408 reviewer left it as backlog).",
+      "fix": "None needed; consistent with precedent. Revisit only if the lineage is re-ruled."
+    }
+  ],
+  "checked": "lean_check (with O*NET 31 db) and lane_check both OK. Independently re-derived from O*NET: all 29 task statements/types/IM values/row numbers, 261 rating rows, 127 software rows (hot 65, in-demand 18), emerging task 43, description, 'above N' ranks, ordering, 16 of 20 certified related occupations; tier C in relevance.csv:131; not already certified at atlas fb0af6c. All path:line cites (66) resolve at pin 6c399262c2. Rating rule applied to every row: the 4 partials (21715 report, 21717 maintain databases, 21730 document, 21739 training materials) each match certified precedents (L439 5504, L408 18259/18260, L429 16993, L442r2 16294/16295, L384 3523, 15-1252 21669, 15-1251 1269, 15-1211 3477, L196c2 1290, L346r2 16224); none rests on an unruled owner question; the 25 missing rows match sibling statuses and the named reverse checks hold. 94 'certified Lxxx row N' citations and 35 precedentsUsed entries match local payloads/ledgers (0 bad); no task statement equals any of 382 local certified payloads. Reproduced term-search counts (geospatial/shapefile/cartograph 0, gis 12 lines in 4 files, digitiz 2), ownedEvents emit search (2 lines, none v1 emitter; ownedEvents empty), WORK-LEDGER 0 hits, onboarding phrase replay (gis services/mapping services -> Consulting; technician -> trades; geospatial data services -> salon via 'spa', recorded in L384 amendment). Roles: technician grants crm write, operations write, settings read consistent with document generator use. Booking-email map link (googleMapsUrl latLng) true at pin. GEODATA-REGISTER drafts: L408 r2 parts (1)-(4), L429 item (5), L442 r2 control-station register exist, sha256 match ledgers A454/A475/A488, hold what rows say. No named law, licence or regulated claim; ttNote UNVERIFIED. String scan of 1,050 strings: no unclosed bracket, no ': .', no mid-list truncation. Lists marked 'including'/'not a complete list' where incomplete."
+}

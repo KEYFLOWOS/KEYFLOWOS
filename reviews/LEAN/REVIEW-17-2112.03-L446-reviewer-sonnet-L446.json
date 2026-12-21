@@ -1,0 +1,31 @@
+{
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L446",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2112.03-L446.json",
+    "sha256": "26e57d09cba44d0f56500b939ebac3621f65ff6bf6960d2b3655648d3f9beb86"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "82ba4d5b7fdda379b696237eb615c3e7a28fe3ccf1a4f15e2cd5571f0992f9a6"
+  },
+  "result": "PASS",
+  "checked": "lean_check LEAN_OK, lane_check LANE_OK. O*NET 31.0 by script: 24 tasks (23 Core, 1 Supplemental) ids/text/type/importance and task_statements/task_ratings row numbers (29567-29782), 34 software rows (13742-13775), occupation_data line 171, related_occupations and emerging_tasks lines, relevance.csv tier C 20.8 (not certified), all 'above N' rank claims reproduce. 85 distinct path:line cites resolve at the pin; ~30 spot-read for content (crm, quote, invoice, booking, expense, bill endpoints, document status/approval/versions, approvals form and 9 request types, equipment-register form, Gmail DTO with no attachment, policy tiers, plans staffMembers). Ratings: 0 covered, 3 partial (18182, 18178, 18179), 21 missing; partials match certified 17-2 siblings (L373, L433, L419r2, L430, L437, L253c1, L277); purchase/order rows partial in 30 of 31 certified rows; 18185 quotes LC-D64(1) correctly; missing rows follow D55c/D63b. 50 certified-row mentions (38 unique) match status, ledger and task text. precedentsUsed sha256 match certified.py (17). Term searches over 3,431 files reproduce exactly (manufactur 5/5, production/work orders 6/4, root cause 5/5, bills of materials 0). Emitter search: purchaseOrder.received is the only hit; ownedEvents [] is correct. Document generator role has operations write plus settings read; SOP hub /app/operations-flow is hidden and not claimed usable. Onboarding replay: manufacturing engineer falls back to Consulting; framing consistent with L253c1/L419r2. No named law, licence or regulated claim; T&T items marked UNVERIFIED. String scan for unclosed brackets, ': .', cut lists: none.  Follow-ups (followups.json, sha 82ba4d5b): rows [] and one FU-ATLAS-PUBLIC-BODY-SCOPE amendment (public survey and mapping office; public property assessment office), new against all 58 PUBLIC-BODY-SCOPE amendments (L165, L167, L170, L172, L179, L184, L248, L431, L433, L398, L420 and the rest) by file search; it names the existing holders; base draft is drive/LEAN-L033-followups.json; quoted task texts and importances match; shape matches L431/L433. Verdict PASS.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "ownedEventsNote lists 'delivery.', 'document.' or 'loan.' as taken; this is copied boilerplate from certified L351, and 'loan.' has no emitter. Harmless since ownedEvents is [].",
+      "fix": "Reword to claim only prefixes with a v1 emitter, or drop the sentence."
+    },
+    {
+      "severity": "minor",
+      "text": "Time-log list 'minutes, rate, cost and notes' matches the widget but the backend DTO also holds currency, staff, contact and occurredAt; the list is not marked 'including'.",
+      "fix": "Add 'including' before the list."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent counts (certified payloads, ledger rows) are true at the named atlas commit fb0af6c; later ledgers moved the corpus. Not a hold.",
+      "fix": "None needed; optionally name the commit beside each count."
+    }
+  ]
+}
