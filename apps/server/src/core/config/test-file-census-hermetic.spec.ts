@@ -71,12 +71,7 @@ const loadLister = async (): Promise<TrackedTestFiles> =>
  * of each write's target (whitespace collapsed). Change an entry in the same
  * commit that changes the writes.
  */
-const ALLOWED_CHECKOUT_WRITERS: Record<string, { targets: string[]; why: string }> = {
-  'src/core/config/proof-admission.spec.ts': {
-    targets: ['probe'],
-    why: '[K12-P41] writeFileSync(probe, ...) into apps/server/test (Release 0 bound); root fix needs owner ruling OQ-K12-P41-CLONE (RND-K-K12-P41-PROBE-RACE)',
-  },
-};
+const ALLOWED_CHECKOUT_WRITERS: Record<string, { targets: string[]; why: string }> = {};
 
 const scratch: string[] = [];
 afterAll(() => {
@@ -144,13 +139,20 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
   });
 
   it('the specs that write into the real checkout are exactly the reviewed allowlist, by file and write target', () => {
-    const found = writersIntoCheckout();
-    // Gate vacuity: an empty result must not come from a reader that stopped
-    // matching. The census must at least see the one reviewed K12-P41 write.
+    const { filesScanned, writers: found } = scanCheckoutWriters();
+    // Gate vacuity: an empty result must not come from a walker that read no
+    // files or an AST detector that stopped matching.
     expect(
-      found.length,
-      'the writer census found no checkout writes at all, not even the reviewed K12-P41 probe: the reader is broken',
-    ).toBeGreaterThan(0);
+      filesScanned,
+      'the writer census scanned too few server test files: the walker is broken',
+    ).toBeGreaterThan(500);
+    expect(
+      checkoutWrites(
+        'vacuity-probe.spec.ts',
+        "const probe = join(__dirname, 'zz.spec.ts'); writeFileSync(probe, 'x');",
+      ).length,
+      'the writer census AST detector missed a synthetic checkout write: the reader is broken',
+    ).toBe(1);
     expect(allowlistProblems(found, ALLOWED_CHECKOUT_WRITERS)).toEqual([]);
   });
 
@@ -1014,7 +1016,10 @@ function allowlistProblems(
   });
 }
 
-function writersIntoCheckout(): Array<{ file: string; writes: Write[] }> {
+function scanCheckoutWriters(): {
+  filesScanned: number;
+  writers: Array<{ file: string; writes: Write[] }>;
+} {
   const files: string[] = [];
   const walk = (dir: string) => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -1028,13 +1033,13 @@ function writersIntoCheckout(): Array<{ file: string; writes: Write[] }> {
   };
   walk(join(SERVER, 'src'));
   walk(join(SERVER, 'test'));
-  return files
+  const writers = files
     .map((p) => {
       let source: string;
       try {
         source = readFileSync(p, 'utf8');
       } catch (err) {
-        // A transient file deleted between list and read (the K12-P41 probe) is not a committed writer.
+        // A transient file deleted between list and read is not a committed writer.
         if ((err as NodeJS.ErrnoException).code === 'ENOENT') return null;
         throw err;
       }
@@ -1044,4 +1049,5 @@ function writersIntoCheckout(): Array<{ file: string; writes: Write[] }> {
     })
     .filter((w): w is { file: string; writes: Write[] } => w !== null && w.writes.length > 0)
     .sort((a, b) => a.file.localeCompare(b.file));
+  return { filesScanned: files.length, writers };
 }
