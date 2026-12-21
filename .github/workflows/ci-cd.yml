@@ -683,7 +683,8 @@ jobs:
         if: needs.ci-scope.outputs.run_web != 'true'
         env:
           SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
-        run: echo "CI-SCOPE FAST-PASS (build-web): $SCOPE_REASON"
+        run: |
+          echo "CI-SCOPE FAST-PASS (build-web): $SCOPE_REASON"
 
       - name: Checkout
         if: needs.ci-scope.outputs.run_web == 'true'
@@ -763,7 +764,8 @@ jobs:
         if: needs.ci-scope.outputs.run_e2e != 'true'
         env:
           SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
-        run: echo "CI-SCOPE FAST-PASS (e2e-mocked): $SCOPE_REASON"
+        run: |
+          echo "CI-SCOPE FAST-PASS (e2e-mocked): $SCOPE_REASON"
 
       - name: Checkout
         if: needs.ci-scope.outputs.run_e2e == 'true'
@@ -929,7 +931,8 @@ jobs:
         if: needs.ci-scope.outputs.run_server_tests != 'true'
         env:
           SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
-        run: echo "CI-SCOPE FAST-PASS (test-server shard ${{ matrix.shard }}): $SCOPE_REASON"
+        run: |
+          echo "CI-SCOPE FAST-PASS (test-server shard ${{ matrix.shard }}): $SCOPE_REASON"
 
       - name: Checkout
         if: needs.ci-scope.outputs.run_server_tests == 'true'
@@ -1040,7 +1043,8 @@ jobs:
         if: needs.ci-scope.outputs.run_server_tests != 'true'
         env:
           SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
-        run: echo "CI-SCOPE FAST-PASS (Run Tests aggregate): $SCOPE_REASON"
+        run: |
+          echo "CI-SCOPE FAST-PASS (Run Tests aggregate): $SCOPE_REASON"
 
       - name: Checkout
         if: needs.ci-scope.outputs.run_server_tests == 'true'
@@ -1106,7 +1110,8 @@ jobs:
         if: needs.ci-scope.outputs.run_proofs != 'true'
         env:
           SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
-        run: echo "CI-SCOPE FAST-PASS (test-proofs): $SCOPE_REASON"
+        run: |
+          echo "CI-SCOPE FAST-PASS (test-proofs): $SCOPE_REASON"
 
       - name: Checkout
         if: needs.ci-scope.outputs.run_proofs == 'true'
@@ -1247,7 +1252,8 @@ jobs:
         if: needs.ci-scope.outputs.run_web_tests != 'true'
         env:
           SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
-        run: echo "CI-SCOPE FAST-PASS (Run web tests): $SCOPE_REASON"
+        run: |
+          echo "CI-SCOPE FAST-PASS (Run web tests): $SCOPE_REASON"
 
       - name: Run web tests
         if: needs.ci-scope.outputs.run_web_tests == 'true'
@@ -1284,7 +1290,8 @@ jobs:
         if: needs.ci-scope.outputs.run_python != 'true'
         env:
           SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
-        run: echo "CI-SCOPE FAST-PASS (test-python-harvester): $SCOPE_REASON"
+        run: |
+          echo "CI-SCOPE FAST-PASS (test-python-harvester): $SCOPE_REASON"
 
       - name: Checkout
         if: needs.ci-scope.outputs.run_python == 'true'
