@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L489",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "74e62d84257511872db9e40a22df90843330be54a894f5d609929a4cce52a2a5"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L489: rows [] and amendsDrafts []. sha256 verified (74e62d84...). Nothing to test for newness, so I tested the 'no gap' claims and every named holder. WORK-LEDGER.json at b6402d5724 (origin/main still at that commit in the clone): 106 in_flight, 361 follow_ups, 171 owner_queue rows reproduce; 'laborator|reagents?|chemists?|chemical technicians?' 0 rows, 'test results?' 0 rows, 'grind|lapping|honing|polishing|buffing|debur' 0 rows, 'samples?' 3 rows (V1-FU-E2E-COVER-HELPER-SCROLL, FU-L-030, FU-E2E-F9-PLACE-ORDER-COVERED). Follow-up set (drive/LEAN-L*-followups*.json and lean-L*/followups*.json, lean-L489 excluded): 942 files and 789 entries whose id begins FU- (rows plus amendsDrafts) reproduce exactly; term hits reproduce: 'pilot plants?', 'safety audits?|safety committees?', 'machine parts|machining tools|tool crib' and 'grinding wheels?|abrasives?' 0 each; 'grind...' 1 (L209 amendment of FU-ATLAS-PRODUCTION-ORDER, a butcher's task); 'chemical technicians?|chemists?' 1 and 'certificate of analysis' 1 (L423 FU-ATLAS-LAB-TEST-JOB); 'contract (testing )?laboratory' 2 (L423 and the L420 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE); 'reagents?|chemical solutions?' 5; 'sterili[sz]' 4 (L003 ROUTINE-CHECKLIST, L099 amendment, L101 INSTRUMENT-SET, L145 amendment). Every draft either dossier cites as holding a gap exists in the named file with the named id (matched by script, 16 id/batch pairs plus the amendments L048, L083, L087, L099, L145, L216, L218, L381): L423 FU-ATLAS-LAB-TEST-JOB (lean-L423/followups.json, which refval.py does not scan; read there: points (1) samples, (2) tests, (3) typed result per test with analyst and instrument, (4) report from typed results, (5) overdue jobs and keep-until; note: receiving laboratory only, owner question first, never human or animal specimens), L036 FU-ATLAS-DELIVERABLE-REVISION with L048, L051 BUSINESS-CORRESPONDENCE, L011 RECORD-FILING, L247 DOCUMENT-WITHOUT-AI, L023 SUPPLIER-BILL-DETAIL, L003 EQUIPMENT-REGISTER with L087 (calibration, as-found, certificate), L216, L218, and ROUTINE-CHECKLIST (equipment safety check, who did each item), L046 PRODUCTION-ORDER with L083 and L381, L031 PARTS-CATALOG, and the planned items MD-INV-BATCH-EXPIRY-SERVER (PROGRAMME-PLAN-001.json:17576) and MD-INV-BATCH-WEB (:17638). Gaps the dossiers name as held are held by those; gaps named 'not drafted' are testing, set-up, measuring and similar acts under the rating rule. No row rests on an unruled owner question (L423's owner question is named only as the holder's). Strings scanned for unclosed brackets, trailing ': .' and cut lists: none (13 strings).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The L490 batch's followups.json had landed (mtime 16:00) before this check; it is already within the 942-file count the author stated, so the counts reproduce. Both counts grow as other batches land, as the author says.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Minor reference wording only: L218 is named beside L216 for items issued to a named member (only L216 holds that); L046 point (3) on 10157 is a neighbouring reference. See the dossier reviews.",
+   "fix": "none required"
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "rows [] (no new row)",
+   "verdict": "OK. Both dossiers' product gaps are held by drafts that exist in the files they name, or by the planned items; the gaps not drafted are acts rated missing and name no record."
+  },
+  {
+   "item": "amendsDrafts [] (no amendment)",
+   "verdict": "OK. No subject here is new beyond the drafts named; nothing claimed as new that an earlier draft held."
+  }
+ ]
+}

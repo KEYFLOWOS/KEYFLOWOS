@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L488",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2061.00-L488.json",
+  "sha256": "33271e4c0bebb07009cc6c181e2cb221752d3cf102b14607908fc8072800dabd"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a86c7cc773d7ed6554d1334c2aae2e4203702a390df6b672e1685d1db5e49ea7"
+ },
+ "result": "PASS",
+ "checked": "17-2061.00 Computer Hardware Engineers. Hashes match the brief (33271e4c..., ce67ee0f..., a86c7cc7...). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. Product read at pin b6402d5724 (git archive into /tmp/rvL488, no checkout): all 97 distinct path:line cites in both dossiers and followups.json resolve in range and the load-bearing lines were read. 'certified Lxxx row N (text; occ, status, ledger)' mentions: 135 across both dossiers, 0 mismatches in row text, status, batch or ledger file; every precedentsUsed (id, file, sha256, ledger) tuple matches the ledgers; near-text search of 10,109 certified rows found no conflicting status. Term, WORK-LEDGER and emit searches re-run by own script and reproduce: 3,431 files, ledger rows 106/361/171, 0 hits for 'robot', 'computer hardware', 'hardware engineer', 'prototyp', 'functional specifications' and 'service records' in WORK-LEDGER, emit search 3 lines and 'booking' 14 lines. Onboarding matcher replayed: 'computer hardware engineer' 0 (Consulting fallback), 'computer hardware design consultancy' 2.2, 'robotics technician' Trades 1.1, 'robot maintenance and repair' Cleaning 1.1. No law, licence, board or standard is named and nothing is called regulated; ttNote and licensing are UNVERIFIED. No clinical datum; visits and sessions are neutrally named (OQ-ALB-01). Bracket, ': .' and cut-string scan over 1,495 strings: no defect. O*NET by own script on the pinned CSVs: 18 tasks (task_statements.csv:3213-3230), 15 Core and 3 Supplemental, every duty text, type, IM value and row cite match; Core-first, IM-descending, file-order ties hold; ranks 'above N' recomputed (7391 above 14 ... 7408 above 0) match; 162 rating rows (27623-27784); 112 software rows (12960-13071) all copied exactly, Hot Y 20, In Demand Y 13; occupation_data.csv:161; 0 emerging rows; related_occupations.csv:3042-3061 (18 certified, 17-2072.00 and 17-3024.01 not) and relevance.csv:161 tier C 14.8 and lane list line 587 reproduce. productGaps recounted: 18 rows = 0 covered, 2 partial (7402, 7393), 16 missing, as stated. 7402 (write functional specifications) names a written document and follows certified L463r2 18129, L261r2 14726, L458 16372, L477 16467, L415r2 16488 (all partial), and differs correctly from L365 16570 and L417 16431 (missing, develop specifications as design); the document generator is at operations write and settings read, both held by the owner-engineer, the employee role (operations read) does not use it. 7393 is partial on the recording only, the testing and analysis stated as missing within the row, as L467 1489, L402 10882, L126c2 11753 (partial) against L483 10892 and L427r2 19001 (missing). The design, prototype, confer, direct, support, select, analyse, train, monitor, assemble, plan and recommend rows are missing like L483, L476r2, L477, L437, L471, L234r2 21676/21671 and L230r5 21682/21681 (same or near-same task text, same status); 7408 differs from L236c1 22931 and L057c2 981 as explained. Consistency with L482 (17-2031.00) and the pending L487 (17-2131.00): the written-document rows are partial and the design, test, supervise and train rows missing in both, no conflict. Gmail composer, document statuses with approvedBy/approvedAt, calendar dialog fields, nine approval types and filing levels, Staff and Owner presets, Tier 2 and Tier 3 escalations, booking form staff requirement and six booking statuses all read at the pin and true. ownedEvents is empty, honest. Absolute-word sentences: sampled well over 15 (no v1 upload filed against a contact, booking or document; no attachment on the Gmail send; DocumentInstance holds no contact; the calendar dialog sends no contact or attendee; calendar_event.* not matched by /^calendar\\./; the matcher fallback; WORK-LEDGER zero hits; Hot and In Demand counts; and others), each true at the pin.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "7393 is partial although the task's main act is testing and verifying; the partial rests on 'recording and analyzing test data' and is stated as recording only, as certified L467 1489, L402 10882 and L126c2 11753 are rated. Consistent, but a stricter rule could rate it missing.",
+   "fix": "None required; keep the 'recording only, testing and analysis missing within the row' wording."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7402 cites L247 FU-ATLAS-DOCUMENT-WITHOUT-AI, a draft written for a business whose AI is off under D-381. The partial does not rest on D-381 or that draft; it only holds the hand-written-document gap.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent statuses are named at atlas c4cd2ce, which is still the atlas HEAD, so every count and status reproduces now; the follow-up file counts (940 files, 789 entries) are labelled as growing and reproduce today.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": "followups.json: PASS. No new row and no amendment, so nothing to test for newness; every gap either dossier names as held is held by an existing draft read in its file: L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment and point (1) of the L152 amendment, L051 FU-ATLAS-BUSINESS-CORRESPONDENCE, L011 FU-ATLAS-RECORD-FILING, L247 FU-ATLAS-DOCUMENT-WITHOUT-AI, L001r2 FU-ATLAS-SERVICE-RECORD and FU-ATLAS-SERVICE-CONSUMPTION, L031 FU-ATLAS-PARTS-CATALOG, and the research drafts FU-ATLAS-WORK-ORDER (L080 points (1) and (3), L024 point (1), L223 points (2) and (3), L057 point (3)) and FU-ATLAS-MAINTENANCE-PLAN (L216 point (1), L202 point (2)); each id sits in the latest file of its batch (no r2 or r3 supersedes). Counts reproduce by script: 940 files and 789 FU- entries (drive LEAN-L*-followups*.json plus lean-L*/followups*.json, lean-L488 excluded), the 11 follow-up search counts (0, 0, 0, 0, 1, 2, 4, 4, 3, 3, 4) and the WORK-LEDGER 106/361/171 rows with 0 hits for the six patterns."
+}

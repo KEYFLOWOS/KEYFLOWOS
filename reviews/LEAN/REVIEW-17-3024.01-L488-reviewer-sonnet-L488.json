@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L488",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3024.01-L488.json",
+  "sha256": "ce67ee0f544c13e494650a854ee5f08263eda890d6b1dc6f7552e7862e0d758b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a86c7cc773d7ed6554d1334c2aae2e4203702a390df6b672e1685d1db5e49ea7"
+ },
+ "result": "PASS",
+ "checked": "17-3024.01 Robotics Technicians. Hashes match the brief (33271e4c..., ce67ee0f..., a86c7cc7...). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. Product read at pin b6402d5724 (git archive into /tmp/rvL488, no checkout): all 97 distinct path:line cites in both dossiers and followups.json resolve in range and the load-bearing lines were read. 'certified Lxxx row N (text; occ, status, ledger)' mentions: 135 across both dossiers, 0 mismatches in row text, status, batch or ledger file; every precedentsUsed (id, file, sha256, ledger) tuple matches the ledgers; near-text search of 10,109 certified rows found no conflicting status. Term, WORK-LEDGER and emit searches re-run by own script and reproduce: 3,431 files, ledger rows 106/361/171, 0 hits for 'robot', 'computer hardware', 'hardware engineer', 'prototyp', 'functional specifications' and 'service records' in WORK-LEDGER, emit search 3 lines and 'booking' 14 lines. Onboarding matcher replayed: 'computer hardware engineer' 0 (Consulting fallback), 'computer hardware design consultancy' 2.2, 'robotics technician' Trades 1.1, 'robot maintenance and repair' Cleaning 1.1. No law, licence, board or standard is named and nothing is called regulated; ttNote and licensing are UNVERIFIED. No clinical datum; visits and sessions are neutrally named (OQ-ALB-01). Bracket, ': .' and cut-string scan over 1,495 strings: no defect. O*NET by own script on the pinned CSVs: 22 tasks (task_statements.csv:3978-3999), 15 Core and 7 Supplemental, every duty text, type, IM value and row cite match; order and ranks 'above N' recomputed (ties 16593/16579 above 11, 16581/16587 above 1) match; 198 rating rows (34391-34588); 51 software rows (15069-15119), all copied exactly, Hot Y 22, In Demand Y 5; occupation_data.csv:197; 0 emerging rows; related_occupations.csv:3722-3741 (18 certified; 17-2072.00 and 51-9161.00 not) and relevance.csv:197 tier C 14.8 and lane list line 588 reproduce. 'robot\\w*' finds 25 lines in 21 files as stated, each read (Roboto font, robots.txt settings, 'robotic' tone text, Slack emoji); servo, end-of-arm, teach pendant and conveyor find 0; 'service records?' finds 1 code comment. productGaps recounted: 22 rows = 0 covered, 3 partial (16579, 16581, 21060), 19 missing, as stated. 16579 (service records) follows L483 22011, L162c2 11734, L274 892, L416 21989 (partial); the held gaps are named: unit record by L080 and L024 under FU-ATLAS-WORK-ORDER, change log by L216 point (1), per-visit record by L001r2 FU-ATLAS-SERVICE-RECORD (draft read in its file), filed files by L011. The custom field claim holds (Text one of nine types, crm-custom-fields.controller.ts:44-47, one value per contact and field, schema.prisma:2728). 16581 follows L483 20743, L261r2 14726, L421 16606, L230r5 14648; the generator is at operations write and settings read held by the owner-technician. 21060 (inventories of supplies) is rated as L483 22011, L237c1 5005, L046c1 11368, L416 21992 (partial) and the L440 stock rule: the cited stock feature exists at the pin (InventoryStock quantity, reorderAt, costPerUnit, schema.prisma:5870-5873; Add Stock Record posts POST inventory at storefront write, marketplace.controller.ts:189-196, client.ts:2325; adjust at storefront write with six reasons incl. Initial Stock Count, :621-632 and inventory-command-center.tsx:1965-1972; StockMovement.createdBy 5895), the Inventory door is the Sales hub at revenue read (nav-config.ts:219, 223), and plans.ts at the pin gives Free warehouses 1 (:360) and Flow 3 (:408), so the stock-location counts are right at this pin; the owner-technician holds storefront write (Owner preset admin) and the employee does not. The 'supplies used on a job leave stock from the booking' gap is true (no booking path writes StockMovement; stockMovement.create writers are Google Sheets sync, fulfillment, marketplace, delivery note and store orders) and is held by L001 FU-ATLAS-SERVICE-CONSUMPTION; the parts-by-model gap by L031 FU-ATLAS-PARTS-CATALOG. The repair, troubleshoot, install, program, maintain, align, wire, evaluate, test, train, build, assist, fabricate, inspect and simulate rows are missing as L483 (10892, 10895, 10901, 10902, 10899, 22012, 22014, 22015), L416 (21975, 21977), L467 (22072, 22073), L478 21966 and L476r2; 16591, 16576 and 16588 are word-for-word near L483 10892, 10901 and 10895 (same status). 16590 (train robots with AI software) mentions chemical samples only as O*NET text; the dossier says no sample, test or result enters KEYFLOW. Consistency with L483 (17-3024.00) holds on every matching row, and with L482 and the pending L487 there is no conflict. Absolute-word sentences sampled well over 15, each true at the pin (including: no booking path writes stock, no v1 upload filed against a contact, booking or document, no Gmail attachment, the Staff preset levels, owner connect none, nine approval types).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records[4] ('Robotic production supplies held') lists InventoryStock fields as 'a quantity in whole units, a reorder level and a cost per unit' without 'including'; InventoryStock also holds a reserved quantity and a currency (schema.prisma:5870-5874).",
+   "fix": "Say 'including' before the list."
+  },
+  {
+   "severity": "minor",
+   "text": "The finalCheckUtc note is shared text copied into both dossiers and names rows 7397, 7408 (the other dossier) and 16579; it states no scan-hit count, as the brief requires.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16579 names L001 FU-ATLAS-SERVICE-RECORD, whose own note says the salon note rule is open owner question OQ-A2-03; the partial rests on booking notes, contact notes, a custom field and calendar events, not on that question or draft.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts and statuses are named at atlas c4cd2ce, still the atlas HEAD, so they reproduce now; the follow-up file counts are labelled as growing and reproduce today (940 files, 789 entries).",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": "followups.json: PASS. No new row and no amendment, so nothing to test for newness; every gap either dossier names as held is held by an existing draft read in its file: L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment and point (1) of the L152 amendment, L051 FU-ATLAS-BUSINESS-CORRESPONDENCE, L011 FU-ATLAS-RECORD-FILING, L247 FU-ATLAS-DOCUMENT-WITHOUT-AI, L001r2 FU-ATLAS-SERVICE-RECORD and FU-ATLAS-SERVICE-CONSUMPTION, L031 FU-ATLAS-PARTS-CATALOG, and the research drafts FU-ATLAS-WORK-ORDER (L080 points (1) and (3), L024 point (1), L223 points (2) and (3), L057 point (3)) and FU-ATLAS-MAINTENANCE-PLAN (L216 point (1), L202 point (2)); each id sits in the latest file of its batch (no r2 or r3 supersedes). Counts reproduce by script: 940 files and 789 FU- entries (drive LEAN-L*-followups*.json plus lean-L*/followups*.json, lean-L488 excluded), the 11 follow-up search counts (0, 0, 0, 0, 1, 2, 4, 4, 3, 3, 4) and the WORK-LEDGER 106/361/171 rows with 0 hits for the six patterns."
+}
