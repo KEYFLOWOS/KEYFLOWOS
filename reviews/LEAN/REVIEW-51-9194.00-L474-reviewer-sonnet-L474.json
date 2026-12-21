@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L474",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9194.00-L474.json",
+  "sha256": "e918e7dec44a7dc0a682180deba43d1be65f62746c9284c2027710cf76e183f9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3fdaa25f21570f1bb4873bc19be187f990f56b4014f980efdf44ef9691b6549c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "toolsNote says 'no v1 upload is filed against a contact or a job'. The v1 expense form has a Client field (expense-form-sidesheet.tsx:1002-1010) beside its receipt upload (:626), so a file can sit on an expense that names a client. The sentence is about design files kept against a customer for the job, and no booking, quote, invoice or contact page takes an upload, so no row or rating is affected. Certified L050c2 and L086c2 enumerate the v1 uploads for the same point.",
+   "fix": "Optional: say 'no v1 door files an upload against a contact, booking or job; the uploads v1 attaches are an expense receipt (which may name a client), a payment's evidence, the logo, the profile photo and KEY chat attachments'."
+  },
+  {
+   "severity": "minor",
+   "text": "Reverse check on row 14386: certified L050c2 row 14808 (examine sketches, photographs and models; 39-5091.00) is partial on a link pasted into booking notes. The author names it and keeps 14386 missing because a note around an examining act is context only. That follows the LC-D55c rule and the other 51-9 and 51-4 reading rows (L465 14260, L426 22099, L429 19453 missing); I agree and the row stays missing. Row 14398 (print proofs or examine designs) is likewise missing: no certified 51-9 sibling or L027 or L086 proof row rates a bench inspection partial, and the client proof cycle is held by L027 FU-ATLAS-PROOF-APPROVAL with its L086 amendment.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The equipment register basis lists what the form writes (label, serial number, site, warranty expiry, next PM or calibration date) without the generated assetId; the fields line above it says 'including', so it is not an incomplete list claim. The productGapsNote restates LC-D64(2) as 'operations write and settings read', where the decision text says documents write; certified siblings (L460, L467) use the same wording and no row here uses the document generator.",
+   "fix": "Optional wording only."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts at the author's named commit: the 15 certified 51-9 dossiers named at atlas a188250, the 10 certified and 10 uncertified related occupations (related_occupations.csv:17262-17281) and the term-search and ledger counts all reproduce; atlas HEAD is now 4042aed but the certified 51-9 set is unchanged.",
+   "fix": "None."
+  }
+ ],
+ "checked": "51-9194.00 only. Hash e918e7de verified. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: task_statements.csv:17752-17777 = 26 tasks (3 Core, 23 Supplemental), every coreDuty matched on id, text, type, IM value and both row numbers, order recomputed (Core first, IM descending) and all 26 'above N' ranks reproduced; task_ratings.csv 156215-156448 = 234 rows; software_skills.csv:31138-31145 = 8 rows, 3 hot, 1 in demand, each example and flag matched; emerging_tasks 0 rows; occupation_data.csv:933, relevance.csv:933 tier C 17.1, lane allocation line 552; related_occupations.csv:17262-17281 = 20 rows (10 certified, 10 not). My own duty scan (id, text, type, IM, row refs) clean. Status counts by script 0 covered, 0 partial, 26 missing as stated. 81 'certified Lxxx row N (text; occ, status, ledger)' precedent clauses checked by script against the sha-matched certified payloads and current ledgers: row exists, text, status and ledger all match, 0 bad; reverse-check rows L024c1 2929, L050c2 14808, L146c1 9792 read in full and described truthfully; no certified 51-9 sibling (L441, L445, L453, L462, L466, L094c3, L217c1, L326, L426, L386, L363, L293, L275, L270, L261r2) or proof-related row (L256 19430, L253 6885, L309 285 all missing) rates an etching, engraving, finishing, inspecting or proof task partial. Every task is a physical, machine, chemical, design, measuring or inspecting act with no record named, so all-missing is right under the rating rule. 61 path:line cites resolved on a git archive of 3eb484c33f (0 bad) and the key ones read: calendar and booking-form lines, commerce quote/invoice/payment/Gmail lines and the Gmail DTO (to, subject, htmlBody only), CRM contact and note lines, stock lines (storefront write 189-196, six reason codes 1965-1972, Free plan 1 location), owner-only equipment register, v1-modules.ts 515/661/679 hidden deferrals, Staff preset (bookings write, operations read, settings/team/ai/connect none), approval filing levels (nine types, 15-25) and deciding at operations write, policy-engine 20 percent and 500 limits, autonomy and authority-grant pages, T&T checklist 60-67. Term search reproduced exactly (3,431 files; engrav and etch patterns 0 lines each); emit search for engrav/etch/design/proof prefixes 0 lines and booking 14 lines (bookings.service.ts 720 booking.completed, 1945 booking.created; calendar_event.actions_suggested at calendar-action-intelligence.service.ts:61-63 is not matched by /^calendar\\./ at event-emitter-flow-bridge.service.ts:88); ownedEvents empty and correct. Onboarding replay reproduced (engraving shop and trophy shop reach Retail on 'shop'; the other phrases fall to Consulting). ttNote and licensing name no law, board, licence, standard or regulated data (UNVERIFIED, counsel); no clinical datum; no hidden module counted; no role uses the document generator and the Staff role is read-only on operations. Absolute-word sentences (40+ read against the code, including the Gmail no-attachment claim, calendar dialog fields, owner-only register, storefront write for stock, no approval type claimed, nine approval types) all hold except the minor upload wording above. String scan of 420 strings: no unclosed bracket, ': .', or cut list. No clause copied from the sibling helper dossier is untrue of this one. followups.json (hash verified): no new row and no amendment, so nothing to duplicate. Every draft it references was read in its file and holds what is said: L011 FU-ATLAS-RECORD-FILING (rows), L027 FU-ATLAS-PROOF-APPROVAL (rows) with the L086 amendment (revision rounds, printer's proof), L046 FU-ATLAS-PRODUCTION-ORDER (rows, title names a print or sign shop, points 1, 3, 5) with the L083 (points 2 and 4), L207 (point 1, process readings with time, unit, limit) and L304 (point 1, shift entry per order and operator) amendments. Reproduced by script: WORK-LEDGER on 3eb484c33f 106/361/171 entries and 0 hits for both patterns; draft index 789 FU rows and amendments with 0/0/0/1 (L187 WELLNESS-DATA-TIER, not engraving)/41/9/18/4/1 hits as labelled; the index has 926 files without the batch folder and 927 now only because lean-L475/followups.json landed at 17:54, after the author's 17:51 run."
+}

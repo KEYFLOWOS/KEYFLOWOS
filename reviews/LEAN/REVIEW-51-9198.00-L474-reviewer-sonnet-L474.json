@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L474",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9198.00-L474.json",
+  "sha256": "e81f11b566b53227b5e4db9ede413d23a354442e1beca4b2a744d9883b38ba4e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3fdaa25f21570f1bb4873bc19be187f990f56b4014f980efdf44ef9691b6549c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Partials 12715 (read gauges or charts, and record data obtained) and 12702 (record information such as products tested, meter readings, dates and times of production) are rated like certified L461 14475, L433 17866, L339 12796, L462 10747, L467 10115 and L466 12424 (all partial, confirmed from the sha-matched payloads). Each rests on pages a Staff member reaches: a calendar event at bookings write (calendar.controller.ts:448-451, dialog fields including title and description, Mark done at event-drawer.tsx:324-329), booking notes (bookings.controller.ts:170-179), and for the quantity made stock added at storefront write by the owner, which the row says stays with the owner. No partial rests on an unruled owner question, D-381 or an LC-D57 engine. The reading half of 12715 is stated as missing within the row.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Reverse checks on 12697 (L137c2 11382 count partial because the count is that clerk's own stock record), 12704 (L367 3206 names recording weight on tags) and 12725 (L060c1 10719 partial on a booking and invoice; the 51-9 sibling L441 20922 is missing) are described truthfully; counting products against an order (12697) matches certified L360r2 3212 (measure, weigh and count) which is missing. The 32 missing rows are lifting, loading, packing, sorting, cleaning, mixing, machine and repair acts with no record named, consistent with L445, L441, L453, L462, L466.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts at the author's named commit: the 15 certified 51-9 dossiers at atlas a188250 and the related-occupation split (15 certified, 5 not; 11 read, 4 unread by stated choice) reproduce; atlas HEAD is now 4042aed with the same certified 51-9 set.",
+   "fix": "None."
+  }
+ ],
+ "checked": "51-9198.00 only. Hash e81f11b5 verified. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: task_statements.csv:17892-17925 = 34 tasks (14 Core, 20 Supplemental), every coreDuty matched on id, text, type, IM value and both row numbers, order recomputed and all 34 'above N' ranks reproduced; task_ratings.csv 157457-157762 = 306 rows; software_skills.csv:31186-31196 = 11 rows, 10 hot, 0 in demand, each example and flag matched; emerging_tasks 0 rows; occupation_data.csv:940, relevance.csv:940 tier C 17.1, lane allocation line 553; related_occupations.csv:17402-17421 = 20 rows (15 certified, 5 not). My own duty scan clean. Status counts by script 0 covered, 2 partial (12715, 12702), 32 missing as stated. 110 certified-precedent clauses (row, text, status, ledger) checked by script against the sha-matched certified payloads and current ledgers, 0 bad. 106 path:line cites resolved on a git archive of 3eb484c33f (0 bad); read in full: calendar controller 448-451 and create-event-dialog 165-174, event-drawer Mark done, booking notes and createBooking, booking-form.tsx:245 (staff required in-app), Booking model (six statuses 3867, contactId 3871, staffId 3875, notes 3888), product create at revenue write, stock add 189-196 and adjust 621-632 at storefront write, six reason codes, Free plan 1 location, InventoryStock quantity/reorderAt/costPerUnit, StockMovement.createdBy, stock transfer TRANSFER_OUT and TRANSFER_IN (marketplace.service.ts:3194-3197), Product.sku and the SKU field, Inventory under the Sales hub at revenue read, Staff preset, owner-only equipment register, v1-modules.ts 515/661/679, approval filing levels and policy-engine limits. Term search reproduced exactly (3,431 files; 'gauge readings?|meter readings?' 0 lines, 'production records?|production logs?' 0 lines); emit search for production/gauge/meter/reading/pack prefixes 0 lines and booking 14 lines; calendar_event.* not matched by /^calendar\\./; ownedEvents empty and correct; WORK-LEDGER pattern 0 entries. Onboarding replay reproduced (plastics manufacturer, packaging plant, factory, manufacturing all fall to Consulting). ttNote and licensing name no law, board, licence, standard or regulated data (UNVERIFIED, counsel); no clinical datum; the document generator and Asset Registry are used by no role; hidden modules (projects, procurement, suppliers) are not counted as coverage. Absolute-word sentences (40+ read against the code: no attendee or contact field in the calendar dialog, staff required in the in-app booking form, stock add needs storefront write which the Staff preset holds only as read, no approval type claimed, nine approval types, export wording) all hold. String scan of 521 strings: no unclosed bracket, ': .', or cut list. No clause copied from the sibling etcher dossier is untrue of this one (the shared timing note names both row scripts and says so). followups.json (hash verified): no new row and no amendment, so nothing to duplicate. Every draft it references was read in its file and holds what is said: L011 FU-ATLAS-RECORD-FILING (rows), L027 FU-ATLAS-PROOF-APPROVAL (rows) with the L086 amendment (revision rounds, printer's proof), L046 FU-ATLAS-PRODUCTION-ORDER (rows, title names a print or sign shop, points 1, 3, 5) with the L083 (points 2 and 4), L207 (point 1, process readings with time, unit, limit) and L304 (point 1, shift entry per order and operator) amendments. Reproduced by script: WORK-LEDGER on 3eb484c33f 106/361/171 entries and 0 hits for both patterns; draft index 789 FU rows and amendments with 0/0/0/1 (L187 WELLNESS-DATA-TIER, not engraving)/41/9/18/4/1 hits as labelled; the index has 926 files without the batch folder and 927 now only because lean-L475/followups.json landed at 17:54, after the author's 17:51 run."
+}
