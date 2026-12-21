@@ -26,6 +26,7 @@
     "backfill:owner-memberships": "tsx --tsconfig scripts/tsconfig.json --env-file-if-exists=../../.env scripts/backfill-owner-memberships.ts",
     "usage:v1-modules": "tsx --tsconfig scripts/tsconfig.json --env-file-if-exists=../../.env scripts/v1-module-usage-count.ts",
     "cleanup:memory-copies": "tsx --tsconfig scripts/tsconfig.json --env-file-if-exists=../../.env scripts/cleanup-stale-memory-copies.ts",
+    "cleanup:temporal-memory-duplicates": "tsx --tsconfig scripts/tsconfig.json --env-file-if-exists=../../.env scripts/cleanup-temporal-memory-duplicates.ts",
     "backfill:phone-keys": "tsx --tsconfig scripts/tsconfig.json --env-file-if-exists=../../.env scripts/backfill-phone-keys.ts",
     "encrypt:bank-tokens": "tsx --tsconfig scripts/tsconfig.json --env-file-if-exists=../../.env scripts/encrypt-bank-connection-tokens.ts",
     "cleanup:storefront-reservations": "tsx --tsconfig scripts/tsconfig.json --env-file-if-exists=../../.env scripts/release-storefront-decremented-reservations.ts",
