@@ -1,0 +1,69 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-21T09:05:00Z",
+ "repoMainCommit": "5fb14e6fc1d0c130c7343e4e5653b165ae935eba",
+ "notes": "Absorbed 3 updated origin/main .md files from PR #881 (5fb14e6fc, merged 2026-12-21T08:20:37Z: LIVE-PROOF-RUNBOOK.md and PACKET-WORKER-BRIEF.md into C10.14 [C10-r10], step-3.md into C06 [C06-r142]). Detected via manual git diff 2923f089c..origin/main -- '*.md' because tools/lc_sync.py::scan_repo_main_md_drift silently skips shallow-clone Invalid revision range 7e14a152..origin/main. Also synced C06-r142 for PR #874 (9282fffda), PR #881 (5fb14e6fc), A462-A470 (lean=712), and CG seq 445.",
+ "verifiedCount": 3,
+ "entries": [
+  {
+   "deltaId": "DELTA-00129",
+   "path": "docs/development/agent-memory/LIVE-PROOF-RUNBOOK.md",
+   "prNumber": 881,
+   "mergeCommit": "5fb14e6fc1d0c130c7343e4e5653b165ae935eba",
+   "format": "md",
+   "sha256": "7cb5eb497522c9a1beed7c2fcad99eb2084dc1074e76d0d53e456bd969cc0d2b",
+   "bytes": 13822,
+   "supersedes": null,
+   "sections": [
+    "C10.14"
+   ],
+   "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+   "chapterRevision": "C10-r10",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00130",
+   "path": "docs/development/agent-memory/PACKET-WORKER-BRIEF.md",
+   "prNumber": 881,
+   "mergeCommit": "5fb14e6fc1d0c130c7343e4e5653b165ae935eba",
+   "format": "md",
+   "sha256": "998d248e71500b1445bebfdd5d33b53509dec03a14f26e7e8f5141d56bea6971",
+   "bytes": 6329,
+   "supersedes": null,
+   "sections": [
+    "C10.14"
+   ],
+   "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+   "chapterRevision": "C10-r10",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  },
+  {
+   "deltaId": "DELTA-00131",
+   "path": "docs/reconstruction/sweep-checkpoints/step-3.md",
+   "prNumber": 881,
+   "mergeCommit": "5fb14e6fc1d0c130c7343e4e5653b165ae935eba",
+   "format": "md",
+   "sha256": "27a10b61ef3b503004811b7685393baba9d1209dd148d47ea34a2f293182771d",
+   "bytes": 28432,
+   "supersedes": null,
+   "sections": [
+    "C06"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r142",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": []
+  }
+ ],
+ "reconciledDiscrepancies": [
+  "tools/lc_sync.py::scan_repo_main_md_drift silently returns added=[], modified=[] when shallow clone lacks library/LC-LIBRARY-v1.json repoMain (7e14a152..origin/main); detected via git diff 2923f089c..origin/main -- '*.md'."
+ ],
+ "confirmed": true
+}
