@@ -467,36 +467,53 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
       return x.length === y.length && x.every((seg, i) => seg === y[i] || anyOne(seg));
     };
     const ROUTE = /^((?:modules|core)\/[^#]+\.ts)#(?:([A-Za-z0-9_]+) )?GET (.*)$/;
-    const findRoute = (file: string, cls: string | undefined, route: string): ts.ClassElement | string => {
+    interface IndexedRoute {
+      owner: ts.ClassDeclaration;
+      member: ts.ClassElement;
+      path: string;
+      decoratorText: string;
+    }
+    interface FileRouteIndex {
+      sf: ts.SourceFile;
+      hitsByRoute: Map<string, { owner: ts.ClassLikeDeclaration; member: ts.ClassElement }[]>;
+      topLevelClasses: Set<string>;
+      fileError: string | null;
+      getOrAllRoutes: IndexedRoute[];
+    }
+    const routeFileCache = new Map<string, FileRouteIndex>();
+    const indexRouteFile = (file: string): FileRouteIndex => {
+      const cached = routeFileCache.get(file);
+      if (cached) return cached;
       const sf = parse(file);
-      const hits: { owner: ts.ClassLikeDeclaration; member: ts.ClassElement }[] = [];
+      const hitsByRoute = new Map<string, { owner: ts.ClassLikeDeclaration; member: ts.ClassElement }[]>();
       const visit = (node: ts.Node) => {
         if (ts.isClassDeclaration(node) || ts.isClassExpression(node)) {
           for (const member of node.members) {
-            if (decoratorsOf(member).some((d) => {
+            for (const d of decoratorsOf(member)) {
               const call = decoratorCall(d);
-              return call?.name === "Get" && call.arg === route;
-            })) hits.push({ owner: node, member });
+              if (call?.name === "Get" && call.arg !== null) {
+                let list = hitsByRoute.get(call.arg);
+                if (!list) {
+                  list = [];
+                  hitsByRoute.set(call.arg, list);
+                }
+                list.push({ owner: node, member });
+                break;
+              }
+            }
           }
         }
         ts.forEachChild(node, visit);
       };
       visit(sf);
-      const topLevel = (c: ts.ClassLikeDeclaration) => ts.isClassDeclaration(c) && c.parent === sf && !!c.name;
-      if (hits.some((h) => !topLevel(h.owner))) return "route also declared in a nested or expression class: cite by hand";
-      if (cls && !sf.statements.some((st) => ts.isClassDeclaration(st) && st.name?.text === cls)) return `no class ${cls}`;
-      const inScope = cls ? hits.filter((h) => h.owner.name?.text === cls) : hits;
-      if (inScope.length === 0) return "no such route";
-      if (inScope.length > 1) return `ambiguous route (${inScope.length} @Get) — name its controller class`;
-      const cited = inScope[0];
-      const ownerWhy = controllerWhy(cited.owner as ts.ClassDeclaration);
-      if (ownerWhy) return ownerWhy;
-      // Routing (closing review round 4): every route in the file is a literal; no other route can take this path
-      // first: an earlier @Get/@All in the same controller, or any route in another controller of the file.
+      const topLevelClasses = new Set<string>();
+      const getOrAllRoutes: IndexedRoute[] = [];
+      let fileError: string | null = null;
       const full = (owner: ts.ClassDeclaration, arg: string) => `${controllerPath(owner)}/${arg}`;
-      const citedPath = full(cited.owner as ts.ClassDeclaration, route);
       for (const st of sf.statements) {
         if (!ts.isClassDeclaration(st)) continue;
+        if (st.name) topLevelClasses.add(st.name.text);
+        if (fileError) continue;
         // Security review round 6: every controller in the file is read as the cited one is (so none inherits routes);
         // a route on a class that is not a controller (a base another class could extend) fails; a route on a member
         // whose name is not a plain identifier fails (Nest registers integer-like names first, whatever their place).
@@ -511,29 +528,62 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
             for (const p of member.parameters) {
               if (!ts.isParameterPropertyDeclaration(p, member)) continue;
               const key = nameText(p.name);
-              if (names.has(key)) return `member ${key} declared twice in ${st.name?.text}`;
+              if (names.has(key)) { fileError = `member ${key} declared twice in ${st.name?.text}`; break; }
               names.add(key);
             }
+            if (fileError) break;
             continue;
           }
           if (!member.name || (ts.isMethodDeclaration(member) && !member.body)) continue;
           const key = `${ts.getCombinedModifierFlags(member as ts.Declaration) & ts.ModifierFlags.Static ? "static " : ""}${nameText(member.name)}`;
-          if (names.has(key)) return `member ${key} declared twice in ${st.name?.text}`;
+          if (names.has(key)) { fileError = `member ${key} declared twice in ${st.name?.text}`; break; }
           names.add(key);
         }
-        if (isController && controllerWhy(st)) return controllerWhy(st)!;
+        if (fileError) continue;
+        if (isController) {
+          const why = controllerWhy(st);
+          if (why) { fileError = why; continue; }
+        }
         for (const member of st.members) {
           for (const d of decoratorsOf(member)) {
             const call = decoratorCall(d);
             if (!call || !VERBS.has(call.name)) continue;
-            if (call.arg === null) return `non-literal route ${d.getText()} in ${st.name?.text}`;
-            if (!isController) return `route ${d.getText()} on ${st.name?.text}, which is not a controller`;
-            if (!member.name || !ts.isIdentifier(member.name)) return `route ${d.getText()} on a member not named by a plain identifier`;
-            if (member === cited.member || !(call.name === "Get" || call.name === "All")) continue;
-            if (st !== cited.owner) {
-              if (overlaps(full(st, call.arg), citedPath)) return `route ${d.getText()} in ${st.name?.text} overlaps the cited route`;
-            } else if (member.pos < cited.member.pos && shadows(full(st, call.arg), citedPath)) return `cited route shadowed by an earlier ${d.getText()}`;
+            if (call.arg === null) { fileError = `non-literal route ${d.getText()} in ${st.name?.text}`; break; }
+            if (!isController) { fileError = `route ${d.getText()} on ${st.name?.text}, which is not a controller`; break; }
+            if (!member.name || !ts.isIdentifier(member.name)) { fileError = `route ${d.getText()} on a member not named by a plain identifier`; break; }
+            if (call.name === "Get" || call.name === "All") {
+              getOrAllRoutes.push({ owner: st, member, path: full(st, call.arg), decoratorText: d.getText() });
+            }
           }
+          if (fileError) break;
+        }
+      }
+      const index: FileRouteIndex = { sf, hitsByRoute, topLevelClasses, fileError, getOrAllRoutes };
+      routeFileCache.set(file, index);
+      return index;
+    };
+    const findRoute = (file: string, cls: string | undefined, route: string): ts.ClassElement | string => {
+      const idx = indexRouteFile(file);
+      const hits = idx.hitsByRoute.get(route) ?? [];
+      const topLevel = (c: ts.ClassLikeDeclaration) => ts.isClassDeclaration(c) && c.parent === idx.sf && !!c.name;
+      if (hits.some((h) => !topLevel(h.owner))) return "route also declared in a nested or expression class: cite by hand";
+      if (cls && !idx.topLevelClasses.has(cls)) return `no class ${cls}`;
+      const inScope = cls ? hits.filter((h) => h.owner.name?.text === cls) : hits;
+      if (inScope.length === 0) return "no such route";
+      if (inScope.length > 1) return `ambiguous route (${inScope.length} @Get) — name its controller class`;
+      const cited = inScope[0];
+      const ownerWhy = controllerWhy(cited.owner as ts.ClassDeclaration);
+      if (ownerWhy) return ownerWhy;
+      if (idx.fileError) return idx.fileError;
+      // Routing (closing review round 4): every route in the file is a literal; no other route can take this path
+      // first: an earlier @Get/@All in the same controller, or any route in another controller of the file.
+      const citedPath = `${controllerPath(cited.owner as ts.ClassDeclaration)}/${route}`;
+      for (const other of idx.getOrAllRoutes) {
+        if (other.member === cited.member) continue;
+        if (other.owner !== cited.owner) {
+          if (overlaps(other.path, citedPath)) return `route ${other.decoratorText} in ${other.owner.name?.text} overlaps the cited route`;
+        } else if (other.member.pos < cited.member.pos && shadows(other.path, citedPath)) {
+          return `cited route shadowed by an earlier ${other.decoratorText}`;
         }
       }
       return cited.member;
@@ -642,7 +692,9 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
      * follow-up): code in another file (an imported decorator's or class's definition, which may run at load), and
      * a write made inside a body when it runs.
      */
+    const unreadableFileCache = new Map<string, string | null>();
     const unreadableFile = (file: string): string | null => {
+      if (unreadableFileCache.has(file)) return unreadableFileCache.get(file)!;
       const sf = parse(file);
       let why: string | null = null;
       const fail = (reason: string) => (why ??= reason);
@@ -722,6 +774,7 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
         ts.forEachChild(node, (child) => visit(child, load));
       };
       visit(sf, true);
+      unreadableFileCache.set(file, why);
       return why;
     };
     /**
@@ -782,17 +835,24 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
      * An identifier the claim names must be in the file's code: an identifier of that name, or (for a title such as
      * the timeline's "Analysis:") whole-word text in a string or template literal. Comments never count.
      */
+    const identifierIndexCache = new Map<string, { ids: Set<string>; literals: string[] }>();
     const hasIdentifier = (file: string, id: string) => {
+      let idx = identifierIndexCache.get(file);
+      if (!idx) {
+        const ids = new Set<string>();
+        const literals: string[] = [];
+        const visit = (node: ts.Node) => {
+          if (ts.isIdentifier(node) || ts.isPrivateIdentifier(node)) ids.add(node.text);
+          else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) literals.push(node.text);
+          ts.forEachChild(node, visit);
+        };
+        visit(parse(file));
+        idx = { ids, literals };
+        identifierIndexCache.set(file, idx);
+      }
+      if (idx.ids.has(id)) return true;
       const word = new RegExp(`(^|[^A-Za-z0-9_$])${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Za-z0-9_$]|$)`);
-      let found = false;
-      const visit = (node: ts.Node) => {
-        if (found) return;
-        if (ts.isIdentifier(node) || ts.isPrivateIdentifier(node)) found = node.text === id;
-        else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) found = word.test(node.text);
-        if (!found) ts.forEachChild(node, visit);
-      };
-      visit(parse(file));
-      return found;
+      return idx.literals.some((text) => word.test(text));
     };
     const bad: string[] = [];
     for (const [href, row] of Object.entries(MODULE_TABLE)) {
