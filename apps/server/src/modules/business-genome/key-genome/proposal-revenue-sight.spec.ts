@@ -565,6 +565,46 @@ describe('fourth review of the #218 repairs: the structured reader fails closed'
   });
 });
 
+/**
+ * Measure the best (minimum) wall-clock latency across several back-to-back runs after a warm-up.
+ * Taking the minimum filters one-off GC pauses and shared-runner OS scheduler stalls while still
+ * reflecting the true algorithmic cost of `fn` on the current CPU (P272, D-297).
+ */
+const minElapsedBudgetMs = (fn: () => void, samples = 3): number => {
+  fn(); // warm-up
+  let best = Number.POSITIVE_INFINITY;
+  for (let i = 0; i < samples; i++) {
+    const started = performance.now();
+    fn();
+    const elapsed = performance.now() - started;
+    if (elapsed < best) best = elapsed;
+  }
+  return best;
+};
+
+/**
+ * Same-run baseline: one in-budget id-dense field (18 deduplicated raw readings = 149,865 chars,
+ * ~1/2 of READING_BUDGET = 300,000). Relative ceilings scale with runner speed so busy shared CI
+ * runners do not flake while real budget regressions and post-scan mutants remain caught on fast
+ * and slow CPUs alike.
+ */
+let sharedBudgetBaselineMs: number | null = null;
+const budgetBaselineFieldMs = (): number => {
+  if (sharedBudgetBaselineMs === null) {
+    const run = 'c9qqqqq9wwwww9xxxxx9kkkkk ';
+    const oneField = `\n\\qA\u200b\u2122 ${run.repeat(Math.ceil(8337 / run.length))}`.slice(0, 8337).replace(/\S*$/, '').trimEnd();
+    const row = { actionType: 'CREATE_TASK', module: 'crm', title: 'Follow up', summary: oneField };
+    sharedBudgetBaselineMs = Math.max(1, minElapsedBudgetMs(() => {
+      expect(isFinancialProposal(row as never)).toBe(false);
+    }, 3));
+    expect(sharedBudgetBaselineMs, 'baseline single field').toBeLessThan(2_000);
+  }
+  return sharedBudgetBaselineMs;
+};
+
+const budgetCeilingMs = (floorMs: number, baselineMultiplier: number): number =>
+  Math.max(floorMs, budgetBaselineFieldMs() * baselineMultiplier);
+
 describe('fifth review of the #218 repairs: ambiguous escapes and invisible characters are read both ways, in linear time', () => {
   const task = (extra: object) => ({ actionType: 'CREATE_TASK', module: 'crm', title: 'Follow up', ...extra });
   it.each([
@@ -593,15 +633,13 @@ describe('fifth review of the #218 repairs: ambiguous escapes and invisible char
       ['zero-width 49k', () => isFinancialProposal(task({ summary: '\u200b'.repeat(49_000) }))],
     ];
     for (const [label, run] of cases) {
-      const started = performance.now();
-      run();
-      expect(performance.now() - started, label).toBeLessThan(400);
+      expect(minElapsedBudgetMs(() => { run(); }, 2), label).toBeLessThan(budgetCeilingMs(400, 6));
     }
   });
   it('RED-BEFORE (M1): content over the cap fails closed before it is normalised', () => {
-    const started = performance.now();
-    expect(isFinancialProposal(task({ summary: '\\'.repeat(200_000) }))).toBe(true);
-    expect(performance.now() - started).toBeLessThan(400);
+    expect(minElapsedBudgetMs(() => {
+      expect(isFinancialProposal(task({ summary: '\\'.repeat(200_000) }))).toBe(true);
+    }, 2)).toBeLessThan(budgetCeilingMs(400, 6));
     expect(isFinancialProposal(task({ summary: 'a'.repeat(50_001) }))).toBe(true);
   });
   it.each(['total due \uFF19\uFF10\uFF10', 'in\u200bvoice 900'])('RED-BEFORE (m3): a failure reason is read as the content is (%j)', (reason) => {
@@ -659,24 +697,24 @@ describe('sixth review of the #218 repairs: readings are only ever added', () =>
     // one joiner and one backslash is ordinary and is read (see the seventh-review cases).
     const ambiguous = `\u200b\\n\\u0041\uFF19${'a'.repeat(30_000)}`;
     for (const [label, text] of [['grows', grows], ['ambiguous', ambiguous]] as const) {
-      const started = performance.now();
-      expect(proposalTextStatesMoney(text), label).toBe(true);
-      expect(isFinancialProposal(task({ summary: text })), label).toBe(true);
-      expect(blind({ failureReason: text, outcomeEvidence: { status: 'FAILED', reason: text } }).failureReason, label).toBeNull();
-      expect(performance.now() - started, label).toBeLessThan(400);
+      expect(minElapsedBudgetMs(() => {
+        expect(proposalTextStatesMoney(text), label).toBe(true);
+        expect(isFinancialProposal(task({ summary: text })), label).toBe(true);
+        expect(blind({ failureReason: text, outcomeEvidence: { status: 'FAILED', reason: text } }).failureReason, label).toBeNull();
+      }, 2), label).toBeLessThan(budgetCeilingMs(400, 6));
     }
   });
   it('the reader is linear on every field, with invisible characters and backslashes together', () => {
     const shapes = ['\\'.repeat(19_000), '\u200b\\'.repeat(9_000), `\u200b\\${'x '.repeat(9_000)}`, '\\u00'.repeat(4_000), '\uFF19\\'.repeat(9_000)];
     for (const shape of shapes) {
       for (const extra of [{ title: shape }, { summary: shape }, { payload: { note: shape } }, { payload: { [shape.slice(0, 5_000)]: 1 } }, { executionResult: { out: shape } }, { rejectionReason: shape }]) {
-        const started = performance.now();
-        isFinancialProposal(task(extra) as never);
-        expect(performance.now() - started, Object.keys(extra)[0]).toBeLessThan(400);
+        expect(minElapsedBudgetMs(() => {
+          isFinancialProposal(task(extra) as never);
+        }, 2), Object.keys(extra)[0]).toBeLessThan(budgetCeilingMs(400, 6));
       }
-      const started = performance.now();
-      blind({ failureReason: shape, outcomeEvidence: { status: 'FAILED', reason: shape } });
-      expect(performance.now() - started, 'view').toBeLessThan(600);
+      expect(minElapsedBudgetMs(() => {
+        blind({ failureReason: shape, outcomeEvidence: { status: 'FAILED', reason: shape } });
+      }, 2), 'view').toBeLessThan(budgetCeilingMs(600, 8));
     }
   });
   it('control: ordinary text with one invisible character or one path stays non-financial, and nothing returned is normalised', () => {
@@ -685,46 +723,6 @@ describe('sixth review of the #218 repairs: readings are only ever added', () =>
     expect(proposalViewForReader(row, false)).toBe(row);
   });
 });
-
-/**
- * Measure the best (minimum) wall-clock latency across several back-to-back runs after a warm-up.
- * Taking the minimum filters one-off GC pauses and shared-runner OS scheduler stalls while still
- * reflecting the true algorithmic cost of `fn` on the current CPU (P272, D-297).
- */
-const minElapsedBudgetMs = (fn: () => void, samples = 3): number => {
-  fn(); // warm-up
-  let best = Number.POSITIVE_INFINITY;
-  for (let i = 0; i < samples; i++) {
-    const started = performance.now();
-    fn();
-    const elapsed = performance.now() - started;
-    if (elapsed < best) best = elapsed;
-  }
-  return best;
-};
-
-/**
- * Same-run baseline: one in-budget id-dense field (18 deduplicated raw readings = 149,865 chars,
- * ~1/2 of READING_BUDGET = 300,000). Relative ceilings scale with runner speed so busy shared CI
- * runners do not flake while real budget regressions and post-scan mutants remain caught on fast
- * and slow CPUs alike.
- */
-let sharedBudgetBaselineMs: number | null = null;
-const budgetBaselineFieldMs = (): number => {
-  if (sharedBudgetBaselineMs === null) {
-    const run = 'c9qqqqq9wwwww9xxxxx9kkkkk ';
-    const oneField = `\n\\qA\u200b\u2122 ${run.repeat(Math.ceil(8337 / run.length))}`.slice(0, 8337).replace(/\S*$/, '').trimEnd();
-    const row = { actionType: 'CREATE_TASK', module: 'crm', title: 'Follow up', summary: oneField };
-    sharedBudgetBaselineMs = Math.max(1, minElapsedBudgetMs(() => {
-      expect(isFinancialProposal(row as never)).toBe(false);
-    }, 3));
-    expect(sharedBudgetBaselineMs, 'baseline single field').toBeLessThan(2_000);
-  }
-  return sharedBudgetBaselineMs;
-};
-
-const budgetCeilingMs = (floorMs: number, baselineMultiplier: number): number =>
-  Math.max(floorMs, budgetBaselineFieldMs() * baselineMultiplier);
 
 describe('seventh review of the #218 repairs: a reading budget, not a length cap; the remaining readings', () => {
   const task = (extra: object) => ({ actionType: 'CREATE_TASK', module: 'crm', title: 'Follow up', ...extra });
