@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L480",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-8013.04-L480.json",
+  "sha256": "9eb85b219408a19f75657310fe14caa5fb3e771ca18958714d294f06a4f06f15"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "578ed2f6ce32080a5df279ef130064fbd35324c5e50a320efa73da1fb8ac7aa2"
+ },
+ "result": "PASS",
+ "checked": "Hashes matched the brief. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK on 51-8013.04. O*NET re-read by script from the pinned CSVs for Hydroelectric Plant Technicians: 21 tasks at task_statements.csv:17102-17122 (21 Core, 0 Supplemental), every task text, type, importance and both row numbers, all 21 'above N' ranks, 189 rating rows 150419-150607, 9 software rows 30700-30708 (Hot Y 4, In Demand Y 0, every example and category), occupation_data.csv:900, 0 emerging_tasks rows, related_occupations.csv:16622-16641, relevance.csv:900 (16.5, tier C) and tierCAll in the lane file at atlas cfaa5d1, not in leanCertifiedIds. Counts by script: 21 rows = 0 covered, 2 partial (17918, 17922), 19 missing. Product at 3eb484c33f (never checked out): all 42 cited files resolve with every line range inside the file; read the key lines: booking notes route and drawer (bookings.controller.ts:170-179, booking-detail-drawer.tsx:530-562), booking-form.tsx:245 staff required, calendar create route at bookings write and dialog fields (no contact, staff, attendee), Mark done event-drawer.tsx:324-329, contact note (10,000 characters, authorId), contact task, custom-field types (nine), document generator (class gate HiddenModuleWrites legal/operations, generate route, Outputs tab, statuses Draft/In Review/Approved/Archived), Settings door at settings read, Staff preset (bookings write, settings/team/ai none, read elsewhere, operations read) and owner preset, approval types (nine) and operations-write decision, Quote Discount 20% Tier 2 and refund 500 Tier 3, Autonomy Max daily spend and Authority Grants Max Amount, equipment register (owner-only, operations write), Gmail send DTO (no attachment), V1_HIDDEN_MODULES lines 306/515/661/679 (fixed assets, projects, procurement, suppliers all defer-v1plus; none counted). 116 'certified Lxxx row N (...; occ, status, ledger)' precedent mentions across both dossiers checked against the current certified payloads by sha256: 0 status or task-text mismatches (L438 14315 partial, L443 14610 partial, L444r2 12305/12309 partial, L456 10476 partial, L433 17866 partial, L200c2 15512 partial; the missing operate, monitor, inspect, repair rows agree with L433, L456, L438, L422, L200c2); all 31 precedent sha256 in notes match certified.py; sibling note statuses (L438, L443, L444r2, L456, L433, L200c2) reproduce. Rating rule applied to every row: both partials name a record kept (logs, reports and work requests; recording the data), the other 19 are operating, monitoring, inspecting, conferring or physical acts and no booking, register entry or document is counted for them; no partial rests on an unruled owner question; no clinical datum. Term search reproduced on a git archive of the pin: 3,431 files, 0 lines for hydro, turbines, scada, penstocks, spillways, switchyards, water levels, flow rates, log books and work requests; emit search 0 lines for the dossier's prefix pattern and 14 for booking; ownedEvents empty so no prefix without an emitter; WORK-LEDGER counts 106/361/171 and 0 entries per term. Onboarding matcher replayed (hydroelectric plant and small hydro operations fall back to Consulting; technician and contractor reach Trades). Absolute-word sentences sampled by script (125 distinct sentences with no, only, none, nothing, cannot, never; about 40 read against the code) and all hold. Strings scanned (376): no unclosed bracket, no ': .', no cut-off list ending. No law, board, licence, standard or 'regulated' data is named; ttNote and licensing say UNVERIFIED. Lists say 'including' where open; custom-field types nine; document generator named only for the owner with operations write and settings read, technician at operations read does not use it.",
+ "followupVerdicts": [
+  {
+   "item": "rows (none)",
+   "verdict": "OK: no new row. Re-checked by script on origin/main 3eb484c33f WORK-LEDGER.json (106 in_flight, 361 follow_ups, 171 owner_queue): 'hydro\\w*', 'turbines?', 'scada', 'kilns?', 'furnaces?', 'ovens?', 'dryers?|driers?' find 0 entries each. Follow-up drafts re-searched with the author's fuidx.py: the hit counts reproduce exactly (hydro 7, turbines 9, kilns 0, furnaces 0, ovens 2, dryers 2, water levels 5, flow rates 2, operating/daily logs/log books 23, work requests 1, process readings 4, shift entry 1); files now 933 against the 932 stated, entries 789, a time-bound count the file labels as growing."
+  },
+  {
+   "item": "amendsDrafts (none)",
+   "verdict": "OK: no amendment proposed, so no base draft to check. Every gap named as held is held by a draft that exists in the file named, read by script."
+  },
+  {
+   "item": "held gaps of 51-8013.04",
+   "verdict": "OK: L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE (drive/LEAN-L200-followups.json) names generating plants, hydroelectric production managers and an operations and maintenance contractor, with option A (plant control, water levels and releases stay in the plant's systems) and option B; its amendments L207, L216, L241, L332, L438, L456 exist and the L332 one holds option B as a daily operating log per plant. L055 FU-ATLAS-METER-READINGS with its L097 (points 1-3: energy and downtime, SCADA export), L139 (limit per point, flag) and L265 (points 1-3 and 5: set-time readings, flag with action, day signed off) amendments, the L375 amendment point (3) (water levels as typed values, range, flag) and the L087 amendment of L061 FU-ATLAS-SITE-DIARY (occurrence book kept unchanged), L017 amendment of L003 FU-ATLAS-EQUIPMENT-REGISTER (fault per unit, out of service), L166 amendment of FU-ATLAS-INCIDENT (spill), L033 FU-ATLAS-PUBLIC-BODY-SCOPE and the research draft FU-ATLAS-WORK-ORDER all exist and hold what the rows say."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 17922 repeats a clause: '(packages/db/prisma/schema.prisma:2728), one current value per contact and field, so a Text value is overwritten' says 'one current value per contact and field' twice.",
+   "fix": "Delete the second 'one current value per contact and field,' on the next revision; no change to rating."
+  },
+  {
+   "severity": "minor",
+   "text": "The brief's list of operating-log precedents named L453; the dossier cites L433 row 17866 (51-8013.03, partial) instead, and L453 is 51-9083.00, not a hydroelectric sibling. The L433 citation is correct and reproduces.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote says CSV or Excel exports 'include contacts, invoices and expenses among others' without a cite; I confirmed an expenses export route (expenses.controller.ts:121), an inventory Excel export and CSV exports in the web app, so it holds with 'among others'.",
+   "fix": "Add a cite on the next revision."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up file count in followups.json (932) is a time-bound figure the file labels as growing; it is 933 now. All hit counts reproduce exactly.",
+   "fix": "none"
+  }
+ ]
+}

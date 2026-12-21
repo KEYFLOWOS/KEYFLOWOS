@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L480",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9051.00-L480.json",
+  "sha256": "5d1c5c55da63df26f5530e170a80ac0d7d1af08805a1e7fcc76141196e1a78d1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "578ed2f6ce32080a5df279ef130064fbd35324c5e50a320efa73da1fb8ac7aa2"
+ },
+ "result": "PASS",
+ "checked": "Hashes matched the brief. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK on 51-9051.00. O*NET re-read by script from the pinned CSVs for Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders: 17 tasks at task_statements.csv:17411-17427 (7 Core, 10 Supplemental), every task text, type, importance and both row numbers, all 17 'above N' ranks, 153 rating rows 153200-153352, 4 software rows 30820-30823 (Hot Y 2, In Demand Y 0, every example and category), occupation_data.csv:916, 0 emerging rows, related_occupations.csv:16924 (51-4051.00 third of the list), relevance.csv:916 (16.4, tier C) and tierCAll at atlas cfaa5d1, not in leanCertifiedIds. Counts by script: 17 rows = 0 covered, 1 partial (4965), 16 missing. Product at 3eb484c33f (never checked out): all cited files resolve in range; read the lines for booking notes and the in-app staff requirement, calendar create and dialog fields, Staff and owner presets, stock (InventoryStock quantity, reorder level, cost per unit; six adjustment reasons with note required for Manual; createdBy), Inventory under the Sales hub at revenue, product create at revenue write, expenses and bills routes, equipment register (owner-only), approval types and levels, 20% and 500 rules, Autonomy and Authority Grants limits, V1_HIDDEN_MODULES (projects, procurement, suppliers deferred; none counted). Partial 4965 (record gauge readings, test results and shift production in log books) tested against the rule and the precedents by script: L462 10747 (53-7011.00) partial, L467 10115 (51-4031.00) partial, L471 10160 partial, L474 12702 partial, L422 14290 partial, L261r2 12510 partial, all matching task text; the sibling notes reproduce (L474 12702/12715 partial, L466 12424 partial and 12439 missing, L473 12477/12485/20302 partial, L462 51-9123.00 all 9 missing, L471 10160 partial); the other 16 rows are monitoring, conferring, machine, reading, testing, handling, calculating, measuring, directing, firing, repair or cleaning acts that name no record or schedule and are missing like the certified L466, L471, L474, L261r2, L456 siblings; the reverse checks L046c1 11370 partial and L332 932 partial are read correctly. All 18 precedent sha256 in notes match certified.py. Term search reproduced: 3,431 files, 0 lines for kilns, furnaces, ovens, driers/dryers, kettles, annealing, curing, moisture content and log books; emit search 0 lines for the kiln pattern and 14 for booking; ownedEvents empty; WORK-LEDGER 0 entries for kilns, furnaces, ovens, dryers. Onboarding replay: all eight kiln and furnace phrases fall back to Consulting. Absolute-word sentences sampled by script (125 distinct across both dossiers; about 40 read against the code) and all hold. Strings scanned (320): no unclosed bracket, no ': .', no cut list. No law, board, licence, standard or 'regulated' data named; ttNote and licensing UNVERIFIED. No document generator use, no staff-less booking claim, no clinical datum, no group class held as one booking per student.",
+ "followupVerdicts": [
+  {
+   "item": "rows (none)",
+   "verdict": "OK: no new row. Re-checked by script on origin/main 3eb484c33f WORK-LEDGER.json (106 in_flight, 361 follow_ups, 171 owner_queue): 'hydro\\w*', 'turbines?', 'scada', 'kilns?', 'furnaces?', 'ovens?', 'dryers?|driers?' find 0 entries each. Follow-up drafts re-searched with the author's fuidx.py: the hit counts reproduce exactly (hydro 7, turbines 9, kilns 0, furnaces 0, ovens 2, dryers 2, water levels 5, flow rates 2, operating/daily logs/log books 23, work requests 1, process readings 4, shift entry 1); files now 933 against the 932 stated, entries 789, a time-bound count the file labels as growing."
+  },
+  {
+   "item": "amendsDrafts (none)",
+   "verdict": "OK: no amendment proposed, so no base draft to check. Every gap named as held is held by a draft that exists in the file named, read by script."
+  },
+  {
+   "item": "held gaps of 51-9051.00",
+   "verdict": "OK: L046 FU-ATLAS-PRODUCTION-ORDER points (1), (3) and (5) (order with person responsible, stock movements with scrap, production report), its L304 amendment point (1) (shift entry per order and operator with quantity made and scrapped), L207 amendment point (1) (process readings per batch or run with the limit), L083 amendment point (2) (inspection per batch with sample, values, pass or fail), L097 amendment of L055 FU-ATLAS-METER-READINGS (production and downtime per unit) and L003 FU-ATLAS-EQUIPMENT-REGISTER with its L017 amendment exist in the files named and hold what rows 4965, 4964, 4967 and 4975 say. The kiln gap needs no owner ruling for the partial: the owner question that opens L046 is referenced only, and row 4965 rests on free text any v1 business can keep."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "toolsNote says the CSV and Excel exports 'include inventory (also import), expenses and invoices among others' without a cite; an inventory Excel export (marketplace.controller.ts:645) and an expenses export (expenses.controller.ts:121) exist, so it holds.",
+   "fix": "Add a cite on the next revision."
+  },
+  {
+   "severity": "note",
+   "text": "Row counts and precedent labels reproduce at the atlas commit named (cfaa5d1); later ledgers moving the corpus do not change them.",
+   "fix": "none"
+  }
+ ]
+}
