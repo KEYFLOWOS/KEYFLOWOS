@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L405",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1021.00-L405.json",
+  "sha256": "b48264b7e3073c9028b94d6cf64bb79ccaf36070b90fbbbc685627562f3d70c4"
+ },
+ "result": "PASS",
+ "checked": "25-1021.00 Computer Science Teachers, Postsecondary. Hashes matched the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: 26 tasks at task_statements.csv:5890-5915 (16 Core, 10 Supplemental), every id, statement, type, IM value and both row cites correct, order Core-first by descending IM, all 26 rank statements reproduce; 42 software rows 18894-18935 (20 elements, Hot 18, In Demand 4: C++, LMS, Oracle Java, Python) each match the CSV; occupation_data.csv:301; relevance.csv:301 and lane file line 386 read at atlas 6d27ad1. Product: all 86 distinct path:line cites exist on 6b50cc4fe6; I read the key ones (calendar create dialog fields and Mark done; assertSlotFree clash check bookings.service.ts:1366-1380, staff or, with no staff, service as the resource; availability windows and the public page posting staffId || undefined; booking-form.tsx:245; flow.listener reminder window 23-25 h with Gmail and bookingReminderMins; contact note, custom-field and status code; nine custom-field types; document generator, status, approval and send-email code; document-taxonomy greps for syllab, handout, course, bibliograph, reading list, worksheet, exam, lecture, speech each 0; Add Stock Record, six adjustment reasons, plans.ts staff 1/5 and warehouses 1/3 at the pin; bills routes; v1-modules.ts Learn, Events (V1.3), Procurement, Suppliers, Website pages). Reproduced the term search (3,438 files: syllab, lecturer, gradebook 0; office hours 1; curricul 1; postsecondary|university|college 1; online course 1), the emit search (0) and the onboarding replay for all 7 phrases (including 'computer science education' to Pet Grooming through 'cat'). Rating: recounted 0 covered / 7 partial (5688, 5689, 5686, 5694, 5695, 5708, 5707) / 19 missing by script. At atlas 6d27ad1 (ledgers archived at that commit) the 18 certified 25-1 dossiers match the file, and every stated 'N of M agree' count reproduces exactly (22 statements, e.g. 5688 13/15, 5689 15/17, 5686 17/17, 5694 17/17, 5695 7/7, 5708 15/17, 5707 15/17); all 48 distinct certified-row cites checked for occupation and status (0 status mismatches; 8 quote an abbreviated statement). Each partial tested against the rating rule and LC-D64: all rest on a record, schedule, purchase or written text the generator keeps (a role with operations write and settings read), none on investigating, analysing, teaching or attending, and none on the unruled L068 audience question; the two certified missing rows (L364r2, L291) are the D-381 healthcare case, correctly distinguished. The class meeting is a calendar event and attendance is kept per student on the contact, as in the reviewed L400r2; nothing is held as one booking per student for a shared class (the one-to-one supervision and office-hours bookings each take their own slot). No law, board, accreditation or 'regulated' claim; licensing unknown/UNVERIFIED; no clinical datum. roleAccess/approvals/ownedEvents (empty, search 0) honest. Truncation scan clean. 55 absolute-word sentences read against the code. Follow-ups (shared followups.json, sha256 48e7bf10...): PASS. One amendment, no new row. Base FU-ATLAS-ENGAGEMENT-RECORD exists in drive/LEAN-L002-followups.json (no L002 r2 exists); the L055 and L170 amendments exist and name physical items, containers, seals and custody, not a disk image, tool or hash. My own script over 442 followups files (every lean-L*/followups*.json except L405 and every drive/LEAN-L*-followups*.json except receipts), rows and amendsDrafts entries, case-insensitive, no letter/digit/underscore before: 'hash' 0, 'forensic image|disk image|system image' 0, 'digital evidence|digital media|seized' 0, 'write.?block' 0, 'acquisition' 1 (L169 FU-ATLAS-COLLECTION-REGISTER, a museum object), 'forensic' 5, as the file states. WORK-LEDGER.json at 6b50cc4fe6: 106 in_flight, 361 follow_ups, 171 owner_queue; 'forensic', 'digital evidence', 'hash value|hash verif', 'chain.?of.?custody', 'online course|course web' and 'syllab' each 0 rows, as stated. The amendment's cites (bookings.controller.ts:170-179, crm.controller.ts:1042-1046, v1-modules.ts:587-590) read true. Minor: checkedAgainst calls the L201 hit 'the L201 amendment of FU-ATLAS-DECEASED-DATA-SCOPE'; in drive/LEAN-L201-followups.json it is L201's own row (rows, not amendsDrafts); the count of 5 still reproduces, so not a hold; fix the word when the file is next touched.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "productGaps row 5702 followUp ends 'held by the drafts named on rows 5686 and 5862'. There is no row 5862 in this dossier (an id carried from another dossier by script); the records a head might keep are rated on rows 5686 and 5695.",
+   "fix": "Replace 5862 with 5695."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 5708 and 5707 cite 'LC-D64 split rule (2)', which names course and teaching materials; grant proposals and bibliographies fit the general LC-D64 rule and the certified L239c1 rows 5826 and 5842 they follow.",
+   "fix": "Cite the general rule and L239c1 as well."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5694's reminder email also needs the booking contact to have an email address (flow.listener.ts:602); the row says 'goes to the booking's contact'.",
+   "fix": "Add 'with an email address'."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts match at atlas 6d27ad1; later ledgers (for example L400r2 25-1061, L395 25-1121) were added afterwards, which is not a hold.",
+   "fix": "None."
+  }
+ ]
+}

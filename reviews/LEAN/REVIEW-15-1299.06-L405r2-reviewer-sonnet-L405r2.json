@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L405r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.06-L405r2.json",
+  "sha256": "3d0b2f37a611f116b0d2b8fea6463866ac0b71a08bf72397c1889a4098915dc7"
+ },
+ "priorReview": {
+  "file": "REVIEW-15-1299.06-L405-reviewer-sonnet-L405.json",
+  "sha256": "f43c1fec6c420eaf97083c851b7a6d0eadf08d51760487bb8a9b6e5aab570ef9",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 15-1299.06 r2 against r1 (sha256 7ec3600d...). r2 hash matched the brief; lean_check LEAN_OK, lane_check LANE_OK. Recursive script diff of r1 and r2: only /journey[0]/decision/branches[0] changed, plus batch (L405 to L405r2), revision (added) and timing.r2 (added); revision.changes lists exactly these and r1Payload names the r1 hash. The new branch says the accept route refuses acceptance if the quote's terms changed (commerce.service.ts:2435, line reads the termsVersion mismatch throw quoteTermsChanged) and stores the status and acceptedAt, not the terms version (:2632-2637, data = {status}, data.acceptedAt = now); both cites read true at 6b50cc4fe6, and the Quote model has no terms-version column. The held false claim is gone; no other text changed, so all other r1 checks stand.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold from r1 repaired. The r1 minor notes (LC-D64(2) citation on rows 21791 and 21803, owner settings row) were not required and are unchanged; the followups.json minor label note (L201 row called an amendment) also stands.",
+   "fix": "none"
+  }
+ ]
+}

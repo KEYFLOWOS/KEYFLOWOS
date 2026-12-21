@@ -1,0 +1,260 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A451-r1",
+  "ledgerSequence": "A451",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L405",
+  "timestampUtc": "2026-12-21T07:08:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L405",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "25-1021.00",
+    "15-1299.06"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1021.00",
+      "title": "Computer Science Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L405",
+      "authorBatch": "L405",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1021.00-L405.json",
+        "sha256": "b48264b7e3073c9028b94d6cf64bb79ccaf36070b90fbbbc685627562f3d70c4",
+        "bytes": 84806,
+        "driveFileId": "19Pp8_RVmLgazbEn1ub70ks1MeDidn3aG",
+        "receiptFile": "LEAN-25-1021.00-L405-receipt.json",
+        "receiptSha256": "9ff83f39ef4f1dc5d70229e1469aef842d9672002ebb6dde752c4bb491eb9dfd",
+        "receiptDriveFileId": "1mSBG-YMAM1edVXRaD6KlMVNs3GIsoteI"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L405",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1021.00-L405-reviewer-sonnet-L405.json",
+        "sha256": "895b640ec9f710e6f8e64671044a50b46c88b41dc12a7fa393f48d16797055b6",
+        "branchPath": "reviews/LEAN/REVIEW-25-1021.00-L405-reviewer-sonnet-L405.json",
+        "driveFileId": "1LFoDRhDFB7Y1i-4l_9VNp8kKrjAK0WaS",
+        "receiptSha256": "bf03fc68806faa7b1a13dfde9717bb6ef827ae545d2ee4b5018c532349658c73",
+        "receiptDriveFileId": "18f5SXs43eIcyjNx7Z25FODFKxvfjk6rC"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-1021.00-L405.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.csv, checked against the payload's relevance field: tier C, score 26.1; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-1021.00: 26 rows: 0 covered, 7 partial (5688, 5689, 5686, 5694, 5695, 5708, 5707), 19 missing (5687, 5685, 5690, 5692, 5696, 5691, 21109, 5697, 5698, 5699, 5706, 5704, 5701, 5703, 5693, 5702, 20059, 5705, 5700). Rated for the frame in the payload's scopeStatement (a small private fee-charging college or computing institute in Trinidad and Tobago), by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L405, batch 'L405', as found. Not a supersession: 25-1021.00 was never lean-certified before.",
+        "counts": {
+          "rows": 26,
+          "covered": 0,
+          "partial": 7,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "5688",
+              "5689",
+              "5686",
+              "5694",
+              "5695",
+              "5708",
+              "5707"
+            ],
+            "missing": [
+              "5687",
+              "5685",
+              "5690",
+              "5692",
+              "5696",
+              "5691",
+              "21109",
+              "5697",
+              "5698",
+              "5699",
+              "5706",
+              "5704",
+              "5701",
+              "5703",
+              "5693",
+              "5702",
+              "20059",
+              "5705",
+              "5700"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L405; as the author names them (notes.precedentsUsed, derivedFrom): the 18 current certified 25-1 dossiers listed in productGapsNote, with L397 (25-1122.00, CL-LEAN-20261221-A441-r1.json), L239c1 (25-1043.00) and L378 (25-1054.00) closest; L296 (25-1011.00), L261r2 (15-1254.00) and L240c1 (15-1255.00) for row 21109; L348 (25-1194.00), L056c1 (11-3013.00) and L097c3 (11-9199.09) for row 20059; the L400r2 revision (25-1061.00) for the class-meeting record (a class meeting is a calendar event; attendance is kept per student on the contact); 22 row texts carried by script from L397 and edited; each certified row named is quoted with its statement, status and ledger read by script from its certified payload; precedent counts were reproduced by the reviewer at atlas 6d27ad1",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payloads, their reviews and the follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] productGaps row 5702 followUp ends 'held by the drafts named on rows 5686 and 5862'; there is no row 5862 in this dossier (an id carried from another dossier by script); the intended row is 5695. Fix: replace 5862 with 5695.",
+          "[minor] Rows 5708 and 5707 cite 'LC-D64 split rule (2)', which is the rule for course and teaching materials; grant proposals and bibliographies fit the general LC-D64 rule and the certified L239c1 rows 5826 and 5842. Fix: cite the general rule and L239c1.",
+          "[minor] Row 5694's reminder email also needs the booking contact to have an email address (flow.listener.ts:602); the row says 'goes to the booking's contact'. Fix: add 'with an email address'.",
+          "[note] Precedent counts match at atlas 6d27ad1; later ledgers (for example L400r2 25-1061, L395 25-1121) were added afterwards, not a hold."
+        ]
+      }
+    },
+    {
+      "id": "15-1299.06",
+      "title": "Digital Forensics Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L405",
+      "authorBatch": "L405r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1299.06-L405r2.json",
+        "sha256": "3d0b2f37a611f116b0d2b8fea6463866ac0b71a08bf72397c1889a4098915dc7",
+        "bytes": 92293,
+        "driveFileId": "1J8Ee__CFN2K9d9kiSWPQCx1uzzs3yDX8",
+        "receiptFile": "LEAN-15-1299.06-L405r2-receipt.json",
+        "receiptSha256": "46706d1df1b6367a3c27b5d4950c185ac7778264bdfc24c66cb251d4e85b61a8",
+        "receiptDriveFileId": "1-kFJRhVCTBqdu3B0r7oqqTrEHnALOUdx"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L405r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1299.06-L405r2-reviewer-sonnet-L405r2.json",
+        "sha256": "7b35533c5deb42b8e950a8abe362fd05076840b1692d072a88264286e7fd9481",
+        "branchPath": "reviews/LEAN/REVIEW-15-1299.06-L405r2-reviewer-sonnet-L405r2.json",
+        "driveFileId": "1LassDwysH7fQABhi7Z9G0i_JRN0r1hfF",
+        "receiptSha256": "a732ff0e33c232f905138855e882b26a5e89986039c112444ea5cff40e607312",
+        "receiptDriveFileId": "1TNg1fp76FzSBAZ9I1VBrTgouaCpWQNMV"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-15-1299.06-L405r2.json). The r1 payload (LEAN-15-1299.06-L405.json, sha256 7ec3600d468b43238309a1b657b0b86f627ff66b8c503c75a3764e048587c2bd, author-L405, batch 'L405'; uploaded to Drive with a receipt, not certified) was held by reviewer-sonnet-L405. Why HOLD: journey[0].decision.branches[0] said the quote is accepted at the quote's public link, 'which records the terms version shown'; that is false: the public accept route requires the termsVersion in the body and refuses with 409 quote_terms_changed if the quote's terms moved (commerce.service.ts:2435, 3269-3278) but writes only status and acceptedAt (commerce.service.ts:2632-2637, moveQuoteStatus), and the Quote model has no terms-version column; the version is checked, never stored. What changed in r2, as its revision.changes lists it: only journey[0].decision.branches[0] (now: the accept route refuses acceptance if the terms changed, commerce.service.ts:2435, and stores the status and acceptedAt, not the terms version, :2632-2637), plus batch L405 to L405r2, the revision field and timing.r2. The same reviewer (reviewer-sonnet-L405r2 session) rechecked r2 as a delta (recursive script diff against r1: only that path changed; both cites read true at 6b50cc4fe6) and passed it. No status changed (the recorder's diff of the productGaps of r1 and r2 finds all 20 statuses identical). Tier C (relevance.csv, checked against the payload's relevance field: tier C, score 26.1; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps of the r2 file): 15-1299.06: 20 rows: 0 covered, 4 partial (21804, 21805, 21791, 21803), 16 missing (21792, 21799, 21786, 21797, 21789, 21795, 21796, 21801, 21790, 21787, 21794, 21798, 21793, 21788, 21802, 21800). Rated for the frame in the payload's scopeStatement (a small private digital forensics firm in Trinidad and Tobago), by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L405, batch 'L405r2' as found in the file; r1 batch 'L405'. Not a supersession: 15-1299.06 was never lean-certified before.",
+        "holdReview": {
+          "file": "REVIEW-15-1299.06-L405-reviewer-sonnet-L405.json",
+          "result": "HOLD",
+          "sha256": "f43c1fec6c420eaf97083c851b7a6d0eadf08d51760487bb8a9b6e5aab570ef9",
+          "payloadSha256": "7ec3600d468b43238309a1b657b0b86f627ff66b8c503c75a3764e048587c2bd",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L405",
+          "branchPath": "reviews/LEAN/REVIEW-15-1299.06-L405-reviewer-sonnet-L405.json",
+          "driveFileId": "1aBEi7BVWT6TVup1lMoLj_V-f9oFaZtuI",
+          "receiptSha256": "ffdab9c3c8e80477e82c25cb8aa704e7189f5317ce523a1400584cdf658545a4",
+          "receiptDriveFileId": "1guFEkxGhhz-fsfbxtPoCurTl4AhHDAmB"
+        },
+        "counts": {
+          "rows": 20,
+          "covered": 0,
+          "partial": 4,
+          "missing": 16,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "21804",
+              "21805",
+              "21791",
+              "21803"
+            ],
+            "missing": [
+              "21792",
+              "21799",
+              "21786",
+              "21797",
+              "21789",
+              "21795",
+              "21796",
+              "21801",
+              "21790",
+              "21787",
+              "21794",
+              "21798",
+              "21793",
+              "21788",
+              "21802",
+              "21800"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L405; as the author names them (notes.precedentsUsed, derivedFrom): the 18 current certified 15-1 dossiers (L182c1 15-1211.00, L228r2 15-1211.01, L211c1 15-1212.00, L224r2 15-1221.00, L196c2 15-1232.00, L340r2 15-1241.00, L202c1 15-1242.00, L333 15-1243.01, L216c1 15-1244.00, L283 15-1251.00, L234r2 15-1252.00, L230r5 15-1253.00, L261r2 15-1254.00, L240c1 15-1255.00, L358r2 15-1299.01, L346r2 15-1299.03, L205c1 15-1299.08, L058c3 15-1299.09) and the related investigation and forensic dossiers L272 (33-9021.00), L374r2 (19-4092.00), L295 (33-3021.00), L215c1 (13-2099.04), L172c2 (13-1041.04) and L170c3 (33-2021.00), L272 and L374r2 closest; shared product passages taken from the L403 batch (15-1243.00) on the same pin; precedent counts reproduced by the reviewer at atlas 6d27ad1",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payloads, their reviews and the follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] productGaps rows 21791 and 21803 cite 'LC-D64 split rule (2)', but LC-D64(2) is the rule for course and teaching materials; the rows rest correctly on the general LC-D64 rule and on certified L211c1 5322 and L272 13095. Fix: cite the general LC-D64 rule. (Not fixed in r2; the r2 review notes it stands.)",
+          "[minor] Row 21803 (write cyber defense recommendations, reports, white papers) is partial while certified L205c1 14687 (communicate project information through presentations, technical reports, or white papers) is missing; the row names the departure, so the rating is defensible. No fix needed.",
+          "[minor] roleAccessNote: the Owner-examiner has no settings read or content write row; the owner preset (admin on every module except connect) covers both, as the note says. Optional fix: add the rows.",
+          "[note] Precedent counts match at atlas 6d27ad1; later ledgers were added afterwards, not a hold.",
+          "[note] (r2 review) Hold from r1 repaired; the r1 minors and the followups.json label note (L201 row called an amendment) stand."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L405",
+        "file": "LEAN-L405-followups.json",
+        "sourceFile": "followups.json (batch folder L405; the file of record, accepted by the PASS review of 25-1021.00; its sha256 is also named in the r1 HOLD review of 15-1299.06, which passed it)",
+        "sha256": "48e7bf107258af3b81ab33f0ce632b8e01f57a0138ded3d2b00e90163208a58d",
+        "driveFileId": "13U5YC_sPu2HLRFNPO4A2Hj8-4kO5K8se",
+        "receiptFile": "LEAN-L405-followups-receipt.json",
+        "receiptSha256": "fe3ef0e4c70c54063124c51f6942f981cbc9ed934259450d3cbb9069ac744ddb",
+        "receiptDriveFileId": "10OtBaBXIGOZD5Vr8or9MwLQ2ekCX2kc9",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L405",
+        "review": {
+          "files": [
+            "REVIEW-25-1021.00-L405-reviewer-sonnet-L405.json",
+            "REVIEW-15-1299.06-L405-reviewer-sonnet-L405.json"
+          ],
+          "result": "PASS",
+          "note": "followups.json (sha256 48e7bf10...) checked PASS in the follow-ups paragraph of both r1 reviews; the 15-1299.06 r2 review is a delta of the payload only and leaves followups.json unchanged",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L405",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "48e7bf107258af3b81ab33f0ce632b8e01f57a0138ded3d2b00e90163208a58d"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment (draft only): L002 FU-ATLAS-ENGAGEMENT-RECORD, adding the digital evidence acquisition record (device or source, each image or copy with date, examiner, method, tool and version and whether the source was protected, hash values at acquisition and later checks, where each copy is held and when destroyed or returned, report naming items and copies by number and hash); additive to the L055 and L170 amendments; from LEAN-15-1299.06 (Core tasks 21792, 21799, 21789, 21801).",
+          "Cites pinned to KEYFLOWOS 6b50cc4fe6. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L405: 0 new rows, 1 amendment."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L405 (two new occupations under LC-D65), in the shape of CL-LEAN-20261218-A440-r1.json (tier C) and, for an r2 after a HOLD, CL-LEAN-20261217-A271-r1.json (L243): 25-1021.00 certified from its r1 (PASS); 15-1299.06 certified from its r2 (PASS on a delta review after an r1 HOLD), with notes.holdReview; relevanceTier 'C' on each entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payloads, their reviews and the follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: 25-1021.00 payload and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L405, batch 'L405'; 15-1299.06 r1 and r2 payloads author-L405, batch 'L405' (r1) and 'L405r2' (r2). Reviewers: reviewer-sonnet-L405 (25-1021.00 PASS; 15-1299.06 r1 HOLD; followups PASS) and reviewer-sonnet-L405r2 (15-1299.06 r2 delta PASS), model claude-sonnet-5-5; recorder recorder-L405 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 25-1021.00: 26 rows: 0 covered, 7 partial (5688, 5689, 5686, 5694, 5695, 5708, 5707), 19 missing (5687, 5685, 5690, 5692, 5696, 5691, 21109, 5697, 5698, 5699, 5706, 5704, 5701, 5703, 5693, 5702, 20059, 5705, 5700). 15-1299.06: 20 rows: 0 covered, 4 partial (21804, 21805, 21791, 21803), 16 missing (21792, 21799, 21786, 21797, 21789, 21795, 21796, 21801, 21790, 21787, 21794, 21798, 21793, 21788, 21802, 21800).",
+    "Follow-ups: 0 new rows; 1 amendment (draft only) of L002 FU-ATLAS-ENGAGEMENT-RECORD: the digital evidence acquisition record (acquisition of a device image or copy, hash values and later checks, custody of copies, report naming them), additive to the L055 investigation-case and L170 evidence-custody amendments. Nothing is filed on KEYFLOWOS main.",
+    "Reviewer minors left as backlog (nothing edited): 25-1021.00: row 5702 followUp cites a nonexistent row 5862 (should be 5695); rows 5708 and 5707 cite LC-D64 split rule (2), the course-materials rule, instead of the general LC-D64 rule and L239c1; row 5694 should say the booking's contact has an email address. 15-1299.06: rows 21791 and 21803 cite LC-D64(2) (the course-materials rule) instead of the general LC-D64 rule; optional owner settings read and content write rows. followups.json: checkedAgainst calls the L201 hit 'the L201 amendment of FU-ATLAS-DECEASED-DATA-SCOPE', but in drive/LEAN-L201-followups.json it is L201's own row, not an amendment (the count of 5 still reproduces); fix the word when the file is next touched.",
+    "For the owner correction question: the L397 row 6293 (25-1122.00, partial, CL-LEAN-20261221-A441-r1.json) models attendance as one booking per student; the 25-1021.00 dossier (row 5686) withdraws that, because a second booking overlapping the same staff member is refused (apps/server/src/modules/bookings/bookings.service.ts:1366-1380), and holds a class meeting as a calendar event with attendance kept per student on the contact (as in L400r2, 25-1061.00). The two certified rows agree in status (partial) and differ in the product model they describe; noted for the owner correction question, nothing changed here.",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (25-1021.00 payload b48264b7, 15-1299.06 r1 7ec3600d and r2 3d0b2f37, followups.json 48e7bf10). All were copied byte-exact to /home/claude/up/L405 and uploaded to Drive Claude/ (follow-up file as LEAN-L405-followups.json; both payload revisions of 15-1299.06; the three reviews), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L405/receipts/."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 672,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261221-A450-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 674
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

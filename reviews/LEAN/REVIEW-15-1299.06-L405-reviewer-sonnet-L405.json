@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L405",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.06-L405.json",
+  "sha256": "7ec3600d468b43238309a1b657b0b86f627ff66b8c503c75a3764e048587c2bd"
+ },
+ "result": "HOLD",
+ "checked": "15-1299.06 Digital Forensics Analysts. Hashes of both payloads and followups.json matched the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 20 tasks at task_statements.csv:2726-2745 (17 Core, 3 Supplemental), every id, statement, type, IM value and both row cites correct, order Core-first by descending IM, all 20 'above N' ranks reproduce; 64 software rows 10788-10851 (29 elements, Hot 37, In Demand 8, the 8 named) each match the CSV, and the six toolsNote row cites map to the named products; occupation_data.csv:135. Product: all 77 distinct path:line cites exist on 6b50cc4fe6 and I read the key ones with git show (documents.controller.ts:21,72-73 and the HiddenModuleWrites decorator, documents.service.ts version/approval/send-email code, page.tsx:909-912 and :725, nav-config.ts:279-282, calendar create dialog and Mark done, bookings.controller.ts, schema Booking/ContactNote/DocumentInstance (no contact link), Gmail composer toolbar, one-email-per-recipient loop and DTO (no attachment), uploads allow-list, approval type table and filing levels, policy-engine tiers, Asset Registry fields, v1-modules.ts Evidence/Legal/Helpdesk entries). Reproduced the term search (3,438 files; affidavit, deposition, disk/forensic image, intrusion, malware, reverse engineer 0; forensic 2; chain-of-custody 2; write-block 1) and the emit search (3 evidence.* lines, deferred module), and the onboarding replay. Rating: recounted 0 covered / 4 partial (21804, 21805, 21791, 21803) / 16 missing by script; all 28 distinct certified-row cites checked by script at atlas 6d27ad1 for occupation, statement and status (0 mismatches); no certified row has the same statement as any of the 20 tasks; tested each partial against the rating rule and LC-D64 and the certified precedents (L272 13095, L374r2 18478, L215c1 16046, L211c1 5322, 15-1211.01 18097); all 16 missing rows are acts (acquiring, examining, analysing, programming, advising) or have no record of their own. No law, board or 'regulated' claim is made; licensing unknown/UNVERIFIED. No clinical or personal datum enters the frame. roleAccess, approvals and ownedEvents (empty, note searched) are honest, and the document-generator role holds operations write and settings read. Truncation scan clean. Absolute-word sentences (81 hits across the file) each read against the code. One false product claim found (see findings). Follow-ups (shared followups.json, sha256 48e7bf10...): PASS. One amendment, no new row. Base FU-ATLAS-ENGAGEMENT-RECORD exists in drive/LEAN-L002-followups.json (no L002 r2 exists); the L055 and L170 amendments exist and name physical items, containers, seals and custody, not a disk image, tool or hash. My own script over 442 followups files (every lean-L*/followups*.json except L405 and every drive/LEAN-L*-followups*.json except receipts), rows and amendsDrafts entries, case-insensitive, no letter/digit/underscore before: 'hash' 0, 'forensic image|disk image|system image' 0, 'digital evidence|digital media|seized' 0, 'write.?block' 0, 'acquisition' 1 (L169 FU-ATLAS-COLLECTION-REGISTER, a museum object), 'forensic' 5, as the file states. WORK-LEDGER.json at 6b50cc4fe6: 106 in_flight, 361 follow_ups, 171 owner_queue; 'forensic', 'digital evidence', 'hash value|hash verif', 'chain.?of.?custody', 'online course|course web' and 'syllab' each 0 rows, as stated. The amendment's cites (bookings.controller.ts:170-179, crm.controller.ts:1042-1046, v1-modules.ts:587-590) read true. Minor: checkedAgainst calls the L201 hit 'the L201 amendment of FU-ATLAS-DECEASED-DATA-SCOPE'; in drive/LEAN-L201-followups.json it is L201's own row (rows, not amendsDrafts); the count of 5 still reproduces, so not a hold; fix the word when the file is next touched.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "journey[0].decision.branches[0] says the quote is 'accepted at the quote's public link, which records the terms version shown'. That is false. The public accept route requires the termsVersion in the body and refuses with 409 quote_terms_changed if the quote's terms moved since the client saw them (apps/server/src/modules/commerce/commerce.service.ts:2435, 3269-3278), but the write sets only status and acceptedAt (commerce.service.ts:2637, moveQuoteStatus) and the Quote model has no terms-version column (grep termsVersion over packages/db/prisma/schema.prisma finds nothing; it appears only in server and web code). The version is checked, never stored.",
+   "fix": "Reword the branch, for example: 'yes: accepted at the quote's public link, which accepts only the terms version the client was shown and stores the time accepted (acceptedAt), or marked accepted in the app (quotes-panel.tsx:716-735), and an imaging visit is booked'. Change nothing else."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps rows 21791 and 21803 cite 'LC-D64 split rule (2)', but LC-D64(2) is the rule for course and teaching materials. The rows rest correctly on the general LC-D64 rule (partial only where a v1 page keeps the written record the task produces) and on certified L211c1 5322 and L272 13095.",
+   "fix": "Cite the general LC-D64 rule for these two rows."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 21803 (write cyber defense recommendations, reports, white papers) is partial while certified L205c1 14687 (communicate project information through presentations, technical reports, or white papers) is missing. The row names the departure and the reason (writing versus communicating), and 21800 (recommend software or hardware) is missing, so the rating is defensible.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says the owner uses the Asset Registry and the document generator holds operations write and settings read, but the Owner-examiner has no settings read or content write row; the owner preset (admin on every module except connect) covers both, as the note says.",
+   "fix": "Optionally add settings read and content write rows for the Owner-examiner."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts (18 certified 15-1 dossiers; no same-statement row) reproduce at atlas 6d27ad1; the atlas has moved on since, which is not a hold.",
+   "fix": "None."
+  }
+ ]
+}
