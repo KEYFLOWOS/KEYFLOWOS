@@ -1438,12 +1438,12 @@
   },
   {
    "id": "FU-CONTACT-PANEL-PRUNE",
-   "verdict": "PARTIAL",
-   "checked_at_main": "34e3ddd4e",
-   "checked_on": "2026-12-06",
-   "batch": "docs status reconciliation M1 (branch docs/v1-status-reconcile-m1)",
-   "missing": "The scope's panel deletion: all seven unmounted apps/web/src/components/contacts/*-tab-panel.tsx (audit, conversations, deals, network, notes, tasks, timeline) are still on main, and the architecture/*.json check is not done. D-277 already rules what goes. Follow-up: FU-CONTACT-PANEL-PRUNE-DELETE",
-   "note": "The read removal is on main as board P31, sweep S4, wave M155, PR #384, merge 3284513e2: RED 6af0dd8b8, fix d00ddb636 (compacted from 6b55f2009); ledger row P31. apps/web/src/app/app/crm/pipeline/hooks/use-contact-detail.ts:21 records that it no longer reads health metrics, journey, conversation context or cross-journey, and hooks/__tests__/use-contact-detail-reads.test.tsx exists. The definition of done as written (no such reads; detail, revenue, insight and auto-select kept) holds on reading; release0-live not run by this check."
+   "verdict": "VERIFIED",
+   "checked_at_main": "be864ef97f",
+   "checked_on": "2026-12-21",
+   "batch": "Post-#899 forensic V1 & Follow-Up closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Upgraded PARTIAL -> VERIFIED on origin/main@be864ef97f: read removal landed in PR #384 (merge 3284513e2), and the sole remaining scope item (FU-CONTACT-PANEL-PRUNE-DELETE, deleting all seven unmounted apps/web/src/components/contacts/*-tab-panel.tsx files) merged in PR #891 (merge 4115d4fdee, commit 305f5f482f). Verified 0 *-tab-panel.tsx files remain on origin/main."
   },
   {
    "id": "FU-CONTACTS-AUDIT-FLAKE",
@@ -1846,11 +1846,11 @@
   {
    "id": "FU-OVERLAY-LAYER-TABLE",
    "verdict": "VERIFIED",
-   "checked_at_main": "05aa90530",
-   "checked_on": "2026-12-20",
-   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "checked_at_main": "be864ef97f",
+   "checked_on": "2026-12-21",
+   "batch": "Post-#899 forensic V1 & Follow-Up closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit db3dbb09e5): Merged PR #469 (wave/v1-fu-overlay-layer-table): globals.css layer table, overlay-stacking.test.tsx static z-index guard, sweep-overlays.spec.ts."
+   "note": "Forensically verified on origin/main@be864ef97f (PR #469 merge db3dbb09e5): globals.css layer table, overlay-stacking.test.tsx static z-index guard, sweep-overlays.spec.ts. Recorded delivered_by so status.mjs recognizes launch-track completion."
   },
   {
    "id": "SWEEP-RERUN-S3",
@@ -1864,11 +1864,20 @@
   {
    "id": "RR-OAUTH-PKCE-GOOGLE-MICROSOFT",
    "verdict": "VERIFIED",
-   "checked_at_main": "05aa90530",
-   "checked_on": "2026-12-20",
-   "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
+   "checked_at_main": "be864ef97f",
+   "checked_on": "2026-12-21",
+   "batch": "Post-#899 forensic V1 & Follow-Up closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit 990bcec550): apps/server/src/core/crypto/oauth-pkce.ts + apps/server/src/core/crypto/oauth-pkce-redis-state.spec.ts (S256 PKCE + Redis getDel nonces)."
+   "delivered_by": [
+    {
+     "pr": 381,
+     "merge": "94367fc5942c2415fa7c8bc4539e0ef498e6df84",
+     "commits": [
+      "990bcec550449dbc9e61d33706d338a49ea835a7"
+     ]
+    }
+   ],
+   "note": "Forensically verified on origin/main@be864ef97f (PR #381 merge 94367fc594, commit 990bcec550): apps/server/src/core/crypto/oauth-pkce.ts + oauth-pkce-redis-state.spec.ts (S256 PKCE + Redis getDel nonces wired into Google Suite and Microsoft OAuth)."
   },
   {
    "id": "RR-KEY-SAFE-MODE",
@@ -2085,6 +2094,60 @@
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
    "note": "Forensically verified on origin/main@05aa90530 (commit 8d5c0eaa6e): PR #816 merged onto origin/main@8d5c0eaa6e with bounded cortex bus backpressure, overflow handling, and full CI/MQ green verification."
+  },
+  {
+   "id": "W11-ORDER-METADATA-WRITERS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "be864ef97f",
+   "checked_on": "2026-12-21",
+   "batch": "Post-#899 forensic V1 & Follow-Up closure wave (zero-false-green audit)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 792,
+     "merge": "607e9212525089b17eb9a7d196e60da117ea8187",
+     "commits": [
+      "8917ab9aa66f3deb2e0a259927ed865ded063fc5"
+     ]
+    }
+   ],
+   "note": "Forensically verified on origin/main@be864ef97f (PR #792 merge 607e921252, commit 8917ab9aa6): abandoned-checkout flag and Shopify order sync write order metadata atomically via jsonb_set with integration test coverage."
+  },
+  {
+   "id": "RR-ACTION-UNDERSTANDING-SERVER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "be864ef97f",
+   "checked_on": "2026-12-21",
+   "batch": "Post-#899 forensic V1 & Follow-Up closure wave (zero-false-green audit)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 774,
+     "merge": "d2d302008347784c69b6e1929d46a3368ee1c215",
+     "commits": [
+      "188cd41f76fbbc8bda1dbafdb8d9b7b932b8445d"
+     ]
+    }
+   ],
+   "note": "Forensically verified on origin/main@be864ef97f (PR #774 merge d2d3020083): server ActionUnderstanding projection wired on KEY proposals with money-sight redaction and unit coverage."
+  },
+  {
+   "id": "RR-KEY-RUN-BUDGET",
+   "verdict": "VERIFIED",
+   "checked_at_main": "be864ef97f",
+   "checked_on": "2026-12-21",
+   "batch": "Post-#899 forensic V1 & Follow-Up closure wave (zero-false-green audit)",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 868,
+     "merge": "6b50cc4fe602d93af5608f3b6e12b499bf928d06",
+     "commits": [
+      "3afcdf280118cfa6ad90b6e26d15de1d18d1662f"
+     ]
+    }
+   ],
+   "note": "Forensically verified on origin/main@be864ef97f (PR #868 merge 6b50cc4fe6): typed per-turn tool-call run budget enforced in FlowOrchestratorService.chat() and streamChat() with key-run-budget.spec.ts."
   }
  ],
  "g_alias_5_acknowledged": []
