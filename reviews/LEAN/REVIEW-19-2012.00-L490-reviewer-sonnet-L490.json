@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L490",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2012.00-L490.json",
+  "sha256": "71687fb0730aac663fa2dc119b26d810f900f7c2c5400461b081f9a8e3c7b860"
+ },
+ "result": "PASS",
+ "checked": "19-2012.00 Physicists. Brief hashes matched for both payloads and followups.json before reading. lean_check with the pinned O*NET folder printed LEAN_OK; lane_check printed LANE_OK; dutyscan (run on both payloads) printed DUTYSCAN_OK. O*NET by script against task_statements.csv, task_ratings.csv, software_skills.csv, occupation_data.csv and emerging_tasks.csv: 16 tasks (11 Core, 5 Supplemental) at lines 4539-4554, every task text, type, IM value and both row cites exact, the rank 'above N' counts reproduce, 144 rating rows at 39404-39547, 74 software rows at 16208-16281 with every example, category, Hot Technology (29 Y) and In Demand (2 Y) exact, 0 emerging rows. productGaps: 16 rows in duty order, 0 covered, 1 partial (21174), 15 missing, recounted by script. Every product cite read with git show b6402d5724 (85 path:line cites over 46 files, none past end of file), including documents.controller.ts:21 (HiddenModuleWrites legal/operations, so the generator and the status change need operations write), the Outputs tab, the four statuses and approver fields, the .txt download, DocumentInstance with no contact or project field, v1-modules.ts:581-585, the Staff preset (bookings write, settings/team/ai none, read elsewhere), approval types and filing levels, and the owner-only equipment register. Re-ran by script on a private git archive of the pin: term search (3,431 files; lasers 0, radiation 0, peer review 0, proposals 0, physic 26 lines in 21 files all physical or physician, simulations 28 lines in 10 files), WORK-LEDGER counts (106/361/171, every pattern 0 rows), the emit search (1 line document.extracted; booking 14 lines) and the onboarding matcher replay (physicist falls back to Consulting; physics consultancy through 'consult'). All 53 'Lxxx row N' precedent cites were checked in the certified payloads by sha256 and current ledger: the 51 fully-cited rows (batch row, task text, occupation, status, certifying ledger) match; the two L486 rows (16904 partial, 16908 missing) match the L486 payload, reviewed PASS, now recorded in local ledger A533. Sibling counts (L469, L423, L460r2, L460, L323) reproduce; 10906 missing agrees with L469 21175, L431 23961, L400 20226, L372 16245; 21174 partial agrees with L458 21168, L447r2 22260, L460 16845, L323 23907, L486 16904 and the L472 research-report partial. 10917 is missing with no health datum and no regulated claim; no law, board, licence or standard is named and no data is called regulated. Document generator use: principal physicist at operations write and settings read; the employed physicist (Staff, operations read) does not use it, and the row says so. ownedEvents is empty with a true note. Follow-ups: followups.json has no new row and no amendment; every holder cited (L046 with L083/L363 amendments, L036/L048, L011, L051, L247, L049 point (4) with L183, L222, L033 with L167 and L433) was read in its file and holds what the row says; the absolute-word scan listed 64 sentences by script; I read them all and checked 20 or more against the code or the payloads, including 'no row relies on an LC-D57 engine', 'none of the nine approval types', 'no step books a staff-less resource' and the term-search zeros, each checked. Every string scanned for unclosed brackets, trailing ': .' and cut lists: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "L486 (row 16904, research proposals and grant applications, partial) is cited as 'reviewed PASS at lean-L486/review and not certified at atlas dbc2822, so not counted as a precedent'. That wording is true at its named commit and on origin/atlas-coordination (head 5c7d334 at review time, ledgers end at A532). L486 is now recorded in ledger A533 (53-7031.00 and 19-3011.01, PASS) in the local /home/user/atlas working tree, untracked and not yet on origin. A count that matches at its named commit is not a hold.",
+   "fix": "Optional: once A533 lands on origin, a later revision may count L486 16904 as a certified precedent."
+  },
+  {
+   "severity": "note",
+   "text": "Records row 3 says 'a text-file download of the approved version'; the .txt download (documents/[instanceId]/page.tsx:702-725) is available at any status, not only after Approved. The journey sequence (mark Approved, then download) stays true.",
+   "fix": "Say 'a text-file download of the version'."
+  },
+  {
+   "severity": "note",
+   "text": "The 21174 row does not name the L472 research-report partial (row 20053, 19-3011.00) among its precedents; the rating agrees with it and with the four certified grant-proposal rows it does name.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Timing note: it says each end is the time its payload was last written, but the payload files carry mtime 2026-12-21 20:00:52Z (the finalCheckUtc time), after the stated endUtc 19:58:35Z; the timing wording is imprecise, no product or O*NET fact depends on it.",
+   "fix": "Say the payload was regenerated at the final check, or state the later end time."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json checkedAgainst says 941 follow-up files and 789 entries, labelled as present when fuidx.py ran and growing; reproduced now over drive/LEAN-L*-followups*.json plus lean-L*/followups*.json excluding lean-L490: 942 files and 789 FU- entries. The entry count and every pattern count (resins 0, physicists/physics 0, peer reviews 0, journal papers 0, fiberglass 1, laminat 1, molds 6, catalysts 1, lasers 1, radiat 2, grant proposals 2, simulations 1, cure 4) reproduce; the file count moved by one as the label allows.",
+   "fix": "None needed."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L490",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-2051.00-L490.json",
+  "sha256": "46459da5b520d579d7d5c21489987fa65a36856242a89a981a83adbe24779471"
+ },
+ "result": "PASS",
+ "checked": "51-2051.00 Fiberglass Laminators and Fabricators. Brief hashes matched before reading; lean_check with the pinned O*NET folder printed LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script: 16 tasks (8 Core, 8 Supplemental) at task_statements.csv:15909-15924, every text, type, IM value and both row cites exact, rank counts reproduce, 144 rating rows at 139763-139906, 2 software rows at 30124-30125 (both Hot Technology Y, none In Demand), occupation_data.csv:835, 0 emerging rows. productGaps: 16 rows, all missing, 0 partial, recounted by script, in duty order. I read all 16 task statements for record, log, stock, order, schedule, estimate, quote or document wording: none names a production record, log or stock; checking and inspecting rows (13976, 13978, 13983, 13984) stay missing as inspecting acts, which agrees with L363, L444r2, L484 and L392 (every row missing, checked by script). All 41 'Lxxx row N' precedent cites match the certified payloads (batch row, task text, occupation, status, certifying ledger) by sha256; the 12 payload hashes in notes match the ledgers. The two partial reverse checks (L398r2 6850, L403 8692, L092c2 3001) are partial in their payloads for acts those tasks name. Product cites read with git show b6402d5724 (stock model InventoryStock quantity Int with reorderAt and costPerUnit, six stock-adjust reasons, StockMovement.createdBy, FREE plan warehouses 1, Inventory under the Sales hub at revenue read, adjust and add at storefront write, product create at revenue write, quote/invoice/payment at revenue write, equipment register saved by the owner at operations write, calendar events at bookings write); the equipment register's form writes label, serial, site, warranty expiry and next PM date as stated. Re-ran by script on a private archive of the pin: term search (3,431 files; laminat, resin, mold, catalyst 0 lines; fiberglass 3 lines in 2 files, the memory-eval fixture and question), WORK-LEDGER counts (0 rows each), emit search (3 inventory lines, booking 14 lines), onboarding replay (fiberglass laminator and boat builder fall back to Consulting; fabrication shop ties Retail and Pet Grooming at 1.1, Retail first). The absolute-word scan listed the hits by script; I read them all and checked 15 or more against code or payloads, among them: 'no v1 upload is filed against a contact' (no contact attachment model or route; only the contact import file) holds; no ownedEvents prefix is claimed; roleAccess is honest (the laminator on the Staff preset, no document generator used, no booking used). No law, standard, licence, regulator or board is named and no record is called regulated; no clinical datum. Follow-ups: no new row or amendment; the L046 points (1) to (3), the L363 amendment points (1) and (2) and the L083 amendment point (2) were read and say what the rows state. Every string scanned for unclosed brackets, trailing ': .' and cut lists: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The 'owner-only' equipment register is owner-only for saving (assertCapabilitiesOwner on the PUT); the Settings door itself is settings read. The wording is accurate for what each row relies on and is context only.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Timing note: it says each end is the time its payload was last written, but the payload files carry mtime 2026-12-21 20:00:52Z (the finalCheckUtc time), after the stated endUtc 19:58:35Z; the timing wording is imprecise, no product or O*NET fact depends on it.",
+   "fix": "Say the payload was regenerated at the final check, or state the later end time."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json checkedAgainst says 941 follow-up files and 789 entries, labelled as present when fuidx.py ran and growing; reproduced now over drive/LEAN-L*-followups*.json plus lean-L*/followups*.json excluding lean-L490: 942 files and 789 FU- entries. The entry count and every pattern count (resins 0, physicists/physics 0, peer reviews 0, journal papers 0, fiberglass 1, laminat 1, molds 6, catalysts 1, lasers 1, radiat 2, grant proposals 2, simulations 1, cure 4) reproduce; the file count moved by one as the label allows.",
+   "fix": "None needed."
+  }
+ ]
+}
