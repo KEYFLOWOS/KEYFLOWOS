@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  extractMergeQueuePage,
   findSupersededMergeGroupRuns,
   findTipShaMismatches,
   computeDorfmanBatchPlan,
@@ -12,7 +13,7 @@ import {
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 
 test('CI-QUEUE-HYGIENE-01: Zombie Reaper, Tip-SHA Drift Guard, and Dorfman Batch Math', async (t) => {
-  await t.test('NC-MQ-ZOMBIE-PROTECT: refuses to cancel active head build-window merge_group runs', () => {
+  await t.test('NC-MQ-ZOMBIE-PROTECT: protects ALL live queue entries (including pos >= 3) and reaps only dead superseded main runs', () => {
     const activeQueueEntries = [
       {
         position: 1,
@@ -53,7 +54,16 @@ test('CI-QUEUE-HYGIENE-01: Zombie Reaper, Tip-SHA Drift Guard, and Dorfman Batch
         head_sha: 'unknown',
         head_branch: 'gh-readonly-queue/main/pr-875-d8016c094d44e3b5440571ac70dee4495a7d6710',
       },
-      // Dead superseded run for old pr-878 (MUST BE REAPED)
+      // Active pos=3 (MUST ALSO BE PROTECTED — never sliced off by concurrency)
+      {
+        id: 1003,
+        name: 'CI/CD Pipeline',
+        event: 'merge_group',
+        status: 'in_progress',
+        head_sha: 'deadbeef00000000000000000000000000000003',
+        head_branch: 'gh-readonly-queue/main/pr-878-f74d7e1f97f982cd961c978181ffdb2489070fde',
+      },
+      // Dead superseded run for old pr-878 on main (MUST BE REAPED)
       {
         id: 2001,
         name: 'CI/CD Pipeline',
@@ -61,6 +71,33 @@ test('CI-QUEUE-HYGIENE-01: Zombie Reaper, Tip-SHA Drift Guard, and Dorfman Batch
         status: 'queued',
         head_sha: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         head_branch: 'gh-readonly-queue/main/pr-878-97c73b4ff149993fe0399ef2d599478e00e96444',
+      },
+      // Duplicate run ID in list (MUST BE DEDUPLICATED)
+      {
+        id: 2001,
+        name: 'CI/CD Pipeline',
+        event: 'merge_group',
+        status: 'queued',
+        head_sha: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        head_branch: 'gh-readonly-queue/main/pr-878-97c73b4ff149993fe0399ef2d599478e00e96444',
+      },
+      // Non-main base branch queue run (MUST NOT BE REAPED)
+      {
+        id: 2005,
+        name: 'CI/CD Pipeline',
+        event: 'merge_group',
+        status: 'queued',
+        head_sha: 'dddddddddddddddddddddddddddddddddddddddd',
+        head_branch: 'gh-readonly-queue/release/pr-900-97c73b4ff149993fe0399ef2d599478e00e96444',
+      },
+      // Unrecognized branch name on merge_group (MUST NOT BE REAPED)
+      {
+        id: 2006,
+        name: 'CI/CD Pipeline',
+        event: 'merge_group',
+        status: 'queued',
+        head_sha: 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee',
+        head_branch: 'custom-queue-branch-format',
       },
       // Completed old run (MUST NOT BE REAPED)
       {
@@ -85,13 +122,45 @@ test('CI-QUEUE-HYGIENE-01: Zombie Reaper, Tip-SHA Drift Guard, and Dorfman Batch
     const reaped = findSupersededMergeGroupRuns({
       activeQueueEntries,
       workflowRuns,
-      maxEntriesToBuild: 2,
+      targetBranch: 'main',
     });
     assert.deepEqual(
       reaped.map((r) => r.id),
       [2001],
-      'Only superseded queued/in_progress merge_group runs outside the active window may be reaped',
+      'Only dead superseded main merge_group runs outside ALL active queue entries may be reaped',
     );
+  });
+
+  await t.test('NC-MQ-NULL-FAIL-CLOSED: extractMergeQueuePage throws when mergeQueue is null or malformed', () => {
+    assert.throws(
+      () => extractMergeQueuePage({ data: { repository: { mergeQueue: null } } }),
+      /MERGE_QUEUE_UNAVAILABLE/,
+    );
+    assert.throws(() => extractMergeQueuePage({}), /MERGE_QUEUE_UNAVAILABLE/);
+
+    const valid = extractMergeQueuePage({
+      data: {
+        repository: {
+          mergeQueue: {
+            entries: {
+              pageInfo: { hasNextPage: true, endCursor: 'CUR_1' },
+              nodes: [
+                {
+                  id: 'MQE_1',
+                  position: 1,
+                  headCommit: { oid: 'abc1234', parents: { nodes: [{ oid: 'p1' }, { oid: 'p2' }] } },
+                  pullRequest: { id: 'PR_1', number: 1, headRefOid: 'p2' },
+                },
+              ],
+            },
+          },
+        },
+      },
+    });
+    assert.equal(valid.nodes.length, 1);
+    assert.equal(valid.hasNextPage, true);
+    assert.equal(valid.endCursor, 'CUR_1');
+    assert.equal(valid.nodes[0].headCommit.parents.length, 2);
   });
 
   await t.test('NC-TIP-SHA-DRIFT: detects exact #782 MERGE_GROUP_TIP_SHA_MISMATCH and spares matching entries', () => {
@@ -147,7 +216,7 @@ test('CI-QUEUE-HYGIENE-01: Zombie Reaper, Tip-SHA Drift Guard, and Dorfman Batch
     const stablePlan = planQueueHygieneActions({
       activeQueueEntries: [],
       workflowRuns: [],
-      maxEntriesToBuild: 2,
+      targetBranch: 'main',
       failureRate: 0.04,
       arrivalRatePerHr: 6,
       suiteMinutes: 20,
@@ -160,7 +229,7 @@ test('CI-QUEUE-HYGIENE-01: Zombie Reaper, Tip-SHA Drift Guard, and Dorfman Batch
     const overloadedPlan = planQueueHygieneActions({
       activeQueueEntries: [],
       workflowRuns: [],
-      maxEntriesToBuild: 2,
+      targetBranch: 'main',
       failureRate: 0.04,
       arrivalRatePerHr: 12,
       suiteMinutes: 20,
@@ -168,12 +237,13 @@ test('CI-QUEUE-HYGIENE-01: Zombie Reaper, Tip-SHA Drift Guard, and Dorfman Batch
     assert.equal(overloadedPlan.dorfmanPlan.queueStable, false);
   });
 
-  await t.test('NC-WORKFLOW-LEAST-PRIVILEGE: orch-02-queue-keeper.yml wires proofs, exact .nvmrc Node pin, and read-only PR job', () => {
+  await t.test('NC-WORKFLOW-LEAST-PRIVILEGE: orch-02-queue-keeper.yml wires proofs, exact .nvmrc Node pin, checks: read, and read-only PR job', () => {
     const nvmrc = fs.readFileSync(path.join(REPO_ROOT, '.nvmrc'), 'utf8').trim();
     const yml = fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/orch-02-queue-keeper.yml'), 'utf8');
     assert.ok(yml.includes(`node-version: '${nvmrc}'`), `Workflow must pin exact .nvmrc Node version ${nvmrc}`);
     assert.ok(yml.includes('scripts/agent-memory/tests/ci-queue-hygiene.spec.mjs'), 'Workflow must run ci-queue-hygiene.spec.mjs');
     assert.ok(yml.includes('scripts/orchestration/merge-queue-hygiene.mjs'), 'Workflow must invoke merge-queue-hygiene.mjs');
+    assert.ok(yml.includes('checks: read'), 'Scheduled hygiene job must grant checks: read for statusCheckRollup');
     assert.match(yml, /permissions:\s*\n\s*contents:\s*read\s*\n\s*pull-requests:\s*read/, 'Top-level workflow permissions must stay read-only');
   });
 });

@@ -11,23 +11,64 @@
  *  - Ananthanarayanan et al. (Uber SubmitQueue, EuroSys '19): fail-closed tip-SHA integrity
  *    prevents stale pre-rebase queue entries from failing verification at queue head.
  *
+ * Safety & Fail-Closed Invariants (D-331 / LC-D40a):
+ *  - Protects ALL live entries currently in the target branch's merge queue (never slices by concurrency).
+ *  - Only evaluates `gh-readonly-queue/<targetBranch>/pr-<num>-<sha>` branches; non-target & unrecognized
+ *    branch names are skipped fail-closed.
+ *  - Rejects `mergeQueue: null` or malformed GraphQL responses instead of treating them as an empty queue.
+ *  - Fetches non-terminal workflow runs BEFORE fetching the merge queue to prevent TOCTOU races against
+ *    newly created queue entries, and re-verifies queue entry identity before dequeue.
+ *  - Aggregates unexpected mutation errors and exits non-zero rather than silently succeeding.
+ *
  * Deterministic-first (LC-D40a), zero external dependencies (D-403), pure Node 22 ESM.
  */
 
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const MERGE_GROUP_BRANCH_RE = /^gh-readonly-queue\/[^/]+\/pr-(\d+)-([0-9a-f]{7,40})$/i;
+const MERGE_GROUP_BRANCH_RE = /^gh-readonly-queue\/([^/]+)\/pr-(\d+)-([0-9a-f]{7,40})$/i;
+const NON_TERMINAL_STATUSES = ['queued', 'in_progress', 'waiting'];
 
 /**
- * Identify queued or in-progress `merge_group` workflow runs that belong to
- * superseded speculative commits no longer inside the active build window
- * `activeQueueEntries[0 .. maxEntriesToBuild - 1]`.
+ * Validate raw GraphQL mergeQueue payload fail-closed.
+ * Rejects `mergeQueue === null` or malformed payloads so an API outage or
+ * disabled queue can NEVER be misread as an empty queue that cancels live runs.
  *
- * Fail-closed safety invariant (`NC-MQ-ZOMBIE-PROTECT`):
- *  - Never selects non-`merge_group` events.
- *  - Never selects runs matching any active entry's `headCommit.oid` or `pr-<num>-<baseOid>`.
- *  - Never selects completed runs.
+ * @param {any} gqlPayload
+ */
+export function extractMergeQueuePage(gqlPayload) {
+  const mq = gqlPayload?.data?.repository?.mergeQueue;
+  if (!mq || typeof mq !== 'object' || !mq.entries || !Array.isArray(mq.entries.nodes)) {
+    throw new Error('MERGE_QUEUE_UNAVAILABLE: GraphQL response returned null or malformed mergeQueue');
+  }
+  const nodes = mq.entries.nodes.map((n) => ({
+    ...n,
+    headCommit: n?.headCommit
+      ? {
+          oid: n.headCommit.oid,
+          parents: Array.isArray(n.headCommit.parents)
+            ? n.headCommit.parents
+            : n.headCommit.parents?.nodes || [],
+        }
+      : null,
+  }));
+  return {
+    nodes,
+    hasNextPage: Boolean(mq.entries.pageInfo?.hasNextPage),
+    endCursor: mq.entries.pageInfo?.endCursor || null,
+  };
+}
+
+/**
+ * Identify queued or in-progress `merge_group` workflow runs belonging to
+ * superseded speculative commits no longer present ANYWHERE in the target
+ * branch's live merge queue.
+ *
+ * Fail-closed safety invariants (`NC-MQ-ZOMBIE-PROTECT`, `NC-MQ-BRANCH-SCOPE`):
+ *  - Never selects non-`merge_group` events or completed runs.
+ *  - Only considers `gh-readonly-queue/<targetBranch>/pr-<num>-<sha>` branches;
+ *    skips non-target base branches (e.g. `release`) and unrecognized names.
+ *  - Protects EVERY live entry in `activeQueueEntries` (never truncates by build concurrency).
  *
  * @param {{
  *   activeQueueEntries: Array<{
@@ -45,13 +86,13 @@ const MERGE_GROUP_BRANCH_RE = /^gh-readonly-queue\/[^/]+\/pr-(\d+)-([0-9a-f]{7,4
  *     head_branch?: string,
  *     created_at?: string
  *   }>,
- *   maxEntriesToBuild?: number
+ *   targetBranch?: string
  * }} input
  */
 export function findSupersededMergeGroupRuns({
   activeQueueEntries,
   workflowRuns,
-  maxEntriesToBuild = 2,
+  targetBranch = 'main',
 }) {
   if (!Array.isArray(activeQueueEntries)) {
     throw new TypeError('findSupersededMergeGroupRuns: activeQueueEntries must be an array');
@@ -59,15 +100,12 @@ export function findSupersededMergeGroupRuns({
   if (!Array.isArray(workflowRuns)) {
     throw new TypeError('findSupersededMergeGroupRuns: workflowRuns must be an array');
   }
-  const windowSize = Number.isInteger(maxEntriesToBuild) && maxEntriesToBuild > 0 ? maxEntriesToBuild : 2;
-  const activeWindow = [...activeQueueEntries]
-    .sort((a, b) => (a.position ?? Number.MAX_SAFE_INTEGER) - (b.position ?? Number.MAX_SAFE_INTEGER))
-    .slice(0, windowSize);
+  const target = String(targetBranch || 'main').toLowerCase();
 
   const protectedHeadShas = new Set();
   const protectedBranchKeys = new Set();
 
-  for (const entry of activeWindow) {
+  for (const entry of activeQueueEntries) {
     const headOid = String(entry?.headCommit?.oid || '').toLowerCase();
     const baseOid = String(entry?.baseCommit?.oid || '').toLowerCase();
     const prNumber = entry?.pullRequest?.number;
@@ -77,33 +115,42 @@ export function findSupersededMergeGroupRuns({
     }
   }
 
+  const seenRunIds = new Set();
   const superseded = [];
+
   for (const run of workflowRuns) {
     if (!run || run.event !== 'merge_group') continue;
+    if (seenRunIds.has(run.id)) continue;
+    seenRunIds.add(run.id);
+
     const status = String(run.status || '').toLowerCase();
     if (status !== 'queued' && status !== 'in_progress' && status !== 'waiting' && status !== 'pending') {
       continue;
     }
 
+    const branch = String(run.head_branch || '');
+    const m = branch.match(MERGE_GROUP_BRANCH_RE);
+    // Fail closed: skip unrecognized branch names and non-target base branches (e.g. release/*)
+    if (!m) continue;
+    const baseBranch = m[1].toLowerCase();
+    if (baseBranch !== target) continue;
+
     const runHeadSha = String(run.head_sha || '').toLowerCase();
     if (runHeadSha && protectedHeadShas.has(runHeadSha)) continue;
 
-    const branch = String(run.head_branch || '');
-    const m = branch.match(MERGE_GROUP_BRANCH_RE);
-    if (m) {
-      const prNum = Number(m[1]);
-      const baseSha = m[2].toLowerCase();
-      if (protectedBranchKeys.has(`pr-${prNum}-${baseSha}`)) continue;
-      // Also guard prefix-matched base SHAs
-      let prefixProtected = false;
-      for (const key of protectedBranchKeys) {
-        if (key.startsWith(`pr-${prNum}-${baseSha}`) || `pr-${prNum}-${baseSha}`.startsWith(key)) {
-          prefixProtected = true;
-          break;
-        }
+    const prNum = Number(m[2]);
+    const baseSha = m[3].toLowerCase();
+    const candidateKey = `pr-${prNum}-${baseSha}`;
+    if (protectedBranchKeys.has(candidateKey)) continue;
+
+    let prefixProtected = false;
+    for (const key of protectedBranchKeys) {
+      if (key.startsWith(candidateKey) || candidateKey.startsWith(key)) {
+        prefixProtected = true;
+        break;
       }
-      if (prefixProtected) continue;
     }
+    if (prefixProtected) continue;
 
     superseded.push({
       id: run.id,
@@ -166,14 +213,6 @@ export function findTipShaMismatches({ queueEntries }) {
 /**
  * Dorfman (1943) / Bavand & Rigby (2021) dynamic optimal batch-size calculator
  * paired with Little (1961) / Kingman (1961) bulk-service utilization telemetry.
- *
- * @param {{
- *   failureRate: number,
- *   arrivalRatePerHr?: number,
- *   suiteMinutes?: number,
- *   minBatch?: number,
- *   maxBatch?: number
- * }} input
  */
 export function computeDorfmanBatchPlan({
   failureRate,
@@ -229,7 +268,7 @@ export function computeDorfmanBatchPlan({
 export function planQueueHygieneActions({
   activeQueueEntries,
   workflowRuns,
-  maxEntriesToBuild = 2,
+  targetBranch = 'main',
   failureRate = 0.04,
   arrivalRatePerHr = 10,
   suiteMinutes = 30,
@@ -237,7 +276,7 @@ export function planQueueHygieneActions({
   const supersededRuns = findSupersededMergeGroupRuns({
     activeQueueEntries,
     workflowRuns,
-    maxEntriesToBuild,
+    targetBranch,
   });
   const tipShaMismatches = findTipShaMismatches({ queueEntries: activeQueueEntries });
   const dorfmanPlan = computeDorfmanBatchPlan({
@@ -253,45 +292,74 @@ export function planQueueHygieneActions({
   };
 }
 
-function fetchLiveQueueAndRuns(owner, repo) {
-  const mqQuery = `{
-    repository(owner: "${owner}", name: "${repo}") {
-      mergeQueue(branch: "main") {
-        entries(first: 20) {
-          nodes {
-            id
-            position
-            state
-            baseCommit { oid }
-            headCommit { oid parents(first: 2) { nodes { oid } } }
-            pullRequest { id number headRefOid }
+function fetchAllNonTerminalMergeGroupRuns(owner, repo) {
+  const byId = new Map();
+  for (const status of NON_TERMINAL_STATUSES) {
+    let page = 1;
+    while (page <= 10) {
+      const raw = execFileSync(
+        'gh',
+        [
+          'api',
+          `repos/${owner}/${repo}/actions/runs?event=merge_group&status=${status}&per_page=100&page=${page}`,
+        ],
+        { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 },
+      );
+      const parsed = JSON.parse(raw);
+      const runs = Array.isArray(parsed?.workflow_runs) ? parsed.workflow_runs : [];
+      for (const run of runs) {
+        if (run?.id != null && !byId.has(run.id)) byId.set(run.id, run);
+      }
+      if (runs.length < 100) break;
+      page += 1;
+    }
+  }
+  return [...byId.values()];
+}
+
+function fetchAllMergeQueueEntries(owner, repo, targetBranch = 'main') {
+  const allEntries = [];
+  let cursor = null;
+  let guard = 0;
+
+  while (guard < 20) {
+    guard += 1;
+    const afterClause = cursor ? `, after: ${JSON.stringify(cursor)}` : '';
+    const mqQuery = `{
+      repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(repo)}) {
+        mergeQueue(branch: ${JSON.stringify(targetBranch)}) {
+          entries(first: 100${afterClause}) {
+            pageInfo { hasNextPage endCursor }
+            nodes {
+              id
+              position
+              state
+              baseCommit { oid }
+              headCommit { oid parents(first: 2) { nodes { oid } } }
+              pullRequest { id number headRefOid }
+            }
           }
         }
       }
-    }
-  }`;
-  const mqRaw = execFileSync('gh', ['api', 'graphql', '-f', `query=${mqQuery}`], {
-    encoding: 'utf8',
-    maxBuffer: 20 * 1024 * 1024,
-  });
-  const mqJson = JSON.parse(mqRaw);
-  const rawNodes = mqJson?.data?.repository?.mergeQueue?.entries?.nodes || [];
-  const activeQueueEntries = rawNodes.map((n) => ({
-    ...n,
-    headCommit: n.headCommit
-      ? {
-          oid: n.headCommit.oid,
-          parents: n.headCommit.parents?.nodes || [],
-        }
-      : null,
-  }));
+    }`;
+    const mqRaw = execFileSync('gh', ['api', 'graphql', '-f', `query=${mqQuery}`], {
+      encoding: 'utf8',
+      maxBuffer: 20 * 1024 * 1024,
+    });
+    const page = extractMergeQueuePage(JSON.parse(mqRaw));
+    allEntries.push(...page.nodes);
+    if (!page.hasNextPage || !page.endCursor) break;
+    cursor = page.endCursor;
+  }
 
-  const runsRaw = execFileSync(
-    'gh',
-    ['api', `repos/${owner}/${repo}/actions/runs?event=merge_group&per_page=60`],
-    { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 },
-  );
-  const workflowRuns = JSON.parse(runsRaw)?.workflow_runs || [];
+  return allEntries;
+}
+
+function fetchLiveRunsThenQueue(owner, repo, targetBranch = 'main') {
+  // Fetch runs BEFORE queue so any merge_group created between calls is guaranteed
+  // to appear in activeQueueEntries and cannot be falsely classified as superseded.
+  const workflowRuns = fetchAllNonTerminalMergeGroupRuns(owner, repo);
+  const activeQueueEntries = fetchAllMergeQueueEntries(owner, repo, targetBranch);
   return { activeQueueEntries, workflowRuns };
 }
 
@@ -299,16 +367,18 @@ function runCli() {
   const args = process.argv.slice(2);
   const apply = args.includes('--apply');
   const [owner, repo] = (process.env.GITHUB_REPOSITORY || 'KEYFLOWOS/KEYFLOWOS').split('/');
-  const maxEntriesToBuild = Number(process.env.MQ_MAX_ENTRIES_TO_BUILD || 2);
+  const targetBranch = process.env.MQ_TARGET_BRANCH || 'main';
 
-  const { activeQueueEntries, workflowRuns } = fetchLiveQueueAndRuns(owner, repo);
+  const { activeQueueEntries, workflowRuns } = fetchLiveRunsThenQueue(owner, repo, targetBranch);
   const plan = planQueueHygieneActions({
     activeQueueEntries,
     workflowRuns,
-    maxEntriesToBuild,
+    targetBranch,
   });
 
   const actionsTaken = [];
+  const mutationErrors = [];
+
   if (apply) {
     for (const run of plan.supersededRuns) {
       try {
@@ -317,19 +387,39 @@ function runCli() {
         });
         actionsTaken.push(`Canceled superseded run ${run.id} (${run.name}, ${run.headBranch})`);
       } catch (err) {
-        actionsTaken.push(`Skip cancel run ${run.id}: ${err.message.split('\n')[0]}`);
+        const msg = `Failed to cancel run ${run.id}: ${err.message.split('\n')[0]}`;
+        // 409 Conflict indicates the run already finished between list and cancel (benign race)
+        if (/HTTP 409|already completed|cannot cancel/i.test(err.message)) {
+          actionsTaken.push(`Already finished run ${run.id}`);
+        } else {
+          mutationErrors.push(msg);
+        }
       }
     }
-    for (const drift of plan.tipShaMismatches) {
-      if (!drift.prId) continue;
-      try {
-        const mutation = `mutation { dequeuePullRequest(input: { id: "${drift.prId}" }) { mergeQueueEntry { id } } }`;
-        execFileSync('gh', ['api', 'graphql', '-f', `query=${mutation}`], { stdio: 'pipe' });
-        actionsTaken.push(
-          `Dequeued drifted PR #${drift.prNumber} (tip ${drift.prHeadSha.slice(0, 9)} != queued parent2 ${drift.queuedParent2Sha.slice(0, 9)})`,
-        );
-      } catch (err) {
-        actionsTaken.push(`Skip dequeue PR #${drift.prNumber}: ${err.message.split('\n')[0]}`);
+
+    if (plan.tipShaMismatches.length > 0) {
+      // Re-read current merge queue immediately before dequeueing so we never
+      // remove a healthy replacement entry if the PR was already re-enqueued.
+      const freshEntries = fetchAllMergeQueueEntries(owner, repo, targetBranch);
+      const freshMismatches = new Map(
+        findTipShaMismatches({ queueEntries: freshEntries }).map((m) => [m.queueEntryId, m]),
+      );
+
+      for (const drift of plan.tipShaMismatches) {
+        if (!drift.prId || !drift.queueEntryId || !freshMismatches.has(drift.queueEntryId)) {
+          actionsTaken.push(`Skipped PR #${drift.prNumber}: queue entry already replaced or resolved`);
+          continue;
+        }
+        try {
+          // GitHub GraphQL DequeuePullRequestInput schema requires field `id: ID!` (the PullRequest node ID).
+          const mutation = `mutation { dequeuePullRequest(input: { id: ${JSON.stringify(drift.prId)} }) { mergeQueueEntry { id } } }`;
+          execFileSync('gh', ['api', 'graphql', '-f', `query=${mutation}`], { stdio: 'pipe' });
+          actionsTaken.push(
+            `Dequeued drifted PR #${drift.prNumber} (entry ${drift.queueEntryId}, tip ${drift.prHeadSha.slice(0, 9)} != queued parent2 ${drift.queuedParent2Sha.slice(0, 9)})`,
+          );
+        } catch (err) {
+          mutationErrors.push(`Failed to dequeue PR #${drift.prNumber}: ${err.message.split('\n')[0]}`);
+        }
       }
     }
   }
@@ -337,7 +427,9 @@ function runCli() {
   const lines = [
     `## CI-QUEUE-HYGIENE-01 Report (${apply ? 'APPLY' : 'DRY-RUN'})`,
     '',
-    `- **Active queue entries inspected:** ${activeQueueEntries.length} (build window=${maxEntriesToBuild})`,
+    `- **Target branch:** \`${targetBranch}\``,
+    `- **Active queue entries protected:** ${activeQueueEntries.length} (full paginated snapshot)`,
+    `- **Non-terminal \`merge_group\` runs scanned:** ${workflowRuns.length}`,
     `- **Superseded zombie \`merge_group\` runs found:** ${plan.supersededRuns.length}`,
     `- **Tip-SHA drift mismatches found:** ${plan.tipShaMismatches.length}`,
     `- **Dorfman optimal batch size ($k^*$ at $p=${plan.dorfmanPlan.failureRate}$):** \`${plan.dorfmanPlan.optimalBatchSize}\` (${plan.dorfmanPlan.speedupVsAllGreen}× vs ALLGREEN, $\\rho=${plan.dorfmanPlan.utilizationRho}$)`,
@@ -346,7 +438,15 @@ function runCli() {
     lines.push('', '### Actions Applied');
     for (const a of actionsTaken) lines.push(`- ${a}`);
   }
+  if (mutationErrors.length > 0) {
+    lines.push('', '### Mutation Errors (Fail-Closed)');
+    for (const e of mutationErrors) lines.push(`- ${e}`);
+  }
   process.stdout.write(lines.join('\n') + '\n');
+
+  if (mutationErrors.length > 0) {
+    process.exitCode = 1;
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
