@@ -1,0 +1,61 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L460",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2042.00-L460.json",
+  "sha256": "c43f05bf1dfe175cc144299054e782c8f7e2e0b3174f67a632388459fb2a4849"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "67a19b434cdc1689a10cb8e603701680ad96405cf02265675b334a35a2056f0b"
+ },
+ "result": "HOLD",
+ "checked": "Geoscientists, Except Hydrologists and Geographers (19-2042.00), tier C, 32 rows: 0 covered, 1 partial (3705), 31 missing, recounted by script; row count equals the 32 O*NET tasks (23 Core, 9 Supplemental) and gap order equals coreDuties order. Payload sha256 matched the brief (c43f05bf...); lean_check LEAN_OK and lane_check LANE_OK run by me. O*NET by script on the pinned CSVs: tasks task_statements.csv:4707-4738, text, type, importance and both row numbers of all 32 duties equal to the CSVs (288 rating rows 40916-41203), order (Core first, then Supplemental, each descending IM, ties in file order) and all 32 'above N' ranks reproduce; 140 software rows 16610-16749 match all 140 tool entries (Hot Y 17, In Demand Y 10); description occupation_data.csv:235; related_occupations.csv:4422-4441 lists 19-4043.00, 17-1022.01, 19-1013.00, 19-2043.00, 19-2021.00 as the dossier says; 0 emerging tasks; relevance.csv:235 (tier C) and lane file line 525 match at c87f181. Product: git archive of 8774648650, no checkout; all cited paths resolve in range and the key lines were read as for the sister dossier, plus the booking route and booking-form.tsx:245 (staff member required in the app), Booking fields (start, end, contact, staff, notes, location; a Service is also required), Expense.contactId and the Client field of the expense form (it is labelled Vendor for the supplier). 3705 (partial, report text with the generator, Gmail send, contact note; maps, sections and charts missing within the row) was tested against certified L248c2 24022 (partial), L425 22267 (partial), L437r2 20206 and 20211 (partial: weather reports or maps; climate reports, articles or texts) and L408 18259 (partial), with reverse L404r2 1523 (missing, charts alone); it names a document (reports), the owner holds operations write plus settings read, and it rests on no unruled owner question. The 31 missing rows (field, sampling, measuring, testing, analysis, interpretation, research, modelling, design, advising, planning, inspecting, programming, supervising, teaching) match L425, L248c2, L404r2, L323, L300, L408, L334r2, L432, L448 and L167c2 missing rows; reverse checks on record or report rows rated missing: 3712 (research papers, conferences, teaching; same as L458 and L167c2 missing; L419 20191 partial named as reverse) and 21176 (review of reports; L448 18614 missing; L056c1 21281 named) are consistent. All 94 precedent labels across both dossiers matched their payloads by sha256, row text, status, occupation and ledger. Absolute and legal claims: no law, treaty, body, standard or regulator is named, nothing is called regulated, 19760 proposes no health datum (OQ-ALB-01), licensing unknown, UNVERIFIED, body null. Counts reproduced as for the sister dossier (3,431 files; 0 lines for geolog, geoscien, seismi, borehole(s), mineral(s), climat, grant applications; 11 lines in 3 files for legislat; onboarding replay 'geological consultancy' 1.1 Consulting, 'geoscience services' no keyword, fallback; emit search 1 line, ownedEvents [] ). Holders named on the rows were opened in their files and compared with the ledgers (sha256 of lean-L408/followups-r2, L423, L425, L429, L442-r2 equal the ledger entries A454, A469, A470, A475, A488): L408 FU-ATLAS-GEODATA-REGISTER with L429 and L442 amendments, the L425 amendment of FU-ATLAS-WORK-ORDER (samples per borehole or test pit, each test on a sample as a typed result), L158 and L224 amendments, L036 with L048, L155, L310-r2, L011, L033 all exist and hold what is said; FU-ATLAS-LAB-TEST-JOB (L423) does not hold what ten rows say (see findings). Absolute-word scan as for the sister dossier; every string checked for unbalanced brackets, ': .', trailing comma, colon, 'and' or 'or', and text cut mid-list: none.",
+ "followupVerdicts": [
+  {
+   "item": "rows []",
+   "verdict": "OK: no new row proposed; a search over the 909 drive/LEAN-L*-followups*.json and lean-L*/followups*.json files (784 FU entries under rows or amendsDrafts, this batch excluded) reproduces by script: 0 each for policy brief/analysis, geophysic, seismic, outcrop, chain of custody; climat 3, policy briefs/testimony 3, legislat 2, grant applications 2, geolog 2, core samples 2, boreholes 7, geodata or data sets 10; WORK-LEDGER at 8774648650 has 106 in_flight, 361 follow_ups, 171 owner_queue rows and the searches reproduce (0 for climat, geolog, geoscien, legislat, policy brief, borehole; grant 2 rows, samples 3 rows, none relevant)."
+  },
+  {
+   "item": "amendsDrafts []",
+   "verdict": "OK: no amendment proposed, so no base draft to check."
+  },
+  {
+   "item": "holders named for 19-2042.00",
+   "verdict": "L408 GEODATA-REGISTER with L429 and L442-r2 amendments, L425 WORK-ORDER amendment with L158 and L224, L036/L011/L033 chain: exist and hold what is said (sha256 of the five lean-L4xx files equals ledgers A454, A469, A470, A475, A488). L423 FU-ATLAS-LAB-TEST-JOB does NOT hold the sender's tests and results (its note says it is the receiving laboratory's job): HOLD, with the same wording in followups.json rowsNote, to be corrected together with the dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "FU-ATLAS-LAB-TEST-JOB (L423) is named as the holder of 'tests on samples sent to a laboratory' on ten rows (3703, 15224, 3704, 3702, 3709, 3713, 19767, 19766, 20392, 3714: followUp), in scopeStatement, records[4].basis, journey[2] ('the tests and results are not held (L423 ...)'), notes.followUps and the rowsNote of followups.json. The L423 draft's own note says it is the receiving contract laboratory's job (samples received, tests asked for, results typed by the analyst, report issued) and that it is 'Distinct from' the sender's sample register and laboratory submission (L137 amendment of FU-ATLAS-PRODUCTION-ORDER; point (4) of the L170 amendment of L002 FU-ATLAS-ENGAGEMENT-RECORD; point (3) of the L186 amendment of FU-ATLAS-SITE-REMEDIATION-FILE); it is also for materials, products, water or effluent for clients. This consultancy is the sender: it buys the laboratory work as an expense (journey step 3). A gap named as held must be held by the draft cited; L423 does not hold the sender's side. The dossier's parenthetical describes L423 correctly, but the lead words ('tests on samples sent to a laboratory') and the journey step attribute the sender's tests and results to it.",
+   "fix": "In those ten rows, scopeStatement, records[4], journey[2], notes.followUps and followups.json rowsNote, name as holders of a test on a sample the L425 amendment of FU-ATLAS-WORK-ORDER point (2) (each test on a sample as a typed result) and, for the sample sent to a laboratory, point (3) of the L186 amendment of FU-ATLAS-SITE-REMEDIATION-FILE (drive/LEAN-L186-followups.json) with the L137 and L170 shapes it shares; say L423 holds only a laboratory's own job, relevant only if the consultancy runs a testing laboratory for clients (and on that point is not ruled), or drop L423. Re-run lean_check, lane_check and the followups reference check; the counts do not change."
+  },
+  {
+   "severity": "minor",
+   "text": "The same five-draft bundle (L408, L429, L442, L425 with L158 and L224, L423) is repeated on seven rows, including 20392 (inspecting construction with test equipment) and 3714 (laboratory testing), where data sets, capture records and control stations are not what the act keeps; only the typed test result of L425 applies to 3714. Over-broad but not false ('what a consultancy keeps from such work').",
+   "fix": "Trim each row to the holders that fit its act (3714: L425 point (2); 3713: L429 and L442; 15224 and 3702: L408)."
+  },
+  {
+   "severity": "minor",
+   "text": "records[2] (field day or site visit held as a booking) lists 'the client as the contact, the geologist as the staff member, booked start and end, a free-text location and free-text notes' without 'including'; a booking also requires a Service and has a status (Booking model, schema.prisma:3863-3889). The in-app form requiring a staff member (booking-form.tsx:245) is stated correctly.",
+   "fix": "Write 'including the client as the contact, ...' and name the Service."
+  },
+  {
+   "severity": "minor",
+   "text": "records[3] calls the expense field 'the supplier'; the v1 expense form labels it Vendor (expense-form-sidesheet.tsx:896); the Client field (contactId) is correct.",
+   "fix": "Say 'the vendor'."
+  },
+  {
+   "severity": "minor",
+   "text": "notes.precedentsUsed says two payloads (L185c2, L185c3) were downloaded for this batch; this dossier uses neither (the sentence is copied from the 19-2041.01 file). The timing note names row 16845, a task of 19-2041.01, without its occupation. L437r2 appears only in derivedFrom; its rows 20206 and 20211 (partial) agree with 3705.",
+   "fix": "Edit the two sentences; optionally add L437r2 20206 and 20211 to the 'Rated as' list of 3705."
+  },
+  {
+   "severity": "minor",
+   "text": "precedentCountNote: 773 and the seven 19-2 payloads reproduce at c87f181; '436 read from local copies' is a local-disk snapshot (I find 439 now with the author's glob). Not a hold under the COUNTS rule.",
+   "fix": "none"
+  }
+ ]
+}

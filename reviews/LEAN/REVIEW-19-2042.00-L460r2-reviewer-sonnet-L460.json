@@ -1,0 +1,54 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L460",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2042.00-L460r2.json",
+  "sha256": "06ea35f8af29d18322e7f84c51c316f17b7233e662d6b7359f1f9078758ecef7"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b49eb3d7d7693989a7b7231e95c26bd729edb68a869987326d9a9a1539ffcc26",
+  "note": "the brief names followups.json (67a19b43...); followups-r2.json is the revision the task named and was reviewed in its place"
+ },
+ "revisionReviewOf": {
+  "file": "REVIEW-19-2042.00-L460-reviewer-sonnet-L460.json",
+  "result": "HOLD",
+  "reasons": [
+   "L423 FU-ATLAS-LAB-TEST-JOB named as holder of the sender's tests on samples (ten rows, scopeStatement, records[4], journey[2], notes.followUps, followups rowsNote)"
+  ]
+ },
+ "result": "PASS",
+ "checked": "Delta review of Geoscientists, Except Hydrologists and Geographers (19-2042.00) r2 against r1 (c43f05bf...) and my r1 HOLD. Hashes of r2 payload (06ea35f8...) and followups-r2.json (b49eb3d7...) matched; lean_check printed LEAN_OK, lane_check LANE_OK on both r1 and r2 (lane_check on a followups file prints CODE_NOT_CLAUDE_LANE because it is not a dossier; same for r1 followups), dutyscan.py DUTYSCAN_OK. Full path-by-path JSON diff r1 vs r2: 39 differing leaf paths, namely batch, scopeStatement, records[4].basis, journey[2].step, notes.followUps, followUp of exactly ten productGaps (indices 2,4,5,6,13,15,21,22,24,28 = tasks 3703, 15224, 3704, 3702, 3709, 3713, 19767, 19766, 20392, 3714, the same ten the r1 hold named), plus the added revision field and timing.r2. The 15 revision.changes lines cover every one of these; no unlisted change. Every other field is byte-identical, including all status values (recounted by script: 0 covered, 1 partial (3705), 31 missing, 32 rows; the 31 r1 statuses equal r2 row by row), duty text, product text, roleAccess, approvals, ownedEvents [], licensing, tools, records[0-3], journey[0,1,3,4], precedents; so my r1 verification of O*NET facts, cites, product claims, counts and precedents carries over unchanged and no product line needed re-reading (pin 8774648650 unchanged). L423 gone as holder: grep of r2 for L423 finds only the new disclaimers (scopeStatement, ten-row followUps, revision text, timing note), each saying L423 is the receiving contract laboratory's job and not a holder; none names it as holding the sender's tests. Replacement holders opened in their files and compared with the text on the rows: L425 amendment of FU-ATLAS-WORK-ORDER (lean-L425/followups.json) point (2) = each test on a sample as a typed result with unit, method named by the business, date, who tested it, sharing point (3) of L183 (as the amendment itself says); L183 FU-ATLAS-SITE-REMEDIATION-FILE (drive/LEAN-L183-followups.json) point (3) in its title = each result as a typed value with unit, laboratory and report number; L186 amendment of L183 (drive/LEAN-L186-followups.json) point (3) = each sample's custody from collection to the laboratory with sample number, collector and each transfer (relinquished by, received by, when), written for a compliance firm's permit monitoring, sharing the L170 point (4) laboratory submission and the L137 sample register; L170 amendment of L002 FU-ATLAS-ENGAGEMENT-RECORD (drive/LEAN-L170-followups.json) point (4) = a laboratory submission per item with the test asked for, left open until the result is recorded; L137 amendment of FU-ATLAS-PRODUCTION-ORDER (drive/LEAN-L137-followups.json) point (2) = the laboratory as a contact, date sent, result received. Each description in the dossier matches its point; the ledger labels hold: sha256 of the L137, L170, L183, L186, L425 files equal the followups entries of CL-LEAN-20261212-A152, -A185, CL-LEAN-20261214-A198, -A201 and CL-LEAN-20261221-A470 (and L423, L408, L429, L442-r2 equal A469, A454, A475, A488). followups-r2.json: rows [] and amendsDrafts [] as r1; versus followups.json only batch, rowsNote and the revision fields differ; rowsNote now matches the dossier. Search counts rerun by script: every term count of checkedAgainst reproduces (0 for policy brief/analysis, geophysic, seismic, outcrop, chain of custody; climat 3, policy briefs or testimony 3, legislat 2, grant applications 2, geolog 2, core samples 2, boreholes 7, geodata or data sets 10); the totals now read 911 files and 785 entries because batches L461 and L462 wrote followups after the author's search, which is a minor note under the COUNTS rule (the stated 909 and 784 matched when the search ran and in my r1 review). String scan of r2: no cut string, unbalanced bracket, trailing colon, comma or conjunction in any changed field. 19-2041.01 (sha 9bfd4a60..., not in scope) is unchanged on disk.",
+ "followupVerdicts": [
+  {
+   "item": "rows []",
+   "verdict": "OK: no new row, as r1; term counts reproduce as labelled (see checked); WORK-LEDGER counts as in the r1 review."
+  },
+  {
+   "item": "amendsDrafts []",
+   "verdict": "OK: none proposed, so no base draft to check."
+  },
+  {
+   "item": "holders named for 19-2042.00 (r2)",
+   "verdict": "OK: L425 WORK-ORDER amendment point (2), L186 amendment of L183 point (3), L183 point (3), L170 point (4) and L137 point (2) exist in the files named (latest revision of each batch, sha256 equal to the ledgers) and hold what the rows say; L423 is correctly said not to hold the sender's side. The earlier HOLD reason is fixed."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Carried over from the r1 review and deliberately not changed by the author (revision.reason): the same holder bundle is repeated on all ten rows, including 20392 (inspecting construction with test equipment) and 3714, where only the L425 point (2) result and L186 point (3) sample apply; over-broad, not false.",
+   "fix": "Optional: trim each row to the holders that fit its act."
+  },
+  {
+   "severity": "minor",
+   "text": "Carried over: records[2] lists booking fields without 'including' (a booking also needs a Service and has a status), and records[3] says 'supplier' where the v1 expense form labels the field Vendor; notes.precedentsUsed still says two payloads (L185c2, L185c3) were downloaded for this batch, which this dossier does not use.",
+   "fix": "Optional edits in a later revision."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts of the follow-up index (909 files, 784 entries) were true when the author searched; now 911 and 785 because L461 and L462 wrote files afterwards. Not a hold under the COUNTS rule.",
+   "fix": "none"
+  }
+ ]
+}

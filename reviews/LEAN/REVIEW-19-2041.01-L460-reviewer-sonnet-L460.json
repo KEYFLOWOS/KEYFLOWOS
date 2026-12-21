@@ -1,0 +1,56 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L460",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2041.01-L460.json",
+  "sha256": "9bfd4a60e5ccf0a35276141c3d78ddda0ad46cac2b3c89b524bef90f7df67e1c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "67a19b434cdc1689a10cb8e603701680ad96405cf02265675b334a35a2056f0b"
+ },
+ "result": "PASS",
+ "checked": "Climate Change Policy Analysts (19-2041.01), tier C, 14 rows: 0 covered, 3 partial (16850, 16841, 16845), 11 missing, recounted by script from productGaps; row count equals the 14 O*NET tasks and gap order equals coreDuties order. Payload sha256 matched the brief (9bfd4a60...); lean_check LEAN_OK and lane_check LANE_OK run by me. O*NET by script on the pinned CSVs: 14 Core and 0 Supplemental tasks at task_statements.csv:4632-4645, text, type, importance and both row numbers of every duty equal to task_statements and task_ratings (126 rating rows 40241-40366), order (Core, descending IM, ties in file order) and all 14 'above N' ranks reproduce; 25 software rows 16514-16538 match all 25 tool entries (Hot Y 13, In Demand Y 3 = Excel, Office, PowerPoint); description occupation_data.csv:232; related_occupations.csv:4362-4381 (20 rows) lists 11-1011.03, 13-1199.05, 19-2041.00/.02/.03, 19-2021.00, 13-2054.00 as the dossier says; 0 emerging tasks; relevance.csv:232 (tier C) and lane file line 524 match at c87f181 and neither id is in leanCertifiedIds or depthCertifiedIds. Product: git archive of 8774648650 (no checkout); all 36 cited paths resolve in range and the key lines were read: documents.controller.ts:21 (@HiddenModuleWrites legal/operations = operations write), documents-tab.tsx:287-296 and 654-656, page.tsx:725 and 909-912 (four statuses complete), documents.service.ts:235-246 and 520-525 (approvedBy/approvedAt), DocumentInstance has no contact field (schema 7033-7071), Gmail send route at revenue write with to/subject/htmlBody only (commerce.controller.ts:1588-1590; DTO 117-128), compose-modal.tsx:402-409 one email per recipient, email-editor.tsx toolbar (headings, lists, links, alignment), crm contact/note/task routes at crm write, quote and invoice routes at revenue write, public quote accept, calendar create at bookings write, nine approval types and their filing levels (approval-request.service.ts:15-25), approve at operations write (approval.controller.ts:134-135), Staff preset (team/page.tsx:113-126: settings, team, ai none, connect none for every role, bookings write, read elsewhere), policy-engine 20% and 500 rules, autonomy and authority-grant labels, contact status values Lead/Prospect/Client/Lost. Hidden modules: Projects, Campaigns and Social are deferred (v1-modules.ts:515-521, 728-733, 756-761) and none counts; operations hubs are hidden but the generator is reached through Settings > Business profile > Outputs. The 3 partials were tested against the rating rule and certified payloads (sha256 matched the ledgers; row text, status, occupation and ledger of all 94 precedent labels across both dossiers asserted by script, 0 mismatches): 16850 follows L185c3 15373 and L300 19978 (partial), reverse L404r2 1523 (missing, charts only); 16841 follows L419 20191 (partial; the nearest 19-2 sibling L437r2 20211, 'scientific atmospheric or climate reports, articles or texts', is also partial) with reverse L167c2 1496 (missing, no client); 16845 follows L323 23907 and L185c2 15972 (partial) with reverse L431 23962 (missing on D-381). Each names a document (reports, memoranda and briefs; reports; grant applications) and the owner holds operations write plus settings read; none rests on D-381, a healthcare question or an unruled owner question (L049 is cited only for the record held by a draft). The 11 missing rows (analytical support, propose policy, analyse, legislative recommendations, present, gather, review, promote, research, develop programmes, present and defend) are analysing, advising, research, presenting, conferring or 'develop' acts and match L404r2, L185c2, L185c3, L300, L271r2, L385, L174c2, L234c1, L277, L400 missing rows; reverse check on record or report rows rated missing found none. No policy position is stated as fact and no law, treaty, programme, regulator or body is named (scanned for Act, treaty, convention, regulated, licence, standard, Board, Authority, ISO: only O*NET words, the product checklist text and 'none named' statements); licensing unknown, UNVERIFIED, body null; T&T note UNVERIFIED. Private-consultancy framing cites L033 FU-ATLAS-PUBLIC-BODY-SCOPE (a public body is not v1's customer, as drafted, with the L167 amendment on public research institutes) and L049 FU-ATLAS-DONATIONS (open owner question on non-profits; point (4) grant application record, with L183 saying for-profits need it too) correctly. Counts reproduced: 3,431 .ts/.tsx/.prisma files after the stated exclusions, 0 lines each for climat, geolog, geoscien, seismi, borehole(s), mineral(s), grant application(s), 11 lines in 3 files for legislat (9 in document-blueprints.ts, ai-advisor 1125, documents.service 153), onboarding matcher replayed ('climate policy consultancy' 1.1 Consulting on 'consult'; 'climate change policy analysis' no keyword, fallback Consulting), emit search 1 line (briefing.generated, morning-briefing.service.ts:208) so ownedEvents [] claims nothing and calendar_event.* (bridge /^calendar\\./ at :88) is correctly not claimed. Absolute-word scan: 113 distinct sentences listed by script across both dossiers, about 30 checked against code or CSVs. Every string of this dossier checked by script for unbalanced brackets, ': .', trailing comma, colon, 'and' or 'or', and text cut mid-list: none. Task ids from another occupation: only the timing note's 'row 19760' (see findings).",
+ "followupVerdicts": [
+  {
+   "item": "rows []",
+   "verdict": "OK: no new row proposed; a search over the 909 drive/LEAN-L*-followups*.json and lean-L*/followups*.json files (784 FU entries under rows or amendsDrafts, this batch excluded) reproduces by script: 0 each for policy brief/analysis, geophysic, seismic, outcrop, chain of custody; climat 3, policy briefs/testimony 3, legislat 2, grant applications 2, geolog 2, core samples 2, boreholes 7, geodata or data sets 10; WORK-LEDGER at 8774648650 has 106 in_flight, 361 follow_ups, 171 owner_queue rows and the searches reproduce (0 for climat, geolog, geoscien, legislat, policy brief, borehole; grant 2 rows, samples 3 rows, none relevant)."
+  },
+  {
+   "item": "amendsDrafts []",
+   "verdict": "OK: no amendment proposed, so no base draft to check."
+  },
+  {
+   "item": "holders named for 19-2041.01",
+   "verdict": "OK: L036 FU-ATLAS-DELIVERABLE-REVISION with L048 (consultancy report as a client deliverable on the generator), L155 and L310-r2; L011 FU-ATLAS-RECORD-FILING; L049 FU-ATLAS-DONATIONS point (4) grant application record with L183 amendment (for-profit too); L033 FU-ATLAS-PUBLIC-BODY-SCOPE with L167: all exist in the files named, latest revision of each batch, and hold what the rows say."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong or fabricated fact, false product claim or missing field found. All three partials rest on a named document, the generator at operations write with settings read, and match certified siblings; the 11 missing rows are analysing, advising, research, presenting, conferring or 'develop' acts; no policy position, law, treaty or body is named; the follow-up holders named on the rows exist and hold what is said.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The timing note (finalCheckUtc.note) says \"row 19760's data sentence\"; 19760 is a task of 19-2042.00 in the same batch, not a row of this dossier, and the occupation is not named (the sister file's note likewise names row 16845).",
+   "fix": "Write 'row 19760 of the 19-2042.00 dossier' in the timing note."
+  },
+  {
+   "severity": "minor",
+   "text": "The nearest 19-2 sibling of row 16841, certified L437r2 row 20211 (19-2021.00, prepare scientific atmospheric or climate reports, articles or texts, partial on the client report) is not named on the row; it agrees with the partial rating.",
+   "fix": "Optionally add L437r2 20211 to the 'Rated as' list of 16841."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 16850 and 16841 say the generated document 'downloads as a text file' (page.tsx:725); the document page also has Print and Save to Google Drive (export-html). The conclusion that a figure or table cannot be sent with the brief holds for the Gmail send (no attachment), so no status changes.",
+   "fix": "Optionally say 'including a text file download, a print view and a save to Google Drive'."
+  },
+  {
+   "severity": "minor",
+   "text": "precedentCountNote: 773 certified ids and 7 certified 19-2 payloads reproduce exactly at atlas c87f181 (by git show of the ledgers). '436 read from local copies' is a snapshot of the local disk; with the author's own glob I now find 439 of the 773 (more files have landed since). Not a hold under the COUNTS rule.",
+   "fix": "none"
+  }
+ ]
+}
