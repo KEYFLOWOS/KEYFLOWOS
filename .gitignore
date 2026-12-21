@@ -26,6 +26,8 @@ node_modules/
 
 # Secret files
 attached_assets/client_secret*
+# Archived legacy Replit attachments moved to private Drive (D-414 / OQ-ATTACHED-ASSETS-DRIVE)
+attached_assets/
 *.json.bak
 
 # OS files
