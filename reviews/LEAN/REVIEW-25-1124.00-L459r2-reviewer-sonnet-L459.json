@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L459",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1124.00-L459r2.json",
+  "sha256": "96e9fb60b52d9b488133104a04087428e3631e0a94448b679e8bec05478242eb"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The '6357' that remains in the r2 payload (productGaps[2].product, 'L435 row 6357 missing') is the L435 sibling's own row id, correctly named as a sibling, not a duty id of this dossier. The duty ids of the journey are 6337, 6335, 6340, 6334, 6341, 21131, all 25-1124.00 tasks.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The r1 minor findings (batch labels, 7454 corpus figure, cite nits) are not acted on, as the revision states; they stay minor and the counts still hold at their named commits.",
+   "fix": "None."
+  }
+ ],
+ "checked": "Delta review of 25-1124.00 Postsecondary Foreign Language and Literature Teachers, revision r2, against my r1 HOLD (REVIEW-25-1124.00-L459-reviewer-sonnet-L459.json). sha256 of LEAN-25-1124.00-L459r2.json and followups.json match the brief. By recursive script diff of r1 and r2 JSON, the only differences are batch 'L459' -> 'L459r2', the added revision object, and journey[3].duty '6357' -> '6334'; no status, row, count, cite or text changed. O*NET 31.0 task_statements.csv line 6591 is 25-1124.00 task 6334 'Evaluate and grade students' class work, assignments, and papers.' (Core); line 6619 shows 6357 belongs to 25-1125.00 History Teachers. The journey[3] step (grading assignments, papers and examinations and typing the course grade into a Number custom field) matches that task; task 6334 is a productGaps row (missing) and the six journey duties are all 25-1124.00 ids. Its two cites (custom-field-definition.dto.ts:3-13, nine types; crm.controller.ts:738-743, crm write contact update) resolve at pin 8774648650f404d738535b212cb74638eb9b8f81 (no checkout). dutyscan.py prints DUTYSCAN_OK; lean_check prints LEAN_OK; lane_check prints LANE_OK. Follow-ups file unchanged (no rows or amendments), previously PASS. Revision note is accurate: cause and fix described match the diff."
+}

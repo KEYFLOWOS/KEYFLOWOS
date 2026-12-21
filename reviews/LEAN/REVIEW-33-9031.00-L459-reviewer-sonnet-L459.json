@@ -1,0 +1,33 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L459",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-33-9031.00-L459.json",
+    "sha256": "5fb986bcde61463d3332ff119472d8df8fcd4b57c71669086c9e76c6266c1a68"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Consistency-pass note, not a hold: row 4408 is rated missing because its written half is a suspicion record (a person-linked record the never-store rule on criminal and suspicion data keeps out of KEYFLOW). Certified L222c1 2109, L311 9455, L292 23057 and L150c2 11120/11121 are partial on a written report that names no person, and this dossier's own partial 21145 is partial on a person-free shift log. The departure is right and in the safer direction: it rests on no unruled owner question (L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE is only cited), and the reason is stated. It leaves a mild inconsistency among person-record 'report' rows in 33-3012, 33-3051, 33-9091 and 33-9031.",
+      "fix": "Consistency pass to decide one rule for report rows whose written half holds person data."
+    },
+    {
+      "severity": "minor",
+      "text": "Regulated gaming is stated correctly: excluded for v1 (Q2, LC-D55b, V1-SCOPE-EXCLUSIONS.json, FU-ATLAS-GAMING-SCOPE EXCLUDED_V1); 33-9031.00 itself is not on the exclusion list and the frame is a private security firm. No row rests on gaming.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Counts are at the named commit 4cd912c; atlas is now cbde3c1 (only L456 and L457 changed), which touches no 33-9 precedent.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up draft count: the author's 784 entries equal the id-bearing entries; my count is 785 because one L122 amendment is keyed 'amends'. A lean-L460 followups.json appeared after the author's count (909 files now); no hit changes.",
+      "fix": "None."
+    }
+  ],
+  "checked": "33-9031.00 Security Guards and Gambling Surveillance Officers framed as a private security firm. Payload sha256 matches the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: 8 tasks at task_statements.csv 10788-10795, every id, text, type and importance value; 72 rating rows at 94115-94186; 8 software rows 25096-25103 (5 hot, 1 in-demand); occupation_data row 549; all rank claims reproduce. Row count 8 = 0 covered, 1 partial (21145, shift log naming no person), 7 missing; one row per task. 26 cited certified Lxxx row refs and the 'N of M certified rows' counts all reproduce against 8 certified 33-9 payloads and sibling precedents (zero bad). Row 4408 judged against L222c1 15255 (person-record, missing) versus L222c1 2109, L311 9455, L292 23057, L150c2 11120/11121 (person-free report, partial): departure is defensible under the never-store rule and is a consistency note, not a hold. All 53 unique path:line cites resolve at pin 8774648650; asset registry panel, business-assets controller and asset.* emit helper lines match. ownedEvents is empty; the emitter search finds only asset.* in asset.service.ts (lines 76, 139, 157, 194, 209), none claimed as owned by this role. Officer role does not use the document generator or Asset Registry; supervisor holds operations write, settings read and content write. Term searches reproduce (surveillance: 4 marketing-research lines only; cctv, footage, casino, gambl, gaming as the dossier states). Gaming: excluded for v1, stated correctly, no row rests on it. String scan: no unclosed bracket, no trailing ': .', no text cut mid-list; no unsourced law, licence or regulated claim; no clinical datum. Follow-ups: followups.json has no rows or amendments; holders L003 INCIDENT with L059 and L017, EQUIPMENT-REGISTER, L011, L017 GAMING-SCOPE, L272 INVESTIGATION-SUBJECT-SCOPE, L061 SITE-DIARY, L004, L013 opened in drive/ and name the gap."
+}

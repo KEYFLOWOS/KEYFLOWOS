@@ -1,0 +1,48 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L459",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-1124.00-L459.json",
+    "sha256": "364e5a26156033bfb84e33d3b0c2df20068e4b9922b0260dd518391f9f51ac14"
+  },
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "journey[3].duty is \"6357\". That is the O*NET task id of History Teachers, Postsecondary (25-1125.00) for \"Evaluate and grade students' class work...\". The matching task of 25-1124.00 is 6334 (task_statements.csv, 25-1124.00 block, rows 6589-6612). lean_check does not catch a wrong-occupation id that exists in the table.",
+      "fix": "Change journey[3].duty from \"6357\" to \"6334\"; no other field needs to change."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 6338 (examinations) is rated partial through the document generator. This is borderline under 'generator only when the task names a document', but it matches 29 of 31 certified rows of the same statement (L420 6008, L239c1 5830 and others), so it is not a hold.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "derivedFrom/precedent text cites superseded batch labels (L120r2, L125r2, L130r2, L143r2, L123r2, L128r2, L129r2, L132r2), while the 33-9031 dossier uses the current c2 names. The labels come from the brief's own D63 text; L125r2 row 17101 could not be verified locally.",
+      "fix": "Optional: use current batch names in the consistency pass."
+    },
+    {
+      "severity": "minor",
+      "text": "The dossier says L456 (25-1032.00) was uncertified. That was true at authoring; it is now certified as L456r2 (A503). All L456 row ids and statuses match both r1 and r2.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "The '7454 rows' corpus figure reproduces only from the author's own corpus.json (378 of 773 certified payloads). Counts at the named commit 4cd912c match; later ledgers (cbde3c1: L456 and L457 only) did not change any 25-1 or 33-9 precedent.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Cite nits: documents.service AI call is at :235 here (:233 in other dossiers); the 'Tone select at :656' cite points to the value={genTone} line of the select.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Uploads claim: the server checks content type only when one is sent; the web clients always send it, so 'a video file cannot be uploaded through the web upload route' holds for v1 web.",
+      "fix": "None."
+    }
+  ],
+  "checked": "25-1124.00 Postsecondary Foreign Language and Literature Teachers. Payload sha256 matches the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: 24 tasks (20 core, 4 supplemental) at task_statements.csv 6589-6612, every id, text, type and importance value; ratings rows 57557-57772; 28 software rows (9 hot, 1 in-demand); occupation_data row 330; all 'above N' ranks reproduce. Row count 24 = 0 covered, 8 partial (6335, 6337, 6338, 6341, 6342, 21131, 6349, 6354), 16 missing; one row per task. Every partial and missing row compared with the certified 25-1 siblings L420, L432, L435, L440, L442 and L456r2 (A503): zero differences wherever the statement exists; all 'N of M certified rows' counts and 29 cited Lxxx row refs reproduce. All 87 unique path:line cites resolve at pin 8774648650 and the content matches the claims (custom-field types, Staff preset, email editor, Gmail DTO, flow reminder conditions, plan limits, stock reasons, approval map, policy engine, calendar dialog fields, documents status/approver/email/download, uploads allow-list). Document generator only where a task names a document, reached by operations write plus settings read; Lecturer role holds both. Group class is not held as one booking per student. ownedEvents is empty and the emitter search finds no matching v1 emitter prefix. Term searches over 3,431 files reproduce (0 hits for the foreign-language, study-abroad, syllabus, lecturer, casino and gaming terms). Regulated gaming is not used by any row. Row 'abroad' and absolute-word sentences sampled and true. String scan: no unclosed bracket, no trailing ': .', no text cut mid-list; the only paren imbalance is literal code text .emit(. No unsourced law, licence or regulated claim and no clinical datum. Follow-ups: followups.json has no rows or amendments; all cited holders opened in drive/ and name the gap (L068, L179, L239, L002, L049, L023, L033, L013, L004, L031, L061, L003, L011, L017, L272). Defect found: journey[3].duty 6357 should be 6334."
+}
