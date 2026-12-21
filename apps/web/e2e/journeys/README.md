@@ -169,16 +169,18 @@ its own).
 
 ## Running it
 
-CI: `.github/workflows/e2e-live.yml` (manual dispatch). Each variant job
-builds the server and the web, boots the API with that variant's environment,
-then runs three Playwright steps on both projects, each into its own folder
-(`--output`, since Playwright empties its output folder when a run starts):
+CI: `.github/workflows/e2e-live.yml` (runs automatically on every push to `main`
+and on a nightly schedule at 06:00 UTC, plus manual `workflow_dispatch`). Each
+variant job builds the server and the web, boots the API with that variant's
+environment, then runs three required Playwright steps (zero `continue-on-error`)
+on both projects, each into its own folder (`--output`, since Playwright empties
+its output folder when a run starts):
 
 | Step | Output | Verdict |
 |---|---|---|
-| `release0-live.spec.ts` | `test-results/release0-live` | Required. Uploaded as its own artifact, `release0-live-trace-<variant>` (the R0-25 closedBy evidence). |
+| `release0-live.spec.ts` (`--workers=1`) | `test-results/release0-live` | Required. Runs with `--workers=1` so `phone` and `desktop` do not collide on `release0-live.spec.ts`'s `RUN` prefix without editing closedBy evidence (`FU-L-065` / `RND-D` G2). Uploaded as its own artifact, `release0-live-trace-<variant>` (the R0-25 closedBy evidence). |
 | `harness-self-check.spec.ts` | `test-results/journey-harness` | Required. |
-| this folder, less the self-check (`--grep-invert @harness`) | `test-results/journeys` | A RED report: the step continues on error, so it does not decide the job, unless the run is dispatched with `journeys_required` (GATE-JOURNEY-RUN). |
+| this folder, less the self-check (`--grep-invert @harness`) | `test-results/journeys` | Required (zero `continue-on-error`, P287). Runs even if earlier steps failed so one run reports all three, and uploads per-step JSON results as `journeys-report-<variant>`. |
 
 The job summary names each step's verdict. The journeys' artifact
 (`journeys-<variant>`) holds every folder, the timings and the API log.

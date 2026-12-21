@@ -119,8 +119,8 @@ describe('P287 R6: backslash-newline template injection, project/spec alignment,
 
     // YAML NODE_OPTIONS on e2e-live.yml Playwright step
     const liveNodeOpts = LIVE_YAML.replace(
-      "        id: release0\n        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --output=test-results/release0-live\n        env:\n",
-      "        id: release0\n        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --output=test-results/release0-live\n        env:\n          NODE_OPTIONS: --require=/tmp/bypass.js\n",
+      "        id: release0\n        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --workers=1 --output=test-results/release0-live\n        env:\n",
+      "        id: release0\n        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --workers=1 --output=test-results/release0-live\n        env:\n          NODE_OPTIONS: --require=/tmp/bypass.js\n",
     );
     assert.notEqual(liveNodeOpts, LIVE_YAML, 'fixture must mutate release0 step env');
     assert.ok(validateE2eLiveWorkflow(liveNodeOpts).length > 0, 'must reject NODE_OPTIONS on e2e-live Playwright step');
