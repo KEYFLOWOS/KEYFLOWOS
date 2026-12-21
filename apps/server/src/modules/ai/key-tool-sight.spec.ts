@@ -17,11 +17,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { V1_HIDDEN_MODULES, v1ModuleSight, type V1HiddenModule } from '@keyflow/shared';
 import {
+  CARRIED_SIGHT_MAX_AGE_MS,
   LEGACY_LIST_TTL_MS,
   invalidateKeyToolSight,
+  isKeyToolSightFresh,
+  keyToolSightFor,
   keyToolSightFrom,
   keyToolSightInvocationRefusal,
   resolveKeyToolSight,
+  toolSightCarriedBy,
 } from './key-tool-sight';
 import { v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist';
 import { getToolByName } from './flow-tool-registry';
@@ -187,5 +191,43 @@ describe('KEY-TOOL-DOMAIN-HIDE: one sight per business, from its own records and
     const prisma = prismaDouble({});
     await expect(keyToolSightInvocationRefusal(prisma, 'biz_i', 'EXECUTE_TOOL', { toolName: 'crm_add_task' })).resolves.toBeNull();
     expect(prisma.client.business.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('[KTS-07] (FU-KTDH-PHONE-SIGHT-AGE) carried sights expire after CARRIED_SIGHT_MAX_AGE_MS and on invalidation', async () => {
+    vi.useFakeTimers();
+    const prisma = prismaDouble({ advancedCrm: false });
+    const reader = { getLegacyModules: vi.fn(async () => ['projects']) };
+
+    const carried = keyToolSightFrom('biz_age_1', ['projects'], { advancedCrm: true });
+    expect(typeof carried.resolvedAt).toBe('number');
+    expect(isKeyToolSightFresh(carried, 'biz_age_1')).toBe(true);
+    expect(isKeyToolSightFresh(carried, 'biz_other')).toBe(false);
+
+    // Within max age, keyToolSightFor reuses carried sight without touching DB, and toolSightCarriedBy returns it.
+    vi.advanceTimersByTime(CARRIED_SIGHT_MAX_AGE_MS - 1);
+    expect(toolSightCarriedBy({ toolSight: carried }, 'biz_age_1')).toBe(carried);
+    const reused = await keyToolSightFor(prisma, 'biz_age_1', carried, { legacyModules: reader });
+    expect(reused).toBe(carried);
+    expect(prisma.client.business.findUnique).not.toHaveBeenCalled();
+
+    // At/past CARRIED_SIGHT_MAX_AGE_MS, carried sight is stale: toolSightCarriedBy returns null and keyToolSightFor re-resolves.
+    vi.advanceTimersByTime(1);
+    expect(isKeyToolSightFresh(carried, 'biz_age_1')).toBe(false);
+    expect(toolSightCarriedBy({ toolSight: carried }, 'biz_age_1')).toBeNull();
+    const refreshed = await keyToolSightFor(prisma, 'biz_age_1', carried, { legacyModules: reader });
+    expect(refreshed).not.toBe(carried);
+    expect(refreshed.offered('deals_create')).toBe(false);
+    expect(prisma.client.business.findUnique).toHaveBeenCalledTimes(1);
+
+    // Invalidation immediately expires a fresh carried sight even before CARRIED_SIGHT_MAX_AGE_MS elapses.
+    const fresh = keyToolSightFrom('biz_age_2', ['projects'], { advancedCrm: true });
+    expect(isKeyToolSightFresh(fresh, 'biz_age_2')).toBe(true);
+    vi.advanceTimersByTime(5);
+    invalidateKeyToolSight('biz_age_2');
+    expect(isKeyToolSightFresh(fresh, 'biz_age_2')).toBe(false);
+    expect(toolSightCarriedBy({ toolSight: fresh }, 'biz_age_2')).toBeNull();
+    vi.advanceTimersByTime(5);
+    const afterInv = await keyToolSightFor(prisma, 'biz_age_2', fresh, { legacyModules: reader });
+    expect(afterInv).not.toBe(fresh);
   });
 });

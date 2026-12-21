@@ -50,6 +50,12 @@ import {
 /** How long one server instance keeps a business's legacy list (I-6: the bound on a stale answer). */
 export const LEGACY_LIST_TTL_MS = 30_000;
 
+/**
+ * Maximum age of a carried `KeyToolSight` (e.g. held across a phone call or long-lived session)
+ * before callers must re-resolve it (FU-KTDH-PHONE-SIGHT-AGE; matches the I-6 staleness bound).
+ */
+export const CARRIED_SIGHT_MAX_AGE_MS = LEGACY_LIST_TTL_MS;
+
 /** One business's answer: which hidden modules it sees, and how much. */
 export interface KeyToolSight {
   readonly businessId: string;
@@ -59,6 +65,8 @@ export interface KeyToolSight {
   readonly settings: Readonly<Record<string, unknown>>;
   /** True when a read failed and this is the fail-closed answer. */
   readonly failedClosed: boolean;
+  /** Epoch ms when this sight was resolved, used to bound carried sight age (FU-KTDH-PHONE-SIGHT-AGE). */
+  readonly resolvedAt?: number;
   /** `off`, `read` or `full` for one hidden module. */
   moduleSight(module: V1HiddenModule): V1ModuleSightLevel;
   /** Why `toolName` (with `args`) is not available to this business, or null. */
@@ -92,7 +100,12 @@ export function keyToolSightFrom(
 export function keyToolSightOf(
   businessId: string,
   moduleSight: (module: V1HiddenModule) => V1ModuleSightLevel,
-  read: { legacyKeys?: ReadonlySet<string>; settings?: Readonly<Record<string, unknown>>; failedClosed?: boolean } = {},
+  read: {
+    legacyKeys?: ReadonlySet<string>;
+    settings?: Readonly<Record<string, unknown>>;
+    failedClosed?: boolean;
+    resolvedAt?: number;
+  } = {},
 ): KeyToolSight {
   const refusal = (toolName: string, args?: unknown): string | null => v1ToolSightRefusal(toolName, moduleSight, args);
   return Object.freeze({
@@ -100,6 +113,7 @@ export function keyToolSightOf(
     legacyKeys: read.legacyKeys ?? new Set<string>(),
     settings: read.settings ?? Object.freeze({}),
     failedClosed: read.failedClosed ?? false,
+    resolvedAt: read.resolvedAt ?? now(),
     moduleSight,
     refusal,
     offered: (toolName: string) => refusal(toolName) === null,
@@ -231,8 +245,27 @@ export async function resolveKeyToolSight(
 }
 
 /**
- * The sight a caller was given for this business, else a freshly resolved one. A sight for another business is
- * never reused.
+ * FU-KTDH-PHONE-SIGHT-AGE: returns true iff `sight` belongs to `businessId` and, when stamped with
+ * `resolvedAt`, has neither exceeded `maxAgeMs` nor been superseded by `invalidateKeyToolSight(businessId)`.
+ */
+export function isKeyToolSightFresh(
+  sight: KeyToolSight | null | undefined,
+  businessId: string,
+  maxAgeMs = CARRIED_SIGHT_MAX_AGE_MS,
+): boolean {
+  if (!sight || sight.businessId !== businessId) return false;
+  if (typeof sight.resolvedAt === 'number') {
+    if (!Number.isFinite(sight.resolvedAt)) return false;
+    const at = now();
+    if (at - sight.resolvedAt >= maxAgeMs) return false;
+    if (sight.resolvedAt <= (invalidatedAt.get(businessId) ?? -Infinity)) return false;
+  }
+  return true;
+}
+
+/**
+ * The sight a caller was given for this business (if still fresh), else a freshly resolved one.
+ * A sight for another business, an aged carried sight, or an invalidated sight is never reused.
  */
 export async function keyToolSightFor(
   prisma: PrismaService | null | undefined,
@@ -240,7 +273,7 @@ export async function keyToolSightFor(
   given?: KeyToolSight | null,
   options?: ResolveKeyToolSightOptions,
 ): Promise<KeyToolSight> {
-  if (given && given.businessId === businessId) return given;
+  if (given && isKeyToolSightFresh(given, businessId)) return given;
   return resolveKeyToolSight(prisma, businessId, options);
 }
 
@@ -292,10 +325,10 @@ export async function keyToolSightInvocationRefusal(
   return sight.invocationRefusal(toolOrActionName, payload);
 }
 
-/** The sight a dispatch context carries (`KeyDispatchAction.toolSight`), if it carries one for this business. */
+/** The sight a dispatch context carries (`KeyDispatchAction.toolSight`), if it carries a fresh one for this business. */
 export function toolSightCarriedBy(ctx: unknown, businessId: string): KeyToolSight | null {
   if (!ctx || typeof ctx !== 'object') return null;
   const sight = (ctx as { toolSight?: unknown }).toolSight as KeyToolSight | undefined;
-  if (!sight || typeof sight.refusal !== 'function' || sight.businessId !== businessId) return null;
+  if (!sight || typeof sight.refusal !== 'function' || !isKeyToolSightFresh(sight, businessId)) return null;
   return sight;
 }
