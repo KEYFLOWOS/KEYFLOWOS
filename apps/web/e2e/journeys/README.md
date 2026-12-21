@@ -194,7 +194,11 @@ Supabase and site URLs:
 ```sh
 E2E_LIVE=1 E2E_VARIANT=key-disabled E2E_API_URL=http://localhost:<api port> E2E_JWT_SECRET=<s> \
   E2E_WEB_COMMAND=standalone \
-  npx playwright test e2e/release0-live.spec.ts e2e/journeys/ --project=phone --project=desktop
+  npx playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --workers=1
+
+E2E_LIVE=1 E2E_VARIANT=key-disabled E2E_API_URL=http://localhost:<api port> E2E_JWT_SECRET=<s> \
+  E2E_WEB_COMMAND=standalone \
+  npx playwright test e2e/journeys/ --project=phone --project=desktop
 ```
 
 (or `E2E_NO_SERVER=1 E2E_BASE_URL=http://127.0.0.1:<port>` for a standalone
