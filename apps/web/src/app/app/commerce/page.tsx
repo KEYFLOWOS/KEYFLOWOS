@@ -230,6 +230,7 @@ export default function CommercePage() {
   const shellTab: RevenueTabKey = awaitingOrdersTab ? "snapshot" : shownTab;
 
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [openQuoteId, setOpenQuoteId] = useState<string | null>(null);
   const [recordDrawer, setRecordDrawer] = useState<{ entity: RecordDetailEntity; id: string } | null>(() => {
     const recordType = searchParams.get("recordType");
     const recordId = searchParams.get("recordId");
@@ -632,6 +633,8 @@ export default function CommercePage() {
             prefillItems={billing.pendingPrefill?.targetSegment === "quotes" ? billing.pendingPrefill.items : undefined}
             prefillToken={billing.pendingPrefill?.targetSegment === "quotes" ? billing.pendingPrefill._token : undefined}
             onPrefillApplied={billing.clearPrefill}
+            initialQuoteId={openQuoteId}
+            onInitialQuoteHandled={() => setOpenQuoteId(null)}
             onViewContact={(contactId) => router.push(`/app/crm/contacts/${encodeURIComponent(contactId)}`)}
           />
         </TabFrame>
@@ -698,9 +701,11 @@ export default function CommercePage() {
         quotes={quotes}
         currency={businessCurrency}
         onClose={closeRecordDrawer}
-        onOpenFullEditor={(entity) => {
-          if (entity === "quote") handleTabChange("quotes");
-          else if (entity === "invoice" || entity === "payment") handleTabChange("invoices");
+        onOpenFullEditor={(entity, id) => {
+          if (entity === "quote") {
+            setOpenQuoteId(id ?? recordDrawer?.id ?? null);
+            handleTabChange("quotes");
+          } else if (entity === "invoice" || entity === "payment") handleTabChange("invoices");
           else if (entity === "recurring") handleTabChange("recurring");
           closeRecordDrawer();
         }}
