@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L430",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2199.07-L430.json",
+  "sha256": "7e9b5ce7d15f3e8eaf3cb43c06ceb0ff0552e03e07460f2716dd92124d57a12e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "246b2ee8a83154c2a378f269f31a3cdbc5d2e079b14749a5e0fbf7bde9c5391f"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json match the brief. O*NET 31.0 for 17-2199.07 by script against the pinned CSVs: 26 tasks (task_statements.csv:3721-3746, 19 Core and 7 Supplemental), every task id, text, type, IM value, row cite and the Core-then-Supplemental importance order match; all 26 'above N' ranks recompute; 234 rating rows (32123-32356); 52 software rows (14374-14425) each matched on example, category, Hot and In Demand (25 Hot, 6 In Demand); occupation_data.csv:184; relevance.csv:184 (22.9, tier C) and membership in tierCAll; related_occupations.csv:3482-3501 and its 8 certified of 20. Gap counts recounted from productGaps: 26 rows, 0 covered, 4 partial (21055, 21056, 18203, 18187), 22 missing. Each of the 4 partials tested against the rating rule and the certified 17-2/17-3 siblings: 21055 (reports or proposals; L401r2 16537 and 16531, L417 16423, L174c2 20861 all partial), 21056 (documenting design processes; L415r2 16492, L417 16425, L253c1 1403 partial and L253c1 1402/L284 1431 missing as 'formulate/develop procedures' are correctly distinguished), 18203 (a history is a record, L417 16425, L416 21989), 18187 (purchase only; L415r2 16487 and L421 16598 partial, L419r2 22027 and L401r2 16539 missing, other 'select equipment' rows missing). The 22 missing rows tested for the reverse error: none names a document, report, record or schedule as the thing produced (analysis, design, research, testing, fibre work, training, attending, conferring, advising and judgement acts), and training 18206 correctly does not follow L044c1 21414 because no document is named. No partial rests on an unruled owner question: L036, L222, L152, L046 drafts say 'owner ruling first' but are cited only as holding the missing remainder. Shared-firm agreement between the two dossiers of the batch checked row by row: 21056/20385 both partial on the generated document, 18187/16709 both partial on the purchase record, testing, prototype, assembly, fibre, assist and analysis rows missing in both, and the roleAccess and approvals blocks are identical in the two files. All 123 'certified Lnnn row N (text; occupation, status, ledger)' citations in the two files were asserted by script against the current certified payloads (status, task text, occupation, ledger holding the payload sha256): 0 mismatches; the 12 and 15 precedent payload hashes in notes.precedentsUsed all match certified.py and their ledgers. Term searches reproduced by script on a git archive of 41775eb9d2: 3,439 .ts/.tsx/.prisma files; 'photon' 2 lines in 1 file, 'lasers?' 0, 'optic' 3 lines in 2 files, 'fib(er|re)s?' 0, 'clean ?rooms?' 0, 'design histor' 0, 'test data' 1; the onboarding replay (photonics engineering and photonics technician score 1.1 for Photography & Media, the tie to the earlier template; the five other phrases fall back to Consulting) reproduces; the emit search for the ownedEvents prefixes finds 0; the ten stock-writer files in marketplace, continental-ops, google-drive and site reproduce; WORK-LEDGER counts 106/361/171 reproduce with 0 hits for the searched words. Cites: all 146 path:line cites across both files resolve inside their files on the pin; the claims behind them were read in code (document generator at operations write via @HiddenModuleWrites('legal','operations'), statuses Draft/In Review/Approved/Archived, versions only on generate and AI tweak and none on a hand edit, DocumentInstance with no contact field, Gmail send DTO to/subject/htmlBody with no attachment, calendar dialog fields and no attendee, six booking statuses, six stock-adjustment reasons with the Manual-note rule, nine custom-field types, nine approval types and their filing levels, Staff preset bookings write and operations read, Free 1 and Flow 3 warehouses, equipment-register form fields, owner-only save route, TimeLogWidget on the booking drawer, uploads allow-list). No V1_HIDDEN_MODULES module is counted: documents sit under 'legal' (only /app/legal hidden, documents kept), Procurement and Suppliers are named as deferred and not counted, time-cost is not the hidden time_tracking module. No law, board, licence, standard or 'regulated' claim is named (ttNote and licensing are questions marked UNVERIFIED); no clinical datum or clinically named session appears. lean_check LEAN_OK (with --onet) and lane_check LANE_OK.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 21055 lists a quote's lines as 'a description, quantity and unit price and an optional product'; QuoteItem (schema.prisma:3594-3606) also holds a total, and the list is not hedged with 'including'.",
+   "fix": "Optional: say 'lines including a description, quantity and unit price'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 21055 names 'the report sent as a file, since a Gmail send carries no attachment' among the things not held, but its follow-up cites L036, L152, L222 and L011 and none says so in terms; the attachment gap is held in the amendments of FU-ATLAS-DELIVERABLE-REVISION (L048, L155, L310), L013 FU-ATLAS-RECORD-FILING and L223 FU-ATLAS-WORK-ORDER point (3). The document page's Email button only sends the document to the signed-in member's own inbox (page.tsx:687-699), so the claim itself is true.",
+   "fix": "Optional: cite one of those amendments on the row."
+  },
+  {
+   "severity": "minor",
+   "text": "records[4] and row 16732-style context keep the Compliance equipment register (reusable-capabilities store, owner-only save route) as 'held in part'; no status rests on it, so it is not an LC-D57 reliance, but it sits beside the LC-D57 capability engines on the same page.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "PROGRAMME-PLAN-001.json:17668 is the id line of MD-INV-EQUIPMENT-SERVER; the title naming calibration due is on :17669 and status todo is in the same object (verified).",
+   "fix": "Optional: cite :17668-17669."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts (11 certified 17-2, 8 certified 17-3, 8 of 20 and 10 of 20 related occupations certified) reproduce at atlas 22a5c2d, which is also the current atlas HEAD; follow-up file count 875 and 765 objects reproduce only when lean-L431/followups.json (written 10:12:27 UTC, after the author's index run) is excluded, as the 'present when fuidx.py ran' label says.",
+   "fix": "None."
+  }
+ ]
+}

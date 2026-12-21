@@ -1,0 +1,48 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L431",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-1041.00-L431.json",
+    "sha256": "3e4575c6abbfe202cfcb5cbe2bd6afb19b70b443236009578c8a6a36406ae5fc"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "followups.json checkedAgainst says 875 follow-up files; 876 exist now. The extra file lean-L430/followups.json was written after the author's read. The 765-entry count reproduces exactly.",
+      "fix": "none needed (timing only)"
+    },
+    {
+      "severity": "minor",
+      "text": "The records field lists quote lines as description, quantity and unit price, and the Booking fields without 'including'. A quote line also takes an optional productId and a booking has more fields. Neither is stated as complete and neither is an upload list.",
+      "fix": "add 'including' to both lists"
+    },
+    {
+      "severity": "minor",
+      "text": "The contact-page composer cite (contact-detail-info.tsx:119, 314) supports the Alt-email button and insight card only. The composer is also opened from the invoices panel and takes a typed recipient. True but narrow.",
+      "fix": "say 'opened from the contact page and the invoices panel'"
+    },
+    {
+      "severity": "minor",
+      "text": "Row 5425 says questionnaire answers stored per respondent are the owner question in the L271 amendment of L019. The L271 amendment actually names who may read participants' answers as an owner ruling. Loose wording.",
+      "fix": "quote the L271 wording"
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 23961/23962 and the amendment's D-381 point (1) could cross-reference L247 FU-ATLAS-DOCUMENT-WITHOUT-AI and L400 FU-ATLAS-FITNESS-STATUS-SCOPE question (1), which ask the same 'is a non-clinical consultancy a healthcare business' question.",
+      "fix": "add the two cross-references"
+    },
+    {
+      "severity": "minor",
+      "text": "precedentCountNote (7 certified 19-1 and 11 certified 17-2 payloads) matches at atlas 5e05ec8 and at HEAD 22a5c2d. Not a hold.",
+      "fix": "none"
+    },
+    {
+      "severity": "minor",
+      "text": "Partial 15216 (Gmail summary naming no person) differs from L167c2 1496 (missing) by named client contacts and a written summary. Defensible and matches L343 20865 and L129c2 17225.",
+      "fix": "none"
+    }
+  ],
+  "checked": "19-1041.00 epidemiologists. O*NET 31.0 by script: 16 tasks (14 Core, 2 Supplemental) at task_statements.csv:4492-4507, 144 rating rows, 42 software rows (Hot 14, In Demand 5), related-occupation rows, relevance.csv:223 tier C, emerging_tasks:87; all match. lean_check LEAN_OK, lane_check LANE_OK. 157 cites resolved at pin 41775eb9d2 and key lines read (Gmail send/DTO, generator controller:21, crm, quote/invoice, bookings, calendar, approvals, nav, v1 gate). Counts reproduced: 3,439 files, 0 hits for epidemiolog/outbreak/notifiable, 4 surveillance lines in 2 files, productGapsNote 16 rows (0/1/15) with gap ids equal to coreDuties. Onboarding replay scores. WORK-LEDGER novelty searches 0 rows. 54 precedent rows match certified payloads by sha256 and ledger. Special checks: no row or journey step puts a health datum, diagnosis or case record into KEYFLOW (OQ-ALB-01, D-395, D-396(1)); 15216 rests on the Gmail send, not the generator or D-381 (Gmail is not AI), 23962 missing and 23961 on the unruled D-381 question; L033 PBS amendment is new against all ~56 PBS amendments incl. L420 (none names human disease surveillance, case notifications or surveillance-unit programmes), base draft exists, quoted O*NET lines correct; no law, board or 'regulated' wording. ownedEvents [] so no emitter needed. Absolute-word sentences sampled (15+) all true."
+}

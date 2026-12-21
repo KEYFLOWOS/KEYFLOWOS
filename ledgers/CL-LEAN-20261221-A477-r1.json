@@ -1,0 +1,246 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A477-r1",
+  "ledgerSequence": "A477",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L430-L431",
+  "timestampUtc": "2026-12-21T10:33:07Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L431",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "17-2111.02",
+    "19-1041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-2111.02",
+      "title": "Fire-Prevention and Protection Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L431",
+      "authorBatch": "L431",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2111.02-L431.json",
+        "sha256": "cb37f50c3532e86dc0ec05b2f1b9b0e8827cfb7a141f6643ec0891b4e3993605",
+        "bytes": 73432,
+        "driveFileId": "1iGYdYgpGV9ikSGuQ78nDsuBznKrEQWEN",
+        "receiptFile": "LEAN-17-2111.02-L431-receipt.json",
+        "receiptSha256": "ba3fca622e887751c966c2f39329d19f225bc9eea7b6711b57a60a4b269b46cd",
+        "receiptDriveFileId": "1lFD7RCc1jSHc-aqo-gUe88JKx___WUKC"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L431",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2111.02-L431-reviewer-sonnet-L431.json",
+        "sha256": "3a8c91786bd6a849b6546acb8fb73d1d8077d3d94610184ac3ad2cc268995df3",
+        "branchPath": "reviews/LEAN/REVIEW-17-2111.02-L431-reviewer-sonnet-L431.json",
+        "driveFileId": "1GW8QYWwWrnVhtto6lp8Yr1JftD6sjy5d",
+        "receiptFile": "REVIEW-17-2111.02-L431-reviewer-sonnet-L431-receipt.json",
+        "receiptSha256": "989552757d1a901570adfaf2d029ae5529a3e4246d295e6892739a30587361a3",
+        "receiptDriveFileId": "1sUltsOYJZHfCPeuFg9501WxHT24-2eI8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-2111.02-L431.json), the only revision for this occupation in the batch folder, whose review (REVIEW-17-2111.02-L431-reviewer-sonnet-L431.json) is a PASS (no HOLD, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:167 score 22.7, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 17-2111.02: 14 rows: 0 covered, 2 partial (20383, 8992), 12 missing (8984, 8982, 8983, 24004, 8988, 8993, 23902, 8991, 8986, 8990, 8989, 8994). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L431, batch 'L431', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L431, model claude-sonnet-5-5, as found. Not a supersession: 17-2111.02 was never lean-certified before.",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 2,
+          "missing": 12,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "20383",
+              "8992"
+            ],
+            "missing": [
+              "8984",
+              "8982",
+              "8983",
+              "24004",
+              "8988",
+              "8993",
+              "23902",
+              "8991",
+              "8986",
+              "8990",
+              "8989",
+              "8994"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L431, one of its two occupations. Rows were written for this occupation's own tasks (rows_fire.py in /home/user/work/scratch/L431gen) and rated against the certified dossiers of the related occupations O*NET lists that certified.py names (33-2021.00 L170c3, related_occupations.csv:3162; 33-1021.00 L236c1, :3165; 47-4011.00 L184c1, :3167; 17-2081.00 L277, :3168; 33-2022.00 L242c1, :3163), the 17-2 siblings L284 (17-2141.00), L417 (17-2141.02) and the other 17-2 payloads certified.py lists, and the cross-domain L346r2 (15-1299.03) and L237c2 (25-3041.00) rows on written training materials, each payload matched by its sha256 (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py). || notes.precedentsUsed: Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 5e05ec8, each read from a local copy (in /home/user/work/payloads/ or a batch folder) whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L431gen); payloads downloaded from Drive for this batch (L129c2, L184c1, L142c2) had their sha256 checked before copying: L170c3 (33-2021.00, LEAN-33-2021.00-L170c3.json, sha256 70a805fc6cfc373411a7cb79656a1e2d7acbc2f52e022c70045633fe41aac052, certified by CL-LEAN-20261218-A312-r1.json); L236c1 (33-1021.00, LEAN-33-1021.00-L236c1.json, sha256 eb886ad8fcfeb1341747922f0f3fb83672084e087499db9ea35c0c90705c3e1e, certified by CL-LEAN-20261217-A301-r1.json); L184c1 (47-4011.00, LEAN-47-4011.00-L184c1.json, sha256 2e016969e2aa5f4b50a5279dc87f4216ec289d486587a7673aec65c424d617a7, certified by CL-LEAN-20261217-A304-r1.json); L277 (17-2081.00, LEAN-17-2081.00-L277.json, sha256 3da93a89f9ed1221e0ef9cf3a58b152449ba3ea34becaa9be6296b691d40d880, certified by CL-LEAN-20261218-A331-r1.json); L242c1 (33-2022.00, LEAN-33-2022.00-L242c1.json, sha256 119049efb4b3add482ad6a84f55f3dcad3e809e9dce87e560ddaba769ecd3e8e, certified by CL-LEAN-20261217-A301-r1.json); L284 (17-2141.00, LEAN-17-2141.00-L284.json, sha256 b1ceb550883c038470e86a7fb27a90b0dc5799b4d9f7ff146633ca8393a8ebb6, certified by CL-LEAN-20261218-A334-r1.json); L417 (17-2141.02, LEAN-17-2141.02-L417.json, sha256 bd9965a7a4e47864f70d9ee9da0dbd9b4225af99fc24f38586283f32d25c1aa6, certified by CL-LEAN-20261221-A463-r1.json); L346r2 (15-1299.03, LEAN-15-1299.03-L346r2.json, sha256 ba598df4e9f02d0490c8f4955ae2f1b39c6bd7eb2e291e44d5f49ce9a87d6181, certified by CL-LEAN-20261218-A400-r1.json); L237c2 (25-3041.00, LEAN-25-3041.00-L237c2.json, sha256 e54cce02509daac8018bfb73abb63e8e48346e8294b2ab60b3147975d6778b04, certified by CL-LEAN-20261217-A311-r1.json).",
+        "keyflowosPin": "KEYFLOWOS 41775eb9d2 (origin/main 41775eb9d2b8ae534f7377bcbf703e46b75f887d, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] REVIEW-17-2111.02-L431: followups.json checkedAgainst says 875 follow-up files; 876 exist now. The extra file lean-L430/followups.json was written after the author's read. The 765-entry count reproduces exactly. Fix suggested: none needed (timing only)",
+          "[minor] REVIEW-17-2111.02-L431: The records field lists quote lines as description, quantity and unit price, and the Booking fields without 'including'. A quote line also takes an optional productId and a booking has more fields. Neither is stated as complete and neither is an upload list. Fix suggested: add 'including' to both lists",
+          "[minor] REVIEW-17-2111.02-L431: The contact-page composer cite (contact-detail-info.tsx:119, 314) supports the Alt-email button and insight card only. The composer is also opened from the invoices panel and takes a typed recipient. True but narrow. Fix suggested: say 'opened from the contact page and the invoices panel'",
+          "[minor] REVIEW-17-2111.02-L431: scopeStatement/followUp attribute 'plan approval' (row 24004) and 'rule-making' (row 8988) to the L033/L170 PUBLIC-BODY-SCOPE drafts. L170 point (a) names inspection, enforcement, permits and investigations, not plan approval or rule-making; L184's amendment (building control authority reviewing plan applications) names plan review. Scope remark, not a product gap. Fix suggested: cite L184 for plan review or soften the wording",
+          "[minor] REVIEW-17-2111.02-L431: Row 20383 names Risk Assessment Report and Incident Report Template as nearest types; Health & Safety Policy (document-taxonomy.ts:310) is arguably nearer. Judgement, consistent with certified L170c3 23002. Fix suggested: optionally add Health & Safety Policy",
+          "[minor] REVIEW-17-2111.02-L431: precedentCountNote (11 certified 17-2 and 7 certified 19-1 payloads) matches at atlas 5e05ec8 and at HEAD. git diff ac0cd2d800..41775eb9d2 shows the 2 files stated. Not a hold. Fix suggested: none"
+        ]
+      }
+    },
+    {
+      "id": "19-1041.00",
+      "title": "Epidemiologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L431",
+      "authorBatch": "L431",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-1041.00-L431.json",
+        "sha256": "3e4575c6abbfe202cfcb5cbe2bd6afb19b70b443236009578c8a6a36406ae5fc",
+        "bytes": 76209,
+        "driveFileId": "1XerNVYMveQHrT2Xrl6pfZinrleanVz8s",
+        "receiptFile": "LEAN-19-1041.00-L431-receipt.json",
+        "receiptSha256": "d8dd9ed45c9a696b1fc0ea08bf9802872f5555a516cdcc9f95232cbe11820ca3",
+        "receiptDriveFileId": "1fN-1uJecsN3cVNP-cPJEof4laiElF_mb"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L431",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-1041.00-L431-reviewer-sonnet-L431.json",
+        "sha256": "db88c73662d5195443507fc9438c50a18c3a0c3ec914813882ddb255c20b8c19",
+        "branchPath": "reviews/LEAN/REVIEW-19-1041.00-L431-reviewer-sonnet-L431.json",
+        "driveFileId": "1Zf_3i0wfG_a-1obaO7lJyeJYpez4uT35",
+        "receiptFile": "REVIEW-19-1041.00-L431-reviewer-sonnet-L431-receipt.json",
+        "receiptSha256": "3755b2fbe5eb22853e2585203a67353c6d3ac8e49f7845eebbfb537826bc20d6",
+        "receiptDriveFileId": "1cQnUSEvJslh8bX4fVp13aZkD_AFxIx4C",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-1041.00-L431.json), the only revision for this occupation in the batch folder, whose review (REVIEW-19-1041.00-L431-reviewer-sonnet-L431.json) is a PASS (no HOLD, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:223 score 22.6, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 19-1041.00: 16 rows: 0 covered, 1 partial (15216), 15 missing (5421, 5422, 15217, 15215, 5423, 5425, 23961, 5429, 23962, 5424, 5426, 5427, 5428, 5430, 5432). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L431, batch 'L431', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L431, model claude-sonnet-5-5, as found. Not a supersession: 19-1041.00 was never lean-certified before.",
+        "counts": {
+          "rows": 16,
+          "covered": 0,
+          "partial": 1,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "15216"
+            ],
+            "missing": [
+              "5421",
+              "5422",
+              "15217",
+              "15215",
+              "5423",
+              "5425",
+              "23961",
+              "5429",
+              "23962",
+              "5424",
+              "5426",
+              "5427",
+              "5428",
+              "5430",
+              "5432"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L431, one of its two occupations. Rows were written for this occupation's own tasks (rows_epi.py in /home/user/work/scratch/L431gen) and rated against the certified dossiers of the related occupations O*NET lists that certified.py names (29-1229.05 L129c2, related_occupations.csv:4202; 25-1071.00 L364r2, :4215; 21-1091.00 L142c2, :4218; 15-1211.01 L228r2, :4213), the 19-1 siblings L343 (19-1011.00), L278 (19-1012.00), L167c2 (19-1023.00), L411r2 (19-1031.00) and L226c1 (19-1032.00), each payload matched by its sha256 (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py). || notes.precedentsUsed: Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 5e05ec8, each read from a local copy (in /home/user/work/payloads/ or a batch folder) whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L431gen); payloads downloaded from Drive for this batch (L129c2, L184c1, L142c2) had their sha256 checked before copying: L129c2 (29-1229.05, LEAN-29-1229.05-L129c2.json, sha256 b95531c5e47ca11ea5a02ce7d7a0206541e52c5e84744546764cd34396c51beb, certified by CL-LEAN-20261217-A299-r1.json); L228r2 (15-1211.01, LEAN-15-1211.01-L228r2.json, sha256 6164eb01e085186a70f20563a97db920ea33576f4b52861fc44fef9d56d924fa, certified by CL-LEAN-20261216-A244-r1.json); L364r2 (25-1071.00, LEAN-25-1071.00-L364r2.json, sha256 0bd4d5398d3280b3716e94c04b963b3cf7683f84eadb91d4cc60f629a4389908, certified by CL-LEAN-20261218-A418-r1.json); L142c2 (21-1091.00, LEAN-21-1091.00-L142c2.json, sha256 5bc9b1ce07aa72def7a8220c45696044ad47dad9e3581a54828a0f5da358b503, certified by CL-LEAN-20261217-A294-r1.json); L343 (19-1011.00, LEAN-19-1011.00-L343.json, sha256 2893888a7b007e255f3e3e9d71324c68f66771daa165743d7cc77c6a00a9eb07, certified by CL-LEAN-20261218-A389-r1.json); L278 (19-1012.00, LEAN-19-1012.00-L278.json, sha256 0559593a6639fccbf2d8dbd0dfeb2c71d19166123bc4137b6d60dd880cf782ae, certified by CL-LEAN-20261218-A327-r1.json); L167c2 (19-1023.00, LEAN-19-1023.00-L167c2.json, sha256 24f37d9bff0c5a1826a1d3754fc66c51216f31bbc4bb19b78e6d68489af990bf, certified by CL-LEAN-20261217-A308-r1.json); L411r2 (19-1031.00, LEAN-19-1031.00-L411r2.json, sha256 664b0334a31abd7625bfd07f6c914121835adbc91a4017d5ac6049d26f93446c, certified by CL-LEAN-20261221-A457-r1.json); L226c1 (19-1032.00, LEAN-19-1032.00-L226c1.json, sha256 9658825a44960799efd9b02fc2b82c8e3e9766c43743952d68669adc635b9140, certified by CL-LEAN-20261217-A308-r1.json).",
+        "keyflowosPin": "KEYFLOWOS 41775eb9d2 (origin/main 41775eb9d2b8ae534f7377bcbf703e46b75f887d, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] REVIEW-19-1041.00-L431: followups.json checkedAgainst says 875 follow-up files; 876 exist now. The extra file lean-L430/followups.json was written after the author's read. The 765-entry count reproduces exactly. Fix suggested: none needed (timing only)",
+          "[minor] REVIEW-19-1041.00-L431: The records field lists quote lines as description, quantity and unit price, and the Booking fields without 'including'. A quote line also takes an optional productId and a booking has more fields. Neither is stated as complete and neither is an upload list. Fix suggested: add 'including' to both lists",
+          "[minor] REVIEW-19-1041.00-L431: The contact-page composer cite (contact-detail-info.tsx:119, 314) supports the Alt-email button and insight card only. The composer is also opened from the invoices panel and takes a typed recipient. True but narrow. Fix suggested: say 'opened from the contact page and the invoices panel'",
+          "[minor] REVIEW-19-1041.00-L431: Row 5425 says questionnaire answers stored per respondent are the owner question in the L271 amendment of L019. The L271 amendment actually names who may read participants' answers as an owner ruling. Loose wording. Fix suggested: quote the L271 wording",
+          "[minor] REVIEW-19-1041.00-L431: Rows 23961/23962 and the amendment's D-381 point (1) could cross-reference L247 FU-ATLAS-DOCUMENT-WITHOUT-AI and L400 FU-ATLAS-FITNESS-STATUS-SCOPE question (1), which ask the same 'is a non-clinical consultancy a healthcare business' question. Fix suggested: add the two cross-references",
+          "[minor] REVIEW-19-1041.00-L431: precedentCountNote (7 certified 19-1 and 11 certified 17-2 payloads) matches at atlas 5e05ec8 and at HEAD 22a5c2d. Not a hold. Fix suggested: none",
+          "[minor] REVIEW-19-1041.00-L431: Partial 15216 (Gmail summary naming no person) differs from L167c2 1496 (missing) by named client contacts and a written summary. Defensible and matches L343 20865 and L129c2 17225. Fix suggested: none"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L431",
+        "file": "LEAN-L431-followups.json",
+        "sourceFile": "followups.json (batch folder L431; r1, the only followups file of the batch, accepted by the PASS review), uploaded as LEAN-L431-followups.json",
+        "sha256": "304cb516905e78e36d7ac7744998360ac6487373d974c9636b17b7aa9f0fc3bd",
+        "bytes": 10963,
+        "driveFileId": "1aOD9NmPpTTtTBQIi4E283k759Ujb8UWi",
+        "receiptFile": "LEAN-L431-followups-receipt.json",
+        "receiptSha256": "38d06e24652f9cf68f11455d1652e5c019cd80f80f680dd944812a6219b7f386",
+        "receiptDriveFileId": "1oLMx18cW6SqHwRBJ8CC2yufkRK7WK-mP",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L431",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-19-1041.00-L431-reviewer-sonnet-L431.json",
+          "sha256": "db88c73662d5195443507fc9438c50a18c3a0c3ec914813882ddb255c20b8c19",
+          "branchPath": "reviews/LEAN/REVIEW-19-1041.00-L431-reviewer-sonnet-L431.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L431",
+          "payloadSha256": "304cb516905e78e36d7ac7744998360ac6487373d974c9636b17b7aa9f0fc3bd",
+          "driveFileId": "1Zf_3i0wfG_a-1obaO7lJyeJYpez4uT35",
+          "receiptSha256": "3755b2fbe5eb22853e2585203a67353c6d3ac8e49f7845eebbfb537826bc20d6",
+          "receiptDriveFileId": "1cQnUSEvJslh8bX4fVp13aZkD_AFxIx4C"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json r1 (the only followups file of the batch): rows [] (no new row) and ONE amendment (draft only) of L033 FU-ATLAS-PUBLIC-BODY-SCOPE, from dossier LEAN-19-1041.00-L431: a public health surveillance and epidemiology unit (running disease surveillance systems, receiving reports of notifiable or communicable disease, planning, administering and evaluating public health programmes and health safety standards), additive to the L142, L167, L247 and L420 amendments, with two ruling points (private epidemiology consultancy in v1's audience and D-381; surveillance case records not proposed for KEYFLOW, D-395 and D-396(1)). Reviewed PASS in REVIEW-19-1041.00-L431 (new against all PBS amendments incl. L420; base draft exists; quoted O*NET lines correct); no separate followups review file exists; both dossier reviews review followups.json.",
+          "Cites pinned to KEYFLOWOS 41775eb9d2. Nothing is filed on KEYFLOWOS main."
+        ],
+        "reviewAlso": [
+          "REVIEW-17-2111.02-L431-reviewer-sonnet-L431.json"
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L431: 0 new rows, 1 amendment (L033 FU-ATLAS-PUBLIC-BODY-SCOPE)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L431 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A475-r1.json and A440: both occupations certified from r1 (PASS), no HOLD in either folder, no r2, so no notes.holdReview or notes.priorReview. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads, run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 41775eb9d2 (origin/main 41775eb9d2b8ae534f7377bcbf703e46b75f887d, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L431 (both payloads and followups.json). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L431, model claude-sonnet-5-5; recorder session session_017o9EBhgSujo8htk3tDp9Gr/recorder-L430-L431 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified file's productGaps): 17-2111.02: 14 rows: 0 covered, 2 partial (20383, 8992), 12 missing (8984, 8982, 8983, 24004, 8988, 8993, 23902, 8991, 8986, 8990, 8989, 8994) ; 19-1041.00: 16 rows: 0 covered, 1 partial (15216), 15 missing (5421, 5422, 15217, 15215, 5423, 5425, 23961, 5429, 23962, 5424, 5426, 5427, 5428, 5430, 5432).",
+    "New follow-up rows: none (rows []). Amendments: 1 — L033 FU-ATLAS-PUBLIC-BODY-SCOPE: add a public health surveillance and epidemiology unit (disease surveillance systems, receipt of notifiable-disease case reports, public health programmes and standards) beside the L142, L167, L247 and L420 amendments, with two ruling points (private epidemiology consultancy in v1's audience / D-381; case records not proposed for KEYFLOW, D-395, D-396(1)), from dossier LEAN-19-1041.00-L431; reviewer verdict PASS in REVIEW-19-1041.00-L431-reviewer-sonnet-L431.json (no separate follow-up review file exists). Nothing is filed on KEYFLOWOS main.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): [minor] REVIEW-17-2111.02-L431: followups.json checkedAgainst says 875 follow-up files; 876 exist now. The extra file lean-L430/followups.json was written after the author's read. The 765-entry count reproduces exactly. Fix suggested: none needed (timing only) || [minor] REVIEW-17-2111.02-L431: The records field lists quote lines as description, quantity and unit price, and the Booking fields without 'including'. A quote line also takes an optional productId and a booking has more fields. Neither is stated as complete and neither is an upload list. Fix suggested: add 'including' to both lists || [minor] REVIEW-17-2111.02-L431: The contact-page composer cite (contact-detail-info.tsx:119, 314) supports the Alt-email button and insight card only. The composer is also opened from the invoices panel and takes a typed recipient. True but narrow. Fix suggested: say 'opened from the contact page and the invoices panel' || [minor] REVIEW-17-2111.02-L431: scopeStatement/followUp attribute 'plan approval' (row 24004) and 'rule-making' (row 8988) to the L033/L170 PUBLIC-BODY-SCOPE drafts. L170 point (a) names inspection, enforcement, permits and investigations, not plan approval or rule-making; L184's amendment (building control authority reviewing plan applications) names plan review. Scope remark, not a product gap. Fix suggested: cite L184 for plan review or soften the wording || [minor] REVIEW-17-2111.02-L431: Row 20383 names Risk Assessment Report and Incident Report Template as nearest types; Health & Safety Policy (document-taxonomy.ts:310) is arguably nearer. Judgement, consistent with certified L170c3 23002. Fix suggested: optionally add Health & Safety Policy || [minor] REVIEW-17-2111.02-L431: precedentCountNote (11 certified 17-2 and 7 certified 19-1 payloads) matches at atlas 5e05ec8 and at HEAD. git diff ac0cd2d800..41775eb9d2 shows the 2 files stated. Not a hold. Fix suggested: none || [minor] REVIEW-19-1041.00-L431: followups.json checkedAgainst says 875 follow-up files; 876 exist now. The extra file lean-L430/followups.json was written after the author's read. The 765-entry count reproduces exactly. Fix suggested: none needed (timing only) || [minor] REVIEW-19-1041.00-L431: The records field lists quote lines as description, quantity and unit price, and the Booking fields without 'including'. A quote line also takes an optional productId and a booking has more fields. Neither is stated as complete and neither is an upload list. Fix suggested: add 'including' to both lists || [minor] REVIEW-19-1041.00-L431: The contact-page composer cite (contact-detail-info.tsx:119, 314) supports the Alt-email button and insight card only. The composer is also opened from the invoices panel and takes a typed recipient. True but narrow. Fix suggested: say 'opened from the contact page and the invoices panel' || [minor] REVIEW-19-1041.00-L431: Row 5425 says questionnaire answers stored per respondent are the owner question in the L271 amendment of L019. The L271 amendment actually names who may read participants' answers as an owner ruling. Loose wording. Fix suggested: quote the L271 wording || [minor] REVIEW-19-1041.00-L431: Rows 23961/23962 and the amendment's D-381 point (1) could cross-reference L247 FU-ATLAS-DOCUMENT-WITHOUT-AI and L400 FU-ATLAS-FITNESS-STATUS-SCOPE question (1), which ask the same 'is a non-clinical consultancy a healthcare business' question. Fix suggested: add the two cross-references || [minor] REVIEW-19-1041.00-L431: precedentCountNote (7 certified 19-1 and 11 certified 17-2 payloads) matches at atlas 5e05ec8 and at HEAD 22a5c2d. Not a hold. Fix suggested: none || [minor] REVIEW-19-1041.00-L431: Partial 15216 (Gmail summary naming no person) differs from L167c2 1496 (missing) by named client contacts and a written summary. Defensible and matches L343 20865 and L129c2 17225. Fix suggested: none",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names (payloads) and the followups sha256 named by the review(s); all were copied byte-exact to /home/claude/up/L431 and uploaded to Drive Claude/ (follow-up file as LEAN-L431-followups.json; two payloads, the review files), each read back byte-exact (sha256 equal) and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L431/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId).",
+    "Lean total: 724 before, 726 after: two net-new ids, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 724,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) after CL-LEAN-20261221-A476-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 726
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

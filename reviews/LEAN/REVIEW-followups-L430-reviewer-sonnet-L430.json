@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L430",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "246b2ee8a83154c2a378f269f31a3cdbc5d2e079b14749a5e0fbf7bde9c5391f"
+ },
+ "result": "PASS",
+ "checked": "followups.json (batch L430), hash 246b2ee8... matched. rows [] and amendsDrafts [] (no new row and no amendment, so nothing to be new against and no base draft to name). Counts reproduced by script: WORK-LEDGER.json at the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows; the eight row-text searches (photon, lasers?, fib(er|re)s?, optic, clean ?rooms?, design histor, prototypes?, test data) find 0 rows each. The certified follow-up index reproduces as 875 files and 765 FU objects when lean-L431/followups.json (written 10:12:27 UTC) is excluded, with photon 0, clean ?rooms? 0, design histor 0, optic(al)? fib 0, lasers? 1 (L044 FU-ATLAS-SERVICE-CONSENT, a beauty laser treatment), fib(er|re)s? 3 (L111 WORK-ORDER, L363 PRODUCTION-ORDER fiberglass, L128 STYLE-SPEC) and test data 3 (L060, L231, L233), each hit read. All 15 draft files named (L001, L003, L011, L023, L031, L033, L036, L046, L087, L111, L152, L167, L222, L223, L344-r2) exist in drive/ and each draft named on a row exists in the file named (script over both dossiers); the research draft FU-ATLAS-WORK-ORDER is in atlas research/RP-DOSSIER-PURPOSE/followups.json; each draft's text says what the row claims (L036 revision with named checker, L152 requirement lines, gates and prototype rounds, L222 plans, runs, reports and proposal, L223 per-point readings and certificate, L111 splices and end-to-end tests per fibre, L087 instrument calibration record with MD-INV-EQUIPMENT-SERVER todo at PROGRAMME-PLAN-001.json:17668, L046 production order, L011 filing, L023 bill lines, L031 part numbers, L001 stock used on a job, L003 routine checklist, L344-r2 point (2) training run and L099 continuing-education running total, L033 and L167 point (b) public bodies, L031 substring match). The gaps the dossiers name as not held are held by those drafts except the two minor points in the dossier reviews (instrument-to-procedure link on 20385; attachment on 21055). The remaining rows are design, research, testing, physical, conferring, attending or teaching acts under the rating rule, so no new draft is needed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No new row and no amendment; every row gap is held by a draft that exists in the file named. Two held-by pointers are loose (see the dossier reviews, minor).",
+   "fix": "None."
+  }
+ ]
+}

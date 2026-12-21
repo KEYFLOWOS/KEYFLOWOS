@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L430",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3029.08-L430.json",
+  "sha256": "66e4e44a5b5d188a5673c7a76fd427ec42cb1b9a88c0dc58c76a8ccb1b51a5ae"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "246b2ee8a83154c2a378f269f31a3cdbc5d2e079b14749a5e0fbf7bde9c5391f"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json match the brief. O*NET 31.0 for 17-3029.08 by script against the pinned CSVs: 24 tasks (task_statements.csv:4156-4179, 11 Core and 13 Supplemental), every task id, text, type, IM value, row cite and the importance order match; all 24 'above N' ranks recompute; 216 rating rows (35957-36172); 17 software rows (15394-15410) each matched (10 Hot, 1 In Demand, Microsoft Excel); occupation_data.csv:206; relevance.csv:206 (22.8, tier C) and membership in tierCAll; related_occupations.csv:3882-3901 and its 10 certified of 20. Gap counts recounted from productGaps: 24 rows, 0 covered, 3 partial (20384, 20385, 16709), 21 missing. Each of the 3 partials tested against the rating rule and the certified siblings: 20384 (record test data, split on recording only; L402 10882, L347r2 20513, L421 16606 partial), 20385 (document procedures; L424r2 16616, L416 21984, L419r2 22039 partial, L426 22092 'develop calibration methods' missing is correctly distinguished and 15-1241.01 16078 'document procedures' is partial), 16709 (monitor inventory and order supplies; L416 21992, L347r2 3647, L421 16598, L426 22097 partial). The technician does not use the document generator without operations write: the technician's own page is the calendar event description at bookings write (Staff preset), and the generator is attributed to the owner-engineer, as in certified L424r2 16625 and L426 22102. The 21 missing rows tested for the reverse error: physical, testing, assembling, fibre, cleaning, chemical-handling, calibrating or advising acts with no record named; cleaning 16710 and maintenance 16732 are correctly not rated as L044c1 8069, L086c2 9561 and L056c1 21278 were, since the LC-D55c corrections do not cover them and the rule makes physical acts missing. Shared-firm agreement between the two dossiers of the batch checked row by row: 21056/20385 both partial on the generated document, 18187/16709 both partial on the purchase record, testing, prototype, assembly, fibre, assist and analysis rows missing in both, and the roleAccess and approvals blocks are identical in the two files. All 123 'certified Lnnn row N (text; occupation, status, ledger)' citations in the two files were asserted by script against the current certified payloads (status, task text, occupation, ledger holding the payload sha256): 0 mismatches; the 12 and 15 precedent payload hashes in notes.precedentsUsed all match certified.py and their ledgers. Term searches reproduced by script on a git archive of 41775eb9d2: 3,439 .ts/.tsx/.prisma files; 'photon' 2 lines in 1 file, 'lasers?' 0, 'optic' 3 lines in 2 files, 'fib(er|re)s?' 0, 'clean ?rooms?' 0, 'design histor' 0, 'test data' 1; the onboarding replay (photonics engineering and photonics technician score 1.1 for Photography & Media, the tie to the earlier template; the five other phrases fall back to Consulting) reproduces; the emit search for the ownedEvents prefixes finds 0; the ten stock-writer files in marketplace, continental-ops, google-drive and site reproduce; WORK-LEDGER counts 106/361/171 reproduce with 0 hits for the searched words. Cites: all 146 path:line cites across both files resolve inside their files on the pin; the claims behind them were read in code (document generator at operations write via @HiddenModuleWrites('legal','operations'), statuses Draft/In Review/Approved/Archived, versions only on generate and AI tweak and none on a hand edit, DocumentInstance with no contact field, Gmail send DTO to/subject/htmlBody with no attachment, calendar dialog fields and no attendee, six booking statuses, six stock-adjustment reasons with the Manual-note rule, nine custom-field types, nine approval types and their filing levels, Staff preset bookings write and operations read, Free 1 and Flow 3 warehouses, equipment-register form fields, owner-only save route, TimeLogWidget on the booking drawer, uploads allow-list). No V1_HIDDEN_MODULES module is counted: documents sit under 'legal' (only /app/legal hidden, documents kept), Procurement and Suppliers are named as deferred and not counted, time-cost is not the hidden time_tracking module. No law, board, licence, standard or 'regulated' claim is named (ttNote and licensing are questions marked UNVERIFIED); no clinical datum or clinically named session appears. lean_check LEAN_OK (with --onet) and lane_check LANE_OK.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "toolsNote says readings 'are typed as free text and not held as figures (row 20384)'. A contact Number custom field (one value per contact and field) can hold a figure, as row 20384 itself lists; the intended claim is 'not held as figures per test point', which is what the row and journey say.",
+   "fix": "Optional: say 'not held as figures per test point'."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey duty tags: step 1 (proposal and quote, 'the technician is not involved yet') is tagged 16725 (set up or operate test apparatus) and the last step (the owner-engineer's report and invoice) is tagged 20384; the tags do not match the step's actor or act.",
+   "fix": "Optional: retag to the engineer's duty or drop the tag."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20385 lists 'the procedure linked to the instrument it is for' as not held; no cited draft says so in terms (the L087 amendment of FU-ATLAS-EQUIPMENT-REGISTER holds each calibration, certificate and next due date per instrument, and MD-INV-EQUIPMENT-SERVER names maintenance and calibration due, not a procedure link). The revision-with-named-checker half is held by L036.",
+   "fix": "Optional: say the instrument-to-procedure link is not drafted, or add it as a point to the L087 amendment."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16709 and the journey call the Low Stock badge a 'list'; the Low Stock badge (inventory-command-center.tsx:95-104) is a per-row badge and the Alerts tab (:1363-1372) is the list. Both exist.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts reproduce at atlas 22a5c2d (also current HEAD). The follow-up index counts reproduce when lean-L431/followups.json is excluded.",
+   "fix": "None."
+  }
+ ]
+}

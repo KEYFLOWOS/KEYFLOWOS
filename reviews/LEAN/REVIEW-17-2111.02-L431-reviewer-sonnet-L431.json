@@ -1,0 +1,43 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L431",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-2111.02-L431.json",
+    "sha256": "cb37f50c3532e86dc0ec05b2f1b9b0e8827cfb7a141f6643ec0891b4e3993605"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "followups.json checkedAgainst says 875 follow-up files; 876 exist now. The extra file lean-L430/followups.json was written after the author's read. The 765-entry count reproduces exactly.",
+      "fix": "none needed (timing only)"
+    },
+    {
+      "severity": "minor",
+      "text": "The records field lists quote lines as description, quantity and unit price, and the Booking fields without 'including'. A quote line also takes an optional productId and a booking has more fields. Neither is stated as complete and neither is an upload list.",
+      "fix": "add 'including' to both lists"
+    },
+    {
+      "severity": "minor",
+      "text": "The contact-page composer cite (contact-detail-info.tsx:119, 314) supports the Alt-email button and insight card only. The composer is also opened from the invoices panel and takes a typed recipient. True but narrow.",
+      "fix": "say 'opened from the contact page and the invoices panel'"
+    },
+    {
+      "severity": "minor",
+      "text": "scopeStatement/followUp attribute 'plan approval' (row 24004) and 'rule-making' (row 8988) to the L033/L170 PUBLIC-BODY-SCOPE drafts. L170 point (a) names inspection, enforcement, permits and investigations, not plan approval or rule-making; L184's amendment (building control authority reviewing plan applications) names plan review. Scope remark, not a product gap.",
+      "fix": "cite L184 for plan review or soften the wording"
+    },
+    {
+      "severity": "minor",
+      "text": "Row 20383 names Risk Assessment Report and Incident Report Template as nearest types; Health & Safety Policy (document-taxonomy.ts:310) is arguably nearer. Judgement, consistent with certified L170c3 23002.",
+      "fix": "optionally add Health & Safety Policy"
+    },
+    {
+      "severity": "minor",
+      "text": "precedentCountNote (11 certified 17-2 and 7 certified 19-1 payloads) matches at atlas 5e05ec8 and at HEAD. git diff ac0cd2d800..41775eb9d2 shows the 2 files stated. Not a hold.",
+      "fix": "none"
+    }
+  ],
+  "checked": "17-2111.02 fire-prevention and protection engineers. O*NET 31.0 by script: 14 Core tasks at task_statements.csv:3350-3363, 126 rating rows, 47 software rows (Hot 10, In Demand 5), related rows, relevance.csv:167 tier C, emerging_tasks:61-63 (63 is a Revision of 24004); all match. lean_check LEAN_OK, lane_check LANE_OK. 151 cites resolved at pin 41775eb9d2; key lines read. Counts reproduced: sprinklers?/fire codes? 0 hits, productGapsNote 14 rows (0 covered, 2 partial [20383, 8992], 12 missing) with gap ids equal to coreDuties. Onboarding replay: fire protection engineering and fire engineer score 0, fire safety consultancy 1.1. WORK-LEDGER fire/sprinkler searches 0 rows. 54 precedent rows match. Special checks: no fire code, law or standard is named (scan hits are O*NET words or 'not named' disclaimers; ttNote/licensing UNVERIFIED with no body); partial 8992 task text 'Develop training materials and conduct training sessions' names training materials (LC-D64(2)); the owner holds operations write plus settings read, the engineer uses no generator; taxonomy has 0 'fire' and 0 'training' lines so no false fit claimed; consistent with L196r2 1290 and L346r2 16224. No amendment and no new row; each held-by gap resolves to an existing draft except the minor wording point. ownedEvents [] so no emitter needed. Absolute-word sentences sampled (15+) all true."
+}
