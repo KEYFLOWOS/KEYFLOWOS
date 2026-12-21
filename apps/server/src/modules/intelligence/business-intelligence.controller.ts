@@ -16,6 +16,8 @@ export class BusinessIntelligenceController {
     @Param('businessId') businessId: string,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
+    // FU-GENOME-EVOLUTION-SURFACES (D-238): the request's reader, so a financial evolution proposal is not quoted to a
+    // member without revenue read.
     const reader = req?.user?.id ? { id: req.user.id, role: req.user.role } : null;
     return this.intelligence.generateExecutiveBrief(businessId, reader);
   }

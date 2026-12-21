@@ -28,6 +28,7 @@ export class GenomeDocumentPackService {
     @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,
   ) {}
 
+  /** `reader` (FU-GENOME-EVOLUTION-SURFACES, D-238): as BusinessIntelligenceService.generateExecutiveBrief's. */
   async exportExecutiveBrief(
     businessId: string,
     format: ExportFormat,

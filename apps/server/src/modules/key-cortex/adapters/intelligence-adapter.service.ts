@@ -113,6 +113,7 @@ export class IntelligenceAdapterService {
   private async runComprehensiveAnalysis(businessId: string, actorId?: string) {
     const reader = actorId ? { id: actorId } : null;
     const [brief, dashboard, snapshot] = await Promise.all([
+      // FU-GENOME-EVOLUTION-SURFACES (D-238): the brief is read for the command's actor too.
       this.businessIntelligence.generateExecutiveBrief(businessId, reader),
       this.growth.getDashboard(businessId),
       // D-238 (round 3): read for the command's actor; no actor is no reader (a financial proposal is withheld).
