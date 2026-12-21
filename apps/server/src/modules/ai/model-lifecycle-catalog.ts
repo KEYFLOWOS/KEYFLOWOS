@@ -4,7 +4,7 @@ import type { AiProvider } from './model-gateway.service';
  * RR-MODEL-LIFECYCLE-GUARD (P124): Owner-maintained model lifecycle catalog.
  *
  * Every (provider, modelId) referenced across PROVIDER_DEFAULT_MODEL,
- * DEFAULT_ROUTING_TABLE, TOKEN_COST_PER_1K, and KeyCortexProviderSelectionService
+ * DEFAULT_ROUTING_TABLE, and TOKEN_COST_PER_1K
  * has an entry here. ModelGatewayService refuses to dispatch any candidate whose
  * status is 'retired', regardless of origin (default routing table, DB-loaded
  * routing table, preferredProvider / PROVIDER_DEFAULT_MODEL, or per-request
