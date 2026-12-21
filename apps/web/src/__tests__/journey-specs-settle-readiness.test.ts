@@ -104,6 +104,17 @@ function waitAt(src: string, subject: RegExp, matcher: string): number {
 }
 
 /**
+ * Every position where `src` awaits `matcher` on `subject`, or `[]` if none match OR if ANY expect call matching
+ * `subject` is un-awaited or calls a different matcher (FU-E2E-SETTLE-STEP-RESCOPE, N19).
+ */
+function allWaitsAt(src: string, subject: RegExp, matcher: string): number[] {
+  const matching = expectCalls(src).filter((c) => subject.test(c.args.trim()));
+  if (matching.length === 0) return [];
+  if (!matching.every((c) => c.awaited && c.matcher === matcher)) return [];
+  return matching.map((c) => c.at);
+}
+
+/**
  * In a step's slice: a wrapper that runs an awaited wait without being awaited itself (an un-awaited test.step, an
  * async IIFE, a `void`ed call, Promise.allSettled or race). A bare `void` is not matched: pickItem's `Promise<void>`.
  */
@@ -189,9 +200,10 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
     expect(waitAt(body, /^main\.getByText\(\/\^Could not load what is due\/\)/, ".toHaveCount(0)"), "the Due error is rejected once Due has answered").toBeGreaterThan(checking);
     const refresh = waitAt(body, /^needsYou\.getByRole\("button",\s*\{\s*name:\s*"Refresh",\s*exact:\s*true,\s*disabled:\s*false\s*\}\)/, ".toBeVisible()");
     expect(refresh, "the queue's Refresh is disabled while its read is out").toBeGreaterThanOrEqual(0);
-    const queueError = waitAt(body, /^main\.getByTestId\("command-queue-unavailable"\)/, ".toHaveCount(0)");
-    expect(queueError, "a queue error is named before the Refresh wait (on an error Refresh is replaced by Retry)").toBeGreaterThanOrEqual(0);
-    expect(queueError).toBeLessThan(refresh);
+    const queueErrors = allWaitsAt(body, /^main\.getByTestId\("command-queue-unavailable"\)/, ".toHaveCount(0)");
+    expect(queueErrors, "every command-queue-unavailable wait is awaited with .toHaveCount(0) (N19)").toHaveLength(2);
+    expect(queueErrors[0], "a queue error is named before the Refresh wait (on an error Refresh is replaced by Retry)").toBeLessThan(refresh);
+    expect(queueErrors[1], "and checked again after the Refresh wait").toBeGreaterThan(refresh);
             expect(waitAt(body, /^main\.locator\('\[data-key-read="settled"\]'\)/, ".toBeAttached()")).toBeGreaterThanOrEqual(0);
   });
 
@@ -276,11 +288,11 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp; waits
     id: "C6 raw labels on each customer tab (absences)",
     file: "c-customer.spec.ts",
     read: "const text = await page.locator(\"body\").innerText();\n      for (const m of text.match(/\\b[A-Z][a-z]+\\.[A-Z][a-z]+\\b/g)",
-    wait: /await expect\(page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[^;]*toBeVisible\(\);\s*await expect\([^;,]*getByText\(\/\^Loading\\b[^;]*toHaveCount\(0\);\s*await expect\([^;,]*getByRole\("alert"\)[^;]*toHaveCount\(0\)/,
+    wait: /await expect\(page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[^;]*toBeVisible\(\);\s*await expect\(page\.locator\("main"\)\.first\(\)\.getByText\(\/\^Loading\\b[^;]*toHaveCount\(0\);\s*await expect\(page\.locator\("main"\)\.first\(\)\.getByRole\("alert"\)[^;]*toHaveCount\(0\)/,
     waits: [
       [/^page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\),/, ".toBeVisible()"],
-      [/getByText\(\/\^Loading\\b\.\*\(\\\.\\\.\\\.\|…\)\$\/\)/, ".toHaveCount(0)"],
-      [/getByRole\("alert"\)/, ".toHaveCount(0)"],
+      [/^page\.locator\("main"\)\.first\(\)\.getByText\(\/\^Loading\\b\.\*\(\\\.\\\.\\\.\|…\)\$\/\)/, ".toHaveCount(0)"],
+      [/^page\.locator\("main"\)\.first\(\)\.getByRole\("alert"\)/, ".toHaveCount(0)"],
     ],
   },
   { id: "C7 trash's Contacts filter (branch)", file: "c-customer.spec.ts", read: "if (await contacts.count()) await contacts.first().click();", wait: /await expect\(contacts\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/, waits: [[/^contacts\.or\(row\)\.first\(\)/, ".toBeVisible()"]] },
@@ -289,7 +301,7 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp; waits
   { id: "F1 Your page shares /book/<slug> (branch, and an absence)", file: "f-bookings.spec.ts", read: "if (await share.count()) {", wait: /await expectYourPageLoaded\(page\)/ },
   { id: "G1 the store's cards (counted)", file: "g-sell-online.spec.ts", read: "const cards = await cardTexts(shop, product.name);", wait: /await expectStorePageLoaded\(shop\)/ },
   { id: "G10 no unearned badge (absence)", file: "g-sell-online.spec.ts", read: 'const unearned = ["Verified Business"', wait: /await expectStorePageLoaded\(shop\)/ },
-  { id: "H3 Money in's text and tabs", file: "h-money.spec.ts", read: "let text = await mainText(page);", wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\([^;,]*getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/, waits: [[/getByTestId\("recorded-payment-row"\)\.first\(\)/, ".toBeVisible()"]] },
+  { id: "H3 Money in's text and tabs", file: "h-money.spec.ts", read: "let text = await mainText(page);", wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\(page\.locator\("main"\)\.first\(\)\.getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/, waits: [[/^page\.locator\("main"\)\.first\(\)\.getByTestId\("recorded-payment-row"\)\.first\(\)/, ".toBeVisible()"]] },
   { id: "I openToday (I1 count, I5 and I6 absences)", file: "i-today.spec.ts", read: "const blockHeading = main.getByRole(\"heading\")", wait: /await expectTodayLoaded\(page\)/ },
   { id: "I4 Money > Overview's figures", file: "i-today.spec.ts", read: "const overviewText =", wait: /await expectMoneyOverviewLoaded\(page\)/ },
   { id: "J4 the Team screen's Members tab (branch)", file: "j-team.spec.ts", read: "if (await membersTab.count()) await membersTab.first().click();", wait: /await expect\(membersTab\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/, waits: [[/^membersTab\.or\(row\)\.first\(\)/, ".toBeVisible()"]] },
@@ -297,7 +309,7 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp; waits
   { id: "K openToday (doors counted, absences)", file: "k-key.spec.ts", read: "async function todayDrawerClosed", wait: /await expectTodayLoaded\(page\)/ },
   { id: "K1 Today under KEY_DISABLED (absence)", file: "k-key.spec.ts", read: "const findings = await keyUiFindings(page);\n        const paste", wait: /if \(path === "\/app\/command-center"\) await expectTodayLoaded\(page\)/ },
   { id: "smoke: no KEY UI on Today (absence)", file: "smoke.spec.ts", read: "const findings = await keyUiFindings(page);", wait: /await expectTodayLoaded\(page\)/ },
-  { id: "L5 Money in lists the sale", file: "l-quick-sale.spec.ts", read: '"the 22.00 cash payment in Money in"', wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\([^;,]*getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/, waits: [[/getByTestId\("recorded-payment-row"\)\.first\(\)/, ".toBeVisible()"]] },
+  { id: "L5 Money in lists the sale", file: "l-quick-sale.spec.ts", read: '"the 22.00 cash payment in Money in"', wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\(page\.locator\("main"\)\.first\(\)\.getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/, waits: [[/^page\.locator\("main"\)\.first\(\)\.getByTestId\("recorded-payment-row"\)\.first\(\)/, ".toBeVisible()"]] },
   { id: "L pickItem's search box (branch)", file: "l-quick-sale.spec.ts", read: "if (await search.count()) await search.first().fill(item.name);", wait: /await expect\(search\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/, waits: [[/^search\.or\(row\)\.first\(\)/, ".toBeVisible()"]] },
 ];
 
@@ -742,5 +754,52 @@ describe("D7, the deposit sweep and J6 read Sales once its figures have loaded (
     for (const shown of ["REVENUE TTD 0 OWED", "Revenue TTD 0", "TTD0", "Conversion 0%", "USD 0"]) expect(re.test(shown), shown).toBe(true);
     for (const fine of ["TTD 0.00", "TTD 05", "TTD 0k", "TTD 0,5", "10%", "100%", "has 0 items", "TTD 400"]) expect(re.test(fine), fine).toBe(false);
     expect(j6).toMatch(/expect\.soft\(text, `\$\{screen\} [^`]*`\)\.not\.toMatch\(COMPACT_ZERO\);/);
+  });
+});
+
+describe("FU-E2E-SETTLE-STEP-RESCOPE: N19 repeated-subject and N21 landmark-rescope negative controls", () => {
+  it("N19: swapping the second command-queue-unavailable wait's matcher (or dropping await) fails allWaitsAt", () => {
+    const body = helper("expectTodayLoaded");
+    const subject = /^main\.getByTestId\("command-queue-unavailable"\)/;
+    expect(allWaitsAt(body, subject, ".toHaveCount(0)")).toHaveLength(2);
+
+    // Mutate only the SECOND occurrence's matcher to .toBeTruthy()
+    const first = body.indexOf('command-queue-unavailable');
+    const second = body.indexOf('command-queue-unavailable', first + 1);
+    expect(second).toBeGreaterThan(first);
+    const secondEnd = body.indexOf(".toHaveCount(0)", second);
+    const mutatedMatcher = `${body.slice(0, secondEnd)}.toBeTruthy()${body.slice(secondEnd + ".toHaveCount(0)".length)}`;
+    expect(allWaitsAt(mutatedMatcher, subject, ".toHaveCount(0)")).toEqual([]);
+
+    // Drop await on the SECOND occurrence only
+    const secondAwait = body.lastIndexOf("await ", second);
+    const mutatedAwait = `${body.slice(0, secondAwait)}${body.slice(secondAwait + "await ".length)}`;
+    expect(allWaitsAt(mutatedAwait, subject, ".toHaveCount(0)")).toEqual([]);
+  });
+
+  it("N21: every step-level wait subject is start-anchored to its receiver, and re-scoping C6/H3/L5 to another landmark fails", () => {
+    for (const step of STEPS) {
+      for (const [subject] of step.waits ?? []) {
+        expect(subject.source.startsWith("^"), `${step.id}: subject ${subject} must be start-anchored to its receiver`).toBe(true);
+      }
+    }
+
+    const c6 = STEPS.find((s) => s.id.startsWith("C6 "))!;
+    const c6Real = beforeRead(c6.file, c6.read);
+    const c6RescopedLoading = c6Real.replace('page.locator("main").first().getByText(', 'page.getByRole("tabpanel").getByText(');
+    expect(waitAt(c6RescopedLoading, c6.waits![1][0], c6.waits![1][1])).toBe(-1);
+    expect(c6RescopedLoading).not.toMatch(c6.wait);
+
+    const c6RescopedAlert = c6Real.replace('page.locator("main").first().getByRole("alert")', 'page.locator("aside").getByRole("alert")');
+    expect(waitAt(c6RescopedAlert, c6.waits![2][0], c6.waits![2][1])).toBe(-1);
+    expect(c6RescopedAlert).not.toMatch(c6.wait);
+
+    for (const prefix of ["H3 ", "L5 "]) {
+      const step = STEPS.find((s) => s.id.startsWith(prefix))!;
+      const real = beforeRead(step.file, step.read);
+      const rescoped = real.replace('page.locator("main").first().getByTestId("recorded-payment-row")', 'page.locator("aside").getByTestId("recorded-payment-row")');
+      expect(waitAt(rescoped, step.waits![0][0], step.waits![0][1]), `${prefix} rescoped waitAt`).toBe(-1);
+      expect(rescoped, `${prefix} rescoped wait regex`).not.toMatch(step.wait);
+    }
   });
 });
