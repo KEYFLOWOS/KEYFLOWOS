@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L506",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewerModelNote": "claude-sonnet-5-5 as the coordinator instructed; the reviewing run's own environment names its model claude-sonnet-5-6.",
+ "payload": {
+  "file": "LEAN-17-2072.00-L506r2.json",
+  "sha256": "de55e5169e3259791343ce4a59ba3f221270d039fea6dfef431b139f23bc1c85"
+ },
+ "result": "PASS",
+ "checked": "Delta review of r2 of 17-2072.00 against r1 (8f5ca50d). Payload sha256 matched. All changed keys listed by script and read (notes.precedentsUsed and notes.rowsNamed by their diff effect and the citation script). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK with the 51-9021.00 payload; string scan of 601 strings for unbalanced brackets, cut endings and doubled punctuation: no real hit. Status recount by script: 0 covered, 4 partial (5348, 5354, 5355, 5352), 16 missing; 20500 is the status that r2 changes, and the counts agree in scopeStatement, productGapsNote and elsewhere. Row 20500: O*NET task text checked; L471 20729 (missing), L417 16431 (missing), L495 3554 and L487 9007 (partial on written documents, estimating missing within) and L066c2 21474 (partial, A266) read in the certified payloads, status and rated part as the row states; a scan of certified 17- rows on budget, expenditure and cost estimates. All 75 'certified Lx row N' citations in the payload match the ledger at atlas 1084a0b, the payload, status and task text by script. Row 5354: L082 point (2), L036 FU-ATLAS-REBOOK-INTERVAL and L003 read in their files; 'charts?' re-run (25 entries, reproduces) plus graph, plot, diagram, curve, visuali and dashboard searches: no draft holds charts drawn from typed figures. Row 5355: doubled phrase gone, Gmail named as context. Code at 8a79663928 (git show only): quote, public accept, invoice, payment and Gmail routes, QuoteItem, expense and bill routes, the Client select, budgets and projects gate, Staff preset, approval types, the Purchase Order option on the Approvals page. records[3], journey steps, roleAccess whys, roleAccessNote, toolsNote, mechanismNote, journeyNote and notes.followUps read. Every r1 HOLD reason and minor finding on this dossier is fixed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 20500's 'controlling expenditures' half is rated on estimating precedents. Certified rows that rate budget or money control partial are not named on it: L057c2 974 ('Control operational budget and expenditures', cited in r1 and now dropped), L482 21854, L277 1378 and L471 1357. Missing stays defensible, since the money is the client's works and the consultancy's records do not hold it.",
+   "fix": "At a later revision, name L057c2 974 as a reverse check and say why it is not followed."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20500 says L066c2 21474 was rated partial on a quote beside recorded expenses; that row also rests on a Budget Template draft of the document generator (document-taxonomy.ts:201).",
+   "fix": "Name the Budget Template in the reverse check."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5354's list of what the 25 'charts?' hits are leaves out the org-chart assignment (L090) and chart-note headers (L194). The count and the conclusion hold.",
+   "fix": "Say 'among them' or add the two."
+  },
+  {
+   "severity": "minor",
+   "text": "timing.finalCheckUtc is unchanged from r1 (22:09, naming followups.json), earlier than the r2 files (22:16).",
+   "fix": "Record the r2 check time."
+  },
+  {
+   "severity": "minor",
+   "text": "revision.changes does not name notes.precedentsUsed or notes.rowsNamed, which changed.",
+   "fix": "Add them to a change line."
+  }
+ ]
+}

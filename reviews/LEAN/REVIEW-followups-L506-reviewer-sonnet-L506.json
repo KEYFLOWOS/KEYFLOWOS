@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L506",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "c977fd5524bb966f2c54f11d62e52e8f2a1d51835f99f7d24a4382e0628b8e35"
+ },
+ "result": "HOLD",
+ "checked": "followups.json: sha256 matched. rows [] and amendsDrafts [], so there is no new row or base draft to test. Checked the 'held by' claims in the named draft files (L036, L048, L152, L051, L011, L247, L003, L110, L178 for 17-2072.00; L046, L083, L207, L304, L097, L055 for 51-9021.00), the WORK-LEDGER counts 106/361/171 and both zero-hit searches, and the follow-up searches (crush 4, aggregate 8, electronic 10).",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Row 5354 names 'charts drawn from typed figures' as not held, and followups.json says the gaps of the partial rows (5354 among them) are held by the drafts named on each row and in notes.followUps. None of L036, L048, L152, L051, L011, L247 or L003 holds charts from typed figures; a search for 'chart' over the drafts on disk found no other holder. The per-system interval of a maintenance schedule rests only on L003 by analogy (next service due), which does not name an interval.",
+   "fix": "Say charts from typed figures (and the interval, if not covered) are not held by any draft and either draft an amendment or state why none is drafted; narrow the 'gaps are held' sentence in followups.json and notes.followUps."
+  },
+  {
+   "severity": "major",
+   "text": "rowsNote says partial row 20500 is held by L110 and L178 among others on the present rating basis; the basis is held (see the 17-2072.00 review).",
+   "fix": "Update with the row 20500 repair."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json counts 553 files and 789 entries; my run finds 554 and 790. The file says both counts grow as batches land.",
+   "fix": "None needed."
+  }
+ ]
+}

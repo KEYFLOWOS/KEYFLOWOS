@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L506",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewerModelNote": "claude-sonnet-5-5 as the coordinator instructed; the reviewing run's own environment names its model claude-sonnet-5-6.",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "7dab6613a51836cd396419036684bcdc94dba8f7fb339483305f53f1a0b46ec1"
+ },
+ "result": "PASS",
+ "checked": "Delta review of followups-r2.json against followups.json (c977fd55). sha256 matched; followups-r2.json was reviewed, not followups.json. All changed keys read. rows [] and amendsDrafts [], so no new row or base draft to test. The held-gaps sentence in checkedAgainst and rowsNote is now limited: charts from typed figures are said to be held by no draft, confirmed by my own search of the follow-up files; the interval analogies (L003, L082 point (2), L036 FU-ATLAS-REBOOK-INTERVAL) read in their files; row 20500 stated missing with L110 for reference; L178 no longer named. Counts with the author's fuidx.py: 4 crush/mill entries, 8 aggregate/quarry, 10 electronic, 789 entries (555 files now against 554 stated; L508 landed later); 'charts?' 25. WORK-LEDGER at 8a79663928: 106/361/171 and both searches 0 rows. String scan: no hit. lane_check is written for dossier payloads and returns CODE_NOT_CLAUDE_LANE None for followups.json and followups-r2.json alike, so it does not apply. Both r1 follow-up HOLD reasons are fixed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "notes.finalCheck points to each dossier's timing.finalCheckUtc, which in the 17-2072.00 r2 payload still describes the r1 check of followups.json.",
+   "fix": "Record the time of the check run over followups-r2.json."
+  },
+  {
+   "severity": "minor",
+   "text": "The author's script counts only entries whose id begins FU-; an L122 amendment with no id field also matches the crush/mill search (a forestry mill, not a crushing machine), so it is outside the stated count as labelled.",
+   "fix": "None needed for this batch."
+  }
+ ]
+}

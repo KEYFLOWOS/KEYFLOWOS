@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L506",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2072.00-L506.json",
+  "sha256": "8f5ca50daecc16f26cc0756efa3a064cc9cdeac1d2249151d71e85b38ec1809c"
+ },
+ "result": "HOLD",
+ "checked": "17-2072.00 Electronics Engineers, Except Computer. Payload sha256 matched before reading. lean_check LEAN_OK; lane_check LANE_OK; dutyscan DUTYSCAN_OK. O*NET by my own CSV script: 20 tasks (13 Core) at task_statements.csv:3253-3272, texts, types, IM values, row cites and 'above N' ranks match; 180 rating rows 27983-28162; 52 software rows 13192-13243 match, Hot Y 19, In Demand Y 4; occupation_data.csv:163; 0 emerging rows; related_occupations.csv:3082-3101 ordinals (L471 3, L488 11, L437 6); relevance line 163 tier C 11.5; scope line 624. Recount: 0 covered, 5 partial (5348, 5354, 5355, 5352, 20500), 15 missing. Cites resolve at 8a79663928 (git show; no checkout) and were read. Precedents: every 'certified Lx row N' citation across the batch's three files (152 instances) matches the certified payload's status, occupation, ledger and task text by script; rows 20500, 5348, 5354, 5355, 5352, 5350 were read against the rule. 5348/5354/5355/5352 each name a written document; 5350 names none and is correctly missing. Counts re-run with my own regex: 3,431 files; schematics 0, firmware/oscilloscopes 0, circuit boards/PCBs 5 in 2, electronics 5 in 2; WORK-LEDGER 106/361/171 and 0 hits; emit search 0, booking 14; onboarding replay (consultancy 1.1 Consulting, 'electronics engineer' no match). Absolute claims sampled include: no covered row; DocumentInstance holds no contact; Gmail send has no attachment; no v1 upload filed against a contact (card scan at /import/scan stores no file; createContactFromOcr has no web caller); Staff operations read and settings none; custom-event dialog and approval-type list; /^calendar\\./ does not match calendar_event.; Expense budgets and Projects deferred; no prefix emitted; none of nine approval types; document generator role holds operations write. String scan for unbalanced brackets, ': .', trailing punctuation and cut lists: no hit. Licensing and T&T note name no law or body.",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Row 20500 is rated partial on 'the written estimate as a quote and the recorded expenses'. The quote half is wrong. The task's estimates are for equipment, construction or installation projects (in the frame, the client's plants), not the consultancy's own price. Certified rows rate that internal costing or budget missing: 17-2041.00 L495 3554, 17-2131.00 L487 9007, 17-2071.00 L471 20729, 17-2141.02 L417 16431, 17-2112.03 L446 18174, 17-2051.00 L334r2 151, 17-2051.01 L385 16318 and the budget part of 16309. L112 130, L451r2 21942 and L484 3565 say a quote does not hold the cost of the client's works. In a script search of the 561 certified payloads at 1084a0b found on disk (863 certified ids; every certified 17- id present), the one row read that takes a quote as a budget estimate beside recorded expenses is L066r2 21474 (13-1082.00, partial, CL-LEAN-20261217-A266-r1.json; its task also names progress and cost tracking reports). It is not a 17-2 sibling, the 20500 row does not cite it, and it does not answer the 17-2 siblings or LC-D63b for the cost of a client's works. The row's distinctions do not hold. L446 22127 is the practice pricing its own mapping work, and L284 20738 names submitting bids. L471 20729 is told apart as having 'no written estimate issued', though 20500 names no issued estimate either. L451r2 21942 is cited as support, but that row was rated partial on its written documents and left the cost estimate missing. L495 3554 and L487 9007 are not addressed.",
+   "fix": "Rate the estimate and budget half missing within the row and drop the quote as the estimate. Keep partial only on 'control expenditures', on recorded expenses and supplier bills (precedent L057c2 974; L482 21854 for engagement money), saying what those records hold for this task, or rate the row missing. Correct the row text and its followUp, records[3], the journey step that prices the consultancy's own work under duty 20500, scopeStatement, productGapsNote, roleAccess/roleAccessNote and notes.followUps, and followups.json rowsNote."
+  },
+  {
+   "severity": "major",
+   "text": "Row 5354 names 'charts drawn from typed figures' as not held, and followups.json says the gaps of the partial rows (5354 among them) are held by the drafts named on each row and in notes.followUps. None of L036, L048, L152, L051, L011, L247 or L003 holds charts from typed figures; a search for 'chart' over the drafts on disk found no other holder. The per-system interval of a maintenance schedule rests only on L003 by analogy (next service due), which does not name an interval.",
+   "fix": "Say charts from typed figures (and the interval, if not covered) are not held by any draft and either draft an amendment or state why none is drafted; narrow the 'gaps are held' sentence in followups.json and notes.followUps."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5355 has a doubled phrase: 'the text can also be sent, the text can go to the client'.",
+   "fix": "Delete one."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5355 counts the Gmail send as part of the workaround although productGapsNote says the send is part of a partial row only where sending a written text is the duty; task 5355 names preparing. L482 21855 does the same, and the status does not depend on it.",
+   "fix": "Name the send as context only, or adjust the note."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json counts 553 files and 789 entries; my run finds 554 and 790. The file says both counts grow as batches land.",
+   "fix": "None needed."
+  }
+ ]
+}
