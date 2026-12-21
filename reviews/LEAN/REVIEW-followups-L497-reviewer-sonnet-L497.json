@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L497",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "f9203cd287b9947132588c9d1e303a21331a3c623c318a96ec793408f3069d33"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L497: rows [] and amendsDrafts [], sha256 matched the brief. No new row and no amendment, so newness and base-draft existence have nothing to test; I tested the 'not new' and 'held by' claims instead. WORK-LEDGER.json at 7b980e58b11bc52e60d434b5c4bc558bbd2976bc: 106 in_flight, 361 follow_ups, 171 owner_queue rows reproduce; 'coil\\w*|winding|armature\\w*|stator\\w*|transformers?' and 'grinders?|grinding|polishers?|deburr\\w*|abrasives?' find 0 rows each. Follow-up set (drive/LEAN-L*-followups*.json plus lean-L*/followups*.json, lean-L497 excluded): 950 files including receipts and 789 FU- entries in rows and amendsDrafts, against 949 and 789 stated; the file says both grow, and lean-L498/followups.json (written 20:57 UTC, after the author's 20:53 run) accounts for the one file. The searches reproduce exactly, each entry's whole JSON text, case-insensitive, no letter, digit or underscore before: 'coil|winding|armature|stator|bobbin|transformer' 2 entries (L097 amendment of FU-ATLAS-EQUIPMENT-REGISTER, L241 amendment of FU-ATLAS-WORK-ORDER); 'grind|polish|deburr|abrasive|buffing|sanding' 6 entries (L029 REPORT-TABS-TRUTH, L209 PRODUCTION-ORDER, L217 PRECIOUS-ITEM-SPEC, L237 INDUSTRY-MATCH-SUBSTRING, L290 AIR-CARRIER-SCOPE, L381 PRODUCTION-ORDER); 'operational data|processing data|production data' 2 entries (L332 UTILITY-OPERATOR-SCOPE, L425 WORK-ORDER); 'file cards?|files? grooves?' 0. I read the L425 WORK-ORDER amendment (geological samples, drilling logs): not a holder for either dossier's record gap. Holders, each read in its drive file: L046 FU-ATLAS-PRODUCTION-ORDER points (1), (2), (3), (5); L207, L381 and L083 amendments of it; L241 amendment of FU-ATLAS-WORK-ORDER points (1)-(3) (nameplate ratings, winding data before a rewind, readings after the repair); L097 amendment of L055 FU-ATLAS-METER-READINGS; L003 FU-ATLAS-EQUIPMENT-REGISTER; L218 amendment (parts of a lifting machine). Strings scanned for brackets, colon-then-full-stop and cut lists: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same two analogy notes as in the dossier reviews: the L097 amendment of L055 is about a wind farm and the L218 amendment about lifting-machine parts; certified precedents use identical wording and no row rests on either.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": {
+  "LEAN-51-2021.00-L497": "PASS: no new row or amendment needed; every partial row (11908, 11911) is held by drafts that exist as named.",
+  "LEAN-51-9022.00-L497": "PASS: no new row or amendment needed; partial row 14335 is held by drafts that exist as named.",
+  "followups.json": "PASS"
+ }
+}
