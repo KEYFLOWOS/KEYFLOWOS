@@ -77,7 +77,6 @@ export class KeyCortexFlowStudioService {
     // ── 1.2 Call AI to generate structured flow ──
     const aiResponse = await this.aiUsage.trackAndComplete(businessId, undefined, 'automation_generate', {
       taskCategory: 'tool-calling',
-      model: 'gpt-4o',
       messages: [
         {
           role: 'system',

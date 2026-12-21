@@ -23,6 +23,14 @@ import {
   promoteOllamaIfPreferred, resolveDefaultOllamaModel, resolveOllamaModelForDispatch,
   streamOllamaWithToolsRetry, streamViaFederatedAdapter,
 } from './federated-gateway-bridge';
+import {
+  type GatewayResponseFormat,
+  type GatewayOutputStrategy,
+  type GatewayContentParseState,
+  prepareProviderResponseFormat,
+  finalizeResponseFormatOutput,
+} from './response-format';
+export type { GatewayResponseFormat, GatewayOutputStrategy, GatewayContentParseState };
 
 /**
  * RR-PROMPT-CACHE-PREFIX: Anthropic's prompt caching requires >= 1,024 tokens
@@ -143,8 +151,8 @@ export interface GatewayRequest {
   modelOverride?: string;
   /** @deprecated Use modelOverride */
   model?: string;
-  /** Response format hint (e.g. json_object) */
-  responseFormat?: { type: string };
+  /** RR-RESPONSE-FORMAT-HONEST: structured response format contract (text | json_object | json_schema). */
+  responseFormat?: GatewayResponseFormat;
   /** U05-R1 / LC-D40a: Mandatory canonical operation identifier registered in MODEL_OPERATION_REGISTRY. */
   operationId: CanonicalOperationId;
   /** U05-R1: Machine-verifiable escalation evidence bound to inputDigest. */
@@ -208,6 +216,10 @@ export interface GatewayResponse {
   fallbackProvider?: AiProvider;
   contractValidation?: ContractValidationResult;
   outputState?: GatewayOutputState;
+  /** RR-RESPONSE-FORMAT-HONEST: provider strategy used to satisfy request.responseFormat. */
+  outputStrategy?: GatewayOutputStrategy;
+  /** RR-RESPONSE-FORMAT-HONEST: JSON parse status on json_object / json_schema responses. */
+  contentParse?: GatewayContentParseState;
 }
 
 /**
@@ -1274,6 +1286,7 @@ export class ModelGatewayService {
       totalTokens: response.usage.totalTokens, totalCost: response.usage.estimatedCost,
       traceId: outcome.traceId, attemptIndex: outcome.attemptIndex,
       outcome: outcome.outcome ?? (outcome.outputState === 'invalid' ? 'contract_violation' : 'ok'),
+      outputStrategy: response.outputStrategy ?? null,
     });
 
     const respCosts = computeTokenCost(response.model, {
@@ -1306,6 +1319,8 @@ export class ModelGatewayService {
         ...(typeof response.usage.cacheWriteTokens === 'number'
           ? { cacheWriteTokens: response.usage.cacheWriteTokens }
           : {}),
+        ...(response.outputStrategy ? { outputStrategy: response.outputStrategy } : {}),
+        ...(response.contentParse ? { contentParse: response.contentParse } : {}),
         ...(outcome.contractErrors ? { contractErrors: outcome.contractErrors } : {}),
       },
     });
@@ -1677,14 +1692,18 @@ export class ModelGatewayService {
   ): AsyncGenerator<StreamChunk> {
     const client = byokKey ? new OpenAI({ apiKey: byokKey }) : this.openai;
 
+    const preparedFormat = prepareProviderResponseFormat('openai', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
       stream: true,
       stream_options: { include_usage: true },
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = request.tools as OpenAI.Chat.Completions.ChatCompletionTool[];
@@ -1769,7 +1788,8 @@ export class ModelGatewayService {
     const apiKey = byokKey || process.env.ANTHROPIC_API_KEY;
     if (!apiKey) throw new Error('Anthropic API key not configured');
 
-    const { systemPrompt, messages: mergedMessages } = this.buildAnthropicMessages(messages);
+    const preparedFormat = prepareProviderResponseFormat('anthropic', messages, request.responseFormat);
+    const { systemPrompt, messages: mergedMessages } = this.buildAnthropicMessages(preparedFormat.messages);
 
     const body: Record<string, unknown> = {
       model,
@@ -1984,14 +2004,18 @@ export class ModelGatewayService {
       baseURL: 'https://api.x.ai/v1',
     });
 
+    const preparedFormat = prepareProviderResponseFormat('xai', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
       stream: true,
       stream_options: { include_usage: true },
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = this.buildOpenAiCompatTools(request.tools);
@@ -2075,14 +2099,18 @@ export class ModelGatewayService {
       baseURL: 'https://api.moonshot.cn/v1',
     });
 
+    const preparedFormat = prepareProviderResponseFormat('kimi', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
       stream: true,
       stream_options: { include_usage: true },
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = this.buildOpenAiCompatTools(request.tools);
@@ -2215,14 +2243,18 @@ export class ModelGatewayService {
     request: GatewayRequest,
   ): AsyncGenerator<StreamChunk> {
 
+    const preparedFormat = prepareProviderResponseFormat(providerLabel, messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
       stream: true,
       stream_options: { include_usage: true },
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = this.buildOpenAiCompatTools(request.tools);
@@ -3047,12 +3079,16 @@ export class ModelGatewayService {
       ? new OpenAI({ apiKey: byokKey })
       : this.openai;
 
+    const preparedFormat = prepareProviderResponseFormat('openai', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = request.tools as OpenAI.Chat.Completions.ChatCompletionTool[];
@@ -3086,8 +3122,11 @@ export class ModelGatewayService {
         },
       }));
 
+    const formatted = finalizeResponseFormatOutput(choice?.message?.content ?? null, request.responseFormat, preparedFormat.outputStrategy);
     return {
-      content: choice?.message?.content ?? null,
+      content: formatted.content,
+      outputStrategy: formatted.outputStrategy,
+      ...(formatted.contentParse ? { contentParse: formatted.contentParse } : {}),
       toolCalls: toolCalls && toolCalls.length > 0 ? toolCalls : undefined,
       usage: {
         promptTokens,
@@ -3109,7 +3148,8 @@ export class ModelGatewayService {
     const apiKey = byokKey || process.env.ANTHROPIC_API_KEY;
     if (!apiKey) throw new Error('Anthropic API key not configured');
 
-    const { systemPrompt, messages: mergedMessages } = this.buildAnthropicMessages(messages);
+    const preparedFormat = prepareProviderResponseFormat('anthropic', messages, request.responseFormat);
+    const { systemPrompt, messages: mergedMessages } = this.buildAnthropicMessages(preparedFormat.messages);
 
     const body: Record<string, unknown> = {
       model,
@@ -3206,8 +3246,11 @@ export class ModelGatewayService {
       cacheWriteTokens,
     });
 
+    const formatted = finalizeResponseFormatOutput(content, request.responseFormat, preparedFormat.outputStrategy);
     return {
-      content,
+      content: formatted.content,
+      outputStrategy: formatted.outputStrategy,
+      ...(formatted.contentParse ? { contentParse: formatted.contentParse } : {}),
       toolCalls,
       usage: {
         promptTokens,
@@ -3235,12 +3278,16 @@ export class ModelGatewayService {
       baseURL: 'https://api.x.ai/v1',
     });
 
+    const preparedFormat = prepareProviderResponseFormat('xai', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = this.buildOpenAiCompatTools(request.tools);
@@ -3271,8 +3318,11 @@ export class ModelGatewayService {
         },
       }));
 
+    const formatted = finalizeResponseFormatOutput(choice?.message?.content ?? null, request.responseFormat, preparedFormat.outputStrategy);
     return {
-      content: choice?.message?.content ?? null,
+      content: formatted.content,
+      outputStrategy: formatted.outputStrategy,
+      ...(formatted.contentParse ? { contentParse: formatted.contentParse } : {}),
       toolCalls: xaiToolCalls && xaiToolCalls.length > 0 ? xaiToolCalls : undefined,
       usage: {
         promptTokens,
@@ -3298,12 +3348,16 @@ export class ModelGatewayService {
       baseURL: 'https://api.moonshot.cn/v1',
     });
 
+    const preparedFormat = prepareProviderResponseFormat('kimi', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = this.buildOpenAiCompatTools(request.tools);
@@ -3334,8 +3388,11 @@ export class ModelGatewayService {
         },
       }));
 
+    const formatted = finalizeResponseFormatOutput(choice?.message?.content ?? null, request.responseFormat, preparedFormat.outputStrategy);
     return {
-      content: choice?.message?.content ?? null,
+      content: formatted.content,
+      outputStrategy: formatted.outputStrategy,
+      ...(formatted.contentParse ? { contentParse: formatted.contentParse } : {}),
       toolCalls: kimiToolCalls && kimiToolCalls.length > 0 ? kimiToolCalls : undefined,
       usage: {
         promptTokens,
@@ -3375,12 +3432,16 @@ export class ModelGatewayService {
       baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
     });
 
+    const preparedFormat = prepareProviderResponseFormat('google', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = this.buildOpenAiCompatTools(request.tools);
@@ -3407,8 +3468,11 @@ export class ModelGatewayService {
         function: { name: tc.function.name, arguments: tc.function.arguments },
       }));
 
+    const formatted = finalizeResponseFormatOutput(choice?.message?.content ?? null, request.responseFormat, preparedFormat.outputStrategy);
     return {
-      content: choice?.message?.content ?? null,
+      content: formatted.content,
+      outputStrategy: formatted.outputStrategy,
+      ...(formatted.contentParse ? { contentParse: formatted.contentParse } : {}),
       toolCalls: googleToolCalls && googleToolCalls.length > 0 ? googleToolCalls : undefined,
       usage: {
         promptTokens,
@@ -3435,14 +3499,18 @@ export class ModelGatewayService {
       baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
     });
 
+    const preparedFormat = prepareProviderResponseFormat('google', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
       stream: true,
       stream_options: { include_usage: true },
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming['response_format'];
+    }
 
     // Tools on the streaming path too. Omitting them here is exactly how the
     // Anthropic fallback ended up able to describe an action and never take one.
@@ -3582,12 +3650,16 @@ export class ModelGatewayService {
     request: GatewayRequest,
   ): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
 
+    const preparedFormat = prepareProviderResponseFormat('opensource', messages, request.responseFormat);
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
       model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+      messages: preparedFormat.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
       max_tokens: request.maxTokens ?? 500,
       temperature: request.temperature ?? 0.7,
     };
+    if (preparedFormat.responseFormatParam) {
+      params.response_format = preparedFormat.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['response_format'];
+    }
 
     if (request.tools && request.tools.length > 0) {
       params.tools = this.buildOpenAiCompatTools(request.tools);
@@ -3618,8 +3690,11 @@ export class ModelGatewayService {
         },
       }));
 
+    const formatted = finalizeResponseFormatOutput(choice?.message?.content ?? null, request.responseFormat, preparedFormat.outputStrategy);
     return {
-      content: choice?.message?.content ?? null,
+      content: formatted.content,
+      outputStrategy: formatted.outputStrategy,
+      ...(formatted.contentParse ? { contentParse: formatted.contentParse } : {}),
       toolCalls: osToolCalls && osToolCalls.length > 0 ? osToolCalls : undefined,
       usage: {
         promptTokens,

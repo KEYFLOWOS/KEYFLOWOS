@@ -1,0 +1,173 @@
+/**
+ * RR-RESPONSE-FORMAT-HONEST (D-261, D-262, D-17):
+ * Provider-honest structured output formatting for ModelGatewayService.
+ *
+ * - Supports `{ type: 'text' }`, `{ type: 'json_object' }`, and
+ *   `{ type: 'json_schema', name, schema, strict? }`.
+ * - Uses provider-native `response_format` when the provider supports it
+ *   (`native_schema` or `native_json`), ensuring the word `JSON` is present in
+ *   the message list so OpenAI-compatible endpoints never reject `json_object`.
+ * - Falls back to an explicit system instruction (`prompted`) for Anthropic and
+ *   any provider lacking native support, stripping at most one surrounding
+ *   markdown code fence before returning.
+ * - Reports `contentParse: 'valid' | 'invalid'` on `json_*` responses so
+ *   unparseable output is never silently passed off as valid JSON.
+ */
+
+export type GatewayResponseFormat =
+  | { type: 'text' }
+  | { type: 'json_object' }
+  | { type: 'json_schema'; name: string; schema: Record<string, unknown>; strict?: boolean };
+
+export type GatewayOutputStrategy = 'native_schema' | 'native_json' | 'prompted' | 'none';
+export type GatewayContentParseState = 'valid' | 'invalid';
+
+export interface ResponseFormatMessage {
+  role: 'system' | 'user' | 'assistant' | 'tool';
+  content: string | null;
+  tool_calls?: Array<{
+    id: string;
+    type: 'function';
+    function: { name: string; arguments: string };
+  }>;
+  tool_call_id?: string;
+}
+
+export interface ProviderResponseFormatCapabilities {
+  readonly jsonObject: boolean;
+  readonly jsonSchema: boolean;
+}
+
+export const PROVIDER_RESPONSE_FORMAT_SUPPORT: Record<string, ProviderResponseFormatCapabilities> = {
+  openai: { jsonObject: true, jsonSchema: true },
+  xai: { jsonObject: true, jsonSchema: true },
+  google: { jsonObject: true, jsonSchema: true },
+  kimi: { jsonObject: true, jsonSchema: false },
+  native: { jsonObject: true, jsonSchema: false },
+  ollama: { jsonObject: true, jsonSchema: false },
+  openrouter: { jsonObject: true, jsonSchema: false },
+  opensource: { jsonObject: true, jsonSchema: false },
+  anthropic: { jsonObject: false, jsonSchema: false },
+};
+
+const JSON_OBJECT_HINT =
+  'Respond ONLY with a valid JSON object. Do not wrap the JSON in markdown code fences or include surrounding prose.';
+
+function messagesMentionJson<M extends ResponseFormatMessage>(messages: M[]): boolean {
+  return messages.some((m) => typeof m.content === 'string' && /\bjson\b/i.test(m.content));
+}
+
+function appendSystemHint<M extends ResponseFormatMessage>(messages: M[], hint: string): M[] {
+  const idx = messages.findIndex((m) => m.role === 'system' && typeof m.content === 'string');
+  if (idx >= 0) {
+    return messages.map((m, i) =>
+      i === idx ? ({ ...m, content: `${m.content}\n\n${hint}` } as M) : m,
+    );
+  }
+  return [{ role: 'system', content: hint } as M, ...messages];
+}
+
+export function prepareProviderResponseFormat<M extends ResponseFormatMessage>(
+  provider: string,
+  messages: M[],
+  responseFormat?: GatewayResponseFormat,
+): {
+  messages: M[];
+  responseFormatParam?: Record<string, unknown>;
+  outputStrategy: GatewayOutputStrategy;
+} {
+  if (!responseFormat || responseFormat.type === 'text') {
+    return { messages, outputStrategy: 'none' };
+  }
+
+  const caps = PROVIDER_RESPONSE_FORMAT_SUPPORT[provider] ?? { jsonObject: false, jsonSchema: false };
+
+  if (responseFormat.type === 'json_object') {
+    if (caps.jsonObject) {
+      const nextMessages = messagesMentionJson(messages)
+        ? messages
+        : appendSystemHint(messages, 'Respond with valid JSON.');
+      return {
+        messages: nextMessages,
+        responseFormatParam: { type: 'json_object' },
+        outputStrategy: 'native_json',
+      };
+    }
+    return {
+      messages: appendSystemHint(messages, JSON_OBJECT_HINT),
+      outputStrategy: 'prompted',
+    };
+  }
+
+  if (responseFormat.type === 'json_schema') {
+    if (caps.jsonSchema) {
+      const nextMessages = messagesMentionJson(messages)
+        ? messages
+        : appendSystemHint(messages, 'Respond with valid JSON matching the schema.');
+      return {
+        messages: nextMessages,
+        responseFormatParam: {
+          type: 'json_schema',
+          json_schema: {
+            name: responseFormat.name,
+            schema: responseFormat.schema,
+            ...(responseFormat.strict !== undefined ? { strict: responseFormat.strict } : {}),
+          },
+        },
+        outputStrategy: 'native_schema',
+      };
+    }
+
+    const schemaHint =
+      `Respond ONLY with valid JSON matching the "${responseFormat.name}" schema ` +
+      `(no markdown code fences or prose): ${JSON.stringify(responseFormat.schema)}`;
+
+    if (caps.jsonObject) {
+      return {
+        messages: appendSystemHint(messages, schemaHint),
+        responseFormatParam: { type: 'json_object' },
+        outputStrategy: 'native_json',
+      };
+    }
+
+    return {
+      messages: appendSystemHint(messages, schemaHint),
+      outputStrategy: 'prompted',
+    };
+  }
+
+  return { messages, outputStrategy: 'none' };
+}
+
+/** Strip at most one surrounding markdown code fence (```json ... ``` or ``` ... ```). */
+export function stripOneCodeFence(raw: string): string {
+  const trimmed = raw.trim();
+  const match = trimmed.match(/^```(?:json|JSON)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/);
+  return match ? match[1].trim() : trimmed;
+}
+
+export function finalizeResponseFormatOutput(
+  rawContent: string | null,
+  responseFormat: GatewayResponseFormat | undefined,
+  outputStrategy: GatewayOutputStrategy,
+): {
+  content: string | null;
+  outputStrategy: GatewayOutputStrategy;
+  contentParse?: GatewayContentParseState;
+} {
+  if (!responseFormat || responseFormat.type === 'text') {
+    return { content: rawContent, outputStrategy: 'none' };
+  }
+
+  if (rawContent === null) {
+    return { content: null, outputStrategy, contentParse: 'invalid' };
+  }
+
+  const content = outputStrategy === 'prompted' ? stripOneCodeFence(rawContent) : rawContent;
+  try {
+    JSON.parse(content);
+    return { content, outputStrategy, contentParse: 'valid' };
+  } catch {
+    return { content, outputStrategy, contentParse: 'invalid' };
+  }
+}
