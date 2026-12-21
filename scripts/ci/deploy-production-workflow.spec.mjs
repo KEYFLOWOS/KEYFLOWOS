@@ -608,7 +608,7 @@ dpa('DPA-06', 'exactly three jobs: preflight -> deploy -> verify; if: only where
   const conditional = allSteps(wf).filter(({ step: s }) => s.if !== undefined).map(({ id, step: s }) => [id, s.name, s.if]);
   assert.deepEqual(conditional, [['deploy', STEP.cleanup, 'always()']], 'the only step with an if: is the key cleanup');
   // The step lists themselves: a check cannot be dropped or reordered.
-  assert.deepEqual(job(wf, 'preflight').steps.map((s) => s.name ?? s.uses), [STEP.refuseRef, STEP.head, 'actions/checkout@v7', STEP.gate, STEP.prodEnv]);
+  assert.deepEqual(job(wf, 'preflight').steps.map((s) => s.name ?? s.uses), [STEP.refuseRef, STEP.head, 'actions/checkout@v7', STEP.gate, 'actions/setup-node@v7', STEP.prodEnv]);
   assert.deepEqual(job(wf, 'deploy').steps.map((s) => s.name), [STEP.install, STEP.ping, STEP.recheck, STEP.send, STEP.cleanup]);
   assert.deepEqual(job(wf, 'verify').steps.map((s) => s.name ?? s.uses), ['actions/checkout@v7', STEP.health, STEP.drift]);
 });
@@ -921,7 +921,7 @@ dpa('DPA-16', 'the deploy job runs no action; other actions are pinned the way t
   }
   for (const s of job(wf, 'preflight').steps) {
     if (s.uses !== undefined) {
-      assert.match(s.uses, /^actions\/checkout@/, 'preflight may only use actions/checkout to load the shared CI verdict script');
+      assert.match(s.uses, /^actions\/(checkout|setup-node)@/, 'preflight may only use actions/checkout and actions/setup-node');
     }
   }
   const ciSource = fs.readFileSync(path.join(ROOT, CI_REL), 'utf8');
@@ -930,7 +930,13 @@ dpa('DPA-16', 'the deploy job runs no action; other actions are pinned the way t
     assert.match(s.uses, /^[\w.-]+\/[\w./-]+@(v\d+(\.\d+){0,2}|[0-9a-f]{40})$/, `${id}.steps[${index}] must pin its action to a version`);
     assert.ok(new RegExp(`uses: ${s.uses.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}(\\s|$)`, 'm').test(ciSource), `${s.uses} must be a pin ci-cd.yml already uses`);
     if (/^actions\/checkout@/.test(s.uses)) {
-      assert.deepEqual(s.with, { 'persist-credentials': false }, 'checkout must not persist credentials, and takes no other input');
+      const expectedWith = id === 'preflight'
+        ? { ref: EXPR.headSha, 'persist-credentials': false }
+        : { 'persist-credentials': false };
+      assert.deepEqual(s.with, expectedWith, `${id} checkout inputs must be exact (preflight pins resolved head sha and persists no credentials)`);
+    }
+    if (/^actions\/setup-node@/.test(s.uses)) {
+      assert.deepEqual(s.with, { 'node-version-file': '.nvmrc' }, 'setup-node must pin node-version-file to .nvmrc');
     }
   }
 });
@@ -1298,6 +1304,8 @@ const MUTATIONS = [
     assert.ok(start > 0 && end > start, 'mutation: Production env check precedes deploy job');
     return s.slice(0, start) + s.slice(end);
   }],
+  ['R14 preflight checkout drops ref pin to resolved main head', (s) => inJob(s, 'preflight', '          ref: ${{ steps.head.outputs.sha }}\n', '')],
+  ['R15 preflight drops pinned actions/setup-node', (s) => inJob(s, 'preflight', '      - uses: actions/setup-node@v7\n        with:\n          node-version-file: .nvmrc\n\n', '')],
 ];
 
 /** The ids of the cases a workflow/gate source fails; with `first`, only the first found (cheap cases are tried first). */
@@ -1430,8 +1438,33 @@ if (isMainThread) {
       total_count: 1,
       branch_policies: [{ id: 10, name: 'main', type: 'branch' }],
     });
+    const cleanLiveRulesFrom = (expected) => [
+      {
+        type: 'required_status_checks',
+        parameters: {
+          required_status_checks: expected.ruleset.required_status_checks.map((c) => ({
+            context: c.context,
+            integration_id: c.integration_id,
+          })),
+        },
+      },
+      {
+        type: 'code_scanning',
+        parameters: {
+          code_scanning_tools: [expected.ruleset.code_scanning],
+        },
+      },
+      {
+        type: 'pull_request',
+        parameters: expected.ruleset.pull_request,
+      },
+      {
+        type: 'merge_queue',
+        parameters: expected.ruleset.merge_queue,
+      },
+    ];
 
-    it('[SE-01] offline check passes on the live repo workflows and catches a renamed ci-verdict context', () => {
+    it('[SE-01] offline check passes on the live repo workflows and catches renamed jobs, branches-ignore, and missing pull_request triggers', () => {
       const expected = loadSettingsExpected(ROOT);
       const wfPaths = [...new Set(expected.ruleset.required_status_checks.map((c) => c.workflow))];
       const workflows = wfPaths.map((rel) => ({
@@ -1440,16 +1473,48 @@ if (isMainThread) {
       }));
       assert.deepEqual(validateExpectedContextsAgainstWorkflows(expected, workflows), []);
 
-      // Negative control: renaming the verdict job name in ci-cd.yml must fail offline validation.
-      const mutated = workflows.map((w) =>
+      // Negative control 1: renaming the verdict job name in ci-cd.yml must fail offline validation.
+      const renamedVerdict = workflows.map((w) =>
         w.path === CI_REL
           ? { ...w, source: w.source.replace(GATE_NAME, 'CI verdict (renamed)') }
           : w,
       );
-      const violationsFound = validateExpectedContextsAgainstWorkflows(expected, mutated);
       assert.ok(
-        violationsFound.some((v) => v.includes(GATE_NAME)),
-        `renaming ci-verdict must fail offline pin check (got ${JSON.stringify(violationsFound)})`,
+        validateExpectedContextsAgainstWorkflows(expected, renamedVerdict).some((v) => v.includes(GATE_NAME)),
+        'renaming ci-verdict must fail offline pin check',
+      );
+
+      // Negative control 2: overriding an ID-named job (`agent-control`) with `name: Renamed control` stops emitting `agent-control`.
+      const overriddenAgentControl = workflows.map((w) =>
+        w.path === '.github/workflows/agent-control-gate.yml'
+          ? { ...w, source: w.source.replace(/(\n  agent-control:\n)/, '$1    name: Renamed control\n') }
+          : w,
+      );
+      assert.ok(
+        validateExpectedContextsAgainstWorkflows(expected, overriddenAgentControl).some((v) => v.includes('agent-control')),
+        'adding overriding name: on agent-control must fail offline pin check',
+      );
+
+      // Negative control 3: pull_request with branches-ignore: [main] must fail offline validation.
+      const ignoresMain = workflows.map((w) =>
+        w.path === '.github/workflows/agent-control-gate.yml'
+          ? { ...w, source: 'on:\n  pull_request:\n    branches-ignore: [main]\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n' }
+          : w,
+      );
+      assert.ok(
+        validateExpectedContextsAgainstWorkflows(expected, ignoresMain).some((v) => v.includes('excludes main')),
+        'pull_request branches-ignore: [main] must fail offline pin check',
+      );
+
+      // Negative control 4: required workflow without any pull_request trigger must fail offline validation.
+      const noPrTrigger = workflows.map((w) =>
+        w.path === '.github/workflows/agent-control-gate.yml'
+          ? { ...w, source: 'on:\n  push:\n    branches: [main]\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n' }
+          : w,
+      );
+      assert.ok(
+        validateExpectedContextsAgainstWorkflows(expected, noPrTrigger).some((v) => v.includes('pull_request trigger')),
+        'missing pull_request trigger must fail offline pin check',
       );
     });
 
@@ -1497,50 +1562,29 @@ if (isMainThread) {
       }
     });
 
-    it('[SE-04] pipeline-watch W3 detects live main ruleset drift against settings-expected.json', () => {
+    it('[SE-04] pipeline-watch W3 detects live main ruleset drift in both directions (missing, mutated, and unexpected extra contexts)', () => {
       const expected = loadSettingsExpected(ROOT);
-      const cleanLiveRules = [
-        {
-          type: 'required_status_checks',
-          parameters: {
-            required_status_checks: expected.ruleset.required_status_checks.map((c) => ({
-              context: c.context,
-              integration_id: c.integration_id,
-            })),
-          },
-        },
-        {
-          type: 'code_scanning',
-          parameters: {
-            code_scanning_tools: [expected.ruleset.code_scanning],
-          },
-        },
-        {
-          type: 'pull_request',
-          parameters: expected.ruleset.pull_request,
-        },
-        {
-          type: 'merge_queue',
-          parameters: expected.ruleset.merge_queue,
-        },
-      ];
+      const cleanLiveRules = cleanLiveRulesFrom(expected);
       const okOut = findings({
         now: '2026-12-21T00:00:00Z',
         rules: { expected, liveRules: cleanLiveRules },
       });
       assert.deepEqual(okOut.findings, [], 'matching live ruleset must emit zero W3 drift findings');
 
-      // Mutate integration_id, remove CodeQL, disable thread resolution, switch merge method
+      // Mutate integration_id, remove one required check, add an unexpected extra live check, remove CodeQL, disable thread resolution, switch merge method
       const driftedLiveRules = [
         {
           type: 'required_status_checks',
           parameters: {
-            required_status_checks: expected.ruleset.required_status_checks
-              .slice(1)
-              .map((c, idx) => ({
-                context: c.context,
-                integration_id: idx === 0 ? 99999 : c.integration_id,
-              })),
+            required_status_checks: [
+              ...expected.ruleset.required_status_checks
+                .slice(1)
+                .map((c, idx) => ({
+                  context: c.context,
+                  integration_id: idx === 0 ? 99999 : c.integration_id,
+                })),
+              { context: 'Unpinned Orphan Check', integration_id: 15368 },
+            ],
           },
         },
         {
@@ -1557,12 +1601,58 @@ if (isMainThread) {
         rules: { expected, liveRules: driftedLiveRules },
       });
       const driftKinds = driftedOut.findings.filter((f) => f.rule === 'W3' && f.kind === 'ruleset-drift');
-      assert.ok(driftKinds.length >= 6, `expected >= 6 ruleset-drift findings, got ${driftKinds.length}`);
+      assert.ok(driftKinds.length >= 7, `expected >= 7 ruleset-drift findings, got ${driftKinds.length}`);
       assert.ok(driftKinds.some((f) => f.context === expected.ruleset.required_status_checks[0].context));
       assert.ok(driftKinds.some((f) => f.context === expected.ruleset.required_status_checks[1].context && f.message.includes('integration_id')));
+      assert.ok(driftKinds.some((f) => f.context === 'Unpinned Orphan Check' && f.message.includes('unexpected extra')));
       assert.ok(driftKinds.some((f) => f.context === 'code_scanning'));
       assert.ok(driftKinds.some((f) => f.context === 'pull_request'));
       assert.ok(driftKinds.some((f) => f.context === 'merge_queue'));
+    });
+
+    it('[SE-05] pipeline-watch.mjs CLI loads settings-expected.json and live ruleset via gh api, reporting drift and read/parse errors', () => {
+      const expected = loadSettingsExpected(ROOT);
+      const cleanLive = cleanLiveRulesFrom(expected);
+
+      // 1) Clean live ruleset -> 0 findings via real CLI invocation
+      const cleanRes = runScript('node scripts/ci/pipeline-watch.mjs --repo owner/repo', {
+        cwd: ROOT,
+        env: { GITHUB_TOKEN: 'stub' },
+        routes: [['repos/owner/repo/rules/branches/main', cleanLive]],
+      });
+      passed(cleanRes, 'pipeline-watch CLI with clean live ruleset');
+      const cleanParsed = JSON.parse(cleanRes.out);
+      assert.deepEqual(cleanParsed.findings, []);
+      assert.deepEqual(cleanRes.ghLog, ['repos/owner/repo/rules/branches/main']);
+
+      // 2) Drifted live ruleset -> reports W3 ruleset-drift
+      const driftedLive = cleanLive.filter((r) => r.type !== 'code_scanning');
+      const driftedRes = runScript('node scripts/ci/pipeline-watch.mjs --repo owner/repo', {
+        cwd: ROOT,
+        env: { GITHUB_TOKEN: 'stub' },
+        routes: [['repos/owner/repo/rules/branches/main', driftedLive]],
+      });
+      passed(driftedRes, 'pipeline-watch CLI with drifted live ruleset');
+      const driftedParsed = JSON.parse(driftedRes.out);
+      assert.ok(
+        driftedParsed.findings.some((f) => f.rule === 'W3' && f.kind === 'ruleset-drift' && f.context === 'code_scanning'),
+        `expected code_scanning drift finding, got ${JSON.stringify(driftedParsed.findings)}`,
+      );
+
+      // 3) gh api failure or malformed non-array response -> reports W3 ruleset-read-error (never silently skips)
+      for (const [label, payload] of [['gh api 500', null], ['malformed object payload', { message: 'Not Found' }]]) {
+        const errRes = runScript('node scripts/ci/pipeline-watch.mjs --repo owner/repo', {
+          cwd: ROOT,
+          env: { GITHUB_TOKEN: 'stub' },
+          routes: [['repos/owner/repo/rules/branches/main', payload]],
+        });
+        passed(errRes, `pipeline-watch CLI reports read error (${label})`);
+        const errParsed = JSON.parse(errRes.out);
+        assert.ok(
+          errParsed.findings.some((f) => f.rule === 'W3' && f.kind === 'ruleset-read-error'),
+          `${label}: expected W3 ruleset-read-error, got ${JSON.stringify(errParsed.findings)}`,
+        );
+      }
     });
   });
 }

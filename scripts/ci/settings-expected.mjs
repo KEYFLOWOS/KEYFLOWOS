@@ -40,6 +40,11 @@ export function validateExpectedContextsAgainstWorkflows(expected, workflows) {
     const info = typeof wf.source === 'string' ? inspectWorkflowSource(wf.path, wf.source) : wf;
     const wfPath = info.workflowPath ?? wf.path;
     inspectedByPath.set(wfPath, info);
+    if (info.hasPullRequestTrigger === false) {
+      violations.push(
+        `Required workflow ${wfPath} does not declare a pull_request trigger.`,
+      );
+    }
     if (info.hasPathFilter || info.excludesMain) {
       violations.push(
         `Required workflow ${wfPath} filters pull_request by paths or excludes main.`,

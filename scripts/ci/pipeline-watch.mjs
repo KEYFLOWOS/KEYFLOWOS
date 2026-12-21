@@ -20,6 +20,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 export const GITHUB_ACTIONS_APP_ID = 15368;
@@ -39,20 +40,33 @@ function toMs(value) {
   return null;
 }
 
+function patternMatchesMain(pattern) {
+  return pattern === 'main' || pattern === '*' || pattern === '**';
+}
+
+function parseInlineYamlList(text) {
+  return text
+    .split(',')
+    .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
+    .filter(Boolean);
+}
+
 /**
- * Extract workflow job names/ids and pull_request path/branch filters from workflow YAML text.
+ * Extract effective workflow job check names and pull_request trigger/path/branch filters from YAML text.
  * Deterministic line-based parser (zero third-party YAML deps).
  */
 export function inspectWorkflowSource(workflowPath, source) {
   const lines = String(source ?? '').split(/\r?\n/);
-  const producedContexts = new Set();
+  const effectiveNamesByJobId = new Map();
   let inJobs = false;
   let currentJobId = null;
   let inOn = false;
+  let hasPullRequestTrigger = false;
   let inPullRequest = false;
   let hasPathFilter = false;
   let prBranches = null;
-  let inPrBranchesList = false;
+  let prBranchesIgnore = null;
+  let prListMode = null; // 'branches' | 'branches-ignore' | null
 
   for (const rawLine of lines) {
     const trimmed = rawLine.trim();
@@ -63,59 +77,88 @@ export function inspectWorkflowSource(workflowPath, source) {
       inJobs = /^jobs:\s*$/.test(trimmed);
       inOn = /^on:\s*/.test(trimmed);
       inPullRequest = false;
-      inPrBranchesList = false;
+      prListMode = null;
       currentJobId = null;
+      if (inOn) {
+        const inlineOn = trimmed.replace(/^on:\s*/, '').trim();
+        if (inlineOn === 'pull_request') {
+          hasPullRequestTrigger = true;
+        } else if (/^\[([^\]]*)\]$/.test(inlineOn)) {
+          const items = parseInlineYamlList(inlineOn.slice(1, -1));
+          if (items.includes('pull_request')) hasPullRequestTrigger = true;
+        }
+      }
       continue;
     }
 
     if (inOn) {
       if (indent === 2) {
-        inPullRequest = /^pull_request:\s*/.test(trimmed);
-        inPrBranchesList = false;
+        if (/^pull_request:\s*/.test(trimmed)) {
+          hasPullRequestTrigger = true;
+          inPullRequest = true;
+        } else if (/^-\s*['"]?pull_request['"]?\s*$/.test(trimmed)) {
+          hasPullRequestTrigger = true;
+          inPullRequest = false;
+        } else {
+          inPullRequest = false;
+        }
+        prListMode = null;
         continue;
       }
       if (inPullRequest && indent === 4) {
-        inPrBranchesList = false;
+        prListMode = null;
         if (/^(paths|paths-ignore):/.test(trimmed)) {
           hasPathFilter = true;
         } else if (/^branches:\s*\[([^\]]*)\]/.test(trimmed)) {
           const m = trimmed.match(/^branches:\s*\[([^\]]*)\]/);
-          prBranches = m[1]
-            .split(',')
-            .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
-            .filter(Boolean);
+          prBranches = parseInlineYamlList(m[1]);
         } else if (/^branches:\s*$/.test(trimmed)) {
           prBranches = [];
-          inPrBranchesList = true;
+          prListMode = 'branches';
+        } else if (/^branches-ignore:\s*\[([^\]]*)\]/.test(trimmed)) {
+          const m = trimmed.match(/^branches-ignore:\s*\[([^\]]*)\]/);
+          prBranchesIgnore = parseInlineYamlList(m[1]);
+        } else if (/^branches-ignore:\s*$/.test(trimmed)) {
+          prBranchesIgnore = [];
+          prListMode = 'branches-ignore';
         }
         continue;
       }
-      if (inPullRequest && inPrBranchesList && indent >= 6 && trimmed.startsWith('- ')) {
-        prBranches.push(trimmed.slice(2).trim().replace(/^['"]|['"]$/g, ''));
+      if (inPullRequest && prListMode && indent >= 6 && trimmed.startsWith('- ')) {
+        const item = trimmed.slice(2).trim().replace(/^['"]|['"]$/g, '');
+        if (item) {
+          if (prListMode === 'branches') prBranches.push(item);
+          else if (prListMode === 'branches-ignore') prBranchesIgnore.push(item);
+        }
       }
     }
 
     if (inJobs) {
       if (indent === 2 && /^[A-Za-z0-9_-]+:\s*$/.test(trimmed)) {
         currentJobId = trimmed.slice(0, -1).trim();
-        producedContexts.add(currentJobId);
+        effectiveNamesByJobId.set(currentJobId, currentJobId);
         continue;
       }
       if (currentJobId && indent === 4 && /^name:\s*(.+)$/.test(trimmed)) {
         const nameVal = trimmed.replace(/^name:\s*/, '').trim().replace(/^['"]|['"]$/g, '');
-        if (nameVal) producedContexts.add(nameVal);
+        if (nameVal) effectiveNamesByJobId.set(currentJobId, nameVal);
       }
     }
   }
 
-  const excludesMain =
+  const excludesByInclude =
     Array.isArray(prBranches) &&
     prBranches.length > 0 &&
-    !prBranches.some((b) => b === 'main' || b === '*' || b === '**');
+    !prBranches.some(patternMatchesMain);
+  const excludesByIgnore =
+    Array.isArray(prBranchesIgnore) &&
+    prBranchesIgnore.some(patternMatchesMain);
+  const excludesMain = excludesByInclude || excludesByIgnore;
 
   return {
     workflowPath,
-    producedContexts: [...producedContexts],
+    producedContexts: [...new Set(effectiveNamesByJobId.values())],
+    hasPullRequestTrigger,
     hasPathFilter,
     excludesMain,
   };
@@ -134,7 +177,7 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
     return [{ kind: 'ruleset-drift', context: 'ruleset', message: 'Live ruleset payload is missing or not an array' }];
   }
 
-  // 1) Required status checks (context + integration_id pin)
+  // 1) Required status checks (bidirectional context equality + integration_id pin)
   const liveChecks = new Map();
   for (const r of liveRules) {
     if (r?.type !== 'required_status_checks') continue;
@@ -143,7 +186,9 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
       if (c?.context) liveChecks.set(c.context, c.integration_id ?? null);
     }
   }
+  const expectedContexts = new Set();
   for (const req of expected.ruleset.required_status_checks ?? []) {
+    expectedContexts.add(req.context);
     if (!liveChecks.has(req.context)) {
       violations.push({
         kind: 'ruleset-drift',
@@ -155,6 +200,15 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
         kind: 'ruleset-drift',
         context: req.context,
         message: `Required status check "${req.context}" integration_id drifted: expected ${req.integration_id}, got ${String(liveChecks.get(req.context))}.`,
+      });
+    }
+  }
+  for (const liveContext of [...liveChecks.keys()].sort()) {
+    if (!expectedContexts.has(liveContext)) {
+      violations.push({
+        kind: 'ruleset-drift',
+        context: liveContext,
+        message: `Live main ruleset has unexpected extra required status check "${liveContext}" not pinned in settings-expected.json.`,
       });
     }
   }
@@ -434,14 +488,18 @@ export function findings({
     const allProduced = new Set();
     for (const wf of inspected) {
       for (const ctx of wf.producedContexts ?? []) allProduced.add(ctx);
-      if (wf.hasPathFilter || wf.excludesMain) {
+      if (wf.hasPullRequestTrigger === false || wf.hasPathFilter || wf.excludesMain) {
         activeFindings.push({
           rule: 'W3',
           kind: 'filtered-required-workflow',
           workflowPath: wf.workflowPath ?? wf.path,
+          hasPullRequestTrigger: wf.hasPullRequestTrigger !== false,
           hasPathFilter: Boolean(wf.hasPathFilter),
           excludesMain: Boolean(wf.excludesMain),
-          message: `Required workflow ${wf.workflowPath ?? wf.path} filters pull_request by paths or excludes main.`,
+          message:
+            wf.hasPullRequestTrigger === false
+              ? `Required workflow ${wf.workflowPath ?? wf.path} does not declare a pull_request trigger.`
+              : `Required workflow ${wf.workflowPath ?? wf.path} filters pull_request by paths or excludes main.`,
         });
       }
     }
@@ -540,6 +598,95 @@ export function formatWatchdogIssueBody(result, nowIso) {
   return lines.join('\n');
 }
 
+function defaultExecGh(endpoint) {
+  const env = { ...process.env };
+  if (!env.GH_TOKEN && env.GITHUB_TOKEN) env.GH_TOKEN = env.GITHUB_TOKEN;
+  const res = spawnSync('gh', ['api', endpoint], {
+    encoding: 'utf8',
+    env,
+    windowsHide: true,
+  });
+  if (res.error || res.status !== 0) {
+    const reason = res.error?.message || String(res.stderr || res.stdout || '').trim() || `exit ${res.status}`;
+    throw new Error(`gh api ${endpoint} failed: ${reason}`);
+  }
+  return JSON.parse(res.stdout);
+}
+
+/**
+ * CLI runner invoked by `.github/workflows/pipeline-watchdog.yml`.
+ * Loads `.github/settings-expected.json`, inspects all required workflow files,
+ * fetches live main rules via `gh api`, and reports read/parse errors as W3 findings.
+ */
+export function runPipelineWatchCli({
+  repository,
+  root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'),
+  nowIso = new Date().toISOString(),
+  execGh = defaultExecGh,
+}) {
+  const preFindings = [];
+  let expected = null;
+  const expectedPath = path.join(root, '.github/settings-expected.json');
+  try {
+    expected = JSON.parse(fs.readFileSync(expectedPath, 'utf8'));
+  } catch (err) {
+    preFindings.push({
+      rule: 'W3',
+      kind: 'ruleset-read-error',
+      context: 'settings-expected',
+      message: `Could not load .github/settings-expected.json: ${err instanceof Error ? err.message : String(err)}`,
+    });
+  }
+
+  const declaredWorkflows = (expected?.ruleset?.required_status_checks ?? [])
+    .map((c) => c?.workflow)
+    .filter(Boolean);
+  const wfRelSet = new Set(
+    declaredWorkflows.length > 0
+      ? declaredWorkflows
+      : ['.github/workflows/ci-cd.yml', '.github/workflows/agent-control-gate.yml'],
+  );
+  const workflowFiles = [...wfRelSet]
+    .filter((rel) => fs.existsSync(path.join(root, rel)))
+    .map((rel) => ({ path: rel, source: fs.readFileSync(path.join(root, rel), 'utf8') }));
+
+  let liveRules = null;
+  const branch = expected?.ruleset?.branch || 'main';
+  try {
+    const fetched = execGh(`repos/${repository}/rules/branches/${encodeURIComponent(branch)}`);
+    if (!Array.isArray(fetched)) {
+      throw new Error('live ruleset response is not a JSON array');
+    }
+    liveRules = fetched;
+  } catch (err) {
+    preFindings.push({
+      rule: 'W3',
+      kind: 'ruleset-read-error',
+      context: 'ruleset',
+      message: `Could not read live ${branch} ruleset: ${err instanceof Error ? err.message : String(err)}`,
+    });
+  }
+
+  const requiredContexts = (expected?.ruleset?.required_status_checks ?? [])
+    .filter((c) => c?.context)
+    .map((c) => ({ context: c.context, integrationId: c.integration_id ?? GITHUB_ACTIONS_APP_ID }));
+
+  const out = findings({
+    now: nowIso,
+    rules: {
+      workflows: workflowFiles,
+      requiredContexts,
+      ...(expected && liveRules ? { expected, liveRules } : {}),
+    },
+  });
+  return {
+    repository,
+    checkedAt: nowIso,
+    ...out,
+    findings: [...preFindings, ...out.findings],
+  };
+}
+
 const isMain =
   process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
@@ -551,19 +698,6 @@ if (isMain) {
     console.error('pipeline-watch: pass --repo owner/repo or set GITHUB_REPOSITORY');
     process.exit(2);
   }
-  const nowIso = new Date().toISOString();
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-  const workflowFiles = [
-    '.github/workflows/ci-cd.yml',
-    '.github/workflows/agent-control-gate.yml',
-    '.github/workflows/e2e-live.yml',
-  ]
-    .filter((rel) => fs.existsSync(path.join(root, rel)))
-    .map((rel) => ({ path: rel, source: fs.readFileSync(path.join(root, rel), 'utf8') }));
-
-  const out = findings({
-    now: nowIso,
-    rules: { workflows: workflowFiles },
-  });
-  console.log(JSON.stringify({ repository, checkedAt: nowIso, ...out }, null, 2));
+  const result = runPipelineWatchCli({ repository });
+  console.log(JSON.stringify(result, null, 2));
 }
