@@ -93,6 +93,7 @@ import {
   sourceHead,
   sourceTreeState,
 } from './evaluate.mjs';
+import { buildManifestsWitness, computeManifestsDigest, currentTreeSha } from './witness.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(SCRIPT_DIR, '..', '..');
@@ -114,6 +115,7 @@ function parseArgs(argv) {
     '--out',
     '--vitest-arg',
     '--keep-report',
+    '--write-witness',
     '--max-report-age-seconds',
   ]);
   for (let i = 0; i < argv.length; i += 1) {
@@ -581,6 +583,22 @@ function runAndJudge({ args, dir, entries, runnable, union, needsDist, head, wor
         2,
       ),
     );
+  }
+  if (args['write-witness'] && code === EXIT.SATISFIED && binding.exact && vitestExit === 0 && parsedReport) {
+    const witnessOut = resolve(args['write-witness']);
+    mkdirSync(dirname(witnessOut), { recursive: true });
+    const satisfiedManifests = results
+      .filter((r) => r.type !== 'resource' && r.status === 'SATISFIED')
+      .map((r) => r.file);
+    const witness = buildManifestsWitness({
+      gitHead: evalHead,
+      gitTree: currentTreeSha(REPO_ROOT),
+      manifestsDigest: computeManifestsDigest(SCRIPT_DIR),
+      satisfiedManifests,
+      vitestExit,
+      vitestReport: parsedReport,
+    });
+    writeFileSync(witnessOut, JSON.stringify(witness));
   }
   return code;
 }
