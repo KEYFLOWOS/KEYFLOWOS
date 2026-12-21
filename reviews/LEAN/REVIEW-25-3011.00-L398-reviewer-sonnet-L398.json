@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-3011.00-L398.json",
+  "sha256": "9957db824d96ae8be3b917e80f2cf3bdd92d35cd03493d07f8f3480676cd5450"
+ },
+ "result": "HOLD",
+ "checked": "25-3011.00 (Adult Basic Education, Adult Secondary Education and ESL Instructors) only. Hashes of both payloads and followups.json matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: 37 tasks (7161-7197; 29 Core, 8 Supplemental), every id, statement, type, IM value and row cite, Core-then-importance order, all 37 'above N' ranks, 21 tools (20298-20318; 10 Hot, 2 In Demand), occupation_data:351, emerging_tasks 0 rows, relevance.csv:351, lane allocation line 372. productGaps recount 37 rows: 0 covered, 8 partial (6828, 6839, 6848, 6841, 6849, 6837, 6850, 6856), 29 missing, as stated. Partials tested against the rating rule and LC-D64 (2): 6828/6841/6848/6849 have same-statement certified partials in L389/L286r2/L288; 6839 and 6850 match L389/L286r2 and L389/L288, and the missing siblings (L288, L312, L383, L348) differ for operations-write or act reasons; 6856 is the schedule itself (L237c2 17020, L289 partial); 6837 is partial on the registration record only. None rests on an unruled owner question; no clinical datum or session named after one. All 60 'Lnnn row N (occ, status, ledger)' precedent citations re-checked by script against sha-matched payload statement, status and ledger; the three 'train and supervise' rows (L125r2 17101, L123r2 9393, L128r2 24020) downloaded from Drive, sha-matched, all missing. 127 distinct path:line cites in both dossiers resolved in my own git archive of 6b50cc4fe6; load-bearing ones read (documents.controller.ts:21 class-level HiddenModuleWrites, updateStatus, sendDocumentEmail actor-else-first-member, approval filing map and nine types, approve at operations write, Staff preset, crm-access, calendar dialog body, Mark done, clash rule 1366-1380, Free/Flow plan limits, inventory route and six reasons, nav-config, v1-modules hidden rows). Term-search counts (3,438 files; tutor 10, others 0) and emit searches reproduce. About 40 absolute-word sentences sampled against code. No law, board, licence or 'regulated' claim is asserted; ownedEvents empty.",
+ "followUpVerdict": "followups.json (sha a90421c5...) verified: no new rows; two amendments. Base drafts exist: FU-ATLAS-PUBLIC-BODY-SCOPE in drive/LEAN-L033-followups.json (rows/0) and FU-ATLAS-ROUTINE-CHECKLIST in drive/LEAN-L003-followups.json (rows/3), both named correctly in FU-INDEX.json. WORK-LEDGER at 6b50cc4fe6 (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for agricultur, inspector, grading, abattoir/slaughter, consignment, seal, grade, tare, lot inspection. Searched 430 certified drive/local follow-up files by script: no draft covers public agricultural-commodity/food/plant-health inspection and official grading (L177 is animal health; its quarantine hits are animals only), so the PUBLIC-BODY-SCOPE addition is new. ROUTINE-CHECKLIST addition (client's lot as inspection subject, grade table, seals on containers, numbered certificate) is new as a combination; minor overlap: gross/tare/net weight and graded/downgraded/rejected echo L040 FU-ATLAS-PRODUCE-INTAKE (named, not restated), container seal numbers echo L170 ENGAGEMENT-RECORD (named). Every gap named as held is held by a draft that exists in the file cited; S3-E6-HSSE-IPC-SERVER is todo at PROGRAMME-PLAN-001.json:6725. Scan counts in the amendments reproduce (quarantin 16, seal 25, others 0). Verdict: OK.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "The document generator's inputs are written as a complete list without 'including', but the list is incomplete: 'the generator takes a document type, a free-text title and free-text context' cites documents-tab.tsx:291-295, whose request body at :295 also sends toneSettings (style from genTone), chosen on a Tone select (documents-tab.tsx:227, 656-657). It sits in the shared document-generator fragment of the generated-document rows (6839, 6841, 6848, 6849).",
+   "fix": "Write 'takes a document type, a free-text title, free-text context and a tone', or 'takes inputs including a document type, a title and context'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6839 lists missing siblings L288 6544, L312 6520 and L348 6448 but not L383 6804, also missing for the same reason.",
+   "fix": "Optionally add L383 6804."
+  }
+ ]
+}

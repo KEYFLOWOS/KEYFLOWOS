@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L395r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "f406ae636f88b557d29264389db85dd06b5bbfe1d092df4f9707408aa6be7001"
+ },
+ "priorReview": {
+  "file": "REVIEW-followups-L395-reviewer-sonnet-L395.json",
+  "sha256": "92dfbbd6d12e4aa3b871b34d6f2d11cf8f4ec75e078b60ea2324dacb72004a02",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of followups-r2.json against followups.json by field diff. Hash f406ae63... matched; r1 hash named in revision.r1Sha256 equals the r1 file hash. Only three fields differ: batch (L395 to L395r2), the new revision object, and rowsNote, whose single change is 'other regulated financial work' to 'other investment or securities work'; the revision changes list names exactly that. rows and amendsDrafts are still empty, so no newness or base-draft check is reopened and checkedAgainst is unchanged. Case-insensitive 'regulated' now occurs only in the final-check note (the scan word list and quotes of the replaced wording) and in revision.reason and changes (quoting the removed wording); none of the hits calls any work or data regulated.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold from r1 repaired. The remaining 'regulated' hits are method words and quotations of the removed text, not claims.",
+   "fix": "none"
+  }
+ ]
+}

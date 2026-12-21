@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L395",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "e9eddbb3fcd8310d8680129937d94500c9b605904be59539cd9c62aaa2ce096c"
+ },
+ "result": "HOLD",
+ "checked": "followups.json of L395 only. Hash matched (e9eddbb3...). Zero new rows and zero amendments (rows and amendsDrafts empty), so the newness test is on the held-by claims: all 31 draft id and batch pairs named by the two dossiers exist in the named batch files on drive/; the point numbers cited were read in the drafts (L068 FU-ATLAS-STUDENT-RECORD parts 1 to 4 and its L239 points 1 and 2, L049 FU-ATLAS-DONATIONS point 4 and COMPOSER-HIDDEN-ROUTE, L093 point 5, L169 point 4); MAINTENANCE-PLAN is an unfiled research draft at atlas research/RP-DOSSIER-PURPOSE/followups.json:160 with the L018 amendment. WORK-LEDGER.json at 6b50cc4fe6: in_flight 106, follow_ups 361, owner_queue 171 and the 11 pattern counts (all 0) reproduce; the 13 fusearch counts reproduce (carbon 3, lecturer 1, rehears 7, exhibition 1, concert 2, others 0); files 429 and entries 730 reproduce on the corpus as it stood at the author's run (lean-L398 came later), the folder has grown since.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "rowsNote: 'client portfolios, trading and other regulated financial work wait on the owner's ruling'. 'regulated' is an unsourced claim; the dossiers state that no data or work is called regulated and the author final-check note says the wording was replaced everywhere.",
+   "fix": "Replace 'other regulated financial work' with 'other investment or securities work' and re-check."
+  },
+  {
+   "severity": "note",
+   "text": "Gaps the rows say are 'outside the product's audience until the owner rules' (a model register, trading-system metrics) are tied to L009, which does not hold them; nothing is claimed as held, so this is wording only.",
+   "fix": "Optional rewording."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L395",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1121.00-L395.json",
+  "sha256": "abfec9e651c1d8257f397ed2abd21eb4d5cbe033ea1c0c7f950147054fd24250"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e9eddbb3fcd8310d8680129937d94500c9b605904be59539cd9c62aaa2ce096c"
+ },
+ "result": "PASS",
+ "checked": "25-1121.00 Art, Drama, and Music Teachers, Postsecondary only. Hash matched (abfec9e6...); lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: all 28 tasks (task_statements.csv:6505-6532, 20 Core, 8 Supplemental) with id, text, type, IM and both row cites, the Core-then-importance order, all 28 'above N' ranks, 52 software rows (19698-19749), occupation_data.csv:327, ratings 56801-57052 (252), the 2 emerging_tasks rows (141, 142), relevance.csv:327 (27.1, tier C) and tierCAll at :368. Recount: 28 rows, 0 covered, 8 partial (6266, 6270, 6275, 6274, 6277, 6281, 6286, 6282), 20 missing, as stated. The 22 rows carried from certified L394 (25-1051.00): I mapped each to its L394 row, then compared every full-path cite in the whole dossier by the text of the cited lines at 632f620b51 and at 6b50cc4fe6: 88 row cites, 21 moved and all 21 land on identical text, 0 unmatched; the non-row parts (records, journey, roleAccess) leave 13 cites not in L394, all in the new 6281 and 6283 rows or the context notes, and I read each (Gmail send route and DTO, composer cites, contact-lists filters, use-open-composer, gallery section, recital lines). Row 6281 (Gmail composer notice, partial): sending is a communication the product sends, which LC-D55c item (h) leaves partial; certified rows of the same kind stay partial (L009 23200, 25-3041 L237c2 17032, 27-2012.04 L091c3 11024, 25-1194 L348 6462) and L394 20070 (answer questions, missing) is a different act; the composer is reachable from an invoice's Send reminder and a contact's secondary-email link, the bulk Compose route is correctly not counted, the composer's no-Contact-List grep returns 0 lines, and the Lecturer role is honestly stated not to hold revenue write (the Owner or administrator sends). Both document-generator rows of this kind (6266, 6275, 6286, 6282) are held by the Lecturer role with operations write AND settings read. No partial rests on L009 FU-ATLAS-CLIENT-PORTFOLIO or on the L068 audience question (each partial is on contacts, bookings, availability, documents, expenses, stock or Gmail). The 'N of M agree' counts for all 21 matched tasks reproduce against the 17 certified 25-1 payloads (L397 25-1122 was certified after the author's atlas checkout; including it changes only the denominators), and the 8 differing rows (L364r2 and L291, D-381) are the right ones. 59 precedent citations match their payloads. Search counts reproduced over 3,438 files (syllab, lecturer, rehears, exhibition, concert, choir 0; recital 2; gallery 31), the 0-line taxonomy grep for syllab, handout, course, bibliograph, reading list, worksheet and exam, and the emit search (0 lines). Product read at the pin: Staff 1 and Flow 5, stock locations 1 and 3; availability route; public booking page posts staffId || undefined (page.tsx:971); overlap check 1366-1380; reminder window 23 to 25 hours with Gmail and setting above 0; booking statuses (six, enum 43-50); Complete (booking-detail-drawer.tsx:726-733) and No-show (event-drawer.tsx:136-138, actionable PENDING or CONFIRMED); Mark done 302-306; nine custom-field types; note 10,000 characters and authorId; six adjustment reasons; Procurement, Suppliers, Events and Learn deferred by the v1 gate and not counted; Asset Registry fields; approval filing levels. Read every absolute-word sentence (no, only, cannot, nothing, none, never, always) outside timing and the O*NET text and checked each against the code. No law, board, licence or 'regulated' data is claimed; ttNote and licensing UNVERIFIED; ownedEvents empty; no clinical datum.",
+ "followups": {
+  "result": "HOLD (followups.json only; the dossiers are unaffected)",
+  "newRows": "none: rows is empty, stated and justified; no new row is needed because each gap is held by a named draft or is a skilled act with no record of its own",
+  "amendments": "none (amendsDrafts is empty), so no base-draft check applies",
+  "verified": "every draft id both dossiers name exists as a row or amendment in the named batch file on drive/ (31 id and batch pairs by script, including the L049, L068, L093, L169, L239, L036/L048/L310 and L018 amendments); the point numbers cited (L068 parts 1 to 4, L049 point 4, L093 point 5, L169 point 4) were read in the drafts; WORK-LEDGER.json at 6b50cc4fe6 has in_flight 106, follow_ups 361, owner_queue 171 and 0 hits for quantitative, trading, carbon, esg, derivative, lecturer, syllab, rehears, exhibition, concert and student; the 13 fusearch term counts reproduce on the corpus as it stood when the author ran (429 files, 730 entries once lean-L398, written about 06:10 UTC, is left out; the folder has grown since)",
+  "holdReason": "rowsNote says client portfolios, trading and other \"regulated financial work\" wait on the owner ruling; no source is cited and both dossiers say no data or work is called regulated. The author final-check note says such wording was replaced everywhere, but this phrase remains.",
+  "fix": "Replace \"other regulated financial work\" with \"other investment or securities work\" (the wording the dossiers use), and re-run the check."
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Journey step 3 and record 2 use one booking per student marked Complete as attendance (service and price). Completing a booking emits booking.completed (bookings.service.ts:720), which can send the booking-completed email (flow.listener.ts:705-712) and schedule a review-request email (review-solicitation.service.ts:38-44) to a student who has an email, and draft an invoice when the service has a price. The dossier does not say so (same note as L397).",
+   "fix": "Optionally add that the attendance service should carry no price and that completing bookings emails the student."
+  },
+  {
+   "severity": "note",
+   "text": "ownedEventsNote says the grep 'finds no emitter' for 'training.' and 'course.', but its term list has course and not training. My search of emit and emitAsync finds no 'training.' emitter either, so the conclusion holds.",
+   "fix": "Name 'training' in the search terms."
+  },
+  {
+   "severity": "note",
+   "text": "Row 21125 cites FU-ATLAS-MAINTENANCE-PLAN (with L018) for a studio equipment service cadence; that draft is about recurring visits to customer equipment under a service contract. A cadence for the college's own equipment is held by L003 FU-ATLAS-EQUIPMENT-REGISTER (service log with next service due), which the same sentence also cites, so the gap is held (same note as L394).",
+   "fix": "Cite L003 for the own-equipment cadence and drop MAINTENANCE-PLAN."
+  },
+  {
+   "severity": "note",
+   "text": "Row 6281 does not cite the nearest same-minor-group partial (L348 row 6462, correspond with applicants, 25-1194.00) beside L009 23200, and says the bulk Compose route is the only place a list reaches the composer: the L049 draft also records the Contacts bulk Broadcast (WhatsApp links) as working, which the row does not rate.",
+   "fix": "Optionally cite L348 row 6462; no status change."
+  },
+  {
+   "severity": "note",
+   "text": "records[] field lists (contact 'name, phone and email'; booking fields; Availability) are not worded 'including', and the cites to lean-L068/followups-r2.json and similar are batch-folder names that the Drive copies carry as LEAN-L068-followups.json (ids match).",
+   "fix": "Add 'including' to the contact and booking lists."
+  }
+ ]
+}

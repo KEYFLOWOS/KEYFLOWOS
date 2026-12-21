@@ -1,0 +1,289 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A443-r1",
+  "ledgerSequence": "A443",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L395 and L398",
+  "timestampUtc": "2026-12-21T06:28:01Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L395",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-2099.01",
+    "25-1121.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-2099.01",
+      "title": "Financial Quantitative Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L395",
+      "authorBatch": "L395",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-13-2099.01-L395.json",
+        "sha256": "8395385fe14fd3ee0eb9c13706cd9eaca321f1a15848b32192e9e1ebd6776a73",
+        "bytes": 62939,
+        "driveFileId": "1U-XGq50v2Lqp1jQDiDGhoxehBxoUtnAf",
+        "receiptFile": "LEAN-13-2099.01-L395-receipt.json",
+        "receiptSha256": "ba16e203728088a9d3c6f6fb9b309bb4fa708401ed686a2fd49a8e7b97a87fd7",
+        "receiptDriveFileId": "18Qj7OwiA8tLtzHVS3lWMXm6GgXbfgZxh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L395",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2099.01-L395-reviewer-sonnet-L395.json",
+        "sha256": "89b40ec54638f5e737254421c1c8014cb12d241acec24d0531dd60ae0f5902e0",
+        "branchPath": "reviews/LEAN/REVIEW-13-2099.01-L395-reviewer-sonnet-L395.json",
+        "driveFileId": "1NmeGuUlaT1z-Htb6cknTgAVHukl6B1lh",
+        "receiptSha256": "d54073f83fd80e48cf90603a50b09dfca039c24e0d554d762c9db7ae2ad11848",
+        "receiptDriveFileId": "1Fkkx0aNu_XIR0775QGzQjGk8aMOp6jc7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-13-2099.01-L395.json), the only revision, whose review is a PASS (no HOLD on the dossier, no earlier review, no revision field; so no holdReview and no priorReview). The batch's followups.json r1 was HELD by the follow-up review on one unsourced 'regulated' phrase in rowsNote (a follow-up file matter; the dossier is unaffected, as that review states) and repaired in followups-r2.json (PASS), see the batch followups block. Tier C (payload relevance: tier C, score 27.1, research/RP-DOSSIER-PURPOSE/relevance.csv:109; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 13-2099.01: 21 rows: 0 covered, 2 partial (15988, 15982), 19 missing (15997, 15995, 15989, 15990, 15991, 15987, 15983, 15996, 15985, 15993, 15992, 15986, 15984, 19574, 15994, 19575, 19576, 19573, 19572). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L395, batch 'L395', as found. Not a supersession: 13-2099.01 was never lean-certified before.",
+        "counts": {
+          "rows": 21,
+          "covered": 0,
+          "partial": 2,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "15988",
+              "15982"
+            ],
+            "missing": [
+              "15997",
+              "15995",
+              "15989",
+              "15990",
+              "15991",
+              "15987",
+              "15983",
+              "15996",
+              "15985",
+              "15993",
+              "15992",
+              "15986",
+              "15984",
+              "19574",
+              "15994",
+              "19575",
+              "19576",
+              "19573",
+              "19572"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): new dossier, batch L395; no certified dossier of minor group 13-2 or of a related occupation shares a task statement with this occupation (prec.py, a script comparing normalised statement texts, finds 0 for each of the 21 tasks against the 15 certified 13-2 payloads listed by /home/user/work/scratch/certified.py), so rows are rated against certified rows of comparable duties, each named on its row with its statement and status read by script from the payload: LEAN-13-2054.00-L183c2.json, LEAN-13-2051.00-L082c2.json, LEAN-13-2099.04-L215c1.json, LEAN-15-2031.00-L188r2.json, LEAN-15-2051.01-L198c2.json, LEAN-15-2041.01-L372.json, LEAN-15-1211.00-L182c1.json and LEAN-11-3031.03-L181c2.json, each downloaded from Drive by its driveFileId in the ledgers and matched by sha256; product cites were read on this batch's own pin || precedentsUsed: LEAN-13-2054.00-L183c2.json; LEAN-13-2051.00-L082c2.json; LEAN-13-2099.04-L215c1.json; LEAN-15-2031.00-L188r2.json; LEAN-15-2051.01-L198c2.json; LEAN-15-2041.01-L372.json; LEAN-15-1211.00-L182c1.json; LEAN-11-3031.03-L181c2.json; LEAN-41-3031.00-L009.json; the other 12 certified 13-2 dossiers listed in productGapsNote",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+        "minorFindings": [
+          "[note] scopeStatement and rows 15987, 15996 and others say KEYFLOW holds no analytic model, resting on a model-name grep for 'Model' and similar. The schema also has Projection (packages/db/prisma/schema.prisma:11844: revenue, contacts, bookings or cashflow projections with confidence interval, growth assumption and accuracy), generated and read on Settings > Business profile > Growth (growth-trajectory-panel.tsx, generateRevenueProjection). It is a system-computed projection of the business's own figures, not a model the analyst builds, and it changes no status, but 'no analytic model' read plainly is broader than the grep. (suggested fix: Say 'no model the analyst builds or runs' or name Projection beside the cash-runway simulator on row 15997.)",
+          "[note] journey branch 'yes: the document is marked Approved and a summary is emailed to the people who asked' reads as if the generator emails requesters. The document email goes only to the member who clicks it (or the business's first member), documents.service.ts:781-836; outside requesters get a Gmail composer email at revenue write (journey step 5). (suggested fix: Reword to 'a summary is then sent from the business's Gmail'.)",
+          "[note] Rows 15987 and 15984 give 'outside the product's audience until the owner rules' (L009) as the reason for no model register or trading-metric draft. L009 holds client accounts, orders and statements, not a register of models; no hold is claimed and both rows are missing on their own merits. (suggested fix: Optional: say the register is not drafted because the models live in the analyst's own tools, without tying it to L009.)",
+          "[note] records[] field lists (for example 'name, phone and email' for the contact) are not worded 'including'; they say what the work keeps, as in certified L394, and the productGaps rows use 'fields including' correctly. (suggested fix: Add 'including' to the contact list.)",
+          "[note] Row 15988 does not mention the Weekly Financial Briefing emailed to the owner every Monday (financial-briefing-scheduler.service.ts, named on certified L082c2 row 21600). It is the business's own fixed briefing, so rating and statement stand. (suggested fix: None required.)"
+        ]
+      }
+    },
+    {
+      "id": "25-1121.00",
+      "title": "Art, Drama, and Music Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L395",
+      "authorBatch": "L395",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1121.00-L395.json",
+        "sha256": "abfec9e651c1d8257f397ed2abd21eb4d5cbe033ea1c0c7f950147054fd24250",
+        "bytes": 87835,
+        "driveFileId": "1_fEJWEU6axicUo7KHtpAvSHKSRI2_UB0",
+        "receiptFile": "LEAN-25-1121.00-L395-receipt.json",
+        "receiptSha256": "0df07d2b88fa5becfd0e240d32a81738bc630c23c90179eb8f036ae484384fb4",
+        "receiptDriveFileId": "1a6IAdKUCw7vUZxAnS9tEPb3dRJUvB7vK"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L395",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1121.00-L395-reviewer-sonnet-L395.json",
+        "sha256": "c4950be2cf5d7231b06b7cab61666eabc0bf03ea1be4a89b179563bcb80a256d",
+        "branchPath": "reviews/LEAN/REVIEW-25-1121.00-L395-reviewer-sonnet-L395.json",
+        "driveFileId": "1rQZXOxpm3GtUQn-uLfAVkFEz_oOS607E",
+        "receiptSha256": "0d823e228c73cf28c263c06a1baca16be9f6f756e2c68f434db6950ace478d8e",
+        "receiptDriveFileId": "1h0bYfHUncWBOO3dCv3ua903ApWnR_mM0",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-1121.00-L395.json), the only revision, whose review is a PASS (no HOLD on the dossier, no earlier review, no revision field; so no holdReview and no priorReview). The batch's followups.json r1 was HELD by the follow-up review on one unsourced 'regulated' phrase in rowsNote (a follow-up file matter; the dossier is unaffected, as that review states) and repaired in followups-r2.json (PASS), see the batch followups block. Tier C (payload relevance: tier C, score 27.1, research/RP-DOSSIER-PURPOSE/relevance.csv:327; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-1121.00: 28 rows: 0 covered, 8 partial (6266, 6270, 6275, 6274, 6277, 6281, 6286, 6282), 20 missing (6262, 6261, 6263, 6267, 6264, 6268, 6273, 6276, 6278, 6269, 6283, 6280, 6279, 6285, 6265, 6272, 6284, 21125, 6271, 6287). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L395, batch 'L395', as found. Not a supersession: 25-1121.00 was never lean-certified before.",
+        "counts": {
+          "rows": 28,
+          "covered": 0,
+          "partial": 8,
+          "missing": 20,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6266",
+              "6270",
+              "6275",
+              "6274",
+              "6277",
+              "6281",
+              "6286",
+              "6282"
+            ],
+            "missing": [
+              "6262",
+              "6261",
+              "6263",
+              "6267",
+              "6264",
+              "6268",
+              "6273",
+              "6276",
+              "6278",
+              "6269",
+              "6283",
+              "6280",
+              "6279",
+              "6285",
+              "6265",
+              "6272",
+              "6284",
+              "21125",
+              "6271",
+              "6287"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): new dossier, batch L395; rows carried over from the certified L394 dossier (LEAN-25-1051.00-L394.json, 25-1051.00) where this occupation has a task of the same or comparable text, its cites mapped from its pin 632f620b51fa20779e2fde027d6a0d5d6da4ff25 to this batch's pin by remap.py, which aligns each cited file's two versions line by line (difflib) and keeps a cite only where the cited line is unchanged, and which found every full-path cite of L394 on an unchanged line; six tasks with no counterpart were written new (6262, 6263, 6283, 6281, 6265, 21125) and 6277 rewritten for performance pieces; rows rated against the 17 certified 25-1 dossiers that certified.py lists and the related certified dossiers named on rows, each payload downloaded from Drive and matched by sha256 || precedentsUsed: LEAN-25-1051.00-L394.json; LEAN-25-1043.00-L239c1.json; the other certified 25-1 dossiers listed in productGapsNote; LEAN-25-9042.00-L220c1.json (named in rows carried from L394); LEAN-27-2032.00-L144c1.json; LEAN-27-2041.00-L225r2.json; LEAN-25-4012.00-L169c2.json; LEAN-27-1013.00-L093c3.json; LEAN-25-1042.00-L387.json; LEAN-41-3031.00-L009.json; LEAN-11-3013.00-L056c1.json and LEAN-11-9199.09-L097c3.json (named in row 21125)",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+        "minorFindings": [
+          "[note] Journey step 3 and record 2 use one booking per student marked Complete as attendance (service and price). Completing a booking emits booking.completed (bookings.service.ts:720), which can send the booking-completed email (flow.listener.ts:705-712) and schedule a review-request email (review-solicitation.service.ts:38-44) to a student who has an email, and draft an invoice when the service has a price. The dossier does not say so (same note as L397). (suggested fix: Optionally add that the attendance service should carry no price and that completing bookings emails the student.)",
+          "[note] ownedEventsNote says the grep 'finds no emitter' for 'training.' and 'course.', but its term list has course and not training. My search of emit and emitAsync finds no 'training.' emitter either, so the conclusion holds. (suggested fix: Name 'training' in the search terms.)",
+          "[note] Row 21125 cites FU-ATLAS-MAINTENANCE-PLAN (with L018) for a studio equipment service cadence; that draft is about recurring visits to customer equipment under a service contract. A cadence for the college's own equipment is held by L003 FU-ATLAS-EQUIPMENT-REGISTER (service log with next service due), which the same sentence also cites, so the gap is held (same note as L394). (suggested fix: Cite L003 for the own-equipment cadence and drop MAINTENANCE-PLAN.)",
+          "[note] Row 6281 does not cite the nearest same-minor-group partial (L348 row 6462, correspond with applicants, 25-1194.00) beside L009 23200, and says the bulk Compose route is the only place a list reaches the composer: the L049 draft also records the Contacts bulk Broadcast (WhatsApp links) as working, which the row does not rate. (suggested fix: Optionally cite L348 row 6462; no status change.)",
+          "[note] records[] field lists (contact 'name, phone and email'; booking fields; Availability) are not worded 'including', and the cites to lean-L068/followups-r2.json and similar are batch-folder names that the Drive copies carry as LEAN-L068-followups.json (ids match). (suggested fix: Add 'including' to the contact and booking lists.)"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L395",
+        "file": "LEAN-L395-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L395; the file of record, accepted by the delta follow-up review REVIEW-followups-L395r2-reviewer-sonnet-L395r2.json; supersedes followups.json r1)",
+        "sha256": "f406ae636f88b557d29264389db85dd06b5bbfe1d092df4f9707408aa6be7001",
+        "driveFileId": "1cLYilq9xrvXTAXpk29MB71IFkYMvo9kk",
+        "receiptFile": "LEAN-L395-followups-r2-receipt.json",
+        "receiptSha256": "016b15ef36ec4fe3354ab0ca88818f2b5283b4c639379ed90cb4a4e61b9ddadc",
+        "receiptDriveFileId": "1j5iFndCcYwwjVYiHxmfeVTCPztC-xaZh",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L395",
+        "review": {
+          "file": "REVIEW-followups-L395r2-reviewer-sonnet-L395r2.json",
+          "result": "PASS",
+          "sha256": "5f51270c867714960b6b45a34a318a374b9806539a50c68249ca181ca7286144",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L395r2",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "f406ae636f88b557d29264389db85dd06b5bbfe1d092df4f9707408aa6be7001",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L395r2-reviewer-sonnet-L395r2.json",
+          "driveFileId": "1SXvA0Z07NhHtZ7OHZ5J58PveC0gT37zU",
+          "receiptSha256": "c6d3606a0dad7e7c3143af82a1f269f9e0c68cf1399f590a60ce39395e892d9e",
+          "receiptDriveFileId": "1Yiz9Nu8VJXCtJSF2MqpRSju8eEl5ev62",
+          "priorReview": {
+            "file": "REVIEW-followups-L395-reviewer-sonnet-L395.json",
+            "result": "HOLD",
+            "sha256": "92dfbbd6d12e4aa3b871b34d6f2d11cf8f4ec75e078b60ea2324dacb72004a02"
+          }
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups-r2.json (batch 'L395r2', authorSession author-L395, as found) changes only batch, the revision object and rowsNote: 'other regulated financial work' became 'other investment or securities work' (the one 'regulated' claim had no source); the delta review confirms by field diff that nothing else differs. 0 new rows (rows []), 0 amendments (amendsDrafts []).",
+          "Cites pinned to KEYFLOWOS 6b50cc4fe6. Nothing is filed on KEYFLOWOS main."
+        ]
+      },
+      {
+        "batch": "L395",
+        "file": "LEAN-L395-followups.json",
+        "sourceFile": "followups.json (batch folder L395; r1, kept for the record; HELD by REVIEW-followups-L395-reviewer-sonnet-L395.json on the unsourced 'regulated' phrase and superseded by LEAN-L395-followups-r2.json)",
+        "sha256": "e9eddbb3fcd8310d8680129937d94500c9b605904be59539cd9c62aaa2ce096c",
+        "driveFileId": "1FA4orLQ9_ghxi83CLI9GwStx4jgVWfFt",
+        "receiptFile": "LEAN-L395-followups-receipt.json",
+        "receiptSha256": "ff50b56d5f911e46007690fb5d337f784c5a025d2161b558d6676679e73a1955",
+        "receiptDriveFileId": "1Y2O3N3zeekpDbbQ--q05jbbK0SkwG1Wr",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L395",
+        "review": {
+          "file": "REVIEW-followups-L395-reviewer-sonnet-L395.json",
+          "result": "HOLD",
+          "sha256": "92dfbbd6d12e4aa3b871b34d6f2d11cf8f4ec75e078b60ea2324dacb72004a02",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L395",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "e9eddbb3fcd8310d8680129937d94500c9b605904be59539cd9c62aaa2ce096c",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L395-reviewer-sonnet-L395.json",
+          "driveFileId": "1LJIA_ZHGUGtiDdkndIFvfkvDtbe977lq",
+          "receiptSha256": "055d281b018758acd361e584f91f62e9bb071f8821d81d9597f11630fd6aa7cd",
+          "receiptDriveFileId": "1hU7WPRJH3R_KMM2sYKSPtdSUeDNFElkJ"
+        },
+        "status": "r1 not accepted; kept as a record only",
+        "notes": [
+          "Held on the rowsNote phrase 'other regulated financial work' (unsourced); the same review also noted, as wording only, that gaps tied to L009 (a model register, trading-system metrics) are not held by L009."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L395: 0 new rows, 0 amendments; followups-r2.json is the file of record (r1 held, r2 passed)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L395 (two new occupations under LC-D65, 13-2099.01 and 25-1121.00), each certified from its r1, the only revision, with a PASS review; relevanceTier 'C' on each entry. Shape of CL-LEAN-20261221-A442-r1.json; for the followups hold and its r2 the shape of CL-LEAN-20261217-A271-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on each certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+    "Followups HOLD and repair: followups.json (r1, sha256 e9eddbb3fcd8310d8680129937d94500c9b605904be59539cd9c62aaa2ce096c) was HELD by REVIEW-followups-L395-reviewer-sonnet-L395.json on one unsourced word, 'regulated' in rowsNote ('other regulated financial work'). followups-r2.json (sha256 f406ae636f88b557d29264389db85dd06b5bbfe1d092df4f9707408aa6be7001, batch 'L395r2') changed only that phrase to 'other investment or securities work' and PASSED a delta review (REVIEW-followups-L395r2-reviewer-sonnet-L395r2.json, reviewer session reviewer-sonnet-L395r2, as the file declares). The followups file of record is r2 (uploaded as LEAN-L395-followups-r2.json); r1 was uploaded as LEAN-L395-followups.json for the record. The two dossier reviews name r1 as their followupsPayload and each says the HOLD concerns followups.json only and the dossiers are unaffected; both dossiers are certified from r1 on their own PASS.",
+    "Authors, as each file declares, recorded as found: both payloads and both follow-up files session_017o9EBhgSujo8htk3tDp9Gr/author-L395 (batch 'L395'; followups-r2.json batch 'L395r2'). Reviewer reviewer-sonnet-L395 (claude-sonnet-5-5) for both dossiers and followups r1; reviewer-sonnet-L395r2 (claude-sonnet-5-5) for followups-r2; recorder recorder-L395 and L398 (this session). No session is two of these.",
+    "Counts (from the files, by script): 13-2099.01: 21 rows: 0 covered, 2 partial (15988, 15982), 19 missing (15997, 15995, 15989, 15990, 15991, 15987, 15983, 15996, 15985, 15993, 15992, 15986, 15984, 19574, 15994, 19575, 19576, 19573, 19572) | 25-1121.00: 28 rows: 0 covered, 8 partial (6266, 6270, 6275, 6274, 6277, 6281, 6286, 6282), 20 missing (6262, 6261, 6263, 6267, 6264, 6268, 6273, 6276, 6278, 6269, 6283, 6280, 6279, 6285, 6265, 6272, 6284, 21125, 6271, 6287)",
+    "Follow-ups: 0 new rows, 0 amendments (rows and amendsDrafts empty, stated and justified in rowsNote); every gap is held by a named existing draft or is a skilled act with no record of its own.",
+    "Reviewer backlog (left in the review files; nothing edited): 13-2099.01: [note] scopeStatement and rows 15987, 15996 and others say KEYFLOW holds no analytic model, resting on a model-name grep for 'Model' and similar. The schema also has Projection (packages/db/prisma/schema.prisma:11844: revenue, contacts, bookings or cashflow projections with confidence interval, growth assumption and accuracy), generated and read on Settings > Business profile > Growth (growth-trajectory-panel.tsx, generateRevenueProjection). It is a system-computed projection of the business's own figures, not a model the analyst builds, and it changes no status, but 'no analytic model' read plainly is broader than the grep. (suggested fix: Say 'no model the analyst builds or runs' or name Projection beside the cash-runway simulator on row 15997.) || [note] journey branch 'yes: the document is marked Approved and a summary is emailed to the people who asked' reads as if the generator emails requesters. The document email goes only to the member who clicks it (or the business's first member), documents.service.ts:781-836; outside requesters get a Gmail composer email at revenue write (journey step 5). (suggested fix: Reword to 'a summary is then sent from the business's Gmail'.) || [note] Rows 15987 and 15984 give 'outside the product's audience until the owner rules' (L009) as the reason for no model register or trading-metric draft. L009 holds client accounts, orders and statements, not a register of models; no hold is claimed and both rows are missing on their own merits. (suggested fix: Optional: say the register is not drafted because the models live in the analyst's own tools, without tying it to L009.) || [note] records[] field lists (for example 'name, phone and email' for the contact) are not worded 'including'; they say what the work keeps, as in certified L394, and the productGaps rows use 'fields including' correctly. (suggested fix: Add 'including' to the contact list.) || [note] Row 15988 does not mention the Weekly Financial Briefing emailed to the owner every Monday (financial-briefing-scheduler.service.ts, named on certified L082c2 row 21600). It is the business's own fixed briefing, so rating and statement stand. (suggested fix: None required.) ## 25-1121.00: [note] Journey step 3 and record 2 use one booking per student marked Complete as attendance (service and price). Completing a booking emits booking.completed (bookings.service.ts:720), which can send the booking-completed email (flow.listener.ts:705-712) and schedule a review-request email (review-solicitation.service.ts:38-44) to a student who has an email, and draft an invoice when the service has a price. The dossier does not say so (same note as L397). (suggested fix: Optionally add that the attendance service should carry no price and that completing bookings emails the student.) || [note] ownedEventsNote says the grep 'finds no emitter' for 'training.' and 'course.', but its term list has course and not training. My search of emit and emitAsync finds no 'training.' emitter either, so the conclusion holds. (suggested fix: Name 'training' in the search terms.) || [note] Row 21125 cites FU-ATLAS-MAINTENANCE-PLAN (with L018) for a studio equipment service cadence; that draft is about recurring visits to customer equipment under a service contract. A cadence for the college's own equipment is held by L003 FU-ATLAS-EQUIPMENT-REGISTER (service log with next service due), which the same sentence also cites, so the gap is held (same note as L394). (suggested fix: Cite L003 for the own-equipment cadence and drop MAINTENANCE-PLAN.) || [note] Row 6281 does not cite the nearest same-minor-group partial (L348 row 6462, correspond with applicants, 25-1194.00) beside L009 23200, and says the bulk Compose route is the only place a list reaches the composer: the L049 draft also records the Contacts bulk Broadcast (WhatsApp links) as working, which the row does not rate. (suggested fix: Optionally cite L348 row 6462; no status change.) || [note] records[] field lists (contact 'name, phone and email'; booking fields; Availability) are not worded 'including', and the cites to lean-L068/followups-r2.json and similar are batch-folder names that the Drive copies carry as LEAN-L068-followups.json (ids match). (suggested fix: Add 'including' to the contact and booking lists.) ## followups: [note] Gaps the rows say are 'outside the product's audience until the owner rules' (a model register, trading-system metrics) are tied to L009, which does not hold them; nothing is claimed as held, so this is wording only (suggested fix: Optional rewording).",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names (both payloads, both follow-up files) before upload. All were copied byte-exact to /home/claude/up/L395 and uploaded to Drive Claude/ (payloads, four reviews, followups.json as LEAN-L395-followups.json and followups-r2.json as LEAN-L395-followups-r2.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L395/receipts/.",
+    "Lean total: 656 before (state/ATLAS-STATE.json after CL-LEAN-20261221-A442-r1), 658 after: two net-new ids, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 656,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at the previous ledger"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 658
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

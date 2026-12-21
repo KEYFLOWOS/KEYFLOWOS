@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-2011.00-L398.json",
+  "sha256": "b6faa91f8f95b26a9c98dd9542e8819087f8d181cfe4170bd571eecae8215bf2"
+ },
+ "result": "HOLD",
+ "checked": "45-2011.00 (Agricultural Inspectors) only. Hashes matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: 22 tasks (13435-13456; 8 Core, 14 Supplemental), every id, statement, type, IM value, row cite, order, all 22 ranks, 9 tools (28496-28504; 6 Hot, 2 In Demand), occupation_data:698, emerging 0 rows, relevance.csv:698, lane allocation line 371. productGaps recount 22 rows: 0 covered, 1 partial (14851), 21 missing, as stated. 14851 (report) tested against the rating rule and L172c2 12890 and L186c1 10833 (both partial); advising is missing within the row. The 21 missing rows (inspecting, sampling, weighing/grading, sealing, enforcing, closing, quarantine, standard-setting, testifying) fit the rating rule; 14857 is correctly missing rather than resting a partial on whether a private certificate stands in for an official one. certified.py confirms no 45-2 dossier is certified. 18 'Lnnn row N' precedent citations re-checked by script (statement, status, ledger). 127 path:line cites resolved on my own archive of 6b50cc4fe6; load-bearing ones read (as for 25-3011 plus public quote accept, booking notes route, booking-form staff requirement :245, document taxonomy 281/282/302). Term counts (grading 0, quarantin 16, inspect 17, agricultur 1, seal 25 etc.) and emit searches reproduce; 'document.' is taken (document.extracted) and calendar_event.* is not matched by /^calendar\\./. About 25 absolute-word sentences sampled. No law, regulator, standard or licence is named or asserted; ttNote and licensing UNVERIFIED; ownedEvents empty.",
+ "followUpVerdict": "followups.json (sha a90421c5...) verified: no new rows; two amendments. Base drafts exist: FU-ATLAS-PUBLIC-BODY-SCOPE in drive/LEAN-L033-followups.json (rows/0) and FU-ATLAS-ROUTINE-CHECKLIST in drive/LEAN-L003-followups.json (rows/3), both named correctly in FU-INDEX.json. WORK-LEDGER at 6b50cc4fe6 (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for agricultur, inspector, grading, abattoir/slaughter, consignment, seal, grade, tare, lot inspection. Searched 430 certified drive/local follow-up files by script: no draft covers public agricultural-commodity/food/plant-health inspection and official grading (L177 is animal health; its quarantine hits are animals only), so the PUBLIC-BODY-SCOPE addition is new. ROUTINE-CHECKLIST addition (client's lot as inspection subject, grade table, seals on containers, numbered certificate) is new as a combination; minor overlap: gross/tare/net weight and graded/downgraded/rejected echo L040 FU-ATLAS-PRODUCE-INTAKE (named, not restated), container seal numbers echo L170 ENGAGEMENT-RECORD (named). Every gap named as held is held by a draft that exists in the file cited; S3-E6-HSSE-IPC-SERVER is todo at PROGRAMME-PLAN-001.json:6725. Scan counts in the amendments reproduce (quarantin 16, seal 25, others 0). Verdict: OK.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "The document generator's inputs are written as a complete list without 'including', but the list is incomplete: 'takes a document type, a free-text title and free-text context' (row 14851) cites documents-tab.tsx:291-295, whose request body at :295 also sends toneSettings (style from genTone), chosen on a Tone select (documents-tab.tsx:227, 656-657).",
+   "fix": "Write 'takes a document type, a free-text title, free-text context and a tone', or 'takes inputs including a document type, a title and context'."
+  },
+  {
+   "severity": "minor",
+   "text": "ROUTINE-CHECKLIST amendment points (3) and (5) partly echo L040 PRODUCE-INTAKE and L355 (certificate number); both are named, so it stands as new for the third-party lot frame.",
+   "fix": "None."
+  }
+ ]
+}

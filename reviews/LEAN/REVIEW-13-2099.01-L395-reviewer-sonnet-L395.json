@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L395",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2099.01-L395.json",
+  "sha256": "8395385fe14fd3ee0eb9c13706cd9eaca321f1a15848b32192e9e1ebd6776a73"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e9eddbb3fcd8310d8680129937d94500c9b605904be59539cd9c62aaa2ce096c"
+ },
+ "result": "PASS",
+ "checked": "13-2099.01 Financial Quantitative Analysts only. Hash matched (8395385f...); lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 21 tasks (task_statements.csv:2159-2179, 13 Core, 8 Supplemental) with id, text, type, IM value and both row cites; the Core-then-importance order with ties in file order; all 21 'above N' ranks (15988 and 15987 tie at 3.65, above 6 each); 36 software rows (software_skills.csv:5978-6013) with hot and in-demand flags; occupation_data.csv:109; ratings rows 18182-18370 (189); emerging_tasks has no row; relevance.csv:109 (27.1, tier C) and LC-D65 tierCAll at scope/CL-LANE-ALLOCATION-20261218-r2.json:366. Gaps recount by script: 21 rows, 0 covered, 2 partial (15988, 15982), 19 missing, as stated. Product at 6b50cc4fe6 (still origin/main): all 44 full-path cites resolve and the ones that carry weight were read: documents.controller.ts:21 (HiddenModuleWrites legal and operations) and generate route 72-73, Settings > Business profile > Outputs (profile/page.tsx:74, documents-tab.tsx:287-296), nav-config.ts:279 and 249, document status options page.tsx:909-912, text download 722-727, updateStatus and who-and-when approval 493-500 and 516-526, sendDocumentEmail recipient and first-member fallback, taxonomy lines 224, 234, 235, 268, 281 and the 4-line 'requirement'/'specification' grep (241, 301, 317, 318), DocumentInstance has no contact field, Gmail send at revenue write with a to/subject/htmlBody-only DTO, composer rich text, several recipients and one send each, Reports tabs and ledger CSV/PDF export, the KEY runway simulator and its v1 allowlist entry, the 0.7 and 1.2 forecast lines (and Money > Overview is /app/financial-flow with days=90), approval filing and deciding levels, policy-engine Tier 2 and Tier 3 rules, Autonomy and Authority Grants fields, Staff preset levels (team/page.tsx:113-126), and the v1 gate entries for Governance (606-613) and Goals (627-649), both treated as hidden and not counted. Both document-generator partials (15988, 15982): the analyst role holds operations write AND settings read (roleAccess), the Owner holds operations write to approve and revenue write to send; no partial rests on L009 FU-ATLAS-CLIENT-PORTFOLIO or any owner question. 34 'Lnnn row N (statement; occ, status)' precedent citations match their payloads by script, and a statement comparison of all 21 tasks against all 90 payloads on disk finds 0 matches, as derivedFrom says. Search counts reproduced with my own script over 3,438 .ts/.tsx/.prisma files (value.at.risk, black.?scholes, econometric, carbon 0; esg 1; backtest 2; monte.?carlo 11), the schema grep (3 KeySelfModel* lines at 12953, 12984, 13004) and the emit search (0 lines, strict and loose). Read every absolute-word sentence (no, only, cannot, nothing, none, never, always) outside timing and the O*NET text and checked each against the code. T&T, licensing and 'regulated' wording: nothing named, all UNVERIFIED, ownedEvents empty with no prefix claimed; no clinical datum.",
+ "followups": {
+  "result": "HOLD (followups.json only; the dossiers are unaffected)",
+  "newRows": "none: rows is empty, stated and justified; no new row is needed because each gap is held by a named draft or is a skilled act with no record of its own",
+  "amendments": "none (amendsDrafts is empty), so no base-draft check applies",
+  "verified": "every draft id both dossiers name exists as a row or amendment in the named batch file on drive/ (31 id and batch pairs by script, including the L049, L068, L093, L169, L239, L036/L048/L310 and L018 amendments); the point numbers cited (L068 parts 1 to 4, L049 point 4, L093 point 5, L169 point 4) were read in the drafts; WORK-LEDGER.json at 6b50cc4fe6 has in_flight 106, follow_ups 361, owner_queue 171 and 0 hits for quantitative, trading, carbon, esg, derivative, lecturer, syllab, rehears, exhibition, concert and student; the 13 fusearch term counts reproduce on the corpus as it stood when the author ran (429 files, 730 entries once lean-L398, written about 06:10 UTC, is left out; the folder has grown since)",
+  "holdReason": "rowsNote says client portfolios, trading and other \"regulated financial work\" wait on the owner ruling; no source is cited and both dossiers say no data or work is called regulated. The author final-check note says such wording was replaced everywhere, but this phrase remains.",
+  "fix": "Replace \"other regulated financial work\" with \"other investment or securities work\" (the wording the dossiers use), and re-run the check."
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "text": "scopeStatement and rows 15987, 15996 and others say KEYFLOW holds no analytic model, resting on a model-name grep for 'Model' and similar. The schema also has Projection (packages/db/prisma/schema.prisma:11844: revenue, contacts, bookings or cashflow projections with confidence interval, growth assumption and accuracy), generated and read on Settings > Business profile > Growth (growth-trajectory-panel.tsx, generateRevenueProjection). It is a system-computed projection of the business's own figures, not a model the analyst builds, and it changes no status, but 'no analytic model' read plainly is broader than the grep.",
+   "fix": "Say 'no model the analyst builds or runs' or name Projection beside the cash-runway simulator on row 15997."
+  },
+  {
+   "severity": "note",
+   "text": "journey branch 'yes: the document is marked Approved and a summary is emailed to the people who asked' reads as if the generator emails requesters. The document email goes only to the member who clicks it (or the business's first member), documents.service.ts:781-836; outside requesters get a Gmail composer email at revenue write (journey step 5).",
+   "fix": "Reword to 'a summary is then sent from the business's Gmail'."
+  },
+  {
+   "severity": "note",
+   "text": "Rows 15987 and 15984 give 'outside the product's audience until the owner rules' (L009) as the reason for no model register or trading-metric draft. L009 holds client accounts, orders and statements, not a register of models; no hold is claimed and both rows are missing on their own merits.",
+   "fix": "Optional: say the register is not drafted because the models live in the analyst's own tools, without tying it to L009."
+  },
+  {
+   "severity": "note",
+   "text": "records[] field lists (for example 'name, phone and email' for the contact) are not worded 'including'; they say what the work keeps, as in certified L394, and the productGaps rows use 'fields including' correctly.",
+   "fix": "Add 'including' to the contact list."
+  },
+  {
+   "severity": "note",
+   "text": "Row 15988 does not mention the Weekly Financial Briefing emailed to the owner every Monday (financial-briefing-scheduler.service.ts, named on certified L082c2 row 21600). It is the business's own fixed briefing, so rating and statement stand.",
+   "fix": "None required."
+  }
+ ]
+}

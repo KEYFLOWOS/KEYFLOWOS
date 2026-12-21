@@ -1,0 +1,304 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A444-r1",
+  "ledgerSequence": "A444",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L395 and L398",
+  "timestampUtc": "2026-12-21T06:28:01Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L398",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "25-3011.00",
+    "45-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-3011.00",
+      "title": "Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L398",
+      "authorBatch": "L398",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-3011.00-L398r2.json",
+        "sha256": "6f5c5c9646af091da25b47f111bf9e20c3d3f9afc9fedb9211e736662e594011",
+        "bytes": 121614,
+        "driveFileId": "1ttFNi6gJPVdW6GtqSDcARn9JmtyWE1cP",
+        "receiptFile": "LEAN-25-3011.00-L398r2-receipt.json",
+        "receiptSha256": "22c441172e362075f7827d4a9e1e8ac5fc1fb34f0658f7e5b63f29c67529a30a",
+        "receiptDriveFileId": "19ac1UdYWxvKppKYLuJoxywJC2lvZKX_P"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-3011.00-L398r2-reviewer-sonnet-L398r2.json",
+        "sha256": "34ec29475f9eac683cf4f62691642f501223a32651745924dfcc487e0cea6bee",
+        "branchPath": "reviews/LEAN/REVIEW-25-3011.00-L398r2-reviewer-sonnet-L398r2.json",
+        "driveFileId": "1u1vQuRTyODUNOhRXEPzDtkrq9z99fpqP",
+        "receiptSha256": "fbeffbd7620c289f357b9457ca06954d681be3005af60fa4974a199f86b40511",
+        "receiptDriveFileId": "1sMhzZSx51_TQJo6tT5r3x151jbKBc962",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-25-3011.00-L398r2.json). The r1 payload (LEAN-25-3011.00-L398.json, sha256 9957db824d96ae8be3b917e80f2cf3bdd92d35cd03493d07f8f3480676cd5450, by author-L398, batch 'L398'; uploaded to Drive with a receipt, not certified) was HELD by reviewer-sonnet-L398. Why HOLD: The document generator's inputs are written as a complete list without 'including', but the list is incomplete: 'the generator takes a document type, a free-text title and free-text context' cites documents-tab.tsx:291-295, whose request body at :295 also sends toneSettings (style from genTone), chosen on a Tone select (documents-tab.tsx:227, 656-657). It sits in the shared document-generator fragment of the generated-document rows (6839, 6841, 6848, 6849). The r2 change (revision of L398, r 2), as its revision.changes lists it: productGaps row 6839: 'takes a document type, a free-text title and free-text context (documents-tab.tsx:291-295)' now reads 'takes fields including a document type, a free-text title, free-text context and toneSettings from the Tone select (documents-tab.tsx:291-295, 654)'; a script search of the r1 file found this sentence in this row and in no other field. The same reviewer rechecked r2 as a delta (script diff of r1 against r2: only that productGaps row string and the new revision field differ; followups.json byte-identical) and passed it. No status changed. The r1 HOLD review is kept as notes.holdReview. Tier C (payload relevance: tier C, score 27.0, research/RP-DOSSIER-PURPOSE/relevance.csv:351; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-3011.00: 37 rows: 0 covered, 8 partial (6828, 6839, 6848, 6841, 6849, 6837, 6850, 6856), 29 missing (6825, 6836, 6830, 6824, 6832, 6829, 6827, 6826, 6835, 6831, 6833, 6838, 6843, 6840, 6844, 6851, 6853, 6846, 6842, 6847, 6845, 6854, 6858, 6834, 6859, 6861, 6860, 6852, 6855). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L398, batch 'L398', as found. Not a supersession: 25-3011.00 was never lean-certified before.",
+        "counts": {
+          "rows": 37,
+          "covered": 0,
+          "partial": 8,
+          "missing": 29,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6828",
+              "6839",
+              "6848",
+              "6841",
+              "6849",
+              "6837",
+              "6850",
+              "6856"
+            ],
+            "missing": [
+              "6825",
+              "6836",
+              "6830",
+              "6824",
+              "6832",
+              "6829",
+              "6827",
+              "6826",
+              "6835",
+              "6831",
+              "6833",
+              "6838",
+              "6843",
+              "6840",
+              "6844",
+              "6851",
+              "6853",
+              "6846",
+              "6842",
+              "6847",
+              "6845",
+              "6854",
+              "6858",
+              "6834",
+              "6859",
+              "6861",
+              "6860",
+              "6852",
+              "6855"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L398. Product fragments (contacts, notes, custom fields, calendar events, bookings, Gmail, generated documents, stock, approvals and expenses) were adapted from the certified L389 dossier (25-2031.00, CL-LEAN-20261218-A436-r1.json), whose cites were carried from its pin 7b1fd04dfe to this batch's pin 6b50cc4fe6 by script (linemap.py and translate.py in /home/user/work/scratch/L398gen: a line-by-line difflib match of each cited file between the two commits, renumbering each cite whose line moved); the cites that did not carry (a flow-bridge line, the Approvals page form and the Invoices page composer line) and the contact form's field lines were re-read on this pin and replaced. The rows were written for this occupation's statements and rated against the certified precedents, read by script (prec.py, frag.py) and each payload matched by sha256 against the current certified payload of its id, the latest ledger entry in state/ATLAS-STATE.json ledgersReplayed order on the atlas checkout at 5f577e6: L237c2 (25-3041.00, tutors, CL-LEAN-20261217-A311-r1.json, the one certified dossier of minor group 25-3); L389 (25-2031.00, CL-LEAN-20261218-A436-r1.json, the closest, with the same role split: an instructor holding operations write), L288 (25-2021.00, CL-LEAN-20261218-A337-r1.json), L286r2 (25-2023.00, CL-LEAN-20261218-A342-r1.json), L312 (25-2012.00, CL-LEAN-20261218-A362-r1.json) and L383 (25-2058.00, CL-LEAN-20261218-A431-r1.json), the certified dossiers of minor group 25-2; L348 (25-1194.00, CL-LEAN-20261218-A393-r1.json) and L296 (25-1011.00, CL-LEAN-20261218-A346-r1.json) of minor group 25-1; and L220c1 (25-9042.00, CL-LEAN-20261217-A294-r1.json). || precedentsUsed: L237c2 (25-3041.00, tutors, CL-LEAN-20261217-A311-r1.json, the one certified dossier of minor group 25-3); L389 (25-2031.00, CL-LEAN-20261218-A436-r1.json, the closest, with the same role split: an instructor holding operations write), L288 (25-2021.00, CL-LEAN-20261218-A337-r1.json), L286r2 (25-2023.00, CL-LEAN-20261218-A342-r1.json), L312 (25-2012.00, CL-LEAN-20261218-A362-r1.json) and L383 (25-2058.00, CL-LEAN-20261218-A431-r1.json), the certified dossiers of minor group 25-2; L348 (25-1194.00, CL-LEAN-20261218-A393-r1.json) and L296 (25-1011.00, CL-LEAN-20261218-A346-r1.json) of minor group 25-1; and L220c1 (25-9042.00, CL-LEAN-20261217-A294-r1.json), read in full by script",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+        "minorFindings": [
+          "The r1 hold (document-generator inputs written as a complete list without the tone) was repaired in r2 and stays in the r1 HOLD review as backlog.",
+          "[minor] Row 6839 still lists missing siblings L288 6544, L312 6520 and L348 6448 but not L383 6804 (also missing for the same reason); r1 minor, unchanged. (suggested fix: Optional.)",
+          "[minor] The generated-document record's 'fields' list does not say 'including' although DocumentInstance has more columns; it is a record summary, not a list of generator inputs. (suggested fix: Optional: write 'fields including'.)"
+        ],
+        "holdReview": {
+          "result": "HOLD",
+          "file": "REVIEW-25-3011.00-L398-reviewer-sonnet-L398.json",
+          "sha256": "665fa4108f6963c23c20425f7d33f5c9b0e629773e94e4ad2b557337fd161903",
+          "branchPath": "reviews/LEAN/REVIEW-25-3011.00-L398-reviewer-sonnet-L398.json",
+          "driveFileId": "1ANxPzxSt2rJ8u_2JXalsoSb8IAkxrJCb",
+          "receiptSha256": "e9bbeb4967399a7575bb2438de502bfcdda3958e4021f06517c0b8cfd089061b",
+          "receiptDriveFileId": "1d1kcOiLbd6CxuZoKRX68IRSKZIXvQAeY",
+          "payloadSha256": "9957db824d96ae8be3b917e80f2cf3bdd92d35cd03493d07f8f3480676cd5450",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-3011.00-L398r2-reviewer-sonnet-L398r2.json",
+          "result": "PASS",
+          "sha256": "34ec29475f9eac683cf4f62691642f501223a32651745924dfcc487e0cea6bee",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398",
+          "payloadSha256": "6f5c5c9646af091da25b47f111bf9e20c3d3f9afc9fedb9211e736662e594011"
+        },
+        "earlierRevisionSha256": {
+          "r1": "9957db824d96ae8be3b917e80f2cf3bdd92d35cd03493d07f8f3480676cd5450"
+        }
+      }
+    },
+    {
+      "id": "45-2011.00",
+      "title": "Agricultural Inspectors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L398",
+      "authorBatch": "L398",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-45-2011.00-L398r2.json",
+        "sha256": "ee0f9e6cbfcdf1dd0ff65438f5a1d6c71161cd10c4df270a5b022db330876a6e",
+        "bytes": 85996,
+        "driveFileId": "1RCgq2Xl57fyOJ5_A6Yifq1-OTSHm3gXw",
+        "receiptFile": "LEAN-45-2011.00-L398r2-receipt.json",
+        "receiptSha256": "b4541b4cca53dfc02d3d1217ed55dc91f37dde88455316095d4ebf445b0da7df",
+        "receiptDriveFileId": "17QhGCEzRmoA5gII5e1jffEN_EsaOLKq-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-45-2011.00-L398r2-reviewer-sonnet-L398r2.json",
+        "sha256": "409526ffac8d95d0026a49768f2d9f897c528d892dbc49a5d548db42992ccaed",
+        "branchPath": "reviews/LEAN/REVIEW-45-2011.00-L398r2-reviewer-sonnet-L398r2.json",
+        "driveFileId": "1i8L0D8ZkJHtOftoFNhGyD64P7tS66TsP",
+        "receiptSha256": "ba902afade49cfcfa24f034c2ce51468578379ac80e2781b09c497807c35bd31",
+        "receiptDriveFileId": "1ghrZ9uhehJBetwAdlTq3oG0-IE9U7m9_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-45-2011.00-L398r2.json). The r1 payload (LEAN-45-2011.00-L398.json, sha256 b6faa91f8f95b26a9c98dd9542e8819087f8d181cfe4170bd571eecae8215bf2, by author-L398, batch 'L398'; uploaded to Drive with a receipt, not certified) was HELD by reviewer-sonnet-L398. Why HOLD: The document generator's inputs are written as a complete list without 'including', but the list is incomplete: 'takes a document type, a free-text title and free-text context' (row 14851) cites documents-tab.tsx:291-295, whose request body at :295 also sends toneSettings (style from genTone), chosen on a Tone select (documents-tab.tsx:227, 656-657). The r2 change (revision of L398, r 2), as its revision.changes lists it: productGaps row 14851: 'takes a document type, a free-text title and free-text context (documents-tab.tsx:291-295)' now reads 'takes fields including a document type, a free-text title, free-text context and toneSettings from the Tone select (documents-tab.tsx:291-295, 654)'; a script search of the r1 file found this sentence in this row and in no other field. The same reviewer rechecked r2 as a delta (script diff of r1 against r2: only that productGaps row string and the new revision field differ; followups.json byte-identical) and passed it. No status changed. The r1 HOLD review is kept as notes.holdReview. Tier C (payload relevance: tier C, score 27.1, research/RP-DOSSIER-PURPOSE/relevance.csv:698; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 45-2011.00: 22 rows: 0 covered, 1 partial (14851), 21 missing (14846, 14850, 14852, 14848, 14849, 14863, 14866, 14854, 14853, 14857, 14855, 14865, 14864, 14856, 14847, 14859, 14860, 14861, 14862, 14867, 14868). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L398, batch 'L398', as found. Not a supersession: 45-2011.00 was never lean-certified before.",
+        "counts": {
+          "rows": 22,
+          "covered": 0,
+          "partial": 1,
+          "missing": 21,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "14851"
+            ],
+            "missing": [
+              "14846",
+              "14850",
+              "14852",
+              "14848",
+              "14849",
+              "14863",
+              "14866",
+              "14854",
+              "14853",
+              "14857",
+              "14855",
+              "14865",
+              "14864",
+              "14856",
+              "14847",
+              "14859",
+              "14860",
+              "14861",
+              "14862",
+              "14867",
+              "14868"
+            ]
+          }
+        },
+        "precedents": "as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L398. Product fragments (generated documents, bookings with notes, contact notes and tasks, calendar events, Gmail, expenses and invoices) were adapted from the certified L389 (25-2031.00) and L172c2 (13-1041.04) texts, whose cites were carried from their pins (7b1fd04dfe and faff7f1a18) to this batch's pin 6b50cc4fe6 by script (linemap.py and translate.py in /home/user/work/scratch/L398gen: a line-by-line difflib match of each cited file between the two commits, renumbering each cite whose line moved); the cites that did not carry (a flow-bridge line, the Approvals page form and the Invoices page composer line) were re-read on this pin and replaced; the shared fragments were then re-read on this pin. The rows, ratings, records, journey, roles and notes were written for this occupation; precedent statements and statuses were read by script (prec.py, frag.py) from the certified payloads L172c2 (13-1041.04, government property inspectors and investigators, CL-LEAN-20261217-A296-r1.json), L186c1 (13-1041.01, environmental compliance inspectors, CL-LEAN-20261216-A247-r1.json) and L122c2 (45-1011.00, first-line supervisors of farming, fishing and forestry workers, CL-LEAN-20261217-A303-r1.json), each downloaded from Drive and matched by sha256 against the current certified payload of its id, the latest ledger entry in state/ATLAS-STATE.json ledgersReplayed order on the atlas checkout at 5f577e6. || precedentsUsed: L172c2 (13-1041.04, government property inspectors and investigators, CL-LEAN-20261217-A296-r1.json), L186c1 (13-1041.01, environmental compliance inspectors, CL-LEAN-20261216-A247-r1.json) and L122c2 (45-1011.00, first-line supervisors of farming, fishing and forestry workers, CL-LEAN-20261217-A303-r1.json), read in full by script; no certified dossier of minor group 45-2 exists; LEAN-25-2031.00-L389.json (CL-LEAN-20261218-A436-r1.json), for the shared product fragments carried to this pin",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+        "minorFindings": [
+          "The r1 hold (document-generator inputs written as a complete list without the tone) was repaired in r2 and stays in the r1 HOLD review as backlog.",
+          "[minor] The inspection-report record's 'fields' list does not say 'including' although DocumentInstance has more columns; it is a record summary, not a list of generator inputs. (suggested fix: Optional: write 'fields including'.)"
+        ],
+        "holdReview": {
+          "result": "HOLD",
+          "file": "REVIEW-45-2011.00-L398-reviewer-sonnet-L398.json",
+          "sha256": "904e332c748cb49af1fe2d49877def5919efad30834970b3da45a54f4b4e8a02",
+          "branchPath": "reviews/LEAN/REVIEW-45-2011.00-L398-reviewer-sonnet-L398.json",
+          "driveFileId": "1cgvs6jLAfK--1vfGV9Nh2B7mJj1eBqjp",
+          "receiptSha256": "08db39fdf3e1b51d01b060eb3e4efff937ab82067350aa2c34a42dcd02e2a06a",
+          "receiptDriveFileId": "18Xz0EMTre6J8YJwWKa0LN1xuu2qt9iNJ",
+          "payloadSha256": "b6faa91f8f95b26a9c98dd9542e8819087f8d181cfe4170bd571eecae8215bf2",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398"
+        },
+        "fixReview": {
+          "file": "REVIEW-45-2011.00-L398r2-reviewer-sonnet-L398r2.json",
+          "result": "PASS",
+          "sha256": "409526ffac8d95d0026a49768f2d9f897c528d892dbc49a5d548db42992ccaed",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398",
+          "payloadSha256": "ee0f9e6cbfcdf1dd0ff65438f5a1d6c71161cd10c4df270a5b022db330876a6e"
+        },
+        "earlierRevisionSha256": {
+          "r1": "b6faa91f8f95b26a9c98dd9542e8819087f8d181cfe4170bd571eecae8215bf2"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L398",
+        "file": "LEAN-L398-followups.json",
+        "sourceFile": "followups.json (batch folder L398; r1, the only revision, accepted unchanged by the PASS r2 delta reviews; byte-identical to the file the r1 reviews verified)",
+        "sha256": "a90421c5b16ea7c16b89eaf32cdaebbacb1fd3394b99a24c1e0892037872518a",
+        "driveFileId": "114uxppBSNu8vgDZ7MopjgRmxuRP8GfZ2",
+        "receiptFile": "LEAN-L398-followups-receipt.json",
+        "receiptSha256": "90033d1f3b3e2a8c39792ed807eed2dfe03e6dbe1524f038c0693a9562e3a723",
+        "receiptDriveFileId": "1pe6OXp-550ePR_0wmEv6uQLFLMP7ILnJ",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L398",
+        "review": {
+          "files": [
+            "REVIEW-25-3011.00-L398r2-reviewer-sonnet-L398r2.json",
+            "REVIEW-45-2011.00-L398r2-reviewer-sonnet-L398r2.json"
+          ],
+          "result": "PASS",
+          "note": "each r2 review carries followUpVerdict OK for followups.json (sha256 a90421c5b16ea7c16b89eaf32cdaebbacb1fd3394b99a24c1e0892037872518a); the r1 reviews (HOLD on the dossiers only) verified it first: no new rows, two amendments with existing base drafts",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L398",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "a90421c5b16ea7c16b89eaf32cdaebbacb1fd3394b99a24c1e0892037872518a"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 2 amendments, both from 45-2011.00 (LEAN-45-2011.00-L398): FU-ATLAS-PUBLIC-BODY-SCOPE (L033 draft; a public agricultural commodity, food and plant-health inspectorate and grading service) and FU-ATLAS-ROUTINE-CHECKLIST (L003/L087 draft; a client's lot or consignment inspected, graded, weighed and sealed, with a numbered certificate). The occupation 25-3011.00 adds none: each gap is a teaching, assessing, planning, conferring, attending, supervising, advising or caring act with no record of its own, or is held by a draft named on its row.",
+          "Cites pinned to KEYFLOWOS 6b50cc4fe6. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L398: 0 new rows, 2 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L398 (two new occupations under LC-D65, 25-3011.00 and 45-2011.00), each certified from its r2 after an r1 HOLD, with a PASS delta review on r2; relevanceTier 'C' on each entry. Shape of CL-LEAN-20261217-A271-r1.json (r2 after a HOLD, notes.holdReview and notes.fixReview).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on each certified r2 payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+    "Hold and repair: both r1 dossiers were HELD for one finding, the document generator's inputs written as a complete list ('a document type, a free-text title and free-text context') when documents-tab.tsx:291-295 also sends toneSettings (:295) from the Tone select. r2 changes that one productGaps string in each (25-3011.00 row 6839; 45-2011.00 row 14851) to 'takes fields including a document type, a free-text title, free-text context and toneSettings from the Tone select (documents-tab.tsx:291-295, 654)'. Both r2 payloads PASSED delta reviews (reviewer-sonnet-L398); no status changed (the recorder's script diff of r1 and r2 finds the statuses and duty ids identical). r1 sha256: 25-3011.00 9957db824d96ae8be3b917e80f2cf3bdd92d35cd03493d07f8f3480676cd5450; 45-2011.00 b6faa91f8f95b26a9c98dd9542e8819087f8d181cfe4170bd571eecae8215bf2. The r1 payloads and r1 HOLD reviews were uploaded with receipts and are not certified.",
+    "Authors, as each file declares, recorded as found: r1 and r2 payloads and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L398, batch 'L398' (the r2 payloads carry revision {of L398, r 2}). Reviewer reviewer-sonnet-L398 (claude-sonnet-5-5); recorder recorder-L395 and L398 (this session). No session is two of these.",
+    "Counts (from each certified r2 file, by script; identical at r1): 25-3011.00: 37 rows: 0 covered, 8 partial (6828, 6839, 6848, 6841, 6849, 6837, 6850, 6856), 29 missing (6825, 6836, 6830, 6824, 6832, 6829, 6827, 6826, 6835, 6831, 6833, 6838, 6843, 6840, 6844, 6851, 6853, 6846, 6842, 6847, 6845, 6854, 6858, 6834, 6859, 6861, 6860, 6852, 6855) | 45-2011.00: 22 rows: 0 covered, 1 partial (14851), 21 missing (14846, 14850, 14852, 14848, 14849, 14863, 14866, 14854, 14853, 14857, 14855, 14865, 14864, 14856, 14847, 14859, 14860, 14861, 14862, 14867, 14868)",
+    "Follow-ups: 0 new rows, 2 amendments (FU-ATLAS-PUBLIC-BODY-SCOPE and FU-ATLAS-ROUTINE-CHECKLIST, from 45-2011.00); followups.json accepted unchanged.",
+    "Correction candidate (not changed here): certified L389 (25-2031.00, CL-LEAN-20261218-A436-r1.json) carries the same incomplete document-generator inputs sentence ('a document type, a free-text title and free-text context', no tone); the L398 reviewer held the same wording in L398 r1, so L389 is a correction candidate (a revision, never an in-place edit). The L396 recorder noted the same sentence in certified L389 and in 25-2032.00 and 33-2011.00 (A442 backlog).",
+    "Reviewer minors left as backlog (nothing edited): 25-3011.00 row 6839 lists missing siblings L288 6544, L312 6520 and L348 6448 but not L383 6804 (also missing for the same reason); the generated-document record's and the inspection-report record's 'fields' lists lack 'including' (DocumentInstance has more columns). Per entry: 25-3011.00: The r1 hold (document-generator inputs written as a complete list without the tone) was repaired in r2 and stays in the r1 HOLD review as backlog. || [minor] Row 6839 still lists missing siblings L288 6544, L312 6520 and L348 6448 but not L383 6804 (also missing for the same reason); r1 minor, unchanged. (suggested fix: Optional.) || [minor] The generated-document record's 'fields' list does not say 'including' although DocumentInstance has more columns; it is a record summary, not a list of generator inputs. (suggested fix: Optional: write 'fields including'.) ## 45-2011.00: The r1 hold (document-generator inputs written as a complete list without the tone) was repaired in r2 and stays in the r1 HOLD review as backlog. || [minor] The inspection-report record's 'fields' list does not say 'including' although DocumentInstance has more columns; it is a record summary, not a list of generator inputs. (suggested fix: Optional: write 'fields including'.)",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names (four payloads, followups.json) before upload. All nine were copied byte-exact to /home/claude/up/L398 and uploaded to Drive Claude/ (followups.json as LEAN-L398-followups.json, the four payloads, the four reviews), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L398/receipts/.",
+    "Lean total: 658 before (state/ATLAS-STATE.json after CL-LEAN-20261221-A443-r1), 660 after: two net-new ids, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 658,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at the previous ledger"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 660
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
