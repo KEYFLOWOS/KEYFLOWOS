@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L429",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-51-5113.00-L429.json",
+    "sha256": "433d6d36782fc22722906dd0b3f44ac7fba3c2e01402b7b2b081ed7199b4e0a8"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "46828f4fdf511a87f5249f79b654b3883fac5a94bb5b8efb846f364a40c71790"
+  },
+  "result": "PASS",
+  "checked": "Hashes of both dossiers and followups.json match; lean_check (with --onet) and lane_check pass. O*NET 31.0 by script: 25 tasks (13 Core, 12 Supplemental), 225 rating rows, 11 software rows (4 Hot: Excel, Office, Outlook, Word; 0 In Demand), occupation_data:873, 0 emerging rows, relevance.csv:873 tier C; task text, importance and ranks match; related lines 16128 and 16130 correct (Primary tier 16122-16131). Gap counts reproduce (25 rows: 0 covered, 1 partial, 24 missing). Partial 19448 tested: follows L256 19435 and L024c1 2926 and is distinguished from L410r2 14237 (covered); the Time Logged route behaviour read at its cited lines. Reverse-error check on the 24 missing rows: each is a physical, inspecting, reading, training, conferring or design act, consistent with L256 and L381; 19454 (repair books) missing differs from L094c3 23623 jewelry-repair partial but is defensible and explained. Only certified 51-5 payload is L256; count reproduces at b22039e. 89 distinct path:line cites read via git show at ac0cd2d800 all match; 45 absolute-word sentences extracted and well over 15 checked (uploads not filed against contact/booking/document, Staff preset, approval at operations write, free plan warehouses 1, /app/inventory vs hidden marketplace, time_tracking hidden). Term searches (binder/bookbinding/job tickets/production records/spoil all 0; bindings 199 lines in 71 files, 1 after filter) reproduce. ownedEvents [] so no emitter issue; roleAccess, approvals honest; no legal or standard claims. followups.json adds no row for this occupation and its single amendment belongs to the 19-4099.03 batch; nothing to test for newness here.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Records entry lists 'minutes, rate, cost and notes' and the quote lines list without 'including'; TimeCostEntry and quote records hold more fields.",
+      "fix": "Optional: add 'including'."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 19462-style text says the register keeps one next PM or calibration date per entry; the record also has an unused nextCalibrationAt.",
+      "fix": "Optional: say the form sets nextPmAt only."
+    }
+  ]
+}

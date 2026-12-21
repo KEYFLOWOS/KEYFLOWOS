@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L429",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-4099.03-L429.json",
+    "sha256": "ed0fd11b3efbbfbc243d3375026e03d908cf846b7e3c055fa4fb22ffb6977b03"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "46828f4fdf511a87f5249f79b654b3883fac5a94bb5b8efb846f364a40c71790"
+  },
+  "result": "PASS",
+  "checked": "Hashes of both dossiers and followups.json match; lean_check (with --onet) and lane_check pass. O*NET 31.0 by script: 21 tasks (9 Core, 9 Supplemental, 3 untyped, no IM row), 162 rating rows, 95 software rows (53 Hot, 9 In Demand), occupation_data and emerging_tasks lines, relevance.csv:271 tier C, related-occupation lines; all ranks and quoted task text match. Gap counts reproduce (21 rows: 0 covered, 4 partial, 17 missing). All 4 partials tested (16987, 16993, 16982, 16983) against the rating rule and certified precedents. Row 16993 partial follows L384 3523 rather than L408 18257: the stated reason (task says maintain, L408 row names build only) matches the certified L408 note and L294 5574, L244c1 22227, L408 18260. About 97 precedent citations and 122 CL-ledger refs verified against ledgers; precedent counts reproduce at atlas b22039e. 87 distinct path:line cites read via git show at ac0cd2d800 and match. 52 absolute-word sentences extracted, well over 15 checked against code (Gmail DTO no attachment, create-event dialog fields, Staff preset levels, connect none, nine approval types, hidden modules, no staffless in-app booking). Term searches over 3,439 files, 446 schema models, emit search and onboarding replay reproduce exactly. roleAccess, approvals, licensing honest; no role uses the document generator; ownedEvents is [] so no emitter issue; no legal/standard claims (licensing marked UNVERIFIED). Follow-ups: no new rows; the one amendment of L408 FU-ATLAS-GEODATA-REGISTER (capture record per self-collected data set) has its base in lean-L408/followups-r2.json, is new against the base and against narrowed part (2) (permitted-use terms, supplier link, reminder), and no keyword match in WORK-LEDGER, drive/ or lean-L*/ drafts; named FU ids exist.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Rows 16995 and 19462 say the equipment register keeps one next PM or calibration date per entry; the record type also has an unused nextCalibrationAt (workspace-capability-store.service.ts:24-34) and the form sends only nextPmAt. L426 stated this more precisely.",
+      "fix": "Optional: say the form sets nextPmAt only."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 16993: a register of clients and sources is a loose fit for 'geospatial database'; accepted because it follows corpus precedent and the row names what is not held.",
+      "fix": "None needed."
+    },
+    {
+      "severity": "minor",
+      "text": "Time Logged field list in row 19448-style text omits currency, occurredAt, source, contactId, staffId and is not hedged with 'including'.",
+      "fix": "Optional: add 'including'."
+    }
+  ]
+}

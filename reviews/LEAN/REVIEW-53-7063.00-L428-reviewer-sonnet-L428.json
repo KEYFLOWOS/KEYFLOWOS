@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L428",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7063.00-L428.json",
+  "sha256": "a3472b9fd157235a589cba0e87c7465a31332a5d2940bac568d52f6eaec6ecbf"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8bf0485fc6a866759092b48f8836ec017a30c42d7358e6c92dfb5c63cc1aa462"
+ },
+ "result": "PASS",
+ "checked": "53-7063.00 Machine Feeders and Offbearers. All three hashes matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: all 13 tasks (9 Core, 4 Supplemental) with id, exact text, type, IM value, task_statements rows 18711-18723 and task_ratings IM rows; ratings block 164621-164737 (117 rows); all 13 'above N' ranks (including the 4.05 tie of 14587 and 14584); all 5 software rows 31751-31755 (3 Hot Technology, 0 In Demand) and each tools entry; occupation_data:990; emerging_tasks 0 rows; relevance.csv:990 (tier C, 23.2, product 8, team_scheduling) and lane allocation line 441. origin/main: pin ac0cd2d800 read by git archive without checkout. Cites resolved and read: marketplace.controller inventory upsert/adjust/transfer (storefront write, six-reason adjust, Manual note rule :630), InventoryStock.quantity Int, StockMovement.createdBy, Add Stock Record :901, REASON_CODES :1965-1971 (six reasons, all named correctly), Stock Movement Log, nav-config Sales door (revenue read, Inventory item), plans.ts FREE warehouses 1, TRANSFER_OUT/IN, equipment register route (operations write, owner only via assertCapabilitiesOwner) and form fields, Time logged panel (separate from the hidden time_tracking module), Quality Control Checklist :302, Product.sku, create-event dialog fields, Staff preset. Status check: 13 rows = 0 covered, 1 partial (14591), 12 missing, recounted by script against productGapsNote and its id lists. Partial 14591 tested hard: 'Recording production and operational data, such as the amount of materials processed' names a record as the duty, and the Inventory page (stock per location, six-reason adjustments, movement log, member stored) plus free text in notes and calendar events does part of it; it matches certified L339 12796, L356 10780, L360r2 3214 and L275 12631 (all partial), rests on no unruled owner question (L046's scope question is referenced, not relied on), and the per-machine, per-shift production record is stated missing within the row. Reverse error tested: the other 12 tasks are physical, inspecting or measuring acts and equal their certified precedents (L360r2 21216/3212/3211, L261r2 12509/12513/12518/12521/12508/12505, L381, L332, L339 12798, L371 17878/17886, L417 11991, L270) which are all missing; the nearest statement match to any task is 14589 vs L261r2 12521 (0.76, missing). All 25 'Lnnn row N' labels matched against the certified payloads by sha256 (statement, status, ledger file and payload hash). No law, standard, licence, board or 'regulated' claim; ttNote and licensing are UNVERIFIED with no body named; 'regulate' appears only inside a quoted O*NET task. Term searches re-run on my archive (3,439 files): feeders?, offbearers?, conveyors?, hoppers?, scrap 0 lines each; 'production (runs?|logs?|records?|orders?)' 1 line (custom-order-validator.ts:149). The three-line emit search reproduces (evidence.* only); ownedEvents empty and inventory.low (delegate :69) is a real emitter used only as an example. Onboarding replay reproduces (all five phrases go to the Consulting fallback). About 20 absolute-word sentences checked against code (stock whole units, Staff preset has storefront read only so movement entry needs a per-member grant, recording an expense needs no approval, transfers change the business total by nothing, a move within one location changes no stock record, no role uses the document generator, etc.). Roles: staff feeder bookings write for calendar events and storefront read; no role uses the generator.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The ownedEventsNote relies on the emits.py search described in the 33-3021.02 dossier of this batch; the count (3 lines) reproduces.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "origin/main has moved from the pin ac0cd2d800 to 41775eb9 (2 store orders-panel files); no cited path changed.",
+   "fix": "None."
+  }
+ ]
+}

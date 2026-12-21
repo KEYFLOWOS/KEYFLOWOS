@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L428",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3021.02-L428.json",
+  "sha256": "97f2f9da05cb2f94a8afe7e79fe9fdb3f368c2c270d68133465e0f5b9924f08d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8bf0485fc6a866759092b48f8836ec017a30c42d7358e6c92dfb5c63cc1aa462"
+ },
+ "result": "PASS",
+ "checked": "33-3021.02 Police Identification and Records Officers. All three hashes matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: all 16 tasks (14 Core, 2 Supplemental) with id, exact text, type, IM value and task_statements rows 10625-10640 and task_ratings IM rows; ratings block 92648-92791 (144 rows); all 16 'above N' ranks; all 25 software rows 24881-24905 (9 Hot Technology, 0 In Demand) and each tools entry; IAFIS 24890, NCIC 24899, NIBIN 24900, The Crime Zone 24902; occupation_data:540; emerging_tasks:213 (New, 05/2025, drone use, correctly kept out of the duties); relevance.csv:540 (tier C, 23.2) and lane allocation line 440. origin/main: pin ac0cd2d800 read by git show/archive without checkout (origin/main is now 41775eb9, two store orders-panel files, none cited). All path:line cites resolved and read (bookings, calendar, crm notes/tasks/custom fields, commerce quotes/invoices/Gmail send and its DTO with to/subject/htmlBody only, documents controller (HiddenModuleWrites operations at :21, generate :72-73, GET routes with no module scope), document-taxonomy:282 Incident Report Template, documents.service versions/status/approval, DocumentInstance with no contact field, InventoryStock fields, uploads types, team presets, approval types, policy engine, v1-modules evidence 587-604 and key_inbox 808-814 as hidden). Status check: 16 rows = 0 covered, 1 partial (18708), 15 missing, recounted by script against productGapsNote and its id lists. Partial 18708 tested hard: it rests on the generated Incident Report Template document (operations write), the firm's own contact notes, booking notes and calendar events, none holding a person's data; it matches certified L374r2 row 18478 and L295 row 23029 (both partial, same private-firm frame); the evidence register half is stated missing within the row. Reverse error tested: no certified row has the same statement as any task (closest 2121 vs L272 13100, 0.76, both missing); the certified same-group precedents for photographing, submitting, searching, lifting prints, packing/storing, interviewing, conferring, teaching, on-call work and sketching are all missing, as rated; 18710 and 24007 stay missing because their record is a person's fingerprints (L272 question unruled, L243r2). All 23 'Lnnn row N' labels matched against the certified payloads by sha256 (statement, status, ledger file and ledger payload hash). Frame matches L374r2 (private forensic firm). No law, police power, licence, board or 'regulated' claim is made (scanned for Act/law/statute/regulat*/licen*/board/standard); ttNote and licensing are UNVERIFIED with no body named. No person's criminal-record, fingerprint or identification datum is used as an example. Term searches re-run on my own archive of the pin (3,439 files): police 0, crime scenes 0, testif* 0, subpoena 0, AFIS|IAFIS 0, autops* 0, exhibits 0, latent 1, forensic 2, chain of custody 2, fingerprints? 136 lines in 23 files (all 136 read: hashes, passkey wording, consent guard, no person's prints model). Emit search reproduces 3 evidence.* lines (evidence.service.ts:64, 98, 161) in the hidden Evidence module; ownedEvents empty. Onboarding matcher replayed: results reproduce (see minor note on a template name). About 25 absolute-word sentences checked against code (no document-contact field, no Gmail attachment, no calendar contact/staff/attendee, no stock owner/container/seal field, manual section edit makes no version, document list/open routes unscoped, no upload filed against contact/booking/document, Staff preset settings/team/ai/connect none, bookings form requires a staff member, Time Off and General filed at operations write, refund 500 and discount 20% rules, 0 emitters, and others). Roles: generator users (owner by preset, technician by grant) hold operations write and settings read; upload list says 'include' and 'not a complete list'. Follow-ups: see the followups review.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "scopeStatement names the onboarding template 'Photography & Videography'. The product's label is 'Photography & Media' (id photography, industry-templates.ts:102; keywords at :103). The replay result (the three photography phrases go to that template, the other three to the Consulting fallback) reproduces; no row is rated on onboarding.",
+   "fix": "Say 'Photography & Media' in the next revision."
+  },
+  {
+   "severity": "note",
+   "text": "scopeStatement says police identification and records officers are employed by police services whose systems 'belong to the state'; no source is given. No law, power or body is named, so this is a frame statement, not a legal claim.",
+   "fix": "Optional: mark it author judgement."
+  },
+  {
+   "severity": "note",
+   "text": "origin/main has moved from the pin ac0cd2d800 to 41775eb9 (2 files, store orders panel); no cited path changed. All checks were made at the author's pin.",
+   "fix": "None."
+  }
+ ]
+}

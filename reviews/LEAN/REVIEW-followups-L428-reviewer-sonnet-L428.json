@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L428",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "8bf0485fc6a866759092b48f8836ec017a30c42d7358e6c92dfb5c63cc1aa462"
+ },
+ "result": "PASS",
+ "checked": "followups.json (batch L428), hash 8bf0485f... matched. rows [] and amendsDrafts [] (no new row, no amendment, so nothing to be new against and no base draft to name). Counts reproduce: WORK-LEDGER.json at the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows; the nine row-text searches give 0 rows each except 'production (record|data|order)' = 1 row (OQ-STATE-50). The author's script fuidx.py (874 certified follow-up files, 765 entries) reproduces AFIS|IAFIS 5 entries (L134, L292, L313, L374 and L374r2), fingerprint 2, forensic 6 (L201, L374 x4, L405), Henry/identification unit/records officers/take fingerprints/accident scene/chain of custody 0, feeders|offbearers 1 (L156), conveyors 1 (L169), production (record|data|log) 3 (L176, L177, L207). Every draft named on the rows exists in the file named (script over both dossiers: 9 and 7 distinct FU ids, all in FU-INDEX except FU-ATLAS-WORK-ORDER, which is a research draft named only in checkedAgainst; 11 and 9 drive files all exist and each holds a named draft) and says what the row claims: L033/L105/L134/L374 FU-ATLAS-PUBLIC-BODY-SCOPE (police services, forensic laboratory, point (1) private forensic firm); L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE with L295 points (6)-(8) and L374 points (9) fingerprints/biometrics and (10) body-fluid results; L055 point (3) interviews and letters logged and L170 points (1)-(6) item, custody, store, laboratory submission, release, report; L011 RECORD-FILING; L036 DELIVERABLE-REVISION; L004 SHIFT-ROTA and RECIPE-STOCK; L068 STUDENT-RECORD point (3) with SLOT-CAPACITY; L046 PRODUCTION-ORDER points (1)-(3) and (5) with L083 points (2)-(3), L085 point (5), L137 point (1) and L304 point (1); L356 HANDLING-TICKET; L005 PRICE-LABELS; L003 EQUIPMENT-REGISTER and ROUTINE-CHECKLIST. Every gap either dossier names as held is held by a cited draft; the remaining rows are physical, inspecting, measuring, spoken or conferring acts under the rating rule, so no new draft is needed. The held draft files of lean-L0*/L1* are not on disk; the certified set in drive/ (874 files) was used.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The author's 'drones?' count (3 entries: L167, L315, L384) is 4 now because lean-L429/followups.json (FU-ATLAS-GEODATA-REGISTER amendment) landed after the author's run; it concerns aerial photography and is not relevant to this batch.",
+   "fix": "None."
+  }
+ ]
+}
