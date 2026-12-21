@@ -197,7 +197,7 @@ import { execFileSync } from 'node:child_process';
  */
 export function revListAfter(root, base, ref) {
   try {
-    const out = execFileSync('git', ['rev-list', `${base}..${ref}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    const out = execFileSync('git', ['--no-replace-objects', 'rev-list', `${base}..${ref}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
     return new Set(out.split('\n').filter(Boolean));
   } catch {
     return null;

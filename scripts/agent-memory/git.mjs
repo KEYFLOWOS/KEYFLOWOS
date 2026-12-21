@@ -3,7 +3,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+// FU-SRD-NO-REPLACE-OBJECTS: set --no-replace-objects once in the shared git wrapper so local
+// git replace refs or grafts cannot rewrite any history read that decides packet status.
+const git = (args, cwd) => execFileSync('git', ['--no-replace-objects', ...args], { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 
 export const repoRoot = () => git(['rev-parse', '--show-toplevel'], process.cwd()).trim();
 export const revParse = (root, ref) => git(['rev-parse', ref], root).trim();
@@ -13,7 +15,7 @@ export const show = (root, ref, path) => git(['show', `${ref}:${path}`], root);
 export function tryShow(root, ref, path) {
   try {
     // An absent file is an expected answer here, so git's own error message is not printed.
-    return execFileSync('git', ['show', `${ref}:${path}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    return execFileSync('git', ['--no-replace-objects', 'show', `${ref}:${path}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
   } catch {
     return null;
   }
@@ -121,7 +123,7 @@ export function reviewedWaveCommits(root, merge, reviewedHead) {
   if (typeof merge !== 'string' || !/^[0-9a-f]{40}$/.test(merge)) return [];
   if (typeof reviewedHead !== 'string' || !/^[0-9a-f]{40}$/.test(reviewedHead)) return [];
   try {
-    execFileSync('git', ['merge-base', '--is-ancestor', reviewedHead, `${merge}^2`], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['--no-replace-objects', 'merge-base', '--is-ancestor', reviewedHead, `${merge}^2`], { cwd: root, stdio: 'ignore' });
   } catch {
     return [];
   }
