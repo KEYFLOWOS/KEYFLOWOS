@@ -18,7 +18,11 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { AuthorityMatrixService } from './authority-matrix.service';
-import type { AuthorityEvaluationInput, AuthorityMatrixPolicy } from './authority-matrix.types';
+import type {
+  AuthorityEvaluationInput,
+  AuthorityMatrixPolicy,
+  ConfirmAuthorityPolicyInput,
+} from './authority-matrix.types';
 
 type PrincipalRequest = ExpressRequest & { user?: { id?: string } };
 
@@ -53,6 +57,41 @@ export class AuthorityMatrixController {
     @Request() req: PrincipalRequest,
   ) {
     return this.authorityMatrix.upsertPolicy(businessId, actorOf(req), body);
+  }
+
+  @Post('confirm')
+  @RequireModuleScope('settings', 'admin')
+  @RateLimit(20, 60_000)
+  async confirmPolicy(
+    @Param('businessId') businessId: string,
+    @Body() body: unknown,
+    @Request() req: PrincipalRequest,
+  ) {
+    const actorId = actorOf(req);
+    if (body !== undefined && body !== null && (typeof body !== 'object' || Array.isArray(body))) {
+      throw new BadRequestException('Confirm policy body must be a JSON object when provided');
+    }
+    const raw = (body ?? {}) as Record<string, unknown>;
+    const options: ConfirmAuthorityPolicyInput = {};
+    if (raw.activate !== undefined) {
+      if (typeof raw.activate !== 'boolean') {
+        throw new BadRequestException('activate must be a boolean');
+      }
+      options.activate = raw.activate;
+    }
+    if (raw.effectiveFrom !== undefined && raw.effectiveFrom !== null) {
+      if (typeof raw.effectiveFrom !== 'string' || raw.effectiveFrom.trim().length === 0) {
+        throw new BadRequestException('effectiveFrom must be a non-empty ISO timestamp string');
+      }
+      options.effectiveFrom = raw.effectiveFrom.trim();
+    }
+    if (raw.optOutAuthorityGrant !== undefined) {
+      if (typeof raw.optOutAuthorityGrant !== 'boolean') {
+        throw new BadRequestException('optOutAuthorityGrant must be a boolean');
+      }
+      options.optOutAuthorityGrant = raw.optOutAuthorityGrant;
+    }
+    return this.authorityMatrix.confirmPolicy(businessId, actorId, options);
   }
 
   @Post('evaluate')

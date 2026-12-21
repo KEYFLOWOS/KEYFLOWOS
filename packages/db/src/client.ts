@@ -452,7 +452,29 @@ export const BUSINESS_ID_MODELS = new Set([
   // Added in the same commit as the ProductTierPrice model so the tenant
   // interceptor scopes every read and write by default from day one.
   'ProductTierPrice',
+
+  // ── H1-E4-POLICY-SCHEMA / V1-E4-POLICY-STATES (D-383 A, D-414) ────────────
+  // Immutable authority policy versions and append-only authority decision log.
+  'AuthorityPolicyVersion', 'AuthorityDecision',
 ]);
+
+/**
+ * Append-only immutable governance ledger models: updates and deletes are
+ * rejected fail-closed at BOTH the Prisma client extension layer and the
+ * PostgreSQL trigger layer (`keyflow_forbid_authority_ledger_mutation`).
+ */
+export const APPEND_ONLY_IMMUTABLE_MODELS: ReadonlySet<string> = new Set([
+  'AuthorityPolicyVersion',
+  'AuthorityDecision',
+]);
+
+export function assertAuthorityLedgerMutable(model: string, operation: string): void {
+  if (APPEND_ONLY_IMMUTABLE_MODELS.has(model)) {
+    throw new Error(
+      `${model} is immutable and append-only; ${operation} is forbidden (H1-E4-POLICY-SCHEMA)`,
+    );
+  }
+}
 
 /**
  * Audit Finding 4: Authoritative registry of schema models carrying a
@@ -837,7 +859,36 @@ const softDeleteExtension = softDelete([
   "Site",
   "CalendarEvent",
 ]).forClient(baseClient);
+const immutableAuthorityLedgerExtension = Prisma.defineExtension({
+  query: Object.fromEntries(
+    [...APPEND_ONLY_IMMUTABLE_MODELS].map((model) => [
+      delegateName(model),
+      {
+        update: () => {
+          assertAuthorityLedgerMutable(model, 'update');
+        },
+        updateMany: () => {
+          assertAuthorityLedgerMutable(model, 'updateMany');
+        },
+        updateManyAndReturn: () => {
+          assertAuthorityLedgerMutable(model, 'updateManyAndReturn');
+        },
+        upsert: () => {
+          assertAuthorityLedgerMutable(model, 'upsert');
+        },
+        delete: () => {
+          assertAuthorityLedgerMutable(model, 'delete');
+        },
+        deleteMany: () => {
+          assertAuthorityLedgerMutable(model, 'deleteMany');
+        },
+      },
+    ]),
+  ),
+} as never);
+
 export const db = baseClient
+  .$extends(immutableAuthorityLedgerExtension)
   .$extends(tenantIsolationExtension)
   .$extends(tenantWriteIsolationExtension)
   .$extends(softDeleteExtension)
