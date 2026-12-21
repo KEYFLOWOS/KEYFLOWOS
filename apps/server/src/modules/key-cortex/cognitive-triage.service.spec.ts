@@ -488,5 +488,43 @@ describe('CognitiveTriageService', () => {
         pendingControl: 'NONE',
       });
     });
+
+    it('applies the deliberate floor in fallback paths when router is missing or throws', () => {
+      const noRouterSvc = new CognitiveTriageService();
+      const missingMaterial = noRouterSvc.triage('biz_1', 'pay them', false, undefined, {
+        effect: 'MATERIAL',
+      });
+      expect(missingMaterial.tier).toBe('deliberate');
+      expect(missingMaterial.temperature).toBe(0.5);
+      expect(missingMaterial.maxTokens).toBe(2400);
+      expect(missingMaterial.taskCategory).toBe('tool-calling');
+
+      const missingDestructive = noRouterSvc.triage('biz_1', 'delete it', false, undefined, {
+        effect: 'DESTRUCTIVE',
+      });
+      expect(missingDestructive.tier).toBe('deliberate');
+      expect(missingDestructive.temperature).toBe(0.5);
+      expect(missingDestructive.maxTokens).toBe(2400);
+
+      const throwingRouter = {
+        classifyDimensions: () => {
+          throw new Error('router unavailable');
+        },
+      } as unknown as AdaptiveRouterService;
+      const throwingSvc = new CognitiveTriageService(throwingRouter);
+      const thrownDestructive = throwingSvc.triage('biz_1', 'delete contact', false, undefined, {
+        effect: 'DESTRUCTIVE',
+      });
+      expect(thrownDestructive.tier).toBe('deliberate');
+      expect(thrownDestructive.temperature).toBe(0.5);
+      expect(thrownDestructive.maxTokens).toBe(2400);
+
+      const thrownNone = throwingSvc.triage('biz_1', 'hi', false, undefined, {
+        effect: 'NONE',
+      });
+      expect(thrownNone.tier).toBe('standard');
+      expect(thrownNone.temperature).toBe(0.7);
+      expect(thrownNone.maxTokens).toBe(1000);
+    });
   });
 });

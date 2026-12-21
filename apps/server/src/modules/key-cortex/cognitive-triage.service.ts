@@ -173,7 +173,7 @@ export class CognitiveTriageService {
       this.logger.warn(
         `[triage] fell back to standard: ${err instanceof Error ? err.message : String(err)}`,
       );
-      return this.fallback();
+      return this.fallback(riskContext);
     }
   }
 
@@ -184,7 +184,7 @@ export class CognitiveTriageService {
     sight: ModuleSight,
     riskContext?: TriageRiskContext,
   ): TriageVerdict {
-    if (!this.router) return this.fallback();
+    if (!this.router) return this.fallback(riskContext);
 
     const dimensions = this.router.classifyDimensions(text.toLowerCase());
 
@@ -530,17 +530,25 @@ export class CognitiveTriageService {
     return `${tier}: ${base}${stress}${risk}`;
   }
 
-  /** Today's behaviour, exactly. */
-  private fallback(): TriageVerdict {
+  /** Today's behaviour, raised to the deliberate floor when riskContext requires it. */
+  private fallback(riskContext?: TriageRiskContext): TriageVerdict {
+    const requiresDeliberateFloor =
+      riskContext?.effect === 'MATERIAL' || riskContext?.effect === 'DESTRUCTIVE';
+    const tier: EffortTier = requiresDeliberateFloor ? 'deliberate' : 'standard';
+    const riskParts: string[] = [];
+    if (riskContext?.effect && riskContext.effect !== 'NONE') riskParts.push(`effect=${riskContext.effect}`);
+    if (riskContext?.pendingControl && riskContext.pendingControl !== 'NONE') {
+      riskParts.push(`pending=${riskContext.pendingControl}`);
+    }
+    const riskSuffix = riskParts.length > 0 ? `, risk(${riskParts.join(',')})` : '';
     return {
-      tier: 'standard',
+      tier,
       score: 0,
       taskCategory: 'tool-calling',
-      temperature: STANDARD_TEMPERATURE,
-      maxTokens: STANDARD_MAX_TOKENS,
+      ...TIER_PARAMS[tier],
       standingContext: null,
       arousal: 1,
-      reason: 'standard: triage unavailable',
+      reason: `${tier}: triage unavailable${riskSuffix}`,
       dimensions: {
         complexity: 'moderate',
         domain: 'general',
