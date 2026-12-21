@@ -1,0 +1,29 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L442",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-1022.01-L442r2.json",
+    "sha256": "824e733d236fe33e3cd6fb3b52bd1502df6a065fb6220178529cec23eac58c87"
+  },
+  "revisionReviewed": "r2 (delta against r1 6bd447df...; r1 review PASS, no dossier hold to fix; r2 follows the followups hold)",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "r1 note on row 16290 (followUp pointed at part (d)) is fixed: 16290 followUp now names the five holders and says the amendment keeps station values only. Status still missing.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Older-timing notes (timing.finalCheckUtc, revision.changes) still mention 'followups.json' by name as history; not a live reference.",
+      "fix": "None required."
+    },
+    {
+      "severity": "minor",
+      "text": "Counts of precedents are at e4e9351 as in r1; later ledgers moved the corpus, which is not a hold.",
+      "fix": "None."
+    }
+  ],
+  "checked": "Hash matches; lean_check LEAN_OK and lane_check LANE_OK on r2. Path-level diff of r1 vs r2 by script: changed paths are timing.revisionUtc, batch, revision, records[5].fields[2] and basis, productGaps followUp of 16299, 16298, 16295, 16297, 16296 and 16290, and notes.followUps; every one is listed in revision.changes and nothing else differs. All 16 statuses identical (0 covered, 3 partial 16295/16293/16294, 13 missing, recounted by script; productGapsNote count matches). No remaining live reference to part (d) or to 'who was issued which values' except in revision text. The five holders named on row 16290 opened in /home/user/work/drive and matched sha256 to their ledgers: L036 FU-ATLAS-DELIVERABLE-REVISION row (revision per issue, register per project; CL A051), L048 amendment (batch L048r2, deliverable on document generator, each version read-only), L155 amendment point (3) (batch L155r2, corrections re-sent to every buyer), L310 r2 amendment point (3) (distribution list per revision, holder, date, supersession; CL A360), L088 FU-ATLAS-MEDIA-RELATIONS point (2) (send to saved list, list, when, each recipient); each description in the row matches the draft text. The row's statement that the amendment asks for no issue record is consistent with followups-r2.json. Amendment citations in rows now say followups-r2.json amendsDrafts and its parts (a)-(c) match the followups-r2 text (station, values by frame/datum/epoch with earlier sets kept, recovery and condition history). No other fact changed, so the r1 checks (O*NET, 129 pin cites, rating rule, precedents, search counts) stand; spot re-checks at the pin: 446 models, 0 matching survey/coord/parcel/station/gis/spatial, crm.controller.ts:1042-1046, schema.prisma:2728 and 3888."
+}

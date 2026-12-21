@@ -1,0 +1,28 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L442",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-1022.01-L442.json",
+    "sha256": "6bd447df69205be78f854f04be07d1dc077c66a0d4927f38a0e8948e0b0f5298"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 16290 followUp points at the FU-ATLAS-GEODATA-REGISTER amendment; that amendment's part (d) is held in the followups review (not a dossier fact error: the dossier row itself is correct for parts a-c).",
+      "fix": "If the amendment is revised, keep the row 16290 wording in step."
+    },
+    {
+      "severity": "minor",
+      "text": "Timing note's 'two 17-1 payloads downloaded' is a file count, not a cite; fine, but state it as such.",
+      "fix": "Optional rewording."
+    },
+    {
+      "severity": "minor",
+      "text": "L316 amendment point (4) 'marks found or set' partly overlaps part (c) recovery history; and L429 item (3) overlaps 'accuracy reached' in (b); both are stated as additive.",
+      "fix": "Optional: say which wording stays with the older draft."
+    }
+  ],
+  "checked": "Payload sha256 matches brief; lean_check LEAN_OK, lane_check LANE_OK. O*NET reproduced by script: 16 Core tasks (lines 3055-3070), 144 rating rows (26201-26344), 38 software rows (12474-12511, Hot 17), occupation_data line 153, tier C 21.5 in relevance.csv, lane lines at e4e9351. Rating rule: partials 16295 database upkeep, 16293 re-survey request, 16294 reports checked against certified L316, L384, L112c4, L320, L408 (18260 partial, 18257 build-a-database missing and named), L429 (16993 partial); all 36 precedent cites reproduce by script against sha-matched ledger payloads. Field-measurement, computation, inspecting, planning rows are all missing (13 of 16). No generator, upload or ownedEvents claim made; ownedEvents empty. 129 cite spans in pin 1d1e0c3 read; Gmail send DTO (no attachment), notes, custom fields, staff preset, asset registry checked. Search counts (surveyor 0, geodetic 2 lines/1 file, onboarding fallback to Consulting) reproduce. No unsourced law/board/licence claim, no clinical datum, no truncated strings. Follow-up holders named exist in named files."
+}

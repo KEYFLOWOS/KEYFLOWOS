@@ -1,0 +1,33 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L442",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-1067.00-L442.json",
+    "sha256": "6ec7f7ae75bebbd6b1d9f3a1ec109c58a37ed1f38315ca11a933756597298835"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 6088 'supplier bill ... first filed as a Purchase Order approval request' reads as if filing is required; an expense or bill does not require one (17-1022.01 says it correctly). Same wording was flagged on L435.",
+      "fix": "Say 'may be filed'."
+    },
+    {
+      "severity": "minor",
+      "text": "Owner/administrator roleAccess omits crm and expenses write although journey steps use them; the note says the owner preset is admin and certified L420/L435 tables are identical.",
+      "fix": "Optional: list crm and expenses write."
+    },
+    {
+      "severity": "minor",
+      "text": "6082 'Not held: a grade per assessment kept over time' sits beside notes that can hold it as free text (same as L435).",
+      "fix": "Optional: say 'not as a structured field'."
+    },
+    {
+      "severity": "minor",
+      "text": "6079 'examinations' arguably does not name a document; siblings rate it partial (27/29). 6077 count of 28 only reproduces with the split rule; literal count 29. Counts are at e4e9351; later ledgers moved the corpus, which is not a hold.",
+      "fix": "None required."
+    }
+  ],
+  "checked": "Payload sha256 matches brief; lean_check LEAN_OK, lane_check LANE_OK. O*NET reproduced: 24 tasks (20 Core, 4 Supplemental, lines 6311-6334), 216 rating rows (55055-55270), 28 software rows (19469-19496, Hot 10, In Demand 2), occupation_data line 318, tier C 21.5, all 'above N' ranks. Seven partials 6079, 6080, 6082, 6083, 6088, 6096, 6094 compared row by row with certified 25-1 siblings L420, L432, L435: statuses agree for every row and counts reproduce at e4e9351 (6079 27/29 with the two misses named; 6077 28/28 needs the split rule). Document generator used only on rows whose task names a document, with operations write (documents.controller.ts:21) and settings read named; the lecturer and owner both hold both. Group class is not one booking per student (slot-clash rule bookings.service.ts:1366-1380). No partial rests on research participants' stored answers (L271 checked). Operations write-vs-read split correct with staff preset. ownedEvents empty; no upload list claimed complete. 48 precedent cites all reproduce; 129 pin cites in range; no law/board/licence claim, no clinical datum; no truncated strings; roleAccess and journey match certified L420/L435 shape."
+}

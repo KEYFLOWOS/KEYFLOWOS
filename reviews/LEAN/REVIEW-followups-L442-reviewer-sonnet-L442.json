@@ -1,0 +1,23 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L442",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "followups.json",
+    "sha256": "3ac8a3771e2470ebbf223435e8d46caa4b4addf158dad5c8fd042b6a482b49ac"
+  },
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Part (d) 'which values were issued to which client and when, so clients given superseded values can be found' already has holders: L310 amendment point (3) (distribution list per revision with holders and supersession dates), L155 point (3) (corrections re-sent to every earlier buyer), L048 and L036 (FU-ATLAS-DELIVERABLE-REVISION, issued versions) and L088 point (2) (send to a saved list with a record). The amendment names only L036 and L011 as held elsewhere. Same omission class as the L437 hold.",
+      "fix": "Name L310(3), L155(3), L048, L036 and L088(2) as holders of the issue/distribution record; keep (d) only as the new link between a station's value set and the revision it was issued in, or drop (d). Keep parts (a)-(c). Update the row 16290 followUp wording to match."
+    },
+    {
+      "severity": "minor",
+      "text": "Part (c) overlaps L316 amendment point (4) 'marks found or set'.",
+      "fix": "Name L316 as an older holder in the amendment text."
+    }
+  ],
+  "checked": "Payload sha256 matches brief. rows is empty; one amendment of FU-ATLAS-GEODATA-REGISTER. Base lean-L408/followups-r2.json is the latest draft and its on-disk sha matches ledger A454; L429 capture record sha matches ledger A475. Parts (a) station record, (b) coordinates per frame/datum/epoch with supersession, (c) recovery and condition history are new against L408 base and L429 (data sets and ground control per capture; no standing station register). Searched the 483-file follow-up index for control point/network, reference frame/system, geodata. Part (d) checked against existing drafts for issued-value history: L310, L155, L048, L036, L088 amendments."
+}

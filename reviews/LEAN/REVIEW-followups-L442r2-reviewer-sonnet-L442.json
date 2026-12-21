@@ -1,0 +1,24 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L442",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "followups-r2.json",
+    "sha256": "1cc2d66a6fac92e89be1e6e34b5a75254685b78e11d50ce1bfcc12429620a8d2"
+  },
+  "revisionReviewed": "r2 (the brief names followups.json, sha 3ac8a377...; per the caller followups-r2.json was reviewed instead)",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The batch label and revision block are correct; the held-elsewhere item for 16290 names five holders each with a drive file and content, all confirmed.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "lean-L429/followups.json is a work-folder copy; its sha matches ledger A475 and lean-L408/followups-r2.json matches A454.",
+      "fix": "None."
+    }
+  ],
+  "checked": "Hash matches followups-r2.json; r1 HOLD reason (part (d)) fixed: part (d) is gone from the proposal, task 16290 is removed from the tasks the amendment serves, and the issue record is named as held by L036 (row, with L048 amendment, L155 point (3), L310 point (3)) and L088 point (2); each opened in /home/user/work/drive, sha256 in ledgers A051, A063, A170, A360 and A103, and its content matches the description given. Minor from r1 fixed: L316 point (4) named as older holder beside part (c). Diff r1 vs r2 changes only batch, writtenUtc.revisionUtc, proposedNoteAddition, rowsNote, checkedAgainst and revision. Rows empty; one amendment of FU-ATLAS-GEODATA-REGISTER, base lean-L408/followups-r2.json (latest) plus L429 amendment. Parts (a)-(c) new: script over 890 follow-up files (776 FU- entries, drive LEAN-L*-followups*.json and lean-L*/followups*.json, this batch excluded) finds 0 for geodetic, control stations/marks, survey marks, monuments, benchmarks, mark recovery, readjust, superseded values, epoch; 'control point/network' 1 (L429 ground control per capture, not a standing register); 'reference frame/system' 1 (L316 point (4), a parcel's marks, older holder, named). WORK-LEDGER at 1d1e0c3ffa: 106 in_flight, 361 follow_ups, 171 owner_queue, 0 hits for geodetic, gnss, lidar, surveyors, coordinates, geodata, geospatial, control stations/marks/networks, survey marks, benchmarks. Every r2 search count in checkedAgainst reproduced exactly: distribution lists 3, issued versions/revisions/values 3, every buyer 4, saved (media) lists 2, supersed* 3, geodata 4, control point/network 1, reference frame 1, sociolog* 3, research participants 3. 446 model names, 0 matching terms. No named law, board or licence claim (T&T datum and lodging UNVERIFIED, counsel). No new row, so no newness issue beyond the amendment."
+}
