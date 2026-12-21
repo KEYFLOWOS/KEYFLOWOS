@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L467",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-4031.00-L467.json",
+  "sha256": "d1af4e46f6150e1ae38a06079730cda823c4315a10ab095743f7436dbf91d398"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "21a7a20e124c79527aa7d1553000a1918b382cf983f3f7500515713d6639eb8d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Partial 10115 (start machines, monitor, record operational data) agrees with the certified record rows: L462 53-7011.00 row 10747 (record production data, partial; read from the sha-matched payload), L261r2 12510 and L332 929 (both partial, confirmed), and the four 51-4 siblings L452, L417, L464, L434 are all missing with no record-keeping task. The dossier cites L261r2, L428 and L332 but not L462 10747; no rating is affected.",
+   "fix": "Optional: add L462 10747 to the row's precedents."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10115 rests on the booking requiring a staff member in-app (booking-form.tsx:245), correctly stated, and on the Staff preset's bookings write; calendar event alternative also correct. The follow-up holders (L046 points 1, 3, 5, L207, L381, L083, L097) hold run quantities, scrap, settings and readings as described; L097 is a production-and-downtime-per-unit draft from a wind-farm batch, a looser fit but it names production per unit and period.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts at the author's named commit: atlas 76b7626 per the dossier; atlas HEAD is now 046c979. All precedent statuses cited still match.",
+   "fix": "None."
+  }
+ ],
+ "checked": "51-4031.00 only. O*NET by script against the pinned CSVs: task_statements.csv:16116-16146 (31 statements, 9 Core, 22 Supplemental, none blank), 31 coreDuties matched on id, text, type, IM value and both row numbers, order and all 31 'above N' ranks recomputed, task_ratings.csv 141626-141904 = 279 rows, software_skills.csv 30199-30208 = 10 rows (6 hot, 0 in demand) with every example and flag, occupation_data.csv:850, emerging_tasks 0 rows, relevance.csv:850 tier C, lane allocation line 539. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. productGaps counted by script: 0 covered, 1 partial (10115), 30 missing, matching the text. Rating rule applied to all 31: set-up, machine-operating, measuring, inspecting, reading, planning, handling, cleaning, lubricating, repairing, sharpening, marking and joining rows are missing and name no record kept; the only task naming a record is 10115. 123 path:line cites resolved by script on a git archive of be864ef97f (0 bad); read in full: bookings notes 170-179 and create 204-208, booking-form.tsx:245, booking drawer Complete at CONFIRMED 726-733, calendar controller and dialog, Staff preset (bookings write, operations read) so the operator needs no grant, owner-only equipment register at operations write, inventory six reason codes (inventory-command-center.tsx:1965-1972), InventoryStock quantity, reorderAt, costPerUnit, plans.ts:360 (1 warehouse), nav-config 219/223 Inventory under the Sales hub at revenue read, V1 hidden deferrals, policy-engine limits, approval filing levels. The near-trade custom-order note (hvac_fabrication_order, Sheet Metal Gauge; governance panel only runs an in-browser check and files escalation or rule requests) was read and matches. Term search reproduced exactly (3,431 files; punch 1, shear/slit/crimp/notch 0, micrometer/caliper 0, press brake 0, forklift 0, dies 1, sheet metal 1); emit search (press, punch, cut, machine, production, work order, workpiece, die prefixes) 0 lines and booking 14; WORK-LEDGER counts 106/361/171 and the 0 and 6 pattern hits reproduced. Onboarding replay checked (shop reaches Retail; 'cat' inside 'fabrication' reaches Pet Care; stamping falls to Consulting). No law, licence, standard or regulated-data claim (T&T UNVERIFIED, none named); no clinical datum; no hidden module counted; ownedEvents empty and correct. Absolute-word sentences (70+) read against the code, all hold; string scan of 486 strings found no unclosed bracket, ': .' or cut list. followups.json: no new row and no amendment, so nothing to duplicate. Every referenced draft was confirmed by script to exist in the file named (rows: L003 ROUTINE-CHECKLIST and EQUIPMENT-REGISTER, L011, L023, L031, L033, L036, L046, L055, L110; amendsDrafts: L048, L057, L223, L170, L083, L207, L381, L087, L092, L097, L237; research FU-ATLAS-WORK-ORDER and MAINTENANCE-PLAN in atlas research/RP-DOSSIER-PURPOSE/followups.json) and to say what the dossier says it holds. WORK-LEDGER counts (106 in_flight, 361 follow_ups, 171 owner_queue; 0/0/1/6 hits for the four patterns) and the draft-index counts (919 files, 788 FU rows and amendments; 18, 34, 0, 4, 6, 23, 33, 4, 2 hits for the named patterns) all reproduced exactly."
+}

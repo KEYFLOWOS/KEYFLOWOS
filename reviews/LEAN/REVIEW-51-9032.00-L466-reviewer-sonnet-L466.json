@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L466",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9032.00-L466.json",
+  "sha256": "169a3b2fae11b5a3812a2c83224cb8387bcf580887685a0a9867d7342dfe08f4"
+ },
+ "result": "PASS",
+ "checked": "Cutting and Slicing Machine dossier 51-9032.00. sha256 verified first. lean_check LEAN_OK, lane_check LANE_OK. O*NET by script against the pinned CSVs: 28 tasks (task_statements.csv:17357-17384; 19 Core, 9 Supplemental), every id, text, type, IM value and both row cites match; 252 rating rows (152714-152965); 4 software rows 30809-30812, all Hot Technology Y; emerging_tasks 0 rows; description line 914; relevance.csv:914 score 18.5 tier C; related_occupations lines 16882-16901. All 28 'above N' ranks recomputed and match. Recount: 28 rows, 0 covered, 1 partial (12424), 27 missing, matches productGapsNote. 77 distinct path:line cites resolved with git show be864ef97f (no checkout) and the cited lines read against what each row says. Searches re-run on my own git archive of the pin: 3,431 files; 'slicers?|slicing' 6 lines/3 files, 'cutting|cutters?' 6/6, 'blades?' 2/1; emit search 0 lines for the cutting terms and 14 for 'booking'; WORK-LEDGER 106/361/171 rows, 4/0/0/0/1 hits; '/variants' 3 lines in apps/web/src, one productVariant.create (supplier.service.ts:288). Row 12424 partial tested against certified L462 10747 and L443 14610 (both partial, record production/operating data), L428 14591, L261r2 12510, L275 12631, L386 19472 (L275 and L386 downloaded from Drive, sha256 matched ledger): consistent; the production-record duty is a record, and the dossier keeps dimensions as typed values, a per-run record and yield/offcuts as missing within the row. The 27 missing rows are machine, set-up, handling, cleaning, measuring and directing acts, matching L441, L445, L453, L462 siblings and the LC-D64 split rule; no row uses the document generator, none rests on a hidden module or an unruled owner question. 130 'certified Lnnn row N' claims checked by script against the precedent payloads (row exists, status, occupation) and all 165 ledger-file claims against the ledgers: 0 wrong. Role access: operator has operations read only and does not use the document generator (documents.controller.ts:21 class-level operations write), Staff preset line 126 read; owner admin. ownedEvents empty, no prefix claimed. Nine approval types counted. No law, licence, standard or regulated claim; the T&T note is UNVERIFIED and names nothing. Absolute-word scan: 43 unique hits read, including no-step-logs-time, none-of-nine-approval-types, owner-only equipment register (assertCapabilitiesOwner), one productVariant creator; none false. String scans: no unclosed bracket, no ': .', no cut ending.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Cites to packages/shared/src/v1-modules.ts:516, 662, 680 land on the label line of the Projects, Procurement and Suppliers entries, one line after the key line (515, 661, 679). The entries cited are the right ones and all three are defer-v1plus.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Precedent quotes inside 'certified Lnnn row N (...)' are sometimes shortened versions of the O*NET task text (row ids, statuses, occupations and ledger files all match). 30 older, peripheral precedent payloads (missing-row precedents such as L024c1, L100c2, L065c2, L381, L317r2) are not on disk in this workspace, so their rows were not re-read; the partial-row precedents that carry the ratings were all read.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 12424 is partial on stock records, stock movements and free text, with the rejects, dimensions and run record named as not held. The only follow-up weakness is that dimensions and yield are held by drafts that are unruled on scope (L046 owner question), but the row says so and rests on pages any v1 business can reach, so it is allowed.",
+   "fix": "none"
+  }
+ ]
+}

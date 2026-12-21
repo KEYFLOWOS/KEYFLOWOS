@@ -1,0 +1,236 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A514-r1",
+  "ledgerSequence": "A514",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L466-L467",
+  "timestampUtc": "2026-12-21T16:53:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), as in ledger A440; authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L467",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "17-3027.00",
+    "51-4031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-3027.00",
+      "title": "Mechanical Engineering Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L467",
+      "authorBatch": "L467",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-3027.00-L467.json",
+        "sha256": "3019b88e550556e4725211cdd08fc5fe877a98936478cfe344ba1317afb4db4e",
+        "bytes": 113537,
+        "driveFileId": "1ZkW6ryN7nWCRIUg3dIHOEDj6Z7Ie6B4Q",
+        "receiptFile": "LEAN-17-3027.00-L467-receipt.json",
+        "receiptSha256": "4e1c2b36720f956bdf37c5f901041533d3f416c6208f463e9f3a82dc73159899",
+        "receiptDriveFileId": "18iWbh2rivc7OSj6oUoBMsUqwXgDkcK2I"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L467",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-3027.00-L467-reviewer-sonnet-L467.json",
+        "sha256": "5a8d822f9fd9da66e3cf6da5c3f06ee9fc7162dc1f88e57c64e0c0377fb64c49",
+        "branchPath": "reviews/LEAN/REVIEW-17-3027.00-L467-reviewer-sonnet-L467.json",
+        "driveFileId": "1yYDSoZjod6QSNGWU5SHeePhVXrGUcByr",
+        "receiptFile": "REVIEW-17-3027.00-L467-reviewer-sonnet-L467-receipt.json",
+        "receiptSha256": "ba16deede00cb1233fd8a45866477a79476ad9c380fa29da6e66cbba4491c2ee",
+        "receiptDriveFileId": "1-V-ATAV0ycGpjA-vtxpEO9RNMSNr4ZX6",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-3027.00-L467.json), the only revision in the batch folder (no revision field); its review REVIEW-17-3027.00-L467-reviewer-sonnet-L467.json is a PASS. There is no HOLD or earlier review for this occupation, so notes.holdReview, notes.fixReview and notes.priorReview are absent. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:201 (row of 17-3027.00: score 18.4, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json:538 (newDossiers.Claude.tierCAll), read on the atlas checkout at cc3a9e4; not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json when read, and no earlier ledger lean-certifies 17-3027.00); LC-D65 tier C in Claude's lane, taken under LC-D60); tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 17-3027.00: 26 rows: 0 covered (), 7 partial (1485, 1486, 22085, 22075, 22083, 1489, 1474), 19 missing (22072, 22082, 1476, 22086, 22087, 1475, 1482, 1487, 22077, 1477, 22078, 1480, 22073, 22084, 1483, 22070, 1488, 22074, 22076). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L467, batch 'L467', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L467, model claude-sonnet-5-5, as found. Not a supersession: 17-3027.00 was never lean-certified before.",
+        "counts": {
+          "rows": 26,
+          "covered": 0,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "1485",
+              "1486",
+              "22085",
+              "22075",
+              "22083",
+              "1489",
+              "1474"
+            ],
+            "missing": [
+              "22072",
+              "22082",
+              "1476",
+              "22086",
+              "22087",
+              "1475",
+              "1482",
+              "1487",
+              "22077",
+              "1477",
+              "22078",
+              "1480",
+              "22073",
+              "22084",
+              "1483",
+              "22070",
+              "1488",
+              "22074",
+              "22076"
+            ]
+          },
+          "partial": 7,
+          "missing": 19
+        },
+        "precedents": "New dossier, batch L467, one of its two occupations. Rows were written for this occupation's own tasks (rows_me.py in /home/user/work/scratch/L467gen) and rated against the certified dossiers of its O*NET minor group that certified.py names at atlas 76b7626 (L451r2 (17-3011.00), L402 (17-3021.00), L170c2 (17-3022.00), L416 (17-3023.00), L347r2 (17-3025.00), L419r2 (17-3026.00), L421 (17-3027.01), L426 (17-3028.00), L424r2 (17-3029.01), L430 (17-3029.08), L446 (17-3031.00)), chiefly L421 (17-3027.01, automotive engineering technicians, the detailed occupation under this one), L402 (17-3021.00), L426 (17-3028.00), L416 (17-3023.00), L419r2 (17-3026.00), L446 (17-3031.00) and L451r2 (17-3011.00), whose record, report and ordering rows are partial and whose drafting, testing, inspecting, design and analysis rows are missing, every row of each listed by script (listsib.py) and read where named; against the certified dossiers of the related occupations O*NET lists for this occupation (related_occupations.csv:3802-3821) that certified.py names and a local copy matched by sha256 was found for (L426 (17-3028.00), L416 (17-3023.00), L402 (17-3021.00), L419r2 (17-3026.00), L421 (17-3027.01), L430 (17-3029.08), L170c2 (17-3022.00), L284 (17-2141.00), L253c1 (17-2112.00), L274 (49-2094.00), L446 (17-2112.03), L447 (17-2011.00), L234r2 (15-1252.00); 17-3024.01, 17-3013.00, 17-3026.01, 17-2199.05, 17-2072.00, 17-3012.00 and 17-2071.00 are not certified); and against the cross-domain rows named on the rows, chosen with a word-overlap ranking over the local certified rows (sim.py), each payload's sha256 and each named row's status asserted by script (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py). Precedents used (notes.precedentsUsed): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 76b7626, each read from a local copy (in /home/user/work/payloads/, /home/user/work/corr/ or a batch folder) whose sha256 matches the ledger, the sha256 and each named row's status asserted by script before use (common.py in /home/user/work/scratch/L467gen); each was already on disk, none being downloaded for this batch. The ledger order used agrees with state/ATLAS-STATE.json ledgersReplayed for every id named here (checked by script): L186c1 (13-1041.01, LEAN-13-1041.01-L186c1.json, sha256 d2f5b1e40fef4451edfd23d6713da70f48842d19ba4cf319a9325d0b8fb3788d, certified by CL-LEAN-20261216-A247-r1.json); L399 (15-1241.01, LEAN-15-1241.01-L399.json, sha256 1da42cb2efd3a66d33fee3cbd73806b0b80ea0bbcc214133ed0c7fec2cd89b3c, certified by CL-LEAN-20261221-A446-r1.json); L320 (17-1012.00, LEAN-17-1012.00-L320.json, sha256 15a19a284d3a491aa27aba9108203a34f680334e52ffc496d16e20a09b44e60b, certified by CL-LEAN-20261218-A368-r1.json); L451r2 (17-2021.00, LEAN-17-2021.00-L451r2.json, sha256 5886ed32a4aa96ba03971ab0820a9ef71b3654d334d024a4fe56a93013c8378f, certified by CL-LEAN-20261221-A498-r1.json); L334r2 (17-2051.00, LEAN-17-2051.00-L334r2.json, sha256 af2276e23639550cc05fc7f8e2d674b0c36a284e006df3dfe8895dfbae9a1afa, certified by CL-LEAN-20261218-A388-r1.json); L446 (17-2112.03, LEAN-17-2112.03-L446.json, sha256 26e57d09cba44d0f56500b939ebac3621f65ff6bf6960d2b3655648d3f9beb86, certified by CL-LEAN-20261221-A492-r1.json); L373 (17-2121.00, LEAN-17-2121.00-L373.json, sha256 0058ea703bf811d8dc52df5612293cf05033eaec5d2d8383254fe6f35c89996d, certified by CL-LEAN-20261218-A420-r1.json); L284 (17-2141.00, LEAN-17-2141.00-L284.json, sha256 b1ceb550883c038470e86a7fb27a90b0dc5799b4d9f7ff146633ca8393a8ebb6, certified by CL-LEAN-20261218-A334-r1.json); L174c2 (17-2199.03, LEAN-17-2199.03-L174c2.json, sha256 af17e4032ec4de25eb3d979e6269521d4dbddb61717dc9dc13f833c9826e8733, certified by CL-LEAN-20261217-A293-r1.json); L415r2 (17-2199.06, LEAN-17-2199.06-L415r2.json, sha256 e8511b7592549bb4b4f1151a5df3a32978d2f9aef7c9f441d9f5b3a5c282565f, certified by CL-LEAN-20261221-A461-r1.json); L365 (17-2199.11, LEAN-17-2199.11-L365.json, sha256 d741f56cfaf643d5c7db66870a88df8a88517e383e9bf927b5424f76a08b39e2, certified by CL-LEAN-20261218-A408-r1.json); L451r2 (17-3011.00, LEAN-17-3011.00-L451r2.json, sha256 6dfdad46de8601a790e94bc0f92ac573c49a3d99bdc91fa9bc4bc5338e35eb3a, certified by CL-LEAN-20261221-A498-r1.json); L402 (17-3021.00, LEAN-17-3021.00-L402.json, sha256 ba362e44027e7ef8a9c6dde2bf58b95f21fe3d2892cf63a628918d7eb37da391, certified by CL-LEAN-20261221-A447-r1.json); L170c2 (17-3022.00, LEAN-17-3022.00-L170c2.json, sha256 7ca3b784eaa56aae7cbf2809e117da870727c87d6cba966883e681dd31bc7b94, certified by CL-LEAN-20261217-A295-r1.json); L416 (17-3023.00, LEAN-17-3023.00-L416.json, sha256 0685d54bfbebb22b224475e38dec133346aaf494bd92005f284d7ae7dca53b68, certified by CL-LEAN-20261221-A462-r1.json); L347r2 (17-3025.00, LEAN-17-3025.00-L347r2.json, sha256 fc5f9cab24e824fe5ff786fb747ee1ef69b4a2dac988b55b9eaec5d48f31ed0f, certified by CL-LEAN-20261218-A401-r1.json); L419r2 (17-3026.00, LEAN-17-3026.00-L419r2.json, sha256 2d2fd84b506d7f309ded10470eef7976ee2557e10517fe2133d966ff84fc6108, certified by CL-LEAN-20261221-A465-r1.json); L421 (17-3027.01, LEAN-17-3027.01-L421.json, sha256 59243bb1236029a1d11d0514fe747a6d37038fc83b3342ffcc8753b15ec38f32, certified by CL-LEAN-20261221-A467-r1.json); L426 (17-3028.00, LEAN-17-3028.00-L426.json, sha256 5c2d4ba9011ab1ab1a9503c9dc24159ffcf18d5c7c989308151d7c97c1926451, certified by CL-LEAN-20261221-A472-r1.json); L424r2 (17-3029.01, LEAN-17-3029.01-L424r2.json, sha256 7d3aa693552df2e2e2ba47ec7a3c03532bda9a05dc1695462ed73734d5ae2289, certified by CL-LEAN-20261221-A471-r1.json); L430 (17-3029.08, LEAN-17-3029.08-L430.json, sha256 66e4e44a5b5d188a5673c7a76fd427ec42cb1b9a88c0dc58c76a8ccb1b51a5ae, certified by CL-LEAN-20261221-A476-r1.json); L446 (17-3031.00, LEAN-17-3031.00-L446.json, sha256 fb4307d02e1438ad13b4c2efd4f17af300bcf8bb6eb9f882f684660f5dcdd8c3, certified by CL-LEAN-20261221-A492-r1.json); L176c3 (27-1027.00, LEAN-27-1027.00-L176c3.json, sha256 b51d0e4950b2600e386070439fd922d063748e1d13f138054007d5e3c018309c, certified by CL-LEAN-20261217-A311-r1.json); L101c3 (31-9093.00, LEAN-31-9093.00-L101c3.json, sha256 f349d5f4f5af20fca8da79d1ce438aceee536fbc0978dae06e8c32b0a857cec7, certified by CL-LEAN-20261217-A295-r1.json); L030c1 (43-5032.00, LEAN-43-5032.00-L030c1.json, sha256 5ca78ad55da044ad7c9432fd768534bdfe81d1e1722f118da275d9034f4708bf, certified by CL-LEAN-20261217-A269-r1.json); L456 (51-8021.00, LEAN-51-8021.00-L456.json, sha256 51d407868c6deeae5005c19c012384101423109437352f2495b4ab14f26797ab, certified by CL-LEAN-20261221-A503-r1.json).",
+        "keyflowosPin": "KEYFLOWOS be864ef97f (origin/main be864ef97f114242fac134eca727a5913c53c961, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+        "followUps": "No new row. The mechanical engineering technologists and technicians dossier (17-3027.00): the unit or prototype tested with readings per test point, limits, pass or fail and a test certificate is the research draft FU-ATLAS-WORK-ORDER with its L057 and L223 amendments; files on the job are L011 FU-ATLAS-RECORD-FILING; a specification, report or calculation issued by revision, checked and approved by named members and linked to its client is L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment; failure findings with corrective actions are the L170 amendment of L003 FU-ATLAS-ROUTINE-CHECKLIST and point (3) of the L083 amendment of L046 FU-ATLAS-PRODUCTION-ORDER; planned inspections per unit are the research draft FU-ATLAS-MAINTENANCE-PLAN with its L087 and L092 amendments and L003 FU-ATLAS-EQUIPMENT-REGISTER; a supplier bill's lines are L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; all referenced. The cutting, punching and press machine operators dossier (51-4031.00): the run with its quantities, scrap, machine and settings is L046 FU-ATLAS-PRODUCTION-ORDER points (1), (3) and (5) with point (1) of its L207 amendment and the L097 amendment of L055 FU-ATLAS-METER-READINGS; the setup per product is point (1) of the L381 amendment and the inspection of pieces points (2) and (3) of the L083 amendment of the same draft; all referenced.",
+        "minorFindings": [
+          "[minor] REVIEW-17-3027.00-L467: row 1485 (calculate capacities and submit data for approval) is the only partial whose task names no written document; it rests on the General approval request as the record of the submission (supported by L176c3 9293 and L180r2 1254); judgement call, not a wrong status. Optional: say on the row that the partial rests on the approval request.",
+          "[minor] REVIEW-17-3027.00-L467: the journey and approvals rows have an 'engineer' deciding at operations write, but roleAccess lists only the owner and the technician (engineer's operations write implied). Optional: add an engineer line or say the owner decides.",
+          "[minor] REVIEW-17-3027.00-L467: row 22075 follow-up describes the L170 amendment as 'an inspection of a client's item'; the draft says a client's premises as the subject, with the client's item from L114. Optional wording.",
+          "[minor] REVIEW-17-3027.00-L467: the author used atlas 76b7626; atlas HEAD moved on (A507-A509 certified later); precedent statuses all still match."
+        ]
+      }
+    },
+    {
+      "id": "51-4031.00",
+      "title": "Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L467",
+      "authorBatch": "L467",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-4031.00-L467.json",
+        "sha256": "d1af4e46f6150e1ae38a06079730cda823c4315a10ab095743f7436dbf91d398",
+        "bytes": 93399,
+        "driveFileId": "1Zj29ay3QnM5Tea8BP9DLjCMk5tX0zKfs",
+        "receiptFile": "LEAN-51-4031.00-L467-receipt.json",
+        "receiptSha256": "af8f9b2bf2e900d8516d3f84f13f9278a41097709fbf2abdf6db13a5e425afe4",
+        "receiptDriveFileId": "12I7nvB29RUCPQWzFyZvpC0VkK3QZvs9h"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L467",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-4031.00-L467-reviewer-sonnet-L467.json",
+        "sha256": "af9c512498d44c2aeddd0a26bc4592cb4793b80b1309360f9eb4931d5dee491b",
+        "branchPath": "reviews/LEAN/REVIEW-51-4031.00-L467-reviewer-sonnet-L467.json",
+        "driveFileId": "17g5sQ3irlUHCqLmCZa0i1ZVXl_dIqRew",
+        "receiptFile": "REVIEW-51-4031.00-L467-reviewer-sonnet-L467-receipt.json",
+        "receiptSha256": "182abbe37535f7c7354aa8562ea90f4ce92a4b9708da5db75162b2314bebdc69",
+        "receiptDriveFileId": "1whvVejuCTInkNsFFSclv7U1hUdwmcr-a",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-4031.00-L467.json), the only revision in the batch folder (no revision field); its review REVIEW-51-4031.00-L467-reviewer-sonnet-L467.json is a PASS. There is no HOLD or earlier review for this occupation, so notes.holdReview, notes.fixReview and notes.priorReview are absent. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:850 (row of 51-4031.00: score 18.4, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json:539 (newDossiers.Claude.tierCAll), read on the atlas checkout at cc3a9e4; not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json when read, and no earlier ledger lean-certifies 51-4031.00); LC-D65 tier C in Claude's lane, taken under LC-D60); tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 51-4031.00: 31 rows: 0 covered (), 1 partial (10115), 30 missing (10110, 10111, 10112, 10114, 10116, 10113, 10131, 20820, 10128, 10117, 10122, 10119, 10127, 10118, 10124, 10123, 10129, 10132, 10130, 10126, 10137, 10136, 10135, 20821, 10138, 10120, 10134, 10121, 24012, 10139). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L467, batch 'L467', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L467, model claude-sonnet-5-5, as found. Not a supersession: 51-4031.00 was never lean-certified before.",
+        "counts": {
+          "rows": 31,
+          "covered": 0,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "10115"
+            ],
+            "missing": [
+              "10110",
+              "10111",
+              "10112",
+              "10114",
+              "10116",
+              "10113",
+              "10131",
+              "20820",
+              "10128",
+              "10117",
+              "10122",
+              "10119",
+              "10127",
+              "10118",
+              "10124",
+              "10123",
+              "10129",
+              "10132",
+              "10130",
+              "10126",
+              "10137",
+              "10136",
+              "10135",
+              "20821",
+              "10138",
+              "10120",
+              "10134",
+              "10121",
+              "24012",
+              "10139"
+            ]
+          },
+          "partial": 1,
+          "missing": 30
+        },
+        "precedents": "New dossier, batch L467, one of its two occupations. Rows were written for this occupation's own tasks (rows_pm.py in /home/user/work/scratch/L467gen) and rated against the certified dossiers of its O*NET minor group that certified.py names at atlas 76b7626 (L452 (51-4032.00), L417 (51-4034.00), L464 (51-4121.00), L434 (51-4192.00)), chiefly L452 (51-4032.00, drilling and boring machine tool setters), L417 (51-4034.00, lathe and turning machine tool setters), L464 (51-4121.00, welders, cutters, solderers and brazers) and L434 (51-4192.00, layout workers), the 51-4 payloads certified.py names there; L465 (51-4071.00), the further sibling the batch prompt names, is not certified at atlas 76b7626 (certified.py lists no payload for 51-4071.00), so its rows were read in /home/user/work/lean-L465/ for consistency only and are not cited as precedent, every row of each listed by script (listsib.py) and read where named; against the certified dossiers of the related occupations O*NET lists for this occupation (related_occupations.csv:15682-15701) that certified.py names and a local copy matched by sha256 was found for (L381 (51-7042.00), L417 (51-4034.00), L445 (51-9196.00), L428 (53-7063.00), L452 (51-4032.00); 49-9041.00 is certified and was not read, buildcorpus.py having found no local copy matched by sha256, and 51-9032.00, 51-4035.00, 51-4033.00, 51-4023.00, 51-4022.00, 51-4081.00, 51-9022.00, 51-4194.00, 51-4111.00, 51-6062.00, 51-9041.00, 51-7041.00, 51-4021.00 and 51-9191.00 are not certified); and against the cross-domain rows named on the rows, chosen with a word-overlap ranking over the local certified rows (sim.py), each payload's sha256 and each named row's status asserted by script (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py). Precedents used (notes.precedentsUsed): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 76b7626, each read from a local copy (in /home/user/work/payloads/, /home/user/work/corr/ or a batch folder) whose sha256 matches the ledger, the sha256 and each named row's status asserted by script before use (common.py in /home/user/work/scratch/L467gen); each was already on disk, none being downloaded for this batch. The ledger order used agrees with state/ATLAS-STATE.json ledgersReplayed for every id named here (checked by script): L376 (45-4021.00, LEAN-45-4021.00-L376.json, sha256 3ad6ba8429cc6b7ab7d2f5958e7e9e0eea9b082f1f28931bdb47e8fe9c88963a, certified by CL-LEAN-20261218-A421-r1.json); L255r2 (47-3013.00, LEAN-47-3013.00-L255r2.json, sha256 c96f6c914d0af3e070afdaf35e1885561e4fc112a58602be583ee6d106fd3c93, certified by CL-LEAN-20261217-A283-r1.json); L241c1 (49-2092.00, LEAN-49-2092.00-L241c1.json, sha256 233068fe92e0ddd595657b5cd01beb0b8a8bf0547cb3b9c2721a147400b961f6, certified by CL-LEAN-20261217-A305-r1.json); L087c2 (49-9062.00, LEAN-49-9062.00-L087c2.json, sha256 455b6655f783d12804e4c2dbc22edd5de03e53517e064e91031506afb4ec6f05, certified by CL-LEAN-20261217-A295-r1.json); L444r2 (51-2023.00, LEAN-51-2023.00-L444r2.json, sha256 7c044360ddb2fa9fb11f6455c2cb89c41e52650be408a15ac4baa6d16b0d59d5, certified by CL-LEAN-20261221-A490-r1.json); L452 (51-4032.00, LEAN-51-4032.00-L452.json, sha256 c8a13fd8466263a2be85752033fe6dc8a280e3023e645108b4abee5694610ca8, certified by CL-LEAN-20261221-A497-r1.json); L417 (51-4034.00, LEAN-51-4034.00-L417.json, sha256 aa37943a3b84070bdcc103055eb986a9da51bd0899db4a5f4fceed720452eba2, certified by CL-LEAN-20261221-A463-r1.json); L464 (51-4121.00, LEAN-51-4121.00-L464.json, sha256 9f4d77d4ba1ee0a807aca61a6159e2533e5c0b677d3a2eb43c62622a830be724, certified by CL-LEAN-20261221-A509-r1.json); L434 (51-4192.00, LEAN-51-4192.00-L434.json, sha256 5222f40c1e4e2894c4e831e96d38041d46a1b0105a0a3c99b4f1dead6f0769bd, certified by CL-LEAN-20261221-A480-r1.json); L256 (51-5112.00, LEAN-51-5112.00-L256.json, sha256 20ecf3e9447d1dcd3185ec8bb66d99b5cebca3af735c1fef2dbb3f8b76f26e33, certified by CL-LEAN-20261217-A284-r1.json); L429 (51-5113.00, LEAN-51-5113.00-L429.json, sha256 433d6d36782fc22722906dd0b3f44ac7fba3c2e01402b7b2b081ed7199b4e0a8, certified by CL-LEAN-20261221-A475-r1.json); L416 (51-6011.00, LEAN-51-6011.00-L416.json, sha256 da800528bddcdc85619250d2e7638d4a08c7558d81cdc6ff7b5b4ef7a384565b, certified by CL-LEAN-20261221-A462-r1.json); L410r2 (51-6093.00, LEAN-51-6093.00-L410r2.json, sha256 387261d2728c4afaec3f7d8d4a8d38b358580e8e8e56a3974b601ef44cf545f1, certified by CL-LEAN-20261221-A456-r1.json); L381 (51-7042.00, LEAN-51-7042.00-L381.json, sha256 568581b99ba975bcf9ca9e6449d26919c7e4f1aabb1ed8aa7c31d347b18ef357, certified by CL-LEAN-20261218-A429-r1.json); L456 (51-8021.00, LEAN-51-8021.00-L456.json, sha256 51d407868c6deeae5005c19c012384101423109437352f2495b4ab14f26797ab, certified by CL-LEAN-20261221-A503-r1.json); L332 (51-8031.00, LEAN-51-8031.00-L332.json, sha256 2fb7bfcfcfe2f3b8e6832fef0458dbdf33082b7e49a3d8cecca11151bc100a19, certified by CL-LEAN-20261218-A381-r1.json); L217c1 (51-9071.06, LEAN-51-9071.06-L217c1.json, sha256 378ac7de8c3595256b9eb022c54a9d7656ea37ce0fd5e252b63a5eb9311a8d97, certified by CL-LEAN-20261217-A306-r1.json); L462 (51-9123.00, LEAN-51-9123.00-L462.json, sha256 df1dec6447e3025f4e620c8403561260481c6775960c58e658041e52db33717f, certified by CL-LEAN-20261221-A508-r1.json); L261r2 (51-9124.00, LEAN-51-9124.00-L261r2.json, sha256 0ff675448599a1db674f42e129dc0e09e98d4abb84f5ec4cac9ac5ec25fee727, certified by CL-LEAN-20261217-A289-r1.json); L386 (51-9151.00, LEAN-51-9151.00-L386.json, sha256 b565189d7215999b563eb2447d7ba5122ba2b07bfe034f138eae26a5d878f277, certified by CL-LEAN-20261218-A435-r1.json); L363 (51-9195.00, LEAN-51-9195.00-L363.json, sha256 61bf3066607842a3f22a14ede33ff8b41a1e114c5a1cdbb5c33fac0bc97039f7, certified by CL-LEAN-20261218-A407-r1.json); L445 (51-9196.00, LEAN-51-9196.00-L445.json, sha256 2b0ffcd961bea9fe843c4de4e6f8df8ff869d14f85136d6406c6eac889096df4, certified by CL-LEAN-20261221-A491-r1.json); L464 (53-7041.00, LEAN-53-7041.00-L464.json, sha256 f94c0cc3a47cf629c4103d7a5f812d423d81bd7d63b594e92a7b37aabce8338b, certified by CL-LEAN-20261221-A509-r1.json); L356 (53-7062.00, LEAN-53-7062.00-L356.json, sha256 1503fa80a86b425d8bb927ac424e7adf29f15c0e169c86078ba0760be68c7663, certified by CL-LEAN-20261218-A403-r1.json); L428 (53-7063.00, LEAN-53-7063.00-L428.json, sha256 a3472b9fd157235a589cba0e87c7465a31332a5d2940bac568d52f6eaec6ecbf, certified by CL-LEAN-20261221-A474-r1.json); L453 (53-7071.00, LEAN-53-7071.00-L453.json, sha256 a39f910f077022d1a20c1ff03c5a4da7a10ad0fdd57ea62b645f0805fce71b07, certified by CL-LEAN-20261221-A499-r1.json); L339 (53-7121.00, LEAN-53-7121.00-L339.json, sha256 b71c513781fabfc2427d75b9d740d7401ccfd44472c0c9164d89f50c527d1a8c, certified by CL-LEAN-20261218-A387-r1.json).",
+        "keyflowosPin": "KEYFLOWOS be864ef97f (origin/main be864ef97f114242fac134eca727a5913c53c961, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)",
+        "followUps": "No new row. The mechanical engineering technologists and technicians dossier (17-3027.00): the unit or prototype tested with readings per test point, limits, pass or fail and a test certificate is the research draft FU-ATLAS-WORK-ORDER with its L057 and L223 amendments; files on the job are L011 FU-ATLAS-RECORD-FILING; a specification, report or calculation issued by revision, checked and approved by named members and linked to its client is L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment; failure findings with corrective actions are the L170 amendment of L003 FU-ATLAS-ROUTINE-CHECKLIST and point (3) of the L083 amendment of L046 FU-ATLAS-PRODUCTION-ORDER; planned inspections per unit are the research draft FU-ATLAS-MAINTENANCE-PLAN with its L087 and L092 amendments and L003 FU-ATLAS-EQUIPMENT-REGISTER; a supplier bill's lines are L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; all referenced. The cutting, punching and press machine operators dossier (51-4031.00): the run with its quantities, scrap, machine and settings is L046 FU-ATLAS-PRODUCTION-ORDER points (1), (3) and (5) with point (1) of its L207 amendment and the L097 amendment of L055 FU-ATLAS-METER-READINGS; the setup per product is point (1) of the L381 amendment and the inspection of pieces points (2) and (3) of the L083 amendment of the same draft; all referenced.",
+        "minorFindings": [
+          "[minor] REVIEW-51-4031.00-L467: partial 10115 agrees with certified record rows L462 10747, L261r2 12510 and L332 929; the dossier cites L261r2, L428 and L332 but not L462 10747; no rating affected. Optional: add L462 10747 to the row's precedents.",
+          "[minor] REVIEW-51-4031.00-L467: row 10115 rests on the booking requiring a staff member in-app (booking-form.tsx:245), correctly stated; follow-up holder L097 is a looser fit (a wind-farm batch draft) but names production per unit and period.",
+          "[minor] REVIEW-51-4031.00-L467: the author used atlas 76b7626; atlas HEAD moved on; all precedent statuses cited still match."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "file": "LEAN-L467-followups.json",
+        "sha256": "21a7a20e124c79527aa7d1553000a1918b382cf983f3f7500515713d6639eb8d",
+        "bytes": 6625,
+        "driveFileId": "1jb-eqVy79E3d2Iwre3v1I8rVQcUqIBHV",
+        "receiptFile": "LEAN-L467-followups-receipt.json",
+        "receiptSha256": "65c82af0b8a649c665cb7e8d01564ee9edbcc4c72c14eb3a295c77f29e769465",
+        "receiptDriveFileId": "1nNHKHcJLTEWFbVCJYBTbI9fg_Td-XdFs",
+        "batch": "L467",
+        "sourceFile": "followups.json (batch folder L467; the only followups file, accepted by the PASS reviews REVIEW-17-3027.00-L467-reviewer-sonnet-L467.json and REVIEW-51-4031.00-L467-reviewer-sonnet-L467.json (each names followups.json by sha256)), uploaded as LEAN-L467-followups.json",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L467",
+        "review": {
+          "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L467",
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-17-3027.00-L467-reviewer-sonnet-L467.json",
+          "sha256": "5a8d822f9fd9da66e3cf6da5c3f06ee9fc7162dc1f88e57c64e0c0377fb64c49",
+          "branchPath": "reviews/LEAN/REVIEW-17-3027.00-L467-reviewer-sonnet-L467.json",
+          "driveFileId": "1yYDSoZjod6QSNGWU5SHeePhVXrGUcByr",
+          "receiptFile": "REVIEW-17-3027.00-L467-reviewer-sonnet-L467-receipt.json",
+          "receiptSha256": "ba16deede00cb1233fd8a45866477a79476ad9c380fa29da6e66cbba4491c2ee",
+          "receiptDriveFileId": "1-V-ATAV0ycGpjA-vtxpEO9RNMSNr4ZX6",
+          "payloadSha256": "21a7a20e124c79527aa7d1553000a1918b382cf983f3f7500515713d6639eb8d"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json (batch 'L467'): rows [] and amendsDrafts []: no new row and no amendment; No new row. The mechanical engineering technologists and technicians dossier (17-3027.00): the unit or prototype tested with readings per test point, limits, pass or fail and a test certificate is the research draft FU-ATLAS-WORK-ORDER with its L057 and L223 amendments; files on the job are L011 FU-ATLAS-RECORD-FILING; a specification, report or calculation issued by revision, checked and approved by named members and linked to its client is L036 FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment; failure findings with corrective actions are the L170 amendment of L003 FU-ATLAS-ROUTINE-CHECKLIST and point (3) of the L083 amendment of L046 FU-ATLAS-PRODUCTION-ORDER; planned inspections per unit are the research draft FU-ATLAS-MAINTENANCE-PLAN with its L087 and L092 amendments and L003 FU-ATLAS-EQUIPMENT-REGISTER; a supplier bill's lines are L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; all referenced. The cutting, punching and press machine operators dossier (51-4031.00): the run with its quantities, scrap, machine and settings is L046 FU-ATLAS-PRODUCTION-ORDER points (1), (3) and (5) with point (1) of its L207 amendment and the L097 amendment of L055 FU-ATLAS-METER-READINGS; the setup per product is point (1) of the L381 amendment and the inspection of pieces points (2) and (3) of the L083 amendment of the same draft; all referenced.",
+          "Cites pinned to KEYFLOWOS be864ef97f. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main",
+    "notes": [
+      "One block for batch L467: 0 new rows, 0 amendments (followups.json, r1, reviewed PASS)."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L467 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A512-r1.json: both occupations certified from r1 (PASS); no HOLD, no revision, no supersession. relevanceTier 'C' on each entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (LEAN-17-3027.00-L467.json, LEAN-51-4031.00-L467.json), run by this recorder from /home/user/atlas.",
+    "Counts (recomputed by script from productGaps): 17-3027.00: 26 rows: 0 covered, 7 partial (1485, 1486, 22085, 22075, 22083, 1489, 1474), 19 missing; 51-4031.00: 31 rows: 0 covered, 1 partial (10115), 30 missing. 17-3027.00 has 26 rows of its 30 O*NET tasks: its 4 blank-Task-Type tasks are left out as coreDutiesSelectionNote says (as in L261r2 and L465).",
+    "New follow-up rows: none. Amendments: none (followups.json r1: 0 rows, 0 amendments).",
+    "Reviewer minors left as backlog (kept in the review files; payloads not edited), listed in each entry's notes.minorFindings.",
+    "Authors, as each file declares, recorded as found: author-L467 (batch 'L467') for both payloads and followups.json. Reviewer reviewer-sonnet-L467, model claude-sonnet-5-5; recorder recorder-L466-L467 (this session). No session is two of these.",
+    "KEYFLOWOS be864ef97f (origin/main be864ef97f114242fac134eca727a5913c53c961, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin)"
+  ]
+}

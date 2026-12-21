@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L466",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "4c0cbb1cffe7363e6dea910acbfdfbbd91400b8c1e87b924005485d0d0740321"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L466. sha256 verified. rows and amendsDrafts are both empty, so no newness or base-draft check is needed for a new row or amendment. Every gap the two dossiers hold by a draft was checked: L046 PRODUCTION-ORDER (points 1-3, 5), the L304 (shift entry per operator), L209 (yield and waste), L266 (dimensions, offcuts), L207 (process readings), L083 (inspection), L017 and L003 (fault log, equipment register), L222 and L002 (engagement runs, reports), L036, L048, L011, L049, L183, L223, L033 and L401 followups-r2 each found by script in the named file with the cited content; MD-KNOW-SOP-REGISTER-SERVER found at PROGRAMME-PLAN-001.json:17972. WORK-LEDGER on the pin: 106 in_flight, 361 follow_ups, 171 owner_queue; the five searches give 4, 0, 0, 0 and 1 entries with the ids named. Draft-file searches re-run: slic* 3, cutting list/slicing 2, blades 5, dimensions 20, production record 3, batch records 3, nano 2, patent/invention 2, microscop 1, grant 2, calibrat 26, cleanroom/presentations/training materials/process specification 0, all equal to the stated counts. File and row totals now read 919 files and 789 FU entries against the stated 918 and 788; the file says both grow as batches land and one batch landed after it ran. No unclosed bracket, ': .' or cut string.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Totals 918 files and 788 rows now read 919 and 789; the text says they grow, and every pattern count matches exactly.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "No draft covers presentations or training materials by those words (0 entries); the rows hold them only in part through L222, L036/L048, L011 and the planned SOP register, and the follow-up says 'in part'. Acceptable, no new row needed.",
+   "fix": "none"
+  }
+ ]
+}

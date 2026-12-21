@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L467",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3027.00-L467.json",
+  "sha256": "3019b88e550556e4725211cdd08fc5fe877a98936478cfe344ba1317afb4db4e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "21a7a20e124c79527aa7d1553000a1918b382cf983f3f7500515713d6639eb8d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 1485 (calculate capacities and submit data for approval) is the only partial whose task names no written document; it rests on submitting data to engineers for a decision, which the General approval request keeps (title, free-text description, named approver, decision and decider, all verified at approvals/page.tsx:152-160, 400-418; approval-request.service.ts:24; approval.controller.ts:134-135). Supported by L176c3 row 9293 (submit plans for approval, partial) and L180r2 row 1254 (submit to loan committee, partial), both confirmed; the calculating is rated missing and no same-group 17-3 sibling has a submit-for-approval task (L402 10883 is 'confer', missing). Judgement call, not a wrong status.",
+   "fix": "None required. Optionally say on the row that the partial rests on the approval request as the record of the submission."
+  },
+  {
+   "severity": "minor",
+   "text": "The journey and approvals rows have an 'engineer' deciding at operations write, but roleAccess lists only the owner and the technician, so the engineer's operations write is implied (the owner may be the engineer). Row 1485's 'not held' gap (approval request linked to a job or client) is stated as not held, and no draft is claimed to hold it, so it is allowed.",
+   "fix": "Optional: add an engineer line to roleAccess, or say the owner decides."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22075 follow-up describes the L170 amendment as 'an inspection of a client's item'; the draft text says a client's premises as the subject, with binding to a job and the client's item taken from L114. The corrective-action, follow-up and issued-report content matches.",
+   "fix": "Optional wording."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts at the author's named commit: the author used atlas 76b7626; atlas HEAD is now 046c979 (A507-A509 certified later). Precedent statuses all match at the corpus on disk; the later ledgers moved nothing the dossier cites.",
+   "fix": "None."
+  }
+ ],
+ "checked": "17-3027.00 only. O*NET by script against the pinned CSVs: task_statements.csv:4078-4107 (30 statements: 19 Core, 7 Supplemental, 4 blank Task Type = 22071, 22079, 22080, 23944 with no IM row in task_ratings.csv), 26 coreDuties each matched on id, text, type, IM value and both row numbers, order Core-first by descending IM, every 'above N' rank recomputed (26/26), task_ratings.csv 35291-35524 = 234 rows, software_skills.csv 15303-15346 = 44 rows (16 hot, 3 in demand) with every example and flag, occupation_data.csv:201, emerging_tasks 0 rows, relevance.csv:201 tier C. lean_check LEAN_OK, lane_check LANE_OK, dutyscan ROWCOUNT 26 of 30 then DUTYSCAN_OK; the 4 untyped statements match the L261r2/L465 precedent. Counts recomputed from productGaps: 0 covered, 7 partial, 19 missing, matching the stated text. Each of the 7 partials (1485, 1486, 22085, 22075, 22083, 1489, 1474) read against the rating rule: 1486, 22085, 22075, 22083, 1489 and 1474 name a written record, document, schedule or request, with drafting, testing, inspecting, calculating and sketching held missing within the row; 1485 is a borderline submission-for-approval row (see finding). Compared with the 17-3 siblings read from sha-matched payloads (L421 17-3027.01, L402, L416, L426, L419r2, L430, L424r2, L446 17-3031.00, L451r2 17-3011.00, L347r2, L170c2): L421 16606 and 16598, L402 10882, L426 22102, L424r2 16616 are partial and the analogous testing, setup, reading, design and estimating rows are missing as here; 1488 follows LC-D63b, and L446 22127 is correctly distinguished. All 112 distinct precedent row statuses cited in this payload (and 77 in the 51- one) were asserted by script against the payload on disk, 0 mismatches. 229 path:line cites resolved by script on a git archive of be864ef97f (0 bad) and the load-bearing ones read: documents.controller.ts:21 (HiddenModuleWrites legal, operations), document status select 909-912 and approval at documents.service.ts:523-524, approvals page form and nine types, approval-request.service.ts:15-25 filing levels and 344-351 step authority, approval.controller 134-135, bookings notes 170-179 and create 204-208, booking-form.tsx:245 requiring staff, Booking schema lines (six statuses), calendar dialog payload (no contact, staff, attendee or repeat) and Mark done, contact note 10,000 characters and crm write, nine custom-field types, Gmail send DTO (no attachment), uploads allow-list, Staff preset (bookings write, settings/team/ai none, operations read), owner-only equipment register at operations write, V1 hidden deferrals (515, 661, 679), policy-engine 20% and 500 limits, autonomy and authority-grant fields. Absolute-word scan: 70+ sentences with only/no/none/nothing/cannot read; every one holds. Term and emit searches reproduced exactly (3,431 files; 3, 2, 1 lines; emit patterns 0 and booking 14 lines); ownedEvents is empty and the note is right that calendar_event.* is not matched by /^calendar\\./. Onboarding matcher replay checked at industry-templates.ts:121, 157, 174, 246, 296-308. No law, licence, board or regulated-data claim is made (T&T UNVERIFIED, none named); no clinical datum; no booking-per-student claim; no hidden module counted as coverage. String scan of 623 strings for unclosed brackets, ': .' and cut lists found none. followups.json: no new row and no amendment, so nothing to duplicate. Every referenced draft was confirmed by script to exist in the file named (rows: L003 ROUTINE-CHECKLIST and EQUIPMENT-REGISTER, L011, L023, L031, L033, L036, L046, L055, L110; amendsDrafts: L048, L057, L223, L170, L083, L207, L381, L087, L092, L097, L237; research FU-ATLAS-WORK-ORDER and MAINTENANCE-PLAN in atlas research/RP-DOSSIER-PURPOSE/followups.json) and to say what the dossier says it holds. WORK-LEDGER counts (106 in_flight, 361 follow_ups, 171 owner_queue; 0/0/1/6 hits for the four patterns) and the draft-index counts (919 files, 788 FU rows and amendments; 18, 34, 0, 4, 6, 23, 33, 4, 2 hits for the named patterns) all reproduced exactly."
+}

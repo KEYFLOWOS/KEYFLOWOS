@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L466",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3026.01-L466.json",
+  "sha256": "bab3aa1368243f66a7ca2c5ef8092767c37154c9cca6b307e45abbeec42766ad"
+ },
+ "result": "PASS",
+ "checked": "Nanotechnology Engineering Technologists and Technicians dossier 17-3026.01. sha256 verified first. lean_check LEAN_OK, lane_check LANE_OK. O*NET by script: 25 tasks (task_statements.csv:4053-4077; 19 Core, 6 Supplemental), every id, text, type, IM value and row cite match; 225 rating rows (35066-35290); 10 software rows 15293-15302 with Hot Technology Y on 6 (Access, Excel, Office, PowerPoint, Windows, Word); emerging_tasks 0 rows; description line 200; relevance.csv:200 score 18.4 tier C; related_occupations lines 3782-3801. All 25 'above N' ranks match. Recount 25 rows, 0 covered, 5 partial (22063, 22065, 22061, 22055, 22069), 20 missing, matches productGapsNote. 78 distinct path:line cites resolved at be864ef97f and read. Document generator: class-level @HiddenModuleWrites('legal','operations') makes generate and status PATCH need operations write (documents.controller.ts:21,72,163); the technician role carries operations write and settings read grants, so no role uses the generator without operations write; Outputs tab, Draft/In Review/Approved/Archived select, approval recording approver and time, .txt download, DocumentInstance model, taxonomy lines 224/239/302 and v1-modules.ts:581-585 (documents listed in v1) all read. Searches re-run: 'nano\\w*' 17 lines/6 files (all nanoid), the three nanotech/cleanroom/microscopy/batch-record patterns 0, 'grant applications?|patents?' 4 lines/4 files (profile patents list), document-taxonomy grant/patent 0; WORK-LEDGER hits 0/0/0/1 (OQ-STATE-50); emit searches 0 and 14. Partial rows tested against the rating rule and certified siblings: 22063 vs L419r2 22039, L430 20384, L347r2 20513 (downloaded, sha256 matched), L425 22264, all partial recording rows; 22065/22069 vs L446 18178, L415r2 16488, L437 16365, L365 16566; 22061 vs L401r2 16537, L408 18259, L445 21739, L257 15830; 22055 vs L401r2 16538 and 16531, L460 16845, L372 16241. Each partial names a written document; the 'develop' acts (22058, 22060, 22052 collecting data, 22048 collaborating) stay missing, consistent with L284 1431, L253c1 1402, L445 21727, L441 16791. 130 precedent row claims verified by script (row, status, occupation), 165 ledger claims 0 wrong. Held-by: partial rows' missing parts name L046 PRODUCTION-ORDER, L207, L222 ENGAGEMENT-RECORD, L036/L048, L011, L049/L183, L401 INVENTION-REGISTER and MD-KNOW-SOP-REGISTER-SERVER (PROGRAMME-PLAN-001.json:17972); each draft found in its named file and carries the stated content. ownedEvents empty. No law, licence, GMP, patent-law or regulated claim; T&T UNVERIFIED. Absolute-word scan: 29 unique hits read, none false. String scans clean.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Cites to packages/shared/src/v1-modules.ts:516, 662, 680 land on the label line of the Projects, Procurement and Suppliers entries, one line after the key line (515, 661, 679). The entries cited are the right ones and all three are defer-v1plus.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Precedent quotes inside 'certified Lnnn row N (...)' are sometimes shortened versions of the O*NET task text (row ids, statuses, occupations and ledger files all match). 30 older, peripheral precedent payloads (missing-row precedents such as L024c1, L100c2, L065c2, L381, L317r2) are not on disk in this workspace, so their rows were not re-read; the partial-row precedents that carry the ratings were all read.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 22055 is partial although the generator's catalogue has no grant or patent type (confirmed: 0 hits in document-taxonomy.ts). The row says so, rests on the free-text context input, and follows L401r2 16538/16531, L460 16845 and L372 16241, so it is not a hold.",
+   "fix": "none"
+  }
+ ]
+}
