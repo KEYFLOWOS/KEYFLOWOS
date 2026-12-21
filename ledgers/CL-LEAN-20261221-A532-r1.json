@@ -1,0 +1,218 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261221-A532-r1",
+ "ledgerSequence": "A532",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L485",
+ "timestampUtc": "2026-12-21T19:50:32Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll), as in ledger A440; authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L485",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "51-3093.00",
+  "51-5111.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "51-3093.00",
+   "title": "Food Cooking Machine Operators and Tenders",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L485",
+   "authorBatch": "L485",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-51-3093.00-L485.json",
+    "sha256": "50e323ee4c8636011cfa6a6242e927d1dfd429684f5707b588d5fd0258577966",
+    "bytes": 72092,
+    "driveFileId": "1CjufkBMEeXIU2_nzvS4TtpMY6Qn8WRse",
+    "receiptFile": "LEAN-51-3093.00-L485-receipt.json",
+    "receiptSha256": "796ccb49827aa1d40deef3b6258293afab40898847ca074609d00542d15b2540",
+    "receiptDriveFileId": "1jXn4O29-Jo64cxXKeTuhx_C1y1hlHyxQ"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L485",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json",
+    "sha256": "ac34d7c6b4b3933f8dc29fa9aa88bb56d9d083b33b6882deb4a19813473fe25e",
+    "branchPath": "reviews/LEAN/REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json",
+    "driveFileId": "1QV8HBuQYGxXvnHEUlrgpXNg0z7FvvFK_",
+    "receiptSha256": "d0bdddf3d1fe53e7f239d7bc1b672d64bb316a386bdace90459be0722bc88f19",
+    "receiptDriveFileId": "1T1DwJGOxF3oLiwJ4js4jRLwGqeMtIe8l",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (LEAN-51-3093.00-L485.json, batch 'L485'), whose review (REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json) is a PASS. No HOLD and no revision for this occupation; notes.holdReview, notes.fixReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:845 (row of 51-3093.00: score 15.7, tier C); LC-D65 tier C, scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll, as in ledger A440). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Not a supersession: 51-3093.00 was not lean-certified before. Gaps (recomputed by this recorder by script from productGaps): 51-3093.00: 17 rows: 0 covered (), 1 partial (4944), 16 missing (4949, 4948, 4947, 4952, 4951, 4950, 4954, 4946, 4958, 4945, 4955, 4956, 4953, 4959, 4960, 4957). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L485, batch 'L485', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L485, model claude-sonnet-5-5, as found.",
+    "counts": {
+     "rows": 17,
+     "covered": 0,
+     "partial": 1,
+     "missing": 16,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "4944"
+      ],
+      "missing": [
+       "4949",
+       "4948",
+       "4947",
+       "4952",
+       "4951",
+       "4950",
+       "4954",
+       "4946",
+       "4958",
+       "4945",
+       "4955",
+       "4956",
+       "4953",
+       "4959",
+       "4960",
+       "4957"
+      ]
+     }
+    },
+    "precedents": "Precedents named by the author (payload derivedFrom, as found): New dossier, batch L485, one of its two occupations. Rows were written for this occupation's own tasks (rows_fc.py in /home/user/work/scratch/L485gen) and rated against the certified dossiers of its O*NET minor group that certified.py names at atlas 4475101 (L317r2 (51-3011.00), L209c1 (51-3021.00), L257 (51-3022.00), L263 (51-3023.00), L479 (51-3091.00), L452r2 (51-3092.00)), chiefly L479 (51-3091.00, roasting, baking and drying machine operators) and L452r2 (51-3092.00, food batchmakers), whose production record rows 10063 and 4919 are partial and whose machine-operating, monitoring, inspecting, measuring and handling rows are missing (L452r2 4934 partial only because that task names documenting the results), and L317r2 (51-3011.00), L209c1 (51-3021.00), L257 (51-3022.00) and L263 (51-3023.00), the other 51-3 payloads certified.py names there, every row of each listed by script (listsib.py) and read where named; against the certified dossiers of the related occupations O*NET lists for this occupation (related_occupations.csv:15602-15621) that certified.py names, each read from a local copy matched by sha256 (L452r2 (51-3092.00), L479 (51-3091.00), L481 (51-9012.00), L317r2 (51-3011.00), L480 (51-9051.00), L089c3 (35-2014.00), L471 (51-4051.00), L360r2 (53-7064.00), L428 (53-7063.00), L466 (51-9032.00); 51-9193.00, 51-9192.00, 51-9023.00, 51-9111.00, 45-2041.00, 51-9041.00, 51-9021.00, 51-4191.00, 51-6061.00 and 51-9191.00 are not certified there); and against the cross-domain rows named on the rows, chosen with a word-overlap ranking over the local certified rows (sim.py), a script search of the certified rows found on disk (corpus.json, built by buildcorpus.py) for rows with the same task text finding none (prec.py), each payload's sha256 and each named row's status asserted by script (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py).",
+    "keyflowosPin": "KEYFLOWOS b6402d5724 (origin/main full hash b6402d5724c469e0d94828dfbd41141e6a6d731e, as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+    "followUps": "No new row, no amendment (followups.json, r1; reviewed PASS: the review of each certified occupation names followups.json as followupsPayload). The gaps of the partial rows are held by drafts named on each row and read in their files by the author and reviewer; referenced, not amended.",
+    "minorFindings": [
+     "[minor] REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json: L089c3 (35-2014.00) rows 18722, 18723 and 2170 are partial under a more generous rating than the 51-3 and 51-9 siblings certified later give their near-identical machine-operating, monitoring and cleaning rows (L479 10059, 10060, 10069, L452r2 4924, L481 12364, L471 10165 all missing). The author's stated distinctions on rows 4947, 4949 and 4951 hold on the task wording and the rows follow the rating rule, but the corpus is inconsistent; the candidates for any later correction are the L089c3 rows, not these. Fix: None for this payload; the owner or a later consistency pass may revisit L089c3 18722, 18723 and 2170.",
+     "[minor] REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json: Row 4944 says a batch or lot on stock 'is planned, not built'. True for every page a user can reach; an owner-only API for lots exists (reusable-capabilities.controller.ts lots routes at operations write) but no page enters lots. 'No page enters lots' would be exact. Fix: Optional wording only.",
+     "[minor] REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json: Row 4944 says the booking names one staff member (Booking.staffId); the schema field is nullable and a Service with no staff member is bookable from the public booking pages, while the in-app form requires one (booking-form.tsx:245, which the row cites). The row makes no claim that a staff-less booking is impossible. Fix: None needed.",
+     "[minor] REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json: The L097 amendment of L055 FU-ATLAS-METER-READINGS, cited as holding 'production and downtime per unit and period', was written for wind turbines (energy produced and downtime events per turbine); it holds a machine's downtime by analogy only. The same wording passed in certified L479 (reviewer minor note there). Fix: Optionally say 'written for turbines, by analogy' on a later revision.",
+     "[minor] REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json: followups.json checkedAgainst states 937 follow-up files and 789 FU- entries 'when fuidx.py ran'. Reproduced now over drive/LEAN-L*-followups*.json plus lean-L*/followups*.json, excluding lean-L485 and lean-L486: 938 files and 789 entries; every pattern count (typeset 1, fonts 2, plates 7, scanners 5, proofs 41, cook 4, steril 4, steam 2, production-data 7, shift entry 1, test results 30, recipes/formulas 33, prepress/preflight/densitomet 0) reproduces exactly. The text already says the counts grow as batches land. Fix: None needed.",
+     "[minor] REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json: Counts at the author's named atlas commit 4475101 still hold at current atlas HEAD a41c801: certified.py lists the same six 51-30xx and two 51-51xx payloads, and neither occupation is certified. No hold on later ledger movement. Fix: None needed."
+    ]
+   }
+  },
+  {
+   "id": "51-5111.00",
+   "title": "Prepress Technicians and Workers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L485",
+   "authorBatch": "L485",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-51-5111.00-L485.json",
+    "sha256": "524bf33366e2364d3f0ef431b0ca672f7848008871e2f08b583ce1324073a22d",
+    "bytes": 71682,
+    "driveFileId": "1Fi2SDajnyqI9Oi-1l2Sh0voTzUj_1o36",
+    "receiptFile": "LEAN-51-5111.00-L485-receipt.json",
+    "receiptSha256": "53f4ef4287b387c20bb325b23be312d9a42d1da92c31e10a41a458b3dd8aaddc",
+    "receiptDriveFileId": "1NUvE5BjWZYth7mOSzMaBX1JiQTE3H3Xb"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L485",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json",
+    "sha256": "318322ad6dc2b37d7f5e70a69318b690cb89ae4e4a6bfc6b69fce04643ac6816",
+    "branchPath": "reviews/LEAN/REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json",
+    "driveFileId": "19lXkql3tko5y18pbqO1x5jtbM1ngRFMc",
+    "receiptSha256": "199e2910a070329137f9f264496bdbfefab98675a4fb2d86bfc58c7fec580719",
+    "receiptDriveFileId": "15WmvNtqyvvQtede58AeQaXRHplGR6zw7",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r1 payload (LEAN-51-5111.00-L485.json, batch 'L485'), whose review (REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json) is a PASS. No HOLD and no revision for this occupation; notes.holdReview, notes.fixReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:871 (row of 51-5111.00: score 15.6, tier C); LC-D65 tier C, scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll, as in ledger A440). tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Not a supersession: 51-5111.00 was not lean-certified before. Gaps (recomputed by this recorder by script from productGaps): 51-5111.00: 15 rows: 0 covered (), 0 partial (), 15 missing (20927, 20928, 10403, 20929, 10405, 10402, 10404, 10407, 10425, 10412, 10410, 10406, 10433, 10427, 10428). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L485, batch 'L485', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L485, model claude-sonnet-5-5, as found.",
+    "counts": {
+     "rows": 15,
+     "covered": 0,
+     "partial": 0,
+     "missing": 15,
+     "dutyIds": {
+      "covered": [],
+      "partial": [],
+      "missing": [
+       "20927",
+       "20928",
+       "10403",
+       "20929",
+       "10405",
+       "10402",
+       "10404",
+       "10407",
+       "10425",
+       "10412",
+       "10410",
+       "10406",
+       "10433",
+       "10427",
+       "10428"
+      ]
+     }
+    },
+    "precedents": "Precedents named by the author (payload derivedFrom, as found): New dossier, batch L485, one of its two occupations. Rows were written for this occupation's own tasks (rows_pp.py in /home/user/work/scratch/L485gen) and rated against the certified dossiers of its O*NET minor group that certified.py names at atlas 4475101 (L256 (51-5112.00), L429 (51-5113.00)), chiefly L429 (51-5113.00, print binding and finishing workers) and L256 (51-5112.00, printing press operators), whose machine-operating, proofing, inspecting, reading and maintenance rows are missing and whose partial rows (L429 19448; L256 19435, 19437, 19432) each name a production record, stock ordering or job tracking, and L474 (51-9194.00, etchers and engravers), whose proof and design rows are missing; read with L140c1 (43-9031.00, desktop publishers), downloaded from Drive for this batch, and L127c1 (43-9081.00, proofreaders), downloaded from Drive for this batch for the proofreading reverse check, every row of each listed by script (listsib.py) and read where named; against the certified dossiers of the related occupations O*NET lists for this occupation (related_occupations.csv:16082-16101) that certified.py names, each read from a local copy matched by sha256 (L386 (51-9151.00), L256 (51-5112.00), L474 (51-9194.00), L429 (51-5113.00), L445 (51-9196.00), L441 (51-9162.00), L140c1 (43-9031.00), L462 (51-9123.00), L426 (17-3028.00), L253c1 (27-1014.00), L428 (53-7063.00), L444r2 (51-2023.00); 43-9071.00 (L085c4) and 49-9061.00 (L134c2) are certified and were not read, buildcorpus.py having found no local copy matched by sha256, and 51-4062.00, 51-4035.00, 51-4021.00, 51-9161.00, 51-4081.00 and 51-9191.00 are not certified there; 43-9081.00 (L127c1) is not on that list and was read as a related task match); and against the cross-domain rows named on the rows, chosen with a word-overlap ranking over the local certified rows (sim.py), a script search of the certified rows found on disk (corpus.json, built by buildcorpus.py) for rows with the same task text finding none (prec.py), each payload's sha256 and each named row's status asserted by script (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py).",
+    "keyflowosPin": "KEYFLOWOS b6402d5724 (origin/main full hash b6402d5724c469e0d94828dfbd41141e6a6d731e, as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+    "followUps": "No new row, no amendment (followups.json, r1; reviewed PASS: the review of each certified occupation names followups.json as followupsPayload). The gaps of the partial rows are held by drafts named on each row and read in their files by the author and reviewer; referenced, not amended.",
+    "minorFindings": [
+     "[minor] REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json: Rows 20927, 20928 and 10403 rest on the line between a client's pages and the business's own documents. The line is the one the certified L140c1 and L127c1 dossiers draw themselves, and the rating rule (a page does part of the duty itself) is met by no page for a client's artwork, so missing is right; a print shop that also types its own letters or quotes would get partial credit only on its own papers, which is not a prepress duty. Fix: None needed.",
+     "[minor] REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json: The L027 draft text cited as holding proof approval still says 'document writes are hidden'; document generation is v1-reachable in Settings > Business profile > Outputs at operations write. This dossier does not repeat the claim (it cites L086 and L127, which state the generator as reachable, and says no role uses it), so it is not a hold here; the L027 wording is a draft in a certified file. Fix: None for this payload.",
+     "[minor] REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json: The L097 amendment of L055 FU-ATLAS-METER-READINGS, cited as holding 'production and downtime per unit and period', was written for wind turbines (energy produced and downtime events per turbine); it holds a machine's downtime by analogy only. The same wording passed in certified L479 (reviewer minor note there). Fix: Optionally say 'written for turbines, by analogy' on a later revision.",
+     "[minor] REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json: followups.json checkedAgainst states 937 follow-up files and 789 FU- entries 'when fuidx.py ran'. Reproduced now over drive/LEAN-L*-followups*.json plus lean-L*/followups*.json, excluding lean-L485 and lean-L486: 938 files and 789 entries; every pattern count (typeset 1, fonts 2, plates 7, scanners 5, proofs 41, cook 4, steril 4, steam 2, production-data 7, shift entry 1, test results 30, recipes/formulas 33, prepress/preflight/densitomet 0) reproduces exactly. The text already says the counts grow as batches land. Fix: None needed.",
+     "[minor] REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json: Counts at the author's named atlas commit 4475101 still hold at current atlas HEAD a41c801: certified.py lists the same six 51-30xx and two 51-51xx payloads, and neither occupation is certified. No hold on later ledger movement. Fix: None needed."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "file": "LEAN-L485-followups.json",
+    "sha256": "9d2c462d71f1530a603bbc3fca79308ccbf6f5911b8b961c098e53e807505361",
+    "bytes": 6784,
+    "driveFileId": "1UlN_c-OX8CZZuS3TDa5VMjhGJlnrtcjz",
+    "receiptFile": "LEAN-L485-followups-receipt.json",
+    "receiptSha256": "0f4ef73bcfd78db2031849efceeaac70f2e5721c35ecca04e3cc51c307eb28e3",
+    "receiptDriveFileId": "1xNryezxJmaMFTEs_KC6lHyD25eWC1VRB",
+    "batch": "L485",
+    "sourceFile": "followups.json (batch folder L485; the file of record, named as followupsPayload by every review of the batch), uploaded as LEAN-L485-followups.json",
+    "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L485",
+    "review": {
+     "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L485",
+     "model": "claude-sonnet-5-5",
+     "result": "PASS",
+     "files": [
+      {
+       "file": "REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json",
+       "sha256": "ac34d7c6b4b3933f8dc29fa9aa88bb56d9d083b33b6882deb4a19813473fe25e",
+       "branchPath": "reviews/LEAN/REVIEW-51-3093.00-L485-reviewer-sonnet-L485.json"
+      },
+      {
+       "file": "REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json",
+       "sha256": "318322ad6dc2b37d7f5e70a69318b690cb89ae4e4a6bfc6b69fce04643ac6816",
+       "branchPath": "reviews/LEAN/REVIEW-51-5111.00-L485-reviewer-sonnet-L485.json"
+      }
+     ],
+     "note": "no separate follow-up review file; the review of each certified occupation names this file's sha256 as followupsPayload and judges it PASS (rows [], amendsDrafts [])"
+    },
+    "payloadSha256": "9d2c462d71f1530a603bbc3fca79308ccbf6f5911b8b961c098e53e807505361",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+     "followups.json (batch 'L485'): rows [] and amendsDrafts [] (no new follow-up, no amendment). Every gap is held by the drafts named on its row or is an act with no record of its own (rating rule; author judgement).",
+     "Cites pinned to KEYFLOWOS b6402d5724. Nothing is filed on KEYFLOWOS main."
+    ]
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One block for batch L485: 0 new rows, 0 amendments (followups.json, r1, reviewed PASS; the file of record)."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L485 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A531-r1.json: both certified from r1 (PASS); no HOLD, no revision, no supersession. relevanceTier 'C' on each entry.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (LEAN-51-3093.00-L485.json, LEAN-51-5111.00-L485.json), run by this recorder from /home/user/atlas.",
+  "New follow-up rows: none. Amendments: none (followups.json: rows [], amendsDrafts []).",
+  "L485 reviewer minors left as backlog (full text in each entry's notes.minorFindings and the review files; payloads not edited): 51-3093.00 L089c3 (35-2014.00) rows 18722, 18723, 2170 are rated more generously than the later 51-3/51-9 siblings (candidates for a later consistency pass are the L089c3 rows); row 4944 'planned, not built' for lots would be exact as 'no page enters lots'; row 4944 staff-less booking nuance (no claim made); 51-5111.00 rows 20927, 20928, 10403 rest on the client-pages versus own-documents line drawn by certified L140c1 and L127c1 (none needed); the L027 draft text 'document writes are hidden' is outdated in a certified file (not repeated here). Both: the L097 amendment of L055 FU-ATLAS-METER-READINGS was written for wind turbines and holds machine downtime by analogy; followups.json states 937 files, 938 reproduce now (789 entries and every pattern count reproduce); counts named at atlas 4475101 still hold at a41c801.",
+  "Authors, as each file declares, recorded as found: payloads and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L485 (batch 'L485'). Reviewer reviewer-sonnet-L485 (claude-sonnet-5-5); recorder recorder-L485 (this session). No session is two of these.",
+  "KEYFLOWOS b6402d5724 (origin/main full hash b6402d5724c469e0d94828dfbd41141e6a6d731e, as named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+  "Inputs verified: every file was hashed before upload and matched the sha256 its review names (payloads, followups.json). All were copied byte-exact to /home/claude/up/L485 and uploaded to Drive Claude/ (follow-up file as LEAN-L485-followups.json), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact. Nothing on Drive was edited, trashed or overwritten; receipts in /home/user/work/lean-L485/receipts/."
+ ]
+}

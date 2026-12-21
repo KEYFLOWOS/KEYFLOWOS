@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L485",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-3093.00-L485.json",
+  "sha256": "50e323ee4c8636011cfa6a6242e927d1dfd429684f5707b588d5fd0258577966"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9d2c462d71f1530a603bbc3fca79308ccbf6f5911b8b961c098e53e807505361"
+ },
+ "result": "PASS",
+ "checked": "51-3093.00 Food Cooking Machine Operators and Tenders. Payload sha256 matched the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK (run with the payload as argument). O*NET by script against the pinned CSVs: 17 tasks (task_statements.csv 16052-16068; 14 Core, 3 Supplemental), every id, statement, type, IM value and both row numbers match; 153 rating rows 141050-141202; every 'above N' rank in the selection note recomputed and equal; 1 software row 30185 (Hot N, In Demand N); occupation_data.csv:845; emerging_tasks 0 rows; related_occupations 15602-15621; relevance.csv:845 tier C 15.7; CL-LANE-ALLOCATION line 574; not certified at atlas. productGaps recounted: 17 rows = 17 tasks in coreDuties order, 0 covered / 1 partial (4944) / 16 missing as productGapsNote says. All 89 quoted precedent task texts in both dossiers match O*NET; the 80 named certified rows (batch, row, occupation, status, ledger) were checked by script against the ledger entry's payload sha256 and the payload's own row status: all match, including 4944 agreeing with L479 10063, L452r2 4919, L462 10747, L480 4965, L481 20827, L428 14591 (all partial) and L452r2 4924/4927/4928/4935/4942, L479 10059-10062/10065/10069/10076 (all missing). Sibling claims: L317r2 and L209c1 partial rows, L257 and L263 no partial row, L429/L256 partial rows, confirmed. L089c3 reverse checks judged row by row: 18722 (inspect and clean, partial on an inspection sign-off) vs 4949 (clean, wash, sterilize only; certified L481 12364 and L479 10069 rate pure cleaning missing): the stated distinction holds because 4949 names no inspection; 2170 (season and cook to recipes, partial on a recipe kept as text) vs 4951 (tend or operate kettles and cookers; the same-group L452r2 4924, which even names recipes, and L479 10060 are missing): holds; 18723 (ensure food is stored and cooked at correct temperature, partial on a temperature round) vs 4947 (observe gauges and adjust controls; L479 10059 and L471 10165, near-identical text, certified missing after the rating rule): the 'stored food check' clause is what the L089c3 partial rests on and 4947 names a machine act, so I judged it a different kind and the missing status right under the rating rule; no HOLD (see finding). Pin b6402d5724 (git archive of apps, packages, docs/reconstruction into /tmp/rvL485/pin; nothing checked out): all 73 full-path cites resolve to existing files with line ranges inside the file; read and confirmed the 4944 evidence (calendar create at bookings write and the dialog body, event drawer Mark done, booking notes route and drawer, Booking model and six statuses, booking-form staff requirement at :245, contact note route and 10,000-character DTO, ContactNote.authorId, nine custom-field types, contact+definition unique, InventoryStock whole-unit Int with reorderAt and costPerUnit, StockMovement reasonCode/note/createdBy, six adjust reasons, storefront write on inventory routes, plans.ts warehouses 1/3, Inventory under the Sales hub at revenue read, Staff preset = bookings write, settings/team/ai/connect none, read elsewhere, the equipment register's five form fields and owner assertion, MD-INV-BATCH-EXPIRY-SERVER at PROGRAMME-PLAN-001.json:17576), v1-modules.ts hidden entries projects 515, procurement 661, suppliers 679 (none counted), the nine approval types and levels at approval-request.service.ts:15-25, decide at operations write, policy-engine tier rules (discount over 20 percent tier 2, refund over 500 tier 3), Autonomy and Authority Grants labels. Search counts reproduced by script exactly as labelled: 3,431 files; kettles 0, steril 0, viscosity|acidity|specific gravity 0, cook(er|ers|ing) 1 (key-cortex-personality.service.ts:560, a chat greeting), batch records|production data 1 (reflex-panel.tsx:9); emit search booking 14 lines, cook/kettle/batch/production/work order/steril 0; WORK-LEDGER 106/361/171 rows, cook/kettle 0, steril 0, production data|test results 1 (OQ-STATE-50); onboarding replay (food processing and food cooking plant to Food & Beverage, sauce manufacturer to Consulting). About 25 absolute-word sentences (no/only/none/nothing/cannot) sampled across both files and checked against code or CSVs; ownedEvents is empty with a reproduced emit search and calendar_event.* vs /^calendar\\./ correct; roleAccess, approvals and licensing honest (no law, body or regulated claim named, ttNote UNVERIFIED); no role uses the document generator without operations write; no clinical datum; no upload list written as complete. All strings scanned for unbalanced brackets or quotes, ': .', trailing separators, cut mid-list: none. followups.json: no rows and no amendments; each held gap checked in the cited draft file (L046 points 1-3 and 5, L207 point 1, L304 point 1, L083 points 1-3, L137 points 1-2, L097, L004, L076 point 1, L317 points 1-2, L003 checklist and register, L017) and holds what the row says.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "L089c3 (35-2014.00) rows 18722, 18723 and 2170 are partial under a more generous rating than the 51-3 and 51-9 siblings certified later give their near-identical machine-operating, monitoring and cleaning rows (L479 10059, 10060, 10069, L452r2 4924, L481 12364, L471 10165 all missing). The author's stated distinctions on rows 4947, 4949 and 4951 hold on the task wording and the rows follow the rating rule, but the corpus is inconsistent; the candidates for any later correction are the L089c3 rows, not these.",
+   "fix": "None for this payload; the owner or a later consistency pass may revisit L089c3 18722, 18723 and 2170."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4944 says a batch or lot on stock 'is planned, not built'. True for every page a user can reach; an owner-only API for lots exists (reusable-capabilities.controller.ts lots routes at operations write) but no page enters lots. 'No page enters lots' would be exact.",
+   "fix": "Optional wording only."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4944 says the booking names one staff member (Booking.staffId); the schema field is nullable and a Service with no staff member is bookable from the public booking pages, while the in-app form requires one (booking-form.tsx:245, which the row cites). The row makes no claim that a staff-less booking is impossible.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "The L097 amendment of L055 FU-ATLAS-METER-READINGS, cited as holding 'production and downtime per unit and period', was written for wind turbines (energy produced and downtime events per turbine); it holds a machine's downtime by analogy only. The same wording passed in certified L479 (reviewer minor note there).",
+   "fix": "Optionally say 'written for turbines, by analogy' on a later revision."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst states 937 follow-up files and 789 FU- entries 'when fuidx.py ran'. Reproduced now over drive/LEAN-L*-followups*.json plus lean-L*/followups*.json, excluding lean-L485 and lean-L486: 938 files and 789 entries; every pattern count (typeset 1, fonts 2, plates 7, scanners 5, proofs 41, cook 4, steril 4, steam 2, production-data 7, shift entry 1, test results 30, recipes/formulas 33, prepress/preflight/densitomet 0) reproduces exactly. The text already says the counts grow as batches land.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts at the author's named atlas commit 4475101 still hold at current atlas HEAD a41c801: certified.py lists the same six 51-30xx and two 51-51xx payloads, and neither occupation is certified. No hold on later ledger movement.",
+   "fix": "None needed."
+  }
+ ]
+}

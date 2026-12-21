@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L485",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-5111.00-L485.json",
+  "sha256": "524bf33366e2364d3f0ef431b0ca672f7848008871e2f08b583ce1324073a22d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9d2c462d71f1530a603bbc3fca79308ccbf6f5911b8b961c098e53e807505361"
+ },
+ "result": "PASS",
+ "checked": "51-5111.00 Prepress Technicians and Workers. Payload sha256 matched the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script against the pinned CSVs: 15 tasks (task_statements.csv 16533-16547; 7 Core, 8 Supplemental), every id, statement, type, IM value and both row numbers match; 135 rating rows 145370-145504; every 'above N' rank recomputed and equal; 26 software rows 30400-30425 (Hot Y on 10, In Demand Y on 6; every example, category and flag matches the CSV line); occupation_data.csv:871; emerging_tasks has 1 row (line 308, 'Correct color in photographs or digital images', status New, no Task ID), correctly reported as not a task statement; related_occupations 16082-16101; relevance.csv:871 tier C 15.6; CL-LANE-ALLOCATION line 575; not certified. productGaps recounted: 15 rows = 15 tasks in coreDuties order, 0 covered / 0 partial / 15 missing as the note says; no task names a record, log, stock ordering or job tracking. Every named certified row (batch, row, occupation, status, ledger) was checked by script against its ledger payload sha256 and row status: all match; all quoted task texts equal O*NET. The three flagged reverse checks judged: 20927 (generate prepress proofs) vs L140c1 2815 (check proofs and make corrections, partial on corrections applied to the business's own generated documents): holds, the task generates a client's proof, and L140c1's own row 2816 and L127c1 5159/5160 rate the client's-page equivalents missing; 20928 (proofread and QC text and images) vs L127c1 5158 (correct or record errors, partial on recording) and L140c1 2815: holds, 5158 partial rests on the word 'record' and the L127c1 proofreading rows 5159 and 5160 are missing, and the document page's text box and AI tweak reach only the business's own DocumentInstance, which has no contact or client field (schema.prisma:7033-7066 read); 10403 (enter, position and alter text size to make up pages for print) vs L140c1 2818 and 2820 (partial on the business's own generated papers and Your page): holds, L140c1 itself leaves a client's copy and type size, style, column width or spacing for printed material 'not held'. L429 and L256 partial rows (19448; 19435, 19437, 19432) each name a production record, ordering or job tracking, confirmed; L474 51-9194 all 26 rows missing, confirmed. Pin b6402d5724 (git archive, nothing checked out): all 60 full-path cites resolve with line ranges inside each file; read documents.controller.ts tweak route, document page print and plain-text download, DocumentInstance model, SendGmailMessageDto (to, subject, htmlBody, no attachment), uploads.controller.ts allowed types and 10 MB, expense receipt extraction, and re-checked the claim 'no v1 upload is filed against a contact or a booking' (the CRM file routes import or scan contacts; no page files a document on a contact or booking; the list of uploads says 'including ... not a complete list'). Search counts reproduced exactly as labelled: 3,431 files; prepress|pre-press, typeset, densitomet, proofread|proof approvals|printer's proofs|press proofs 0 lines; preflight 8 lines in 5 files (CORS preflight comments and a Playwright config comment); plates? 2 lines (lunch plate, template and seed); emit search for prepress|proof|plate|print|typeset|preflight|work order|production 0 lines, booking 14; WORK-LEDGER 106/361/171, prepress|typeset 0, printing plates etc. 0, preflight 2 (FU-L-001, FU-L-002). Onboarding replay: print shop to Retail & E-commerce via 'shop'; commercial printing, prepress and printing press fall back to Consulting. About 25 absolute-word sentences sampled and checked; roleAccess, approvals (client approval of a proof claims none of the nine approval types) and licensing honest; no T&T law, board, licence or 'regulated' claim named (ttNote UNVERIFIED; the regulatedIndustry checklist line is real code at trinidad-compliance-rules.ts:60-67); ownedEvents empty with the reproduced emit search; no role uses the document generator without operations write; no clinical datum. All strings scanned for unbalanced brackets or quotes, ': .', trailing separators and cut mid-list: none. followups.json: no rows and no amendments; each held gap checked in the cited draft (L027 FU-ATLAS-PROOF-APPROVAL: send a proof by link, keep versions, client approval against the job; L086 amendment: revision rounds, internal check, printer's proof against the approved version, final files; L127 amendment: correction and query sheet, revise check; L085 amendment points 1 job ticket and 6 reprint from a kept master or plate; L386 FU-ATLAS-CUSTOMER-PRINT-FILES; L011 FU-ATLAS-RECORD-FILING; L051 point 2 own typed documents; L017 fault log; L083 inspection) and holds what the row says.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 20927, 20928 and 10403 rest on the line between a client's pages and the business's own documents. The line is the one the certified L140c1 and L127c1 dossiers draw themselves, and the rating rule (a page does part of the duty itself) is met by no page for a client's artwork, so missing is right; a print shop that also types its own letters or quotes would get partial credit only on its own papers, which is not a prepress duty.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "The L027 draft text cited as holding proof approval still says 'document writes are hidden'; document generation is v1-reachable in Settings > Business profile > Outputs at operations write. This dossier does not repeat the claim (it cites L086 and L127, which state the generator as reachable, and says no role uses it), so it is not a hold here; the L027 wording is a draft in a certified file.",
+   "fix": "None for this payload."
+  },
+  {
+   "severity": "minor",
+   "text": "The L097 amendment of L055 FU-ATLAS-METER-READINGS, cited as holding 'production and downtime per unit and period', was written for wind turbines (energy produced and downtime events per turbine); it holds a machine's downtime by analogy only. The same wording passed in certified L479 (reviewer minor note there).",
+   "fix": "Optionally say 'written for turbines, by analogy' on a later revision."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst states 937 follow-up files and 789 FU- entries 'when fuidx.py ran'. Reproduced now over drive/LEAN-L*-followups*.json plus lean-L*/followups*.json, excluding lean-L485 and lean-L486: 938 files and 789 entries; every pattern count (typeset 1, fonts 2, plates 7, scanners 5, proofs 41, cook 4, steril 4, steam 2, production-data 7, shift entry 1, test results 30, recipes/formulas 33, prepress/preflight/densitomet 0) reproduces exactly. The text already says the counts grow as batches land.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Counts at the author's named atlas commit 4475101 still hold at current atlas HEAD a41c801: certified.py lists the same six 51-30xx and two 51-51xx payloads, and neither occupation is certified. No hold on later ledger movement.",
+   "fix": "None needed."
+  }
+ ]
+}
