@@ -1,0 +1,39 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-15-1241.01-L399.json",
+    "sha256": "1da42cb2efd3a66d33fee3cbd73806b0b80ea0bbcc214133ed0c7fec2cd89b3c"
+  },
+  "result": "PASS",
+  "checked": "15-1241.01 (Computer Network Architects) only. Hash matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET by script: 26 tasks (23 Core, 3 Supplemental, task_statements.csv 2343-2368), ids, statements, types, IM and rank order match; 234 rating rows; 53 software rows (22 Hot, 11 In Demand); 0 emerging tasks. All term-search counts reproduce over 3,438 source files (telecom/pbx/voip/cabling/DR/site survey = 0; requisition 1; wireless 1). All path:line cites resolve at pin 6b50cc4fe6; 66 of 105 distinct cites are text-identical to certified L340r2 at the old pin, the other 39 (stock, purchases, approvals) read directly. 71 precedent mentions (row, status, ledger, payload sha) match. ownedEvents is [] and the 10 emit lines found are all in deferred or unrouted modules, so no false prefix. Rating rule tested on the 7 partials: 16077/16078 (document generator, operations write, reached via Settings read), 16083 (coordinating half via a booking naming staff, LC-D64(1)), 16076 (dated notes), 20365 (stock plus purchases), 16065 (generator-written report), 16066 (Purchase Order approval request); each matches certified same-group precedent. Missing rows (vendor comms, estimating per LC-D63b, disaster recovery) consistent. Code claims verified: document statuses and download, Gmail send DTO, six stock-adjustment reasons, booking.completed at bookings.service.ts:720, nine approval types and scopes. No law, licence or regulated claims.",
+  "followUpVerdict": {
+    "file": "followups.json",
+    "sha256": "8e15e2ef8de49f5661152111b75ed3795d2fda0420866a94acee16f1a8a7f2e6",
+    "result": "PASS",
+    "text": "Zero new rows and zero amendments, as stated, so nothing can duplicate a draft or amend a missing base. The WORK-LEDGER 0-hit searches reproduce at pin 6b50cc4fe6. Every FU id and Lnnn draft named on rows exists, and each amendment point cited (WORK-ORDER, MAINTENANCE-PLAN, SOLUTION-QUOTE, DELIVERABLE-REVISION, IT-SUPPORT-REQUEST, change request, STUDENT-RECORD, SLOT-CAPACITY, MEETING-SCHEDULE) holds the gap it is cited for. Only defect: stale row ids in 25-1065 (see that review). I did not re-run the author's term searches over every followups*.json."
+  },
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Row 20365 says stock is lowered by an adjustment; adjustments can also raise stock (quantityChange may be positive).",
+      "fix": "Say 'changed by an adjustment'."
+    },
+    {
+      "severity": "note",
+      "text": "Row 16083's partial rests only on the coordinating half (booking names a staff member, LC-D64(1)); its statement leads with 'Install', a physical act. Defensible by L340r2 18959 precedent.",
+      "fix": "Optional: say in the row that only the scheduling half is partial."
+    },
+    {
+      "severity": "note",
+      "text": "Row 16065's partial rests on the generator drafting text from free context only.",
+      "fix": "None required."
+    },
+    {
+      "severity": "note",
+      "text": "Journey step 5 lists booking.completed consequences (invoice, two emails) without 'including'; the 'hand edit kept as a revision' point is absent although logChange stores before and after text. The timing finalCheck note is shared and mentions wording changes for both batches.",
+      "fix": "Optional wording only."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-1065.00-L399.json",
+    "sha256": "9f16810b535325c280927baf5be52ffb2de3d40a5ff1834dc7921653ca54f8fa"
+  },
+  "result": "HOLD",
+  "checked": "25-1065.00 (Political Science Teachers, Postsecondary) only. Hash matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET by script: 22 tasks (19 Core, 3 Supplemental, task_statements.csv 6260-6281), statements, ids, IM, ranks match; 198 rating rows; 27 software rows (8 Hot, 1 In Demand); 0 emerging tasks. Carried L397 rows: 21 of 22 statements equal L397's after the 'such as' cut (6036 differs), statuses identical, cites at the same pin so no shift. Term counts reproduce (political/syllab/lecturer in WORK-LEDGER 0 hits; office hours 1, postsecondary|university|college 1, curricul 1). All 22 'N of M agree' counts in productGapsNote reproduce against the 18 certified 25-1 payloads; the counts inside rows 6038 and 6041 do not (see findings). Rating rule tested on the 7 partials: 6034/6035/6048/6051 (generator, operations write), 6038 (records), 6039 (availability schedule), 6041 (purchase); all match certified precedent, the generator-partial rows differing only from health-teaching dossiers L291/L364r2. ownedEvents [] so no false prefix; no upload list claims completeness. Cited drafts and amendments all exist and hold the cited points. Found the booking-overlap defect by reading assertSlotFree.",
+  "followUpVerdict": {
+    "file": "followups.json",
+    "sha256": "8e15e2ef8de49f5661152111b75ed3795d2fda0420866a94acee16f1a8a7f2e6",
+    "result": "PASS",
+    "text": "Zero new rows and zero amendments, as stated, so nothing can duplicate a draft or amend a missing base. The WORK-LEDGER 0-hit searches reproduce at pin 6b50cc4fe6. Every FU id and Lnnn draft named on rows exists, and each amendment point cited (WORK-ORDER, MAINTENANCE-PLAN, SOLUTION-QUOTE, DELIVERABLE-REVISION, IT-SUPPORT-REQUEST, change request, STUDENT-RECORD, SLOT-CAPACITY, MEETING-SCHEDULE) holds the gap it is cited for. Only defect: stale row ids in 25-1065 (see that review). I did not re-run the author's term searches over every followups*.json."
+  },
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "False product claim. Row 6038 records[1] ('Class meeting attended (held as one booking per student)') and journey step 3 ('each student's place is one booking marked Complete') say a class can be held as one booking per student naming the lecturer as staff. In-app booking creation calls assertSlotFree (bookings.service.ts:1897, check at 1349-1380), which refuses an overlapping booking for the same staffId; there is no capacity or party-size field (L002 FU-ATLAS-SLOT-CAPACITY says so), and the dossier's own row 6039 states the refusal. Students of one class cannot each be booked at the same time with the same lecturer. The partial on 6038 still stands via contact notes and custom fields.",
+      "fix": "Reword to notes/custom fields, or limit bookings to one-to-one or sequential sessions. Coordinator note: the same 'one booking per student' phrase is in 19 certified 25-x payloads (L296, L267, L299, L387, L239c1, L394, L378, L377, L364r2, L291, L368r2, L324, L366, L397, L289, L382r2, L357, L348, L237c2); a corpus-wide correction decision is needed. L397 passed it."
+    },
+    {
+      "severity": "hold",
+      "text": "Counts that do not reproduce as labelled. Row 6038 says 'all 16 certified rows of this statement in minor group 25-1' and row 6041 'all 8 certified rows of this exact statement'; over the 18 certified 25-1 payloads they are 17 and 9 (productGapsNote itself says 17 of 17 and 9 of 9). Rows 6034, 6035, 6048, 6051 say 'over the 17 certified dossiers of minor group 25-1' while productGapsNote and derivedFrom say 18. Basis was carried from L397 text (17 dossiers excluding L397).",
+      "fix": "Recompute: 17 and 9, over 18 certified dossiers."
+    },
+    {
+      "severity": "hold",
+      "text": "Wrong row ids (fact error). 'One rule rates rows 6035, 5854, 5846 and 5864 alike' appears in rows 6034, 6035, 6048, 6051; 5854, 5846, 5864 belong to L394 (25-1051), not this dossier. Row 6050 followUp says 'drafts named on rows 6038 and 5862'; 5862 is not a row here.",
+      "fix": "Use 6035, 6034, 6051 and 6048; in 6050 use 6038 and 6041."
+    },
+    {
+      "severity": "note",
+      "text": "Rows 6036, 6037, 6043 cite 'as the brief records' certified L120r2, L125r2, L130r2, L143r2, L128r2, L129r2, L132r2, L123r2. The ledger entries exist (A135-A158, superseded by A248-A255) but I did not check each cited row individually.",
+      "fix": "Author to confirm against the superseding ledger rows."
+    },
+    {
+      "severity": "note",
+      "text": "Shared timing finalCheck note mentions 15-1241 wording changes.",
+      "fix": "Optional."
+    }
+  ]
+}

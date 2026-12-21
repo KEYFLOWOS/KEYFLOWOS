@@ -1,0 +1,54 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L402",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2012.01-L402.json",
+  "sha256": "7aec05a1b57466f570f79fb8c3e077083e8d5033d98b5c0671d91384d4b5ee0e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "24fe703a753cd634e1660bbeb45877a61d0414153d997775d4305c9635a34367"
+ },
+ "result": "PASS",
+ "checked": "Histology Technicians 29-2012.01, batch L402, tier C (relevance.csv:479, in tierCAll), clinical laboratory occupation, pin 6b50cc4fe6 (equals origin/main). Hashes matched before reading. lean_check (also --require-mechanisms) LEAN_OK; lane_check LANE_OK. O*NET by script: occupation row 479; all 8 Core task texts, IM values (5.00, 5.00, 4.96, 4.92, 4.22, 4.14, 4.08, 4.08), task_statements rows 9487-9494, task_ratings 72 rows 82658-82729, every rank 'above N' including the two ties, descending order; all 10 software rows 23725-23734, Hot Technology 6 Y (the six named) and In Demand 0. Clinical datum check (hold rule OQ-ALB-01, D-395, D-396): read BUILD-MAP-001.md:1400-1401 and WORK-LEDGER.json:9270 (OQ-ALB-01, open, default restrictive) and :9222 (OQ-A2-07, open). No specimen, tissue, block, slide, stain, test, result or diagnosis is placed in any KEYFLOW field, record, session, service or event: records are the non-clinical clinic contact (name, phone, email, address, relevant notes only), a neutrally named 'laboratory service' invoice, a case and archive record explicitly held outside KEYFLOW (the same pattern as certified L390 and L164c1), and an instrument maintenance record that is not held; no free-text place is offered as a workaround for the archive row 22794; no data is called regulated; no health law, board, licence, accreditation scheme, standard or data-protection law is named (ttNote and licensing UNVERIFIED, 'any data-protection law' is generic and unnamed). D-381: no row rests on it and no row rests on a business being or not being taken as healthcare. Product: all 38 distinct path:line cites resolved on a git archive of 6b50cc4fe6 and read (team presets, nine approval types and filing modules, approval decide at operations write, Refund tier 3 policy rule, Asset Registry status enum at schema.prisma:75-80 with four values, calendar event drawer, Client portal gate v1-modules.ts:700-702, bookings.service emitters, flow-bridge pattern, trinidad-compliance-rules.ts:60-67, Gmail send). Term search reproduced independently over 3,438 files (.ts, .tsx, .prisma; node_modules, dist, .next, test paths skipped): histolog* 0, histotech* 0, microtomes? 0, paraffin 0, specimens? 0, microscop* 0, laborator* 0, stain(s|ing|ed)? 0, tissues? 1 (Deep Tissue Massage example), patholog* 5 lines in 4 files, each read, including non-phi-guard.ts:87 and :132 named as search hits only and counted on no row. Statuses recounted by script: 8 rows, 0 covered, 0 partial, 8 missing. Rating rule: every precedent mention (10 'row N (text; occ, status, ledger)' strings) matches the certified text, status and ledger by script (L390 22780, 22781, 22784, 22791, 22778 partial; L247c1 1892, 1898; L164c1 18535); the freezing row 22797 has no exact precedent and is rated by the nearest bench row, as the dossier says; the reverse check against L390 22778 (a maintenance RECORD, partial) versus 22798 (maintaining the equipment, missing, as L390 22790, L247c1 1892, L164c1 18535) is correct; 22794 (archive of diagnostic material) is physical and clinical and missing under D-395, in line with L390 22779 and L164c1 1905. 27 absolute-word sentences checked, including 'This dossier places no specimen... in any KEYFLOW field', 'No data is called regulated', 'No role here uses the document generator or the Asset Registry', 'none of them out of use' (Asset Registry statuses), and 'the bench work emits nothing in KEYFLOW'. roleAccess and approvals honest: receptionist crm and revenue write are labelled grants above the Front desk preset; technician at Staff preset (bookings write, crm read); no role uses the document generator; refund above 500 needs tier 3 for a non-owner, as policy-engine.ts:178-183. Follow-ups: see followups.",
+ "followups": {
+  "verdict": "HOLD",
+  "newRows": "none (rows is empty, stated and justified in rowsNote)",
+  "amendments": "none (amendsDrafts is empty). Every draft the two dossiers reference was read in its certified file: FU-ATLAS-WORK-ORDER (atlas research/RP-DOSSIER-PURPOSE/followups.json) with the L080 (type, make, model, serial) and L223 (set point or range, tolerance, as-found and as-left readings, pass or fail, certificate per unit) amendments; FU-ATLAS-AIR-CARRIER-SCOPE (L072 row, L315 amendment: small private avionics or aircraft maintenance shop in audience, shop record or only the commercial part); FU-ATLAS-PUBLIC-BODY-SCOPE (L033, L167 point (d), L247 point (f)); FU-ATLAS-EQUIPMENT-REGISTER (L003 row with a service log and next service due, L390 amendment). Each is the only certified file for its batch in drive/ (no r2 or r3 exists).",
+  "reproduced": "WORK-LEDGER.json at 6b50cc4fe6: 106 in_flight, 361 follow_ups, 171 owner_queue; histolog, specimen, laborator, microtome, aerospace, aircraft, avionic and test data each 0 rows. Draft files: 434 files (lean-L*/followups*.json other than lean-L402 plus drive/LEAN-L*-followups*.json without receipts, mtime up to 06:24:28 UTC); 736 entries; histolog 0, microtome 0, aerospace 0, aircraft (system|component)s? 0, data acquisition 0, test data 3 (L060 FU-ATLAS-FUEL-FORECOURT, L231 amendment of FU-ATLAS-PROGRAMME-PARTICIPATION, L233 amendment of FU-ATLAS-AIR-CARRIER-SCOPE, as described).",
+  "holdReason": "followups.json checkedAgainst says every draft-file pattern was matched with no letter, digit or underscore before or after it, and reports 'histotech' 1. With that boundary the count is 0: the only match is the prefix of the word 'histotechnologists' in the L390 amendment of FU-ATLAS-EQUIPMENT-REGISTER (drive/LEAN-L390-followups.json), which has a letter after it. The count does not reproduce as labelled.",
+  "fix": "Report 'histotech' 0 under the stated boundary and name 'histotechnologists' (1 entry, the L390 amendment) as a prefix-only hit, or relabel that one pattern as 'no letter, digit or underscore before it'. No row or amendment changes: the conclusion (no draft holds histology work) stands."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'Intended, not emitted: an instrument service overdue, if FU-ATLAS-EQUIPMENT-REGISTER is built.' Neither the L003 row nor the L390 amendment proposes an event (read in drive/LEAN-L003-followups.json and LEAN-L390-followups.json; the word 'overdue' there describes Cadence Alerts, not an event). No prefix is claimed, so nothing in ownedEvents is wrong, but the intent is attributed to a draft that does not state it.",
+   "fix": "Drop the sentence or say it is the author's suggestion, not the draft's."
+  },
+  {
+   "severity": "minor",
+   "text": "journey step 1 (the clinic registered as a contact, specimens sent on) is labelled duty 22800 and step 5 (invoicing the clinic) is labelled duty 22794; neither duty is what the step describes (dehydrating and decalcifying; archiving). Cosmetic, the same as the L390 note on step 5.",
+   "fix": "Optional: label the contact step and the invoice step with the nearest duty and say 'office step' in the text."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'A patient or referring clinic gets no access: the Client portal is deferred'. It is true of a portal login, but a clinic or patient can still reach a public quote link (commerce.controller.ts:1260, public/quotes/:token/accept) and the public booking page.",
+   "fix": "Say 'gets no portal login' (or 'no member or portal access')."
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] (Laboratory service invoice) and records[3] list fields without saying the list is incomplete (an Invoice has more fields than a contact, lines and payments).",
+   "fix": "Optional: open each fields list with 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess[5] gives the laboratory owner ai 'none' while roleAccessNote says the owner role defaults to admin on every module except connect. The row is labelled author judgement (OQ-A2-07 is open), but the two read as inconsistent.",
+   "fix": "Say in the row that this is the access the dossier uses, not the owner default."
+  },
+  {
+   "severity": "note",
+   "text": "D-396 (1) is worded for Med Domain; the dossier cites it, as certified L390 and L164c1 do, for a private laboratory. D-395 itself is worded 'in the beta'. Both are given as owner rulings on what a healthcare business keeps, not as law (ttNote says so), so no hold."
+  }
+ ]
+}

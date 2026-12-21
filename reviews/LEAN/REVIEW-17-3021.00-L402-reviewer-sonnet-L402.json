@@ -1,0 +1,44 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L402",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3021.00-L402.json",
+  "sha256": "ba362e44027e7ef8a9c6dde2bf58b95f21fe3d2892cf63a628918d7eb37da391"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "24fe703a753cd634e1660bbeb45877a61d0414153d997775d4305c9635a34367"
+ },
+ "result": "PASS",
+ "checked": "Aerospace Engineering and Operations Technologists and Technicians 17-3021.00, batch L402, tier C (relevance.csv:193, listed in tierCAll of CL-LANE-ALLOCATION-20261218-r2), pin 6b50cc4fe6 (equals origin/main). Hashes of both payloads and followups.json matched before reading. lean_check (also with --require-mechanisms) printed LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: occupation row 193; all 11 task texts, Core/Supplemental types (8 and 3), IM values, task_statements rows 3897-3907 and task_ratings rows, 99 rating rows 33680-33778, every rank 'above N', Core-then-Supplemental ordering; all 40 software rows 14861-14900 with Hot Technology (27 Y) and In Demand (0 Y), and the CAD, data acquisition, LabVIEW, vibration analysis, Outlook, inventory, JIRA, Project, SAP and SharePoint row numbers named in toolsNote. Product: every path:line cite (50 distinct) resolved on a git archive of 6b50cc4fe6 and the cited lines read; Booking, ContactNote.authorId, ContactCustomFieldValue (unique per contact and field), Quote.acceptedAt, Payment.recordedBy, the six booking statuses, the nine custom-field types, the 10,000-character note limit, the Complete button on a CONFIRMED booking, the calendar Mark done button, the 'Capture Client Sign-Off' customer signature, the in-app staff requirement (booking-form.tsx:245), the calendar dialog's visibility field, Free plan warehouses 1, the nine approval request types and their filing modules, approval decide at operations write, policy-engine escalation tiers and their enforcement in commerce-policy-authority, team presets (Owner admin, Staff, Front desk), Settings > Autonomy and KEY AI Max Amount labels, Gmail send at revenue write, booking.created/booking.completed emitters, calendar_event.* against the /^calendar\\./ bridge pattern, and the absence of any work_order code. V1_HIDDEN_MODULES read: bookings, calendar, crm notes and custom fields, revenue, Gmail and Approvals are not hidden; only the Client portal is named and it counts on no row. Term search reproduced independently on 3,438 files (.ts, .tsx, .prisma; node_modules, dist, .next and test paths skipped): aerospace 0, aircraft 0, avionic* 0, data acquisition 0, spacecraft|space vehicles? 2, test (data|results?|parameters?|setups?|procedures?) 3, each hit read. Statuses recounted by script: 11 rows, 0 covered, 1 partial (10882), 10 missing. Rating rule: every precedent mention (16 'row N (text; occ, status, ledger)' strings) matches the certified payload text, status and ledger by script (L315r2 9933-9945, L170c2 1465/1466, L347r2 3640/20513). The one partial, 10882, tested hard: LC-D64 and D55c, the certified siblings of the minor group (L347r2 20513 partial, L170c2 1465 partial, L315r2 9935 partial, L315r2 9937 interpret flight test data missing) and the non-clinical sibling 13-1041.01 row 10842 (record and interpret field data, partial); the only sibling of the same wording rated missing is 29-2012.00 row 1905, which is missing because of D-395 (patients' test results), so it does not apply; the partial rests on pages a user reaches today (booking notes, contact notes, a Text custom field, calendar event), not on the unruled L072/L315 scope question, which is named and referenced, and the interpreting half is missing. 24+ absolute-word sentences (no, only, none, nothing, not held, every, all) from the dossier checked against code, CSVs, certified payloads and follow-up files, including 'no step books a staff-less resource in-app', 'no role uses the document generator or the Asset Registry', 'No partial rests on an unruled owner question', and the ownedEvents note. roleAccess, approvals and licensing: no role uses the document generator; technician crm and expenses write are labelled grants above the Staff preset's read; ownedEvents is empty; licensing UNVERIFIED with no law, body, standard or licence named. Follow-ups: see followups.",
+ "followups": {
+  "verdict": "HOLD",
+  "newRows": "none (rows is empty, stated and justified in rowsNote)",
+  "amendments": "none (amendsDrafts is empty). Every draft the two dossiers reference was read in its certified file: FU-ATLAS-WORK-ORDER (atlas research/RP-DOSSIER-PURPOSE/followups.json) with the L080 (type, make, model, serial) and L223 (set point or range, tolerance, as-found and as-left readings, pass or fail, certificate per unit) amendments; FU-ATLAS-AIR-CARRIER-SCOPE (L072 row, L315 amendment: small private avionics or aircraft maintenance shop in audience, shop record or only the commercial part); FU-ATLAS-PUBLIC-BODY-SCOPE (L033, L167 point (d), L247 point (f)); FU-ATLAS-EQUIPMENT-REGISTER (L003 row with a service log and next service due, L390 amendment). Each is the only certified file for its batch in drive/ (no r2 or r3 exists).",
+  "reproduced": "WORK-LEDGER.json at 6b50cc4fe6: 106 in_flight, 361 follow_ups, 171 owner_queue; histolog, specimen, laborator, microtome, aerospace, aircraft, avionic and test data each 0 rows. Draft files: 434 files (lean-L*/followups*.json other than lean-L402 plus drive/LEAN-L*-followups*.json without receipts, mtime up to 06:24:28 UTC); 736 entries; histolog 0, microtome 0, aerospace 0, aircraft (system|component)s? 0, data acquisition 0, test data 3 (L060 FU-ATLAS-FUEL-FORECOURT, L231 amendment of FU-ATLAS-PROGRAMME-PARTICIPATION, L233 amendment of FU-ATLAS-AIR-CARRIER-SCOPE, as described).",
+  "holdReason": "followups.json checkedAgainst says every draft-file pattern was matched with no letter, digit or underscore before or after it, and reports 'histotech' 1. With that boundary the count is 0: the only match is the prefix of the word 'histotechnologists' in the L390 amendment of FU-ATLAS-EQUIPMENT-REGISTER (drive/LEAN-L390-followups.json), which has a letter after it. The count does not reproduce as labelled.",
+  "fix": "Report 'histotech' 0 under the stated boundary and name 'histotechnologists' (1 entry, the L390 amendment) as a prefix-only hit, or relabel that one pattern as 'no letter, digit or underscore before it'. No row or amendment changes: the conclusion (no draft holds histology work) stands."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records[1] (Test job), records[3] (Quote, invoice and payment) and records[0]'s later bullets list fields as bullets without saying the list is not complete; a Booking also holds the service, the org unit and invoice links (schema.prisma:3860-3895), and a quote line or payment has more fields than the three named. Only the status bullet says 'including'.",
+   "fix": "Optional: open each fields list with 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "The 10882 partial rests, in the frame the dossier adopts, on a small private aircraft test shop being a v1 customer and on KEYFLOW keeping such a shop's test record at all. L315 point (2) of FU-ATLAS-AIR-CARRIER-SCOPE recommends that airworthiness and maintenance records stay in the operator's approved systems, and it is unruled. The dossier says the partial rests on what v1 pages do today and names the question, and the certified L315r2 row 9935 is rated the same way, so the row stands; if the owner rules for 'commercial part only', 10882 and 9935 would be re-rated together.",
+   "fix": "None now; re-rate with L315r2 if the owner rules L315 point (2) for 'stay in the operator's approved systems'."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 10882 names the LC-D64 'split rule' for splitting recording from interpreting. LC-D64's wording is 'partial only where a v1 page keeps the actual record or schedule the task produces'; the recording half meets it and the interpreting half does not, so the status is right, only the label is loose.",
+   "fix": "Optional: say 'LC-D64 (partial only where a v1 page keeps the record the task produces)'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 11 rows' statuses (reverse check against 10881, 10883, 10885, 10887, 21102 found no reachable page that does part of the duty itself); journey cites; 'Capture Client Sign-Off' is the customer's signature; the ownedEvents note's 'Intended: work_order.*' is the L024 amendment's own wording ('Emit work_order.*'); timing spans are consistent with the files; notes.precedentsUsed hashes and ledgers (A371, A401, A295) match the atlas ledgers."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L402r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "14dd6df051359752a3171b45c2496f75a829eb5ae6756dbb4436db658537788e"
+ },
+ "result": "PASS",
+ "checked": "Hash 14dd6df0... matched. Script diff of followups.json (r1) against followups-r2.json: only checkedAgainst and revision differ (rows, amendsDrafts, notes unchanged, both empty/identical). Reran 'histotech' with (?<![A-Za-z0-9_])(?:histotech)(?![A-Za-z0-9_]) case-insensitive over rows, amendsDrafts and followUps entries of the draft files: 0 entries (436 files now; 434 at the stated 06:24 UTC, which I reproduced earlier by mtime). The revision names the cause ('histotechnologists' does not match) and lists the one changed count; the other counts were reproduced in the first review.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Prior hold fixed; file count 436 now vs 434 stated at about 06:24 UTC is a correct time-stamped count, not a hold.",
+   "fix": "none"
+  }
+ ]
+}

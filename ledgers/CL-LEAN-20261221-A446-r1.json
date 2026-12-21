@@ -1,0 +1,298 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A446-r1",
+  "ledgerSequence": "A446",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L399-and-L402",
+  "timestampUtc": "2026-12-21T06:46:56Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L399",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1241.01",
+    "25-1065.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1241.01",
+      "title": "Computer Network Architects",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L399",
+      "authorBatch": "L399",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1241.01-L399.json",
+        "sha256": "1da42cb2efd3a66d33fee3cbd73806b0b80ea0bbcc214133ed0c7fec2cd89b3c",
+        "bytes": 116416,
+        "driveFileId": "1fJZ8ZtHF8v6F2ZtV4x_AuP_BL67mTicz",
+        "receiptFile": "LEAN-15-1241.01-L399-receipt.json",
+        "receiptSha256": "0b9d1660116fc41f8fd902600640ad18d4cec204c535ca9e5839fd15bbf2d5b8",
+        "receiptDriveFileId": "1aOLZN_DVCIurVhVow_XU5hVmSCDjSTqw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1241.01-L399-reviewer-sonnet-L399.json",
+        "sha256": "e851d79e47d25ea9af945dbcc94975adebdb79a66e82bd1e7286182d4a14639a",
+        "branchPath": "reviews/LEAN/REVIEW-15-1241.01-L399-reviewer-sonnet-L399.json",
+        "driveFileId": "1GrQNoyXXR6y-71S0_KxrrKRPnPn868oD",
+        "receiptSha256": "33b80d457175da2636138eb081dceb06a3c57fe2304878ce5a5dba1da10433a1",
+        "receiptDriveFileId": "1E1rAMVe4D1xyIeYnoVpZr6go8gSH1F2V",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-15-1241.01-L399.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.csv:118, score 26.9; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 15-1241.01: 26 rows: 0 covered, 7 partial (16077, 16083, 16078, 16076, 20365, 16065, 16066), 19 missing (16064, 16073, 16058, 16067, 16060, 16059, 16063, 16074, 16072, 16081, 16062, 20366, 16079, 16080, 16061, 16082, 16075, 16069, 16070). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L399, batch 'L399', as found. Not a supersession: 15-1241.01 was never lean-certified before.",
+        "counts": {
+          "rows": 26,
+          "covered": 0,
+          "partial": 7,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16077",
+              "16083",
+              "16078",
+              "16076",
+              "20365",
+              "16065",
+              "16066"
+            ],
+            "missing": [
+              "16064",
+              "16073",
+              "16058",
+              "16067",
+              "16060",
+              "16059",
+              "16063",
+              "16074",
+              "16072",
+              "16081",
+              "16062",
+              "20366",
+              "16079",
+              "16080",
+              "16061",
+              "16082",
+              "16075",
+              "16069",
+              "16070"
+            ]
+          }
+        },
+        "precedents": "as the author names them (notes.precedentsUsed): the 18 current certified 15-1 dossiers: L182c1 (15-1211.00), L228r2 (15-1211.01), L211c1 (15-1212.00), L224r2 (15-1221.00), L196c2 (15-1232.00), L340r2 (15-1241.00), L202c1 (15-1242.00), L333 (15-1243.01), L216c1 (15-1244.00), L283 (15-1251.00), L234r2 (15-1252.00), L230r5 (15-1253.00), L261r2 (15-1254.00), L240c1 (15-1255.00), L358r2 (15-1299.01), L346r2 (15-1299.03), L205c1 (15-1299.08) and L058c3 (15-1299.09); L340r2 closest, the source of the shared passages || related occupations named on the rows: L200c2 (49-2022.00, telecommunications equipment installers), L057c2 (11-3021.00), L056c1 (11-3013.00) and L097c3 (11-9199.09) for the equipment-maintenance oversight rows the brief names, L215c1 (13-2099.04), L032c2 (13-2011.00), L122c2 (45-1011.00), L220c1 (25-9042.00) and L286r2 (25-2023.00)",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[note] Row 20365 says stock is lowered by an adjustment; adjustments can also raise stock (quantityChange may be positive).",
+          "[note] Row 16083's partial rests only on the coordinating half (booking names a staff member, LC-D64(1)); its statement leads with 'Install', a physical act. Defensible by L340r2 18959 precedent.",
+          "[note] Row 16065's partial rests on the generator drafting text from free context only.",
+          "[note] Journey step 5 lists booking.completed consequences (invoice, two emails) without 'including'; the 'hand edit kept as a revision' point is absent although logChange stores before and after text. The timing finalCheck note is shared and mentions wording changes for both batches."
+        ]
+      }
+    },
+    {
+      "id": "25-1065.00",
+      "title": "Political Science Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L399",
+      "authorBatch": "L399",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1065.00-L399r3.json",
+        "sha256": "240af7018327b079afeee8379405eea9371cb4a970cf0928a37559252c0c2c8d",
+        "bytes": 76343,
+        "driveFileId": "1O-ZIx-vHpwvW-hBZ5ypIenywNy42v5wE",
+        "receiptFile": "LEAN-25-1065.00-L399r3-receipt.json",
+        "receiptSha256": "50692161f8b634d2484dedf388d35eb30286faa4de04621862280adeef05589a",
+        "receiptDriveFileId": "1pN3-gkLSf-3f4QyaL6XSB8--Bu-Bfi7f"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399r3",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1065.00-L399r3-reviewer-sonnet-L399r3.json",
+        "sha256": "1cb69d6b0b352a77cecbe393ec51bdb2c6a9e13b4c33dce1fc69cc1a34c912d0",
+        "branchPath": "reviews/LEAN/REVIEW-25-1065.00-L399r3-reviewer-sonnet-L399r3.json",
+        "driveFileId": "1HbxaKktyER55XJys6NtXTBi5GsKznA0H",
+        "receiptSha256": "aa2d8f9dbb5f91752894edf2810f5d70d50229f8ea7de38e6af5f3376c304521",
+        "receiptDriveFileId": "18kp6C9MZNqiiY0ftXpokG77pR-K_uBQ5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload (LEAN-25-1065.00-L399r3.json, batch 'L399r3'), the highest revision, whose latest review is a PASS (a delta recheck by reviewer-sonnet-L399r3 naming r3). Tier C (relevance.csv:316, score 26.9; LC-D65 tierCAll); lane_check LANE_OK and lean_check LEAN_OK rerun by this recorder on r3. The r1 payload (sha256 9f16810b535325c280927baf5be52ffb2de3d40a5ff1834dc7921653ca54f8fa) was HELD (REVIEW-25-1065.00-L399-reviewer-sonnet-L399.json): one booking per student claim (a class cannot be held as one booking per student: the slot check refuses an overlapping booking for the same staff member, bookings.service.ts:1349-1380, 1897), counts that did not reproduce, and stale row ids 5854/5846/5864/5862 from L394. r2 (sha256 bac908176d6283be7643410fa5c8416dfa8aec9f4816cf17513ab7833fb16fc1) fixed all three (attendance and the class meeting restated as dated contact notes, a Number custom field and a calendar event; counts recomputed; row ids corrected) and was HELD again on counts only (reviewer-sonnet-L399r2): L395 (25-1121.00) was certified in A443 while r2 was written, so the certified 25-1 set was 19, not 18. r3 changed only counts and denominators (18 to 19, L395 added to the precedent lists, counts named at atlas 51a00b4) and was PASSED by reviewer-sonnet-L399r3, which recomputed all 22 'N of M agree' exactly. No status changed across r1, r2 and r3 (the r3 review asserts every status identical to r2; counts below are the recorder's from r3). Gaps (recomputed by script from productGaps): 25-1065.00: 22 rows: 0 covered, 7 partial (6034, 6035, 6038, 6039, 6041, 6048, 6051), 15 missing (6032, 6036, 6033, 6031, 6037, 6042, 6043, 6040, 6044, 6050, 6045, 6047, 6049, 6046, 6052). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L399, batch 'L399r3', as found (the r1 and r2 payloads declare batch 'L399' and 'L399r2', same author). Not a supersession: 25-1065.00 was never lean-certified before. The corpus-wide 'one booking per student' phrase still stands in 19 other certified 25-x payloads (named in the r1 review): an open owner question of 2026-12-21, not decided here and not a hold on this dossier.",
+        "counts": {
+          "rows": 22,
+          "covered": 0,
+          "partial": 7,
+          "missing": 15,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6034",
+              "6035",
+              "6038",
+              "6039",
+              "6041",
+              "6048",
+              "6051"
+            ],
+            "missing": [
+              "6032",
+              "6036",
+              "6033",
+              "6031",
+              "6037",
+              "6042",
+              "6043",
+              "6040",
+              "6044",
+              "6050",
+              "6045",
+              "6047",
+              "6049",
+              "6046",
+              "6052"
+            ]
+          }
+        },
+        "precedents": "as the author names them (notes.precedentsUsed): the 19 certified 25-1 dossiers (19 certified 25-1 payloads at atlas 51a00b4) listed in productGapsNote, read in full by script; L397 (25-1122.00, same pin, the row source), L289 (25-1123.00) and L239c1 (25-1043.00) closest || LEAN-25-9042.00-L220c1.json (25-9042.00, CL-LEAN-20261217-A294-r1.json), for the rows carried from L397 that name it; each named row's statement and status read by script",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+        "minorFindings": [
+          "r1 holds (one booking per student; counts; stale row ids) and the r2 hold (counts, L395 added) are repaired in r3 and stay in the HOLD reviews as backlog.",
+          "r3 review: [note] counts are correct at atlas 51a00b4; later ledgers may add 25-1 dossiers (this ledger adds 25-1065.00 itself); not a hold under the stated rule.",
+          "r1 review notes (backlog): rows 6036, 6037, 6043 cite 'as the brief records' certified L120r2, L125r2, L130r2, L143r2, L128r2, L129r2, L132r2, L123r2 (ledger entries exist, A135-A158 superseded by A248-A255; the cited rows were not checked individually by the reviewer); the shared timing finalCheck note mentions 15-1241 wording changes.",
+          "r2 review note (backlog): the 'one booking per student' phrase remains in 19 other certified 25-x payloads; corpus-wide correction is a coordinator decision (open owner question 2026-12-21)."
+        ],
+        "holdReview": [
+          {
+            "result": "HOLD",
+            "file": "REVIEW-25-1065.00-L399-reviewer-sonnet-L399.json",
+            "sha256": "9c7f4931150445310e99393588b1a08269eeac7de2be60f79d39f541ffe242c3",
+            "branchPath": "reviews/LEAN/REVIEW-25-1065.00-L399-reviewer-sonnet-L399.json",
+            "driveFileId": "1u7Ud63lUqik26QlFt8QyD6NA9j1VV-wM",
+            "receiptSha256": "586c8b3a8c33da531981250c10ff414068f94dbfe5f57e2a3654fa68467fb97a",
+            "receiptDriveFileId": "1OQGelnnkC124Ux2atHbWwQePvlqynopG",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399",
+            "payloadSha256": "9f16810b535325c280927baf5be52ffb2de3d40a5ff1834dc7921653ca54f8fa",
+            "why": "r1 HOLD: (1) false product claim: a class held as one booking per student naming the lecturer as staff (row 6038 records[1] and journey step 3), refused by the slot-clash check (bookings.service.ts:1349-1380, 1897), no capacity or party-size field; (2) counts carried from L397 did not reproduce over the 18 certified 25-1 payloads (row 6038 'all 16' vs 17, row 6041 'all 8' vs 9, rows 6034, 6035, 6048, 6051 '17 dossiers' vs 18); (3) wrong row ids 5854, 5846, 5864 (L394) in rows 6034, 6035, 6048, 6051 and 5862 in row 6050."
+          },
+          {
+            "result": "HOLD",
+            "file": "REVIEW-25-1065.00-L399r2-reviewer-sonnet-L399r2.json",
+            "sha256": "827ab3d11531adae61b10a87072513b81dbb31f7e9d309ad8c9e48ecf437d821",
+            "branchPath": "reviews/LEAN/REVIEW-25-1065.00-L399r2-reviewer-sonnet-L399r2.json",
+            "driveFileId": "1lDqTJ_Ep1QM1ozCTCBA8Tgc_vV5kcFsL",
+            "receiptSha256": "df9ea4612861f65e4de53d782eeba2e170ac347dced30910bba696018d6c3a81",
+            "receiptDriveFileId": "1tJLCy5wEhH4O5Zm9DcZU8H0KE5bhtZ_r",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399r2",
+            "payloadSha256": "bac908176d6283be7643410fa5c8416dfa8aec9f4816cf17513ab7833fb16fc1",
+            "why": "r2 HOLD on counts only: holds 1 and 3 verified fixed, but 25-1121.00 (L395) was certified in ledger A443 (06:28:01Z) while r2 was written, so the certified 25-1 payloads were 19 and every 'N of M agree' except 6033 and 6041 was one short; no status change."
+          }
+        ],
+        "fixReview": {
+          "result": "PASS",
+          "file": "REVIEW-25-1065.00-L399r3-reviewer-sonnet-L399r3.json",
+          "sha256": "1cb69d6b0b352a77cecbe393ec51bdb2c6a9e13b4c33dce1fc69cc1a34c912d0",
+          "branchPath": "reviews/LEAN/REVIEW-25-1065.00-L399r3-reviewer-sonnet-L399r3.json",
+          "driveFileId": "1HbxaKktyER55XJys6NtXTBi5GsKznA0H",
+          "receiptSha256": "aa2d8f9dbb5f91752894edf2810f5d70d50229f8ea7de38e6af5f3376c304521",
+          "receiptDriveFileId": "18kp6C9MZNqiiY0ftXpokG77pR-K_uBQ5",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399r3",
+          "payloadSha256": "240af7018327b079afeee8379405eea9371cb4a970cf0928a37559252c0c2c8d"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L399",
+        "file": "LEAN-L399-followups.json",
+        "sourceFile": "followups.json (batch folder L399; the file of record, PASS in REVIEW-15-1241.01-L399-reviewer-sonnet-L399.json and named unchanged in the three 25-1065.00 reviews)",
+        "sha256": "8e15e2ef8de49f5661152111b75ed3795d2fda0420866a94acee16f1a8a7f2e6",
+        "driveFileId": "11DrTfzcdLxGAsd8j6vkYto1kF92LTalE",
+        "receiptFile": "LEAN-L399-followups-receipt.json",
+        "receiptSha256": "d5a1bfe764bdd606fdb402abd0376b2c1b3b1f91844df153a0c5fccdd658f1e0",
+        "receiptDriveFileId": "1aTUf_ncvexLQSBwXpyshjyRNdWHHjdtM",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L399",
+        "review": {
+          "file": "REVIEW-15-1241.01-L399-reviewer-sonnet-L399.json",
+          "result": "PASS",
+          "sha256": "e851d79e47d25ea9af945dbcc94975adebdb79a66e82bd1e7286182d4a14639a",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "8e15e2ef8de49f5661152111b75ed3795d2fda0420866a94acee16f1a8a7f2e6",
+          "branchPath": "reviews/LEAN/REVIEW-15-1241.01-L399-reviewer-sonnet-L399.json",
+          "driveFileId": "1GrQNoyXXR6y-71S0_KxrrKRPnPn868oD",
+          "receiptSha256": "33b80d457175da2636138eb081dceb06a3c57fe2304878ce5a5dba1da10433a1",
+          "receiptDriveFileId": "1E1rAMVe4D1xyIeYnoVpZr6go8gSH1F2V",
+          "note": "followupsPayload verdict PASS at r1; unchanged and PASS in the r1 (HOLD), r2 (HOLD) and r3 (PASS) 25-1065.00 reviews",
+          "files": [
+            "REVIEW-15-1241.01-L399-reviewer-sonnet-L399.json",
+            "REVIEW-25-1065.00-L399-reviewer-sonnet-L399.json",
+            "REVIEW-25-1065.00-L399r2-reviewer-sonnet-L399r2.json",
+            "REVIEW-25-1065.00-L399r3-reviewer-sonnet-L399r3.json"
+          ]
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments (rows [] and amendsDrafts []). Every gap is a skilled act with no record of its own (rating rule) or is held by a draft named on its row.",
+          "Cites pinned to KEYFLOWOS 6b50cc4fe6. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L399: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L399 (two new occupations under LC-D65), shape of CL-LEAN-20261217-A271-r1.json (r2 after a HOLD) with 25-1065.00 certified from r3 after two HOLDs (notes.holdReview lists both); relevanceTier 'C' on each entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (15-1241.01 r1, 25-1065.00 r3), run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+    "Certified: 15-1241.01 from r1 (PASS); 25-1065.00 from r3 (PASS on a delta review after r1 HOLD and r2 HOLD). Earlier-revision sha256: 25-1065.00 r1 9f16810b535325c280927baf5be52ffb2de3d40a5ff1834dc7921653ca54f8fa; r2 bac908176d6283be7643410fa5c8416dfa8aec9f4816cf17513ab7833fb16fc1. r1 and r2 were uploaded to Drive with receipts, not certified.",
+    "Authors as each file declares, recorded as found: payloads and followups.json session_017o9EBhgSujo8htk3tDp9Gr/author-L399 (batch 'L399', and 'L399r2', 'L399r3' for the 25-1065.00 revisions). Reviewers as each review declares, recorded as found: reviewer-sonnet-L399 (r1 reviews, followups), reviewer-sonnet-L399r2, reviewer-sonnet-L399r3, model claude-sonnet-5-5; the certified 25-1065.00 review is by reviewer-sonnet-L399r3. Recorder recorder-L399-and-L402 (this session). No session is two of these.",
+    "Counts (from the certified files, by script): 15-1241.01: 26 rows: 0 covered, 7 partial (16077, 16083, 16078, 16076, 20365, 16065, 16066), 19 missing (16064, 16073, 16058, 16067, 16060, 16059, 16063, 16074, 16072, 16081, 16062, 20366, 16079, 16080, 16061, 16082, 16075, 16069, 16070). 25-1065.00: 22 rows: 0 covered, 7 partial (6034, 6035, 6038, 6039, 6041, 6048, 6051), 15 missing (6032, 6036, 6033, 6031, 6037, 6042, 6043, 6040, 6044, 6050, 6045, 6047, 6049, 6046, 6052).",
+    "Follow-ups: 0 new rows, 0 amendments (followups.json PASS).",
+    "Reviewer backlog (left in the review files; nothing edited): 15-1241.01 four notes (row 20365 'lowered' vs 'changed' by an adjustment; row 16083's partial rests only on the coordinating half; row 16065 partial rests on free-text context only; journey step 5 lacks 'including' and the hand-edit-kept-as-revision point); 25-1065.00 notes as listed in its entry; the corpus-wide 'one booking per student' phrase in 19 other certified 25-x payloads is an open owner question (2026-12-21), not decided here.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names before upload. All nine files (four payload revisions, followups.json as LEAN-L399-followups.json, four reviews) were copied byte-exact to /home/claude/up/L399, uploaded to Drive Claude/, read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L399/receipts/.",
+    "Lean total: 662 before, 664 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 662,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261221-A445-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 664
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

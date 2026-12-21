@@ -1,0 +1,259 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A447-r1",
+  "ledgerSequence": "A447",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L399-and-L402",
+  "timestampUtc": "2026-12-21T06:46:56Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L402",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "17-3021.00",
+    "29-2012.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-3021.00",
+      "title": "Aerospace Engineering and Operations Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L402",
+      "authorBatch": "L402",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-3021.00-L402.json",
+        "sha256": "ba362e44027e7ef8a9c6dde2bf58b95f21fe3d2892cf63a628918d7eb37da391",
+        "bytes": 51033,
+        "driveFileId": "1CvwQDG-Qey0Ai86ljwWNysvMZIBBWRg0",
+        "receiptFile": "LEAN-17-3021.00-L402-receipt.json",
+        "receiptSha256": "86d1041f9fd50f9f83b4642ff2ed141321ef2b9794478ad14952b5e927190904",
+        "receiptDriveFileId": "1Cl86r-eXpvc98Q2pOpLxNvgDWuRGKLcy"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L402",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-3021.00-L402-reviewer-sonnet-L402.json",
+        "sha256": "9746d8b78417e28a995b6a21af269973228de3a8eee25888c344ce5557c22baa",
+        "branchPath": "reviews/LEAN/REVIEW-17-3021.00-L402-reviewer-sonnet-L402.json",
+        "driveFileId": "1MZdU4jL8kDHcXnhtEoBmzZMcJzAAjLOM",
+        "receiptSha256": "97f68b68f3c64ebefdce6ad45fd71cc74c8071794f21cbd0a9a1a9e53d4f3ce7",
+        "receiptDriveFileId": "18mzI6BC5EZ0fkfbJK7aNt-ndWwN6FDYo",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-3021.00-L402.json), the only revision, whose review is a PASS (the batch followups.json r1 was held and superseded, see the followups block). Tier C (relevance.csv:193, score 26.5; LC-D65 tier C in Claude's lane, newDossiers.Claude.tierCAll); lane_check LANE_OK and lean_check LEAN_OK rerun by this recorder. Gaps (recomputed by script from productGaps): 17-3021.00: 11 rows: 0 covered, 1 partial (10882), 10 missing (10888, 10885, 10881, 10883, 10887, 10884, 10889, 10890, 10886, 21102). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L402, batch 'L402', as found. Not a supersession: 17-3021.00 was never lean-certified before. Re-rating note from the reviewer: the partial on row 10882 and certified L315r2 row 9935 rest on the same unruled owner question (FU-ATLAS-AIR-CARRIER-SCOPE, L315 point (2)); if the owner rules it, 17-3021.00 row 10882 and L315r2 9935 should be re-rated together.",
+        "counts": {
+          "rows": 11,
+          "covered": 0,
+          "partial": 1,
+          "missing": 10,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "10882"
+            ],
+            "missing": [
+              "10888",
+              "10885",
+              "10881",
+              "10883",
+              "10887",
+              "10884",
+              "10889",
+              "10890",
+              "10886",
+              "21102"
+            ]
+          }
+        },
+        "precedents": "as the author names them (notes.precedentsUsed): Read before rating, each downloaded from Drive and matched by sha256: the nearest, L315r2 (49-2091.00, LEAN-49-2091.00-L315r2.json, sha256 eff85cb724e349d1bb08af895fa0ce7faf9c98ecddeda795155f8e078093845c, CL-LEAN-20261218-A371-r1.json); the minor group 17-30xx as certified (listed by certified.py): L170c2 (17-3022.00, sha256 7ca3b784eaa56aae7cbf2809e117da870727c87d6cba966883e681dd31bc7b94, CL-LEAN-20261217-A295-r1.json) and L347r2 (17-3025.00, sha256 fc5f9cab24e824fe5ff786fb747ee1ef69b4a2dac988b55b9eaec5d48f31ed0f, CL-LEAN-20261218-A401-r1.json). Reverse check against each named row: L315r2 rows 9933, 9934, 9937, 9938, 9939, 9942 and 9945, L170c2 row 1466 and L347r2 row 3640 (missing) are followed on the missing rows; L315r2 row 9935, L347r2 row 20513 and L170c2 row 1465 (partial) are followed on 10882. The statuses named were read by script from the certified payloads (prec.py asserts).",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] records[1] (Test job), records[3] (Quote, invoice and payment) and records[0]'s later bullets list fields as bullets without saying the list is not complete; a Booking also holds the service, the org unit and invoice links (schema.prisma:3860-3895), and a quote line or payment has more fields than the three named. Only the status bullet says 'including'.",
+          "[minor] The 10882 partial rests, in the frame the dossier adopts, on a small private aircraft test shop being a v1 customer and on KEYFLOW keeping such a shop's test record at all. L315 point (2) of FU-ATLAS-AIR-CARRIER-SCOPE recommends that airworthiness and maintenance records stay in the operator's approved systems, and it is unruled. The dossier says the partial rests on what v1 pages do today and names the question, and the certified L315r2 row 9935 is rated the same way, so the row stands; if the owner rules for 'commercial part only', 10882 and 9935 would be re-rated together.",
+          "[minor] productGaps 10882 names the LC-D64 'split rule' for splitting recording from interpreting. LC-D64's wording is 'partial only where a v1 page keeps the actual record or schedule the task produces'; the recording half meets it and the interpreting half does not, so the status is right, only the label is loose.",
+          "[note] Checked and correct: all 11 rows' statuses (reverse check against 10881, 10883, 10885, 10887, 21102 found no reachable page that does part of the duty itself); journey cites; 'Capture Client Sign-Off' is the customer's signature; the ownedEvents note's 'Intended: work_order.*' is the L024 amendment's own wording ('Emit work_order.*'); timing spans are consistent with the files; notes.precedentsUsed hashes and ledgers (A371, A401, A295) match the atlas ledgers."
+        ]
+      }
+    },
+    {
+      "id": "29-2012.01",
+      "title": "Histology Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L402",
+      "authorBatch": "L402",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-2012.01-L402.json",
+        "sha256": "7aec05a1b57466f570f79fb8c3e077083e8d5033d98b5c0671d91384d4b5ee0e",
+        "bytes": 40433,
+        "driveFileId": "1KKU_Uqlae2Ikws6X-2EPjRjvP-sqGrEn",
+        "receiptFile": "LEAN-29-2012.01-L402-receipt.json",
+        "receiptSha256": "0c56e7216de7071d0ff5cc95f8fe26705dd233d0e8422121f061a5694ee42d2a",
+        "receiptDriveFileId": "1MARzIegcO6ERfams7P8_W8-yO4DfwgI2"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L402",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2012.01-L402-reviewer-sonnet-L402.json",
+        "sha256": "8dfa003eaff6483940cf8e133c2064ef7caa6ea98092bc1ae38df307d9e32c12",
+        "branchPath": "reviews/LEAN/REVIEW-29-2012.01-L402-reviewer-sonnet-L402.json",
+        "driveFileId": "1jJn3Rpyx3FZiSo9L41By4E-7ksSnM-cz",
+        "receiptSha256": "9f1d6b83109445dfaa933bfa18c9baecb204b9706b6ca216a378d8b740e8a3eb",
+        "receiptDriveFileId": "1QTo2fG6AG0o-CHn0LdoMvv-gIdUwz-0K",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-29-2012.01-L402.json), the only revision, whose review is a PASS. Tier C (relevance.csv:479, score 26.7; LC-D65 tierCAll); lane_check LANE_OK and lean_check LEAN_OK rerun by this recorder. Gaps (recomputed by script from productGaps): 29-2012.01: 8 rows: 0 covered, 0 partial (none), 8 missing (22795, 22796, 22799, 22801, 22797, 22800, 22794, 22798). Clinical datum rule (OQ-ALB-01, D-395, D-396 (1)): no specimen, test, result or diagnosis enters any KEYFLOW field; no health law, board or licence is named (ttNote and licensing UNVERIFIED). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L402, batch 'L402', as found. Not a supersession: 29-2012.01 was never lean-certified before.",
+        "counts": {
+          "rows": 8,
+          "covered": 0,
+          "partial": 0,
+          "missing": 8,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "22795",
+              "22796",
+              "22799",
+              "22801",
+              "22797",
+              "22800",
+              "22794",
+              "22798"
+            ]
+          }
+        },
+        "precedents": "as the author names them (notes.precedentsUsed): Read before rating, each downloaded from Drive and matched by sha256: the nearest, L390 (29-2011.04, LEAN-29-2011.04-L390.json, sha256 44fb9ee509d8217f23c0b9e5bfe150cab4efa32df0438160ca12e516b39ad089, CL-LEAN-20261218-A437-r1.json), L247c1 (29-2011.00, sha256 aa77ba68f7bd1ee457eca75a2633559e042dee884d28779175f45b3ac88e42aa, CL-LEAN-20261217-A299-r1.json) and L164c1 (29-2012.00, sha256 a55177b2ea955863533e910ec7db0b5fc3dbfc03aff7e6031585e363379e7c85, CL-LEAN-20261217-A299-r1.json), found among the minor group 29-20xx listed by certified.py (29-2011.00, 29-2011.02, 29-2011.04, 29-2012.00, 29-2031.00 to 29-2099.08). Reverse check against each named row: L390 rows 22780, 22781, 22791 and 22784, L247c1 rows 1898 and 1892 and L164c1 row 18535 (missing) are followed; L390 row 22778 (partial) differs from 22794 and 22798, with the reason on those rows. The statuses named were read by script from the certified payloads (prec.py asserts).",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] ownedEventsNote says 'Intended, not emitted: an instrument service overdue, if FU-ATLAS-EQUIPMENT-REGISTER is built.' Neither the L003 row nor the L390 amendment proposes an event (read in drive/LEAN-L003-followups.json and LEAN-L390-followups.json; the word 'overdue' there describes Cadence Alerts, not an event). No prefix is claimed, so nothing in ownedEvents is wrong, but the intent is attributed to a draft that does not state it.",
+          "[minor] journey step 1 (the clinic registered as a contact, specimens sent on) is labelled duty 22800 and step 5 (invoicing the clinic) is labelled duty 22794; neither duty is what the step describes (dehydrating and decalcifying; archiving). Cosmetic, the same as the L390 note on step 5.",
+          "[minor] roleAccessNote says 'A patient or referring clinic gets no access: the Client portal is deferred'. It is true of a portal login, but a clinic or patient can still reach a public quote link (commerce.controller.ts:1260, public/quotes/:token/accept) and the public booking page.",
+          "[minor] records[1] (Laboratory service invoice) and records[3] list fields without saying the list is incomplete (an Invoice has more fields than a contact, lines and payments).",
+          "[minor] roleAccess[5] gives the laboratory owner ai 'none' while roleAccessNote says the owner role defaults to admin on every module except connect. The row is labelled author judgement (OQ-A2-07 is open), but the two read as inconsistent.",
+          "[note] D-396 (1) is worded for Med Domain; the dossier cites it, as certified L390 and L164c1 do, for a private laboratory. D-395 itself is worded 'in the beta'. Both are given as owner rulings on what a healthcare business keeps, not as law (ttNote says so), so no hold."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L402",
+        "file": "LEAN-L402-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L402; the r2 revision of followups.json, the file of record, accepted by the PASS delta review)",
+        "sha256": "14dd6df051359752a3171b45c2496f75a829eb5ae6756dbb4436db658537788e",
+        "driveFileId": "1CE6eZRdnySpo82bRejnHi60Ij8WErDUZ",
+        "receiptFile": "LEAN-L402-followups-r2-receipt.json",
+        "receiptSha256": "449901ff5b98d353e06fe246199e56cf955bb7b18fad942191650a807d223654",
+        "receiptDriveFileId": "1XTAQbtUy0n2j6lAzLQvex-zt_6M_x2IK",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L402",
+        "review": {
+          "file": "REVIEW-followups-L402r2-reviewer-sonnet-L402r2.json",
+          "result": "PASS",
+          "sha256": "33cae631d23193c7ab8ff3410c4a80ca4605a02a1aeea7b2936d0317d90afdb8",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L402r2",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "14dd6df051359752a3171b45c2496f75a829eb5ae6756dbb4436db658537788e",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L402r2-reviewer-sonnet-L402r2.json",
+          "driveFileId": "1eqCe9lr-GRpeEU_LEDjVvge_-p0jl-xd",
+          "receiptSha256": "eb63512ad498788747c71ea1fbd18bfe29b5fb45cb5f99e00b83961a994a9265",
+          "receiptDriveFileId": "1VdFICCLlm3NiUlKe1tFaN1f3j3QkfpRG",
+          "note": "delta review: only checkedAgainst and revision differ from r1; 'histotech' rerun with the stated boundary gives 0; file count 436 now vs 434 at about 06:24 UTC is a correct time-stamped count"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments (rows [] and amendsDrafts [] unchanged from r1).",
+          "followups-r2.json (authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L402, batch 'L402') changes only checkedAgainst and revision: 'histotech' 1 becomes 0, naming 'histotechnologists' as not matching under the stated rule.",
+          "Cites pinned to KEYFLOWOS 6b50cc4fe6. Nothing is filed on KEYFLOWOS main."
+        ]
+      },
+      {
+        "batch": "L402",
+        "file": "LEAN-L402-followups.json",
+        "sourceFile": "followups.json (batch folder L402; r1, HELD by both payload reviews for one count, kept for the record; superseded by followups-r2.json)",
+        "sha256": "24fe703a753cd634e1660bbeb45877a61d0414153d997775d4305c9635a34367",
+        "driveFileId": "1y7RSyHq-AR7PVJS14zIoQVq0MYutNOdT",
+        "receiptFile": "LEAN-L402-followups-receipt.json",
+        "receiptSha256": "f337a55268197a42ef60b7e10aa42a71218a6ff2d475912176251c7a4eed680a",
+        "receiptDriveFileId": "1X0m8mvIVlNaAyDah78VkC6XTu7sUl0xj",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L402",
+        "review": {
+          "file": "REVIEW-17-3021.00-L402-reviewer-sonnet-L402.json",
+          "result": "HOLD",
+          "sha256": "9746d8b78417e28a995b6a21af269973228de3a8eee25888c344ce5557c22baa",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L402",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "24fe703a753cd634e1660bbeb45877a61d0414153d997775d4305c9635a34367",
+          "branchPath": "reviews/LEAN/REVIEW-17-3021.00-L402-reviewer-sonnet-L402.json",
+          "driveFileId": "1MZdU4jL8kDHcXnhtEoBmzZMcJzAAjLOM",
+          "receiptSha256": "97f68b68f3c64ebefdce6ad45fd71cc74c8071794f21cbd0a9a1a9e53d4f3ce7",
+          "receiptDriveFileId": "18mzI6BC5EZ0fkfbJK7aNt-ndWwN6FDYo",
+          "note": "followups.json r1 HELD (in both payload reviews): the 'histotech' count was stated as 1 but is 0 under its own boundary (no letter, digit or underscore before or after); the one hit was the prefix of 'histotechnologists' in the L390 amendment of FU-ATLAS-EQUIPMENT-REGISTER. No row or amendment changes.",
+          "files": [
+            "REVIEW-17-3021.00-L402-reviewer-sonnet-L402.json",
+            "REVIEW-29-2012.01-L402-reviewer-sonnet-L402.json"
+          ]
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "rows [] and amendsDrafts [] at r1, as at r2. Not the file of record."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L402: 0 new rows, 0 amendments. followups-r2.json is the file of record; followups.json (r1) was uploaded for the record and held for the count only."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L402 (two new occupations under LC-D65), both certified from r1 (PASS); relevanceTier 'C' on each entry. The batch followups.json r1 was HELD and followups-r2.json PASSED in a delta review (reviewer-sonnet-L402r2).",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads, run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 08:05:39 UTC on 2026-12-20, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as read by this recorder from /home/user/KEYFLOWOS; the payload, its review and its follow-up file state origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06 and every product cite is path:line on it)",
+    "Authors as each file declares, recorded as found: payloads, followups.json and followups-r2.json session_017o9EBhgSujo8htk3tDp9Gr/author-L402, batch 'L402'. Reviewers as declared: reviewer-sonnet-L402 (both payload reviews, claude-sonnet-5-5) and reviewer-sonnet-L402r2 (followups-r2 delta review). Recorder recorder-L399-and-L402 (this session). No session is two of these.",
+    "Counts (from the files, by script): 17-3021.00: 11 rows: 0 covered, 1 partial (10882), 10 missing (10888, 10885, 10881, 10883, 10887, 10884, 10889, 10890, 10886, 21102). 29-2012.01: 8 rows: 0 covered, 0 partial (none), 8 missing (22795, 22796, 22799, 22801, 22797, 22800, 22794, 22798).",
+    "Follow-ups: 0 new rows, 0 amendments in both followups.json (r1, held for the 'histotech' count) and followups-r2.json (PASS, file of record).",
+    "Reviewer backlog (left in the review files; nothing edited): 17-3021.00 three minors (field bullets lack 'including'; the row 10882 partial rests on a small private aircraft test shop being a v1 customer and on FU-ATLAS-AIR-CARRIER-SCOPE L315 point (2), unruled; the LC-D64 label on 10882 is loose) and one note; 29-2012.01 five minors (ownedEventsNote attributes an 'overdue' event to a draft that does not state it; journey steps 1 and 5 labelled duties 22800 and 22794; roleAccessNote on portal access omits public quote and booking links; records field lists lack 'including'; roleAccess[5] owner ai 'none' vs the note) and one note. If the owner rules the L315 question, 17-3021.00 row 10882 and L315r2 row 9935 should be re-rated together.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names before upload. All seven files (two payloads, followups.json and followups-r2.json as LEAN-L402-followups.json and LEAN-L402-followups-r2.json, three reviews) were copied byte-exact to /home/claude/up/L402, uploaded to Drive Claude/, read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L402/receipts/.",
+    "Lean total: 664 before, 666 after: two net-new ids, none lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 664,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261221-A446-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 666
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

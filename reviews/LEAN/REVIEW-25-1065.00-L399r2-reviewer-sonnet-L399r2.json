@@ -1,0 +1,40 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399r2",
+  "reviewerModel": "claude-sonnet-5-5",
+  "revisionReviewed": "L399r2",
+  "priorReview": {
+    "file": "REVIEW-25-1065.00-L399-reviewer-sonnet-L399.json",
+    "sha256": "9c7f4931150445310e99393588b1a08269eeac7de2be60f79d39f541ffe242c3",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-25-1065.00-L399r2.json",
+    "sha256": "bac908176d6283be7643410fa5c8416dfa8aec9f4816cf17513ab7833fb16fc1"
+  },
+  "result": "HOLD",
+  "checked": "25-1065.00 r2 only (15-1241.01 and followups.json passed at r1 and are unchanged; followups.json hash re-verified 8e15e2ef...). Hash matched; lean_check LEAN_OK; lane_check LANE_OK. Script diff r1 vs r2: changed paths are batch, revision (added), journey[2].step, records[1] (name, basis, fields), productGaps rows 6032, 6034, 6035, 6038, 6041, 6048, 6050 (followUp), 6051, roleAccess[0].why, timing.r2; every one is listed in revision.changes and nothing else differs (statuses, O*NET fields, tools, approvals, ownedEvents untouched). Hold 1 fixed: no per-student booking claim remains (grep of the whole payload: the only 'booking' hits are the slot-clash explanation, office-hours bookings, staff/availability, reminder email); bookings.service.ts:1366-1380 at 6b50cc4fe6 confirms the clash query (staffId, else serviceId; status not CANCELLED/NO_SHOW), booking-form.tsx:245 isComplete requires bookingStaffId, crm.controller.ts:738-743 (contact PATCH at crm write) and 1042-1045 (notes POST at crm write), calendar.controller.ts:448-451 (events create at bookings write), event-drawer.tsx:302-306 (Mark done), create-event-dialog.tsx:165-174 (fields sent) all hold; roleAccess wording true. Hold 3 fixed: all 54 'Lnnn row N' cites resolve to existing rows of the named certified payload with the stated status; rows 6035/6034/6051/6048 now own rows; 6050 cites 6038 and 6041; stale ids 5854/5846/5864/5862 remain only inside revision.changes quoting the old text; L239c1 rows 5829/5830/5826/5842 exist and are partial. Hold 2 rechecked over the CURRENT certified 25-1 set: certified.py 25-1 lists 19 payloads (all 19 sha256-matched in /home/user/work/payloads), because 25-1121.00 (L395) was recorded in A443 (2026-12-21T06:28:01Z) before r2 was finished (06:30:57Z). The dossier counts over 18 (excluding L395). Rating rule re-tested on the 7 partials (6035, 6034, 6038, 6041, 6039, 6051, 6048) and 15 missing; recount from productGaps = 0 covered, 7 partial, 15 missing, as stated; all precedents of the same statement agree with L395's row too, so no status changes. 22 absolute-word sentences/clauses in changed fields and the unchanged rows spot-checked against code (the changed ones: calendar dialog sends no contact/staff/assignee/attendee; booking cannot hold one student's place in a shared class; Procurement/Suppliers deferred). Document generator rows still say operations write (documents.controller.ts:21); no hidden module counted as coverage; ownedEvents []; no clinical datum; no unsourced law/licence claim seen in changed text.",
+  "followUpVerdict": {
+    "file": "followups.json",
+    "sha256": "8e15e2ef8de49f5661152111b75ed3795d2fda0420866a94acee16f1a8a7f2e6",
+    "result": "PASS (unchanged from r1)",
+    "text": "File unchanged since the r1 PASS (same sha256); rows [] and amendsDrafts [] still match the r2 dossier: r2 removed the booking-per-student claim but the gaps rows 6032 and 6038 still cite L068 FU-ATLAS-STUDENT-RECORD and L002 FU-ATLAS-SLOT-CAPACITY, which exist and hold timetable/seats and attendance-per-session. Nothing new to deduplicate."
+  },
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Counts no longer reproduce over the current certified 25-1 set. The dossier labels its counts as over '18 certified dossiers' (derivedFrom, productGapsNote, rows 6034/6035/6048/6051, timing.r2 and revision.reason) and lists 18 ids. certified.py 25-1 now returns 19, adding 25-1121.00 (L395, ledger CL-LEAN-20261221-A443-r1, recorded 06:28:01Z, two minutes before r2's final check). Recomputed by script over all 19 payloads (statement normalised as the dossier states, lecture task cut before ' such as '), every 'N of M agree' except 6033 (11 of 11) and 6041 (9 of 9) is one short: 6032 18 of 18; 6036 15 of 15; 6031 18 of 18; 6037 12 of 12; 6042 16 of 16; 6034 16 of 18; 6035 14 of 16; 6043 17 of 17; 6038 18 of 18; 6039 18 of 18; 6040 17 of 17; 6044 17 of 17; 6050 17 of 17; 6045 18 of 18; 6048 16 of 18; 6047 18 of 18; 6049 18 of 18; 6051 16 of 18; 6046 17 of 17; 6052 16 of 16. The dossier states 17/14/11/17/11/15/15 of 17/13 of 15/16/17/17/16/16/16/17/15 of 17/17/17/15 of 17/16/15 in the same order. Row 6038's 'all 17 certified rows of this statement' should be 'all 18'; the '18 certified dossiers' wording in rows 6034, 6035, 6048, 6051, productGapsNote, derivedFrom and timing.r2 should be 19 (and the id list should add L395 25-1121.00). Over the 18 that exclude L395 every count reproduces exactly (0 mismatches), so this is a stale denominator, not a wrong rating: L395's rows agree with the dossier's status on every matched task, so no status changes and the two dissenting rows per partial are still L364r2 and L291 only. Rows 6041 (9 of 9) and the 'all 9' text are correct as written.",
+      "fix": "Re-run prec.py over the 19 certified 25-1 payloads and update every N of M, 'all 17' to 'all 18' in row 6038, '18 certified dossiers' to 19, and add L395 (25-1121.00) to the precedent list; statuses unchanged."
+    },
+    {
+      "severity": "note",
+      "text": "Holds 1 and 3 from the earlier review are fixed and verified (see checked). The booking-per-student claim is gone from records, journey, row 6038, row 6032 and roleAccess; the replacement (attendance as dated contact notes or a Number custom field, class meeting as a calendar event) is true to the code and keeps 6038 partial on record keeping, as all certified precedents do.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "The 'one booking per student' phrase remains in the 19 other certified 25-x payloads named in the r1 review; corpus-wide correction is a coordinator decision, not a hold on this dossier.",
+      "fix": "Coordinator."
+    }
+  ]
+}

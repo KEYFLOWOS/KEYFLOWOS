@@ -1,0 +1,30 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L399r3",
+  "reviewerModel": "claude-sonnet-5-5",
+  "revisionReviewed": "L399r3",
+  "priorReview": {
+    "file": "REVIEW-25-1065.00-L399r2-reviewer-sonnet-L399r2.json",
+    "sha256": "827ab3d11531adae61b10a87072513b81dbb31f7e9d309ad8c9e48ecf437d821",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-25-1065.00-L399r3.json",
+    "sha256": "240af7018327b079afeee8379405eea9371cb4a970cf0928a37559252c0c2c8d"
+  },
+  "result": "PASS",
+  "checked": "25-1065.00 r3 only (15-1241.01 and followups.json unchanged and passed). Hash matched; lean_check LEAN_OK; lane_check LANE_OK. Script diff r2 vs r3: differing paths are only batch, derivedFrom, notes.precedentMethod, notes.precedentsUsed[0], productGapsNote, product text of rows 6034, 6035, 6038, 6041, 6048, 6051, revision, timing.r3; a character-level diff of those rows shows only '18'->'19' dossiers, 'all 17'->'all 18' (6038) and the inserted '(19 certified 25-1 payloads at atlas 51a00b4)'; every productGaps status is identical to r2 (asserted by script), counts 0 covered / 7 partial / 15 missing as stated. Counts recomputed at atlas 51a00b4: ledgers read with git show 51a00b4:ledgers/CL-LEAN-*-A*-r*.json (last A444), latest driveFileId entry per id gives 19 certified 25-1 payloads (L395 25-1121.00 included), every payload sha256-matched; statements normalised as the dossier states (lecture task cut before ' such as '). All 22 'N of M agree' in productGapsNote reproduce exactly (0 mismatches), including 6033 11 of 11, 6041 9 of 9, 6034/6048/6051 16 of 18, 6035 14 of 16, 6038 18 of 18; row 6038 'all 18' and row 6041 'all 9' reproduce; L395 agrees with every status so no precedent disagreement is added. The precedent list names 19 dossiers including L395 (25-1121.00). The stale '17 certified' text remains only inside revision.changes quoting old wording. Earlier fixes (booking-per-student removed, row ids) unchanged from the r2 check.",
+  "followUpVerdict": {
+    "file": "followups.json",
+    "sha256": "8e15e2ef8de49f5661152111b75ed3795d2fda0420866a94acee16f1a8a7f2e6",
+    "result": "PASS (unchanged)",
+    "text": "Unchanged file; 0 new rows, 0 amendments."
+  },
+  "findings": [
+    {
+      "severity": "note",
+      "text": "The counts are correct at the named commit 51a00b4. Later ledgers may add 25-1 dossiers (e.g. 25-1065.00 itself once certified); not a hold under the stated rule.",
+      "fix": "None."
+    }
+  ]
+}
