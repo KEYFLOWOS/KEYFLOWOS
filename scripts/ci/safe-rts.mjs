@@ -36,6 +36,17 @@ export const SHARED_FOUNDATION_EXACT = new Set([
   '.nvmrc',
 ]);
 
+export const LOCKFILE_BASENAMES = new Set([
+  'pnpm-lock.yaml',
+  'package-lock.json',
+  'yarn.lock',
+  'bun.lockb',
+  'bun.lock',
+  'requirements.txt',
+  'poetry.lock',
+  'uv.lock',
+]);
+
 function normalizePath(p) {
   return String(p || '').replace(/\\/g, '/').replace(/^\.\//, '').trim();
 }
@@ -44,6 +55,8 @@ export function isSharedFoundationPath(filePath) {
   const norm = normalizePath(filePath);
   if (!norm) return true;
   if (SHARED_FOUNDATION_EXACT.has(norm)) return true;
+  const basename = norm.slice(norm.lastIndexOf('/') + 1);
+  if (LOCKFILE_BASENAMES.has(basename)) return true;
   return SHARED_FOUNDATION_PREFIXES.some((prefix) => norm.startsWith(prefix));
 }
 
@@ -101,7 +114,12 @@ export function classifyChangedPaths(changedFiles, { eventName = 'pull_request' 
       runE2e = true;
     } else if (f.startsWith('apps/voice-agent/')) {
       runServer = true;
-    } else if (f.startsWith('services/compute-engine/') || f.startsWith('services/intelligence-harvester/') || f.endsWith('.py')) {
+    } else if (
+      f.startsWith('apps/compute-engine/') ||
+      f.startsWith('services/compute-engine/') ||
+      f.startsWith('services/intelligence-harvester/') ||
+      f.endsWith('.py')
+    ) {
       runPython = true;
     } else if (f.startsWith('scripts/agent-control/')) {
       runWorkerProof = true;

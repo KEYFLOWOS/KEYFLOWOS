@@ -157,8 +157,21 @@ export function computeFacfCulpritPosterior({
   if (!Array.isArray(observations)) {
     throw new TypeError('computeFacfCulpritPosterior: observations must be an array');
   }
-  if (!(baseFlakeRate > 0 && baseFlakeRate < trueFailRate && trueFailRate < 1)) {
+  if (
+    typeof baseFlakeRate !== 'number' ||
+    typeof trueFailRate !== 'number' ||
+    !Number.isFinite(baseFlakeRate) ||
+    !Number.isFinite(trueFailRate) ||
+    !(baseFlakeRate > 0 && baseFlakeRate < trueFailRate && trueFailRate < 1)
+  ) {
     throw new RangeError('computeFacfCulpritPosterior: require 0 < baseFlakeRate < trueFailRate < 1');
+  }
+  if (
+    typeof priorFlakeHypothesis !== 'number' ||
+    !Number.isFinite(priorFlakeHypothesis) ||
+    !(priorFlakeHypothesis > 0 && priorFlakeHypothesis < 1)
+  ) {
+    throw new RangeError('computeFacfCulpritPosterior: require 0 < priorFlakeHypothesis < 1');
   }
 
   const n = batchPrNumbers.length;
@@ -188,21 +201,37 @@ export function computeFacfCulpritPosterior({
   const weights = logScores.map((s) => ({ ...s, w: Math.exp(s.ll - maxLl) }));
   const totalW = weights.reduce((acc, s) => acc + s.w, 0);
 
-  const posteriors = weights.map((s) => ({
+  // Compute exact unrounded probabilities + largest-remainder 4-decimal rounding so display sums to 1.0000
+  const SCALE = 10_000;
+  const rawItems = weights.map((s) => {
+    const rawProbability = s.w / totalW;
+    const scaled = rawProbability * SCALE;
+    const floored = Math.floor(scaled);
+    return { ...s, rawProbability, floored, rem: scaled - floored };
+  });
+  let remainderUnits = SCALE - rawItems.reduce((acc, r) => acc + r.floored, 0);
+  const byRemainder = [...rawItems].sort((a, b) => b.rem - a.rem);
+  for (let i = 0; i < remainderUnits; i++) {
+    byRemainder[i % byRemainder.length].floored += 1;
+  }
+
+  const posteriors = rawItems.map((s) => ({
     key: s.key,
     index: s.index,
     prNumber: s.prNumber,
-    probability: Number((s.w / totalW).toFixed(4)),
+    rawProbability: s.rawProbability,
+    probability: Number((s.floored / SCALE).toFixed(4)),
   }));
 
-  const sorted = [...posteriors].sort((a, b) => b.probability - a.probability);
+  const sorted = [...posteriors].sort((a, b) => b.rawProbability - a.rawProbability);
   const top = sorted[0];
+  const flakeEntry = posteriors.find((p) => p.key === 'NO_CULPRIT_FLAKE');
 
   return {
     mostLikely: top,
-    flakeProbability: posteriors.find((p) => p.key === 'NO_CULPRIT_FLAKE').probability,
+    flakeProbability: flakeEntry.probability,
     posteriors,
-    confidentCulprit: top.key !== 'NO_CULPRIT_FLAKE' && top.probability >= 0.85,
-    confidentFlake: top.key === 'NO_CULPRIT_FLAKE' && top.probability >= 0.7,
+    confidentCulprit: top.key !== 'NO_CULPRIT_FLAKE' && top.rawProbability >= 0.85,
+    confidentFlake: top.key === 'NO_CULPRIT_FLAKE' && top.rawProbability >= 0.7,
   };
 }

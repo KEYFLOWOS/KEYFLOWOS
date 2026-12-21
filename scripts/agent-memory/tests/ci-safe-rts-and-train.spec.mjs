@@ -19,6 +19,9 @@ test('CI-SAFE-RTS-01 & Merge Train Planner (RD-DOSSIER-003)', async (t) => {
     assert.equal(classifyChangedPaths(['packages/shared/src/index.ts']).runAll, true);
     assert.equal(classifyChangedPaths(['.github/workflows/ci-cd.yml']).runAll, true);
     assert.equal(classifyChangedPaths(['pnpm-lock.yaml']).runAll, true);
+    assert.equal(classifyChangedPaths(['apps/web/pnpm-lock.yaml']).runAll, true);
+    assert.equal(classifyChangedPaths(['apps/web/package-lock.json']).runAll, true);
+    assert.equal(classifyChangedPaths(['apps/compute-engine/requirements.txt']).runAll, true);
     assert.equal(classifyChangedPaths(['scripts/ci/verify-vitest-shards.mjs']).runAll, true);
     assert.equal(classifyChangedPaths(['brand-new-top-level/foo.ts']).runAll, true);
   });
@@ -99,7 +102,14 @@ test('CI-SAFE-RTS-01 & Merge Train Planner (RD-DOSSIER-003)', async (t) => {
     assert.equal(one.culprit, 7);
   });
 
-  await t.test('NC-FACF-NOISY-BISECT: Google FACF posterior isolates deterministic culprit and flags flaky noise', () => {
+  await t.test('NC-FACF-NOISY-BISECT: Google FACF posterior validates priors, normalizes to 1.0000, uses unrounded thresholds, and flags flaky noise', () => {
+    for (const badPrior of [0, 1, -0.1, 1.5, Number.NaN]) {
+      assert.throws(
+        () => computeFacfCulpritPosterior({ batchPrNumbers: [1, 2], observations: [], priorFlakeHypothesis: badPrior }),
+        RangeError,
+      );
+    }
+
     // Deterministic transition at index 2 (PR #503): idx 0,1 pass; idx 2,3 fail
     const real = computeFacfCulpritPosterior({
       batchPrNumbers: [501, 502, 503, 504],
@@ -110,11 +120,20 @@ test('CI-SAFE-RTS-01 & Merge Train Planner (RD-DOSSIER-003)', async (t) => {
         { index: 3, passed: false },
       ],
     });
-    const sumReal = real.posteriors.reduce((a, p) => a + p.probability, 0);
-    assert.ok(Math.abs(sumReal - 1) < 0.01, `Posteriors must sum to 1 (got ${sumReal})`);
+    const sumReal = Number(real.posteriors.reduce((a, p) => a + p.probability, 0).toFixed(4));
+    assert.equal(sumReal, 1, `Display posteriors must sum to exactly 1.0000 (got ${sumReal})`);
     assert.equal(real.mostLikely.prNumber, 503);
     assert.equal(real.confidentCulprit, true);
     assert.equal(real.confidentFlake, false);
+
+    // Unrounded boundary guard: rawProbability < 0.85 (even if rounding to 0.8500) must NOT set confidentCulprit=true
+    const boundary = computeFacfCulpritPosterior({
+      batchPrNumbers: [601],
+      observations: [],
+      priorFlakeHypothesis: 0.15004,
+    });
+    assert.ok(boundary.mostLikely.rawProbability < 0.85);
+    assert.equal(boundary.confidentCulprit, false, 'Must compare unrounded rawProbability against 0.85 threshold');
 
     // Flaky noise signature: PR #503 failed once then passed 3x on rerun while #504 also passed
     const flaky = computeFacfCulpritPosterior({
