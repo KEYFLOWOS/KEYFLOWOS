@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L509",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9023.00-L509.json",
+  "sha256": "29ef675db766247b270a0ac60bc0b25b04db36c0990910f2faee4b2150498451"
+ },
+ "result": "HOLD",
+ "checked": "51-9023.00 Mixing and Blending Machine Operators. sha256 matched. lean_check LEAN_OK, lane_check LANE_OK, `python3 /home/user/work/scratch/dutyscan.py LEAN-*.json` (both payloads) DUTYSCAN_OK. By script from the pinned CSVs: all 20 tasks (18 Core, 2 Supplemental), text, type, IM values and row numbers, 'above N' ranks and order, 180 rating rows, 8 software rows, occupation_data:912, emerging_tasks 0, related_occupations ordinals and lines at 16842-16861, certified/not-certified status of related ids, relevance.csv:912, lane allocation :629. Recount: 0 covered, 1 partial (12407), 19 missing; 12410 and 12411 missing (reading; compounding) is right under the rating rule. Every path:line cite printed at 8a79663928 with git show and read; no checkout. Calendar create dialog defaults to PRIVATE but the server sets the creator as staff and assignee and the owner bypasses visibility, so 'the owner reads' holds. 'certified L### row N (text; occ, status, ledger)' claims in both payloads and followups (161 distinct) matched ledger, payload sha256, status and O*NET text on local copies; same-task-text search (574 of 875 certified payloads local) finds only L506 12379/12385/12390/12391; partial rows of 51-3, 51-4 and 51-9 siblings listed; L485 row 4948/4949/4951/4956/4958/4959, L500r2, L504 and the L089c3 note in A532 confirmed; L507 rows 7584/7576 missing. Term search (3,431 files, formulas 54 lines/21 files, others 0), WORK-LEDGER (106/361/171, 3 and 0 rows), emit search (0; booking 14), onboarding replay reproduced. Holders read in their files: L046, L207, L304, L083, L317 r2, L381, L441, L003, L218, L011, L425, L186, L423 (receiving lab only). Absolute-word sentences listed by script (well over 15) and the product claims checked against code. Bracket/trailing-text scan clean. Journey steps checked against v1 pages; ownedEvents empty; licensing and T&T UNVERIFIED with nothing invented.",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "HOLD. A gap is named as held that the cited drafts do not hold. Row 12407's 'Not held' list and records 'Batch record as fields (not held)' include each ingredient LOT and weight; notes.followUps says the gap of 12407 is held by drafts read in their files and named on the row (L046 with L207, L304, L083 and L317). A script search of all five named drafts finds 0 occurrences of 'lot'/'lots': L046 (3) issues materials from stock by movement and holds no lot, and L317 holds the formula and its version only. Same kind of hold as L506 17-2072.00 (charts from typed figures) and L401.",
+   "fix": "On row 12407 (followUp), records 'Batch record as fields', notes.followUps and followups.json rowsNote/amendsDraftsNote, name the holder of per-batch ingredient lots, as certified L452r2 row 4919 does: planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, batch captured at goods receipt) and point (2) of L040 FU-ATLAS-PRODUCE-INTAKE (lot carried through processing, by analogy); or say plainly that no draft or planned item holds it. Also cite L381 (1) for the named mixer/machine (it is in the same 'Not held' sentence). No new draft appears needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 4 has the operator type 'the drums filled' into the batch event's description before step 5 unloads the batch into drums. KEYFLOW event descriptions are set only at creation, so a count not yet known cannot be added to that event later.",
+   "fix": "Create the event after filling (order the steps so), or record the drum count in a contact or booking note."
+  },
+  {
+   "severity": "minor",
+   "text": "The frame is a plant that makes and sells product. D-150 drops the Schedule hub (the nav door to Calendar and Bookings) for a business set to sell products (apps/web/src/lib/nav-config.ts:229, 463-468); the default is 'both' and contact notes remain, so the partial stands (same treatment as the L507 reviews).",
+   "fix": "Say so on row 12407."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 4 says the owner reads the calendar event, but roleAccess gives the owner no bookings entry (the owner preset is admin, so nothing is blocked).",
+   "fix": "Add owner bookings read."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L509",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9161.00-L509.json",
+  "sha256": "1690b870200eff0162e60d5742e22fd180136ce655de15f2318fe66c1830afb0"
+ },
+ "result": "PASS",
+ "checked": "51-9161.00 Computer Numerically Controlled Tool Operators. sha256 matched. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. By script from the pinned CSVs: all 27 tasks (24 Core, 3 Supplemental), text, type, IM, row numbers, ranks and order, 243 rating rows, all 58 software rows with Hot 9 / In Demand 1, occupation_data:928, emerging_tasks 0, related_occupations 17162-17181, relevance.csv:928, lane allocation :630. Recount 0 covered, 0 partial, 27 missing. A regex over the 27 task statements for record|log|stock|inventor|report|document|maintain|order|schedul matches only 11949 (maintain machines): no task names a production record, log or business-kept stock. CNC programming rows missing, consistent with certified L493 23937, L491 3110 and L417 23998; sibling partial rows of 51-4 and 51-9 listed by script. Cites read at 8a79663928 with git show. Precedent claims matched ledger, sha256, status and text. CNC/G-code/lathe/coolant/machine-shop term searches 0 lines in 3,431 files, WORK-LEDGER 0 rows, emit search 0 (booking 14), onboarding replay (Retail 1.1 via 'shop') reproduced. L381, L441, L083, L003, L218, L011 read in their files and hold what the rows say. Absolute-word sentences listed by script (well over 15) and product claims checked. Bracket/trailing-text scan clean. Journey, roleAccess, approvals, empty ownedEvents and UNVERIFIED licensing/T&T checked.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records 'Job setup with program revision and first-part results (not held)' includes the drawing per job; its basis names L046, L381, L441 and L083 but not L011 FU-ATLAS-RECORD-FILING, which is what holds a filed drawing.",
+   "fix": "Add L011 to that basis."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote places Work inspection software (an industrial control row) both in the group called the shop's machine programming and control software and in the separate 'not claimed' list.",
+   "fix": "Name it once."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L509",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "a289cf243ad8219b0b32e6d194a455ea1cea9ac7bb1f2fa5aaf008ceceb2a47a"
+ },
+ "result": "HOLD",
+ "checked": "followups.json only. sha256 matched. rows and amendsDrafts are empty. WORK-LEDGER counts (106/361/171; 3 rows for mix/blend/formula, 0 for CNC) reproduced; draft search reproduced exactly (559 files, 789 entries; mix|blend 18, formula 10, CNC 2, G-code/part program 1). Holders named in checkedAgainst and rowsNote read in their files; 'lot' searched across the drafts named for row 12407 and across all drafts on disk; planned MD-INV-BATCH-EXPIRY-SERVER read at PROGRAMME-PLAN-001.json:17576 on the pin. Bracket/trailing-text scan clean.",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "HOLD. rowsNote says the partial row 12407 is held by L046 with its L207, L304 and L083 amendments and, by analogy, L317. The row's gap includes each ingredient lot, which none of those drafts names.",
+   "fix": "On row 12407 (followUp), records 'Batch record as fields', notes.followUps and followups.json rowsNote/amendsDraftsNote, name the holder of per-batch ingredient lots, as certified L452r2 row 4919 does: planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, batch captured at goods receipt) and point (2) of L040 FU-ATLAS-PRODUCE-INTAKE (lot carried through processing, by analogy); or say plainly that no draft or planned item holds it. Also cite L381 (1) for the named mixer/machine (it is in the same 'Not held' sentence). No new draft appears needed."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "(no new rows)",
+   "verdict": "ACCEPT"
+  },
+  {
+   "id": "(no amendments)",
+   "verdict": "ACCEPT; no new draft needed, but the holder attribution for 12407 must be corrected"
+  }
+ ]
+}

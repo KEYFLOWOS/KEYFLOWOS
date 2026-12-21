@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L509",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "8d9cddd08584798cfc4132e3137e2b91ec6adde8014e19ecde8435f7432a4ec3"
+ },
+ "result": "PASS",
+ "checked": "followups-r2.json against followups.json (a289cf24). sha256 matched. Changed: batch, writtenUtc, checkedAgainst, rowsNote, amendsDraftsNote, revision; rows and amendsDrafts remain empty. Truncation scan clean over 17 strings. WORK-LEDGER on pin 8a79663928 reproduced (106/361/171; 3 rows and 0 rows). Draft search reproduced: 560 files older than the payload (561 now), 789 entries, mix|blend 18, formula 10, CNC 2, G-code 1. The r1 HOLD is fixed: rowsNote and amendsDraftsNote name each draft for what it holds, add L381 (1) for the mixer and state the ingredient lot per batch as not held, with L040 (2) and MD-INV-BATCH-EXPIRY-SERVER near only; those were read at their source. lean_check and lane_check apply to dossiers, not to this file.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The holders named as near the ingredient lot per batch omit point (4) of the L427 amendment of FU-ATLAS-PRODUCE-INTAKE (lean-L427/followups.json: a feedstock lot carried into the batch it is issued to, for a biofuels plant collecting a liquid feedstock, waiting on an owner ruling). It is also by analogy only, so 'held by none of the named drafts' stays true and no rating changes.",
+   "fix": "Name L427 (4) beside L040 (2) at the next touch; read 'plainly not held' as 'not held for a blending plant's purchased chemicals'."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "(no new rows)",
+   "verdict": "ACCEPT"
+  },
+  {
+   "id": "(no amendments)",
+   "verdict": "ACCEPT"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L509",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9023.00-L509r2.json",
+  "sha256": "7566d34b5b03ed6dd661b9842c0a7692bee453ea7c0befbdbc6663af037776d5"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 51-9023.00 r2 against r1 (29ef675d) after the r1 HOLD. sha256 matched. Full recursive diff: changed keys are batch, records[4].basis, journey[4] and [5], productGaps 12407 product and followUp, roleAccess (8 to 9), notes.followUps and the new revision block; every change is listed and no status moved (0 covered, 1 partial 12407, 19 missing). lean_check LEAN_OK, lane_check LANE_OK, dutyscan.py with the L509 51-9161.00 payload DUTYSCAN_OK, atlas at 6c4373de. Truncation scan (bracket balance, trailing fragments) clean over 370 strings. Lot HOLD fixed: each named point read in its draft file (L046 (1)(3)(5), L207 (1), L304 (1), L083 (2)(3), L317 (1)(2), L381 (1)); a script finds no 'lot' in those production-order entries; L040 (2) holds a lot from intake through processing and is called near only; MD-INV-BATCH-EXPIRY-SERVER read at PROGRAMME-PLAN-001.json:17576 on pin 8a79663928, status todo. Journey: unloading (12412) now precedes the calendar event (12407). D-150 statement checked at nav-config.ts:229 and 463-468 and business-meta.ts:127-128 (default both). roleAccess owner bookings read: module-vocabulary.ts ROLE_DEFAULT_SCOPES OWNER is admin on every module but connect, bookings included, and team/page.tsx:117-123 matches, so the entry claims no access the product does not grant. Calendar create (calendar.controller.ts:448-451; create-event-dialog.tsx:165-174; calendar-query.service.ts:381-388) re-read. git show only; no checkout. O*NET facts and unchanged rows rest on the r1 review.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The holders named as near the ingredient lot per batch omit point (4) of the L427 amendment of FU-ATLAS-PRODUCE-INTAKE (lean-L427/followups.json: a feedstock lot carried into the batch it is issued to, for a biofuels plant collecting a liquid feedstock, waiting on an owner ruling). It is also by analogy only, so 'held by none of the named drafts' stays true and no rating changes.",
+   "fix": "Name L427 (4) beside L040 (2) at the next touch; read 'plainly not held' as 'not held for a blending plant's purchased chemicals'."
+  }
+ ]
+}
