@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L482",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6021.00-L482.json",
+  "sha256": "be48a27d6d7d1234c07135efe4b65ea57e3d47ec1d1505ece2ae03fc9157ccbe"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "582b9bc54952dd9d142bf77d11228bbb68221243126037bbe1af269864a0bdeb"
+ },
+ "result": "PASS",
+ "checked": "51-6021.00 Pressers, Textile, Garment, and Related Materials. All three hashes matched; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. 28 rows, all missing, statement count matches. O*NET by script: 28 tasks (20 Core, 8 Supplemental), task_statements rows 16628-16655, 252 rating rows, 3 software rows (2 Hot, 0 In Demand), occupation_data row 875, titles 7138-7147, related 16162-16181, emerging 0; every task text, type and IM value matches and the 'above N' ranks recompute exactly. 53 distinct product cites at pin b6402d57 all exist with lines in range (staff preset, NONE_FOR_EVERY_ROLE connect, FREE plan, nine approval types, Invoice and InvoiceItem fields, booking and contact models, plans.ts:154 pressing, manual-setup-step.tsx:564). All 28 missing ratings are consistent with the rule (physical operating of presses, machines and garments, with no v1 page doing part of the duty), with certified L457, L468 and L416 (12142 pressing, 12119, 12117, 12126/12135 missing), and with the reverse check against L091c3 12182 and 12190 handled on rows 14038 and 14059. Precedent citations resolve to current certified payloads with matching status. Roles: the presser holds operations read only and no role uses the document generator, so no generator-without-operations-write; ownedEvents is empty so no emitter-less prefix; no upload list claimed complete. No law, board, licence or regulated-data claim (ttNote unverified). Counts reproduced: term search over 3431 files (garments 0, dry-clean/laundry 0, pressers/pressing 2 lines in 2 files), emit search 0 lines, WORK-LEDGER 0 matching rows, follow-up drafts (garments 5, dry-clean/laundr 3, prosthe 5, press 0). Onboarding matcher replay: garment pressing, laundry fall back to consulting, dry cleaner goes to cleaning, dry cleaning and pressing shop goes to retail on a tie, as the dossier states. followups.json: rows [] and amendsDrafts [], named holders (L091 point 1 ticket per garment, L087, L001r2, L002, L003, L004, L007) exist and hold what the rows say. String scan over every string (422 in the dossier): brackets balanced, no ': .' or trailing colon, comma, semicolon or open bracket, no cut mid-list; the 9 long strings not ending in a full stop end on complete phrases.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The scope statement for 'dry cleaning and pressing shop' resolves to retail only because retail ties with cleaning at 1.1 and the first template wins; the dossier states the result but not that it is a tie.",
+   "fix": "Add 'a tie with cleaning, first template wins' to the statement."
+  },
+  {
+   "severity": "minor",
+   "text": "Several rows say 'each recipient a contact created at crm write'. The composer accepts any typed address, so a contact is not required; the phrase is boilerplate from certified payloads.",
+   "fix": "Say 'a recipient typed or chosen from contacts'."
+  }
+ ]
+}

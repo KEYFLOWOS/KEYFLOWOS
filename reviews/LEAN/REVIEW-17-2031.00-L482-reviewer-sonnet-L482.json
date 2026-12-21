@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L482",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2031.00-L482.json",
+  "sha256": "0bcbe3302a6f76452407393ad269f8fec4159eb22ef61eda4d3c1eba9df706d7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "582b9bc54952dd9d142bf77d11228bbb68221243126037bbe1af269864a0bdeb"
+ },
+ "result": "PASS",
+ "checked": "17-2031.00 Biomedical Engineers. All three hashes matched; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. 30 rows (5 partial, 25 missing, 0 covered), statement count matches. O*NET by script: 30 tasks (23 Core, 7 Supplemental), task_statements rows 3099-3128, 270 rating rows, 134 software rows (33 Hot, 5 In Demand), occupation_data row 156, titles, related, emerging 0; every task text, type and IM value matches and the 'above N' ranks in coreDutiesSelectionNotes recompute exactly. Pinned product cites at KEYFLOWOS b6402d57 (read on a git archive, no checkout): 93 distinct cites, all files exist, lines in range, key lines read (compose-modal one email per recipient, ContactNote, DocumentInstance without contact, document statuses, uploads allow-list, BookingStatus, booking-form staff, staff preset, TimeLogWidget, Quote acceptedAt, nine approval types, policy tiers, defer-v1plus for projects/budgets/procurement/suppliers, owner-only equipment register save). 132 precedent citations all resolve to the current certified payload with matching status; 156 text mentions match. Partial rows judged against LC-D55c/LC-D63b/LC-D64: 21856, 18604, 21840 (written documents, Gmail send plus contact note, no AI call, no D-381 claim) consistent with L475 3588, L463r2 18129/18146, L415r2 16488; 21854 (schedule, stock, money of a team) consistent with L174c2 18151 and L471 1357; 21855 (capital spending request) is a defensible partial because the row marks time line and estimate as missing and rates only the written request, though the corpus is mixed (L257 15838, L205c1 14680, L471 1361 missing; L385 16309, L373 21893 partial); 21853 (experiment database) missing is accepted against L372 16259 and L463r2 18133, a lab study record is not job-level test data and L222 point 3 / L432 hold typed runs as a product gap. No clinical datum and no partial on D-381. Roles: employee engineer has operations write, so no generator-without-operations-write; ownedEvents is empty so no emitter-less prefix; no upload list claimed complete. Licensing/ttNote unverified, no law, board or regulated-data claim. Counts reproduced: term search over 3431 files (bioengineer/biomedical 5 lines in 3 files, medical equipment 4 in 4, prosthe 0), emit search (4 and 14 lines), WORK-LEDGER 106/361/171 with 0 matching rows, follow-up drafts 789 entries (bioengineer/biomedical 0, medical equipment 3, experiment 2), onboarding matcher replay. followups.json: rows [] and amendsDrafts [], every named holder draft exists and says what the row claims (L087, L222, L071, L271, L091, L416 and others). String scan over every string (1101 in the dossier): brackets balanced, no ': .' or trailing colon, comma, semicolon or open bracket, no cut mid-list; the 9 long strings not ending in a full stop end on complete phrases.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 21855 (capital spending request) is rated partial on the written request alone, but the corpus rates comparable planning rows missing (L257 15838, L205c1 14680, L471 1361) and L385 16309 says planning stays missing even when a document can describe the plan. The row itself flags time line and estimate as missing, so the rating is defensible but inconsistent.",
+   "fix": "Keep partial, or reconsider to missing in the LC-D63c consistency pass; name L471 1361 and L257 15838 in the row note."
+  },
+  {
+   "severity": "minor",
+   "text": "followUp for 21853 says L222 holds 'plans by version', but L222 point (3) also holds runs with conditions and measurements as typed values, while the row says the experiment database belongs outside KEYFLOW. The L271 amendment says who may read participants' answers is an owner ruling, not that storing answers is the open owner question. No partial rests on either.",
+   "fix": "Word the 21853 followUp as 'L222 point (3) holds runs as typed values; the study record itself is not kept' and quote the L271 sentence as written."
+  },
+  {
+   "severity": "minor",
+   "text": "Several rows say 'each recipient a contact created at crm write'. The composer accepts any typed address, so a contact is not required; the phrase is boilerplate carried from 12 certified payloads.",
+   "fix": "Say 'a recipient typed or chosen from contacts'."
+  },
+  {
+   "severity": "minor",
+   "text": "The follow-up-draft count of files reads 936 now against the 934 the author states; entries still total 789, so no claim rests on it.",
+   "fix": "None, or restate as 'at the pinned atlas'."
+  }
+ ]
+}
