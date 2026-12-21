@@ -32,10 +32,11 @@
  * run-manifests.mjs.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { verifyRelease0Witness } from './witness.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(SCRIPT_DIR, '..', '..');
@@ -130,14 +131,43 @@ function main() {
   const index = JSON.parse(readFileSync(INDEX_PATH, 'utf8'));
   const work = mkdtempSync(join(tmpdir(), 'kf-release0-'));
   const reportPath = join(work, 'release0-vitest.json');
+  const witnessEnv = (process.env.KF_RELEASE0_WITNESS ?? '').trim();
   let result;
   try {
-    // 1. Every Release 0 manifest at this head; the report stays for step 3.
-    const runManifestsExit = run(
-      process.execPath,
-      [RUNNER, '--only', index.manifests.join(','), '--keep-report', reportPath, ...args],
-      REPO_ROOT,
-    );
+    // 1. Every Release 0 manifest at this head; either verified from a fresh same-job
+    //    cryptographic HEAD-bound witness (KF_RELEASE0_WITNESS) or run live.
+    let runManifestsExit;
+    if (witnessEnv) {
+      const witnessPath = resolve(REPO_ROOT, witnessEnv);
+      if (!existsSync(witnessPath)) {
+        console.error(`proof:release0: KF_RELEASE0_WITNESS file not found: ${witnessPath}`);
+        runManifestsExit = EXIT.REJECTED;
+      } else {
+        let parsedWitness = null;
+        try {
+          parsedWitness = JSON.parse(readFileSync(witnessPath, 'utf8'));
+        } catch (err) {
+          console.error(`proof:release0: KF_RELEASE0_WITNESS malformed JSON: ${err instanceof Error ? err.message : String(err)}`);
+        }
+        const checked = verifyRelease0Witness(parsedWitness, { index, scriptDir: SCRIPT_DIR });
+        if (!checked.ok) {
+          console.error(`proof:release0: HEAD-bound witness REJECTED (${checked.reasons.join('; ')})`);
+          runManifestsExit = EXIT.REJECTED;
+        } else {
+          writeFileSync(reportPath, JSON.stringify(checked.report));
+          console.log(
+            `proof:release0: verified cryptographic HEAD-bound witness (${index.manifests.length} Release 0 manifests re-evaluated at HEAD ${parsedWitness.gitHead})`,
+          );
+          runManifestsExit = 0;
+        }
+      }
+    } else {
+      runManifestsExit = run(
+        process.execPath,
+        [RUNNER, '--only', index.manifests.join(','), '--keep-report', reportPath, ...args],
+        REPO_ROOT,
+      );
+    }
     // 2. The coverage spec, even when step 1 failed: its own findings are part of the verdict.
     const specArgs = ['run', THIS_SPEC];
     const specExit = existsSync(VITEST_BIN)

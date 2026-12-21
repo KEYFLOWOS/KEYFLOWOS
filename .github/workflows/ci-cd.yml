@@ -103,13 +103,23 @@ jobs:
       - name: Enforce U05-R1 model authorization AST & mutation-negative controls (LC-D40a)
         run: node --test scripts/ci/u05-r1-model-auth-ast.spec.mjs
 
+      - name: Restore TypeScript incremental check caches
+        uses: actions/cache@v6
+        with:
+          path: |
+            apps/server/.tsbuildinfo-check
+            apps/web/.tsbuildinfo-check
+          key: tsc-check-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'tsconfig.base.json', 'apps/server/tsconfig.json', 'apps/web/tsconfig.json') }}-${{ github.sha }}
+          restore-keys: |
+            tsc-check-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'tsconfig.base.json', 'apps/server/tsconfig.json', 'apps/web/tsconfig.json') }}-
+
       - name: Type check server
         # The server type-check needs ~4.1 GB of heap on main itself (measured
         # with --incremental false); the runner's Node default is ~4 GB, so tsc
         # died mid-build. This raises the ceiling only; no check is skipped.
         env:
           NODE_OPTIONS: --max-old-space-size=6144
-        run: cd apps/server && npx tsc --noEmit
+        run: cd apps/server && npx tsc --noEmit --incremental --tsBuildInfoFile .tsbuildinfo-check
 
       - name: Type check server tests
         # P290 (FG-SERVER-TESTS-UNTYPED): gates 100% of server spec/test files
@@ -146,7 +156,7 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'http://localhost:5000' }}
 
       - name: Type check web
-        run: cd apps/web && npx tsc --noEmit
+        run: cd apps/web && npx tsc --noEmit --incremental --tsBuildInfoFile .tsbuildinfo-check
 
       # Launch verifier contract (V1-20, PRS-M01): readiness must reject a
       # degraded JSON body even when the HTTP status is 200. The shell spec
@@ -908,9 +918,11 @@ jobs:
         run: cd apps/server && pnpm run build
 
       - name: Evaluate every proof manifest at this head
-        run: node scripts/proof-admission/run-manifests.mjs --skip-build
+        run: node scripts/proof-admission/run-manifests.mjs --skip-build --write-witness .proof/manifests-witness.json
 
       - name: Release 0 exit proof (proof:release0)
+        env:
+          KF_RELEASE0_WITNESS: .proof/manifests-witness.json
         run: pnpm --filter server proof:release0 --skip-build
 
   # FU-CI-SHARD-PARALLEL (P24, C4): non-DB web, @keyflow/api, K12 evaluator,
