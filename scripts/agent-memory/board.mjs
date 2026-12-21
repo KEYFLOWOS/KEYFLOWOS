@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { mdCell, publicLeaks } from './lib.mjs';
-import { buildNext, validateLedger, ledgerKnownIds, externalIdErrors, STAGES, PARTIES, LEDGER_PATH, V1_STATUS_PATH, PROGRAMME_PLAN_PATH } from './next.mjs';
+import { buildNext, validateLedger, ledgerKnownIds, externalIdErrors, STAGES, PARTIES, CLOSED_STAGES, LEDGER_PATH, V1_STATUS_PATH, PROGRAMME_PLAN_PATH } from './next.mjs';
 import { parseLedger, loadLedger, activeIssue } from '../agent-control/lib/control-room.mjs';
 
 export { LEDGER_PATH };
@@ -27,7 +27,6 @@ export const BOARD_OUT_MD = 'docs/reconstruction/handoff/BOARD.md';
 
 export const FOLLOW_UP_STATUSES = ['todo', 'in-progress', 'done'];
 export const OWNER_QUESTION_STATUSES = ['open', 'answered'];
-const CLOSED_STAGES = new Set(['merged', 'deployed', 'done']);
 const PRIORITY_RANK = { P0: 0, P1: 1, P2: 2, P3: 3 };
 const rank = (p) => PRIORITY_RANK[p] ?? 9;
 // Code-point order, never locale order: the same bytes on every machine.
@@ -269,8 +268,8 @@ function main() {
   if (args.includes('--stdout')) { process.stdout.write(md); return; }
   const out = join(root, BOARD_OUT_MD);
   if (args.includes('--check')) {
-    const current = existsSync(out) && readFileSync(out, 'utf8') === md;
-    console.log(`${BOARD_OUT_MD}: ${current ? 'current' : 'STALE: run node scripts/agent-memory/board.mjs'}`);
+    const current = existsSync(out) && readFileSync(out, 'utf8').replace(/\r\n/g, '\n') === md;
+    console.log(`${BOARD_OUT_MD}: ${current ? 'current' : 'STALE: run node scripts/agent-memory/board.mjs (after status.mjs)'}`);
     if (!current) process.exit(1);
     return;
   }
