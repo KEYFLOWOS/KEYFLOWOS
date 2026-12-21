@@ -40,8 +40,51 @@ function toMs(value) {
   return null;
 }
 
-function patternMatchesMain(pattern) {
-  return pattern === 'main' || pattern === '*' || pattern === '**';
+const REQUIRED_PR_ACTIVITY_TYPES = ['opened', 'synchronize', 'reopened'];
+
+function escapeRegexChar(ch) {
+  return ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Evaluate a GitHub Actions branch glob pattern against `branch` (e.g. 'main').
+ * Supports `*` (any chars except `/`), `**` (any chars including `/`), `?` (single non-`/` char).
+ */
+function globMatchesBranch(pattern, branch) {
+  if (typeof pattern !== 'string' || !pattern) return false;
+  let rx = '^';
+  for (let i = 0; i < pattern.length; i += 1) {
+    if (pattern[i] === '*' && pattern[i + 1] === '*') {
+      rx += '.*';
+      i += 1;
+    } else if (pattern[i] === '*') {
+      rx += '[^/]*';
+    } else if (pattern[i] === '?') {
+      rx += '[^/]';
+    } else {
+      rx += escapeRegexChar(pattern[i]);
+    }
+  }
+  rx += '$';
+  return new RegExp(rx).test(branch);
+}
+
+/**
+ * Evaluate GitHub Actions ordered `branches` / `branches-ignore` pattern lists for `main`.
+ * Negations (`!pattern`) override earlier matches in order.
+ */
+function orderedPatternsMatchMain(patterns) {
+  let matched = false;
+  for (const raw of patterns) {
+    const pat = String(raw ?? '').trim();
+    if (!pat) continue;
+    if (pat.startsWith('!')) {
+      if (globMatchesBranch(pat.slice(1), 'main')) matched = false;
+    } else if (globMatchesBranch(pat, 'main')) {
+      matched = true;
+    }
+  }
+  return matched;
 }
 
 function parseInlineYamlList(text) {
@@ -52,8 +95,76 @@ function parseInlineYamlList(text) {
 }
 
 /**
- * Extract effective workflow job check names and pull_request trigger/path/branch filters from YAML text.
- * Deterministic line-based parser (zero third-party YAML deps).
+ * Parse an inline YAML flow mapping on `pull_request: { ... }`, returning
+ * `{ known: true, paths, branches, branchesIgnore, types }` or `{ known: false }`
+ * for fail-closed handling of unrecognized/complex flow mappings.
+ */
+function parseInlinePullRequestMapping(raw) {
+  const inner = raw.slice(1, -1).trim();
+  if (!inner) return { known: true, hasPathFilter: false, branches: null, branchesIgnore: null, types: null };
+  // Split top-level comma-separated entries respecting nested brackets/quotes.
+  const entries = [];
+  let cur = '';
+  let depth = 0;
+  let quote = null;
+  for (let i = 0; i < inner.length; i += 1) {
+    const ch = inner[i];
+    if (quote) {
+      cur += ch;
+      if (ch === quote && inner[i - 1] !== '\\') quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      cur += ch;
+      continue;
+    }
+    if (ch === '[' || ch === '{') depth += 1;
+    else if (ch === ']' || ch === '}') depth -= 1;
+    if (ch === ',' && depth === 0) {
+      entries.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) entries.push(cur.trim());
+  if (depth !== 0 || quote !== null) return { known: false };
+
+  let hasPathFilter = false;
+  let branches = null;
+  let branchesIgnore = null;
+  let types = null;
+
+  for (const entry of entries) {
+    const colon = entry.indexOf(':');
+    if (colon <= 0) return { known: false };
+    const key = entry.slice(0, colon).trim().replace(/^['"]|['"]$/g, '');
+    const val = entry.slice(colon + 1).trim();
+    if (key === 'paths' || key === 'paths-ignore') {
+      hasPathFilter = true;
+    } else if (key === 'branches') {
+      if (/^\[([^\]]*)\]$/.test(val)) branches = parseInlineYamlList(val.slice(1, -1));
+      else if (val) branches = [val.replace(/^['"]|['"]$/g, '')];
+      else return { known: false };
+    } else if (key === 'branches-ignore') {
+      if (/^\[([^\]]*)\]$/.test(val)) branchesIgnore = parseInlineYamlList(val.slice(1, -1));
+      else if (val) branchesIgnore = [val.replace(/^['"]|['"]$/g, '')];
+      else return { known: false };
+    } else if (key === 'types') {
+      if (/^\[([^\]]*)\]$/.test(val)) types = parseInlineYamlList(val.slice(1, -1));
+      else if (val) types = [val.replace(/^['"]|['"]$/g, '')];
+      else return { known: false };
+    } else {
+      return { known: false };
+    }
+  }
+  return { known: true, hasPathFilter, branches, branchesIgnore, types };
+}
+
+/**
+ * Extract effective workflow job check names and pull_request trigger/path/branch/type filters from YAML text.
+ * Deterministic line-based parser (zero third-party YAML deps), failing closed on unrecognized inline mappings.
  */
 export function inspectWorkflowSource(workflowPath, source) {
   const lines = String(source ?? '').split(/\r?\n/);
@@ -66,7 +177,9 @@ export function inspectWorkflowSource(workflowPath, source) {
   let hasPathFilter = false;
   let prBranches = null;
   let prBranchesIgnore = null;
-  let prListMode = null; // 'branches' | 'branches-ignore' | null
+  let prTypes = null;
+  let unsupportedPrMapping = false;
+  let prListMode = null; // 'branches' | 'branches-ignore' | 'types' | null
 
   for (const rawLine of lines) {
     const trimmed = rawLine.trim();
@@ -95,7 +208,24 @@ export function inspectWorkflowSource(workflowPath, source) {
       if (indent === 2) {
         if (/^pull_request:\s*/.test(trimmed)) {
           hasPullRequestTrigger = true;
-          inPullRequest = true;
+          const inlinePr = trimmed.replace(/^pull_request:\s*/, '').replace(/\s+#.*$/, '').trim();
+          if (!inlinePr || inlinePr === 'null' || inlinePr === '~') {
+            inPullRequest = true;
+          } else if (inlinePr.startsWith('{') && inlinePr.endsWith('}')) {
+            inPullRequest = false;
+            const parsedInline = parseInlinePullRequestMapping(inlinePr);
+            if (!parsedInline.known) {
+              unsupportedPrMapping = true;
+            } else {
+              if (parsedInline.hasPathFilter) hasPathFilter = true;
+              if (parsedInline.branches !== null) prBranches = parsedInline.branches;
+              if (parsedInline.branchesIgnore !== null) prBranchesIgnore = parsedInline.branchesIgnore;
+              if (parsedInline.types !== null) prTypes = parsedInline.types;
+            }
+          } else {
+            inPullRequest = false;
+            unsupportedPrMapping = true;
+          }
         } else if (/^-\s*['"]?pull_request['"]?\s*$/.test(trimmed)) {
           hasPullRequestTrigger = true;
           inPullRequest = false;
@@ -121,6 +251,12 @@ export function inspectWorkflowSource(workflowPath, source) {
         } else if (/^branches-ignore:\s*$/.test(trimmed)) {
           prBranchesIgnore = [];
           prListMode = 'branches-ignore';
+        } else if (/^types:\s*\[([^\]]*)\]/.test(trimmed)) {
+          const m = trimmed.match(/^types:\s*\[([^\]]*)\]/);
+          prTypes = parseInlineYamlList(m[1]);
+        } else if (/^types:\s*$/.test(trimmed)) {
+          prTypes = [];
+          prListMode = 'types';
         }
         continue;
       }
@@ -129,6 +265,7 @@ export function inspectWorkflowSource(workflowPath, source) {
         if (item) {
           if (prListMode === 'branches') prBranches.push(item);
           else if (prListMode === 'branches-ignore') prBranchesIgnore.push(item);
+          else if (prListMode === 'types') prTypes.push(item);
         }
       }
     }
@@ -149,11 +286,15 @@ export function inspectWorkflowSource(workflowPath, source) {
   const excludesByInclude =
     Array.isArray(prBranches) &&
     prBranches.length > 0 &&
-    !prBranches.some(patternMatchesMain);
+    !orderedPatternsMatchMain(prBranches);
   const excludesByIgnore =
     Array.isArray(prBranchesIgnore) &&
-    prBranchesIgnore.some(patternMatchesMain);
-  const excludesMain = excludesByInclude || excludesByIgnore;
+    orderedPatternsMatchMain(prBranchesIgnore);
+  const excludesByTypes =
+    Array.isArray(prTypes) &&
+    REQUIRED_PR_ACTIVITY_TYPES.some((t) => !prTypes.includes(t));
+  const excludesMain =
+    excludesByInclude || excludesByIgnore || excludesByTypes || unsupportedPrMapping;
 
   return {
     workflowPath,
@@ -167,6 +308,7 @@ export function inspectWorkflowSource(workflowPath, source) {
 /**
  * Pure comparator of live `GET /repos/{owner}/{repo}/rules/branches/main` rule objects against
  * `expected.ruleset` (`.github/settings-expected.json`, FU-L-002 / RND-F Packet 3).
+ * Aggregates rules across all active repository and organization rulesets.
  */
 export function validateLiveRulesetAgainstExpected(expected, liveRules) {
   const violations = [];
@@ -177,13 +319,15 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
     return [{ kind: 'ruleset-drift', context: 'ruleset', message: 'Live ruleset payload is missing or not an array' }];
   }
 
-  // 1) Required status checks (bidirectional context equality + integration_id pin)
+  // 1) Required status checks (preserve ALL integration_ids per context across overlapping rulesets)
   const liveChecks = new Map();
   for (const r of liveRules) {
     if (r?.type !== 'required_status_checks') continue;
     const list = r.parameters?.required_status_checks ?? [];
     for (const c of list) {
-      if (c?.context) liveChecks.set(c.context, c.integration_id ?? null);
+      if (!c?.context) continue;
+      if (!liveChecks.has(c.context)) liveChecks.set(c.context, new Set());
+      liveChecks.get(c.context).add(c.integration_id ?? null);
     }
   }
   const expectedContexts = new Set();
@@ -195,12 +339,16 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
         context: req.context,
         message: `Live main ruleset is missing required status check "${req.context}".`,
       });
-    } else if (liveChecks.get(req.context) !== req.integration_id) {
-      violations.push({
-        kind: 'ruleset-drift',
-        context: req.context,
-        message: `Required status check "${req.context}" integration_id drifted: expected ${req.integration_id}, got ${String(liveChecks.get(req.context))}.`,
-      });
+    } else {
+      const liveIds = liveChecks.get(req.context);
+      if (liveIds.size !== 1 || !liveIds.has(req.integration_id)) {
+        const rendered = [...liveIds].map((id) => String(id)).sort().join(', ');
+        violations.push({
+          kind: 'ruleset-drift',
+          context: req.context,
+          message: `Required status check "${req.context}" integration_id drifted: expected [${req.integration_id}], got [${rendered}].`,
+        });
+      }
     }
   }
   for (const liveContext of [...liveChecks.keys()].sort()) {
@@ -213,14 +361,13 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
     }
   }
 
-  // 2) CodeQL code_scanning rule
+  // 2) CodeQL code_scanning rule (search tools across ALL active code_scanning rulesets)
   const csSpec = expected.ruleset.code_scanning;
   if (csSpec) {
-    const csRule = liveRules.find((r) => r?.type === 'code_scanning');
-    const tools = Array.isArray(csRule?.parameters?.code_scanning_tools)
-      ? csRule.parameters.code_scanning_tools
-      : [];
-    const matched = tools.find(
+    const allTools = liveRules
+      .filter((r) => r?.type === 'code_scanning')
+      .flatMap((r) => (Array.isArray(r.parameters?.code_scanning_tools) ? r.parameters.code_scanning_tools : []));
+    const matched = allTools.find(
       (t) =>
         t?.tool === csSpec.tool &&
         t?.security_alerts_threshold === csSpec.security_alerts_threshold &&
@@ -235,21 +382,23 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
     }
   }
 
-  // 3) Pull request rule (thread resolution + allowed merge methods)
+  // 3) Pull request rules (evaluate effective aggregate across all applicable rulesets:
+  //    thread resolution is true if ANY ruleset enforces it; allowed_merge_methods is the
+  //    intersection of every ruleset that restricts merge methods).
   const prSpec = expected.ruleset.pull_request;
   if (prSpec) {
-    const prRule = liveRules.find((r) => r?.type === 'pull_request');
-    if (!prRule) {
+    const prRules = liveRules.filter((r) => r?.type === 'pull_request');
+    if (prRules.length === 0) {
       violations.push({
         kind: 'ruleset-drift',
         context: 'pull_request',
         message: 'Live main ruleset is missing pull_request rule.',
       });
     } else {
-      if (
-        prSpec.required_review_thread_resolution &&
-        prRule.parameters?.required_review_thread_resolution !== true
-      ) {
+      const effectiveThreadResolution = prRules.some(
+        (r) => r.parameters?.required_review_thread_resolution === true,
+      );
+      if (prSpec.required_review_thread_resolution && !effectiveThreadResolution) {
         violations.push({
           kind: 'ruleset-drift',
           context: 'pull_request',
@@ -257,16 +406,25 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
         });
       }
       if (Array.isArray(prSpec.allowed_merge_methods)) {
-        const liveMethods = [...(prRule.parameters?.allowed_merge_methods ?? [])].sort();
+        const methodSets = prRules
+          .map((r) => r.parameters?.allowed_merge_methods)
+          .filter((m) => Array.isArray(m));
+        let effectiveMethods = [];
+        if (methodSets.length > 0) {
+          effectiveMethods = [...new Set(methodSets[0])].filter((m) =>
+            methodSets.every((set) => set.includes(m)),
+          );
+          effectiveMethods.sort();
+        }
         const expMethods = [...prSpec.allowed_merge_methods].sort();
         if (
-          liveMethods.length !== expMethods.length ||
-          liveMethods.some((m, i) => m !== expMethods[i])
+          effectiveMethods.length !== expMethods.length ||
+          effectiveMethods.some((m, i) => m !== expMethods[i])
         ) {
           violations.push({
             kind: 'ruleset-drift',
             context: 'pull_request',
-            message: `Live main ruleset allowed_merge_methods drifted: expected [${expMethods.join(', ')}], got [${liveMethods.join(', ')}].`,
+            message: `Live main ruleset allowed_merge_methods drifted: expected [${expMethods.join(', ')}], got [${effectiveMethods.join(', ')}].`,
           });
         }
       }
@@ -598,10 +756,11 @@ export function formatWatchdogIssueBody(result, nowIso) {
   return lines.join('\n');
 }
 
-function defaultExecGh(endpoint) {
+function defaultExecGh(endpoint, { paginate = false } = {}) {
   const env = { ...process.env };
   if (!env.GH_TOKEN && env.GITHUB_TOKEN) env.GH_TOKEN = env.GITHUB_TOKEN;
-  const res = spawnSync('gh', ['api', endpoint], {
+  const ghArgs = paginate ? ['api', '--paginate', '--slurp', endpoint] : ['api', endpoint];
+  const res = spawnSync('gh', ghArgs, {
     encoding: 'utf8',
     env,
     windowsHide: true,
@@ -610,13 +769,18 @@ function defaultExecGh(endpoint) {
     const reason = res.error?.message || String(res.stderr || res.stdout || '').trim() || `exit ${res.status}`;
     throw new Error(`gh api ${endpoint} failed: ${reason}`);
   }
-  return JSON.parse(res.stdout);
+  const parsed = JSON.parse(res.stdout);
+  if (paginate && Array.isArray(parsed) && parsed.length > 0 && parsed.every(Array.isArray)) {
+    return parsed.flat();
+  }
+  return parsed;
 }
 
 /**
  * CLI runner invoked by `.github/workflows/pipeline-watchdog.yml`.
  * Loads `.github/settings-expected.json`, inspects all required workflow files,
- * fetches live main rules via `gh api`, and reports read/parse errors as W3 findings.
+ * fetches all pages of live main rules via `gh api --paginate --slurp`, and
+ * reports missing workflows, drift, and read/parse errors as W3 findings.
  */
 export function runPipelineWatchCli({
   repository,
@@ -646,18 +810,32 @@ export function runPipelineWatchCli({
       ? declaredWorkflows
       : ['.github/workflows/ci-cd.yml', '.github/workflows/agent-control-gate.yml'],
   );
-  const workflowFiles = [...wfRelSet]
-    .filter((rel) => fs.existsSync(path.join(root, rel)))
-    .map((rel) => ({ path: rel, source: fs.readFileSync(path.join(root, rel), 'utf8') }));
+  const workflowFiles = [];
+  for (const rel of wfRelSet) {
+    const abs = path.join(root, rel);
+    try {
+      const source = fs.readFileSync(abs, 'utf8');
+      workflowFiles.push({ path: rel, source });
+    } catch (err) {
+      preFindings.push({
+        rule: 'W3',
+        kind: 'missing-required-workflow',
+        context: rel,
+        message: `Required workflow "${rel}" is missing or unreadable: ${err instanceof Error ? err.message : String(err)}`,
+      });
+    }
+  }
 
   let liveRules = null;
   const branch = expected?.ruleset?.branch || 'main';
   try {
-    const fetched = execGh(`repos/${repository}/rules/branches/${encodeURIComponent(branch)}`);
+    const fetched = execGh(`repos/${repository}/rules/branches/${encodeURIComponent(branch)}`, {
+      paginate: true,
+    });
     if (!Array.isArray(fetched)) {
       throw new Error('live ruleset response is not a JSON array');
     }
-    liveRules = fetched;
+    liveRules = fetched.length > 0 && fetched.every(Array.isArray) ? fetched.flat() : fetched;
   } catch (err) {
     preFindings.push({
       rule: 'W3',
@@ -700,4 +878,7 @@ if (isMain) {
   }
   const result = runPipelineWatchCli({ repository });
   console.log(JSON.stringify(result, null, 2));
+  if (result.findings.length > 0) {
+    process.exit(1);
+  }
 }
