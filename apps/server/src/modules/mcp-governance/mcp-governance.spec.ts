@@ -16,7 +16,7 @@ function superAdminReq(): Request {
 
 describe('Executable Living Constitution — Wave E (Inbound Governed MCP Server & 12-Step Universal Agent Harness)', () => {
   it('handles MCP JSON-RPC initialize, tools/list, and constitution.sync across all 6 platforms', () => {
-    const svc = new McpGovernanceService(REPO_ROOT);
+    const svc = McpGovernanceService.createForRepoRoot(REPO_ROOT);
     const initRes = svc.handleJsonRpc({ jsonrpc: '2.0', id: 1, method: 'initialize' });
     expect(initRes.error).toBeUndefined();
     const initResult = initRes.result as { totalClauses: number; constitutionManifestSha256: string };
@@ -49,7 +49,7 @@ describe('Executable Living Constitution — Wave E (Inbound Governed MCP Server
   });
 
   it('enforces full 12-step operational lifecycle end-to-end and blocks step skipping, self-review, and forged signatures', () => {
-    const svc = new McpGovernanceService(REPO_ROOT);
+    const svc = McpGovernanceService.createForRepoRoot(REPO_ROOT);
     const manifestSha = svc.getManifestSummary().manifestSha256;
 
     const startRes = svc.handleJsonRpc({
@@ -160,7 +160,7 @@ describe('Executable Living Constitution — Wave E (Inbound Governed MCP Server
   });
 
   it('denies prohibited actions across ChatGPT/Claude/Antigravity/KEY and rejects non-admin controller callers', () => {
-    const svc = new McpGovernanceService(REPO_ROOT);
+    const svc = McpGovernanceService.createForRepoRoot(REPO_ROOT);
     const ctrl = new McpGovernanceController(svc);
 
     // Non-admin rejected with 403

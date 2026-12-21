@@ -47,14 +47,25 @@ export const CONTROL_OUTCOME_RANK: Readonly<Record<CanonicalControlOutcome, numb
  * Lattice supremum over canonical control outcomes: combining multiple authorities,
  * policies, or risk assessments can ONLY escalate strictness, never downgrade it.
  */
+const MAX_COMPOSED_OUTCOMES = 64;
+
 export function composeControlOutcomes(
   ...outcomes: readonly CanonicalControlOutcome[]
 ): CanonicalControlOutcome {
-  if (outcomes.length === 0) return 'BLOCK';
-  let strictest: CanonicalControlOutcome = outcomes[0];
-  for (let i = 1; i < outcomes.length; i++) {
-    if (CONTROL_OUTCOME_RANK[outcomes[i]] > CONTROL_OUTCOME_RANK[strictest]) {
-      strictest = outcomes[i];
+  if (!Array.isArray(outcomes) || outcomes.length === 0) return 'BLOCK';
+  const count = Math.min(outcomes.length, MAX_COMPOSED_OUTCOMES);
+  const first = outcomes[0];
+  if (!Object.prototype.hasOwnProperty.call(CONTROL_OUTCOME_RANK, first)) {
+    return 'BLOCK';
+  }
+  let strictest: CanonicalControlOutcome = first;
+  for (let i = 1; i < count; i++) {
+    const candidate: CanonicalControlOutcome = outcomes[i];
+    if (!Object.prototype.hasOwnProperty.call(CONTROL_OUTCOME_RANK, candidate)) {
+      return 'BLOCK';
+    }
+    if (CONTROL_OUTCOME_RANK[candidate] > CONTROL_OUTCOME_RANK[strictest]) {
+      strictest = candidate;
     }
   }
   return strictest;

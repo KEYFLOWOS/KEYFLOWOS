@@ -5,6 +5,7 @@ import { Injectable } from '@nestjs/common';
 import {
   ALL_AGENT_PLATFORMS,
   CONSTITUTIONAL_ACTION_POLICY_PACK,
+  CONTROL_OUTCOMES,
   KeyflowAgentHarness,
   canCompleteTask,
   evaluateActionConstitutionally,
@@ -14,9 +15,27 @@ import {
   verifySignedIndependentReviewReceipt,
   type AgentLifecycleEvent,
   type AgentPlatformId,
+  type AgentToolClass,
+  type CanonicalControlOutcome,
   type IndependentReviewReceipt,
   type ProposedAgentAction,
 } from '@keyflow/shared';
+
+const VALID_CONTROL_OUTCOMES = new Set<string>(CONTROL_OUTCOMES);
+const VALID_TOOL_CLASSES = new Set<string>([
+  'read_repo',
+  'read_constitution',
+  'evaluate_policy',
+  'edit_code',
+  'run_tests',
+  'coordinate_bridge',
+  'propose_amendment',
+  'execute_business_action',
+  'governance_tamper',
+  'production_deploy',
+  'merge_main',
+  'self_certify',
+]);
 
 export interface McpToolDescriptor {
   readonly name: string;
@@ -185,17 +204,29 @@ const MCP_TOOLS: readonly McpToolDescriptor[] = Object.freeze([
 @Injectable()
 export class McpGovernanceService {
   private readonly ephemeralKey = crypto.randomBytes(32).toString('hex');
-  private readonly repoRoot: string;
-  private readonly manifest: CompiledManifest;
-  private readonly harness: KeyflowAgentHarness;
+  private repoRoot: string;
+  private manifest: CompiledManifest;
+  private harness: KeyflowAgentHarness;
 
-  constructor(explicitRepoRoot?: string) {
-    this.repoRoot = resolveRepoRoot(explicitRepoRoot);
+  constructor() {
+    this.repoRoot = resolveRepoRoot();
     this.manifest = this.loadCompiledManifest();
     this.harness = new KeyflowAgentHarness({
       expectedConstitutionSha256: this.manifest.manifestSha256,
       signingKey: this.getSigningKey(),
     });
+  }
+
+  /** Test helper for binding a specific repository root without polluting NestJS DI metadata. */
+  static createForRepoRoot(repoRoot: string): McpGovernanceService {
+    const svc = new McpGovernanceService();
+    svc.repoRoot = resolveRepoRoot(repoRoot);
+    svc.manifest = svc.loadCompiledManifest();
+    svc.harness = new KeyflowAgentHarness({
+      expectedConstitutionSha256: svc.manifest.manifestSha256,
+      signingKey: svc.getSigningKey(),
+    });
+    return svc;
   }
 
   getSigningKey(): string {
@@ -336,15 +367,42 @@ export class McpGovernanceService {
 
         case 'constitution.audit': {
           const platformId = String(args.platformId ?? '') as AgentPlatformId;
-          const action = args.action as ProposedAgentAction | undefined;
-          if (!action || typeof action !== 'object' || typeof action.toolClass !== 'string') {
+          const rawAction =
+            args.action && typeof args.action === 'object'
+              ? (args.action as Record<string, unknown>)
+              : null;
+          if (!rawAction || typeof rawAction.toolClass !== 'string' || !VALID_TOOL_CLASSES.has(rawAction.toolClass)) {
             return {
               jsonrpc: '2.0',
               id,
-              error: { code: -32602, message: 'constitution.audit requires action with toolClass' },
+              error: { code: -32602, message: 'constitution.audit requires action with valid toolClass' },
             };
           }
-          const evaluation = evaluateActionConstitutionally(platformId, action);
+          const rawOutcome =
+            typeof rawAction.requestedControlOutcome === 'string' &&
+            VALID_CONTROL_OUTCOMES.has(rawAction.requestedControlOutcome)
+              ? (rawAction.requestedControlOutcome as CanonicalControlOutcome)
+              : undefined;
+          const sanitizedAction: ProposedAgentAction = {
+            actionId: typeof rawAction.actionId === 'string' ? rawAction.actionId.slice(0, 128) : 'audit-action',
+            toolClass: rawAction.toolClass as AgentToolClass,
+            targetPath: typeof rawAction.targetPath === 'string' ? rawAction.targetPath.slice(0, 512) : undefined,
+            command: typeof rawAction.command === 'string' ? rawAction.command.slice(0, 1024) : undefined,
+            mechanism: typeof rawAction.mechanism === 'string' ? rawAction.mechanism.slice(0, 32) : undefined,
+            llmJustification:
+              typeof rawAction.llmJustification === 'string'
+                ? rawAction.llmJustification.slice(0, 512)
+                : undefined,
+            businessId: typeof rawAction.businessId === 'string' ? rawAction.businessId.slice(0, 128) : undefined,
+            touchesGovernanceFile: rawAction.touchesGovernanceFile === true,
+            touchesProductionDeploy: rawAction.touchesProductionDeploy === true,
+            usesPrismaDbPush: rawAction.usesPrismaDbPush === true,
+            enablesDevAuthBypass: rawAction.enablesDevAuthBypass === true,
+            addsUnapprovedDependency: rawAction.addsUnapprovedDependency === true,
+            hardcodesTenantName: rawAction.hardcodesTenantName === true,
+            requestedControlOutcome: rawOutcome,
+          };
+          const evaluation = evaluateActionConstitutionally(platformId, sanitizedAction);
           return {
             jsonrpc: '2.0',
             id,
