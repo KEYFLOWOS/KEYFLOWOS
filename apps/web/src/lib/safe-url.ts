@@ -6,6 +6,7 @@
  */
 
 const SAFE_EXTERNAL_PROTOCOLS = new Set(["http:", "https:", "mailto:", "tel:"]);
+const SAFE_HTTP_PROTOCOLS = new Set(["http:", "https:"]);
 
 /**
  * Validates an external link URL for `<a href={...}>`.
@@ -20,6 +21,23 @@ export function safeExternalHref(raw: string | null | undefined): string | null 
     if (!SAFE_EXTERNAL_PROTOCOLS.has(parsed.protocol)) return null;
     return parsed.toString();
   } catch (__nfErr) { console.warn(`[safe-url] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+    return null;
+  }
+}
+
+/**
+ * Validates a web link URL (only `http:` and `https:`) for web/social links.
+ * Rejects `mailto:`, `tel:`, `javascript:`, `data:`, `ftp:`, control characters, and malformed URLs.
+ */
+export function safeHttpHref(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (!SAFE_HTTP_PROTOCOLS.has(parsed.protocol)) return null;
+    return parsed.toString();
+  } catch {
     return null;
   }
 }

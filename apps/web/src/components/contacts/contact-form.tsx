@@ -102,34 +102,28 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     defaultValues: defaults,
   });
 
-  // Auto-fill WhatsApp from phone unless user has overridden it. Only for a new contact: on an edit the phone is
-  // already there when the form opens, so the fill ran at once from the stored phone and a changed phone was then
-  // saved beside the OLD phone as the WhatsApp number (FU-CONTACT-EDIT-DOOR).
   const phoneValue = watch("phone");
   const whatsappValue = watch("whatsappNumber");
-  useEffect(() => {
-    if (isEditing) return;
-    if (phoneValue && !whatsappValue) {
-      setValue("whatsappNumber", phoneValue, { shouldDirty: false });
-    }
-  }, [isEditing, phoneValue, whatsappValue, setValue]);
 
   const { fields, append, remove } = useFieldArray({ control, name: "customFields" });
 
-  // On an edit of a customer whose WhatsApp number is their phone, the WhatsApp field follows a changed phone until
-  // the member types in it themselves: what is saved is what is shown, and a line under the phone says so
-  // (FU-CONTACT-EDIT-DOOR). This field is the only place the rule lives: contactUpdateOf sends what the form holds.
+  // On create (both fields open empty) or on an edit where the WhatsApp number is the customer's phone, the WhatsApp
+  // field follows a changed phone until the member types in it themselves: what is saved is what is shown, and a line
+  // under the phone says so (FU-CONTACT-EDIT-DOOR, FU-CED-CREATE-WHATSAPP-AUTOFILL). This field is the only place
+  // the rule lives: contactUpdateOf sends what the form holds.
   const openedPhone = initialValues?.phone ?? "";
   const openedWhatsapp = initialValues?.whatsappNumber ?? "";
-  const whatsappFollows = isEditing && whatsappFollowsPhone({ phone: openedPhone, whatsappNumber: openedWhatsapp });
+  const whatsappFollows = isEditing
+    ? whatsappFollowsPhone({ phone: openedPhone, whatsappNumber: openedWhatsapp })
+    : true;
   const [whatsappOwn, setWhatsappOwn] = useState(false);
   const phoneChanged = (phoneValue ?? "").trim() !== openedPhone.trim();
   const whatsappInStep = whatsappFollows && !whatsappOwn;
   useEffect(() => {
     if (!whatsappInStep) return;
     const shown = phoneChanged ? phoneValue : openedWhatsapp;
-    if (whatsappValue !== shown) setValue("whatsappNumber", shown, { shouldDirty: true });
-  }, [whatsappInStep, phoneChanged, phoneValue, whatsappValue, openedWhatsapp, setValue]);
+    if (whatsappValue !== shown) setValue("whatsappNumber", shown, { shouldDirty: isEditing });
+  }, [whatsappInStep, phoneChanged, phoneValue, whatsappValue, openedWhatsapp, setValue, isEditing]);
   const whatsappFollowNote = whatsappInStep && phoneChanged
     ? ((phoneValue ?? "").trim() ? "WhatsApp number will change too" : "WhatsApp number will be removed too")
     : null;
@@ -403,6 +397,9 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                   className={`kf-input w-full min-h-[44px] ${errors.phone || refusedField("phone") ? "border-destructive ring-1 ring-destructive" : ""}`}
                 />
                 <FieldError id="contact-form-phone-error" error={errors.phone?.message ?? refusedField("phone")} />
+                {whatsappFollowNote && (
+                  <p id="contact-form-phone-whatsapp-note" role="status" className="text-xs text-muted-foreground mt-1">{whatsappFollowNote}</p>
+                )}
               </div>
 
               <div className="space-y-1.5">
