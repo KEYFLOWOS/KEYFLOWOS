@@ -135,3 +135,11 @@ test('rollover: the recorder reports the issue it wrote to', async () => {
   assert.equal(out.issue, 4000);
   assert.deepEqual(posted, [record.body]);
 });
+
+test('rollover (FU-WORKER-LOCK-ROLLOVER): control-plane and operations docs require stopping and restarting the local worker on rollover', async () => {
+  const { readFileSync } = await import('node:fs');
+  const controlPlane = readFileSync('docs/development/AGENT_CONTROL_PLANE.md', 'utf8');
+  const ops = readFileSync('docs/development/AGENT_AUTOPILOT_OPERATIONS.md', 'utf8');
+  assert.match(controlPlane, /rollover[\s\S]*stop every\s+running `claude-worker\.ps1`[\s\S]*restarting the worker/i);
+  assert.match(ops, /control-room ledger rollover[\s\S]*stop every running `claude-worker\.ps1`[\s\S]*restart the worker/i);
+});
