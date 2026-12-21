@@ -64,6 +64,8 @@ const ADDR = '192.0.2.10';
 
 const SERVER_DIR = path.resolve(__dirname, '..', '..', '..');
 const UNDER_UNIT_CONFIG = process.env.VITEST_KEYFLOW_UNIT === '1';
+const UNDER_CI_GUARD_CONFIG = process.env.VITEST_KEYFLOW_NETWORK_GUARD === '1';
+const UNDER_GUARDED_CONFIG = UNDER_UNIT_CONFIG || UNDER_CI_GUARD_CONFIG;
 
 type ProxyEndpoint = { name: string; host: string; port: number };
 type Guard = {
@@ -222,8 +224,8 @@ let server: http.Server;
 let port = 0;
 
 beforeAll(async () => {
-  if (!UNDER_UNIT_CONFIG) {
-    // test:ci (vitest.config.ts) has no setup file: prove the guard's behaviour here by installing it for this process.
+  if (!UNDER_GUARDED_CONFIG) {
+    // Fallback for ad-hoc configs without unit.setup.js: prove the guard's behaviour here by installing it for this process.
     guard = await loadGuard();
     guard.installUnitNetworkGuard('unit-network-guard.spec.ts');
   }
@@ -233,7 +235,7 @@ beforeAll(async () => {
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
   port = (server.address() as AddressInfo).port;
-  if (UNDER_UNIT_CONFIG) {
+  if (UNDER_GUARDED_CONFIG) {
     // The load-time probe above was refused and recorded before any test ran; keep it for its own case, so the
     // setup's after-each check does not charge it to whichever case the shuffle runs first. A missing helper
     // means nothing installed a guard: the cases below then fail on what was not refused.
@@ -279,12 +281,30 @@ describe('the unit config installs the guard before any spec runs', () => {
     expect(setup).toMatch(/afterAll\(\s*\(\)\s*=>\s*assertNoUnitNetworkViolations\(\)\s*\)/);
   });
 
-  it.runIf(UNDER_UNIT_CONFIG)('under the unit config a request made while a spec module loads is already refused and recorded', () => {
+  it('vitest.config.ts (test:ci and proof runners) installs test/unit.setup.js and sets VITEST_KEYFLOW_NETWORK_GUARD=1 (FU-UNIT-GUARD-CI)', () => {
+    const ciConfig = fs.readFileSync(path.join(SERVER_DIR, 'vitest.config.ts'), 'utf8');
+    expect(ciConfig).toMatch(/setupFiles:\s*\[[^\]]*'\.\/test\/unit\.setup\.js'/);
+    expect(ciConfig).toMatch(/setupFiles:\s*\[[^\]]*'\.\/test\/no-keepalive\.setup\.js'/);
+    expect(ciConfig).toMatch(/VITEST_KEYFLOW_NETWORK_GUARD:\s*'1'/);
+  });
+
+  it.runIf(UNDER_GUARDED_CONFIG)('under the unit config a request made while a spec module loads is already refused and recorded', () => {
     expect(refusedAtLoad, 'http.request to a non-loopback host was not refused at module load').toMatchObject({
       code: REFUSED,
       host: NAME,
     });
     expect(loadViolations).toEqual([expect.objectContaining({ host: NAME, via: expect.stringMatching(/^http\.request/) })]);
+  });
+
+  it('meta-test (FU-UNIT-GUARD-CI): a real fetch to a public host fails under the active guard without manual installation', async () => {
+    expect(UNDER_GUARDED_CONFIG, 'this suite must run under a guarded config (vitest.config.ts or vitest.unit.config.ts)').toBe(true);
+    const err = await fetch(`https://${NAME}/v1/public-host-meta-probe`, {
+      signal: AbortSignal.timeout(1500),
+    }).then(
+      () => undefined,
+      (e: unknown) => e,
+    );
+    await expectRefusedAndRecorded(err, NAME, /^fetch/);
   });
 });
 
@@ -447,7 +467,7 @@ describe('a client that tunnels through a proxy on this machine is judged by whe
   });
 
   it('the guard takes every proxy variable out of the environment, so a client that honours HTTPS_PROXY sends direct and is judged by its real target', async () => {
-    if (UNDER_UNIT_CONFIG) {
+    if (UNDER_GUARDED_CONFIG) {
       expect(proxyVariablesAtLoad, 'proxy variables were still set when this spec module loaded').toEqual([]);
     }
     // Checked before any client reads the variables, so a guard that left them in place fails here and sends nothing.
