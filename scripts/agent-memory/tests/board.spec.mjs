@@ -256,3 +256,20 @@ test('BD-06 (review): party table separates who does the work from who must act;
   assert.equal(cellOf(md, 'A-READY', 'Waits on'), 'claude; after V-A');
   assert.match(md, /Newest first by the date the row entered the ledger/);
 });
+
+test('BD-07 (FU-DOCS-P49-REVIEW-NOTES): rows held by open owner questions are marked on the generated board', () => {
+  const l = ledger();
+  l.owner_queue[0].blocking = ['C-CR', 'FU-2', 'FU-1'];
+  l.owner_queue.push({ id: 'OQ-ANS', question: 'already answered', default: null, blocking: ['A-READY', 'FU-2'], source: 's', status: 'answered', answer: 'D-99' });
+  const md = render({ ledger: l });
+  // Open owner question marks both in-flight rows and open follow-ups; answered questions and done follow-ups are not marked held.
+  assert.equal(cellOf(md, 'C-CR', 'Waits on'), 'antigravity; after B-REVIEW; held by OQ-OPEN');
+  assert.equal(cellOf(md, 'A-READY', 'Waits on'), 'claude; after V-A');
+  assert.equal(cellOf(md, 'FU-2', 'Status'), 'todo (held by OQ-OPEN)');
+  assert.equal(cellOf(md, 'FU-1', 'Status'), 'done');
+
+  // Live tree control: FU-ATTACHED-ASSETS-DRIVE-REVIEW is marked held by OQ-ATTACHED-ASSETS-DRIVE.
+  const r = spawnSync(NODE, [SCRIPT, '--stdout'], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(cellOf(r.stdout, 'FU-ATTACHED-ASSETS-DRIVE-REVIEW', 'Status'), /held by OQ-ATTACHED-ASSETS-DRIVE/);
+});

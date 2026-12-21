@@ -85,6 +85,18 @@ export function buildBoard({ ledger, v1Status, plan, controlRoom }) {
   const active = {};
   for (const it of open) if (['claimed', 'red', 'fix'].includes(it.stage)) active[it.party] = (active[it.party] ?? 0) + 1;
 
+  const ownerOpen = (ledger.owner_queue ?? []).filter((q) => q.status === 'open')
+    .sort((a, b) => ((b.blocking ?? []).length > 0) - ((a.blocking ?? []).length > 0) || byId(a, b));
+  const heldByOwner = new Map();
+  for (const q of ownerOpen) {
+    for (const target of q.blocking ?? []) {
+      const list = heldByOwner.get(target) ?? [];
+      if (!list.includes(q.id)) list.push(q.id);
+      heldByOwner.set(target, list);
+    }
+  }
+  for (const list of heldByOwner.values()) list.sort(cmp);
+
   const row = (it) => ({
     id: it.id,
     title: `${it.title ?? ''}${(it.aliases ?? []).length ? ` (also ${it.aliases.join(', ')})` : ''}`,
@@ -94,14 +106,13 @@ export function buildBoard({ ledger, v1Status, plan, controlRoom }) {
     stage: it.stage,
     waiting_on: it.waiting_on,
     blocked_by: (it.blocked_by ?? []).filter(holds),
+    owner_questions: heldByOwner.get(it.id) ?? [],
     branch: it.branch ?? null,
     head: it.head ?? null,
     next_action: it.next_action ?? '',
     last_evidence: (it.evidence ?? []).at(-1) ?? '',
   });
   const followUps = [...(ledger.follow_ups ?? [])].sort((a, b) => rank(a.priority) - rank(b.priority) || byId(a, b));
-  const ownerOpen = (ledger.owner_queue ?? []).filter((q) => q.status === 'open')
-    .sort((a, b) => ((b.blocking ?? []).length > 0) - ((a.blocking ?? []).length > 0) || byId(a, b));
 
   return {
     _generated: { by: 'scripts/agent-memory/board.mjs', v1_main_sha: v1Status._generated.main_sha },
@@ -117,7 +128,17 @@ export function buildBoard({ ledger, v1Status, plan, controlRoom }) {
     merge_queue: open.filter((it) => it.stage === 'queued').map(row),
     open: open.map(row),
     closed: closed.map(row),
-    follow_ups: followUps.map((f) => ({ id: f.id, title: f.title ?? '', lane: f.lane ?? '', size: f.size ?? '', priority: f.priority ?? '', status: f.status, rnd: f.rnd?.state ?? '', source: f.source ?? '' })),
+    follow_ups: followUps.map((f) => ({
+      id: f.id,
+      title: f.title ?? '',
+      lane: f.lane ?? '',
+      size: f.size ?? '',
+      priority: f.priority ?? '',
+      status: f.status,
+      owner_questions: heldByOwner.get(f.id) ?? [],
+      rnd: f.rnd?.state ?? '',
+      source: f.source ?? '',
+    })),
     owner_open: ownerOpen.map((q) => ({ id: q.id, question: q.question ?? '', default: q.default ?? '', blocking: q.blocking ?? [] })),
     counts: {
       open: open.length,
@@ -132,7 +153,15 @@ export function buildBoard({ ledger, v1Status, plan, controlRoom }) {
 const table = (head, rows) => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.map(mdCell).join(' | ')} |`)];
 const code = (s) => (s ? `\`${String(s).replace(/`/g, '')}\`` : '');
 const branchCell = (r) => (r.branch ? `${code(r.branch)}${r.head ? ` @ ${code(r.head)}` : ''}` : '');
-const waitsCell = (r) => [r.waiting_on, r.blocked_by.length ? `after ${r.blocked_by.join(', ')}` : ''].filter(Boolean).join('; ');
+const waitsCell = (r) => [
+  r.waiting_on,
+  r.blocked_by.length ? `after ${r.blocked_by.join(', ')}` : '',
+  r.owner_questions?.length ? `held by ${r.owner_questions.join(', ')}` : '',
+].filter(Boolean).join('; ');
+const followUpStatusCell = (f) =>
+  f.status !== 'done' && f.owner_questions?.length
+    ? `${f.status} (held by ${f.owner_questions.join(', ')})`
+    : f.status;
 
 /** BOARD.md text. Throws when the text would carry an e-mail or an IP address (public repo, D-24). */
 export function renderBoardMd(b) {
@@ -203,7 +232,7 @@ export function renderBoardMd(b) {
   L.push('', '## Follow-ups', '', 'A follow-up is offered for building only once its R&D is done (D-398). Priority, then id.', '');
   if (b.follow_ups.length) {
     L.push(...table(['Follow-up', 'Item', 'Lane', 'Size', 'Priority', 'Status', 'R&D', 'Source'], b.follow_ups.map((f) => [
-      f.id, f.title, f.lane, f.size, f.priority, f.status, f.rnd, f.source,
+      f.id, f.title, f.lane, f.size, f.priority, followUpStatusCell(f), f.rnd, f.source,
     ])));
   } else L.push('None.');
   L.push('');
