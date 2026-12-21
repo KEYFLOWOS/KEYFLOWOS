@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L505",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-2092.00-L505.json",
+  "sha256": "ffc398eec1b957435dc725f2e80d99007452cf6c3f1cdce53a5a5609e825d570"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c564187b59e70ff05a9a30d4c9568c60badea78d9f06b57549277cdd02c1e221"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check LEAN_OK and lane_check LANE_OK on both, dutyscan DUTYSCAN_OK. 51-2092.00 only: all 11 task texts, types, IM values, line numbers (15942-15952; 140060-140158), 6 Core/5 Supplemental, ranks, 7 software rows (30132-30138), occupation_data:837, related ordinals 15462-15473 re-read from the pinned CSVs: correct. Cites resolved at 8a79663928 and load-bearing ones read (booking-form:245, bookings.service 1366-1390 overlap refusal, Booking.staffId/notes, Availability, documents.controller:21, Staff preset operations read/settings none, structure module defer-v1plus 472-476, org-units-panel TEAM type, use-app-layout 218-226). Row 8469 scrutinised against certified precedent found by script over the sha-matched corpus plus L304 downloaded from Drive (sha d8268f4d… matches ledger): partial on bookings naming staff is the corpus rule (L304 8454 'plan and establish work schedules, assignments' partial with sequence missing within the row; L024c1 2912; L044c1 21401; L236c1 22920; L186c3 8561; L111c3 11432; L113c2 22942; L134c2 574; L038c1 2390), and 'procedures' as no named document is missing as L284 1431, L253c1 1402 and L304 8459. Contrary: L007c2 row 659 (41-1011.00 'Assign employees to specific duties') is certified missing. Directing rows missing/partial as L500 10505 missing, L332 932 currently certified PARTIAL (not missing as the brief supposed), L304 8451 partial. 20161 partial as free text agrees with L497 11908, L498 10272, L253c1 1408. 51-2 siblings L493/L484/L444r2/L490/L392 all missing; L497 11908 partial; 'assign' search of 51-2 sibling task text 0 rows reproduces. 9 missing/2 partial recount correct. Recounted term (3,431 files; team assemblers/rotas/production reports/forklifts 0), emit (14 booking, 0 prefix), WORK-LEDGER (0 rows) and follow-up counts: all reproduce. Holders L004 SHIFT-ROTA with L029 amendment (passenger-attendant crew; applied by analogy and stated so), L006 BOOKING-REASSIGN, L012 WORK-ASSIGNMENT, L046 points (1),(4),(5) read in their files. Team leader holds operations read, generator not claimed (correct). Scan of every string for brackets, ': .', cut text: one defect (below).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "productGaps row 8469 product text is cut mid-sentence: 'each part of a customer's order, such as wiring a panel, can be a booking of a Service in the free-text notes of the job's booking, written at bookings write…'. Words are missing between 'a booking of a Service' and 'in the free-text notes' (the booking's contact, staff member, and the station written in notes), so the row as certified would assert a booking 'in' notes. Text cut mid-list is a hold.",
+   "fix": "Restore the clause, e.g. 'can be a booking of a Service for the customer's contact naming one staff member, with the station or step in the booking's free-text notes, written at bookings write (…)'."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 8469 states that deciding the procedures is missing within the row, but does not state that the deciding itself (which member does which part, and in what order) stays the team leader's judgement and missing within the row; the page only records the result. The brief requires both procedures and the judgement to be stated missing. L304 row 8454 words it as 'planning the sequence, which is missing within the row'.",
+   "fix": "Add to 8469: 'Missing within the row: deciding who does which part, in what order, and the procedures; the booking only records the decision (human judgement, M12)'."
+  },
+  {
+   "severity": "minor",
+   "text": "Contrary precedent not named: certified L007c2 row 659 (41-1011.00, 'Assign employees to specific duties') is missing ('says who can be booked for a service, not who works the register'). Newer D64-era rows (L304 8454, L111c3 11432, L186c3 8561) rate the same kind partial where a booking assigns staff to a customer job, which is the case here. L304 was reported unread by the author though a Drive copy exists and supports the partial.",
+   "fix": "Name L304 8454 and L111c3 11432 as precedent and L007c2 659 as the differing row, distinguished by customer-order bookings versus non-booked register duty. If the owner prefers strictness, rate 8469 missing."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8469 and the journey have the team leader create one booking per member per panel for the customer's contact without saying the booking is customer-facing (booking.created is emitted, confirmation/reminder emails can go to the contact, and the Free plan allows 1 staff member and 25 bookings a month, plans.ts:342-343; createStaff is plan-limited). A team of several needs a paid plan.",
+   "fix": "Add one sentence on plan limits and that each assignment booking is visible to the customer's contact."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L504",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9111.00-L504.json",
+  "sha256": "985e74239aea25a91d2951a4ac22a0ae91aeb98f1c0b975f03af1436763684fb"
+ },
+ "result": "PASS",
+ "checked": "51-9111.00 Packaging and Filling Machine Operators and Tenders (20 rows: 0 covered, 2 partial 3131 and 3139, 18 missing, recounted by script). Hash matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET: 20 task rows (task_statements.csv:17562-17581, all Core), IM values and rating lines (154559-154738, 180), rank counts, 8 software rows (6 Hot Y), occupation_data:923, 0 emerging rows, related_occupations 17062-17081 (Index 1,5,6,7,16,20). Partials tested against the rating rule: 3139 recording partial with counting missing within the row (peers L360r2 3214, L466 12424, L497 14335, L498 10316, L462 10747 partial; L474 12697 and L487 12262 counting-only missing); 3131 stock rule confirmed: task names packaging supplies the business keeps (peers L489 10157, L488 21060, L489 1543, L021c2 15705, L086c2 9563, L410 12245 all partial), client product stocking/sorting stays missing within the row, and the stock feature exists at the pin: Inventory page /app/inventory in the Sales hub, six adjustment reasons incl. Initial Stock Count, Manual note required, InventoryStock whole-unit quantity/reorderAt/costPerUnit, StockMovement.createdBy, adjust and add at storefront write (operator needs a storefront grant; Staff preset has storefront read, as the dossier says), Free plan 1 location and 25/100 product limits. Food-packing rows compared with L485 (4944 partial; 4947/4949/4950 missing), L500r2 (51-9193.00, now certified A547: 8544 partial, machine/weighing/loading/cleaning missing) and the L089c3 18722/18723/2170 backlog note in A532: rows follow the 51-3/51-9 siblings. L130c2 (49-9043.00), which the author could not read, I downloaded (sha d0122a4c matches ledger): its lubricate, set-up/adjust and clean rows are missing, consistent with 3135/3125. 109 named precedent rows checked by script (status, task text, ledger, current sha). Owner-only equipment register confirmed (assertCapabilitiesOwner). Emit search reproduced: packag/pack/label/production/stock/inventory = 3 lines (inventory.out, inventory.low in fulfillment-po-inventory.delegate.ts:55,69; inventory.${signal.type} at store-order.service.ts:2409), booking = 14; ownedEvents [] and the note describe them accurately. Term search counts (cartons, stencils, co-pack, shrink wrap = 0; fillers 9 lines/7 files; jams 2) reproduced; WORK-LEDGER 9 rows reproduced; OQ-ALB-01 at :9294; onboarding replay reproduced (contract packer of foods -> Food). Absolute-word sentences scanned by script and 15+ checked; no document-generator use by a role without operations write (operator has operations read, generator not claimed). No clinical datum, no named law/licence/regulated claim. All strings scanned for unclosed brackets, ': .', cut lists: none.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "derivedFrom/scopeStatement call L500r2 (51-9193.00) 'not certified at the atlas commit named' (6732591); it is certified since, in A547 at atlas 1084a0b. The statement is true at its named commit, and the L500 rows it describes (8544 partial; machine, weighing, loading, cleaning rows missing) match the certified payload.",
+   "fix": "None needed; optional wording."
+  }
+ ],
+ "followupVerdicts": []
+}

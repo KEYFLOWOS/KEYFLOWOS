@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L505",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9191.00-L505.json",
+  "sha256": "c96debe9af1551ed220a0aa89ed74dd5f91a38a76abe056566a21ce8e8f741eb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c564187b59e70ff05a9a30d4c9568c60badea78d9f06b57549277cdd02c1e221"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check LEAN_OK and lane_check LANE_OK on both, dutyscan DUTYSCAN_OK. 51-9191.00 only: all 16 task texts, types, IM values, task_statements and task_ratings line numbers (17707-17722; 155810-155953), 14 Core/2 Supplemental, every importance rank, the 5 software rows (31126-31130), occupation_data:930 and related_occupations ordinals 17202-17211 re-read from the pinned CSVs. All 208 path:line cites across both dossiers resolve in a git archive of 8a79663928 (no checkout); read the load-bearing ones for row 12603 (calendar.controller 448-451, create-event-dialog 165-174, event-drawer Mark done 324-329, bookings.controller 170-179/204-208, booking-form:245, marketplace 189-196/621-632, six reason codes, Free plan warehouses 1, StockMovement.createdBy, ContactNote 10000 chars, nine custom-field types, Staff preset, v1-modules 472/515/661/679) and found them true. Recounted by my own regex: 3,431 files; adhesive/laminat/veneer/plywood/heat-seal/forklift 0 lines, glue 5 lines in 3 files; booking emits 14; prefix emits 0; WORK-LEDGER 106/361/171 and 0 rows; follow-up searches reproduce (glue 3, laminat 2, rotate 1, forklift 3, production reports 4, work assignments 1, own ids 0; the author's 789 entry count is a growing figure that my looser walk counts higher at 877, minor). Statuses: 16 rows = 0 covered/1 partial/15 missing; 56 precedent row statuses named in the text each match the current certified payload (sha-matched). 12603 partial agrees with L466 12424, L498 10316, L386 19472, L275 12631, L497 14335; every other row is a machine, handling, measuring or reading act, missing as in L445/L466/L381. No hidden module is counted; no staff-less booking, no document-generator role, no ownedEvents prefix (none claimed; no emitter), no clinical datum, no unsourced law/licence/regulated claim (ttNote and licensing UNVERIFIED, none named). Holders read in their files: L046 FU-ATLAS-PRODUCTION-ORDER points (1)-(3),(5) with L304 amendment point (1), L004 RECIPE-STOCK (analogy stated), L003 EQUIPMENT-REGISTER. Bracket, ': .' and cut-string scan of every string: clean. 15+ absolute-word sentences checked against code/CSVs.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The dossier is very long and rows repeat the same booking and stock passages; no fact is wrong. Row 12603 correctly states stock counts whole units and dimensions/thicknesses are free text only.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts and the follow-up entry count (789) are as of the author's run; later batches moved the corpus (my script finds 877 FU- entries). Each named precedent status matches at the named commit, so this is not a hold.",
+   "fix": "None required."
+  }
+ ]
+}

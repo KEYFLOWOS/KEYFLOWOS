@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L505",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "c564187b59e70ff05a9a30d4c9568c60badea78d9f06b57549277cdd02c1e221"
+ },
+ "result": "PASS",
+ "checked": "followups.json (sha256 c564187b…) for batch L505: no new row and no amendment, so newness holds trivially. Verified the stated searches by script: WORK-LEDGER (106/361/171 rows) finds 0 rows for adhesive/glue/laminat/veneer/plywood and for team assembl/assembly line/forklift/rota; draft follow-ups (552 files) reproduce the listed hits (glue 3 entries, laminat 2, rotate 1, forklift 3, production reports 4, work assignments 1, own occupation ids 0). Every gap the dossiers hold by a draft (12603, 20161, 8469, 8468) was read in its draft file and the draft names that gap: L046 FU-ATLAS-PRODUCTION-ORDER (1)-(5), L304 amendment (1), L004 SHIFT-ROTA with L029 crew amendment (written for passenger attendants; applied by analogy and stated so), L004 RECIPE-STOCK (fractional units, analogy), L006 BOOKING-REASSIGN, L012 WORK-ASSIGNMENT, L003 EQUIPMENT-REGISTER. Row 8469's follow-up would need no change if the dossier hold is repaired.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The author's count of 789 draft entries is time-stamped and has since grown; my looser walk counts 877 FU- objects.",
+   "fix": "None."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L504",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "cd624ee427768d995c759cc34f9ba14a5cfd673cfe57d85983be3b3816a5a3c6"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L504 (rows [], amendsDrafts []). Hash matched. Nothing new to test for novelty, no amendment needing a base draft. Every gap named as held was read in its file: L410 amendment (lean-L410/followups-r2.json) of L003 FU-ATLAS-EQUIPMENT-REGISTER points (1) register fields, (2) history, (3) issue and return, (4) per-customer list; L363 amendment of L046 point (1) tooling; L074 amendment of L004 FU-ATLAS-ITEM-CUSTODY (owner ruling first); L011 FU-ATLAS-RECORD-FILING; L046 FU-ATLAS-PRODUCTION-ORDER points (1),(3),(5); L304 amendment point (1); L360 r2 amendment of L006 FU-ATLAS-ORDER-DELIVERY (packing record per order); L021 amendment point (3); L001 FU-ATLAS-SERVICE-CONSUMPTION with L042 amendment; L004 FU-ATLAS-RECIPE-STOCK; L003 FU-ATLAS-ROUTINE-CHECKLIST; L017 amendment (fault per unit); L005 FU-ATLAS-PRICE-LABELS; planned MD-INV-BATCH-EXPIRY-SERVER (PROGRAMME-PLAN-001.json:17576). My counts: 956 follow-up files and 789 FU- entries (790 dict entries) reproduce; searches reproduce exactly: co-pack/contract pack 0, filling/packaging machines 0, packaging/packing/shipping suppl 2 (L021, L360 r2), pattern records/register 2 and jigs 2 (L410 files), model makers/mock-ups 1 (FU-ATLAS-DELIVERABLE-REVISION L152), 51-9111/51-7031 0; WORK-LEDGER 9 and 1 rows reproduce.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "File/entry counts grow as batches land (another reviewer got 954 at L502); labelled as such.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "rows [] and amendsDrafts []",
+   "verdict": "OK: no new row or amendment; every held gap is held by the draft the rows name."
+  }
+ ]
+}

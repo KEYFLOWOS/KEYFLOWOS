@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L505",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-2092.00-L505r2.json",
+  "sha256": "1556b13deceee79d16cb40573c36c169e5f6d6141685dd70a5b8ad2e0e7e07b4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c564187b59e70ff05a9a30d4c9568c60badea78d9f06b57549277cdd02c1e221"
+ },
+ "result": "PASS",
+ "checked": "51-2092.00 delta review of r2 against r1 (ffc398ee) after the HOLD (5bb71e5d). Hashes of r2, r1 and followups.json matched. Key-level JSON diff: only batch, derivedFrom, notes.precedentsUsed, notes.rowsNamed, productGaps[3].product (row 8469) changed and revision added; no status, followUp or other field changed; revision.changes covers each. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. Both earlier holds fixed: the cut clause is complete; the row states deciding who does which part and in what order (judgement, M12) and determining the procedures (planning) stay missing, and the partial rests only on the booking recording who is assigned. L304 8454, L186c3 8561 (both partial) and L007c2 659 (missing) read from payloads whose sha256 match ledgers A355, A306 and A313 and certified.py; all 35 precedentsUsed shas are in their named ledgers at atlas af8e9b1; quoted task texts match task_statements.csv. At 8a79663928 (git show only): plans.ts:342-343 (25 bookings, 1 staff), staff plan limit at bookings.controller.ts:541, booking.created emit at bookings.service.ts:1945, overlap refusal 1360-1392, Booking and Availability schema, notes route, booking-form:245, drawer notes, Staff preset, org units, v1-modules structure defer-v1plus, nav-config:289, use-app-layout 218-226. Truncation scan of all 288 strings (brackets, broken punctuation, ellipses, doubled words, dangling words, endings): no defect in changed text. Related occupations, O*NET facts and follow-ups unchanged since r1, where they were checked; not redone.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 8469 is wordy: it says each part of an order can be a booking and also puts the step 'in the free-text notes of the job's booking', 'the job being a booking'. The sentence is complete and not false.",
+   "fix": "On any later revision: 'with the station or step written in that booking's free-text notes'."
+  },
+  {
+   "severity": "note",
+   "text": "The L007c2 659 distinction says 'register and floor work'; the certified L007c2 text names the register or stockroom.",
+   "fix": "Optional: say 'register and stockroom work'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 8469 says the L007c2 difference is logged as a correction candidate in the author's hand-back, which this review did not see.",
+   "fix": "Coordinator to confirm it is carried to the owner."
+  }
+ ]
+}
