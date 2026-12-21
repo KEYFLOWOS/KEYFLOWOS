@@ -1523,6 +1523,13 @@ if (isMainThread) {
         ['inline pull_request paths', "on:\n  pull_request: {paths: ['apps/**']}\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'paths or excludes main'],
         ['inline pull_request branches', 'on:\n  pull_request: {branches: [develop]}\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
         ['missing pull_request trigger', 'on:\n  push:\n    branches: [main]\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'pull_request trigger'],
+        ['branches-ignore with comment + indentless list item', 'on:\n  pull_request:\n    branches-ignore: # reason\n    - main\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
+        ['branches-ignore list item with inline comment', 'on:\n  pull_request:\n    branches-ignore:\n      - main # skip main\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
+        ['quoted "paths" key', 'on:\n  pull_request:\n    "paths":\n      - apps/**\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'paths or excludes main'],
+        ['character class branches-ignore [m]ain', "on:\n  pull_request:\n    branches-ignore: ['[m]ain']\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'excludes main'],
+        ['unsupported ? glob in branches', "on:\n  pull_request:\n    branches: ['m?ain']\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'excludes main'],
+        ['unsupported + glob in branches-ignore', "on:\n  pull_request:\n    branches-ignore: ['m+ain']\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'excludes main'],
+        ['unrecognized block key under pull_request', 'on:\n  pull_request:\n    custom-filter: true\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
       ];
       for (const [label, badSource, expectedSubstr] of badTriggerCases) {
         const mutated = workflows.map((w) =>
@@ -1634,6 +1641,42 @@ if (isMainThread) {
       assert.ok(
         conflictOut.findings.some((f) => f.rule === 'W3' && f.kind === 'ruleset-drift' && f.context === 'agent-control' && f.message.includes('99999')),
         'overlapping ruleset requiring rogue integration_id 99999 must be reported as drift',
+      );
+
+      // Overlapping CodeQL rulesets: pinned high_or_higher/errors + stricter all/all MUST report drift,
+      // while pinned high_or_higher/errors + looser critical/none preserves effective threshold cleanly.
+      const stricterCodeqlRules = [
+        ...cleanLiveRules,
+        {
+          type: 'code_scanning',
+          parameters: {
+            code_scanning_tools: [{ tool: 'CodeQL', security_alerts_threshold: 'all', alerts_threshold: 'all' }],
+          },
+        },
+      ];
+      const stricterCodeqlOut = findings({
+        now: '2026-12-21T00:00:00Z',
+        rules: { expected, liveRules: stricterCodeqlRules },
+      });
+      assert.ok(
+        stricterCodeqlOut.findings.some(
+          (f) => f.rule === 'W3' && f.kind === 'ruleset-drift' && f.context === 'code_scanning' && f.message.includes('all/all'),
+        ),
+        'overlapping stricter CodeQL threshold (all/all) must report effective threshold drift',
+      );
+      const looserCodeqlRules = [
+        ...cleanLiveRules,
+        {
+          type: 'code_scanning',
+          parameters: {
+            code_scanning_tools: [{ tool: 'CodeQL', security_alerts_threshold: 'critical', alerts_threshold: 'none' }],
+          },
+        },
+      ];
+      assert.deepEqual(
+        findings({ now: '2026-12-21T00:00:00Z', rules: { expected, liveRules: looserCodeqlRules } }).findings,
+        [],
+        'overlapping looser CodeQL threshold must not trigger false drift when effective threshold matches pin',
       );
 
       // Mutate integration_id, remove one required check, add an unexpected extra live check, remove CodeQL, disable thread resolution, switch merge method

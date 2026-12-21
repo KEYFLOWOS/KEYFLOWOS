@@ -47,8 +47,20 @@ function escapeRegexChar(ch) {
 }
 
 /**
- * Evaluate a GitHub Actions branch glob pattern against `branch` (e.g. 'main').
- * Supports `*` (any chars except `/`), `**` (any chars including `/`), `?` (single non-`/` char).
+ * Branch glob operators not evaluated as literal characters in GitHub Actions filter patterns
+ * (`?`, `+`, character classes `[...]`, escapes `\`, brace groups `{...}`). Failing closed on
+ * any of these prevents false negatives such as `branches-ignore: ['[m]ain']`.
+ */
+const UNSUPPORTED_BRANCH_GLOB_RE = /[?+[\]\\{}]/;
+
+function hasUnsupportedBranchGlob(pattern) {
+  const core = String(pattern ?? '').trim().replace(/^!/, '');
+  return UNSUPPORTED_BRANCH_GLOB_RE.test(core);
+}
+
+/**
+ * Evaluate a supported GitHub Actions branch glob pattern against `branch` (e.g. 'main').
+ * Supports `*` (any chars except `/`) and `**` (any chars including `/`).
  */
 function globMatchesBranch(pattern, branch) {
   if (typeof pattern !== 'string' || !pattern) return false;
@@ -59,8 +71,6 @@ function globMatchesBranch(pattern, branch) {
       i += 1;
     } else if (pattern[i] === '*') {
       rx += '[^/]*';
-    } else if (pattern[i] === '?') {
-      rx += '[^/]';
     } else {
       rx += escapeRegexChar(pattern[i]);
     }
@@ -87,16 +97,172 @@ function orderedPatternsMatchMain(patterns) {
   return matched;
 }
 
-function parseInlineYamlList(text) {
-  return text
-    .split(',')
-    .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
-    .filter(Boolean);
+/** Strip YAML `# ...` comments outside single or double quotes. */
+function stripYamlInlineComment(text) {
+  let quote = null;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (quote === "'") {
+      if (ch === "'") {
+        if (text[i + 1] === "'") {
+          i += 1;
+        } else {
+          quote = null;
+        }
+      }
+      continue;
+    }
+    if (quote === '"') {
+      if (ch === '\\') {
+        i += 1;
+      } else if (ch === '"') {
+        quote = null;
+      }
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch;
+    } else if (ch === '#' && (i === 0 || /\s/.test(text[i - 1]))) {
+      return text.slice(0, i).trimEnd();
+    }
+  }
+  return text.trimEnd();
+}
+
+/** Parse a single YAML scalar (quoted or plain) strictly, rejecting unclosed quotes or complex tokens. */
+function parseYamlScalar(raw) {
+  const cleaned = stripYamlInlineComment(String(raw ?? '')).trim();
+  if (!cleaned) return { ok: false, value: '' };
+  if (cleaned.startsWith("'")) {
+    if (cleaned.length < 2 || !cleaned.endsWith("'")) return { ok: false, value: '' };
+    const body = cleaned.slice(1, -1);
+    // Reject stray unescaped single quotes inside '...'
+    for (let i = 0; i < body.length; i += 1) {
+      if (body[i] === "'") {
+        if (body[i + 1] === "'") i += 1;
+        else return { ok: false, value: '' };
+      }
+    }
+    return { ok: true, value: body.replace(/''/g, "'") };
+  }
+  if (cleaned.startsWith('"')) {
+    if (cleaned.length < 2 || !cleaned.endsWith('"')) return { ok: false, value: '' };
+    const body = cleaned.slice(1, -1);
+    let out = '';
+    for (let i = 0; i < body.length; i += 1) {
+      if (body[i] === '\\' && i + 1 < body.length) {
+        out += body[i + 1];
+        i += 1;
+      } else if (body[i] === '"') {
+        return { ok: false, value: '' };
+      } else {
+        out += body[i];
+      }
+    }
+    return { ok: true, value: out };
+  }
+  if (/^[\[{&*|>]/.test(cleaned)) return { ok: false, value: '' };
+  return { ok: true, value: cleaned };
+}
+
+/**
+ * Strictly parse a YAML inline flow list (`[a, 'b', "[m]ain"]`), respecting quotes so inner
+ * `]` or `,` inside quoted strings never truncate or corrupt entries.
+ */
+function parseInlineYamlListStrict(raw) {
+  const cleaned = stripYamlInlineComment(String(raw ?? '')).trim();
+  if (!cleaned.startsWith('[') || !cleaned.endsWith(']')) return { ok: false, items: [] };
+  const inner = cleaned.slice(1, -1).trim();
+  if (!inner) return { ok: true, items: [] };
+
+  const rawItems = [];
+  let cur = '';
+  let quote = null;
+  let depth = 0;
+  for (let i = 0; i < inner.length; i += 1) {
+    const ch = inner[i];
+    if (quote === "'") {
+      cur += ch;
+      if (ch === "'") {
+        if (inner[i + 1] === "'") {
+          cur += inner[i + 1];
+          i += 1;
+        } else {
+          quote = null;
+        }
+      }
+      continue;
+    }
+    if (quote === '"') {
+      cur += ch;
+      if (ch === '\\' && i + 1 < inner.length) {
+        cur += inner[i + 1];
+        i += 1;
+      } else if (ch === '"') {
+        quote = null;
+      }
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch;
+      cur += ch;
+      continue;
+    }
+    if (ch === '[' || ch === '{') depth += 1;
+    else if (ch === ']' || ch === '}') depth -= 1;
+    if (depth < 0) return { ok: false, items: [] };
+    if (ch === ',' && depth === 0) {
+      rawItems.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (depth !== 0 || quote !== null) return { ok: false, items: [] };
+  if (cur.trim()) rawItems.push(cur.trim());
+
+  const items = [];
+  for (const token of rawItems) {
+    const parsed = parseYamlScalar(token);
+    if (!parsed.ok || !parsed.value) return { ok: false, items: [] };
+    items.push(parsed.value);
+  }
+  return { ok: true, items };
+}
+
+/** Split a YAML mapping entry `key: value` at the first `:` outside quotes. */
+function splitYamlKeyValue(entry) {
+  let quote = null;
+  for (let i = 0; i < entry.length; i += 1) {
+    const ch = entry[i];
+    if (quote === "'") {
+      if (ch === "'") {
+        if (entry[i + 1] === "'") i += 1;
+        else quote = null;
+      }
+      continue;
+    }
+    if (quote === '"') {
+      if (ch === '\\') i += 1;
+      else if (ch === '"') quote = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch;
+      continue;
+    }
+    if (ch === ':' && (i + 1 === entry.length || /\s/.test(entry[i + 1]))) {
+      const parsedKey = parseYamlScalar(entry.slice(0, i));
+      if (!parsedKey.ok || !parsedKey.value) return null;
+      return { key: parsedKey.value, value: entry.slice(i + 1).trim() };
+    }
+  }
+  return null;
 }
 
 /**
  * Parse an inline YAML flow mapping on `pull_request: { ... }`, returning
- * `{ known: true, paths, branches, branchesIgnore, types }` or `{ known: false }`
+ * `{ known: true, hasPathFilter, branches, branchesIgnore, types }` or `{ known: false }`
  * for fail-closed handling of unrecognized/complex flow mappings.
  */
 function parseInlinePullRequestMapping(raw) {
@@ -109,9 +275,26 @@ function parseInlinePullRequestMapping(raw) {
   let quote = null;
   for (let i = 0; i < inner.length; i += 1) {
     const ch = inner[i];
-    if (quote) {
+    if (quote === "'") {
       cur += ch;
-      if (ch === quote && inner[i - 1] !== '\\') quote = null;
+      if (ch === "'") {
+        if (inner[i + 1] === "'") {
+          cur += inner[i + 1];
+          i += 1;
+        } else {
+          quote = null;
+        }
+      }
+      continue;
+    }
+    if (quote === '"') {
+      cur += ch;
+      if (ch === '\\' && i + 1 < inner.length) {
+        cur += inner[i + 1];
+        i += 1;
+      } else if (ch === '"') {
+        quote = null;
+      }
       continue;
     }
     if (ch === '"' || ch === "'") {
@@ -121,6 +304,7 @@ function parseInlinePullRequestMapping(raw) {
     }
     if (ch === '[' || ch === '{') depth += 1;
     else if (ch === ']' || ch === '}') depth -= 1;
+    if (depth < 0) return { known: false };
     if (ch === ',' && depth === 0) {
       entries.push(cur.trim());
       cur = '';
@@ -137,24 +321,25 @@ function parseInlinePullRequestMapping(raw) {
   let types = null;
 
   for (const entry of entries) {
-    const colon = entry.indexOf(':');
-    if (colon <= 0) return { known: false };
-    const key = entry.slice(0, colon).trim().replace(/^['"]|['"]$/g, '');
-    const val = entry.slice(colon + 1).trim();
+    const kv = splitYamlKeyValue(entry);
+    if (!kv) return { known: false };
+    const { key, value: val } = kv;
     if (key === 'paths' || key === 'paths-ignore') {
       hasPathFilter = true;
-    } else if (key === 'branches') {
-      if (/^\[([^\]]*)\]$/.test(val)) branches = parseInlineYamlList(val.slice(1, -1));
-      else if (val) branches = [val.replace(/^['"]|['"]$/g, '')];
-      else return { known: false };
-    } else if (key === 'branches-ignore') {
-      if (/^\[([^\]]*)\]$/.test(val)) branchesIgnore = parseInlineYamlList(val.slice(1, -1));
-      else if (val) branchesIgnore = [val.replace(/^['"]|['"]$/g, '')];
-      else return { known: false };
-    } else if (key === 'types') {
-      if (/^\[([^\]]*)\]$/.test(val)) types = parseInlineYamlList(val.slice(1, -1));
-      else if (val) types = [val.replace(/^['"]|['"]$/g, '')];
-      else return { known: false };
+    } else if (key === 'branches' || key === 'branches-ignore' || key === 'types') {
+      let parsedList;
+      if (val.startsWith('[')) {
+        const listRes = parseInlineYamlListStrict(val);
+        if (!listRes.ok) return { known: false };
+        parsedList = listRes.items;
+      } else {
+        const scalar = parseYamlScalar(val);
+        if (!scalar.ok) return { known: false };
+        parsedList = [scalar.value];
+      }
+      if (key === 'branches') branches = parsedList;
+      else if (key === 'branches-ignore') branchesIgnore = parsedList;
+      else types = parsedList;
     } else {
       return { known: false };
     }
@@ -164,7 +349,8 @@ function parseInlinePullRequestMapping(raw) {
 
 /**
  * Extract effective workflow job check names and pull_request trigger/path/branch/type filters from YAML text.
- * Deterministic line-based parser (zero third-party YAML deps), failing closed on unrecognized inline mappings.
+ * Deterministic line-based parser (zero third-party YAML deps), failing closed on unrecognized block/inline
+ * pull_request keys, malformed lists, and unsupported glob operators (`?`, `+`, character classes).
  */
 export function inspectWorkflowSource(workflowPath, source) {
   const lines = String(source ?? '').split(/\r?\n/);
@@ -180,6 +366,7 @@ export function inspectWorkflowSource(workflowPath, source) {
   let prTypes = null;
   let unsupportedPrMapping = false;
   let prListMode = null; // 'branches' | 'branches-ignore' | 'types' | null
+  let prListKeyIndent = -1;
 
   for (const rawLine of lines) {
     const trimmed = rawLine.trim();
@@ -187,18 +374,21 @@ export function inspectWorkflowSource(workflowPath, source) {
     const indent = rawLine.length - rawLine.trimStart().length;
 
     if (indent === 0) {
-      inJobs = /^jobs:\s*$/.test(trimmed);
-      inOn = /^on:\s*/.test(trimmed);
+      const noComment = stripYamlInlineComment(trimmed).trim();
+      inJobs = /^jobs:\s*$/.test(noComment);
+      inOn = /^(?:on|['"]on['"]):/.test(noComment);
       inPullRequest = false;
       prListMode = null;
+      prListKeyIndent = -1;
       currentJobId = null;
       if (inOn) {
-        const inlineOn = trimmed.replace(/^on:\s*/, '').trim();
-        if (inlineOn === 'pull_request') {
+        const kv = splitYamlKeyValue(noComment);
+        const inlineOn = kv ? kv.value : '';
+        if (inlineOn === 'pull_request' || inlineOn === "'pull_request'" || inlineOn === '"pull_request"') {
           hasPullRequestTrigger = true;
-        } else if (/^\[([^\]]*)\]$/.test(inlineOn)) {
-          const items = parseInlineYamlList(inlineOn.slice(1, -1));
-          if (items.includes('pull_request')) hasPullRequestTrigger = true;
+        } else if (inlineOn.startsWith('[')) {
+          const listRes = parseInlineYamlListStrict(inlineOn);
+          if (listRes.ok && listRes.items.includes('pull_request')) hasPullRequestTrigger = true;
         }
       }
       continue;
@@ -206,9 +396,11 @@ export function inspectWorkflowSource(workflowPath, source) {
 
     if (inOn) {
       if (indent === 2) {
-        if (/^pull_request:\s*/.test(trimmed)) {
+        const noComment = stripYamlInlineComment(trimmed).trim();
+        const kv = splitYamlKeyValue(noComment);
+        if (kv && kv.key === 'pull_request') {
           hasPullRequestTrigger = true;
-          const inlinePr = trimmed.replace(/^pull_request:\s*/, '').replace(/\s+#.*$/, '').trim();
+          const inlinePr = kv.value;
           if (!inlinePr || inlinePr === 'null' || inlinePr === '~') {
             inPullRequest = true;
           } else if (inlinePr.startsWith('{') && inlinePr.endsWith('}')) {
@@ -226,62 +418,98 @@ export function inspectWorkflowSource(workflowPath, source) {
             inPullRequest = false;
             unsupportedPrMapping = true;
           }
-        } else if (/^-\s*['"]?pull_request['"]?\s*$/.test(trimmed)) {
-          hasPullRequestTrigger = true;
+        } else if (noComment.startsWith('- ')) {
+          const item = parseYamlScalar(noComment.slice(2));
+          if (item.ok && item.value === 'pull_request') hasPullRequestTrigger = true;
           inPullRequest = false;
         } else {
           inPullRequest = false;
         }
         prListMode = null;
+        prListKeyIndent = -1;
         continue;
       }
-      if (inPullRequest && indent === 4) {
+
+      if (inPullRequest && indent > 2) {
+        // Handle both indented (`indent > prListKeyIndent`) and indentless (`indent === prListKeyIndent`)
+        // YAML block sequence items under `branches:`, `branches-ignore:`, or `types:`.
+        if (prListMode && indent >= prListKeyIndent && trimmed.startsWith('- ')) {
+          const parsedItem = parseYamlScalar(trimmed.slice(2));
+          if (!parsedItem.ok || !parsedItem.value) {
+            unsupportedPrMapping = true;
+          } else if (prListMode === 'branches') {
+            prBranches.push(parsedItem.value);
+          } else if (prListMode === 'branches-ignore') {
+            prBranchesIgnore.push(parsedItem.value);
+          } else if (prListMode === 'types') {
+            prTypes.push(parsedItem.value);
+          }
+          continue;
+        }
+
+        // Ignore deeper children of already-flagged `paths` / `paths-ignore` blocks
+        if (hasPathFilter && prListMode === null && indent > 4) {
+          continue;
+        }
+
         prListMode = null;
-        if (/^(paths|paths-ignore):/.test(trimmed)) {
+        prListKeyIndent = -1;
+        const noComment = stripYamlInlineComment(trimmed).trim();
+        const kv = splitYamlKeyValue(noComment);
+        if (!kv) {
+          unsupportedPrMapping = true;
+          continue;
+        }
+        const { key, value: val } = kv;
+        if (key === 'paths' || key === 'paths-ignore') {
           hasPathFilter = true;
-        } else if (/^branches:\s*\[([^\]]*)\]/.test(trimmed)) {
-          const m = trimmed.match(/^branches:\s*\[([^\]]*)\]/);
-          prBranches = parseInlineYamlList(m[1]);
-        } else if (/^branches:\s*$/.test(trimmed)) {
-          prBranches = [];
-          prListMode = 'branches';
-        } else if (/^branches-ignore:\s*\[([^\]]*)\]/.test(trimmed)) {
-          const m = trimmed.match(/^branches-ignore:\s*\[([^\]]*)\]/);
-          prBranchesIgnore = parseInlineYamlList(m[1]);
-        } else if (/^branches-ignore:\s*$/.test(trimmed)) {
-          prBranchesIgnore = [];
-          prListMode = 'branches-ignore';
-        } else if (/^types:\s*\[([^\]]*)\]/.test(trimmed)) {
-          const m = trimmed.match(/^types:\s*\[([^\]]*)\]/);
-          prTypes = parseInlineYamlList(m[1]);
-        } else if (/^types:\s*$/.test(trimmed)) {
-          prTypes = [];
-          prListMode = 'types';
+        } else if (key === 'branches' || key === 'branches-ignore' || key === 'types') {
+          if (!val) {
+            if (key === 'branches') prBranches = [];
+            else if (key === 'branches-ignore') prBranchesIgnore = [];
+            else prTypes = [];
+            prListMode = key;
+            prListKeyIndent = indent;
+          } else if (val.startsWith('[')) {
+            const listRes = parseInlineYamlListStrict(val);
+            if (!listRes.ok) {
+              unsupportedPrMapping = true;
+            } else if (key === 'branches') {
+              prBranches = listRes.items;
+            } else if (key === 'branches-ignore') {
+              prBranchesIgnore = listRes.items;
+            } else {
+              prTypes = listRes.items;
+            }
+          } else {
+            unsupportedPrMapping = true;
+          }
+        } else {
+          // Any unrecognized key under `pull_request:` fails closed.
+          unsupportedPrMapping = true;
         }
         continue;
-      }
-      if (inPullRequest && prListMode && indent >= 6 && trimmed.startsWith('- ')) {
-        const item = trimmed.slice(2).trim().replace(/^['"]|['"]$/g, '');
-        if (item) {
-          if (prListMode === 'branches') prBranches.push(item);
-          else if (prListMode === 'branches-ignore') prBranchesIgnore.push(item);
-          else if (prListMode === 'types') prTypes.push(item);
-        }
       }
     }
 
     if (inJobs) {
-      if (indent === 2 && /^[A-Za-z0-9_-]+:\s*$/.test(trimmed)) {
-        currentJobId = trimmed.slice(0, -1).trim();
+      if (indent === 2 && /^[A-Za-z0-9_-]+:\s*$/.test(stripYamlInlineComment(trimmed).trim())) {
+        currentJobId = stripYamlInlineComment(trimmed).trim().slice(0, -1).trim();
         effectiveNamesByJobId.set(currentJobId, currentJobId);
         continue;
       }
       if (currentJobId && indent === 4 && /^name:\s*(.+)$/.test(trimmed)) {
-        const nameVal = trimmed.replace(/^name:\s*/, '').trim().replace(/^['"]|['"]$/g, '');
-        if (nameVal) effectiveNamesByJobId.set(currentJobId, nameVal);
+        const parsedName = parseYamlScalar(trimmed.replace(/^name:\s*/, ''));
+        if (parsedName.ok && parsedName.value) {
+          effectiveNamesByJobId.set(currentJobId, parsedName.value);
+        }
       }
     }
   }
+
+  const hasUnsupportedPattern =
+    (Array.isArray(prBranches) && prBranches.some(hasUnsupportedBranchGlob)) ||
+    (Array.isArray(prBranchesIgnore) && prBranchesIgnore.some(hasUnsupportedBranchGlob));
 
   const excludesByInclude =
     Array.isArray(prBranches) &&
@@ -294,7 +522,7 @@ export function inspectWorkflowSource(workflowPath, source) {
     Array.isArray(prTypes) &&
     REQUIRED_PR_ACTIVITY_TYPES.some((t) => !prTypes.includes(t));
   const excludesMain =
-    excludesByInclude || excludesByIgnore || excludesByTypes || unsupportedPrMapping;
+    excludesByInclude || excludesByIgnore || excludesByTypes || unsupportedPrMapping || hasUnsupportedPattern;
 
   return {
     workflowPath,
@@ -304,6 +532,10 @@ export function inspectWorkflowSource(workflowPath, source) {
     excludesMain,
   };
 }
+
+/** GitHub code_scanning threshold strictness ranks (least strict -> most strict). */
+const SECURITY_ALERT_STRICTNESS = ['none', 'critical', 'high_or_higher', 'medium_or_higher', 'all'];
+const ALERT_STRICTNESS = ['none', 'errors', 'errors_and_warnings', 'all'];
 
 /**
  * Pure comparator of live `GET /repos/{owner}/{repo}/rules/branches/main` rule objects against
@@ -361,24 +593,48 @@ export function validateLiveRulesetAgainstExpected(expected, liveRules) {
     }
   }
 
-  // 2) CodeQL code_scanning rule (search tools across ALL active code_scanning rulesets)
+  // 2) CodeQL code_scanning rule: aggregate the EFFECTIVE (strictest) threshold across ALL
+  //    overlapping ruleset entries for the pinned tool so a stricter overlapping ruleset
+  //    (e.g. `all/all` alongside `high_or_higher/errors`) is caught as drift.
   const csSpec = expected.ruleset.code_scanning;
   if (csSpec) {
-    const allTools = liveRules
+    const toolEntries = liveRules
       .filter((r) => r?.type === 'code_scanning')
-      .flatMap((r) => (Array.isArray(r.parameters?.code_scanning_tools) ? r.parameters.code_scanning_tools : []));
-    const matched = allTools.find(
-      (t) =>
-        t?.tool === csSpec.tool &&
-        t?.security_alerts_threshold === csSpec.security_alerts_threshold &&
-        t?.alerts_threshold === csSpec.alerts_threshold,
-    );
-    if (!matched) {
+      .flatMap((r) => (Array.isArray(r.parameters?.code_scanning_tools) ? r.parameters.code_scanning_tools : []))
+      .filter((t) => t?.tool === csSpec.tool);
+    if (toolEntries.length === 0) {
       violations.push({
         kind: 'ruleset-drift',
         context: 'code_scanning',
         message: `Live main ruleset is missing CodeQL code_scanning threshold (${csSpec.security_alerts_threshold}/${csSpec.alerts_threshold}).`,
       });
+    } else {
+      let maxSecRank = -1;
+      let maxAlertRank = -1;
+      let unknownThreshold = false;
+      for (const t of toolEntries) {
+        const secRank = SECURITY_ALERT_STRICTNESS.indexOf(t?.security_alerts_threshold);
+        const alertRank = ALERT_STRICTNESS.indexOf(t?.alerts_threshold);
+        if (secRank < 0 || alertRank < 0) {
+          unknownThreshold = true;
+          break;
+        }
+        if (secRank > maxSecRank) maxSecRank = secRank;
+        if (alertRank > maxAlertRank) maxAlertRank = alertRank;
+      }
+      const effectiveSec = maxSecRank >= 0 ? SECURITY_ALERT_STRICTNESS[maxSecRank] : 'unknown';
+      const effectiveAlerts = maxAlertRank >= 0 ? ALERT_STRICTNESS[maxAlertRank] : 'unknown';
+      if (
+        unknownThreshold ||
+        effectiveSec !== csSpec.security_alerts_threshold ||
+        effectiveAlerts !== csSpec.alerts_threshold
+      ) {
+        violations.push({
+          kind: 'ruleset-drift',
+          context: 'code_scanning',
+          message: `CodeQL effective code_scanning threshold drifted: expected ${csSpec.security_alerts_threshold}/${csSpec.alerts_threshold}, got ${effectiveSec}/${effectiveAlerts}.`,
+        });
+      }
     }
   }
 
