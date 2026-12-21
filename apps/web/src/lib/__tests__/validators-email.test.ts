@@ -41,6 +41,16 @@ const SERVER_ACCEPTS: Array<[string, boolean, string]> = [
   [`t@${"x".repeat(64)}.example.com`, false, "RED-BEFORE: a host label over 63 characters"],
   [`${"x".repeat(65)}@example.com`, false, "RED-BEFORE: a name over 64 characters"],
   [`t@${"x".repeat(60)}.${"y".repeat(60)}.${"z".repeat(60)}.${"w".repeat(60)}.abcdefghij.example`, false, "RED-BEFORE: over 254 characters"],
+  // FU-CED-EMAIL-CHECK-FULL-WIDTH: full-width host chars and UTF-8 byte limits (verified against validator@13.15.26)
+  ["t@ｅｘａｍｐｌｅ.com", false, "RED-BEFORE(FU-CED-EMAIL-CHECK-FULL-WIDTH): full-width characters in host label"],
+  ["t@example.ｃｏｍ", false, "RED-BEFORE(FU-CED-EMAIL-CHECK-FULL-WIDTH): full-width characters in top-level domain"],
+  ["ｔｅｓｔ@example.com", true, "FU-CED-EMAIL-CHECK-FULL-WIDTH: full-width characters in local part allowed by server"],
+  [`${"ü".repeat(32)}@example.com`, true, "FU-CED-EMAIL-CHECK-FULL-WIDTH: multibyte name at exact 64 UTF-8 byte limit"],
+  [`${"ü".repeat(33)}@example.com`, false, "RED-BEFORE(FU-CED-EMAIL-CHECK-FULL-WIDTH): multibyte name over 64 UTF-8 bytes (33 chars = 66 bytes)"],
+  [`${"あ".repeat(21)}@example.com`, true, "FU-CED-EMAIL-CHECK-FULL-WIDTH: 3-byte UTF-8 name within 64-byte limit (63 bytes)"],
+  [`${"あ".repeat(22)}@example.com`, false, "RED-BEFORE(FU-CED-EMAIL-CHECK-FULL-WIDTH): 3-byte UTF-8 name over 64 UTF-8 bytes (66 bytes)"],
+  [`t@${"é".repeat(30)}.${"é".repeat(30)}.${"é".repeat(30)}.${"é".repeat(40)}.com`, false, "RED-BEFORE(FU-CED-EMAIL-CHECK-FULL-WIDTH): multibyte host over 254 UTF-8 bytes"],
+  ["t@example.©©", false, "RED-BEFORE(FU-CED-EMAIL-CHECK-FULL-WIDTH): copyright sign U+00A9 rejected in top-level domain"],
 ];
 
 describe("validateEmail agrees with the server's isEmail", () => {
