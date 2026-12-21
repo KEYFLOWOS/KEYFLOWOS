@@ -992,13 +992,15 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
     ]);
   });
 
-  it('[C08] every race case has a timeout covering its waits and holders, as raceCases reads them (RND-G P2.4)', () => {
+  it('[C08] every race case has a timeout covering its waits and holders, as raceCases reads them (RND-G P2.4, FU-TLP-CENSUS-WAIT-EVENT-PROBES)', () => {
+    const WAIT_EVENT_OR_PG_LOCKS = /\b(?:wait_event_type|pg_locks)\b/;
     const all: RaceCase[] = [];
     for (const abs of walk(TEST_DIR).filter((f) => f.endsWith('.test.ts')).sort()) {
       const rel = relative(REPO, abs).split(sep).join('/');
+      if (rel === 'apps/server/test/pg-lock-probe.test.ts') continue;
       const text = readFileSync(abs, 'utf8');
-      // A race suite here: a file naming pg_blocking_pids or importing the helper (see the header for what is not yet in scope).
-      if (!BLOCKING.test(text) && !text.includes('helpers/pg-lock-probe.js')) continue;
+      // A race suite here: a file naming pg_blocking_pids, wait_event_type, pg_locks, or importing the helper.
+      if (!BLOCKING.test(text) && !WAIT_EVENT_OR_PG_LOCKS.test(text) && !text.includes('helpers/pg-lock-probe.js')) continue;
       all.push(...raceCases(rel, text, raceBudget));
     }
     expect(all.length, 'race cases found (the scan looked)').toBeGreaterThanOrEqual(20);

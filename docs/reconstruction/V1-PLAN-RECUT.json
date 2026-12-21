@@ -14668,6 +14668,11 @@
    "packet": "V1-E4-POLICY-STATES",
    "r0_case": "apps/server/test/shadowed-routes-live.integration.test.ts (R0-13f-ROUTE-SHADOWING-SIBLINGS, shadowed-routes-live.json), approval siblings tenant-binding case",
    "change": "AMEND (owner ruling D-415, #273#issuecomment-7922216420, under D-402 (1)): under D-414 (OQ-E4-01) self-approval is blocked fail-closed in every policy state, so approve/reject/delegate/escalate now seed distinct requesterId (ID.owner) and approverId (ID.approver) while cancel uses a separate request with requesterId: ID.approver (keeping non-vacuity on every verb). No case added, renamed or removed; requiredCases in shadowed-routes-live.json and every cross-tenant 404/no-write/no-emit assertion stay unchanged."
+  },
+  {
+   "packet": "FU-TLP-CENSUS-WAIT-EVENT-PROBES",
+   "r0_case": "d11-sibling-writes.json D11-S14 and D11-S15 (apps/server/test/d11-sibling-writes.integration.test.ts)",
+   "change": "AMEND (owner ruling D-409, #273 7436361548, OQ-TLP-D11-BOUND): mechanics only — raise D11-S14 and D11-S15 timeouts via raceBudget and release the draft row lock in finally; titles, assertions and manifest unchanged."
   }
  ],
  "ruling_sensitive": [
