@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L494",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6092.00-L494r2.json",
+  "sha256": "69570f40b0ed99bfd0afb7e38108d0c5d89b8c40e32628a7127473634f569cf8"
+ },
+ "revisionOf": {
+  "file": "LEAN-51-6092.00-L494.json",
+  "sha256": "0f0192771eb5f166ff17c6468e15938a7c466aea766cf637906a1f1f711a86fe",
+  "priorReview": "REVIEW-51-6092.00-L494-reviewer-sonnet-L494.json",
+  "priorResult": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 51-6092.00 Fabric and Apparel Patternmakers, revision r2 after the L494 HOLD. Hashes matched: r2 69570f40..., r1 0f019277..., followups.json e219909a..., 51-8013.00 payload unchanged. Key-by-key JSON diff of r1 vs r2: exactly three keys differ, ownedEventsNote (changed), batch (L494 to L494r2) and revision (new, {of L494, r 2, reason, changes}); every other key is byte-equal, including coreDuties, productGaps (16 rows, same statuses: counted by script 0 covered / 1 partial 20932 / 15 missing, matching productGapsNote), roleAccess, approvals, journey and licensing. The revision.changes list names both edits and nothing else changed. The earlier hold (ownedEventsNote said the garment-prefix emit search finds 0 lines) is fixed: I re-ran my own regex (case-insensitive, call of emit whose first argument is a quote or backtick string beginning with pattern\\w*|garment\\w*|apparel|style\\w*|sample\\w*|fitting\\w*|spec\\w*|grad\\w*|... followed by a dot or underscore) over the 1,669 non-test .ts files under apps/server/src on pin 577c631aaa (read via git archive into /tmp/rvL494r2/pin, never checked out; git rev-parse resolves 577c631aaa0017f28279f12a20a574149bed9592): 1 hit, this.events.emit('pattern.detected', ...) at apps/server/src/modules/ai/pattern-detector.service.ts:116, the file and line the note names; 'booking' still 14 lines. I read the file at the pin: PatternDetectorService scans recent support tickets, bookings, contact events and invoices of the business and emits the event after storing each pattern in AI memory, so the note's wording 'an AI pattern-detection event about patterns found in the business's own data, unrelated to garment patterns' is accurate, and ownedEvents stays [] (no garment emitter, so no prefix is claimed). lean_check (--onet db_31_0_csv) LEAN_OK on r2 (and on the 8013 payload); lane_check LANE_OK on both payloads; dutyscan.py r2 with the 8013 payload DUTYSCAN_OK. Because no row, status, O*NET fact, cite or follow-up text changed, my r1 verification of the O*NET facts (16 tasks, ratings, software), the cited code, the RATING RULE tests (partial 20932 against L488 7402, L128c3 13015 and siblings), the 135 certified-row citations, the searches (0 for patternmaker/fabric/sewing/grading, 1 for garment/apparel at marketing-brief-panel.tsx:101) and the absolute-word sentences carries over unchanged; I confirmed by the key diff that none of that text moved. Pin and document comparison only; no checkout, no commits, no pushes.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Earlier HOLD reason fixed: ownedEventsNote now states 1 line, pattern.detected at pattern-detector.service.ts:116, which reproduces exactly at the pin by script; ownedEvents unchanged at []. No regression found."
+  },
+  {
+   "severity": "minor",
+   "text": "The three r1 minor findings stand unchanged (row 20931/12197 missing vs older L091c3 12175 partial; the generator catalogue is of the business's own document types; followups checkedAgainst says 946 files and the glob now finds more as later batches land). None is a hold."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "followups.json rows [] and amendsDrafts []",
+   "verdict": "OK, unchanged (hash e219909a... matches); see REVIEW-followups-L494-reviewer-sonnet-L494.json, which is not affected by r2."
+  }
+ ]
+}
