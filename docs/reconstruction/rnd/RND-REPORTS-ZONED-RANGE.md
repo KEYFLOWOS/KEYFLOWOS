@@ -126,3 +126,23 @@ None. The plan already rules the date-only range (BUG-029); the lane split is D-
   - `apps/server/test/reports-zoned-range.integration.test.ts` (prefix `v66r_` registered in `apps/server/test/helpers/fixture-prefixes.json`): official 9-case (`RZR-01..RZR-09`) Postgres integration suite carried verbatim from `pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER@44e22b4d2`.
   - `apps/server/src/modules/reports/reports.controller.spec.ts`: hermetic unit coverage across `America/Port_of_Spain`, `Asia/Kolkata`, explicit timestamps, `9999-12-31` clamp, impossible calendar dates, CSV requested-day filenames, and `asOf`.
   - Follow-ups `FU-REPORTS-ASOF-ZONED` and `FU-EXPENSE-DATE-UTC-MIDNIGHT` remain separate per section 6.
+
+## 9. R&D & implementation record (FU-EXPENSE-DATE-UTC-MIDNIGHT)
+
+### 9.1 Root cause & scope
+- In `apps/server/src/modules/expenses/expenses.service.ts`, `parseStrictDateInput` converted a date-only calendar string (`YYYY-MM-DD`, e.g. `"2026-12-05"`) to `00:00:00.000Z` UTC (`utcDate.setUTCFullYear(year, month - 1, day)`), and `validateExpenseDate` returned `parsed.date` unchanged after validating floor/ceiling bounds in the business's IANA timezone.
+- For any negative-offset business timezone (including the schema default `America/Port_of_Spain`, UTC-4), `2026-12-05T00:00:00.000Z` is `2026-12-04 20:00` local time — the **previous calendar day**. On the 1st of a month, an expense or bill dated `"2026-12-01"` was stored in November (`2026-11-30 20:00 AST`) and dropped from December P&L, Cashflow, Money > Overview, and General Ledger zoned reads (`date >= beginOfZonedDay(day, tz)`).
+- Downstream expense reads in the same service (`getDateRange`, `exportExpensesCSV`, `listBudgets`) also parsed date-only bounds with bare `new Date(...)` or host-local `new Date(y, m - 1, 1)` and formatted CSV dates with `e.date.toISOString().split('T')[0]`, which would disagree with business-zone storage in both negative-offset (`UTC-4`) and positive-offset (`Asia/Tokyo`, `Pacific/Kiritimati`) zones.
+
+### 9.2 Options evaluated
+1. **Store date-only inputs at `beginOfZonedDay(day, tz)` in `validateExpenseDate`, and align expense-service date-only range filters, monthly budget windows, and CSV calendar-day formatting to the business timezone (chosen).** Reuses the audited `beginOfZonedDay` / `endOfZonedDay` helpers from `ledger-balance.service.ts` (including DST midnight-jump handling). Explicit ISO timestamps and `Date` instances remain untouched. Existing web display helpers (`expense-utils.ts:displayDay` and `expenses/[id]/page.tsx:expenseMonth`) already format non-midnight-UTC instants in `businessTimeZone(businessId)`.
+2. **Store date-only inputs at 12:00 UTC.** Rejected: for zones beyond UTC+12 (`Pacific/Kiritimati`, UTC+14), 12:00 UTC is 02:00 the next day; no single UTC hour maps to the same calendar day across all IANA offsets (`-12` to `+14`).
+3. **Change schema column from `DateTime` to Postgres `DATE`.** Rejected: schema migration outside S-scope and breaks explicit timestamp precision on `paidAt` / `date` for callers that send full ISO instants.
+
+### 9.3 Implementation & verification
+- `apps/server/src/modules/expenses/expenses.service.ts`:
+  - `parseStrictDateInput` returns `calendarDay: trimmed` alongside `calendarYmd` for `YYYY-MM-DD` inputs.
+  - `validateExpenseDate` returns `beginOfZonedDay(parsed.calendarDay, tz)` for pure calendar dates (covering `createExpense` `date`/`paidAt`/`dueDate`, `markBillPaid` `paidAt`, and `updateExpense` `date`, plus all atomic ledger postings in `ExpensePostingService`), leaving explicit ISO timestamps and `Date` instances unchanged.
+  - `resolveDateRange` (`listExpenses`, `getExpenseSummary`, `getVendorAnalytics`, `getMarginAnalysis`), `exportExpensesCSV` (both filter bounds and CSV `Date` column), and `listBudgets` resolve date-only bounds and month boundaries in the business's IANA timezone via `beginOfZonedDay` / `endOfZonedDay - 1 ms`.
+- Verified by `apps/server/src/modules/expenses/expenses-date-zoned.spec.ts` (negative-offset `America/Port_of_Spain`, positive-offset `Asia/Tokyo` & `Pacific/Kiritimati`, month-boundary 1st-of-month case, DST transition day, `createExpense` PAID/BILL, `updateExpense`, `markBillPaid`, explicit ISO instant preservation, `listExpenses` / `exportExpensesCSV` / `listBudgets` zoned consistency) plus existing `expenses-date-bounds*.spec.ts` and real-PostgreSQL expense integration suites.
+
