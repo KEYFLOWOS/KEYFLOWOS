@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L499",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-4062.00-L499.json",
+  "sha256": "2c6e42dfbb973b48731e3ce682e4ae09ca437ac1593098a2848b420a68412ec8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "43fccf172a7edfc5a9bb845f23f7ff2bf3d24e198ab5f52995710e2c915997b4"
+ },
+ "result": "PASS",
+ "checked": "51-4062.00 Patternmakers, Metal and Plastic. Hashes of both payloads and followups.json matched the brief before reading. lean_check (pinned O*NET 31.0 folder) LEAN_OK; lane_check LANE_OK (alone and with the other payload); dutyscan DUTYSCAN_OK. Pin 8a79663928 resolved in full as above, never checked out; 5862edf5c7 is an ancestor and none of the 54 distinct path:line cites of this dossier is among the 7 changed files under apps and packages; every cite opens in range on a git archive of the pin. O*NET by script: all 15 tasks (task_statements.csv:16291-16305; 12 Core, 3 Supplemental) with text, type, IM value and both row numbers (0 mismatches), the order and the 15 'above N' ranks, the 135 rating rows (143201-143335), the 6 software rows (30291-30296; 3 hot, 0 in demand) copied row for row, the description (occupation_data.csv:859), 0 emerging_tasks rows, relevance.csv:859 tier C, lane allocation line 610, related_occupations.csv:15862-15881 (first related 51-6092.00, second 51-7032.00). Statuses recounted: 15 rows, 0 covered, 0 partial, 15 missing, as stated, consistent with L410 (51-7032.00; 18 missing, partial only 12244 and 12245, tasks this occupation lacks), L494r2 (51-6092.00; partial only 20932), and every row missing in L473 (51-4111.00), L434 (51-4192.00), L491 (51-4041.00), L417 (51-4034.00) and L465 (51-4071.00), all read from the certified payloads matched by sha256. Each of the 41 distinct 'Lnnn row N (task; occ, status, ledger)' statements and all 41 rows of notes.rowsNamed matched the certified payload: 0 differences. Each row tested against the rating rule: reading, computing, planning, measuring, inspecting, assembling, repairing, finishing, machining, marking, layout, design, fabricating, selecting, painting, programming and modelling acts are missing; no row relies on a booking, note, quote, stock item or equipment register entry, which are named as context only; the hidden modules (projects, procurement, suppliers, assets) are not counted. Recounted with my own regexes: 3,431 files; 0 lines for patternmak, pattern shops, foundry, core box, match plate, lathes or milling machines or drill press, and CNC or numerical control; 'castings?' finds 2 lines in 1 file, both ray casting comments at spatial-ocr.ts:6 and 70; emit() search for the stated pattern finds exactly 1 line, pattern.detected at ai/pattern-detector.service.ts:116, and 14 lines for 'booking'; WORK-LEDGER 0 rows for patternmak, foundry, castings and core box. Onboarding replay: 'pattern shop' and 'foundry pattern shop' score 1.1 for Retail through 'shop' (industry-templates.ts:157), 'patternmaker' falls back to Consulting. Absolute-word sentences: 79 unique sentences extracted by script; the product claims among them checked against the code (no price so no completion invoice at bookings.service.ts:990; Staff preset; operations read files no General approval request; nine approval types; six stock-adjustment reasons including Initial Stock Count at inventory-command-center.tsx:1965-1972; Inventory door at revenue read, nav-config.ts:219-223; stock add at storefront write; one stock location on the Free plan, plans.ts:360; owner-only equipment register). roleAccess, approvals, ownedEvents (empty, note true), licensing and ttNote (UNVERIFIED, no law, board, licence, standard or 'regulated' claim; grep of the whole file finds none beyond the no-claim sentences and the product's own checklist text). Strings: bracket balance, trailing ': .', mid-list cuts and ends of all 295 strings scanned: none found. No clinical datum appears in this dossier.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. No wrong O*NET fact, no wrong gap status, no false product claim, no missed gap for a core duty, no invented law, board, licence or 'regulated' claim, no missing required field. 15 rows, all missing, as stated and consistent with L410, L494r2, L473, L434, L491, L417 and L465.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The equipment-register field list on row 12036 and in records[2] ('a label, a serial number, a site, a warranty expiry and a next PM or calibration date') has no 'including' (a generated assetId is also written), and 'owner-only' also admits a platform super-admin (reusable-capabilities.controller.ts:105-106). Context only.",
+   "fix": "Write 'including' and 'owner (or a platform super-admin)'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12047 refers to 'the brief's L440 and L487 holds', which a reader of the dossier cannot follow; the claim it supports (a workpiece material is not a stock the shop keeps, so a stock feature does not count) stands on the row's own reasoning and on L410 row 12245 (partial, which names inventorying and ordering) as distinguished.",
+   "fix": "Name the ledger or review file that records those holds, or drop the reference."
+  },
+  {
+   "severity": "minor",
+   "text": "The journey books a pattern job as one booking of a Service at no price and confirms it; correct at the pin (bookings.service.ts:990 gives no completion invoice when the Service has no price). It does not describe the other follow-ups a completed booking with a contact starts and says so in journeyNote; the wording does not say 'only', so it is accurate.",
+   "fix": "None needed."
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "None: the file has rows [] and amendsDrafts [] and says so; nothing is claimed new.",
+  "detail": "No new row and no amendment (rows [] and amendsDrafts []), so nothing needs a new-ness test or a base draft. The stated searches reproduce by script: WORK-LEDGER.json on 8a79663928 (106 in_flight, 361 follow_ups, 171 owner_queue) finds 0 rows for 'genetic\\w*|genomic\\w*', 'laborator(y|ies)', 'notebooks?', 'patternmak\\w*', 'foundry|foundries', 'castings?' and 'core ?box(es)?'; over the 790 FU- entries (rows and amendsDrafts) of all 547 followups*.json and LEAN-L*-followups*.json files in /home/user/work/drive and /home/user/work/lean-L* (this batch excluded) the counts are genetic 0, notebooks? 3, grant applications? 2, breeding 4, patternmak 2, foundr 2, core ?box 2, match ?plates? 0, with the entries named as stated.",
+  "holders": "Every holder named holds what the rows say: L222 amendment of L002 FU-ATLAS-ENGAGEMENT-RECORD point (3) (each run with date, operator, apparatus, stock, conditions and measurements as typed values; its draftBatch names 'lab(oratory)? notebook' among its search terms); L011 FU-ATLAS-RECORD-FILING (files filed against the client); L049 FU-ATLAS-DONATIONS point (4) (grant application record) and its L183 amendment (for-profit applicant); L033 FU-ATLAS-PUBLIC-BODY-SCOPE with L167 (b) and (d) and the L247 public medical laboratories amendment; L271 amendment of L019 FU-ATLAS-QUESTIONNAIRE (participant answers, who may read them); L169 FU-ATLAS-COLLECTION-REGISTER; L410 amendment of L003 FU-ATLAS-EQUIPMENT-REGISTER (read in lean-L410/followups-r2.json, the file of record; point (2) is the correction history), L363 amendment of L046 FU-ATLAS-PRODUCTION-ORDER point (1) (mould or pattern kept as tooling), L046 FU-ATLAS-PRODUCTION-ORDER points (1) and (2), and the L083 amendment points (2) and (3) (inspection with measured values and pass or fail; non-conformance). FU-ATLAS-GEODATA-REGISTER is absent from FU-INDEX.json as stated and present in lean-L429/followups.json.",
+  "verdict": "PASS: the 'no new row, no amendment' position is right. Every gap either dossier names as held is held by a draft or ruling that exists in the file named and says what the row says."
+ }
+}
