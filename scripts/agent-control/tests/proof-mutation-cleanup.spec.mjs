@@ -40,6 +40,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as runner from '../proof-mutation.mjs';
+import { killTree, endTreeWithFallback } from '../proof-supervisor.mjs';
 
 const RUNNER = fileURLToPath(new URL('../proof-mutation.mjs', import.meta.url));
 
@@ -536,4 +537,165 @@ test('PMC-14 (FU-EBUSY-SUPERVISOR-HARNESS): STOPPED marker with non-1 exit statu
   assert.equal(r.status, 0);
   assert.equal(r.stopped, null, `STOPPED marker with exit 0 must not be treated as stopped: ${JSON.stringify(r.stopped)}`);
 });
+
+test('PMC-15 (FU-EBUSY-EXIT1-MARKER-TEST): exit-1 marker check distinguishes STOPPED, malformed STOPPED, EXITED 1, missing marker, and non-1 STOPPED', () => {
+  const supDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pmc-exit1-'));
+  made.push(supDir);
+
+  const writeSup = (name, lines) => {
+    const p = path.join(supDir, name);
+    fs.writeFileSync(p, ["import fs from 'node:fs';", "const job = JSON.parse(fs.readFileSync(0, 'utf8'));", ...lines, ''].join('\n'));
+    return p;
+  };
+
+  // 1) Exit 1 with valid STOPPED marker -> stopped parsed and marker stripped from stderr.
+  const stoppedExit1 = writeSup('stopped-exit1.mjs', [
+    'process.stderr.write(`before\\n${job.nonce} STOPPED ${JSON.stringify({ reason: "timeout", timeout_ms: 42 })}\\nafter\\n`);',
+    'process.exit(1);',
+  ]);
+  const rStopped = runner.runProof('node -e "process.exit(0)"', supDir, 30_000, { supervisor: stoppedExit1 });
+  assert.equal(rStopped.status, 1);
+  assert.deepEqual(rStopped.stopped, { reason: 'timeout', timeout_ms: 42 });
+  assert.equal(rStopped.stderr, 'beforeafter\n');
+
+  // 2) Exit 1 with malformed STOPPED JSON -> fails closed as signal/unknown stop.
+  const badJsonExit1 = writeSup('badjson-exit1.mjs', [
+    'process.stderr.write(`\\n${job.nonce} STOPPED {not-json\\n`);',
+    'process.exit(1);',
+  ]);
+  const rBad = runner.runProof('node -e "process.exit(0)"', supDir, 30_000, { supervisor: badJsonExit1 });
+  assert.equal(rBad.status, 1);
+  assert.deepEqual(rBad.stopped, { reason: 'signal', signal: 'unknown' });
+
+  // 3) Exit 1 with EXITED 1 marker (no STOPPED) -> normal proof failure (stopped === null) and marker stripped.
+  const normalExit1 = writeSup('exited-1.mjs', [
+    'process.stderr.write(`proof failed\\n${job.nonce} EXITED 1\\n`);',
+    'process.exit(1);',
+  ]);
+  const rNormal = runner.runProof('node -e "process.exit(1)"', supDir, 30_000, { supervisor: normalExit1 });
+  assert.equal(rNormal.status, 1);
+  assert.equal(rNormal.stopped, null, `EXITED 1 must not be marked stopped: ${JSON.stringify(rNormal.stopped)}`);
+  assert.equal(rNormal.stderr, 'proof failed');
+
+  // 4) Exit 1 with NEITHER STOPPED nor EXITED 1 -> supervisor failure (HARNESS), never a normal proof exit 1.
+  const bareExit1 = writeSup('bare-exit1.mjs', [
+    'process.stderr.write("supervisor crashed before spawning proof\\n");',
+    'process.exit(1);',
+  ]);
+  const rBare = runner.runProof('node -e "process.exit(1)"', supDir, 30_000, { supervisor: bareExit1 });
+  assert.equal(rBare.status, 1);
+  assert.deepEqual(rBare.stopped, { reason: 'supervisor', code: null, signal: null, status: 1 });
+
+  // 5) Non-1 exit status (exit 2) carrying STOPPED + EXITED 2 -> STOPPED is ignored because status !== 1.
+  const stoppedExit2 = writeSup('stopped-exit2.mjs', [
+    'process.stderr.write(`\\n${job.nonce} STOPPED ${JSON.stringify({ reason: "timeout", timeout_ms: 9 })}\\n${job.nonce} EXITED 2\\n`);',
+    'process.exit(2);',
+  ]);
+  const rExit2 = runner.runProof('node -e "process.exit(2)"', supDir, 30_000, { supervisor: stoppedExit2 });
+  assert.equal(rExit2.status, 2);
+  assert.equal(rExit2.stopped, null, `STOPPED with exit 2 must be ignored: ${JSON.stringify(rExit2.stopped)}`);
+});
+
+test('PMC-16 (FU-EBUSY-TASKKILL-FALLBACK-TEST): Windows taskkill failure falls back to direct child SIGKILL and surfaces KILL_FAILED harness warning', () => {
+  // 1) Windows killTree success path calls taskkill /PID <pid> /T /F with bounded integer timeout.
+  const calls = [];
+  const ok = killTree(4321, 15_000.9, {
+    platform: 'win32',
+    spawnSyncImpl: (cmd, args, opts) => {
+      calls.push({ cmd, args, opts });
+      return { status: 0, stdout: '', stderr: '' };
+    },
+  });
+  assert.equal(ok, null);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].cmd, 'taskkill');
+  assert.deepEqual(calls[0].args, ['/PID', '4321', '/T', '/F']);
+  assert.equal(calls[0].opts.timeout, 15_000);
+  assert.equal(calls[0].opts.windowsHide, true);
+
+  // 2) Windows taskkill non-zero exit returns error diagnostic; ETIMEDOUT reports error code; timeout clamps >= 1.
+  const exitErr = killTree(4321, 0, {
+    platform: 'win32',
+    spawnSyncImpl: (_cmd, _args, opts) => {
+      assert.equal(opts.timeout, 1);
+      return { status: 128, stdout: '', stderr: 'ERROR: Access is denied.\n' };
+    },
+  });
+  assert.match(exitErr, /taskkill \/PID 4321 \/T \/F failed \(exit 128\): ERROR: Access is denied\./);
+
+  const timeoutErr = killTree(4321, 500, {
+    platform: 'win32',
+    spawnSyncImpl: () => ({ status: null, error: { code: 'ETIMEDOUT' }, stdout: '', stderr: 'timed out' }),
+  });
+  assert.match(timeoutErr, /taskkill \/PID 4321 \/T \/F failed \(ETIMEDOUT\): timed out/);
+
+  // 3) endTreeWithFallback attaches stopped.kill_error and falls back to killChild('SIGKILL') when taskkill fails.
+  const stoppedFail = { reason: 'timeout', timeout_ms: 500 };
+  const signals = [];
+  const resFail = endTreeWithFallback({
+    pid: 4321,
+    killTreeFn: (pid) => killTree(pid, 500, {
+      platform: 'win32',
+      spawnSyncImpl: () => ({ status: 1, stdout: '', stderr: 'access denied' }),
+    }),
+    killChild: (sig) => {
+      signals.push(sig);
+    },
+    stopped: stoppedFail,
+  });
+  assert.match(resFail, /taskkill \/PID 4321 \/T \/F failed/);
+  assert.equal(stoppedFail.kill_error, resFail);
+  assert.deepEqual(signals, ['SIGKILL']);
+
+  // Fallback swallows a killChild throw when the shell already exited.
+  assert.doesNotThrow(() => {
+    endTreeWithFallback({
+      pid: 4321,
+      killTreeFn: () => 'taskkill /PID 4321 /T /F failed (ENOENT): missing',
+      killChild: () => {
+        throw new Error('ESRCH');
+      },
+      stopped: { reason: 'timeout', timeout_ms: 500 },
+    });
+  });
+
+  // When taskkill succeeds, no kill_error is set and direct SIGKILL fallback is not needed.
+  const stoppedOk = { reason: 'timeout', timeout_ms: 500 };
+  const signalsOk = [];
+  assert.equal(
+    endTreeWithFallback({
+      pid: 4321,
+      killTreeFn: () => null,
+      killChild: (sig) => signalsOk.push(sig),
+      stopped: stoppedOk,
+    }),
+    null,
+  );
+  assert.equal('kill_error' in stoppedOk, false);
+  assert.deepEqual(signalsOk, []);
+
+  // 4) End-to-end: supervisor emitting STOPPED with kill_error produces HARNESS verdict + KILL_FAILED warning.
+  const { dir, ref } = fixtureRepo();
+  const supDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-pmc-taskkill-'));
+  made.push(supDir);
+  const killFailSup = path.join(supDir, 'taskkill-fail-sup.mjs');
+  fs.writeFileSync(
+    killFailSup,
+    [
+      "import fs from 'node:fs';",
+      "const job = JSON.parse(fs.readFileSync(0, 'utf8'));",
+      'process.stderr.write(`\\n${job.nonce} STOPPED ${JSON.stringify({ reason: "timeout", timeout_ms: 50, kill_error: "taskkill /PID 4321 /T /F failed (exit 128): Access is denied." })}\\n`);',
+      'process.exit(1);',
+      '',
+    ].join('\n'),
+  );
+  const summary = runner.runManifest(
+    { negative_controls: [control('taskkill-fallback')] },
+    { repoRoot: dir, ref, supervisor: killFailSup, log: () => {} },
+  );
+  assert.equal(summary.results[0].verdict, 'HARNESS', JSON.stringify(summary.results[0]));
+  assert.equal(summary.results[0].stage, 'baseline-stopped');
+  assert.equal(summary.harness_warnings.some((w) => w.code === 'KILL_FAILED' && /taskkill \/PID 4321/.test(w.detail)), true, JSON.stringify(summary.harness_warnings));
+});
+
 

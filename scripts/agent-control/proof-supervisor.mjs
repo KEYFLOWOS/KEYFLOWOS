@@ -30,19 +30,36 @@ const IS_WINDOWS = process.platform === 'win32';
  * a timeout included; the caller then falls back to ending the shell alone). taskkill itself is bounded by
  * `timeoutMs` (V1-FU-CI-WINDOWS-PROOF-HANG): a stop must never become the wait that hangs.
  */
-export function killTree(pid, timeoutMs = 30000) {
+export function killTree(pid, timeoutMs = 30000, { platform = process.platform, spawnSyncImpl = spawnSync, killImpl = process.kill } = {}) {
   if (!pid) return null;
-  if (IS_WINDOWS) {
-    const r = spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true, timeout: Math.max(1, Math.floor(timeoutMs)) });
+  if (platform === 'win32') {
+    const r = spawnSyncImpl('taskkill', ['/PID', String(pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true, timeout: Math.max(1, Math.floor(timeoutMs)) });
     if (r.status === 0) return null;
     return `taskkill /PID ${pid} /T /F failed (${r.error?.code || `exit ${r.status}`}): ${String(r.stderr || r.stdout || '').trim()}`;
   }
   try {
-    process.kill(-pid, 'SIGKILL');
+    killImpl(-pid, 'SIGKILL');
   } catch {
     // the group is already gone
   }
   return null;
+}
+
+/**
+ * Ends the process tree rooted at `pid`; if the tree kill reports an error (Windows taskkill failure or timeout),
+ * records `stopped.kill_error` and falls back to killing the shell child directly.
+ */
+export function endTreeWithFallback({ pid, killTreeFn = killTree, killChild, stopped }) {
+  const failed = killTreeFn(pid);
+  if (failed) {
+    if (stopped) stopped.kill_error = failed;
+    try {
+      killChild('SIGKILL');
+    } catch {
+      // already gone
+    }
+  }
+  return failed;
 }
 
 function writeStopped(nonce, payload) {
@@ -83,15 +100,11 @@ function main() {
 
   let stopped = null;
   const endTree = () => {
-    const failed = killTree(child.pid);
-    if (failed) {
-      if (stopped) stopped.kill_error = failed;
-      try {
-        child.kill('SIGKILL');
-      } catch {
-        // already gone
-      }
-    }
+    endTreeWithFallback({
+      pid: child.pid,
+      killChild: (signal) => child.kill(signal),
+      stopped,
+    });
   };
   const timer = setTimeout(() => {
     stopped = { reason: 'timeout', timeout_ms: timeout };
