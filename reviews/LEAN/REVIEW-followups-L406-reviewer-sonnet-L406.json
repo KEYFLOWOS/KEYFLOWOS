@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L406",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "3c20d4f4056185106f210784206f70b6fc20d4cac46d0f865f90c5f016f279e9"
+ },
+ "result": "PASS",
+ "checked": "Follow-ups: followups.json sha256 3c20d4f4... matched. New row FU-ATLAS-RESEARCH-SOURCE-LOG is not held: case-insensitive searches (no letter, digit or underscore before) of 826 FU- entries in 847 follow-up files (drive/ and lean-L*/, this batch excluded) for bibliograph (2: L153 RENTAL-AGREEMENT library catalogue, L239 STUDENT-RECORD course reading list), reference list (1: L179 programmes of other institutions), research log, sources consulted, source log, footnote (0 each), citation (5: PUBLIC-BODY-SCOPE amendments about parking citations) and the 638 rows of WORK-LEDGER.json at 6b50cc4fe6 (citation 4 rows, all about the ledger's own citations; source-log words 0) find no draft holding a log of sources consulted for a commission; the journalist source list of L192 EDITORIAL-PLAN is interviewees as contacts, a different subject. Amendment of FU-ATLAS-QUESTIONNAIRE: base exists in drive/LEAN-L019-followups.json (L019 is the base batch; its L271 and L314 amendments exist and were read); oral-history narrator release, access restriction or embargo, recording filing and deposit are held by none of them (L271 holds agreement to take part, field notes, retention; it says recordings stay outside unless L011 is built, which this amendment references, not duplicates). Every author count in checkedAgainst reproduced (106/361/171 ledger rows; 0-hit terms; oral 3, bibliograph 2, provenance 1, access restriction 1, evidence log 4, research project/source/note 2, special education/needs 7). Row shape (id,title,lane,size,priority,source,note,rnd,status) and amendsDrafts shape (id,draftBatch,dossier,proposedNoteAddition,source) equal the certified L019 and L271 files. Cites in the row and amendment resolve; upload allow-list, consent types, recordConsent (1 definition line), 10,000-character note and the DOCUMENT_TYPES search all reproduce; task 3733 importance 3.18 at task_statements.csv:5040 and ratings row 43866. No law is named; copyright and narrator-agreement rules are marked UNVERIFIED. The special-education dossier correctly adds no new row (its gaps are held by L068/L073, L012, L003, L013, L004, L194).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "New row new; amendment additive to an existing base in the named file; counts reproduce.",
+   "fix": "none"
+  }
+ ]
+}

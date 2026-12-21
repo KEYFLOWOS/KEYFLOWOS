@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L407",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-4011.00-L407.json",
+  "sha256": "6a2ea6d87572f6a271ba493bae079d4a7a3446d4e3197c086dd02424e799be1b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f04cec745d193061fa8226450c403af3b9a35c417c18629afdbfad50e80d4127"
+ },
+ "result": "PASS",
+ "checked": "45-4011.00 Forest and Conservation Workers (tier C, relevance.csv:706, tierCAll at scope/CL-LANE-ALLOCATION-20261218-r2.json:390, not in leanCertifiedIds or depthCertifiedIds). All three hashes match the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 17 tasks (task_statements.csv:13575-13591, 4 Core and 13 Supplemental), each text, type, IM value and both row numbers, order (7027 Core 3.46 listed before Supplemental 7035 3.47) and every 'above N' rank, 153 rating rows (118919-119071), 15 software rows 28571-28585 (9 Hot Technology Y; 2 In Demand Y: ESRI ArcGIS software and Geographic information system GIS systems), the description at occupation_data.csv:706 and the one emerging_tasks row (emerging_tasks.csv:268, 'Create field maps using geographic information systems technology', New, correctly not a duty). Product: all 50 cites in 30 paths opened with git show 6b50cc4fe6 and inside their files, among them Booking model lines 3863-3889 (status of six values, notes 3888, location 3889, one contact, one optional staff member), the booking notes route (bookings.controller.ts:170-179) and drawer Notes card (booking-detail-drawer.tsx:526-532), updateBookingNotes (bookings.service.ts:1088-1105, no event emitted), booking-form.tsx:245 (staff required) and its Location field, the quote and invoice routes at revenue write, the Gmail send route, the expense route and Client picker (Expense.contactId), the contact note and custom-field routes, the nine custom-field types, the approval filing levels, and the Staff preset (team/page.tsx:113-126). Gap counts recounted by script: 17 rows, 0 covered, 1 partial (7035), 16 missing. Precedents: confirmed at atlas 0cd867b that minor group 45-4 holds exactly 3 certified dossiers (L376, L331, L362); downloaded those three and the related L294, L226c1 (19-1032 and 37-3013), L122c2, L396 and L242c1 payloads, matched each to its ledger sha256, and checked 36 of the 37 'row N (statement; occupation, status)' labels by script against the payloads (the 37th, L294 row 5581, has the right status but a shortened statement, a minor note); the 'finds 0 rows of the same text' claim is true. Row 7035 (tree tally) tested hard against the rating rule: the task names a tally, a record, so the duty is keeping the record; free-text booking notes, 10,000-character contact notes and Number custom fields keep part of it; it matches the certified L362 row 9812 (record data about individual trees into tally books; partial), L294 row 5575 and L242c1 row 11108, and the only certified rows with 'tally' text are that L362 row. What is not held (a sheet of lines per plot with species, diameter class and mark, summed per plot) is said, and held by the L226 amendment point (c) of L070 FU-ATLAS-FARM-PRODUCTION-RECORD, which I read in drive/LEAN-L226-followups.json. The partial rests on contacts, bookings and notes any v1 business can reach, not on the unruled forestry scope question. The 16 missing rows are physical field acts (planting, thinning, spraying, felling, pruning, fire-break work, fire fighting, operating machines, seedling sorting, fences, campsites), inspection (7026), conferring (7027, LC-D55c) and enforcing a public authority's rules (7041); bookings, notes and expenses around them are stated as context and do not lift a row. Searches reproduced over the pin (3,438 files): seedling 0, reforest 0, wildfire|forest fire|bush fire 0, prescribed burn 0, fire break 0, campsite 0, herbicide|insecticide|pesticide 0, forest 2 (both 'Forest Green' colour presets, branding-tab.tsx:19 and template-customizer.tsx:69), tally|tallies 8 (all counting code, none a tree tally); emitter search for the 17 prefixes 0 lines; flow bridge /^booking\\./ at event-emitter-flow-bridge.service.ts:29; onboarding replay: forestry, conservation, tree planting, reforestation and land clearing fall back to Consulting, forestry contractor and fire break contractor match Trades on 'contractor', campsite maintenance matches Cleaning on 'maintenance'. About 33 absolute-word sentences extracted by script and checked against code and files. No law, board, licence, standard, burning, pesticide or workplace-safety rule is named and no data is called regulated (grep for Act, Law, Board, Ministry, Standard, OSHA, regulated); ttNote and licensing UNVERIFIED; no clinical datum. roleAccess: no role uses the document generator; approvals (Expense or PO, Quote Discount) and filing levels true; ownedEvents empty and correct. No hidden module counted or called unreachable. Strings end properly.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "PASS. No wrong O*NET fact, no wrong gap status, no missed gap for a core duty, no invented legal claim, no false product claim found.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "followups.json verdict: PASS. rows is empty and amendsDrafts is empty, so there is nothing to duplicate and no base draft to resolve. Every gap either dossier names as held is held by a draft that exists in the drive file named and names that gap, read in the file: L068 FU-ATLAS-STUDENT-RECORD parts (1) programmes and courses, (2) application and admission decision, (3) enrolment, timetable and attendance (with SLOT-CAPACITY and its L003 amendment), (4) results per student and course, with the L239 amendment points (1) syllabus and reading list against a course and (2) weighted assessment components; L002 FU-ATLAS-SLOT-CAPACITY (seats and timetable; attendance is in its L003 amendment, which L068 part (3) names); L049 FU-ATLAS-DONATIONS point (4) grant application record with the L183 for-profit amendment; L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; L004 FU-ATLAS-STAFF-FILE (training given); L013 FU-ATLAS-MEETING-SCHEDULE; L033 FU-ATLAS-PUBLIC-BODY-SCOPE with the L167 (b) public universities' research, L239 (b) public universities' teaching, L128 forest reserves and protected areas and L236 (prescribed burns on public land, private fire company) amendments; L003 FU-ATLAS-ROUTINE-CHECKLIST and FU-ATLAS-EQUIPMENT-REGISTER; L045 FU-ATLAS-PESTICIDE-USE-RECORD with the L070 amendment; L070 FU-ATLAS-FARM-PRODUCTION-RECORD with the L226 amendment point (c) cruise of standing timber per stand and the L122 amendment (stand or compartment, found in its amendsDrafts); L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING with the L226 amendment (forest words). Counts reproduced by script: WORK-LEDGER.json on 6b50cc4fe6 has 106 in_flight, 361 follow_ups and 171 owner_queue rows and 0 rows for forest, seedling, prescribed burn, wildfire, campsite, tally, econom, student, lecturer, syllab and fire break; over the drive and lean-L* follow-up files (847 files now against the stated 845, since other batches were writing) seedling 0, fire breaks 0, campsite or campground 0, tree marking 0, econometric 0, prescribed or controlled burn 1 (L236 FU-ATLAS-PUBLIC-BODY-SCOPE) and economics 2 (L117 and L398 FU-ATLAS-PUBLIC-BODY-SCOPE), as labelled.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7031 names L294 row 5581 as '(inspect trees and collect samples to locate insect and disease damage; 19-4071.00, missing)'. The certified statement is 'Inspect trees and collect samples of plants, seeds, foliage, bark, and roots to locate insect and disease damage.' The status and row are right; the quoted statement is shortened.",
+   "fix": "optional: quote the full statement"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7026 and records[4] say equipment checks are 'not held as a record of its own'. That is true of a check log, but a v1 page does register equipment itself (Settings > Compliance equipment register: label, serial number, optional site, warranty expiry and next PM or calibration date, workspace-assets-and-state-panel.tsx:112-136, as read in certified L242c1 row 11109). It keeps no check, so 7026 stays missing, but the row could say so.",
+   "fix": "optional: mention the equipment register as context that does not keep a check"
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement does not say, as the 25-1063 dossier does, that no partial rests on the L070 forestry-scope owner question. It is true (7035 rests on contacts, bookings, notes and custom fields), so this is only an omission.",
+   "fix": "optional: add the sentence"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7026 names certified L056 row 21278 and L097r2 row 15823 'as the brief records'; the payloads I could read on disk (L056c1, L097c3) rate both partial, and the sentence says only that they are directing others' maintenance. Not a count or status claim, so not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent labels match at their named commit 0cd867b; the atlas checkout has moved to ebcb9ce. Not a hold.",
+   "fix": "none"
+  }
+ ]
+}

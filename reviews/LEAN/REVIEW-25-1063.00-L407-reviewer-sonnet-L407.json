@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L407",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1063.00-L407.json",
+  "sha256": "94ff93fc1987c71574aa9835029534b385e92652578d987ef5d245db8c62ef69"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f04cec745d193061fa8226450c403af3b9a35c417c18629afdbfad50e80d4127"
+ },
+ "result": "PASS",
+ "checked": "25-1063.00 Economics Teachers, Postsecondary (tier C, relevance.csv:314, tierCAll in scope/CL-LANE-ALLOCATION-20261218-r2.json:389, not in leanCertifiedIds or depthCertifiedIds). All three hashes match the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 22 tasks (task_statements.csv:6213-6234, 19 Core and 3 Supplemental), each text, type, IM value and both row numbers, Core-then-descending order, every 'above N' rank in the selection note, 198 rating rows (54173-54370), 38 software rows 19320-19357 each with Hot Technology (11 Y) and In Demand (1 Y, Learning management system LMS), the description at occupation_data.csv:314 and 0 emerging_tasks rows. Product: every path:line cite opened with git show 6b50cc4fe6 (70 cites in 41 paths all inside their files, plus the shorthand cites by hand), among them the calendar create route and dialog payload (no contact, staff member, assignee or attendee), Mark done (event-drawer.tsx:302-306), the contact create, note and update routes, CONTACT_STATUSES, the nine custom-field types, documents.controller.ts:21 (HiddenModuleWrites to operations write), the Outputs tab and generate handler, the four document statuses, approval identity refusal, download and email-to-asker, the Proposal Template, the staff and availability routes, bookings.service 1241-1256 and 1366-1380 (slot clash by staff member, or by service when staff-less), booking-form.tsx:245, the public page's staffId || undefined, the 23-25 hour reminder, plans.ts 343/397/360/408, the expense, bill and approval filing levels, the inventory routes and six reason codes, the Staff preset (team/page.tsx:113-126), the refund and discount escalation rules, the autonomy and authority-grant fields, and the v1-modules.ts ranges for Learn, Events, Procurement and Suppliers (all hidden and not counted). Gap counts recounted by script: 22 rows, 0 covered, 7 partial (5985, 5987, 5989, 5991, 5992, 5999, 6002), 15 missing. Precedents: downloaded the 20 certified 25-1 payloads at atlas 0cd867b (ledgers read from git, not the moved checkout), each matched to its ledger sha256, and reproduced all 22 per-task 'N of M agree' counts exactly (including the 15 of 17, 17 of 19, 17 of 19 and 16 of 18 on 5985, 5987, 5999 and 6002, the differing rows being L364r2 and L291 only) and all 22 'certified Lxxx row N (statement; occupation, status)' labels. Partials tested against the rating rule: 5985, 5987, 5999 and 6002 are written material drafted by the document generator (LC-D64 split rule 2) with the teaching, grading and administering joined to them rated missing within the row; 5989 and 5991 are record and schedule keeping; 5992 is the purchase; each matches its certified L239c1 or L296 sibling. The 15 missing rows are teaching, assessing, supervising, advising, research, conferring, attending or taking part. No partial rests on the unruled L068 owner question (stated in scopeStatement and true: each rests on contacts, notes, custom fields, availability, bookings, calendar events, documents, expenses or stock). The L400r2-adapted rows keep that dossier's cites (re-resolved on the pin) and their rewritten rows 5994, 5996, 5992 and 6002 are correct for this occupation. Searches reproduced on a pin archive of 6b50cc4fe6 (3,438 .ts, .tsx and .prisma files): lecturer 0, syllab 0, faculty 0, econom 55 lines (all read: unit economics, PESTLE, economic order quantity); emitter search for the 17 listed prefixes 0 lines; the document-taxonomy search for syllab and handout 0 lines; onboarding matcher replay: economics college and private college fall back to Consulting, economics tutoring matches Tutoring (tutor, tutoring). About 42 absolute-word sentences (no, only, none, nothing, never, cannot) extracted by script and checked against code, CSVs, certified payloads or the drive drafts. No law, board, licence, standard or regulated data is named (grep for Act, Law, Board, Ministry, Standard, OSHA, regulated: only 'not regulated/none named' statements); ttNote and licensing UNVERIFIED with nothing stated; no clinical datum or session. roleAccess: every role using the document generator holds operations write and settings read; approvals (Purchase Order, Refund) and filing levels true; ownedEvents is empty (correct: no emitter for the searched prefixes, booking.completed is real at bookings.service.ts:720 and is not claimed). No hidden module counted as coverage or called unreachable. Strings end properly (no truncation).",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "PASS. No wrong O*NET fact, no wrong gap status, no missed gap for a core duty, no invented legal claim, no false product claim found.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "followups.json verdict: PASS. rows is empty and amendsDrafts is empty, so there is nothing to duplicate and no base draft to resolve. Every gap either dossier names as held is held by a draft that exists in the drive file named and names that gap, read in the file: L068 FU-ATLAS-STUDENT-RECORD parts (1) programmes and courses, (2) application and admission decision, (3) enrolment, timetable and attendance (with SLOT-CAPACITY and its L003 amendment), (4) results per student and course, with the L239 amendment points (1) syllabus and reading list against a course and (2) weighted assessment components; L002 FU-ATLAS-SLOT-CAPACITY (seats and timetable; attendance is in its L003 amendment, which L068 part (3) names); L049 FU-ATLAS-DONATIONS point (4) grant application record with the L183 for-profit amendment; L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; L004 FU-ATLAS-STAFF-FILE (training given); L013 FU-ATLAS-MEETING-SCHEDULE; L033 FU-ATLAS-PUBLIC-BODY-SCOPE with the L167 (b) public universities' research, L239 (b) public universities' teaching, L128 forest reserves and protected areas and L236 (prescribed burns on public land, private fire company) amendments; L003 FU-ATLAS-ROUTINE-CHECKLIST and FU-ATLAS-EQUIPMENT-REGISTER; L045 FU-ATLAS-PESTICIDE-USE-RECORD with the L070 amendment; L070 FU-ATLAS-FARM-PRODUCTION-RECORD with the L226 amendment point (c) cruise of standing timber per stand and the L122 amendment (stand or compartment, found in its amendsDrafts); L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING with the L226 amendment (forest words). Counts reproduced by script: WORK-LEDGER.json on 6b50cc4fe6 has 106 in_flight, 361 follow_ups and 171 owner_queue rows and 0 rows for forest, seedling, prescribed burn, wildfire, campsite, tally, econom, student, lecturer, syllab and fire break; over the drive and lean-L* follow-up files (847 files now against the stated 845, since other batches were writing) seedling 0, fire breaks 0, campsite or campground 0, tree marking 0, econometric 0, prescribed or controlled burn 1 (L236 FU-ATLAS-PUBLIC-BODY-SCOPE) and economics 2 (L117 and L398 FU-ATLAS-PUBLIC-BODY-SCOPE), as labelled.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5991: the reminder sentence ('a reminder email goes to the booking's contact 23 to 25 hours before the start where the business has Gmail connected and a booking reminder setting above 0', flow.listener.ts:565-584, 615) omits two further conditions: the contact needs an email address (flow.listener.ts:602) and a contact marked Do Not Contact is refused by the notification path. The L400 review noted the same on the sibling row.",
+   "fix": "optional: add 'to a contact with an email address who is not marked Do Not Contact'"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5992: 'a supplier bill entered and paid at expenses write ..., first filed as a Purchase Order approval request' reads as if a bill must first pass an approval. Creating a bill (bills.controller.ts:26-31) does not require one; the approval request is a separate optional filing at expenses write.",
+   "fix": "optional: say 'a Purchase Order approval request can be filed first'"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5989 and row 5984 cite L002 FU-ATLAS-SLOT-CAPACITY (drive/LEAN-L002-followups.json) for attendance and seats. L002's own text holds seats and timetable; attendance per class session is in the L003 amendment of that draft (drive/LEAN-L003-followups.json), which L068 part (3) names, so the gap is held, only the file named is the base draft's.",
+   "fix": "optional: name drive/LEAN-L003-followups.json for attendance"
+  },
+  {
+   "severity": "minor",
+   "text": "records[0] lists the student contact's fields as 'name, phone and email' and records[4] lists 'amount, date and category' and 'supplier' without 'including'; neither list is complete (a contact also carries company, city, tags and more; an expense has more fields).",
+   "fix": "optional: prefix 'including'"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts match at their named commit 0cd867b (20 certified 25-1 payloads); the atlas checkout has since moved to ebcb9ce, so a later count could differ. Not a hold.",
+   "fix": "none"
+  }
+ ]
+}

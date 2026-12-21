@@ -1,0 +1,253 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A452-r1",
+  "ledgerSequence": "A452",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L406 and L407",
+  "timestampUtc": "2026-12-21T07:17:49Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L406",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-3093.00",
+    "25-2055.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-3093.00",
+      "title": "Historians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L406",
+      "authorBatch": "L406",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-3093.00-L406.json",
+        "sha256": "8db50573c1ed15cc47f51582416ac3c8deedc3c831f641229585fd4510d5a154",
+        "bytes": 73083,
+        "driveFileId": "13p8TCldHL_P6Obo5ackko6QL4a2hr9LX",
+        "receiptFile": "LEAN-19-3093.00-L406-receipt.json",
+        "receiptSha256": "992b2055b60d0f5f8f3e9caccdcaab04a1ba621a4d052c2f102d6dd98ff0fa20",
+        "receiptDriveFileId": "1svif_AzTEKnXIjuOqhnNVxsEq5tIGkjb"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L406",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-3093.00-L406-reviewer-sonnet-L406.json",
+        "sha256": "5ec8869eb54e1463ab53982a027b2bbc3e9730ffd68ee9a6adb6569e2873454c",
+        "branchPath": "reviews/LEAN/REVIEW-19-3093.00-L406-reviewer-sonnet-L406.json",
+        "driveFileId": "10gcVX1JmmGexm7N34rELvqxmzUwD7p59",
+        "receiptSha256": "a129b431d54272119f268f8c4a5a62ce780f79dcd156d8889380ca79f945e41c",
+        "receiptDriveFileId": "1YB39q-GETpfNQCcpKxoRad4RyzIHHgP_"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-3093.00-L406.json), the only revision in the batch folder, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance field of the payload: tier C, score 25.9; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 19-3093.00: 21 rows: 0 covered, 3 partial (3724, 3729, 3733), 18 missing (3718, 3717, 3728, 3720, 20744, 3726, 3725, 3722, 3727, 3734, 3723, 3730, 3719, 3735, 3732, 3721, 3736, 3731). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L406, batch 'L406', as found. Not a supersession: 19-3093.00 was never lean-certified before.",
+        "counts": {
+          "rows": 21,
+          "covered": 0,
+          "partial": 3,
+          "missing": 18,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "3724",
+              "3729",
+              "3733"
+            ],
+            "missing": [
+              "3718",
+              "3717",
+              "3728",
+              "3720",
+              "20744",
+              "3726",
+              "3725",
+              "3722",
+              "3727",
+              "3734",
+              "3723",
+              "3730",
+              "3719",
+              "3735",
+              "3732",
+              "3721",
+              "3736",
+              "3731"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L406; as the author names them (notes.precedentsUsed): L271r2 (19-3041.00) and L314 (19-3022.00) for research, interviews and the client report; L301r2 (25-4011.00), L169c2 (25-4012.00) and L379 (25-4013.00) for archival, editorial and conservation rows; product fragments adapted from certified L396; 31 precedent citations reproduced by the reviewer from the payloads at atlas 51a00b4 (ledgers A324, A364, A351, A294, A427)",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[note] No wrong fact, false product claim or missing field found. Every count in the file (task counts, ranks, rows, 3,438 files, 0 term hits, 0/3/18, 98 cites resolved) reproduces as labelled. Fix: none",
+          "[minor] scopeStatement and ttNote say 'the owner has not ruled whether any of this data is regulated'. It is a hedge, not a claim that the data is regulated, and no law or body is named, so it is not a hold; the owner was never asked about narrators' data, so 'has not ruled' is true only trivially. Fix: Optional: say 'no owner ruling covers it' or drop the sentence.",
+          "[minor] Row 3724 cites L036 FU-ATLAS-DELIVERABLE-REVISION for versions with a named checker; that draft is about project deliverables (Projects is hidden until V1.2), stretched to a history manuscript by the L048 consultancy-report amendment. It is cited as 'not held', which is true. Fix: none needed.",
+          "[minor] Point (1) of the L019 amendment (interview as its own record) partly overlaps the L271 amendment's dated field notes per session; the new parts (narrator, commission link, summary) are distinct enough to stand. Fix: none needed.",
+          "[note] Precedent statuses all match at their named atlas commit 51a00b4; none of the cited ids has since changed. Fix: none"
+        ]
+      }
+    },
+    {
+      "id": "25-2055.00",
+      "title": "Special Education Teachers, Kindergarten",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L406",
+      "authorBatch": "L406",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-2055.00-L406.json",
+        "sha256": "1789f18db10fe06e938701c3947c483003fe1cab60bcd5116b48f2d8f2f4de90",
+        "bytes": 89464,
+        "driveFileId": "1x89tX7wgJ5M5BrJep5_p5a2dIAQqxZUA",
+        "receiptFile": "LEAN-25-2055.00-L406-receipt.json",
+        "receiptSha256": "e19d2d8451cbb842171a5f2cd81b9aa30f03ab2c690cf95fbc890a21dae0f764",
+        "receiptDriveFileId": "1niaShMkct5ewqTgZ9jQuwNv-vZJA09kL"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L406",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-2055.00-L406-reviewer-sonnet-L406.json",
+        "sha256": "7c95d86c87ec94845d7dc55612de98c344b9587dc77e56faf5ec610e2cd155d7",
+        "branchPath": "reviews/LEAN/REVIEW-25-2055.00-L406-reviewer-sonnet-L406.json",
+        "driveFileId": "1uvYXjkuUPDE4K_fM-yGLUxPyoRVqmczJ",
+        "receiptSha256": "9a6029bc5ac6449611d670cf44ed8943f85199d423b93be1fa6db1ced8ed6f49",
+        "receiptDriveFileId": "1GLeGMKh54vsvGwSDW1jqHwoIB0OcWpde"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-2055.00-L406.json), the only revision in the batch folder, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance field of the payload: tier C, score 26.1; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-2055.00: 29 rows: 0 covered, 3 partial (22342, 22351, 22335), 26 missing (22340, 22353, 22336, 22357, 22338, 22346, 22333, 22337, 22343, 22344, 22334, 22345, 22352, 22354, 22356, 22347, 22348, 22331, 22332, 22329, 22339, 22355, 22330, 22349, 22358, 22350). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L406, batch 'L406', as found. Not a supersession: 25-2055.00 was never lean-certified before.",
+        "counts": {
+          "rows": 29,
+          "covered": 0,
+          "partial": 3,
+          "missing": 26,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "22342",
+              "22351",
+              "22335"
+            ],
+            "missing": [
+              "22340",
+              "22353",
+              "22336",
+              "22357",
+              "22338",
+              "22346",
+              "22333",
+              "22337",
+              "22343",
+              "22344",
+              "22334",
+              "22345",
+              "22352",
+              "22354",
+              "22356",
+              "22347",
+              "22348",
+              "22331",
+              "22332",
+              "22329",
+              "22339",
+              "22355",
+              "22330",
+              "22349",
+              "22358",
+              "22350"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L406; as the author names them (notes.precedentsUsed): L383 (25-2058.00) for the special-education framing; L312 (25-2012.00) for the kindergarten class; L396 (25-2032.00), L288 (25-2021.00) and L286r2 (25-2023.00) for the reverse error; 53 precedent citations reproduced by the reviewer at atlas 51a00b4 (ledgers A431, A362, A337, A442, A342)",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[note] No wrong fact, false product claim or missing field found. Counts (29 tasks, 26/3, ranks, 0/3/26, 53 precedent cites, term-search hits, 3,438 files) reproduce as labelled. Fix: none",
+          "[minor] Row 22351 and the journey tie an assistant's one-to-one booking to the decision 'Does the child need one-to-one support?'. A booking for that child's family under a neutral Service name still shows that the child receives support; the dossier hides the name, not the arrangement. Certified L383 does the same, and the Service name is neutral (OQ-ALB-01), so this is a note, not a hold. Fix: When OQ-ALB-01 and point (6) are ruled, say whether a support booking itself counts as a special-needs datum.",
+          "[minor] Row 22332 reads 'The certified the certified L288 row 6554' (a doubled phrase). Fix: Delete the repeated words.",
+          "[minor] 'the owner has not ruled ... whether any of this data is regulated' (ttNote) is a hedge naming no law; not a hold. Row 22351 partial rests on a staff-member booking, while planning rows are missing under LC-D55c; it follows certified L312 6524 and L288 6567 (partial) and the L012 draft, so it is consistent. Fix: none needed.",
+          "[note] Precedent statuses all match at the named atlas commit 51a00b4; later ledgers do not change them. Fix: none"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L406",
+        "file": "LEAN-L406-followups.json",
+        "sourceFile": "followups.json (batch folder L406; the file of record, accepted by the PASS review(s) named)",
+        "sha256": "3c20d4f4056185106f210784206f70b6fc20d4cac46d0f865f90c5f016f279e9",
+        "driveFileId": "1P_93l4F6m_TLVi_-yKoie_PKfMgiKP9z",
+        "receiptFile": "LEAN-L406-followups-receipt.json",
+        "receiptSha256": "2d063872117e19743e8e850f32e9648fa705717aba438d20cb80f296894b0d90",
+        "receiptDriveFileId": "1HorNavruiw6JbFyzOBaGkwJoWC8iQn_H",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L406",
+        "review": {
+          "files": [
+            "REVIEW-followups-L406-reviewer-sonnet-L406.json",
+            "REVIEW-19-3093.00-L406-reviewer-sonnet-L406.json",
+            "REVIEW-25-2055.00-L406-reviewer-sonnet-L406.json"
+          ],
+          "result": "PASS",
+          "note": "followups.json (sha256 3c20d4f4...) checked PASS in its own review file (REVIEW-followups-L406-reviewer-sonnet-L406.json) and named in the checking of both payload reviews; new row not held by any existing draft, amendment additive to an existing base (L019), counts reproduced",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L406",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "3c20d4f4056185106f210784206f70b6fc20d4cac46d0f865f90c5f016f279e9"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "Follow-ups: 1 new row, FU-ATLAS-RESEARCH-SOURCE-LOG (a log of sources consulted for a client's commission: source entries per commission, list per client, printed reference list, archive cost linked from the expense; lane both, size M, P3; from 19-3093.00 tasks 3718, 3732, 3729, 3724); 1 amendment of L019 FU-ATLAS-QUESTIONNAIRE (oral-history interview as its own record: narrator, interviewer, commission, summary; narrator's release and access restriction or embargo end date; recording and transcript via L011 FU-ATLAS-RECORD-FILING; where the master recording was deposited and when; from task 3733). The special-education dossier adds no row (its gaps are held by L068/L073, L012, L003, L013, L004, L194). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L406: 1 new row, 1 amendment."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L406 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A451-r1.json (tier C, the latest model) and CL-LEAN-20261218-A440-r1.json: both occupations certified from their r1 (PASS); relevanceTier 'C' on each entry. No HOLD, no revision, no supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; recorder did not re-read the product repository)",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L406 (both payloads and followups.json, batch 'L406'). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L406, model claude-sonnet-5-5 (both payloads and the follow-ups); recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L406 and L407 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 19-3093.00: 21 rows: 0 covered, 3 partial (3724, 3729, 3733), 18 missing (3718, 3717, 3728, 3720, 20744, 3726, 3725, 3722, 3727, 3734, 3723, 3730, 3719, 3735, 3732, 3721, 3736, 3731). 25-2055.00: 29 rows: 0 covered, 3 partial (22342, 22351, 22335), 26 missing (22340, 22353, 22336, 22357, 22338, 22346, 22333, 22337, 22343, 22344, 22334, 22345, 22352, 22354, 22356, 22347, 22348, 22331, 22332, 22329, 22339, 22355, 22330, 22349, 22358, 22350).",
+    "",
+    "Reviewer minors left as backlog (nothing edited): L406: 19-3093.00: the 'regulated' hedge in scopeStatement and ttNote names no law (optional: say 'no owner ruling covers it'); row 3724 cites L036 FU-ATLAS-DELIVERABLE-REVISION stretched to a manuscript (true as 'not held'); amendment point (1) partly overlaps the L271 amendment's field notes. 25-2055.00: row 22332 reads 'The certified the certified L288 row 6554' (doubled phrase, typo); the 'regulated' hedge in ttNote names no law; and, for the owner (consistency candidate, with certified L383 which does the same): row 22351 and the journey tie an assistant's one-to-one booking to the decision 'Does the child need one-to-one support?', so the support booking reveals that a child receives support although its Service name is neutral (reviewer: when OQ-ALB-01 and point (6) are ruled, say whether a support booking itself counts as a special-needs datum).",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; all were copied byte-exact to /home/claude/up/L406 and uploaded to Drive Claude/ (follow-up file as LEAN-L406-followups.json; payloads, reviews, receipts), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L406/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 674,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) before this ledger"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 676
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L406",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3093.00-L406.json",
+  "sha256": "8db50573c1ed15cc47f51582416ac3c8deedc3c831f641229585fd4510d5a154"
+ },
+ "result": "PASS",
+ "checked": "Historians 19-3093.00. Hash matched; lean_check LEAN_OK and lane_check LANE_OK re-run. O*NET by script against the pinned CSVs: 21 tasks at task_statements.csv:5026-5046 (16 Core, 5 Supplemental), every task text, Task ID, IM value and both row numbers equal, order Core first then descending IM with ties in file order, every 'above N' rank in coreDutiesSelectionNote reproduced exactly, ratings rows 43733-43921 (189), software_skills.csv:17555-17601 (47 rows, Hot 14, In Demand 6), description at occupation_data.csv:252, relevance.csv:252 (25.9, C) and the tierCAll list. All 98 distinct path:line cites in both dossiers and the follow-up file resolve on 6b50cc4fe6 by git show, and the historian-relevant ones were read: Gmail send at revenue write, one email per recipient and no attachment (DTO has to, subject, htmlBody), document generator at operations write (class-level HiddenModuleWrites) with status options Draft/In Review/Approved/Archived, approvedBy/approvedAt, text download, DocumentInstance with no contact field, DOCUMENT_TYPES (97 names, none containing research, histor or study), rich-text toolbar (headings, lists, links, alignment), ContactNote fields, 10,000-character limit, notes deletable, calendar event at bookings write with Mark done, quote accept with termsVersion, upload allow-list (images, PDF, CSV, Excel, vCard; no audio or video; 10 MB), consent types marketing|recording|all, recordConsent defined once and called nowhere, Staff preset and owner defaults, approval filing modules for the nine types, policy-engine tiers, Autonomy and Authority Grants labels. Term search re-run by script: 3,438 files; historians? 0, oral histor(y|ies) 0, manuscripts? 0, bibliograph(y|ies) 0; recordConsent 1 line. Onboarding matcher replayed on the 12 templates: 'history consultancy' and 'heritage research consultancy' score 1.1 Consulting via 'consult'; 'historian', 'independent historian', 'oral history' fall back to Consulting. ownedEvents is empty; a wider grep of server .ts for quoted histor/research/interview/archive/manuscript/oral/source/publication/exhibit/study event names finds none. Rating: 0 covered / 3 partial / 18 missing recounted by script. All 31 precedent citations (task text, status, row id, occupation) reproduced from the payloads of L271r2, L314, L301r2, L169c2 and L379, whose sha256 equal the ledger entries at atlas 51a00b4 (certifying ledgers A324, A364, A351, A294, A427 match); the 19-3 id list at 51a00b4 is the seven ids the precedentCountNote names. Each partial (3724, 3729 written history for a commissioning client; 3733 recording half of oral histories) tested against the rating rule and its certified partial sibling; each missing row against the act-type list; no partial rests on D-381 or an unruled question. About 40 absolute sentences (no, only, none, nothing, cannot, never, every) scanned by script and the product ones checked against code, among them 'no v1 page files an upload against a contact' (agrees with L011, which says v1 keeps files on two records only), 'no attachment', 'no contact, staff member, assignee or attendee' (the 8-field event payload at create-event-dialog.tsx:165-174), 'DocumentInstance has no contact field', 'No step books a staff-less resource in-app'. roleAccess, approvals and licensing read: the research assistant is not given operations write or revenue write, so no role uses the generator or composer without the needed level; no law, board, licence or standard is named anywhere. Follow-ups: followups.json sha256 3c20d4f4... matched. New row FU-ATLAS-RESEARCH-SOURCE-LOG is not held: case-insensitive searches (no letter, digit or underscore before) of 826 FU- entries in 847 follow-up files (drive/ and lean-L*/, this batch excluded) for bibliograph (2: L153 RENTAL-AGREEMENT library catalogue, L239 STUDENT-RECORD course reading list), reference list (1: L179 programmes of other institutions), research log, sources consulted, source log, footnote (0 each), citation (5: PUBLIC-BODY-SCOPE amendments about parking citations) and the 638 rows of WORK-LEDGER.json at 6b50cc4fe6 (citation 4 rows, all about the ledger's own citations; source-log words 0) find no draft holding a log of sources consulted for a commission; the journalist source list of L192 EDITORIAL-PLAN is interviewees as contacts, a different subject. Amendment of FU-ATLAS-QUESTIONNAIRE: base exists in drive/LEAN-L019-followups.json (L019 is the base batch; its L271 and L314 amendments exist and were read); oral-history narrator release, access restriction or embargo, recording filing and deposit are held by none of them (L271 holds agreement to take part, field notes, retention; it says recordings stay outside unless L011 is built, which this amendment references, not duplicates). Every author count in checkedAgainst reproduced (106/361/171 ledger rows; 0-hit terms; oral 3, bibliograph 2, provenance 1, access restriction 1, evidence log 4, research project/source/note 2, special education/needs 7).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong fact, false product claim or missing field found. Every count in the file (task counts, ranks, rows, 3,438 files, 0 term hits, 0/3/18, 98 cites resolved) reproduces as labelled.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement and ttNote say 'the owner has not ruled whether any of this data is regulated'. It is a hedge, not a claim that the data is regulated, and no law or body is named, so it is not a hold; the owner was never asked about narrators' data, so 'has not ruled' is true only trivially.",
+   "fix": "Optional: say 'no owner ruling covers it' or drop the sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3724 cites L036 FU-ATLAS-DELIVERABLE-REVISION for versions with a named checker; that draft is about project deliverables (Projects is hidden until V1.2), stretched to a history manuscript by the L048 consultancy-report amendment. It is cited as 'not held', which is true.",
+   "fix": "none needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Point (1) of the L019 amendment (interview as its own record) partly overlaps the L271 amendment's dated field notes per session; the new parts (narrator, commission link, summary) are distinct enough to stand.",
+   "fix": "none needed."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent statuses all match at their named atlas commit 51a00b4; none of the cited ids has since changed.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L406",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2055.00-L406.json",
+  "sha256": "1789f18db10fe06e938701c3947c483003fe1cab60bcd5116b48f2d8f2f4de90"
+ },
+ "result": "PASS",
+ "checked": "Special Education Teachers, Kindergarten 25-2055.00. Hash matched; lean_check LEAN_OK and lane_check LANE_OK re-run. O*NET by script against the pinned CSVs: 29 tasks at task_statements.csv:7002-7030 (26 Core, 3 Supplemental), every task text, Task ID, IM value and both row numbers equal, Core first then descending IM with ties in file order, every 'above N' rank in coreDutiesSelectionNote reproduced exactly, ratings rows 61274-61534 (261), software_skills.csv:20201-20221 (21 rows, Hot 5, In Demand 0), IEP row at :20207, Outlook at :20210, description at occupation_data.csv:345, relevance.csv:345 (26.1, C). Cites resolve on 6b50cc4fe6 and the ones this dossier rests on were read: Contact create at crm write, Age Group labels (UNDER_18 = 'Under 18'), Status set LEAD/PROSPECT/CLIENT/LOST, nine custom-field types, ContactCustomFieldValue unique (contactId, definitionId), ContactNote fields, Booking contactId/staffId/notes/location, booking-form.tsx:245 requiring a staff member, assertSlotFree (staff clash when a staff member is set, service clash otherwise), plans.ts staff 1/5, products 25/100, warehouses 1/3, the six stock-adjust reasons, Add Stock Record at storefront write, adjust at storefront write with a note for Manual, Inventory under the Sales hub, Purchase Order and Refund and Quote Discount in the approval type map, the Approvals form's Purchase Order option, Procurement and Suppliers in V1_HIDDEN_MODULES (not counted), review-solicitation on booking.completed (not tied to price), Non-PHI guard at crm.addNote, School & Training Academy pack STANDARD. Term search re-run: 3,438 files; IEPs? 0, individuali[sz]ed education 0, special needs 0, special education 0, disabilit(y|ies) 0, kindergartens? 0, assistive 2 and braille 3 at the stated lines. Onboarding matcher replayed: 'special education', 'special education kindergarten' and 'special education school' score 1.1 for pet_care ('cat' in 'education') and 1.1 for childcare, pet_care wins on the strict greater-than; 'kindergarten', 'special needs kindergarten', 'learning support centre' fall back to Consulting. OQ-ALB-01 and OQ-A2-03 read in WORK-LEDGER.json (9270, 9190): both open, neither blocking. Clinical check (OQ-ALB-01): the dossier puts no diagnosis, disability, assessment or test result, plan, therapy, behaviour programme or assistive device into KEYFLOW; the five-row 'not held' record, rows 22333, 22336, 22329, 22356, 22357 and the journey all keep them out; calendar events and the assistant's Service use neutral names; the only pupil data proposed are contact details, class, Under 18, and attendance and academic-progress notes (same as certified L383). No partial rests on D-381, on the fee-charging-school question or on point (6) of the L073 amendment. Rating: 0 covered / 3 partial / 26 missing recounted by script. All 53 precedent citations (text, status, row id, occupation) reproduced from the L383, L312, L288, L396 and L286r2 payloads, whose sha256 equal the ledger entries at atlas 51a00b4 (ledgers A431, A362, A337, A442, A342 match); the 25-2 id list at 51a00b4 is the six ids the note names. Partials 22342, 22351 and 22335 each have partial certified siblings and no missing sibling on the same words in the six 25-2 payloads (and the 25-1/25-3/25-9 'select and obtain materials' rows are partial); 22353, 22354 and 22338 follow missing siblings with the reverse partial siblings named. Group sessions: 22351 says a group session is one booking and not one per pupil, so the 'one booking per student' hold does not apply. About 45 absolute sentences scanned and the product ones checked against code. Every FU named as holding a gap was looked up by id in the file named (L068 and its L073 amendment points (0)-(7), L013, L003 INCIDENT and EQUIPMENT-REGISTER and its amendment of L002 SLOT-CAPACITY in the amendsL002Drafts key, L004, L012, L194, L280/L031) and says what the row says it holds. No law, board, licence or standard is named. Follow-ups: followups.json sha256 3c20d4f4... matched. New row FU-ATLAS-RESEARCH-SOURCE-LOG is not held: case-insensitive searches (no letter, digit or underscore before) of 826 FU- entries in 847 follow-up files (drive/ and lean-L*/, this batch excluded) for bibliograph (2: L153 RENTAL-AGREEMENT library catalogue, L239 STUDENT-RECORD course reading list), reference list (1: L179 programmes of other institutions), research log, sources consulted, source log, footnote (0 each), citation (5: PUBLIC-BODY-SCOPE amendments about parking citations) and the 638 rows of WORK-LEDGER.json at 6b50cc4fe6 (citation 4 rows, all about the ledger's own citations; source-log words 0) find no draft holding a log of sources consulted for a commission; the journalist source list of L192 EDITORIAL-PLAN is interviewees as contacts, a different subject. Amendment of FU-ATLAS-QUESTIONNAIRE: base exists in drive/LEAN-L019-followups.json (L019 is the base batch; its L271 and L314 amendments exist and were read); oral-history narrator release, access restriction or embargo, recording filing and deposit are held by none of them (L271 holds agreement to take part, field notes, retention; it says recordings stay outside unless L011 is built, which this amendment references, not duplicates). Every author count in checkedAgainst reproduced (106/361/171 ledger rows; 0-hit terms; oral 3, bibliograph 2, provenance 1, access restriction 1, evidence log 4, research project/source/note 2, special education/needs 7).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong fact, false product claim or missing field found. Counts (29 tasks, 26/3, ranks, 0/3/26, 53 precedent cites, term-search hits, 3,438 files) reproduce as labelled.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22351 and the journey tie an assistant's one-to-one booking to the decision 'Does the child need one-to-one support?'. A booking for that child's family under a neutral Service name still shows that the child receives support; the dossier hides the name, not the arrangement. Certified L383 does the same, and the Service name is neutral (OQ-ALB-01), so this is a note, not a hold.",
+   "fix": "When OQ-ALB-01 and point (6) are ruled, say whether a support booking itself counts as a special-needs datum."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22332 reads 'The certified the certified L288 row 6554' (a doubled phrase).",
+   "fix": "Delete the repeated words."
+  },
+  {
+   "severity": "minor",
+   "text": "'the owner has not ruled ... whether any of this data is regulated' (ttNote) is a hedge naming no law; not a hold. Row 22351 partial rests on a staff-member booking, while planning rows are missing under LC-D55c; it follows certified L312 6524 and L288 6567 (partial) and the L012 draft, so it is consistent.",
+   "fix": "none needed."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent statuses all match at the named atlas commit 51a00b4; later ledgers do not change them.",
+   "fix": "none"
+  }
+ ]
+}
