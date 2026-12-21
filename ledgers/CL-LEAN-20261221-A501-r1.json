@@ -1,0 +1,210 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A501-r1",
+  "ledgerSequence": "A501",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L455",
+  "timestampUtc": "2026-12-21T15:02:07Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L455",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1212.00",
+    "29-2042.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1212.00",
+      "title": "Cardiologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L455",
+      "authorBatch": "L455",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-1212.00-L455.json",
+        "sha256": "16cc6deac3c74db2e3689a47789e10adba572b864ae4933ae6ca180262c19138",
+        "bytes": 86234,
+        "driveFileId": "11d669clreN54RO8YW3K03lsJKOeAvtEj",
+        "receiptFile": "LEAN-29-1212.00-L455-receipt.json",
+        "receiptSha256": "e0291b561246f2290f2091d6127d62ee85d8e9a71aef97ad9665cb85301240e7",
+        "receiptDriveFileId": "1mw3N03UwB9ChnmHurBMUIakLInkIp98r"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L455",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1212.00-L455-reviewer-sonnet-L455.json",
+        "sha256": "b7d3bb8b8180e06f5a9431c7d7c4af12fedb6d3dc63f6fb674f4f3679a05fd81",
+        "branchPath": "reviews/LEAN/REVIEW-29-1212.00-L455-reviewer-sonnet-L455.json",
+        "driveFileId": "1f2mTgjf4SCJmKQKLNVGHVX8djSVQFXqc",
+        "receiptFile": "REVIEW-29-1212.00-L455-reviewer-sonnet-L455-receipt.json",
+        "receiptSha256": "7f5ff2818f6429b120b7e494815765d2b8c7ef4a3ed5eb8d64a03e8f46680947",
+        "receiptDriveFileId": "10yKjOFQIGMifma5fHUPnNuJhC21-nscT",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-29-1212.00-L455.json), the only revision for this occupation in the batch folder (no revision field). Its review (REVIEW-29-1212.00-L455-reviewer-sonnet-L455.json) is a PASS, with no HOLD and no earlier review on this dossier, so notes.holdReview and notes.priorReview are absent. Tier C (payload relevance field: tier C, score 20; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 29-1212.00: 25 rows: 0 covered (), 1 partial (22706), 24 missing (22689, 22690, 22691, 22692, 22693, 22694, 22695, 22696, 22697, 22698, 22699, 22700, 22701, 22702, 22704, 22705, 22707, 22708, 22709, 22710, 22711, 22712, 22713, 22714). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L455, batch 'L455', as found. Not a supersession: 29-1212.00 was never lean-certified before.",
+        "counts": {
+          "rows": 25,
+          "covered": 0,
+          "partial": 1,
+          "missing": 24,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "22706"
+            ],
+            "missing": [
+              "22689",
+              "22690",
+              "22691",
+              "22692",
+              "22693",
+              "22694",
+              "22695",
+              "22696",
+              "22697",
+              "22698",
+              "22699",
+              "22700",
+              "22701",
+              "22702",
+              "22704",
+              "22705",
+              "22707",
+              "22708",
+              "22709",
+              "22710",
+              "22711",
+              "22712",
+              "22713",
+              "22714"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (derivedFrom): New dossier, batch L455, one of its two occupations, written for this batch (gen455.py and rows_card.py in /home/user/work/scratch/L455gen) on the frame of the certified physician dossiers of 29-12xx, chiefly L258c1 (29-1242.00 and 29-1243.00, also rated with no O*NET ratings), L136c2 (29-1214.00), L102c2 (29-1216.00), L075c2 (29-1215.00), L118c2 (29-1218.00) and L194c2 (29-1221.00), with L102c2 (29-2031.00, cardiovascular technologists) for the cardiac tests; each row names the certified rows it follows, each status asserted against the current certified payload matched by sha256 (common.P). Their cites were re-read at this batch's pin.",
+        "keyflowosPin": "KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a, commit time 2026-12-20 12:37:47 UTC, merge of PR #897 'fix/fu-k12-census-limits', the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "followUps": "No new follow-up row and no amendment (followups.json rows [] and amendsDrafts []); each gap names the draft or planned item that holds it, or says why nothing is proposed (rating rule).",
+        "minorFindings": "[\"[minor] Rows 22701, 22708, 22711 (explain results, order tests, prescribe) are missing, while certified L075c2 7775 and 7771, L102c2 7787 and L100c2 7763 (same shape, 29-1215/1216/1211) are partial. Stricter than precedent, defensible under LC-D55c because the content is clinical (D-395, D-396 (1)); the dossier names each and gives the reason. Not a false status.\", \"[minor] records[1] (clinic visit booking) lists Booking fields without 'including'; the list is not stated as complete and is not an upload list.\", \"[minor] Corpus-size counts in productGapsNote (63 payloads, 1,091 rows at atlas 8e3ad78) could not be reproduced here because not every 29-/31-/21-/19-3/39-9 payload is on disk; they are labelled as local counts and no row's status depends on them. The 25 task count, 24 missing + 1 partial and every term-search count (3,431 files; 'patients?' 22 lines in 14 files; zero lines for the cardiac terms) reproduce exactly.\", \"[minor] followups.json: the same hit counts reproduce (ambulance 6, infectious 1, notifiable 1, replenish/restock 4, others 0; WORK-LEDGER 106/361/171 with 0 hits). My file and entry totals (906 files, 872 objects) differ from the stated 903 and 783 because newer files exist and I walked every nested FU- object; no hit count is affected.\"]"
+      }
+    },
+    {
+      "id": "29-2042.00",
+      "title": "Emergency Medical Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L455",
+      "authorBatch": "L455",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-2042.00-L455.json",
+        "sha256": "bab87338de3284f2e6024d2169ab7547763a963c571bc66f4489028daf4d98de",
+        "bytes": 63342,
+        "driveFileId": "1nZ8031WwKAjk30j-d6WTMyS7tvH4WQDG",
+        "receiptFile": "LEAN-29-2042.00-L455-receipt.json",
+        "receiptSha256": "d171b7741a03f94360fd8e9839dc9ed18cbbc473f692073ef69d736b213d29d1",
+        "receiptDriveFileId": "1ZhzTsAmZlyi7Jv_vd0ybOcpCQ3OOtE4l"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L455",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2042.00-L455-reviewer-sonnet-L455.json",
+        "sha256": "28193d66177935792dd33aa8f54a43f89ff6ea1347f6b5fd8a1d6fddac08d461",
+        "branchPath": "reviews/LEAN/REVIEW-29-2042.00-L455-reviewer-sonnet-L455.json",
+        "driveFileId": "1M8ACJ56uKkvyhR-n0LoTvgGx7JLxUlLt",
+        "receiptFile": "REVIEW-29-2042.00-L455-reviewer-sonnet-L455-receipt.json",
+        "receiptSha256": "2bdf980105e4bbda941563ac857caa23c38bb35ec2de4203f484a276254ef20e",
+        "receiptDriveFileId": "1OxCf-MUXoKCB_PNW2Coe2U_6Uqj2ycQa",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-29-2042.00-L455.json), the only revision for this occupation in the batch folder (no revision field). Its review (REVIEW-29-2042.00-L455-reviewer-sonnet-L455.json) is a PASS, with no HOLD and no earlier review on this dossier, so notes.holdReview and notes.priorReview are absent. Tier C (payload relevance field: tier C, score 20; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 29-2042.00: 12 rows: 0 covered (), 2 partial (22857, 22861), 10 missing (22852, 22853, 22854, 22855, 22856, 22858, 22859, 22860, 22862, 22863). Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L455, batch 'L455', as found. Not a supersession: 29-2042.00 was never lean-certified before.",
+        "counts": {
+          "rows": 12,
+          "covered": 0,
+          "partial": 2,
+          "missing": 10,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "22857",
+              "22861"
+            ],
+            "missing": [
+              "22852",
+              "22853",
+              "22854",
+              "22855",
+              "22856",
+              "22858",
+              "22859",
+              "22860",
+              "22862",
+              "22863"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (derivedFrom): New dossier, batch L455, one of its two occupations, written for this batch (gen455.py and rows_emt.py in /home/user/work/scratch/L455gen) on the frame of the certified L144c2 (29-2043.00, paramedics; related_occupations.csv:8942) and L256 (53-3011.00, ambulance drivers and attendants; :8943) dossiers, which framed the same private ambulance service; six of this occupation's twelve statements are the same as L144c2 statements once lower-cased and stripped to letters and spaces (prec.py), and each such row follows the certified status. Each row names the certified rows it follows, each status asserted against the current certified payload matched by sha256 (common.P); their cites were re-read at this batch's pin.",
+        "keyflowosPin": "KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a, commit time 2026-12-20 12:37:47 UTC, merge of PR #897 'fix/fu-k12-census-limits', the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "followUps": "No new follow-up row and no amendment (followups.json rows [] and amendsDrafts []); each gap names the draft or planned item that holds it, or says why nothing is proposed (rating rule).",
+        "minorFindings": "[\"[minor] Row 22861 is partial on the replenish-supplies half of a compound task whose first half (maintaining vehicles and equipment) is physical and missing. Follows certified L256 row 8611 (53-3011.00, partial) and L249 19362/19363 (partial); L407 45-4011 rated a similar compound missing. Defensible: the stock record is the duty for the replenish half and the dossier says the maintenance half is missing.\", \"[minor] records[1] and records[2] field lists (booking fields, stock fields) lack 'including'; none is stated as complete and none is an upload list.\", \"[minor] Corpus-size counts (86 payloads, 1,556 rows at atlas 8e3ad78) not reproducible here from the local disk; labelled local counts, no status depends on them. Task count 12, 10 missing + 2 partial, and all term and emitter searches reproduce exactly.\", \"[minor] followups.json file and entry totals differ slightly from mine (newer files exist, nested objects) but every hit count reproduces, and the L431 amendment it relies on is certified (A476/A477).\"]"
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L455",
+        "file": "LEAN-L455-followups.json",
+        "sourceFile": "followups.json (batch folder L455; the only followups file, reviewed inside the dossier reviews REVIEW-29-1212.00-L455-reviewer-sonnet-L455.json and REVIEW-29-2042.00-L455-reviewer-sonnet-L455.json, both PASS), uploaded as LEAN-L455-followups.json",
+        "sha256": "1790274fa52d6d11bf7e96805deaf6493052f583467c4bc719dcefb5adb1c472",
+        "bytes": 4268,
+        "driveFileId": "1NjNxPWfCSq01gT92IxQN14s9Kl6o8Ywm",
+        "receiptFile": "LEAN-L455-followups-receipt.json",
+        "receiptSha256": "6836db1c2d9624739f7566a343096df256ebf7cfd564dd3332df14d8437e6326",
+        "receiptDriveFileId": "1G5P5DbHVU1erGZez0SYG6VV_6660H-7u",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L455",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "files": [
+            "REVIEW-29-1212.00-L455-reviewer-sonnet-L455.json",
+            "REVIEW-29-2042.00-L455-reviewer-sonnet-L455.json"
+          ],
+          "sha256s": [
+            "b7d3bb8b8180e06f5a9431c7d7c4af12fedb6d3dc63f6fb674f4f3679a05fd81",
+            "28193d66177935792dd33aa8f54a43f89ff6ea1347f6b5fd8a1d6fddac08d461"
+          ],
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L455",
+          "payloadSha256": "1790274fa52d6d11bf7e96805deaf6493052f583467c4bc719dcefb5adb1c472",
+          "note": "followups reviewed inside both dossier reviews (follow-up verdict in each: no new row, no amendment, each holder named found); the reviews do not carry a followupsPayload field, they state that followups.json's hash was verified"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments.",
+          "Cites pinned to KEYFLOWOS 7073f19136. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L455: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L455 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A500-r1.json: both occupations certified from their r1 (the only revision of each), each with a PASS review; relevanceTier 'C' on each entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a, commit time 2026-12-20 12:37:47 UTC, merge of PR #897 'fix/fu-k12-census-limits', the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L455 (both payloads and followups.json; batch 'L455'). Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L455 (claude-sonnet-5-5); recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L455 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified file's productGaps): 29-1212.00: 25 rows: 0 covered (), 1 partial (22706), 24 missing (22689, 22690, 22691, 22692, 22693, 22694, 22695, 22696, 22697, 22698, 22699, 22700, 22701, 22702, 22704, 22705, 22707, 22708, 22709, 22710, 22711, 22712, 22713, 22714); 29-2042.00: 12 rows: 0 covered (), 2 partial (22857, 22861), 10 missing (22852, 22853, 22854, 22855, 22856, 22858, 22859, 22860, 22862, 22863)",
+    "New follow-up rows: 0. Amendments: 0 (followups.json rows [] and amendsDrafts []); reviewed inside the dossier reviews, OK. Nothing is filed on KEYFLOWOS main.",
+    "Uploaded to Drive Claude/ with receipts and byte-exact readback (each file hashed in full and matching its source before upload and again on readback; receipts by tools/make_receipt.py, stage LEAN_CERTIFIED; receipts in /home/user/work/lean-L455/receipts/, each uploaded and read back byte-exact). This ledger is uploaded after it is written; its Drive id is in ledgers/MANIFEST.json.",
+    "Reviewer minors left as backlog (nothing edited): 29-1212.00: [minor] Rows 22701, 22708, 22711 (explain results, order tests, prescribe) are missing, while certified L075c2 7775 and 7771, L102c2 7787 and L100c2 7763 (same shape, 29-1215/1216/1211) are partial. Stricter than precedent, defensible under LC-D55c because the content is clinical (D-395, D-396 (1)); the dossier names each and gives the reason. Not a false status.; [minor] records[1] (clinic visit booking) lists Booking fields without 'including'; the list is not stated as complete and is not an upload list.; [minor] Corpus-size counts in productGapsNote (63 payloads, 1,091 rows at atlas 8e3ad78) could not be reproduced here because not every 29-/31-/21-/19-3/39-9 payload is on disk; they are labelled as local counts and no row's status depends on them. The 25 task count, 24 missing + 1 partial and every term-search count (3,431 files; 'patients?' 22 lines in 14 files; zero lines for the cardiac terms) reproduce exactly.; [minor] followups.json: the same hit counts reproduce (ambulance 6, infectious 1, notifiable 1, replenish/restock 4, others 0; WORK-LEDGER 106/361/171 with 0 hits). My file and entry totals (906 files, 872 objects) differ from the stated 903 and 783 because newer files exist and I walked every nested FU- object; no hit count is affected. || 29-2042.00: [minor] Row 22861 is partial on the replenish-supplies half of a compound task whose first half (maintaining vehicles and equipment) is physical and missing. Follows certified L256 row 8611 (53-3011.00, partial) and L249 19362/19363 (partial); L407 45-4011 rated a similar compound missing. Defensible: the stock record is the duty for the replenish half and the dossier says the maintenance half is missing.; [minor] records[1] and records[2] field lists (booking fields, stock fields) lack 'including'; none is stated as complete and none is an upload list.; [minor] Corpus-size counts (86 payloads, 1,556 rows at atlas 8e3ad78) not reproducible here from the local disk; labelled local counts, no status depends on them. Task count 12, 10 missing + 2 partial, and all term and emitter searches reproduce exactly.; [minor] followups.json file and entry totals differ slightly from mine (newer files exist, nested objects) but every hit count reproduces, and the L431 amendment it relies on is certified (A476/A477)."
+  ]
+}

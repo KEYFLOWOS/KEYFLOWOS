@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L455",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2042.00-L455.json",
+  "sha256": "bab87338de3284f2e6024d2169ab7547763a963c571bc66f4489028daf4d98de"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 22861 is partial on the replenish-supplies half of a compound task whose first half (maintaining vehicles and equipment) is physical and missing. Follows certified L256 row 8611 (53-3011.00, partial) and L249 19362/19363 (partial); L407 45-4011 rated a similar compound missing. Defensible: the stock record is the duty for the replenish half and the dossier says the maintenance half is missing.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] and records[2] field lists (booking fields, stock fields) lack 'including'; none is stated as complete and none is an upload list.",
+   "fix": "add 'including'"
+  },
+  {
+   "severity": "minor",
+   "text": "Corpus-size counts (86 payloads, 1,556 rows at atlas 8e3ad78) not reproducible here from the local disk; labelled local counts, no status depends on them. Task count 12, 10 missing + 2 partial, and all term and emitter searches reproduce exactly.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json file and entry totals differ slightly from mine (newer files exist, nested objects) but every hit count reproduces, and the L431 amendment it relies on is certified (A476/A477).",
+   "fix": "none"
+  }
+ ],
+ "checked": "29-2042.00 emergency medical technicians. Hashes verified; lean_check LEAN_OK and lane_check LANE_OK run. O*NET 31.0 by script: 12 tasks at task_statements.csv:9625-9636 all blank Task Type, no ratings row, 20 software rows at :23810-23829 (14 Information retrieval, 2 Medical, 1 each Spreadsheet, Office suite, Presentation, Word processing; hot technology 5, in demand 0), description :486; 12 productGaps rows = 12 tasks; recount 10 missing, 2 partial, 0 covered. Partial 22857: statement identical to certified L144c2 row 22870 (29-2043.00, partial, same text read from the payload, sha256-matched), under LC-D64(1) (coordinating staff work, schedule kept by Booking.staffId); crew of two on one transfer correctly stated as not held. Partial 22861: replenish-supplies half as certified L256 row 8611 (read from the L256 payload, hash matches the ledger), maintenance half missing as L256 21028; stock cites read: warehouse create 153-157, upsert 189-191, adjust 621-631 (MANUAL needs a note), transfer 634-636 writing TRANSFER_OUT/IN (service 3194, 3197), six adjustment reasons, Below Reorder, plan limits 1/3 locations and 1/5 staff, Inventory page mounts the command center and is not in V1_HIDDEN_MODULES; fixed_assets is hidden (v1-modules.ts:306) and not counted. 'A booking moves no stock' reproduced (no stockMovement or inventoryStock in the bookings module); 'time_off' appears in exactly six server files, none in bookings; Time Off filing needs operations write and the Staff preset has operations read. Term searches reproduced exactly (3,431 files; ambulance, paramedic, EMT, stretcher, defibrillat, decontaminat and the rest 0; fleet 5/3; vehicles 9/7; patients 22/14); emitter search 3 inventory lines and 14 booking lines; ownedEvents empty, so no emitter-less prefix. The six statements shared with L144c2 carry its certified statuses (22862 observe/record/report stays missing). Public-body framing cites L256 (ambulance), L115 (dispatch) and L431 (case reports) amendments of L033 FU-ATLAS-PUBLIC-BODY-SCOPE, all present and L431 certified. No clinical datum or case record anywhere; services named neutrally; no law, board, licence or 'regulated' claim; ttNote/licensing UNVERIFIED; no document generator role. Scanned for truncation, brackets and ': .'; 74 absolute-word sentences extracted and sampled against code. Follow-up file: no new row, no amendment; holders L003, L001, L004/L029/L100, L041 found."
+}

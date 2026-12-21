@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L455",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1212.00-L455.json",
+  "sha256": "16cc6deac3c74db2e3689a47789e10adba572b864ae4933ae6ca180262c19138"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 22701, 22708, 22711 (explain results, order tests, prescribe) are missing, while certified L075c2 7775 and 7771, L102c2 7787 and L100c2 7763 (same shape, 29-1215/1216/1211) are partial. Stricter than precedent, defensible under LC-D55c because the content is clinical (D-395, D-396 (1)); the dossier names each and gives the reason. Not a false status.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] (clinic visit booking) lists Booking fields without 'including'; the list is not stated as complete and is not an upload list.",
+   "fix": "add 'including'"
+  },
+  {
+   "severity": "minor",
+   "text": "Corpus-size counts in productGapsNote (63 payloads, 1,091 rows at atlas 8e3ad78) could not be reproduced here because not every 29-/31-/21-/19-3/39-9 payload is on disk; they are labelled as local counts and no row's status depends on them. The 25 task count, 24 missing + 1 partial and every term-search count (3,431 files; 'patients?' 22 lines in 14 files; zero lines for the cardiac terms) reproduce exactly.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json: the same hit counts reproduce (ambulance 6, infectious 1, notifiable 1, replenish/restock 4, others 0; WORK-LEDGER 106/361/171 with 0 hits). My file and entry totals (906 files, 872 objects) differ from the stated 903 and 783 because newer files exist and I walked every nested FU- object; no hit count is affected.",
+   "fix": "none"
+  }
+ ],
+ "checked": "29-1212.00 cardiologists. Hashes of both payloads and followups.json verified; lean_check LEAN_OK and lane_check LANE_OK run. O*NET 31.0 by script: 25 tasks at task_statements.csv:8969-8993 all blank Task Type, no ratings row, 3 software rows at :22970-22972 (2 Medical software, 1 Transaction security), description :447, 20 related occupations :8222-8241; 25 productGaps rows = 25 tasks; recount 24 missing, 1 partial, 0 covered. Partial 22706 (patient identification half): read LC-D64(3) in the owner decision (partial where a v1 page keeps the non-clinical part, clinical history and results stay not held), D-395 and D-396 (1) at BUILD-MAP-001.md:1400-1401 and OQ-ALB-01 (open, not relied on). Statement is a close sibling of certified 29-1214 22717, 29-1215 7774, 29-1216 7791, 29-1218 7811, 29-1221 7822, 29-2031 4134 (all partial), and the downloaded 29-1223 1830 and 29-1299.01 18418 (partial, sha256-checked); clinical-history-only tasks (29-2032 439, 29-1011) stay missing. It rests on no D-381 and no unruled question. Cites resolved at 7073f19136 (258 path:line cites in both dossiers resolve inside their files); read crm.controller 600-606 and 1042-1045, contact-form Tags/Status/Lifecycle, nine custom-field types, contact_id+definition_id unique, 10,000-char note, Non-PHI guard (timeline 573-580, crm.service 867/1312, mode resolution, STANDARD default), Staff and Front desk presets, booking create/Complete, calendar create at bookings write and Mark done, approval filing map, policy-engine 20% and 500 limits, v1-modules (key_inbox deferred, none of the cited pages hidden). Term, emitter (3 inventory lines, 14 booking lines) and 'time_off' searches reproduced by script. No clinical datum, diagnosis, test, procedure or medication is entered anywhere or used to name a service or session; no law, board or licence is named and ttNote/licensing are UNVERIFIED; ownedEvents is empty. Scanned for truncation, unbalanced brackets and ': .'; 119 absolute-word sentences extracted, 25 checked against code or CSVs. Follow-up file: no new row, no amendment; each holder named (L033, L167, L004, L003, L001, L078, L194 and planned MD-/KP2- items) found."
+}
