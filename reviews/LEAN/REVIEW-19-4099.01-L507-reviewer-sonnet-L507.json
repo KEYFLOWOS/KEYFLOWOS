@@ -1,0 +1,44 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L507",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4099.01-L507.json",
+  "sha256": "8c1e50bc387e767d5da6c5739ec143d4621f1087a013f25da1d3820d5e9e85b5"
+ },
+ "result": "HOLD",
+ "checked": "19-4099.01 Quality Control Analysts only. sha256 matched. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. By script against the pinned CSVs: all 26 task texts, types, IM values, row numbers, order and 'above N' ranks; ratings rows 46442-46675 (234); 50 tool rows (Hot 23, In Demand 7); description row 270; emerging 0; related_occupations 5042-5061 with stated Indexes. productGaps recounted 0 covered / 5 partial (16977, 16979, 16964, 16965, 16969) / 21 missing. Read at 8a79663928 (git archive, no checkout): calendar create/drawer/permission code, contact note, generator (operations write; analyst holds the grant and settings read), document statuses, taxonomy lines 224 and 302, inventory, approvals, expenses, uploads, equipment register, team presets, v1-modules, nav-config. Precedent rows named (status, ledger, text at e30966e) checked by script. Term counts (including OOS 9 lines in 8 files, deviations 45/10, calibrat 170/35), WORK-LEDGER counts, the event-prefix search (0 hits; ownedEvents empty) and onboarding replay reproduced. Holders L083, L137, L425, L186 (3), L087, L003, L036/L048, L051, L011, L247, L361 and planned items read. No health datum or specimen is stored. String scan and absolute-word sentences read.",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "HOLD. False product claim in journey (steps 1 and 3): the technician/analyst 'opens a calendar event for the batch' and, after the bench tests, 'types the compiled results into the batch's event description and marks it done (event-drawer.tsx:324-329)'. At 8a79663928 the KEYFLOW calendar offers no edit of an existing event's description: the drawer shows it read-only (apps/web/src/app/app/calendar/event-drawer.tsx:407-412), its actions are Cancel event and Mark done (:300-330), create-event-dialog.tsx is create-only (:114-175), and the web callers of patchCalendarEvent send only status COMPLETED (event-drawer.tsx:272; master-calendar.tsx:281) or startAt/endAt (master-calendar.tsx:320). keyflow-command's event drawer edits Google events and is not imported by any page. The description can be typed only when the event is created.",
+   "fix": "Rewrite the journey so the event is created after testing with the results in its description (then marked done), or use a record v1 can add to later (a contact note, or a booking's notes as L489 did). Reword any row or record that reads as adding results to an existing event."
+  },
+  {
+   "severity": "major",
+   "text": "HOLD. Row 16965's gap ('a procedure issued by revision with its effective date and the members who read it') is not held by what the row cites. L036 is a project deliverable issued by revision when Projects returns, and L048 extends it to client deliverables; neither holds an internal SOP or records who read it, nor do L051, L011 or L247. The holder is planned MD-KNOW-SOP-REGISTER-SERVER (versioned SOPs with owner, review date and staff acknowledgement, PROGRAMME-PLAN-001.json:17972), which the row's own precedent L361r2 15415 cites. followups.json's rowsNote says the partial rows' gaps are referenced to holders.",
+   "fix": "Cite MD-KNOW-SOP-REGISTER-SERVER on row 16965 (and in notes.followUps and followups.json checkedAgainst/rowsNote); drop or qualify the L036/L048 reference; say if the effective date is not held."
+  },
+  {
+   "severity": "minor",
+   "text": "The partial rows rest on calendar events 'reached from a v1 page named on the row', but the rows name no door. D-150 drops the Schedule hub (Calendar's nav door) for a business that sells products (apps/web/src/lib/nav-config.ts:463-468), which fits a maker selling cases to shops. /app/calendar still loads and is linked from a few pages (e.g. app/presence/orders/page.tsx:109), so not held.",
+   "fix": "Say the frame's 'sells' setting must be services or both for the Schedule door, or name the door used."
+  },
+  {
+   "severity": "minor",
+   "text": "The document generator drafts only catalogue document types (L051 draft; document-taxonomy.ts); rows that say a report/protocol 'can be a document drafted with the document generator' do not say a catalogue type must be picked. Certified precedents do the same.",
+   "fix": "Optionally say 'under a catalogue type'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16974 reads 'within the certified the certified L489 row 1538'; row 16977 has 'names the batch tested; The samples'.",
+   "fix": "Fix both strings."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "(no rows, no amendments)",
+   "verdict": "nothing to file; see findings for holder accuracy"
+  }
+ ]
+}

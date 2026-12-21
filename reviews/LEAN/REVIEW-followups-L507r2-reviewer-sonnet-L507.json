@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L507",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerModelNote": "The brief named claude-sonnet-5-5; this environment reports claude-sonnet-5-6, which is recorded.",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "add16ea53b67de33121ffe58c0cb3d5ca237067a5f1436930e4a7de4838fd1df"
+ },
+ "result": "PASS",
+ "checked": "followups-r2.json (not followups.json). sha256 matched. Diffed against followups.json: batch, writtenUtc, checkedAgainst, rowsNote, notes.dossiers and notes.revision changed; rows and amendsDrafts remain empty. MD-KNOW-SOP-REGISTER-SERVER read at PROGRAMME-PLAN-001.json:17972 (todo; no effective date named). Draft-search counts reproduced by script with the stated patterns: 961 files, 789 entries; stability 3, OOS/deviation 3, contract lab 5, microscope 1, the others 0. Truncation scan clean. WORK-LEDGER counts are unchanged from the r1 review, where they were reproduced.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "notes.finalCheck says the checks named in each dossier's timing.finalCheckUtc were run over this file, but those notes are dated 22:12 and name the r1 files, before this file was written (22:18).",
+   "fix": "Name the r2 check run, or drop the sentence."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "(no new rows)",
+   "verdict": "ACCEPT"
+  },
+  {
+   "id": "(no amendments)",
+   "verdict": "ACCEPT"
+  }
+ ]
+}

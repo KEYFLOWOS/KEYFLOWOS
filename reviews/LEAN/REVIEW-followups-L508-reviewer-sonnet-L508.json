@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L508",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerModelNote": "The brief named claude-sonnet-5-5; the reviewing run's own environment names its model claude-sonnet-5-6, which is recorded here.",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "1db6ee4e4a7dac9c7b7340fe5b45a96136684e5f291985740ae122f011a1d725"
+ },
+ "result": "HOLD",
+ "checked": "followups.json: sha256 matched; rows and amendsDrafts are both empty, so no new row or base draft to test. WORK-LEDGER at 8a79663928 recounted (106/361/171; FU-L-070 the one steel or weld hit; 0 for the electronic terms). Draft search rerun with my own script (557 files, 790 FU- entries): weld 6, fabricat or fitter 7, solder 0, component waste 0, production report 4, stock inventory 0, both codes 0. L046, L083, L304, L005, L059 and L328 entries read; further searches for serial, lot and instrument across the drafts.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "rowsNote, checkedAgainst and amendsDraftsNote say the 51-2022.00 partial gaps are held by the named drafts and that nothing is new beyond them; a lot or serial number per unit or reel (row 10023) and a reading's instrument and unit or serial (row 10018) are in none of those drafts.",
+   "fix": "As in the 51-2022.00 review: draft the unheld parts or cite real holders and limit the sentences."
+  }
+ ]
+}

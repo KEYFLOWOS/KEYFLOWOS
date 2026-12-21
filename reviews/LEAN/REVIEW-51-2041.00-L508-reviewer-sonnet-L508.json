@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L508",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerModelNote": "The brief named claude-sonnet-5-5; the reviewing run's own environment names its model claude-sonnet-5-6, which is recorded here.",
+ "payload": {
+  "file": "LEAN-51-2041.00-L508.json",
+  "sha256": "af86996774e828d48d6370e54e6902062a8371d2e6d12fc68832e7af7c5027f7"
+ },
+ "result": "PASS",
+ "checked": "Structural metal fabricators: sha256 matched; lean_check LEAN_OK, lane_check LANE_OK, dutyscan (run over both payloads) DUTYSCAN_OK. By my script against the O*NET CSVs: all 23 tasks (15 Core, 8 Supplemental) text, type, IM value, file lines, order and every stated rank; 207 rating rows; 8 software rows with flags; description; the one emerging task; related occupations; relevance.csv and lane allocation lines. Product cites read from a git archive of 8a79663928 (no checkout). Rows: 0 covered, 0 partial, 23 missing by script, each a physical, layout, inspecting, supervising or installing act naming no record; 'metal stock' and 'stock thickness' are the workpiece. All 76 certified precedent references checked by script for status, task text, certifying ledger and payload hash. Term counts for weld, steel, jigs, cranes, scaffold and fabricat, the emit search (0; booking 14), WORK-LEDGER 106/361/171 with FU-L-070 at line 3397, and the onboarding replay reproduced. Named follow-up references (L046 point 2, L083 points 1 and 2, L328) read in their files. roleAccess, approvals (nine types), licensing and ownedEvents (none) checked; bracket and string-end scan clean; absolute-word sentences sampled by script.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The record 'Job cut list, fit-up and dimensional check per order (not held)' lists 'the fit-up and welds done, by whom'; the drafts in its basis hold a bar schedule, materials and steps, the person or crew on an order and inspections, but no per-weld or fit-up entry. followups.json says no subject is new beyond the drafts it names.",
+   "fix": "Say the fit-up and weld entry is in none of those drafts, or cite a holder."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10056 nests the calendar-event clause inside one long parenthesis ('or a dated calendar event (the description of a dated calendar event ...)'), which reads as repeated text.",
+   "fix": "Reword."
+  },
+  {
+   "severity": "minor",
+   "text": "The follow-up search counts (556 files, 789 entries) give 557 and 790 on my run; the text says both grow as batches land.",
+   "fix": "None needed."
+  }
+ ]
+}

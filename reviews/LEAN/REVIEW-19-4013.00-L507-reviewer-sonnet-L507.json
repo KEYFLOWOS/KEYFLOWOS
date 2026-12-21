@@ -1,0 +1,44 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L507",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4013.00-L507.json",
+  "sha256": "689fe9ad3bfbd8b992e4185497573c4134a85fc8b3dc12bc50c5539e60d5222f"
+ },
+ "result": "HOLD",
+ "checked": "19-4013.00 Food Science Technicians only. sha256 matched. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. By script against the pinned CSVs: all 16 task texts, types, IM values, row numbers, order and 'above N' ranks; ratings rows 44678-44821 (144); 21 tool rows (Hot 11, In Demand 5); description row 258; emerging 0; related_occupations 4822-4841 with each stated Index. productGaps recounted 0 covered / 3 partial (20394, 7579, 7587) / 13 missing. Read at 8a79663928 (git archive, no checkout): calendar create/drawer/permission code, contact note, documents generator and statuses, inventory, stock schema and reasons, approvals, expenses, uploads, team presets, v1-modules, nav-config. 20394 attributes the governing-agency wording to O*NET. No health datum or specimen is stored; OQ-ALB-01 at WORK-LEDGER:9294; L423 named only as not a holder. Precedent rows named (status, ledger, text at e30966e) and L485/L500r2/L089c3 food rows checked by script. Term, WORK-LEDGER, evmap (food pattern: 3 hits, inventory.out, inventory.low, store-order inventory.${type}; described accurately; ownedEvents empty) and follow-up search counts reproduced; onboarding replay matched. Holders L083, L137, L425, L186 (3), L087, L003/L076, L036/L048, L051, L011, L247, L023 and the planned MD-INV items read. String scan and absolute-word sentences read.",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "HOLD. False product claim in journey (steps 1 and 3): the technician/analyst 'opens a calendar event for the batch' and, after the bench tests, 'types the results into the batch's event description and marks it done (event-drawer.tsx:324-329)'. At 8a79663928 the KEYFLOW calendar offers no edit of an existing event's description: the drawer shows it read-only (apps/web/src/app/app/calendar/event-drawer.tsx:407-412), its actions are Cancel event and Mark done (:300-330), create-event-dialog.tsx is create-only (:114-175), and the web callers of patchCalendarEvent send only status COMPLETED (event-drawer.tsx:272; master-calendar.tsx:281) or startAt/endAt (master-calendar.tsx:320). keyflow-command's event drawer edits Google events and is not imported by any page. The description can be typed only when the event is created.",
+   "fix": "Rewrite the journey so the event is created after testing with the results in its description (then marked done), or use a record v1 can add to later (a contact note, or a booking's notes as L489 did). Reword any row or record that reads as adding results to an existing event."
+  },
+  {
+   "severity": "major",
+   "text": "HOLD. Wrong O*NET fact: derivedFrom says 'L473 (51-9061.00, Index 10)'. related_occupations.csv:4830 gives 51-9061.00 Index 9 for 19-4013.00 (Index 10 is 17-3026.00, :4831).",
+   "fix": "Change to Index 9."
+  },
+  {
+   "severity": "minor",
+   "text": "The partial rows rest on calendar events 'reached from a v1 page named on the row', but the rows name no door. D-150 drops the Schedule hub (Calendar's nav door) for a business that sells products (apps/web/src/lib/nav-config.ts:463-468), which fits a maker selling cases to shops. /app/calendar still loads and is linked from a few pages (e.g. app/presence/orders/page.tsx:109), so not held.",
+   "fix": "Say the frame's 'sells' setting must be services or both for the Schedule door, or name the door used."
+  },
+  {
+   "severity": "minor",
+   "text": "The document generator drafts only catalogue document types (L051 draft; document-taxonomy.ts); rows that say a report/protocol 'can be a document drafted with the document generator' do not say a catalogue type must be picked. Certified precedents do the same.",
+   "fix": "Optionally say 'under a catalogue type'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20398 has 'food samples here; The samples are' (stray capital after a semicolon).",
+   "fix": "Fix punctuation."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "(no rows, no amendments)",
+   "verdict": "nothing to file; see findings for holder accuracy"
+  }
+ ]
+}

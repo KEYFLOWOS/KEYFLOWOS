@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L508",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerModelNote": "The brief named claude-sonnet-5-5; the reviewing run's own environment names its model claude-sonnet-5-6, which is recorded here.",
+ "payload": {
+  "file": "LEAN-51-2022.00-L508.json",
+  "sha256": "78ee68e419e5daeec288f5787cfb616caf9e8e872dba8c47c15489a55e695bc9"
+ },
+ "result": "HOLD",
+ "checked": "Electrical and electronic equipment assemblers: sha256 matched; lean_check LEAN_OK, lane_check LANE_OK. By my script against the O*NET CSVs: all 17 tasks (12 Core, 5 Supplemental) text, type, IM value, file lines, order and ranks; 153 rating rows; 11 software rows with flags and the names listed in toolsNote; description; no emerging task; related occupations; relevance and lane lines. Product cites read from a git archive of 8a79663928, including booking notes, calendar create and event drawer (no edit of a description found), Time logged panel and time-cost scopes, inventory door, adjust reasons and member stamp, Free plan 1 stock location, no barcode, lot or serial field on stock, v1-modules (time_tracking does not cover time-cost). Rows: 0 covered, 3 partial (10018, 10023, 10031), 14 missing by script; partials tested against L497 11911 and 11908, L488, L489 10157, L504 3131, L356, L474. All 61 certified precedent references checked by script. Terms solder, electronic assembl, component waste, production report (0), harness 36/19, wiring 18/16, ledger search 0 rows reproduced. Every named holder (L046, L083, L304, L005, L059) read in its file. Journey against roleAccess, approvals, licensing, ownedEvents (none) checked; bracket and string-end scan clean; absolute-word sentences sampled by script.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Gaps are called held that no cited draft holds. notes.followUps says the gap of row 10018 is held by points (2) and (3) of the L083 amendment and that of row 10023 by L005, L046 point (3) and L059 (followups.json rowsNote and checkedAgainst say the same, and amendsDraftsNote says no subject is new beyond them). Row 10023's 'Not held' includes a lot or serial number per unit or reel: none of L005 (barcode, label sheet), L046 (order, materials issued, report) or L059 (stock count) names one. Row 10018's 'Not held' and the record 'Test record and production report as fields' include each reading's instrument, tied to the unit or serial tested: L083's inspection is per order or batch with value, pass or fail and inspector, with no instrument and no unit or serial.",
+   "fix": "Either draft these parts as a new amendment (naming near holders: L087 FU-ATLAS-WORK-ORDER points 1 and 2 for limit and instrument per reading on a client's device; planned H1-E2-SERIAL-SCHEMA, PROGRAMME-PLAN-001.json:1525, for serialised units), or cite a holder that names each part and say plainly which parts none holds; correct notes.followUps, the record basis and followups.json."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 10031 types into 'the description of the shift's calendar event', which reads as an existing event; a description is entered when the event is created and the drawer only shows it.",
+   "fix": "Say the assembler creates the shift's event with that description."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10023 is a close call: the act is marking and tagging, and L474 12698 and L356 10778 rate tagging missing; the partial rests only on the stock inventory the task names. Not held on.",
+   "fix": "Keep the stated reason; no change required."
+  }
+ ]
+}

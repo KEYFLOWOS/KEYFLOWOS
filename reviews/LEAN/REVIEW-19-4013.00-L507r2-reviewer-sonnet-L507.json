@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L507",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerModelNote": "The brief named claude-sonnet-5-5; this environment reports claude-sonnet-5-6, which is recorded.",
+ "payload": {
+  "file": "LEAN-19-4013.00-L507r2.json",
+  "sha256": "cac6c85fc67e897a6622ead0d90f23526a1357310efca47fd941ab61e4b9591b"
+ },
+ "result": "PASS",
+ "checked": "19-4013.00 Food Science Technicians, revision r2, delta review against r1 and REVIEW-19-4013.00-L507. sha256 matched. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK, truncation scan clean. Every changed key read by scripted diff and checked against the revision.changes list. Earlier findings fixed: (1) journey steps and the calendar-event rows now create the event after the tests, results typed at creation, a later result being a new event (verified at 8a79663928: create-event-dialog.tsx:165-174, event-drawer.tsx:272, 324-329, 407-412, master-calendar.tsx:281, 320; no other web caller of patchCalendarEvent); (2) derivedFrom gives L473 Index 9, matching related_occupations.csv:4830; (3) Schedule door named (nav-config.ts:229-230, 463-468; presence/orders/page.tsx:109; sells=both as author judgement); (4) catalogue-type wording; (5) row 20398 punctuation. Journey step 1 now cites duty 7576 for drawing samples outside KEYFLOW; the technician keeps operations read and the owner drafts reports. Status counts recounted: 0 covered / 3 partial / 13 missing, unchanged. O*NET facts and unchanged cites were checked in the r1 review and are unchanged in the diff.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "timing.finalCheckUtc is carried unchanged from r1: it predates r2 (22:12) and its command names the r1 payload paths, so it does not record the r2 checks. lean_check, lane_check and dutyscan were re-run on the r2 file in this review.",
+   "fix": "Label it as the r1 check, or add an r2 final-check entry."
+  }
+ ]
+}

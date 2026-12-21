@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L508",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-2022.00-L508r2.json",
+  "sha256": "d8e2d7b7a72dee851625bae6252092176982f29c145d2d638cfa8e33b35e9147"
+ },
+ "result": "PASS",
+ "checked": "Delta review of r2 (electrical and electronic equipment assemblers) against r1 and its HOLD. sha256 matched. Key-level diff: only batch, productGaps 10018 and 10023 followUp, records[5] (basis, fields[0], fields[2]), journey[4].step, notes.followUps and a new revision field; no status changed (10018, 10023, 10031 partial). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK with the 51-2041.00 file, trunc.py 0 strings flagged. At pin 8a79663928 (git show only): H1-E2-SERIAL-SCHEMA at PROGRAMME-PLAN-001.json:1525 (SerializedUnit fields, status todo, no test result), MD-INV-BATCH-EXPIRY-SERVER at :17576 (medical domain, todo), calendar create controller and dialog (description sent at creation; the calendar drawer only displays it, and the calendar page patches send status or times; the separate keyflow-command drawer edits Google events), leverage and inventory-adjust cites. Read in drive files: L046 points (3) and (5), L083 points (2) and (3), L087 points (1) and (2) (client devices, analogy stated), L005, L059, L304 point (1); L005, L046 and L059 name no lot or serial. A search of 557 draft files and the programme plan found no test reading tied to the serial of a unit the shop made. L046's maker-scope owner question read. The earlier HOLD reason and the journey minor are fixed. Atlas HEAD 8a5f700. Unchanged rows, O*NET facts and precedents were not re-reviewed beyond the r1 review.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 10018 followUp lists SerializedUnit 'with product, serial, status, stock location and contact'; the planned model also has businessId, goodsReceiptId and deliveryNoteId.",
+   "fix": "Say 'including' at the next revision."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10023 followUp says the lot or serial number is 'planned there'; the batch item is written for the medical domain (stated in the same sentence), so it is not planned for a maker's component reels as such.",
+   "fix": "Optional: say the planned items name the same data for other uses."
+  },
+  {
+   "severity": "minor",
+   "text": "The stated reason for not drafting the reading-to-serial part (the open L046 maker-scope question) did not stop the L083 and L304 amendments of the same row; the gap is stated plainly as not held.",
+   "fix": "Optional: draft it under the same owner-ruling condition."
+  },
+  {
+   "severity": "minor",
+   "text": "timing.finalCheckUtc is r1's and names followups.json and the r1 file name; revision.changes does not mention the 'unit or its serial' wording edit in records[5].fields[0].",
+   "fix": "Note the r2 checks at the next revision."
+  }
+ ]
+}

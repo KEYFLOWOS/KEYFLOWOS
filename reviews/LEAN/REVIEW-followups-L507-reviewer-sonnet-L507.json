@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L507",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "e89a75e94330d4dc78b880b297393c7fe808816f07dfc2de9901183e2a3af67b"
+ },
+ "result": "PASS",
+ "checked": "followups.json only. sha256 matched. rows and amendsDrafts are both empty. WORK-LEDGER counts (106/361/171 and each pattern) and the draft-search counts (959 files, 789 entries; stability 3, OOS/deviation 3, contract lab 5, microscope 1, others 0) reproduced with the author's patterns. Holders named were read in their files.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "rowsNote and checkedAgainst miss the planned MD-KNOW-SOP-REGISTER-SERVER (PROGRAMME-PLAN-001.json:17972), the holder of row 16965's read-acknowledgement gap; no new draft is needed because it is planned (see the 19-4099.01 review).",
+   "fix": "Name it when the dossier is repaired."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "(no new rows)",
+   "verdict": "ACCEPT"
+  },
+  {
+   "id": "(no amendments)",
+   "verdict": "ACCEPT"
+  }
+ ]
+}

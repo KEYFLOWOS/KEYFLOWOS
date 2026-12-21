@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L507",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerModelNote": "The brief named claude-sonnet-5-5; this environment reports claude-sonnet-5-6, which is recorded.",
+ "payload": {
+  "file": "LEAN-19-4099.01-L507r2.json",
+  "sha256": "b9234022b488105a940690fd2e76b623aced855f8c547809ee8af5a39436b23f"
+ },
+ "result": "PASS",
+ "checked": "19-4099.01 Quality Control Analysts, revision r2, delta review against r1 and REVIEW-19-4099.01-L507. sha256 matched. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK, truncation scan clean. Every changed key read by scripted diff and checked against the revision.changes list. All four earlier findings are fixed: (1) the journey and the calendar rows now create the event after the tests with the results typed at creation; verified at 8a79663928 (git archive, no checkout) create-event-dialog.tsx:165-174, event-drawer.tsx:272, 324-329, 407-412, master-calendar.tsx:281, 320, no other web caller of patchCalendarEvent, the keyflow-command unified calendar imported nowhere, and no calendar update tool among the v1 calendar tools; (2) row 16965 names MD-KNOW-SOP-REGISTER-SERVER, read at PROGRAMME-PLAN-001.json:17972 (versioned documents with owner, review date, staff acknowledgement and training linked to credentials; status todo; no effective date named) and stays partial on the written procedure, L036/L048 no longer cited as holders; (3) catalogue-type wording; (4) cut strings in rows 16974 and 16977. Schedule-door statement checked at nav-config.ts:229-230, 463-468 and presence/orders/page.tsx:109; the maker's sells=both is labelled author judgement. Status counts recounted: 0 covered / 5 partial / 21 missing, unchanged. SopDocument page /app/operations-flow is in the v1-hidden operations module and is not counted. O*NET facts and unchanged cites were checked in the r1 review and are unchanged in the diff.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 16965 and 16964 list issue by revision as not held. The v1 generated-document page does show a Version History (documents/[instanceId]/page.tsx:1301-1348), a version is added by an AI tweak (documents.service.ts:439-453) and approval stamps the current version (:517-527); a hand section edit (updateSection) adds none. The full item (a revision with effective date and readers) is still not held, so the status stands.",
+   "fix": "Say that versions are kept for AI tweaks only, with no effective date or read acknowledgement."
+  },
+  {
+   "severity": "minor",
+   "text": "timing.finalCheckUtc is carried unchanged from r1: it predates r2 (22:12) and its command names the r1 payload paths, so it does not record the r2 checks. lean_check, lane_check and dutyscan were re-run on the r2 file in this review.",
+   "fix": "Label it as the r1 check, or add an r2 final-check entry."
+  }
+ ]
+}

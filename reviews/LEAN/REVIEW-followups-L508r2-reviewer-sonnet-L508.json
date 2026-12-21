@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L508",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "e7322d8698d06c3efe0abd9246bebd24d4d5522bc646aa1fc07d48791190021e"
+ },
+ "result": "PASS",
+ "checked": "Delta review of followups-r2.json against followups.json and its HOLD. sha256 matched. Key diff: batch, checkedAgainst, rowsNote, amendsDraftsNote, notes.dossiers, notes.revision and writtenUtc.note; rows and amendsDrafts stay empty. Holders read in their files: L046 points (3) and (5), L083 (2) and (3), L087 (1) and (2) with the analogy wording, L304 (1), L005, L059, and at pin 8a79663928 the planned items at PROGRAMME-PLAN-001.json:1525 and :17576. Draft search rerun with my own script: 557 files, 789 FU- entries; weld 6, fabricat or fitter 7, solder 0, component waste 0, production reports 4, stock inventory 0, both codes 0, all as labelled. No draft or planned item found naming a test reading tied to the serial of a unit the shop made. trunc.py 0 strings flagged. lane_check prints CODE_NOT_CLAUDE_LANE None for this file and for r1's followups.json because a follow-up file has no occupationId; the 51-2022.00 r2 dossier is LANE_OK. WORK-LEDGER counts unchanged from the r1 review and not recounted.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "writtenUtc start and end (22:17:45Z) are r1's, although the note names fu508r2.py and the r2 edit is stamped 22:23:58Z in the dossier.",
+   "fix": "Stamp the r2 generation time at the next revision."
+  },
+  {
+   "severity": "minor",
+   "text": "lane_check cannot return LANE_OK for a follow-up file (no occupationId); this is a tool limit, not a payload defect.",
+   "fix": "None."
+  }
+ ]
+}
