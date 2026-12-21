@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L493",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "00be174aa4dbf10e7babfaeccf1ffae4a0feea3ebcbcb1afe1b913e34831f899"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L493: rows [] and amendsDrafts []. sha256 00be174a... matched. No new row and no amendment, so newness and base-draft existence have nothing to test; I tested the 'not new' and 'held by' claims. WORK-LEDGER.json at b6402d5724: 106 in_flight, 361 follow_ups, 171 owner_queue rows reproduce; 'aircraft|aviation|airframe\\w*|fuselage|rivet\\w*' and 'lathe\\w*|milling|cnc|machine tools?|machine shop' find 0 rows each. Follow-up set (drive/LEAN-L*-followups*.json plus lean-L*/followups*.json, this folder excluded): 945 files and 789 FU- entries in rows and amendsDrafts reproduce exactly; 'rivet|sheet metal' 0; 'aircraft|aviation|airframes?|fuselage|avionics' 17 entries (same list as the file: L031 INDUSTRY-MATCH-SUBSTRING, AIR-CARRIER-SCOPE in nine files, ROUTE-SETTLEMENT L072, PUBLIC-BODY-SCOPE L189/L311/L322/L355, ROUTINE-CHECKLIST L355, GEODATA-REGISTER L429); 'rigging|control cables?|swag|turnbuckles?' 3; 'cnc|numerical control' 2 (L381 and L441 amendments of PRODUCTION-ORDER); 'operational data|operating data|feed rates?' 5; 'lathes?|milling machines?|machine tools?' 1 (L396 STUDENT-RECORD); none is an aircraft-parts or machine-shop holder beyond the drafts named. Opened each named holder in its file: L046 FU-ATLAS-PRODUCTION-ORDER (1)-(3),(5); L083 amendment (1)-(3) quality standard, inspection, non-conformance; L207 amendment (1) process readings per run; L381 amendment (1) machine setup with CNC program name and version; L024 amendment (5) completed-work check; L063 amendment (3) in-house assembly with serial and H1-E2-SERIAL-SCHEMA (PROGRAMME-PLAN-001.json:1525, todo); L003 FU-ATLAS-EQUIPMENT-REGISTER and L218 amendment; L011 FU-ATLAS-RECORD-FILING; L097 amendment of L055 FU-ATLAS-METER-READINGS exists (wind turbines, applied by analogy). Every gap either dossier names as held is held by a draft that exists in the file named. Counts stated in the file reproduce as labelled; no string has an unclosed bracket, trailing ': .' or mid-list cut (13 strings).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No new row and no amendment; every named holder exists and holds the point cited (L097 and L063 by analogy, see the two dossier reviews).",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "rows [] (no new row)",
+   "verdict": "OK. Every gap is held by a named draft or is an act rated missing with no record."
+  },
+  {
+   "item": "amendsDrafts [] (no amendment)",
+   "verdict": "OK. No subject is claimed as new that an earlier draft held."
+  }
+ ]
+}

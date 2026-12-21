@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L493",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-2011.00-L493.json",
+  "sha256": "444e2ccd1f44d0522bc1788a60e5e49f9a3976814545be08b6f9adcc04b24a37"
+ },
+ "result": "PASS",
+ "checked": "51-2011.00 (26 tasks). Hash 444e2ccd... matched. lean_check LEAN_OK (with --onet db_31_0_csv), lane_check LANE_OK, dutyscan.py on both payloads DUTYSCAN_OK (exact command: python3 /home/user/work/scratch/dutyscan.py LEAN-51-2011.00-L493.json LEAN-51-4081.00-L493.json). O*NET by script: task_statements.csv rows 15806-15831 = 26 tasks, 13 Core and 13 Supplemental; ratings rows 138836-139069 (234); all 26 'above N' ranks and IM values in coreDutiesSelectionNote reproduce; software_skills 30083-30088 = 6 rows, Hot Y on 5, In Demand Y on 0; occupation_data line 829; emerging_tasks 0 rows. Rating: productGaps recounted 0 covered / 0 partial / 26 missing as stated; a regex over all 26 task texts for record, log, stock, inventory, schedule, document, report, order, data, plan finds no hit, so no task names a record, log or business-kept stock. Siblings read from payloads matched by sha256: L444r2 51-2023.00 (14 rows, all missing), L484 51-2031.00 (12, all missing), L392 51-2061.00 (17, all missing); all 149 'certified Lnnn row N (task text; occ, status' citations across both dossiers matched the payload status and the O*NET task text of that id. Reverse checks (L024c1 2929, L092c2 3001) are partial in their payloads and correctly distinguished. Aviation: grep for FAA/CAA/EASA/ICAO/AS9100/Part 145/airworthiness/Act years finds none; the only 'regulated' hits are 'no data is called regulated', 'owner has not ruled whether any record is regulated' and the product's regulatedIndustry checklist item (trinidad-compliance-rules.ts:60-67, which names no body, confirmed). ttNote and licensing say UNVERIFIED and name nothing. Product: every path:line cite (54 unique, read with git archive of b6402d5724, no checkout) read; checked Staff preset (team/page.tsx:114,126 operations read, bookings write), Owner admin (:123), nine approval types and filing modules (approval-request.service.ts:15-25), decide at operations write (approval.controller.ts:134-135), policy-engine Tier 2 discount above 20% and Tier 3 refund above 500, v1 callers sending no comment (approvals/[id]/page.tsx:127,145; today.ts:161-165), documents.controller.ts:21, Free plan warehouses 1 (plans.ts:360 under FREE), InventoryStock.quantity Int (schema.prisma:5870), calendar dialog fields (create-event-dialog.tsx:165-174), H1-E2-SERIAL-SCHEMA at PROGRAMME-PLAN-001.json:1525 status todo :1555, hidden modules (projects 515, procurement 661, suppliers 679 are defer-v1plus; the 'store' entry hides orders only, stock products remain). No row is partial, so no hidden module or document generator is counted as coverage; no role uses the generator. Term-search counts reproduce exactly: 3,431 .ts/.tsx/.prisma files (test paths and node_modules/dist/.next skipped), 0 lines for 'aircraft|airplanes?|aviation', 'fuselage|airframes?', 'rivets?|riveting', 'swag\\w*|turnbuckles?|tensiometers?', 'rigging'; WORK-LEDGER 106 in_flight / 361 follow_ups / 171 owner_queue, 0 rows for the aircraft and the lathe/cnc patterns; onboarding replay (substring matcher, industry-templates.ts:285-308): 'aircraft structures workshop' Retail 2.2, 'aircraft parts assembly' Retail 1.1. ownedEvents is empty; emit search over 1,669 server .ts files finds 0 lines for the stated prefix pattern and 14 for 'booking'; booking.completed at bookings.service.ts:720 and booking.created at :1945. Holders opened in drive/: L046 FU-ATLAS-PRODUCTION-ORDER points (1)-(3) (what a unit is made of, issue from stock), L083 amendment points (1)-(3) (quality standard, inspection, non-conformance), L024 amendment point (5) (completed-work check), L063 amendment point (3) (in-house assembly with serial, plus H1-E2-SERIAL-SCHEMA) each hold what the rows say. Scan of all 393 strings for unbalanced brackets, a trailing ': .', a trailing comma/colon/semicolon or text cut mid-list: none. Sampled 60 absolute-word sentences (no, none, only, nothing, never) and checked each against the code, CSVs or follow-up files; all hold.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The 26 rows are all missing and every one is a physical, inspecting, measuring, machine-operating or reading act with no task naming a record; this matches certified siblings L444r2, L484 and L392 (all rows missing). The L024c1 2929 and L092c2 3001 reverse checks are correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13939's follow-up cites the L063 amendment point (3) (in-house assembly with a serial number) as held; that amendment was written for a bicycle shop's own new bikes and is applied here to aircraft assemblies by analogy (the same pattern L485 noted for the L097 wind-turbine amendment). The gap is real and the analogy is stated as 'point (3)'; not a wrong fact.",
+   "fix": "Optional: say 'applied by analogy' on that row."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts (14, 12 and 17 sibling rows) reproduce at the current atlas as well as at the named 47b3ebc.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "followups.json rows [] and amendsDrafts []",
+   "verdict": "OK, see REVIEW-followups-L493."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L492",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2011.00-L492.json",
+  "sha256": "6f9241936be0d9db4696622a27c542c77cb34bc82a081c75dd9b2d782c23aa62"
+ },
+ "result": "PASS",
+ "checked": "19-2011.00 Astronomers. Brief hash matched before reading. lean_check (pinned O*NET folder) LEAN_OK; lane_check LANE_OK; dutyscan DUTYSCAN_OK. O*NET by my own script against the pinned CSVs: 17 tasks (16 Core, 1 Supplemental) at task_statements.csv:4522-4538, every task text, type, IM value and both row cites exact; 'above N' ranks recomputed and exact; 153 rating rows at 39251-39403; 38 software rows at 16170-16207 with every example, Hot Technology (15 Y) and In Demand (4 Y) exact; occupation_data.csv:226; emerging_tasks.csv:88 (one Revision row of 20049, 08/2024); related_occupations.csv:4242-4261; relevance.csv:226 (13.5, tier C); tierCAll listing at scope/CL-LANE-ALLOCATION-20261218-r2.json:596; not in leanCertifiedIds. productGaps recounted by script: 17 rows in duty order, 0 covered, 1 partial (7529), 16 missing. RATING OF 7529 (the decisive question): read the current certified payloads (sha256 equal to the ledger, via certified.py) of L183c2 23901, L068c4 5259 and L167c2 1498. 5259 (direct and participate in institutional fundraising) and 1498 (administrative duties such as fundraising) name no document and are partial on donors and funders kept as contacts and money received recorded as an invoice and a payment; 23901 is partial on the application. All three were certified in ledgers A295 and A308, after the A265-A270 corrections. A script over every current certified payload finds every fundraising or grant-getting row partial except the healthcare-unruled 25-1071/25-1072/19-1041 rows, which this dossier names and does not rely on. So certified fundraising rows with no named document are partial on contacts plus invoice and payment: PASS. Product: every one of the 83 path:line ranges (45 files) read at git show b6402d5724 and none past end of file; read in full documents.controller.ts:21 (HiddenModuleWrites legal/operations, so generate and the status change need operations write), the Outputs tab and generate form, the four statuses and approver stamp, the .txt download at page.tsx:725, DocumentInstance with no contact or project field, the Staff preset (bookings write; settings, team, ai, connect none; read elsewhere), the nine approval types and filing levels, contact statuses (four, complete), ContactNote.authorId, Quote.notes and acceptedAt, the owner-only equipment register, calendar events at bookings write, v1-modules.ts:515/661/679. No role uses the generator without operations write (the employee row says it does not). Re-ran on a private git archive of the pin: term search (3,431 files; every 0 and the single 'astronom' line at recurring-expense.service.ts:37 reproduce), WORK-LEDGER counts and 0-row patterns, emit search (1 line document.extracted; booking 14 lines), onboarding matcher replay (all four astronomy phrases fall back to Consulting). ownedEvents is empty, so no prefix without an emitter. About 60 absolute-word sentences (no, only, none, nothing, cannot, never) read against the code and the rows; all true. No law, board, licence or 'regulated' claim is made; no clinical datum. Precedents: 110 'Lxxx row N (...; occ, status, CL-LEAN-...json)' cites checked by script (batch row exists, status equal, occupation in the named ledger), all payload shas equal the ledger; the sibling rows in productGapsNote (L469, L423, L460r2, L437r2, L460, L323 and the reverse checks) match. Strings scanned for unbalanced brackets, trailing ': .', colon or conjunction endings and mid-list cuts: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 7529's own productGapsNote says the document generator is part of a partial row only where the task names a document, and 7529 names none; the row, the journey and roleAccess nevertheless count the generator among the grounds. The status stands without it: 5259 and 1498 are certified partial on contacts and invoice plus payment alone, as the row also says.",
+   "fix": "Optional: say the row is partial on the contacts and the invoice and payment, with the generator as context, as 5259 and 1498."
+  },
+  {
+   "severity": "note",
+   "text": "7529 says the application as a record with funder, amount, deadline, status and award is not held; a dated contact note (crm.controller.ts:1042-1046) and a contact task with due date and status (crm.controller.ts:1279-1282, as the L183 amendment records) can carry a rough version.",
+   "fix": "Optional: name the contact task as context."
+  },
+  {
+   "severity": "note",
+   "text": "The precedents L183c2, L068c4 and L167c2 were read at the certified payloads on disk; the three downloaded for this batch matched the ledger sha256 (5fb568c6..., 0285d293..., 24f37d9b...). L490 (19-2012.00) is not certified at atlas 8ef9ed3 and is correctly not counted as a precedent. A count that matches at its named commit is not a hold.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json checkedAgainst says 944 follow-up files and 789 rows 'as fuidx.py ran'; now 945 files because lean-L493/followups.json landed after, 789 rows still reproduce. The labelled wording says the counts grow, so this is not a hold. followups.json was last written 9 seconds after the stated end time.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The equipment register is called 'owner-only'; saving is owner-only (assertCapabilitiesOwner), the page is a Settings entry anyone with the door can open.",
+   "fix": "Optional: say saving is owner-only."
+  }
+ ],
+ "followUpVerdict": "followups.json (sha256 17d2a1cef94b6cdadf1c34066a2bf776a0cbc52bb602ed66ccbb63b05f271f42, hash matched): rows [] and amendsDrafts [] so nothing to duplicate; every draft the dossiers name (L046, L363, L083, L182 amendment of FU-ATLAS-WORK-ORDER, L049 with L183, L036 with L048, L247, L011, L002 with L222, L033 with L167) exists by id in the named file in /home/user/work/drive/ and says what the rows say (L049 point (4) grant application record and point (1) gift kept apart from sales; L363 points (1) mould as tooling and (2) cure period; L083 point (2) inspection values with pass or fail; L182 point (2) refused tyre with reason); WORK-LEDGER 106/361/171 rows and every 0-row pattern reproduce. Verdict: no new row needed; every gap either dossier names as held is held by a cited draft or ruling."
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L492",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9197.00-L492.json",
+  "sha256": "53fb60033740562f8a929f02d86d5fb5e47d841e1a86c03e5a2a863d73ab72cc"
+ },
+ "result": "PASS",
+ "checked": "51-9197.00 Tire Builders. Brief hash matched before reading. lean_check (pinned O*NET folder) LEAN_OK; lane_check LANE_OK; dutyscan DUTYSCAN_OK. O*NET by my own script: 20 tasks (3 Core, 17 Supplemental) at task_statements.csv:17872-17891, every task text, type, IM value and both row cites exact; 'above N' ranks recomputed and exact; 180 rating rows at 157277-157456; 10 software rows at 31176-31185 with every example, Hot Technology (7 Y) and In Demand (0 Y) exact; occupation_data.csv:939; relevance.csv:939 (14.1, tier C); tierCAll listing at scope/CL-LANE-ALLOCATION-20261218-r2.json:595; not in leanCertifiedIds; emerging_tasks has no row. productGaps recounted by script: 20 rows in duty order, 0 covered, 0 partial, 20 missing. RATING: every task is a physical, machine-operating, set-up, inspecting or measuring act; none names a record, log, estimate, ordering or schedule. 14417 'stock' is 'width of stock', the rubber or ply worked on the machine, not shop stock, so no row is rated on stock (consistent with certified L487 12270 and L466 12433, both missing, which I confirmed in the payloads). Checked against the certified payloads: L182c1 49-3093.00 (8380, 20659, 8377, 8374, 8372, 8366 missing; 8383 ordering partial), L363 51-9195.00 (23667, 23668, 23675 missing), L466 (12433, 12428, 12429, 12422 missing; 12424 partial on production records), L487 (12270, 12266 missing), L462 10747, L386 19472, L473 12477 (partial on named records, correctly not followed). All 20 missing rows are consistent. Product: every one of the 83 path:line ranges read at git show b6402d5724, none past end of file; read the stock adjust route at storefront write (marketplace.controller.ts:621-632) and its six reason codes (inventory-command-center.tsx:1965-1972), InventoryStock quantity as whole Int, the Free plan's single warehouse (plans.ts:360, FREE block), the Inventory page under the Sales hub at revenue read, the equipment register form and its owner-only save, quote and invoice routes at revenue write, QuoteItem free-text description, approval types and levels, policy-engine discount 20 percent Tier 2 and refund 500 Tier 3, Autonomy Max daily spend (enforced on KEY) and Authority Grants Max Amount (stored), v1-modules.ts:515/661/679 deferred modules (none counted as coverage). No role uses the generator. ownedEvents empty; the emit search reproduces (3 lines: inventory.out, inventory.low, inventory.${signal.type}, none claimed; booking 14). Term search reproduces on 3,431 files ('tires?|tyres?', vulcani, rubber, plies, molds 0; retread|recap 3 lines all 'recap'; treads?|casings? 6 lines all letter-case or other senses); WORK-LEDGER 0-row patterns reproduce. Onboarding replay: 'tire retreading' and 'tire builder' fall back to Consulting; 'tyre retreading shop' scores 1.1 for Retail through 'shop'. About 55 absolute-word sentences read against code and the rows; all true. No law, standard, licence, body or 'regulated' claim; no clinical datum. All 'Lxxx row N' precedent cites checked by script against the certified payloads and ledgers; the precedent shas in notes equal the ledger. Strings scanned for unbalanced brackets, ': .' and cut lists: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The equipment register is called 'owner-only' in records; saving is owner-only (assertCapabilitiesOwner), the page is a Settings entry anyone with the door can open. Context only; no row rests on it.",
+   "fix": "Optional: say saving is owner-only."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json counts (944 files, 789 rows) are labelled as growing; 945 files now (lean-L493 landed after), 789 rows reproduce. Not a hold.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts in productGapsNote are as of atlas 8ef9ed3 and match at that commit; later ledgers moving the corpus do not make them wrong.",
+   "fix": "None."
+  }
+ ],
+ "followUpVerdict": "followups.json (sha256 17d2a1cef94b6cdadf1c34066a2bf776a0cbc52bb602ed66ccbb63b05f271f42, hash matched): rows [] and amendsDrafts [] so nothing to duplicate; every draft the dossiers name (L046, L363, L083, L182 amendment of FU-ATLAS-WORK-ORDER, L049 with L183, L036 with L048, L247, L011, L002 with L222, L033 with L167) exists by id in the named file in /home/user/work/drive/ and says what the rows say (L049 point (4) grant application record and point (1) gift kept apart from sales; L363 points (1) mould as tooling and (2) cure period; L083 point (2) inspection values with pass or fail; L182 point (2) refused tyre with reason); WORK-LEDGER 106/361/171 rows and every 0-row pattern reproduce. Verdict: no new row needed; every gap either dossier names as held is held by a cited draft or ruling."
+}

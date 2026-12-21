@@ -564,7 +564,10 @@
   "CL-LEAN-20261221-A534-r1.json",
   "CL-LEAN-20261221-A535-r1.json",
   "CL-LEAN-20261221-A536-r1.json",
-  "CL-LEAN-20261221-A537-r1.json"
+  "CL-LEAN-20261221-A537-r1.json",
+  "CL-LEAN-20261221-A538-r1.json",
+  "CL-LEAN-20261221-A539-r1.json",
+  "CL-LEAN-20261221-A540-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -750,9 +753,9 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 844,
+  "covered": 850,
   "denominator": 2211,
-  "percent": 38.1728
+  "percent": 38.4441
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -5266,6 +5269,30 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261221-A538-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261221-A539-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261221-A540-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -6143,6 +6170,7 @@
   "17-2121.00",
   "17-2131.00",
   "17-2141.00",
+  "17-2141.01",
   "17-2141.02",
   "17-2151.00",
   "17-2161.00",
@@ -6184,6 +6212,7 @@
   "19-1031.03",
   "19-1032.00",
   "19-1041.00",
+  "19-2011.00",
   "19-2012.00",
   "19-2021.00",
   "19-2031.00",
@@ -6720,6 +6749,7 @@
   "49-9098.00",
   "49-9099.01",
   "51-1011.00",
+  "51-2011.00",
   "51-2023.00",
   "51-2031.00",
   "51-2051.00",
@@ -6737,8 +6767,10 @@
   "51-4032.00",
   "51-4033.00",
   "51-4034.00",
+  "51-4041.00",
   "51-4051.00",
   "51-4071.00",
+  "51-4081.00",
   "51-4111.00",
   "51-4121.00",
   "51-4192.00",
@@ -6783,6 +6815,7 @@
   "51-9195.04",
   "51-9195.05",
   "51-9196.00",
+  "51-9197.00",
   "51-9198.00",
   "53-1041.00",
   "53-1042.00",

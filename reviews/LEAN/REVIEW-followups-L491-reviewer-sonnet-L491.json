@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L491",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "995cfc987f70176bb5fb9528ce4a1c90b37decdac3b57bb027a20c2303009cc6"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L491: rows [] and amendsDrafts []. sha256 verified (995cfc98...). Nothing to test for newness, so I tested the 'no gap' claims and every named holder. WORK-LEDGER.json at b6402d5724 (origin/main in the clone is still that commit): 106 in_flight, 361 follow_ups, 171 owner_queue rows reproduce; 'machinists?', 'machine shops?', 'lathes?', 'CNC', 'scrap\\w*', 'fuel cells?', 'hydrogen', 'test schedul\\w*', 'technical reports?' 0 rows each. Follow-up set (drive/LEAN-L*-followups*.json and lean-L*/followups*.json, lean-L491 excluded): 789 entries whose id begins FU- (rows plus amendsDrafts) reproduce, on 943 files at the time the author counted (944 now: lean-L492 landed later); 790 entries in all, one (L122 amendment of FU-ATLAS-FARM-PRODUCTION-RECORD) carrying an 'amends' key instead of 'id' and matching none of the terms. Term hits reproduce: 'machin(?:e )?shops?|machinists?' 0, 'fuel cells?|hydrogen' 0, 'test schedul\\w*' 0, 'electrochemical|voltammetry' 0, 'job travell?ers?' 0, 'technical reports?' 1 (lean-L433 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE), 'lathes?|milling' 1 (lean-L396 amendment of FU-ATLAS-STUDENT-RECORD), 'G-?code|CNC|numerical control' 2 (L381, L441 amendments of PRODUCTION-ORDER), 'scrap' 12 entries, listed and matching the author's list. Every draft either dossier cites exists in the named file with the named id (14 FU ids, 20 file names, all present; each id/file pair matched by script as a row or an amendsDrafts entry): L003 EQUIPMENT-REGISTER (row) and its L410 amendment (lean-L410/followups-r2.json, which refchk.py misses, read there), L011 RECORD-FILING, L012 WORK-ASSIGNMENT, L033 PUBLIC-BODY-SCOPE, L036 DELIVERABLE-REVISION with the L048 amendment (batch L048r2), L051 BUSINESS-CORRESPONDENCE (L051r2, includes sending as an email attachment), L247 DOCUMENT-WITHOUT-AI, L046 PRODUCTION-ORDER (point (3) records scrap) with the L083r2 (inspection with measured values, points (2) and (4)), L266, L304, L328, L363 (tooling with history, point (1)), L381 (setup per product with the CNC program name and version, point (1)) and L441 (prove-out state per program revision, point (1)) amendments, and L222r2 amendment of L002 ENGAGEMENT-RECORD (points (3) runs, (4) research reports by version, (5) proposal tied to the runs). Gaps the dossiers name as held are held by those; gaps named 'not drafted' are machining, measuring, testing, design, research and conferring acts under the rating rule. The amendsDrafts list is empty, so no base draft needs to exist. No new row is warranted: no machinist or fuel cell subject is new beyond those drafts.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "On 19947 the 'Not held' items (a schedule the client's department edits or agrees to, dependencies on production dates, a reason kept with each reschedule) are not held by any draft; the row cites L012 and L222 only for a task with an assignee and for dated test runs, which are accurate. Same handling as certified L463r2 18143.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": "PASS: no new row and no amendment; every referenced draft exists with the named id in the named file and holds what is said of it."
+}
