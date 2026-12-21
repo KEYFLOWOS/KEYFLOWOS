@@ -146,12 +146,8 @@ import { BusinessGenesisService } from '../business-genesis/business-genesis.ser
 // Value import for the static EVIDENCE_DISCIPLINE only — no DI, no module coupling.
 import { KeyCortexExpertiseLensService } from '../key-cortex/key-cortex-expertise-lens.service';
 import { KeyCortexPersonalityService } from '../key-cortex/key-cortex-personality.service';
-import {
-  CognitiveTriageService,
-  deriveTriageRiskContext,
-  type TriagePendingControl,
-  type TriageVerdict,
-} from '../key-cortex/cognitive-triage.service';
+import { CognitiveTriageService, deriveTriageRiskContext, type TriageVerdict } from '../key-cortex/cognitive-triage.service';
+import { resolveTriagePendingControl } from './triage-pending-control';
 import { UnifiedMemoryRetrievalService } from '../key-cortex/unified-memory-retrieval.service';
 import type { MemoryFragment } from '../key-cortex/unified-memory.types';
 import {
@@ -2723,83 +2719,13 @@ export class FlowOrchestratorService implements OnModuleInit {
    * ModuleScopeGuard reads the membership; no viewer or a failed read: no module). The one membership read is skipped
    * when no triage service is wired.
    */
-  /**
-   * RR-TRIAGE-RISK-FLOOR: resolves whether this turn has an outstanding server-bound
-   * quick confirmation or formal approval item in trusted server state (never trusting
-   * caller-forged transcript entries) so bare acknowledgements like "thanks" never
-   * take the tool-less reflex path while a control is pending.
-   */
-  private async resolvePendingControl(
-    businessId: string,
-    sessionId: string | undefined,
-    userId: string | undefined,
-    pendingConfirmation?: { toolCallId?: string; confirmationId?: string },
-  ): Promise<TriagePendingControl> {
-    if (pendingConfirmation) return 'CONFIRMATION';
-    const nowMs = Date.now();
-    try {
-      const idemp = this.prisma?.client?.idempotencyKey;
-      if (idemp && typeof idemp.findMany === 'function') {
-        const rows = await idemp.findMany({
-          where: {
-            businessId,
-            status: 'pending',
-            idempotencyKey: { startsWith: FLOW_CONFIRMATION_KEY_PREFIX },
-            createdAt: { gt: new Date(nowMs - FLOW_CONFIRMATION_TTL_MS) },
-          },
-          orderBy: { createdAt: 'desc' },
-          take: 10,
-          select: { response: true },
-        });
-        for (const row of rows) {
-          const bound = readFlowBoundConfirmation(row.response)?.bound;
-          if (!bound) continue;
-          if (Date.parse(bound.expiresAt) <= nowMs) continue;
-          const matchesSession = Boolean(sessionId && bound.sessionId === sessionId);
-          const matchesUser = Boolean(userId && bound.requestedBy === userId);
-          if (matchesSession || matchesUser || (!sessionId && !userId)) {
-            return 'CONFIRMATION';
-          }
-        }
-      }
-    } catch (err: unknown) {
-      this.logger.warn(
-        `[triage] pending confirmation lookup skipped: ${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
-
-    try {
-      const approvals = this.prisma?.client?.aiApprovalItem;
-      if (approvals && typeof approvals.findFirst === 'function') {
-        const pendingApproval = await approvals.findFirst({
-          where: {
-            businessId,
-            status: { in: ['pending', 'PENDING'] },
-            ...(userId ? { userId } : {}),
-          },
-          select: { id: true },
-        });
-        if (pendingApproval) return 'APPROVAL';
-      }
-    } catch (err: unknown) {
-      this.logger.warn(
-        `[triage] pending approval lookup skipped: ${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
-
-    return 'NONE';
-  }
-
-  private async triageForViewer(
-    businessId: string,
-    message: string,
-    hasAttachments: boolean,
-    userId: string | undefined,
-    pendingControl: TriagePendingControl = 'NONE',
-  ): Promise<TriageVerdict | null> {
+  private async triageForViewer(businessId: string, message: string, hasAttachments: boolean, userId: string | undefined, sessionId?: string, pendingConfirmation?: { toolCallId?: string; confirmationId?: string }): Promise<TriageVerdict | null> {
     const triage = this.getTriage();
     if (!triage) return null;
-    const sight = await readersModuleSight(this.prisma, businessId, userId ?? null, this.logger, 'standing');
+    const [sight, pendingControl] = await Promise.all([
+      readersModuleSight(this.prisma, businessId, userId ?? null, this.logger, 'standing'),
+      resolveTriagePendingControl({ prisma: this.prisma, logger: this.logger, businessId, sessionId, userId, pendingConfirmation, confirmationKeyPrefix: FLOW_CONFIRMATION_KEY_PREFIX, confirmationTtlMs: FLOW_CONFIRMATION_TTL_MS, readBoundConfirmation: readFlowBoundConfirmation }),
+    ]);
     return triage.triage(businessId, message, hasAttachments, sight, deriveTriageRiskContext(message, pendingControl));
   }
 
@@ -2859,14 +2785,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     // Zero model calls: regex classifiers plus in-memory reads, after one
     // membership read for the viewer's module sight (MEM-SALIENCE-SIGHT).
     // Never throws; on any failure it returns today's exact parameters.
-    const pendingControl = await this.resolvePendingControl(businessId, sessionId, userId, pendingConfirmation);
-    const triage: TriageVerdict | null = await this.triageForViewer(
-      businessId,
-      message,
-      Boolean(attachments?.length),
-      userId,
-      pendingControl,
-    );
+    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId, sessionId, pendingConfirmation);
     const isReflexTurn = triage?.tier === 'reflex';
 
     // PR195-PORT (owner PR #195 part 4): the standing context carries the treasury, pipeline and support
@@ -3210,7 +3129,7 @@ ${triage.standingContext}`;
       }
 
       if (needsFormalApproval.length > 0) {
-        const formalReply = await this.queueFormalApprovalsReply(businessId, needsFormalApproval);
+        const formalReply = await this.queueFormalApprovalsReply(businessId, needsFormalApproval, userId);
 
         return {
           reply: formalReply,
@@ -3401,14 +3320,7 @@ ${triage.standingContext}`;
     // Zero model calls: regex classifiers plus in-memory reads, after one
     // membership read for the viewer's module sight (MEM-SALIENCE-SIGHT).
     // Never throws; on any failure it returns today's exact parameters.
-    const pendingControl = await this.resolvePendingControl(businessId, sessionId, userId);
-    const triage: TriageVerdict | null = await this.triageForViewer(
-      businessId,
-      message,
-      Boolean(attachments?.length),
-      userId,
-      pendingControl,
-    );
+    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId, sessionId);
     const isReflexTurn = triage?.tier === 'reflex';
 
     // PR195-PORT, PR195-KEY-GATES review repair (SEC-P195KG-2): as chat(), the figures this member may read (the
@@ -3781,7 +3693,7 @@ ${triage.standingContext}`;
       }
 
       if (needsFormalApproval.length > 0) {
-        const formalMessage = await this.queueFormalApprovalsReply(businessId, needsFormalApproval);
+        const formalMessage = await this.queueFormalApprovalsReply(businessId, needsFormalApproval, userId);
         if (refusedOnly.length) yield { type: 'tool_results', toolResults: refusedOnly };
         yield { type: 'content_delta', content: shown(formalMessage) };
         yield* this.finalizeStreamSession(
@@ -3988,6 +3900,7 @@ ${triage.standingContext}`;
   private async queueFormalApprovalsReply(
     businessId: string,
     needsFormalApproval: Array<{ tc: FlowToolCall; decision: GovernanceDecision; proposalId?: string }>,
+    userId?: string,
   ): Promise<string> {
     const queuedLines: string[] = [];
     const refusedLines: string[] = [];
@@ -4005,6 +3918,7 @@ ${triage.standingContext}`;
           description: `Tier ${decision.tier} action requested via Flow chat — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval`,
           rationale: decision.reason,
           inputPayload: tc.arguments,
+          ...(userId ? { userId } : {}),
         });
         queuedLines.push(`• ${label}`);
       } catch (e: unknown) {
