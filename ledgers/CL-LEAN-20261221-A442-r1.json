@@ -1,0 +1,270 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A442-r1",
+  "ledgerSequence": "A442",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L396",
+  "timestampUtc": "2026-12-21T06:16:21Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L396",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "25-2032.00",
+    "33-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-2032.00",
+      "title": "Career/Technical Education Teachers, Secondary School",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L396",
+      "authorBatch": "L396",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-2032.00-L396.json",
+        "sha256": "1ab1e654655db6568666549bb85aa6665cb1c1920cae5e4a916923cad4279739",
+        "bytes": 98511,
+        "driveFileId": "16CiYBZkFSRbJSCeWb513kujOQJDFl3fM",
+        "receiptFile": "LEAN-25-2032.00-L396-receipt.json",
+        "receiptSha256": "46f3fa4e187e8a0924213af61f7c7c950a3795666ac2478b083ece715284d4e3",
+        "receiptDriveFileId": "1f9VjUi0T1OJBALtkE_dnSeKX8dH3BOU7"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L396",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-2032.00-L396-reviewer-sonnet-L396.json",
+        "sha256": "d12636db812fabe1be4673706e4d135120c0c1db7492af35a2e94aa7deb453fd",
+        "branchPath": "reviews/LEAN/REVIEW-25-2032.00-L396-reviewer-sonnet-L396.json",
+        "driveFileId": "1BLlRpz6XvwO9Fd3xnuQqWfGj9B85ar0j",
+        "receiptSha256": "bd1983b7cddc578dd7ef12ecc87124f163b6285bcc3275026ce14b0bb02c704e",
+        "receiptDriveFileId": "1eCXahvWytf1DdIOhfFOioc36Z9Au-r5o",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-2032.00-L396.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field; so no holdReview and no priorReview). Tier C (payload relevance: tier C, score 27.1, relevance.csv:343; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-2032.00: 33 rows: 0 covered, 5 partial (6672, 6678, 6687, 6689, 6693), 28 missing. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L396, batch 'L396', as found. Not a supersession: 25-2032.00 was never lean-certified before.",
+        "counts": {
+          "rows": 33,
+          "covered": 0,
+          "partial": 5,
+          "missing": 28,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6672",
+              "6678",
+              "6687",
+              "6689",
+              "6693"
+            ],
+            "missing": [
+              "6673",
+              "6674",
+              "6671",
+              "6675",
+              "6681",
+              "6676",
+              "6682",
+              "6683",
+              "6688",
+              "6677",
+              "6680",
+              "6679",
+              "6703",
+              "6685",
+              "6695",
+              "6686",
+              "6690",
+              "6684",
+              "6691",
+              "6692",
+              "6694",
+              "6699",
+              "6697",
+              "6698",
+              "6696",
+              "6700",
+              "6701",
+              "6702"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L396; as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L396, one of its two occupations. Rows follow the certified L389 dossier (secondary school teachers, 25-2031.00, CL-LEAN-20261218-A436-r1.json), whose task statements largely repeat here, and the certified L286r2 (25-2023.00) and L348 (career/technical education teachers, postsecondary, 25-1194.00) dossiers, each payload downloaded from the Drive file the atlas ledgers name and matched by its sha256 (notes.precedentsUsed); product fragments were rewritten and every cite read again on this batch's archive of the pin 6b50cc4fe6, where lines that had moved since the L389 pin 7b1fd04dfe were corrected; precedent statuses and task texts are read by script from those payloads (prec.py), and the ratings, searches and reasons are this batch's. || Precedents read, each payload downloaded from the Drive file named by python3 /home/user/work/scratch/certified.py (the current certified payload of each id, latest ledger wins) and matched by its sha256 before use, and the certifying ledger read for the id in its leanCertified list: L389 (25-2031.00, LEAN-25-2031.00-L389.json, sha256 bfb3c6ec7f204d2dd7010e9b144ff0ad922282ae6b43f6bcbe9ac4566e23a4c3, certified by CL-LEAN-20261218-A436-r1.json); L286r2 (25-2023.00, LEAN-25-2023.00-L286r2.json, sha256 e1ede56d15781fac5f6280cd046f701c4f1dd0cd6bd070a378c0784fca6f7fce, certified by CL-LEAN-20261218-A342-r1.json); L348 (25-1194.00, LEAN-25-1194.00-L348.json, sha256 a050aa33973938029faaeb5827b49cb2200d0f8216d5cb96ce52d3b9e533ae28, certified by CL-LEAN-20261218-A393-r1.json). Minor group 25-2: the current certified dossiers listed by certified.py for prefix 25-2 are 25-2012.00 (L312), 25-2021.00 (L288), 25-2023.00 (L286r2), 25-2031.00 (L389) and 25-2058.00 (L383); L389 was read in full as the closest (it cites L288 and L312 row by row), L286r2 for the rows where L389 and L286r2 differ, and L348 as the postsecondary career/technical education teacher; L288, L312 and L383 were not downloaded, and their rows are not cited here.",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] Rows 6678, 6687, 6693 say 'the generator takes a document type, a free-text title and free-text context' as if complete; the generate call also sends toneSettings from a tone/style select (documents-tab.tsx:225-227, 295, 656). The same sentence is in certified L389. (suggested fix: Write 'takes fields including a document type, a title, context and a tone'.)",
+          "[minor] Row 6672: 'a contact has one owner ... so a pupil taught by several teachers sits in one member's book' sits beside the row's own statement that a limited member also sees contacts shared with them (crm-access.ts:215-220), and a contact can have shares; the same text is in certified L220. (suggested fix: Say a contact has one owner, shares aside.)",
+          "[minor] Row 6700 follows L389 6661 but does not name that the certified L288 row 6554 rates the same words partial (L288 was not downloaded, notes.precedentsUsed). Four of five same-text certified rows are missing, so the status is right. (suggested fix: Name L288 6554 as the one partial, as L389 does.)",
+          "[minor] Row 6702 'a staff rota is not kept (LC-D64 (1))' is an absolute; weekly staff availability exists (bookings.controller.ts:585-601). It is not a shift rota, and the sentence is copied from the certified 25-2 dossiers. (suggested fix: Say 'no shift rota is kept; weekly staff availability is'.)",
+          "[minor] roleAccess[0] cites crm-custom-fields.controller.ts:45-47 (create a definition) for writing custom-field values; values are written through contact create and update at crm write (create-contact.dto.ts:52, update-contact.dto.ts:52, crm.controller.ts:739-743). The level named is right. (suggested fix: Cite crm.controller.ts:739-743 for values.)",
+          "[note] The 25-2 minor group still rates identical wording both ways across certified dossiers (L286r2 6608 partial against four missing; L288 6554 partial against four missing; partial or missing on 6678 and 6687 by whether the teacher holds operations write). Each is honest on its own grid; a consistency pass should settle 6608 and 6554. (suggested fix: None for this dossier.)",
+          "[note] The contact-note read claim ('every member whose CRM access views all contacts') leaves out that visibilityClause still restricts a PRIVATE contact to its owner or sharer (crm-access.ts:203-212); I found no v1 contact form or DTO that sets visibility, so nothing here is false. (suggested fix: None required.)"
+        ]
+      }
+    },
+    {
+      "id": "33-2011.00",
+      "title": "Firefighters",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L396",
+      "authorBatch": "L396",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-2011.00-L396.json",
+        "sha256": "5359b3c87a2de1116ab4f8b3db31eb313057550e2f13a6f643f366af8b5b6883",
+        "bytes": 68167,
+        "driveFileId": "1gkecQmHNC2hWeDqSlTRh107Cnpr_N2mx",
+        "receiptFile": "LEAN-33-2011.00-L396-receipt.json",
+        "receiptSha256": "9b645eeca8fe5f2697392df23c637c445319c4a73ec0c298d30dd0c83705c816",
+        "receiptDriveFileId": "1EHsTp7KoKTA3g2agIMO95O02EgC7NJ_G"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L396",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-2011.00-L396-reviewer-sonnet-L396.json",
+        "sha256": "7d1f2411075a43baf18a63d42a2bb4dcdaaefbaa9ff7218efb534bf08d6fe69e",
+        "branchPath": "reviews/LEAN/REVIEW-33-2011.00-L396-reviewer-sonnet-L396.json",
+        "driveFileId": "1IVkfhgSpz8nPxDOIaGByQiPE8CTqWY9b",
+        "receiptSha256": "05e58bd101b5dbe69cc70f8796dab74b969ee8158d10699dd3d541c36d631f23",
+        "receiptDriveFileId": "14UBjETEzkSfLy3hI-gPH7vgRAKiLzNze",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-33-2011.00-L396.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field; so no holdReview and no priorReview). Tier C (payload relevance: tier C, score 27.1, relevance.csv:534; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 33-2011.00: 30 rows: 0 covered, 1 partial (22977), 29 missing. Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L396, batch 'L396', as found. Not a supersession: 33-2011.00 was never lean-certified before.",
+        "counts": {
+          "rows": 30,
+          "covered": 0,
+          "partial": 1,
+          "missing": 29,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "22977"
+            ],
+            "missing": [
+              "22961",
+              "22987",
+              "22962",
+              "22964",
+              "22967",
+              "22965",
+              "22989",
+              "22988",
+              "22971",
+              "22986",
+              "22976",
+              "22970",
+              "22972",
+              "22990",
+              "22969",
+              "22966",
+              "22975",
+              "22963",
+              "22968",
+              "22973",
+              "22985",
+              "22979",
+              "22984",
+              "22974",
+              "22981",
+              "22983",
+              "22980",
+              "22978",
+              "22982"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L396; as the author names them (derivedFrom, notes.precedentsUsed): New dossier, batch L396, one of its two occupations. The frame and rows follow the certified L236c1 dossier (first-line supervisors of firefighting and prevention workers, 33-1021.00, CL-LEAN-20261217-A301-r1.json), with the certified L170c3 (fire inspectors and investigators, 33-2021.00) and L242c1 (forest fire inspectors and prevention specialists, 33-2022.00) dossiers, each payload downloaded from the Drive file the atlas ledgers name and matched by its sha256 (notes.precedentsUsed); product fragments were rewritten and every cite read again on this batch's archive of the pin 6b50cc4fe6; precedent statuses and task texts are read by script from those payloads (prec.py), and the ratings, searches and reasons are this batch's. || Precedents read, each payload downloaded from the Drive file named by python3 /home/user/work/scratch/certified.py (the current certified payload of each id, latest ledger wins) and matched by its sha256 before use, and the certifying ledger read for the id in its leanCertified list: L236c1 (33-1021.00, LEAN-33-1021.00-L236c1.json, sha256 eb886ad8fcfeb1341747922f0f3fb83672084e087499db9ea35c0c90705c3e1e, certified by CL-LEAN-20261217-A301-r1.json); L170c3 (33-2021.00, LEAN-33-2021.00-L170c3.json, sha256 70a805fc6cfc373411a7cb79656a1e2d7acbc2f52e022c70045633fe41aac052, certified by CL-LEAN-20261218-A312-r1.json); L242c1 (33-2022.00, LEAN-33-2022.00-L242c1.json, sha256 119049efb4b3add482ad6a84f55f3dcad3e809e9dce87e560ddaba769ecd3e8e, certified by CL-LEAN-20261217-A301-r1.json). Minor group 33-2: the current certified dossiers listed by certified.py for prefix 33-2 are 33-2021.00 (L170c3) and 33-2022.00 (L242c1), both read; the closely related 33-1021.00 (L236c1, first-line supervisors of firefighters) was read in full as the closest frame.",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+        "minorFindings": [
+          "[minor] Row 22977 (and the toolsNote cross-reference) says 'the generator takes a document type, a free-text title and free-text context' as if complete; the generate call also sends toneSettings from a tone select (documents-tab.tsx:227, 295, 656). (suggested fix: Write 'takes fields including a document type, a title, context and a tone'.)",
+          "[minor] Row 22977 says the incident report template is 'Template for documenting workplace incidents, injuries, or property damage' while the scope says no casualty injury enters KEYFLOW; consistent only because the dossier proposes no casualty detail in the report. (suggested fix: Add 'the dossier uses the type for the fire event and property, not casualty detail' to the row.)",
+          "[note] The 33-2 rows 22916 and 11109 (partial on the Asset Registry) and 22983 (missing) are consistent by task wording; the Asset Registry sits in Settings > Business profile > Business Genome and no role here uses it, as roleAccessNote says. (suggested fix: None.)"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L396",
+        "file": "LEAN-L396-followups.json",
+        "sourceFile": "followups.json (batch folder L396; the file of record, accepted by the PASS reviews)",
+        "sha256": "330debdfdec507d25a4ad82eb88c2ecf41667c6ef2e004b18b109fa8f6d6fe94",
+        "driveFileId": "1e2x1jmkCsHZ5sQZ5j6sjCoNN5iRAeQ1W",
+        "receiptFile": "LEAN-L396-followups-receipt.json",
+        "receiptSha256": "33b8cddeebe29dee8353f76235dda67ab7ef523243afada1d860498612db1e04",
+        "receiptDriveFileId": "1IuNMMTZy0J4h951xl0s7tTxGYJiq-PP0",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L396",
+        "review": {
+          "files": [
+            "REVIEW-25-2032.00-L396-reviewer-sonnet-L396.json",
+            "REVIEW-33-2011.00-L396-reviewer-sonnet-L396.json"
+          ],
+          "result": "PASS",
+          "note": "named as followupsPayload (sha256 330debdfdec507d25a4ad82eb88c2ecf41667c6ef2e004b18b109fa8f6d6fe94) in both review files, each with a followups verdict PASS",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L396",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "330debdfdec507d25a4ad82eb88c2ecf41667c6ef2e004b18b109fa8f6d6fe94"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 1 amendment: FU-ATLAS-STUDENT-RECORD (draft of L068, lean-L068/followups-r2.json), in dossier LEAN-25-2032.00-L396, additive: (1) a workshop clearance per student and machine or process of the school workshop or laboratory, (2) a work-experience placement at a business with the host's evaluation; non-clinical fields only. The firefighter dossier (33-2011.00) adds none: its gaps are held by existing drafts (L003 FU-ATLAS-INCIDENT with L087/L115/L236 amendments, L033 FU-ATLAS-PUBLIC-BODY-SCOPE with L236, L087 FU-ATLAS-ROUTINE-CHECKLIST amendment, L004 FU-ATLAS-STAFF-FILE, L003 FU-ATLAS-EQUIPMENT-REGISTER).",
+          "Cites pinned to KEYFLOWOS 6b50cc4fe6. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L396: 0 new rows, 1 amendment."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L396 (two new occupations under LC-D65, 25-2032.00 and 33-2011.00), each certified from its r1, the only revision, with a PASS review; relevanceTier 'C' on each entry. Shape of CL-LEAN-20261221-A441-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on each certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, as each payload's sources.product states; every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: both payloads and the follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L396, batch 'L396'. Reviewer reviewer-sonnet-L396 (claude-sonnet-5-5); recorder recorder-L396 (this session). No session is two of these.",
+    "Counts (from the files, by script): 25-2032.00: 33 rows: 0 covered, 5 partial (6672, 6678, 6687, 6689, 6693), 28 missing (6673, 6674, 6671, 6675, 6681, 6676, 6682, 6683, 6688, 6677, 6680, 6679, 6703, 6685, 6695, 6686, 6690, 6684, 6691, 6692, 6694, 6699, 6697, 6698, 6696, 6700, 6701, 6702) | 33-2011.00: 30 rows: 0 covered, 1 partial (22977), 29 missing (22961, 22987, 22962, 22964, 22967, 22965, 22989, 22988, 22971, 22986, 22976, 22970, 22972, 22990, 22969, 22966, 22975, 22963, 22968, 22973, 22985, 22979, 22984, 22974, 22981, 22983, 22980, 22978, 22982)",
+    "Follow-ups: 0 new rows, 1 amendment: FU-ATLAS-STUDENT-RECORD (L068 draft) amended in LEAN-L396-followups.json (workshop clearance per student and machine; work-experience placement with the host's evaluation).",
+    "Consistency-pass candidate (backlog): the reviewer judged certified L286r2 row 6608 (25-2023.00, class rules, partial) an outlier against four certified rows of the same wording rated missing; L288 row 6554 is a second such case (partial against four missing). Neither is edited; both are for a consistency pass over minor group 25-2.",
+    "Reviewer backlog (left in the review files; nothing edited): 25-2032.00: [minor] Rows 6678, 6687, 6693 say 'the generator takes a document type, a free-text title and free-text context' as if complete; the generate call also sends toneSettings from a tone/style select (documents-tab.tsx:225-227, 295, 656). The same sentence is in certified L389. (suggested fix: Write 'takes fields including a document type, a title, context and a tone'.) || [minor] Row 6672: 'a contact has one owner ... so a pupil taught by several teachers sits in one member's book' sits beside the row's own statement that a limited member also sees contacts shared with them (crm-access.ts:215-220), and a contact can have shares; the same text is in certified L220. (suggested fix: Say a contact has one owner, shares aside.) || [minor] Row 6700 follows L389 6661 but does not name that the certified L288 row 6554 rates the same words partial (L288 was not downloaded, notes.precedentsUsed). Four of five same-text certified rows are missing, so the status is right. (suggested fix: Name L288 6554 as the one partial, as L389 does.) || [minor] Row 6702 'a staff rota is not kept (LC-D64 (1))' is an absolute; weekly staff availability exists (bookings.controller.ts:585-601). It is not a shift rota, and the sentence is copied from the certified 25-2 dossiers. (suggested fix: Say 'no shift rota is kept; weekly staff availability is'.) || [minor] roleAccess[0] cites crm-custom-fields.controller.ts:45-47 (create a definition) for writing custom-field values; values are written through contact create and update at crm write (create-contact.dto.ts:52, update-contact.dto.ts:52, crm.controller.ts:739-743). The level named is right. (suggested fix: Cite crm.controller.ts:739-743 for values.) || [note] The 25-2 minor group still rates identical wording both ways across certified dossiers (L286r2 6608 partial against four missing; L288 6554 partial against four missing; partial or missing on 6678 and 6687 by whether the teacher holds operations write). Each is honest on its own grid; a consistency pass should settle 6608 and 6554. (suggested fix: None for this dossier.) || [note] The contact-note read claim ('every member whose CRM access views all contacts') leaves out that visibilityClause still restricts a PRIVATE contact to its owner or sharer (crm-access.ts:203-212); I found no v1 contact form or DTO that sets visibility, so nothing here is false. (suggested fix: None required.) ## 33-2011.00: [minor] Row 22977 (and the toolsNote cross-reference) says 'the generator takes a document type, a free-text title and free-text context' as if complete; the generate call also sends toneSettings from a tone select (documents-tab.tsx:227, 295, 656). (suggested fix: Write 'takes fields including a document type, a title, context and a tone'.) || [minor] Row 22977 says the incident report template is 'Template for documenting workplace incidents, injuries, or property damage' while the scope says no casualty injury enters KEYFLOW; consistent only because the dossier proposes no casualty detail in the report. (suggested fix: Add 'the dossier uses the type for the fire event and property, not casualty detail' to the row.) || [note] The 33-2 rows 22916 and 11109 (partial on the Asset Registry) and 22983 (missing) are consistent by task wording; the Asset Registry sits in Settings > Business profile > Business Genome and no role here uses it, as roleAccessNote says. (suggested fix: None.)",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (both payloads, the follow-up file). All were copied byte-exact to /home/claude/up/L396 and uploaded to Drive Claude/ (follow-up file as LEAN-L396-followups.json, the payloads, the reviews), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L396/receipts/.",
+    "Lean total: 654 before, 656 after: two net-new ids, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 654,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261221-A441-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 656
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

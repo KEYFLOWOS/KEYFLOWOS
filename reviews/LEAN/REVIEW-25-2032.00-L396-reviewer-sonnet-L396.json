@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L396",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2032.00-L396.json",
+  "sha256": "1ab1e654655db6568666549bb85aa6665cb1c1920cae5e4a916923cad4279739"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "330debdfdec507d25a4ad82eb88c2ecf41667c6ef2e004b18b109fa8f6d6fe94"
+ },
+ "result": "PASS",
+ "checked": "Hashes of all three files matched the brief before any check. 25-2032.00 (career/technical education teachers, secondary school): lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 33 tasks at task_statements.csv:6933-6965 (32 Core, 1 Supplemental) with exact text, type, IM value and both row cites; Core-then-Supplemental order, descending IM with file-order ties, all 33 'above N' ranks recomputed (0 bad); ratings rows 60653-60949 (297); 22 software rows 20167-20188 (Hot Technology Y 7, In Demand Y 0), each tool's row, category, example and flags, and every product named in toolsNote present; description occupation_data.csv:343. productGaps recounted by script: 33 rows, 0 covered, 5 partial (6672, 6678, 6687, 6689, 6693), 28 missing, as stated. Product: pin 6b50cc4fe6 is still origin/main; I archived it and resolved all 74 distinct path:line cites by script (all within file length) and read the load-bearing ones by hand: documents.controller.ts:21 and the decorator (every write route needs operations write; the teacher holds operations write and settings read in roleAccess), documents page 909-912, 725 and documents.service.ts 494-500, 518-528; profile page.tsx:74 and documents-tab.tsx:287-296; nav-config 219-223, 279-282, 339; v1-modules.ts 573-586, 661-663, 679-681 (Procurement and Suppliers deferred and not counted; Approvals, Inventory, calendar, documents not hidden); crm.controller.ts 601-607, 1042-1046, create-note.dto.ts:6 (10,000), custom-field-definition.dto.ts:3-13 (nine types), contact-form 718-730 and contact-age-groups; crm-access.ts 42-49, 203-221; team page 113-114, 122-127, 570-592, 615; calendar.controller 448-450, create-event-dialog 165-174, event-drawer 302-306; bookings.controller 204-208, booking-form.tsx:245, schema Booking 3867-3889; marketplace.controller 189-191, 621-631, inventory-command-center 901 and the six reason codes 1966-1971, setInventoryStock owned-location check, plans.ts Free 25 products and 1 location (344, 360) and Flow 100 and 3 (398, 408); approval-request.service 15-25, 111-122, 152-161 (nine types, filing levels), approval.controller 134-135, approvals page 152-160 and the nine options; expenses 163-168; commerce 914-921 and Gmail send at revenue write 1588-1590; policy-engine 178-183, 216-221; autonomy 156 and ai 886; module-vocabulary 46-61, 72; BUILD-MAP 1270 and 1400. Term searches reproduced by script on the archive (3,438 .ts/.tsx/.prisma files outside tests): teachers? 2, students? 2, classrooms? 1, curricul 1 and pupils, lesson plans, syllab, gradebooks, report cards, vocational, apprentice, work.?experience, job placements 0, with the same lines named. ownedEvents []: my emit-name search over apps/server/src for the 15 prefixes finds 0 lines; the flow bridge's /^course\\./ pattern is at :90. Precedents: all 74 'certified Lxxx row N (text; occ, status, ledger)' statements in this file re-read from the current payloads (L389, L286r2, L348; sha256 matched to certified.py) with 0 mismatch of row, text or status, and each cited ledger lists that payload. Same-text rows across the five certified 25-2 dossiers compared by script: every partial here (6672, 6678, 6687, 6689, 6693) is partial in L389 and L286r2 and, where L288, L312 or L383 differ (6678, 6687), their teacher did not hold operations write, the stated LC-D64(2) ground; every missing row has no same-text partial except 6674 and 6700. FLAGGED ROW 6674 (author said it disagrees with L286r2 6608): checked, it is right. Five certified rows carry this task text: L389 6639, L288 6535, L312 6499 and L383 6787 are missing and only L286r2 6608 is partial (on class rules drafted with the generator); LC-D64(2) covers course materials (syllabus, handout, worksheet, quiz text), not rules, and the rating rule makes managing and enforcing a missing act; the row names the divergence and the ground. No partial rests on an unruled owner question (the L073 (0) audience ruling is named as open and no row is rated on it); no clinical datum enters KEYFLOW (health, disability, special needs, counselling held to L073 (6) and D-395; no record or session named after one). 110 distinct absolute-word sentences (no, only, cannot, nothing, none, never, not held, neither) were extracted by script from both files and I checked the load-bearing ones of this file against the code (DocumentInstance has no contact field; the calendar dialog sends no contact, staff, assignee or attendee; InventoryStock has no holder field; the Approvals form has no item list or amount; Gmail send needs revenue write; one custom-field value per contact and field; the in-app booking form requires staff; connect none for every role; the Free and Flow limits; Staff preset levels; the zero-hit searches); none false. No law, board, licence or regulator is named without UNVERIFIED; ttNote and licensing say nothing is stated. Follow-ups (shared followups.json, sha256 matches the brief): rows [] and one amendment, FU-ATLAS-STUDENT-RECORD. Base draft exists: drive/LEAN-L068-followups.json is the r2 file of L068 (revision r2, no r3) and holds that row; the amended points I read in their files are right: L073 (0) to (6), L220 (1) and (2), L239 (1) and (2), L252 (1) and (2), L237 (1) and (2), L291 (1), L303, L101 (5), L179 (3) and (6), L087 (5). Newness: I read every followups*.json in lean-L2xx..L4xx and every drive/LEAN-L*-followups*.json (729 FU entries, rows plus amendsDrafts, 429 files) with the author's rule (no letter, digit or underscore before the pattern): 'work.?experience' 0, 'host (employer|business|company)' 0, 'workplace supervisor' 0, employer-evaluation 0, 'safe(ty)? (induction|sign.?off)|competency sign.?off' 2 (L087 FU-ATLAS-WORK-ORDER, L303 FU-ATLAS-STUDENT-RECORD), 'placements?' 7, 'firefight\\w*' 4: all reproduce exactly as labelled. I also searched apprentic (only L344 FU-ATLAS-STAFF-FILE point (5), an employer's own staff apprenticeship, not a school student's placement), authorised-operator and induction wordings: nothing holds a clearance per student and machine or a host's evaluation of a student, so points (1) and (2) are new and additive; L303's validity per trainee and procedure and L087 (5)'s sign-off per person are the nearest and the amendment names and distinguishes them. WORK-LEDGER at the pin: 106 in_flight, 361 follow_ups, 171 owner_queue, and 'student', 'workshop', 'work.?experience', 'placements?', 'apprentic', 'vocational', 'firefight', 'fire.?(service|brigade|department)', 'incident' each 0 rows, reproduced. The amendment's cites (create-event-dialog.tsx:165-174, crm.controller.ts:601-607, 1042-1046, schema.prisma:2728, 5861-5882) read and true. Every draft id and file referenced in either dossier exists in the files named (lean-L011/L068/L073/L101/L115 are the r2 revisions, batch fields L011r2.. as stored in drive); the firefighter references (L003 INCIDENT, L087/L115/L236 INCIDENT amendments, L033 and L236/L170 PUBLIC-BODY-SCOPE, L087/L170 ROUTINE-CHECKLIST, L004 STAFF-FILE, L003 EQUIPMENT-REGISTER) each found by script. Verdict on follow-ups: PASS.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 6678, 6687, 6693 say 'the generator takes a document type, a free-text title and free-text context' as if complete; the generate call also sends toneSettings from a tone/style select (documents-tab.tsx:225-227, 295, 656). The same sentence is in certified L389.",
+   "fix": "Write 'takes fields including a document type, a title, context and a tone'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6672: 'a contact has one owner ... so a pupil taught by several teachers sits in one member's book' sits beside the row's own statement that a limited member also sees contacts shared with them (crm-access.ts:215-220), and a contact can have shares; the same text is in certified L220.",
+   "fix": "Say a contact has one owner, shares aside."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6700 follows L389 6661 but does not name that the certified L288 row 6554 rates the same words partial (L288 was not downloaded, notes.precedentsUsed). Four of five same-text certified rows are missing, so the status is right.",
+   "fix": "Name L288 6554 as the one partial, as L389 does."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6702 'a staff rota is not kept (LC-D64 (1))' is an absolute; weekly staff availability exists (bookings.controller.ts:585-601). It is not a shift rota, and the sentence is copied from the certified 25-2 dossiers.",
+   "fix": "Say 'no shift rota is kept; weekly staff availability is'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess[0] cites crm-custom-fields.controller.ts:45-47 (create a definition) for writing custom-field values; values are written through contact create and update at crm write (create-contact.dto.ts:52, update-contact.dto.ts:52, crm.controller.ts:739-743). The level named is right.",
+   "fix": "Cite crm.controller.ts:739-743 for values."
+  },
+  {
+   "severity": "note",
+   "text": "The 25-2 minor group still rates identical wording both ways across certified dossiers (L286r2 6608 partial against four missing; L288 6554 partial against four missing; partial or missing on 6678 and 6687 by whether the teacher holds operations write). Each is honest on its own grid; a consistency pass should settle 6608 and 6554.",
+   "fix": "None for this dossier."
+  },
+  {
+   "severity": "note",
+   "text": "The contact-note read claim ('every member whose CRM access views all contacts') leaves out that visibilityClause still restricts a PRIVATE contact to its owner or sharer (crm-access.ts:203-212); I found no v1 contact form or DTO that sets visibility, so nothing here is false.",
+   "fix": "None required."
+  }
+ ]
+}
