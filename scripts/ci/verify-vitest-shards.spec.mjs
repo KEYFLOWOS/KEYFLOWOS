@@ -362,8 +362,8 @@ describe('FU-CI-SHARD-PARALLEL (P24): ci-cd.yml workflow structure (C3 + C4 + C5
     assert.ok(aggText.includes('scripts/ci/verify-vitest-shards.mjs'), 'test aggregate job must run verify-vitest-shards.mjs');
   });
 
-  it('RED-BEFORE (C4): test-proofs (run-manifests + release0 consecutive for R035-13) and test-web-api run in parallel gating jobs', () => {
-    for (const id of ['test-proofs', 'test-web-api']) {
+  it('RED-BEFORE (C4): test-proofs (run-manifests + release0 consecutive for R035-13), 4-shard test-web + test-web-verify, and test-web-api run in parallel gating jobs', () => {
+    for (const id of ['test-proofs', 'test-web', 'test-web-verify', 'test-web-api']) {
       assert.ok(blocks.has(id), `ci-cd.yml must define parallel gating job ${id}`);
     }
     const proofsText = blocks.get('test-proofs').join('\n');
@@ -375,15 +375,20 @@ describe('FU-CI-SHARD-PARALLEL (P24): ci-cd.yml workflow structure (C3 + C4 + C5
       1,
       'proof:release0 must remain the step immediately after run-manifests ([R035-13])',
     );
+    const webShardText = blocks.get('test-web').join('\n');
+    assert.ok(webShardText.includes('pnpm run test:unit --shard=${{ matrix.shard }}/4'), 'test-web must run sharded web unit tests');
+    const webVerifyLines = blocks.get('test-web-verify');
+    const webVerifyText = webVerifyLines.join('\n');
+    assert.ok(jobHeaderField(webVerifyLines, 'needs').includes('test-web'), 'test-web-verify must need test-web');
+    assert.ok(webVerifyText.includes('scripts/ci/verify-vitest-shards.mjs --shards-dir .proof/web-shards --total-shards 4 --subdir apps/web --exclude-web-e2e'));
     const webApiText = blocks.get('test-web-api').join('\n');
     assert.ok(webApiText.includes('scripts/ci/test-local.selftest.sh'));
     assert.ok(webApiText.includes('proof:k12'));
-    assert.ok(webApiText.includes('pnpm --filter web test:unit'));
     assert.ok(webApiText.includes('pnpm --filter @keyflow/api test:unit'));
   });
 
   it('RED-BEFORE (C5): build and test jobs do not wait on lint-and-typecheck (ci-verdict still gates on all)', () => {
-    for (const id of ['build-server', 'build-web', 'e2e-mocked', 'test-server', 'test-proofs', 'test-web-api']) {
+    for (const id of ['build-server', 'build-web', 'e2e-mocked', 'test-server', 'test-proofs', 'test-web', 'test-web-api']) {
       assert.ok(blocks.has(id), `expected job ${id}`);
       const needsText = jobHeaderField(blocks.get(id), 'needs');
       assert.ok(!needsText.includes('lint-and-typecheck'), `${id} must not wait on lint-and-typecheck`);
