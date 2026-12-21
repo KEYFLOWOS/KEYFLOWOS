@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L432",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-1126.00-L432.json",
+    "sha256": "6621a29bc6dc5cc4f0f99955beab6437280ce95c504f9c5df3bb8a0c40e9f466"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "99b75fe52d72fdbc9afb67aa27d7fb2f4719d3b9e5949d34604216e1f1084435"
+  },
+  "result": "PASS",
+  "checked": "Philosophy and Religion Teachers, Postsecondary: lean_check LEAN_OK, lane_check LANE_OK. O*NET 31.0 by script: 22 tasks/21 Core/198 rating rows match, order and ranks correct; software rows 19864-19885 (22 rows, Hot 6, In Demand 1); emerging_tasks 0; occupation_data row 332; relevance line 332 tier C 22.6. Not previously certified. Rating rule on the 7 partials (6382, 6381, 6384, 6386, 6387, 6394, 6398): each rests on a reachable page doing part of the duty; document generator counted only where the task names a document, and Proposal Template at document-taxonomy :206 (no syllabus/handout type, grep 0). Role Lecturer has operations write alongside bookings/crm/expenses write and settings read, so generator door and writes (documents.controller.ts:21 HiddenModuleWrites operations) are reachable; Owner has operations write too. A group class is not stated as one booking per student (assertSlotFree 1366-1380 clashes on staffId or serviceId; booking form requires staff). Operations write vs read split and approvals (500/Tier3, 20%/Tier2) match code. Deferred modules (events, projects, procurement, learn) not called usable. No religion's doctrine stated as fact and no student belief stored; religio appears once in product (document-blueprints.ts:354), theolog/seminar/church/faith/syllab 0. ownedEvents empty so no unemitted prefix. All 28 certified 25-1 siblings found; every 'N of M agree' count for the 22 rows reproduces (e.g. 6382 25/27, 6381 23/25, 6384 27/27, 6394 25/27, 6398 24/26); sibling statuses spot-checked (L420 6011/6008/6010/6015/6026/6019/6024 partial, 6007/6009/6029 missing; D05 25-1043 partial rows; L364/L291 exam rows missing). 25 cross-references: 0 mismatches. ~80 absolute-word sentences listed, well over 15 checked; no law/licence/regulated claim. Onboarding matcher replay reproduces the Consulting fallback.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Booking-reminder text omits the contact-email and CONFIRMED/PENDING status conditions (same as L420).",
+      "fix": "Add both conditions."
+    },
+    {
+      "severity": "note",
+      "text": "Counts of certified siblings are stated at atlas 2bb5a2d; HEAD has moved but 28 for 25-1 holds at HEAD.",
+      "fix": "None required."
+    },
+    {
+      "severity": "note",
+      "text": "Both L432 dossiers share one timing block span; no rule forbids it.",
+      "fix": "None required."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L432",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "followups.json",
+    "sha256": "99b75fe52d72fdbc9afb67aa27d7fb2f4719d3b9e5949d34604216e1f1084435"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "99b75fe52d72fdbc9afb67aa27d7fb2f4719d3b9e5949d34604216e1f1084435"
+  },
+  "result": "PASS",
+  "checked": "followups.json: no new rows; two amendsDrafts. 878 follow-up files (810 drive + 68 lean-L*) and 767 FU entries reproduce; WORK-LEDGER 106/361/171 reproduces and holds no soils/agronom/plots/religio/theolog/protected-characteristic text. FU-ATLAS-EO-MONITORING-DATA (may a business hold a client contact's religion): base L193 exists (drive file r2); no existing amendment anywhere (only a rows entry in L193); QUESTIONNAIRE L019, SENSITIVE-SERVICE L129, STUDENT-RECORD SEN L073/L237 and WELLNESS-DATA-TIER cover other attributes or disability/health, so it is new, not a duplicate protected-attribute question, and no 25-1126 partial rests on it. FU-ATLAS-ENGAGEMENT-RECORD field-trial amendment (treatments, plots, replicates, plot observations): base L002 exists; no draft holds treatments/plots/replicates (L222 lab runs, L070 batches, L412 zones/samples/prescriptions/yield, L128 survey places, STUDY-ADMIN is clinical/social), so it is new; no 19-1013 partial rests on it. All 23 'LNNN FU-\u2026' pairs exist in their named files; all 32 FU ids known. L412 amendment points 3/4/5 match the dossier; L408 r2, L429, L226, L411, L117, L049, L068/L239 parts (1)-(4) say what the rows claim.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Field-trial amendment cites L011 under L222 point (4); L222 (4) names L036 and L011 is in (3).",
+      "fix": "Cite L222 (3) and (4)."
+    }
+  ]
+}

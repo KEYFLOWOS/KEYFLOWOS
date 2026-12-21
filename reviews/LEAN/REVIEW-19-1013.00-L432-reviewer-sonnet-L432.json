@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L432",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-1013.00-L432.json",
+    "sha256": "a3e7faa8abfb2dce99e28340d9f60531b83e21bfbe453e4400ff367b95d6ba7f"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "99b75fe52d72fdbc9afb67aa27d7fb2f4719d3b9e5949d34604216e1f1084435"
+  },
+  "result": "PASS",
+  "checked": "Soil and Plant Scientists: lean_check LEAN_OK, lane_check LANE_OK. O*NET 31.0 by script: 27 tasks/19 Core/243 rating rows, ids, text, types, IM, row numbers, Core-first order and every 'above N' rank match; software rows 15561-15595 (35 rows, Hot 11, In Demand 2) incl. 15572/15577/15578/15580/15587/15592; emerging_tasks 0; occupation_data row 210; relevance line 210 tier C 22.4. Not in leanCertified/depthCertified. Product pin f42b27f614: all full-path cites resolve in range; Staff preset (bookings write, settings/team/ai/connect none) and no document-generator use (no operations write needed); Gmail send revenue write, no attachment in DTO; crm custom fields/notes/tags; ownedEvents empty so no unemitted prefix; term searches (soils?, agronom, fertili, compost, pesticide, erosion, hectares/acres, crops?) reproduce. 0 covered, 1 partial (9021: Gmail send plus contact note), 26 missing: 9021 consistent with corpus (L343 20865, L431 15216 partial). Named drafts hold their gaps: L412 soil sampling points 3/4/5, L408(r2)/L429 geodata, L423 lab tests (receiving lab), L226, L411, L117. 60 cross-references to certified rows checked: 0 status mismatches. 44 precedent ledger/sha pairs found. ~55 absolute-word sentences listed, well over 15 checked against code; no law/licence/regulated claim.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 9021 says the composer opens from the contact page (contact-detail-info.tsx:119, 314); line 314 is only the Alt email button, and the contact-insight-card send_email action is another opener.",
+      "fix": "Cite :119 and the insight-card action, or say 'among others'."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 9026 follow-up says water/soil samples sent to a lab with a result per test are L423 FU-ATLAS-LAB-TEST-JOB, but L423 is the receiving laboratory's job. A consultancy's outgoing soil samples are held by L412 point (3); outgoing water samples only via L183 for contaminated sites.",
+      "fix": "Point to L412 (3) for outgoing soil samples; note L423 is the receiver side."
+    },
+    {
+      "severity": "minor",
+      "text": "Booking-reminder text omits the contact-email and CONFIRMED/PENDING status conditions.",
+      "fix": "Add both conditions."
+    },
+    {
+      "severity": "note",
+      "text": "Amendment says trial report filing is 'through L036 and L011 as L222 point (4) says'; L222 (4) names L036 only (L011 is in (3)).",
+      "fix": "Say L222 points (3) and (4)."
+    },
+    {
+      "severity": "note",
+      "text": "Precedent counts are stated at atlas 2bb5a2d; HEAD has moved to 5855905 (8 certified 19-1 with A477). Counts match at the named commit.",
+      "fix": "None required."
+    }
+  ]
+}

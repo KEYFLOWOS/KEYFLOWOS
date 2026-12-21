@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L433",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2161.00-L433.json",
+  "sha256": "d5cc944b6937342e623ab807d72c1356356c9377aef8c6847a97e20cb2bb9d47"
+ },
+ "result": "PASS",
+ "checked": "17-2161.00 Nuclear Engineers. Hash d5cc944b matched. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 20 tasks (20 Core, 0 Supplemental) at task_statements.csv:3603-3622, every task text, type, IM value and both row cites equal, order and all 'above N' ranks reproduce, 180 rating rows (31115-31294), 39 software rows (14103-14141, Hot 14, In Demand 4 = ANSYS, Excel, Office, Python), occupation_data:178, emerging_tasks:68 (Revision of 5386, 08/2024), related_occupations lines 3387/3389/3390/3393/3399/3400/3401, relevance.csv:178 tier C, lane allocation lists it. 109 distinct path:line cites resolved at f42b27f614 (all files exist, no line beyond end) and the load-bearing ones read: documents.controller.ts:21 (@HiddenModuleWrites('legal','operations')), documents-tab.tsx generator inputs, documents.service.ts:235-246 and 520-525, document page status options and .txt download, taxonomy lines 224/281/282/311, Gmail send (revenue write, DTO to/subject/htmlBody, no attachment), compose-modal per-recipient send, email-editor toolbar (headings, lists, link, align; rich text), DocumentInstance model (no contact field), booking-form.tsx:245 (staff required in-app), Booking fields, calendar dialog payload (no contact/staff/assignee/attendee), Mark done, contact note, quote and invoice routes, nine approval types and their filing levels, approve at operations write, policy-engine 20% rule, Staff and Owner presets, Autonomy and Authority Grants labels, T&T checklist lines 60-67. Status rating: 3 partial (5387, 20956, 19643), 17 missing, 0 covered recounted by script; gap ids equal coreDuties; the missing list in productGapsNote equals the 17. Rating rule: each partial names a written output (instructions, technical reports, environmental statements/reports) drafted by the generator at operations write, which the owner holds and the employee (operations read) does not; the three match certified L415r2 16488, L283 1274, L373 21905, L429 16983, L418r2 16944, L334r2 152, and the other 17 (design, monitoring, shutdown, direction, examination, testing, experiment, conferring, advising, reading) are missing as certified L417, L277, L420, L209c1, L426, L300, L174c2, L182c1 rate their equals. All 63 'certified Lnnn row N (statement; occupation, status, ledger)' claims across both dossiers were matched by script to the payloads (statement, row, status); all 14 + 8 ledger files named exist. A 17-2 sweep of write/prepare/report/instructions tasks across all local certified 17-2 payloads shows partial everywhere a written output is named, so no sibling contradicts. Plant control, monitoring and safety acts (5380, 5385, 5389, 19642, 5383, 5384) are missing and are not counted as coverage. No law, regulator, licence, standard, board or 'regulated' data is named: scanned for IAEA/NRC/OSHA/EPA/ASME/ANSI/ISO/Act/Law/Commission/Authority/regulated; every hit is O*NET wording, the product's own regulatedIndustry flag, or a 'none is named' disclaimer; ttNote and licensing are UNVERIFIED with no body. No clinical datum enters KEYFLOW: the 'dose' record is marked not held and the amendment says facility dose, test and environmental records are the operator's and not proposed for KEYFLOW (OQ-ALB-01, D-395, D-396). V1 gate: no cited page is in a V1_HIDDEN_MODULES route (/app/inventory, /app/approvals, /app/calendar, /app/profile, /app/settings/compliance are not hidden); Projects and Contracts are deferred and not counted. Searches reproduced by script: onboarding matcher replay ('nuclear engineer' falls back to Consulting at score 0; 'nuclear engineering consultancy' and 'radiation shielding consultancy' score 1.1 on 'consult'); term search over 3,439 .ts/.tsx/.prisma non-test files (git ls-tree count; the 12 patterns find 0 lines each); emit search over apps/server/src (1,669 files, tests skipped) finds 0 lines for the plant prefix pattern and 14 for 'booking'; WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue) 0 rows for nuclear/radiation/biomass/feedstock; booking.created/booking.completed emitters at bookings.service.ts:1945/720. ownedEvents is [] so no prefix needs an emitter; calendar_event.* correctly not claimed (bridge /^calendar\\./ does not match). Sampled and verified 20 absolute-word sentences (no/none/only/cannot/never) against code or script, including 'no attachment', 'no contact field', 'dialog sends no contact...', 'none of the nine approval types', 'No role uses the Asset Registry', 'no step books a staff-less resource in-app', 'No prefix is claimed', 'no row is covered', 'no partial rests on an unruled owner question'. Record field lists use 'including' except the Contact Status (Lead, Prospect, Client, Lost: complete per create-contact DTO IsIn) and document status (Draft, In Review, Approved, Archived: complete per select). Follow-up references: every FU id named exists in the file named (L033 PUBLIC-BODY-SCOPE, L036, L003 INCIDENT, L170 amendment of ROUTINE-CHECKLIST, L183, L186, L200 with its L207/L216/L241/L269/L332 amendments).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "precedentCountNote (11 certified 17-2 payloads, 721 certified lists) reproduces exactly at the named atlas commit 2bb5a2d (git show of the ledgers at that commit). Later ledgers add 17-2199.07 (L430) and 17-2111.02 (L431) as 17-2 siblings; their report rows (21055, 21056, 20383) are partial, consistent with 5387, 20956 and 19643. A count that matches at its named commit is not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The contact-page composer cite (contact-detail-info.tsx:119, 314) supports the secondary-email button; the composer is also opened elsewhere. True but narrow.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "L036 FU-ATLAS-DELIVERABLE-REVISION is written for the Projects ProjectDeliverable (hidden until V1.2); it is cited for a generated report issued by revision, as certified rows of other batches already do. Loose, not wrong.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The L033 amendment's point (1) asks the owner whether a private nuclear consultancy is in v1's audience while productGapsNote says no partial rests on an unruled owner question. The three partials rest on the document generator, which any v1 business with operations write reaches; the consultancy frame is author judgement as in certified L431 and L277. Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 877 files and 766 entries; both reproduce as read. lean-L432/followups.json (2 amendments) was written after the author's survey, so the count is now 878 files and 768 entries. 'nuclear', 'reactors?', 'radioactiv', 'review boards?' find 0 entries and 'radiat' 1 (FU-ATLAS-ANIMAL-RECORD) in the larger set too.",
+   "fix": "none"
+  }
+ ]
+}

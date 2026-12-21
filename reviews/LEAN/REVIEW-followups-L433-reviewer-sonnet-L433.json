@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L433",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "cde43f11849cfe2e3759667ec8e3755f94ce6004bcc993bc63cb5904fdb77735"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L433 (hash cde43f11 matched): no new row; one amendment of FU-ATLAS-PUBLIC-BODY-SCOPE (dossier LEAN-17-2161.00-L433, nuclear and radiation bodies and facility operators). Newness by script over every FU-id entry (rows and amendsDrafts, walking nested JSON) of 888 follow-up files (drive/*.json, lean-L*/followups*.json including L430, L431, L432): 'nuclear', 'radioactiv', 'reactors?', 'biomass', 'review boards?' find 0 entries; 'radiat' finds 1 (L098 FU-ATLAS-ANIMAL-RECORD, a veterinary practice's radiation equipment); 'boilers?' finds 2 (L300 FU-ATLAS-CLIENT-FLOW-INVENTORY, L422 FU-ATLAS-UTILITY-OPERATOR-SCOPE); 'isotop' and 'dosimetr' 0. L431's amendment of the same draft (human disease surveillance units) names no nuclear, radiation or reactor term and covers a different body; L186 (environmental or pollution-control regulator), L239 and L252 (x-ray screening) do not cover nuclear facilities. WORK-LEDGER.json on f42b27f614 and on origin/main (106 in_flight, 361 follow_ups, 171 owner_queue): 0 rows for nuclear, radiation, radioactiv, reactor, biomass, feedstock; 1 for 'boiler' ('boilerplate'). Base draft exists: FU-ATLAS-PUBLIC-BODY-SCOPE in drive/LEAN-L033-followups.json, which has no r2/r3 file. The quoted O*NET task texts and importance values in proposedNoteAddition (5380 4.48 :3604, 5385 4.44 :3605, 5389 4.28 :3607, 19642 4.06 :3609) match the CSV; occupation_data:178 and relevance.csv:178 match. The note says no body, law, licence condition or standard is named and no data is regulated, and states that facility dose, test and environmental records are the operator's and are not proposed for KEYFLOW. Counts reproduce as read: 877 files and 766 entries (now 878 and 768 because lean-L432/followups.json was written after the author's survey); WORK-LEDGER 106/361/171. Every FU id the dossiers name as holding a gap exists in the file named (L036, L003 INCIDENT, L170 amendment of ROUTINE-CHECKLIST, L183, L186, L200 with L207/L216/L241/L269/L332 amendments, L055 with L097, L003 EQUIPMENT-REGISTER with L087, L040 with L137 and L427, L031, research WORK-ORDER and MAINTENANCE-PLAN); FU-ATLAS-LAB-TEST-JOB is in lean-L423/followups.json and is named in 21208's followUp only as the nearest draft that does not hold the plant's own tests. Rows [] with every other gap an act with no record of its own is consistent with the rating rule.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "File and entry counts in checkedAgainst reproduce as read (877/766) and are 878/768 now because lean-L432/followups.json arrived later. Not a hold.",
+   "fix": "none"
+  }
+ ]
+}
