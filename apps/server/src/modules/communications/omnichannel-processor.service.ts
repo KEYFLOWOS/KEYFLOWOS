@@ -1,6 +1,14 @@
-import { Injectable, Inject, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Inject, Logger, OnModuleInit, Optional } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { LegacyModulesService } from '../../core/identity/legacy-modules.service';
+import { resolveKeyToolSight } from '../ai/key-tool-sight';
+import {
+  memberlessHandoffOffered,
+  readBusinessContactRoute,
+  withoutFollowUpPromises,
+} from '../ai/memberless-handoff';
 import { InteractionClassifierService } from './interaction-classifier.service';
 import { ProfitTrajectoryService } from './profit-trajectory.service';
 import { ResponseDraftService } from './response-draft.service';
@@ -44,6 +52,7 @@ export class OmnichannelProcessorService implements OnModuleInit {
     @Inject(ResponseDraftService) private readonly drafts: ResponseDraftService,
     @Inject(TriggerDefinitionService) private readonly triggers: TriggerDefinitionService,
     @Inject(CommandService) private readonly commands: CommandService,
+    @Optional() @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
 
   onModuleInit() {
@@ -274,7 +283,7 @@ export class OmnichannelProcessorService implements OnModuleInit {
     switch (type) {
       case 'auto_reply': {
         const template = action.template as string;
-        const body = this.resolveTemplate(template, event);
+        const body = await this.honestAutoReply(businessId, this.resolveTemplate(template, event));
         const draft = await this.drafts.createDraft(
           businessId,
           'SYSTEM',
@@ -344,7 +353,7 @@ export class OmnichannelProcessorService implements OnModuleInit {
       }
       case 'send_sms': {
         const template = action.template as string;
-        const body = this.resolveTemplate(template, event);
+        const body = await this.honestAutoReply(businessId, this.resolveTemplate(template, event));
         await this.drafts.createDraft(
           businessId,
           'SYSTEM',
@@ -367,11 +376,38 @@ export class OmnichannelProcessorService implements OnModuleInit {
     }
   }
 
+  /**
+   * FU-KTDH-CENSUS (KEY-TOOL-DOMAIN-HIDE, D-399, OQ-RND-I-01): customer-facing auto-reply templates
+   * must not promise human follow-up when the business's tool sight refuses the memberless hand-off.
+   */
+  private async honestAutoReply(businessId: string, body: string): Promise<string> {
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId, this.toolSightOptions());
+    if (memberlessHandoffOffered(toolSight)) return body;
+    const contactRoute = await readBusinessContactRoute(this.prisma, businessId);
+    return withoutFollowUpPromises(body, contactRoute);
+  }
+
+  private toolSightOptions() {
+    let legacyModules: LegacyModulesService | null;
+    try {
+      legacyModules = this.moduleRef?.get(LegacyModulesService, { strict: false }) ?? null;
+    } catch {
+      legacyModules = null;
+    }
+    return {
+      legacyModules,
+      onReadFailure: (part: string, error: unknown) =>
+        this.logger.warn(
+          `[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`,
+        ),
+    };
+  }
+
   private resolveTemplate(template: string, event: MessageReceivedEvent): string {
     const name = event.from ?? 'there';
     switch (template) {
       case 'off_hours_ack':
-        return `Hi ${name}, thanks for reaching out! We're currently outside business hours but we'll get back to you as soon as we're back. — KEYFLOWOS`;
+        return `Hi ${name}, thanks for reaching out! We're currently outside business hours. We'll get back to you as soon as we're back. — KEYFLOWOS`;
       case 'missed_call':
         return `Hi ${name}, sorry we missed your call. We'll call you back as soon as possible. — KEYFLOWOS`;
       case 'general_ack':
