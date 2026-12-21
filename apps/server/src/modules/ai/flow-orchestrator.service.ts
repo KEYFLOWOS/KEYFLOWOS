@@ -148,6 +148,8 @@ import { KeyCortexExpertiseLensService } from '../key-cortex/key-cortex-expertis
 import { KeyCortexPersonalityService } from '../key-cortex/key-cortex-personality.service';
 import {
   CognitiveTriageService,
+  deriveTriageRiskContext,
+  type TriagePendingControl,
   type TriageVerdict,
 } from '../key-cortex/cognitive-triage.service';
 import { UnifiedMemoryRetrievalService } from '../key-cortex/unified-memory-retrieval.service';
@@ -2726,11 +2728,12 @@ export class FlowOrchestratorService implements OnModuleInit {
     message: string,
     hasAttachments: boolean,
     userId: string | undefined,
+    pendingControl: TriagePendingControl = 'NONE',
   ): Promise<TriageVerdict | null> {
     const triage = this.getTriage();
     if (!triage) return null;
     const sight = await readersModuleSight(this.prisma, businessId, userId ?? null, this.logger, 'standing');
-    return triage.triage(businessId, message, hasAttachments, sight);
+    return triage.triage(businessId, message, hasAttachments, sight, deriveTriageRiskContext(message, pendingControl));
   }
 
   async chat(

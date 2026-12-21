@@ -221,3 +221,61 @@ describe('the member who asked (review SEC-W1FKEW-1)', () => {
     expect(call).toMatch(/\buserId\b/);
   });
 });
+
+describe('RR-TRIAGE-RISK-FLOOR: Flow callers pass derived risk to triage and D-208 keeps MATERIAL/DESTRUCTIVE off Deep Think', () => {
+  it('triageForViewer passes effect MATERIAL for "pay the supplier" and DESTRUCTIVE for "cancel the booking"', async () => {
+    const triageMock = vi.fn(() => ({ tier: 'deliberate', temperature: 0.5, maxTokens: 2400 }));
+    const impl = (
+      FlowOrchestratorService.prototype as unknown as Record<
+        string,
+        (b: string, m: string, a: boolean, u: string | undefined, p?: 'NONE' | 'CONFIRMATION' | 'APPROVAL') => Promise<unknown>
+      >
+    ).triageForViewer;
+
+    const instance = {
+      getTriage: () => ({ triage: triageMock }),
+      prisma: { client: { membership: { findUnique: vi.fn().mockResolvedValue(null) } } },
+      logger: { warn: vi.fn() },
+    };
+
+    await impl.call(instance, 'biz_1', 'pay the supplier', false, undefined);
+    expect(triageMock).toHaveBeenLastCalledWith(
+      'biz_1',
+      'pay the supplier',
+      false,
+      expect.anything(),
+      { effect: 'MATERIAL', pendingControl: 'NONE' },
+    );
+
+    await impl.call(instance, 'biz_1', 'cancel the booking', false, undefined, 'CONFIRMATION');
+    expect(triageMock).toHaveBeenLastCalledWith(
+      'biz_1',
+      'cancel the booking',
+      false,
+      expect.anything(),
+      { effect: 'DESTRUCTIVE', pendingControl: 'CONFIRMATION' },
+    );
+
+    await impl.call(instance, 'biz_1', 'hi', false, undefined);
+    expect(triageMock).toHaveBeenLastCalledWith(
+      'biz_1',
+      'hi',
+      false,
+      expect.anything(),
+      { effect: 'NONE', pendingControl: 'NONE' },
+    );
+  });
+
+  it('shouldDeliberate returns false for every MATERIAL and DESTRUCTIVE message (D-208)', () => {
+    for (const msg of [
+      'pay the supplier',
+      'refund all of them',
+      'delete that contact',
+      'remove the duplicate invoice',
+      'cancel the booking',
+    ]) {
+      expect(shouldDeliberate('deliberate', msg), msg).toBe(false);
+    }
+  });
+});
+
