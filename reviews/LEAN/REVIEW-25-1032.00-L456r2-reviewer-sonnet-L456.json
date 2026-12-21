@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1032.00-L456r2.json",
+  "sha256": "674f09378e9ebb67b5fcb76c12b1521ceb1042699e5d4d1d09dcec4c32e2deff"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c2a9d02723c4c45fdd268c5a6515614217f3632f28aabee3b4f9f5acc6586764"
+ },
+ "revisionReviewed": "L456r2 (of L456, r1 payload sha256 1e6692bba635e8cb9fd6ed90d15f4273d05a3832124489dd80afdb72e7697679)",
+ "result": "PASS",
+ "checked": "Delta review of 25-1032.00 r2. Hashes of the r2 payload and followups.json matched the brief. Recursive key-by-key diff of r1 against r2 by script: only /productGaps[18]/product (row 5771), /batch (L456 -> L456r2), the new /revision and the new /timing/r2 differ; the revision.changes list names exactly those. Row 5771 now says the records a head might keep are rated on rows (5766, 5768); task_statements.csv:5973 and :5976 are 5766 'Maintain student attendance records, grades, and other required records' and 5768 'Select and obtain materials and supplies, such as textbooks and laboratory equipment' of 25-1032.00, and they are productGaps[12] and [15], both partial, as the row implies. Row 5771 status is unchanged (missing; 5771 is Supplemental at task_statements.csv:5979). Scan of every string of r2 by script for 4-5 digit numbers: every 57xx number is one of this dossier's 24 task ids; every other task id is attributed by batch (L405, L440, L378, L442, L364r2, L291, L400r2, L289, L239c1, and L125r2/L123r2/L128r2 named as 'the brief records'), so no string cites another occupation's task id without naming its batch; no 6384 or 6387 remains. lean_check printed LEAN_OK on r2 and lane_check printed LANE_OK on r2 (and LANE_OK on the unchanged 51-8021.00 payload). Counts recomputed from productGaps: 0 covered, 7 partial (5758, 5760, 5759, 5766, 5763, 5768, 5773), 17 missing, as productGapsNote states. KEYFLOWOS pin 7073f19136 resolves as a commit; no product claim changed in r2, so the product cites checked in the r1 review stand and nothing was checked out. 51-8021.00 payload sha256 51d40786... is unchanged from the r1 review (PASS).",
+ "followupVerdicts": [
+  {
+   "item": "followups.json (unchanged, sha256 c2a9d027...)",
+   "verdict": "OK: same hash as reviewed in r1; no new row and no amendment for this dossier; r1 verified every held gap against the drafts in the files named; r2 changes no gap, so nothing to re-check"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 HOLD (row 5771 citing 6384 and 6387, rows of L432 25-1126.00) is fixed: the row now cites 5766 and 5768, this dossier's own attendance-records and textbooks rows. Nothing else regressed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The 'train and supervise' precedents L125r2 17101, L123r2 9393, L128r2 24020 (rows 5755 and 5761) are still cited from the brief's record and were not re-verified against local payloads; the r2 revision note says so openly. The 25-1 siblings agree on those rows.",
+   "fix": "none"
+  }
+ ]
+}

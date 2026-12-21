@@ -1,0 +1,247 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A503-r1",
+  "ledgerSequence": "A503",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L456",
+  "timestampUtc": "2026-12-21T15:14:27Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L456",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "51-8021.00",
+    "25-1032.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-8021.00",
+      "title": "Stationary Engineers and Boiler Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L456",
+      "authorBatch": "L456",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-8021.00-L456.json",
+        "sha256": "51d407868c6deeae5005c19c012384101423109437352f2495b4ab14f26797ab",
+        "bytes": 105729,
+        "driveFileId": "1OwEtTlUyWCoWgTORBDHM1qoOB6tyJHiN",
+        "receiptFile": "LEAN-51-8021.00-L456-receipt.json",
+        "receiptSha256": "2afb64a166596d760e70e67ea8394f7bf4dba5069b3af577a8b181e3f2e7c90a",
+        "receiptDriveFileId": "1_wc8o0PWpXSjGwCCROXx2DKapqTz0MID"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-8021.00-L456-reviewer-sonnet-L456.json",
+        "sha256": "1c9bf2865f21d14a35da2c3ec93a79d56d86af695355b67cdbe53662196bc3e0",
+        "branchPath": "reviews/LEAN/REVIEW-51-8021.00-L456-reviewer-sonnet-L456.json",
+        "driveFileId": "1ng9QZWkDzEJNvWo65C4qMgKEnvT4_CT3",
+        "receiptSha256": "a2223b66645e4a544f19dfca1d82bba0e40d9d3772f22f7faa5684b4fd3c7a5d",
+        "receiptDriveFileId": "1p8YDljihtuCglW04sRzOXYbsvSouDpkz"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-8021.00-L456.json), the only revision for this occupation in the batch folder (no revision field). Its review (REVIEW-51-8021.00-L456-reviewer-sonnet-L456.json) is a PASS, with no HOLD and no earlier review on this dossier, so notes.holdReview and notes.priorReview are absent. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:901 score 20.0, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll, line 516), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 51-8021.00: 25 rows: 0 covered (), 3 partial (10476, 10482, 10491), 22 missing (10468, 10471, 10472, 10475, 10469, 10470, 10474, 10478, 10481, 10477, 10479, 10483, 10486, 10485, 10489, 10484, 10480, 10487, 10473, 10488, 10492, 10490). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L456, batch 'L456', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456, model claude-sonnet-5-5, as found. Not a supersession: 51-8021.00 was never lean-certified before.",
+        "counts": {
+          "rows": 25,
+          "covered": 0,
+          "partial": 3,
+          "missing": 22,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "10476",
+              "10482",
+              "10491"
+            ],
+            "missing": [
+              "10468",
+              "10471",
+              "10472",
+              "10475",
+              "10469",
+              "10470",
+              "10474",
+              "10478",
+              "10481",
+              "10477",
+              "10479",
+              "10483",
+              "10486",
+              "10485",
+              "10489",
+              "10484",
+              "10480",
+              "10487",
+              "10473",
+              "10488",
+              "10492",
+              "10490"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (derivedFrom): New dossier, batch L456, one of its two occupations. Rows were written for this occupation's own tasks (rows_seo.py in /home/user/work/scratch/L456gen) and rated against the certified dossiers of minor group 51-8 that certified.py names at atlas 245d184 (L444r2 (51-8012.00), L433 (51-8013.03), L332 (51-8031.00), L422 (51-8092.00), L438 (51-8093.00), L427r2 (51-8099.01)), every row of each listed by script (listsib.py) and read where named, with the certified L443 (53-7072.00) dossier for consistency, the L453 dossier of 53-7071.00 (reviewed PASS in lean-L453/review, not yet certified, so read for consistency only and not cited as a precedent) and the cross-domain rows named on the rows, found by a token-overlap script over the certified corpus (sim.py) and each payload's sha256 and each named row's status asserted by script (common.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py). Shared duties are rated as the certified L438 (51-8093.00), L443 (53-7072.00), L444r2 (51-8012.00) and L433 (51-8013.03) dossiers rated them: operating, monitoring, inspecting, testing and repair acts missing, the operating log partial.",
+        "keyflowosPin": "KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "followUps": "One amendment (see ledger followups): FU-ATLAS-UTILITY-OPERATOR-SCOPE (draft of L200) amended for boiler houses and plant rooms, with the L332 option B question; no new row. Other gaps are held by existing drafts named on the rows or are acts with no record of their own (rating rule).",
+        "minorFindings": [
+          "[minor] REVIEW-51-8021.00-L456: row 10491 (accident report): the Incident Report Template's own description names injuries, so 'written with no person's health detail' is a rule the owner follows, not a product block. Fix suggested: optionally say the template does not stop an injury being typed into the free-text context, and that none should be (template wording; payload not edited).",
+          "[minor] REVIEW-51-8021.00-L456: the L125r2, L123r2 and L128r2 'train and supervise' rows (row 10488) were not available locally and are not verified. Fix suggested: none."
+        ]
+      }
+    },
+    {
+      "id": "25-1032.00",
+      "title": "Engineering Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L456",
+      "authorBatch": "L456r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1032.00-L456r2.json",
+        "sha256": "674f09378e9ebb67b5fcb76c12b1521ceb1042699e5d4d1d09dcec4c32e2deff",
+        "bytes": 95326,
+        "driveFileId": "1PQooTaPKsMRb1LDBJj_QzaG9SfdeV_Zp",
+        "receiptFile": "LEAN-25-1032.00-L456r2-receipt.json",
+        "receiptSha256": "184dd227ac310fa2b024326de00794889747c4a5ca62ad068a4ccae23c90283b",
+        "receiptDriveFileId": "1K2Fz0MOQ4SvDMP3BgYCSkKmHKrnT0V3h"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1032.00-L456r2-reviewer-sonnet-L456.json",
+        "sha256": "d723e263415c12b1ca4e4130f33c793f27252654c43d470a42d7e9776a44ea6f",
+        "branchPath": "reviews/LEAN/REVIEW-25-1032.00-L456r2-reviewer-sonnet-L456.json",
+        "driveFileId": "1prfqq5bQtSo9LdAAJh6LYTpwnS4mKSht",
+        "receiptSha256": "f38f72054d17b2faa2e543372289ada037109880509b56694d9cd18328676da6",
+        "receiptDriveFileId": "1HIcUbUU-Qo2S5QnO4y5xSXqdAZjV9d2O"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-25-1032.00-L456r2.json, revision r 2 of L456), whose delta review (REVIEW-25-1032.00-L456r2-reviewer-sonnet-L456.json) is a PASS. The r1 payload (LEAN-25-1032.00-L456.json, sha256 1e6692bba635e8cb9fd6ed90d15f4273d05a3832124489dd80afdb72e7697679, author-L456, batch 'L456'; uploaded to Drive with a receipt, not certified) was reviewed HOLD (REVIEW-25-1032.00-L456-reviewer-sonnet-L456.json, kept as notes.holdReview). Why HOLD: row 5771 said the records a head might keep are rated on their own rows (6384, 6387), but 6384 and 6387 are task ids of 25-1126.00 (certified L432; attendance and textbooks), carried in from the L442 source text; this dossier's rows for those records are 5766 and 5768. What changed (revision.changes, 2 entries; the delta review's script diff finds exactly these): row 5771's product text now cites (5766, 5768), and batch id L456r2 with timing.r2 and the revision field; no status changed (7 partial, 17 missing, as r1). The r2 delta review is a PASS (kept as notes.fixReview); no earlier PASS review exists, so notes.priorReview does not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:304 score 19.8, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll, line 517), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 25-1032.00: 24 rows: 0 covered (), 7 partial (5758, 5760, 5759, 5766, 5763, 5768, 5773), 17 missing (5757, 5756, 5755, 5754, 5753, 5762, 5761, 5767, 5764, 5769, 5765, 5770, 5771, 21112, 5775, 5774, 5772). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L456, batch 'L456r2' (r1: batch 'L456'), as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456, model claude-sonnet-5-5, as found. Not a supersession: 25-1032.00 was never lean-certified before.",
+        "counts": {
+          "rows": 24,
+          "covered": 0,
+          "partial": 7,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "5758",
+              "5760",
+              "5759",
+              "5766",
+              "5763",
+              "5768",
+              "5773"
+            ],
+            "missing": [
+              "5757",
+              "5756",
+              "5755",
+              "5754",
+              "5753",
+              "5762",
+              "5761",
+              "5767",
+              "5764",
+              "5769",
+              "5765",
+              "5770",
+              "5771",
+              "21112",
+              "5775",
+              "5774",
+              "5772"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (derivedFrom): New dossier, batch L456, one of its two occupations. Row texts adapted by script (rows_eng.py in /home/user/work/scratch/L456gen) from the certified L442 dossier of 25-1067.00, Sociology Teachers, Postsecondary (lean-L442/LEAN-25-1067.00-L442.json, sha256 6ec7f7ae75bebbd6b1d9f3a1ec109c58a37ed1f38315ca11a933756597298835, certified by CL-LEAN-20261221-A488-r1.json), itself adapted from the certified L435, L432 and L420 dossiers: 18 rows carried by a task map (each statement of 25-1032.00 to the same statement of 25-1067.00, compared lower-cased on letters and spaces by script), their precedent sentences cut and regenerated by script against this batch's corpus and the research-participant sentence of the research row dropped; row 5753 (lectures) from the L442 lecture row with the topic list of this occupation; row 5762 (class discussions) from the L442 classroom-discussion row; row 5764 (curricula) from the L442 curricula row; row 5756 (grading with laboratory work) and row 5761 (supervising laboratory work) written on the certified L440 rows of 25-1052.00, which name laboratory work; row 21112 (reviewing manuscripts) written new on the certified rows named on it. Rows rated against the certified dossiers of minor group 25-1 that certified.py lists at atlas 245d184, each payload matched by its sha256 (common.py), and compared row by row with the certified L420, L432, L435, L440 and L442 siblings (prec2.py); every full-path cite resolved on this batch's archive of the pin by script (cites.py).",
+        "keyflowosPin": "KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "followUps": "No new row and no amendment for this dossier (followups.json rows [] and amendsDrafts name only 51-8021.00). The gaps are held by existing drafts named on the rows (L068 FU-ATLAS-STUDENT-RECORD with its L239 amendment, L049, L002, L013, L004, L023, L087, L132, L033) or are acts with no record of their own (rating rule).",
+        "minorFindings": [
+          "[minor] REVIEW-25-1032.00-L456r2: the 'train and supervise' precedents L125r2 17101, L123r2 9393 and L128r2 24020 (rows 5755 and 5761) are still cited from the brief's record and were not re-verified against local payloads; the r2 revision note says so openly; the 25-1 siblings agree on those rows. Fix suggested: none.",
+          "[minor] REVIEW-25-1032.00-L456 (r1): same L125r2/L123r2/L128r2 precedents not re-verified. Fix suggested: none."
+        ],
+        "holdReview": {
+          "file": "REVIEW-25-1032.00-L456-reviewer-sonnet-L456.json",
+          "result": "HOLD",
+          "sha256": "05665a6e34e7e40ba66249f233d518e6a06d2181d7bfbc0c9a4b60360e4681f0",
+          "payloadSha256": "1e6692bba635e8cb9fd6ed90d15f4273d05a3832124489dd80afdb72e7697679",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456",
+          "branchPath": "reviews/LEAN/REVIEW-25-1032.00-L456-reviewer-sonnet-L456.json",
+          "driveFileId": "10guEYVqlxh1w9L5DLpawL8vDI_gK7b0U",
+          "receiptSha256": "cc46012dcb2135b6d1bc9d05a88aa19224479f0008a4803f4efe3171db15ba6c",
+          "receiptDriveFileId": "1uOqq1I0_DYi6wkR9hXGCX6yDn3zIvXQ3",
+          "note": "HOLD of the r1 dossier: row 5771 said the records a head might keep are rated on this dossier's own rows (6384, 6387), which are rows of the L432 25-1126.00 dossier (attendance, textbooks); not certified"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-1032.00-L456r2-reviewer-sonnet-L456.json",
+          "result": "PASS",
+          "sha256": "d723e263415c12b1ca4e4130f33c793f27252654c43d470a42d7e9776a44ea6f",
+          "payloadSha256": "674f09378e9ebb67b5fcb76c12b1521ceb1042699e5d4d1d09dcec4c32e2deff",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456",
+          "branchPath": "reviews/LEAN/REVIEW-25-1032.00-L456r2-reviewer-sonnet-L456.json",
+          "driveFileId": "1prfqq5bQtSo9LdAAJh6LYTpwnS4mKSht",
+          "receiptSha256": "f38f72054d17b2faa2e543372289ada037109880509b56694d9cd18328676da6",
+          "receiptDriveFileId": "1HIcUbUU-Qo2S5QnO4y5xSXqdAZjV9d2O",
+          "note": "delta PASS of r2: row 5771 now cites 5766 and 5768, this dossier's own rows; a script diff finds only row 5771, the batch id, revision and timing.r2 changed; no status changed; also PASSes followups.json (unchanged)"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "file": "LEAN-L456-followups.json",
+        "sha256": "c2a9d02723c4c45fdd268c5a6515614217f3632f28aabee3b4f9f5acc6586764",
+        "bytes": 11261,
+        "driveFileId": "1Un-Bye-yaPcKNbGb4vSFpUcSZXhHhPqu",
+        "receiptFile": "LEAN-L456-followups-receipt.json",
+        "receiptSha256": "1f571b6b0b5dfa8a8c349efb884a389adb075ca501096929c48de87b27a9663c",
+        "receiptDriveFileId": "1KReD28e3MRx9lLyiW-lmcUiq7rUz16E4",
+        "batch": "L456",
+        "sourceFile": "followups.json (batch folder L456; the only followups file, accepted by PASS reviews REVIEW-51-8021.00-L456-reviewer-sonnet-L456.json and REVIEW-25-1032.00-L456r2-reviewer-sonnet-L456.json), uploaded as LEAN-L456-followups.json",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L456",
+        "review": {
+          "file": "REVIEW-25-1032.00-L456r2-reviewer-sonnet-L456.json",
+          "result": "PASS",
+          "sha256": "d723e263415c12b1ca4e4130f33c793f27252654c43d470a42d7e9776a44ea6f",
+          "branchPath": "reviews/LEAN/REVIEW-25-1032.00-L456r2-reviewer-sonnet-L456.json",
+          "driveFileId": "1prfqq5bQtSo9LdAAJh6LYTpwnS4mKSht",
+          "receiptSha256": "f38f72054d17b2faa2e543372289ada037109880509b56694d9cd18328676da6",
+          "receiptDriveFileId": "1HIcUbUU-Qo2S5QnO4y5xSXqdAZjV9d2O",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456",
+          "payloadSha256": "c2a9d02723c4c45fdd268c5a6515614217f3632f28aabee3b4f9f5acc6586764",
+          "model": "claude-sonnet-5-5"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json r1: no new row (rows []); one amendment of the L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (boiler houses and plant rooms that supply steam, heat, power or other utilities to a building or industrial process, with the L332 option B question; no new record proposed); reviewed OK by the r1 reviews and unchanged for r2 (sha256 c2a9d027 verified each time); never held.",
+          "Cites pinned to KEYFLOWOS 7073f19136. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main",
+    "notes": [
+      "One block for batch L456: 0 new rows, 1 amendment (FU-ATLAS-UTILITY-OPERATOR-SCOPE, for 51-8021.00). followups.json r1 is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L456 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A497-r1.json (r2 after a HOLD): 51-8021.00 certified from r1 (PASS); 25-1032.00 certified from r2 (r1 HOLD, r2 delta PASS) with notes.holdReview and notes.fixReview. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (LEAN-51-8021.00-L456.json, LEAN-25-1032.00-L456r2.json), run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository) (the batch's product pin).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L456 (all payloads and followups.json; batch 'L456' on the r1 files, 'L456r2' on LEAN-25-1032.00-L456r2.json). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456, model claude-sonnet-5-5 (all three reviews); recorder session session_017o9EBhgSujo8htk3tDp9Gr/recorder-L456 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified file's productGaps): 51-8021.00: 25 rows: 0 covered (), 3 partial (10476, 10482, 10491), 22 missing (10468, 10471, 10472, 10475, 10469, 10470, 10474, 10478, 10481, 10477, 10479, 10483, 10486, 10485, 10489, 10484, 10480, 10487, 10473, 10488, 10492, 10490) ; 25-1032.00: 24 rows: 0 covered (), 7 partial (5758, 5760, 5759, 5766, 5763, 5768, 5773), 17 missing (5757, 5756, 5755, 5754, 5753, 5762, 5761, 5767, 5764, 5769, 5765, 5770, 5771, 21112, 5775, 5774, 5772)",
+    "New follow-up rows: 0. Amendments: 1 — FU-ATLAS-UTILITY-OPERATOR-SCOPE (L200 draft) amended by L456 for boiler houses and plant rooms (51-8021.00 rows 10476, 10482, 10470 and scopeStatement), asking the owner whether boiler-house work is rated only through a small contractor, whether option B of the L332 amendment extends to a boiler house, how a public body's boiler house relates to L033 FU-ATLAS-PUBLIC-BODY-SCOPE, and whether onboarding should mark it regulated; no new record proposed. Nothing is filed on KEYFLOWOS main.",
+    "Uploaded to Drive Claude/ with receipts and byte-exact readback (each file hashed in full and matching its source before upload and again on readback): all three payload files (25-1032.00 r1 and r2, 51-8021.00 r1), followups.json as LEAN-L456-followups.json, all three reviews, and a receipt for each (receipts read back too). The 25-1032.00 r1 payload was uploaded but not certified; its sha256 1e6692bba635e8cb9fd6ed90d15f4273d05a3832124489dd80afdb72e7697679.",
+    "Reviewer minors left as backlog (all listed per entry in notes.minorFindings): accident-report template wording on 51-8021.00 row 10491 (optional); L125r2, L123r2 and L128r2 'train and supervise' precedents not re-verified by the reviewer (both dossiers). Payloads not edited.",
+    "Ledger number note: CL-LEAN-20261221-A502-r1.json was drafted and uploaded to Drive Claude/ (driveFileId 1AJRW2dR1rHLuxn-ZvIVbAW99rHYOMuDY, sha256 3b5138a1334aa6dac38bf7c1719605c0ccb59e5b3690bd8a6faa31c6fdd8b72d, receipt 1AcJL0ef9noMG2-2fRhmEEqwjA0knumL5) but its entries lacked review.session and model, so lean_errors refused it and it was never committed or put in the manifest; Drive files are never overwritten, so this corrected ledger takes the next number and A502 stays an unreferenced Drive file.",
+    "Correction candidate (not acted on; for the owner/author lane): certified L442 25-1067.00 row 6092 cites (6384, 6387) as its own rows, whose own rows are 6082 and 6088 (the same wrong-id wording the L456 r1 HOLD found in 25-1032.00 row 5771). No supersession is made by this ledger."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L456",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1032.00-L456.json",
+  "sha256": "1e6692bba635e8cb9fd6ed90d15f4273d05a3832124489dd80afdb72e7697679"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c2a9d02723c4c45fdd268c5a6515614217f3632f28aabee3b4f9f5acc6586764"
+ },
+ "result": "HOLD",
+ "checked": "Hashes matched the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET re-read from the pinned CSVs by script: 24 tasks at task_statements.csv:5961-5984 (18 Core, 6 Supplemental), text, type, importance and both row numbers for each, order, all 24 'above N' ranks, 216 rating rows 51905-52120, 30 software rows 18997-19026 (Hot Y 16, In Demand Y 1 = Learning management system LMS) and every example name listed in the toolsNote, occupation_data.csv:304, relevance.csv:304 (19.8, tier C), tierCAll :517. Product on the 7073f19136 archive: all cites resolve in range; read key lines: document generator and status/approval/email rules, calendar create route and dialog, clash rule 1366-1380 (class not one booking per student: correct) and booking-form.tsx:245, availability schema and route, public booking staffId (page.tsx:971) and slot windows 1241-1256, reminder email 23-25 h and Do Not Contact refusal, contact lists filters, custom-field types (nine), Staff preset and per-member grants for operations write and settings read on the lecturer, plan limits (staff 1/5, stock locations 1/3), inventory add and six adjustment reasons, expense client field, bills routes, Procurement/Suppliers/Learn/Events hidden entries, flow bridge /^course\\./ and /^calendar\\./, flow router hints. Counts by script: 24 rows = 0 covered, 7 partial (5758, 5760, 5759, 5766, 5763, 5768, 5773), 17 missing. Sibling check redone by script on the 32 certified 25-1 payloads: every 'N of M agree' count reproduces (27/29, 28/30, 29/31, 31/31, 12/12, etc.), the four differing rows are the L364r2 and L291 rows named, and the lecture (31/31) and discussion (31/31) counts reproduce; 129 precedent labels across both dossiers verified against the certified payloads with 0 mismatches; 32 payload sha256 and ledgers in notes verified. Term search reproduced: 3,431 files, 0 lines for syllab, lecturers, grant proposals and the engineering-course pattern; emit searches 0 and 14; onboarding matcher replayed. Absolute-word sentences sampled (more than 20) and checked. Lists of statuses, types and fields say including where incomplete. No law, body or regulated claim named. Strings scanned: no cut or unclosed text. FOUND: row 5771 text says 'the records a head might keep are rated on their own rows (6384, 6387)', but 6384 and 6387 are rows of the L432 25-1126.00 dossier (attendance and textbooks), not of this dossier; this dossier's rows are 5766 and 5768.",
+ "followupVerdicts": [
+  {
+   "item": "rows (none)",
+   "verdict": "OK: no new row; every gap named as held is held by a draft that exists in the file named (L055, L097, L139, L265, L233, L204, L087, L017, L061, L003, L166, L207, L004, L068, L239, L049, L002, L013, L023, L132, L033), all found by script"
+  },
+  {
+   "item": "amendsDrafts (none for this dossier)",
+   "verdict": "OK: no amendment proposed; the gaps are held by L068 FU-ATLAS-STUDENT-RECORD with its L239 amendment, L049, L002, L013, L004, L023, L087, L132, L033 drafts, all present in the files named"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 5771 (productGaps[18]) cites rows 6384 and 6387 as this dossier's own rows for the records a head might keep. They are rows of another dossier (L432, 25-1126.00); in this dossier they are 5766 and 5768 (the row's followUp names them correctly). A wrong fact left from the L432 text.",
+   "fix": "Replace '(6384, 6387)' with '(5766, 5768)' in row 5771's product text; no other change needed."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else reproduces as labelled; the seven partials match the certified 25-1 siblings L420, L432, L435, L440 and L442 row by row, the generator is named only where the task names a document and only with operations write plus settings read, the class is not held as one booking per student, and no partial rests on an unruled owner question.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The 'train and supervise' precedents L125r2 17101, L123r2 9393, L128r2 24020 (rows 5755 and 5761) were not available locally and were not re-verified; the 25-1 siblings agree 30/30 and 5/5 on those rows.",
+   "fix": "none"
+  }
+ ]
+}
