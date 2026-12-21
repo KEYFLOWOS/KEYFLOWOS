@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L472",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1112.00-L472.json",
+  "sha256": "6062714136babc5cb7c860bf098bf55c84ff6a76b324fbe4685e67e1998b8b42"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4a115efd49aa5570dcad44a01723154694c3799f0984373fdcc7cc1ff38fa742"
+ },
+ "result": "PASS",
+ "checked": "25-1112.00 Law Teachers, Postsecondary (hash 6062714136ba... matches the brief). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script: 23 tasks (17 Core, 6 Supplemental, none blank), text, type, importance, order and every 'above N' rank, 31 software rows with Hot/In Demand (6/1), occupation_data 325, titles 2578-2587, related 6022-6041 (20 rows, six non-25-1), 0 emerging tasks, relevance.csv:325 tier C and lane allocation line 548 at 646702a. Rows: 23 = 0 covered, 7 partial (6219, 6216, 6227, 6226, 6222, 6232, 6237), 16 missing, recounted. All 76 distinct cites resolve on be864ef97f (git archive, no checkout); read the key ones: documents.controller.ts:21 operations write, generator in Settings > Business profile > Outputs, status/approval/download/email-to-asker, DocumentInstance has no contact, crm contact/note/custom-field types (nine), Contact Lists filters, booking overlap refusal (bookings.service.ts:1366-1380) and in-app form staff requirement (booking-form.tsx:245), calendar dialog fields and Mark done, reminder email and do-not-contact refusal, expenses/bills/PO approval levels (nine types), inventory reasons (six), plan limits, policy-engine limits, Staff/Owner presets, hidden-module entries (Learn, Events, Procurement, Suppliers). Seven partials checked row by row against L420, L432, L435, L440, L442, L456r2, L459r2 (downloaded, sha256 matched to ledger): every 'N of M' count and every sibling row id/status reproduced for all 22 rows with precedents (6235 has none, true in O*NET). 6219/6216/6232/6237 use the generator only because the task names a document; no row rests on D-381 or an unruled owner question; group class is a calendar event, not one booking per student. 50 named precedent rows in both dossiers matched by statement, status and ledger. No law, board, licence or 'regulated' claim; ttNote and licensing UNVERIFIED. roleAccess: lecturer holds operations write and settings read for the generator. ownedEvents [] and its emitter searches reproduce (0 lines for the pattern, 14 for booking; calendar_event.* not matched by /^calendar\\./). Term searches reproduce (3,431 files; moot, law schools, law students, syllab, lecturers, testif all 0 lines); WORK-LEDGER (106/361/171) searches all 0; onboarding replay reproduced for four phrases. About 75 absolute-word sentences scanned and the product ones checked against code. Bracket, colon-then-full-stop and mid-list truncation scan over every string: clean. No clause from the L459r2 sibling that is untrue here was found. Follow-ups: rows [] and amendsDrafts [] justified; every draft named (L068, L239, L002, L023, L049/L183, L037, L013, L004, L033/L167, L031) exists in the named file; counts 925 files, 789 entries, 0/0/0/0/0 and 2/5/7 reproduce today. The refval hit 'L019 FU-ATLAS-QUESTIONNAIRE' is a false positive: the draft is in LEAN-L019-followups.json and the L271 amendment names it in LEAN-L271-followups.json amendsDrafts.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Precedent counts match at the named atlas 646702a (500 ledgers, 799 certified payloads, 34 of 25-1, 12 of 19-3, counted from git); the atlas checkout is now at 4caa2f3 and certified.py lists 801 payloads, so a later count may differ. Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The corpus-search figures (472 of 799 payloads on disk) depend on the author's disk state and cannot be reproduced exactly here; the O*NET fact that no other occupation has 'moot', 'mock trial' or 'hear and try' in a task statement was reproduced from task_statements.csv.",
+   "fix": "none"
+  }
+ ]
+}

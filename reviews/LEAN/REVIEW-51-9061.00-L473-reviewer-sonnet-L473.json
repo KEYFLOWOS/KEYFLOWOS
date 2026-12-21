@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L473",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9061.00-L473.json",
+  "sha256": "7679cc713f6131b206735df20901aea4c48b674cf0a1339f30092306a048e84f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "63a32cade245e3464357acd49beaec1db4638884683dfd96a8d04feb68b3014a"
+ },
+ "result": "PASS",
+ "checked": "51-9061.00 Inspectors, Testers, Sorters, Samplers, and Weighers (sha256 7679cc71... matches the brief; followups.json 63a32cad... matches). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script: 31 tasks (task_statements.csv:17428-17458, 16 Core, 15 Supplemental), every task text, type, importance (IM rows in 153353-153631), order and every 'above N' rank including ties; 42 software rows (30824-30865, Hot Y 18, In Demand Y 5) field by field; occupation_data.csv:917; 0 emerging tasks; relevance.csv:917 tier C 17.2; related_occupations 16942-16961. Row count recounted: 31 = 0 covered, 3 partial (12485, 12477, 20302), 28 missing. Partials tested against the rating rule and certified precedents: 12477 (record inspection data, as L462 10747, L467 10115, L466 12424, plus L402 10882 and L137c2 11380, all partial) rests on a dated calendar event description at bookings write (calendar.controller.ts:448-451; dialog fields create-event-dialog.tsx:165-174; Mark done event-drawer.tsx:324-329; createdBy stored in meta) and the generator; the inspecting/measuring acts around it are missing as in L466 12416, L261r2 12521, L275 12630. 12485 (write reports) is partial on the generator only because the task names a report: documents.controller.ts:21 puts operations write on generate and status PATCH; roleAccess gives the inspector operations write and settings read by grant and the owner approves (page.tsx:909-912, documents.service.ts:523-524 records approver and time); DocumentInstance holds no contact, order or batch (schema 7033-7066); QC Checklist type at document-taxonomy.ts:302; precedents L426 22102, L170c3 23002, L433 20956 partial. 20302 is partial on the discrepancy report (generator, owner's Gmail send at revenue write with recipient, subject, HTML body and no attachment, contact note up to 10,000 characters) while checking arriving materials stays missing, as L137c2 11381 and L311 9455; PO tab not rendered and Continental goods receipts deferred. Reverse checks named on 12472, 20299, 20300, 20301, 20311, 20309 reproduced (L137c2 11394, L126c2 11745, L467 22075, L274 892, L398r2 6839, L137c2 11383 and L367 3206 are partial on a record or message the task names). No partial rests on D-381, an unruled owner question or an LC-D57 engine. All 146 certified-row citations across both dossiers matched text, status and ledger; the 61 precedent sha256s match the current ledgers. All distinct cites resolved with git show on be864ef97f and the key ones read (guards, Staff/Owner presets, nine approval types, six stock reasons, uploads allow-list 'include', equipment register owner-only, 1 free-plan location). Term searches reproduced on the pin (3,431 files: inspection/test reports? 0, non-conformance 0, discrepanc 11 lines in 5 files as listed, quality control 3 lines as listed); WORK-LEDGER 106/361/171 searches 0 each; emit searches 0 lines for the role pattern and 14 for 'booking'; calendar_event.* not matched by /^calendar\\./; onboarding replay for four phrases reproduced (all Consulting). About 100 absolute-word sentences scanned, 18 checked against code (no upload filed against a contact, booking or document; a generated document names no contact or batch; no purchase order record beyond the approval request; inspector holds no revenue write; stock counts whole units; etc.), all true. No law, board, licence, standard or 'regulated' claim; no clinical datum; roleAccess honest (inspector operations write + settings read; owner revenue write for Gmail); ownedEvents [] right. Bracket, colon-then-full-stop, cut-off and mid-list scan over all 666 strings: clean. No sibling clause untrue here found (L466 12424 vs L462 attribution already corrected by the author). Follow-ups: rows [] and amendsDrafts [] are justified. Every draft named in rowsNote and on the rows exists in the named file with the subject and point numbers stated: L046 FU-ATLAS-PRODUCTION-ORDER (point 2 steps); L083 amendment points 1-5 (standard, inspection per order/batch and incoming, non-conformance hold and corrective action, measured value against range, first-pass yield); L137 amendment points 1 (sample register) and 4 (rejection reason code and examiner); L363 amendment point 1 (mould or pattern kept as tooling); L207 amendment point 1 (process readings per run); L025 amendment of L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; L215 FU-ATLAS-SUPPLIER-CLAIM; L361-r2 FU-ATLAS-SUPPLIER-QUALITY point 4; L003 FU-ATLAS-EQUIPMENT-REGISTER with the L410-r2 and L087 amendments; L051; L011; L247; L033; L020 amendment of L004 FU-ATLAS-STAFF-FILE; L040 FU-ATLAS-PRODUCE-INTAKE; L424 amendment of FU-ATLAS-WORK-ORDER. Counts reproduced by script: WORK-LEDGER 106/361/171 and 0 entries for each stated pattern; 924 follow-up files (925 now: lean-L472/followups.json landed after the author ran) and 789 FU- row/amendsDrafts entries; 'tool and die/toolmak/jig' 2, 'die' 2, 'discrepanc' 2, 'inspect(ion|ions|or|ors)' 79, 'reject' 24, 'defects?' 46.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess lists Owner settings read while the owner preset is admin (stated in the same row); the row gives the minimum the generator door needs.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts match at the atlas commit the author names (646702a); the atlas checkout is now at 4caa2f3 with more certified payloads (L471 51-4051.00). Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The equipment-register form text lists user-typed fields only; the saved entry also has a generated assetId.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json counts (924 files) reproduce with lean-L472 excluded; 925 now. Labelled 'present when fuidx.py ran'.",
+   "fix": "none"
+  }
+ ]
+}

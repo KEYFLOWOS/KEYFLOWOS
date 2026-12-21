@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L473",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-4111.00-L473.json",
+  "sha256": "2ef2bb8a9c8db6213ee585f30bd90747d1c6e3f6d5443a7215ce6dab1946e4ec"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "63a32cade245e3464357acd49beaec1db4638884683dfd96a8d04feb68b3014a"
+ },
+ "result": "PASS",
+ "checked": "51-4111.00 Tool and Die Makers (sha256 2ef2bb8a... matches the brief; followups.json 63a32cad... matches). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script against the pinned CSVs: 17 tasks (task_statements.csv:16369-16385, 15 Core, 2 Supplemental), every task text, type, importance (IM row numbers 143910..144054), order and every 'above N' rank; 32 software rows (30321-30352, Hot Y 10, In Demand Y 0) matched field by field; occupation_data.csv:863; emerging_tasks.csv:307 (1 row, no Task ID); relevance.csv:863 tier C 17.2; related_occupations 15942-15961. Row count recounted: 17 = 0 covered, 0 partial, 17 missing. Reverse error against the certified 51-4 siblings (L463, L467, L452, L417, L465, L464, L434, plus L471 now certified): read every row by script; their only partials are record rows (10102, 10115, 10160) and no 51-4111 task names a record, a report, an order or a schedule; a word-overlap search of all 474 certified payloads on disk for partial rows near each of the 17 tasks found none that applies (L094c3 23626 partial on acquiring metals, correctly distinguished from 8502). So all-missing is right under the LC-D55c rating rule. All 146 'certified Lnnn row N (text; occ, status, ledger)' citations across both dossiers matched the certified payload row text, status and ledger file; the 26 precedent sha256s in notes.precedentsUsed match the current ledgers. All distinct product cites resolved with git show on be864ef97f (no checkout) and the key ones read: calendar/booking/bookings.controller guards, booking-form.tsx:245 requires staff, Booking.notes and status enum (six values), Staff preset bookings write and settings/team/ai none, Owner admin, connect none for all, equipment register saved by the owner only (assertCapabilitiesOwner), plans.ts:360 warehouses 1 on FREE, six stock reasons, nine approval types and levels, policy-engine 20%/500, Staff has operations read so the document generator is not used (documents.controller.ts:21 gives operations write on POST/PATCH). No row claims a hidden module as coverage (projects, procurement, suppliers noted as deferred; Purchase Orders tab not rendered, inventory/page.tsx:61). Term searches reproduced on the pin (3,431 files: toolmak/tool and die/die maker, jigs?, die set/stamping die/press tool all 0 lines). ownedEvents [] is right: emit searches reproduce (0 lines for the role pattern, 14 for 'booking'); calendar_event.* is not matched by /^calendar\\./ (bridge line 88). Onboarding replay reproduced ('tool and die shop' and 'machine shop' to Retail on 'shop'; 'tool and die maker', 'die making', 'precision engineering' to Consulting). Absolute-word sentences: about 70 scanned, 17 checked against code (no v1 upload filed against a contact or job; staff-less resource not booked in-app; owner-only register; free plan 1 location; Gmail needs revenue write; General approval needs operations write; connect none for owner; etc.), all true. No law, board, licence, standard or 'regulated' claim; ttNote and licensing are UNVERIFIED and name none; no clinical datum. Bracket, colon-then-full-stop, cut-off and mid-list scan over all 459 strings: clean. No sibling clause untrue here found (booking-note wording is marked context only on 23938). Follow-ups: rows [] and amendsDrafts [] are justified. Every draft named in rowsNote and on the rows exists in the named file with the subject and point numbers stated: L046 FU-ATLAS-PRODUCTION-ORDER (point 2 steps); L083 amendment points 1-5 (standard, inspection per order/batch and incoming, non-conformance hold and corrective action, measured value against range, first-pass yield); L137 amendment points 1 (sample register) and 4 (rejection reason code and examiner); L363 amendment point 1 (mould or pattern kept as tooling); L207 amendment point 1 (process readings per run); L025 amendment of L023 FU-ATLAS-SUPPLIER-BILL-DETAIL; L215 FU-ATLAS-SUPPLIER-CLAIM; L361-r2 FU-ATLAS-SUPPLIER-QUALITY point 4; L003 FU-ATLAS-EQUIPMENT-REGISTER with the L410-r2 and L087 amendments; L051; L011; L247; L033; L020 amendment of L004 FU-ATLAS-STAFF-FILE; L040 FU-ATLAS-PRODUCE-INTAKE; L424 amendment of FU-ATLAS-WORK-ORDER. Counts reproduced by script: WORK-LEDGER 106/361/171 and 0 entries for each stated pattern; 924 follow-up files (925 now: lean-L472/followups.json landed after the author ran) and 789 FU- row/amendsDrafts entries; 'tool and die/toolmak/jig' 2, 'die' 2, 'discrepanc' 2, 'inspect(ion|ions|or|ors)' 79, 'reject' 24, 'defects?' 46.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Records row 'Die or tooling record' and rows 23938/8495 say a die, jig or fixture kept as tooling with its history is held by point (1) of the L363 amendment and the L410-r2 amendment. Those drafts name moulds, patterns, core boxes and jigs; dies, fixtures, per-dimension measurements and trial-run results are not named in either, so the hold is by analogy (same shared tooling record). No row rests on it.",
+   "fix": "none required; a later revision may say 'tooling such as moulds, patterns and jigs' or amend the draft."
+  },
+  {
+   "severity": "minor",
+   "text": "L471 (51-4051.00) was certified after the author ran; its only partial is record row 10160, so it does not touch 51-4111.00.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The equipment-register form text lists the fields the user types (label, serial number, site, warranty expiry, next PM or calibration date); the saved entry also carries a generated assetId (workspace-assets-and-state-panel.tsx:118-125).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The corpus holds an older certified row that conflicts with the rating rule (49-1011.00 L024c1 row 2929, 'inspect, test, and measure completed work', partial on a booking). The dossier follows the rule and the 51-4 siblings, so no hold; flag for the corpus owner.",
+   "fix": "none for this batch"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json counts (924 files) reproduce only with lean-L472 excluded; 925 files exist now. The text says 'present when fuidx.py ran' and 'counts grow', so it is a labelled count and not a hold.",
+   "fix": "none"
+  }
+ ]
+}

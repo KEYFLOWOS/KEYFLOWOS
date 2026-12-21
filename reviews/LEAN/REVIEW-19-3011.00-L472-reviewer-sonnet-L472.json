@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L472",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3011.00-L472.json",
+  "sha256": "963d8775b20ff7522f290fb39b9dfa9048206065d383398e276e06380a44d8b4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4a115efd49aa5570dcad44a01723154694c3799f0984373fdcc7cc1ff38fa742"
+ },
+ "result": "PASS",
+ "checked": "19-3011.00 Economists (hash 963d8775b20f... matches the brief). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script: 14 tasks (13 Core, 1 Supplemental), text, type, importance, order and all 'above N' ranks, 52 software rows with Hot 24 / In Demand 12, occupation_data 239, titles, related 4482-4501, 3 emerging tasks (emerging_tasks.csv:94-96, none with a Task ID, correctly not rows), relevance.csv:239 tier C, allocation line 549. Rows: 14 = 0 covered, 3 partial (7538, 20053, 20051 as written reports), 11 missing, recounted; analysis, forecasting, modelling, policy study, advising, planning, review, supervising, teaching, testifying are missing. All 64 distinct cites resolve on be864ef97f; read the generator (documents.controller.ts:21, Outputs tab, AI model call documents.service.ts:234-244), Gmail send (revenue write, to/subject/htmlBody only, no attachment; composer is rich text email-editor.tsx:146-188; one email per recipient), quote/invoice/payment cites, role presets (Staff operations read, settings none, so operations write + settings read grants are listed), approval levels, and the BUILD-MAP D-263/D-395 lines and WORK-LEDGER.json:9294 OQ-ALB-01. Precedents: L468 15-2041.00 (rows 8953 and 20192 partial, analysis rows missing), L314, L400, L271r2, L439, L418r2, L406, L440r2, L032c2, L094c2 and all other 50 named rows downloaded or read, sha256 matched to ledger, and each statement, status and ledger name asserted by script (0 mismatches); no other certified occupation shares a statement with 19-3011.00. No partial rests on stored survey answers (L271) and none on an unruled owner question; no clinical datum enters KEYFLOW and no record is named after one (OQ-ALB-01 open, cited right). No law, tax, rule of evidence, board or 'regulated' claim; ttNote and licensing UNVERIFIED. ownedEvents [] ; the emitter search reproduces (1 line, document.extracted, not claimed; booking 14). Term searches reproduce (3,431 files: economists, econometric, expert witness, testif all 0; litigation 3 lines in meeting-secretary.service.ts:94, 96, 212); WORK-LEDGER 0 rows. Absolute-word sentences scanned (about 60, product ones checked). String scan for brackets, ': .', truncation: clean. Follow-ups: rows [] and amendsDrafts [] justified; L036/L048, L011, L051, L247, L002 ENGAGEMENT-RECORD, L033/L167/L239, L019/L271 all exist in the named files. The refval hit 'L019 FU-ATLAS-QUESTIONNAIRE' is a false positive (draft in LEAN-L019-followups.json, amendment in LEAN-L271-followups.json).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Precedent counts match at the named atlas 646702a (500 ledgers, 799 certified payloads, 34 of 25-1, 12 of 19-3, counted from git); the atlas checkout is now at 4caa2f3 and certified.py lists 801 payloads, so a later count may differ. Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The expert-report row (20051) is partial on a damages report that the journey says needs no health datum in KEYFLOW; the generator's free-text title and context could be filled with one by a user, so the dossier's claim holds only as author practice, stated as author judgement.",
+   "fix": "none"
+  }
+ ]
+}
