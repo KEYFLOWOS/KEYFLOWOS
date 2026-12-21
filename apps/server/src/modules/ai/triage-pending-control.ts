@@ -23,14 +23,7 @@ export interface ResolveTriagePendingControlParams {
 function classifyBoundaryProposal(row: {
   controlRequirement?: unknown;
   requiresApproval?: boolean | null;
-  evidenceExpiresAt?: Date | string | null;
-}, nowMs: number): TriagePendingControl {
-  if (row.evidenceExpiresAt) {
-    const expMs = row.evidenceExpiresAt instanceof Date
-      ? row.evidenceExpiresAt.getTime()
-      : Date.parse(String(row.evidenceExpiresAt));
-    if (Number.isFinite(expMs) && expMs <= nowMs) return 'NONE';
-  }
+}): TriagePendingControl {
   const req = row.controlRequirement && typeof row.controlRequirement === 'object'
     ? (row.controlRequirement as { kind?: unknown })
     : null;
@@ -65,9 +58,13 @@ export async function resolveTriagePendingControl(
   if (pendingConfirmation) return 'CONFIRMATION';
   const nowMs = Date.now();
   let foundConfirmation = false;
+  let lookupFailed = false;
 
   // 1) Legacy server-bound flow confirmations (no pre-filter take limit so unrelated
   //    members' newer rows cannot push this viewer's active confirmation out of scope).
+  //    Authenticated turns require requester matching so coinciding client `sessionId`
+  //    aliases cannot leak another member's pending control; memberless turns match
+  //    only unattributed rows.
   try {
     const idemp = prisma?.client?.idempotencyKey;
     if (idemp && typeof idemp.findMany === 'function') {
@@ -85,53 +82,53 @@ export async function resolveTriagePendingControl(
         const bound = readBoundConfirmation(row.response)?.bound;
         if (!bound) continue;
         if (Date.parse(bound.expiresAt) <= nowMs) continue;
-        const matchesSession = Boolean(sessionId && bound.sessionId === sessionId);
-        const matchesUser = Boolean(userId && bound.requestedBy === userId);
-        if (matchesSession || matchesUser || (!sessionId && !userId)) {
+        const matches = userId
+          ? bound.requestedBy === userId
+          : !bound.requestedBy && (sessionId ? bound.sessionId === sessionId : true);
+        if (matches) {
           foundConfirmation = true;
           break;
         }
       }
     }
   } catch (err: unknown) {
+    lookupFailed = true;
     logger.warn(
-      `[triage] pending confirmation lookup skipped: ${err instanceof Error ? err.message : String(err)}`,
+      `[triage] pending confirmation lookup failed (failing safe): ${err instanceof Error ? err.message : String(err)}`,
     );
   }
 
-  // 2) Action-boundary pending proposals (tenant + requester/session scoped).
+  // 2) Action-boundary pending proposals (tenant + requester scoped on authenticated
+  //    turns; separate unattributed fallback on memberless turns). Never filter on
+  //    `evidenceExpiresAt` because that field expires prior evidence, not a PENDING proposal.
   try {
     const proposals = prisma?.client?.keyActionProposal;
     if (proposals && typeof proposals.findMany === 'function') {
-      const scopeOr: Array<Record<string, unknown>> = [];
-      if (userId) {
-        scopeOr.push({ requestedBy: userId }, { userId });
-      }
-      if (sessionId) {
-        scopeOr.push({ sessionId });
-      }
+      const scopeWhere: Record<string, unknown> = userId
+        ? { OR: [{ requestedBy: userId }, { userId }] }
+        : { requestedBy: null, userId: null, ...(sessionId ? { sessionId } : {}) };
       const rows = await proposals.findMany({
         where: {
           businessId,
           status: { in: ['PENDING', 'pending'] },
-          ...(scopeOr.length > 0 ? { OR: scopeOr } : {}),
+          ...scopeWhere,
         },
         orderBy: { createdAt: 'desc' },
         select: {
           controlRequirement: true,
           requiresApproval: true,
-          evidenceExpiresAt: true,
         },
       });
       for (const row of rows) {
-        const ctrl = classifyBoundaryProposal(row, nowMs);
+        const ctrl = classifyBoundaryProposal(row);
         if (ctrl === 'APPROVAL') return 'APPROVAL';
         if (ctrl === 'CONFIRMATION') foundConfirmation = true;
       }
     }
   } catch (err: unknown) {
+    lookupFailed = true;
     logger.warn(
-      `[triage] pending boundary proposal lookup skipped: ${err instanceof Error ? err.message : String(err)}`,
+      `[triage] pending boundary proposal lookup failed (failing safe): ${err instanceof Error ? err.message : String(err)}`,
     );
   }
 
@@ -144,17 +141,20 @@ export async function resolveTriagePendingControl(
         where: {
           businessId,
           status: { in: ['pending', 'PENDING'] },
-          ...(userId ? { OR: [{ userId }, { userId: null }] } : {}),
+          ...(userId ? { OR: [{ userId }, { userId: null }] } : { userId: null }),
         },
         select: { id: true },
       });
       if (pendingApproval) return 'APPROVAL';
     }
   } catch (err: unknown) {
+    lookupFailed = true;
     logger.warn(
-      `[triage] pending approval lookup skipped: ${err instanceof Error ? err.message : String(err)}`,
+      `[triage] pending approval lookup failed (failing safe): ${err instanceof Error ? err.message : String(err)}`,
     );
   }
 
-  return foundConfirmation ? 'CONFIRMATION' : 'NONE';
+  // Conservative fail-safe: if any pending-state lookup failed and no explicit APPROVAL was
+  // found, suppress reflex rather than treating unreadable state as proof of no pending control.
+  return foundConfirmation || lookupFailed ? 'CONFIRMATION' : 'NONE';
 }

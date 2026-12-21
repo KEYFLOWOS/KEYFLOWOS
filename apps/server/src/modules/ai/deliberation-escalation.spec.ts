@@ -228,7 +228,14 @@ describe('RR-TRIAGE-RISK-FLOOR: Flow callers pass derived risk to triage and D-2
     const impl = (
       FlowOrchestratorService.prototype as unknown as Record<
         string,
-        (b: string, m: string, a: boolean, u: string | undefined, p?: 'NONE' | 'CONFIRMATION' | 'APPROVAL') => Promise<unknown>
+        (
+          b: string,
+          m: string,
+          a: boolean,
+          u: string | undefined,
+          sessionId?: string,
+          pendingConfirmation?: { toolCallId?: string; confirmationId?: string },
+        ) => Promise<unknown>
       >
     ).triageForViewer;
 
@@ -247,7 +254,9 @@ describe('RR-TRIAGE-RISK-FLOOR: Flow callers pass derived risk to triage and D-2
       { effect: 'MATERIAL', pendingControl: 'NONE' },
     );
 
-    await impl.call(instance, 'biz_1', 'cancel the booking', false, undefined, 'CONFIRMATION');
+    await impl.call(instance, 'biz_1', 'cancel the booking', false, undefined, undefined, {
+      confirmationId: 'confirm_1',
+    });
     expect(triageMock).toHaveBeenLastCalledWith(
       'biz_1',
       'cancel the booking',

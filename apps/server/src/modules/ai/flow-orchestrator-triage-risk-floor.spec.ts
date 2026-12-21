@@ -443,4 +443,130 @@ describe('RR-TRIAGE-RISK-FLOOR (FlowOrchestratorService chat & streamChat)', () 
       { effect: 'NONE', pendingControl: 'APPROVAL' },
     );
   });
+
+  it('keeps PENDING boundary proposals active even when evidenceExpiresAt is in the past', async () => {
+    const expiredEvidence = makeTriageHarness({
+      boundaryAdopts: true,
+      proposalStore: [
+        {
+          id: 'prop_refused_returned_pending',
+          businessId: BIZ,
+          requestedBy: USER,
+          sessionId: SESSION,
+          status: 'PENDING',
+          controlRequirement: { kind: 'HUMAN_APPROVAL' },
+          requiresApproval: true,
+          evidenceExpiresAt: new Date(Date.now() - 60_000),
+        },
+      ],
+    });
+    await expiredEvidence.orchestrator.chat(BIZ, 'thanks', [], undefined, undefined, undefined, undefined, SESSION, USER);
+    expect(expiredEvidence.triageSpy).toHaveBeenCalledWith(
+      BIZ,
+      'thanks',
+      false,
+      expect.anything(),
+      { effect: 'NONE', pendingControl: 'APPROVAL' },
+    );
+    expect(expiredEvidence.triageSpy.mock.results[0].value.tier).toBe('standard');
+  });
+
+  it('prevents same-sessionId alias collision across authenticated users and isolates memberless fallback', async () => {
+    // 1) Authenticated USER with same client sessionId alias must NOT see OTHER_USER's confirmation or proposal.
+    const sameAliasOtherUser = makeTriageHarness({
+      pendingConfirmations: [activeBoundConfirmation(SESSION, OTHER_USER)],
+      proposalStore: [
+        {
+          id: 'prop_same_alias_other_user',
+          businessId: BIZ,
+          requestedBy: OTHER_USER,
+          userId: OTHER_USER,
+          sessionId: SESSION,
+          status: 'PENDING',
+          controlRequirement: { kind: 'HUMAN_APPROVAL' },
+          requiresApproval: true,
+        },
+      ],
+    });
+    await sameAliasOtherUser.orchestrator.chat(BIZ, 'thanks', [], undefined, undefined, undefined, undefined, SESSION, USER);
+    expect(sameAliasOtherUser.triageSpy).toHaveBeenLastCalledWith(
+      BIZ,
+      'thanks',
+      false,
+      expect.anything(),
+      { effect: 'NONE', pendingControl: 'NONE' },
+    );
+
+    const streamChunks: FlowStreamChunk[] = [];
+    for await (const c of sameAliasOtherUser.orchestrator.streamChat(
+      BIZ,
+      'thanks',
+      [],
+      undefined,
+      undefined,
+      undefined,
+      SESSION,
+      USER,
+    )) {
+      streamChunks.push(c);
+    }
+    expect(sameAliasOtherUser.triageSpy).toHaveBeenLastCalledWith(
+      BIZ,
+      'thanks',
+      false,
+      expect.anything(),
+      { effect: 'NONE', pendingControl: 'NONE' },
+    );
+    expect(streamChunks.some((c) => c.type === 'done')).toBe(true);
+
+    // 2) Memberless turn (userId undefined) does NOT leak authenticated OTHER_USER's rows even on matching sessionId.
+    await sameAliasOtherUser.orchestrator.chat(BIZ, 'thanks', [], undefined, undefined, undefined, undefined, SESSION, undefined);
+    expect(sameAliasOtherUser.triageSpy).toHaveBeenLastCalledWith(
+      BIZ,
+      'thanks',
+      false,
+      expect.anything(),
+      { effect: 'NONE', pendingControl: 'NONE' },
+    );
+
+    // 3) Memberless turn DOES resolve an unattributed proposal matching its sessionId.
+    const memberlessOwned = makeTriageHarness({
+      proposalStore: [
+        {
+          id: 'prop_memberless_same_session',
+          businessId: BIZ,
+          requestedBy: null,
+          userId: null,
+          sessionId: SESSION,
+          status: 'PENDING',
+          controlRequirement: { kind: 'PRINCIPAL_CONFIRMATION' },
+          requiresApproval: false,
+        },
+      ],
+    });
+    await memberlessOwned.orchestrator.chat(BIZ, 'thanks', [], undefined, undefined, undefined, undefined, SESSION, undefined);
+    expect(memberlessOwned.triageSpy).toHaveBeenLastCalledWith(
+      BIZ,
+      'thanks',
+      false,
+      expect.anything(),
+      { effect: 'NONE', pendingControl: 'CONFIRMATION' },
+    );
+  });
+
+  it('fails safe by suppressing reflex when a pending-control lookup throws or times out', async () => {
+    const failedLookup = makeTriageHarness({});
+    failedLookup.prismaClient.idempotencyKey.findMany.mockRejectedValueOnce(new Error('DB query timeout'));
+
+    await failedLookup.orchestrator.chat(BIZ, 'thanks', [], undefined, undefined, undefined, undefined, SESSION, USER);
+    expect(failedLookup.triageSpy).toHaveBeenCalledWith(
+      BIZ,
+      'thanks',
+      false,
+      expect.anything(),
+      { effect: 'NONE', pendingControl: 'CONFIRMATION' },
+    );
+    expect(failedLookup.triageSpy.mock.results[0].value.tier).toBe('standard');
+    expect(failedLookup.buildContextString).toHaveBeenCalledTimes(1);
+  });
 });
