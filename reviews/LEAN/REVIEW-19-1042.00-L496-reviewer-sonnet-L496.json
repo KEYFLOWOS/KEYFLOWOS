@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L496",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1042.00-L496.json",
+  "sha256": "9cb9149b473f696502d607ea53221fb134f5c99ecaa5cdb6a67e18227e6eec69"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d908410323fe7e2b8a8587a9e42b203bac0443418bf407da84ddd3c202db5401"
+ },
+ "result": "PASS",
+ "checked": "19-1042.00 Medical Scientists, Except Epidemiologists. (1) lean_check.py LEAN_OK, lane_check.py LANE_OK, dutyscan.py DUTYSCAN_OK on both payloads. (2) O*NET by script against the pinned CSVs: all 14 tasks (task_statements.csv:4508-4521; 8 Core, 6 Supplemental): text, type, IM value and both row numbers; Core-then-Supplemental order and file-order ties; all 14 'above N' ranks reproduce; 126 rating rows 39125-39250; 37 software rows 16133-16169 with Hot Technology 15 and In Demand 3; occupation_data.csv:224; emerging_tasks 0 rows; related_occupations 4222-4241 (20 rows). (3) Counts from productGaps by script: 14 rows, 0 covered, 0 partial, 14 missing, as stated. (4) All 50 full-path cites resolve on the pin and I read the cited lines of each: module vocabulary, Staff and Owner presets (team/page.tsx:113-114, 123, 126), the nine approval types and who files and decides them, quotes, invoices, payments, contact create and notes, calendar create, the owner-only equipment register (assertCapabilitiesOwner, five-field form, operations write), documents.controller.ts:21 (HiddenModuleWrites legal/operations) and documents.service.ts:235-246 (callAi), policy-engine tiers, Autonomy and Authority Grants labels, trinidad-compliance-rules.ts:60-67, v1-modules.ts:515, 661, 679 (projects, procurement, suppliers deferred; no row counts any). (5) Strict health-data rule (OQ-ALB-01, D-395, D-396): read BUILD-MAP-001.md:1386, 1400, 1401 and WORK-LEDGER.json:9294 (OQ-ALB-01 open, restrictive default). No row, record, journey step or role stores or implies a patient, participant or worker health datum, specimen, prescription or dose; samples, results, dosages and participant data are listed as not held; quote lines carry a neutral name; no Service, booking or session is named after a disease or test; D-381 and L271 are named, not relied on. (6) Grant row 23906: the certified L431 23962 is missing on exactly the unruled D-381 healthcare ground (read in full); this row states that ground, says a grant application for research on human disease and health is a health document of a medical research business, and states the distinction from the certified partials L490 21174, L486 16904 and L458 21168 (non-health research; I read the three rows and they state no clinical datum and no healthcare business). The distinction is on the row; no partial rests on D-381. (7) Consistency with the certified medical rows L455 (22696, 22713 missing), L075c2 20120, L102c2 7799 and L100c2 17436 (partial): each read; the row text gives the ground specific to each (this task names teaching people who are not members, and advising with no booking named) and follows the exact-statement L431 rows 5423 and 5430. (8) Precedents: all 21 named payloads found on disk by sha256 equal to the ledger sha256 (L221c1 and L210c1 included); all 40 rows in rowsNamed, and the minor-group and medical rows of derivedFrom, match in id, text, occupation, status and ledger file name. (9) Holders read in their files: L068 STUDY-ADMIN part (1) with the L271 amendment, L049 DONATIONS point (4) with L183, L033 PUBLIC-BODY-SCOPE with L167 (b) and (d) and L247 (f), L019 QUESTIONNAIRE with the L271 amendment, and L423 LAB-TEST-JOB (named as not claimed); each holds what the row says. (10) Searches reproduced exactly: term search over 3,431 files (seven patterns, 0 lines each); emit search (1 line for the medical pattern, 14 for booking); WORK-LEDGER 106 in_flight, 361 follow_ups, 171 owner_queue and 0 rows for each pattern; onboarding replay (medical scientist and biomedical research laboratory fall back to Consulting; medical research consultancy scores 1.1 on consult). (11) ownedEvents is empty, so no prefix without an emitter; calendar_event.* versus /^calendar\\./ is right. (12) roleAccess, approvals, licensing: honest; licensing unknown and UNVERIFIED; no law, board, licence, standard or regulated claim is named. (13) Every string scanned for unclosed brackets and quotes, ': .' and cut lists: none. (14) Absolute-word sentences scanned by script (162 in both dossiers, 109 outside rating boilerplate) and the product claims among them checked against code: the Staff preset, the term-search zeros, the document generator needing operations write, the equipment register being owner-only.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. No wrong O*NET fact, no wrong status, no false product claim, no missing required field. All 14 rows are missing and each is consistent with the certified L431 (19-1041.00), L470r2, L458, L455 and L210c1 rows of the same or like statements; no row is rated on a hidden module; no role uses the document generator, and the two rows that name it (20201, 23906) name it as not counted because of the unruled D-381 question.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the owner row that covers saving the equipment register (operations write) does not list the Settings door (settings read) that Settings > Compliance sits behind (nav-config.ts:279, 292). Context only (row 7523 is missing and the register is not counted) and the owner preset is admin on every module, so no access is misstated.",
+   "fix": "Optionally add settings read to the owner roleAccess with the nav-config.ts:279, 292 cite."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23906 names L490 21174, L486 16904 and L458 21168 as the partial reverse checks; it does not name L448 21035 (19-1029.04, biological research, partial) or the not yet certified L495 grant row. The distinction (a physics, environmental economics or biochemistry firm with no health datum versus a medical research business) is stated on the row, which is what the brief needs.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Certified medical partials the dossier names as reverse checks (L075c2 20120, L102c2 7799, L100c2 17436) read as training or consulting acts that LC-D55c would now rate missing; the author treats them as given and keeps this dossier on the L431, L455 and L210c1 side. That is the safe side and not a hold.",
+   "fix": "None for this batch."
+  },
+  {
+   "severity": "minor",
+   "text": "The follow-up references say part (1) of L068 FU-ATLAS-STUDY-ADMIN has the owner ruling first on whether a research site is in v1's audience, while the L271 amendment says part (1) for a non-clinical study should not wait on that ruling. The rows reference both and rest on neither, so nothing is misstated.",
+   "fix": "Optionally add that the L271 amendment says a non-clinical study need not wait."
+  },
+  {
+   "severity": "minor",
+   "text": "Pin and clone: the clone's local origin/main ref (7b980e58b, 2026-12-20) is older than the author pin 5862edf5c75f6f2b770204fadaeac0035210347a (commit 2026-12-21 19:25:27 UTC; object present; resolves to the full sha; git diff --name-only b6402d5724 5862edf5c7 -- apps packages docs/reconstruction prints no file, as the dossier says). I read every cite on a git archive of the pin and never ran a checkout. Precedent counts were checked at the certified payload of each id: every sha256 equals the ledger sha256 given by certified.py, and every cited ledger file name (105 in the medical scientists dossier and the cabinetmakers dossier together) equals the latest ledger of its id. Later ledgers moving the corpus is not a hold.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst scans the keys rows and amendsDrafts only. The L007 amendment of FU-ATLAS-ITEM-CUSTODY sits under amendsL004Drafts in drive/LEAN-L007-followups.json (cabinetmakers row 12226 names that key correctly). I re-ran every stated search over every key whose entries have an FU- id (789 entries in 950 files of /home/user/work/drive and the lean-L* batch folders on disk, excluding L496): the counts equal the stated ones (cabinet 4, furniture 2, joiner/carpent 3, woodwork/lumber 3, veneer/formica/laminat 2, clinical trials 2, specimens 16, research grants/grant applications 2, medical scien/medical research 0, journal articles 0). The lean-L0* and lean-L1* folders are not all on disk (workspace note); the certified drive set stands in for them.",
+   "fix": "Optional: say that the other amends keys were scanned too."
+  }
+ ]
+}

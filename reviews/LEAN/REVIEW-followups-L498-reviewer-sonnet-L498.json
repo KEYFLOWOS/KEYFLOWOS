@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L498",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "a6ec41bac52a0696bfc41d53f50f28a5afe5d3a82aa62cf609e92a60098226d3"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L498 (sha256 a6ec41bac52a0696bfc41d53f50f28a5afe5d3a82aa62cf609e92a60098226d3, matched the brief): rows [] and amendsDrafts [], so there is no new row to test for newness and no amendment whose base draft must exist; I tested the 'held by' and count claims instead. WORK-LEDGER.json at 7b980e58b11bc52e60d434b5c4bc558bbd2976bc: 106 in_flight, 361 follow_ups, 171 owner_queue reproduce; 'weld|solder|braz', 'plating|electroplat|galvani|anodi' and 'production records or reports' find 0 rows each. Follow-up set (drive/LEAN-L*-followups*.json plus lean-L*/followups*.json, lean-L498 excluded): 950 files and 789 FU- entries in rows and amendsDrafts reproduce exactly. Searches over each entry's whole JSON text, case-insensitive, no letter, digit or underscore before: 'weld|solder|braz' 6 entries (L121, L166, L287 FU-ATLAS-WORK-ORDER amendments, L328 PRODUCTION-ORDER, and two followups.json entries: FU-ATLAS-STUDENT-RECORD and FU-ATLAS-WORK-ORDER in lean folders), 'plating' 2 (L025, L077, food plating), 'production records or reports or logs' 7 (L046, L083, L085, L304 PRODUCTION-ORDER; L176, L177 CASTING-BREAKDOWN; L207 UTILITY-OPERATOR-SCOPE), 'jigs?' 2 (FU-ATLAS-EQUIPMENT-REGISTER amendment in followups.json and followups-r2.json), 'machine settings|settings for new work|setup sheets' 0, 'tank solutions|bath chemistry|solution analysis' 0: all as stated. I read the holders in /home/user/work/drive: L046 FU-ATLAS-PRODUCTION-ORDER (points 1, 2, 3, 5 as the rows use them), the L207, L381, L083 and L363 amendments of it, L003 FU-ATLAS-EQUIPMENT-REGISTER and its L218 amendment; each exists in the file named and holds what the rows say (L363 and L207 by analogy, stated). FU-ATLAS-WORK-ORDER: followups.json names it only as search hits among amendments and makes no claim that it is absent from FU-INDEX.json; the two dossiers' timing notes do say 'absent from FU-INDEX.json', which is true only for the top-level id list (214 ids) and false for the string, which is in 29 index entries' amendsDrafts; no row rests on it, so I flag it in the dossier reviews and do not hold. String scan: no unclosed bracket, no trailing ': .', nothing cut mid-list.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Wording of the FU-ATLAS-WORK-ORDER 'absent from FU-INDEX.json' statement is in the dossiers' timing notes, not in followups.json; see the dossier reviews.",
+   "fix": "Reword in the dossiers if they are revised."
+  }
+ ],
+ "followupVerdicts": {
+  "newRows": "none (rows [])",
+  "amendments": "none (amendsDrafts [])",
+  "heldGaps": "all held by drafts that exist in the files named and say what the rows say",
+  "counts": "all reproduce exactly (950 files, 789 entries, 6/2/7/2/0/0 search entries, WORK-LEDGER 106/361/171 and 0 rows)"
+ }
+}
