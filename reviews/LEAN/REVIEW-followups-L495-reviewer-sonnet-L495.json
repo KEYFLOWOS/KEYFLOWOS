@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L495",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "57b29445ebed3ef27ea0ed0fa40a887c6f0f23a836637e034825ad7e11b1c894"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L495: rows [] and amendsDrafts []. sha256 matched. No new row and no amendment, so newness and base-draft existence have nothing to test; I tested the 'not new' and 'held by' claims. WORK-LEDGER.json on 5862edf5c7: 106 in_flight, 361 follow_ups, 171 owner_queue rows reproduce; 'chemical engineer\\w*', 'chemical plants?', 'pilot plants?', 'progress reports?', 'molecular', 'laborator(y|ies)', 'grants? (application|proposal)\\w*', 'manuscripts?', 'sequencing' find 0 rows each. Follow-up set (drive/LEAN-L*-followups*.json plus lean-L*/followups*.json, lean-L495 excluded): I count 948 files and 790 FU- entries in rows and amendsDrafts now, against 947 and 789 stated; the file says both grow as batches land, so one later batch accounts for the difference. The searches reproduce exactly: 'pilot plants?' 0 and 'molecular' 0; 'laboratory records?|lab(oratory)? notebooks?' 1 (L222 amendment); 'experiment\\w*' 2 (L222 and L432 amendments); 'chemical engineer\\w*|chemical plants?|chemical process\\w*' 2 (L207 HAZARDOUS-STOCK row, L443 amendment); 'progress reports?' 4 (L237, L277 and L277 r2, L450 amendments); 'safety procedures?' 1 (L189); 'grant applications?' 2 (L049 row, L183 amendment); 'manuscripts?' 3 (L127, L132, L221). Opened each holder in its file: L002 FU-ATLAS-ENGAGEMENT-RECORD with the L222 amendment (3) runs as typed values and (4) research reports by version; L049 FU-ATLAS-DONATIONS point (4) grant application record with the L183 amendment for a for-profit applicant; L036 FU-ATLAS-DELIVERABLE-REVISION with the L048 amendment (client deliverable on the document generator); L051 FU-ATLAS-BUSINESS-CORRESPONDENCE; L011 FU-ATLAS-RECORD-FILING; L247 FU-ATLAS-DOCUMENT-WITHOUT-AI; L033 FU-ATLAS-PUBLIC-BODY-SCOPE with L167 amendment part (b) public research institutes and public universities' research; L271 amendment of L019 FU-ATLAS-QUESTIONNAIRE (open owner question, no row rests on it). Every gap either dossier names as held is held by a draft that exists in the file named. No string has an unclosed bracket, trailing ': .' or mid-list cut (8 strings).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Counts 947 files and 789 rows are labelled as growing; 948 and 790 now. Not a hold.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "rows [] (no new row)",
+   "verdict": "OK. Every gap is held by a named draft or is an act rated missing with no record of its own."
+  },
+  {
+   "item": "amendsDrafts [] (no amendment)",
+   "verdict": "OK. No subject is claimed as new that an earlier draft held, and no amendment is needed."
+  }
+ ]
+}
