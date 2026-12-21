@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L470",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1022.00-L470r2.json",
+  "sha256": "7acbcbe7559daf4b49ffa68d5d50138dba18a7808cf648d2b54811c80cdae7c9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f63425e8f692d12ea522356e42bcf01ec27b825c63b41d3a630059e1fb841b95"
+ },
+ "followupsVerdict": "PASS",
+ "revisionOf": {
+  "file": "LEAN-19-1022.00-L470.json",
+  "sha256": "41a23ecdc792fd25508fc992584a74dca428a20e5baa32a7a374c4334f678eca"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 19-1022.00 Microbiologists, r2 against r1. Hashes verified (r2 7acbcbe7..., r1 41a23ecd..., followups f63425e8..., 33-3021.06 payload 0681d840... as in its earlier PASS). Parsed both files and diffed key by key: the only differences are batch (L470 to L470r2), timing.r2Utc (added), revision (added) and derivedFrom; nothing else changed, so rows, cites, O*NET facts, the data rule, roleAccess, approvals, ownedEvents and licensing are byte-identical to what r1's review read. Earlier HOLD (derivedFrom said 14 related payloads certified at cc3a9e4, 6 not) is fixed: it now lists 13 payloads (L458, L439, L390, L423, L448, L210c1, L431, L247c1, L164c1, L432, L435, L402, L441) and says 'the other 7'. Verified by my own script (/tmp/rvL469r2/cnt.py): git ls-tree and git show of ledgers/CL-LEAN-*-A*-r*.json at the commit, latest-ledger-wins, over the 20 related codes at related_occupations.csv:4002-4021. cc3a9e4 (497 ledger files): 13 certified, 7 not (19-1042.00, 19-1029.03, 19-1029.02, 17-2031.00, 19-4031.00, 19-4012.00, 17-3026.01); the 13 certified are exactly the listed ids. b598655 gives 13 and 7; 75e4b08 gives 14 and 6 (17-3026.01 L466 first appears there), as the r2 timing note and revision.reason say. The 19-1 sibling count at cc3a9e4 is still 12, the same twelve ids as listed. No other text mentions L466 or 14 payloads. revision.changes lists both changes and they are the only ones. productGaps recounted by script: 14 rows, 0 covered, 1 partial (3681), 13 missing, as stated. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK on r2. String scan of the changed derivedFrom and the new revision and timing strings: balanced brackets, no ': .', no empty brackets, no cut ends. followups.json is byte-identical, so its earlier PASS stands; LEAN-33-3021.06-L470.json is unchanged, so its earlier PASS stands.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The count now matches at its named commit cc3a9e4; later ledgers moved it to 14 and 6 (75e4b08 and after), which is not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Carried from the r1 review and still unchanged: the shared timing.finalCheckUtc.note names rows (17549, 17548, 17544, 17556, 17542, 17558, 17551, 17550) that belong to the 33-3021.06 dossier, not this one; row 3681 wording about the contact page opening the Gmail composer; row 15213 could say 'today'. None is a wrong product fact about this dossier's statuses.",
+   "fix": "Optional."
+  }
+ ]
+}

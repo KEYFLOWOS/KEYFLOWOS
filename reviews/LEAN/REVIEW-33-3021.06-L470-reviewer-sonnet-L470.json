@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L470",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3021.06-L470.json",
+  "sha256": "0681d840596e674cdc98c5d82f5a2c3416835724ad3f7cfe4fe1955765d29677"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f63425e8f692d12ea522356e42bcf01ec27b825c63b41d3a630059e1fb841b95"
+ },
+ "followupsVerdict": "PASS",
+ "result": "PASS",
+ "checked": "Intelligence Analysts (33-3021.06). Hashes match; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by own script against the pinned CSVs: 21 tasks (15 Core, 6 Supplemental) at task_statements.csv:10641-10661, every Task ID, text, type, IM value and both row cites match, order is Core then Supplemental by descending IM; 82 software rows at software_skills.csv:24906-24987 with 35 Hot and 3 In Demand, each tool row/category/flags match; every 'above N' rank recomputed from task_ratings.csv; occupation_data.csv:541, reported titles 4331/4335/4338/4339, related_occupations.csv:9962-9981 (20 rows), emerging_tasks.csv:214, relevance.csv:541 and scope allocation :544 checked. Row count 21 = tasks, 0 covered/1 partial (17552)/20 missing recounted by script. All 71 distinct path:line cites resolve with git show be864ef97f (no checkout); read in particular documents.controller.ts:21 and the generate route (operations write), documents.service.ts approval lines, documents page status options and .txt download, create-event-dialog.tsx:165-174 (no contact/staff/assignee/attendee sent), SendGmailMessageDto (to, subject, htmlBody only), compose-modal one email per recipient, email-editor toolbar, team/page.tsx presets (Staff: bookings write, settings/team/ai none, connect none for all), approval-request.service.ts:15-25 (nine types), policy-engine tiers, nav-config settings door, ContactNote.authorId, DocumentInstance (no contact/project field), v1-modules.ts:516/662/680/581-585. Search counts reproduced on my own git archive of the pin: 3,431 files; 0 lines for intelligence analysts?, suspects?, criminal\\w*, gangs?, link analysis|link charts?, geographic information; surveillance 4 lines in 2 files; terroris\\w* 1 line (document-blueprints.ts:235); gis 12 lines in 4 files (all SEC-GIS comments); .emit search 1 line (document.extracted) and 'booking' 14; WORK-LEDGER 106/361/171 and 0 rows for each stated term; onboarding matcher replayed (all four phrases as stated). Precedent rows: 62 'certified Lnnn row N (text; id, status, ledger)' citations each checked by script against the certified payload on disk (id, status, ledger file, task text) with 0 mismatches; 33-3 (9), 33-9 (9) and related-occupation (19 certified, 1 not) counts reproduce at atlas cc3a9e4 (git show of the ledgers at that commit). Data rule: read every row and the records, journey and approvals for any place a person's criminal history, police dealing, suspicion record or surveillance profile could enter KEYFLOW; none does (records list intelligence holdings as not held; the notes and contact fields are stated as naming no suspect, source or person watched; the partial 17552 is a threat or risk report naming no person and the L459 4408 reasoning is stated and consistent: person-subject report missing, no-person report partial, as L295 23029 and L272 13095 are partial). The private-firm framing is marked author judgement and UNVERIFIED, no law, board or licence named, licensing unknown. Sampled the absolute-word sentences (89 distinct 'only/no/none/never/cannot/nothing' sentences extracted by script; roughly 30 read against code, including Gmail no attachment, no contact/staff on calendar dialog, Staff preset list, related contacts/Referred by, surveillance and terroris hits, ownedEvents prefix claim) with no false claim. followups.json checked in its own review file. Scanned every string of both files and followups for unbalanced brackets, ': .', empty brackets and cut ends: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 17552 and the journey say the Gmail composer is the one 'the contact page opens'; contact-detail-info.tsx:314 opens it only from the Alt email (secondary email) chip, though the Gmail composer itself (compose-modal.tsx:402-409) is reachable from other pages too (invoices panel, invoice page, finance send-email modal).",
+   "fix": "Optional: say 'the Gmail composer (opened from the contact page's Alt email, and from the Invoices page)'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 17557 cites planning precedents 'certified L128r2 20866, L129r2 20750 and L132r2 1779' without id or status in the usual form. 20866 is in the current L128c2 payload (19-1031.03) as missing; rows 20750 and 1779 are not in any payload on disk, so I could not read them. They are the brief's own examples, and the row stands on L183c2 21612 and L340r2 18968, both verified missing.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccessNote says an analyst with operations write could also mark a document Approved; the same grant also lets the member decide approval requests (approval.controller.ts:134-135), which the Approvals row leaves to the principal as the firm's own rule. Honest as written; the approvals note already says approver roles are author judgement.",
+   "fix": "Optional: add 'and decide approval requests'."
+  },
+  {
+   "severity": "note",
+   "text": "The final-check note names rows 17549 ... 17551 and 17550 as changed by the scan; those row ids belong to this dossier, but the same note is copied word for word into the 19-1022.00 dossier where they do not exist (see that review).",
+   "fix": "None for this file."
+  },
+  {
+   "severity": "note",
+   "text": "Counts that name atlas cc3a9e4 (33-3: 9, 33-9: 9, related: 19 certified and 1 not) reproduce at that commit; certified.py on today's atlas HEAD (646702a) gives the same.",
+   "fix": "None."
+  }
+ ]
+}

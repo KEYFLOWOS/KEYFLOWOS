@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L469",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "followups.json",
+    "sha256": "6e4681a1c1a8dcef4d39a45aee8027fe70649532d199fc8505adc7bbf6a51ccf"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "6e4681a1c1a8dcef4d39a45aee8027fe70649532d199fc8505adc7bbf6a51ccf"
+  },
+  "result": "PASS",
+  "checked": "followups.json for L469: rows [] and amendsDrafts [] (no new follow-up, no amendment). Newness checks the author's searches against the FU-INDEX (922 files, 789 entries) and the WORK-LEDGER at be864ef97f (106 in_flight, 361 follow_ups, 171 owner_queue): nursery 2, agronom 3, ceramics 1, corrosion 2, manuscripts 3, livestock 8, FARM-PRODUCTION-RECORD 22, all other terms 0, all reproduced. All 35 cited follow-up files and 18 FU ids named in the dossiers exist, and ledger certifications A201, A185, A152, A198 and A470 hold the files cited. No owner question was needed or raised.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Follow-up file totals (922 files, 789 entries; WORK-LEDGER 106/361/171 at the pin) reproduce today but the folder keeps growing, so they are as of the author's survey.",
+      "fix": "none"
+    }
+  ]
+}

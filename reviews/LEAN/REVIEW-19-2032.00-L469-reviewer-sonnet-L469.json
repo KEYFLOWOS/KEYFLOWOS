@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L469",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-2032.00-L469.json",
+    "sha256": "ef617ae0b7b5fefce507eb10574d9bd37d369b96b740ad9d7ae0aebd96133a0d"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "6e4681a1c1a8dcef4d39a45aee8027fe70649532d199fc8505adc7bbf6a51ccf"
+  },
+  "result": "PASS",
+  "checked": "19-2032.00 Materials Scientists: lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. 16 rows reproduced by script (0 covered, 1 partial [20214], 15 missing). O*NET re-derived from the pinned CSVs: tasks 4594-4609 (15 Core, 1 Supplemental), ratings rows 39899-40042, 37 software rows (9 Hot, 5 In Demand), occupation_data line 230, 2 emerging_tasks rows; every task text, type, IM value, rank and tool row cite matches; tier C (17.8). Partial 20214 (reports, proposals, technical manuals; manuscripts missing within the row) checked against L460 16841, L423 1511, L447 1340, L112c4 140, L458 21168; missing 21175 (journal papers) agrees with L458 12932, L460r2 3712 and L431 23961. L423 FU-ATLAS-LAB-TEST-JOB is named only within its note's scope (materials tested for client businesses) with its owner question given as the holder's question, and no rating rests on it. 104 precedent strings matched to the certified payloads, 12 related payloads give 21 as stated. Holders L070, L226, L045, L222, L432, L412, L411 exist with the points cited. Cites resolved at be864ef97f (documents.controller.ts:21 operations write, Gmail send without attachment, StatusDocument options, time-log widget, calendar dialog fields, uploads list, calendar_event.* emitter that does not match /^calendar\\./). Term searches (3,431 files; laboratory 0, specimen 0, ceramics 1) and the 446-model name search reproduce; onboarding matcher replay matches. No unsourced law, board, licence or regulated claim; no clinical datum (OQ-ALB-01). String scan: no unclosed bracket, no ': .', no cut list.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Several record lists are written without 'including' and are incomplete: quote lines (a QuoteItem also has an optional product and a total), the time-log fields (the cost entry holds more than minutes, rate, cost and notes) and the booking fields. Nothing stated is false.",
+      "fix": "Optional: add 'including' before those lists."
+    },
+    {
+      "severity": "minor",
+      "text": "'No v1 upload is filed against ... a generated document' holds (DocumentInstance has no contact field; uploads allow images, pdf, csv, xlsx, xls, vcard, 10 MB). DocumentInstance does carry driveFileId and driveFileName and the document page has a Drive link, but Drive sits in the hidden connectors module and a link is not an upload.",
+      "fix": "none"
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up file totals (922 files, 789 entries; WORK-LEDGER 106/361/171 at the pin) reproduce today but the folder keeps growing, so they are as of the author's survey.",
+      "fix": "none"
+    }
+  ]
+}

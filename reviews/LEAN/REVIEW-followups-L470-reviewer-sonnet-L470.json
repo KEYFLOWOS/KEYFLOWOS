@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L470",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "f63425e8f692d12ea522356e42bcf01ec27b825c63b41d3a630059e1fb841b95"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L470 (rows [] and one amendment). sha256 verified. No new row, so no newness test for a row; the one amendment, of L033 FU-ATLAS-PUBLIC-BODY-SCOPE, has its base draft in drive/LEAN-L033-followups.json (rows, id present; no r2/r3 of L033 exists). Newness tested by my own script over every FU-* object under rows or amendsDrafts in drive/LEAN-L*-followups*.json and lean-L*/followups*.json, receipts excluded and this batch's file excluded (517 files, 788 entries, each object's whole JSON text, case-insensitive, no letter, digit or underscore before the pattern): military|armed forces|defen[cs]e force 5 (L189 PUBLIC-BODY-SCOPE and AIR-CARRIER-SCOPE, L252 in two copies, L322; each read, only military airfields and aircraft); intelligence (agenc|service|analys) 0, national security 0, informants?|confidential sources? 0, terroris\\w* 0, gangs? 0, link chart/analysis|criminal group 0; criminal histor\\w*|criminal records? 2 (L105, L134); customs|border... 5 (incl. L311); microbiolog\\w* 0, cultures? 0, food (testing|microbiolog\\w*)|water testing 0; reference laborator\\w*|public (health )?laborator\\w* 2 (L247 in two copies); health departments?|ministry of health 1 (L431); a wider search for 'intelligence' alone finds 10 entries and none is a PUBLIC-BODY-SCOPE amendment, and 'security service' finds only traffic signals, port security screening and signals in other senses. So state intelligence and security services and a defence force's intelligence units are new against every amendment. Holders named: L134 police services (read in full; police supervisors, point (2) says criminal-investigation, evidence and custody records are not held by any v1 business and points to L105/L115 point (2)); L311 customs and immigration; L189 military airfield (and ATC, airport authority); L105 point (2) criminal-record data; L115 point (2) information on suspects; L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE is a row in drive/LEAN-L272-followups.json. Every FU id the dossiers and the file name with a batch (L002 L003 L011 L012 L033 L036 L048 L051 L087 L105 L115 L134 L189 L222 L247 L272 L311 L423 L431) found by script in that batch's file; L423's file matches its receipt sha256. The held gaps cited by the rows (client report, filing, correspondence, document without AI, work assignment, equipment register, lab test job, public laboratory, investigation subject) are each held by the draft cited. Counts reproduced: WORK-LEDGER on be864ef97f 106 in_flight, 361 follow_ups, 171 owner_queue and 0 rows for each of the 11 listed terms; term search of apps and packages 0 lines for intelligence analysts?, suspects?, criminal\\w*, gangs?, link analysis|link charts?, surveillance 4 lines (marketing module); O*NET cites in the amendment (task rows 10642/10643/10648/10649/10653/10658/10661, software rows 24957/24938/24962/24914/24983/24913, occupation_data.csv:541, relevance.csv:541) match. No unclosed bracket, ': .' or cut string.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The amendment says the L134 police services are ones 'whose crime and intelligence analysts are covered there'. The L134 amendment adds police services as a public body on the basis of police supervisors and does not name analysts; analysts in a police service fall within it in substance but are not named there.",
+   "fix": "Optional rewording: 'the L134 police services (a police analyst's employer is within that amendment's police services; it names police supervisors)'."
+  },
+  {
+   "severity": "note",
+   "text": "The 'rows' and 'amendsDrafts' file counts (517 files, 788 entries) are not stated in the file, so nothing there to reproduce; every stated count (5, 2, 5, 2, 1, 0s, 106/361/171) reproduces exactly.",
+   "fix": "None."
+  }
+ ]
+}

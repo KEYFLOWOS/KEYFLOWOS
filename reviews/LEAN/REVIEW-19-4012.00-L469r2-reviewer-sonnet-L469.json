@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L469",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4012.00-L469r2.json",
+  "sha256": "847c8b035234554144ed028975e574c30d233114628c74b6782219993461f5d4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6e4681a1c1a8dcef4d39a45aee8027fe70649532d199fc8505adc7bbf6a51ccf"
+ },
+ "followupsVerdict": "PASS",
+ "revisionOf": {
+  "file": "LEAN-19-4012.00-L469.json",
+  "sha256": "7db80ce61ec4d0e9f117e4d07640a159a6c1149da5f85de0d421dc2b94d0c7dd"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 19-4012.00 Agricultural and Food Science Technicians, r2 against r1. Hashes verified (r2 847c8b03..., r1 7db80ce6..., followups 6e4681a1..., 19-2032.00 payload ef617ae0... as in its earlier PASS). Parsed both files and diffed key by key: the only differences are batch (L469 to L469r2), timing.r2Utc (added), revision (added) and productGapsNote; nothing else changed, so every earlier-checked row, cite, O*NET fact, roleAccess, approvals, ownedEvents and licensing field is byte-identical to what r1's review read. Earlier HOLD (productGapsNote claiming the L423 owner question 'is named as a holder's question') is fixed: the clause is gone from productGapsNote, which now ends that sentence at 'an unruled owner question.'; the two remaining occurrences of the phrase are only inside revision.reason and revision.changes quoting the deletion. The dossier's own statements that L423 FU-ATLAS-LAB-TEST-JOB 'is not named as a holder here' (rows 20530/20528/20534/20526 and elsewhere) are intact and consistent. revision.changes lists both changes made and they are the only ones. Recounted productGaps by script: 26 rows, 0 covered, 4 partial (5528, 5530, 20531, 19782), 22 missing, as stated. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK on r2. String scan of the changed productGapsNote and the new revision and timing strings: brackets balanced, no ': .', no empty brackets, no cut ends. followups.json is byte-identical (rows [] and amendsDrafts []), so the earlier followups PASS stands; LEAN-19-2032.00-L469.json is unchanged, so its earlier PASS stands.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Carried from the r1 review, none a hold: row 20531 sits at the edge of the LC-D64(1) split; some record lists lack 'including'; follow-up folder totals are as of the author's survey.",
+   "fix": "none"
+  }
+ ]
+}

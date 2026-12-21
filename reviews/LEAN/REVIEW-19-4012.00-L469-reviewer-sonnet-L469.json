@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L469",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-4012.00-L469.json",
+    "sha256": "7db80ce61ec4d0e9f117e4d07640a159a6c1149da5f85de0d421dc2b94d0c7dd"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "6e4681a1c1a8dcef4d39a45aee8027fe70649532d199fc8505adc7bbf6a51ccf"
+  },
+  "result": "HOLD",
+  "checked": "19-4012.00 Agricultural and Food Science Technicians: lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. 26 rows reproduced by script (0 covered, 4 partial [5528, 19782, 5530, 20531], 22 missing). O*NET re-derived from the pinned CSVs: tasks 5083-5108 (9 Core, 17 Supplemental), ratings rows 44246-44479, 12 software rows (7 Hot, 2 In Demand), occupation_data line 256, 0 emerging_tasks rows; all texts, types, IM values and cites match; tier C (18.0). Partials tested against the rating rule, certified L439 (3741-3750), L425, L420, L412, L427r2, L430, L404r2, L070c3 and the 19-4 siblings: 5528, 19782 and 5530 keep a record or report, and L414r3 12957 is correctly distinguished. 20531 (scheduled application) read against LC-D64(1) in CL-OWNER-DECISION-20261217-D64-r1.json: it allows partial where the task names scheduling staff work and missing where supervising only; certified siblings partial with scheduling are L437r2 20202, L463r2 18143, L373 21914, L351 7183, L414 12968, L267 21110, and supervise-only siblings L294 5572, L448 194 are missing, so the split is applied the same way. Sender-side lab rows use L186 point (3), L170 (4), L137 (2), L425 amendment (2) and L183 (3), all existing; L423 is not named as a holder in any row. 104 precedent strings matched to certified payloads, 12 related payloads give 20 as stated. Code cites resolved at be864ef97f (121 cite groups, none out of range): operations write on documents, Gmail send, booking-form staff requirement, approval types, inventory reasons, plan limits. Term searches (3,431 files) reproduce. Absolute-word sentences sampled (20) and all true. No unsourced law, board, licence or regulated claim; no clinical datum. String scan: no unclosed bracket, no ': .', no cut list.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "productGapsNote says 'the owner question of the L423 draft's note is named as a holder's question, not as ground for a rating'. That is false for this dossier. It names no L423 owner question and states that L423 FU-ATLAS-LAB-TEST-JOB 'is not named as a holder here'. The clause was copied from the 19-2032.00 dossier, where it is true. It is a wrong statement about the dossier's own content.",
+      "fix": "Delete the clause 'the owner question of the L423 draft's note is named as a holder's question, not as ground for a rating' from productGapsNote (keep 'No partial rests on D-381, on whether a business is a healthcare business or on an unruled owner question'). Then recompute the payload sha256."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 20531 (scheduled application, LC-D64(1)) is acceptable but at the edge: the author separates it from L415r2 16485 and L411r2 22154 (missing, plan or schedule projects / audit), a thin distinction. The row text keeps supervising, scouting and choosing chemicals as missing within the row.",
+      "fix": "none"
+    },
+    {
+      "severity": "minor",
+      "text": "Several record lists are written without 'including' and are incomplete: quote lines (a QuoteItem also has an optional product and a total), the time-log fields (the cost entry holds more than minutes, rate, cost and notes) and the booking fields. Nothing stated is false.",
+      "fix": "Optional: add 'including' before those lists."
+    },
+    {
+      "severity": "minor",
+      "text": "'No v1 upload is filed against ... a generated document' holds (DocumentInstance has no contact field; uploads allow images, pdf, csv, xlsx, xls, vcard, 10 MB). DocumentInstance does carry driveFileId and driveFileName and the document page has a Drive link, but Drive sits in the hidden connectors module and a link is not an upload.",
+      "fix": "none"
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up file totals (922 files, 789 entries; WORK-LEDGER 106/361/171 at the pin) reproduce today but the folder keeps growing, so they are as of the author's survey.",
+      "fix": "none"
+    }
+  ]
+}

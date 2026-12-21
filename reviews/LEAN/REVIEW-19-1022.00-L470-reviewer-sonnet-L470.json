@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L470",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1022.00-L470.json",
+  "sha256": "41a23ecdc792fd25508fc992584a74dca428a20e5baa32a7a374c4334f678eca"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f63425e8f692d12ea522356e42bcf01ec27b825c63b41d3a630059e1fb841b95"
+ },
+ "followupsVerdict": "PASS",
+ "result": "HOLD",
+ "checked": "Microbiologists (19-1022.00). Hashes match; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by own script against the pinned CSVs: 14 tasks (13 Core, 1 Supplemental) at task_statements.csv:4283-4296, every Task ID, text, type, IM value and row cite match (3685 Supplemental 3.71 ranked against Core), order and all 14 'above N' ranks recomputed from task_ratings.csv; 44 software rows at software_skills.csv:15668-15711 with 8 Hot and 4 In Demand, each row matches; occupation_data.csv:212, reported titles 1675/1677/1681/1682, related_occupations.csv:4002-4021, emerging_tasks.csv:84 (revision of 15213 adding 'and interpret the results') and tool rows 15669/15687/15706/15711 verified; relevance.csv:212 and scope allocation :545 checked. Row count 14 = tasks, 0 covered/1 partial (3681)/13 missing recounted. All 63 distinct path:line cites resolve with git show be864ef97f; read the equipment-register route (reusable-capabilities.controller.ts:423-431, owner-only) and form fields (workspace-assets-and-state-panel.tsx:118-128, aria-label at :260), bookings.controller.ts:204-207 and booking-form.tsx:245 (staff required in-app), the document generator route and its operations-write gate, Gmail DTO, compose-modal, v1-modules.ts:581-585, BUILD-MAP-001.md:1270/1386/1400 (D-263, D-381, D-395 as described), WORK-LEDGER.json:9294 (OQ-ALB-01). Searches reproduced on my own git archive of the pin: 3,431 files; microbiolog\\w*, bacteri\\w*, laborator(y|ies), specimens?, steriliz\\w*|sterilis\\w*, pathogens? 0 lines; cultures? 11 lines in 9 files (all business culture; each read); contaminat\\w* 1 line (crm-sequence-scheduler.service.ts:631); .emit search 1 line (document.extracted) and 'booking' 14; WORK-LEDGER 106/361/171 and 0 rows for each stated term; onboarding matcher replayed (food and water testing laboratory reaches Food & Beverage through 'food'; the others fall back to Consulting). Precedents: 38 'certified Lnnn row N' citations checked by script against the certified payload on disk (id, status, ledger, task text), 0 mismatches; 3681 partial matches L458 12929, L448 18613, L439 3747 and L433 20956 (all partial); lab acts (culturing, testing, microscopy, instruments, investigating, research, development) all missing like L458/L448/L441/L439/L431. Data rule: no health datum or specimen enters any record, row, journey step or service name (neutral 'Laboratory services', OQ-ALB-01 cited correctly); clinical row 3676 labelled clinical and missing; the L423 test-job draft is only referenced and its scope note (materials, products, water or effluent, never human or animal specimens) read in lean-L423/followups.json, which matches the receipt sha256. No law, board, licence, standard or 'regulated' claim: ttNote and licensing UNVERIFIED/unknown. Sampled the absolute-word sentences (about 30 read against code) and scanned every string for unbalanced brackets, ': .', empty brackets and cut ends: none. Counts that name atlas cc3a9e4 checked by git show of the ledgers at that commit: 19-1 payloads 12 reproduces; the related-occupation count does not (finding 1).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "derivedFrom states that of the 20 related occupations (related_occupations.csv:4002-4021) certified.py names 14 payloads 'at atlas cc3a9e4', listing L466 (17-3026.01), and that 'the other 6 related occupations have no certified payload there'. At cc3a9e4 (committed 12:46:15 -04:00; ledgers up to A512) the count is 13 certified and 7 not: 17-3026.01 L466 was first recorded in ledger A513 in commit 75e4b08 (12:55:18 -04:00, ledger file written 16:55:18Z, seven seconds after the author's span began), so it was not certified at the named commit. Reproduced with git show of the ledgers at cc3a9e4, b598655 (13/7) and 75e4b08 (14/6). The 12-payload count for 19-1 matches at cc3a9e4. A count that does not reproduce at its named commit is a hold.",
+   "fix": "Either name the commit that gives 14 and 6 (75e4b08, or today's HEAD 646702a) for the related-occupation count, or drop L466 and write 13 certified and 'the other 7'. Nothing else depends on L466: no row cites it. Keep the 12-payload 19-1 count at cc3a9e4. Re-run lean_check, lane_check and dutyscan and re-hash."
+  },
+  {
+   "severity": "note",
+   "text": "The shared timing.finalCheckUtc.note is copied word for word from the 33-3021.06 dossier and says the scan changed the never-store clause on rows 17549, 17548, 17544, 17556, 17542, 17558 and 17551 and that a cite on row 17550 was corrected; none of those rows exist in this dossier (its rows are 15212 ... 3685) and it has no never-store clause.",
+   "fix": "In the repair, state in this file's note only what the scan changed here (or that it changed nothing)."
+  },
+  {
+   "severity": "note",
+   "text": "Row 15213 names the L423 FU-ATLAS-LAB-TEST-JOB draft, which proposes a record of samples received and typed results for water, product or effluent tested for client businesses, while the dossier's data rule says no sample or specimen record enters KEYFLOW. The row is missing and the draft is only referenced as unbuilt and unruled, with its non-human scope quoted correctly, so no partial rests on it; the wording 'no ... sample ... record enters KEYFLOW' is about today's product.",
+   "fix": "Optional: add 'today' or 'as built'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 3681 and the journey say the Gmail composer is the one 'the contact page opens'; contact-detail-info.tsx:314 opens it only from the Alt email chip. The composer is also reached from the Invoices pages.",
+   "fix": "Optional rewording, as in the 33-3021.06 review."
+  },
+  {
+   "severity": "note",
+   "text": "Row 3683 context: the Settings > Compliance equipment register saves through an owner-only route (assertCapabilitiesOwner, reusable-capabilities.controller.ts:431) as the row says ('saved by the owner at operations write'); the register is the 'Register Equipment / Device Serial Asset' panel, not the Asset Registry that roleAccessNote says no role uses. Consistent; row is missing and the register is context only.",
+   "fix": "None."
+  }
+ ]
+}
