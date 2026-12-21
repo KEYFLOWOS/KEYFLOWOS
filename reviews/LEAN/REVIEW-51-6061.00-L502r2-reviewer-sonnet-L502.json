@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L502",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6061.00-L502r2.json",
+  "sha256": "f984d6a32e279431a3afa9e20d89dfb72466f95e4eb586235470cf24521b8f86"
+ },
+ "revisionOf": {
+  "file": "LEAN-51-6061.00-L502.json",
+  "sha256": "dca3f863d49b865358f7055efb2128d36f1a5fcb84e098203cc110dd3fd99bcf"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 51-6061.00 Textile Bleaching and Dyeing Machine Operators and Tenders, r2 against r1, after my HOLD in REVIEW-51-6061.00-L502-reviewer-sonnet-L502.json (one reason: scopeStatement cited OQ-ALB-01 at WORK-LEDGER.json:9268). Hashes: r2 f984d6a3...8b86 and r1 dca3f863...cd99bcf matched the stated values. Key-level JSON diff by script: the only keys that differ are batch (L502 to L502r2), scopeStatement, and the new key revision; every other top-level key, including productGaps (23 rows, identical, 22 missing and 1 partial recounted), is equal. scopeStatement of r1 with the one token 9268 replaced by 9294 equals r2 exactly; 9268 occurs once in r1 and 0 times in r2. At pin 8a79663928 (git show only, no checkout) docs/reconstruction/WORK-LEDGER.json line 9294 is the line '\"id\": \"OQ-ALB-01\",' and line 9268 opens the OQ-ALA-R4 entry. The revision object lists all three changes (scopeStatement, batch, revision) and names the earlier review. lean_check with --onet /tmp/claude-0/onet31/db_31_0_csv printed LEAN_OK; lane_check on both payloads printed LANE_OK; dutyscan.py r2 plus LEAN-45-2091.00-L502.json printed DUTYSCAN_OK. Nothing else changed, so the O*NET facts, cites, ratings and counts I verified in the r1 review stand unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Earlier HOLD reason (wrong WORK-LEDGER line for OQ-ALB-01) is fixed. The earlier minor wording note on row 13368 / 14129 (L004 'quantities by weight' versus fractional units) is unchanged by design and is not a hold.",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "followups.json (rows [], amendsDrafts [])",
+   "verdict": "unchanged, sha256 dec1a47481f37bf25a867fbb36ce27134a07c72722de78dfd2b5591d6cb07622; my earlier PASS stands."
+  }
+ ]
+}

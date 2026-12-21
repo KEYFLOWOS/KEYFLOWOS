@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L502",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6061.00-L502.json",
+  "sha256": "dca3f863d49b865358f7055efb2128d36f1a5fcb84e098203cc110dd3fd99bcf"
+ },
+ "result": "HOLD",
+ "checked": "51-6061.00 Textile Bleaching and Dyeing Machine Operators and Tenders (23 tasks), author pin 8a79663928 (never checked out), atlas 6732591. Hashes matched. python3 /home/user/atlas/tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv <file> printed LEAN_OK; python3 /home/user/atlas/tools/lane_check.py <both payloads> printed LANE_OK; python3 /home/user/work/scratch/dutyscan.py LEAN-45-2091.00-L502.json LEAN-51-6061.00-L502.json printed DUTYSCAN_OK. O*NET by my own script: 23 tasks at task_statements.csv:16760-16782 (11 Core, 12 Supplemental), every id, text, type, IM value and row number equal the CSVs, ratings 147413-147619 (207 rows), all 23 ranks recomputed and equal, software_skills.csv:30518-30525 (8 rows, 7 Hot, 0 In Demand), no emerging tasks, occupation_data.csv:881, relevance.csv:881 (12.0, C) and :1020 Textile dyeing technician, lane allocation :616. related_occupations.csv:16282-16301 are Index 1-20 and 51-6011.00 at 16287 is Index 6. All cites resolve at the pin and I read the cited lines (bookings.controller.ts:170-179 notes route at bookings write, booking-detail-drawer.tsx:530-562 notes edit wired from page.tsx:1053, booking-form.tsx:245 staff required, schema.prisma:3867 six statuses, Quote.notes and acceptedAt, commerce-actions.dto.ts:117-128 Gmail to/subject/htmlBody and no attachment, plus the shared calendar, contact note, custom field, Staff preset and approval cites). Term counts recounted: dyes?|dyeing|dyed 0, bleach 0, textiles?|fabrics? 0, yardage 0 over 3,431 files; emit 0 for the dye patterns and 14 for booking. Onboarding replay: textile and dye phrases fall back to Consulting. Each of the 78 'certified Lxxx row N' references matched text, status and ledger file against the current certified payload; partial row 14129 matches L485 4944, L479 10063, L474 12702, L498 10272, L497 11908, L428 14591, L386 19472 (all partial) and the 51-6 siblings L416 (32 missing), L482 (28 missing), L457 and L468 (all missing), L494r2 (20932 partial only), L410r2, L212c1, L091c3 as stated. 23 rows = 0 covered, 1 partial, 22 missing by script. WORK-LEDGER: counted 106/361/171 rows and 0 rows for the dye/bleach/textile pattern; but the cite WORK-LEDGER.json:9268 for OQ-ALB-01 is wrong (see finding). Absolute-word sentences: 76 extracted, 20+ checked against code (operator has no General approval filing at operations read, no document generator for the operator, no staff-less booking step, no stock feature claimed, owner-only register, nine approval types). Hidden gate checked as for the sibling. No law, board, licence or 'regulated' claim; ttNote and licensing UNVERIFIED. ownedEvents empty. String scan of 392 strings clean.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Wrong WORK-LEDGER line. scopeStatement cites OQ-ALB-01 at docs/reconstruction/WORK-LEDGER.json:9268. At pin 8a79663928 line 9268 is the opening brace of the OQ-ALA-R4 entry; the \"id\": \"OQ-ALB-01\" line is 9294. Every WORK-LEDGER line must match the id line.",
+   "fix": "Change WORK-LEDGER.json:9268 to WORK-LEDGER.json:9294 in the scopeStatement of LEAN-51-6061.00 and regenerate; change nothing else."
+  },
+  {
+   "severity": "note",
+   "text": "The one partial row 14129 (record production information such as yardage, temperatures, tensions and speeds) is a record kept as the duty, rated partial on the recording only like L498 10272, L497 11908, L474 12702 and L485 4944; the 22 machine, weighing, dosing, inspecting, testing, conferring and handling rows are missing with certified precedents; no partial rests on an unruled owner question, and no clinical datum or named session is involved.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13368 / 14129 followUp say L004 FU-ATLAS-RECIPE-STOCK asks for 'quantities by weight on stock'; its note asks for fractional units on stock (the L137 amendment words it the same way). Loose wording, not a wrong holder.",
+   "fix": "optional: say 'fractional quantities'"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent batch labels such as L190c2, L101c3, L122c2 are payload file names, not the ledgers' authorBatch (D11, D01, D12); every named row's text, status and ledger file match the current certified payload (checked by script, 60 refs in 45-2091.00 and 78 in 51-6061.00).",
+   "fix": "none"
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "item": "followups.json rows [] and amendsDrafts []",
+   "verdict": "OK. No new row and no amendment, so nothing to be new or to name a base draft. Every holder named was read in /home/user/work/drive/ and holds what the row says: L070 FU-ATLAS-FARM-PRODUCTION-RECORD points (1) places, (2) batch, (5) harvest entries with quantity, unit and grade added to stock, and its note names weighed and fractional stock; the L137 amendment of L040 FU-ATLAS-PRODUCE-INTAKE point (1) (gross, tare, net weight, scale, member who weighed); L004 FU-ATLAS-RECIPE-STOCK (fractional units on stock first); L046 FU-ATLAS-PRODUCTION-ORDER points (1), (3), (5) with the L207 (process readings), L304 (shift entry per order and operator) and L381 (machine set-up per product and step) amendments, each point (1); L017 amendment of L003 FU-ATLAS-EQUIPMENT-REGISTER; L006 FU-ATLAS-ORDER-DELIVERY; L033 FU-ATLAS-PUBLIC-BODY-SCOPE all exist; FU-ATLAS-WORK-ORDER is in the research followups.json. My own counts reproduce: 789 FU- entries in rows and amendsDrafts across the drive and lean-L* follow-up files; 'dye|dyeing|bleach' 0 entries, 'textile' 1 (FU-ATLAS-STYLE-SPEC, L128), tractor pattern 5 entries (L214 x3, L367, L331), weighing pattern 9 entries (L225, L339, L214, L300, L362, L137 x2, L169, L427), '45-2091.00|51-6061.00' 0; WORK-LEDGER 106 in_flight, 361 follow_ups, 171 owner_queue (638 rows), 0 rows for either term pattern."
+  }
+ ]
+}
