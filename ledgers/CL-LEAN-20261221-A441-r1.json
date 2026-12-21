@@ -1,0 +1,172 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A441-r1",
+  "ledgerSequence": "A441",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L397",
+  "timestampUtc": "2026-12-21T06:05:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L397",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "25-1122.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "25-1122.00",
+      "title": "Communications Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L397",
+      "authorBatch": "L397",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1122.00-L397.json",
+        "sha256": "deed5030176b7a139d9a0708ad785d2d44fcbf45a0f4443bb2e2cfc32180526e",
+        "bytes": 77237,
+        "driveFileId": "1WINw3qvlRMcQ_DfHZSIBYBdeUZS1nQev",
+        "receiptFile": "LEAN-25-1122.00-L397-receipt.json",
+        "receiptSha256": "63bfcffc14f4ca162dc1ab24bdf5addfc3c7ce3c9aa250a61c0bd9e5a75e04bf",
+        "receiptDriveFileId": "1xsfih1o9OlXCdpg9ABCFdJPeMza5exRS"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L397",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1122.00-L397-reviewer-sonnet-L397.json",
+        "sha256": "accdd278cd273692ea9ea9d6fb4caa372abe57a4d254d957d2dc045409a6abf4",
+        "branchPath": "reviews/LEAN/REVIEW-25-1122.00-L397-reviewer-sonnet-L397.json",
+        "driveFileId": "1NWz8uqtEo9FgTcRCxpLhXwpH9dDYQyo5",
+        "receiptSha256": "3aeb1f6234a23e317458f0a88b432cbafa4d93c915c4e5f6851be4d3335e2d4f",
+        "receiptDriveFileId": "1AsbLKsBFScuSs-EqGoQjrhp_K7EwRFqN",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-25-1122.00-L397.json), the only revision, whose review is a PASS (no HOLD, no earlier review, no revision field; so no holdReview and no priorReview). Tier C (payload relevance: tier C, score 27.4, relevance.csv:328; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-1122.00: 23 rows: 0 covered, 7 partial (6289, 6292, 6293, 6299, 6295, 6308, 6304), 16 missing (6288, 6290, 6301, 6291, 20091, 6298, 6294, 6300, 6297, 6303, 6307, 6305, 6302, 6306, 21126, 6309). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L397, batch 'L397', as found. Not a supersession: 25-1122.00 was never lean-certified before. Batch scope: the author's brief also named 39-9099.00, which the coordinator dropped (no task statements in the pinned O*NET CSVs); only 25-1122.00 is recorded. The review brief for L397 contained a stray item about another batch (item 17: 51-3023.00, 14 rows, a FU-ATLAS-PRODUCTION-ORDER amendment); the reviewer said it does not describe this batch (payload hashes match and hold 25-1122.00 with no amendment) and ignored it; nothing from it was applied.",
+        "counts": {
+          "rows": 23,
+          "covered": 0,
+          "partial": 7,
+          "missing": 16,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6289",
+              "6292",
+              "6293",
+              "6299",
+              "6295",
+              "6308",
+              "6304"
+            ],
+            "missing": [
+              "6288",
+              "6290",
+              "6301",
+              "6291",
+              "20091",
+              "6298",
+              "6294",
+              "6300",
+              "6297",
+              "6303",
+              "6307",
+              "6305",
+              "6302",
+              "6306",
+              "21126",
+              "6309"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L397, one occupation; as the author names them (derivedFrom): new dossier, batch L397; row texts adapted from the certified L394 dossier (25-1051.00, CL-LEAN-20261218-A440-r1.json, payload sha256 b22d3f9b3b76...), whose pin 632f620b51 this batch fetched (a deeper `git fetch origin main` in the shallow clone) so that every one of its path:line cites could be carried to this batch's pin 6b50cc4fe6 by script (linemap.py and translate.py in /home/user/work/scratch/L397gen: a line-by-line difflib match of each cited file between the two commits; `git diff --stat` between the two commits over the 46 product files L394 cites lists 18 that differ; in each, every line L394 cites was found again with the same content, and each cite whose line moved was renumbered); new and changed text (rows 6291, 20091, 6289, 6299 and 21126, the records, journey, roles, tools and notes) was written for this occupation and its new cites read on this pin; rows rated against the 17 certified dossiers of minor group 25-1, read by script (prec.py) and each payload matched by its sha256 against the ledgers in state/ATLAS-STATE.json ledgersReplayed order on the atlas checkout at 5f577e6: L296 (25-1011.00), L267 (25-1022.00), L299 (25-1031.00), L387 (25-1042.00), L239c1 (25-1043.00), L394 (25-1051.00), L378 (25-1054.00), L377 (25-1066.00), L364r2 (25-1071.00), L291 (25-1072.00), L368r2 (25-1081.00), L324 (25-1111.00), L366 (25-1113.00), L289 (25-1123.00), L382r2 (25-1192.00), L357 (25-1193.00) and L348 (25-1194.00), and against LEAN-27-2012.00-L177c3.json for row 21126",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as the payload's sources.product states; every product cite is path:line on it)",
+        "minorFindings": [
+          "[note] Journey and record say each student's attendance is one priced booking marked Complete; completing a booking with a contact emits booking.completed (bookings.service.ts:720), which can send the booking-completed and review-request emails to a student with an email and draft an invoice when the service has a price. The dossier does not mention this side effect. (suggested fix: Optionally add that the attendance service should carry no price, and that completing bookings emails the student.)",
+          "[note] ownedEventsNote says the emit search 'finds no emitter' for 'training.' and 'course.', but the search term list has course and not training. A git grep of apps/server/src finds no emit of 'training.' either, so the conclusion holds. (suggested fix: Name 'training' in the search terms.)",
+          "[note] Lecturer expenses write row does not say it is a per-member grant above the Staff preset's expenses read (the other grants do). (suggested fix: Add 'a per-member grant'.)",
+          "[note] Cites to lean-L068/followups-r2.json and similar are folder paths that the drive copies carry as LEAN-L068-followups.json; ids match. (suggested fix: None.)"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L397",
+        "file": "LEAN-L397-followups.json",
+        "sourceFile": "followups.json (batch folder L397; the file of record, accepted by the PASS review)",
+        "sha256": "a7d1837d9d088c9350ce545706a819cf84e44c9282ef33082e3cee7017bb0acb",
+        "driveFileId": "1ARGMlVc1SuArGKfP579FlJqRMev5OG0B",
+        "receiptFile": "LEAN-L397-followups-receipt.json",
+        "receiptSha256": "7b06c428a0a9fdd67459d3ace0e92c0c65f0c7c3cda9fd3ca30f7f409bc9674e",
+        "receiptDriveFileId": "1-KuokzQz_UeCVwD4Ga6BT4Nb_IB0d4dG",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L397",
+        "review": {
+          "files": [
+            "REVIEW-25-1122.00-L397-reviewer-sonnet-L397.json"
+          ],
+          "result": "PASS",
+          "note": "named as followUpVerdict (sha256 a7d1837d...) in REVIEW-25-1122.00-L397-reviewer-sonnet-L397.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L397",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "a7d1837d9d088c9350ce545706a819cf84e44c9282ef33082e3cee7017bb0acb"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "0 new rows, 0 amendments. Every gap is held by the drafts named in the follow-up file or is an act with no record of its own (rating rule; author judgement).",
+          "Cites pinned to KEYFLOWOS 6b50cc4fe6. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L397: 0 new rows, 0 amendments."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L397 (one new occupation under LC-D65), certified from its r1, which has a PASS review; relevanceTier 'C' on the entry. Shape of CL-LEAN-20261218-A440-r1.json.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty', as the payload's sources.product states; every product cite is path:line on it)",
+    "Authors, as each file declares, recorded as found: payload session_017o9EBhgSujo8htk3tDp9Gr/author-L397, batch 'L397'; follow-up file session_017o9EBhgSujo8htk3tDp9Gr/author-L397. Reviewer reviewer-sonnet-L397 (claude-sonnet-5-5); recorder recorder-L397 (this session). No session is two of these.",
+    "Counts (from the file, by script): 25-1122.00: 23 rows: 0 covered, 7 partial (6289, 6292, 6293, 6299, 6295, 6308, 6304), 16 missing (6288, 6290, 6301, 6291, 20091, 6298, 6294, 6300, 6297, 6303, 6307, 6305, 6302, 6306, 21126, 6309)",
+    "Follow-ups: 0 new rows, 0 amendments (no new follow-up rows and no amendments to record).",
+    "The review brief for L397 contained a stray item about another batch (item 17: 51-3023.00, 14 rows, a FU-ATLAS-PRODUCTION-ORDER amendment); the reviewer said it does not describe this batch (payload hashes match and hold 25-1122.00 with no amendment) and ignored it; nothing from it was applied.",
+    "Reviewer backlog (left in the review file; nothing edited): [note] Journey and record say each student's attendance is one priced booking marked Complete; completing a booking with a contact emits booking.completed (bookings.service.ts:720), which can send the booking-completed and review-request emails to a student with an email and draft an invoice when the service has a price. The dossier does not mention this side effect. (suggested fix: Optionally add that the attendance service should carry no price, and that completing bookings emails the student.) || [note] ownedEventsNote says the emit search 'finds no emitter' for 'training.' and 'course.', but the search term list has course and not training. A git grep of apps/server/src finds no emit of 'training.' either, so the conclusion holds. (suggested fix: Name 'training' in the search terms.) || [note] Lecturer expenses write row does not say it is a per-member grant above the Staff preset's expenses read (the other grants do). (suggested fix: Add 'a per-member grant'.) || [note] Cites to lean-L068/followups-r2.json and similar are folder paths that the drive copies carry as LEAN-L068-followups.json; ids match. (suggested fix: None.)",
+    "Inputs verified: every file was hashed in full before upload and matched the sha256 its review names (payload, follow-up file). All were copied byte-exact to /home/claude/up/L397 and uploaded to Drive Claude/ (follow-up file as LEAN-L397-followups.json, the payload, the review), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L397/receipts/.",
+    "Lean total: 653 before, 654 after: one net-new id, never lean-certified before."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 653,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) at CL-LEAN-20261218-A440-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 654
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

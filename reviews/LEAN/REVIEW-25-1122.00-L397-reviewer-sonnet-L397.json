@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L397",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1122.00-L397.json",
+  "sha256": "deed5030176b7a139d9a0708ad785d2d44fcbf45a0f4443bb2e2cfc32180526e"
+ },
+ "result": "PASS",
+ "checked": "25-1122.00 (Communications Teachers, Postsecondary) only. Hash matched; lean_check LEAN_OK and lane_check LANE_OK on the payload. O*NET by script: 23 tasks (6533-6555; 20 Core, 3 Supplemental), every id, statement, type, IM value, row cite and the Core-then-importance order, all 23 'above N' ranks, 35 tools (19750-19784; 12 Hot, 3 In Demand), occupation_data:328, emerging_tasks 0 rows, relevance.csv:328 and LC-D65 tierCAll all reproduce. productGaps recount: 23 rows, 0 covered, 7 partial (6289, 6292, 6293, 6299, 6295, 6308, 6304), 16 missing, as stated. The 'N of M agree' count for each of the 21 matched tasks reproduces against the 17 hash-matched certified 25-1 payloads; the 8 differing rows are the L364r2/L291 health-teaching rows (D-381) named on the rows; all 35 'Lnnn row N (occ, status)' precedent citations checked against their payloads (the one flagged was my regex, row 5847 is L394 25-1051.00 missing as stated). 78 distinct path:line cites resolved with git show 6b50cc4fe6 and the cites that carry weight read: documents.controller.ts:21 (HiddenModuleWrites legal/operations, generate and status routes), documents.service.ts updateStatus/approval and sendDocumentEmail (actor, else first member), document page status options and text download, nav-config:279, Settings>Business profile>Outputs, DocumentInstance has no contact field, calendar dialog body (no contact/staff/attendee), Mark done, Complete/No-show buttons, bookings routes (write), staff and availability routes, clash rule 1366-1380, public page staffId||undefined, contacts/notes/custom-field routes and the nine custom-field types, plan limits (staff 1/5, warehouses 1/3), reminder window 23-25h with Gmail and setting>0, policy-engine refund >500 Tier 3 and discount >20% Tier 2, nine approval types and filing levels, approve at operations write, Staff preset, v1-modules.ts Events/Procurement/Suppliers/Community-Learn defer rows. Role access is honest: the document generator is only given to roles holding operations write and settings read. Term search reproduced by script over 3,438 files (0 for syllab, lecturer, journalis, public speaking, media criticism, oral tradition, grant proposal, rehears; 1 each for theat(re|er), office hours, postsecondary|university|college, curricul) and the emit search (0); WORK-LEDGER at 6b50cc4fe6 counts 106/361/171 and 0 hits for the 12 terms. 56 absolute-word sentences (no/only/cannot/nothing/none/never) listed by script and the code-bearing ones checked (no contact link on a document, no template naming a syllabus, calendar dialog fields, Staff preset none levels, Asset Registry, ownedEvents none, emit search); none false. ownedEvents is empty with a note; no T&T law, body, licence or 'regulated' claim is stated (UNVERIFIED, none named). The brief's item 17 text (51-3023.00, 14 rows, FU-ATLAS-PRODUCTION-ORDER amendment) does not describe this batch, whose payload hashes match and hold 25-1122.00 with no amendment; those items were not applied.",
+ "followUpVerdict": {
+  "file": "followups.json",
+  "sha256": "a7d1837d9d088c9350ce545706a819cf84e44c9282ef33082e3cee7017bb0acb",
+  "result": "PASS",
+  "text": "Zero new rows and zero amendments, as stated, so nothing can duplicate. Searched the full restored set after the coordinator's message: /home/user/work/drive/ holds 810 LEAN-L*-followups*.json files (821 files in all; FU-INDEX.json lists 214 distinct ids) and lean-L*/ folders add 23 more followups*.json, 835 files searched together (the author searched 223 before the restore finished). 'public speaking', 'student production', '25-1122', 'communications teacher', 'media criticism' and 'oral tradition' find 0 files other than this batch's own. The one new 'journalis' hit outside the author's list (LEAN-L088) is a PR-agency media-relations draft, unrelated. All eight drafts named on rows (FU-ATLAS-STUDENT-RECORD L068 with L239 amendment, SLOT-CAPACITY L002, STAFF-FILE L004, MEETING-SCHEDULE L013, SUPPLIER-BILL-DETAIL L023, PUBLIC-BODY-SCOPE L033, DONATIONS L049 with L183 amendment, CASTING-BREAKDOWN L091 with L177 amendment) exist in FU-INDEX.json, and the L239, L177 and L183 amendments hold the points the rows cite. lean_check on followups.json prints problems and lane_check prints CODE_NOT_CLAUDE_LANE because both tools read dossiers, not follow-up files; not a defect."
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Journey and record say each student's attendance is one priced booking marked Complete; completing a booking with a contact emits booking.completed (bookings.service.ts:720), which can send the booking-completed and review-request emails to a student with an email and draft an invoice when the service has a price. The dossier does not mention this side effect.",
+   "fix": "Optionally add that the attendance service should carry no price, and that completing bookings emails the student."
+  },
+  {
+   "severity": "note",
+   "text": "ownedEventsNote says the emit search 'finds no emitter' for 'training.' and 'course.', but the search term list has course and not training. A git grep of apps/server/src finds no emit of 'training.' either, so the conclusion holds.",
+   "fix": "Name 'training' in the search terms."
+  },
+  {
+   "severity": "note",
+   "text": "Lecturer expenses write row does not say it is a per-member grant above the Staff preset's expenses read (the other grants do).",
+   "fix": "Add 'a per-member grant'."
+  },
+  {
+   "severity": "note",
+   "text": "Cites to lean-L068/followups-r2.json and similar are folder paths that the drive copies carry as LEAN-L068-followups.json; ids match.",
+   "fix": "None."
+  }
+ ]
+}
