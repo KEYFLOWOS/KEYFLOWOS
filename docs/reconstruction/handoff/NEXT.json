@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "acd110d77281e018621b4d4790d187b3efe3d874"
+  "v1_main_sha": "8273808dfee463fc786e52f90a84401c33e2c9a8"
  },
  "actions": {
   "claude": {
@@ -314,60 +314,11 @@
     "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
    },
    {
-    "id": "FU-L-013",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Stale spec paths after M189 moves; the two moved live specs not yet seen green"
-   },
-   {
     "id": "FU-L-030",
     "lane": "web",
     "priority": "P1",
     "source": "follow-up",
     "title": "DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove the door (phase 1 batch 1)"
-   },
-   {
-    "id": "FU-L-053",
-    "lane": "both",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Phase 1 reviewer notes: FU-CONVERSION-REPS-REVENUE revenue shown by default when the option is omitted (fail open); RR-MODEL-LIFECYCLE-GUARD refuses nothing until OQ-3 is answered; FU-TEST-FLAKES cites D-323 which is not in BUILD-MAP; RR-LEGACY-FALLBACK-REMOVE and RR-DISPATCH-NO-BLIND-RETRY edited Release 0 suites (check no assertion weakened) (phase 1 batch 3)"
-   },
-   {
-    "id": "FU-L-055",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Status-based money figures on the Sales screen withheld without revenue read (D-394, OQ-STATE-03)"
-   },
-   {
-    "id": "FU-L-064",
-    "lane": "both",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "CATALOG-GAPS: New service from Schedule; services in the invoice and quote line pickers; product tax field after an owner ruling (journeys B1-B3)"
-   },
-   {
-    "id": "FU-L-070",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Customers AOV Trend chart draws hard-coded history for revenue readers: show real data or remove it (no fake data, D-392)"
-   },
-   {
-    "id": "FU-L-071",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Reminder overclaims left: use-pipeline-actions.ts:336 'Reminder sent' on delivered:false; revenue-actions-tab.tsx:169 'Reminder queued' when only logged; AR queue 'was sent' on delivered:false; composer onSent paths in invoices-panel, invoices/[id], invoices/page (reminder-honesty build)"
-   },
-   {
-    "id": "FU-L-074",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Autopilot promises while KEY is off: directory page 'on autopilot', invite share text 'run my business on autopilot' and '50 AI credits', AI control 'Full Autopilot', Automations 'Autopilot' tab, CRM Autopilot panel (plan-table build; D-384/D-389)"
    },
    {
     "id": "FU-L-076",
@@ -377,25 +328,74 @@
     "title": "Scrub the production server address and owner email addresses from tracked files on main (DEPLOYMENT.md, deploy-prod.ps1 (move to an env var), render.yaml, a mockup); git history keeps them (owner told)"
    },
    {
-    "id": "FU-L-080",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "New and edit invoice pages do not send productId, so the server's whole-units check never runs there; send productId on stock lines"
-   },
-   {
-    "id": "FU-L-089",
-    "lane": "gate",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "PIPE-NEW-1: nothing detects a PR head whose required checks are missing or late (a delayed pull_request event looked like a dropped one for about 17 minutes), and the main-red issue is never closed on a green main"
-   },
-   {
     "id": "FU-L-091",
     "lane": "web",
     "priority": "P1",
     "source": "follow-up",
     "title": "Automations: updateCrossModuleWorkflow uses the wrong path prefix (/flow/ instead of /api/flows/), so every workflow save errors (RND-C rule E, live door)"
+   },
+   {
+    "id": "FU-STATUS-ALIAS-GUARDS",
+    "lane": "gate",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Guards G-ALIAS-1 to 4 in next.mjs --check (every merged wave record's packets resolve, a closed row's plan ids read done, alias tokens unique and id-shaped, stale PARTIAL warned), and the gate side of OQ-ALIAS-02: docs-wave records carry kind: docs and the wave-record validator accepts it. status.mjs today only throws on a bad token on a row that aliases a plan id, and skips kind: docs records; no existing docs-wave record carries the field; and option E (record section 6, going forward): finish-squash.sh and compact.sh write a \"Packet: <plan id>\" trailer that commitEvidence reads from the body"
+   },
+   {
+    "id": "FU-L-002",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Preflight that checks the Production environment settings"
+   },
+   {
+    "id": "FU-L-004",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Pin actions/checkout by commit"
+   },
+   {
+    "id": "FU-L-009",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Dependabot moderate and low advisories (triage)"
+   },
+   {
+    "id": "FU-L-021",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "socket.io-adapter 2.5.9 advisory follow-up"
+   },
+   {
+    "id": "FU-L-058",
+    "lane": "web",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "MOUNT-QUOTES follow-ups: repoint the bare ?tab=pipeline buttons; remove FinancePipeline and the unmounted payment-record modal (D-394, OQ-STATE-28, OQ-STATE-30)"
+   },
+   {
+    "id": "FU-L-059",
+    "lane": "both",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Rename continental-ops to trade-ops (option A of TENANT-NAMED-SURFACES.md), old routes and module key kept as aliases, business_events rows never rewritten (D-394, OQ-HB-13, D-388)"
+   },
+   {
+    "id": "FU-L-075",
+    "lane": "web",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Custom domain panel says custom domains come with the KeyFlow plan; the plan table has none (plan-table build)"
+   },
+   {
+    "id": "FU-L-083",
+    "lane": "web",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Tests for the save paths in invoices-panel, quotes-panel and the composer's invoice save, and an edit page load of 2.5 (DECIMALS-WEB review DEC-3)"
    }
   ],
   "antigravity": [
@@ -413,13 +413,6 @@
     "title": "Genome evolution, constitution, document-pack, gate-refusal and audit-decision surfaces projected by revenue scope (returned 2026-11-23 inside pkt/V1-FU-GENOME-SURFACES-REVENUE, never merged, never tracked)"
    },
    {
-    "id": "FU-L-068",
-    "lane": "server",
-    "priority": "P0",
-    "source": "follow-up",
-    "title": "Two marketplace order routes need the revenue-read projection that the site order routes have (D-100; private detail, D-24)"
-   },
-   {
     "id": "FU-L-069",
     "lane": "server",
     "priority": "P0",
@@ -432,20 +425,6 @@
     "priority": "P1",
     "source": "follow-up",
     "title": "The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861-864); RND-M section 6.2 projects the decisions route by revenue scope only and leaves all four open"
-   },
-   {
-    "id": "FU-KEY-DIRECT-GATEWAY-METERING",
-    "lane": "server",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Meter the services that still call the model gateway outside the usage service (RND-P packets B and C; packet A, the census, is FU-KEY-DIRECT-GATEWAY-METERING-A): 30 call sites in 17 files (16 live); the spend caps on main do not cover them (the P443 RETURN #273 7387561718 said otherwise); see RND-P"
-   },
-   {
-    "id": "FU-KEY-DIRECT-GATEWAY-METERING-A",
-    "lane": "server",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "RND-P packet A: shrink-only census of direct model-gateway callers (the guard first; no behaviour change; the matcher unwraps receiver casts, including to any). Starts once P443 R3 is merged; needs no owner answer"
    },
    {
     "id": "FU-L-014",
@@ -490,18 +469,39 @@
     "title": "FU-PROPOSAL-MONEY-TAG: untagged legacy rows still decided by wording; definition of done says fail closed (phase 1 batch 2)"
    },
    {
-    "id": "FU-L-043",
-    "lane": "server",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "SWP-CENSUS-V1-B: one connector route's guard differs from the connectorauth ruling (private detail, D-24) (phase 1 batch 2)"
-   },
-   {
     "id": "FU-L-056",
     "lane": "server",
     "priority": "P1",
     "source": "follow-up",
     "title": "FU-STOCK-ADJUST-AND-SHEETS-FLOOR: adjustInventory and the Google Sheets stock apply respect the D-139 reserved floor and lock; the Excel import movement names its uploader (D-394, OQ-STATE-04)"
+   },
+   {
+    "id": "FU-L-082",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Product list returns the raw inventoryMode, so a product with stock rows but no mode is not treated as whole-units by the forms; return the resolved mode (DECIMALS-WEB review DEC-1)"
+   },
+   {
+    "id": "FU-L-101",
+    "lane": "server",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "KEY cortex chat builds its own tool menu (FLOW mirrors plus dotted organ tools) filtered by the unconditional v1 removals only, so it offers tools for modules v1 hides (RND-I I-1)"
+   },
+   {
+    "id": "FU-L-006",
+    "lane": "server",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Authority-inventory classifier stops early if its cursor row is deleted"
+   },
+   {
+    "id": "FU-L-015",
+    "lane": "server",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Campaign and ticket checkout closed answers pinned at unit level only"
    }
   ]
  },
@@ -509,11 +509,6 @@
   "RND-REPORTS-ZONED-RANGE": [
    {
     "id": "FU-EXPENSE-DATE-UTC-MIDNIGHT",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
-    "id": "FU-REPORTS-ASOF-ZONED",
     "priority": "P1",
     "state": "needed"
    }
@@ -526,11 +521,6 @@
    },
    {
     "id": "DOD-DETERMINISM-PASS",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
-    "id": "FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN",
     "priority": "P1",
     "state": "needed"
    },
@@ -610,17 +600,7 @@
     "state": "needed"
    },
    {
-    "id": "FU-WIN-ORCHESTRATE-CLI-EXIT1",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
     "id": "JOURNEY-H-BOOKS",
-    "priority": "P1",
-    "state": "needed"
-   },
-   {
-    "id": "NAV-B-HIDE-ALIASES",
     "priority": "P1",
     "state": "needed"
    },
@@ -630,22 +610,12 @@
     "state": "needed"
    },
    {
-    "id": "CANON-TRUTH-LABEL-LINT",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
     "id": "FU-ATLAS-FINANCE-JOURNEY",
     "priority": "P2",
     "state": "needed"
    },
    {
     "id": "FU-ATLAS-PRESET-SCOPES",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-ATLAS-VOICE-BOOKING-UNVERIFIED",
     "priority": "P2",
     "state": "needed"
    },
@@ -660,27 +630,7 @@
     "state": "needed"
    },
    {
-    "id": "FU-BPM-PAYLINK-HOSTS",
-    "priority": "P2",
-    "state": "not_needed"
-   },
-   {
-    "id": "FU-BRANCH-P41-CENSUS-DELETE",
-    "priority": "P2",
-    "state": "not_needed"
-   },
-   {
-    "id": "FU-CAL-DRAWER-REFRESH",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
     "id": "FU-CED-CREATE-WHATSAPP-AUTOFILL",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-CED-DRAWER-ANIMATION-PHONE",
     "priority": "P2",
     "state": "needed"
    },
@@ -698,11 +648,6 @@
     "id": "FU-CED-SERVER-CLEAR-INTERNAL-NOTE",
     "priority": "P2",
     "state": "needed"
-   },
-   {
-    "id": "FU-CHILD-BRIEF-AGENT-CONTROL",
-    "priority": "P2",
-    "state": "not_needed"
    },
    {
     "id": "FU-CLW-DISMISS-NETWORK-COPY",
@@ -725,34 +670,14 @@
     "state": "needed"
    },
    {
-    "id": "FU-EBUSY-SUPERVISOR-HARNESS",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-FLOW-ROUTER-PREFIX-ORDER",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
     "id": "FU-G-ALIAS-5-TEST-PINS",
     "priority": "P2",
     "state": "needed"
    },
    {
-    "id": "FU-GUARD-CHAT-APPROVAL-HONESTY",
-    "priority": "P2",
-    "state": "not_needed"
-   },
-   {
     "id": "FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE",
     "priority": "P2",
     "state": "needed"
-   },
-   {
-    "id": "FU-KEY-WS-TEXT-TYPE",
-    "priority": "P2",
-    "state": "not_needed"
    },
    {
     "id": "FU-KMA-MT07-PART-A-MANIFEST",
@@ -761,11 +686,6 @@
    },
    {
     "id": "FU-KTDH-CENSUS",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-KTDH-STOREFRONT",
     "priority": "P2",
     "state": "needed"
    },
@@ -786,11 +706,6 @@
    },
    {
     "id": "FU-PIPELINE-STEP-LOG-PERSIST",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-PLAN-STALE-PREMISES",
     "priority": "P2",
     "state": "needed"
    },
@@ -855,42 +770,12 @@
     "state": "needed"
    },
    {
-    "id": "FU-SERVER-CASHFLOW-FORECAST-CURRENCY",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-SERVER-TEST-AWARENESS-DATE-TIE",
-    "priority": "P2",
-    "state": "not_needed"
-   },
-   {
     "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
     "priority": "P2",
     "state": "needed"
    },
    {
-    "id": "FU-SOCIAL-PUBLISHED-ON-ALL-FAILED",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-SOT-FAILED-READ-EMPTY-LIST",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
     "id": "FU-SOT-ORDERS-DOOR-SCOPE",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-SOT-STALE-ROWS-ON-SWITCH",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE",
     "priority": "P2",
     "state": "needed"
    },
@@ -910,22 +795,7 @@
     "state": "needed"
    },
    {
-    "id": "FU-TIER-SELECT-READ-FAIL-SILENT",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
     "id": "FU-TLP-CENSUS-WAIT-EVENT-PROBES",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-TURBO-DB-GENERATE-CACHE",
-    "priority": "P2",
-    "state": "needed"
-   },
-   {
-    "id": "FU-WEB-CONTACT-TAB-SILENT-ERRORS",
     "priority": "P2",
     "state": "needed"
    },
@@ -985,11 +855,6 @@
     "state": "needed"
    },
    {
-    "id": "FU-APCR-PWSH-DETECT",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-BDI-BOOKING-TIMING-LINK",
     "priority": "P3",
     "state": "needed"
@@ -1001,16 +866,6 @@
    },
    {
     "id": "FU-BDI-WEBHOOK-NOTE",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-BPM-ORDER-DETAILS-NOOPENER",
-    "priority": "P3",
-    "state": "not_needed"
-   },
-   {
-    "id": "FU-CAL-CANCEL-QUESTION",
     "priority": "P3",
     "state": "needed"
    },
@@ -1030,27 +885,12 @@
     "state": "needed"
    },
    {
-    "id": "FU-CED-LINK-BOX-URL-CHECK",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-CI-GATE-HARDEN-3",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-CI-WIN-HOURLY-SILENT-EXIT",
     "priority": "P3",
     "state": "needed"
    },
    {
     "id": "FU-COMMERCE-HEALTH-ROUTE-AUTH",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-CONTACT-PANEL-PRUNE-DELETE",
     "priority": "P3",
     "state": "needed"
    },
@@ -1065,32 +905,12 @@
     "state": "needed"
    },
    {
-    "id": "FU-D7-CENSUS-AND-PROFIT-LABEL",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-DOCS-P49-REVIEW-NOTES",
     "priority": "P3",
     "state": "needed"
    },
    {
-    "id": "FU-E2E-G9-GUARD-NAMES",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-E2E-LINT-GAPS",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-E2E-SETTLE-STEP-RESCOPE",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-E2E-UNTILSTILL-INFINITE-ANIMATION",
     "priority": "P3",
     "state": "needed"
    },
@@ -1105,39 +925,9 @@
     "state": "needed"
    },
    {
-    "id": "FU-EBUSY-TIMEOUT-BOUND",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-GENOME-WEB-MINORS",
-    "priority": "P3",
-    "state": "not_needed"
-   },
-   {
-    "id": "FU-GUARD-CENSUS-BACKSTOP",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-GUARD-DELEGATION-RETRY",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-GUARD-ENQUEUE-PLAN-BUSINESS",
     "priority": "P3",
     "state": "not_needed"
-   },
-   {
-    "id": "FU-GUARD-FLOW-EXECUTE-403",
-    "priority": "P3",
-    "state": "not_needed"
-   },
-   {
-    "id": "FU-K12-CENSUS-LIMITS",
-    "priority": "P3",
-    "state": "needed"
    },
    {
     "id": "FU-KJK-MORE-PANEL-LOCATOR",
@@ -1205,11 +995,6 @@
     "state": "needed"
    },
    {
-    "id": "FU-QES-CUSTOMER-PAGE-QUOTE-CARDS",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-QES-D1-GUARD-NAME-BLIND-SPOTS",
     "priority": "P3",
     "state": "needed"
@@ -1228,21 +1013,6 @@
     "id": "FU-S2-01",
     "priority": "P3",
     "state": "needed"
-   },
-   {
-    "id": "FU-S2-05",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-S3-CHECKPOINT-NOTES",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-SERVER-TEST-LINT-HEADROOM",
-    "priority": "P3",
-    "state": "not_needed"
    },
    {
     "id": "FU-SERVER-VAT-NUMBER-FORMAT",
@@ -1270,22 +1040,12 @@
     "state": "needed"
    },
    {
-    "id": "FU-SOT-ROW-MARKUP-NESTING",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
     "id": "FU-SOT-SHORTCUT-NUMBER",
     "priority": "P3",
     "state": "needed"
    },
    {
     "id": "FU-SOW-CARD-TOTAL-AFTER-FULFIL",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-SOW-DOD-TAB-DEEPLINKS",
     "priority": "P3",
     "state": "needed"
    },
@@ -1341,21 +1101,6 @@
    },
    {
     "id": "FU-TIER-PRICING-RUNTIME-CENSUS",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-TIER-PRICING-TIERS-IN-STEP",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-TIER-SELECT-WRITE-PERMISSION",
-    "priority": "P3",
-    "state": "needed"
-   },
-   {
-    "id": "FU-TIER-WHOLESALE-CLIENT-CHECKS",
     "priority": "P3",
     "state": "needed"
    },
@@ -1439,7 +1184,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 22,
-  "follow_ups_todo": 253,
+  "follow_ups_todo": 174,
   "owner_open": 48
  }
 }
