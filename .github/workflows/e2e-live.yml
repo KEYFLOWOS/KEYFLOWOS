@@ -216,9 +216,12 @@ jobs:
 
       # release0-live.spec.ts is closedBy evidence: it runs unedited, on both
       # projects, in every variant, and must pass. Its own output folder.
+      # FU-L-065 (RND-D-V1-JOURNEYS G2 R0-A): --workers=1 prevents phone and
+      # desktop from colliding on release0-live.spec.ts's Date.now()-based RUN
+      # prefix without editing the closedBy spec itself.
       - name: Run the Release 0 live journey (phone + desktop)
         id: release0
-        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --output=test-results/release0-live
+        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --workers=1 --output=test-results/release0-live
         env:
           E2E_LIVE: '1'
           # The standalone server the build above produced (next.config.ts
@@ -427,7 +430,7 @@ jobs:
 
       - name: Run the Release 0 live journey (phone + desktop)
         id: release0
-        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --output=test-results/release0-live
+        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --workers=1 --output=test-results/release0-live
         env:
           E2E_LIVE: '1'
           E2E_WEB_COMMAND: standalone
