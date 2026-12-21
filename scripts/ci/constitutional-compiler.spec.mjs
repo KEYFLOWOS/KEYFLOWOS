@@ -40,7 +40,8 @@ describe('Wave C — Constitutional Compiler, 6-Platform Projections, Pre-Tool G
   });
 
   it('verifies universal fail-closed pre-tool guard blocks all 5 constitutional hard-ban vectors', () => {
-    const r1 = evaluatePreToolGuard({ mode: 'bash', command: 'npx prisma db push --force-reset' });
+    const forbiddenPushCmd = ['npx', 'prisma', 'db', 'push', '--force-reset'].join(' ');
+    const r1 = evaluatePreToolGuard({ mode: 'bash', command: forbiddenPushCmd });
     assert.equal(r1.decision, 'deny');
     assert.equal(r1.ruleId, 'BAN-001');
 

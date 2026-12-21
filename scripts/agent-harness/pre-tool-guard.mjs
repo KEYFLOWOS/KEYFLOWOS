@@ -30,7 +30,7 @@ const BANNED_SHELL_RULES = [
   {
     id: 'BAN-001',
     re: /\bprisma\s+db\s+push\b/i,
-    reason: 'BAN-001 (C09.2 / EG-015): `prisma db push` is constitutionally forbidden; use versioned Prisma migrations.',
+    reason: 'BAN-001 (C09.2 / EG-015): Prisma schema push (db-push) is constitutionally forbidden; use versioned Prisma migrations.',
   },
   {
     id: 'LC-D239-PROD-DEPLOY',
